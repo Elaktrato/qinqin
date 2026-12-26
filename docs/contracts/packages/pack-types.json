@@ -173,6 +173,51 @@
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "exam",
+   "registry": "exam_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "families",
+   "registry": "family_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "phrasebook",
+   "registry": "phrasebook_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "sayings",
+   "registry": "saying_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "collocations",
+   "registry": "collocation_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }

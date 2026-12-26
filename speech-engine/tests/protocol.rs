@@ -9,8 +9,13 @@ use serde_json::{Value, json};
 
 fn hello_is_valid(answer: &Value) {
     assert_eq!(answer["type"], "hello");
-    assert_eq!(answer["protocol"], 1);
+    assert_eq!(answer["protocol"], 2);
     assert_eq!(answer["jpreprocess"], "0.17.0");
+    // A string when espeak-ng loads, null when it cannot (the server then offers no Piper voice).
+    assert!(
+        answer["espeak"].is_string() || answer["espeak"].is_null(),
+        "{answer}"
+    );
     // A string when ONNX Runtime loads, null when it cannot (the server then hides the feature).
     assert!(
         answer["ortVersion"].is_string() || answer["ortVersion"].is_null(),
@@ -140,6 +145,79 @@ fn the_messages_that_need_no_files() {
     }
     let answer = s.ask(&json!({"type": "njd", "text": "学校"}));
     assert_eq!(answer["error"], "no_dict");
+    // A Piper synth before any load.
+    let answer = s.ask(&json!({"type": "synth", "ids": [1, 0, 2], "scales": [0.5, 1, 0.333]}));
+    assert_eq!(answer["error"], "not_loaded");
+    assert!(s.finish().success());
+}
+
+/// espeak-ng's clauses, against the contract's phonemize messages, when the system library is there (CI installs
+/// Alpine's espeak-ng; without it the answer is no_phonemizer and hello's espeak is null).
+#[test]
+fn phonemize_reads_clauses_with_espeak() {
+    let engine = contract("engine.json");
+    let mut s = Sidecar::start();
+    let hello = s.ask(&json!({"type": "hello"}));
+    for m in engine["messages"].as_array().unwrap() {
+        if m["request"]["type"] != "phonemize" {
+            continue;
+        }
+        let answer = s.ask(&m["request"]);
+        if hello["espeak"].is_null() {
+            assert_eq!(answer["error"], "no_phonemizer", "{answer}");
+            continue;
+        }
+        assert_eq!(answer["type"], "phonemes", "{answer}");
+        let got = answer["clauses"].as_array().unwrap();
+        let want = m["answer"]["clauses"].as_array().unwrap();
+        assert_eq!(got.len(), want.len(), "{answer}");
+        for (g, w) in got.iter().zip(want) {
+            // The marks and sentence ends are the library's reading of punctuation, the same in every version;
+            // the IPA itself may differ by a symbol between espeak-ng versions (ʃtɾ / ʃtr), so only its presence
+            // is checked here.
+            assert_eq!(g["terminator"], w["terminator"], "{answer}");
+            assert_eq!(g["sentence"], w["sentence"], "{answer}");
+            assert!(!g["phonemes"].as_str().unwrap().is_empty(), "{answer}");
+        }
+    }
+    if hello["espeak"].is_string() {
+        let answer = s.ask(&json!({"type": "phonemize", "voice": "xx-nonexistent", "text": "a"}));
+        assert_eq!(answer["error"], "unknown_voice", "{answer}");
+    }
+    assert!(s.finish().success());
+}
+
+/// Loads a real Piper voice: QQ_PIPER_MODEL is a Piper .onnx (single speaker). Skipped without the variable.
+#[test]
+fn synth_with_a_real_piper_voice() {
+    let Some(model) = env_dir("QQ_PIPER_MODEL") else {
+        return;
+    };
+    let mut s = Sidecar::start();
+    let loaded = s.ask(&json!({"type": "load", "vits": model, "threads": 2}));
+    assert_eq!(loaded["type"], "loaded", "{loaded}");
+    // "der Hund" in thorsten's ids (BOS, pads, EOS): any Piper voice of the default id map reads them.
+    let ids = json!([
+        1, 0, 17, 0, 61, 0, 92, 0, 3, 0, 20, 0, 120, 0, 100, 0, 26, 0, 32, 0, 2
+    ]);
+    s.send(&json!({"type": "synth", "ids": ids, "scales": [0.5, 1, 0.333]}));
+    let (answer, payload) = s.read().unwrap();
+    assert_eq!(answer["type"], "samples", "{answer}");
+    let n = answer["samples"].as_u64().unwrap() as usize;
+    assert!(n > 4410, "a word lasts more than 0.2 s: {n} samples");
+    assert_eq!(payload.len(), 4 * n);
+    // Slower speech (a larger length scale) is longer.
+    let slow = s.ask(&json!({"type": "synth", "ids": ids, "scales": [0, 2, 0]}));
+    let fast = s.ask(&json!({"type": "synth", "ids": ids, "scales": [0, 0.5, 0]}));
+    assert!(slow["samples"].as_u64().unwrap() > fast["samples"].as_u64().unwrap());
+    // A Kokoro synth on a Piper model is refused, and the model stays loaded.
+    let wrong = s.ask(&json!({"type": "synth", "voice": "female", "ids": [0, 1, 0], "speed": 1}));
+    assert_eq!(wrong["error"], "bad_request");
+    assert_eq!(
+        s.ask(&json!({"type": "synth", "ids": ids, "scales": [0.5, 1, 0.333]}))["type"],
+        "samples"
+    );
+    assert_eq!(s.ask(&json!({"type": "unload"}))["type"], "unloaded");
     assert!(s.finish().success());
 }
 

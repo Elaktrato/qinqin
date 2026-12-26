@@ -1,0 +1,4362 @@
+{
+ "version": 1,
+ "rule": "exam-packs/items",
+ "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4) and, with pinyin: true, writes pinyin over every word (README.md, Pinyin). Rules: README.md, Items and Question types. The Go importer (CheckItem and CheckPinyin after a strict decode) and the Node build (checkItem and checkPinyin) must agree on every case.",
+ "cases": [
+  {
+   "name": "kanji-reading with a word",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "context with a gap of full-width spaces",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "まだ（　　）が残る。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "paraphrase",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-paraphrase-0001",
+    "section": "vocab",
+    "type": "paraphrase",
+    "stem": "__案の定__雨だった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "orthography with the word underlined in kana",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議の__じかん__が変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "時間",
+      "reading": "じかん"
+     }
+    }
+   }
+  },
+  {
+   "name": "orthography stem without an underline",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議のじかんが変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation with a gap",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "（　　）責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation stem without a gap",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "無責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "usage",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-usage-0001",
+    "section": "vocab",
+    "type": "usage",
+    "stem": "手際",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "grammar-form with a lesson",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-grammar-form-0001",
+    "section": "grammar",
+    "type": "grammar-form",
+    "stem": "雨（ ）、行く。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "grammar": "ja-grammar:n1-toareba"
+    }
+   }
+  },
+  {
+   "name": "sentence-order",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "彼は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "name": "text-grammar with empty stems",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-text-grammar-0001",
+    "section": "grammar",
+    "type": "text-grammar",
+    "passage": {
+     "texts": [
+      {
+       "text": "a[1]b[2]c"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-text-grammar-0001-1",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-text-grammar-0001-2",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "short-text",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "compare-texts with labels",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-compare-texts-0001",
+    "section": "reading",
+    "type": "compare-texts",
+    "passage": {
+     "texts": [
+      {
+       "label": "A",
+       "text": "一"
+      },
+      {
+       "label": "B",
+       "text": "二"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-compare-texts-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "six-digit id",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-123456",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "explanation in two languages",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "a",
+     "de": "b"
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "word without reading",
+   "valid": true,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言"
+     }
+    }
+   }
+  },
+  {
+   "name": "another level",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "unknown type",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-vocab-x-0001",
+    "section": "vocab",
+    "type": "vocab-x",
+    "stem": "x",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "wrong section",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "grammar",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "id of another type",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "id of another level",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n2-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "id with three digits",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "three choices",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "two equal choices",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "あ"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "an empty choice",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     " "
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "answer 4",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 4,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "no answer",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "no English explanation",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "de": "b"
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "explanation under a bad key",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "a",
+     "German": "b"
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "no underline",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の発言は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "two underlines",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "__彼__の__発言__",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "context without a gap",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "まだ課題が残る。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "context with a filled gap",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "まだ（課題）が残る。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "no stem",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-usage-0001",
+    "section": "vocab",
+    "type": "usage",
+    "stem": " ",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word and grammar",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "a"
+     },
+     "grammar": "ja-grammar:x"
+    }
+   }
+  },
+  {
+   "name": "empty tests",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {}
+   }
+  },
+  {
+   "name": "grammar without a pack",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "grammar": "n1-toareba"
+    }
+   }
+  },
+  {
+   "name": "word without a form",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "unknown member",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    },
+    "hint": "x"
+   }
+  },
+  {
+   "name": "order on a gap question",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "（　）",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "sentence-order with three blanks",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "＿＿＿ ＿★＿ ＿＿＿",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sentence-order without a star",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "＿＿＿ ＿＿＿ ＿＿＿ ＿＿＿",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sentence-order with two stars",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "＿★＿ ＿＿＿ ＿★＿ ＿＿＿",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sentence-order answer not the star's part",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "彼は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sentence-order order not a permutation",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "彼は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    },
+    "order": [
+     0,
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sentence-order without order",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-sentence-order-0001",
+    "section": "grammar",
+    "type": "sentence-order",
+    "stem": "彼は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "single question with a passage",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    },
+    "passage": {
+     "texts": [
+      {
+       "text": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "text item with a stem",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ],
+    "stem": "x"
+   }
+  },
+  {
+   "name": "text item without passage",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "text item without questions",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": []
+   }
+  },
+  {
+   "name": "eleven questions",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-2",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-3",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-4",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-5",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-6",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-7",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-8",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-9",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-10",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-short-text-0001-11",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "question id out of order",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-2",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "text-grammar blanks and questions differ",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-text-grammar-0001",
+    "section": "grammar",
+    "type": "text-grammar",
+    "passage": {
+     "texts": [
+      {
+       "text": "a[1]b"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-text-grammar-0001-1",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-text-grammar-0001-2",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "text-grammar blanks out of order",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-text-grammar-0001",
+    "section": "grammar",
+    "type": "text-grammar",
+    "passage": {
+     "texts": [
+      {
+       "text": "a[2]b[1]"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-text-grammar-0001-1",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "n1-text-grammar-0001-2",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "compare-texts with one text",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-compare-texts-0001",
+    "section": "reading",
+    "type": "compare-texts",
+    "passage": {
+     "texts": [
+      {
+       "text": "一"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-compare-texts-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "two texts without labels",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-medium-text-0001",
+    "section": "reading",
+    "type": "medium-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "一"
+      },
+      {
+       "text": "二"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-medium-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "two texts with one label",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-medium-text-0001",
+    "section": "reading",
+    "type": "medium-text",
+    "passage": {
+     "texts": [
+      {
+       "label": "A",
+       "text": "一"
+      },
+      {
+       "label": "A",
+       "text": "二"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-medium-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "five texts",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-compare-texts-0001",
+    "section": "reading",
+    "type": "compare-texts",
+    "passage": {
+     "texts": [
+      {
+       "label": "0",
+       "text": "一"
+      },
+      {
+       "label": "1",
+       "text": "一"
+      },
+      {
+       "label": "2",
+       "text": "一"
+      },
+      {
+       "label": "3",
+       "text": "一"
+      },
+      {
+       "label": "4",
+       "text": "一"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-compare-texts-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "an empty text",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": " "
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "reading question without stem",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "question with a section",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      },
+      "section": "reading"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stem over 2000 bytes",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "__発言__ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    }
+   }
+  },
+  {
+   "name": "match-reply bank item",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "match-texts bank item (German notices, three-choice paper)",
+   "valid": true,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 2,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "match-texts with two situations on one notice",
+   "valid": false,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "match-texts question with its own choices",
+   "valid": false,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c"
+      ]
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 2,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "word-bank with a gap per stem",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "word-bank stem without a gap",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很健康。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank option answering two questions",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank question with its own choices",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank of two options",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "a",
+     "b"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "more bank questions than options",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "a",
+     "b",
+     "c"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "一",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "二",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-3",
+      "stem": "三",
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-4",
+      "stem": "四",
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "write-character",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character with choices",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "choices": [
+     "也",
+     "还",
+     "都"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character without a pinyin gap",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（　）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character without accept",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "accept on a choice question",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "まだ（　　）が残る。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "accept": [
+     "あ"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "short-text with three choices on a three-choice paper",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "four choices on a three-choice paper",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪",
+       "刮风"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank on a text item",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "bank": [
+     "a",
+     "b",
+     "c"
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a write-character item with a null choices member",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    },
+    "choices": null
+   }
+  },
+  {
+   "name": "a text item with a null tests member in a question",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "a null word reading",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": null
+     }
+    }
+   }
+  },
+  {
+   "name": "a member in another letter case",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    },
+    "STEM": "彼の__発言__は問題になった。"
+   }
+  },
+  {
+   "name": "an empty stem at the top of a bank item",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ],
+    "stem": ""
+   }
+  },
+  {
+   "name": "a word test with an empty grammar lesson beside it",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     },
+     "grammar": ""
+    }
+   }
+  },
+  {
+   "name": "a passage-sentences item: a text with blanks [1] [2] [3] and a bank of sentences",
+   "valid": true,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word-bank item with a passage",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "一段话。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a match-reply item with a passage",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "一段话。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a passage-sentences item without a bank",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with a bank of two sentences (fewer than the 3 a bank holds and than its blanks)",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item without a passage",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with fewer blanks than questions",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "山不高，路也不难走，[1]。山上空气新鲜，[2]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item whose blanks are out of order",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "[2]。[1]。[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with one sentence for two blanks",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences question with choices",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item: a text with blanks [1] [2], each question with its own choices and an empty stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze question may have a stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      },
+      "stem": "[1]处应填："
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item with fewer blanks than questions",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也（　　），所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze question with three choices on a four-choice paper",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item with a bank instead of choices",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ],
+    "bank": [
+     "大约",
+     "合理",
+     "大方"
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item: four parts out of order, one question per place",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item of three parts, the fewest a bank holds",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "后来，他每天都去那里跑步。",
+     "小区旁边新开了一个公园。",
+     "半年以后，他瘦了十公斤。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The park is introduced first."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "后来 follows the opening."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 2,
+      "explanation": {
+       "en": "半年以后 ends the text."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order question may have a stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      },
+      "stem": "第一段"
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with fewer questions than parts",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item whose bank is already in the right order",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。",
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 2,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 3,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with one part in two places",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 1,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with a passage",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "小林买书的故事。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a paragraph-order question with choices",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      },
+      "choices": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order question with an empty stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      },
+      "stem": ""
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item without a passage",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with eight parts (more than the 7 a bank holds)",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第四天，他去了超市。",
+     "第一天，他去了公园。",
+     "第七天，他去了学校。",
+     "第二天，他去了书店。",
+     "第八天，他回家了。",
+     "第三天，他去了图书馆。",
+     "第六天，他去了银行。",
+     "第五天，他去了医院。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 5,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 0,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-5",
+      "answer": 7,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-6",
+      "answer": 6,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-7",
+      "answer": 2,
+      "explanation": {
+       "en": "Day order."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-8",
+      "answer": 4,
+      "explanation": {
+       "en": "Day order."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a short-text item on a pinyin paper: every word written {word|reading}",
+   "valid": true,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a write-character question on a pinyin paper: the pinyin gap stays outside the groups",
+   "valid": true,
+   "level": "hsk2",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk2-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "{你|nǐ}{想|xiǎng}{喝|hē}（chá）{还是|háishi}{咖啡|kāfēi}？",
+    "accept": [
+     "茶"
+    ],
+    "explanation": {
+     "en": "茶 tea."
+    }
+   }
+  },
+  {
+   "name": "a pinyin paper's text with a Han character outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}今天{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin paper's choice with a Han character outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "在学校"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group whose reading is not pinyin",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|他}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group whose word is not Han characters",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{A|ēi}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group with an empty reading",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin paper's stem with a brace outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a {word|reading} group on a paper without pinyin",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": false,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a topic item (TOPIK): a short text and what it is about",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-topic-0001",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+     "texts": [
+      {
+       "text": "사과가 있습니다. 배도 있습니다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik1-topic-0001-1",
+      "stem": "무엇에 대한 이야기입니까?",
+      "choices": [
+       "과일",
+       "날씨",
+       "가족",
+       "운동"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a blank question (TOPIK): one gap in the sentences",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "reading",
+    "type": "blank",
+    "stem": "날씨가 덥습니다. 그래서 （　　）을 켭니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "에어컨"
+     }
+    }
+   }
+  },
+  {
+   "name": "a blank question without a gap",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "reading",
+    "type": "blank",
+    "stem": "날씨가 덥습니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a blank question in the vocab section",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "vocab",
+    "type": "blank",
+    "stem": "날씨가 덥습니다. 그래서 （　　）을 켭니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a similar-meaning question (TOPIK): one underlined part",
+   "valid": true,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-similar-meaning-0001",
+    "section": "reading",
+    "type": "similar-meaning",
+    "stem": "비가 __오는 바람에__ 경기가 취소되었다.",
+    "choices": [
+     "오는 탓에",
+     "오더라도",
+     "오는 대신",
+     "오자마자"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "grammar": "ko-grammar:l3-gi-ttaemune"
+    }
+   }
+  },
+  {
+   "name": "a similar-meaning question with two underlined parts",
+   "valid": false,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-similar-meaning-0001",
+    "section": "reading",
+    "type": "similar-meaning",
+    "stem": "__비가__ __오는 바람에__ 경기가 취소되었다.",
+    "choices": [
+     "오는 탓에",
+     "오더라도",
+     "오는 대신",
+     "오자마자"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a sentence-sequence item (TOPIK): four sentences and the orders to choose from",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-sentence-sequence-0001",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+     "texts": [
+      {
+       "text": "(가) 그래서 우산을 샀습니다.\n(나) 아침에 비가 왔습니다.\n(다) 그런데 우산이 없었습니다.\n(라) 그 우산을 쓰고 학교에 갔습니다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik1-sentence-sequence-0001-1",
+      "stem": "순서대로 맞게 나열한 것을 고르십시오.",
+      "choices": [
+       "(나)-(다)-(가)-(라)",
+       "(나)-(가)-(다)-(라)",
+       "(다)-(나)-(가)-(라)",
+       "(다)-(가)-(나)-(라)"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze-long item (TOPIK): a text with one numbered blank",
+   "valid": true,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-cloze-long-0001",
+    "section": "reading",
+    "type": "cloze-long",
+    "passage": {
+     "texts": [
+      {
+       "text": "사람들은 보통 [1] 생각한다. 그러나 실제로는 그렇지 않다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik2-cloze-long-0001-1",
+      "stem": "",
+      "choices": [
+       "가",
+       "나",
+       "다",
+       "라"
+      ],
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a main-idea item without a passage",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-main-idea-0001",
+    "section": "reading",
+    "type": "main-idea",
+    "questions": [
+     {
+      "id": "topik1-main-idea-0001-1",
+      "stem": "중심 생각을 고르십시오.",
+      "choices": [
+       "가",
+       "나",
+       "다",
+       "라"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

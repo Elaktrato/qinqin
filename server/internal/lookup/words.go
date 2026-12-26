@@ -49,41 +49,71 @@ func joiner(r rune) bool {
 	return r == '-' || r == '\u2011'
 }
 
+// apostrophe reports whether r is an apostrophe a language with elision
+// writes (lang.Profile.Elision): the typewriter one or the typographic one
+// (U+2019). The modifier letter apostrophe (U+02BC) is a letter, part of any
+// word already, and stays as written.
+func apostrophe(r rune) bool {
+	return r == '\'' || r == '\u2019'
+}
+
+// plainApostrophes writes every typographic apostrophe of s as the
+// typewriter one, the one the dictionaries write (l', dell', po').
+func plainApostrophes(s string) string {
+	return strings.ReplaceAll(s, "\u2019", "'")
+}
+
 // WordMode reports whether a lookup at offset of runes reads whole words:
 // the language is not Chinese or Japanese and the code point there is an
 // alphabetic letter.
+//
+// In a language with elision (lang.Profile.Elision) an apostrophe after an
+// alphabetic letter is in word mode too: it is part of the word (l' of
+// l'uomo), and a lookup there answers the piece it ends (in English the
+// clitic it starts, 's of it's: PieceOffset).
 func WordMode(language string, runes []rune, offset int) bool {
-	if offset < 0 || offset >= len(runes) || !alphabetic(runes[offset]) {
+	if offset < 0 || offset >= len(runes) {
 		return false
 	}
-	primary, _, _ := strings.Cut(strings.ToLower(language), "-")
+	if !alphabetic(runes[offset]) {
+		if !apostrophe(runes[offset]) || offset == 0 || !alphabetic(runes[offset-1]) || !lang.ProfileOf(language).Elision {
+			return false
+		}
+	}
+	primary := lang.Primary(language)
 	return primary != "zh" && primary != "ja"
 }
 
 // inWord reports whether runes[i] belongs to the word: a word rune, or a
-// joiner between two word runes.
-func inWord(runes []rune, i int) bool {
+// joiner between two word runes; with elision (lang.Profile.Elision) also an
+// apostrophe after a word rune (l'uomo, po').
+func inWord(runes []rune, i int, elision bool) bool {
 	if i < 0 || i >= len(runes) {
 		return false
 	}
 	if wordRune(runes[i]) {
 		return true
 	}
+	if elision && apostrophe(runes[i]) && i > 0 && wordRune(runes[i-1]) {
+		return true
+	}
 	return joiner(runes[i]) && i > 0 && i+1 < len(runes) && wordRune(runes[i-1]) && wordRune(runes[i+1])
 }
 
-// WordSpan is the word around offset, [start, end) in code points: the run
-// of word runes holding it, at most MaxWordRunes long (a longer run is cut
-// at the offset's side). start == end when offset is not in a word.
-func WordSpan(runes []rune, offset int) (int, int) {
-	if !inWord(runes, offset) {
+// WordSpan is the word of language around offset, [start, end) in code
+// points: the run of word runes holding it, at most MaxWordRunes long (a
+// longer run is cut at the offset's side). start == end when offset is not in
+// a word.
+func WordSpan(language string, runes []rune, offset int) (int, int) {
+	elision := lang.ProfileOf(language).Elision
+	if !inWord(runes, offset, elision) {
 		return offset, offset
 	}
 	start, end := offset, offset+1
-	for start > 0 && inWord(runes, start-1) && end-start < MaxWordRunes {
+	for start > 0 && inWord(runes, start-1, elision) && end-start < MaxWordRunes {
 		start--
 	}
-	for inWord(runes, end) && end-start < MaxWordRunes {
+	for inWord(runes, end, elision) && end-start < MaxWordRunes {
 		end++
 	}
 	return start, end
@@ -115,7 +145,7 @@ func caseVariants(s string) []string {
 // come first so MaxProbes drops the short ones. With wholeOnly (a language
 // whose profile reads no compounds, Portuguese: only a whole match counts,
 // Parts) only the whole window is probed, so no work goes to prefixes.
-func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly bool) ([]probe, int) {
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, elision bool) ([]probe, int) {
 	var probes []probe
 	work := 0
 	deinflectMax := min(MaxWindowWork, max(0, limit))
@@ -134,7 +164,11 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly boo
 		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) || wholeOnly && n != len(window) {
 			continue
 		}
-		for i, v := range caseVariants(string(window[:n])) {
+		text := string(window[:n])
+		if elision {
+			text = plainApostrophes(text)
+		}
+		for i, v := range caseVariants(text) {
 			if !add(probe{term: v, form: v, length: n, folded: i > 0}) {
 				return probes, work + ProbeCost*extra
 			}
@@ -187,6 +221,12 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
 		return older, err
 	}
+	// A word with an apostrophe or a hyphen of a language with elision
+	// (l'uomo, po', dit-il): its pieces (English: an apostrophe only, cut the
+	// other way, pieceBounds).
+	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) && !contracts(l.Code) }) {
+		return s.elidedParts(ctx, l, runes, start, end, kinds)
+	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
 	// an unmatched word unmatched.
 	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {
@@ -233,23 +273,206 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	return parts, nil
 }
 
+// maxElidedPieces is the most pieces of one word read apart: a longer chain
+// of them is read whole only.
+const maxElidedPieces = 6
+
+// pieceBounds are the pieces of the word [start, end) of a language with
+// elision: it is cut after each apostrophe followed by a letter, the
+// apostrophe kept with the piece before it (l' | uomo), and at each hyphen
+// between two letters, the hyphen in neither piece (dit | il of dit-il, a | t
+// | il of a-t-il). starts[k] and ends[k] are the offsets of piece k; nil when
+// the word has no cut.
+//
+// English (contractions) cuts the other way: before an apostrophe between two
+// letters, the apostrophe kept with the piece after it, as en-words writes
+// the clitics ('s, 'll, 've, 'm of it's, we'll, they've, I'm), and n't before
+// its n when a verb that takes it is left (did | n't of didn't; ain't and
+// shan't are not cut, ntStems). Only those clitics cut (enClitics): another
+// apostrophe (O'Brien, ma'am, rock'n'roll) leaves the word whole. A contraction en-words has whole (don't,
+// can't, o'clock) is found whole before the pieces are read. English cuts at
+// no hyphen: a hyphenated word no entry has stays unmatched, as before.
+func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends []int) {
+	starts = []int{start}
+	for i := start + 1; i < end; i++ {
+		switch {
+		case contractions && apostrophe(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+			cut := i
+			k := i + 1
+			for k < end && wordRune(runes[k]) {
+				k++
+			}
+			after := strings.ToLower(string(runes[i+1 : k]))
+			if after != "t" && !enClitics[after] {
+				continue // no clitic (O'Brien, ma'am, rock'n'roll): read whole or not at all
+			}
+			if after == "t" {
+				if runes[i-1] != 'n' && runes[i-1] != 'N' {
+					continue
+				}
+				// n't goes off a verb that takes it (did of didn't); ain't, shan't, can't and won't, whose
+				// stem is no word, are read whole or not at all (no ai, sha, ca or wo)
+				if !ntStems[strings.ToLower(string(runes[starts[len(starts)-1]:i-1]))] {
+					continue
+				}
+				cut = i - 1
+			}
+			ends, starts = append(ends, cut), append(starts, cut)
+		case !contractions && apostrophe(runes[i-1]) && wordRune(runes[i]):
+			ends, starts = append(ends, i), append(starts, i)
+		case !contractions && joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+			ends, starts = append(ends, i), append(starts, i+1)
+		}
+	}
+	ends = append(ends, end)
+	// The euphonic t between two hyphens (French mange-t-il, a-t-on) is part
+	// of the joiner, no piece, though fr-words has a t (the contraction of
+	// te): that t is written t' before a vowel (va-t'en) or stands alone. A t
+	// that starts or ends the word (t-shirt) stays a piece.
+	for k := len(starts) - 2; k > 0; k-- {
+		if ends[k]-starts[k] == 1 && (runes[starts[k]] == 't' || runes[starts[k]] == 'T') &&
+			joiner(runes[starts[k]-1]) && joiner(runes[ends[k]]) {
+			starts, ends = slices.Delete(starts, k, k+1), slices.Delete(ends, k, k+1)
+		}
+	}
+	if len(starts) == 1 {
+		return nil, nil
+	}
+	return starts, ends
+}
+
+// elidedParts reads the word [start, end) of a language with elision that
+// matches nothing whole as its pieces (lang.Profile.Elision, pieceBounds):
+// the apostrophe kept with the piece before it, as the dictionary writes an
+// elided word (l' + uomo, dell' + acqua, qu' + aujourd'hui), and a hyphen
+// between pieces left out (French dit + il, est + ce; the euphonic t of
+// mange-t-il is no piece: mange + il); English the other way, before its
+// clitics, and never at a hyphen (it + 's: pieceBounds). From the
+// first piece on, the longest run of pieces that an entry matches whole is a
+// part (aujourd'hui and peut-être stay one); a piece no run starting with it
+// matches is skipped. A run ending the word in an apostrophe that no entry
+// keeps (a closing quotation mark: parola') is also tried without it.
+func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
+	starts, ends := pieceBounds(runes, start, end, contracts(l.Code))
+	if starts == nil {
+		starts, ends = []int{start}, []int{end}
+	}
+	if len(starts) > maxElidedPieces {
+		return nil, nil
+	}
+	var parts []Part
+	for i := 0; i < len(starts); {
+		found := false
+		for j := len(starts) - 1; j >= i && !found; j-- {
+			from, to := starts[i], ends[j]
+			tries := []int{to}
+			if to == end && apostrophe(runes[to-1]) && to-1 > from {
+				tries = append(tries, to-1)
+			}
+			for _, e := range tries {
+				if from == start && e == end {
+					continue // the whole word: Parts tried it
+				}
+				got, err := s.lookupIn(ctx, l, string(runes[from:e]), 0, kinds, true)
+				if err != nil {
+					return nil, err
+				}
+				if whole := ofLength(got, e-from); len(whole) > 0 {
+					parts = append(parts, Part{Start: from, End: e, Results: shifted(whole, from)})
+					i, found = j+1, true
+					break
+				}
+			}
+		}
+		if !found {
+			i++
+		}
+	}
+	return parts, nil
+}
+
+// elidedPieces are the pieces of a word that elidedParts reads one by one,
+// each on its own (l' and uomo of l'uomo, dit and il of dit-il, and parola of
+// parola'); none for a word without a cut (pieceBounds) or a last apostrophe.
+func elidedPieces(code string, word []rune) [][]rune {
+	starts, ends := pieceBounds(word, 0, len(word), contracts(code))
+	if starts == nil {
+		if len(word) > 1 && apostrophe(word[len(word)-1]) {
+			return [][]rune{word[:len(word)-1]}
+		}
+		return nil
+	}
+	if len(starts) > maxElidedPieces {
+		return nil
+	}
+	var out [][]rune
+	for k := range starts {
+		out = append(out, word[starts[k]:ends[k]])
+		if k == len(starts)-1 && apostrophe(word[ends[k]-1]) && ends[k]-1 > starts[k] {
+			out = append(out, word[starts[k]:ends[k]-1])
+		}
+	}
+	return out
+}
+
+// PieceOffset is the offset a word-mode lookup at offset answers for: the
+// letter before an apostrophe (only a language with elision has a word-mode
+// lookup there, WordMode), so that a lookup at the apostrophe answers the
+// piece it ends, also when elidedParts dropped a last apostrophe (parola').
+// In English an apostrophe before a letter starts its piece ('s of it's) and
+// stays.
+func PieceOffset(code string, runes []rune, offset int) int {
+	if offset > 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		if contracts(code) && offset+1 < len(runes) && wordRune(runes[offset+1]) {
+			return offset
+		}
+		return offset - 1
+	}
+	return offset
+}
+
+// enClitics are the English clitics a contraction is cut before, written
+// after the apostrophe (it's, we'll, they've, I'm, you're, I'd: pieceBounds).
+var enClitics = map[string]bool{"s": true, "ll": true, "ve": true, "m": true, "re": true, "d": true}
+
+// ntStems are the English verbs n't is cut off (didn't: did | n't, pieceBounds).
+var ntStems = map[string]bool{"do": true, "does": true, "did": true, "is": true, "are": true, "was": true, "were": true,
+	"has": true, "have": true, "had": true, "could": true, "would": true, "should": true, "must": true, "need": true,
+	"might": true, "dare": true, "ought": true, "may": true}
+
+// contracts reports whether the language writes contractions whose clitic
+// starts at the apostrophe (English it's, we'll, didn't), the other way round
+// from elision (Italian l'uomo): pieceBounds.
+func contracts(code string) bool {
+	return lang.Primary(code) == "en"
+}
+
 // lookupWord is Lookup in word mode: the results of the word part holding
 // offset, with offsets of text.
 func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
-	start, end := WordSpan(runes, offset)
+	start, end := WordSpan(l.Code, runes, offset)
+	offset = PieceOffset(l.Code, runes, offset)
 	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
 	if err != nil {
 		return nil, err
 	}
-	for _, p := range parts {
-		if offset >= p.Start && offset < p.End {
-			if len(parts) > 1 {
-				return p.Results, nil
-			}
-			return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
+	if p, ok := PartAt(parts, offset); ok {
+		if len(parts) > 1 {
+			return p.Results, nil
 		}
+		return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
 	}
 	return []Result{}, nil
+}
+
+// PartAt is the part holding offset (PieceOffset's).
+func PartAt(parts []Part, offset int) (Part, bool) {
+	for _, p := range parts {
+		if offset >= p.Start && offset < p.End {
+			return p, true
+		}
+	}
+	return Part{}, false
 }
 
 // withSeparable puts the separable verbs the word's clause makes of it

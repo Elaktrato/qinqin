@@ -268,8 +268,14 @@ func (s Service) Lookup(ctx context.Context, language, text string, offset int, 
 
 // LookupIn is Lookup with the language's pack and table taken already.
 func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, kinds []string) ([]Result, error) {
+	return s.lookupIn(ctx, l, text, offset, kinds, false)
+}
+
+// lookupIn is LookupIn; piece: text is a piece of a word (elidedParts), which
+// may be an English clitic that starts at its apostrophe ('s).
+func (s Service) lookupIn(ctx context.Context, l Lang, text string, offset int, kinds []string, piece bool) ([]Result, error) {
 	language := l.Code
-	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false)
+	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false, piece)
 	if !ok {
 		return []Result{}, nil
 	}
@@ -278,6 +284,11 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 		return nil, fmt.Errorf("lookup: %w", err)
 	}
 	probes = cliticProbes(l, window, probes, l.Budget)
+	if WordMode(l.Code, []rune(text), offset) {
+		if probes, err = s.encliticProbes(ctx, l, window, probes, l.Budget); err != nil {
+			return nil, fmt.Errorf("lookup: %w", err)
+		}
+	}
 	pack, hints := l.Pack, hintsOf(l.Rules)
 	forms, plains := probeKeys(pack, hints, probes)
 	byForm, err := s.byForm(ctx, l, forms)
@@ -321,6 +332,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	}
 	markYields(cands, expression)
 	markVariants(cands, matches)
+	markNounForms(cands, matches)
 	sortCandidates(cands)
 	cands = dropLoneParts(cands)
 	if len(cands) == 0 {

@@ -53,6 +53,9 @@ var packTables = []packTable{
 	{pack.TypeGlyphForms, "glyph_forms", `SELECT pack_id, COUNT(*) FROM glyph_forms GROUP BY 1`, false},
 	{pack.TypeGlyphForms, "glyph_form_svgs", `SELECT pack_id, COUNT(*) FROM glyph_form_svgs GROUP BY 1`, false},
 	{pack.TypePitch, "pitch_accents", `SELECT pack_id, COUNT(*) FROM pitch_accents GROUP BY 1`, false},
+	{pack.TypeFamilies, "family_links", `SELECT pack_id, COUNT(*) FROM family_links GROUP BY 1`, false},
+	{pack.TypeSayings, "sayings", `SELECT pack_id, COUNT(*) FROM sayings GROUP BY 1`, false},
+	{pack.TypeCollocations, "collocations", `SELECT pack_id, COUNT(*) FROM collocations GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_form_lemmas", `SELECT pack_id, COUNT(*) FROM lemma_form_lemmas GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_form_tags", `SELECT pack_id, COUNT(*) FROM lemma_form_tags GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_forms", `SELECT l.pack_id, COUNT(*) FROM lemma_forms f JOIN lemma_form_lemmas l ON l.id = f.lemma_id GROUP BY 1`, false},
@@ -68,7 +71,9 @@ var packTables = []packTable{
 var lexiconTables = []string{"entries", "forms", "readings", "entry_links",
 	// #588: the gloss search index of senses, its FTS5 shadow tables and queue
 	"sense_glosses_fts", "sense_glosses_fts_data", "sense_glosses_fts_idx", "sense_glosses_fts_docsize",
-	"sense_glosses_fts_config", "sense_glosses_pending"}
+	"sense_glosses_fts_config", "sense_glosses_pending",
+	// the index's term list (a view of sense_glosses_fts; it stores nothing)
+	"sense_glosses_vocab"}
 
 // serverTables belong to the server: settings, the audit log, the package
 // registry, the schema's bookkeeping and the tables of no one user.

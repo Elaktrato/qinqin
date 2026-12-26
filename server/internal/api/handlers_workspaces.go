@@ -40,6 +40,8 @@ func writeWorkspaceError(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, http.StatusConflict, "workspace_exists", "A workspace with this name already exists.")
 	case errors.Is(err, workspaces.ErrLastWorkspace):
 		writeError(w, http.StatusConflict, "last_workspace", "Keep at least one workspace.")
+	case errors.Is(err, workspaces.ErrNotEmpty):
+		writeError(w, http.StatusConflict, "not_empty", "This workspace holds something, so it was kept.")
 	case errors.Is(err, workspaces.ErrSettingsTooLarge):
 		writeError(w, http.StatusRequestEntityTooLarge, "too_large", "The workspace settings would be larger than 64 KiB.")
 	case errors.Is(err, workspaces.ErrLanguageRequired):
@@ -170,7 +172,10 @@ func (s *studyAPI) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request)
 // not fatal: the rows are already gone). 204 on success; unknown and
 // foreign ids are 404; the caller's last workspace is a 409, since a user
 // without any would get every installed language back as defaults on the
-// next list.
+// next list. With ?ifEmpty=1 it deletes only a workspace that holds
+// nothing (workspaces.DeleteIfEmpty; the app's session event alone is
+// nothing) and answers 409 not_empty otherwise: Setup drops the
+// untouched default workspaces of languages not picked.
 func (s *studyAPI) handleDeleteWorkspace(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -178,7 +183,11 @@ func (s *studyAPI) handleDeleteWorkspace(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
 		return
 	}
-	deleted, err := workspaces.Delete(r.Context(), s.db, u.ID, id)
+	del := workspaces.Delete
+	if r.URL.Query().Get("ifEmpty") == "1" {
+		del = workspaces.DeleteIfEmpty
+	}
+	deleted, err := del(r.Context(), s.db, u.ID, id)
 	if err != nil {
 		writeWorkspaceError(w, r, err)
 		return

@@ -152,9 +152,12 @@ func (s *studyAPI) routes() []route {
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
 		{"POST /api/weekly/coach", s.handleWeeklyCoach, accUser, nil, noTok, ownSelf},
+		{"POST /api/exams/tutor", s.handleExamTutor, accUser, nil, noTok, ownSelf},
 		// A story from the due words (docs/contracts/story/): kept as a book of the workspace.
 		{"POST /api/reader/story", s.handleStory, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},
+		// Explain this sentence (docs/contracts/explain/): saved per sentence so it costs once.
+		{"POST /api/reader/explain", s.handleExplainSentence, accUser, nil, noTok, ownSelf},
 		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok, ownObject},
 		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok, ownObject},
 		{"GET /api/translation/exercises/{id}/followups", s.handleGetFollowups, accUser, nil, noTok, ownObject},

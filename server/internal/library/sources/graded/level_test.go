@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -42,10 +43,14 @@ func TestEveryTextIsAtItsLevel(t *testing.T) {
 			sqlDB := dbtest.Open(t)
 			var bodies []string
 			for _, tx := range f.Texts {
-				bodies = append(bodies, graded.Body(tx.Paragraphs))
+				bodies = append(bodies, graded.Body(tx.AllParagraphs()))
 			}
-			realdict.Import(t, sqlDB, f.Language, windows(f.Language, bodies)...)
-			p, err := pack.LoadPack(filepath.Join("..", "..", "..", "..", "..", "plugins", "data", f.Scheme))
+			if graded.WordLanguage(f.Language) {
+				importWords(t, sqlDB, f.Language, bodies)
+			} else {
+				realdict.Import(t, sqlDB, f.Language, windows(f.Language, bodies)...)
+			}
+			p, err := pack.LoadPack(dataDir(f.Scheme))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -136,12 +141,37 @@ func checkFile(t *testing.T, sqlDB *sql.DB, f graded.File) {
 	t.Helper()
 	ctx := context.Background()
 	forms := listedForms(t, f.Scheme)
+	var formOf map[string][]string
+	if graded.WordLanguage(f.Language) {
+		var bodies []string
+		for _, tx := range f.Texts {
+			bodies = append(bodies, graded.Body(tx.AllParagraphs()))
+		}
+		formOf = formsOf(t, f.Language, textWords(f.Language, bodies))
+	}
 	seg := segment.Service{Lookup: lookup.Service{Lexicon: lexicon.Store{DB: sqlDB}, Freq: freq.Store{DB: sqlDB}, DB: sqlDB}}
 	var dumps []textDump
 	perLevel := make([]int, len(f.Levels))
+	// A story is checked chapter by chapter, each chapter on its own at the story's level with its own glosses.
+	type unit struct {
+		tx   graded.Text
+		id   string
+		part graded.Chapter
+	}
+	var units []unit
 	for _, tx := range f.Texts {
-		perLevel[tx.Level]++
-		body := graded.Body(tx.Paragraphs)
+		if !tx.Story() {
+			perLevel[tx.Level]++
+			units = append(units, unit{tx, tx.ID, tx.Parts()[0]})
+			continue
+		}
+		for i, c := range tx.Chapters {
+			units = append(units, unit{tx, fmt.Sprintf("%s/%d", tx.ID, i+1), c})
+		}
+	}
+	for _, u := range units {
+		tx := u.tx
+		body := graded.Body(u.part.Paragraphs)
 		ms, err := seg.Segment(ctx, f.Language, body)
 		if err != nil {
 			t.Fatal(err)
@@ -194,6 +224,18 @@ func checkFile(t *testing.T, sqlDB *sql.DB, f graded.File) {
 				if l, ok := forms[form]; ok {
 					lower(l)
 				}
+				if formOf == nil {
+					continue
+				}
+				low := strings.ToLower(form)
+				if l, ok := forms[low]; ok {
+					lower(l)
+				}
+				for _, lemma := range formOf[low] {
+					if l, ok := forms[lemma]; ok {
+						lower(l)
+					}
+				}
 			}
 			return out
 		}
@@ -206,7 +248,10 @@ func checkFile(t *testing.T, sqlDB *sql.DB, f graded.File) {
 			tokens = append(tokens, graded.Token{Start: m.Start, End: m.End, Surface: m.Surface, Lemma: m.Lemma,
 				Function: m.Function, Level: levelOf(cand, m.Surface, m.Lemma)})
 		}
-		tokens = reread(t, sqlDB, seg.Lookup, f.Language, body, tokens, tx.Level, levelOf)
+		if !graded.WordLanguage(f.Language) {
+			// A word language is read word by word: no run of characters to read again.
+			tokens = reread(t, sqlDB, seg.Lookup, f.Language, body, tokens, tx.Level, levelOf)
+		}
 		var reading []string
 		for _, tk := range tokens {
 			mark := "-"
@@ -219,7 +264,7 @@ func checkFile(t *testing.T, sqlDB *sql.DB, f graded.File) {
 			reading = append(reading, tk.Surface+mark)
 		}
 		var glossed []string
-		for _, g := range tx.Glosses {
+		for _, g := range u.part.Glosses {
 			glossed = append(glossed, g.Word)
 		}
 		r := graded.Check(body, tx.Names, tokens, len(f.Levels), tx.Level, glossed)
@@ -227,12 +272,12 @@ func checkFile(t *testing.T, sqlDB *sql.DB, f graded.File) {
 		if r.ComputedLevel != nil {
 			computed = f.Levels[*r.ComputedLevel]
 		}
-		t.Logf("%s (%s, %d characters): computed %s, %d counted, %d within (%.1f %%), above: %s", tx.ID, f.Levels[tx.Level],
-			graded.Length(tx), computed, r.Counted, r.Within, 100*float64(r.Within)/float64(max(r.Counted, 1)), strings.Join(r.Above, " "))
+		t.Logf("%s (%s, length %d): computed %s, %d counted, %d within (%.1f %%), above: %s", u.id, f.Levels[tx.Level],
+			graded.Length(f.Language, graded.Text{Paragraphs: u.part.Paragraphs}), computed, r.Counted, r.Within, 100*float64(r.Within)/float64(max(r.Counted, 1)), strings.Join(r.Above, " "))
 		if !r.OK {
-			t.Errorf("%s: declared %s, computed %s; unglossed above-level words: %s", tx.ID, f.Levels[tx.Level], computed, strings.Join(r.Unglossed, " "))
+			t.Errorf("%s: declared %s, computed %s; unglossed above-level words: %s", u.id, f.Levels[tx.Level], computed, strings.Join(r.Unglossed, " "))
 		}
-		dumps = append(dumps, textDump{tx.ID, f.Levels[tx.Level], computed, r.Counted, r.Within, r.Above, reading})
+		dumps = append(dumps, textDump{u.id, f.Levels[tx.Level], computed, r.Counted, r.Within, r.Above, reading})
 	}
 	for i, n := range perLevel {
 		if n != 5 {

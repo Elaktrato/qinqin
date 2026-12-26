@@ -1,0 +1,786 @@
+[
+	{
+		"id": "n1-compare-texts-0002",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "担い手の不足から、祭りを取りやめる地域が増えている。私の町でも、数年前から、神輿（注）の担ぎ手を近くの大学の学生や、よそから移り住んだ人に頼むようになった。当初は「外の人に頼ってまで続ける意味があるのか」という声もあった。だが、準備のために何度も集まり、古くからの住民が祭りの由来を語って聞かせるうちに、町に愛着を持つ若者が現れ、ほかの行事にも顔を出してくれるようになった。担い手の範囲を広げることは、祭りだけでなく、地域のつながりを保つことにもなると思う。もっとも、人手を集めることばかりに気を取られ、祭りに込められた意味を伝える努力を怠れば、ただの催し物になってしまうだろう。"
+				},
+				{
+					"label": "B",
+					"text": "伝統行事を守るために、地域の外から参加者を募る動きが広がっている。事情は理解できるが、続けること自体が目的になってはいないだろうか。祭りはもともと、豊作や無事を共に願う人々が、自分たちの暮らしのために営んできたものだ。その願いが共有されないまま形だけが繰り返されるなら、見物客は喜ぶかもしれないが、それはもう祭りとは呼べない。規模を小さくして、住民だけで無理なくできる形に改めてもよい。場合によっては、記録を丁寧に残したうえで、終えるという決断もあってよいはずだ。何のための祭りなのかを、そこに暮らす人々が改めて問い直すことが先だろう。\n\n（注）神輿：祭りのときに大勢で担ぐ、神を乗せるための乗り物"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0002-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"祭りの規模を小さくすれば、昔からの住民だけでも続けることができる。",
+					"祭りは、意味や願いが伝わらなければ、形だけのものになる。",
+					"祭りに参加する人が増えれば、地域のつながりが強くなる。",
+					"祭りを続けるためには、地域の外の人の協力が欠かせない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that without passing on its meaning the festival becomes a mere event; B says that without the shared wish only the form is repeated. Outside help is supported by A only, B alone suggests a smaller festival, and stronger local ties appear only in A.",
+					"ja": "Aは意味を伝えなければ「ただの催し物」になると述べ、Bは願いが共有されなければ「もう祭りとは呼べない」と述べている。外の人の協力を肯定するのはAだけ、規模を小さくする案を出しているのはBだけである。地域のつながりに触れているのもAだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0002-2",
+				"stem": "地域の外の人に頼って祭りを続けることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは地域のためにもなると述べ、Bはその前に祭りの目的を考え直すべきだと述べている。",
+					"AもBも、見物客に喜んでもらうための工夫として評価している。",
+					"AもBも、住民だけで続けられない祭りは終えるべきだと述べている。",
+					"Aは祭りの意味が失われるのでやめるべきだと述べ、Bは記録を残せば問題ないと述べている。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A reports good results, including stronger ties in the town. B asks whether continuing has become an end in itself and wants residents to ask first what the festival is for. A warns only against neglecting the meaning; it does not oppose outside help. In B, records go with ending a festival. Only B accepts ending one as an option, and only in some cases. Neither praises the practice as a way to please spectators.",
+					"ja": "Aは担い手を広げたことで地域のつながりも保てると述べ、Bは何のための祭りかを問い直すことが先だと述べている。Aは意味を伝える努力を怠ることを心配しているだけで、やめるべきだとは言っていない。Bの記録は、祭りを終える場合の話である。終えることを選択肢として認めているのはBだけで、それも「場合によっては」という条件付きである。見物客を喜ばせる工夫としては、AもBも評価していない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0003",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の勤める高校では、三年前から、制服を着るかどうかを生徒が自分で選べるようになった。家庭の経済力の差が服装に出るのではないかと心配する声もあったが、多くの生徒は手持ちの動きやすい服を着回しており、高い制服一式を買わずに済んで助かったという保護者も少なくない。何より大きいのは、場に合った服装とは何かを、生徒が自分の頭で考えるようになったことだ。決められた物を着ているだけでは、こうした判断力は育ちにくい。もっとも、これは生徒たちが一年かけて議論を重ね、自分たちで勝ち取った仕組みである。学校が一方的に「明日から自由だ」と告げていたら、戸惑いが広がるだけに終わったかもしれない。"
+				},
+				{
+					"label": "B",
+					"text": "服装を自由にすれば生徒の個性が伸びるとよく言われるが、私は素直にうなずけない。私が通っていた高校には制服がなく、毎朝、同級生の目を気にしながら服を選んでいた。何を着てもよいはずなのに、流行から外れた服は着ていけなかったのである。制服は個性を抑えるものと見られがちだが、服装で人と比べられる心配から解放してくれるものでもある。もちろん、暑さや寒さに合わず、動きにくい制服を我慢して着ろと言うつもりはない。素材や形をいくつか用意し、その中から選べるようにすればよい。その際、大人だけで話を進めるのではなく、毎日それを着て過ごす生徒の声を聞いてほしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0003-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"服装を自由にすると、家庭の経済力の差が目立ってしまう。",
+					"制服には、周りと比べられる不安を減らす働きがある。",
+					"服装の決まりを見直すときは、生徒が関わることが大切だ。",
+					"服装を自分で選ぶことで、生徒の判断する力が育つ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A values that the students argued for a year and won the arrangement themselves; B asks that the voices of those who wear the uniform be heard. A mentions the worry about income differences but replies that many students simply wear clothes they already have, and B does not raise it. Uniforms easing the fear of comparison is B's point alone, and judgement growing through choice is A's alone.",
+					"ja": "Aは、生徒が議論を重ねて自分たちで実現したことに意味があると述べ、Bは、制服を着る生徒の声を聞いてほしいと述べている。経済力の差は、Aが心配する声として紹介したうえで、多くの生徒は手持ちの服を着回していると答えており、Bは触れていない。比べられる不安が減るというのはBだけ、判断力が育つというのはAだけの意見である。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0003-2",
+				"stem": "服装を自由にすることについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、制服を着るかどうかを生徒に選ばせるのが最もよいと述べている。",
+					"Aは生徒が自分で考えるようになったと述べ、Bは人の目に縛られかねないと述べている。",
+					"Aは保護者の負担が重くなると述べ、Bは生徒の個性が伸びるようになると述べている。",
+					"Aは生徒の戸惑いが今も続いていると述べ、Bは生徒が流行に敏感になると述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A reports that students now think for themselves about suitable clothes; B recalls choosing clothes under the eyes of classmates, free only in name. In A, parents were glad to save the cost, and confusion is what might have happened had the school imposed the change. Individuality is a common claim that B doubts. B wants a choice of materials and styles within a uniform, not a choice between wearing one and not.",
+					"ja": "Aは、場に合った服装を生徒が自分で考えるようになったと評価し、Bは、同級生の目が気になって自由に選べなかった経験を述べている。Aでは、制服を買わずに済んで助かったという保護者の声が紹介されており、負担が重くなったのではない。個性が伸びるというのは、Bが疑問を示している意見である。生徒の戸惑いは、学校が一方的に決めていた場合の想像である。Bが勧めているのは制服の素材や形を選べるようにすることで、着るかどうかを選ばせることではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0004",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "担任をしているクラスで、毎日の宿題を出すのをやめてみた。全員に同じ問題を課しても、すでにわかっている子には退屈な作業でしかなく、わからない子は答えを写して出すだけになっていたからだ。提出することが目的になった宿題に、学ぶ意味があるとは思えない。代わりに、家で何をするかを自分で決め、週に一度、その内容をクラスで話してもらうことにした。初めは戸惑う子も多かったが、祖父に昔の遊びを教わってきた子もいれば、苦手な計算に毎日取り組んだ子もいる。自分で学ぶことを決める力は、与えられた課題をこなしているだけでは育たない。うまくいかない経験も含めて、任せてみる価値はあると思う。"
+				},
+				{
+					"label": "B",
+					"text": "宿題を廃止する学校が話題になっている。確かに、漢字を決められた回数だけ書き写し、出せば終わりという宿題なら、なくなっても困らないだろう。しかし、家で何をするかを子どもに任せるとなると、話は別だ。相談できる大人がいて、本や道具もそろっている家の子は、自由な時間を生かせる。そうでない子は、何をしてよいかわからないまま過ごすことになりかねない。宿題には、どの家の子にも学ぶきっかけを等しく手渡すという役割がある。なくすのではなく、一人一人の理解に合わせて内容を変え、出されたものには教師がきちんと目を通して返す。手間はかかるが、見直すべきなのはそこだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0004-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"家で何を学ぶかは、子ども自身が決めるのがよい。",
+					"ただ提出させるだけの宿題には、あまり意味がない。",
+					"宿題の内容は、一人一人の理解に合わせて変えるべきだ。",
+					"宿題をなくすと、家庭によって学ぶ機会に差が出る。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A sees no point in homework whose aim is handing it in, and B says that nobody would miss homework that is over once it is handed in. Fitting the tasks to each child and the gap between homes come up in B only, and letting children decide for themselves is A's approach, which B has doubts about.",
+					"ja": "Aは「提出することが目的になった宿題」に学ぶ意味はないと述べ、Bも「出せば終わり」という宿題ならなくなっても困らないと述べている。理解に合わせて内容を変えることと、家庭による差に触れているのはBだけである。子ども自身に決めさせるのはAの考えで、Bはそれに疑問を示している。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0004-2",
+				"stem": "家で何をするかを子どもに任せることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは戸惑う子が多いのでやめるべきだと述べ、Bは教師の助言があればよいと述べている。",
+					"Aは教師の手間を減らせると評価し、Bは教師の手間が増えると心配している。",
+					"AもBも、家族の協力があれば、どの子の学力も伸びると期待している。",
+					"Aは自ら学ぶ力を育てると評価し、Bは家庭の環境が影響すると心配している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A thinks that the power to decide what to learn grows this way; B fears that children without support or materials at home will be lost. A mentions confused children but still finds it worth trying. The extra work in B is for improving homework, not for leaving the choice to the children, and A does not speak of saving effort. Neither expects family help to raise every child's results.",
+					"ja": "Aは、自分で学ぶことを決める力を育てるために任せる価値があると述べ、Bは、相談できる大人や道具のない家の子が困ることを心配している。Aは戸惑う子がいたことを認めながらも、続ける価値があるとしている。Bの言う手間は、宿題を見直す場合のものであり、Aは手間が減るとは述べていない。家族の協力でどの子の学力も伸びるという期待は、AにもBにも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0005",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "現金お断りの店が増えてきた。客としては戸惑うこともあるが、店の側の事情を知ると見方が変わる。知人の営むパン屋では、閉店後に売り上げを数え、釣り銭を用意する作業に、毎日一時間近くかかっていたそうだ。支払いを電子決済だけにしてからは、その時間を翌日の仕込みに充てられるようになり、レジの列も短くなったという。人手の足りない小さな店にとって、これは切実な問題である。もちろん、操作に不慣れな人が買い物を諦めるようなことがあってはならない。だが、それは店員がその場で手を貸したり、簡単に使えるカードを用意したりすれば、おおかた解決できるはずだ。現金を残すかどうかで争うより、慣れない人をどう支えるかに知恵を絞りたい。"
+				},
+				{
+					"label": "B",
+					"text": "私もふだんは電子決済を使っている。小銭を探さずに済み、後ろの人を待たせることもない。それでも、現金を受け付けない店が当たり前になることには反対だ。電子決済が使えるのは、電気と通信が途切れず、機器が正しく動いている間だけである。災害で停電が続けば、水一本買えなくなるおそれがある。また、口座やカードを持てない事情を抱えた人もいれば、買い物の記録を残したくない人もいる。慣れれば済むという話ではないのだ。現金は時代遅れに見えるかもしれないが、何の登録もせずに、誰もがその場で使える。そうした手段を一つは残しておくことが、日々の暮らしを支える店の務めだろう。効率と引き換えに手放してしまうには、あまりに惜しい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0005-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"電子決済に慣れない人の問題は、店の手助けによって解決できる。",
+					"電子決済は、災害が起きたときに使えなくなるおそれがある。",
+					"電子決済には、支払いにかかる手間や時間を減らす利点がある。",
+					"現金を扱うための作業は、小さな店にとって重い負担になっている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A mentions shorter queues and nearly an hour saved each day; B says there is no hunting for coins and nobody is kept waiting. Failure in a disaster is raised by B alone, and the shop's burden of handling cash by A alone. A thinks help from the shop will mostly solve the problem, while B says that it is not a matter of getting used to it.",
+					"ja": "Aはレジの列が短くなり、作業の時間も減ったと述べ、Bは小銭を探さずに済み、人を待たせないと述べている。災害のときに使えなくなるおそれを挙げているのはBだけ、現金を扱う店の負担を述べているのはAだけである。店の手助けで解決できるというのはAの考えで、Bは「慣れれば済むという話ではない」としている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0005-2",
+				"stem": "現金を受け付けない店について、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、口座やカードを持てない人に配慮すれば、増えても構わないと述べている。",
+					"Aは人手不足の解消に役立つと述べ、Bは慣れない人への手助けが足りないと述べている。",
+					"Aは客を戸惑わせるので減らすべきだと述べ、Bは災害への備えがあればよいと述べている。",
+					"Aは店の事情に理解を示し、Bは誰でも使える支払い方法を残すべきだと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A sees why short-handed shops do it and asks only for support for those not used to it; B wants shops to keep one means that anyone can use. More help for beginners is A's proposal, not B's complaint. A mentions being puzzled as a customer but goes on to change that view, and B names disasters as a reason to keep cash. People without an account or card appear in B only, as a reason against such shops.",
+					"ja": "Aは人手の足りない店にとって切実な問題だと理解を示し、Bは誰もが使える手段を一つは残すべきだと述べている。慣れない人への手助けを求めているのはAで、Bはそれでは済まない事情があると述べている。Aは戸惑うこともあるとしながら、事情を知ると見方が変わると続けており、減らすべきだとは言っていない。Bにとって災害は、現金を残すべき理由の一つである。口座やカードを持てない人に触れているのはBだけで、現金を受け付けない店に反対する理由として挙げている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0006",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "小さな居酒屋を営んでいる。先日、八人分の予約を入れた団体が、連絡もなく来なかった。用意した刺身は無駄になり、満席だと断ったほかの客の顔が浮かんで悔しかった。以来、無断キャンセルについては料金をいただくことにし、予約の際に必ず説明している。「客を疑っているようで感じが悪い」と言われたこともある。だが、損失を店が黙って抱え込めば、いずれは料理の値段に上乗せするしかない。それでは、約束を守って来てくれた客に、来なかった客の分まで払わせることになってしまう。早めに電話を一本もらえれば、席をほかの方に回せるのだから、無理なことを求めているとは思わない。"
+				},
+				{
+					"label": "B",
+					"text": "予約したまま姿を見せない客に、飲食店が料金を請求する動きが広がっている。準備した料理も席も無駄になるのだから、請求したくなるのはもっともだ。ただ、料金を決めれば来ない客が減るかというと、疑問が残る。払えば文句はないだろうと、かえって気軽に約束を破る人も出てくるのではないか。一方で、うっかり忘れていた人や、店に電話がつながらずに諦めた人もいるはずだ。知人の店では、前日に確認の連絡を送り、その画面から取り消せるようにしたところ、無断キャンセルが目に見えて減ったという。早くわかりさえすれば、店も次の客を入れられる。罰を設けるより先に、知らせやすい仕組みを整えるほうが、互いに気持ちよく付き合えると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0006-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"店が受けた損失は、最終的にはほかの客が負担することになる。",
+					"来られないことが早くわかれば、店は空いた席をほかの客に使ってもらえる。",
+					"料金を請求すると決めておけば、無断で来ない客は減っていく。",
+					"予約した客が忘れないように、店のほうから前日までに連絡しておく必要がある。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that with an early phone call the table can go to others, and B says that the shop can take the next customers if it only knows early. A does not claim that charging reduces no-shows, and B doubts it. That other customers end up paying appears only in A, and contacting customers beforehand only in B.",
+					"ja": "Aは早めに電話があれば「席をほかの方に回せる」と述べ、Bも早くわかれば「次の客を入れられる」と述べている。料金を決めれば無断で来ない客が減るとは、Aは述べておらず、Bは疑っている。損失がほかの客の負担になるという指摘はAだけに、店から確認の連絡をするという話はBだけにある。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0006-2",
+				"stem": "無断キャンセルの料金を取ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは客を疑うことになるので心苦しいと述べ、Bは店の損失を考えれば当然だと述べている。",
+					"AもBも、予約の際に説明しておきさえすれば、取っても問題はないと述べている。",
+					"Aは約束を守る客のためにも必要だと述べ、Bはその前に連絡しやすくする工夫をすべきだと述べている。",
+					"Aは来ない客を減らす効果があると述べ、Bは効果はあっても客との関係を損なうおそれがあると述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A charges so that those who keep their word do not pay for those who do not come. B understands the wish to charge but puts an easy way to cancel first. 客を疑っているようだ is what others said to A, not A's own feeling. A does not speak of fewer no-shows, and B doubts that there is any effect. Explaining the fee when the booking is made is mentioned only by A.",
+					"ja": "Aは、来なかった客の分まで約束を守った客に払わせないために料金を取っている。Bは、請求したくなる気持ちは認めながら、知らせやすい仕組みを整えるほうが先だと述べている。「客を疑っているようだ」はAが人から言われた言葉で、A自身の気持ちではない。来ない客を減らす効果については、Aは述べておらず、Bは疑問だとしている。予約の際の説明に触れているのはAだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0007",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "市の体育館が、地元の食品会社の名前で呼ばれるようになって三年になる。その命名権（注）の収入で、長年雨漏りのしていた屋根が直り、暗かった照明も取り替えられた。税金だけに頼っていたら、どちらもまだ先送りにされていただろう。公共の施設に企業の名を付けることに抵抗を感じる人もいるが、使う側にとって大切なのは、名前よりも、安心して使える状態が保たれていることだ。ただ、契約は五年で切れる。そのたびに名前が変わるようでは、道案内もままならない。長く続けてくれる企業を選ぶこと、元の名称も案内板に残しておくことは、契約の条件にしておくべきだと思う。\n\n（注）命名権：施設などに名前を付ける権利"
+				},
+				{
+					"label": "B",
+					"text": "「市民会館の向かいで会おう」と若い同僚に言ったら、通じなかった。この十年で、会館の名は二度変わっている。命名権を売ることが、市の財政の助けになるのは確かだろう。だが、施設の名は、そこで成人式を迎えたり、合唱の発表をしたりした人々が、思い出を語り合うときの目印でもある。市は、空いた壁を広告に貸すくらいのつもりかもしれないが、壁と名前とは違う。数年ごとに呼び名が入れ替われば、世代を超えて同じ場所を語ることができなくなってしまう。収入が必要なら、館内に広告を出してもらう、寄付を募って協力者の名を掲示するなど、名前に手をつけない方法を先に試みるべきだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0007-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"命名権を売って収入を得なければ、古い施設を直すことは難しい。",
+					"施設の名前が、数年ごとに変わってしまうのは好ましくない。",
+					"施設の名前は、市民の思い出と深く結び付いている。",
+					"施設の名前よりも、使いやすさのほうが大切である。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that giving directions becomes hard if the name changes with each contract; B says that a name replaced every few years stops generations from talking about the same place. That repairs depend on this money is A's view. The link with memories is made by B only. Putting the state of the building before its name is A's view, while B holds the name dear.",
+					"ja": "Aは契約のたびに名前が変わると道案内もままならないと述べ、Bは数年ごとに呼び名が入れ替われば世代を超えて同じ場所を語れなくなると述べている。命名権の収入がなければ修理が先送りになるというのはAだけの考えである。思い出との結び付きに触れているのはBだけである。名前よりも使える状態が大切だとしているのはAだけで、Bは名前を重く見ている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0007-2",
+				"stem": "公共施設の命名権を売ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは施設の改善につながると述べ、Bは市の収入は増えないと述べている。",
+					"Aは条件を付けたうえで認め、Bはほかの方法を優先すべきだと述べている。",
+					"AもBも、元の名称を残しておくのであれば問題はないと述べている。",
+					"Aは契約を長くすべきだと述べ、Bは契約を短くすべきだと述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A values the repairs and asks for conditions: a company that will stay and the old name kept on signs. B wants advertising inside or donations tried first. B admits that the sale helps the city's finances. B says nothing in favour of shorter contracts; names changing often is what troubles B. Keeping the old name on signs is A's condition only.",
+					"ja": "Aは屋根や照明が直ったことを評価し、長く続ける企業を選ぶことや元の名称を残すことを条件に認めている。Bは館内の広告や寄付など、名前に手をつけない方法を先に試みるべきだとしている。Bも財政の助けになることは認めているので、収入が増えないとは述べていない。Bは名前が何度も変わることを問題にしており、契約を短くすべきだとは述べていない。元の名称を残すという条件を挙げているのはAだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0008",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "中学校の部活動を、地域のクラブに移す取り組みが進んでいる。私の住む町でも、昨年から、休日の練習を地元の団体が受け持つようになった。長男の学校は生徒が少なく、部は三つしかなかったが、今では隣の学校の生徒と一緒に、前からやりたがっていたバレーボールに打ち込んでいる。経験のない競技の指導を任された先生が、休みを返上することもなくなった。子どもの数が減っていく中で、一つの学校がすべてを用意するのは、もともと無理だったのだろう。ただし、会費や送り迎えを各家庭に任せきりにすれば、通えない子が必ず出てくる。移すからには、費用と移動の手段を自治体が支えるべきだ。"
+				},
+				{
+					"label": "B",
+					"text": "部活動を学校から切り離すことに、私は手放しでは賛成できない。先生方の働きすぎを放っておけないのはわかる。しかし、友達に誘われるまま何となく入部し、下手なりに三年間を過ごす。部活動のよさは、そうした敷居の低さにもあったはずだ。地域のクラブとなれば、自分で探して申し込み、会費を払い、練習場まで通わなければならない。やりたいことがはっきりしていて、親の後押しもある子には好都合だろう。だが、家庭に余裕のない子や、まだ何にも興味を持てずにいる子は、入り口にも立てないまま終わりかねない。目的のない子がふと何かに出会える場を、学校の中に残しておくべきだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0008-1",
+				"stem": "AとBが共通して指摘していることは何か。",
+				"choices": [
+					"地域のクラブに移せば、生徒はより専門的な指導を受けられるようになる。",
+					"一つの学校だけで、多くの種類の部を用意し続けることは難しい。",
+					"目的を持たない生徒も、部活動を通して興味のあることを見つけられる。",
+					"家庭の事情で、地域のクラブに通えない子が出るおそれがある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that leaving fees and lifts to the families will keep some children away, and B says that children from families with little to spare may never get to the entrance. The limits of a single school come up in A only, and chance encounters for children without a goal in B only. Neither says that the coaching becomes more specialised.",
+					"ja": "Aは会費や送り迎えを家庭に任せれば「通えない子が必ず出てくる」と述べ、Bは家庭に余裕のない子が「入り口にも立てないまま終わりかねない」と述べている。一つの学校ですべてを用意する難しさはAだけ、目的のない子が何かに出会えることはBだけの指摘である。専門的な指導を受けられるようになるとは、どちらも述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0008-2",
+				"stem": "部活動を地域に移すことについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、自治体が費用を負担するなら、すべてを地域に移すべきだと述べている。",
+					"Aは先生の負担が減れば十分だと評価し、Bは先生の働きすぎは問題ではないとしている。",
+					"Aは会費がかかるので見直すべきだと述べ、Bは意欲のある子のために進めるべきだと述べている。",
+					"Aは活動の選択肢が広がると評価し、Bは気軽に参加できる場が失われると心配している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "In A the son can now play volleyball, which his small school did not offer; B fears losing the low threshold of a school club. A also mentions the teachers' burden but asks for more, public support, and B admits that overwork cannot be ignored. A wants the costs covered, not the move undone, and B says it suits keen children but asks to keep a place at school, so B does not agree to moving everything.",
+					"ja": "Aは、学校になかったバレーボールができるようになった例を挙げて評価し、Bは、何となく入れる「敷居の低さ」が失われることを心配している。Aは先生の負担が減ったことにも触れるが、それで十分とはせず、自治体の支えを求めている。Bも先生の働きすぎは放っておけないと認めている。Aは移すことを前提に費用の支援を求めているので、見直しを求めているのではない。Bは意欲のある子には好都合だと認めながらも、学校の中に場を残すべきだと述べており、すべてを移すことには賛成していない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0009",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私は離島で民宿を営んでいる。島では二年前、一日に受け入れる観光客の数に上限を設けた。当初は私も反対した。客が減れば、宿も店も立ち行かなくなると思ったからだ。確かに、訪れる人は二割ほど減った。しかし、港の混雑が解消されると、慌ただしく日帰りする人に代わって、何日もかけて島を歩く人が目立つようになり、宿の売り上げは以前とほとんど変わらない。踏み荒らされていた湿原にも、草が戻り始めた。人は来れば来るほどよいという思い込みを、島はようやく捨てられたのだと思う。もちろん、上限の数は一度決めたら終わりというものではない。自然の様子を調べながら、毎年見直していく必要があるだろう。"
+				},
+				{
+					"label": "B",
+					"text": "人気の観光地で、立ち入る人数を制限する動きが出ている。訪れた人の数を競い、増えさえすれば成功だと喜んできたことへの反省は、もっともだ。騒音やごみに悩む住民の声も、軽んじてはならない。だが、数を抑えれば解決すると考えるのも、数字にとらわれている点では同じである。困り事の多くは、人が特定の時間と場所に集中することから起きている。早朝の散策を勧めたり、あまり知られていない道を案内したりすれば、かなりの部分は防げるはずだ。それに、入域料（注）などを課せば、経済的に余裕のある人しか訪れることができなくなるおそれもある。制限は、ほかの手を尽くした後に検討すべきものだろう。\n\n（注）入域料：ある地域に入る人が払う料金"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0009-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"観光客は多ければ多いほどよいという考えは、改めるべきだ。",
+					"観光客の数が減っても、地域の収入が減るとは限らない。",
+					"観光客が一か所に集まらないようにすれば、問題の多くは防げる。",
+					"観光客の受け入れでは、自然を守ることを最も優先すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A is glad that the island has given up the belief that more visitors are always better, and B calls it right to reconsider treating growth as success. Steady income despite fewer guests appears only in A, spreading visitors out only in B. A speaks of checking nature and B of noise and litter, but neither puts nature above everything else.",
+					"ja": "Aは「人は来れば来るほどよいという思い込み」を捨てられたことを評価し、Bも、増えさえすれば成功だと喜んできたことへの反省を「もっともだ」としている。客が減っても売り上げが変わらないと述べているのはAだけ、人の集中を避ける工夫を挙げているのはBだけである。自然を何よりも優先すべきだとは、どちらも述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0009-2",
+				"stem": "観光客の数を制限することについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、地域に合った上限の数を決めて、すぐにでも取り入れるべきだと述べている。",
+					"Aは上限の数を変えずに守るべきだと述べ、Bは入域料のほうが効果があると述べている。",
+					"Aは収入が減るので上限を緩めるべきだと述べ、Bは住民の生活のために必要だと述べている。",
+					"Aは見直しながら続ける考えを示し、Bはほかの対策を先に行うべきだと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A reports recovering plants and steady sales and wants the limit reviewed every year. B holds that limits should be considered only after everything else has been tried. Falling income was A's fear before the limit, not the result. A wants the number reviewed, not fixed, and B mentions the fee as something that could shut people out. B does not want limits introduced at once.",
+					"ja": "Aは、湿原の草が戻り、売り上げも変わらなかったことを挙げ、上限を毎年見直していく必要があると述べている。Bは、制限はほかの手を尽くした後に検討すべきだとしている。収入が減るというのは、Aが制限の前に抱いていた心配である。Aは上限の数を見直すべきだとしており、Bは入域料を、訪れる人を限ってしまうおそれのあるものとして挙げている。Bは、すぐに制限を取り入れることには賛成していない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0010",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "市立図書館の一階にカフェができると聞いたときは、正直、眉をひそめた。食べ物の匂いや話し声が、読書の邪魔になると思ったのだ。だが、開店して一年、考えが変わった。学校帰りの高校生や、赤ん坊を連れた親が、お茶を飲みに来たついでに、棚の本に手を伸ばしている。図書館は静かに勉強する人のための場所だと思い込み、敷居を高くしていたのは、私たち常連のほうだったのかもしれない。静けさは、階を分けることで十分に保てている。もちろん、席が埋まれば成功だというものではない。コーヒーを飲んで帰るだけの人ばかりなら、図書館である必要はない。初めて来た人を本の世界へどう案内するか、職員の腕が問われるのは、これからだろう。"
+				},
+				{
+					"label": "B",
+					"text": "長年、図書館に勤めてきた。近ごろ、カフェを併設したら来館者が倍になった、といった話をよく耳にする。にぎわうのは結構だが、入り口を通った人の数は、図書館が役目を果たしているかどうかを教えてはくれない。私の知る館では、カフェの場所を作るために、郷土の資料が離れた倉庫へ移された。見たい人は、前の週までに申し込まなければならない。利用者の少ない資料ほど、ほかでは手に入らないものなのに、である。それに、図書館は、一円も使わずに一日中いられる数少ない場所でもある。飲み物を買った人だけが座れる席が、窓際のいちばん明るい所を占めているのを見ると、誰のための施設なのかと問いたくなる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0010-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"カフェを設けると、館内の静けさを保つことが難しくなる。",
+					"人が多く集まるだけでは、図書館の成功とは言えない。",
+					"図書館は、これまで利用しなかった人にこそ目を向けるべきだ。",
+					"カフェの場所を確保するために、資料を移すのはやむを得ない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that full seats do not make it a success, and B that the number of people coming in does not show whether a library does its job. Quiet is discussed only by A, who finds it well kept. Drawing in new users matters to A, while B is concerned with rare materials and people who spend nothing. B objects to moving the materials, and A does not mention it.",
+					"ja": "Aは「席が埋まれば成功だというものではない」、Bは「入り口を通った人の数」は役目を果たしているかどうかを教えてくれない、と述べている。静けさに触れているのはAだけで、それも保てていると言っている。新しい利用者を重く見ているのはAで、Bが気にかけているのは貴重な資料や、お金を使わずに過ごす人である。資料を移したことをBは問題にしており、Aはその話をしていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0010-2",
+				"stem": "図書館にカフェを併設することについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは常連の利用者に不便をかけていると述べ、Bは飲み物を買わない人への配慮が必要だと述べている。",
+					"Aは初めから期待していたとおりの効果があったと述べ、Bは期待したほどの効果はなかったと述べている。",
+					"Aは本に触れる人が増えうると述べ、Bは図書館本来の役割が損なわれかねないと述べている。",
+					"Aは職員の負担が増えるのが問題だと述べ、Bは来館者が増えるのでおおむね望ましいと述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A sees students and parents picking up books when they come for tea; B points to local materials sent to a warehouse and to seats for paying customers only. A says the staff's skill will be tested, not that their burden is a problem, and B is critical. A was against the café at first. A says the quiet has been kept, so regulars are not said to suffer, although B does care about people who buy nothing.",
+					"ja": "Aは、お茶を飲みに来た人が本に手を伸ばしていると述べ、Bは、資料が倉庫へ移され、明るい席が飲み物を買った人だけのものになっていることを挙げている。Aは職員の腕が問われると述べているが、負担が増えるとは言っておらず、Bは来館者の増加をそのまま評価してはいない。Aは初めは反対の気持ちだった。飲み物を買わない人への配慮はBの考えに近いが、Aは静けさは保てているとしており、常連に不便をかけているとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0011",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "投票に行かない人に少額の罰金を科す国がある。日本でも、投票を義務にしてはどうかと思う。今の選挙では、投票する人の多い年代や団体に向けた公約ばかりが目立つ。票にならない人の声は、後回しにされやすいからだ。誰もが投票するとなれば、政治家は、これまで関心を示さなかった人々にも語りかけざるを得なくなる。それがこの制度の最大の利点だろう。無理に行かせてもいいかげんな票が増えるだけだ、という批判はわかる。投票率が上がっただけで満足してしまえば、確かに意味はない。選びたい人がいなければ白紙で出せることを知らせ、候補者の考えを学ぶ機会も併せて設けるべきである。"
+				},
+				{
+					"label": "B",
+					"text": "投票率の低さが問題になるたびに、投票を義務づけるべきだという意見が出る。しかし、行かないことにも理由がある。誰に入れても変わらないという諦めや、選びたい候補者がいないという不満だ。罰を恐れて全員が投票所に足を運べば、数字の上では立派な選挙になる。だが、その数字の陰で、諦めや不満はかえって見えにくくなるだろう。投票率は、いわば政治の体温のようなもので、体温計の目盛りだけを動かしても病気は治らない。政治家が票を入れてくれそうな人にばかり目を向けていることは、私も問題だと思う。だが、それを改めるには、仕事帰りにも寄れる投票所を増やすなど、行きやすい条件を整え、行かない人の声を聞くことから始めるべきだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0011-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"投票を義務にすれば、いいかげんに投票する人が増えてしまう。",
+					"選びたい候補者がいない人は、無理に投票に行かなくてもよい。",
+					"投票に行かない人が多いのは、投票所へ行く手間が大きいからだ。",
+					"投票率の数字が上がるだけでは、政治がよくなったとは言えない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that being satisfied with a higher turnout alone would be meaningless, and B says that moving the marks on the thermometer does not cure the illness. Only B touches on making voting easier, and B names resignation and dissatisfaction as the reasons for staying away. Careless votes are a criticism that A quotes. A would have those without a candidate hand in a blank paper, that is, still go and vote.",
+					"ja": "Aは「投票率が上がっただけで満足してしまえば、確かに意味はない」と述べ、Bは体温計の目盛りだけを動かしても病気は治らないと述べている。投票に行きやすくすることに触れているのはBだけで、Bも行かない理由としては諦めや不満を挙げている。いいかげんな票が増えるというのは、Aが紹介している批判である。Aは、選びたい人がいない場合も白紙で投票することを求めているので、行かなくてよいとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0011-2",
+				"stem": "投票の義務化について、AとBはどのように述べているか。",
+				"choices": [
+					"Aは罰金を科さないことを条件に賛成し、Bは投票所の数を増やすことを条件に賛成している。",
+					"AもBも、票を入れてくれる人ばかりを重視する政治家の姿勢を変えることはできないと述べている。",
+					"Aは政治家がより多くの人に目を向けるようになると述べ、Bは人々の不満が見えにくくなると述べている。",
+					"Aは政治に関心のない人が学ぶきっかけになると述べ、Bは罰を恐れる人が増えて投票率が下がると述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For A the greatest advantage is that politicians would have to speak to people they have ignored; for B the resignation and discontent would be hidden behind a good figure. A wants chances to learn to be provided alongside, not as a result of the duty, and B expects the turnout to rise. A does not reject fines, and B does not support the duty at all. A thinks that the politicians' attitude would change because of it.",
+					"ja": "Aは、関心を示さなかった人々にも政治家が語りかけざるを得なくなることを最大の利点とし、Bは、諦めや不満が数字の陰で見えにくくなると述べている。Aは学ぶ機会を「併せて設けるべき」だとしているのであって、義務化の効果としてはいない。Bは義務化で投票率が上がることは認めている。Aは罰金を否定しておらず、Bは義務化に賛成していない。Aは、義務化によって政治家の姿勢が変わると考えている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0012",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "動物を狭い所に閉じ込めて見せ物にしている、と動物園を批判する人がいる。しかし、数の減った動物を繁殖させ、そこで得た知識を保護に生かす仕事は、動物園が長年積み重ねてきたものだ。子どもが本物のゾウの前に立ち、その大きさやにおいに圧倒される経験も、映像では味わえない。動物について知りたいという気持ちは、そうした驚きから生まれる。もちろん、珍しい動物を何種類もそろえて競い合う時代は終わった。これからは飼う種類を絞り、一頭一頭に十分な広さと、退屈させない工夫を用意しなければならない。そのために入園料が多少上がるとしても、訪れる人は納得してくれるだろう。"
+				},
+				{
+					"label": "B",
+					"text": "動物園は動物の保護に役立っていると言われる。だが、飼われている動物がすべて絶滅の危機にあるわけではないし、増やした動物を野生に返すことは容易ではない。保護を掲げるのなら、すみかである森や海を守ることに、もっと力を注ぐのが筋だろう。檻の前で子どもが目にするのも、本来の暮らしから切り離された姿でしかない。今いる動物を放り出すことはできないので、すぐに閉園せよとは言わない。まずは種類を減らし、残った動物が少しでも快適に過ごせるようにする。そのうえで、将来は、その土地にすむ生き物を野外で観察するための施設へと、役割を変えていくべきではないか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0012-1",
+				"stem": "動物園のこれからについて、AとBが共通して述べていることは何か。",
+				"choices": [
+					"その土地にすむ生き物を、中心に見せるようにする必要がある。",
+					"飼育する動物の種類を減らし、飼育環境をよくする必要がある。",
+					"繁殖させた動物を、これまで以上に積極的に野生に返す必要がある。",
+					"飼育にかかる費用を、利用者にも負担してもらう必要がある。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A wants fewer kinds of animals with enough space and stimulation for each; B wants fewer kinds and more comfort for those that remain. Returning animals to the wild is mentioned only by B, and as something difficult. A higher entrance fee appears only in A, and a facility for local wildlife only in B.",
+					"ja": "Aは「飼う種類を絞り、一頭一頭に十分な広さ」と工夫を用意するべきだと述べ、Bも種類を減らし、残った動物が快適に過ごせるようにすると述べている。野生に返すことに触れているのはBだけで、それも容易ではないとしている。入園料が上がることに触れているのはAだけ、その土地の生き物を観察する施設を提案しているのはBだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0012-2",
+				"stem": "子どもが動物園で動物を見ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、広い場所で飼われている動物を見るのであれば、よい経験になると述べている。",
+					"Aは動物を保護する大切さが学べると述べ、Bは動物を怖がるようになるおそれがあると述べている。",
+					"Aは映像よりも正確な知識が得られると述べ、Bは映像で見るだけでも十分だと述べている。",
+					"Aは動物に興味を持つきっかけになると述べ、Bは本来の姿を見たことにはならないと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that the wish to know about animals grows out of the amazement in front of a real elephant; B says that what children see is cut off from the animals' real life. A contrasts the experience with films for its force, not for accurate knowledge, and B does not mention films. A links protection to the zoo's breeding work, not to what children learn, and B says nothing about fear. Neither makes the value of the visit depend on the space the animals have.",
+					"ja": "Aは、本物のゾウを前にした驚きから、知りたいという気持ちが生まれると述べている。Bは、子どもが目にするのは「本来の暮らしから切り離された姿でしかない」と述べている。Aが映像と比べているのは経験の迫力で、知識の正確さではなく、Bは映像に触れていない。Aが保護について述べているのは動物園の仕事のことで、子どもが学ぶ内容ではない。Bは動物を怖がることにも触れていない。広い場所で飼われていればよい経験になるという条件は、どちらも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0013",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "住宅街で小さなコンビニを営んでいる。この春、二十四時間営業をやめ、夜は十一時に閉めることにした。深夜の売り上げは一日の一割にも満たず、電気代と人件費で消えていた。何より、夜中に一人で店に立つ従業員の負担が大きかった。反対の声がなかったわけではない。店の明かりが見えると安心して帰れる、と話してくれた人もいるし、夜道で具合の悪くなった人を店で休ませたこともあった。物を売る以外の役目を負っていたのは確かである。だが、その役目を一軒の店の無理によって支え続けるのは、やはりおかしい。街灯を増やすなり、見回りをするなり、本来は地域全体で引き受けるべきことだと思う。"
+				},
+				{
+					"label": "B",
+					"text": "病院の夜勤を終えて深夜に帰る私にとって、開いている店はありがたい。温かいものが買えるだけではない。レジに人がいて、通りが明るいというだけで、ずいぶん心強いのだ。ところが、この春、近所にある三軒の店が、次々に夜の営業をやめた。人手が足りないと聞けば、無理を言うつもりはない。気になるのは、どの店も自分の事情だけで決めているらしいことだ。三軒とも夜は閉まるようになった結果、この辺りには、夜中に駆け込める場所が一つもなくなった。曜日ごとに交代で、一軒だけ開けておくような工夫はできなかったのだろうか。営業時間を決めるのは確かに店である。だが、決める前に、近くの店どうしで相談してほしかったと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0013-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"夜に店を閉めるかどうかは、住民と話し合って決めるべきだ。",
+					"夜に開いている店は、買い物以外の面でも支えになる。",
+					"夜に店が閉まっても、困る人はそれほど多くない。",
+					"夜に店を開けておくのは、そこで働く人の負担が大きすぎる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A speaks of a lit shop that lets people walk home at ease and of someone taken ill who rested there; B finds the light and the person at the till reassuring. Only A brings up the strain on staff; B just mentions the shortage of hands. B wants the shops to talk to one another, not to the residents, and A does not ask for talks. A says night sales were small, not that few people would miss the shop, and B clearly does miss it.",
+					"ja": "Aは、店の明かりが安心につながることや、具合の悪い人を休ませたことを挙げ、Bは、人がいて通りが明るいだけで心強いと述べている。働く人の負担を取り上げているのはAで、Bは人手不足に触れているだけである。Bが求めているのは店どうしの相談であって、住民との話し合いではなく、Aは話し合いを求めていない。Aは深夜の売り上げが少ないと言っているだけで、困る人が少ないとは述べておらず、B自身は困っている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0013-2",
+				"stem": "深夜の営業をやめることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは売り上げが減るので避けたかったと述べ、Bは夜に働く人への配慮が足りないと述べている。",
+					"Aは地域のためにもっと続けたかったと述べ、Bは人手が足りないのなら全部やめてもよいと述べている。",
+					"Aは店だけに役目を負わせるべきではないと述べ、Bは店どうしで調整してほしかったと述べている。",
+					"AもBも、街灯や見回りを増やせば、店が閉まっても問題はないと述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A holds that safety at night is for the whole area to take on, not for one shop at the cost of its staff; B accepts the shortage of hands but regrets that all three shops stopped opening at night without consulting each other. A closed willingly and says the night sales were eaten up by costs. B asks for one shop to stay open in turn, so it does not simply accept the closing. Street lights and patrols are mentioned only by A.",
+					"ja": "Aは、夜の安全は一軒の店の無理で支えるのではなく、地域全体で引き受けるべきだと述べ、Bは、三軒とも夜は閉めてしまったことを残念に思い、店どうしで相談してほしかったと述べている。Aは自ら進んで閉めており、続けたかったとは述べていない。深夜の売り上げは経費で消えていたので、減ることを惜しんでもいない。Bは人手不足には理解を示すが、不満は店どうしの相談がなかったことにある。街灯や見回りに触れているのはAだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0014",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "小学校の五年生に英語を教えている。この年齢のよさは、間違いをあまり恥ずかしがらないことだ。知っている単語を二つ三つ並べ、足りない分は身ぶりで補って、外国から来た先生と平気で笑い合っている。中学生になってからでは、なかなかこうはいかない。通じたという喜びを早いうちに味わっておくことは、その後の長い学習を支えてくれるはずだ。ただ、成績をつけるようになってから、気がかりなこともある。手を挙げる前に「これで合っていますか」と小声で確かめる子が増えたのだ。正しさばかりを求めれば、せっかくの授業が、英語への苦手意識を植え付ける場になりかねない。"
+				},
+				{
+					"label": "B",
+					"text": "小学生の娘が、学校で英語を習っている。早く始めるほど身につくと言われるが、週に二時間ほどの授業で、それほどの差がつくだろうか。家で娘が口にするのは、テストに出る単語のことばかりで、誰かと英語で話して楽しかったという話は聞いたことがない。点数のために覚えた単語はすぐに忘れ、英語は嫌だという気持ちだけが残るのではないかと心配になる。それよりも、自分の考えを日本語で筋道を立てて話し、相手の話を最後まで聞く練習に時間を使ってほしい。伝えたいことがあり、伝え方を知っている子なら、中学校から始めても英語は十分に伸びると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0014-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"小学生のうちは、間違いを恐れずに英語を話すことができる。",
+					"英語を学び始める前に、日本語で話す力を身につける必要がある。",
+					"正しさや点数にとらわれると、英語を嫌いになるおそれがある。",
+					"今の授業時間では、英語を身につけるのに十分とは言えない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A fears that insisting on correctness will plant a dislike of English (苦手意識), and B fears that studying for marks will leave only the feeling that English is unpleasant. That children of this age do not mind mistakes is A's point alone. Practice in Japanese and doubts about two lessons a week are found only in B.",
+					"ja": "Aは正しさばかりを求めれば「苦手意識を植え付ける場になりかねない」と述べ、Bは点数のために覚えると「英語は嫌だという気持ちだけが残る」と心配している。間違いをあまり恥ずかしがらないという点を挙げているのはAだけである。日本語で話す力を重視し、週に二時間ほどの授業の効果を疑っているのはBだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0014-2",
+				"stem": "小学校で英語を教えることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは早くから正しい英語を身につけられると評価し、Bは中学生になると恥ずかしさが出ると述べている。",
+					"AもBも、早く始めることには賛成しながら、テストのやり方は改める必要があると述べている。",
+					"Aは成績をつけるのなら教えないほうがよいと述べ、Bは授業の時間をさらに増やしてほしいと述べている。",
+					"Aは早くから通じる喜びを味わえると評価し、Bはほかの力を育てるほうを優先してほしいと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A values the joy of being understood early on; B would rather have the time spent on speaking and listening in Japanese. A is wary of stressing correctness, and the remark that shyness grows by junior high school is A's, not B's. A has worries about marks but does not want to stop teaching, and B asks for no more lessons. B thinks that starting in junior high school is early enough, so B does not favour an early start.",
+					"ja": "Aは「通じたという喜び」を早く味わえることを評価し、Bは日本語で話したり聞いたりする練習に時間を使ってほしいと述べている。Aは正しさばかりを求めることを心配しており、中学生になると恥ずかしがるという趣旨のことを述べているのもAである。Aは成績について気がかりだとしているが、教えないほうがよいとは述べていない。Bは授業を増やすよう求めてはいない。Bは中学校からでも十分だと考えているので、早く始めることに賛成しているとは言えない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0015",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "わが家の前の公園で、球技が禁止された。心の狭い大人だと思われるかもしれないが、私は賛成した一人である。遊具が二つあるだけの小さな公園で、低い柵のすぐ外は車道だ。ボールを追って飛び出した子が、車にはねられそうになるのを二度も見た。砂場の幼い子やベンチのお年寄りに、硬い球が当たってからでは遅い。広さに見合わない遊びは、どれほど気をつけていても事故を招く。とはいえ、子どもには思い切りボールを追える場所が要る。市は、禁止しただけで役目を終えたと考えず、放課後の校庭を開放するなどして、安全に球技のできる場所を別に用意しなければならない。"
+				},
+				{
+					"label": "B",
+					"text": "「ここはボール禁止だよ」と、公園で子どもに注意する人がいる。だが、禁止の公園が一つ増えるたびに、子どもの遊べる場所は一つ減る。校庭は下校の時刻を過ぎれば閉められ、広い運動場は大人のチームの予約で埋まっていて、子どもがふらりと行って使えるものではない。近所の公園まで使えないとなれば、ボールで遊ぶなと言うのと同じだ。危ないというのなら、幼い子の少ない夕方に限る、柔らかいボールを使うなど、手の打ちようはいくらでもある。私の町の公園ではそうして三年になるが、大きなけがは一件もない。一律の禁止は、どうすれば安全に遊べるかを考える手間を省いた、いちばん手軽な方法に見える。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0015-1",
+				"stem": "AとBが共通して述べていることは何か。",
+				"choices": [
+					"子どもがボールを使って遊べる場所を確保する必要がある。",
+					"住宅地の公園は、球技をするには狭すぎて危険である。",
+					"放課後の校庭は、地域の子どもにもっと開放するべきである。",
+					"時間やボールの種類を限れば、公園でも安全に球技ができる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A says that children need a place where they can chase a ball and asks the city to provide one; B objects that each new ban takes away one more such place. The danger of a small park is A's reason, limits on time and type of ball are B's proposal, and opening the school grounds is asked for by A; B only notes that they are closed.",
+					"ja": "Aは「子どもには思い切りボールを追える場所が要る」と述べ、Bは禁止のために子どもの遊べる場所が減っていくことを問題にしている。公園が狭くて危険だというのはA、時間やボールを限れば安全だというのはBだけの意見である。校庭の開放を求めているのはAで、Bは校庭が閉められるという現状を述べているだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0015-2",
+				"stem": "公園での球技を禁止することについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは事故が起きた公園に限るべきだと述べ、Bは利用者の多い公園に限るべきだと述べている。",
+					"Aは公園の条件からみてやむを得ないと述べ、Bは安易なやり方だと述べている。",
+					"Aは市が別の場所を用意するまでは反対だと述べ、Bは夕方だけなら賛成だと述べている。",
+					"AもBも、球技を禁止するだけでは、子どもの事故を減らすことはできないと述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A agreed to the ban because the park is small and next to a road; B calls a blanket ban the easiest way out, which spares people the trouble of thinking how children could play safely. A speaks of near misses in one park and draws no such line, and B does not accept a ban for parks with many users. A supports the ban already and asks for another place in addition. In B the evening is when play would be allowed. A says the city's duty does not end with the ban, not that the ban fails to prevent accidents.",
+					"ja": "Aは、狭くて車道に近い公園なので禁止に賛成したと述べ、Bは、手の打ちようがあるのに一律に禁止するのは、考える手間を省いた手軽な方法だと見ている。Aは事故の起きた公園に限るとは言わず、Bも利用者の多い公園なら禁止してよいとは述べていない。Aはすでに禁止に賛成しており、別の場所の用意はそれに加えて求めていることである。Bの「夕方」は、球技を認める時間の例である。Aは、禁止では事故を減らせないとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0016",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の住む町では、夕方五時になると、屋外の拡声器から一斉に音楽が流れる。子どもに帰宅を促すためだそうだが、夜の勤務に備えて仮眠を取っている私にとっては、まだ起きなくてよい時刻に鳴る目覚まし時計である。赤ん坊をやっと寝かしつけた隣の人も、同じことをこぼしていた。時刻を知らせるだけなら、今は時計にも携帯電話にも頼れる。人々の暮らし方がこれほどさまざまになったのに、町中に同じ音を響かせ続けるのは無理があると思う。もちろん、災害のときに危険を知らせてくれる拡声器そのものまで、なくしてほしいわけではない。毎日鳴らすのはやめて、いざというときのために取っておけばよいのだ。"
+				},
+				{
+					"label": "B",
+					"text": "夕方の音楽がうるさいという苦情を受けて、放送をやめる町があると聞く。眠りを妨げられる人がいるのなら、音量を下げるなどの配慮は当然だろう。だが、廃止には賛成できない。あの音楽には、拡声器が正しく動くかどうかを確かめるという役目もあるからだ。避難を呼びかけようとしたときになって故障がわかるのでは、間に合わない。それに、毎日聞こえるはずの音が聞こえなければ、住民のほうがおかしいと気づいてくれる。以前、私の地区で機械の故障を真っ先に知らせてくれたのは、役所の職員ではなく、畑に出ていたお年寄りだった。日頃から鳴っていてこそ、いざというときに頼りになるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0016-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"夕方の音楽は、音量を下げれば続けても差し支えない。",
+					"拡声器は、日頃から使っていないと故障に気づきにくい。",
+					"子どもに帰る時刻を知らせる手段は、ほかにもある。",
+					"災害に備えて、拡声器は町に残しておく必要がある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A does not want the loudspeakers themselves removed, as they warn of danger, and B wants them to work when evacuation is called for. Lower volume with continued use is B's position only; A wants the daily broadcast stopped. That faults would go unnoticed is B's argument, and that clocks and mobile phones can tell the time is mentioned only in A.",
+					"ja": "Aは、災害のときに危険を知らせる拡声器までなくしてほしいわけではないと述べ、Bは、避難を呼びかけるときに確実に動くことを重視している。音量を下げて続けることを認めているのはBだけで、Aは毎日の放送をやめるよう求めている。使っていないと故障に気づきにくいというのはBだけの指摘であり、時計や携帯電話で時刻がわかるという話はAにしか出てこない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0016-2",
+				"stem": "音楽を毎日流すことについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは災害のときに役に立たないと述べ、Bは住民どうしのつながりを強めると述べている。",
+					"Aは時刻を知らせる役目を終えたと述べ、Bはお年寄りには今も欠かせないと述べている。",
+					"Aは住民の眠りの妨げになると述べ、Bは眠りを妨げるほどの音ではないと述べている。",
+					"Aは暮らし方の多様化に合わないと述べ、Bは非常時の備えとして役立つと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A finds one sound for the whole town unreasonable now that people live so differently; B values the daily music as a test of the equipment, so that it can be relied on in an emergency. B accepts that some people are disturbed and calls for consideration. The old person in B noticed a fault; B does not say that the elderly need the music to tell the time. A does not say the loudspeakers are useless in a disaster, and B says nothing about ties between residents.",
+					"ja": "Aは、暮らし方がさまざまになったのに同じ音を響かせるのは無理があると述べ、Bは、拡声器の故障に気づけるので、いざというときに頼りになると述べている。Bも眠りを妨げられる人への配慮は当然だとしており、妨げるほどの音ではないとは言っていない。Bのお年寄りは故障に気づいた例で、時刻を知るのに音楽が欠かせないという話ではない。Aは災害時の拡声器の必要性を認めている。また、Bは住民どうしのつながりには触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0017",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の町内会では、敬老の日に七十五歳以上の人を集会所に招き、食事と子どもたちの歌で祝ってきた。だが、対象となる人は年々増えているのに、顔を出すのはいつも同じ十数人である。体が思うように動かず来られない人もいれば、年寄り扱いは御免だと断る人もいる。そこで昨年は会を開かず、希望を聞いたうえで、中学生が一軒ずつ訪ねて話を聞くことにした。訪問を断った人もいたが、町の昔の様子を二時間も語ってくれた人もいた。年齢だけで一まとめにして祝うより、一人の相手と向き合うほうが、敬う気持ちはずっとよく伝わると思う。手間はかかるが、今年も続けるつもりだ。"
+				},
+				{
+					"label": "B",
+					"text": "七十五になった。敬老の日が近づくと、市からは記念品の引換券が、孫からは花が届く。ありがたいとは思うが、どうも落ち着かない。昨日まで何とも言われなかった人間が、誕生日を一つ越えただけで、急に敬われる側に回るのである。私は今も週に三日、自転車の修理を引き受けている。「おかげで助かりました」と言われるほうが、年に一度の花よりよほどうれしい。同い年でも、できることや望むことは人によって違う。それを年で区切り、同じ品を配って済ませるのでは、祝われた気がしない。いっそ敬老の日は、私たちの腕を借りに来る日にしてはどうか。頼まれれば、喜んで道具を持って出かけていく。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0017-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"高齢者の数が増えたので、祝いの規模を小さくするべきだ。",
+					"高齢者は、若い世代と話をする機会を増やしたいと望んでいる。",
+					"高齢者の多くは、敬老の日に祝われることを嫌がっている。",
+					"高齢者を年齢だけでひとくくりにして祝うのは、好ましくない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that meeting one person is better than celebrating people lumped together by age; B says that drawing a line by age and handing everyone the same gift does not feel like being honoured. Growing numbers appear only in A, and not as a reason for a smaller celebration. Talking with the young is A's plan, not a wish that both report. A mentions some who decline and B is thankful but uneasy; neither says that most dislike being honoured.",
+					"ja": "Aは「年齢だけで一まとめにして祝うより」一人と向き合うほうがよいと述べ、Bは年で区切って同じ品を配るのでは祝われた気がしないと述べている。対象者の増加に触れているのはAだけで、規模を小さくする理由にもしていない。若い世代と話すことはAの取り組みで、Bはそのような希望を述べていない。Aには断る人もいるとあるだけで、Bも「ありがたいとは思う」と述べており、多くの人が嫌がっているとはどちらも言っていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0017-2",
+				"stem": "敬老の日の過ごし方として、AとBはそれぞれどのようなことを勧めているか。",
+				"choices": [
+					"Aは高齢者に町の歴史を教わること、Bは働く高齢者を休ませることを勧めている。",
+					"Aは来られない人のために会を改めること、Bは家族だけで祝うことを勧めている。",
+					"Aは一人一人を訪ねて話を聞くこと、Bは高齢者の力を借りることを勧めている。",
+					"Aは中学生と一緒に歌や食事を楽しむこと、Bは役に立つ品を贈ることを勧めている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A replaced the gathering with home visits by pupils who listen to one person at a time, and B suggests a day for people to come and borrow the skills of the old. A gave up the gathering instead of changing it, and the songs and meals belonged to it. B would rather be thanked for work done than get flowers or goods, and offers to go out and work, not to rest. The history of the town is what one person happened to talk about.",
+					"ja": "Aは会を開く代わりに中学生が一軒ずつ訪ねて話を聞くことを、Bは「私たちの腕を借りに来る日」にすることを勧めている。Aは会を改めたのではなく、開かないことにしたのであり、歌や食事はその会で行っていたことである。Bは花や品物よりも感謝されるほうがうれしいと述べており、家族で祝うことや品を贈ることは勧めていない。町の昔の話は、訪問した相手の一人が語った内容である。Bは休むのではなく、頼まれれば出かけると言っている。"
+				}
+			}
+		]
+	}
+]

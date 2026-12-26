@@ -30,6 +30,7 @@
 	import type { ItemState } from './progress';
 	import type { Mode, Question, ScriptSystem } from './types';
 	import ScriptsWritePad from './ScriptsWritePad.svelte';
+	import { bundledStrokes } from './strokeSource';
 	import { writeAnswer, writeVerdict } from './write';
 	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
 	import { systemModes } from './types';
@@ -45,6 +46,8 @@
 		deviceVoice,
 		glossLanguage = 'en',
 		noteLanguage = 'en',
+		embedded = false,
+		ondone,
 		onanswer
 	}: {
 		system: ScriptSystem;
@@ -56,6 +59,10 @@
 		/** The language a note is shown in (the interface language). */
 		noteLanguage?: string;
 		onanswer: (q: Question, ok: boolean) => void;
+		/** Inside a course lesson (courses/ScriptsStep.svelte): no mode tabs, and no "again" or "back" at the end. */
+		embedded?: boolean;
+		/** The round ended (or had nothing to ask): its right answers and questions. */
+		ondone?: (right: number, total: number) => void;
 	} = $props();
 
 	let run = $state.raw<RunState>(
@@ -93,6 +100,10 @@
 			href: scriptsHref({ view: 'practice', system: system.id, mode: m })
 		}))
 	);
+	// Tells the caller once the round has ended, or that it has nothing to ask.
+	$effect(() => {
+		if (run.done || run.questions.length === 0 || blocked) untrack(() => ondone?.(run.right, run.questions.length));
+	});
 	const right = $derived(q === null ? null : (q.options.find((o) => q.accepts.includes(o)) ?? q.answer));
 	// A system with a phonetic layout (Cyrillic, #711): the Type mode offers it beside the standard one.
 	const phoneticLayout = $derived(system.items.some((i) => i.phonetic !== undefined));
@@ -173,7 +184,7 @@
 {/snippet}
 
 <div class="run">
-	{#if modeTabs.length > 1}
+	{#if modeTabs.length > 1 && !embedded}
 		<Tabs label={t('scripts.run.modes')} tabs={modeTabs} selected={mode} scroll />
 	{/if}
 
@@ -184,7 +195,7 @@
 				layout="inline"
 				title={modeLabel(mode)}
 				text={t('scripts.mode.romajiHidden')}
-				action={{ label: t('scripts.run.back'), href: back }}
+				action={embedded ? undefined : { label: t('scripts.run.back'), href: back }}
 			/>
 		</div>
 	{:else if run.questions.length === 0}
@@ -193,7 +204,7 @@
 			layout="inline"
 			title={t('scripts.run.emptyTitle')}
 			text={t('scripts.run.empty')}
-			action={{ label: t('scripts.run.back'), href: back }}
+			action={embedded ? undefined : { label: t('scripts.run.back'), href: back }}
 		/>
 	{:else if q === null}
 		<div class="done">
@@ -210,10 +221,10 @@
 			<p class="score" role="status">
 				{t('scripts.run.score', { right: run.right, total: run.questions.length })}
 			</p>
-			<div class="actions">
-				<Button variant="primary" wide onclick={again}>{t('scripts.run.again')}</Button>
-				<Button variant="plain" href={back}>{t('scripts.run.back')}</Button>
-			</div>
+			{#if !embedded}<div class="actions">
+					<Button variant="primary" wide onclick={again}>{t('scripts.run.again')}</Button>
+					<Button variant="plain" href={back}>{t('scripts.run.back')}</Button>
+				</div>{/if}
 		</div>
 	{:else}
 		<div class="line">
@@ -299,6 +310,7 @@
 					glyph={q.answer}
 					sound={promptHidden ? t('scripts.run.thisSound') : q.prompt}
 					language={system.language}
+					bundled={bundledStrokes(system.id)}
 					done={run.answered}
 					onfinish={finishWrite}
 					onskip={skipWrite}
@@ -309,7 +321,7 @@
 				label={ask}
 				choices={q.options.map((option) => ({
 					value: option,
-					lang: q.mode === 'recall' || q.mode === 'forms' ? system.language : undefined
+					lang: q.mode === 'recall' || q.mode === 'forms' || q.scriptChoices ? system.language : undefined
 				}))}
 				answered={run.answered}
 				{right}

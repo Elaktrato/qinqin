@@ -4,7 +4,7 @@
 	// chapter reached and the author, a menu with Share and Delete), Read next, Shared with you. No primary here: the
 	// one big action of reading is a book row.
 	import { t } from '#lib/i18n/index.ts';
-	import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
+	import { deleteBook, listAllBooks, listBooks, listSources } from '#lib/api/library.ts';
 	import type { Book } from '#lib/api/types.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { apiErrorMessage } from './errors';
@@ -18,12 +18,13 @@
 	import { FEEDS_HREF, IMPORT_HREF, SOURCES_HREF, STORY_HREF, bookHref, sourceTabHref, videoHref } from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import ReadNextSection from './readNext/ReadNextSection.svelte';
 	import { joinSentences } from '#lib/stats/forecast.ts';
 	import { isLinkedCopy } from '#lib/api/libraryShare.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
-	import { GRADED_SOURCE } from './graded/catalogue';
+	import { GRADED_SOURCE, gradedServes } from './graded/catalogue';
 	import BookSharePanel from './BookSharePanel.svelte';
 	import SharedBooks from './SharedBooks.svelte';
 	import { isAudioName } from './video/videoFile';
@@ -99,6 +100,25 @@
 		}
 	}
 
+	// Whether the graded readers have texts in the workspace language: null until known (and offline), when the
+	// tile shows; German, Russian and Portuguese have none, so no tile leads to an empty shelf.
+	let graded = $state<boolean | null>(null);
+	$effect(() => {
+		const language = workspace?.language ?? null;
+		graded = null;
+		if (language === null) return;
+		let stale = false;
+		listSources().then(
+			(sources) => {
+				if (!stale) graded = gradedServes(sources, language);
+			},
+			() => {}
+		);
+		return () => {
+			stale = true;
+		};
+	});
+
 	$effect(() => {
 		const id = workspaceId;
 		const held = id === null ? undefined : heldValue<Book[]>(session, 'library', id);
@@ -173,9 +193,15 @@
 	{#if workspace}
 		<nav class="places" aria-label={t('reader.places.label')}>
 			<IconTile icon="library" label={t('reader.places.library')} href={SOURCES_HREF} />
-			<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
+			{#if graded !== false}
+				<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
+			{/if}
 			{#if bookLanguage}<IconTile icon="news" label={t('reader.places.feeds')} href={FEEDS_HREF} />{/if}
-			{#if bookLanguage}<IconTile icon="ai" label={t('reader.places.story')} href={STORY_HREF} />{/if}
+			{#if bookLanguage && aiReady(session)}<IconTile
+					icon="ai"
+					label={t('reader.places.story')}
+					href={STORY_HREF}
+				/>{/if}
 			{#if journalOn}<IconTile icon="journal" label={t('reader.places.journal')} href="/journal" />{/if}
 			{#if bookLanguage}<IconTile icon="add" label={t('reader.places.addText')} href={IMPORT_HREF} />{/if}
 		</nav>

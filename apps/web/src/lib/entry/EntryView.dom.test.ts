@@ -615,6 +615,15 @@ describe('the Entry and Character boards (#361)', () => {
 		expect(css).not.toMatch(/\.ring\s*\{[^}]*position:\s*absolute/);
 	});
 
+	it('a word marked known but never studied says Known under its ring, not Not studied', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [5] } as never);
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('img', { name: /Mastery 0 percent, Known/ });
+		expect(ring.closest('.ring')?.textContent).toContain('Known');
+		expect(ring.closest('.ring')?.textContent).not.toContain('Not studied');
+	});
+
 	it('a character ring opens its stats page', async () => {
 		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '故' }));
 		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
@@ -662,5 +671,19 @@ describe('the Entry and Character boards (#361)', () => {
 		const words = await screen.findByRole('list', { name: 'Words starting with 故' });
 		expect(within(words).getByRole('link', { name: /^故乡/ }).getAttribute('href')).toBe('/entry/9');
 		expect(vi.mocked(search)).toHaveBeenCalledWith('zh', '故', expect.objectContaining({ kind: 'word' }));
+	});
+	it('a Korean Hanja lists the words written with it, found by their origin (#209 K9)', async () => {
+		vi.mocked(fetchComponents).mockResolvedValue({ chars: {} } as never);
+		vi.mocked(fetchCharacters).mockResolvedValue({ chars: [] } as never);
+		vi.mocked(search).mockResolvedValue([
+			{ id: 11, written: '학교', kind: 'word', language: 'ko', source: 'origin', readings: [], senses: [] },
+			{ id: 12, written: '학생', kind: 'word', language: 'ko', source: 'origin', readings: [], senses: [] }
+		] as never);
+		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '學', language: 'ko' }));
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const words = await screen.findByRole('list', { name: 'Words written with 學 in Hanja' });
+		expect(within(words).getByRole('link', { name: /^학교/ }).getAttribute('href')).toBe('/entry/11');
+		expect(within(words).getByRole('link', { name: /^학생/ }).getAttribute('href')).toBe('/entry/12');
+		expect(vi.mocked(search)).toHaveBeenCalledWith('ko', '學', expect.objectContaining({ kind: 'word' }));
 	});
 });

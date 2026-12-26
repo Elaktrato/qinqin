@@ -116,9 +116,10 @@ test('Server admin → Natural voice shows the engine and the Japanese voice; Pa
 	await expect(
 		page.getByText(
 			msg('admin.speech.engineFound', {
-				protocol: 1,
+				protocol: 2,
 				ort: '1.30.0',
-				jpreprocess: '0.17.0'
+				jpreprocess: '0.17.0',
+				espeak: '1.52.0'
 			})
 		)
 	).toBeVisible();
@@ -130,7 +131,8 @@ test('Server admin → Natural voice shows the engine and the Japanese voice; Pa
 	const languages = page.getByRole('list', {
 		name: msg('admin.speech.languages')
 	});
-	await expect(languages.getByRole('listitem')).toHaveCount(2);
+	// Japanese and Chinese (Kokoro); German, English, Spanish, Portuguese and Russian (Piper).
+	await expect(languages.getByRole('listitem')).toHaveCount(7);
 	await expect(languages).toContainText(`${msg('admin.speech.lang.installed')} · ${msg('admin.speech.lang.engine')}`);
 	await expect(languages).toContainText(
 		`${msg('admin.speech.lang.notInstalled')} · ${msg('admin.speech.lang.engine')}`

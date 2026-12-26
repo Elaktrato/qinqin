@@ -1,7 +1,8 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
 // (server/internal/lexicon/search.go) over the device database. In order: the exact written form; in an alphabetic
 // language its other spellings (spellings.ts: haus for Haus, Strasse for Straße); in Russian, only when nothing was
-// found, today's spellings of a word printed before the 1918 reform (pre1918.ts: хлѣбъ finds хлеб); the exact plain reading (the query
+// found, today's spellings of a word printed before the 1918 reform (pre1918.ts: хлѣбъ finds хлеб); in Korean (#209) the
+// forms a Latin query's romanization is the key of and the forms an initial-consonant query stands for; the exact plain reading (the query
 // normalised by the language pack, searchPlain.ts); in an alphabetic language the written forms the query begins (by
 // rank, then the shortest form); a plain-reading prefix (bopomofo excluded), the two reading tiers each led by the
 // readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo); a bopomofo prefix of the query as
@@ -20,7 +21,9 @@ import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
 import { preReformSearchSpellings } from './pre1918';
-import { currentSpellings, formFold } from '#lib/languages/diacritics.ts';
+import { currentSpellings, formFold, formKey, queryFold } from '#lib/languages/diacritics.ts';
+import { hangulInitialQuery, hangulInitials, matchesInitialQuery, normalizeHangul } from '#lib/languages/hangul.ts';
+import { folds } from '#lib/languages/profiles.ts';
 import { glossRudeMark } from '#lib/entry/senseDisplay.ts';
 import { strongerRude as stronger, type RudeMark } from '#lib/entry/glossLabels.ts';
 import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
@@ -75,8 +78,9 @@ function startsAtWord(text: string, q: string): boolean {
  */
 export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Promise<OfflineHitId[] | null> {
 	if (q.scheme || q.level) return null;
-	const text = q.text.trim();
 	const language = q.lang.toLowerCase();
+	// Korean typed or pasted as conjoining jamo is the syllable blocks the forms store (#209).
+	const text = folds(language, 'hangul') ? normalizeHangul(q.text.trim()) : q.text.trim();
 	if (text === '') return [];
 	const limit = Math.min(q.limit && q.limit > 0 ? q.limit : DEFAULT_LIMIT, MAX_LIMIT);
 	const dicts = await keptDictionaries(db);
@@ -123,12 +127,14 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	}
 	// Portuguese (#735): the forms whose key is the query's (cafe finds café, acao ação: formFold), after the spellings;
 	// then, only when nothing was found, the current spellings of a spelling from before 1990 (acção finds ação).
-	const fold = formFold(language, text);
+	const fold = queryFold(language, text);
 	if (fold !== '' && out.length < limit) tier(await keyed(db, language, [fold]));
+	// Korean (#209): a query of initial consonants finds the forms that begin with syllables of them (ㅅㄹ finds 사랑).
+	if (out.length < limit) await initialTier(db, language, text, limit, out, seen, inScope);
 	const current = currentSpellings(language, text);
 	if (current.length > 0 && out.length === 0) {
-		const folds = [...new Set(current.map((c) => formFold(language, c)).filter((k) => k !== ''))];
-		if (folds.length > 0) tier(await keyed(db, language, folds));
+		const keys = [...new Set(current.map((c) => formFold(language, c)).filter((k) => k !== ''))];
+		if (keys.length > 0) tier(await keyed(db, language, keys));
 		else {
 			const found = (await Promise.all(current.map((c) => db.entriesByForm(c)))).flat();
 			tier(
@@ -181,7 +187,7 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	return out;
 }
 
-/** keyed: the entries with a written form whose key (formFold) is one of keys, as written hits. */
+/** keyed: the entries with a written form whose key (formKey) is one of keys, as written hits. */
 async function keyed(
 	db: OfflineDB,
 	language: string,
@@ -189,7 +195,7 @@ async function keyed(
 ): Promise<{ entry: EntryRecord; source: string }[]> {
 	const found = (await Promise.all(keys.map((k) => db.entriesByForm(k)))).flat();
 	return found
-		.filter((e) => e.forms.some((f) => keys.includes(formFold(language, f.text))))
+		.filter((e) => e.forms.some((f) => keys.includes(formKey(language, f.text))))
 		.map((entry) => ({ entry, source: 'written' }));
 }
 
@@ -222,13 +228,61 @@ async function prefixTier(
 		}
 	};
 	for (const p of prefixes) await scan(p, (form) => form.startsWith(p));
-	// Portuguese (#735): the forms whose key the query's begins (caf finds café).
-	const fold = formFold(language, text);
-	if (fold !== '') await scan(fold, (form) => formFold(language, form).startsWith(fold));
+	// Portuguese (#735): the forms whose key the query's begins (caf finds café); Korean (#209): whose romanization
+	// it begins (sar finds 사랑).
+	const fold = queryFold(language, text);
+	if (fold !== '') await scan(fold, (form) => formKey(language, form).startsWith(fold));
 	const ranked = [...shortest.values()].sort((a, b) => {
 		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
 		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;
 		return bk - ak || b.entry.pri - a.entry.pri || a.length - b.length || a.entry.id - b.entry.id;
+	});
+	for (const { entry } of ranked) {
+		if (out.length >= limit) return;
+		if (seen.has(entry.id)) continue;
+		seen.add(entry.id);
+		out.push({ id: entry.id, source: 'written' });
+	}
+}
+
+/**
+ * initialTier: in Korean, the entries with a written form an initial-consonant query stands for (hangulInitialQuery:
+ * ㅅㄹ finds 사랑 and 사람, 사ㄹ 사랑), read through the forms' initials kept in the form index (chunks.ts); the forms as
+ * long as the query first, then by rank, then the shortest, then id (the server's initialTier). Like prefixTier it
+ * ranks at most TIER_CAP index hits, so a lone consonant in a large dictionary may rank its longer words apart from
+ * the server.
+ */
+async function initialTier(
+	db: OfflineDB,
+	language: string,
+	text: string,
+	limit: number,
+	out: OfflineHitId[],
+	seen: Set<number>,
+	inScope: (e: EntryRecord) => boolean
+): Promise<void> {
+	if (!folds(language, 'hangul')) return;
+	const q = hangulInitialQuery(text);
+	if (q === null) return;
+	// The form index keys each form by its initials: the initial each range begins with (a cluster typed as ㅄ is
+	// already two ranges, ㅂ and ㅅ).
+	const key = q.map((r) => hangulInitials(String.fromCodePoint(r.from))).join('');
+	const shortest = new Map<number, { entry: EntryRecord; length: number }>();
+	for (const entry of await db.entriesByFormPrefix(key, TIER_CAP)) {
+		if (!inScope(entry)) continue;
+		for (const f of entry.forms) {
+			if (!matchesInitialQuery(q, f.text)) continue;
+			const length = [...f.text].length;
+			const had = shortest.get(entry.id);
+			if (had === undefined || length < had.length) shortest.set(entry.id, { entry, length });
+		}
+	}
+	const ranked = [...shortest.values()].sort((a, b) => {
+		const al = a.length > q.length ? 1 : 0;
+		const bl = b.length > q.length ? 1 : 0;
+		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
+		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;
+		return al - bl || bk - ak || b.entry.pri - a.entry.pri || a.length - b.length || a.entry.id - b.entry.id;
 	});
 	for (const { entry } of ranked) {
 		if (out.length >= limit) return;
@@ -259,22 +313,24 @@ function toneMatch(language: string, text: string): ((r: Reading, prefix: boolea
  * the entry plain.
  */
 function glossRanked(
-	found: readonly { entry: EntryRecord; mark: RudeMark | null }[],
+	found: readonly { entry: EntryRecord; mark: RudeMark | null; fit: number }[],
 	limit: number,
 	out: OfflineHitId[],
 	seen: Set<number>,
 	inScope: (e: EntryRecord) => boolean
 ): void {
-	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null }>();
+	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null; fit: number }>();
 	for (const h of found) {
 		if (!inScope(h.entry)) continue;
-		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null };
+		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null, fit: FIT_PARTIAL };
 		had.plain ||= h.mark === null;
 		had.mark = stronger(had.mark, h.mark);
+		had.fit = Math.min(had.fit, h.fit);
 		byId.set(h.entry.id, had);
 	}
 	const ranked = [...byId.values()].sort((a, b) => rankCompare(a.entry, b.entry));
-	for (const h of [...ranked.filter((r) => r.plain), ...ranked.filter((r) => !r.plain)]) {
+	const plain = ranked.filter((r) => r.plain).sort((a, b) => a.fit - b.fit);
+	for (const h of [...plain, ...ranked.filter((r) => !r.plain)]) {
 		if (out.length >= limit) return;
 		if (seen.has(h.entry.id)) continue;
 		seen.add(h.entry.id);
@@ -286,32 +342,76 @@ function glossRanked(
 	}
 }
 
+/** How well a gloss fits the query (glossFit), best first, as the server's lexicon.glossFit. */
+const FIT_WHOLE = 0;
+const FIT_LABELLED = 1;
+const FIT_WORD = 2;
+const FIT_PARTIAL = 3;
+
+/**
+ * glossFit: whether one of a gloss's meanings, the parts between commas and semicolons, is the query (lowercased),
+ * with or without a leading label in brackets, else whether the gloss holds the query as whole words. A whole meaning
+ * ranks before a labelled one before whole words before a mere substring (hola, "hello, hi, hey", before ese,
+ * "(Mexico, informal) hello", before sí, "hello? (used when answering a phone call)"; #207; for "eat", 먹다 before
+ * 외식하다 "eat out" before 가열하다 "heat"; #209).
+ */
+export function glossFit(gloss: string, lower: string): number {
+	let g = gloss.trim().toLowerCase();
+	let fit = FIT_WHOLE;
+	const label = /^\([^()]*\)/.exec(g);
+	if (label) {
+		g = g.slice(label[0].length);
+		fit = FIT_LABELLED;
+	}
+	const want = lower.trim();
+	if (g.split(/[,;]/).some((part) => part.trim() === want)) return fit;
+	return holdsWord(g, want) ? FIT_WORD : FIT_PARTIAL;
+}
+
+const WORD_END = /[\p{L}\p{N}]$/u;
+const WORD_START = /^[\p{L}\p{N}]/u;
+
+/** holdsWord: whether g holds want with no letter or digit right before or after it. */
+function holdsWord(g: string, want: string): boolean {
+	if (want === '') return false;
+	for (let i = g.indexOf(want); i >= 0; i = g.indexOf(want, i + 1)) {
+		if (!WORD_END.test(g.slice(0, i)) && !WORD_START.test(g.slice(i + want.length))) return true;
+	}
+	return false;
+}
+
 /**
  * glossTier: the records with a gloss a word of which the query starts, each with the rude mark of its matching
  * glosses (glossRudeMark; null when one of them is plain, #789).
  */
-async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; mark: RudeMark | null }[]> {
+async function glossTier(
+	db: OfflineDB,
+	lower: string
+): Promise<{ entry: EntryRecord; mark: RudeMark | null; fit: number }[]> {
 	const words = glossWords([lower]);
 	if (words.length === 0) return [];
 	// The longest word narrows best.
 	const key = words.reduce((a, b) => (b.length > a.length ? b : a));
 	const candidates = await db.entriesByGlossWord(key, TIER_CAP);
 	const dicts = await keptDictionaries(db);
-	const out: { entry: EntryRecord; mark: RudeMark | null }[] = [];
+	const out: { entry: EntryRecord; mark: RudeMark | null; fit: number }[] = [];
 	for (const entry of candidates) {
 		let plain = false;
 		let mark: RudeMark | null = null;
+		let fit = FIT_PARTIAL;
 		// The explicit words read a gloss in its own language (#799).
 		const glossLanguage = glossLanguageOf(dicts.get(entry.dict));
 		for (const sense of await db.sensesOf(entry.dict, entry.rev, entry.id))
 			for (const gloss of sense.glosses) {
 				if (!startsAtWord(gloss.toLowerCase(), lower)) continue;
 				const m = glossRudeMark({ ...sense, glossLanguage }, gloss);
-				if (m === null) plain = true;
-				else mark = stronger(mark, m);
+				if (m === null) {
+					plain = true;
+					fit = Math.min(fit, glossFit(gloss, lower));
+				} else mark = stronger(mark, m);
 			}
-		if (plain) out.push({ entry, mark: null });
-		else if (mark !== null) out.push({ entry, mark });
+		if (plain) out.push({ entry, mark: null, fit });
+		else if (mark !== null) out.push({ entry, mark, fit });
 	}
 	return out;
 }

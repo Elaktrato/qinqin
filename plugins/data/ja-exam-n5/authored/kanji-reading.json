@@ -1,0 +1,2578 @@
+[
+	{
+		"id": "n5-kanji-reading-0001",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしの　__学校__は　えきの　ちかくに　あります。",
+		"choices": [
+			"がこう",
+			"かっこう",
+			"がっこう",
+			"がっこ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "学校 is read がっこう: school. 学 becomes がっ with a small っ before こう, so がこう is wrong, and がっこ drops the long vowel at the end. かっこう starts with an unvoiced か and is a different word (look, appearance).",
+			"ja": "「学校」は「がっこう」と読みます。「学」は「こう」の前で「がっ」になるので、「がこう」はまちがいです。「がっこ」は最後の音をのばしていません。「かっこう」は「か」がにごっていないので、べつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "学校",
+				"reading": "がっこう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0002",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__先生__に　しつもんを　しました。",
+		"choices": [
+			"せんせい",
+			"せんせ",
+			"せいせい",
+			"せんぜい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "先生 is read せんせい: teacher. 生 is the long, unvoiced せい here, so せんせ (short) and せんぜい (voiced) are wrong. せいせい repeats せい and does not read 先.",
+			"ja": "「先生」は「せんせい」と読みます。「生」はのばして、にごらずに「せい」と読むので、「せんせ」「せんぜい」はまちがいです。「先」は「せん」なので、「せいせい」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "先生",
+				"reading": "せんせい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0003",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あねは　とうきょうの　__大学__で　べんきょうして　います。",
+		"choices": [
+			"だいがっく",
+			"だいがく",
+			"だいかく",
+			"たいがく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "大学 is read だいがく: university. 大 is voiced だい here (not たい), and 学 is the voiced がく, so たいがく and だいかく are wrong. だいがっく adds a small っ that the word does not have.",
+			"ja": "「大学」は「だいがく」と読みます。この「大」は「だい」、「学」は「がく」とにごるので、「たいがく」「だいかく」はまちがいです。「だいがっく」のように「っ」は入りません。"
+		},
+		"tests": {
+			"word": {
+				"form": "大学",
+				"reading": "だいがく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0004",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "らいねん、はじめて　__外国__へ　行きます。",
+		"choices": [
+			"がっこく",
+			"がいごく",
+			"かいこく",
+			"がいこく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "外国 is read がいこく: a foreign country. 外 is voiced がい, so かいこく is wrong, and 国 stays unvoiced こく here, so がいごく is wrong. がっこく drops the い of がい and adds a small っ.",
+			"ja": "「外国」は「がいこく」と読みます。「外」は「がい」とにごるので「かいこく」はまちがいです。「国」はここではにごらずに「こく」と読むので、「がいごく」も正しくありません。「がっこく」は「い」がなく、「っ」が入っています。"
+		},
+		"tests": {
+			"word": {
+				"form": "外国",
+				"reading": "がいこく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0005",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "まいにち　__電車__で　しごとに　行きます。",
+		"choices": [
+			"でんしゃ",
+			"てんしゃ",
+			"でっしゃ",
+			"でんじゃ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "電車 is read でんしゃ: train. 電 is voiced でん, so てんしゃ is wrong, and 車 is the unvoiced しゃ, so でんじゃ is wrong. でっしゃ has a small っ in place of ん.",
+			"ja": "「電車」は「でんしゃ」と読みます。「電」は「でん」とにごり、「車」は「しゃ」とにごらないので、「てんしゃ」「でんじゃ」はまちがいです。「でっしゃ」は「ん」が「っ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "電車",
+				"reading": "でんしゃ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0006",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "きょうは　いい　__天気__ですね。",
+		"choices": [
+			"でんき",
+			"てんぎ",
+			"てんき",
+			"てっき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "天気 is read てんき: weather. 天 is the unvoiced てん; でんき (electricity, light) is another word written with other kanji. 気 is unvoiced き here, so てんぎ is wrong, and てっき has a small っ in place of ん.",
+			"ja": "「天気」は「てんき」と読みます。「天」はにごらないので、「でんき」はべつのことばです。「気」もここではにごらないので「てんぎ」はまちがいで、「てっき」は「ん」が「っ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "天気",
+				"reading": "てんき"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0007",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__午前__十時から　じゅぎょうが　あります。",
+		"choices": [
+			"ごぜん",
+			"こぜん",
+			"ごせん",
+			"ごうぜん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "午前 is read ごぜん: morning, a.m. 前 is voiced ぜん after ご, so ごせん is wrong. 午 is a short, voiced ご, so こぜん and ごうぜん are wrong.",
+			"ja": "「午前」は「ごぜん」と読み、ひるより前の時間をいいます。「前」は「ぜん」とにごるので「ごせん」はまちがいです。「午」は「ご」で、にごってのばさないので、「こぜん」「ごうぜん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "午前",
+				"reading": "ごぜん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0008",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__午後__は　としょかんへ　行きます。",
+		"choices": [
+			"ごうご",
+			"ごご",
+			"こご",
+			"ごごう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "午後 is read ごご: afternoon, p.m. Both 午 and 後 are a short, voiced ご, so こご (unvoiced) is wrong, and ごうご and ごごう add long vowels the word does not have.",
+			"ja": "「午後」は「ごご」と読み、ひるからあとの時間をいいます。「午」も「後」も「ご」で、にごって、のばしません。「こご」はにごっていません。「ごうご」「ごごう」はのばす音が入っていて、まちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "午後",
+				"reading": "ごご"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0009",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ちちは　__毎日__　しんぶんを　よみます。",
+		"choices": [
+			"まいじつ",
+			"まいび",
+			"まいにち",
+			"まえにち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "毎日 is read まいにち: every day. 日 is にち here; まいび and まいじつ use other readings of 日 that this word does not take. 毎 is まい, not まえ.",
+			"ja": "「毎日」は「まいにち」と読みます。「日」には「ひ」「じつ」という読み方もありますが、このことばでは「にち」なので、「まいび」「まいじつ」はまちがいです。「毎」は「まい」で、「まえ」ではありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "毎日",
+				"reading": "まいにち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0010",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__毎週__　どようびに　プールで　およぎます。",
+		"choices": [
+			"まいしゅ",
+			"まえしゅう",
+			"まいしゅう",
+			"まいじゅう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "毎週 is read まいしゅう: every week. 週 is the long, unvoiced しゅう, so まいしゅ (short) and まいじゅう (voiced) are wrong. 毎 is まい, not まえ.",
+			"ja": "「毎週」は「まいしゅう」と読みます。「週」はのばして、にごらずに「しゅう」と読むので、「まいしゅ」「まいじゅう」はまちがいです。「毎」は「まい」で、「まえ」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "毎週",
+				"reading": "まいしゅう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0011",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__来週__　ともだちと　やまへ　行きます。",
+		"choices": [
+			"くるしゅう",
+			"らいしゅう",
+			"らいじゅう",
+			"らいしゅ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "来週 is read らいしゅう: next week. 週 is the long, unvoiced しゅう, so らいしゅ and らいじゅう are wrong. 来 is らい in this word; くる is the reading of the verb 来る.",
+			"ja": "「来週」は「らいしゅう」と読みます。「週」はのばして、にごらないので、「らいしゅ」「らいじゅう」はまちがいです。「くる」はどうしの「来る」の読み方で、このことばでは「らい」と読みます。"
+		},
+		"tests": {
+			"word": {
+				"form": "来週",
+				"reading": "らいしゅう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0012",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今週__は　しごとが　とても　いそがしいです。",
+		"choices": [
+			"こんしゅ",
+			"こんじゅう",
+			"いましゅう",
+			"こんしゅう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "今週 is read こんしゅう: this week. 今 is こん in this word; いま is how 今 is read on its own, so いましゅう is wrong. 週 is the long, unvoiced しゅう, so こんしゅ and こんじゅう are wrong.",
+			"ja": "「今週」は「こんしゅう」と読みます。「いま」は「今」一字のときの読み方で、このことばでは「こん」なので、「いましゅう」はまちがいです。「週」はのばして、にごらないので、「こんしゅ」「こんじゅう」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "今週",
+				"reading": "こんしゅう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0013",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__先週__　はじめて　すしを　たべました。",
+		"choices": [
+			"せんじゅう",
+			"せんしゅ",
+			"せんしゅう",
+			"さきしゅう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "先週 is read せんしゅう: last week. 週 is the long, unvoiced しゅう, so せんしゅ and せんじゅう are wrong. 先 is せん here; さき is its reading as a word on its own.",
+			"ja": "「先週」は「せんしゅう」と読みます。「週」はのばして、にごらないので、「せんしゅ」「せんじゅう」はまちがいです。「さき」は「先」一字のときの読み方で、このことばでは「せん」と読みます。"
+		},
+		"tests": {
+			"word": {
+				"form": "先週",
+				"reading": "せんしゅう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0014",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今月__は　テストが　たくさん　あります。",
+		"choices": [
+			"こんげつ",
+			"こんけつ",
+			"いまげつ",
+			"こんがつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "今月 is read こんげつ: this month. 月 is げつ in this word; がつ is used for the names of months (四月, しがつ), so こんがつ is wrong. 今 is こん, not いま, and げつ is voiced, so こんけつ is wrong.",
+			"ja": "「今月」は「こんげつ」と読みます。「月」は「四月（しがつ）」のように「がつ」と読むこともありますが、このことばでは「げつ」なので、「こんがつ」はまちがいです。「今」は「こん」、「月」は「げつ」とにごるので、「いまげつ」「こんけつ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "今月",
+				"reading": "こんげつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0015",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__来年__、あねは　けっこんします。",
+		"choices": [
+			"らいとし",
+			"らいねい",
+			"らいねん",
+			"らいえん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "来年 is read らいねん: next year. 年 is ねん in this word; とし is its reading as a word on its own, so らいとし is wrong. らいねい and らいえん change the sound of ねん.",
+			"ja": "「来年」は「らいねん」と読みます。「とし」は「年」一字のときの読み方で、このことばでは「ねん」なので、「らいとし」はまちがいです。「らいねい」「らいえん」は「ねん」の音がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "来年",
+				"reading": "らいねん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0016",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今年__の　なつは　とても　あついです。",
+		"choices": [
+			"こんとし",
+			"いまとし",
+			"こどし",
+			"ことし"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "今年 is read ことし: this year, a special reading of the two kanji together. し stays unvoiced, so こどし is wrong, and the word is not read by joining the readings of each kanji, as こんとし and いまとし do.",
+			"ja": "「今年」は二字で「ことし」と読む、とくべつな読み方のことばです。「と」はにごらないので「こどし」はまちがいです。一字ずつの読み方をつないだ「こんとし」「いまとし」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "今年",
+				"reading": "ことし"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0017",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今日__は　かぜが　つよいです。",
+		"choices": [
+			"こんひ",
+			"きょう",
+			"いまび",
+			"きよう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "今日 is read きょう: today, a special reading of the two kanji together. It has a small ょ, so きよう (a different word, meaning skilful) is wrong, and it is not read by joining the readings of each kanji, as こんひ and いまび do.",
+			"ja": "「今日」は二字で「きょう」と読む、とくべつな読み方のことばです。小さい「ょ」なので、「きよう」はべつのことばです。一字ずつの読み方をつないだ「こんひ」「いまび」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "今日",
+				"reading": "きょう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0018",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "テストの　__時間__は　五十分です。",
+		"choices": [
+			"しかん",
+			"じかん",
+			"じっかん",
+			"じがん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "時間 is read じかん: time, the hours something takes. 間 is the unvoiced かん, so じがん is wrong. 時 is a short, voiced じ, so じっかん (with a small っ) and しかん (unvoiced) are wrong.",
+			"ja": "「時間」は「じかん」と読みます。「間」はにごらずに「かん」と読むので、「じがん」はまちがいです。「時」は「じ」とにごり、「っ」は入らないので、「じっかん」「しかん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "時間",
+				"reading": "じかん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0019",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ここに　__名前__を　かいて　ください。",
+		"choices": [
+			"なまえ",
+			"なめえ",
+			"なまい",
+			"めいまえ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "名前 is read なまえ: name. 名 is な and 前 is まえ here; なまい and なめえ change the sound of まえ. めい is another reading of 名, but it is not used in this word.",
+			"ja": "「名前」は「なまえ」と読みます。「名」は「な」、「前」は「まえ」と読みます。「なまい」「なめえ」は「まえ」の音がちがいます。「名」には「めい」という読み方もありますが、このことばでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "名前",
+				"reading": "なまえ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0020",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしは　この　だいがくの　__学生__です。",
+		"choices": [
+			"がくせ",
+			"がっせい",
+			"かくせい",
+			"がくせい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "学生 is read がくせい: student. 生 is the long せい, so がくせ is wrong. 学 is がく here, with no small っ, so がっせい is wrong, and it is voiced, so かくせい is wrong.",
+			"ja": "「学生」は「がくせい」と読みます。「生」はのばして「せい」と読むので、「がくせ」はまちがいです。「学」はここでは「がく」で、「っ」にはならず、にごって読むので、「がっせい」「かくせい」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "学生",
+				"reading": "がくせい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0021",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "えきの　ひがしの　__出口__で　まって　います。",
+		"choices": [
+			"でるぐち",
+			"だぐち",
+			"でぐち",
+			"でくち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "出口 is read でぐち: exit. 口 becomes voiced ぐち after で, so でくち is wrong. 出 is で here; だぐち uses the だ of 出す, and でるぐち adds the る of the verb 出る.",
+			"ja": "「出口」は「でぐち」と読みます。「口」は「で」のあとで「ぐち」とにごるので、「でくち」はまちがいです。「出」は「で」と読みます。「だぐち」「でるぐち」は、どうしの「出す」「出る」の読み方をまぜたもので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "出口",
+				"reading": "でぐち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0022",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "デパートの　__入口__は　こちらです。",
+		"choices": [
+			"いるぐち",
+			"いれぐち",
+			"いりぐち",
+			"にゅうぐち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "入口 (also written 入り口) is read いりぐち: entrance. 入 is いり here, so いれぐち and いるぐち are wrong. にゅう is another reading of 入, but it is not used in this word.",
+			"ja": "「入口」は「いりぐち」と読みます。「入」は「いり」と読むので、「いれぐち」「いるぐち」はまちがいです。「入」には「にゅう」という読み方もありますが、このことばでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "入口",
+				"reading": "いりぐち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0023",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__駅前__に　あたらしい　きっさてんが　できました。",
+		"choices": [
+			"えきまえ",
+			"えっきまえ",
+			"えきぜん",
+			"えきまい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "駅前 is read えきまえ: the area in front of the station. 前 is まえ here; ぜん is another reading of 前 that this word does not use. えっきまえ adds a small っ, and えきまい changes まえ.",
+			"ja": "「駅前」は「えきまえ」と読みます。「前」には「ぜん」という読み方もありますが、このことばでは「まえ」と読むので、「えきぜん」はまちがいです。「えっきまえ」は「っ」が入っていて、「えきまい」は「まえ」の音がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "駅前",
+				"reading": "えきまえ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0024",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ちちは　ぎんこうの　ちかくの　__会社__で　はたらいて　います。",
+		"choices": [
+			"かいじゃ",
+			"がいしゃ",
+			"かいしゃ",
+			"かいしや"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "会社 is read かいしゃ: company, office. Neither kanji is voiced here, so がいしゃ and かいじゃ are wrong. しゃ has a small ゃ; かいしや writes it full size.",
+			"ja": "「会社」は「かいしゃ」と読みます。「会」も「社」もにごらないので、「がいしゃ」「かいじゃ」はまちがいです。「しゃ」の「ゃ」は小さく書くので、「かいしや」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "会社",
+				"reading": "かいしゃ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0025",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "おとうとは　しょうがっこうの　__一年生__です。",
+		"choices": [
+			"いっねんせい",
+			"いちねんせい",
+			"いちねんせ",
+			"ひとねんせい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "一年生 is read いちねんせい: a first-year pupil. 生 is the long せい, so いちねんせ is wrong. 一 is いち before ねん, so いっねんせい (a small っ cannot stand before ね) and ひとねんせい (the ひと of 一つ) are wrong.",
+			"ja": "「一年生」は「いちねんせい」と読みます。「生」はのばして「せい」と読むので、「いちねんせ」はまちがいです。「一」は「ねん」の前で「いち」と読み、「っ」にはならず、「ひと」とも読まないので、「いっねんせい」「ひとねんせい」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "一年生",
+				"reading": "いちねんせい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0026",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "かぜで　__二日__　がっこうを　やすみました。",
+		"choices": [
+			"ふたか",
+			"ふつか",
+			"にか",
+			"ふっか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "二日 is read ふつか: two days, or the second day of the month. The word is ふつか; ふたか mixes in ふた from 二つ, ふっか has a small っ in place of つ, and にか reads 二 as に.",
+			"ja": "「二日」は「ふつか」と読みます。「ふたか」は「二つ（ふたつ）」の「ふた」をまぜたもの、「ふっか」は「つ」が小さい「っ」になったもので、どちらもまちがいです。「にか」とも読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "二日",
+				"reading": "ふつか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0027",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__中国__の　りょうりが　すきです。",
+		"choices": [
+			"ちゅうごく",
+			"ちゅうこく",
+			"ちゅごく",
+			"なかごく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "中国 is read ちゅうごく: China. 国 is voiced ごく here, so ちゅうこく is wrong, and 中 is the long ちゅう, so ちゅごく is wrong. なか is 中 on its own, not in this word.",
+			"ja": "「中国」は「ちゅうごく」と読みます。「国」はここでは「ごく」とにごるので、「ちゅうこく」はまちがいです。「中」はのばして「ちゅう」と読むので「ちゅごく」も正しくありません。「なか」は「中」一字のときの読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "中国",
+				"reading": "ちゅうごく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0028",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__日本語__の　じゅぎょうは　たのしいです。",
+		"choices": [
+			"にほんご",
+			"にほうご",
+			"にほんごう",
+			"にぼんご"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "日本語 is read にほんご: the Japanese language. 本 is ほん here, so にほうご and にぼんご are wrong. 語 is a short ご, so にほんごう is wrong.",
+			"ja": "「日本語」は「にほんご」と読みます。「本」は「ほん」と読むので、「にほうご」「にぼんご」はまちがいです。「語」は「ご」で、のばさないので「にほんごう」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "日本語",
+				"reading": "にほんご"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0029",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__大人__の　きっぷを　二まい　ください。",
+		"choices": [
+			"おっとな",
+			"おどな",
+			"おとうな",
+			"おとな"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "大人 is read おとな: adult, a special reading of the two kanji together. と is not voiced, so おどな is wrong, and the word has neither a small っ nor a long vowel, so おっとな and おとうな are wrong.",
+			"ja": "「大人」は二字で「おとな」と読む、とくべつな読み方のことばです。「と」はにごらないので「おどな」はまちがいです。「っ」やのばす音も入らないので、「おっとな」「おとうな」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "大人",
+				"reading": "おとな"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0030",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "にほんの　がっこうは　__四月__に　はじまります。",
+		"choices": [
+			"よがつ",
+			"よんがつ",
+			"しがつ",
+			"しかつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "四月 is read しがつ: April. In the names of months 四 is し, not よん or よ, so よんがつ and よがつ are wrong. 月 is the voiced がつ in month names, so しかつ is wrong.",
+			"ja": "「四月」は「しがつ」と読みます。月の名前では「四」を「し」と読むので、「よんがつ」「よがつ」はまちがいです。月の名前の「月」は「がつ」とにごるので、「しかつ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四月",
+				"reading": "しがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0031",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "まいばん　__九時__に　ねます。",
+		"choices": [
+			"ぐじ",
+			"くうじ",
+			"くじ",
+			"きゅうじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "九時 is read くじ: nine o'clock. With 時, 九 is a short, unvoiced く, so きゅうじ, くうじ and ぐじ are wrong, even though 九 is きゅう in many other words.",
+			"ja": "「九時」は「くじ」と読みます。「九」は「きゅう」と読むこともありますが、「時」の前では「く」と読むので、「きゅうじ」はまちがいです。「く」はのばさず、にごらないので、「くうじ」「ぐじ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "九時",
+				"reading": "くじ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0032",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　やまの　たかさは　__三千__メートルです。",
+		"choices": [
+			"さんせん",
+			"さんでん",
+			"さっせん",
+			"さんぜん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "三千 is read さんぜん: three thousand. After さん, 千 becomes voiced ぜん, so さんせん is wrong. さっせん puts a small っ in place of ん, and さんでん changes ぜ to で.",
+			"ja": "「三千」は「さんぜん」と読みます。「千」は「さん」のあとで「ぜん」とにごるので、「さんせん」はまちがいです。「さっせん」は「ん」が「っ」になり、「さんでん」は「ぜ」が「で」になっていて、どちらも正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "三千",
+				"reading": "さんぜん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0033",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ぎゅうにくを　__六百__グラム　かいました。",
+		"choices": [
+			"ろくひゃく",
+			"ろっぴゃく",
+			"ろっひゃく",
+			"ろくびゃく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "六百 is read ろっぴゃく: six hundred. 六 becomes ろっ and 百 becomes ぴゃく together, so ろくひゃく, ろっひゃく and ろくびゃく are all wrong.",
+			"ja": "「六百」は「ろっぴゃく」と読みます。「六」は「ろっ」になり、「百」は「ぴゃく」になります。「ろくひゃく」「ろっひゃく」「ろくびゃく」は、どれもこの音のかわり方がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "六百",
+				"reading": "ろっぴゃく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0034",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__八日__は　わたしの　たんじょうびです。",
+		"choices": [
+			"ようか",
+			"よっか",
+			"はちにち",
+			"よおか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "八日 is read ようか: the eighth day of the month. よっか is the reading of 四日 (the fourth), and はちにち is not how the date is read. The long vowel is written ようか, not よおか.",
+			"ja": "「八日」は「ようか」と読みます。「よっか」は「四日」の読み方です。日にちの「八日」は「はちにち」とは読みません。のばす音は「う」で書くので、「よおか」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "八日",
+				"reading": "ようか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0035",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__六日__から　かぞくと　りょこうに　行きます。",
+		"choices": [
+			"むいっか",
+			"むいか",
+			"ろくにち",
+			"むっか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "六日 is read むいか: the sixth day of the month. むっか and むいっか add a small っ, and the date is not read ろくにち.",
+			"ja": "「六日」は「むいか」と読みます。「むっか」「むいっか」は「っ」が入っていて、まちがいです。日にちの「六日」は「ろくにち」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "六日",
+				"reading": "むいか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0036",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　とけいは　__一万円__です。",
+		"choices": [
+			"いちまんえん",
+			"ひとまんえん",
+			"いっまんえん",
+			"いちばんえん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "一万円 is read いちまんえん: ten thousand yen. 万 is まん, so いちばんえん (with ば, like 一番) is wrong. 一 stays いち before まん, so いっまんえん and ひとまんえん are wrong.",
+			"ja": "「一万円」は「いちまんえん」と読みます。「万」は「まん」と読むので、「いちばんえん」はまちがいです。「一」は「まん」の前で「いち」と読み、「っ」にも「ひと」にもならないので、「いっまんえん」「ひとまんえん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "一万円",
+				"reading": "いちまんえん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0037",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "いま　__何時__ですか。",
+		"choices": [
+			"なにじ",
+			"なにし",
+			"なんし",
+			"なんじ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "何時 is read なんじ: what time. 何 becomes なん before じ, so なにじ and なにし are wrong, and 時 is voiced じ, so なんし is wrong.",
+			"ja": "「何時」は「なんじ」と読み、時間を聞くときに使います。「何」は「じ」の前で「なん」と読むので、「なにじ」「なにし」はまちがいです。「時」は「じ」とにごるので、「なんし」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "何時",
+				"reading": "なんじ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0038",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__子ども__が　こうえんで　あそんで　います。",
+		"choices": [
+			"ごども",
+			"こどうも",
+			"こっども",
+			"こども"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "子ども is read こども: child. 子 is an unvoiced こ, so ごども is wrong, and the word has no long vowel or small っ, so こどうも and こっども are wrong.",
+			"ja": "「子ども」は「こども」と読みます。「子」はにごらないので「ごども」はまちがいです。のばす音や「っ」も入らないので、「こどうも」「こっども」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "子ども",
+				"reading": "こども"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0039",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__土よう日__は　がっこうが　ありません。",
+		"choices": [
+			"どようび",
+			"つちようび",
+			"どよおび",
+			"とようび"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "土よう日 is read どようび: Saturday. 土 is voiced ど here, so とようび is wrong. The long vowel is written よう, not よお. つち is 土 on its own (soil), not in this word.",
+			"ja": "「土よう日」は「どようび」と読みます。「土」はここでは「ど」とにごるので、「とようび」はまちがいです。のばす音は「う」で書くので「どよおび」も正しくありません。「つち」は「土」一字のときの読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "土曜日",
+				"reading": "どようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0040",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "えきの　__東__に　こうえんが　あります。",
+		"choices": [
+			"ひがっし",
+			"ひがし",
+			"ひかし",
+			"ひがじ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "東 is read ひがし: east. The second sound is voiced が, so ひかし is wrong, and the last sound is an unvoiced し, so ひがじ is wrong. ひがっし adds a small っ.",
+			"ja": "「東」は「ひがし」と読みます。「が」はにごり、「し」はにごらないので、「ひかし」「ひがじ」はまちがいです。「ひがっし」は「っ」が入っていて、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "東",
+				"reading": "ひがし"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0041",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしの　まちは　にほんの　__北__に　あります。",
+		"choices": [
+			"ぎた",
+			"きだ",
+			"きった",
+			"きた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "北 is read きた: north. Neither sound is voiced, so きだ and ぎた are wrong, and the word has no small っ, so きった is wrong.",
+			"ja": "「北」は「きた」と読みます。「き」も「た」もにごらないので、「きだ」「ぎた」はまちがいです。「っ」も入らないので、「きった」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "北",
+				"reading": "きた"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0042",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしの　__後ろ__に　いもうとが　います。",
+		"choices": [
+			"うしろ",
+			"あとろ",
+			"うっしろ",
+			"うじろ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "後ろ is read うしろ: behind, the back. し is not voiced, so うじろ is wrong, and there is no small っ, so うっしろ is wrong. あと is a reading of 後 in other words (後で), not here.",
+			"ja": "「後ろ」は「うしろ」と読みます。「し」はにごらないので「うじろ」はまちがいで、「っ」も入らないので「うっしろ」も正しくありません。「あと」は「後で」などの読み方で、ここでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "後ろ",
+				"reading": "うしろ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0043",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あした　ともだちが　うちに　__来ます__。",
+		"choices": [
+			"らいます",
+			"こます",
+			"きます",
+			"くます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "来ます is read きます: comes, the polite form of 来る. The ます form of 来る is きます; くます and こます do not exist, and らい is the reading of 来 in words such as 来週, not in the verb.",
+			"ja": "「来ます」は「きます」と読み、「来る（くる）」のていねいな形です。「くます」「こます」という形はありません。「らい」は「来週」などのことばの読み方で、どうしでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "来る",
+				"reading": "くる"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0044",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしは　三月に　__生まれました__。",
+		"choices": [
+			"うまれました",
+			"なまれました",
+			"うむれました",
+			"いまれました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "生まれました is read うまれました: was born. 生 is う in this verb; い and なま are its readings in other words (生きる, 生), so いまれました and なまれました are wrong. うむれました changes the まれ of the verb.",
+			"ja": "「生まれました」は「うまれました」と読みます。「生」はこのどうしでは「う」と読みます。「い」「なま」は「生きる」「生」などの読み方なので、「いまれました」「なまれました」はまちがいです。「うむれました」は「まれ」の音がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "生まれる",
+				"reading": "うまれる"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0045",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ねる　まえに　おふろに　__入って__　ください。",
+		"choices": [
+			"はいて",
+			"はって",
+			"かいって",
+			"はいって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "入って is read はいって: enter (here, take a bath). The verb is はいる, so its て form is はいって; はって drops the い, はいて drops the small っ, and かいって starts with the wrong sound.",
+			"ja": "「入って」は「はいって」と読みます。どうしは「はいる」なので、て形は「はいって」です。「はって」は「い」が、「はいて」は「っ」がありません。「かいって」は最初の音がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "入る",
+				"reading": "はいる"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0046",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ばんごはんの　あとで　おんがくを　__聞きます__。",
+		"choices": [
+			"ぎきます",
+			"きいきます",
+			"きぎます",
+			"ききます"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "聞きます is read ききます: listens. Neither き is voiced, so きぎます and ぎきます are wrong, and the verb has no long vowel, so きいきます is wrong.",
+			"ja": "「聞きます」は「ききます」と読みます。どちらの「き」もにごらないので、「きぎます」「ぎきます」はまちがいです。のばす音も入らないので、「きいきます」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "聞く",
+				"reading": "きく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0047",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "きのう、おもしろい　本を　__読みました__。",
+		"choices": [
+			"よびました",
+			"やみました",
+			"よみました",
+			"よんました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "読みました is read よみました: read (past). The verb is よむ, so よびました (called) and やみました (stopped) are other verbs, and よんました mixes the よんで form with ました.",
+			"ja": "「読みました」は「よみました」と読み、「読む（よむ）」のていねいなかこの形です。「よびました」「やみました」はちがうどうしです。「よんました」は「よんで」と「ました」をまぜた形で、ありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "読む",
+				"reading": "よむ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0048",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "えきで　せんせいに　__会いました__。",
+		"choices": [
+			"あいいました",
+			"おいました",
+			"かいました",
+			"あいました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "会いました is read あいました: met. 会 is あ in this verb; かいました is another verb (bought), and おいました changes the first sound. あいいました adds an extra い.",
+			"ja": "「会いました」は「あいました」と読み、「会う（あう）」のかこの形です。「かいました」はちがうどうしで、「おいました」は最初の音がちがいます。「あいいました」は「い」が一つ多いです。"
+		},
+		"tests": {
+			"word": {
+				"form": "会う",
+				"reading": "あう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0049",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "まいあさ　ぎゅうにゅうを　__飲みます__。",
+		"choices": [
+			"のみます",
+			"のびます",
+			"のまます",
+			"よみます"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "飲みます is read のみます: drinks. The verb is のむ; のびます (grows) and よみます (reads) are other verbs, and のまます is not a form of any verb.",
+			"ja": "「飲みます」は「のみます」と読み、「飲む（のむ）」のていねいな形です。「のびます」「よみます」はちがうどうしで、「のまます」という形はありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "飲む",
+				"reading": "のむ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0050",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "デパートで　くつを　__買いました__。",
+		"choices": [
+			"こいました",
+			"かいました",
+			"がいました",
+			"かいいました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "買いました is read かいました: bought. か is not voiced, so がいました is wrong. かいいました adds an extra い, and こいました changes the first sound.",
+			"ja": "「買いました」は「かいました」と読み、「買う（かう）」のかこの形です。「か」はにごらないので「がいました」はまちがいです。「かいいました」は「い」が一つ多く、「こいました」は最初の音がちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "買う",
+				"reading": "かう"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0051",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "せんせいが　まどの　ちかくに　__立って__　います。",
+		"choices": [
+			"だって",
+			"まって",
+			"たって",
+			"もって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "立って is read たって: standing. The verb is たつ and た is not voiced, so だって is wrong. まって (waiting) and もって (holding) are the て forms of other verbs.",
+			"ja": "「立って」は「たって」と読み、「立つ（たつ）」のて形です。「た」はにごらないので「だって」はまちがいです。「まって」「もって」は「まつ」「もつ」というちがうどうしのて形です。"
+		},
+		"tests": {
+			"word": {
+				"form": "立つ",
+				"reading": "たつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0052",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "なまえを　ペンで　__書いて__　ください。",
+		"choices": [
+			"かって",
+			"がいて",
+			"かきて",
+			"かいて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "書いて is read かいて: write (please write). The て form of かく is かいて, so かきて is wrong. か is not voiced, so がいて is wrong, and かって is the て form of other verbs.",
+			"ja": "「書いて」は「かいて」と読み、「書く（かく）」のて形です。「かく」のて形は「かいて」なので、「かきて」はまちがいです。「か」はにごらないので「がいて」も正しくありません。「かって」はほかのどうしのて形です。"
+		},
+		"tests": {
+			"word": {
+				"form": "書く",
+				"reading": "かく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0053",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "その　しゃしんを　__見せて__　ください。",
+		"choices": [
+			"みぜて",
+			"みせて",
+			"みさて",
+			"みいせて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "見せて is read みせて: show (please show me). せ is not voiced, so みぜて is wrong, and み is short, so みいせて is wrong. みさて changes せ to さ.",
+			"ja": "「見せて」は「みせて」と読み、「見せる（みせる）」のて形です。「せ」はにごらないので「みぜて」はまちがいです。「み」はのばさないので「みいせて」も、「せ」が「さ」になった「みさて」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "見せる",
+				"reading": "みせる"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0054",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あねの　かみは　とても　__長い__です。",
+		"choices": [
+			"なかい",
+			"ちょうい",
+			"ながあい",
+			"ながい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "長い is read ながい: long. が is voiced, so なかい is wrong, and there is no long vowel, so ながあい is wrong. ちょう is a reading of 長 in other words, not in this adjective.",
+			"ja": "「長い」は「ながい」と読みます。「が」はにごるので「なかい」はまちがいです。のばす音もないので、「ながあい」も正しくありません。「ちょう」はほかのことばでの「長」の読み方で、ここでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "長い",
+				"reading": "ながい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0055",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　レストランは　__高い__です。",
+		"choices": [
+			"だかい",
+			"たかい",
+			"たっかい",
+			"こうい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "高い is read たかい: expensive, high. た is not voiced, so だかい is wrong, and there is no small っ, so たっかい is wrong. こう is a reading of 高 in other words, not in this adjective.",
+			"ja": "「高い」は「たかい」と読みます。「た」はにごらないので「だかい」はまちがいです。「っ」も入らないので「たっかい」も正しくありません。「こう」はほかのことばでの「高」の読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "高い",
+				"reading": "たかい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0056",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__新しい__　くつを　かいました。",
+		"choices": [
+			"あだらしい",
+			"あたらしい",
+			"しんしい",
+			"あらたしい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "新しい is read あたらしい: new. あらたしい swaps the order of た and ら, and あだらしい voices た. しん is a reading of 新 in other words, not in this adjective.",
+			"ja": "「新しい」は「あたらしい」と読みます。「あらたしい」は「た」と「ら」の順番が反対で、「あだらしい」は「た」がにごっていて、まちがいです。「しん」はほかのことばでの「新」の読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "新しい",
+				"reading": "あたらしい"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0057",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__二月__は　とても　さむいです。",
+		"choices": [
+			"にげつ",
+			"にがつ",
+			"ふたがつ",
+			"にかつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "二月 is read にがつ: February. In the names of months 月 is the voiced がつ, so にげつ and にかつ are wrong. 二 is に here; ふた is used with つ (二つ), not with month names.",
+			"ja": "「二月」は「にがつ」と読みます。月の名前の「月」は「がつ」とにごるので、「にげつ」「にかつ」はまちがいです。「二」はここでは「に」で、「ふた」は「二つ」のような読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "二月",
+				"reading": "にがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0058",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__毎月__　かぞくに　てがみを　かきます。",
+		"choices": [
+			"まいがつ",
+			"まいづき",
+			"めいつき",
+			"まいつき"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "毎月 is read まいつき: every month. 月 is the unvoiced つき here, so まいづき is wrong; がつ is used for the names of months such as しがつ, not in this word. 毎 is まい, not めい.",
+			"ja": "「毎月」は「まいつき」と読みます。「月」はにごらない「つき」なので、「まいづき」はまちがいです。「がつ」は「しがつ」のような月の名前の読み方で、ここでは使いません。「毎」は「まい」で、「めい」ではありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "毎月",
+				"reading": "まいつき"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0059",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__六月__は　あめが　おおいです。",
+		"choices": [
+			"ろっがつ",
+			"ろくげつ",
+			"ろくかつ",
+			"ろくがつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "六月 is read ろくがつ: June. 六 does not become ろっ before が, so ろっがつ is wrong. In the names of months 月 is the voiced がつ, so ろくげつ and ろくかつ are wrong.",
+			"ja": "「六月」は「ろくがつ」と読みます。「が」の前で「ろっ」にはならないので、「ろっがつ」はまちがいです。月の名前の「月」は「がつ」とにごるので、「ろくげつ」「ろくかつ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "六月",
+				"reading": "ろくがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0060",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "いもうとの　たんじょうびは　__七月__です。",
+		"choices": [
+			"しちげつ",
+			"しちがつ",
+			"しつがつ",
+			"しちかつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "七月 is read しちがつ: July. 七 is しち, not しつ, and in the names of months 月 is がつ, so しちげつ and the unvoiced しちかつ are wrong.",
+			"ja": "「七月」は「しちがつ」と読みます。「七」は「しち」で、「しつ」ではありません。月の名前の「月」は「がつ」なので、「しちげつ」や、にごらない「しちかつ」はまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "七月",
+				"reading": "しちがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0061",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__八月__に　うみへ　いきます。",
+		"choices": [
+			"はっがつ",
+			"はちげつ",
+			"やがつ",
+			"はちがつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "八月 is read はちがつ: August. 八 keeps its full sound はち before が, so はっがつ is wrong. 月 is がつ in month names, not げつ, and や is the reading of 八 in words like 八つ, not here.",
+			"ja": "「八月」は「はちがつ」と読みます。「が」の前でも「はち」のままなので、「はっがつ」はまちがいです。月の名前では「月」は「がつ」で、「げつ」ではありません。「や」は「八つ（やっつ）」などの読み方で、ここでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "八月",
+				"reading": "はちがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0062",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "がっこうは　__九月__から　はじまります。",
+		"choices": [
+			"くがつ",
+			"きゅうがつ",
+			"くげつ",
+			"くかつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "九月 is read くがつ: September. Before 月, 九 is the short く, so きゅうがつ is wrong even though 九 is きゅう in many words. 月 is the voiced がつ in month names, so くげつ and くかつ are wrong.",
+			"ja": "「九月」は「くがつ」と読みます。「九」は「きゅう」と読むことも多いですが、月の名前では「く」なので、「きゅうがつ」はまちがいです。「月」は「がつ」とにごるので、「くげつ」「くかつ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "九月",
+				"reading": "くがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0063",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__十月__に　ともだちと　やまに　のぼります。",
+		"choices": [
+			"じゅうがつ",
+			"じゅっがつ",
+			"じゅうげつ",
+			"とおがつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "十月 is read じゅうがつ: October. 十 stays じゅう before が, so じゅっがつ is wrong, and 月 is がつ in month names, not げつ. とお is the reading of 十 in 十日 (とおか), not in the month name.",
+			"ja": "「十月」は「じゅうがつ」と読みます。「が」の前では「じゅっ」にならないので、「じゅっがつ」はまちがいです。月の名前の「月」は「がつ」で、「げつ」ではありません。「とお」は「十日（とおか）」の読み方で、ここでは使いません。"
+		},
+		"tests": {
+			"word": {
+				"form": "十月",
+				"reading": "じゅうがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0064",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "なつやすみは　__何月__からですか。",
+		"choices": [
+			"なにがつ",
+			"なんげつ",
+			"なんがつ",
+			"なんつき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "何月 is read なんがつ: which month. Before が, 何 is なん, not なに, so なにがつ is wrong. 月 is がつ, as in the names of months, so なんげつ and なんつき are wrong.",
+			"ja": "「何月」は「なんがつ」と読みます。「何」はここでは「なに」ではなく「なん」なので、「なにがつ」はまちがいです。「月」は月の名前と同じ「がつ」なので、「なんげつ」「なんつき」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "何月",
+				"reading": "なんがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0065",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　ほんは　__九百__えんです。",
+		"choices": [
+			"きゅうひゃく",
+			"くひゃく",
+			"きゅうびゃく",
+			"きゅうぴゃく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "九百 is read きゅうひゃく: nine hundred. With 百, 九 is きゅう, not く, so くひゃく is wrong. 百 does not change after きゅう, so きゅうびゃく and きゅうぴゃく are wrong.",
+			"ja": "「九百」は「きゅうひゃく」と読みます。「百」の前の「九」は「きゅう」で、「く」ではないので、「くひゃく」はまちがいです。「百」はかわらないので、「きゅうびゃく」「きゅうぴゃく」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "九百",
+				"reading": "きゅうひゃく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0066",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__三日__の　あさ、くにへ　かえります。",
+		"choices": [
+			"みか",
+			"みっか",
+			"さんにち",
+			"みつか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "三日 is read みっか: the third (of the month). The date has a small っ, so みか and みつか are wrong. さんにち is not how the date is read.",
+			"ja": "「三日」は「みっか」と読みます。小さい「っ」が入るので、「みか」「みつか」はまちがいです。日にちの「三日」を「さんにち」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "三日",
+				"reading": "みっか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0067",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__四日__は　ともだちの　たんじょうびです。",
+		"choices": [
+			"よんにち",
+			"よっが",
+			"よっか",
+			"しにち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "四日 is read よっか: the fourth. か is not voiced, so よっが is wrong. The date is not read with にち, so よんにち and しにち are wrong.",
+			"ja": "「四日」は「よっか」と読みます。「か」はにごらないので、「よっが」はまちがいです。日にちの「四日」は「にち」を使って読まないので、「よんにち」「しにち」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四日",
+				"reading": "よっか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0068",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__五日__に　テストが　あります。",
+		"choices": [
+			"いっか",
+			"ごにち",
+			"いつか",
+			"いつが"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "五日 is read いつか: the fifth. There is no small っ, so いっか is wrong, and か is not voiced, so いつが is wrong. The date is not read ごにち.",
+			"ja": "「五日」は「いつか」と読みます。小さい「っ」は入らないので、「いっか」はまちがいです。「か」はにごらないので「いつが」も正しくありません。日にちの「五日」を「ごにち」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "五日",
+				"reading": "いつか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0069",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "パーティーは　__七日__の　よるです。",
+		"choices": [
+			"なのか",
+			"ななか",
+			"しちか",
+			"なのが"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "七日 is read なのか: the seventh. The middle sound is の, not な, so ななか is wrong, and しちか mixes the reading しち with か. か is not voiced, so なのが is wrong.",
+			"ja": "「七日」は「なのか」と読みます。まん中は「な」ではなく「の」なので、「ななか」はまちがいです。「しちか」は「しち」と「か」をまぜた読み方です。「か」はにごらないので、「なのが」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "七日",
+				"reading": "なのか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0070",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__九日__から　りょこうに　でかけます。",
+		"choices": [
+			"くにち",
+			"ここのつ",
+			"ここのか",
+			"きゅうか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "九日 is read ここのか: the ninth. ここのつ is 九つ, the number of things, not the date. The date is not read くにち or きゅうか.",
+			"ja": "「九日」は「ここのか」と読みます。「ここのつ」は物の数の「九つ」で、日にちではありません。日にちの「九日」を「くにち」や「きゅうか」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "九日",
+				"reading": "ここのか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0071",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "おじいさんは　__十日__に　きます。",
+		"choices": [
+			"とうか",
+			"とおか",
+			"じゅっか",
+			"とおが"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "十日 is read とおか: the tenth. Its long vowel is written お (とおか), so とうか is wrong. か is not voiced (とおが is wrong), and the date is not read じゅっか.",
+			"ja": "「十日」は「とおか」と読みます。のばす音は「お」で書くので、「とうか」はまちがいです。「か」はにごらないので「とおが」も正しくありません。日にちの「十日」を「じゅっか」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "十日",
+				"reading": "とおか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0072",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__十四日__は　なんようびですか。",
+		"choices": [
+			"じゅうよんにち",
+			"じゅうよか",
+			"じゅうよっか",
+			"じゅうしにち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "十四日 is read じゅうよっか: the fourteenth. It ends like 四日 (よっか), with a small っ, so じゅうよか is wrong. The date is not read with にち, so じゅうよんにち and じゅうしにち are wrong.",
+			"ja": "「十四日」は「じゅうよっか」と読みます。「四日（よっか）」と同じで小さい「っ」が入るので、「じゅうよか」はまちがいです。「にち」を使って読まないので、「じゅうよんにち」「じゅうしにち」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "十四日",
+				"reading": "じゅうよっか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0073",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__二十日__に　あねが　かえって　きます。",
+		"choices": [
+			"はっか",
+			"はつか",
+			"はつが",
+			"にじゅうか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "二十日 is read はつか: the twentieth, a special reading. There is no small っ, so はっか is wrong, and か is not voiced, so はつが is wrong. にじゅうか reads the numbers one by one, which is not used for this date.",
+			"ja": "「二十日」は「はつか」と読む、とくべつな読み方です。小さい「っ」は入らないので「はっか」はまちがい、「か」はにごらないので「はつが」もまちがいです。「にじゅうか」という読み方はありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "二十日",
+				"reading": "はつか"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0074",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "テストは　__何日__ですか。",
+		"choices": [
+			"なんび",
+			"なんにち",
+			"なにひ",
+			"なんじつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "何日 is read なんにち: what day (of the month). 日 is にち here, so なんび and なんじつ are wrong, and 何 is なん, so なにひ is wrong.",
+			"ja": "「何日」は「なんにち」と読みます。「日」は「にち」なので、「なんび」「なんじつ」はまちがいです。「何」は「なん」と読むので、「なにひ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "何日",
+				"reading": "なんにち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0075",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "まいにち　__四時__に　うちへ　かえります。",
+		"choices": [
+			"よんじ",
+			"しじ",
+			"よじ",
+			"よっじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "四時 is read よじ: four o'clock. With 時, 四 is the short よ, so よんじ is wrong, and し is not used, so しじ is wrong. There is no small っ (よっじ is wrong).",
+			"ja": "「四時」は「よじ」と読みます。「時」の前では「四」は「よ」なので、「よんじ」はまちがいです。「し」とも読まないので「しじ」も正しくありません。小さい「っ」も入りません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四時",
+				"reading": "よじ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0076",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あさ　__七時__に　おきます。",
+		"choices": [
+			"しっちじ",
+			"しちじ",
+			"しちし",
+			"しつじ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "七時 is read しちじ: seven o'clock. 時 is the voiced じ, so しちし is wrong. 七 is しち with no small っ (しっちじ is wrong); しつじ is a different word (butler).",
+			"ja": "「七時」は「しちじ」と読みます。「時」は「じ」とにごるので、「しちし」はまちがいです。「七」は「しち」で、小さい「っ」は入りません。「しつじ」はべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "七時",
+				"reading": "しちじ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0077",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "えいがは　四時__半__に　はじまります。",
+		"choices": [
+			"ばん",
+			"ぱん",
+			"なか",
+			"はん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "半 is read はん: half, as in 四時半 (half past four). It is not voiced after じ, so ばん and ぱん are wrong. なか is the reading of 中, not 半.",
+			"ja": "「半」は「はん」と読みます。「四時半」は四時三十分のことです。「じ」のあとでもにごらないので、「ばん」「ぱん」はまちがいです。「なか」は「中」の読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "半",
+				"reading": "はん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0078",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "えきまで　あるいて　__六分__です。",
+		"choices": [
+			"ろくふん",
+			"ろくぷん",
+			"ろっぷん",
+			"ろっふん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "六分 is read ろっぷん: six minutes. 六 becomes ろっ and 分 becomes ぷん, so ろくふん, ろくぷん and ろっふん each get one of the two changes wrong.",
+			"ja": "「六分」は「ろっぷん」と読みます。「六」は「ろっ」に、「分」は「ぷん」にかわります。「ろくふん」「ろくぷん」「ろっふん」は、どちらかがちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "六分",
+				"reading": "ろっぷん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0079",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "バスは　あと　__何分__で　きますか。",
+		"choices": [
+			"なんふん",
+			"なにぷん",
+			"なんぷん",
+			"なんぶん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "何分 is read なんぷん: how many minutes. After ん, 分 is ぷん with a small circle, so なんふん and なんぶん are wrong. 何 is なん here, not なに.",
+			"ja": "「何分」は「なんぷん」と読みます。「ん」のあとの「分」は「ぷん」になるので、「なんふん」「なんぶん」はまちがいです。「何」はここでは「なに」ではなく「なん」です。"
+		},
+		"tests": {
+			"word": {
+				"form": "何分",
+				"reading": "なんぷん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0080",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "いすの　__下__に　かばんを　おいて　ください。",
+		"choices": [
+			"しだ",
+			"した",
+			"げ",
+			"か"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "下 on its own is read した: under, below. た is not voiced (しだ is wrong). げ and か are readings used in compounds, not for the word on its own.",
+			"ja": "「下」は一字のとき「した」と読みます。「た」はにごらないので、「しだ」はまちがいです。「げ」「か」はほかの字といっしょのときの読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "下",
+				"reading": "した"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0081",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　ノートは　__三百__えんです。",
+		"choices": [
+			"さんひゃく",
+			"さんぴゃく",
+			"さんばく",
+			"さんびゃく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "三百 is read さんびゃく: three hundred. After さん, 百 becomes the voiced びゃく, so さんひゃく and さんぴゃく are wrong, and さんばく drops the small ゃ.",
+			"ja": "「三百」は「さんびゃく」と読みます。「さん」のあとの「百」は「びゃく」とにごるので、「さんひゃく」「さんぴゃく」はまちがいです。「さんばく」は小さい「ゃ」がありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "三百",
+				"reading": "さんびゃく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0082",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__四百__えんの　きってを　かいました。",
+		"choices": [
+			"よんびゃく",
+			"よんひゃく",
+			"よんぴゃく",
+			"しひゃく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "四百 is read よんひゃく: four hundred. Unlike 三百, 百 stays ひゃく here, so よんびゃく and よんぴゃく are wrong. 四 is よん, not し, with 百.",
+			"ja": "「四百」は「よんひゃく」と読みます。「三百」とちがって「百」はかわらないので、「よんびゃく」「よんぴゃく」はまちがいです。「百」の前の「四」は「よん」で、「し」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四百",
+				"reading": "よんひゃく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0083",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　ペンは　__八百__えんです。",
+		"choices": [
+			"はっぴゃく",
+			"はちひゃく",
+			"はっひゃく",
+			"はちびゃく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "八百 is read はっぴゃく: eight hundred. 八 becomes はっ and 百 becomes ぴゃく, so はちひゃく, はっひゃく and はちびゃく each miss one of these changes.",
+			"ja": "「八百」は「はっぴゃく」と読みます。「八」は「はっ」に、「百」は「ぴゃく」にかわります。「はちひゃく」「はっひゃく」「はちびゃく」は、どちらかがちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "八百",
+				"reading": "はっぴゃく"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0084",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "くつは　__八千__えんでした。",
+		"choices": [
+			"はちぜん",
+			"はっぜん",
+			"はっせん",
+			"はせん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "八千 is read はっせん: eight thousand. 八 becomes はっ with a small っ (はせん is wrong), and 千 stays the unvoiced せん, so はちぜん and はっぜん are wrong.",
+			"ja": "「八千」は「はっせん」と読みます。「八」は小さい「っ」が入って「はっ」になるので、「はせん」はまちがいです。「千」は「せん」のままでにごらないので、「はちぜん」「はっぜん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "八千",
+				"reading": "はっせん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0085",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　かばんは　__六千__えんでした。",
+		"choices": [
+			"ろくせん",
+			"ろっせん",
+			"ろくぜん",
+			"むせん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "六千 is read ろくせん: six thousand. 六 does not become ろっ before せん (ろっせん is wrong), and 千 stays the unvoiced せん, so ろくぜん is wrong. む is used with つ (六つ), not here.",
+			"ja": "「六千」は「ろくせん」と読みます。「せん」の前で「ろっ」にはならないので、「ろっせん」はまちがいです。「千」はにごらないので「ろくぜん」も正しくありません。「む」は「六つ」のような読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "六千",
+				"reading": "ろくせん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0086",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "わたしの　かぞくは　__四人__です。",
+		"choices": [
+			"よんにん",
+			"しにん",
+			"よっにん",
+			"よにん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "四人 is read よにん: four people. With 人, 四 is the short よ, so よんにん is wrong; し is not used (しにん is wrong), and there is no small っ.",
+			"ja": "「四人」は「よにん」と読みます。「人」の前の「四」は「よ」なので、「よんにん」はまちがいです。「し」とも読まず、小さい「っ」も入らないので、「しにん」「よっにん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四人",
+				"reading": "よにん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0087",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "クラスに　がくせいが　__何人__　いますか。",
+		"choices": [
+			"なんじん",
+			"なににん",
+			"なんひと",
+			"なんにん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "何人 is read なんにん: how many people. When counting people, 人 is にん, so なんじん and なんひと are wrong, and 何 is なん, not なに.",
+			"ja": "「何人」は「なんにん」と読みます。人の数を聞くときの「人」は「にん」なので、「なんじん」「なんひと」はまちがいです。「何」は「なん」と読むので、「なににん」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "何人",
+				"reading": "なんにん"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0088",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "りんごを　__一つ__　ください。",
+		"choices": [
+			"ひとつ",
+			"いちつ",
+			"ひとっつ",
+			"ひどつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "一つ is read ひとつ: one (thing). With つ, 一 is ひと, not いち, so いちつ is wrong. There is no small っ (ひとっつ is wrong), and と is not voiced (ひどつ is wrong).",
+			"ja": "「一つ」は「ひとつ」と読みます。「つ」の前の「一」は「ひと」で、「いち」ではないので、「いちつ」はまちがいです。小さい「っ」は入らず、「と」もにごらないので、「ひとっつ」「ひどつ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "一つ",
+				"reading": "ひとつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0089",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "たまごを　__四つ__　かいました。",
+		"choices": [
+			"よんつ",
+			"しつ",
+			"よっづ",
+			"よっつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "四つ is read よっつ: four (things). It has a small っ, so よんつ is wrong, and し is not used (しつ is wrong). つ is not voiced, so よっづ is wrong.",
+			"ja": "「四つ」は「よっつ」と読みます。小さい「っ」が入るので、「よんつ」はまちがいです。「し」とは読まないので「しつ」、「つ」はにごらないので「よっづ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "四つ",
+				"reading": "よっつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0090",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "さらの　うえに　おかしが　__九つ__　あります。",
+		"choices": [
+			"きゅうつ",
+			"ここのか",
+			"くつ",
+			"ここのつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "九つ is read ここのつ: nine (things). ここのか is 九日, the ninth day, not a number of things. きゅう and く are not used with つ, so きゅうつ and くつ are wrong (くつ is the word for shoes).",
+			"ja": "「九つ」は「ここのつ」と読みます。「ここのか」は日にちの「九日」で、物の数ではありません。「つ」の前では「きゅう」「く」と読まないので、「きゅうつ」「くつ」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "九つ",
+				"reading": "ここのつ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0091",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__月曜日__は　あさから　しごとです。",
+		"choices": [
+			"がつようび",
+			"げつようび",
+			"つきようび",
+			"げっようび"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "月曜日 is read げつようび: Monday. 月 is げつ here; がつ is for month names, and つき is the word for the moon, so がつようび and つきようび are wrong. There is no small っ (げっようび is wrong).",
+			"ja": "「月曜日」は「げつようび」と読みます。ここでは「月」は「げつ」です。「がつ」は月の名前、「つき」は空の月の読み方なので、「がつようび」「つきようび」はまちがいです。小さい「っ」も入りません。"
+		},
+		"tests": {
+			"word": {
+				"form": "月曜日",
+				"reading": "げつようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0092",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__火曜日__に　びょういんへ　いきます。",
+		"choices": [
+			"かようび",
+			"ひようび",
+			"がようび",
+			"かいようび"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "火曜日 is read かようび: Tuesday. 火 is か here; ひ is the word for fire, so ひようび is wrong. か is not voiced and not long, so がようび and かいようび are wrong.",
+			"ja": "「火曜日」は「かようび」と読みます。ここでは「火」は「か」で、「ひ」ではないので「ひようび」はまちがいです。「か」はにごらず、のばさないので、「がようび」「かいようび」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "火曜日",
+				"reading": "かようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0093",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "としょかんは　__水曜日__が　やすみです。",
+		"choices": [
+			"みずようび",
+			"すようび",
+			"ずいようび",
+			"すいようび"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "水曜日 is read すいようび: Wednesday. 水 is すい here; みず is the word for water, so みずようび is wrong. すようび drops the い, and す is not voiced (ずいようび is wrong).",
+			"ja": "「水曜日」は「すいようび」と読みます。ここでは「水」は「すい」で、「みず」ではないので「みずようび」はまちがいです。「すようび」は「い」がなく、「す」はにごらないので「ずいようび」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "水曜日",
+				"reading": "すいようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0094",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__木曜日__の　ごご、ともだちと　あいます。",
+		"choices": [
+			"きようび",
+			"ぼくようび",
+			"もっようび",
+			"もくようび"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "木曜日 is read もくようび: Thursday. 木 is もく here; き is the word for tree, so きようび is wrong (it sounds like a different word). ぼく is wrong, and there is no small っ (もっようび is wrong).",
+			"ja": "「木曜日」は「もくようび」と読みます。ここでは「木」は「もく」で、「き」ではないので「きようび」はまちがいです。「ぼく」とは読まず、小さい「っ」も入らないので、「ぼくようび」「もっようび」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "木曜日",
+				"reading": "もくようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0095",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__金曜日__の　よる、パーティーが　あります。",
+		"choices": [
+			"かねようび",
+			"ぎんようび",
+			"きんようび",
+			"こんようび"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "金曜日 is read きんようび: Friday. 金 is きん here; かね is the word for money, so かねようび is wrong. きん is not voiced (ぎんようび is wrong), and こん is not a reading used here.",
+			"ja": "「金曜日」は「きんようび」と読みます。ここでは「金」は「きん」で、お金の「かね」ではないので「かねようび」はまちがいです。「き」はにごらないので「ぎんようび」、「こんようび」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "金曜日",
+				"reading": "きんようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0096",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "きょうは　__何曜日__ですか。",
+		"choices": [
+			"なんようび",
+			"なにようび",
+			"なんようひ",
+			"なによび"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "何曜日 is read なんようび: what day of the week. 何 is なん here, so なにようび is wrong. 日 is the voiced び (なんようひ is wrong), and なによび drops sounds.",
+			"ja": "「何曜日」は「なんようび」と読みます。ここでは「何」は「なん」なので、「なにようび」はまちがいです。「日」は「び」とにごるので「なんようひ」もまちがいです。「なによび」は音がたりません。"
+		},
+		"tests": {
+			"word": {
+				"form": "何曜日",
+				"reading": "なんようび"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0097",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "こうえんで　__女の子__が　あそんで　います。",
+		"choices": [
+			"おなのこ",
+			"おんなのご",
+			"おんなのし",
+			"おんなのこ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "女の子 is read おんなのこ: girl. 女 is おんな with ん, so おなのこ is wrong. 子 is the unvoiced こ here, so おんなのご is wrong, and し is not a reading used in this word.",
+			"ja": "「女の子」は「おんなのこ」と読みます。「女」は「おんな」で「ん」が入るので、「おなのこ」はまちがいです。「子」はにごらない「こ」なので「おんなのご」もまちがいです。「し」とも読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "女の子",
+				"reading": "おんなのこ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0098",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__父__は　ぎんこうで　はたらいて　います。",
+		"choices": [
+			"ちぢ",
+			"ふ",
+			"しち",
+			"ちち"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "父 is read ちち: (my) father. The second ち is not voiced, so ちぢ is wrong. ふ is the reading of 父 only in compounds, and しち is the reading of 七.",
+			"ja": "「父」は「ちち」と読みます。二つ目の「ち」はにごらないので、「ちぢ」はまちがいです。「ふ」はほかの字といっしょのときの読み方で、一字のときは使いません。「しち」は「七」の読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "父",
+				"reading": "ちち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0099",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__母__は　りょうりが　じょうずです。",
+		"choices": [
+			"はば",
+			"はは",
+			"ぼ",
+			"はあ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "母 is read はは: (my) mother. The second は is not voiced (はば is wrong) and is a full は, not a long vowel (はあ is wrong). ぼ is used only in compounds.",
+			"ja": "「母」は「はは」と読みます。二つ目の「は」はにごらず、のばす音でもないので、「はば」「はあ」はまちがいです。「ぼ」はほかの字といっしょのときの読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "母",
+				"reading": "はは"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0100",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あの　__人__は　だれですか。",
+		"choices": [
+			"ひと",
+			"じん",
+			"にん",
+			"ひど"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "人 on its own is read ひと: person. じん (as in 日本人) and にん (as in 三人) are readings used in compounds, and と is not voiced (ひど is wrong).",
+			"ja": "「人」は一字のとき「ひと」と読みます。「じん」「にん」は「日本人」「三人」のように、ほかの字といっしょのときの読み方です。「と」はにごらないので、「ひど」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "人",
+				"reading": "ひと"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0101",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "こんやは　__月__が　とても　きれいです。",
+		"choices": [
+			"げつ",
+			"つき",
+			"がつ",
+			"つぎ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "月 on its own is read つき: the moon. げつ and がつ are used in compounds such as 月曜日 and 四月. つぎ (next) has a voiced ぎ and is another word.",
+			"ja": "「月」は一字のとき「つき」と読み、空の月のことです。「げつ」「がつ」は「月曜日」「四月」のような読み方です。「つぎ」は「ぎ」がにごっていて、べつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "月",
+				"reading": "つき"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0102",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今__　なんじですか。",
+		"choices": [
+			"いま",
+			"こん",
+			"きん",
+			"いみ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "今 on its own is read いま: now. こん is the reading in compounds such as 今週, きん is not a reading of 今, and いみ (meaning) is a different word.",
+			"ja": "「今」は一字のとき「いま」と読みます。「こん」は「今週」のような読み方です。「きん」とは読まず、「いみ」はべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "今",
+				"reading": "いま"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0103",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "こどもの　__時__、よく　かわで　あそびました。",
+		"choices": [
+			"とき",
+			"じ",
+			"どき",
+			"とけ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "時 is read とき here: the time when, as in こどものとき (when I was a child). じ is used for o'clock (四時), and と is not voiced (どき is wrong). とけ is not a reading.",
+			"ja": "「時」はここでは「とき」と読みます。「じ」は「四時」のように時間を言うときの読み方です。「と」はにごらないので「どき」はまちがいで、「とけ」とも読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "時",
+				"reading": "とき"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0104",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "いま　いそがしいので、__後__で　でんわします。",
+		"choices": [
+			"あど",
+			"あと",
+			"ご",
+			"こう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "後 is read あと in あとで: later. と is not voiced (あど is wrong). ご and こう are readings used in compounds such as 午後, not in あとで.",
+			"ja": "「後」は「あとで」のとき「あと」と読みます。「と」はにごらないので、「あど」はまちがいです。「ご」「こう」は「午後」のように、ほかの字といっしょのときの読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "後",
+				"reading": "あと"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0105",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ごはんの　まえに　__手__を　あらいましょう。",
+		"choices": [
+			"で",
+			"しゅ",
+			"て",
+			"た"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手 is read て: hand. It is not voiced (で is wrong). しゅ is a reading used in compounds, and た is the reading of 田.",
+			"ja": "「手」は「て」と読みます。にごらないので、「で」はまちがいです。「しゅ」はほかの字といっしょのときの読み方で、「た」は「田」の読み方です。"
+		},
+		"tests": {
+			"word": {
+				"form": "手",
+				"reading": "て"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0106",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__口__を　おおきく　あけて　ください。",
+		"choices": [
+			"ぐち",
+			"こう",
+			"くち",
+			"くつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "口 on its own is read くち: mouth. It becomes ぐち only after another word, as in 出口, so ぐち is wrong here. こう is a compound reading, and くつ (shoes) is a different word.",
+			"ja": "「口」は一字のとき「くち」と読みます。「ぐち」は「出口」のように前にことばがあるときだけなので、ここではまちがいです。「こう」はほかの字といっしょのときの読み方で、「くつ」はべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "口",
+				"reading": "くち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0107",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "あの　__店__の　パンは　おいしいです。",
+		"choices": [
+			"みぜ",
+			"てん",
+			"みそ",
+			"みせ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "店 on its own is read みせ: shop. せ is not voiced (みぜ is wrong). てん is the reading in compounds, and みそ (miso) is a different word.",
+			"ja": "「店」は一字のとき「みせ」と読みます。「せ」はにごらないので、「みぜ」はまちがいです。「てん」はほかの字といっしょのときの読み方で、「みそ」はべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "店",
+				"reading": "みせ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0108",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この　__道__を　まっすぐ　いって　ください。",
+		"choices": [
+			"みぢ",
+			"どう",
+			"みち",
+			"まち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "道 on its own is read みち: road, street. ち is not voiced (みぢ is wrong). どう is a compound reading, and まち (town) is a different word.",
+			"ja": "「道」は一字のとき「みち」と読みます。「ち」はにごらないので、「みぢ」はまちがいです。「どう」はほかの字といっしょのときの読み方で、「まち」はべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "道",
+				"reading": "みち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0109",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__駅__まで　あるいて　いきます。",
+		"choices": [
+			"えき",
+			"えぎ",
+			"いき",
+			"えっき"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "駅 is read えき: station. き is not voiced (えぎ is wrong), the first sound is え, not い (いき is wrong), and there is no small っ (えっき is wrong).",
+			"ja": "「駅」は「えき」と読みます。「き」はにごらないので「えぎ」、はじめの音は「え」なので「いき」はまちがいです。小さい「っ」も入らないので、「えっき」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "駅",
+				"reading": "えき"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0110",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ぎんこうの　__前__で　まって　います。",
+		"choices": [
+			"まえ",
+			"ぜん",
+			"まい",
+			"めえ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "前 on its own is read まえ: in front of. ぜん is a compound reading (午前), まい is the reading of 毎, and めえ is not a reading.",
+			"ja": "「前」は一字のとき「まえ」と読みます。「ぜん」は「午前」のような読み方で、「まい」は「毎」の読み方です。「めえ」とも読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "前",
+				"reading": "まえ"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0111",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__北口__で　あいましょう。",
+		"choices": [
+			"きたくち",
+			"きたぐち",
+			"ほくぐち",
+			"きたこう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "北口 is read きたぐち: north exit. 口 becomes the voiced ぐち after きた, so きたくち is wrong. 北 is きた here, not ほく, and 口 is not こう in this word.",
+			"ja": "「北口」は「きたぐち」と読みます。「きた」のあとの「口」は「ぐち」とにごるので、「きたくち」はまちがいです。「北」はここでは「ほく」ではなく「きた」、「口」は「こう」ではありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "北口",
+				"reading": "きたぐち"
+			}
+		}
+	},
+	{
+		"id": "n5-kanji-reading-0112",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "まいあさ　八時に　うちを　__出ます__。",
+		"choices": [
+			"だます",
+			"てます",
+			"でます",
+			"でいます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "出ます is the polite form of 出る (でる): to leave. だ is the reading in 出す (だします), so だます is wrong (and だます is another verb). で is voiced (てます is wrong), and でいます adds a sound.",
+			"ja": "「出ます」は「出る（でる）」のていねいな形で、「でます」と読みます。「だ」は「出す（だします）」の読み方なので、「だます」はまちがいです。「で」はにごるので「てます」もまちがいで、「でいます」は音がよけいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "出る",
+				"reading": "でる"
+			}
+		}
+	}
+]

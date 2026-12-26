@@ -7,7 +7,9 @@ its tile on the Study place (**Mistake notebook**, with how many items there are
 
 - A **flashcard** you answered **Again** (in a study session, or a course lesson's first review).
 - A **drill item** you answered wrong (tone pairs, conjugation, measure words, counters, look-alike characters, the
-  Russian noun gender, aspect pairs and case endings, the Portuguese noun gender, plurals and verb forms).
+  Russian noun gender, aspect pairs and case endings, the Portuguese and Spanish noun gender, plurals and verb forms, the Malay verb prefixes and
+  counting words, the Korean particles, polite forms and numbers, the German cases, plurals, adjective endings, separable verbs and
+  word order).
 - A **grammar point** whose lesson or review run scored below 80 %.
 - A **course lesson** whose check scored below 80 %, a **unit test** or a **section exam** you did not pass. A test
   taken early to skip ahead, and a placement exam ("Find your place"), are not mistakes.

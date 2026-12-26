@@ -276,6 +276,7 @@ export interface ApiAnswers {
 	'GET /api/admin/health': {
 		report: DoctorReport;
 		repairing: string[];
+		pending: string[];
 	};
 	'POST /api/admin/health/repair': {
 		repair: string;
@@ -812,6 +813,7 @@ export interface ApiAnswers {
 	'PUT /api/challenges/{id}/me': void;
 	'POST /api/challenges/{id}/seen': void;
 	'POST /api/client-errors': void;
+	'GET /api/collocation-packs': CollocationPackBody[];
 	'GET /api/component-packs': ComponentPackBody[];
 	'GET /api/corrections/mine': {
 		corrections: CorrectionsItem[];
@@ -829,6 +831,7 @@ export interface ApiAnswers {
 		sentences: DictationSentence[];
 	};
 	'GET /api/dictionaries': DictionaryBody[];
+	'POST /api/drills/collocations/words': CollocationDrillAnswer;
 	'POST /api/drills/conjugation/words': {
 		words: DrillWord[];
 	};
@@ -844,6 +847,7 @@ export interface ApiAnswers {
 	'GET /api/entries/{id}': EntryResponse;
 	'PUT /api/entries/{id}': EntryResponse;
 	'GET /api/entries/{id}/chars': EntryBase[];
+	'GET /api/entries/{id}/collocations': CollocationsAnswer;
 	'GET /api/entries/{id}/compounds': {
 		compounds: CompoundGroup[];
 	};
@@ -852,6 +856,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/examples': GenerationResult;
 	'DELETE /api/entries/{id}/examples/{draftId}': void;
 	'POST /api/entries/{id}/examples/{draftId}/keep': Sentence;
+	'GET /api/entries/{id}/families': FamiliesAnswer;
 	'GET /api/entries/{id}/glyph-forms': GlyphFormsAnswer;
 	'GET /api/entries/{id}/homophones': {
 		homophones: CompoundWord[];
@@ -859,6 +864,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/mnemonic': MnemonicAnswer;
 	'GET /api/entries/{id}/origin': OriginAnswer;
 	'GET /api/entries/{id}/pitch': PitchAnswer;
+	'GET /api/entries/{id}/sayings': EntrySayingsAnswer;
 	'POST /api/entries/{id}/sentences': Sentence;
 	'DELETE /api/entries/{id}/sentences/{sentenceId}': void;
 	'PUT /api/entries/{id}/sentences/{sentenceId}/translation': Sentence;
@@ -875,12 +881,19 @@ export interface ApiAnswers {
 	'DELETE /api/events/lookups': {
 		deleted: number;
 	};
+	'GET /api/exam-packs': {
+		packs: ExamPackBody[];
+	};
+	'POST /api/exam-packs/words': ExamWordsBody;
+	'GET /api/exam-packs/{id}': ExamPackItemsBody;
+	'POST /api/exams/tutor': ExamTutorAnswer;
 	'POST /api/export/cards': {
 		url: string;
 		expiresInSeconds: number;
 		cards: number;
 		csvOnly: number;
 	};
+	'GET /api/family-packs': FamilyPackBody[];
 	'GET /api/features': Switch[];
 	'PUT /api/features/{id}': Switch;
 	'GET /api/fonts': FontsBody;
@@ -1206,6 +1219,10 @@ export interface ApiAnswers {
 	'GET /api/origin-packs': OriginPackBody[];
 	'GET /api/packages': DatapkgCatalogue;
 	'GET /api/people/{id}': PersonAnswer;
+	'GET /api/phrasebooks': {
+		packs: PhrasebookPackBody[];
+	};
+	'GET /api/phrasebooks/{id}': PhrasebookBody;
 	'GET /api/pitch-packs': PitchPackBody[];
 	'GET /api/problem-reports': {
 		reports: OwnReport[];
@@ -1237,6 +1254,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/explain': ExplainAnswer;
 	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
@@ -1265,6 +1283,8 @@ export interface ApiAnswers {
 		warnings: Warning[];
 	};
 	'POST /api/safety/warnings/{id}/seen': void;
+	'GET /api/saying-packs': SayingPackBody[];
+	'GET /api/sayings': SayingsPage;
 	'GET /api/schemes': Scheme[];
 	'GET /api/schemes/{id}/entries': EntryBase[];
 	'GET /api/search': SearchHit[];
@@ -1857,6 +1877,9 @@ export interface ApiBodies {
 		notice: string;
 	};
 	'POST /api/client-errors': ClienterrorReport;
+	'POST /api/drills/collocations/words': {
+		ids: number[];
+	};
 	'POST /api/drills/conjugation/words': {
 		ids: number[];
 	};
@@ -1886,6 +1909,19 @@ export interface ApiBodies {
 	};
 	'POST /api/entries/{id}/shared-notes': SharedNoteBody;
 	'POST /api/events/batch': EventBatch;
+	'POST /api/exam-packs/words': {
+		language: string;
+		words: {
+			form: string;
+			reading?: string;
+		}[];
+	};
+	'POST /api/exams/tutor': {
+		language: string;
+		level: string;
+		facts: string[];
+		explanationLanguage?: string;
+	};
 	'PUT /api/features/{id}': {
 		enabled: boolean | null;
 	};
@@ -2139,6 +2175,12 @@ export interface ApiBodies {
 		quote: string;
 		answer: string;
 		explanationLanguage?: string;
+	};
+	'POST /api/reader/explain': {
+		language: string;
+		sentence: string;
+		explanationLanguage?: string;
+		again?: boolean;
 	};
 	'POST /api/reader/story': {
 		workspaceId: number;
@@ -3037,6 +3079,48 @@ export interface CoachAnswer {
 	text: string;
 }
 
+export interface CollocationBody {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+}
+
+export interface CollocationDrillAnswer {
+	words: CollocationDrillWord[];
+}
+
+export interface CollocationDrillPhrase {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+	choices: string[];
+}
+
+export interface CollocationDrillWord {
+	id: number;
+	word: string;
+	language: string;
+	collocations: CollocationDrillPhrase[];
+}
+
+export interface CollocationPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface CollocationsAnswer {
+	collocations: CollocationBody[];
+	total: number;
+	source: PackCredit | null;
+}
+
 export interface Colors {
 	chrome: string;
 	panel: string;
@@ -3089,7 +3173,17 @@ export interface CompoundWord {
 export interface ComprehensionAnswer {
 	provider: string;
 	model: string;
-	questions: Question[];
+	questions: ComprehensionQuestion[];
+}
+
+export interface ComprehensionQuestion {
+	kind: string;
+	question: string;
+	translation: string;
+	options: string[];
+	correct: number | null;
+	answer: string;
+	quote: string;
 }
 
 export interface ConjugationReading {
@@ -3224,6 +3318,9 @@ export interface CoursesPack {
 	attribution: string;
 	notice: string;
 	title: Record<string, string>;
+	kind: string;
+	about: Record<string, string>;
+	mark: string;
 }
 
 export interface CredentialDescriptor {
@@ -3268,6 +3365,7 @@ export interface DashboardAnswer {
 	usage: DashboardDay[];
 	storage: DashboardStorage | null;
 	health: Summary;
+	healthRecent: boolean;
 	jobs: DashboardJobs;
 	sinceStart: DashboardSinceStart;
 	queues: Queues;
@@ -3623,6 +3721,10 @@ export interface EntryResponse {
 	grammar: WordLesson[];
 }
 
+export interface EntrySayingsAnswer {
+	sayings: SayingBody[];
+}
+
 export interface EventBatch {
 	events: StudyEvent[];
 }
@@ -3631,6 +3733,95 @@ export interface EventsPage {
 	events: unknown[];
 	more: boolean;
 	next: string | null;
+}
+
+export interface ExamPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	level: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	minutes: number;
+	shortMinutes: number;
+	scoring: string;
+	types: ExamPaperTypeBody[];
+}
+
+export interface ExamPackItemsBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	level: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	minutes: number;
+	shortMinutes: number;
+	scoring: string;
+	types: ExamPaperTypeBody[];
+	items: ExampacksItem[];
+}
+
+export interface ExamPaperTypeBody {
+	type: string;
+	section: string;
+	items: number;
+	short: number;
+	instruction: Record<string, string>;
+	available: number;
+}
+
+export interface ExamTutorAnswer {
+	provider: string;
+	model: string;
+	text: string;
+}
+
+export interface ExamWordsBody {
+	entries: (DeckEntryBody | null)[];
+}
+
+export interface ExampacksItem {
+	id: string;
+	section: string;
+	type: string;
+	stem?: string;
+	choices?: string[];
+	answer?: number;
+	order?: number[];
+	accept?: string[];
+	explanation?: Record<string, string>;
+	tests?: Tests;
+	passage?: Passage;
+	bank?: string[];
+	questions?: ExampacksQuestion[];
+}
+
+export interface ExampacksQuestion {
+	id: string;
+	stem: string;
+	choices?: string[];
+	answer?: number;
+	order?: number[];
+	accept?: string[];
+	explanation: Record<string, string>;
+	tests?: Tests;
+}
+
+export interface ExampacksText {
+	label?: string;
+	text: string;
+}
+
+export interface ExampacksWord {
+	form: string;
+	reading?: string;
 }
 
 export interface ExamplesView {
@@ -3678,6 +3869,23 @@ export interface Expansion {
 	reading: SearchReading | null;
 }
 
+export interface ExplainAnswer {
+	translation: string;
+	words: ExplainWord[];
+	grammar: GrammarPoint[];
+	provider: string;
+	model: string;
+	createdAt: string;
+	saved: boolean;
+}
+
+export interface ExplainWord {
+	text: string;
+	reading: string;
+	meaning: string;
+	role: string;
+}
+
 export interface ExportDictionary {
 	packId: string;
 	name: string;
@@ -3711,6 +3919,39 @@ export interface Facts {
 	goal: GoalFacts;
 	streak: StreakFacts;
 	vacation: string[];
+}
+
+export interface FamiliesAnswer {
+	families: FamilyBody[];
+}
+
+export interface FamilyBody {
+	root: FamilyWord;
+	words: FamilyWord[];
+	total: number;
+	source: FamilySource;
+}
+
+export interface FamilyPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface FamilySource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface FamilyWord {
+	word: string;
+	from: string;
+	entry: CompoundWord | null;
 }
 
 export interface FeedAnswer {
@@ -3967,9 +4208,18 @@ export interface GradedEntry {
 	kind: string;
 	title: string;
 	length: number;
+	chapters: number;
 	names: string[];
 	glosses: Gloss[];
+	questions: GradedQuestion[][];
 	humanReviewed: boolean;
+}
+
+export interface GradedQuestion {
+	question: string;
+	meaning: string;
+	options: Option[];
+	answer: number;
 }
 
 export interface GradedRef {
@@ -3977,6 +4227,7 @@ export interface GradedRef {
 	level: number;
 	levelName: string;
 	bookId: number | null;
+	chapter: number;
 }
 
 export interface GrammarExample {
@@ -4003,6 +4254,14 @@ export interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+
+export interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 
 export interface GroupDashboardAnswer {
@@ -4857,6 +5116,11 @@ export interface OffsiteView {
 	runs: RunRecord[];
 }
 
+export interface Option {
+	text: string;
+	meaning: string;
+}
+
 export interface OriginAnswer {
 	origin: OriginBody | null;
 }
@@ -4997,6 +5261,12 @@ export interface OwnThemesBody {
 	limit: number;
 }
 
+export interface PackCredit {
+	packId: string;
+	name: string;
+	license: string;
+}
+
 export interface PackInfo {
 	packId: string;
 	name: string;
@@ -5016,6 +5286,10 @@ export interface PageSet {
 	translations: BrandingText[];
 	updatedAt: string | null;
 	version: number;
+}
+
+export interface Passage {
+	texts: ExampacksText[];
 }
 
 export interface Passkey {
@@ -5067,6 +5341,43 @@ export interface PersonSpent {
 	name: string;
 	spent: Spent;
 	limits: Effective;
+}
+
+export interface Phrase {
+	text: string;
+	reading: string;
+	translation: Record<string, string>;
+	note?: Record<string, string>;
+	hear?: boolean;
+}
+
+export interface PhrasebookBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
+	situations: Situation[];
+}
+
+export interface PhrasebookPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
 }
 
 export interface PictureJSON {
@@ -5364,16 +5675,6 @@ export interface PushResult {
 	skipped: SkippedRow[];
 }
 
-export interface Question {
-	kind: string;
-	question: string;
-	translation: string;
-	options: string[];
-	correct: number | null;
-	answer: string;
-	quote: string;
-}
-
 export interface Queues {
 	openReports: number;
 	waitingSignUps: number;
@@ -5583,6 +5884,60 @@ export interface S3Settings {
 export interface SafetyTarget {
 	kind: string;
 	id: number;
+}
+
+export interface SayingBody {
+	id: string;
+	text: string;
+	variants: string[];
+	reading: string;
+	kind: string;
+	literal: string;
+	meanings: string[];
+	examples: SayingsExample[];
+	origin: string;
+	rude: boolean;
+	entryId: number | null;
+	characters: SayingChar[];
+	source: SayingSource;
+}
+
+export interface SayingChar {
+	char: string;
+	entryId: number | null;
+	gloss: string;
+}
+
+export interface SayingKind {
+	kind: string;
+	count: number;
+}
+
+export interface SayingPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface SayingSource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface SayingsExample {
+	text: string;
+	translation?: string;
+}
+
+export interface SayingsPage {
+	total: number;
+	kinds: SayingKind[];
+	sayings: SayingBody[];
 }
 
 export interface Scheme {
@@ -5975,6 +6330,12 @@ export interface SharednotesPerson {
 	username: string;
 }
 
+export interface Situation {
+	id: string;
+	tip?: Record<string, string>;
+	phrases: Phrase[];
+}
+
 export interface SkippedRow {
 	collection: string;
 	id: string;
@@ -6085,6 +6446,7 @@ export interface SpeechEngineBody {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	espeak: string;
 }
 
 export interface SpeechLanguageBody {
@@ -6118,6 +6480,7 @@ export interface SpeechStatusLanguage {
 	lang: string;
 	voices: string[];
 	pack: SpeechPackBody;
+	packs: Record<string, SpeechPackBody>;
 }
 
 export interface Spent {
@@ -6446,6 +6809,11 @@ export interface Table {
 export interface TargetView {
 	version: string;
 	tag: string;
+}
+
+export interface Tests {
+	word?: ExampacksWord;
+	grammar?: string;
 }
 
 export interface ThemeBody {

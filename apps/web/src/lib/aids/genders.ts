@@ -18,12 +18,25 @@ const ARTICLES: readonly Article[] = ['der', 'die', 'das'];
 export const GENDER_SPECTRUM: Readonly<Record<Article, string>> = { der: '#0072b2', die: '#d55e00', das: '#009e73' };
 
 /**
- * nounArticles: the articles of a German noun from its `article` reading ("das Haus, die Häuser" gives das;
- * "der/die See, die Seen" both), none when it has no such reading.
+ * nounArticles: the articles of a German noun from its `article` readings ("das Haus, die Häuser" gives das;
+ * "der/die See, die Seen" both), none when it has no such reading. A noun whose meanings differ in gender has an
+ * article line per noun entry (der Gehalt, die Gehalte: the content; das Gehalt, die Gehälter: the salary): the
+ * articles of every line, unless `pinned` (a card's pinned reading) names one of them, which alone counts.
  */
-export function nounArticles(readings: readonly { type: string; value: string }[]): Article[] {
-	const line = readings.find((r) => r.type === 'article')?.value.trim() ?? '';
-	return articlesOf(line);
+export function nounArticles(readings: readonly { type: string; value: string }[], pinned?: string): Article[] {
+	return [...new Set(articleLines(readings, pinned).flatMap(articlesOf))];
+}
+
+/**
+ * articleLines: a German noun's article lines, in order; only the pinned one when `pinned` (a card's pinned reading)
+ * is one of them.
+ */
+export function articleLines(readings: readonly { type: string; value: string }[], pinned?: string): string[] {
+	const lines = [...new Set(readings.filter((r) => r.type === 'article').map((r) => r.value.trim()))].filter(
+		(l) => l !== ''
+	);
+	const pin = pinned?.trim();
+	return pin && lines.includes(pin) ? [pin] : lines;
 }
 
 /** articlesOf: the articles that begin an article line ("der/die See, ..."). */
@@ -40,13 +53,14 @@ const GRAMMAR_SLOT: Partial<Record<WordGender, Article>> = { m: 'der', f: 'die',
 
 /**
  * genderOf: the one gender a noun is coloured by, or null. German (`article`): the article line's one article (none
- * without the line, or with two genders: der/die See). Russian (`grammar`, #721): the gender of a noun's `grammar` attr
+ * without the line, or with two genders: der/die See, or Gehalt's der and das lines unless `pinned` names one). Russian (`grammar`, #721): the gender of a noun's `grammar` attr
  * (none for common gender, a plural-only noun, whose gender a learner never sees, or another part of speech).
  */
 export function genderOf(
 	language: string,
 	readings: readonly { type: string; value: string }[],
-	attrs?: Readonly<Record<string, string>>
+	attrs?: Readonly<Record<string, string>>,
+	pinned?: string
 ): Article | null {
 	const aid = profileOf(language).genderAid;
 	if (aid === 'grammar') {
@@ -55,7 +69,7 @@ export function genderOf(
 		return grammar.gender === null ? null : (GRAMMAR_SLOT[grammar.gender] ?? null);
 	}
 	if (aid !== 'article') return null;
-	const articles = nounArticles(readings);
+	const articles = nounArticles(readings, pinned);
 	return articles.length === 1 ? articles[0] : null;
 }
 

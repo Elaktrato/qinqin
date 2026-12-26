@@ -8,7 +8,8 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import type { Book } from '#lib/api/types.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
-vi.mock('#lib/api/library.ts', () => ({
+vi.mock('#lib/api/library.ts', async (orig) => ({
+	HighlightOverlapError: (await orig<typeof import('#lib/api/library.ts')>()).HighlightOverlapError,
 	getBook: vi.fn(),
 	getChapter: vi.fn(),
 	listBookmarks: vi.fn(async () => []),
@@ -42,7 +43,15 @@ vi.mock('#lib/api/lookup.ts', async (orig) => ({
 }));
 
 import { goto } from '$app/navigation';
-import { addBookmark, getBook, getChapter, listBookmarks, listHighlights, setPosition } from '#lib/api/library.ts';
+import {
+	addBookmark,
+	addHighlight,
+	getBook,
+	getChapter,
+	listBookmarks,
+	listHighlights,
+	setPosition
+} from '#lib/api/library.ts';
 import { lookupAt } from '#lib/api/lookup.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { BookReader } from './bookReader.svelte';
@@ -375,5 +384,40 @@ describe('BookReader cleanup', () => {
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'b' }));
 		await settle();
 		expect(addBookmark).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('BookReader highlightSelection answers whether it highlighted (the selection bar closes on true)', () => {
+	const span = (start: number, end: number) => ({ p: 0, start, end, clamped: false });
+
+	it('nothing selected, or too long: false, with the notice', async () => {
+		vi.mocked(getChapter).mockImplementation(async (_id, n) => ({
+			title: `Ch ${n}`,
+			paragraphs: [[{ text: '你'.repeat(600) }]]
+		}));
+		const { reader } = open();
+		await settle();
+		expect(await reader.marks.highlightSelection(null, 'yellow', false)).toBe(false);
+		expect(reader.marks.notice).not.toBe('');
+		expect(await reader.marks.highlightSelection(span(0, 550), 'yellow', false)).toBe(false);
+		expect(reader.marks.notice).not.toBe('');
+	});
+
+	it('a highlight saved: true; one the server refused: false', async () => {
+		vi.mocked(addHighlight)
+			.mockReset()
+			.mockImplementationOnce(async (bookId, body) => ({
+				id: 9,
+				bookId,
+				...body,
+				note: '',
+				createdAt: '',
+				updatedAt: ''
+			}))
+			.mockRejectedValueOnce(new Error('down'));
+		const { reader } = open();
+		await settle();
+		expect(await reader.marks.highlightSelection(span(0, 2), 'yellow', false)).toBe(true);
+		expect(await reader.marks.highlightSelection(span(2, 4), 'green', false)).toBe(false);
 	});
 });

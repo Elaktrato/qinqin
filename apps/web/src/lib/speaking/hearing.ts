@@ -4,6 +4,7 @@
 // Chinese syllable, a Japanese mora, a word elsewhere), with sound-level hints where both sides had readings. The
 // recording is sent only on that press and kept nowhere.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { api } from '#lib/api/client.ts';
 import { SPOKEN_MAX_MS, wavOf } from './wav';
 
@@ -87,7 +88,7 @@ export async function checkTake(
 
 /** hearingReading: the reading a check sends with a word: its pinyin (Chinese) or kana (Japanese); "" none. */
 export function hearingReading(language: string, readings: readonly { type: string; value: string }[]): string {
-	const base = language.toLowerCase().split(/[-_]/)[0];
+	const base = primaryLanguage(language);
 	const type = base === 'zh' ? 'pinyin' : base === 'ja' ? 'kana' : '';
 	return (type && readings.find((r) => r.type === type)?.value) || '';
 }

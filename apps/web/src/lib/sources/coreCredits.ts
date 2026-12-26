@@ -84,31 +84,31 @@ export const coreCredits: SourceCredit[] = [
 		{
 			name: 'qinqin themes',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
-			licenseTexts: [licenceText('CC BY 4.0', '/QINQIN-LICENSE.TXT')]
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
+			licenseTexts: [licenceText('CC BY-SA 4.0', '/QINQIN-LICENSE.TXT')]
 		},
 		{ notice: 'sources.core.qinqinThemes' }
 	),
 	// The Starter words (#214, #275): built into the server (server/internal/starter/sets), written for the project
-	// under CC BY 4.0 (the licence text is the themes' one above); reviewed by agents acting as teachers, not yet by a person.
+	// under CC BY-SA 4.0 (the licence text is the themes' one above); reviewed by agents acting as teachers, not yet by a person.
 	credit(
 		{
 			name: 'qinqin Starter words',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0'
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.starterWords' }
 	),
 	// The graded readers (#231): built into the server (server/internal/library/sources/graded/texts), written for
-	// the project under CC BY 4.0; reviewed by agents acting as teachers, not yet by a person.
+	// the project under CC BY-SA 4.0; reviewed by agents acting as teachers, not yet by a person.
 	credit(
 		{
 			name: 'qinqin graded readers',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0'
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.gradedReaders' }
 	),
@@ -124,6 +124,18 @@ export const coreCredits: SourceCredit[] = [
 				'qinqin contributors, CC BY-SA 4.0; from CC-CEDICT, JMdict (EDRDG), OpenRussian, English Wiktionary and OpenMoji, each CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.topicLabels' }
+	),
+	// The Korean topic labels (#209, server/internal/topics/labels/ko.json): adapted from the Basic Korean Dictionary's
+	// semantic categories, so under its licence, CC BY-SA 2.0 KR, and credited apart; suggested labels, checked in samples by agents acting as Korean teachers, not by a person.
+	credit(
+		{
+			name: 'qinqin Korean topic labels',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY-SA 2.0 KR',
+			attribution:
+				'qinqin contributors, CC BY-SA 2.0 KR; adapted from the Basic Korean Dictionary (한국어기초사전, National Institute of Korean Language), CC BY-SA 2.0 KR'
+		},
+		{ notice: 'sources.core.topicLabelsKo' }
 	),
 	credit(
 		{
@@ -238,6 +250,15 @@ export const speechCredits: SourceCredit[] = [
 			attribution: 'Copyright (c) 2009, Nara Institute of Science and Technology, Japan'
 		},
 		{ notice: 'sources.speech.credit.naistJdic' }
+	),
+	credit(
+		{
+			name: 'espeak-ng',
+			url: 'https://github.com/espeak-ng/espeak-ng',
+			license: 'GPL-3.0-or-later',
+			attribution: 'Copyright (C) 2005 to 2013 by Jonathan Duddington; Copyright (C) 2013-2017 Reece H. Dunn'
+		},
+		{ notice: 'sources.speech.credit.espeakNg' }
 	),
 	credit(
 		{

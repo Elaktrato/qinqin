@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+
+	"qinqin/internal/lang"
 )
 
 // The sense display rule (contract: docs/contracts/senses/display.json;
@@ -352,7 +354,7 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 // would give an English reader the Spanish JMdict installed first. The
 // slice given is not changed.
 func PreferGlossLanguage(senses []Sense, preferred string) []Sense {
-	want := primaryLanguage(preferred)
+	want := lang.Primary(preferred)
 	out := slices.Clone(senses)
 	slices.SortStableFunc(out, func(a, b Sense) int { return senseGlossTier(a, want) - senseGlossTier(b, want) })
 	return out
@@ -361,7 +363,7 @@ func PreferGlossLanguage(senses []Sense, preferred string) []Sense {
 // senseGlossTier is s's tier for the preferred primary subtag want: 0 glossed in
 // want, 1 in English ("" read as en), 2 the rest.
 func senseGlossTier(s Sense, want string) int {
-	l := cmp.Or(primaryLanguage(s.GlossLanguage), "en")
+	l := cmp.Or(lang.Primary(s.GlossLanguage), "en")
 	switch {
 	case l == want:
 		return 0
@@ -375,7 +377,7 @@ func senseGlossTier(s Sense, want string) int {
 // in English and the rest (as PreferGlossLanguage), each in its given
 // order; an empty tier is left out.
 func GlossTiers(senses []Sense, preferred string) [][]Sense {
-	want := primaryLanguage(preferred)
+	want := lang.Primary(preferred)
 	var tiers [3][]Sense
 	for _, s := range senses {
 		t := senseGlossTier(s, want)
@@ -412,16 +414,6 @@ func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
 		}
 	}
 	return DisplayGloss(PreferGlossLanguage(senses, preferred), "")
-}
-
-// primaryLanguage is the primary subtag of a language code, lower case
-// ("zh-Hans" -> "zh").
-func primaryLanguage(code string) string {
-	code = strings.ToLower(strings.TrimSpace(code))
-	if i := strings.IndexAny(code, "-_"); i >= 0 {
-		code = code[:i]
-	}
-	return code
 }
 
 // DisplayGloss is the one gloss a list shows for senses (pinned as in

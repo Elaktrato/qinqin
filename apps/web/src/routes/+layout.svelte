@@ -196,7 +196,11 @@
 	function onShortcutKey(e: KeyboardEvent): void {
 		app.shortcuts.noteKey(e);
 		if (!signedIn || restricted || !app.shortcuts.matches('global.help', e)) return;
-		if (!app.shortcuts.overlayOpen && document.querySelector('dialog[open]') !== null) return;
+		if (
+			!app.shortcuts.overlayOpen &&
+			document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]') !== null
+		)
+			return;
 		e.preventDefault();
 		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
 	}
@@ -423,11 +427,12 @@
 		background: var(--panel);
 		color: var(--text);
 		font-weight: var(--weight-strong);
-		box-shadow: var(--shadow-float);
 		transform: translateY(-200%);
 	}
 
+	/* The shadow only while shown: hidden above the page, its blur still reached into the top-left corner. */
 	.skip-link:focus {
+		box-shadow: var(--shadow-float);
 		transform: none;
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);

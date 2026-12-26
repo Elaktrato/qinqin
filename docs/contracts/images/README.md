@@ -42,7 +42,11 @@ re-import writes nothing.
 
 Mappings are made by `scripts/build-picture-map.mjs` (Unicode CLDR emoji annotations in the language, English
 glosses, hand-made `manual.tsv` overrides; scores: name 90, first-gloss label 80, name and gloss agreeing +10,
-manual 100; ambiguous or weak matches are left out) and committed as `scripts/images/<pack>/map.tsv`. The pack
+manual 100; ambiguous or weak matches are left out) and committed as `scripts/images/<pack>/map.tsv`. The matcher
+runs for Chinese and Japanese; every other study language has reviewed whole-word rows in `manual.tsv` for its
+Starter words, and every language has them for the level words whose picture teacher agents
+picked among candidates (`scripts/picture-expand.mjs`).
+`scripts/picture-review.mjs` reviews the automatic rows (`removed.tsv`). The pack
 builder `scripts/prepare-images-pack.mjs` adds the pictures from the pinned upstream release.
 
 ## Offline: the images package (#274)
@@ -154,4 +158,4 @@ mappingCount}]` for the Sources page. Not available to access tokens.
 
 Both bundled sets are CC BY-SA 4.0. Each is its own pack with its licence, notice and credit; the files are never
 compiled into the binary and never bundled in the web build or the APK's web assets: a client gets them from the
-server. The recoloured copies are shared under the same licence. The code stays MIT.
+server. The recoloured copies are shared under the same licence. The code keeps its own licence (AGPL-3.0-or-later).

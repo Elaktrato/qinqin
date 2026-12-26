@@ -37,14 +37,24 @@ func hintsOf(rules *lemma.Table) lemma.Hints {
 // lookup), remembered probes are taken out of c once used, so a long
 // text's probes do not stay alive for the whole request; a window met
 // again builds its probes anew, which are the same.
-func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember bool) ([]rune, []probe, bool) {
-	if offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset]) {
+func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember, piece bool) ([]rune, []probe, bool) {
+	// An English clitic starts at its apostrophe ('s, 'll of it's, we'll:
+	// pieceBounds) and is read as a word: after a letter of the text, or as a
+	// piece of a word (elidedParts, Prefetch); never at an apostrophe that
+	// opens a word ('cause).
+	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1]) &&
+		(piece && offset == 0 || offset > 0 && wordRune(runes[offset-1]))
+	if !clitic && (offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset])) {
 		return nil, nil, false
 	}
-	words := WordMode(l.Code, runes, offset)
+	words := clitic || WordMode(l.Code, runes, offset)
 	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
 	if words {
-		_, end := WordSpan(runes, offset)
+		from := offset
+		if clitic {
+			from++
+		}
+		_, end := WordSpan(l.Code, runes, from)
 		window = runes[offset:end]
 	}
 	limit := MaxWindowWork + MaxCompoundWork
@@ -61,7 +71,8 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	}
 	if !ok {
 		if words {
-			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !lang.ProfileOf(l.Code).Compounds)
+			p := lang.ProfileOf(l.Code)
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision)
 		} else {
 			got.probes, got.work = buildProbes(l.Rules, window, limit)
 		}
@@ -169,19 +180,41 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	}
 	wins := make([][]rune, len(runes))
 	var hopKeys []string
+	seenHop := map[string]bool{}
+	elision := lang.ProfileOf(l.Code).Elision
 	for i := range runes {
 		// In word mode only words are prefetched: a compound's parts are
 		// read when a word matches nothing whole.
-		if WordMode(l.Code, runes, i) && inWord(runes, i-1) {
+		if WordMode(l.Code, runes, i) && inWord(runes, i-1, elision) {
 			continue
 		}
-		window, probes, ok := windowProbes(l, runes, i, budget, c, true)
+		window, probes, ok := windowProbes(l, runes, i, budget, c, true, false)
 		if !ok {
 			continue
 		}
 		wins[i], windows[i] = window, probes
+		// And the pieces of a word with an apostrophe of a language with
+		// elision (elidedParts: l' and uomo of l'uomo), after the text's
+		// windows (no word mode offset of the text).
+		if elision && WordMode(l.Code, runes, i) {
+			for _, piece := range elidedPieces(l.Code, window) {
+				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true, true); ok {
+					wins, windows = append(wins, w), append(windows, ps)
+				}
+			}
+		}
 		if _, ok := words[i]; ok {
 			hopKeys = append(hopKeys, indexKeys(l.Code, window, probes)[1:]...)
+			// The verb forms a Spanish word may be with its pronouns, and the
+			// pronouns (encliticProbes, addEnclitics).
+			for _, r := range lang.EncliticReadings(l.Code, string(window)) {
+				for _, w := range append([]string{r.Stem}, r.Pronouns...) {
+					if k := lemmaforms.Key(l.Code, w); !seenHop[k] {
+						seenHop[k] = true
+						hopKeys = append(hopKeys, k)
+					}
+				}
+			}
 		}
 	}
 	// The keys of the words' deinflections (forms.go hops), in one more read.
@@ -291,11 +324,11 @@ func (s Service) prefetchForms(ctx context.Context, l Lang, runes []rune, budget
 	words := map[int]string{}
 	var keys []string
 	for i := range runes {
-		if !WordMode(l.Code, runes, i) || inWord(runes, i-1) || !wordStart(l.Code, runes[i]) {
+		if !WordMode(l.Code, runes, i) || inWord(runes, i-1, lang.ProfileOf(l.Code).Elision) || !wordStart(l.Code, runes[i]) {
 			continue
 		}
-		_, end := WordSpan(runes, i)
-		words[i] = lemmaforms.Key(l.Code, string(runes[i:end]))
+		_, end := WordSpan(l.Code, runes, i)
+		words[i] = formKey(l.Code, string(runes[i:end]))
 		keys = append(keys, words[i])
 	}
 	if _, err := s.formsOf(ctx, l, keys); err != nil {

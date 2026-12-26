@@ -134,7 +134,7 @@ RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
-# Speech engine (the natural voice): the qinqin-speech sidecar (speech-engine/, MIT), built on the runtime's own pinned
+# Speech engine (the natural voice): the qinqin-speech sidecar (speech-engine/, AGPL-3.0-or-later), built on the runtime's own pinned
 # Alpine with Alpine's Rust 1.100.1 and checked against Alpine's ONNX Runtime 1.30 headers (onnxruntime-dev). The
 # binary links no ONNX Runtime: it loads the runtime package's libonnxruntime.so.1 when it starts, and the `ort` crate
 # is built without its download-binaries feature (no prebuilt library is fetched; speech-engine/tests/features.rs).
@@ -189,20 +189,24 @@ RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
       && tesseract --list-langs 2>&1 | grep -qx jpn_vert \
       && chmod 0711 "$(command -v tesseract)"; \
     fi
-# The speech engine for the natural voice (Kokoro speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
-# Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already) and the
+# The speech engine for the natural voice (Kokoro and Piper speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
+# Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already), Alpine's
+# espeak-ng for the Piper voices' phonemes (GPL-3.0-or-later, with pcaudiolib, GPL-3.0-or-later, and alsa-lib,
+# LGPL-2.1-or-later; allowed since the code is AGPL, ADR 0012; it never plays sound) and the
 # qinqin-speech binary from the speech stage, where the server looks for it (QINQIN_SPEECH_ENGINE's default), with its
 # licence texts in /usr/share/licenses/qinqin-speech. It is inert until an administrator installs a speech pack and
-# turns the voice on: no process runs and no port opens. About 58 MB with the OCR packages (69 MB without); CI's image
-# scan (security.yml) covers it, since that build keeps this default. --build-arg WITH_SPEECH=0 leaves it out, and the
-# natural voice is then hidden. Unpinned packages, as with Tesseract above.
+# turns the voice on: no process runs and no port opens. About 58 MB with the OCR packages (69 MB without), and about
+# 20 MB more for espeak-ng and its data; CI's image scan (security.yml) covers it, since that build keeps this default.
+# --build-arg WITH_SPEECH=0 leaves it out, and the natural voice is then hidden. No voice is in the image: an
+# administrator fetches each pack. Unpinned packages, as with Tesseract above.
 ARG WITH_SPEECH=1
 RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
     if [ "$WITH_SPEECH" = "1" ]; then \
-      apk add --no-cache onnxruntime \
+      apk add --no-cache onnxruntime espeak-ng \
       && install -D -m 0711 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
       && mkdir -p /usr/share/licenses/qinqin-speech && cp -R /tmp/speech/licenses/. /usr/share/licenses/qinqin-speech/ \
-      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.'; \
+      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.' \
+      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"espeak":"1\.52\.'; \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
@@ -212,14 +216,13 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
 # (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
-# Japanese grammar packs zh-grammar and ja-grammar, the German grammar in Croatian de-grammar-hr, the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Chinese, Japanese and Russian courses zh-course, ja-course and ru-course,
+# Japanese grammar packs zh-grammar and ja-grammar, the German grammar de-grammar-hr (Croatian) and de-grammar-en (English), the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Spanish grammar es-grammar (English) and es-grammar-de (German), the Malay and Lithuanian grammar ms-grammar and lt-grammar (English), the English grammar en-grammar-de (German) and en-grammar-hr (Croatian), the Italian grammar it-grammar (English) and it-grammar-de (German), the French grammar fr-grammar (English) and fr-grammar-de (German), the courses zh-course, ja-course, ja-keigo, ja-travel, zh-travel, es-travel, de-travel, ko-travel, pt-travel, ru-travel, lt-travel, ms-travel, ja-culture, zh-culture, es-culture, de-culture, ko-culture, pt-culture, ru-culture, lt-culture, ms-culture, zh-business, de-work, pt-paperwork, ja-yakuwarigo, ja-goroawase, ru-course, de-course, pt-course, es-course, lt-course, ko-course, it-course and fr-course,
 # the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB), the Cyrillic fonts pt-sans,
 # pt-serif and marck-script (about 740 KB, #713) and the IPA font noto-sans-ipa (about 230 KB, #739; serve installs
-# all six when absent),
-# and the demo pack es-demo), so a fresh stack installs them
-# offline: the first administrator picks the languages in Setup and the server installs their packs, the demo left
-# out (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after
-# an image update, come from
+# all six when absent)), so a fresh stack installs them
+# offline: the first administrator picks the languages in Setup and the server installs their packs
+# (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); a refresh after
+# an image update comes from
 #   docker compose exec qinqin qinqin seed
 # The samples in plugins/samples (dictionaries and level packs) are not
 # shipped. Packs on the

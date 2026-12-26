@@ -1,6 +1,8 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
-	import { genderOf } from '#lib/aids/genders.ts';
+	import ToneText from '#lib/aids/ToneText.svelte';
+	import { articlesOf, genderOf, nounArticles } from '#lib/aids/genders.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
 	import { readingLang } from '#lib/i18n/lang.ts';
@@ -33,7 +35,8 @@
 		readingLine,
 		rubyReading,
 		senseChips,
-		shownSenses
+		shownSenses,
+		articleShown
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
 	import { foldedMark, markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
@@ -78,6 +81,13 @@
 	} = $props();
 
 	const ruby = $derived(rubyReading(result, lang));
+	// A German noun is shown with its article (das Abteil), from its article lines; a noun of two genders names both
+	// (der/das Gehalt), each meaning keeping its own line below.
+	const leadArticle = $derived(
+		profileOf(lang).genderAid === 'article' && articlesOf(result.term).length === 0
+			? nounArticles(result.readings).join('/')
+			: ''
+	);
 	// Russian (#719): the headword with its stress, an inflected form's stressed spellings with their forms.
 	const stress = $derived(popupStress(result, lang));
 	// Hidden romanisation (#284): the popup and the phone sheet show no hidden reading.
@@ -176,10 +186,12 @@
 	<header>
 		<span class="word">
 			<span class="term" lang={textLang}>
-				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else if stress}<StressedText
+				{#if leadArticle}<span class="lead-article">{leadArticle}</span>{' '}{/if}{#if ruby}<ruby>
+						{result.term}<rt>{ruby}</rt>
+					</ruby>{:else if stress}<StressedText text={result.term} stressed={stress.head} />{:else}<GenderWord
 						text={result.term}
-						stressed={stress.head}
-					/>{:else}<GenderWord text={result.term} gender={genderOf(lang, result.readings)} />{/if}
+						gender={genderOf(lang, result.readings)}
+					/>{/if}
 			</span>
 			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
 			{#if ipa}<span class="reading accent" lang={readingLang('ipa', lang)}>{ipa}</span>{/if}
@@ -228,6 +240,10 @@
 				<li>
 					<!-- Once senses of several dictionaries show, each dictionary's first one names it (#503). -->
 					{#if dictionaryLabelShown(shown, i)}<span class="pos dictionary">{sense.dictionaryName}</span>{/if}
+					<!-- A noun whose meanings differ in gender or plural names each meaning's article line (Gehalt). -->
+					{#if articleShown(shown, i) && sense.article}<span class="article" lang={textLang}>
+							<ToneText type="article" value={sense.article} />
+						</span>{/if}
 					{#if sense.scopeKey}<span class="pos scope">{t(sense.scopeKey)}</span>{/if}
 					{#if sense.correctedKey}<span class="pos corrected">{t(sense.correctedKey)}</span>{/if}
 					{#if sense.mark}<span class="pos mark">{markLabel(sense.mark)}</span>{/if}
@@ -360,6 +376,15 @@
 		font-size: var(--font-size-m);
 	}
 
+	.lead-article {
+		font-weight: 400;
+		color: var(--readable-muted);
+	}
+	/* A meaning's own article line, set apart from the chips: it is part of the word, not a tag. */
+	.article {
+		margin-inline-end: var(--space-2);
+		font-weight: 600;
+	}
 	.pos {
 		margin-inline-end: var(--space-1);
 		color: var(--readable-muted);

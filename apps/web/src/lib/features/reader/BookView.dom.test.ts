@@ -17,7 +17,8 @@ vi.mock('#lib/api/library.ts', () => ({
 	deleteBookmark: vi.fn(),
 	addHighlight: vi.fn(),
 	updateHighlight: vi.fn(),
-	deleteHighlight: vi.fn()
+	deleteHighlight: vi.fn(),
+	gradedCatalogue: vi.fn(async () => [])
 }));
 vi.mock('#lib/api/segment.ts', () => ({
 	segmentWithReadings: vi.fn(),
@@ -51,7 +52,15 @@ vi.mock('#lib/studycore/scheduler.ts', async (importOriginal) => ({
 	scheduleIndex: vi.fn(() => new Map([['c1', { due: '', stability: 200, difficulty: 5, state: 2 }]]))
 }));
 
-import { addBookmark, addHighlight, getBook, getChapter, listBookmarks, listHighlights } from '#lib/api/library.ts';
+import {
+	addBookmark,
+	addHighlight,
+	getBook,
+	getChapter,
+	gradedCatalogue,
+	listBookmarks,
+	listHighlights
+} from '#lib/api/library.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { segmentWithReadings } from '#lib/api/segment.ts';
 import BookView from './BookView.svelte';
@@ -334,7 +343,7 @@ describe('BookView in another language', () => {
 		vi.mocked(getBook).mockResolvedValue({
 			id: 1,
 			workspaceId: 7,
-			language: 'en',
+			language: 'nl',
 			title: 'T',
 			author: '',
 			source: '',
@@ -403,6 +412,44 @@ describe('BookView rail (#102)', () => {
 		expect(within(panel).getByRole('radiogroup', { name: 'Script' })).toBeTruthy();
 	});
 
+	it('a graded story lists the words above its level that the chapter uses', async () => {
+		setWidth(1280);
+		vi.mocked(getBook).mockResolvedValue({
+			id: 1,
+			workspaceId: 7,
+			language: 'zh',
+			title: 'T',
+			author: '',
+			source: 'graded',
+			sourceId: 'zh-hsk2-story',
+			sourceUrl: '',
+			attribution: '',
+			licenseNote: '',
+			chapterCount: 2,
+			position: '',
+			createdAt: ''
+		});
+		vi.mocked(gradedCatalogue).mockResolvedValue([
+			{
+				id: 'zh-hsk2-story',
+				language: 'zh',
+				glosses: [
+					{ word: '世界', reading: 'shìjiè', meaning: 'world' },
+					{ word: '火车', reading: 'huǒchē', meaning: 'train' }
+				],
+				questions: [[], []]
+			}
+		] as never);
+		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
+		await screen.findByText('你好世界');
+		const summary = await screen.findByText('1 word above the level');
+		expect(summary.closest('details')?.textContent).toContain('world');
+		expect(summary.closest('details')?.textContent).not.toContain('train');
+		expect(screen.getByRole('link', { name: 'Next chapter (2 of 2)' }).getAttribute('href')).toBe(
+			'/reader/book/1/1'
+		);
+	});
+
 	it('chapter navigation: Contents panel links and prev/next icon buttons at the chapter end', async () => {
 		setWidth(1280);
 		vi.mocked(getBook).mockResolvedValue({
@@ -424,7 +471,7 @@ describe('BookView rail (#102)', () => {
 		await screen.findByText('你好世界');
 		expect(screen.queryByRole('combobox', { name: /Chapter/ })).toBeNull();
 		const prev = screen.getByRole('link', { name: 'Previous chapter' });
-		const next = screen.getByRole('link', { name: 'Next chapter' });
+		const next = screen.getByRole('link', { name: 'Next chapter (3 of 3)' });
 		expect(prev.getAttribute('href')).toBe('/reader/book/1/0');
 		expect(next.getAttribute('href')).toBe('/reader/book/1/2');
 		await fireEvent.click(screen.getByRole('tab', { name: 'Contents' }));

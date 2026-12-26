@@ -254,9 +254,14 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/entries/{id}/homophones":                             mRead,
 	"GET /api/entries/{id}/origin":                                 mRead,
 	"GET /api/entries/{id}/glyph-forms":                            mRead,
+	"GET /api/entries/{id}/families":                               mRead,
+	"GET /api/entries/{id}/sayings":                                mRead,
+	"GET /api/sayings":                                             mRead,
+	"GET /api/entries/{id}/collocations":                           mRead,
 	"GET /api/entries/{id}/pitch":                                  mRead,
 	"POST /api/entries/bases":                                      mRead, // looks up the bases of the words sent
 	"POST /api/drills/conjugation/words":                           mRead, // looks up words for the drill
+	"POST /api/drills/collocations/words":                          mRead, // looks up words for the drill
 	"POST /api/drills/measure-words/words":                         mRead, // looks up words for the drill
 	"GET /api/drills/counters":                                     mRead,
 	"POST /api/entries/frequency-ranks":                            mRead, // looks up frequency ranks
@@ -313,9 +318,17 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/origin-packs":                                 mRead,
 	"GET /api/glyph-form-packs":                             mRead,
 	"GET /api/pitch-packs":                                  mRead,
+	"GET /api/family-packs":                                 mRead,
+	"GET /api/saying-packs":                                 mRead,
+	"GET /api/collocation-packs":                            mRead,
 	"GET /api/frequency-packs/{id}/top":                     mRead,
 	"GET /api/deck-packs":                                   mRead,
 	"GET /api/deck-packs/{id}":                              mRead,
+	"GET /api/exam-packs":                                   mRead,
+	"GET /api/exam-packs/{id}":                              mRead,
+	"POST /api/exam-packs/words":                            mRead, // resolves the words sent
+	"GET /api/phrasebooks":                                  mRead,
+	"GET /api/phrasebooks/{id}":                             mRead,
 	"GET /api/grammar":                                      mRead,
 	"GET /api/grammar/{pack}/{lesson}":                      mRead,
 	"GET /api/audio/entries/{id}":                           mRead,
@@ -412,7 +425,9 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/translation/prompts/ai":                      mWrite,
 	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
 	"POST /api/reader/comprehension/judge":                  mWrite,
+	"POST /api/reader/explain":                              mWrite, // an AI call writes its usage row and the saved answer
 	"POST /api/weekly/coach":                                mWrite, // an AI call writes its usage row
+	"POST /api/exams/tutor":                                 mWrite, // an AI call writes its usage row
 	"POST /api/reader/story":                                mWrite, // an AI call and a new book
 	"GET /api/translation/exercises":                        mRead,
 	"POST /api/translation/exercises":                       mWrite,

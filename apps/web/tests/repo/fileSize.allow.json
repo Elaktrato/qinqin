@@ -1,7 +1,6 @@
 {
 	"server/internal/announcements/announcements.go": 838,
-	"server/internal/backup/archive.go": 847,
 	"server/internal/groups/groups.go": 813,
 	"server/internal/lexicon/lexicon.go": 869,
-	"server/internal/library/sources/aozora/aozora.go": 895
+	"server/internal/library/sources/aozora/aozora.go": 834
 }

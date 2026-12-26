@@ -1,5 +1,5 @@
-// Package gutenberg searches and imports Chinese and Japanese texts of
-// Project Gutenberg. The catalog is pg_catalog.csv; a work is fetched as
+// Package gutenberg searches and imports Project Gutenberg's texts in the
+// languages it serves (browseLanguages). The catalog is pg_catalog.csv; a work is fetched as
 // its image-free epub, which goes through the epub parser and its hard
 // output caps.
 package gutenberg
@@ -16,7 +16,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 	"unicode"
 
@@ -60,13 +59,6 @@ type catalog struct {
 	byID  map[string]*work
 }
 
-// flight is one in-progress catalog download shared by all waiters.
-type flight struct {
-	done chan struct{}
-	cat  *catalog
-	err  error
-}
-
 type adapter struct {
 	c            *sources.HTTPClient
 	base         string // scheme and host of the site; the catalog and works are built from it
@@ -76,12 +68,7 @@ type adapter struct {
 	maxEpub      int64
 	phonetics    sources.Phonetics // nil: no pinyin index
 
-	mu        sync.Mutex
-	cat       *catalog
-	expires   time.Time
-	flight    *flight
-	failErr   error     // negative cache of the last failed load
-	failUntil time.Time // until when failErr is returned without retrying
+	catalogs sources.Catalog[*catalog]
 }
 
 // New returns the Project Gutenberg source. It fetches over https only,
@@ -103,6 +90,8 @@ func newAdapter(c *sources.HTTPClient, base string, hosts map[string]bool, suffi
 		}
 		return nil
 	})
+	a.catalogs.Now, a.catalogs.Load = a.c.Now, a.download
+	a.catalogs.TTL, a.catalogs.NegativeTTL, a.catalogs.LoadTimeout = catalogTTL, negativeTTL, loadTimeout
 	return a
 }
 
@@ -131,12 +120,30 @@ func normalize(s string) string {
 // whole, so "zhx" is not "zh".
 func languageOf(field string) string {
 	for _, code := range strings.Split(field, ";") {
-		switch code = strings.ToLower(strings.TrimSpace(code)); code {
-		case "zh", "ja", "de", "ru", "pt":
+		if code = strings.ToLower(strings.TrimSpace(code)); browseLanguages[code] {
 			return code
 		}
 	}
 	return ""
+}
+
+// browseLanguages are the catalog languages the Gutenberg source serves. The sources list
+// (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
+// French texts use the spellings the 1990 reform changed, which the French dictionary keeps as
+// spellings of their headword.
+var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true, "fr": true}
+
+// Serves reports whether the source serves works in language.
+func Serves(language string) bool { return browseLanguages[language] }
+
+// Languages returns the languages the source serves, sorted.
+func Languages() []string {
+	out := make([]string, 0, len(browseLanguages))
+	for l := range browseLanguages {
+		out = append(out, l)
+	}
+	slices.Sort(out)
+	return out
 }
 
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
@@ -195,61 +202,11 @@ func parseCatalog(raw []byte) (*catalog, error) {
 	return cat, nil
 }
 
-// catalog returns the parsed catalog. Downloads are single-flight and
-// run detached from any one caller's context; waiters give up when their
-// own ctx ends. A failed load is remembered for negativeTTL, and while a
-// stale catalog exists it is served instead of the error.
+// catalog returns the parsed catalog, downloaded at most once per
+// catalogTTL (sources.Catalog: single-flight, negatively cached for
+// negativeTTL, a stale catalog served while a refresh fails).
 func (a *adapter) catalog(ctx context.Context) (*catalog, error) {
-	a.mu.Lock()
-	now := a.c.Now()
-	if a.cat != nil && now.Before(a.expires) {
-		cat := a.cat
-		a.mu.Unlock()
-		return cat, nil
-	}
-	if a.failErr != nil && now.Before(a.failUntil) {
-		cat, err := a.cat, a.failErr
-		a.mu.Unlock()
-		if cat != nil {
-			return cat, nil
-		}
-		return nil, err
-	}
-	f := a.flight
-	if f == nil {
-		f = &flight{done: make(chan struct{})}
-		a.flight = f
-		go a.load(f)
-	}
-	a.mu.Unlock()
-	select {
-	case <-f.done:
-		return f.cat, f.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-func (a *adapter) load(f *flight) {
-	ctx, cancel := context.WithTimeout(context.Background(), loadTimeout)
-	defer cancel()
-	cat, err := a.download(ctx)
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	now := a.c.Now()
-	if err == nil {
-		a.cat, a.expires, a.failErr = cat, now.Add(catalogTTL), nil
-		f.cat = cat
-	} else {
-		a.failErr, a.failUntil = err, now.Add(negativeTTL)
-		if a.cat != nil { // keep serving the stale catalog
-			f.cat = a.cat
-		} else {
-			f.err = err
-		}
-	}
-	a.flight = nil
-	close(f.done)
+	return a.catalogs.Get(ctx)
 }
 
 func (a *adapter) download(ctx context.Context) (*catalog, error) {
@@ -331,11 +288,11 @@ func (w *work) result() sources.Result {
 	return sources.Result{SourceID: w.id, Title: w.title, Author: w.author, Language: w.language}
 }
 
-// Browse returns an assortment of the Chinese, Japanese, German, Russian or Portuguese
-// works (see sources.Browser), seeded by the source id and seed; "" means
+// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese, Spanish,
+// Lithuanian or French works (see sources.Browser), seeded by the source id and seed; "" means
 // all of them. Any other language is an empty list.
 func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) ([]sources.Result, error) {
-	if language != "" && language != "zh" && language != "ja" && language != "de" && language != "ru" && language != "pt" {
+	if language != "" && !browseLanguages[language] {
 		return []sources.Result{}, nil
 	}
 	cat, err := a.catalog(ctx)
@@ -358,7 +315,7 @@ func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) 
 	return out, nil
 }
 
-// work returns the catalog's Chinese, Japanese, German, Russian or Portuguese text sourceID, or
+// work returns the catalog's text sourceID in one of browseLanguages, or
 // ErrNotFound; it downloads nothing but the (cached) catalog.
 func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	if !idPattern.MatchString(sourceID) {
@@ -370,7 +327,7 @@ func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	}
 	w := cat.byID[sourceID]
 	if w == nil {
-		return nil, fmt.Errorf("gutenberg: #%s is not a Chinese, Japanese, German, Russian or Portuguese text: %w", sourceID, sources.ErrNotFound)
+		return nil, fmt.Errorf("gutenberg: #%s is not a text in a language this source serves: %w", sourceID, sources.ErrNotFound)
 	}
 	return w, nil
 }

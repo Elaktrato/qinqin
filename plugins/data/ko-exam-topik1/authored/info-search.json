@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "topik1-info-search-0001",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "푸른체육관 이용 안내\n| 요일 | 시간 |\n| 월요일~금요일 | 오전 6시~오후 10시 |\n| 토요일 | 오전 8시~오후 6시 |\n| 일요일 | 쉽니다 |\n※ 한 달에 30,000원입니다.\n※ 운동화는 꼭 가지고 오세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0001-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "평일에는 아침 6시에 문을 엽니다.",
+          "토요일에는 저녁 6시에 문을 닫습니다.",
+          "일요일에도 운동할 수 있습니다.",
+          "운동화를 가지고 가야 합니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The gym is closed on Sundays, so you cannot exercise there then. The other choices restate the weekday opening, the Saturday closing time and the shoe rule."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0002",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "자전거 팝니다\n작년 봄에 샀습니다.\n두세 번만 탔습니다.\n색깔: 파란색\n가격: 50,000원 (처음 가격 150,000원)\n학교 앞에서 만날 수 있습니다.\n연락: 010-1234-5678 (저녁에만 전화 주세요.)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0002-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "아침에 전화하면 됩니다.",
+          "자전거는 파란색입니다.",
+          "자전거를 많이 타지 않았습니다.",
+          "처음 가격보다 싸게 팝니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The seller asks for calls only in the evening, so calling in the morning contradicts the ad."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0003",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "하나영화관\n영화: 우리 집 고양이\n날짜: 12월 26일 (토)\n시간: 오후 3:30~5:20\n자리: 7관 F열 12번\n가격: 12,000원\n※ 영화가 시작된 후에는 들어갈 수 없습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0003-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "토요일 오후에 보는 영화입니다.",
+          "영화는 저녁 6시 전에 끝납니다.",
+          "표는 만 이천 원입니다.",
+          "늦게 와도 들어갈 수 있습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The ticket says you cannot enter after the film starts, so a latecomer cannot go in. The film ends at 5:20, before 6."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0004",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "지영 씨에게\n다음 주 금요일이 제 생일이에요.\n그래서 우리 집에서 작은 파티를 하려고 해요.\n날짜: 3월 13일 금요일 저녁 7시\n장소: 우리 집 (학교 앞 하늘아파트 302호)\n선물은 가지고 오지 마세요.\n음식은 제가 다 준비할게요.\n- 유진 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0004-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "유진 씨가 지영 씨를 초대했습니다.",
+          "지영 씨는 음식을 가지고 가야 합니다.",
+          "파티는 금요일 저녁에 합니다.",
+          "파티는 학교 앞 유진 씨 집에서 합니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "Yujin says she will prepare all the food herself, so Jiyeong does not need to bring any."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0005",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "바다 카페 메뉴\n| 마실 것 | 가격 |\n| 커피 | 3,000원 |\n| 녹차 | 3,500원 |\n| 우유 | 2,500원 |\n| 딸기 주스 | 4,500원 |\n※ 케이크와 같이 사면 1,000원 쌉니다.\n※ 월요일은 쉽니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0005-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "마실 것 중에서는 딸기 주스가 가장 비쌉니다.",
+          "이 카페는 월요일에 문을 엽니다.",
+          "우유는 커피보다 쌉니다.",
+          "이 카페에서 케이크도 팝니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The café is closed on Mondays. Cake is sold, since buying a drink with cake makes it 1,000 won cheaper."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0006",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "공항버스 시간표 (시청 → 공항)\n| 시청 출발 | 공항 도착 |\n| 06:00 | 07:10 |\n| 08:30 | 09:40 |\n| 11:00 | 12:10 |\n| 14:30 | 15:40 |\n요금: 어른 15,000원 / 어린이 8,000원"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0006-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "버스는 하루에 네 번 있습니다.",
+          "공항까지 한 시간 십 분 걸립니다.",
+          "어린이는 어른보다 요금이 쌉니다.",
+          "오후에는 버스가 없습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "There is a bus at 14:30, which is in the afternoon. Every trip takes 1 hour 10 minutes and there are four a day."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0007",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "마이클 씨, 오늘 약속 기억하지요?\n그런데 서점 앞이 아니라 서점 옆 커피숍에서 만나요.\n밖이 너무 추워요.\n시간은 그대로 저녁 6시예요.\n저는 조금 일찍 가서 기다릴게요.\n- 수미 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0007-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "수미 씨는 약속 시간보다 늦게 갈 겁니다.",
+          "두 사람은 오늘 저녁에 만납니다.",
+          "수미 씨는 만나는 곳을 커피숍으로 바꿨습니다.",
+          "두 사람은 6시에 만납니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Sumi says she will go a little early and wait, so she will not be late. She moved the meeting from the front of the bookshop to the café next to it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0008",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "박물관 안에서는\n· 조용히 이야기해 주세요.\n· 물건을 만지지 마세요.\n· 사진은 찍을 수 있습니다.\n· 음식은 1층 식당에서만 드세요.\n· 큰 가방은 입구에 두고 들어가세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0008-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "박물관 안에서는 큰 소리로 말하면 안 됩니다.",
+          "박물관 물건을 만지면 안 됩니다.",
+          "박물관 안에서 사진을 찍으면 안 됩니다.",
+          "음식은 1층에서 먹을 수 있습니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The sign says photos are allowed, so saying they are forbidden contradicts it. Food is allowed only in the 1st-floor restaurant."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0009",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "한국대학교 가을 축제\n날짜: 10월 15일 (목)~10월 17일 (토)\n장소: 학교 운동장\n· 낮: 여러 나라 음식 팔기\n· 밤: 노래 대회 (7시부터)\n모든 사람이 올 수 있습니다. 표는 필요 없습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0009-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "축제는 목요일부터 삼 일 동안 합니다.",
+          "축제는 학교 운동장에서 합니다.",
+          "노래 대회는 저녁에 있습니다.",
+          "축제에 가려면 표를 사야 합니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The poster says no ticket is needed. The festival runs Thursday to Saturday, three days."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0010",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "알려 드립니다\n엘리베이터를 고칩니다.\n날짜: 5월 20일 (수)\n시간: 오전 10시~오후 2시\n이 시간에는 엘리베이터를 탈 수 없습니다.\n계단을 이용해 주세요.\n- 행복아파트 사무실 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0010-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "그날은 엘리베이터를 하루 종일 못 탑니다.",
+          "5월 20일 수요일에 엘리베이터를 고칩니다.",
+          "네 시간 동안 엘리베이터를 탈 수 없습니다.",
+          "오후 3시에는 엘리베이터를 탈 수 있습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The lift is out of use only from 10 a.m. to 2 p.m., not all day, so at 3 p.m. it works again. The work is on Wednesday 20 May and lasts four hours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0011",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "한국어 교실 학생을 찾습니다\n· 한국어를 처음 배우는 외국인\n· 화요일, 목요일 저녁 7시~9시\n· 장소: 시민 센터 3층\n· 돈은 내지 않습니다.\n· 책은 센터에서 드립니다.\n전화: 02-345-6789"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0011-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "일주일에 두 번 수업이 있습니다.",
+          "수업은 3층에서 합니다.",
+          "책은 학생이 사야 합니다.",
+          "무료로 배울 수 있습니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The centre gives the books, so students do not buy them. Classes are on Tuesdays and Thursdays, twice a week."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0012",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "기차표\n서울 → 부산\n날짜: 2026년 8월 3일 (월)\n출발: 09:15\n도착: 11:50\n4호차 15A\n어른 1명 59,800원"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0012-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "이 사람은 서울에서 부산에 갑니다.",
+          "기차는 오후 1시에 부산에 도착합니다.",
+          "기차는 아침 아홉 시쯤 출발합니다.",
+          "이 표로 한 사람이 탈 수 있습니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The train reaches Busan at 11:50, before noon, not at 1 p.m. It leaves at 9:15 and the ticket is for one adult."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0013",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "결혼식에 초대합니다\n김민준 · 이수진\n저희 두 사람이 결혼합니다.\n오셔서 축하해 주세요.\n날짜: 10월 18일 일요일 낮 12시\n장소: 하늘호텔 2층\n지하철역 1번 출구에서 걸어서 3분"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0013-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "결혼식은 호텔 3층에서 합니다.",
+          "결혼식은 주말에 있습니다.",
+          "결혼식은 낮에 합니다.",
+          "호텔은 지하철역에서 가깝습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The wedding is on the 2nd floor of the hotel, not the 3rd. It is on a Sunday at noon, three minutes' walk from the station."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0014",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "하늘시장 이용 안내\n| | 여는 시간 | 닫는 시간 |\n| 평일 | 오전 8시 | 오후 9시 |\n| 토요일 | 오전 8시 | 오후 10시 |\n| 일요일 | 오전 10시 | 오후 6시 |\n※ 주차장은 시장 뒤에 있습니다.\n※ 매달 둘째 주 일요일은 쉽니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0014-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "토요일에는 밤 10시까지 문을 엽니다.",
+          "일요일에는 다른 날보다 일찍 닫습니다.",
+          "시장은 한 달에 한 번 쉽니다.",
+          "주차장은 시장 앞에 있습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The car park is behind the market, not in front. The market closes on the second Sunday of each month, once a month."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0015",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "민호야,\n엄마는 할머니 댁에 가. 밤 9시쯤 돌아올 거야.\n저녁은 냉장고에 있어. 꺼내서 먹어.\n숙제 다 하고 텔레비전 봐.\n꽃에 물도 꼭 줘.\n- 엄마가 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0015-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "엄마는 오늘 밤에 집에 돌아옵니다.",
+          "저녁 음식은 냉장고 안에 있습니다.",
+          "민호는 텔레비전을 먼저 봐도 됩니다.",
+          "민호는 꽃에 물을 줘야 합니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Mum says to watch TV only after finishing the homework, so watching it first goes against the note."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0016",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "행복편의점 영수증\n2026년 4월 9일 (목) 저녁 8:15\n| 물건 | 수 | 가격 |\n| 우유 | 2 | 3,000원 |\n| 빵 | 1 | 2,500원 |\n| 라면 | 3 | 4,500원 |\n모두: 10,000원\n카드로 냈습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0016-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "라면을 세 개 샀습니다.",
+          "빵을 두 개 샀습니다.",
+          "밤 9시 전에 샀습니다.",
+          "카드로 돈을 냈습니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The receipt lists only one loaf of bread (빵 1), so buying two does not match; the other choices restate the receipt."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0017",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "지갑을 찾습니다\n5월 12일 (화) 오후에 학생 식당에서 지갑을 잃어버렸습니다.\n검은색 작은 지갑입니다.\n안에 학생증과 사진이 있습니다.\n찾으신 분은 연락해 주세요.\n작은 선물을 드리겠습니다.\n010-2468-1357 (박지훈)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0017-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "지갑 안에 사진이 있습니다.",
+          "찾아 준 사람은 작은 선물을 받습니다.",
+          "지갑은 검은색입니다.",
+          "지갑을 도서관에서 잃어버렸습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The wallet was lost in the student cafeteria (학생 식당), not in the library."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0018",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "피자나라 할인 쿠폰\n· 이 쿠폰이 있으면 3,000원 싸게 살 수 있습니다.\n· 큰 피자를 사면 콜라 한 병을 드립니다.\n· 6월 30일까지 쓸 수 있습니다.\n· 가게에 와서 드실 때만 쓸 수 있습니다.\n· 한 번에 쿠폰 한 장만 쓸 수 있습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0018-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "7월에는 쿠폰을 못 씁니다.",
+          "큰 피자를 사면 콜라를 한 병 받습니다.",
+          "쿠폰 두 장을 같이 쓸 수 있습니다.",
+          "쿠폰이 있으면 값이 쌉니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Only one coupon can be used at a time (한 번에 한 장만), so using two together does not match."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0019",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "1학년 2반 시간표\n| | 월요일 | 화요일 | 수요일 |\n| 1교시 | 국어 | 수학 | 영어 |\n| 2교시 | 수학 | 음악 | 국어 |\n| 3교시 | 체육 | 영어 | 미술 |\n※ 체육이 있는 날에는 운동복을 입고 오세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0019-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "수요일 첫 시간은 영어입니다.",
+          "화요일에 체육 수업이 있습니다.",
+          "수학은 월요일과 화요일에 있습니다.",
+          "월요일에는 운동복을 입고 갑니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "체육 is only on Monday's timetable, not on Tuesday; Monday is therefore the day for sportswear."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0020",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "놀이터를 새로 만듭니다\n기간: 9월 1일 (화)~9월 30일 (수)\n이 기간에는 놀이터에 들어갈 수 없습니다.\n아이들은 아파트 뒤 공원에서 놀 수 있습니다.\n일하는 시간: 오전 9시~오후 5시\n토요일과 일요일에는 일을 하지 않습니다.\n- 푸른아파트 사무실 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0020-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "한 달 동안 놀이터를 못 씁니다.",
+          "주말에도 일을 합니다.",
+          "아이들은 공원에서 놀아도 됩니다.",
+          "일은 오후 5시에 끝납니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The notice says there is no work on Saturdays and Sundays, so 'they work at weekends too' does not match."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0021",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "섬에 가는 배 시간표\n| 출발 | 도착 |\n| 07:30 | 08:20 |\n| 10:00 | 10:50 |\n| 13:30 | 14:20 |\n| 16:00 | 16:50 |\n표: 어른 9,000원, 어린이 4,500원\n※ 바람이 많이 부는 날에는 배가 가지 않습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0021-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "어린이 표는 어른 표보다 4,500원 쌉니다.",
+          "바람이 많이 불면 배를 탈 수 없습니다.",
+          "배를 타면 한 시간 반쯤 걸립니다.",
+          "마지막 배는 오후 4시에 섬으로 떠납니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Every boat takes 50 minutes (e.g. 07:30 to 08:20), not an hour and a half."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0022",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "봄꽃 사진 전시회\n동네 사람들이 찍은 꽃 사진 50장\n날짜: 4월 4일 (토)~4월 12일 (일)\n시간: 오전 10시~오후 7시\n장소: 행복도서관 1층\n돈은 내지 않습니다.\n사진을 찍어도 됩니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0022-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "들어갈 때 돈을 내야 합니다.",
+          "전시회는 9일 동안 합니다.",
+          "전시회에서 사진을 찍을 수 있습니다.",
+          "도서관 1층에서 사진을 봅니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The poster says visitors pay nothing (돈은 내지 않습니다)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0023",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "[택배] 안녕하세요?\n오늘 오후 2시~4시에 물건을 가지고 가겠습니다.\n집에 안 계시면 문 앞에 두겠습니다.\n다른 곳에 두기를 원하시면\n이 번호로 메시지를 보내 주세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0023-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "물건은 오전에 옵니다.",
+          "물건은 오후 4시까지 옵니다.",
+          "집에 없으면 문 앞에 둡니다.",
+          "메시지로 다른 곳을 말할 수 있습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The parcel comes between 2 and 4 in the afternoon, not in the morning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0024",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "공원에서는\n· 자전거는 자전거 길에서만 타세요.\n· 개와 산책할 때는 꼭 목줄을 하세요.\n· 쓰레기는 집에 가지고 가세요.\n· 밤 11시부터 아침 6시까지 문을 닫습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0024-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "개와 같이 공원에 갈 수 있습니다.",
+          "공원에 쓰레기를 버리면 안 됩니다.",
+          "밤 12시에는 공원에 못 들어갑니다.",
+          "공원에서 자전거를 탈 수 없습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Bicycles are allowed on the bicycle path, so 'you cannot ride a bicycle in the park' does not match."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0025",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "맛나분식\n| 김밥 | 3,000원 |\n| 라면 | 3,500원 |\n| 떡볶이 | 4,000원 |\n| 만두 | 5,000원 |\n※ 가지고 가시면 500원 쌉니다.\n※ 오전 11시~오후 9시"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0025-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "만두가 가장 비쌉니다.",
+          "음식을 가지고 가면 조금 쌉니다.",
+          "라면이 김밥보다 쌉니다.",
+          "밤 10시에는 음식을 못 삽니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Ramen costs 3,500 won and gimbap 3,000 won, so ramen is dearer, not cheaper."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0026",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "집들이에 오세요\n지난달에 새집으로 이사했어요.\n날짜: 11월 21일 (토) 낮 12시\n장소: 별빛아파트 5동 1004호\n점심을 같이 먹어요.\n주차장이 좁으니까 지하철을 타고 오세요.\n- 하은 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0026-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "하은 씨는 얼마 전에 이사했습니다.",
+          "모임은 주말에 있습니다.",
+          "하은 씨 집에서 점심을 먹습니다.",
+          "차를 가지고 가는 것이 좋습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Ha-eun asks guests to come by subway because the car park is small, so bringing a car is not advised."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0027",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "꿈나라 놀이공원\n어린이 (13살까지) 하루 표\n날짜: 2026년 5월 5일 (화)\n가격: 35,000원\n여는 시간: 오전 9:30~밤 10:00\n※ 표를 잃어버리면 다시 드리지 않습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0027-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "화요일에 쓰는 표입니다.",
+          "놀이공원은 밤 10시에 닫습니다.",
+          "어른이 쓰는 표입니다.",
+          "표를 잃어버리면 다시 못 받습니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "It is a children's ticket (up to 13), not an adult's."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0028",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "우체국 설날 안내\n2월 16일 (월)~2월 18일 (수)에는 우체국이 쉽니다.\n이때는 소포를 보낼 수 없습니다.\n2월 19일 (목)부터 다시 엽니다.\n설날 전에는 사람이 많으니까 일찍 오세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0028-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "2월 17일에 소포를 보낼 수 있습니다.",
+          "2월 19일부터 우체국에서 소포를 보낼 수 있습니다.",
+          "설날 전에는 우체국에 사람이 많이 옵니다.",
+          "우체국은 3일 동안 문을 닫습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "February 17 falls within the closure (16th to 18th), so parcels cannot be sent that day."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0029",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "방 있습니다\n학교에서 걸어서 5분\n방 1개, 화장실 1개\n한 달에 450,000원\n냉장고, 세탁기, 침대가 있습니다.\n여자만 살 수 있습니다.\n연락: 010-9876-5432"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0029-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "방에 침대가 있습니다.",
+          "방은 학교에서 가깝습니다.",
+          "남자도 이 방에서 살 수 있습니다.",
+          "이 방은 한 달에 사십오만 원을 내야 합니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The ad says only women may rent the room."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0030",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "아르바이트할 사람을 찾습니다\n빵집에서 일할 사람\n시간: 토요일, 일요일 오전 7시~오후 1시\n한 시간에 11,000원\n한국어를 조금 할 수 있으면 됩니다.\n일하는 날에는 빵을 드립니다.\n해피빵집 (02-777-1234)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0030-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "주말 아침에 일합니다.",
+          "평일에 일할 사람을 찾습니다.",
+          "한국어를 잘하지 않아도 됩니다.",
+          "일하는 날에는 빵을 받습니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The job is on Saturdays and Sundays, not on weekdays."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0031",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "[2반 모임]\n이번 금요일에 반 친구들과 저녁을 먹어요.\n시간: 저녁 6시 30분\n장소: 학교 정문 앞 '소나무 식당'\n한 사람에 15,000원이에요.\n올 사람은 목요일까지 저에게 말해 주세요.\n- 다니엘 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0031-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "모임은 학교 정문 앞에 있는 식당에서 합니다.",
+          "저녁값으로 한 사람이 만오천 원을 냅니다.",
+          "모임은 금요일 저녁에 있습니다.",
+          "금요일까지 다니엘 씨에게 말하면 됩니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Classmates must tell Daniel by Thursday, not by Friday."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0032",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "이번 주 날씨\n| 월 | 화 | 수 | 목 | 금 |\n| 맑음 | 흐림 | 비 | 비 | 맑음 |\n| 12도 | 10도 | 8도 | 7도 | 13도 |"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0032-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "수요일과 목요일에 비가 옵니다.",
+          "금요일이 가장 따뜻합니다.",
+          "목요일에는 날씨가 맑습니다.",
+          "화요일에는 날씨가 흐립니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Thursday's forecast is rain, not clear weather."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0033",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "잠깐 나갔습니다\n은행에 갔다 오겠습니다.\n오후 3시 30분에 돌아옵니다.\n일이 있으면 전화해 주세요.\n010-5555-0101\n- 꽃집 주인 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0033-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "주인은 우체국에 갔습니다.",
+          "주인은 지금 가게에 없습니다.",
+          "주인은 3시 반에 돌아옵니다.",
+          "주인에게 전화할 수 있습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The florist went to the bank, not to the post office."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0034",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "우리 동네 작은 시장\n안 쓰는 물건을 사고팔아요.\n날짜: 6월 13일 (토) 오전 10시~오후 3시\n장소: 하늘초등학교 운동장\n물건을 팔고 싶은 사람은 6월 10일까지 전화해 주세요. (010-2345-6789)\n비가 오면 다음 주 토요일에 합니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0034-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "비가 와도 그날 시장을 엽니다.",
+          "시장은 학교 운동장에서 열립니다.",
+          "물건을 팔려면 먼저 전화합니다.",
+          "시장은 오후 3시에 끝납니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "If it rains, the market moves to the next Saturday, so it is not held in the rain."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0035",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "예쁜 미용실 가격표\n| | 남자 | 여자 |\n| 머리 자르기 | 15,000원 | 20,000원 |\n| 머리 감기 | 5,000원 | 5,000원 |\n| 파마 | - | 60,000원 |\n※ 화요일은 쉽니다.\n※ 학생은 20% 쌉니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0035-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "화요일에는 문을 닫습니다.",
+          "학생은 머리를 할 때 값을 싸게 냅니다.",
+          "머리 감기는 남녀 값이 같습니다.",
+          "머리 자르기는 남자가 더 비쌉니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "A man's haircut costs 15,000 won and a woman's 20,000 won, so men pay less, not more."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0036",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "밤에 여는 약국\n| 약국 | 닫는 시간 | 쉬는 날 |\n| 사랑약국 | 밤 10시 | 일요일 |\n| 하나약국 | 밤 11시 | 토요일 |\n| 튼튼약국 | 밤 12시 | 없음 |"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0036-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "튼튼약국은 쉬는 날이 없습니다.",
+          "하나약국은 일요일에 쉽니다.",
+          "사랑약국이 가장 일찍 닫습니다.",
+          "밤 11시 반에 갈 수 있는 약국은 튼튼약국입니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "Hana Pharmacy closes on Saturdays; Sarang Pharmacy is the one that closes on Sundays."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0037",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "할머니, 할아버지께\n다음 주에 제 초등학교 졸업식이 있어요.\n날짜: 2월 13일 금요일 오전 10시\n장소: 학교 체육관\n오셔서 같이 사진을 찍어요.\n끝나고 다 같이 점심을 먹을 거예요.\n- 준호 올림 -"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0037-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "졸업식은 오후에 시작합니다.",
+          "준호는 초등학생입니다.",
+          "졸업식 후에 같이 점심을 먹습니다.",
+          "준호가 할머니, 할아버지를 초대했습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The ceremony starts at 10 in the morning, not in the afternoon."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0038",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "어린이 책 교실 (행복도서관)\n| 수업 | 요일 | 시간 | 나이 |\n| 그림책 읽기 | 화 | 오후 4시 | 5~7살 |\n| 동화 쓰기 | 목 | 오후 4시 | 8~10살 |\n| 영어 책 읽기 | 토 | 오전 11시 | 8~10살 |\n※ 돈은 내지 않습니다.\n※ 일주일 전까지 전화로 말해 주세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0038-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "동화 쓰기는 목요일에 있습니다.",
+          "영어 책 읽기는 평일에 합니다.",
+          "수업을 들을 때 돈을 안 냅니다.",
+          "그림책 읽기는 어린아이들 수업입니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "English reading is on Saturday, not on a weekday."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0039",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "여름 옷 세일\n7월 24일 (금)~7월 26일 (일)\n모든 여름 옷을 30~50% 싸게 팝니다.\n3만 원 넘게 사시면 양말을 드립니다.\n※ 일주일 안에 다른 옷으로 바꿀 수 있습니다.\n※ 돈은 돌려 드리지 않습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0039-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "세일은 금요일부터 합니다.",
+          "여름 옷을 싸게 팝니다.",
+          "3만 원 넘게 사면 양말을 받습니다.",
+          "산 옷을 돈으로 돌려받습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The poster says money is not refunded; only exchanges within a week are allowed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0040",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "[하늘 호텔] 예약 안내\n이름: 최유리\n날짜: 8월 14일 (금)~8월 15일 (토)\n방: 산이 보이는 방, 2명\n들어오는 시간: 오후 3시부터\n나가는 시간: 오전 11시까지"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0040-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "최유리 씨는 금요일에 호텔에 갑니다.",
+          "방에서 산을 볼 수 있습니다.",
+          "오전 11시부터 방에 들어갑니다.",
+          "두 사람이 쓰는 방입니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Guests can enter the room from 3 p.m.; 11 a.m. is the time to leave. The stay starts on Friday the 14th."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0041",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "시민 체육 교실\n| 수업 | 요일 | 시간 | 한 달 |\n| 요가 | 월, 수 | 오전 10시 | 40,000원 |\n| 탁구 | 화, 목 | 저녁 7시 | 30,000원 |\n| 춤 | 토 | 오전 9시 | 25,000원 |"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0041-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "탁구는 오전에 배웁니다.",
+          "요가는 일주일에 두 번 있습니다.",
+          "춤 수업이 가장 쌉니다.",
+          "평일 저녁에 탁구를 배웁니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Table tennis is at 7 in the evening, not in the morning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0042",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "주인을 찾습니다\n3월 18일 (수) 아침에 지하철 2호선에서 어린이 모자를 주웠습니다.\n파란색 모자이고, 모자 안에 이름 '서윤'이 있습니다.\n모자는 시청역 사무실에 있습니다.\n찾으러 오시기 전에 먼저 전화해 주세요. (02-345-6789)\n4월 18일까지 안 찾아가시면 버립니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0042-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "모자는 지하철에서 주웠습니다.",
+          "모자는 저녁에 주웠습니다.",
+          "찾으러 가기 전에 전화해야 합니다.",
+          "한 달 후에는 모자를 버립니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The hat was picked up in the morning (아침), not in the evening."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0043",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "커피 도장 카드\n커피 한 잔에 도장 하나를 찍어 드립니다.\n도장이 10개 있으면 커피 한 잔을 그냥 드립니다.\n케이크를 사실 때는 도장을 찍어 드리지 않습니다.\n카드를 잃어버리면 다시 만들 수 없습니다.\n12월 31일까지 쓸 수 있습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0043-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "도장이 10개면 커피를 그냥 받습니다.",
+          "내년에는 이 카드를 못 씁니다.",
+          "잃어버린 카드는 다시 못 만듭니다.",
+          "케이크를 사도 도장을 받습니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Stamps are not given for cakes, only for coffee."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0044",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "장미꽃집 알림\n11월부터 가게 시간이 바뀝니다.\n| 요일 | 시간 |\n| 월~금 | 오전 10시~저녁 7시 |\n| 토 | 오전 10시~오후 4시 |\n| 일 | 쉽니다 |\n꽃 배달은 전화로 주문해 주세요. (02-345-6789)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0044-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "일요일에는 가게가 쉽니다.",
+          "평일에는 저녁 8시에 닫습니다.",
+          "토요일에는 평일보다 일찍 닫습니다.",
+          "꽃 배달은 전화로 부탁할 수 있습니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "On weekdays the shop closes at 7 p.m., not 8 p.m. It is closed on Sundays, closes at 4 p.m. on Saturdays, and delivery is ordered by phone."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0045",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "고속버스 표\n서울 → 강릉\n2026년 1월 10일 (토)\n출발: 07:40\n자리: 21번\n어른 18,900원\n※ 출발 10분 전까지 버스에 타세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0045-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "이 버스는 토요일에 갑니다.",
+          "버스는 오전 7시 40분에 출발합니다.",
+          "출발 10분 전까지 버스에 타면 됩니다.",
+          "이 버스는 강릉에서 서울로 갑니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The bus goes from Seoul to Gangneung, not the other way round."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0046",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "학생 식당 이번 주 점심\n| 월 | 비빔밥 |\n| 화 | 김치찌개 |\n| 수 | 카레 |\n| 목 | 불고기 |\n| 금 | 국수 |\n※ 점심시간: 11:30~13:30\n※ 가격: 5,000원"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0046-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "금요일 점심은 국수입니다.",
+          "점심시간은 두 시간입니다.",
+          "수요일에는 불고기가 나옵니다.",
+          "점심값은 오천 원입니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Bulgogi is Thursday's lunch; Wednesday's is curry."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0047",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "옆집 분께\n안녕하세요? 702호입니다.\n이번 토요일에 아이 친구들이 우리 집에 놀러 와요.\n오후 2시부터 5시까지 조금 시끄러울 거예요.\n정말 미안합니다.\n떡을 조금 드려요. 맛있게 드세요."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0047-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "토요일 저녁에 시끄러울 겁니다.",
+          "702호 사람이 쓴 글입니다.",
+          "토요일 오후에 소리가 날 겁니다.",
+          "옆집에 떡을 주었습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The noise will be from 2 to 5 in the afternoon, not in the evening."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-info-search-0048",
+    "section": "reading",
+    "type": "info-search",
+    "passage": {
+      "texts": [
+        {
+          "text": "시청역 나가는 곳 안내\n1번: 시청, 도서관\n2번: 백화점\n3번: 병원, 우체국\n4번: 버스 정류장\n※ 3번으로 나가는 곳에는 엘리베이터가 있습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-info-search-0048-1",
+        "stem": "맞지 않는 것은 무엇입니까?",
+        "choices": [
+          "도서관은 1번 쪽에 있습니다.",
+          "버스를 타려면 4번으로 나갑니다.",
+          "3번에는 엘리베이터가 있습니다.",
+          "백화점은 3번으로 나갑니다."
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The department store is at exit 2; exit 3 is for the hospital and the post office."
+        }
+      }
+    ]
+  }
+]

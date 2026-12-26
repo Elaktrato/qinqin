@@ -1,0 +1,11 @@
+{
+  "id": "es-decks",
+  "name": "Spanish theme decks",
+  "version": "2026-12-23",
+  "type": "decks",
+  "language": "es",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Spanish theme decks for the Spanish of Spain (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers): a selection of words of the Wiktionary-based Spanish dictionary (es-words) chosen for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Eight ready-made decks for the Spanish of Spain chosen for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, and false friends for English and for German speakers. Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes. The words themselves, their pronunciation and their meanings are shown from the installed dictionary: [English](https://en.wiktionary.org) and [German Wiktionary](https://de.wiktionary.org)'s words and meanings via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0, the es-words, enwiktionary-es-en and dewiktionary-es-de packs), with the meanings of these decks' words corrected where they misled. The lists, titles and notes were drafted by an AI model; they and the corrections were reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person; corrections are welcome."
+}

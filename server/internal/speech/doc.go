@@ -2,8 +2,9 @@
 // plan D3): the administrator's switch "Offer the natural voice" (Enabled),
 // the Service that turns a POST /api/speech request into a WAV clip, the
 // shared clip Cache, and the per-user limits. The front ends are
-// speech/frontend, the model side (tokens, guard, WAV) speech/kokoro, and
-// the sidecar process speech/engine.
+// speech/frontend (Kokoro) and speech/piper (Piper's phoneme ids), the
+// model side (tokens, guard, WAV) speech/kokoro, and the sidecar process
+// speech/engine.
 //
 // A request goes: validate and normalise (NFC, trimmed, white space
 // collapsed, at most 200 code points); resolve an entry id with the

@@ -40,6 +40,7 @@ const GROUPS: Readonly<Record<string, string>> = labelRecord({
 	initial: 'scripts.group.initial',
 	medial: 'scripts.group.medial',
 	final: 'scripts.group.final',
+	cluster: 'scripts.group.cluster',
 	tone: 'scripts.group.tone'
 } as const);
 

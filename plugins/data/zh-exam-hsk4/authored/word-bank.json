@@ -1,0 +1,418 @@
+[
+	{
+		"id": "hsk4-word-bank-0001",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["允许", "优点", "竟然", "及时", "温度", "养成"],
+		"questions": [
+			{"id": "hsk4-word-bank-0001-1", "stem": "我以为这道题很难，没想到他（　　）五分钟就做完了。", "answer": 2, "explanation": {"en": "竟然 marks a surprise: only five minutes."}, "tests": {"word": {"form": "竟然", "reading": "jìngrán"}}},
+			{"id": "hsk4-word-bank-0001-2", "stem": "今天的（　　）比昨天低了很多，出门多穿点儿衣服。", "answer": 4, "explanation": {"en": "温度 temperature: much lower than yesterday."}, "tests": {"word": {"form": "温度", "reading": "wēndù"}}},
+			{"id": "hsk4-word-bank-0001-3", "stem": "考试的时候不（　　）用手机，请大家注意。", "answer": 0, "explanation": {"en": "不允许用手机: phones are not allowed."}, "tests": {"word": {"form": "允许", "reading": "yǔnxǔ"}}},
+			{"id": "hsk4-word-bank-0001-4", "stem": "他从小就（　　）了每天看书的好习惯。", "answer": 5, "explanation": {"en": "养成习惯: form a habit."}, "tests": {"word": {"form": "养成", "reading": "yǎngchéng"}}},
+			{"id": "hsk4-word-bank-0001-5", "stem": "因为医生来得（　　），孩子的病才没有变得更严重。", "answer": 3, "explanation": {"en": "来得及时: came in time."}, "tests": {"word": {"form": "及时", "reading": "jíshí"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0002",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["估计", "收拾", "任务", "抱歉", "提醒", "顺便"],
+		"questions": [
+			{"id": "hsk4-word-bank-0002-1", "stem": "A：明天的会你别忘了。\nB：放心吧，谢谢你（　　）我。", "answer": 4, "explanation": {"en": "提醒: remind."}, "tests": {"word": {"form": "提醒", "reading": "tíxǐng"}}},
+			{"id": "hsk4-word-bank-0002-2", "stem": "A：你去超市的话，能不能（　　）帮我买瓶牛奶？\nB：没问题，还要别的吗？", "answer": 5, "explanation": {"en": "顺便: while you are at it."}, "tests": {"word": {"form": "顺便", "reading": "shùnbiàn"}}},
+			{"id": "hsk4-word-bank-0002-3", "stem": "A：小王怎么还没到？\nB：路上堵车，我（　　）他还得半个小时。", "answer": 0, "explanation": {"en": "估计: I reckon (another half hour)."}, "tests": {"word": {"form": "估计", "reading": "gūjì"}}},
+			{"id": "hsk4-word-bank-0002-4", "stem": "A：真（　　），我来晚了，让你等了这么久。\nB：没关系，我也刚到。", "answer": 3, "explanation": {"en": "真抱歉: I'm really sorry."}, "tests": {"word": {"form": "抱歉", "reading": "bàoqiàn"}}},
+			{"id": "hsk4-word-bank-0002-5", "stem": "A：房间怎么这么乱？\nB：我马上就（　　），客人来之前一定弄好。", "answer": 1, "explanation": {"en": "收拾: tidy up the messy room."}, "tests": {"word": {"form": "收拾", "reading": "shōushi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0003",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["鼓励", "准确", "距离", "严格", "失望", "偶尔"],
+		"questions": [
+			{"id": "hsk4-word-bank-0003-1", "stem": "每次我想放弃的时候，妈妈都会（　　）我坚持下去。", "answer": 0, "explanation": {"en": "鼓励我坚持: encourage me to keep going."}, "tests": {"word": {"form": "鼓励", "reading": "gǔlì"}}},
+			{"id": "hsk4-word-bank-0003-2", "stem": "这块手表的时间非常（　　），一年也差不了一秒。", "answer": 1, "explanation": {"en": "准确: accurate."}, "tests": {"word": {"form": "准确", "reading": "zhǔnquè"}}},
+			{"id": "hsk4-word-bank-0003-3", "stem": "我平时很少喝咖啡，只是（　　）喝一杯。", "answer": 5, "explanation": {"en": "偶尔: now and then, matching 很少."}, "tests": {"word": {"form": "偶尔", "reading": "ǒu’ěr"}}},
+			{"id": "hsk4-word-bank-0003-4", "stem": "王老师对学生要求很（　　），作业里一个错字也不行。", "answer": 3, "explanation": {"en": "要求很严格: very strict."}, "tests": {"word": {"form": "严格", "reading": "yángé"}}},
+			{"id": "hsk4-word-bank-0003-5", "stem": "比赛输了，可是大家都没有（　　），决定明年再来。", "answer": 4, "explanation": {"en": "没有失望: not disappointed."}, "tests": {"word": {"form": "失望", "reading": "shīwàng"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0004",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["确实", "来不及", "商量", "尝", "方向", "锻炼"],
+		"questions": [
+			{"id": "hsk4-word-bank-0004-1", "stem": "A：这件事你自己决定吧。\nB：这么大的事，我还是想跟家里人（　　）一下。", "answer": 2, "explanation": {"en": "商量: talk it over."}, "tests": {"word": {"form": "商量", "reading": "shāngliang"}}},
+			{"id": "hsk4-word-bank-0004-2", "stem": "A：你身体怎么这么好？\nB：我每天早上都去公园（　　）一个小时。", "answer": 5, "explanation": {"en": "锻炼: exercise."}, "tests": {"word": {"form": "锻炼", "reading": "duànliàn"}}},
+			{"id": "hsk4-word-bank-0004-3", "stem": "A：这是我自己做的蛋糕，你（　　）一下？\nB：太香了，我来一块！", "answer": 3, "explanation": {"en": "尝一下: have a taste."}, "tests": {"word": {"form": "尝", "reading": "cháng"}}},
+			{"id": "hsk4-word-bank-0004-4", "stem": "A：电影七点开始，我们现在出发吧。\nB：已经六点五十了，恐怕（　　）了。", "answer": 1, "explanation": {"en": "来不及: too late, ten minutes left."}, "tests": {"word": {"form": "来不及", "reading": "láibují"}}},
+			{"id": "hsk4-word-bank-0004-5", "stem": "A：听说那家饭馆的菜很好吃。\nB：我昨天去吃过，（　　）很好吃。", "answer": 0, "explanation": {"en": "确实: indeed, confirming what was heard."}, "tests": {"word": {"form": "确实", "reading": "quèshí"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0005",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["普通", "讨论", "熟悉", "浪费", "适合", "至少"],
+		"questions": [
+			{"id": "hsk4-word-bank-0005-1", "stem": "下午开会，大家要（　　）一下明年的计划。", "answer": 1, "explanation": {"en": "讨论计划: discuss the plan."}, "tests": {"word": {"form": "讨论", "reading": "tǎolùn"}}},
+			{"id": "hsk4-word-bank-0005-2", "stem": "这条裙子颜色太亮了，不（　　）在办公室穿。", "answer": 4, "explanation": {"en": "不适合: not suitable."}, "tests": {"word": {"form": "适合", "reading": "shìhé"}}},
+			{"id": "hsk4-word-bank-0005-3", "stem": "我刚搬来，对这里的路还不太（　　）。", "answer": 2, "explanation": {"en": "对……不熟悉: not familiar with."}, "tests": {"word": {"form": "熟悉", "reading": "shúxi"}}},
+			{"id": "hsk4-word-bank-0005-4", "stem": "从这儿到机场（　　）要一个小时，你得早点儿走。", "answer": 5, "explanation": {"en": "至少: at least an hour."}, "tests": {"word": {"form": "至少", "reading": "zhìshǎo"}}},
+			{"id": "hsk4-word-bank-0005-5", "stem": "盘子里的菜别剩下，吃不完太（　　）了。", "answer": 3, "explanation": {"en": "浪费: wasteful."}, "tests": {"word": {"form": "浪费", "reading": "làngfèi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0006",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["原谅", "祝贺", "材料", "准时", "堵车", "联系"],
+		"questions": [
+			{"id": "hsk4-word-bank-0006-1", "stem": "A：明天的会几点开始？\nB：九点，请大家（　　）到，别迟到。", "answer": 3, "explanation": {"en": "准时: on time."}, "tests": {"word": {"form": "准时", "reading": "zhǔnshí"}}},
+			{"id": "hsk4-word-bank-0006-2", "stem": "A：我把你的书弄脏了，真对不起。\nB：没事，我（　　）你了，下次小心点儿。", "answer": 0, "explanation": {"en": "原谅: forgive."}, "tests": {"word": {"form": "原谅", "reading": "yuánliàng"}}},
+			{"id": "hsk4-word-bank-0006-3", "stem": "A：听说你考上大学了，（　　）你！\nB：谢谢，我自己也没想到。", "answer": 1, "explanation": {"en": "祝贺你: congratulations."}, "tests": {"word": {"form": "祝贺", "reading": "zhùhè"}}},
+			{"id": "hsk4-word-bank-0006-4", "stem": "A：毕业以后，你们还有（　　）吗？\nB：有，我们经常打电话。", "answer": 5, "explanation": {"en": "有联系: still in touch."}, "tests": {"word": {"form": "联系", "reading": "liánxì"}}},
+			{"id": "hsk4-word-bank-0006-5", "stem": "A：你怎么现在才到？\nB：别提了，路上（　　）了，一个多小时才到。", "answer": 4, "explanation": {"en": "路上堵车了: there was a traffic jam."}, "tests": {"word": {"form": "堵车", "reading": "dǔchē"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0007",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["积累", "符合", "仔细", "按照", "减少", "激动"],
+		"questions": [
+			{"id": "hsk4-word-bank-0007-1", "stem": "请（　　）上面的要求填写这张表格。", "answer": 3, "explanation": {"en": "按照要求: according to the instructions."}, "tests": {"word": {"form": "按照", "reading": "ànzhào"}}},
+			{"id": "hsk4-word-bank-0007-2", "stem": "他的条件完全（　　）我们公司的要求，下周就可以来上班。", "answer": 1, "explanation": {"en": "符合要求: meet the requirements."}, "tests": {"word": {"form": "符合", "reading": "fúhé"}}},
+			{"id": "hsk4-word-bank-0007-3", "stem": "工作经验是一点一点（　　）起来的，不要着急。", "answer": 0, "explanation": {"en": "积累经验: build up experience."}, "tests": {"word": {"form": "积累", "reading": "jīlěi"}}},
+			{"id": "hsk4-word-bank-0007-4", "stem": "考试的时候要（　　）看题，别因为粗心写错。", "answer": 2, "explanation": {"en": "仔细: carefully, the opposite of 粗心."}, "tests": {"word": {"form": "仔细", "reading": "zǐxì"}}},
+			{"id": "hsk4-word-bank-0007-5", "stem": "听到自己得了第一名，她（　　）得说不出话来。", "answer": 5, "explanation": {"en": "激动得说不出话: too excited to speak."}, "tests": {"word": {"form": "激动", "reading": "jīdòng"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0008",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["交通", "推迟", "只好", "害羞", "难道", "能力"],
+		"questions": [
+			{"id": "hsk4-word-bank-0008-1", "stem": "A：（　　）你不知道明天放假吗？\nB：真的吗？没有人告诉我啊。", "answer": 4, "explanation": {"en": "难道……吗: rhetorical \"don't you know?\""}, "tests": {"word": {"form": "难道", "reading": "nándào"}}},
+			{"id": "hsk4-word-bank-0008-2", "stem": "A：你儿子怎么不跟客人打招呼？\nB：他有点儿（　　），见到不认识的人就不说话。", "answer": 3, "explanation": {"en": "害羞: shy."}, "tests": {"word": {"form": "害羞", "reading": "hàixiū"}}},
+			{"id": "hsk4-word-bank-0008-3", "stem": "A：你不是想去海边吗？\nB：机票都卖完了，我们（　　）换个地方了。", "answer": 2, "explanation": {"en": "只好: have no choice but to."}, "tests": {"word": {"form": "只好", "reading": "zhǐhǎo"}}},
+			{"id": "hsk4-word-bank-0008-4", "stem": "A：你为什么选这个房子？\nB：主要是（　　）方便，楼下就是地铁站。", "answer": 0, "explanation": {"en": "交通方便: convenient transport."}, "tests": {"word": {"form": "交通", "reading": "jiāotōng"}}},
+			{"id": "hsk4-word-bank-0008-5", "stem": "A：会议怎么改到下周了？\nB：经理出差还没回来，只能（　　）。", "answer": 1, "explanation": {"en": "推迟: postpone."}, "tests": {"word": {"form": "推迟", "reading": "tuīchí"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0009",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["举办", "降低", "千万", "内容", "吸引", "尊重"],
+		"questions": [
+			{"id": "hsk4-word-bank-0009-1", "stem": "即使不同意，也应该（　　）别人的看法。", "answer": 5, "explanation": {"en": "尊重看法: respect others' views."}, "tests": {"word": {"form": "尊重", "reading": "zūnzhòng"}}},
+			{"id": "hsk4-word-bank-0009-2", "stem": "这次活动（　　）了很多年轻人参加。", "answer": 4, "explanation": {"en": "吸引……参加: attracted many to take part."}, "tests": {"word": {"form": "吸引", "reading": "xīyǐn"}}},
+			{"id": "hsk4-word-bank-0009-3", "stem": "吃药以后（　　）不能喝酒，这一点一定要记住。", "answer": 2, "explanation": {"en": "千万不能: must never."}, "tests": {"word": {"form": "千万", "reading": "qiānwàn"}}},
+			{"id": "hsk4-word-bank-0009-4", "stem": "明年我们学校要（　　）一次国际文化节。", "answer": 0, "explanation": {"en": "举办: hold (an event)."}, "tests": {"word": {"form": "举办", "reading": "jǔbàn"}}},
+			{"id": "hsk4-word-bank-0009-5", "stem": "经常运动能（　　）生病的可能性。", "answer": 1, "explanation": {"en": "降低可能性: lower the chance."}, "tests": {"word": {"form": "降低", "reading": "jiàngdī"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0010",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["弄", "正确", "无聊", "怀疑", "正好", "免费"],
+		"questions": [
+			{"id": "hsk4-word-bank-0010-1", "stem": "A：我想买这双鞋，可是钱不够。\nB：我（　　）带了钱，先借给你吧。", "answer": 4, "explanation": {"en": "正好: as it happens."}, "tests": {"word": {"form": "正好", "reading": "zhènghǎo"}}},
+			{"id": "hsk4-word-bank-0010-2", "stem": "A：你们家的电脑是谁（　　）坏的？\nB：不是我，是弟弟。", "answer": 0, "explanation": {"en": "弄坏: break (something)."}, "tests": {"word": {"form": "弄", "reading": "nòng"}}},
+			{"id": "hsk4-word-bank-0010-3", "stem": "A：他说他是总经理的朋友。\nB：我有点儿（　　），他可能在说假话。", "answer": 3, "explanation": {"en": "怀疑: doubt it."}, "tests": {"word": {"form": "怀疑", "reading": "huáiyí"}}},
+			{"id": "hsk4-word-bank-0010-4", "stem": "A：周末在家做什么呢？\nB：没什么事，一个人在家有点儿（　　）。", "answer": 2, "explanation": {"en": "无聊: bored."}, "tests": {"word": {"form": "无聊", "reading": "wúliáo"}}},
+			{"id": "hsk4-word-bank-0010-5", "stem": "A：这个公园要买票吗？\nB：不用，每个星期三都（　　）。", "answer": 5, "explanation": {"en": "免费: free of charge."}, "tests": {"word": {"form": "免费", "reading": "miǎnfèi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0011",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["打折", "陪", "厨房", "厚", "赶快", "咸"],
+		"questions": [
+			{"id": "hsk4-word-bank-0011-1", "stem": "妈妈在（　　）做饭，你去帮她洗洗菜吧。", "answer": 2, "explanation": {"en": "Mum cooks in the \"厨房\" (kitchen)."}, "tests": {"word": {"form": "厨房", "reading": "chúfáng"}}},
+			{"id": "hsk4-word-bank-0011-2", "stem": "A：外面好像要下雨了！\nB：那我（　　）把院子里的衣服收进来。", "answer": 4, "explanation": {"en": "Rain is coming, so B will \"赶快\" (hurry to) bring the clothes in."}, "tests": {"word": {"form": "赶快", "reading": "gǎnkuài"}}},
+			{"id": "hsk4-word-bank-0011-3", "stem": "A：这双鞋原来不是要三百多吗？\nB：现在（　　），只要一百八。", "answer": 0, "explanation": {"en": "The price fell from over 300 to 180 because of a \"打折\" (discount)."}, "tests": {"word": {"form": "打折", "reading": "dǎzhé"}}},
+			{"id": "hsk4-word-bank-0011-4", "stem": "这个菜太（　　）了，你是不是放了两次盐？", "answer": 5, "explanation": {"en": "Too much salt makes the dish \"咸\" (salty)."}, "tests": {"word": {"form": "咸", "reading": "xián"}}},
+			{"id": "hsk4-word-bank-0011-5", "stem": "奶奶一个人在家很无聊，周末我常常去（　　）她聊天儿。", "answer": 1, "explanation": {"en": "\"陪\" (keep company) fits: I go to chat with lonely grandma."}, "tests": {"word": {"form": "陪", "reading": "péi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0012",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["帅", "零钱", "网购", "袜子", "价钱", "稍微"],
+		"questions": [
+			{"id": "hsk4-word-bank-0012-1", "stem": "A：坐公共汽车要两块钱，你身上有（　　）吗？\nB：有，给你两个一块的。", "answer": 1, "explanation": {"en": "Coins for the bus fare are \"零钱\" (small change)."}, "tests": {"word": {"form": "零钱", "reading": "língqián"}}},
+			{"id": "hsk4-word-bank-0012-2", "stem": "现在很多年轻人喜欢（　　），在家等快递就行，不用去商店。", "answer": 2, "explanation": {"en": "Waiting for deliveries at home means \"网购\" (online shopping)."}, "tests": {"word": {"form": "网购", "reading": "wǎnggòu"}}},
+			{"id": "hsk4-word-bank-0012-3", "stem": "这条裤子（　　）长了一点儿，别的地方都挺合适的。", "answer": 5, "explanation": {"en": "\"稍微长了一点儿\": just a little too long."}, "tests": {"word": {"form": "稍微", "reading": "shāowēi"}}},
+			{"id": "hsk4-word-bank-0012-4", "stem": "A：冬天到了，我想买几双厚（　　）。\nB：楼下的商店就有，十块钱三双。", "answer": 3, "explanation": {"en": "\"几双厚袜子\": pairs of thick socks."}, "tests": {"word": {"form": "袜子", "reading": "wàzi"}}},
+			{"id": "hsk4-word-bank-0012-5", "stem": "A：这件外套多少钱？\nB：（　　）不贵，才两百块，质量也不错。", "answer": 4, "explanation": {"en": "\"价钱不贵\": the price is not high."}, "tests": {"word": {"form": "价钱", "reading": "jiàqián"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0013",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["打扰", "钥匙", "响", "院子", "吹", "敲"],
+		"questions": [
+			{"id": "hsk4-word-bank-0013-1", "stem": "你的手机（　　）了好几次，怎么不接？", "answer": 2, "explanation": {"en": "\"手机响了\": the phone rang several times."}, "tests": {"word": {"form": "响", "reading": "xiǎng"}}},
+			{"id": "hsk4-word-bank-0013-2", "stem": "邻居在（　　）里种了很多花，春天的时候特别好看。", "answer": 3, "explanation": {"en": "Flowers are planted in the \"院子\" (yard)."}, "tests": {"word": {"form": "院子", "reading": "yuànzi"}}},
+			{"id": "hsk4-word-bank-0013-3", "stem": "我听见有人（　　）门，你去看看是谁。", "answer": 5, "explanation": {"en": "\"敲门\": knock on the door."}, "tests": {"word": {"form": "敲", "reading": "qiāo"}}},
+			{"id": "hsk4-word-bank-0013-4", "stem": "A：不好意思，这么晚还来（　　）您。\nB：没关系，有什么事吗？", "answer": 0, "explanation": {"en": "Apologising for coming late at night: \"打扰您\" (disturb you)."}, "tests": {"word": {"form": "打扰", "reading": "dǎrǎo"}}},
+			{"id": "hsk4-word-bank-0013-5", "stem": "A：我出门忘带（　　）了，进不了家。\nB：先来我家坐坐吧，等你爱人回来再说。", "answer": 1, "explanation": {"en": "Can't get into the flat without the \"钥匙\" (key)."}, "tests": {"word": {"form": "钥匙", "reading": "yàoshi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0014",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["答应", "脾气", "孙子", "亲戚", "份", "父女"],
+		"questions": [
+			{"id": "hsk4-word-bank-0014-1", "stem": "A：你不是说要带我去动物园吗？\nB：我（　　）你的事一定做到，明天就去。", "answer": 0, "explanation": {"en": "\"答应你的事\": what I promised you."}, "tests": {"word": {"form": "答应", "reading": "dāying"}}},
+			{"id": "hsk4-word-bank-0014-2", "stem": "老周和女儿长得很像，他们（　　）俩一看就是一家人。", "answer": 5, "explanation": {"en": "Father and daughter together are \"父女俩\"."}, "tests": {"word": {"form": "父女", "reading": "fùnǚ"}}},
+			{"id": "hsk4-word-bank-0014-3", "stem": "我妈妈有五个兄弟姐妹，所以我们家的（　　）特别多。", "answer": 3, "explanation": {"en": "Mother's many brothers and sisters mean many \"亲戚\" (relatives)."}, "tests": {"word": {"form": "亲戚", "reading": "qīnqi"}}},
+			{"id": "hsk4-word-bank-0014-4", "stem": "爷爷常说，看着（　　）一天天长大，是他最幸福的事。", "answer": 2, "explanation": {"en": "Grandpa is happiest watching his \"孙子\" (grandson) grow up."}, "tests": {"word": {"form": "孙子", "reading": "sūnzi"}}},
+			{"id": "hsk4-word-bank-0014-5", "stem": "A：你爸爸（　　）怎么样？\nB：特别好，我从来没见他生过气。", "answer": 1, "explanation": {"en": "Never getting angry describes a good \"脾气\" (temper)."}, "tests": {"word": {"form": "脾气", "reading": "píqi"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0015",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["体检", "鼻子", "皮肤", "大夫", "全身", "痛"],
+		"questions": [
+			{"id": "hsk4-word-bank-0015-1", "stem": "跑完十公里以后，我（　　）都是汗。", "answer": 4, "explanation": {"en": "\"全身都是汗\": sweating all over the body."}, "tests": {"word": {"form": "全身", "reading": "quánshēn"}}},
+			{"id": "hsk4-word-bank-0015-2", "stem": "A：你的牙还（　　）吗？\nB：吃了药以后，好多了。", "answer": 5, "explanation": {"en": "\"牙还痛吗\": does the tooth still hurt?"}, "tests": {"word": {"form": "痛", "reading": "tòng"}}},
+			{"id": "hsk4-word-bank-0015-3", "stem": "她五十岁了，（　　）还特别好，看起来像三十多岁的人。", "answer": 2, "explanation": {"en": "Good \"皮肤\" (skin) makes her look younger than fifty."}, "tests": {"word": {"form": "皮肤", "reading": "pífū"}}},
+			{"id": "hsk4-word-bank-0015-4", "stem": "A：孩子发烧了，怎么办？\nB：别着急，我马上给（　　）打电话。", "answer": 3, "explanation": {"en": "For a fever you call the \"大夫\" (doctor)."}, "tests": {"word": {"form": "大夫", "reading": "dàifu"}}},
+			{"id": "hsk4-word-bank-0015-5", "stem": "公司每年都安排大家做一次（　　），看看身体有没有问题。", "answer": 0, "explanation": {"en": "Checking for health problems once a year is a \"体检\" (medical check-up)."}, "tests": {"word": {"form": "体检", "reading": "tǐjiǎn"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0016",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["操场", "加油", "球迷", "赢", "队长", "排球"],
+		"questions": [
+			{"id": "hsk4-word-bank-0016-1", "stem": "A：昨天的比赛谁（　　）了？\nB：我们队，三比一。", "answer": 3, "explanation": {"en": "\"三比一\" answers who \"赢\" (won)."}, "tests": {"word": {"form": "赢", "reading": "yíng"}}},
+			{"id": "hsk4-word-bank-0016-2", "stem": "A：比赛前谁给大家说几句？\nB：当然是（　　）了，他是我们队里打得最好的。", "answer": 4, "explanation": {"en": "The team's best player who speaks before the game is the \"队长\" (captain)."}, "tests": {"word": {"form": "队长", "reading": "duìzhǎng"}}},
+			{"id": "hsk4-word-bank-0016-3", "stem": "小林个子高，跳得也高，很适合打（　　）。", "answer": 5, "explanation": {"en": "Someone tall who jumps high suits \"排球\" (volleyball)."}, "tests": {"word": {"form": "排球", "reading": "páiqiú"}}},
+			{"id": "hsk4-word-bank-0016-4", "stem": "比赛开始了，同学们在下面大声喊：“（　　）！”", "answer": 1, "explanation": {"en": "Spectators shout \"加油\" to cheer players on."}, "tests": {"word": {"form": "加油", "reading": "jiāyóu"}}},
+			{"id": "hsk4-word-bank-0016-5", "stem": "他是个足球（　　），每场比赛都要看，再晚也不睡。", "answer": 2, "explanation": {"en": "Watching every match even at midnight makes him a \"球迷\" (fan)."}, "tests": {"word": {"form": "球迷", "reading": "qiúmí"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0017",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["降温", "气候", "降价", "零下", "云", "暖和"],
+		"questions": [
+			{"id": "hsk4-word-bank-0017-1", "stem": "这里冬天最冷的时候能到（　　）二十摄氏度，河上全是冰。", "answer": 3, "explanation": {"en": "Ice on the river means \"零下二十摄氏度\" (minus twenty)."}, "tests": {"word": {"form": "零下", "reading": "líng xià"}}},
+			{"id": "hsk4-word-bank-0017-2", "stem": "A：你觉得南方的（　　）怎么样？\nB：夏天太热，不过冬天不冷，我挺喜欢的。", "answer": 1, "explanation": {"en": "Hot summers and mild winters describe the \"气候\" (climate)."}, "tests": {"word": {"form": "气候", "reading": "qìhòu"}}},
+			{"id": "hsk4-word-bank-0017-3", "stem": "外面一片（　　）也没有，今天应该不会下雨。", "answer": 4, "explanation": {"en": "No \"云\" (clouds) outside, so no rain."}, "tests": {"word": {"form": "云", "reading": "yún"}}},
+			{"id": "hsk4-word-bank-0017-4", "stem": "A：听说明天要（　　）了。\nB：是啊，我得把厚衣服拿出来。", "answer": 0, "explanation": {"en": "Getting out warm clothes means the temperature will drop: \"降温\"."}, "tests": {"word": {"form": "降温", "reading": "jiàngwēn"}}},
+			{"id": "hsk4-word-bank-0017-5", "stem": "春天来了，天气一天比一天（　　）。", "answer": 5, "explanation": {"en": "In spring the weather gets \"暖和\" (warmer) every day."}, "tests": {"word": {"form": "暖和", "reading": "nuǎnhuo"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0018",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["有趣", "小说", "日记", "歌声", "演出", "京剧"],
+		"questions": [
+			{"id": "hsk4-word-bank-0018-1", "stem": "A：周末的音乐（　　）你去吗？\nB：去，票我都买好了。", "answer": 4, "explanation": {"en": "Buying tickets for a \"音乐演出\" (music performance)."}, "tests": {"word": {"form": "演出", "reading": "yǎnchū"}}},
+			{"id": "hsk4-word-bank-0018-2", "stem": "她每天睡觉前都会写几行（　　），记下这一天发生的事。", "answer": 2, "explanation": {"en": "Writing down what happened each day is keeping a \"日记\" (diary)."}, "tests": {"word": {"form": "日记", "reading": "rìjì"}}},
+			{"id": "hsk4-word-bank-0018-3", "stem": "A：这本（　　）你看完了吗？\nB：快了，我真想知道故事最后怎么样。", "answer": 1, "explanation": {"en": "A book with a story whose ending you want to know is a \"小说\" (novel)."}, "tests": {"word": {"form": "小说", "reading": "xiǎoshuō"}}},
+			{"id": "hsk4-word-bank-0018-4", "stem": "这个游戏很（　　），孩子们玩儿了一下午也不想停。", "answer": 0, "explanation": {"en": "Children don't want to stop because the game is \"有趣\" (fun)."}, "tests": {"word": {"form": "有趣", "reading": "yǒuqù"}}},
+			{"id": "hsk4-word-bank-0018-5", "stem": "爷爷年轻时就爱听（　　），现在还会唱好几段。", "answer": 5, "explanation": {"en": "Something grandpa listens to and can sing parts of: \"京剧\" (Beijing opera)."}, "tests": {"word": {"form": "京剧", "reading": "jīngjù"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0019",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["热闹", "街道", "停车", "郊区", "十字路口", "污染"],
+		"questions": [
+			{"id": "hsk4-word-bank-0019-1", "stem": "A：你们家为什么搬到（　　）去了？\nB：那儿空气好，房子也便宜。", "answer": 3, "explanation": {"en": "Cleaner air and cheaper houses: the \"郊区\" (suburbs)."}, "tests": {"word": {"form": "郊区", "reading": "jiāoqū"}}},
+			{"id": "hsk4-word-bank-0019-2", "stem": "到了前面的（　　）往左走，就能看到那家银行。", "answer": 4, "explanation": {"en": "You turn left at the \"十字路口\" (crossroads)."}, "tests": {"word": {"form": "十字路口", "reading": "shízì lùkǒu"}}},
+			{"id": "hsk4-word-bank-0019-3", "stem": "这条（　　）又干净又安静，两边都是树。", "answer": 1, "explanation": {"en": "\"这条街道\": this street, lined with trees."}, "tests": {"word": {"form": "街道", "reading": "jiēdào"}}},
+			{"id": "hsk4-word-bank-0019-4", "stem": "A：对不起，这儿不能（　　）。\nB：好的，我马上把车开走。", "answer": 2, "explanation": {"en": "B moves the car, so the rule is about \"停车\" (parking)."}, "tests": {"word": {"form": "停车", "reading": "tíngchē"}}},
+			{"id": "hsk4-word-bank-0019-5", "stem": "城里的车太多，空气（　　）越来越严重了。", "answer": 5, "explanation": {"en": "Too many cars make air \"污染\" (pollution) worse."}, "tests": {"word": {"form": "污染", "reading": "wūrǎn"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0020",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["酸", "葡萄", "鲜", "汤", "馒头", "烤"],
+		"questions": [
+			{"id": "hsk4-word-bank-0020-1", "stem": "爸爸最会（　　）肉了，周末我们常在院子里一边吃一边聊。", "answer": 5, "explanation": {"en": "\"烤肉\": dad barbecues meat in the yard."}, "tests": {"word": {"form": "烤", "reading": "kǎo"}}},
+			{"id": "hsk4-word-bank-0020-2", "stem": "这些鱼是今天早上刚买的，特别（　　）。", "answer": 2, "explanation": {"en": "Fish bought this morning is very \"鲜\" (fresh)."}, "tests": {"word": {"form": "鲜", "reading": "xiān"}}},
+			{"id": "hsk4-word-bank-0020-3", "stem": "A：这（　　）真好喝，是用什么做的？\nB：鸡和西红柿，我做了两个小时。", "answer": 3, "explanation": {"en": "Something \"好喝\" cooked for two hours is \"汤\" (soup)."}, "tests": {"word": {"form": "汤", "reading": "tāng"}}},
+			{"id": "hsk4-word-bank-0020-4", "stem": "北方人早饭常常吃（　　），再喝一杯牛奶。", "answer": 4, "explanation": {"en": "A northern breakfast staple: \"馒头\" (steamed bun)."}, "tests": {"word": {"form": "馒头", "reading": "mántou"}}},
+			{"id": "hsk4-word-bank-0020-5", "stem": "A：这些（　　）真甜！\nB：是我老家院子里种的，你多吃点儿。", "answer": 1, "explanation": {"en": "Sweet fruit grown in the yard: \"葡萄\" (grapes)."}, "tests": {"word": {"form": "葡萄", "reading": "pútao"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0021",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["毛巾", "整理", "房东", "镜子", "扔", "家具"],
+		"questions": [
+			{"id": "hsk4-word-bank-0021-1", "stem": "这些旧报纸没用了，都（　　）了吧。", "answer": 4, "explanation": {"en": "Useless old newspapers can be \"扔\" (thrown away)."}, "tests": {"word": {"form": "扔", "reading": "rēng"}}},
+			{"id": "hsk4-word-bank-0021-2", "stem": "新房子还没有买（　　），连一张床都没有。", "answer": 5, "explanation": {"en": "Not even a bed means no \"家具\" (furniture) yet."}, "tests": {"word": {"form": "家具", "reading": "jiājù"}}},
+			{"id": "hsk4-word-bank-0021-3", "stem": "周末我花了一个上午（　　）房间，现在干净多了。", "answer": 1, "explanation": {"en": "\"整理房间\": tidy the room, now it is clean."}, "tests": {"word": {"form": "整理", "reading": "zhěnglǐ"}}},
+			{"id": "hsk4-word-bank-0021-4", "stem": "A：洗完澡我用哪条（　　）？\nB：用那条蓝色的，是新的。", "answer": 0, "explanation": {"en": "After a shower you use a \"毛巾\" (towel), measure word 条."}, "tests": {"word": {"form": "毛巾", "reading": "máojīn"}}},
+			{"id": "hsk4-word-bank-0021-5", "stem": "A：房租每个月交给谁？\nB：直接给（　　），他每月一号来拿。", "answer": 2, "explanation": {"en": "Rent goes to the \"房东\" (landlord)."}, "tests": {"word": {"form": "房东", "reading": "fángdōng"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0022",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["批评", "报名", "互相", "粗心", "详细", "预习"],
+		"questions": [
+			{"id": "hsk4-word-bank-0022-1", "stem": "上课前先（　　）一下新课，上课的时候就容易听懂了。", "answer": 5, "explanation": {"en": "Looking at the lesson \"上课前\" is to preview it: \"预习\"."}, "tests": {"word": {"form": "预习", "reading": "yùxí"}}},
+			{"id": "hsk4-word-bank-0022-2", "stem": "他写作业太（　　）了，常常把“已”写成“己”。", "answer": 3, "explanation": {"en": "Often writing \"已\" as \"己\" shows he is careless: \"粗心\"."}, "tests": {"word": {"form": "粗心", "reading": "cūxīn"}}},
+			{"id": "hsk4-word-bank-0022-3", "stem": "张老师把这道题讲得很（　　），连最难的地方我们都听明白了。", "answer": 4, "explanation": {"en": "Explaining so even the hardest part is clear means in detail: \"详细\"."}, "tests": {"word": {"form": "详细", "reading": "xiángxì"}}},
+			{"id": "hsk4-word-bank-0022-4", "stem": "同学们在学习上应该（　　）帮助，一起提高。", "answer": 2, "explanation": {"en": "\"一起提高\" calls for helping each other: \"互相\"."}, "tests": {"word": {"form": "互相", "reading": "hùxiāng"}}},
+			{"id": "hsk4-word-bank-0022-5", "stem": "下个月的汉语比赛明天开始（　　），想参加的同学请去找刘老师。", "answer": 1, "explanation": {"en": "\"想参加的同学\" shows students must sign up: \"报名\"."}, "tests": {"word": {"form": "报名", "reading": "bàomíng"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0023",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["奖金", "猜", "加班", "打印", "负责人", "招聘"],
+		"questions": [
+			{"id": "hsk4-word-bank-0023-1", "stem": "A：会议的材料准备好了吗？\nB：还没有，我马上去（　　）二十份。", "answer": 3, "explanation": {"en": "Making \"二十份\" of the documents means printing them: \"打印\"."}, "tests": {"word": {"form": "打印", "reading": "dǎyìn"}}},
+			{"id": "hsk4-word-bank-0023-2", "stem": "A：你们公司最近还要人吗？\nB：要，我们正在（　　）两个司机，你有朋友想来吗？", "answer": 5, "explanation": {"en": "Looking for two new drivers to hire is recruiting: \"招聘\"."}, "tests": {"word": {"form": "招聘", "reading": "zhāopìn"}}},
+			{"id": "hsk4-word-bank-0023-3", "stem": "A：今年年底你们发（　　）了吗？\nB：发了，比去年多了两千块。", "answer": 0, "explanation": {"en": "Money paid at year end, \"多了两千块\", is a bonus: \"奖金\"."}, "tests": {"word": {"form": "奖金", "reading": "jiǎngjīn"}}},
+			{"id": "hsk4-word-bank-0023-4", "stem": "A：你今天怎么这么晚才回家？\nB：公司事情太多，我一直（　　）到九点。", "answer": 2, "explanation": {"en": "Staying at work until nine because of \"事情太多\" is working overtime: \"加班\"."}, "tests": {"word": {"form": "加班", "reading": "jiābān"}}},
+			{"id": "hsk4-word-bank-0023-5", "stem": "A：这个活动有问题应该找谁？\nB：找王经理吧，他是这个活动的（　　）。", "answer": 4, "explanation": {"en": "The person to contact about the event is the one in charge: \"负责人\"."}, "tests": {"word": {"form": "负责人", "reading": "fùzérén"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0024",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["导游", "景点", "提前", "登机", "旅馆", "降落"],
+		"questions": [
+			{"id": "hsk4-word-bank-0024-1", "stem": "我们对那个城市一点儿也不熟悉，所以请了一位（　　）带我们玩儿。", "answer": 0, "explanation": {"en": "Someone hired to show you round an unfamiliar city is a tour guide: \"导游\"."}, "tests": {"word": {"form": "导游", "reading": "dǎoyóu"}}},
+			{"id": "hsk4-word-bank-0024-2", "stem": "节假日火车票很难买，最好（　　）一个星期订好。", "answer": 2, "explanation": {"en": "Booking \"一个星期\" ahead is \"提前\"."}, "tests": {"word": {"form": "提前", "reading": "tíqián"}}},
+			{"id": "hsk4-word-bank-0024-3", "stem": "飞机马上就要起飞了，请还没（　　）的乘客快一点儿。", "answer": 3, "explanation": {"en": "Before take-off, passengers who have not yet boarded: \"登机\"."}, "tests": {"word": {"form": "登机", "reading": "dēngjī"}}},
+			{"id": "hsk4-word-bank-0024-4", "stem": "我们住的那家（　　）离火车站很近，价格也不贵。", "answer": 4, "explanation": {"en": "\"住的那家\" with a price is a hotel: \"旅馆\"."}, "tests": {"word": {"form": "旅馆", "reading": "lǚguǎn"}}},
+			{"id": "hsk4-word-bank-0024-5", "stem": "这个城市有名的（　　）太多了，三天也看不完。", "answer": 1, "explanation": {"en": "Places too many to \"看不完\" in three days are sights: \"景点\"."}, "tests": {"word": {"form": "景点", "reading": "jǐngdiǎn"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0025",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["公路", "市区", "加油站", "乘客", "车位", "赶上"],
+		"questions": [
+			{"id": "hsk4-word-bank-0025-1", "stem": "A：昨天晚上你们坐上最后一班地铁了吗？\nB：坐上了，我们一直跑到站里，终于（　　）了。", "answer": 5, "explanation": {"en": "Running and finally making the last train is \"赶上\"."}, "tests": {"word": {"form": "赶上", "reading": "gǎnshàng"}}},
+			{"id": "hsk4-word-bank-0025-2", "stem": "A：车快没油了。\nB：别着急，前面两公里有个（　　）。", "answer": 2, "explanation": {"en": "\"没油了\" means you need a petrol station: \"加油站\"."}, "tests": {"word": {"form": "加油站", "reading": "jiāyóuzhàn"}}},
+			{"id": "hsk4-word-bank-0025-3", "stem": "A：这辆公共汽车上人怎么这么多？\nB：现在是下班时间，（　　）特别多，我们等下一辆吧。", "answer": 3, "explanation": {"en": "People on the bus at rush hour are passengers: \"乘客\"."}, "tests": {"word": {"form": "乘客", "reading": "chéngkè"}}},
+			{"id": "hsk4-word-bank-0025-4", "stem": "A：你怎么这么久才到？\nB：楼下停车的地方都满了，找了半天才找到一个（　　）。", "answer": 4, "explanation": {"en": "When parking is full you look for a parking space: \"车位\"."}, "tests": {"word": {"form": "车位", "reading": "chēwèi"}}},
+			{"id": "hsk4-word-bank-0025-5", "stem": "A：从这儿去海边怎么走最快？\nB：走这条新修的（　　），一个小时就到。", "answer": 0, "explanation": {"en": "\"这条新修的\" road to drive on is a highway: \"公路\"."}, "tests": {"word": {"form": "公路", "reading": "gōnglù"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0026",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["部门", "修理", "解释", "通知", "表格", "暂停"],
+		"questions": [
+			{"id": "hsk4-word-bank-0026-1", "stem": "我把大家的名字和电话做成了一张（　　），以后找人就方便了。", "answer": 4, "explanation": {"en": "Names and phone numbers put into a sheet make a table: \"表格\"."}, "tests": {"word": {"form": "表格", "reading": "biǎogé"}}},
+			{"id": "hsk4-word-bank-0026-2", "stem": "小高在市场（　　）工作，经常要出去见顾客。", "answer": 0, "explanation": {"en": "\"市场部门\" is the marketing department."}, "tests": {"word": {"form": "部门", "reading": "bùmén"}}},
+			{"id": "hsk4-word-bank-0026-3", "stem": "电梯坏了，今天（　　）使用，请大家走楼梯。", "answer": 5, "explanation": {"en": "A broken lift is out of use for now: \"暂停使用\"."}, "tests": {"word": {"form": "暂停", "reading": "zàntíng"}}},
+			{"id": "hsk4-word-bank-0026-4", "stem": "公司刚发了（　　），明天上午十点在三楼开会。", "answer": 3, "explanation": {"en": "Telling staff the meeting time is a notice: \"通知\"."}, "tests": {"word": {"form": "通知", "reading": "tōngzhī"}}},
+			{"id": "hsk4-word-bank-0026-5", "stem": "他迟到了半个小时，可是没跟经理（　　）原因。", "answer": 2, "explanation": {"en": "Giving the boss the reason is explaining: \"解释原因\"."}, "tests": {"word": {"form": "解释", "reading": "jiěshì"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0027",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["网址", "视频", "转发", "短信", "现金", "数字"],
+		"questions": [
+			{"id": "hsk4-word-bank-0027-1", "stem": "A：这家小店能用手机付钱吗？\nB：不能，只收（　　），你带了吗？", "answer": 4, "explanation": {"en": "If not by phone, the shop takes cash: \"现金\"."}, "tests": {"word": {"form": "现金", "reading": "xiànjīn"}}},
+			{"id": "hsk4-word-bank-0027-2", "stem": "A：你周末在家做什么了？\nB：看了好几个做菜的（　　），学会了两个新菜。", "answer": 1, "explanation": {"en": "Watching \"做菜的\" clips to learn dishes means videos: \"视频\"."}, "tests": {"word": {"form": "视频", "reading": "shìpín"}}},
+			{"id": "hsk4-word-bank-0027-3", "stem": "A：这条消息挺重要的。\nB：那我（　　）给班里的同学，让大家都知道。", "answer": 2, "explanation": {"en": "Passing a message on to the class is forwarding it: \"转发\"."}, "tests": {"word": {"form": "转发", "reading": "zhuǎnfā"}}},
+			{"id": "hsk4-word-bank-0027-4", "stem": "A：你收到银行的（　　）了吗？\nB：收到了，上面说这个月的工资已经发了。", "answer": 3, "explanation": {"en": "A bank message that says \"工资已经发了\" is a text: \"短信\"."}, "tests": {"word": {"form": "短信", "reading": "duǎnxìn"}}},
+			{"id": "hsk4-word-bank-0027-5", "stem": "A：那个网站叫什么？我找不到。\nB：这是它的（　　），你在电脑上打一下就能打开。", "answer": 0, "explanation": {"en": "What you type to find a website is its address: \"网址\"."}, "tests": {"word": {"form": "网址", "reading": "wǎngzhǐ"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0028",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["海洋", "植物", "森林", "地球", "环保", "寒冷"],
+		"questions": [
+			{"id": "hsk4-word-bank-0028-1", "stem": "这片（　　）里住着很多动物，有鸟，也有熊。", "answer": 2, "explanation": {"en": "\"这片\" place where birds and bears live is a forest: \"森林\"."}, "tests": {"word": {"form": "森林", "reading": "sēnlín"}}},
+			{"id": "hsk4-word-bank-0028-2", "stem": "少用塑料袋子，多坐公共汽车，这些都是（　　）的好办法。", "answer": 4, "explanation": {"en": "Using fewer plastic bags and taking the bus protect the environment: \"环保\"."}, "tests": {"word": {"form": "环保", "reading": "huánbǎo"}}},
+			{"id": "hsk4-word-bank-0028-3", "stem": "我们只有一个（　　），每个人都应该保护它。", "answer": 3, "explanation": {"en": "\"只有一个\" that everyone must protect is the Earth: \"地球\"."}, "tests": {"word": {"form": "地球", "reading": "dìqiú"}}},
+			{"id": "hsk4-word-bank-0028-4", "stem": "很多鱼生活在（　　）里，那里还有很多我们不了解的东西。", "answer": 0, "explanation": {"en": "Where fish live and much is unknown is the ocean: \"海洋\"."}, "tests": {"word": {"form": "海洋", "reading": "hǎiyáng"}}},
+			{"id": "hsk4-word-bank-0028-5", "stem": "这种（　　）不需要很多水，放在办公室里很好养。", "answer": 1, "explanation": {"en": "Something that needs water and is kept in an office is a plant: \"植物\"."}, "tests": {"word": {"form": "植物", "reading": "zhíwù"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0029",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["干杯", "节假日", "举行", "鲜花", "月饼", "聚会"],
+		"questions": [
+			{"id": "hsk4-word-bank-0029-1", "stem": "A：来，为我们的友谊（　　）！\nB：好，祝大家新年快乐！", "answer": 0, "explanation": {"en": "\"为我们的友谊……\" is a toast: \"干杯\"."}, "tests": {"word": {"form": "干杯", "reading": "gānbēi"}}},
+			{"id": "hsk4-word-bank-0029-2", "stem": "A：母亲节送妈妈什么好？\nB：买点儿（　　）吧，她喜欢放在客厅里。", "answer": 3, "explanation": {"en": "A gift mum likes to put in the living room is flowers: \"鲜花\"."}, "tests": {"word": {"form": "鲜花", "reading": "xiānhuā"}}},
+			{"id": "hsk4-word-bank-0029-3", "stem": "A：中秋节快到了，你买（　　）了吗？\nB：买了，昨天吃了一个，特别甜。", "answer": 4, "explanation": {"en": "What you buy and eat for \"中秋节\" is mooncakes: \"月饼\"."}, "tests": {"word": {"form": "月饼", "reading": "yuèbing"}}},
+			{"id": "hsk4-word-bank-0029-4", "stem": "A：新年那天晚上你们做什么？\nB：几个老同学要在我家（　　），你也来吧。", "answer": 5, "explanation": {"en": "Old classmates getting together at home is \"聚会\"."}, "tests": {"word": {"form": "聚会", "reading": "jùhuì"}}},
+			{"id": "hsk4-word-bank-0029-5", "stem": "A：（　　）的时候，景点的人是不是特别多？\nB：对，放假时到处都是人，我一般在家休息。", "answer": 1, "explanation": {"en": "B's \"放假时\" shows A asks about holidays: \"节假日\"."}, "tests": {"word": {"form": "节假日", "reading": "jiéjiàrì"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0030",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["年龄", "经济", "收入", "竞争", "重视", "社会"],
+		"questions": [
+			{"id": "hsk4-word-bank-0030-1", "stem": "现在找工作的人很多，（　　）非常大。", "answer": 3, "explanation": {"en": "Many job seekers means strong competition: \"竞争\"."}, "tests": {"word": {"form": "竞争", "reading": "jìngzhēng"}}},
+			{"id": "hsk4-word-bank-0030-2", "stem": "他刚毕业，（　　）不高，每个月交完房租就没剩多少了。", "answer": 2, "explanation": {"en": "Little left after rent means low income: \"收入不高\"."}, "tests": {"word": {"form": "收入", "reading": "shōurù"}}},
+			{"id": "hsk4-word-bank-0030-3", "stem": "这个比赛对（　　）有要求，参加的人必须在十八岁以上。", "answer": 0, "explanation": {"en": "\"十八岁以上\" is an age requirement: \"年龄\"."}, "tests": {"word": {"form": "年龄", "reading": "niánlíng"}}},
+			{"id": "hsk4-word-bank-0030-4", "stem": "学校越来越（　　）学生的身体健康，每天都安排一个小时运动。", "answer": 4, "explanation": {"en": "Scheduling daily exercise shows the school values health: \"重视\"."}, "tests": {"word": {"form": "重视", "reading": "zhòngshì"}}},
+			{"id": "hsk4-word-bank-0030-5", "stem": "大学毕业以后，他进入（　　），开始一个人在外面工作和生活。", "answer": 5, "explanation": {"en": "Starting working life after graduation is entering society: \"进入社会\"."}, "tests": {"word": {"form": "社会", "reading": "shèhuì"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0031",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["课堂", "功课", "自习", "毕业生", "入学", "口语"],
+		"questions": [
+			{"id": "hsk4-word-bank-0031-1", "stem": "A：你的汉语说得真好！\nB：哪里，我的（　　）还差得远，听力还可以。", "answer": 5, "explanation": {"en": "A's praise of speaking and B's contrast with listening point to spoken language: \"口语\"."}, "tests": {"word": {"form": "口语", "reading": "kǒuyǔ"}}},
+			{"id": "hsk4-word-bank-0031-2", "stem": "A：晚上没课，你去哪儿？\nB：去图书馆（　　），明天还有考试。", "answer": 2, "explanation": {"en": "Studying alone in the library with no class is \"自习\"."}, "tests": {"word": {"form": "自习", "reading": "zìxí"}}},
+			{"id": "hsk4-word-bank-0031-3", "stem": "A：今年你们学校有多少（　　）？\nB：大概三千人，很多人已经找到工作了。", "answer": 3, "explanation": {"en": "People who \"找到工作了\" are this year's graduates: \"毕业生\"."}, "tests": {"word": {"form": "毕业生", "reading": "bìyèshēng"}}},
+			{"id": "hsk4-word-bank-0031-4", "stem": "A：你妹妹怎么还不睡？\nB：她的（　　）还没做完呢。", "answer": 1, "explanation": {"en": "What a pupil must finish before bed is homework: \"功课\"."}, "tests": {"word": {"form": "功课", "reading": "gōngkè"}}},
+			{"id": "hsk4-word-bank-0031-5", "stem": "A：孩子几岁可以上小学？\nB：一般六岁（　　），有的地方七岁也行。", "answer": 4, "explanation": {"en": "Starting primary school at six is \"入学\"."}, "tests": {"word": {"form": "入学", "reading": "rùxué"}}}
+		]
+	},
+	{
+		"id": "hsk4-word-bank-0032",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["办理", "安检", "适应", "出租", "出差", "证件"],
+		"questions": [
+			{"id": "hsk4-word-bank-0032-1", "stem": "经理下周要去上海（　　），三天以后才回来。", "answer": 4, "explanation": {"en": "Going to another city for work for three days is a business trip: \"出差\"."}, "tests": {"word": {"form": "出差", "reading": "chūchāi"}}},
+			{"id": "hsk4-word-bank-0032-2", "stem": "A：您好，我想在这儿住两个晚上。\nB：好的，请先给我看一下您的（　　）。", "answer": 5, "explanation": {"en": "A hotel clerk asks to see your ID papers: \"证件\"."}, "tests": {"word": {"form": "证件", "reading": "zhèngjiàn"}}},
+			{"id": "hsk4-word-bank-0032-3", "stem": "刚到国外的时候，他很不（　　）那里的天气，常常生病。", "answer": 2, "explanation": {"en": "Falling ill from the weather means not adapting to it: \"适应\"."}, "tests": {"word": {"form": "适应", "reading": "shìyìng"}}},
+			{"id": "hsk4-word-bank-0032-4", "stem": "A：你下午去银行做什么？\nB：我的卡丢了，想去（　　）一张新的。", "answer": 0, "explanation": {"en": "Getting a new bank card done at the bank is \"办理\"."}, "tests": {"word": {"form": "办理", "reading": "bànlǐ"}}},
+			{"id": "hsk4-word-bank-0032-5", "stem": "进机场以前要先过（　　），水不能带进去。", "answer": 1, "explanation": {"en": "At the airport you \"过\" security, where water is taken away: \"安检\"."}, "tests": {"word": {"form": "安检", "reading": "ānjiǎn"}}}
+		]
+	}
+]

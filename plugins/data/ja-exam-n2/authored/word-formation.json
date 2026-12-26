@@ -1,0 +1,1106 @@
+[
+	{
+		"id": "n2-word-formation-0001",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この映画は暴力的な場面が多いため、（　　）成年は見ることができない。",
+		"choices": [
+			"非",
+			"不",
+			"無",
+			"未"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "未成年: a minor, someone who has not yet come of age; 未 marks something that has not happened yet. 非成年, 不成年 and 無成年 are not words: 非 and 不 negate a quality and 無 means that something is absent, none of which fits reaching an age.",
+			"ja": "「未成年」は、まだ成年に達していない人のこと。「未」は「まだ〜ていない」という意味を表す。「非成年」「不成年」「無成年」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "未成年",
+				"reading": "みせいねん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0002",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "最近は政治に（　　）関心な若者が増えていると言われている。",
+		"choices": [
+			"不",
+			"無",
+			"非",
+			"未"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "無関心: having no interest at all; 無 means that something is absent. 不関心, 非関心 and 未関心 are not used; 未 would mean the interest has simply not arisen yet, which is not a word.",
+			"ja": "「無関心」は、関心がまったくないこと。「無」は「〜がない」という意味。「不関心」「非関心」「未関心」という言い方はしない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無関心",
+				"reading": "むかんしん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0003",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "（　　）景気が続き、ボーナスが減った会社も多い。",
+		"choices": [
+			"無",
+			"非",
+			"不",
+			"未"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "不景気: a recession, a bad state of the economy; 不 gives the opposite of 景気 (good business). 無景気, 非景気 and 未景気 are not words.",
+			"ja": "「不景気」は、経済の状態が悪いこと。「不」は後の語を打ち消して、よくない状態を表す。「無景気」「非景気」「未景気」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不景気",
+				"reading": "ふけいき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0004",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "飲み終わったペットボトルは、回収されて（　　）利用される。",
+		"choices": [
+			"副",
+			"準",
+			"総",
+			"再"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "再利用: to use again, recycle; 再 means 'again'. 副 (secondary), 準 (semi-, next to) and 総 (total) do not form a word with 利用 that means what happens to collected bottles.",
+			"ja": "「再利用」は、一度使ったものをもう一度使うこと。「再」は「ふたたび」という意味。「副利用」「準利用」「総利用」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "再利用",
+				"reading": "さいりよう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0005",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この薬は、眠くなるという（　　）作用があるので、運転の前には飲まないでください。",
+		"choices": [
+			"再",
+			"準",
+			"副",
+			"諸"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "副作用: a side effect of a medicine; 副 means secondary, besides the main purpose. 再作用, 準作用 and 諸作用 are not words for an unwanted effect such as sleepiness.",
+			"ja": "「副作用」は、薬の本来の目的とは別に現れる作用のこと。「副」は「主なものに付いている、二次的な」という意味。「再作用」「準作用」「諸作用」は、眠くなるような好ましくない作用を表す言葉ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "副作用",
+				"reading": "ふくさよう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0006",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "決勝戦では負けてしまったが、（　　）優勝という結果に選手たちは満足していた。",
+		"choices": [
+			"副",
+			"準",
+			"次",
+			"再"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "準優勝: second place, losing only the final; 準 means 'next in rank to'. 副優勝, 次優勝 and 再優勝 are not words, although 副 and 次 also suggest second place.",
+			"ja": "「準優勝」は、決勝で負けて二位になること。「準」は「それに次ぐ」という意味。「副優勝」「次優勝」「再優勝」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "準優勝",
+				"reading": "じゅんゆうしょう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0007",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この国の（　　）人口は、ここ十年で少しずつ減っている。",
+		"choices": [
+			"諸",
+			"多",
+			"満",
+			"総"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "総人口: the total population of a country; 総 means 'all, total'. 諸人口, 多人口 and 満人口 are not words; 諸 means 'various' and is used with plural things such as 諸問題.",
+			"ja": "「総人口」は、国や地域に住む人の数の合計。「総」は「全部まとめた」という意味。「諸人口」「多人口」「満人口」という言葉はない。「諸」は「いろいろな」という意味で、人口には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "総人口",
+				"reading": "そうじんこう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0008",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "会議では、気候変動や貧困など、世界が抱える（　　）問題について話し合われた。",
+		"choices": [
+			"諸",
+			"総",
+			"副",
+			"準"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "諸問題: various problems; 諸 means 'many and various', which fits a list such as climate change and poverty. 総問題, 副問題 and 準問題 are not words.",
+			"ja": "「諸問題」は、いろいろな問題のこと。「諸」は「多くの、さまざまな」という意味で、気候変動や貧困などを並べた文に合う。「総問題」「副問題」「準問題」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "諸問題",
+				"reading": "しょもんだい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0009",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "少子高齢（　　）が進み、働く人の数が減っている。",
+		"choices": [
+			"性",
+			"化",
+			"的",
+			"式"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "高齢化: the ageing of society; 化 means 'becoming, turning into', which fits 進む. 高齢性, 高齢的 and 高齢式 are not words.",
+			"ja": "「高齢化」は、社会の中で高齢者の割合が高くなっていくこと。「化」は「そのような状態になる」という意味で、「進む」と合う。「高齢性」「高齢的」「高齢式」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "高齢化",
+				"reading": "こうれいか"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0010",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "電車で通勤するほうが、車を使うより経済（　　）な場合が多い。",
+		"choices": [
+			"性",
+			"的",
+			"式",
+			"風"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "経済的な: economical, costing little; only 的 makes a word that takes な and describes a way of commuting. 経済性 is a noun (economy, cost-effectiveness) and cannot take な; 経済式 and 経済風 are not words.",
+			"ja": "「経済的な」は、お金があまりかからないという意味。後に「な」が続くので、形容動詞を作る「的」が入る。「経済性」は名詞で「な」は付かない。「経済式」「経済風」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "経済的",
+				"reading": "けいざいてき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0011",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "駅の前で、会社員（　　）の男性に道を聞かれた。",
+		"choices": [
+			"式",
+			"型",
+			"風",
+			"性"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "会社員風: looking like an office worker; 風 after a noun means 'in the style of, looking like'. 会社員式, 会社員型 and 会社員性 are not used to describe how a person looks.",
+			"ja": "「会社員風」は、見た目が会社員のように見えること。「風」は名詞に付いて「〜のような様子」という意味を表す。「会社員式」「会社員型」「会社員性」は、人の見た目を表す言い方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "会社員風",
+				"reading": "かいしゃいんふう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0012",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "折りたたみ（　　）の傘なら、かばんに入れて持ち歩ける。",
+		"choices": [
+			"式",
+			"風",
+			"性",
+			"感"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "折りたたみ式: of the folding type; 式 means 'a way, a system' of how something is made or works. 折りたたみ風, 折りたたみ性 and 折りたたみ感 are not words for a kind of umbrella.",
+			"ja": "「折りたたみ式」は、折りたためる仕組みになっていること。「式」は「やり方、方式」という意味。「折りたたみ風」「折りたたみ性」「折りたたみ感」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "折りたたみ式",
+				"reading": "おりたたみしき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0013",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "血液（　　）で性格がわかるという話を信じている人もいる。",
+		"choices": [
+			"式",
+			"性",
+			"型",
+			"風"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "血液型: blood type; 型 means a type or pattern into which things are sorted. 血液式, 血液性 and 血液風 are not words.",
+			"ja": "「血液型」は、A型やB型などの血液の種類のこと。「型」は「種類、タイプ」という意味。「血液式」「血液性」「血液風」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "血液型",
+				"reading": "けつえきがた"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0014",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "試合が始まる前、会場は緊張（　　）に包まれていた。",
+		"choices": [
+			"感",
+			"性",
+			"力",
+			"観"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "緊張感: a feeling of tension; 感 means a feeling or atmosphere, which is what fills (包む) a hall. 緊張性 is a medical term, not an atmosphere, and 緊張力 and 緊張観 are not words.",
+			"ja": "「緊張感」は、張りつめた気持ちや雰囲気のこと。「感」は「感じ、気持ち」という意味で、「会場が〜に包まれる」と合う。「緊張性」は雰囲気を表さず、「緊張力」「緊張観」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "緊張感",
+				"reading": "きんちょうかん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0015",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "夜遅くまでゲームをしていたせいか、授業中に集中（　　）が続かない。",
+		"choices": [
+			"力",
+			"性",
+			"感",
+			"観"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "集中力: the ability to concentrate; 力 means a power or ability, which can 続かない (not last). 集中性, 集中感 and 集中観 are not words for this ability.",
+			"ja": "「集中力」は、一つのことに気持ちを集める力のこと。「力」は「能力」という意味で、「続かない」と合う。「集中性」「集中感」「集中観」という言葉は使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "集中力",
+				"reading": "しゅうちゅうりょく"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0016",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "今年の資格試験は問題が難しく、合格（　　）は三十パーセントにとどまった。",
+		"choices": [
+			"度",
+			"量",
+			"数",
+			"率"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "合格率: the pass rate; 率 means a proportion, which is given in per cent. 合格数 is a number of people, not a percentage, and 合格度 and 合格量 are not words.",
+			"ja": "「合格率」は、受けた人のうち合格した人の割合。「率」は「割合」という意味で、パーセントで表される。「合格数」は人数なのでパーセントでは表さず、「合格度」「合格量」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "合格率",
+				"reading": "ごうかくりつ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0017",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "親と子では、育った時代が違うので価値（　　）も違う。",
+		"choices": [
+			"感",
+			"性",
+			"力",
+			"観"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "価値観: one's sense of values, the way one judges what matters; 観 means a way of seeing things. 価値感 is a common miswriting, not a word, and 価値性 and 価値力 are not used.",
+			"ja": "「価値観」は、何が大切かを判断するときの考え方のこと。「観」は「物の見方」という意味。「価値感」はよくある書き間違いで、「価値性」「価値力」という言葉も使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "価値観",
+				"reading": "かちかん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0018",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "彼女は高校を卒業してすぐに芸能（　　）に入り、今では人気俳優になった。",
+		"choices": [
+			"界",
+			"層",
+			"街",
+			"圏"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "芸能界: the entertainment world; 界 means a field or world of people with the same work. 芸能層, 芸能街 and 芸能圏 are not words.",
+			"ja": "「芸能界」は、俳優や歌手などが働く世界のこと。「界」は「同じ仕事をする人々の社会」という意味。「芸能層」「芸能街」「芸能圏」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "芸能界",
+				"reading": "げいのうかい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0019",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "このアプリは、主に十代から二十代の若年（　　）に利用されている。",
+		"choices": [
+			"界",
+			"層",
+			"街",
+			"圏"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "若年層: the young age group; 層 means a group of people sorted by age, income and so on. 若年界, 若年街 and 若年圏 are not words.",
+			"ja": "「若年層」は、年齢の若い人々の集まりのこと。「層」は、年齢や収入などで分けた人々のまとまりを表す。「若年界」「若年街」「若年圏」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "若年層",
+				"reading": "じゃくねんそう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0020",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "休日の動物園は、子ども（　　）の家族でにぎわっていた。",
+		"choices": [
+			"向け",
+			"連れ",
+			"付き",
+			"込み"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "子ども連れ: bringing one's children along; 連れ after a noun means 'accompanied by'. 子ども向け means 'meant for children' and describes products, not families; 子ども付き and 子ども込み are not natural.",
+			"ja": "「子ども連れ」は、子どもを連れていること。「連れ」は名詞に付いて「〜と一緒に」という意味を表す。「子ども向け」は「子どものための」という意味で、商品などに使い、家族には使わない。「子ども付き」「子ども込み」は不自然。"
+		},
+		"tests": {
+			"word": {
+				"form": "子ども連れ",
+				"reading": "こどもづれ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0021",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この説明書は字が小さくて、とても読み（　　）。",
+		"choices": [
+			"ぎみ",
+			"っぽい",
+			"づらい",
+			"だらけ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "読みづらい: hard to read; づらい after a verb stem means that doing it is difficult, which fits small letters. ぎみ, っぽい and だらけ do not follow a verb stem like 読み.",
+			"ja": "「読みづらい」は、読むのが難しいという意味。「づらい」は動詞のます形に付いて「〜するのが難しい」ことを表し、字が小さいという理由と合う。「ぎみ」「っぽい」「だらけ」は「読み」には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "読みづらい",
+				"reading": "よみづらい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0022",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "最近は仕事が忙しくて、少し寝不足（　　）だ。",
+		"choices": [
+			"づらい",
+			"だらけ",
+			"ぎみ",
+			"まみれ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "寝不足ぎみ: a little short of sleep; ぎみ means 'slightly, tending to' and fits 少し. づらい follows verbs, not nouns, and だらけ and まみれ mean 'covered in' something, used for dirt, mistakes and so on.",
+			"ja": "「寝不足ぎみ」は、少し寝不足の傾向があるという意味。「ぎみ」は「少しそういう様子だ」ことを表し、「少し」と合う。「づらい」は名詞に付かず、「だらけ」「まみれ」は泥や間違いなどがたくさん付いている様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "寝不足ぎみ",
+				"reading": "ねぶそくぎみ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0023",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "子どものころは体が弱く、学校を休み（　　）だった。",
+		"choices": [
+			"がち",
+			"づらい",
+			"っぽい",
+			"だらけ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "休みがち: often absent; がち after a verb stem means 'tending to do something often', which fits a weak child. 休みづらい is an i-adjective and cannot take だった directly (休みづらかった), 休みっぽい is not used, and だらけ does not follow a verb stem.",
+			"ja": "「休みがち」は、よく休むという意味。「がち」は動詞のます形に付いて「そうなることが多い」ことを表し、体が弱いという理由と合う。「休みづらい」はイ形容詞なので「だった」は付かず（「休みづらかった」となる）、「休みっぽい」とは言わない。「だらけ」は動詞には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "休みがち",
+				"reading": "やすみがち"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0024",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "私は忘れ（　　）性格なので、大事なことは何でもメモしておく。",
+		"choices": [
+			"がち",
+			"ぎみ",
+			"づらい",
+			"っぽい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "忘れっぽい: forgetful; っぽい makes an i-adjective that can come straight before 性格. 忘れがち needs な before a noun (忘れがちな), 忘れぎみ would need の before a noun and is not used for a person's character, and 忘れづらい means 'hard to forget', the opposite of a reason to take notes.",
+			"ja": "「忘れっぽい」は、よく物事を忘れるという意味のイ形容詞で、そのまま「性格」に続けられる。「忘れがち」は名詞の前に「な」が必要で、「忘れぎみ」は「の」が必要で、性格を表すのには使わない。「忘れづらい」は「忘れにくい」という意味で、メモをする理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "忘れっぽい",
+				"reading": "わすれっぽい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0025",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "夜中に大きな音で音楽を流すなんて、（　　）常識だ。",
+		"choices": [
+			"不",
+			"非",
+			"無",
+			"未"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "非常識: lacking common sense, outrageous. 非 attaches to nouns such as 常識 or 公開 to mean 'not, against'. 不常識, 無常識 and 未常識 are not used.",
+			"ja": "「非常識」は、常識に外れていること。「非」は「常識」「公開」などの前について「〜でない」という意味を表す。「不常識」「無常識」「未常識」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "非常識",
+				"reading": "ひじょうしき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0026",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "彼の笑顔はどこか（　　）自然で、何かを隠しているように見えた。",
+		"choices": [
+			"無",
+			"不",
+			"非",
+			"未"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "不自然: unnatural, forced. 不 negates a quality as in 不便 or 不安; 無自然, 非自然 and 未自然 are not words.",
+			"ja": "「不自然」は、自然でないこと、わざとらしいこと。「不」は「不便」「不安」などのように性質を打ち消す。「無自然」「非自然」「未自然」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不自然",
+				"reading": "ふしぜん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0027",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この絵は、画家が亡くなったため（　　）完成のまま残されている。",
+		"choices": [
+			"未",
+			"不",
+			"無",
+			"非"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "未完成: unfinished; 未 means 'not yet', which fits a painting the artist could not finish. 不完成, 無完成 and 非完成 are not words (不完全, incomplete, uses 完全).",
+			"ja": "「未完成」は、まだ完成していないこと。「未」は「まだ〜ていない」という意味を表す。「不完成」「無完成」「非完成」という語はない。「不完全」は「完全」につく別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "未完成",
+				"reading": "みかんせい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0028",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "途中で仕事を投げ出すのは、（　　）責任だと言われても仕方がない。",
+		"choices": [
+			"不",
+			"非",
+			"未",
+			"無"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "無責任: irresponsible; 無 means that something (here a sense of responsibility) is absent. 不責任, 非責任 and 未責任 are not used.",
+			"ja": "「無責任」は、責任を感じていないこと。「無」は「〜がない」という意味を表す。「不責任」「非責任」「未責任」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無責任",
+				"reading": "むせきにん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0029",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "中身が少し見えるように、（　　）透明のケースに入れて保管している。",
+		"choices": [
+			"準",
+			"副",
+			"半",
+			"片"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "半透明: semi-transparent, half see-through; 半 means 'half, partly'. 準 (semi- in rank, as in 準決勝), 副 (sub-, vice-) and 片 (one side) do not combine with 透明.",
+			"ja": "「半透明」は、向こうが少しだけ透けて見えること。「半」は「半分、なかば」という意味。「準」は「準決勝」、「副」は「副社長」のように使い、「片」も「透明」にはつかない。"
+		},
+		"tests": {
+			"word": {
+				"form": "半透明",
+				"reading": "はんとうめい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0030",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "人気歌手のコンサートで、会場は（　　）満員だった。",
+		"choices": [
+			"過",
+			"極",
+			"高",
+			"超"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "超満員: packed far beyond capacity; 超 means 'super-, extremely'. 過 (over-, as in 過労), 極 and 高 do not attach to 満員.",
+			"ja": "「超満員」は、定員をはるかに超えるほど人がいっぱいなこと。「超」は程度が普通をはるかに超えていることを表す。「過満員」「極満員」「高満員」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "超満員",
+				"reading": "ちょうまんいん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0031",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この研究所では、（　　）先端の技術を使って新しい薬を開発している。",
+		"choices": [
+			"超",
+			"真",
+			"極",
+			"最"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "最先端: the cutting edge, the most advanced; 最 means 'most'. 超先端, 真先端 and 極先端 are not words.",
+			"ja": "「最先端」は、技術などがいちばん進んでいるところ。「最」は「もっとも」という意味を表す。「超先端」「真先端」「極先端」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "最先端",
+				"reading": "さいせんたん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0032",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この番組では、昔のドラマの（　　）場面を紹介している。",
+		"choices": [
+			"有",
+			"高",
+			"名",
+			"良"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "名場面: a famous, memorable scene; 名 means 'famous, excellent', as in 名作. 有場面, 高場面 and 良場面 are not words.",
+			"ja": "「名場面」は、多くの人の記憶に残るすぐれた場面のこと。「名」は「名作」「名曲」のように「すぐれた、有名な」という意味を表す。「有場面」「高場面」「良場面」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "名場面",
+				"reading": "めいばめん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0033",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この店は、品質のよい商品を（　　）価格で提供している。",
+		"choices": [
+			"低",
+			"安",
+			"下",
+			"小"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "低価格: a low price; 低 attaches to Sino-Japanese nouns such as 価格 and 金利. 安 means cheap but does not form 安価格 (the word is 安価), and 下価格 and 小価格 are not words.",
+			"ja": "「低価格」は、値段が低いこと。「低」は「低価格」「低金利」のように漢語の前につく。「安」は意味は近いが「安価格」とは言わず、「安価」という別の語になる。「下価格」「小価格」という語もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "低価格",
+				"reading": "ていかかく"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0034",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この映画は、公開後すぐに（　　）世界で大ヒットした。",
+		"choices": [
+			"総",
+			"全",
+			"諸",
+			"満"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "全世界: the whole world; 全 means 'all, whole'. 総 (total, as in 総人口) and 諸 (various) do not combine with 世界, and 満 is used with numbers of years or with 員.",
+			"ja": "「全世界」は、世界のすべてのこと。「全」は「すべての」という意味を表す。「総」は「総人口」、「諸」は「諸問題」のように使い、「総世界」「諸世界」「満世界」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "全世界",
+				"reading": "ぜんせかい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0035",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "急ぐ必要がないので、（　　）駅停車の電車でゆっくり帰った。",
+		"choices": [
+			"毎",
+			"全",
+			"各",
+			"別"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "各駅停車: a local train that stops at every station; 各 means 'each'. 毎駅停車, 全駅停車 and 別駅停車 are not used.",
+			"ja": "「各駅停車」は、すべての駅に止まる電車のこと。「各」は「それぞれの」という意味を表す。「毎駅停車」「全駅停車」「別駅停車」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "各駅停車",
+				"reading": "かくえきていしゃ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0036",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "（　　）段階では、新しい店をどこに出すかはまだ決まっていない。",
+		"choices": [
+			"現",
+			"今",
+			"本",
+			"当"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "現段階: the present stage; 現 means 'present, current', as in 現時点. 今段階 is not used (今の段階 would need の), and 本段階 and 当段階 are not words.",
+			"ja": "「現段階」は、今の段階のこと。「現」は「現時点」「現住所」のように「今の」という意味を表す。「今」は「今の段階」とは言えるが「今段階」とは言わない。「本段階」「当段階」という語もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "現段階",
+				"reading": "げんだんかい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0037",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "地球温暖（　　）の影響で、各地で大雨が増えている。",
+		"choices": [
+			"性",
+			"的",
+			"式",
+			"化"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "温暖化 (地球温暖化): global warming; 化 means 'becoming, -ization'. 温暖性, 温暖的 and 温暖式 are not words.",
+			"ja": "「温暖化」は、気温が高くなっていくこと。「化」は「〜になること、〜にすること」という意味を表す。「温暖性」「温暖的」「温暖式」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "温暖化",
+				"reading": "おんだんか"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0038",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "今夜は雪が降る可能（　　）があるので、早めに帰ったほうがいい。",
+		"choices": [
+			"度",
+			"感",
+			"性",
+			"率"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "可能性: a possibility, chance; 性 turns 可能 into the noun 'the quality of being possible'. 可能度, 可能感 and 可能率 are not words.",
+			"ja": "「可能性」は、そうなるかもしれない見込みのこと。「性」は「〜という性質、〜の度合い」という意味を表す。「可能度」「可能感」「可能率」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "可能性",
+				"reading": "かのうせい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0039",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "台風の影響による野菜の値上がりは、一時（　　）なものだろう。",
+		"choices": [
+			"性",
+			"的",
+			"式",
+			"化"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "一時的: temporary; 的 makes a na-adjective, which the following な needs. 一時性, 一時式 and 一時化 are not words and cannot take な here.",
+			"ja": "「一時的」は、しばらくの間だけであること。「的」は名詞について「〜のような」というな形容詞を作るので、あとの「な」につながる。「一時性」「一時式」「一時化」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一時的",
+				"reading": "いちじてき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0040",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "このスポーツクラブは会員（　　）なので、入会しないと利用できない。",
+		"choices": [
+			"式",
+			"制",
+			"型",
+			"風"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "会員制: members-only system; 制 means 'system, rule', as in 予約制. 会員式, 会員型 and 会員風 are not used for this.",
+			"ja": "「会員制」は、会員だけが利用できるしくみのこと。「制」は「予約制」「定員制」のように「〜という制度」という意味を表す。「会員式」「会員型」「会員風」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "会員制",
+				"reading": "かいいんせい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0041",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "テレビで紹介されてから、この小さな町の知名（　　）が急に上がった。",
+		"choices": [
+			"率",
+			"性",
+			"感",
+			"度"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "知名度: how well known something is; 度 means 'degree', as in 満足度. 知名率, 知名性 and 知名感 are not words.",
+			"ja": "「知名度」は、世間に名前が知られている程度のこと。「度」は「満足度」「重要度」のように程度を表す。「知名率」「知名性」「知名感」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "知名度",
+				"reading": "ちめいど"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0042",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "会社の経費の中で、いちばん大きな割合を占めるのは人件（　　）だ。",
+		"choices": [
+			"料",
+			"代",
+			"費",
+			"金"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "人件費: personnel costs, wages; 費 means 'expenses', as in 交通費 and 食費. 人件料, 人件代 and 人件金 are not words.",
+			"ja": "「人件費」は、働く人に払う給料などの費用のこと。「費」は「交通費」「食費」のように「〜にかかるお金」という意味を表す。「人件料」「人件代」「人件金」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "人件費",
+				"reading": "じんけんひ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0043",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "コンビニのATMでお金を下ろすと、時間によっては手数（　　）がかかる。",
+		"choices": [
+			"料",
+			"費",
+			"代",
+			"賃"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "手数料: a fee, handling charge; 料 means a charge paid for a service, as in 使用料. 手数費, 手数代 and 手数賃 are not words.",
+			"ja": "「手数料」は、手続きなどのために払うお金のこと。「料」は「使用料」「入場料」のように、何かを利用するために払う料金を表す。「手数費」「手数代」「手数賃」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手数料",
+				"reading": "てすうりょう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0044",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "就職先から、卒業証明（　　）を送るように言われた。",
+		"choices": [
+			"書",
+			"状",
+			"票",
+			"紙"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "証明書: a certificate; 書 means 'document', as in 申込書. 証明状, 証明票 and 証明紙 are not used (状 is for letters such as 招待状, 票 for slips such as 住民票).",
+			"ja": "「証明書」は、ある事実が正しいことを示す書類のこと。「書」は「申込書」「報告書」のように書類を表す。「状」は「招待状」、「票」は「住民票」のように使うが、「証明状」「証明票」「証明紙」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "証明書",
+				"reading": "しょうめいしょ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0045",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "海の近くに、新しい風力発電（　　）が作られた。",
+		"choices": [
+			"場",
+			"館",
+			"所",
+			"局"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "発電所: a power station; 所 means 'facility, place', as in 研究所 and 事務所. 発電場, 発電館 and 発電局 are not words.",
+			"ja": "「発電所」は、電気を作る施設のこと。「所」は「研究所」「事務所」のように、ある仕事をする場所を表す。「発電場」「発電館」「発電局」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "発電所",
+				"reading": "はつでんしょ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0046",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "急いで書いたので、先生に出した作文は間違い（　　）だった。",
+		"choices": [
+			"まみれ",
+			"ぎみ",
+			"ぶり",
+			"だらけ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "間違いだらけ: full of mistakes; だらけ means 'covered with, full of' (usually something bad). まみれ is for things such as mud or sweat covering a surface, ぎみ means 'a little', and 間違いぶり is not a word.",
+			"ja": "「間違いだらけ」は、間違いがとても多いこと。「だらけ」はよくないものがたくさんあることを表す。「まみれ」は「泥まみれ」「汗まみれ」のように表面についているものに使い、「ぎみ」は「少し〜の傾向がある」という意味で、どちらも「間違い」にはつかない。「ぶり」は「三年ぶり」（それだけ時間がたったこと）や「仕事ぶり」（やり方の様子）のように使い、「間違いぶり」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "間違いだらけ",
+				"reading": "まちがいだらけ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0047",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "小学校を卒業して以来、十年（　　）に再会した幼なじみは、すっかり大人っぽくなっていた。",
+		"choices": [
+			"ぶり",
+			"おき",
+			"ずつ",
+			"ばかり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "十年ぶり: for the first time in ten years; ぶり after a length of time means that much time had passed since the last time. おき means 'every (other)', a repeated interval that does not fit one reunion, and ずつ and ばかり cannot be followed by に here.",
+			"ja": "「十年ぶり」は、前に会ってから十年たって、という意味。「ぶり」は時間を表す語について、それだけの時間がたったことを表す。「おき」は「十年おきに」のように繰り返しを表すので、一度の再会には合わない。「ずつに」「ばかりに」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "十年ぶり",
+				"reading": "じゅうねんぶり"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0048",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "このテキストは初心者（　　）に書かれているので、とてもわかりやすい。",
+		"choices": [
+			"連れ",
+			"向け",
+			"付き",
+			"込み"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "初心者向け: aimed at beginners; 向け means 'intended for'. 連れ (accompanied by), 付き (with, attached) and 込み (included) do not fit a textbook written for beginners.",
+			"ja": "「初心者向け」は、初心者のために作られていること。「向け」は「〜を対象にして」という意味を表す。「連れ」は「〜と一緒に」、「付き」は「〜がついている」、「込み」は「〜を含んでいる」という意味で、ここには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "初心者向け",
+				"reading": "しょしんしゃむけ"
+			}
+		}
+	}
+]

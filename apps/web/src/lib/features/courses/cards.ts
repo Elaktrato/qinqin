@@ -8,7 +8,7 @@ import type { Course, CourseWord } from '#lib/api/courses.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import { pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
-import type { StudyState } from '#lib/studycore/data.ts';
+import { loadStudyHistory, type StudyState } from '#lib/studycore/data.ts';
 import { newUlid } from '#lib/events/ulid.ts';
 import { extraOf, freshCardId, studyWrite, type Snap, type StudyWrite } from '#lib/studycore/plan.ts';
 import { cardRow, deckRow } from '#lib/studycore/rows.ts';
@@ -24,9 +24,12 @@ export function courseDeckId(courseId: string): string {
 export interface CourseCardWord {
 	entryId: number;
 	form: string;
+	/** The reading the course names, the card's pin (#346): only its meanings, a German noun's article from it. */
+	pin?: string;
 }
 
-/** planCourseCards: the deck (when missing) and a vocab card for each word that has none, in word order. */
+/** planCourseCards: the deck (when missing) and a vocab card for each word that has none, in word order, pinned to
+ * the reading its course names. */
 export function planCourseCards(
 	data: { decks: readonly Deck[]; cards: readonly StudyCard[] },
 	snap: Snap,
@@ -46,6 +49,7 @@ export function planCourseCards(
 			kind: 'vocab',
 			entryId: w.entryId,
 			written: w.form,
+			...(w.pin ? { reading: w.pin } : {}),
 			deckIds: [deckId],
 			createdAt: now.toISOString()
 		});
@@ -81,6 +85,29 @@ export async function addCourseCards(
 		if (plan.writes.length > 0) await pushStudy(study, workspaceId, plan.writes);
 		return plan.created;
 	});
+}
+
+/**
+ * unreviewedWordCards: the vocab cards the words already have that were never reviewed (a word Listen hands-free
+ * introduced, a Starter word not studied yet): a lesson that teaches the word records their first review like the
+ * cards it creates, so they never wait behind the daily new-card limit either (Ruling 16).
+ */
+export function unreviewedWordCards(
+	history: { cards: readonly StudyCard[]; reviews: readonly { payload: { cardId: string } }[] },
+	words: readonly { entryId: number }[]
+): StudyCard[] {
+	const entries = new Set(words.map((w) => w.entryId));
+	const reviewed = new Set(history.reviews.map((r) => r.payload.cardId));
+	return history.cards.filter((c) => c.kind === 'vocab' && entries.has(c.entryId) && !reviewed.has(c.id));
+}
+
+/** loadUnreviewedWordCards: unreviewedWordCards over the workspace's study history. */
+export async function loadUnreviewedWordCards(
+	study: StudyState,
+	workspaceId: number,
+	words: readonly { entryId: number }[]
+): Promise<StudyCard[]> {
+	return unreviewedWordCards(await loadStudyHistory(study, workspaceId, {}), words);
 }
 
 /**

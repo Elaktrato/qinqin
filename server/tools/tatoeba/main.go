@@ -17,7 +17,13 @@
 // russian builds the two Russian packs (#720) from files the russian-packs
 // workflow downloads, with the same filter (russian.go); portuguese the two
 // European Portuguese packs (#744) from files the portuguese-packs workflow
-// downloads, with a variety filter on top (portuguese.go, variety.go).
+// downloads, with a variety filter on top (portuguese.go, variety.go);
+// malay the Malay pack (#210, malay.go); korean the two Korean packs (#209,
+// korean.go), whose words are led to ko-words by the ko-lemma rules.
+// lithuanian the two Lithuanian packs (#206) from files the lithuanian-packs
+// workflow downloads, as russian does (lithuanian.go); english the two
+// English packs (English plan) from files the english-packs workflow
+// downloads, the same way (english.go).
 package main
 
 import (
@@ -44,6 +50,14 @@ const usage = `usage (from server/):
   go run ./tools/tatoeba build [--lang zh,ja] [--max-per-word N] [--workers N] [--allow-size]
 ` + russianUsage + `
 ` + portugueseUsage + `
+` + spanishUsage + `
+` + malayUsage + `
+` + englishUsage + `
+` + lithuanianUsage + `
+` + koreanUsage + `
+` + italianUsage + `
+` + frenchUsage + `
+` + charsUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
 
 func run(ctx context.Context, args []string, log io.Writer) error {
@@ -56,6 +70,22 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runRussian(rest, log)
 	case "portuguese":
 		return runPortuguese(rest, log)
+	case "spanish":
+		return runSpanish(rest, log)
+	case "english":
+		return runEnglish(rest, log)
+	case "malay":
+		return runMalay(rest, log)
+	case "lithuanian":
+		return runLithuanian(rest, log)
+	case "korean":
+		return runKorean(rest, log)
+	case "italian":
+		return runItalian(rest, log)
+	case "french":
+		return runFrench(rest, log)
+	case "chars":
+		return runChars(rest, log)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(log)

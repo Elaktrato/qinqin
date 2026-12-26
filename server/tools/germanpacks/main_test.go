@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const rulesPath = "../../../plugins/data/de-lemma/rules.json"
@@ -19,7 +21,8 @@ func buildSample(t *testing.T) string {
 	var log bytes.Buffer
 	err := run([]string{"build", "--wiktionary", "testdata/dewiktionary-sample.jsonl", "--version", "2026-12-18", "--out", out,
 		"--rules", rulesPath, "--freq", "testdata/freq.txt",
-		"--tatoeba-de", "testdata/deu.tsv", "--tatoeba-hr", "testdata/hrv.tsv", "--tatoeba-links", "testdata/links.tsv", "--tatoeba-version", "2026-12-17"}, &log)
+		"--tatoeba-de", "testdata/deu.tsv", "--tatoeba-hr", "testdata/hrv.tsv", "--tatoeba-links", "testdata/links.tsv", "--tatoeba-version", "2026-12-17",
+		"--tatoeba-en", "testdata/eng.tsv", "--tatoeba-links-en", "testdata/links-en.tsv", "--fixes", "none"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -115,6 +118,24 @@ func TestBuildSentences(t *testing.T) {
 	if h := groups[0].Sentences; len(h) != 2 || h[0].ID != 11 || h[1].ID != 10 || h[1].TBy != "carla" || h[0].TBy != "" {
 		t.Errorf("Haus sentences: %+v", h)
 	}
+	// The English pair: the same German sentences with their English translations, in a pack of its own that states
+	// its translation language (the Croatian one too).
+	en := readEntries[outGroup](t, filepath.Join(out, "de-sentences-tatoeba-en", "sentences.json"))
+	if len(en) != 2 || en[0].Word != "Haus" || len(en[0].Sentences) != 2 || en[0].Sentences[1].TBy != "dave" {
+		t.Fatalf("English groups: %+v", en)
+	}
+	for id, want := range map[string]string{idSentences: "hr", "de-sentences-tatoeba-en": "en"} {
+		b, err := os.ReadFile(filepath.Join(out, id, "manifest.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var m struct {
+			GlossLanguage string `json:"glossLanguage"`
+		}
+		if err := json.Unmarshal(b, &m); err != nil || m.GlossLanguage != want {
+			t.Errorf("%s: glossLanguage %q, want %q (%v)", id, m.GlossLanguage, want, err)
+		}
+	}
 }
 
 func TestAIPack(t *testing.T) {
@@ -126,7 +147,7 @@ func TestAIPack(t *testing.T) {
 	}
 	dir := filepath.Join(t.TempDir(), idAI)
 	var log bytes.Buffer
-	if err := run([]string{"aipack", "--gaps", filepath.Join(out, "gaps.tsv"), "--glosses", answers, "--version", "2026-12-18", "--out", dir}, &log); err != nil {
+	if err := run([]string{"aipack", "--gaps", filepath.Join(out, "gaps.tsv"), "--glosses", answers, "--version", "2026-12-18", "--out", dir, "--fixes", "none"}, &log); err != nil {
 		t.Fatal(err)
 	}
 	lines := readEntries[dictLine](t, filepath.Join(dir, "dictionary.json"))
@@ -137,7 +158,7 @@ func TestAIPack(t *testing.T) {
 	if !strings.Contains(log.String(), "1 gaps without an answer, 1 answers for unknown words") {
 		t.Errorf("report: %s", log.String())
 	}
-	var m manifest
+	var m packkit.Manifest
 	b, _ := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err := json.Unmarshal(b, &m); err != nil || m.GlossLanguage != "hr" || m.Language != "de" {
 		t.Errorf("manifest: %s", b)
@@ -149,14 +170,6 @@ func TestSenseKeys(t *testing.T) {
 		if got := senseKeys(in); !slices.Equal(got, want) {
 			t.Errorf("senseKeys(%q) = %v, want %v", in, got, want)
 		}
-	}
-}
-
-func TestLicenceTemplateMatchesGlosspacks(t *testing.T) {
-	a, _ := os.ReadFile("templates/CC-BY-SA-4.0.txt")
-	b, _ := os.ReadFile("../glosspacks/templates/CC-BY-SA-4.0.txt")
-	if len(a) == 0 || !bytes.Equal(a, b) {
-		t.Error("templates/CC-BY-SA-4.0.txt differs from glosspacks' copy")
 	}
 }
 

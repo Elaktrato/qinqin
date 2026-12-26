@@ -2,6 +2,7 @@
 // kept on the device for the Reader popup's offline match. The package holds one `lemma_rules` row with rules.json
 // byte for byte; the table is parsed with the device's engine (lib/offline/lemma.ts), and one this engine cannot
 // read (a newer format) is not used. Read once per kept revision into the caller's cache (the session's: record 0009).
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { LemmaTable } from '../offline/lemma';
 import { checkPackage, sha256Hex } from './check';
 import { openSqlite, SqliteError } from './sqlite';
@@ -34,7 +35,7 @@ export async function keptLemmaTable(
 	tables: LemmaTableCache
 ): Promise<LemmaTable | null> {
 	if (store === null) return null;
-	const lang = language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const lang = primaryLanguage(language);
 	const kept = (await store.list()).find((k) => k.type === 'lemma-rules' && k.languages.includes(lang));
 	if (kept === undefined) return null;
 	const key = `${kept.instanceId}|${kept.id}|${kept.revision}|${kept.contentHash}|${lang}`;

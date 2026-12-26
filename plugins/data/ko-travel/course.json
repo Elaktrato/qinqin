@@ -1,0 +1,4989 @@
+{
+ "version": 1,
+ "language": "ko",
+ "kind": "special",
+ "title": {
+  "en": "Travel Korean",
+  "de": "Koreanisch für die Reise"
+ },
+ "about": {
+  "en": "Korea on the road: arriving, transport, hotel, eating out, shopping, sights, help. After ≈ TOPIK 2.",
+  "de": "Unterwegs in Korea: Ankunft, Verkehr, Hotel, Essen, Einkaufen, Sehenswertes, Hilfe. Ab ≈ TOPIK 2."
+ },
+ "mark": "여행",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "grammarLanguages": {
+  "ko-grammar": {
+   "de": "ko-grammar-de"
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there",
+    "de": "Ankommen"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport",
+      "de": "Am Flughafen"
+     },
+     "grammar": [
+      "ko-grammar:l1-itda"
+     ],
+     "text": {
+      "title": "인천 공항에서",
+      "body": "심사관: 안녕하십니까. 여권을 보여 주십시오.\n안나: 네, 여기 있어요.\n심사관: 방문 목적이 무엇입니까?\n안나: 여행하러 왔어요.\n심사관: 며칠 동안 계십니까?\n안나: 열흘 동안 있을 거예요.\n심사관: 어디에서 지내십니까?\n안나: 서울에 있는 호텔에서 지내요.\n심사관: 여기에 손가락을 올려 주십시오. 됐습니다. 즐거운 여행 하십시오.\n안나: 감사합니다.\n(짐을 찾은 후에 안내 데스크에서)\n안나: 실례합니다. 이 근처에 환전소가 있어요?\n직원: 네, 출구 옆에 있습니다.\n안나: 그리고 교통카드는 어디에서 살 수 있어요?\n직원: 일 층 편의점에서 사실 수 있습니다. 충전도 거기에서 하시면 됩니다.\n안나: 명동에 가는 공항버스도 있어요?\n직원: 네, 있습니다. 4번 출구로 나가시면 정류장이 있습니다.\n안나: 정말 감사합니다.",
+      "translation": {
+       "en": "Officer: Hello. Please show me your passport.\nAnna: Yes, here you are.\nOfficer: What is the purpose of your visit?\nAnna: I've come to travel.\nOfficer: How many days are you staying?\nAnna: I'll stay for ten days.\nOfficer: Where are you staying?\nAnna: At a hotel in Seoul.\nOfficer: Please put your fingers here. That's it. Have a pleasant trip.\nAnna: Thank you.\n(At the information desk, after collecting her luggage)\nAnna: Excuse me. Is there an exchange office near here?\nClerk: Yes, it's next to the exit.\nAnna: And where can I buy a transport card?\nClerk: You can buy one at the convenience store on the first floor. You can top it up there too.\nAnna: Is there an airport bus to Myeongdong as well?\nClerk: Yes, there is. Go out of exit 4 and the stop is there.\nAnna: Thank you very much.",
+       "de": "Beamter: Guten Tag. Zeigen Sie mir bitte Ihren Pass.\nAnna: Ja, bitte schön.\nBeamter: Was ist der Zweck Ihres Besuchs?\nAnna: Ich bin als Touristin hier.\nBeamter: Wie viele Tage bleiben Sie?\nAnna: Ich bleibe zehn Tage.\nBeamter: Wo wohnen Sie?\nAnna: In einem Hotel in Seoul.\nBeamter: Legen Sie bitte die Finger hierher. Fertig. Gute Reise!\nAnna: Danke schön.\n(Nach der Gepäckausgabe am Informationsschalter)\nAnna: Entschuldigung. Gibt es hier in der Nähe eine Wechselstube?\nAngestellte: Ja, neben dem Ausgang.\nAnna: Und wo kann ich eine Verkehrskarte kaufen?\nAngestellte: Im Convenience Store im Erdgeschoss. Dort können Sie sie auch aufladen.\nAnna: Gibt es auch einen Flughafenbus nach Myeongdong?\nAngestellte: Ja. Gehen Sie zu Ausgang 4 hinaus, dort ist die Haltestelle.\nAnna: Vielen Dank!"
+      }
+     },
+     "notes": [
+      {
+       "id": "arriving",
+       "title": {
+        "en": "Arriving: passport, luggage, signs",
+        "de": "Ankommen: Pass, Gepäck, Schilder"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Korean airports are signed in Korean, English, Chinese and Japanese, but it helps to know the big words. 도착 is arrivals and 출발 is departures. 입국 means entering the country and 출국 leaving it, so 입국 심사 is immigration and 출국 심사 is passport control on the way out. The door out is 출구.\n\nAt immigration the officer speaks briefly and politely, often in the formal style (합쇼체). As a foreigner (외국인) you queue in the line for foreign passports, put your fingers on the scanner and look into the camera. Short answers are all you need: why you came, how long you stay, where you sleep.",
+          "de": "Koreanische Flughäfen sind auf Koreanisch, Englisch, Chinesisch und Japanisch beschildert, aber es hilft, die wichtigsten Wörter zu kennen. 도착 ist Ankunft, 출발 Abflug. 입국 heißt Einreise und 출국 Ausreise, also ist 입국 심사 die Einreisekontrolle und 출국 심사 die Passkontrolle bei der Ausreise. Der Ausgang heißt 출구.\n\nBei der Einreise spricht der Beamte kurz und höflich, oft im formellen Stil (합쇼체). Als Ausländer (외국인) stellst du dich in die Schlange für ausländische Pässe, legst die Finger auf den Scanner und schaust in die Kamera. Kurze Antworten reichen: warum du kommst, wie lange du bleibst, wo du wohnst."
+         },
+         "examples": [
+          {
+           "text": "여권을 보여 주십시오.",
+           "reading": "",
+           "translation": {
+            "en": "Please show me your passport.",
+            "de": "Zeigen Sie mir bitte Ihren Pass."
+           }
+          },
+          {
+           "text": "네, 여기 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, here you are.",
+            "de": "Ja, bitte schön."
+           }
+          },
+          {
+           "text": "여행하러 왔어요.",
+           "reading": "",
+           "translation": {
+            "en": "I've come to travel.",
+            "de": "Ich bin als Tourist hier."
+           }
+          },
+          {
+           "text": "관광이요.",
+           "reading": "",
+           "translation": {
+            "en": "Tourism.",
+            "de": "Tourismus."
+           }
+          },
+          {
+           "text": "일주일 동안 있을 거예요.",
+           "reading": "",
+           "translation": {
+            "en": "I'll stay for a week.",
+            "de": "Ich bleibe eine Woche."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Then you collect your luggage (짐, 수하물) at the belt. The sign says 수하물 찾는 곳, the place where you find your baggage.\n\nTo ask where something is, say the thing, then 어디에 있어요? (where is it?). The answer uses the same verb: 저쪽에 있어요 (it's over there). 없어요 is its opposite: there isn't one, or I don't have one. That one pair of verbs gets you through a whole airport: 제 가방이 없어요 (my bag isn't here), 신고할 물건은 없어요 (I have nothing to declare). With nothing to declare you walk straight through customs (세관).",
+          "de": "Dann holst du dein Gepäck (짐, 수하물) am Band. Auf dem Schild steht 수하물 찾는 곳, der Ort, an dem man sein Gepäck findet.\n\nUm zu fragen, wo etwas ist, nennst du die Sache und fragst 어디에 있어요? (wo ist es?). Die Antwort benutzt dasselbe Verb: 저쪽에 있어요 (es ist dort drüben). 없어요 ist das Gegenteil: Es gibt keins oder ich habe keins. Mit diesem einen Verbpaar kommst du durch den ganzen Flughafen: 제 가방이 없어요 (meine Tasche ist nicht da), 신고할 물건은 없어요 (ich habe nichts zu verzollen). Ohne etwas zu verzollen gehst du einfach durch den Zoll (세관)."
+         },
+         "examples": [
+          {
+           "text": "화장실이 어디에 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the toilet?",
+            "de": "Wo ist die Toilette?"
+           }
+          },
+          {
+           "text": "환전소는 출구 옆에 있습니다.",
+           "reading": "",
+           "translation": {
+            "en": "The exchange office is next to the exit.",
+            "de": "Die Wechselstube ist neben dem Ausgang."
+           }
+          },
+          {
+           "text": "제 가방이 없어요.",
+           "reading": "",
+           "translation": {
+            "en": "My bag isn't here.",
+            "de": "Meine Tasche ist nicht da."
+           }
+          },
+          {
+           "text": "제 짐이 안 나왔어요.",
+           "reading": "",
+           "translation": {
+            "en": "My luggage hasn't come out.",
+            "de": "Mein Gepäck ist nicht gekommen."
+           }
+          },
+          {
+           "text": "신고할 물건은 없어요.",
+           "reading": "",
+           "translation": {
+            "en": "I have nothing to declare.",
+            "de": "Ich habe nichts zu verzollen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You have landed. Which sign takes you out of the building?",
+          "de": "Du bist gelandet. Welchem Schild folgst du nach draußen?"
+         },
+         "answer": {
+          "en": "출구",
+          "de": "출구"
+         },
+         "wrong": [
+          {
+           "en": "출발",
+           "de": "출발"
+          },
+          {
+           "en": "출국",
+           "de": "출국"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask where the toilet is?",
+          "de": "Wie fragst du, wo die Toilette ist?"
+         },
+         "answer": {
+          "en": "화장실이 어디에 있어요?",
+          "de": "화장실이 어디에 있어요?"
+         },
+         "wrong": [
+          {
+           "en": "화장실이 어디에 없어요?",
+           "de": "화장실이 어디에 없어요?"
+          },
+          {
+           "en": "화장실을 어디에 있어요?",
+           "de": "화장실을 어디에 있어요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "At customs: I have nothing to declare.",
+          "de": "Beim Zoll: Ich habe nichts zu verzollen."
+         },
+         "answer": {
+          "en": "신고할 물건은 없어요.",
+          "de": "신고할 물건은 없어요."
+         },
+         "wrong": [
+          {
+           "en": "신고할 물건은 있어요.",
+           "de": "신고할 물건은 있어요."
+          },
+          {
+           "en": "신고할 물건이 아니에요.",
+           "de": "신고할 물건이 아니에요."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "into-town",
+       "title": {
+        "en": "Into town, and flying home",
+        "de": "In die Stadt und wieder nach Hause"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "From Incheon airport you reach Seoul by the airport railway (공항철도, AREX), by airport bus (공항버스, the limousine buses that stop near many hotels) or by taxi. Before you leave the arrivals hall, buy a transport card (교통카드) such as T-money at a convenience store: it works on the subway, buses and even many taxis all over the country. Money can be changed (환전) at the airport, but the rate is usually better in town; cards are taken almost everywhere.",
+          "de": "Vom Flughafen Incheon kommst du mit der Flughafenbahn (공항철도, AREX), mit dem Flughafenbus (공항버스, die Limousinenbusse halten in der Nähe vieler Hotels) oder mit dem Taxi nach Seoul. Bevor du die Ankunftshalle verlässt, kauf in einem Convenience Store eine Verkehrskarte (교통카드) wie T-money: Sie gilt im ganzen Land in U-Bahn, Bussen und sogar vielen Taxis. Geld wechseln (환전) kannst du am Flughafen, in der Stadt ist der Kurs aber meist besser; Karten werden fast überall genommen."
+         },
+         "examples": [
+          {
+           "text": "공항버스 타는 곳이 어디에 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Where do I get the airport bus?",
+            "de": "Wo fährt der Flughafenbus ab?"
+           }
+          },
+          {
+           "text": "명동에 가는 버스 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a bus to Myeongdong?",
+            "de": "Gibt es einen Bus nach Myeongdong?"
+           }
+          },
+          {
+           "text": "교통카드는 편의점에서 살 수 있습니다.",
+           "reading": "",
+           "translation": {
+            "en": "You can buy a transport card at a convenience store.",
+            "de": "Eine Verkehrskarte können Sie im Convenience Store kaufen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Flying out, you check in at the airline counter, get your boarding pass (탑승권) and check your bags (짐을 부치다). The screen shows your gate (게이트). For an international flight Koreans come two to three hours early; the duty-free shops (면세점) after security are busy.\n\n-(으)ㄹ게요 tells the other person what you will do, as a decision or promise: 이 가방을 부칠게요 (I'll check this bag), 카드로 계산할게요 (I'll pay by card). You will use it all through the trip.",
+          "de": "Beim Abflug checkst du am Schalter der Fluggesellschaft ein, bekommst deine Bordkarte (탑승권) und gibst dein Gepäck auf (짐을 부치다). Auf dem Bildschirm steht dein Gate (게이트). Zu einem internationalen Flug kommen Koreaner zwei bis drei Stunden vorher; die Duty-free-Läden (면세점) nach der Kontrolle sind voll.\n\n-(으)ㄹ게요 sagt dem anderen, was du jetzt tun wirst, als Entscheidung oder Zusage: 이 가방을 부칠게요 (diese Tasche gebe ich auf), 카드로 계산할게요 (ich zahle mit Karte). Du brauchst es auf der ganzen Reise."
+         },
+         "examples": [
+          {
+           "text": "이 가방을 부칠게요.",
+           "reading": "",
+           "translation": {
+            "en": "I'll check this bag.",
+            "de": "Diese Tasche gebe ich auf."
+           }
+          },
+          {
+           "text": "이건 비행기에 가지고 탈게요.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take this one on the plane.",
+            "de": "Die hier nehme ich mit ins Flugzeug."
+           }
+          },
+          {
+           "text": "몇 번 게이트예요?",
+           "reading": "",
+           "translation": {
+            "en": "Which gate is it?",
+            "de": "Welches Gate ist es?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a 교통카드?",
+          "de": "Was ist eine 교통카드?"
+         },
+         "answer": {
+          "en": "A transport card for subway and bus",
+          "de": "Eine Verkehrskarte für U-Bahn und Bus"
+         },
+         "wrong": [
+          {
+           "en": "A boarding pass",
+           "de": "Eine Bordkarte"
+          },
+          {
+           "en": "An arrival card",
+           "de": "Eine Einreisekarte"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 짐을 부치다 mean?",
+          "de": "Was bedeutet 짐을 부치다?"
+         },
+         "answer": {
+          "en": "To check in your luggage",
+          "de": "Das Gepäck aufgeben"
+         },
+         "wrong": [
+          {
+           "en": "To lose your luggage",
+           "de": "Das Gepäck verlieren"
+          },
+          {
+           "en": "To open your luggage",
+           "de": "Das Gepäck öffnen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "화장실이",
+        "어디에",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the toilet?",
+        "de": "Wo ist die Toilette?"
+       }
+      },
+      {
+       "tiles": [
+        "여행하러",
+        "왔어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've come to travel.",
+        "de": "Ich bin als Tourist hier."
+       }
+      },
+      {
+       "tiles": [
+        "제",
+        "가방이",
+        "없어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My bag isn't here.",
+        "de": "Meine Tasche ist nicht da."
+       }
+      },
+      {
+       "tiles": [
+        "신고할",
+        "물건은",
+        "없어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have nothing to declare.",
+        "de": "Ich habe nichts zu verzollen."
+       }
+      },
+      {
+       "tiles": [
+        "공항버스",
+        "타는",
+        "곳이",
+        "어디에",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where do I get the airport bus?",
+        "de": "Wo fährt der Flughafenbus ab?"
+       }
+      },
+      {
+       "tiles": [
+        "이",
+        "가방을",
+        "부칠게요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll check this bag.",
+        "de": "Diese Tasche gebe ich auf."
+       }
+      }
+     ],
+     "words": [
+      "공항",
+      "여권",
+      "입국",
+      "출국",
+      "세관",
+      "짐",
+      "가방",
+      {
+       "word": "수하물",
+       "meaning": {
+        "en": "baggage, luggage",
+        "de": "Gepäck"
+       }
+      },
+      "출구",
+      "화장실",
+      "환전소",
+      "비행기",
+      "탑승권",
+      "면세점",
+      "신고",
+      "도착",
+      "출발",
+      {
+       "word": "부치다",
+       "meaning": {
+        "en": "check in (luggage)",
+        "de": "(Gepäck) aufgeben"
+       }
+      },
+      "게이트",
+      "외국인"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets and transport",
+      "de": "Fahrkarten und Verkehrsmittel"
+     },
+     "grammar": [
+      "ko-grammar:l2-buteo-kkaji"
+     ],
+     "text": {
+      "title": "서울역 매표소에서",
+      "body": "안나: 안녕하세요. 부산까지 가는 기차표를 사고 싶어요.\n직원: 언제 출발하세요?\n안나: 오늘 오후에요. 몇 시 기차가 있어요?\n직원: 두 시 기차하고 세 시 반 기차가 있습니다.\n안나: 두 시 기차는 부산까지 얼마나 걸려요?\n직원: 두 시간 반쯤 걸립니다.\n안나: 그럼 두 시 기차로 주세요. 편도로요.\n직원: 창가 좌석으로 드릴까요?\n안나: 네, 창가로 주세요. 카드로 계산할게요.\n직원: 여기 있습니다. 좌석은 5호차 창가 자리입니다. 7번 승강장에서 타시면 됩니다.\n안나: 감사합니다. 그런데 표는 어디에 넣어요?\n직원: 개찰구가 없습니다. 그냥 타시면 됩니다. 표는 내리실 때까지 잘 가지고 계세요.\n안나: 아, 그렇군요. 그리고 부산역에서 해운대까지 지하철로 갈 수 있어요?\n직원: 네, 1호선을 타시고 서면역에서 2호선으로 갈아타시면 됩니다.\n안나: 정말 고맙습니다.",
+      "translation": {
+       "en": "Anna: Hello. I'd like to buy a train ticket to Busan.\nClerk: When would you like to leave?\nAnna: This afternoon. What trains are there?\nClerk: There's a train at two and one at half past three.\nAnna: How long does the two o'clock train take to Busan?\nClerk: About two and a half hours.\nAnna: Then the two o'clock train, please. One way.\nClerk: Shall I give you a window seat?\nAnna: Yes, a window seat, please. I'll pay by card.\nClerk: Here you are. Your window seat is in car 5. You board on platform 7.\nAnna: Thank you. But where do I put the ticket in?\nClerk: There are no ticket gates. You just get on. Keep your ticket until you get off.\nAnna: Oh, I see. And can I get from Busan station to Haeundae by subway?\nClerk: Yes, take line 1 and change to line 2 at Seomyeon.\nAnna: Thank you very much.",
+       "de": "Anna: Guten Tag. Ich möchte eine Fahrkarte nach Busan kaufen.\nAngestellter: Wann möchten Sie fahren?\nAnna: Heute Nachmittag. Welche Züge gibt es?\nAngestellter: Es gibt einen Zug um zwei und einen um halb vier.\nAnna: Wie lange braucht der Zug um zwei bis Busan?\nAngestellter: Etwa zweieinhalb Stunden.\nAnna: Dann bitte den Zug um zwei. Einfache Fahrt.\nAngestellter: Möchten Sie einen Fensterplatz?\nAnna: Ja, einen Fensterplatz, bitte. Ich zahle mit Karte.\nAngestellter: Bitte schön. Ihr Fensterplatz ist in Wagen 5. Sie steigen an Gleis 7 ein.\nAnna: Danke. Und wo stecke ich die Fahrkarte hinein?\nAngestellter: Es gibt keine Sperren. Steigen Sie einfach ein. Behalten Sie die Karte, bis Sie aussteigen.\nAnna: Ach so. Und komme ich vom Bahnhof Busan mit der U-Bahn nach Haeundae?\nAngestellter: Ja, nehmen Sie die Linie 1 und steigen Sie in Seomyeon in die Linie 2 um.\nAnna: Vielen Dank!"
+      }
+     },
+     "notes": [
+      {
+       "id": "subway",
+       "title": {
+        "en": "Subway and bus with a transport card",
+        "de": "U-Bahn und Bus mit der Verkehrskarte"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Korean cities you hardly ever buy a single ticket. You buy a transport card (교통카드, the best known is T-money) at a convenience store and top it up (충전) there or at the machines in every subway station; topping up usually needs cash. You tap the card (카드를 찍다) at the gate or by the bus door.\n\nLocal tip: on a bus, tap again when you get off, at the back door. Only then do you get the transfer discount (환승) if you change to another bus or the subway within about 30 minutes.",
+          "de": "In koreanischen Städten kauft man kaum je einen Einzelfahrschein. Man kauft im Convenience Store eine Verkehrskarte (교통카드, die bekannteste ist T-money) und lädt sie dort oder an den Automaten in jeder U-Bahn-Station auf (충전); zum Aufladen braucht man meist Bargeld. Die Karte hältst du an das Lesegerät (카드를 찍다), an der Sperre oder an der Bustür.\n\nTipp: Im Bus hältst du die Karte beim Aussteigen an der hinteren Tür noch einmal ans Gerät. Nur dann bekommst du den Umsteigerabatt (환승), wenn du innerhalb von etwa 30 Minuten in einen anderen Bus oder die U-Bahn umsteigst."
+         },
+         "examples": [
+          {
+           "text": "교통카드 하나 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "One transport card, please.",
+            "de": "Eine Verkehrskarte, bitte."
+           }
+          },
+          {
+           "text": "만 원 충전해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please put ten thousand won on it.",
+            "de": "Bitte laden Sie zehntausend Won auf."
+           }
+          },
+          {
+           "text": "내릴 때도 카드를 찍으세요.",
+           "reading": "",
+           "translation": {
+            "en": "Tap your card when you get off, too.",
+            "de": "Halten Sie die Karte auch beim Aussteigen ans Gerät."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Subway lines have numbers and colours: 2호선 is line 2, the green circle line in Seoul. To change lines is 갈아타다; the platform is 승강장. Announcements are in Korean and English.\n\n부터 (from) and 까지 (until, as far as) give you times and distances. 에서 also means from, for places: 여기에서 강남역까지 (from here to Gangnam station). The subway runs from about half past five in the morning until about midnight; the last train is 막차.",
+          "de": "U-Bahn-Linien haben Nummern und Farben: 2호선 ist die Linie 2, die grüne Ringlinie in Seoul. Umsteigen heißt 갈아타다, der Bahnsteig 승강장. Die Ansagen sind auf Koreanisch und Englisch.\n\n부터 (ab, von) und 까지 (bis) geben Zeiten und Strecken an. Für Orte heißt auch 에서 von: 여기에서 강남역까지 (von hier bis zur Station Gangnam). Die U-Bahn fährt von etwa halb sechs Uhr morgens bis gegen Mitternacht; der letzte Zug heißt 막차."
+         },
+         "examples": [
+          {
+           "text": "여기에서 강남역까지 얼마나 걸려요?",
+           "reading": "",
+           "translation": {
+            "en": "How long does it take from here to Gangnam station?",
+            "de": "Wie lange braucht man von hier bis zur Station Gangnam?"
+           }
+          },
+          {
+           "text": "시청역에서 2호선으로 갈아타세요.",
+           "reading": "",
+           "translation": {
+            "en": "Change to line 2 at City Hall station.",
+            "de": "Steigen Sie an der Station Rathaus (City Hall) in die Linie 2 um."
+           }
+          },
+          {
+           "text": "지하철은 밤 12시까지 다녀요.",
+           "reading": "",
+           "translation": {
+            "en": "The subway runs until midnight.",
+            "de": "Die U-Bahn fährt bis Mitternacht."
+           }
+          },
+          {
+           "text": "이 버스 서울역에 가요?",
+           "reading": "",
+           "translation": {
+            "en": "Does this bus go to Seoul station?",
+            "de": "Fährt dieser Bus zum Bahnhof Seoul?"
+           }
+          },
+          {
+           "text": "버스 정류장이 어디예요?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the bus stop?",
+            "de": "Wo ist die Bushaltestelle?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "On a city bus, when do you tap your card?",
+          "de": "Wann hältst du im Stadtbus die Karte ans Gerät?"
+         },
+         "answer": {
+          "en": "When you get on and when you get off",
+          "de": "Beim Einsteigen und beim Aussteigen"
+         },
+         "wrong": [
+          {
+           "en": "Only when you get on",
+           "de": "Nur beim Einsteigen"
+          },
+          {
+           "en": "Never, you pay the driver cash",
+           "de": "Nie, man zahlt beim Fahrer bar"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "From 9 o'clock until 6 o'clock",
+          "de": "Von 9 bis 18 Uhr"
+         },
+         "answer": {
+          "en": "9시부터 6시까지",
+          "de": "9시부터 6시까지"
+         },
+         "wrong": [
+          {
+           "en": "9시까지 6시부터",
+           "de": "9시까지 6시부터"
+          },
+          {
+           "en": "9시에서 6시에",
+           "de": "9시에서 6시에"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 막차?",
+          "de": "Was ist 막차?"
+         },
+         "answer": {
+          "en": "The last train or bus",
+          "de": "Der letzte Zug oder Bus"
+         },
+         "wrong": [
+          {
+           "en": "The first train",
+           "de": "Der erste Zug"
+          },
+          {
+           "en": "A transfer",
+           "de": "Ein Umstieg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "train-taxi",
+       "title": {
+        "en": "Long-distance trains and taxis",
+        "de": "Fernzüge und Taxis"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For the fast KTX trains you buy a ticket (표) in the Korail app, at a machine or at the ticket office (매표소). One way is 편도, a return 왕복. Your ticket shows the car (호차) and the seat (좌석). There are no ticket gates on the platforms: you just board, and the conductor checks on the train. If all seats are sold, you can sometimes buy a standing ticket (입석).",
+          "de": "Für die schnellen KTX-Züge kaufst du die Fahrkarte (표) in der Korail-App, am Automaten oder am Schalter (매표소). Einfach heißt 편도, hin und zurück 왕복. Auf der Karte stehen der Wagen (호차) und der Platz (좌석). Am Bahnsteig gibt es keine Sperren: Du steigst einfach ein, kontrolliert wird im Zug. Sind alle Plätze verkauft, gibt es manchmal noch Stehplätze (입석)."
+         },
+         "examples": [
+          {
+           "text": "부산까지 가는 표 두 장 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Two tickets to Busan, please.",
+            "de": "Zwei Fahrkarten nach Busan, bitte."
+           }
+          },
+          {
+           "text": "편도로 드릴까요, 왕복으로 드릴까요?",
+           "reading": "",
+           "translation": {
+            "en": "One way or return?",
+            "de": "Einfach oder hin und zurück?"
+           }
+          },
+          {
+           "text": "5호차 14A석입니다.",
+           "reading": "",
+           "translation": {
+            "en": "Car 5, seat 14A.",
+            "de": "Wagen 5, Platz 14A."
+           }
+          },
+          {
+           "text": "입석 표도 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Are there standing tickets too?",
+            "de": "Gibt es auch Stehplatzkarten?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Taxis with a red light on the windscreen are free. Many people call one with the Kakao T app, which also shows the driver (기사) the address. Say the place and 까지 가 주세요 (please take me to…), or show the address in Korean. The fare (요금) starts with a basic fare and is shown on the meter; cards and transport cards are accepted, and nobody expects a tip. Late at night there is a surcharge. You address the driver as 기사님.",
+          "de": "Taxis mit einem roten Licht hinter der Windschutzscheibe sind frei. Viele bestellen eins mit der App Kakao T, die dem Fahrer (기사) auch gleich die Adresse zeigt. Sag den Ort und 까지 가 주세요 (bringen Sie mich bitte bis …) oder zeig die Adresse auf Koreanisch. Der Fahrpreis (요금) beginnt mit einem Grundpreis und steht auf dem Taxameter; Karten und Verkehrskarten werden genommen, Trinkgeld erwartet niemand. Spät in der Nacht gibt es einen Zuschlag. Den Fahrer sprichst du mit 기사님 an."
+         },
+         "examples": [
+          {
+           "text": "택시 타는 곳이 어디예요?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the taxi stand?",
+            "de": "Wo ist der Taxistand?"
+           }
+          },
+          {
+           "text": "서울역까지 가 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "To Seoul station, please.",
+            "de": "Zum Bahnhof Seoul, bitte."
+           }
+          },
+          {
+           "text": "이 주소로 가 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please go to this address.",
+            "de": "Bitte fahren Sie zu dieser Adresse."
+           }
+          },
+          {
+           "text": "기사님, 여기서 세워 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Driver, please stop here.",
+            "de": "Halten Sie hier bitte an."
+           }
+          },
+          {
+           "text": "카드로 계산할게요.",
+           "reading": "",
+           "translation": {
+            "en": "I'll pay by card.",
+            "de": "Ich zahle mit Karte."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A return ticket is…",
+          "de": "Eine Rückfahrkarte heißt …"
+         },
+         "answer": {
+          "en": "왕복",
+          "de": "왕복"
+         },
+         "wrong": [
+          {
+           "en": "편도",
+           "de": "편도"
+          },
+          {
+           "en": "입석",
+           "de": "입석"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask a taxi driver to take you to Seoul station?",
+          "de": "Wie bittest du den Taxifahrer, dich zum Bahnhof Seoul zu bringen?"
+         },
+         "answer": {
+          "en": "서울역까지 가 주세요.",
+          "de": "서울역까지 가 주세요."
+         },
+         "wrong": [
+          {
+           "en": "서울역부터 가 주세요.",
+           "de": "서울역부터 가 주세요."
+          },
+          {
+           "en": "서울역에 있어요.",
+           "de": "서울역에 있어요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Do you tip a taxi driver in Korea?",
+          "de": "Gibt man in Korea dem Taxifahrer Trinkgeld?"
+         },
+         "answer": {
+          "en": "No, you pay what the meter shows",
+          "de": "Nein, man zahlt, was das Taxameter zeigt"
+         },
+         "wrong": [
+          {
+           "en": "Yes, about ten per cent",
+           "de": "Ja, etwa zehn Prozent"
+          },
+          {
+           "en": "Yes, always one thousand won",
+           "de": "Ja, immer tausend Won"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "교통카드",
+        "하나",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "One transport card, please.",
+        "de": "Eine Verkehrskarte, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "만",
+        "원",
+        "충전해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please put ten thousand won on it.",
+        "de": "Bitte laden Sie zehntausend Won auf."
+       }
+      },
+      {
+       "tiles": [
+        "여기에서",
+        "강남역까지",
+        "얼마나",
+        "걸려요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How long does it take from here to Gangnam station?",
+        "de": "Wie lange braucht man von hier bis zur Station Gangnam?"
+       }
+      },
+      {
+       "tiles": [
+        "부산까지",
+        "가는",
+        "표",
+        "두",
+        "장",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Two tickets to Busan, please.",
+        "de": "Zwei Fahrkarten nach Busan, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "서울역까지",
+        "가",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "To Seoul station, please.",
+        "de": "Zum Bahnhof Seoul, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "여기서",
+        "세워",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please stop here.",
+        "de": "Halten Sie bitte hier."
+       }
+      },
+      {
+       "tiles": [
+        "지하철은",
+        "밤",
+        "12시까지",
+        "다녀요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The subway runs until midnight.",
+        "de": "Die U-Bahn fährt bis Mitternacht."
+       }
+      }
+     ],
+     "words": [
+      "지하철",
+      "개찰구",
+      "기차",
+      "택시",
+      "정류장",
+      "역",
+      "표",
+      "교통카드",
+      {
+       "word": "충전",
+       "key": "krdict:78855"
+      },
+      "환승",
+      "승강장",
+      "호선",
+      "왕복",
+      "편도",
+      "좌석",
+      "매표소",
+      "기사",
+      "입석",
+      "갈아타다",
+      "막차"
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way",
+      "de": "Nach dem Weg fragen"
+     },
+     "grammar": [
+      "ko-grammar:l2-euro"
+     ],
+     "text": {
+      "title": "길을 물어봐요",
+      "body": "안나: 저, 실례합니다. 길 좀 물어봐도 돼요?\n행인: 네, 어디 가세요?\n안나: 한옥 게스트하우스에 가고 싶어요. 이 주소예요.\n행인: 아, 여기는 가까워요. 걸어서 5분쯤 걸려요.\n안나: 어떻게 가요?\n행인: 이 길로 쭉 가세요. 그리고 첫 번째 사거리에서 오른쪽으로 도세요.\n안나: 사거리에서 오른쪽이요?\n행인: 네. 그다음에 횡단보도를 건너면 편의점이 있어요. 편의점 옆 골목으로 들어가세요.\n안나: 편의점 옆 골목이요. 알겠어요.\n행인: 골목 끝에 하얀 건물이 보일 거예요. 게스트하우스는 그 건물 건너편에 있어요.\n안나: 정말 감사합니다. 지도 앱으로는 잘 못 찾겠어요.\n행인: 한국에서는 네이버 지도나 카카오맵이 더 편해요. 한번 써 보세요.\n안나: 네, 그럴게요. 좋은 하루 보내세요!",
+      "translation": {
+       "en": "Anna: Um, excuse me. May I ask the way?\nPasser-by: Yes, where are you going?\nAnna: I want to go to a hanok guesthouse. This is the address.\nPasser-by: Oh, that's close. It's about five minutes on foot.\nAnna: How do I get there?\nPasser-by: Go straight along this street. Then turn right at the first crossroads.\nAnna: Right at the crossroads?\nPasser-by: Yes. After that, when you cross at the pedestrian crossing, there's a convenience store. Go into the alley next to it.\nAnna: The alley next to the convenience store. Got it.\nPasser-by: At the end of the alley you'll see a white building. The guesthouse is across from it.\nAnna: Thank you so much. I just can't find things with my map app.\nPasser-by: In Korea Naver Map or KakaoMap is easier. Give it a try.\nAnna: Yes, I will. Have a nice day!",
+       "de": "Anna: Äh, Entschuldigung. Darf ich nach dem Weg fragen?\nPassant: Ja, wohin wollen Sie?\nAnna: Ich möchte zu einem Hanok-Gästehaus. Das ist die Adresse.\nPassant: Ach, das ist nah. Etwa fünf Minuten zu Fuß.\nAnna: Wie komme ich hin?\nPassant: Gehen Sie diese Straße geradeaus. Dann an der ersten Kreuzung rechts.\nAnna: An der Kreuzung rechts?\nPassant: Ja. Wenn Sie danach über den Zebrastreifen gehen, kommt ein Convenience Store. Gehen Sie in die Gasse daneben.\nAnna: Die Gasse neben dem Convenience Store. Verstanden.\nPassant: Am Ende der Gasse sehen Sie ein weißes Gebäude. Das Gästehaus liegt gegenüber.\nAnna: Vielen Dank. Mit meiner Karten-App finde ich einfach nichts.\nPassant: In Korea sind Naver Map oder KakaoMap praktischer. Probieren Sie es mal.\nAnna: Mache ich. Einen schönen Tag noch!"
+      }
+     },
+     "notes": [
+      {
+       "id": "asking",
+       "title": {
+        "en": "Left, right, straight on",
+        "de": "Links, rechts, geradeaus"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start with 실례합니다 (excuse me) or the softer 저… and name the place: 명동역이 어디예요? (where is Myeongdong station?) or 명동역에 어떻게 가요? (how do I get to…?).\n\nThe answers come with (으)로, the particle of direction: 오른쪽으로 (to the right), 왼쪽으로 (to the left), 이 길로 (along this street). 쭉 가세요 or 똑바로 가세요 means go straight on, 도세요 turn, 건너세요 cross (도세요 comes from 돌다: the ㄹ drops before -세요). 가까워요 is near, 멀어요 far, and distances are usually given on foot: 걸어서 5분 (five minutes' walk). A polite opener is 길 좀 물어봐도 돼요? (may I ask the way?); -아도 돼요? (may I…?) comes in the hotel unit.",
+          "de": "Fang mit 실례합니다 (Entschuldigung) oder dem weicheren 저… an und nenne den Ort: 명동역이 어디예요? (Wo ist die U-Bahn-Station Myeongdong?) oder 명동역에 어떻게 가요? (Wie komme ich zu …?).\n\nDie Antworten kommen mit (으)로, der Partikel der Richtung: 오른쪽으로 (nach rechts), 왼쪽으로 (nach links), 이 길로 (diese Straße entlang). 쭉 가세요 oder 똑바로 가세요 heißt geradeaus gehen, 도세요 abbiegen (도세요 kommt von 돌다: das ㄹ fällt vor -세요 weg), 건너세요 überqueren. 가까워요 heißt nah, 멀어요 weit, und Entfernungen gibt man meist zu Fuß an: 걸어서 5분 (fünf Minuten zu Fuß). Ein höflicher Einstieg ist 길 좀 물어봐도 돼요? (darf ich nach dem Weg fragen?); -아도 돼요? (darf ich …?) kommt im Hotel-Kapitel."
+         },
+         "examples": [
+          {
+           "text": "실례합니다. 명동역에 어떻게 가요?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me. How do I get to Myeongdong station?",
+            "de": "Entschuldigung. Wie komme ich zur U-Bahn-Station Myeongdong?"
+           }
+          },
+          {
+           "text": "이 길로 쭉 가세요.",
+           "reading": "",
+           "translation": {
+            "en": "Go straight along this street.",
+            "de": "Gehen Sie diese Straße geradeaus."
+           }
+          },
+          {
+           "text": "사거리에서 오른쪽으로 도세요.",
+           "reading": "",
+           "translation": {
+            "en": "Turn right at the crossroads.",
+            "de": "Biegen Sie an der Kreuzung rechts ab."
+           }
+          },
+          {
+           "text": "걸어서 5분쯤 걸려요.",
+           "reading": "",
+           "translation": {
+            "en": "It's about five minutes on foot.",
+            "de": "Es sind etwa fünf Minuten zu Fuß."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "People give the way by landmarks rather than street names: a convenience store, a bank, a traffic light (신호등), a pedestrian crossing (횡단보도), a corner (모퉁이), a building (건물). 건너편 is the other side of the street, and 골목 a side alley; many small restaurants and guesthouses are in a 골목.\n\nIn a subway station the most important information is the exit number: 3번 출구로 나가세요 (take exit 3). Big stations have ten or more exits, and they can be far apart.",
+          "de": "Den Weg beschreibt man eher mit Orientierungspunkten als mit Straßennamen: ein Convenience Store, eine Bank, eine Ampel (신호등), ein Zebrastreifen (횡단보도), eine Ecke (모퉁이), ein Gebäude (건물). 건너편 ist die andere Straßenseite, 골목 eine kleine Seitengasse; viele kleine Restaurants und Gästehäuser liegen in einer 골목.\n\nIn der U-Bahn-Station ist die Ausgangsnummer das Wichtigste: 3번 출구로 나가세요 (nehmen Sie Ausgang 3). Große Stationen haben zehn oder mehr Ausgänge, und die liegen oft weit auseinander."
+         },
+         "examples": [
+          {
+           "text": "은행 건너편에 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "It's across the street from the bank.",
+            "de": "Es ist gegenüber der Bank."
+           }
+          },
+          {
+           "text": "횡단보도를 건너서 왼쪽으로 가세요.",
+           "reading": "",
+           "translation": {
+            "en": "Cross at the crossing and go left.",
+            "de": "Gehen Sie über den Zebrastreifen und dann nach links."
+           }
+          },
+          {
+           "text": "3번 출구로 나가세요.",
+           "reading": "",
+           "translation": {
+            "en": "Take exit 3.",
+            "de": "Nehmen Sie Ausgang 3."
+           }
+          },
+          {
+           "text": "편의점 옆 골목으로 들어가세요.",
+           "reading": "",
+           "translation": {
+            "en": "Go into the alley next to the convenience store.",
+            "de": "Gehen Sie in die Gasse neben dem Convenience Store."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Turn left!",
+          "de": "Biegen Sie links ab!"
+         },
+         "answer": {
+          "en": "왼쪽으로 도세요.",
+          "de": "왼쪽으로 도세요."
+         },
+         "wrong": [
+          {
+           "en": "오른쪽으로 도세요.",
+           "de": "오른쪽으로 도세요."
+          },
+          {
+           "en": "왼쪽에서 도세요.",
+           "de": "왼쪽에서 도세요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 건너편?",
+          "de": "Was ist 건너편?"
+         },
+         "answer": {
+          "en": "The other side of the street",
+          "de": "Die andere Straßenseite"
+         },
+         "wrong": [
+          {
+           "en": "A crossroads",
+           "de": "Eine Kreuzung"
+          },
+          {
+           "en": "A side alley",
+           "de": "Eine Seitengasse"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Take exit 3.",
+          "de": "Nehmen Sie Ausgang 3."
+         },
+         "answer": {
+          "en": "3번 출구로 나가세요.",
+          "de": "3번 출구로 나가세요."
+         },
+         "wrong": [
+          {
+           "en": "3번 출구로 들어가세요.",
+           "de": "3번 출구로 들어가세요."
+          },
+          {
+           "en": "3번 출구가 어디예요?",
+           "de": "3번 출구가 어디예요?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "maps",
+       "title": {
+        "en": "Maps and addresses in Korea",
+        "de": "Karten und Adressen in Korea"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Local tip: Google Maps gives only limited directions in Korea, especially for walking and driving. Koreans use Naver Map (네이버 지도) or KakaoMap (카카오맵); both show bus and subway routes, exits and walking times. Naver Map has an English mode; KakaoMap is mostly Korean. Searching in Korean works best, so keep the Korean name of your hotel at hand.\n\nAddresses are written from big to small: city, district, road name, building number. Showing the address on your phone is the easiest way to ask, both in the street and in a taxi.",
+          "de": "Tipp: Google Maps liefert in Korea nur eingeschränkt Wegbeschreibungen, vor allem zu Fuß und mit dem Auto. Koreaner benutzen Naver Map (네이버 지도) oder KakaoMap (카카오맵); beide zeigen Bus- und U-Bahn-Verbindungen, Ausgänge und Gehzeiten. Naver Map hat einen englischen Modus, KakaoMap ist überwiegend koreanisch. Am besten sucht man auf Koreanisch, also halte den koreanischen Namen deines Hotels bereit.\n\nAdressen schreibt man vom Großen zum Kleinen: Stadt, Bezirk, Straßenname, Hausnummer. Die Adresse auf dem Handy zu zeigen ist der einfachste Weg zu fragen, auf der Straße wie im Taxi."
+         },
+         "examples": [
+          {
+           "text": "이 주소가 어디예요?",
+           "reading": "",
+           "translation": {
+            "en": "Where is this address?",
+            "de": "Wo ist diese Adresse?"
+           }
+          },
+          {
+           "text": "지도에서 좀 보여 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please show me on the map.",
+            "de": "Zeigen Sie es mir bitte auf der Karte."
+           }
+          },
+          {
+           "text": "이 근처에 지하철역이 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a subway station near here?",
+            "de": "Gibt es hier in der Nähe eine U-Bahn-Station?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At big crossings in Seoul you often cross under the road through an underground passage (지하도), which may be a whole shopping street. If you are lost, ask which way (방향) to go: 어느 쪽으로 가요? (which way do I go?). People are usually happy to help, and some will walk you there.",
+          "de": "An großen Kreuzungen in Seoul gehst du oft durch eine Unterführung (지하도) unter der Straße hindurch, manchmal eine ganze Einkaufsstraße. Hast du dich verlaufen, frag nach der Richtung (방향): 어느 쪽으로 가요? (In welche Richtung muss ich?). Die Leute helfen meist gern, manche bringen dich sogar hin."
+         },
+         "examples": [
+          {
+           "text": "시청은 어느 쪽이에요?",
+           "reading": "",
+           "translation": {
+            "en": "Which way is City Hall?",
+            "de": "In welche Richtung geht es zum Rathaus?"
+           }
+          },
+          {
+           "text": "지하도로 건너가세요.",
+           "reading": "",
+           "translation": {
+            "en": "Cross through the underground passage.",
+            "de": "Gehen Sie durch die Unterführung hinüber."
+           }
+          },
+          {
+           "text": "길을 잃었어요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm lost.",
+            "de": "Ich habe mich verlaufen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which map apps do Koreans use most?",
+          "de": "Welche Karten-Apps benutzen Koreaner am meisten?"
+         },
+         "answer": {
+          "en": "Naver Map and KakaoMap",
+          "de": "Naver Map und KakaoMap"
+         },
+         "wrong": [
+          {
+           "en": "Only Google Maps",
+           "de": "Nur Google Maps"
+          },
+          {
+           "en": "Paper maps from the hotel",
+           "de": "Papierkarten vom Hotel"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask which way to go?",
+          "de": "Wie fragst du, in welche Richtung du gehen musst?"
+         },
+         "answer": {
+          "en": "어느 쪽으로 가요?",
+          "de": "어느 쪽으로 가요?"
+         },
+         "wrong": [
+          {
+           "en": "어느 쪽이 있어요?",
+           "de": "어느 쪽이 있어요?"
+          },
+          {
+           "en": "어느 쪽까지 있어요?",
+           "de": "어느 쪽까지 있어요?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "명동역에",
+        "어떻게",
+        "가요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How do I get to Myeongdong station?",
+        "de": "Wie komme ich zur U-Bahn-Station Myeongdong?"
+       }
+      },
+      {
+       "tiles": [
+        "이",
+        "길로",
+        "쭉",
+        "가세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go straight along this street.",
+        "de": "Gehen Sie diese Straße geradeaus."
+       }
+      },
+      {
+       "tiles": [
+        "사거리에서",
+        "오른쪽으로",
+        "도세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Turn right at the crossroads.",
+        "de": "Biegen Sie an der Kreuzung rechts ab."
+       }
+      },
+      {
+       "tiles": [
+        "3번",
+        "출구로",
+        "나가세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Take exit 3.",
+        "de": "Nehmen Sie Ausgang 3."
+       }
+      },
+      {
+       "tiles": [
+        "은행",
+        "건너편에",
+        "있어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's across the street from the bank.",
+        "de": "Es ist gegenüber der Bank."
+       }
+      },
+      {
+       "tiles": [
+        "지도에서",
+        "좀",
+        "보여",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please show me on the map.",
+        "de": "Zeigen Sie es mir bitte auf der Karte."
+       }
+      }
+     ],
+     "words": [
+      "길",
+      "오른쪽",
+      "왼쪽",
+      "편의점",
+      "쭉",
+      "건너편",
+      "사거리",
+      "신호등",
+      "횡단보도",
+      "근처",
+      "멀다",
+      "가깝다",
+      "지도",
+      "골목",
+      "모퉁이",
+      "건물",
+      "건너다",
+      "돌다",
+      "방향",
+      "지하도"
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "The hotel or guesthouse",
+      "de": "Hotel oder Gästehaus"
+     },
+     "grammar": [
+      "ko-grammar:l3-ado"
+     ],
+     "text": {
+      "title": "호텔 프런트에서",
+      "body": "직원: 어서 오십시오. 체크인하시겠습니까?\n안나: 네, 안나 슈미트로 예약했어요.\n직원: 네, 확인했습니다. 여권을 보여 주시겠습니까?\n안나: 여기 있어요. 조식은 몇 시부터예요?\n직원: 아침 일곱 시부터 열 시까지 이 층 식당에서 드실 수 있습니다.\n안나: 그리고 체크아웃은 몇 시까지예요?\n직원: 오전 열한 시까지입니다.\n안나: 마지막 날 비행기가 저녁이에요. 체크아웃 후에 짐을 맡겨도 돼요?\n직원: 네, 됩니다. 프런트에 맡기시면 됩니다.\n안나: 감사합니다.\n(한 시간 후, 전화로)\n안나: 여보세요, 프런트죠? 805호인데요, 에어컨이 고장 났어요. 그리고 뜨거운 물도 잘 안 나와요.\n직원: 정말 죄송합니다. 바로 직원을 보내 드리겠습니다.\n안나: 그리고 수건도 좀 더 주세요.\n직원: 네, 같이 가져다 드리겠습니다.",
+      "translation": {
+       "en": "Clerk: Welcome. Would you like to check in?\nAnna: Yes, I have a booking under Anna Schmidt.\nClerk: Yes, I've found it. May I see your passport?\nAnna: Here you are. From what time is breakfast?\nClerk: You can have it from seven to ten in the morning in the restaurant on the second floor.\nAnna: And until what time is check-out?\nClerk: Until eleven in the morning.\nAnna: On my last day my flight is in the evening. May I leave my luggage after check-out?\nClerk: Yes, of course. Just leave it at the front desk.\nAnna: Thank you.\n(An hour later, on the phone)\nAnna: Hello, is that the front desk? This is room 805. The air conditioning is broken, and there's hardly any hot water.\nClerk: I'm very sorry. I'll send someone right away.\nAnna: And some more towels, please.\nClerk: Certainly, we'll bring them at the same time.",
+       "de": "Angestellter: Willkommen. Möchten Sie einchecken?\nAnna: Ja, ich habe auf den Namen Anna Schmidt reserviert.\nAngestellter: Ja, ich habe es gefunden. Darf ich Ihren Pass sehen?\nAnna: Bitte schön. Ab wann gibt es Frühstück?\nAngestellter: Von sieben bis zehn Uhr morgens im Restaurant im ersten Stock.\nAnna: Und bis wann muss ich auschecken?\nAngestellter: Bis elf Uhr vormittags.\nAnna: Am letzten Tag geht mein Flug erst abends. Darf ich nach dem Auschecken mein Gepäck hierlassen?\nAngestellter: Ja, natürlich. Geben Sie es einfach an der Rezeption ab.\nAnna: Danke.\n(Eine Stunde später, am Telefon)\nAnna: Hallo, ist dort die Rezeption? Hier ist Zimmer 805. Die Klimaanlage ist kaputt, und es kommt kaum warmes Wasser.\nAngestellter: Das tut mir sehr leid. Ich schicke sofort jemanden.\nAnna: Und bitte noch ein paar Handtücher.\nAngestellter: Gern, die bringen wir gleich mit."
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in and asking permission",
+        "de": "Einchecken und um Erlaubnis fragen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the front desk (프런트) say that you have a booking: 예약했어요, and give your name. Staff answer in the formal style: 여권을 보여 주시겠습니까? Check-in (체크인) is usually from three in the afternoon and check-out (체크아웃) by eleven or noon. Ask about breakfast (조식): where and from what time.\n\nMany guesthouses and rented flats have no key (열쇠) but a keypad lock: you get a code (비밀번호). Write it down before you go out.",
+          "de": "An der Rezeption (프런트) sagst du, dass du reserviert hast: 예약했어요, und nennst deinen Namen. Das Personal antwortet im formellen Stil: 여권을 보여 주시겠습니까? Einchecken (체크인) kann man meist ab drei Uhr nachmittags, auschecken (체크아웃) muss man bis elf oder zwölf Uhr. Frag nach dem Frühstück (조식): wo und ab wann.\n\nViele Gästehäuser und Ferienwohnungen haben keinen Schlüssel (열쇠), sondern ein Zahlenschloss: Du bekommst einen Code (비밀번호). Schreib ihn dir auf, bevor du hinausgehst."
+         },
+         "examples": [
+          {
+           "text": "안녕하세요. 안나 슈미트로 예약했어요.",
+           "reading": "",
+           "translation": {
+            "en": "Hello. I have a booking under Anna Schmidt.",
+            "de": "Guten Tag. Ich habe auf den Namen Anna Schmidt reserviert."
+           }
+          },
+          {
+           "text": "숙소는 게스트하우스예요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm staying at a guesthouse.",
+            "de": "Ich wohne in einem Gästehaus."
+           }
+          },
+          {
+           "text": "조식은 몇 시부터예요?",
+           "reading": "",
+           "translation": {
+            "en": "From what time is breakfast?",
+            "de": "Ab wann gibt es Frühstück?"
+           }
+          },
+          {
+           "text": "방 비밀번호는 1234입니다.",
+           "reading": "",
+           "translation": {
+            "en": "The code for the room is 1234.",
+            "de": "Der Code für das Zimmer ist 1234."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask if you may do something, add -아도/-어도 돼요? to the verb: 짐을 맡겨도 돼요? (may I leave my luggage?), 일찍 체크인해도 돼요? (may I check in early?). The friendly yes is 네, 돼요 or, from staff, 네, 됩니다. A no is often softened: 죄송하지만 안 됩니다.\n\nLeaving bags (맡기다) at the desk before check-in or after check-out is common and free.",
+          "de": "Um zu fragen, ob du etwas tun darfst, hängst du -아도/-어도 돼요? an das Verb: 짐을 맡겨도 돼요? (darf ich mein Gepäck hierlassen?), 일찍 체크인해도 돼요? (darf ich früher einchecken?). Das freundliche Ja ist 네, 돼요 oder vom Personal 네, 됩니다. Ein Nein wird oft abgemildert: 죄송하지만 안 됩니다.\n\nGepäck vor dem Einchecken oder nach dem Auschecken an der Rezeption zu lassen (맡기다) ist üblich und kostenlos."
+         },
+         "examples": [
+          {
+           "text": "체크아웃 후에 짐을 맡겨도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "May I leave my luggage after check-out?",
+            "de": "Darf ich nach dem Auschecken mein Gepäck hierlassen?"
+           }
+          },
+          {
+           "text": "네, 됩니다. 이쪽에 두시면 됩니다.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, of course. You can leave it here.",
+            "de": "Ja, gern. Sie können es hier abstellen."
+           }
+          },
+          {
+           "text": "조금 일찍 체크인해도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "May I check in a little early?",
+            "de": "Darf ich etwas früher einchecken?"
+           }
+          },
+          {
+           "text": "죄송하지만 방이 아직 준비되지 않았습니다.",
+           "reading": "",
+           "translation": {
+            "en": "I'm sorry, but the room isn't ready yet.",
+            "de": "Es tut mir leid, aber das Zimmer ist noch nicht fertig."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "May I leave my luggage?",
+          "de": "Darf ich mein Gepäck hierlassen?"
+         },
+         "answer": {
+          "en": "짐을 맡겨도 돼요?",
+          "de": "짐을 맡겨도 돼요?"
+         },
+         "wrong": [
+          {
+           "en": "짐을 맡기고 싶어도 돼요?",
+           "de": "짐을 맡기고 싶어도 돼요?"
+          },
+          {
+           "en": "짐을 맡겨서 돼요?",
+           "de": "짐을 맡겨서 돼요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 비밀번호 in a guesthouse?",
+          "de": "Was ist 비밀번호 in einem Gästehaus?"
+         },
+         "answer": {
+          "en": "The code for the door lock",
+          "de": "Der Code für das Türschloss"
+         },
+         "wrong": [
+          {
+           "en": "The breakfast room",
+           "de": "Der Frühstücksraum"
+          },
+          {
+           "en": "The room number",
+           "de": "Die Zimmernummer"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When is check-out in most Korean hotels?",
+          "de": "Wann checkt man in den meisten koreanischen Hotels aus?"
+         },
+         "answer": {
+          "en": "By eleven or noon",
+          "de": "Bis elf oder zwölf Uhr"
+         },
+         "wrong": [
+          {
+           "en": "At three in the afternoon",
+           "de": "Um drei Uhr nachmittags"
+          },
+          {
+           "en": "At midnight",
+           "de": "Um Mitternacht"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "room",
+       "title": {
+        "en": "Problems with the room, and house rules",
+        "de": "Probleme mit dem Zimmer und Hausregeln"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "When something is broken, say the thing and 고장 났어요 (it's broken): 에어컨이 고장 났어요. No hot water is 뜨거운 물이 안 나와요 (온수 is the word on the tap and the panel). For more towels or a new blanket, use 주세요: 수건 좀 더 주세요. If the room is noisy, ask for another one: 방을 바꿔 주실 수 있어요?",
+          "de": "Ist etwas kaputt, nenn die Sache und sag 고장 났어요 (es ist kaputt): 에어컨이 고장 났어요. Kein warmes Wasser heißt 뜨거운 물이 안 나와요 (온수 steht am Hahn und am Bedienfeld). Für mehr Handtücher oder eine neue Decke nimmst du 주세요: 수건 좀 더 주세요. Ist das Zimmer laut, frag nach einem anderen: 방을 바꿔 주실 수 있어요?"
+         },
+         "examples": [
+          {
+           "text": "에어컨이 고장 났어요.",
+           "reading": "",
+           "translation": {
+            "en": "The air conditioning is broken.",
+            "de": "Die Klimaanlage ist kaputt."
+           }
+          },
+          {
+           "text": "뜨거운 물이 안 나와요.",
+           "reading": "",
+           "translation": {
+            "en": "There's no hot water.",
+            "de": "Es kommt kein warmes Wasser."
+           }
+          },
+          {
+           "text": "수건 좀 더 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Some more towels, please.",
+            "de": "Bitte noch ein paar Handtücher."
+           }
+          },
+          {
+           "text": "방이 너무 시끄러워요. 방을 바꿔 주실 수 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "The room is very noisy. Could you give me another room?",
+            "de": "Das Zimmer ist sehr laut. Könnten Sie mir ein anderes Zimmer geben?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tips: traditional rooms and many flats are heated through the floor (온돌), and the heating and hot water are controlled by a panel for the heating (보일러) on the wall. In a hanok guesthouse you may sleep on a mattress on the floor instead of a bed (침대), and you take your shoes off at the door.\n\nIn a rented flat, rubbish is sorted strictly: food waste, recycling and the rest go separately, and the host usually explains where. Hotels have lifts (엘리베이터); small guesthouses often have only stairs.",
+          "de": "Tipps: Traditionelle Zimmer und viele Wohnungen werden über den Boden geheizt (온돌), und Heizung und Warmwasser stellt man an einem Bedienfeld der Heizung (보일러) an der Wand ein. In einem Hanok-Gästehaus schläfst du vielleicht auf einer Matratze auf dem Boden statt im Bett (침대), und die Schuhe ziehst du an der Tür aus.\n\nIn einer Ferienwohnung wird der Müll streng getrennt: Essensreste, Wertstoffe und der Rest kommen getrennt weg, und der Gastgeber erklärt meist, wohin. Hotels haben Aufzüge (엘리베이터), kleine Gästehäuser oft nur Treppen."
+         },
+         "examples": [
+          {
+           "text": "보일러는 어떻게 켜요?",
+           "reading": "",
+           "translation": {
+            "en": "How do I turn on the heating?",
+            "de": "Wie schalte ich die Heizung ein?"
+           }
+          },
+          {
+           "text": "방 안에서는 신발을 벗어 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please take off your shoes in the room.",
+            "de": "Bitte ziehen Sie im Zimmer die Schuhe aus."
+           }
+          },
+          {
+           "text": "쓰레기는 어디에 버려요?",
+           "reading": "",
+           "translation": {
+            "en": "Where do I throw away the rubbish?",
+            "de": "Wo werfe ich den Müll weg?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The air conditioning is broken.",
+          "de": "Die Klimaanlage ist kaputt."
+         },
+         "answer": {
+          "en": "에어컨이 고장 났어요.",
+          "de": "에어컨이 고장 났어요."
+         },
+         "wrong": [
+          {
+           "en": "에어컨이 고장 있어요.",
+           "de": "에어컨이 고장 있어요."
+          },
+          {
+           "en": "에어컨을 고장 했어요.",
+           "de": "에어컨을 고장 했어요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 온돌?",
+          "de": "Was ist 온돌?"
+         },
+         "answer": {
+          "en": "Heating through the floor",
+          "de": "Fußbodenheizung"
+         },
+         "wrong": [
+          {
+           "en": "A kind of bed",
+           "de": "Eine Art Bett"
+          },
+          {
+           "en": "The hot-water tap",
+           "de": "Der Warmwasserhahn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "안나",
+        "슈미트로",
+        "예약했어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a booking under Anna Schmidt.",
+        "de": "Ich habe auf den Namen Anna Schmidt reserviert."
+       }
+      },
+      {
+       "tiles": [
+        "짐을",
+        "맡겨도",
+        "돼요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "May I leave my luggage?",
+        "de": "Darf ich mein Gepäck hierlassen?"
+       }
+      },
+      {
+       "tiles": [
+        "조식은",
+        "몇",
+        "시부터예요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "From what time is breakfast?",
+        "de": "Ab wann gibt es Frühstück?"
+       }
+      },
+      {
+       "tiles": [
+        "에어컨이",
+        "고장",
+        "났어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The air conditioning is broken.",
+        "de": "Die Klimaanlage ist kaputt."
+       }
+      },
+      {
+       "tiles": [
+        "뜨거운",
+        "물이",
+        "안",
+        "나와요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "There's no hot water.",
+        "de": "Es kommt kein warmes Wasser."
+       }
+      },
+      {
+       "tiles": [
+        "수건",
+        "좀",
+        "더",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Some more towels, please.",
+        "de": "Bitte noch ein paar Handtücher."
+       }
+      }
+     ],
+     "words": [
+      "호텔",
+      "숙소",
+      "예약",
+      "체크인",
+      "체크아웃",
+      "방",
+      "열쇠",
+      "조식",
+      "수건",
+      "에어컨",
+      {
+       "word": "고장",
+       "meaning": {
+        "en": "breakdown, out of order",
+        "de": "Defekt, kaputt"
+       }
+      },
+      "침대",
+      "프런트",
+      "비밀번호",
+      "엘리베이터",
+      "온수",
+      "게스트하우스",
+      {
+       "word": "맡기다",
+       "meaning": {
+        "en": "leave (in someone's care)",
+        "de": "abgeben (zur Aufbewahrung)"
+       }
+      },
+      "온돌",
+      {
+       "word": "보일러",
+       "meaning": {
+        "en": "heating (boiler)",
+        "de": "Heizung"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about",
+    "de": "Unterwegs"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Restaurant and café",
+      "de": "Restaurant und Café"
+     },
+     "grammar": [
+      "ko-grammar:l1-juseyo"
+     ],
+     "text": {
+      "title": "고깃집에서",
+      "body": "직원: 어서 오세요. 몇 분이세요?\n민수: 두 명이에요.\n직원: 이쪽으로 앉으세요. 메뉴판 여기 있습니다.\n민수: 안나 씨, 매운 음식 잘 먹어요?\n안나: 조금만 먹을 수 있어요.\n민수: 그럼 삼겹살 어때요? 안 매워요.\n안나: 좋아요. 그리고 찌개도 먹어 보고 싶어요.\n민수: 저기요! 삼겹살 2인분하고 김치찌개 하나 주세요.\n직원: 네. 김치찌개는 조금 매운데 괜찮으세요?\n안나: 덜 맵게 해 주세요. 그리고 저는 땅콩 알레르기가 있어요.\n직원: 땅콩은 안 들어갑니다. 물은 셀프입니다. 저쪽에 있습니다.\n(식사 중에)\n민수: 저기요, 반찬 좀 더 주세요.\n직원: 네, 여기 있습니다. 맛있게 드세요.\n(식사 후에)\n안나: 정말 맛있었어요. 계산은 어디에서 해요?\n민수: 나갈 때 카운터에서 해요. 한국에서는 팁을 안 줘요.\n안나: 아, 그렇군요. 오늘은 제가 살게요!\n민수: 그럼 커피는 제가 살게요.",
+      "translation": {
+       "en": "Staff: Welcome. How many of you are there?\nMinsu: Two.\nStaff: Please sit over here. Here is the menu.\nMinsu: Anna, do you like spicy food?\nAnna: Only a little.\nMinsu: Then how about pork belly? It isn't spicy.\nAnna: Good. And I'd like to try a stew too.\nMinsu: Excuse me! Two portions of pork belly and one kimchi stew, please.\nStaff: Certainly. The kimchi stew is a little spicy. Is that all right?\nAnna: Please make it less spicy. And I'm allergic to peanuts.\nStaff: There are no peanuts in it. Water is self-service. It's over there.\n(During the meal)\nMinsu: Excuse me, some more side dishes, please.\nStaff: Here you are. Enjoy your meal.\n(After the meal)\nAnna: That was really good. Where do we pay?\nMinsu: At the counter on the way out. In Korea we don't tip.\nAnna: Oh, I see. Today it's on me!\nMinsu: Then the coffee is on me.",
+       "de": "Bedienung: Willkommen. Wie viele Personen?\nMinsu: Zwei.\nBedienung: Setzen Sie sich bitte hierher. Hier ist die Speisekarte.\nMinsu: Anna, isst du gern scharf?\nAnna: Nur ein bisschen.\nMinsu: Wie wäre es dann mit Schweinebauch? Der ist nicht scharf.\nAnna: Gut. Und ich möchte auch einen Eintopf probieren.\nMinsu: Entschuldigung! Zwei Portionen Schweinebauch und einen Kimchi-Eintopf, bitte.\nBedienung: Gern. Der Kimchi-Eintopf ist etwas scharf. Ist das in Ordnung?\nAnna: Bitte weniger scharf. Und ich bin gegen Erdnüsse allergisch.\nBedienung: Erdnüsse sind keine drin. Wasser ist Selbstbedienung, dort drüben.\n(Beim Essen)\nMinsu: Entschuldigung, bitte noch ein paar Beilagen.\nBedienung: Bitte schön. Guten Appetit!\n(Nach dem Essen)\nAnna: Das war wirklich lecker. Wo zahlen wir?\nMinsu: Beim Hinausgehen an der Kasse. In Korea gibt man kein Trinkgeld.\nAnna: Ach so. Heute lade ich dich ein!\nMinsu: Dann zahle ich den Kaffee."
+      }
+     },
+     "notes": [
+      {
+       "id": "ordering",
+       "title": {
+        "en": "A table, the menu, ordering",
+        "de": "Tisch, Speisekarte, Bestellen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "When you come in, staff ask 몇 분이세요? (how many of you?). Answer with a number and 명: 두 명이에요. You usually sit down yourself or are shown a table. The menu is 메뉴판; if you don't know what to take, ask for a recommendation (추천).\n\n주세요 (please give me) is the one word for ordering: 비빔밥 하나 주세요. For barbecue and some stews you order by portion, 인분: 삼겹살 2인분 주세요. Local tip: many barbecue places serve at least two portions, so one person alone may not be able to order.",
+          "de": "Wenn du hereinkommst, fragt das Personal 몇 분이세요? (wie viele Personen?). Antworte mit einer Zahl und 명: 두 명이에요. Meist setzt man sich selbst oder bekommt einen Tisch gezeigt. Die Speisekarte heißt 메뉴판; weißt du nicht, was du nehmen sollst, frag nach einer Empfehlung (추천).\n\n주세요 (geben Sie mir bitte) ist das eine Wort zum Bestellen: 비빔밥 하나 주세요. Grillfleisch und manche Eintöpfe bestellt man in Portionen, 인분: 삼겹살 2인분 주세요. Tipp: Viele Grillrestaurants servieren mindestens zwei Portionen, allein kann man dort oft nicht bestellen."
+         },
+         "examples": [
+          {
+           "text": "두 명이에요.",
+           "reading": "",
+           "translation": {
+            "en": "There are two of us.",
+            "de": "Wir sind zu zweit."
+           }
+          },
+          {
+           "text": "메뉴판 좀 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "The menu, please.",
+            "de": "Die Speisekarte, bitte."
+           }
+          },
+          {
+           "text": "뭐가 맛있어요? 추천해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "What's good? Please recommend something.",
+            "de": "Was ist gut? Empfehlen Sie mir bitte etwas."
+           }
+          },
+          {
+           "text": "삼겹살 2인분 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Two portions of pork belly, please.",
+            "de": "Zwei Portionen Schweinebauch, bitte."
+           }
+          },
+          {
+           "text": "이 근처에 맛있는 식당 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a good restaurant near here?",
+            "de": "Gibt es hier in der Nähe ein gutes Restaurant?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To call staff, say 저기요 (excuse me!) or 여기요 (over here!) out loud, or press the call button on the table; nobody waits for you to catch their eye. Water (물) is free, and side dishes (반찬) are refilled for free: 반찬 좀 더 주세요. A sign saying 셀프 means you help yourself, often to water and side dishes.\n\nIf you can't eat something, say so clearly: 저는 땅콩 알레르기가 있어요 (I'm allergic to peanuts). Spicy is 맵다; 덜 맵게 해 주세요 means please make it less spicy. At a café the staff ask whether you are eating in (매장) or taking away (포장).",
+          "de": "Das Personal rufst du laut mit 저기요 (Entschuldigung!) oder 여기요 (hierher!) oder mit dem Knopf am Tisch; niemand wartet darauf, dass du Blickkontakt suchst. Wasser (물) ist gratis, und die Beilagen (반찬) werden kostenlos nachgefüllt: 반찬 좀 더 주세요. Ein Schild mit 셀프 heißt Selbstbedienung, oft für Wasser und Beilagen.\n\nWenn du etwas nicht essen kannst, sag es deutlich: 저는 땅콩 알레르기가 있어요 (ich bin gegen Erdnüsse allergisch). Scharf heißt 맵다; 덜 맵게 해 주세요 heißt bitte weniger scharf. Im Café fragt man dich, ob du hier isst und trinkst (매장) oder mitnimmst (포장)."
+         },
+         "examples": [
+          {
+           "text": "저기요! 물 좀 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me! Some water, please.",
+            "de": "Entschuldigung! Etwas Wasser, bitte."
+           }
+          },
+          {
+           "text": "덜 맵게 해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please make it less spicy.",
+            "de": "Bitte weniger scharf."
+           }
+          },
+          {
+           "text": "저는 땅콩 알레르기가 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to peanuts.",
+            "de": "Ich bin gegen Erdnüsse allergisch."
+           }
+          },
+          {
+           "text": "매장에서 드시고 가세요? 포장해 드릴까요?",
+           "reading": "",
+           "translation": {
+            "en": "For here, or shall I make it to take away?",
+            "de": "Für hier oder zum Mitnehmen?"
+           }
+          },
+          {
+           "text": "아이스 아메리카노 하나 포장해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "One iced americano to take away, please.",
+            "de": "Einen Eis-Americano zum Mitnehmen, bitte."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you call staff in a Korean restaurant?",
+          "de": "Wie ruft man in einem koreanischen Restaurant das Personal?"
+         },
+         "answer": {
+          "en": "저기요!",
+          "de": "저기요!"
+         },
+         "wrong": [
+          {
+           "en": "안녕히 가세요!",
+           "de": "안녕히 가세요!"
+          },
+          {
+           "en": "잘 먹겠습니다!",
+           "de": "잘 먹겠습니다!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Two portions of pork belly, please.",
+          "de": "Zwei Portionen Schweinebauch, bitte."
+         },
+         "answer": {
+          "en": "삼겹살 2인분 주세요.",
+          "de": "삼겹살 2인분 주세요."
+         },
+         "wrong": [
+          {
+           "en": "삼겹살 2명 주세요.",
+           "de": "삼겹살 2명 주세요."
+          },
+          {
+           "en": "삼겹살 2개 있어요.",
+           "de": "삼겹살 2개 있어요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 포장 mean in a café?",
+          "de": "Was bedeutet 포장 im Café?"
+         },
+         "answer": {
+          "en": "To take away",
+          "de": "Zum Mitnehmen"
+         },
+         "wrong": [
+          {
+           "en": "To eat in",
+           "de": "Für hier"
+          },
+          {
+           "en": "The bill",
+           "de": "Die Rechnung"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "paying",
+       "title": {
+        "en": "Paying, and no tipping",
+        "de": "Bezahlen, ohne Trinkgeld"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In most Korean restaurants you pay at the counter (카운터) by the door on your way out, not at the table. If the bill is on the table, take it with you. To pay is 계산하다: 계산해 주세요 or 계산할게요. Friends often take turns: one pays today (제가 살게요, it's on me), the other next time.\n\nLocal tip: there is no tipping in Korea, and leaving money on the table can confuse the staff. Service is in the price.",
+          "de": "In den meisten koreanischen Restaurants zahlt man an der Kasse (카운터) neben der Tür beim Hinausgehen, nicht am Tisch. Liegt die Rechnung auf dem Tisch, nimm sie mit. Bezahlen heißt 계산하다: 계산해 주세요 oder 계산할게요. Freunde wechseln sich oft ab: Einer zahlt heute (제가 살게요, ich lade dich ein), der andere beim nächsten Mal.\n\nTipp: In Korea gibt man kein Trinkgeld, und Geld auf dem Tisch kann das Personal verwirren. Der Service ist im Preis enthalten."
+         },
+         "examples": [
+          {
+           "text": "계산해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "The bill, please.",
+            "de": "Zahlen, bitte."
+           }
+          },
+          {
+           "text": "오늘은 제가 살게요.",
+           "reading": "",
+           "translation": {
+            "en": "Today it's on me.",
+            "de": "Heute lade ich dich ein."
+           }
+          },
+          {
+           "text": "따로 계산해도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "Can we pay separately?",
+            "de": "Können wir getrennt zahlen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Chopsticks (젓가락) and a spoon come together as 수저, often in a drawer in the table. At many cafés and fast-food places you order at a kiosk (키오스크), a touch screen that usually has an English button. Some coffee shops refill (리필) a plain coffee for a small price.",
+          "de": "Stäbchen (젓가락) und Löffel heißen zusammen 수저 und liegen oft in einer Schublade im Tisch. In vielen Cafés und Schnellrestaurants bestellt man am Kiosk (키오스크), einem Touchscreen, meist mit einer englischen Taste. Manche Cafés füllen (리필) einfachen Kaffee für wenig Geld nach."
+         },
+         "examples": [
+          {
+           "text": "수저는 어디에 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Where are the spoons and chopsticks?",
+            "de": "Wo sind Löffel und Stäbchen?"
+           }
+          },
+          {
+           "text": "키오스크에서 주문해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please order at the kiosk.",
+            "de": "Bitte bestellen Sie am Kiosk."
+           }
+          },
+          {
+           "text": "커피 리필 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "Can I get a refill of coffee?",
+            "de": "Kann ich Kaffee nachbekommen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do you usually pay in a Korean restaurant?",
+          "de": "Wo zahlt man in einem koreanischen Restaurant meistens?"
+         },
+         "answer": {
+          "en": "At the counter by the door",
+          "de": "An der Kasse neben der Tür"
+         },
+         "wrong": [
+          {
+           "en": "At the table, to the waiter",
+           "de": "Am Tisch, beim Kellner"
+          },
+          {
+           "en": "In advance, before you sit down",
+           "de": "Im Voraus, bevor man sich setzt"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How much tip do you leave in a Korean restaurant?",
+          "de": "Wie viel Trinkgeld gibt man in einem koreanischen Restaurant?"
+         },
+         "answer": {
+          "en": "None",
+          "de": "Keins"
+         },
+         "wrong": [
+          {
+           "en": "About ten per cent",
+           "de": "Etwa zehn Prozent"
+          },
+          {
+           "en": "The small change",
+           "de": "Das Kleingeld"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "메뉴판",
+        "좀",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The menu, please.",
+        "de": "Die Speisekarte, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "삼겹살",
+        "2인분",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Two portions of pork belly, please.",
+        "de": "Zwei Portionen Schweinebauch, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "덜",
+        "맵게",
+        "해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please make it less spicy.",
+        "de": "Bitte weniger scharf."
+       }
+      },
+      {
+       "tiles": [
+        "반찬",
+        "좀",
+        "더",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Some more side dishes, please.",
+        "de": "Bitte noch ein paar Beilagen."
+       }
+      },
+      {
+       "tiles": [
+        "저는",
+        "땅콩",
+        "알레르기가",
+        "있어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm allergic to peanuts.",
+        "de": "Ich bin gegen Erdnüsse allergisch."
+       }
+      },
+      {
+       "tiles": [
+        "아이스",
+        "아메리카노",
+        "하나",
+        "포장해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "One iced americano to take away, please.",
+        "de": "Einen Eis-Americano zum Mitnehmen, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "오늘은",
+        "제가",
+        "살게요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Today it's on me.",
+        "de": "Heute lade ich dich ein."
+       }
+      }
+     ],
+     "words": [
+      "식당",
+      "메뉴판",
+      "추천",
+      "주문",
+      "물",
+      "반찬",
+      {
+       "word": "계산",
+       "meaning": {
+        "en": "paying the bill",
+        "de": "Bezahlen"
+       }
+      },
+      {
+       "word": "포장",
+       "meaning": {
+        "en": "take-away; wrapping",
+        "de": "zum Mitnehmen; Verpackung"
+       }
+      },
+      "맵다",
+      {
+       "word": "인분",
+       "key": "krdict:70759",
+       "meaning": {
+        "en": "portion, serving",
+        "de": "Portion"
+       }
+      },
+      "수저",
+      "젓가락",
+      "알레르기",
+      "땅콩",
+      "리필",
+      "키오스크",
+      "매장",
+      "셀프",
+      "카운터",
+      "덜"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying",
+      "de": "Einkaufen und bezahlen"
+     },
+     "grammar": [
+      "ko-grammar:l2-a-boda"
+     ],
+     "text": {
+      "title": "옷 가게와 시장에서",
+      "body": "직원: 어서 오세요. 찾으시는 거 있으세요?\n안나: 그냥 구경하고 있어요. 이 티셔츠 얼마예요?\n직원: 이만 오천 원입니다.\n안나: 입어 봐도 돼요?\n직원: 네, 탈의실은 저쪽에 있습니다.\n안나: 조금 작아요. 더 큰 사이즈 있어요?\n직원: 네, 잠깐만 기다리세요. 이거 한번 입어 보세요.\n안나: 딱 맞아요. 이걸로 할게요. 카드로 계산할게요.\n직원: 봉투 필요하세요?\n안나: 아니요, 괜찮아요. 영수증만 주세요.\n(시장에서)\n안나: 사장님, 이 양말 얼마예요?\n사장: 한 켤레에 삼천 원이에요.\n안나: 다섯 켤레 살게요. 좀 깎아 주세요.\n사장: 그럼 만 삼천 원만 주세요.\n안나: 감사합니다! 현금으로 드릴게요.\n사장: 여기 거스름돈이요. 또 오세요!",
+      "translation": {
+       "en": "Shop assistant: Welcome. Are you looking for anything?\nAnna: I'm just looking. How much is this T-shirt?\nAssistant: It's 25,000 won.\nAnna: May I try it on?\nAssistant: Yes, the fitting room is over there.\nAnna: It's a bit small. Do you have a bigger size?\nAssistant: Yes, just a moment. Try this one on.\nAnna: It fits perfectly. I'll take this one. I'll pay by card.\nAssistant: Do you need a bag?\nAnna: No, thanks. Just the receipt, please.\n(At the market)\nAnna: Excuse me, how much are these socks?\nStallholder: Three thousand won a pair.\nAnna: I'll buy five pairs. Could you knock a bit off?\nStallholder: Then just give me 13,000 won.\nAnna: Thank you! I'll pay cash.\nStallholder: Here's your change. Come again!",
+       "de": "Verkäuferin: Willkommen. Suchen Sie etwas Bestimmtes?\nAnna: Ich schaue nur. Wie viel kostet dieses T-Shirt?\nVerkäuferin: 25.000 Won.\nAnna: Darf ich es anprobieren?\nVerkäuferin: Ja, die Umkleide ist dort drüben.\nAnna: Es ist ein bisschen klein. Haben Sie eine größere Größe?\nVerkäuferin: Ja, einen Moment bitte. Probieren Sie mal dieses.\nAnna: Passt genau. Das nehme ich. Ich zahle mit Karte.\nVerkäuferin: Brauchen Sie eine Tüte?\nAnna: Nein, danke. Nur den Kassenbon, bitte.\n(Auf dem Markt)\nAnna: Entschuldigung, wie viel kosten diese Socken?\nHändler: Dreitausend Won das Paar.\nAnna: Ich nehme fünf Paar. Machen Sie mir einen Sonderpreis?\nHändler: Dann geben Sie mir nur 13.000 Won.\nAnna: Danke! Ich zahle bar.\nHändler: Hier ist Ihr Wechselgeld. Kommen Sie wieder!"
+      }
+     },
+     "notes": [
+      {
+       "id": "prices",
+       "title": {
+        "en": "Prices, trying on, cash and card",
+        "de": "Preise, Anprobieren, bar und mit Karte"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The price question is 얼마예요? (how much is it?). Prices are in won: 만 원 is ten thousand won, the big unit you hear all the time; 오천 원 is five thousand. Cards are taken almost everywhere, even for a bottle of water, so ask 카드 돼요? only at market stalls, where cash (현금) is still common.\n\n-아/-어 보다 means to try doing something: 입어 보다 is to try on clothes, 먹어 보다 to taste. 입어 봐도 돼요? asks if you may try it on, and the fitting room is 탈의실.",
+          "de": "Die Preisfrage heißt 얼마예요? (wie viel kostet das?). Die Preise sind in Won: 만 원 sind zehntausend Won, die große Einheit, die man ständig hört; 오천 원 sind fünftausend. Karten werden fast überall genommen, sogar für eine Flasche Wasser, also frag 카드 돼요? nur an Marktständen, wo Bargeld (현금) noch üblich ist.\n\n-아/-어 보다 heißt etwas ausprobieren: 입어 보다 ist Kleidung anprobieren, 먹어 보다 kosten. 입어 봐도 돼요? fragt, ob du es anprobieren darfst, und die Umkleidekabine heißt 탈의실."
+         },
+         "examples": [
+          {
+           "text": "이거 얼마예요?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this?",
+            "de": "Wie viel kostet das?"
+           }
+          },
+          {
+           "text": "이거 입어 봐도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "May I try this on?",
+            "de": "Darf ich das anprobieren?"
+           }
+          },
+          {
+           "text": "탈의실은 저쪽에 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "The fitting room is over there.",
+            "de": "Die Umkleide ist dort drüben."
+           }
+          },
+          {
+           "text": "더 큰 사이즈 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a bigger size?",
+            "de": "Haben Sie eine größere Größe?"
+           }
+          },
+          {
+           "text": "잘 어울리세요!",
+           "reading": "",
+           "translation": {
+            "en": "It really suits you!",
+            "de": "Das steht Ihnen sehr gut!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the till (계산대) you hear 봉투 필요하세요? (do you need a bag?). Bags (봉투, short for 비닐봉투, a plastic bag, or 종이봉투, a paper bag) usually cost a little, so many people bring their own: 괜찮아요, 봉투는 필요 없어요. Keep the receipt (영수증) if you might want to exchange something.\n\nAt traditional markets (시장) a little bargaining is possible when you buy several things: 좀 깎아 주세요 (please knock a bit off). In shops with fixed prices, don't; ask about a discount (할인) instead. Sales are announced as 세일 (지금 세일해요?), the sign word is 할인 (20% 할인). Address a stallholder or small shop owner as 사장님 (boss).",
+          "de": "An der Kasse (계산대) hörst du 봉투 필요하세요? (brauchen Sie eine Tüte?). Tüten (봉투, kurz für 비닐봉투, eine Plastiktüte, oder 종이봉투, eine Papiertüte) kosten meist etwas, deshalb bringen viele ihre eigene mit: 괜찮아요, 봉투는 필요 없어요. Heb den Kassenbon (영수증) auf, wenn du etwas vielleicht umtauschen willst.\n\nAuf traditionellen Märkten (시장) kann man ein wenig handeln, wenn man mehreres kauft: 좀 깎아 주세요 (machen Sie es bitte etwas billiger). In Geschäften mit festen Preisen lässt man das; frag dort lieber nach Rabatt (할인). Im Gespräch sagt man 세일 (지금 세일해요?), auf Schildern steht 할인 (20% 할인). Marktverkäufer und Inhaber kleiner Läden sprichst du mit 사장님 (Chef/Chefin) an."
+         },
+         "examples": [
+          {
+           "text": "봉투는 필요 없어요.",
+           "reading": "",
+           "translation": {
+            "en": "I don't need a bag.",
+            "de": "Ich brauche keine Tüte."
+           }
+          },
+          {
+           "text": "영수증 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "The receipt, please.",
+            "de": "Den Kassenbon, bitte."
+           }
+          },
+          {
+           "text": "두 개 살게요. 좀 깎아 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take two. Could you knock a bit off?",
+            "de": "Ich nehme zwei. Machen Sie mir einen Sonderpreis?"
+           }
+          },
+          {
+           "text": "지금 세일해요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a sale on at the moment?",
+            "de": "Gibt es gerade einen Sale?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "May I try this on?",
+          "de": "Darf ich das anprobieren?"
+         },
+         "answer": {
+          "en": "이거 입어 봐도 돼요?",
+          "de": "이거 입어 봐도 돼요?"
+         },
+         "wrong": [
+          {
+           "en": "이거 입고 봐도 돼요?",
+           "de": "이거 입고 봐도 돼요?"
+          },
+          {
+           "en": "이거 입어서 돼요?",
+           "de": "이거 입어서 돼요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The cashier asks 봉투 필요하세요? You don't need one. You say…",
+          "de": "Die Kassiererin fragt 봉투 필요하세요? Du brauchst keine. Du sagst …"
+         },
+         "answer": {
+          "en": "괜찮아요, 필요 없어요.",
+          "de": "괜찮아요, 필요 없어요."
+         },
+         "wrong": [
+          {
+           "en": "네, 필요해요.",
+           "de": "네, 필요해요."
+          },
+          {
+           "en": "봉투가 비싸요.",
+           "de": "봉투가 비싸요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where can you bargain a little?",
+          "de": "Wo kann man ein wenig handeln?"
+         },
+         "answer": {
+          "en": "At a traditional market",
+          "de": "Auf einem traditionellen Markt"
+         },
+         "wrong": [
+          {
+           "en": "In a department store",
+           "de": "Im Kaufhaus"
+          },
+          {
+           "en": "At a convenience store",
+           "de": "Im Convenience Store"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "taxfree",
+       "title": {
+        "en": "Tax-free shopping and presents",
+        "de": "Tax-free einkaufen und Geschenke"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Visitors get the VAT back on many purchases, usually from 15,000 won per shop receipt. In shops with a Tax Free sign (staff say 택스 리펀), show your passport when you pay: some take the tax off at once, others give you a form for a refund (환급) at a machine at the airport before you fly. 면세점 is a duty-free shop (airport, city duty-free). Cosmetics (화장품) are a favourite present (선물) and are often sold tax-free (면세).",
+          "de": "Besucher bekommen bei vielen Einkäufen die Mehrwertsteuer zurück, meist ab 15.000 Won pro Kassenbon. In Geschäften mit dem Schild Tax Free (das Personal sagt 택스 리펀) zeigst du beim Bezahlen deinen Pass: Manche ziehen die Steuer gleich ab, andere geben dir ein Formular für die Erstattung (환급) an einem Automaten am Flughafen vor dem Abflug. 면세점 ist ein Duty-free-Shop (Flughafen, Duty-free in der Stadt). Kosmetik (화장품) ist ein beliebtes Geschenk (선물) und wird oft steuerfrei (면세) verkauft."
+         },
+         "examples": [
+          {
+           "text": "여권 보여 주시면 바로 환급해 드립니다.",
+           "reading": "",
+           "translation": {
+            "en": "If you show your passport, we'll refund the tax right away.",
+            "de": "Wenn Sie Ihren Pass zeigen, erstatten wir die Steuer sofort."
+           }
+          },
+          {
+           "text": "이거 택스 리펀 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "Can I get a tax refund on this?",
+            "de": "Bekomme ich darauf die Steuer zurück?"
+           }
+          },
+          {
+           "text": "선물할 거예요. 선물 포장해 주실 수 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "It's a present. Could you gift-wrap it? (포장 is both take-away and gift-wrapping.)",
+            "de": "Es ist ein Geschenk. Können Sie es als Geschenk einpacken? (포장 heißt sowohl zum Mitnehmen als auch Geschenkverpackung.)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Words for the price: 비싸다 is expensive, 싸다 cheap, 가격 the price, 거스름돈 the change. Prices are said with the Sino-Korean numbers (일, 이, 삼 … 만), counted in units of 만 (10,000), so practise them: 삼만 오천 원 is 35,000 won. Socks and shoes are counted in pairs: 켤레.",
+          "de": "Wörter rund um den Preis: 비싸다 heißt teuer, 싸다 billig, 가격 der Preis, 거스름돈 das Wechselgeld. Preise nennt man mit den sinokoreanischen Zahlen (일, 이, 삼 … 만), gezählt in Einheiten von 만 (10.000); üb sie: 삼만 오천 원 sind 35.000 Won. Socken und Schuhe zählt man in Paaren: 켤레."
+         },
+         "examples": [
+          {
+           "text": "너무 비싸요. 좀 더 싼 거 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "That's too expensive. Do you have something cheaper?",
+            "de": "Das ist zu teuer. Haben Sie etwas Günstigeres?"
+           }
+          },
+          {
+           "text": "삼만 오천 원입니다.",
+           "reading": "",
+           "translation": {
+            "en": "That's 35,000 won.",
+            "de": "Das macht 35.000 Won."
+           }
+          },
+          {
+           "text": "거스름돈 여기 있습니다.",
+           "reading": "",
+           "translation": {
+            "en": "Here's your change.",
+            "de": "Hier ist Ihr Wechselgeld."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you show to shop tax-free?",
+          "de": "Was zeigst du, um steuerfrei einzukaufen?"
+         },
+         "answer": {
+          "en": "Your passport",
+          "de": "Deinen Pass"
+         },
+         "wrong": [
+          {
+           "en": "Your boarding pass",
+           "de": "Deine Bordkarte"
+          },
+          {
+           "en": "Your hotel booking",
+           "de": "Deine Hotelbuchung"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "That's too expensive.",
+          "de": "Das ist zu teuer."
+         },
+         "answer": {
+          "en": "너무 비싸요.",
+          "de": "너무 비싸요."
+         },
+         "wrong": [
+          {
+           "en": "너무 싸요.",
+           "de": "너무 싸요."
+          },
+          {
+           "en": "너무 많아요.",
+           "de": "너무 많아요."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "이거",
+        "얼마예요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is this?",
+        "de": "Wie viel kostet das?"
+       }
+      },
+      {
+       "tiles": [
+        "이거",
+        "입어",
+        "봐도",
+        "돼요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "May I try this on?",
+        "de": "Darf ich das anprobieren?"
+       }
+      },
+      {
+       "tiles": [
+        "더",
+        "큰",
+        "사이즈",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have a bigger size?",
+        "de": "Haben Sie eine größere Größe?"
+       }
+      },
+      {
+       "tiles": [
+        "봉투는",
+        "필요",
+        "없어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I don't need a bag.",
+        "de": "Ich brauche keine Tüte."
+       }
+      },
+      {
+       "tiles": [
+        "카드",
+        "돼요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you take cards?",
+        "de": "Kann ich mit Karte zahlen?"
+       }
+      },
+      {
+       "tiles": [
+        "좀",
+        "깎아",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you knock a bit off?",
+        "de": "Machen Sie es bitte etwas billiger."
+       }
+      }
+     ],
+     "words": [
+      "가격",
+      "현금",
+      "카드",
+      "영수증",
+      "사이즈",
+      "할인",
+      "시장",
+      {
+       "word": "봉투",
+       "meaning": {
+        "en": "bag (at the till)",
+        "de": "Tüte"
+       }
+      },
+      {
+       "word": "싸다",
+       "key": "krdict:29718"
+      },
+      "환급",
+      {
+       "word": "깎다",
+       "meaning": {
+        "en": "knock down (a price)",
+        "de": "(den Preis) herunterhandeln"
+       }
+      },
+      "비싸다",
+      "켤레",
+      "선물",
+      "화장품",
+      "탈의실",
+      "입다",
+      {
+       "word": "어울리다",
+       "meaning": {
+        "en": "suit, look good on",
+        "de": "(gut) stehen"
+       }
+      },
+      "계산대",
+      "거스름돈"
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing",
+      "de": "Sehenswürdigkeiten"
+     },
+     "grammar": [
+      "ko-grammar:l2-l-su-itda"
+     ],
+     "text": {
+      "title": "궁궐에서",
+      "body": "안나: 안녕하세요. 입장료가 얼마예요?\n직원: 어른은 삼천 원입니다. 그런데 한복을 입으시면 무료입니다.\n안나: 정말요? 친구가 지금 한복을 빌리고 있어요. 친구는 무료로 들어갈 수 있어요?\n직원: 네, 한복을 입고 오시면 그냥 들어가실 수 있습니다.\n안나: 그럼 저만 한 장 주세요. 몇 시까지 해요?\n직원: 저녁 여섯 시까지 합니다. 입장은 다섯 시까지입니다.\n안나: 영어 투어도 있어요?\n직원: 네, 오전 열한 시와 오후 두 시에 있습니다. 안내소 앞에서 출발합니다.\n안나: 안에서 사진 찍어도 돼요?\n직원: 밖에서는 괜찮지만 전시관 안에서는 촬영 금지입니다.\n(조금 후에)\n안나: 저, 죄송한데 사진 좀 찍어 주시겠어요?\n관광객: 네, 그럼요. 하나, 둘, 셋! 한 장 더 찍을게요.\n안나: 감사합니다. 사진이 정말 예쁘게 나왔어요!",
+      "translation": {
+       "en": "Anna: Hello. How much is the entrance fee?\nClerk: It's three thousand won for adults. But if you wear hanbok, it's free.\nAnna: Really? My friend is renting a hanbok right now. Can she get in for free?\nClerk: Yes, if she comes in hanbok, she can just walk in.\nAnna: Then just one ticket for me, please. Until what time are you open?\nClerk: Until six in the evening. Last entry is at five.\nAnna: Is there also a tour in English?\nClerk: Yes, at eleven in the morning and two in the afternoon. It starts in front of the information office.\nAnna: May I take photos inside?\nClerk: Outside it's fine, but photography is not allowed inside the exhibition hall.\n(A little later)\nAnna: Um, sorry, would you take a photo for me?\nTourist: Yes, of course. One, two, three! I'll take one more.\nAnna: Thank you. The photo came out really nicely!",
+       "de": "Anna: Guten Tag. Wie viel kostet der Eintritt?\nAngestellte: Für Erwachsene dreitausend Won. Aber im Hanbok ist der Eintritt frei.\nAnna: Wirklich? Meine Freundin leiht sich gerade einen Hanbok. Kommt sie dann kostenlos hinein?\nAngestellte: Ja, wenn sie im Hanbok kommt, kann sie einfach hinein.\nAnna: Dann bitte nur eine Karte für mich. Bis wann haben Sie geöffnet?\nAngestellte: Bis sechs Uhr abends. Einlass ist bis fünf.\nAnna: Gibt es auch eine Führung auf Englisch?\nAngestellte: Ja, um elf Uhr vormittags und um zwei Uhr nachmittags. Treffpunkt ist vor der Touristeninformation.\nAnna: Darf ich drinnen fotografieren?\nAngestellte: Draußen ja, aber in der Ausstellungshalle ist Fotografieren verboten.\n(Etwas später)\nAnna: Äh, Entschuldigung, würden Sie ein Foto von mir machen?\nTourist: Ja, gern. Eins, zwei, drei! Ich mache noch eins.\nAnna: Danke! Das Foto ist wirklich schön geworden!"
+      }
+     },
+     "notes": [
+      {
+       "id": "tickets",
+       "title": {
+        "en": "Opening hours, tickets, closing days",
+        "de": "Öffnungszeiten, Eintritt, Ruhetage"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask about times with 몇 시부터 몇 시까지 해요? (from when to when is it open?); signs say 관람 시간 (visiting hours). Most museums (박물관) and palaces (궁궐) have one closing day a week (휴관): often Monday, but not always (Gyeongbokgung closes on Tuesdays, most other Seoul palaces on Mondays), so check before you go. The entrance fee is 입장료 and the ticket 입장권. Many national museums are free (무료).\n\nLocal tip: at the royal palaces in Seoul, visitors who wear hanbok (한복), the traditional dress, get in for free; it has to be a full hanbok, top and skirt or trousers, not just a jacket. Hanbok rental shops stand right by the palace gates.",
+          "de": "Nach den Zeiten fragst du mit 몇 시부터 몇 시까지 해요? (von wann bis wann ist geöffnet?); auf Schildern steht 관람 시간 (Öffnungszeiten). Die meisten Museen (박물관) und Paläste (궁궐) haben einen Ruhetag pro Woche (휴관): oft Montag, aber nicht immer (Gyeongbokgung schließt dienstags, die meisten anderen Paläste in Seoul montags), also schau vorher nach. Der Eintritt heißt 입장료, die Eintrittskarte 입장권. Viele Nationalmuseen sind kostenlos (무료).\n\nTipp: In den Königspalästen von Seoul haben Besucher in Hanbok (한복), der traditionellen Kleidung, freien Eintritt; es muss ein vollständiger Hanbok sein, Oberteil und Rock oder Hose, nicht nur eine Jacke. Hanbok-Verleihe gibt es direkt an den Palasttoren."
+         },
+         "examples": [
+          {
+           "text": "박물관은 몇 시까지 해요?",
+           "reading": "",
+           "translation": {
+            "en": "Until what time is the museum open?",
+            "de": "Bis wann hat das Museum geöffnet?"
+           }
+          },
+          {
+           "text": "입장료가 얼마예요?",
+           "reading": "",
+           "translation": {
+            "en": "How much is the entrance fee?",
+            "de": "Wie viel kostet der Eintritt?"
+           }
+          },
+          {
+           "text": "어른 두 장 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Two adults, please.",
+            "de": "Zwei Erwachsene, bitte."
+           }
+          },
+          {
+           "text": "월요일은 휴관입니다.",
+           "reading": "",
+           "translation": {
+            "en": "We're closed on Mondays.",
+            "de": "Montags ist geschlossen."
+           }
+          },
+          {
+           "text": "관람 시간은 오전 아홉 시부터 오후 여섯 시까지입니다.",
+           "reading": "",
+           "translation": {
+            "en": "Opening hours are 9 a.m. to 6 p.m.",
+            "de": "Geöffnet ist von 9 bis 18 Uhr."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "-(으)ㄹ 수 있어요? asks whether something is possible: 한복을 입고 들어갈 수 있어요? (can I go in in hanbok?), 오늘 표를 살 수 있어요? (can I buy a ticket today?). The no is -(으)ㄹ 수 없어요. When tickets are sold out, the sign says 매진. At the tourist information office (안내소) you can ask for a free map and for guided tours (투어) with an English guide (가이드).",
+          "de": "-(으)ㄹ 수 있어요? fragt, ob etwas möglich ist: 한복을 입고 들어갈 수 있어요? (kann ich im Hanbok hinein?), 오늘 표를 살 수 있어요? (kann ich heute eine Karte kaufen?). Das Nein lautet -(으)ㄹ 수 없어요. Sind die Karten ausverkauft, steht dort 매진. In der Touristeninformation (안내소) bekommst du einen kostenlosen Plan und Auskunft über Führungen (투어) mit englischsprachigem Guide (가이드)."
+         },
+         "examples": [
+          {
+           "text": "오늘 표를 살 수 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Can I buy a ticket for today?",
+            "de": "Kann ich eine Karte für heute kaufen?"
+           }
+          },
+          {
+           "text": "죄송합니다. 오늘은 매진입니다.",
+           "reading": "",
+           "translation": {
+            "en": "I'm sorry. Today is sold out.",
+            "de": "Tut mir leid. Heute ist ausverkauft."
+           }
+          },
+          {
+           "text": "영어 투어가 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a tour in English?",
+            "de": "Gibt es eine Führung auf Englisch?"
+           }
+          },
+          {
+           "text": "한복을 입으면 무료로 들어갈 수 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "If you wear hanbok, you can get in for free.",
+            "de": "Im Hanbok kommt man kostenlos hinein."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 휴관 on a museum door mean?",
+          "de": "Was bedeutet 휴관 an einer Museumstür?"
+         },
+         "answer": {
+          "en": "Closed (closing day)",
+          "de": "Geschlossen (Ruhetag)"
+         },
+         "wrong": [
+          {
+           "en": "Free entry",
+           "de": "Eintritt frei"
+          },
+          {
+           "en": "Sold out",
+           "de": "Ausverkauft"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Can I buy a ticket today?",
+          "de": "Kann ich heute eine Karte kaufen?"
+         },
+         "answer": {
+          "en": "오늘 표를 살 수 있어요?",
+          "de": "오늘 표를 살 수 있어요?"
+         },
+         "wrong": [
+          {
+           "en": "오늘 표를 사 수 있어요?",
+           "de": "오늘 표를 사 수 있어요?"
+          },
+          {
+           "en": "오늘 표를 살 수 해요?",
+           "de": "오늘 표를 살 수 해요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who gets into Seoul's royal palaces for free?",
+          "de": "Wer hat in Seouls Königspalästen freien Eintritt?"
+         },
+         "answer": {
+          "en": "Visitors in hanbok",
+          "de": "Besucher im Hanbok"
+         },
+         "wrong": [
+          {
+           "en": "Everyone on Mondays",
+           "de": "Montags alle"
+          },
+          {
+           "en": "Visitors with a transport card",
+           "de": "Besucher mit Verkehrskarte"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "photos",
+       "title": {
+        "en": "Photos and souvenirs",
+        "de": "Fotos und Souvenirs"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To ask someone to take your picture: 사진 좀 찍어 주시겠어요? (would you take a photo for me?). Before you photograph inside, check the signs: 촬영 금지 means no photography, and 플래시 금지 no flash. 사진 찍어도 돼요? asks whether it is allowed.\n\nAt popular places there is a queue (줄): 줄을 서다 is to stand in line. Koreans queue patiently, and pushing in is frowned upon.",
+          "de": "Um jemanden zu bitten, ein Foto von dir zu machen: 사진 좀 찍어 주시겠어요? (würden Sie ein Foto von mir machen?). Bevor du drinnen fotografierst, achte auf die Schilder: 촬영 금지 heißt Fotografieren verboten, 플래시 금지 kein Blitz. 사진 찍어도 돼요? fragt, ob es erlaubt ist.\n\nAn beliebten Orten gibt es eine Schlange (줄): 줄을 서다 heißt anstehen. Koreaner stehen geduldig an, und Vordrängeln kommt gar nicht gut an."
+         },
+         "examples": [
+          {
+           "text": "사진 좀 찍어 주시겠어요?",
+           "reading": "",
+           "translation": {
+            "en": "Would you take a photo for me?",
+            "de": "Würden Sie ein Foto von mir machen?"
+           }
+          },
+          {
+           "text": "여기에서 사진 찍어도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "May I take photos here?",
+            "de": "Darf ich hier fotografieren?"
+           }
+          },
+          {
+           "text": "안에서는 촬영 금지입니다.",
+           "reading": "",
+           "translation": {
+            "en": "Photography is not allowed inside.",
+            "de": "Drinnen ist Fotografieren verboten."
+           }
+          },
+          {
+           "text": "여기 줄 서는 거예요?",
+           "reading": "",
+           "translation": {
+            "en": "Is this the queue?",
+            "de": "Ist das hier die Schlange?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "From a viewing platform (전망대), such as a tower over the city, you get the best views at sunset. Shops sell souvenirs (기념품) near every sight; small practical presents such as chopsticks, sheet masks and snacks travel well. Many tourists (관광객) visit in spring and autumn, the most pleasant seasons for sightseeing (관광).",
+          "de": "Von einer Aussichtsplattform (전망대), etwa einem Turm über der Stadt, hat man bei Sonnenuntergang den schönsten Blick. An jeder Sehenswürdigkeit gibt es Souvenirläden (기념품); kleine praktische Geschenke wie Stäbchen, Tuchmasken (Sheet Masks) und Snacks lassen sich gut mitnehmen. Viele Touristen (관광객) kommen im Frühling und Herbst, den angenehmsten Jahreszeiten zum Besichtigen (관광)."
+         },
+         "examples": [
+          {
+           "text": "전망대에 올라갈 수 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Can we go up to the viewing platform?",
+            "de": "Kann man auf die Aussichtsplattform hinauf?"
+           }
+          },
+          {
+           "text": "기념품 가게는 어디에 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the souvenir shop?",
+            "de": "Wo ist der Souvenirladen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 촬영 금지 mean?",
+          "de": "Was bedeutet 촬영 금지?"
+         },
+         "answer": {
+          "en": "No photography",
+          "de": "Fotografieren verboten"
+         },
+         "wrong": [
+          {
+           "en": "No entry",
+           "de": "Kein Zutritt"
+          },
+          {
+           "en": "Photo point",
+           "de": "Fotopunkt"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Would you take a photo for me?",
+          "de": "Würden Sie ein Foto von mir machen?"
+         },
+         "answer": {
+          "en": "사진 좀 찍어 주시겠어요?",
+          "de": "사진 좀 찍어 주시겠어요?"
+         },
+         "wrong": [
+          {
+           "en": "사진 좀 찍을 수 없어요?",
+           "de": "사진 좀 찍을 수 없어요?"
+          },
+          {
+           "en": "사진 좀 찍었어요?",
+           "de": "사진 좀 찍었어요?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "입장료가",
+        "얼마예요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is the entrance fee?",
+        "de": "Wie viel kostet der Eintritt?"
+       }
+      },
+      {
+       "tiles": [
+        "박물관은",
+        "몇",
+        "시까지",
+        "해요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Until what time is the museum open?",
+        "de": "Bis wann hat das Museum geöffnet?"
+       }
+      },
+      {
+       "tiles": [
+        "오늘",
+        "표를",
+        "살",
+        "수",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I buy a ticket for today?",
+        "de": "Kann ich eine Karte für heute kaufen?"
+       }
+      },
+      {
+       "tiles": [
+        "사진",
+        "좀",
+        "찍어",
+        "주시겠어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Would you take a photo for me?",
+        "de": "Würden Sie ein Foto von mir machen?"
+       }
+      },
+      {
+       "tiles": [
+        "여기에서",
+        "사진",
+        "찍어도",
+        "돼요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "May I take photos here?",
+        "de": "Darf ich hier fotografieren?"
+       }
+      },
+      {
+       "tiles": [
+        "영어",
+        "투어가",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a tour in English?",
+        "de": "Gibt es eine Führung auf Englisch?"
+       }
+      }
+     ],
+     "words": [
+      "박물관",
+      "입장료",
+      "입장권",
+      "관광",
+      "관광객",
+      "안내소",
+      "휴관",
+      "사진",
+      {
+       "word": "촬영",
+       "meaning": {
+        "en": "photography, filming",
+        "de": "Fotografieren, Filmen"
+       }
+      },
+      "금지",
+      "궁궐",
+      "한복",
+      "전망대",
+      "가이드",
+      "투어",
+      "무료",
+      "매진",
+      {
+       "word": "줄",
+       "meaning": {
+        "en": "queue, line",
+        "de": "Schlange (Warteschlange)"
+       }
+      },
+      "기념품",
+      "관람"
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk with locals",
+      "de": "Smalltalk mit Einheimischen"
+     },
+     "grammar": [
+      "ko-grammar:l3-neyo-gunyo"
+     ],
+     "text": {
+      "title": "기차 안에서",
+      "body": "아주머니: 실례지만 어느 나라에서 오셨어요?\n안나: 독일에서 왔어요.\n아주머니: 아, 독일에서 오셨군요. 한국어 잘하시네요!\n안나: 아니에요, 아직 잘 못해요. 조금만 해요.\n아주머니: 한국은 처음이에요?\n안나: 네, 처음이에요. 휴가로 2주 동안 여행하고 있어요.\n아주머니: 날씨가 너무 덥죠? 요즘 많이 습해요.\n안나: 네, 정말 덥네요. 독일 여름은 이렇게 습하지 않아요.\n아주머니: 한국 음식은 어때요? 입에 맞으세요?\n안나: 네, 정말 맛있어요. 특히 비빔밥을 좋아해요. 그런데 김치는 조금 매워요.\n아주머니: 하하, 곧 익숙해질 거예요. 부산에는 왜 가요?\n안나: 바다를 보고 싶어서요. 부산은 경치가 아름답다고 들었어요.\n아주머니: 맞아요. 제 고향이 부산이에요. 해운대도 좋고 시장도 재미있어요.\n안나: 그래요? 추천해 주셔서 감사합니다!\n아주머니: 즐거운 여행 하세요!",
+      "translation": {
+       "en": "Woman: Excuse me, which country are you from?\nAnna: I'm from Germany.\nWoman: Ah, from Germany. Your Korean is good!\nAnna: Oh no, I'm not good at it yet. I only speak a little.\nWoman: Is this your first time in Korea?\nAnna: Yes, it is. I'm travelling for two weeks on holiday.\nWoman: It's so hot, isn't it? It's very humid these days.\nAnna: Yes, it's really hot. German summers aren't this humid.\nWoman: How do you find Korean food? Does it suit your taste?\nAnna: Yes, it's delicious. I especially like bibimbap. But kimchi is a bit spicy for me.\nWoman: Ha ha, you'll soon get used to it. Why are you going to Busan?\nAnna: Because I want to see the sea. I've heard the scenery in Busan is beautiful.\nWoman: That's right. Busan is my hometown. Haeundae is lovely, and the markets are fun too.\nAnna: Really? Thank you for the tips!\nWoman: Have a lovely trip!",
+       "de": "Frau: Entschuldigung, aus welchem Land kommen Sie?\nAnna: Aus Deutschland.\nFrau: Ach, aus Deutschland. Sie sprechen aber gut Koreanisch!\nAnna: Ach nein, noch nicht so gut. Nur ein bisschen.\nFrau: Sind Sie zum ersten Mal in Korea?\nAnna: Ja, zum ersten Mal. Ich bin zwei Wochen im Urlaub unterwegs.\nFrau: Es ist so heiß, nicht wahr? Zurzeit ist es sehr schwül.\nAnna: Ja, wirklich heiß. Der Sommer in Deutschland ist nicht so schwül.\nFrau: Wie finden Sie das koreanische Essen? Schmeckt es Ihnen?\nAnna: Ja, sehr lecker. Besonders Bibimbap mag ich. Aber Kimchi ist mir ein bisschen scharf.\nFrau: Haha, daran gewöhnen Sie sich bald. Warum fahren Sie nach Busan?\nAnna: Weil ich das Meer sehen möchte. Ich habe gehört, die Landschaft in Busan ist wunderschön.\nFrau: Stimmt. Busan ist meine Heimatstadt. Haeundae ist schön, und die Märkte machen auch Spaß.\nAnna: Wirklich? Danke für die Tipps!\nFrau: Gute Reise!"
+      }
+     },
+     "notes": [
+      {
+       "id": "where-from",
+       "title": {
+        "en": "Where you're from, and compliments",
+        "de": "Woher du kommst, und Komplimente"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The first questions are almost always the same: 어느 나라에서 오셨어요? (which country are you from?) and 한국은 처음이에요? (is this your first time in Korea?). Answer simply: 독일에서 왔어요. Asking someone else: 오셨어요?; answering about yourself: 왔어요 (you never honour yourself). Older people may also ask your age (나이) or your job (직업); this is not rude in Korea, it helps them choose the right way to address you. You can answer or just smile.\n\nIf you say even a few words in Korean, you will hear 한국어 잘하시네요! (your Korean is good!). The modest answer is 아니에요, 아직 잘 못해요 (oh no, I'm not good at it yet).",
+          "de": "Die ersten Fragen sind fast immer dieselben: 어느 나라에서 오셨어요? (aus welchem Land kommen Sie?) und 한국은 처음이에요? (sind Sie zum ersten Mal in Korea?). Antworte einfach: 독일에서 왔어요. Fragst du jemanden, sagst du 오셨어요?, über dich selbst 왔어요 (dich selbst ehrst du nie). Ältere Leute fragen vielleicht auch nach deinem Alter (나이) oder Beruf (직업); das ist in Korea nicht unhöflich, es hilft ihnen, die richtige Anrede zu wählen. Du kannst antworten oder einfach lächeln.\n\nSagst du auch nur ein paar Worte Koreanisch, hörst du 한국어 잘하시네요! (Sie sprechen gut Koreanisch!). Die bescheidene Antwort ist 아니에요, 아직 잘 못해요 (ach nein, noch nicht gut)."
+         },
+         "examples": [
+          {
+           "text": "어느 나라에서 오셨어요?",
+           "reading": "",
+           "translation": {
+            "en": "Which country are you from?",
+            "de": "Aus welchem Land kommen Sie?"
+           }
+          },
+          {
+           "text": "독일에서 왔어요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm from Germany.",
+            "de": "Ich komme aus Deutschland."
+           }
+          },
+          {
+           "text": "한국은 처음이에요?",
+           "reading": "",
+           "translation": {
+            "en": "Is this your first time in Korea?",
+            "de": "Sind Sie zum ersten Mal in Korea?"
+           }
+          },
+          {
+           "text": "한국어 잘하시네요!",
+           "reading": "",
+           "translation": {
+            "en": "Your Korean is good!",
+            "de": "Sie sprechen aber gut Koreanisch!"
+           }
+          },
+          {
+           "text": "아니에요, 아직 잘 못해요.",
+           "reading": "",
+           "translation": {
+            "en": "Oh no, I'm not good at it yet.",
+            "de": "Ach nein, noch nicht so gut."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "-네요 is the ending for noticing and reacting to something you see or feel right now: 경치가 정말 좋네요 (what a view!), 음식이 맛있네요 (this food is delicious). It sounds warm and friendly, which makes it perfect for compliments. -군요 also reacts, but to something you have just learned: 아, 독일에서 오셨군요 (ah, so you're from Germany). Older people use it a lot.",
+          "de": "-네요 ist die Endung, mit der man auf etwas reagiert, das man gerade sieht oder spürt: 경치가 정말 좋네요 (was für eine Aussicht!), 음식이 맛있네요 (das Essen ist lecker!). Sie klingt warm und freundlich und passt deshalb wunderbar zu Komplimenten. -군요 reagiert auch, aber auf etwas, das man gerade erfahren hat: 아, 독일에서 오셨군요 (ach, Sie kommen aus Deutschland). Ältere Leute benutzen es oft."
+         },
+         "examples": [
+          {
+           "text": "경치가 정말 좋네요.",
+           "reading": "",
+           "translation": {
+            "en": "What a wonderful view.",
+            "de": "Was für eine schöne Aussicht."
+           }
+          },
+          {
+           "text": "한국 사람들은 정말 친절하네요.",
+           "reading": "",
+           "translation": {
+            "en": "Korean people are really kind.",
+            "de": "Die Koreaner sind wirklich freundlich."
+           }
+          },
+          {
+           "text": "아, 독일에서 오셨군요.",
+           "reading": "",
+           "translation": {
+            "en": "Ah, so you're from Germany.",
+            "de": "Ach, Sie kommen aus Deutschland."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone says 한국어 잘하시네요! The modest answer is…",
+          "de": "Jemand sagt 한국어 잘하시네요! Die bescheidene Antwort ist …"
+         },
+         "answer": {
+          "en": "아니에요, 아직 잘 못해요.",
+          "de": "아니에요, 아직 잘 못해요."
+         },
+         "wrong": [
+          {
+           "en": "네, 저는 잘해요.",
+           "de": "네, 저는 잘해요."
+          },
+          {
+           "en": "감사합니다, 저는 완벽해요.",
+           "de": "감사합니다, 저는 완벽해요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You see a beautiful view and say…",
+          "de": "Du siehst eine schöne Aussicht und sagst …"
+         },
+         "answer": {
+          "en": "경치가 정말 좋네요.",
+          "de": "경치가 정말 좋네요."
+         },
+         "wrong": [
+          {
+           "en": "경치가 정말 좋았어요.",
+           "de": "경치가 정말 좋았어요."
+          },
+          {
+           "en": "경치가 정말 좋을 거예요.",
+           "de": "경치가 정말 좋을 거예요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why may an older Korean ask your age?",
+          "de": "Warum fragt ein älterer Koreaner vielleicht nach deinem Alter?"
+         },
+         "answer": {
+          "en": "To choose the right way to address you",
+          "de": "Um die richtige Anrede zu wählen"
+         },
+         "wrong": [
+          {
+           "en": "To check your passport",
+           "de": "Um deinen Pass zu prüfen"
+          },
+          {
+           "en": "Because it is rude",
+           "de": "Weil es unhöflich ist"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weather",
+       "title": {
+        "en": "The weather, food and what you like",
+        "de": "Wetter, Essen und was dir gefällt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Weather is safe small talk everywhere. Korean summers are hot (덥다) and humid (습하다), with a rainy season (장마) in early summer; winters are dry and cold (춥다). On some days the air is hazy with fine dust (미세먼지), and people check the level in an app and wear masks. Agree with -죠? or react with -네요: 오늘 정말 덥네요!",
+          "de": "Das Wetter ist überall ein sicheres Thema. Koreanische Sommer sind heiß (덥다) und schwül (습하다), mit einer Regenzeit (장마) im Frühsommer; die Winter sind trocken und kalt (춥다). An manchen Tagen ist die Luft voller Feinstaub (미세먼지); man schaut in einer App nach den Werten und trägt Maske. Stimm mit -죠? zu oder reagiere mit -네요: 오늘 정말 덥네요!"
+         },
+         "examples": [
+          {
+           "text": "오늘 정말 덥네요!",
+           "reading": "",
+           "translation": {
+            "en": "It's really hot today!",
+            "de": "Heute ist es aber heiß!"
+           }
+          },
+          {
+           "text": "요즘 장마라서 비가 많이 와요.",
+           "reading": "",
+           "translation": {
+            "en": "It's the rainy season, so it rains a lot these days.",
+            "de": "Gerade ist Regenzeit, deshalb regnet es viel."
+           }
+          },
+          {
+           "text": "오늘은 미세먼지가 심해요.",
+           "reading": "",
+           "translation": {
+            "en": "The fine dust is bad today.",
+            "de": "Heute ist der Feinstaub schlimm."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The other great topic is food: 한국 음식 좋아해요? (do you like Korean food?) and 뭐가 제일 맛있었어요? (what did you like best?). Say what you like and what you'd like to do next: 다음에는 부산에 가 보고 싶어요. If someone asks about your hobby (취미) or your hometown (고향), a short answer and the same question back keep the talk going: 고향이 어디세요?",
+          "de": "Das andere große Thema ist Essen: 한국 음식 좋아해요? (magst du koreanisches Essen?) und 뭐가 제일 맛있었어요? (was hat dir am besten geschmeckt?). Sag, was dir gefällt und was du als Nächstes vorhast: 다음에는 부산에 가 보고 싶어요. Fragt dich jemand nach deinem Hobby (취미) oder deiner Heimatstadt (고향), halten eine kurze Antwort und dieselbe Frage zurück das Gespräch am Laufen: 고향이 어디세요?"
+         },
+         "examples": [
+          {
+           "text": "한국 음식 정말 좋아해요. 특히 비빔밥이요.",
+           "reading": "",
+           "translation": {
+            "en": "I really like Korean food. Especially bibimbap.",
+            "de": "Ich mag koreanisches Essen sehr. Vor allem Bibimbap."
+           }
+          },
+          {
+           "text": "휴가로 2주 동안 여행하고 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm travelling for two weeks on holiday.",
+            "de": "Ich bin zwei Wochen im Urlaub unterwegs."
+           }
+          },
+          {
+           "text": "고향이 어디세요?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from originally?",
+            "de": "Woher stammen Sie?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 장마?",
+          "de": "Was ist 장마?"
+         },
+         "answer": {
+          "en": "The rainy season in early summer",
+          "de": "Die Regenzeit im Frühsommer"
+         },
+         "wrong": [
+          {
+           "en": "Fine dust",
+           "de": "Feinstaub"
+          },
+          {
+           "en": "A cold winter wind",
+           "de": "Ein kalter Winterwind"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "It's really hot today!",
+          "de": "Heute ist es aber heiß!"
+         },
+         "answer": {
+          "en": "오늘 정말 덥네요!",
+          "de": "오늘 정말 덥네요!"
+         },
+         "wrong": [
+          {
+           "en": "오늘 정말 춥네요!",
+           "de": "오늘 정말 춥네요!"
+          },
+          {
+           "en": "오늘 정말 습했어요!",
+           "de": "오늘 정말 습했어요!"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "어느",
+        "나라에서",
+        "오셨어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which country are you from?",
+        "de": "Aus welchem Land kommen Sie?"
+       }
+      },
+      {
+       "tiles": [
+        "독일에서",
+        "왔어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from Germany.",
+        "de": "Ich komme aus Deutschland."
+       }
+      },
+      {
+       "tiles": [
+        "한국은",
+        "처음이에요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is this your first time in Korea?",
+        "de": "Sind Sie zum ersten Mal in Korea?"
+       }
+      },
+      {
+       "tiles": [
+        "경치가",
+        "정말",
+        "좋네요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What a wonderful view.",
+        "de": "Was für eine schöne Aussicht."
+       }
+      },
+      {
+       "tiles": [
+        "오늘",
+        "정말",
+        "덥네요!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's really hot today!",
+        "de": "Heute ist es aber heiß!"
+       }
+      },
+      {
+       "tiles": [
+        "아니에요,",
+        "아직",
+        "잘",
+        "못해요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Oh no, I'm not good at it yet.",
+        "de": "Ach nein, noch nicht so gut."
+       }
+      },
+      {
+       "tiles": [
+        "한국",
+        "음식",
+        "정말",
+        "좋아해요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I really like Korean food.",
+        "de": "Ich mag koreanisches Essen sehr."
+       }
+      }
+     ],
+     "words": [
+      "날씨",
+      "덥다",
+      "춥다",
+      "습하다",
+      "미세먼지",
+      "장마",
+      "나라",
+      "독일",
+      "처음",
+      "맛있다",
+      "한국어",
+      "취미",
+      "직업",
+      {
+       "word": "잘하다",
+       "meaning": {
+        "en": "be good at",
+        "de": "gut können"
+       }
+      },
+      "휴가",
+      "고향",
+      "친절하다",
+      "경치",
+      "여행",
+      "나이"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong",
+    "de": "Wenn etwas schiefgeht"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor",
+      "de": "Apotheke und Arzt"
+     },
+     "grammar": [
+      "ko-grammar:l2-aseo"
+     ],
+     "text": {
+      "title": "약국에서",
+      "body": "안나: 안녕하세요. 어제부터 목이 아프고 열이 나요.\n약사: 기침도 하세요?\n안나: 네, 기침도 조금 해요. 그래서 밤에 잠을 잘 못 잤어요.\n약사: 감기인 것 같아요. 이 감기약을 하루에 세 번, 식사 후에 드세요.\n안나: 혹시 이 약을 먹으면 졸려요?\n약사: 조금 졸릴 수 있어요. 그러니까 운전은 하지 마세요.\n안나: 알겠어요. 그리고 진통제도 있어요? 머리도 아파서요.\n약사: 네, 이거 드세요. 그런데 사흘 후에도 열이 안 내리면 병원에 꼭 가 보세요.\n안나: 근처에 외국인도 갈 수 있는 병원이 있어요?\n약사: 길 건너편에 내과 의원이 있어요. 여권을 가지고 가세요. 보험이 있으면 영수증도 꼭 받으세요.\n안나: 감사합니다. 모두 얼마예요?\n약사: 팔천 원입니다. 몸조리 잘하세요.",
+      "translation": {
+       "en": "Anna: Hello. Since yesterday I've had a sore throat and a fever.\nPharmacist: Do you have a cough too?\nAnna: Yes, a slight cough. So I didn't sleep well last night.\nPharmacist: It seems to be a cold. Take this cold medicine three times a day, after meals.\nAnna: Does this medicine make you sleepy, by any chance?\nPharmacist: It may make you a little sleepy. So please don't drive.\nAnna: I see. And do you have a painkiller too? Because my head hurts as well.\nPharmacist: Yes, take this. But if the fever hasn't gone down in three days, do go to a doctor.\nAnna: Is there a clinic nearby where foreigners can go too?\nPharmacist: There's a GP's practice across the street. Take your passport. If you have insurance, be sure to get a receipt.\nAnna: Thank you. How much is it altogether?\nPharmacist: Eight thousand won. Get well soon.",
+       "de": "Anna: Guten Tag. Seit gestern habe ich Halsschmerzen und Fieber.\nApotheker: Husten Sie auch?\nAnna: Ja, ein bisschen. Deshalb habe ich nachts schlecht geschlafen.\nApotheker: Das scheint eine Erkältung zu sein. Nehmen Sie dieses Mittel dreimal täglich nach dem Essen.\nAnna: Macht das Medikament vielleicht müde?\nApotheker: Es kann etwas müde machen. Fahren Sie deshalb bitte nicht Auto.\nAnna: Verstehe. Haben Sie auch ein Schmerzmittel? Mir tut auch der Kopf weh.\nApotheker: Ja, nehmen Sie das hier. Aber wenn das Fieber in drei Tagen nicht sinkt, gehen Sie bitte unbedingt zum Arzt.\nAnna: Gibt es in der Nähe eine Praxis, in die auch Ausländer gehen können?\nApotheker: Gegenüber ist eine Hausarztpraxis. Nehmen Sie Ihren Pass mit. Wenn Sie versichert sind, lassen Sie sich unbedingt eine Quittung geben.\nAnna: Danke. Was macht das zusammen?\nApotheker: Achttausend Won. Gute Besserung!"
+      }
+     },
+     "notes": [
+      {
+       "id": "symptoms",
+       "title": {
+        "en": "Saying what's wrong",
+        "de": "Sagen, was dir fehlt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Name the part of the body and add 아파요 (it hurts): 머리가 아파요 (I have a headache), 배가 아파요 (my stomach hurts), 목이 아파요 (I have a sore throat). A fever is 열이 나요, a cough 기침을 해요. A cold is 감기, an upset stomach 배탈.\n\n-아서/-어서 links a reason to what follows: 배탈이 나서 못 먹어요 (I have an upset stomach, so I can't eat). Say since when with 부터: 어제부터 열이 나요.",
+          "de": "Nenne den Körperteil und sag 아파요 (es tut weh): 머리가 아파요 (ich habe Kopfschmerzen), 배가 아파요 (mir tut der Bauch weh), 목이 아파요 (ich habe Halsschmerzen). Fieber heißt 열이 나요, Husten 기침을 해요. Eine Erkältung ist 감기, ein verdorbener Magen 배탈.\n\n-아서/-어서 verbindet einen Grund mit dem, was folgt: 배탈이 나서 못 먹어요 (ich habe einen verdorbenen Magen, deshalb kann ich nichts essen). Seit wann, sagst du mit 부터: 어제부터 열이 나요."
+         },
+         "examples": [
+          {
+           "text": "어제부터 열이 나요.",
+           "reading": "",
+           "translation": {
+            "en": "I've had a fever since yesterday.",
+            "de": "Ich habe seit gestern Fieber."
+           }
+          },
+          {
+           "text": "목이 아프고 기침을 해요.",
+           "reading": "",
+           "translation": {
+            "en": "I have a sore throat and a cough.",
+            "de": "Ich habe Halsschmerzen und Husten."
+           }
+          },
+          {
+           "text": "배탈이 나서 아무것도 못 먹어요.",
+           "reading": "",
+           "translation": {
+            "en": "I have an upset stomach, so I can't eat anything.",
+            "de": "Ich habe einen verdorbenen Magen und kann nichts essen."
+           }
+          },
+          {
+           "text": "넘어져서 다리를 다쳤어요.",
+           "reading": "",
+           "translation": {
+            "en": "I fell and hurt my leg.",
+            "de": "Ich bin hingefallen und habe mir das Bein verletzt."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For small problems you go to a pharmacy (약국), marked with a big 약 sign. Pharmacists sell cold medicine (감기약), painkillers (진통제), something for digestion (소화제) and plasters (반창고, in everyday speech 밴드) without a prescription; the pharmacist is 약사. Local tip: late at night, convenience stores sell a few basic medicines too, such as fever and cold tablets.\n\nStronger medicine needs a prescription (처방전) from a doctor. For that you go to a small clinic (의원) or a hospital (병원), take the prescription to a pharmacy and buy the medicine there.",
+          "de": "Bei kleinen Beschwerden gehst du in eine Apotheke (약국), erkennbar an einem großen Schild mit 약. Apotheker verkaufen ohne Rezept Erkältungsmittel (감기약), Schmerzmittel (진통제), etwas für die Verdauung (소화제) und Pflaster (반창고, im Alltag 밴드); der Apotheker heißt 약사. Tipp: Spät in der Nacht verkaufen auch Convenience Stores ein paar einfache Medikamente, etwa gegen Fieber und Erkältung.\n\nStärkere Medikamente brauchen ein Rezept (처방전) vom Arzt. Dazu gehst du in eine kleine Praxis (의원) oder ein Krankenhaus (병원), bringst das Rezept in eine Apotheke und kaufst das Medikament dort."
+         },
+         "examples": [
+          {
+           "text": "감기약 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have cold medicine?",
+            "de": "Haben Sie etwas gegen Erkältung?"
+           }
+          },
+          {
+           "text": "이 약은 하루에 세 번, 식사 후에 드세요.",
+           "reading": "",
+           "translation": {
+            "en": "Take this medicine three times a day, after meals.",
+            "de": "Nehmen Sie dieses Medikament dreimal täglich nach dem Essen."
+           }
+          },
+          {
+           "text": "처방전이 있어야 살 수 있습니다.",
+           "reading": "",
+           "translation": {
+            "en": "You need a prescription to buy it.",
+            "de": "Dafür brauchen Sie ein Rezept."
+           }
+          },
+          {
+           "text": "밴드 하나 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "A plaster, please.",
+            "de": "Ein Pflaster, bitte."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "I have a headache.",
+          "de": "Ich habe Kopfschmerzen."
+         },
+         "answer": {
+          "en": "머리가 아파요.",
+          "de": "머리가 아파요."
+         },
+         "wrong": [
+          {
+           "en": "머리가 아팠어요.",
+           "de": "머리가 아팠어요."
+          },
+          {
+           "en": "머리를 아파요.",
+           "de": "머리를 아파요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you buy medicine that needs a prescription?",
+          "de": "Wo kaufst du ein rezeptpflichtiges Medikament?"
+         },
+         "answer": {
+          "en": "At a pharmacy, after seeing a doctor",
+          "de": "In der Apotheke, nach dem Arztbesuch"
+         },
+         "wrong": [
+          {
+           "en": "At a convenience store",
+           "de": "Im Convenience Store"
+          },
+          {
+           "en": "Directly at the hospital reception",
+           "de": "Direkt am Empfang des Krankenhauses"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "I have an upset stomach, so I can't eat.",
+          "de": "Ich habe einen verdorbenen Magen, deshalb kann ich nichts essen."
+         },
+         "answer": {
+          "en": "배탈이 나서 못 먹어요.",
+          "de": "배탈이 나서 못 먹어요."
+         },
+         "wrong": [
+          {
+           "en": "배탈이 나고 못 먹어요.",
+           "de": "배탈이 나고 못 먹어요."
+          },
+          {
+           "en": "배탈이 나면 못 먹어요.",
+           "de": "배탈이 나면 못 먹어요."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "Seeing a doctor, emergencies, insurance",
+        "de": "Beim Arzt, Notfälle, Versicherung"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Small clinics (의원) take walk-in patients; you register at the desk with your passport, wait and pay right after the visit. Foreigners pay the full price, which is still moderate. For your travel insurance (보험) ask for the receipt (진료비 영수증) and the itemised bill (진료비 세부 내역서); some insurers also want a written diagnosis (진단서), which costs extra.\n\nIn an emergency call 119 for an ambulance (구급차); it is free. At night or at weekends, the emergency room (응급실) of a big hospital is open. Local tip: the 1330 tourist hotline answers in English around the clock and can help you explain your symptoms (증상).",
+          "de": "Kleine Praxen (의원) nehmen Patienten ohne Termin; du meldest dich mit deinem Pass am Empfang an, wartest und zahlst gleich nach der Behandlung. Ausländer zahlen den vollen Preis, der trotzdem moderat ist. Für deine Reiseversicherung (보험) lass dir die Quittung (진료비 영수증) und die Einzelaufstellung (진료비 세부 내역서) geben; manche Versicherungen wollen auch ein ärztliches Attest (진단서), das extra kostet.\n\nIm Notfall rufst du die 119 für einen Rettungswagen (구급차); er ist kostenlos. Nachts und am Wochenende ist die Notaufnahme (응급실) eines großen Krankenhauses offen. Tipp: Die Touristenhotline 1330 antwortet rund um die Uhr auf Englisch und hilft dir, deine Beschwerden (증상) zu erklären."
+         },
+         "examples": [
+          {
+           "text": "영어 하시는 의사 선생님 계세요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a doctor who speaks English?",
+            "de": "Gibt es einen Arzt, der Englisch spricht?"
+           }
+          },
+          {
+           "text": "보험 서류로 영수증하고 진료비 세부 내역서 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "For my insurance, please give me the receipt and the itemised bill.",
+            "de": "Für meine Versicherung bitte die Quittung und die Einzelaufstellung."
+           }
+          },
+          {
+           "text": "구급차를 불러 주세요!",
+           "reading": "",
+           "translation": {
+            "en": "Please call an ambulance!",
+            "de": "Rufen Sie bitte einen Rettungswagen!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The doctor may ask: 어디가 아프세요? (where does it hurt?), 언제부터 아프셨어요? (since when?), 알레르기 있으세요? (any allergies?). Short answers with -아서 explain the reason: 음식을 잘못 먹어서 배가 아파요 (I ate something bad, so my stomach hurts).",
+          "de": "Der Arzt fragt vielleicht: 어디가 아프세요? (wo tut es weh?), 언제부터 아프셨어요? (seit wann?), 알레르기 있으세요? (haben Sie Allergien?). Kurze Antworten mit -아서 erklären den Grund: 음식을 잘못 먹어서 배가 아파요 (ich habe etwas Schlechtes gegessen, deshalb tut mir der Bauch weh)."
+         },
+         "examples": [
+          {
+           "text": "어디가 아프세요?",
+           "reading": "",
+           "translation": {
+            "en": "Where does it hurt?",
+            "de": "Wo tut es weh?"
+           }
+          },
+          {
+           "text": "음식을 잘못 먹어서 배가 아파요.",
+           "reading": "",
+           "translation": {
+            "en": "I ate something bad, so my stomach hurts.",
+            "de": "Ich habe etwas Schlechtes gegessen, jetzt tut mir der Bauch weh."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number do you call for an ambulance in Korea?",
+          "de": "Welche Nummer rufst du in Korea für einen Rettungswagen?"
+         },
+         "answer": {
+          "en": "119",
+          "de": "119"
+         },
+         "wrong": [
+          {
+           "en": "112",
+           "de": "112"
+          },
+          {
+           "en": "1330",
+           "de": "1330"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 응급실?",
+          "de": "Was ist 응급실?"
+         },
+         "answer": {
+          "en": "The emergency room",
+          "de": "Die Notaufnahme"
+         },
+         "wrong": [
+          {
+           "en": "A pharmacy",
+           "de": "Eine Apotheke"
+          },
+          {
+           "en": "A waiting room",
+           "de": "Ein Wartezimmer"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "어제부터",
+        "열이",
+        "나요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've had a fever since yesterday.",
+        "de": "Ich habe seit gestern Fieber."
+       }
+      },
+      {
+       "tiles": [
+        "머리가",
+        "아파서",
+        "진통제가",
+        "필요해요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a headache, so I need a painkiller.",
+        "de": "Ich habe Kopfschmerzen und brauche ein Schmerzmittel."
+       }
+      },
+      {
+       "tiles": [
+        "감기약",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have cold medicine?",
+        "de": "Haben Sie etwas gegen Erkältung?"
+       }
+      },
+      {
+       "tiles": [
+        "넘어져서",
+        "다리를",
+        "다쳤어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I fell and hurt my leg.",
+        "de": "Ich bin hingefallen und habe mir das Bein verletzt."
+       }
+      },
+      {
+       "tiles": [
+        "구급차를",
+        "불러",
+        "주세요!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please call an ambulance!",
+        "de": "Rufen Sie bitte einen Rettungswagen!"
+       }
+      },
+      {
+       "tiles": [
+        "영어를",
+        "할",
+        "수",
+        "있는",
+        "의사가",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a doctor who speaks English?",
+        "de": "Gibt es einen Arzt, der Englisch spricht?"
+       }
+      }
+     ],
+     "words": [
+      "약국",
+      "병원",
+      "의원",
+      "약사",
+      "감기",
+      {
+       "word": "열",
+       "key": "krdict:67807"
+      },
+      "기침",
+      "머리",
+      "배탈",
+      "배",
+      "진통제",
+      "처방전",
+      "보험",
+      "아프다",
+      "다치다",
+      "응급실",
+      "구급차",
+      "목",
+      {
+       "word": "밴드",
+       "key": "krdict:91295",
+       "meaning": {
+        "en": "plaster, Band-Aid",
+        "de": "Pflaster"
+       }
+      },
+      {
+       "word": "약",
+       "key": "krdict:72379"
+      }
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies",
+      "de": "Verlorene Sachen und Notfälle"
+     },
+     "grammar": [
+      "ko-grammar:l1-past"
+     ],
+     "text": {
+      "title": "파출소에서",
+      "body": "경찰: 어떻게 오셨어요?\n안나: 가방을 잃어버렸어요. 분실 신고를 하고 싶어요.\n경찰: 언제, 어디에서 잃어버리셨어요?\n안나: 한 시간 전에 택시를 탔어요. 그런데 가방을 택시에 놓고 내렸어요.\n경찰: 택시비는 카드로 내셨어요?\n안나: 네, 카드로 냈어요. 영수증도 있어요.\n경찰: 잘됐네요. 영수증에 택시 번호가 있어요. 가방 안에 뭐가 있었어요?\n안나: 여권하고 지갑이 있었어요. 그리고 카메라도 있었어요.\n경찰: 가방은 무슨 색이에요?\n안나: 파란색이고, 작은 가방이에요.\n경찰: 지금 택시 회사에 전화해 보겠습니다. 잠깐만 기다리세요.\n(십 분 후에)\n경찰: 기사님이 가방을 찾았습니다. 삼십 분 후에 여기로 가지고 오신대요.\n안나: 정말요? 정말 다행이에요! 감사합니다.\n경찰: 다음부터는 내릴 때 꼭 확인하세요.",
+      "translation": {
+       "en": "Officer: How can I help you?\nAnna: I've lost my bag. I'd like to report it.\nOfficer: When and where did you lose it?\nAnna: I took a taxi an hour ago. But when I got out, I left my bag in the taxi.\nOfficer: Did you pay the fare by card?\nAnna: Yes, by card. I have the receipt, too.\nOfficer: That's good. The taxi's number is on the receipt. What was in the bag?\nAnna: My passport and my wallet. And my camera too.\nOfficer: What colour is the bag?\nAnna: It's blue, and it's a small bag.\nOfficer: I'll call the taxi company now. Please wait a moment.\n(Ten minutes later)\nOfficer: The driver has found your bag. He says he'll bring it here in thirty minutes.\nAnna: Really? What a relief! Thank you.\nOfficer: Next time, do check before you get out.",
+       "de": "Polizist: Was kann ich für Sie tun?\nAnna: Ich habe meine Tasche verloren. Ich möchte das melden.\nPolizist: Wann und wo haben Sie sie verloren?\nAnna: Vor einer Stunde bin ich Taxi gefahren. Beim Aussteigen habe ich die Tasche im Taxi liegen lassen.\nPolizist: Haben Sie das Taxi mit Karte bezahlt?\nAnna: Ja, mit Karte. Die Quittung habe ich auch.\nPolizist: Sehr gut. Auf der Quittung steht die Nummer des Taxis. Was war in der Tasche?\nAnna: Mein Pass und mein Portemonnaie. Und meine Kamera.\nPolizist: Welche Farbe hat die Tasche?\nAnna: Sie ist blau und klein.\nPolizist: Ich rufe jetzt beim Taxiunternehmen an. Warten Sie bitte einen Moment.\n(Zehn Minuten später)\nPolizist: Der Fahrer hat Ihre Tasche gefunden. Er bringt sie in dreißig Minuten hierher.\nAnna: Wirklich? Was für ein Glück! Danke schön.\nPolizist: Schauen Sie nächstes Mal beim Aussteigen gut nach."
+      }
+     },
+     "notes": [
+      {
+       "id": "lost",
+       "title": {
+        "en": "I've lost my…",
+        "de": "Ich habe … verloren"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Korea is a safe country, and lost things often find their way back. To say what happened, use the past: 잃어버렸어요 (I've lost it), 놓고 내렸어요 (I left it behind when I got off), 두고 왔어요 (I left it there). 휴대폰을 택시에 놓고 내렸어요 is a sentence many travellers need.\n\nLost property is 분실물. Subway lines, big stations and the police keep it, and the police run a website, lost112, where found things are listed. If you paid a taxi by card or called it with an app, the taxi company can be found from the receipt.",
+          "de": "Korea ist ein sicheres Land, und verlorene Dinge finden oft zurück. Was passiert ist, sagst du in der Vergangenheit: 잃어버렸어요 (ich habe es verloren), 놓고 내렸어요 (ich habe es beim Aussteigen liegen lassen), 두고 왔어요 (ich habe es dort gelassen). 휴대폰을 택시에 놓고 내렸어요 ist ein Satz, den viele Reisende brauchen.\n\nFundsachen heißen 분실물. U-Bahn, große Bahnhöfe und die Polizei bewahren sie auf, und die Polizei betreibt die Website lost112, auf der Fundstücke stehen. Hast du das Taxi mit Karte bezahlt oder per App gerufen, lässt sich das Taxiunternehmen über die Quittung finden."
+         },
+         "examples": [
+          {
+           "text": "지갑을 잃어버렸어요.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my wallet.",
+            "de": "Ich habe mein Portemonnaie verloren."
+           }
+          },
+          {
+           "text": "휴대폰을 택시에 놓고 내렸어요.",
+           "reading": "",
+           "translation": {
+            "en": "I left my phone in the taxi.",
+            "de": "Ich habe mein Handy im Taxi liegen lassen."
+           }
+          },
+          {
+           "text": "어디에서 잃어버리셨어요?",
+           "reading": "",
+           "translation": {
+            "en": "Where did you lose it?",
+            "de": "Wo haben Sie es verloren?"
+           }
+          },
+          {
+           "text": "지하철 2호선에서 잃어버린 것 같아요.",
+           "reading": "",
+           "translation": {
+            "en": "I think I lost it on subway line 2.",
+            "de": "Ich glaube, ich habe es in der Linie 2 verloren."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Describe the thing: colour, size, what was inside. 검은색 지갑이에요. 안에 신분증하고 카드가 있었어요 (it's a black wallet; my ID and cards were inside). Leave a contact number (연락처), for example your hotel's.\n\nIf your passport is lost or stolen, report it at a police station (경찰서) or a small police office (파출소, 지구대) and ask for a written report; then go to your embassy (대사관), which issues a new or an emergency passport (재발급).",
+          "de": "Beschreib die Sache: Farbe, Größe, was drin war. 검은색 지갑이에요. 안에 신분증하고 카드가 있었어요 (es ist ein schwarzes Portemonnaie; Ausweis und Karten waren drin). Hinterlass eine Kontaktnummer (연락처), zum Beispiel die deines Hotels.\n\nIst dein Pass verloren oder gestohlen, meld es auf einer Polizeiwache (경찰서) oder einem kleinen Polizeiposten (파출소, 지구대) und lass dir eine schriftliche Bestätigung geben; dann geh zu deiner Botschaft (대사관), die einen neuen Pass oder einen Notpass ausstellt (재발급)."
+         },
+         "examples": [
+          {
+           "text": "검은색 지갑이에요. 안에 카드가 있었어요.",
+           "reading": "",
+           "translation": {
+            "en": "It's a black wallet. My cards were inside.",
+            "de": "Es ist ein schwarzes Portemonnaie. Meine Karten waren drin."
+           }
+          },
+          {
+           "text": "여권을 잃어버렸어요. 분실 신고를 하고 싶어요.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my passport. I'd like to report it.",
+            "de": "Ich habe meinen Pass verloren. Ich möchte das melden."
+           }
+          },
+          {
+           "text": "찾으면 이 번호로 연락해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "If you find it, please call this number.",
+            "de": "Wenn Sie es finden, rufen Sie bitte diese Nummer an."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "I've lost my wallet.",
+          "de": "Ich habe mein Portemonnaie verloren."
+         },
+         "answer": {
+          "en": "지갑을 잃어버렸어요.",
+          "de": "지갑을 잃어버렸어요."
+         },
+         "wrong": [
+          {
+           "en": "지갑을 잃어버려요.",
+           "de": "지갑을 잃어버려요."
+          },
+          {
+           "en": "지갑을 잃어버릴 거예요.",
+           "de": "지갑을 잃어버릴 거예요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you get a new passport after a police report?",
+          "de": "Wo bekommst du nach der Anzeige einen neuen Pass?"
+         },
+         "answer": {
+          "en": "At your embassy",
+          "de": "Bei deiner Botschaft"
+         },
+         "wrong": [
+          {
+           "en": "At the airport",
+           "de": "Am Flughafen"
+          },
+          {
+           "en": "At the hotel",
+           "de": "Im Hotel"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 분실물?",
+          "de": "Was ist 분실물?"
+         },
+         "answer": {
+          "en": "Lost property",
+          "de": "Fundsachen"
+         },
+         "wrong": [
+          {
+           "en": "A police report",
+           "de": "Eine Anzeige"
+          },
+          {
+           "en": "A stolen bag",
+           "de": "Eine gestohlene Tasche"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "emergency",
+       "title": {
+        "en": "Emergency numbers and calling for help",
+        "de": "Notrufnummern und Hilfe rufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Learn three numbers: 112 is the police (경찰), 119 the fire brigade and ambulance, and 1330 the Korea travel hotline, which helps tourists in English and other languages around the clock and can interpret for you. The police and 119 also have interpreters, so you can ask for English.\n\nPickpockets (소매치기) are rare but exist in crowded places; a thief is 도둑. In an accident (사고) or danger, shout 도와주세요! (help!); in real danger Koreans shout 살려 주세요!",
+          "de": "Merk dir drei Nummern: 112 ist die Polizei (경찰), 119 Feuerwehr und Rettungsdienst, und 1330 die Reise-Hotline für Korea, die Touristen rund um die Uhr auf Englisch und in anderen Sprachen hilft und für dich dolmetschen kann. Auch Polizei und 119 haben Dolmetscher, du kannst also nach Englisch fragen.\n\nTaschendiebe (소매치기) sind selten, kommen aber im Gedränge vor; ein Dieb ist ein 도둑. Bei einem Unfall (사고) oder in Gefahr rufst du 도와주세요! (Hilfe!); in echter Gefahr rufen Koreaner 살려 주세요!"
+         },
+         "examples": [
+          {
+           "text": "도와주세요!",
+           "reading": "",
+           "translation": {
+            "en": "Help!",
+            "de": "Hilfe!"
+           }
+          },
+          {
+           "text": "경찰을 불러 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please call the police.",
+            "de": "Rufen Sie bitte die Polizei."
+           }
+          },
+          {
+           "text": "교통사고가 났어요.",
+           "reading": "",
+           "translation": {
+            "en": "There's been a traffic accident.",
+            "de": "Es hat einen Verkehrsunfall gegeben."
+           }
+          },
+          {
+           "text": "가방을 도둑맞았어요.",
+           "reading": "",
+           "translation": {
+            "en": "My bag has been stolen.",
+            "de": "Meine Tasche ist gestohlen worden."
+           }
+          },
+          {
+           "text": "위험해요! 조심하세요!",
+           "reading": "",
+           "translation": {
+            "en": "Watch out! Be careful!",
+            "de": "Achtung! Vorsicht!"
+           }
+          },
+          {
+           "text": "살려 주세요!",
+           "reading": "",
+           "translation": {
+            "en": "Help! (in real danger)",
+            "de": "Hilfe! (in echter Gefahr)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On the phone, say first where you are (look for an address or a shop name), then what happened. If you can't explain, say 영어 하실 수 있는 분 계세요? (is there someone who speaks English?). Staying calm and speaking slowly helps more than many words.",
+          "de": "Am Telefon sagst du zuerst, wo du bist (such nach einer Adresse oder einem Ladennamen), dann, was passiert ist. Kannst du es nicht erklären, sag 영어 하실 수 있는 분 계세요? (gibt es jemanden, der Englisch spricht?). Ruhig bleiben und langsam sprechen hilft mehr als viele Worte."
+         },
+         "examples": [
+          {
+           "text": "여기는 명동역 6번 출구 앞이에요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm in front of exit 6 at Myeongdong station.",
+            "de": "Ich bin vor Ausgang 6 der U-Bahn-Station Myeongdong."
+           }
+          },
+          {
+           "text": "영어 하실 수 있는 분 계세요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there someone who speaks English?",
+            "de": "Gibt es jemanden, der Englisch spricht?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number is the police in Korea?",
+          "de": "Welche Nummer hat die Polizei in Korea?"
+         },
+         "answer": {
+          "en": "112",
+          "de": "112"
+         },
+         "wrong": [
+          {
+           "en": "119",
+           "de": "119"
+          },
+          {
+           "en": "1330",
+           "de": "1330"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 1330?",
+          "de": "Was ist 1330?"
+         },
+         "answer": {
+          "en": "The travel hotline for tourists",
+          "de": "Die Reise-Hotline für Touristen"
+         },
+         "wrong": [
+          {
+           "en": "The fire brigade",
+           "de": "Die Feuerwehr"
+          },
+          {
+           "en": "A taxi company",
+           "de": "Ein Taxiunternehmen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you shout when you need help?",
+          "de": "Was rufst du, wenn du Hilfe brauchst?"
+         },
+         "answer": {
+          "en": "도와주세요!",
+          "de": "도와주세요!"
+         },
+         "wrong": [
+          {
+           "en": "괜찮아요!",
+           "de": "괜찮아요!"
+          },
+          {
+           "en": "실례합니다!",
+           "de": "실례합니다!"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "지갑을",
+        "잃어버렸어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've lost my wallet.",
+        "de": "Ich habe mein Portemonnaie verloren."
+       }
+      },
+      {
+       "tiles": [
+        "휴대폰을",
+        "택시에",
+        "놓고",
+        "내렸어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I left my phone in the taxi.",
+        "de": "Ich habe mein Handy im Taxi liegen lassen."
+       }
+      },
+      {
+       "tiles": [
+        "경찰을",
+        "불러",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please call the police.",
+        "de": "Rufen Sie bitte die Polizei."
+       }
+      },
+      {
+       "tiles": [
+        "안에",
+        "카드가",
+        "있었어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My cards were inside.",
+        "de": "Meine Karten waren drin."
+       }
+      },
+      {
+       "tiles": [
+        "분실",
+        "신고를",
+        "하고",
+        "싶어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to report a loss.",
+        "de": "Ich möchte einen Verlust melden."
+       }
+      },
+      {
+       "tiles": [
+        "찾으면",
+        "이",
+        "번호로",
+        "연락해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "If you find it, please call this number.",
+        "de": "Wenn Sie es finden, rufen Sie bitte diese Nummer an."
+       }
+      }
+     ],
+     "words": [
+      "경찰",
+      "경찰서",
+      "파출소",
+      "도둑맞다",
+      "분실",
+      "분실물",
+      "잃어버리다",
+      "지갑",
+      "휴대폰",
+      "대사관",
+      {
+       "word": "도둑",
+       "meaning": {
+        "en": "thief",
+        "de": "Dieb"
+       }
+      },
+      "찾다",
+      "도와주다",
+      "위험하다",
+      "사고",
+      "연락처",
+      "소매치기",
+      "신분증",
+      "재발급",
+      "교통사고"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet",
+      "de": "Telefon und Internet"
+     },
+     "grammar": [
+      "ko-grammar:l2-myeon"
+     ],
+     "text": {
+      "title": "공항 통신사 창구에서",
+      "body": "직원: 어서 오세요. 무엇을 도와드릴까요?\n안나: 유심 카드를 사고 싶어요. 열흘 동안 쓸 거예요.\n직원: 데이터만 필요하세요, 아니면 전화번호도 필요하세요?\n안나: 전화번호도 있으면 좋겠어요. 택시 앱에서 문자를 받아야 해서요.\n직원: 그럼 이 요금제가 좋습니다. 데이터는 무제한이고, 한국 번호도 드립니다.\n안나: 좋아요. 그걸로 할게요.\n직원: 여권을 보여 주시겠습니까? 바로 개통해 드리겠습니다.\n안나: 여기 있어요.\n직원: 다 됐습니다. 휴대폰을 껐다가 다시 켜 보세요.\n안나: 아, 인터넷이 돼요! 그런데 혹시 충전기도 팔아요? 배터리가 거의 없어요.\n직원: 네, 있습니다. 한국 콘센트에는 독일 플러그가 그대로 맞아서 어댑터는 필요 없으실 거예요.\n안나: 다행이네요. 충전기 하나 주세요.\n직원: 여기 있습니다. 문제가 있으면 이 번호로 전화 주세요.",
+      "translation": {
+       "en": "Clerk: Welcome. How can I help you?\nAnna: I'd like to buy a SIM card. I'll use it for ten days.\nClerk: Do you only need data, or a phone number too?\nAnna: A phone number would be good too. I need to get text messages from the taxi app.\nClerk: Then this plan is a good one. The data is unlimited, and you get a Korean number too.\nAnna: Great. I'll take that one.\nClerk: May I see your passport? I'll activate it right away.\nAnna: Here you are.\nClerk: All done. Try turning your phone off and on again.\nAnna: Oh, the internet works! By the way, do you sell chargers? My battery is almost empty.\nClerk: Yes, we do. German plugs fit Korean sockets as they are, so you probably won't need an adapter.\nAnna: That's lucky. One charger, please.\nClerk: Here you are. If there's a problem, call this number.",
+       "de": "Angestellte: Willkommen. Was kann ich für Sie tun?\nAnna: Ich möchte eine SIM-Karte kaufen. Ich brauche sie zehn Tage.\nAngestellte: Brauchen Sie nur Daten oder auch eine Telefonnummer?\nAnna: Eine Nummer wäre auch gut. Ich muss SMS von der Taxi-App empfangen.\nAngestellte: Dann ist dieser Tarif gut. Unbegrenzte Daten, und Sie bekommen auch eine koreanische Nummer.\nAnna: Gut. Den nehme ich.\nAngestellte: Darf ich Ihren Pass sehen? Ich schalte die Karte sofort frei.\nAnna: Bitte schön.\nAngestellte: Fertig. Schalten Sie das Handy einmal aus und wieder ein.\nAnna: Oh, das Internet geht! Verkaufen Sie übrigens auch Ladegeräte? Mein Akku ist fast leer.\nAngestellte: Ja. Deutsche Stecker passen direkt in koreanische Steckdosen, Sie brauchen also wahrscheinlich keinen Adapter.\nAnna: Zum Glück. Ein Ladegerät, bitte.\nAngestellte: Bitte schön. Wenn es ein Problem gibt, rufen Sie diese Nummer an."
+      }
+     },
+     "notes": [
+      {
+       "id": "sim",
+       "title": {
+        "en": "SIM cards, Wi-Fi and charging",
+        "de": "SIM-Karten, WLAN und Aufladen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the airport you can buy a SIM card (유심) or an eSIM at the phone companies' counters; you need your passport. A data-only plan is cheapest; with a Korean phone number (번호) you can also call and receive text messages (문자), which some apps need. Getting a line activated is 개통.\n\nFree Wi-Fi (와이파이) is everywhere: in the subway, in cafés, in many buses and in public places. Ask for the password with 비밀번호가 뭐예요? — you learned that word at the hotel.",
+          "de": "Am Flughafen kannst du an den Schaltern der Telefongesellschaften eine SIM-Karte (유심) oder eine eSIM kaufen; du brauchst deinen Pass. Ein reiner Datentarif ist am günstigsten; mit einer koreanischen Telefonnummer (번호) kannst du auch telefonieren und SMS (문자) empfangen, was manche Apps brauchen. Das Freischalten der Leitung heißt 개통.\n\nKostenloses WLAN (와이파이) gibt es überall: in der U-Bahn, in Cafés, in vielen Bussen und an öffentlichen Orten. Nach dem Passwort fragst du mit 비밀번호가 뭐예요? — das Wort kennst du schon aus dem Hotel."
+         },
+         "examples": [
+          {
+           "text": "유심 카드 사고 싶어요. 데이터만 필요해요.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to buy a SIM card. I only need data.",
+            "de": "Ich möchte eine SIM-Karte kaufen. Ich brauche nur Daten."
+           }
+          },
+          {
+           "text": "와이파이 비밀번호가 뭐예요?",
+           "reading": "",
+           "translation": {
+            "en": "What's the Wi-Fi password?",
+            "de": "Wie ist das WLAN-Passwort?"
+           }
+          },
+          {
+           "text": "인터넷이 안 돼요.",
+           "reading": "",
+           "translation": {
+            "en": "The internet isn't working.",
+            "de": "Das Internet geht nicht."
+           }
+          },
+          {
+           "text": "여권을 보여 주시면 바로 개통해 드립니다.",
+           "reading": "",
+           "translation": {
+            "en": "If you show your passport, we'll activate it right away.",
+            "de": "Wenn Sie Ihren Pass zeigen, schalten wir sie sofort frei."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "-(으)면 means if or when: 와이파이가 안 되면 말씀해 주세요 (if the Wi-Fi doesn't work, please tell us). It is the form for practical conditions all through a trip.\n\nPlugs in Korea are the round two-pin European type (C/F) at 220 volts (전압), so a plug (플러그) from Germany fits the socket (콘센트) without an adapter (어댑터); from the UK or the US you need one. If your battery (배터리) is low, many cafés let you charge your phone; convenience stores sell power banks, and some stations, cafés and stores have rental kiosks (대여).",
+          "de": "-(으)면 heißt wenn oder falls: 와이파이가 안 되면 말씀해 주세요 (falls das WLAN nicht geht, sagen Sie bitte Bescheid). Diese Form brauchst du auf der ganzen Reise für praktische Bedingungen.\n\nIn Korea gibt es dieselben runden Steckdosen wie in Deutschland (Typ C/F, 220 Volt (전압)), ein Stecker (플러그) aus Deutschland passt also ohne Adapter (어댑터) in die Steckdose (콘센트); aus Großbritannien oder den USA braucht man einen. Ist dein Akku (배터리) fast leer, darfst du in vielen Cafés laden; Convenience Stores verkaufen Powerbanks, und an manchen Bahnhöfen, in Cafés und Läden gibt es Verleihstationen (대여)."
+         },
+         "examples": [
+          {
+           "text": "와이파이가 안 되면 말씀해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "If the Wi-Fi doesn't work, please let us know.",
+            "de": "Falls das WLAN nicht geht, sagen Sie bitte Bescheid."
+           }
+          },
+          {
+           "text": "여기에서 휴대폰을 충전해도 돼요?",
+           "reading": "",
+           "translation": {
+            "en": "May I charge my phone here?",
+            "de": "Darf ich hier mein Handy laden?"
+           }
+          },
+          {
+           "text": "충전기 좀 빌릴 수 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Could I borrow a charger?",
+            "de": "Kann ich mir ein Ladegerät leihen?"
+           }
+          },
+          {
+           "text": "배터리가 거의 없어요.",
+           "reading": "",
+           "translation": {
+            "en": "My battery is almost empty.",
+            "de": "Mein Akku ist fast leer."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a 유심?",
+          "de": "Was ist ein 유심?"
+         },
+         "answer": {
+          "en": "A SIM card",
+          "de": "Eine SIM-Karte"
+         },
+         "wrong": [
+          {
+           "en": "A charger",
+           "de": "Ein Ladegerät"
+          },
+          {
+           "en": "A Wi-Fi password",
+           "de": "Ein WLAN-Passwort"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "If the Wi-Fi doesn't work, please let us know.",
+          "de": "Falls das WLAN nicht geht, sagen Sie bitte Bescheid."
+         },
+         "answer": {
+          "en": "와이파이가 안 되면 말씀해 주세요.",
+          "de": "와이파이가 안 되면 말씀해 주세요."
+         },
+         "wrong": [
+          {
+           "en": "와이파이가 안 돼서 말씀해 주세요.",
+           "de": "와이파이가 안 돼서 말씀해 주세요."
+          },
+          {
+           "en": "와이파이가 안 되고 말씀해 주세요.",
+           "de": "와이파이가 안 되고 말씀해 주세요."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Does a plug from Germany fit Korean sockets?",
+          "de": "Passt ein Stecker aus Deutschland in koreanische Steckdosen?"
+         },
+         "answer": {
+          "en": "Yes, they are the same type",
+          "de": "Ja, sie sind vom gleichen Typ"
+         },
+         "wrong": [
+          {
+           "en": "No, you always need an adapter",
+           "de": "Nein, man braucht immer einen Adapter"
+          },
+          {
+           "en": "Only in hotels",
+           "de": "Nur in Hotels"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calling",
+       "title": {
+        "en": "Calling a hotel or a taxi",
+        "de": "Ein Hotel oder ein Taxi anrufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "On the phone, Koreans start with 여보세요 (hello?). Then say who you are and why you call: 여보세요, 오늘 예약한 안나인데요. -(으)ㄴ데요 / -인데요 is a soft way to give the background before your request. If the call (통화) is bad or the signal (신호) weak, say 잘 안 들려요 (I can't hear you well) or 통화 상태가 안 좋아요 (the line is bad).",
+          "de": "Am Telefon beginnen Koreaner mit 여보세요 (hallo?). Dann sagst du, wer du bist und warum du anrufst: 여보세요, 오늘 예약한 안나인데요. -(으)ㄴ데요 / -인데요 ist eine sanfte Art, erst den Hintergrund zu nennen und dann die Bitte. Ist das Gespräch (통화) schlecht oder der Empfang (신호) schwach, sag 잘 안 들려요 (ich verstehe Sie schlecht) oder 통화 상태가 안 좋아요 (die Verbindung ist schlecht)."
+         },
+         "examples": [
+          {
+           "text": "여보세요, 오늘 예약한 안나인데요.",
+           "reading": "",
+           "translation": {
+            "en": "Hello, this is Anna, I have a booking for today.",
+            "de": "Hallo, hier ist Anna, ich habe für heute reserviert."
+           }
+          },
+          {
+           "text": "조금 늦게 도착할 것 같아요.",
+           "reading": "",
+           "translation": {
+            "en": "I think I'll arrive a little late.",
+            "de": "Ich komme wahrscheinlich etwas später an."
+           }
+          },
+          {
+           "text": "잘 안 들려요. 다시 말씀해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "I can't hear you well. Please say it again.",
+            "de": "Ich verstehe Sie schlecht. Sagen Sie es bitte noch einmal."
+           }
+          },
+          {
+           "text": "통화 상태가 안 좋아요. 다시 전화할게요.",
+           "reading": "",
+           "translation": {
+            "en": "The line is bad. I'll call you back.",
+            "de": "Die Verbindung ist schlecht. Ich rufe zurück."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many Koreans call a taxi with the Kakao T app (앱), and messages go through KakaoTalk rather than SMS. If you have no app or no Korean number, ask the hotel or the restaurant to call a taxi for you: 택시 좀 불러 주시겠어요? The phone connection (연결) is good almost everywhere, even in the subway deep underground.",
+          "de": "Viele Koreaner rufen ein Taxi mit der App (앱) Kakao T, und Nachrichten laufen eher über KakaoTalk als per SMS. Hast du keine App oder keine koreanische Nummer, bitte das Hotel oder das Restaurant, ein Taxi für dich zu rufen: 택시 좀 불러 주시겠어요? Die Verbindung (연결) ist fast überall gut, sogar tief unten in der U-Bahn."
+         },
+         "examples": [
+          {
+           "text": "택시 좀 불러 주시겠어요?",
+           "reading": "",
+           "translation": {
+            "en": "Could you call a taxi for me?",
+            "de": "Könnten Sie mir ein Taxi rufen?"
+           }
+          },
+          {
+           "text": "이 앱으로 택시를 부를 수 있어요.",
+           "reading": "",
+           "translation": {
+            "en": "You can call a taxi with this app.",
+            "de": "Mit dieser App kann man ein Taxi rufen."
+           }
+          },
+          {
+           "text": "문자로 주소를 보내 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Please text me the address.",
+            "de": "Schicken Sie mir die Adresse bitte per SMS."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you answer the phone in Korean?",
+          "de": "Wie meldet man sich auf Koreanisch am Telefon?"
+         },
+         "answer": {
+          "en": "여보세요?",
+          "de": "여보세요?"
+         },
+         "wrong": [
+          {
+           "en": "안녕히 계세요?",
+           "de": "안녕히 계세요?"
+          },
+          {
+           "en": "실례했습니다?",
+           "de": "실례했습니다?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Could you call a taxi for me?",
+          "de": "Könnten Sie mir ein Taxi rufen?"
+         },
+         "answer": {
+          "en": "택시 좀 불러 주시겠어요?",
+          "de": "택시 좀 불러 주시겠어요?"
+         },
+         "wrong": [
+          {
+           "en": "택시 좀 타 주시겠어요?",
+           "de": "택시 좀 타 주시겠어요?"
+          },
+          {
+           "en": "택시가 불렀어요?",
+           "de": "택시가 불렀어요?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "와이파이",
+        "비밀번호가",
+        "뭐예요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What's the Wi-Fi password?",
+        "de": "Wie ist das WLAN-Passwort?"
+       }
+      },
+      {
+       "tiles": [
+        "인터넷이",
+        "안",
+        "돼요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The internet isn't working.",
+        "de": "Das Internet geht nicht."
+       }
+      },
+      {
+       "tiles": [
+        "충전기",
+        "좀",
+        "빌릴",
+        "수",
+        "있어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could I borrow a charger?",
+        "de": "Kann ich mir ein Ladegerät leihen?"
+       }
+      },
+      {
+       "tiles": [
+        "와이파이가",
+        "안",
+        "되면",
+        "말씀해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "If the Wi-Fi doesn't work, please let us know.",
+        "de": "Falls das WLAN nicht geht, sagen Sie bitte Bescheid."
+       }
+      },
+      {
+       "tiles": [
+        "택시",
+        "좀",
+        "불러",
+        "주시겠어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you call a taxi for me?",
+        "de": "Könnten Sie mir ein Taxi rufen?"
+       }
+      },
+      {
+       "tiles": [
+        "잘",
+        "안",
+        "들려요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I can't hear you well.",
+        "de": "Ich verstehe Sie schlecht."
+       }
+      }
+     ],
+     "words": [
+      "유심",
+      "와이파이",
+      "충전기",
+      "배터리",
+      "전화",
+      {
+       "word": "문자",
+       "meaning": {
+        "en": "text message",
+        "de": "SMS"
+       }
+      },
+      "데이터",
+      "인터넷",
+      "콘센트",
+      "어댑터",
+      "번호",
+      "앱",
+      "연결",
+      "통화",
+      {
+       "word": "개통",
+       "meaning": {
+        "en": "activation (phone line)",
+        "de": "Freischaltung"
+       }
+      },
+      "플러그",
+      "전압",
+      "대여",
+      "여보세요",
+      {
+       "word": "신호",
+       "meaning": {
+        "en": "signal (reception)",
+        "de": "Empfang, Signal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes",
+      "de": "Beschwerden und Änderungen"
+     },
+     "grammar": [
+      "ko-grammar:l3-a-juda"
+     ],
+     "text": {
+      "title": "항공사 카운터에서",
+      "body": "안나: 저기요, 죄송한데요. 제주도 가는 비행기가 결항됐어요. 어떻게 해야 돼요?\n직원: 불편을 드려서 정말 죄송합니다. 항공기 정비 문제로 이 비행기가 결항됐습니다.\n안나: 그럼 다른 비행기로 바꿔 주실 수 있어요?\n직원: 네, 내일 아침 아홉 시 비행기로 변경해 드릴 수 있습니다.\n안나: 내일이요? 오늘 제주도 호텔을 예약했는데요.\n직원: 호텔에 전화하셔서 예약을 변경하시면 됩니다. 확인서가 필요하시면 발급해 드리겠습니다.\n안나: 네, 확인서 주세요. 그리고 오늘 밤에는 어디에서 자요?\n직원: 공항 근처 호텔을 안내해 드리겠습니다. 비용은 저희가 부담합니다.\n안나: 아, 다행이네요. 혹시 환불도 받을 수 있어요?\n직원: 네, 원하시면 전액 환불해 드립니다.\n안나: 아니요, 괜찮아요. 내일 비행기로 할게요.\n직원: 알겠습니다. 다시 한번 죄송합니다.",
+      "translation": {
+       "en": "Anna: Excuse me, sorry. My flight to Jeju has been cancelled. What should I do?\nClerk: We're very sorry for the inconvenience. The flight has been cancelled because of a technical problem with the aircraft.\nAnna: Then could you change me to another flight?\nClerk: Yes, I can change it to the nine o'clock flight tomorrow morning.\nAnna: Tomorrow? But I've booked a hotel on Jeju for tonight.\nClerk: You can call the hotel and change the booking. If you need a written confirmation, I'll issue one for you.\nAnna: Yes, I'd like one, please. And where do I sleep tonight?\nClerk: I'll direct you to a hotel near the airport. We'll cover the cost.\nAnna: Oh, what a relief. Could I get a refund instead, by any chance?\nClerk: Yes, if you wish, we'll refund the full amount.\nAnna: No, that's all right. I'll take tomorrow's flight.\nClerk: Certainly. Once again, we're sorry.",
+       "de": "Anna: Entschuldigung. Mein Flug nach Jeju ist gestrichen worden. Was soll ich tun?\nAngestellter: Entschuldigen Sie bitte die Unannehmlichkeiten. Der Flug ist wegen eines technischen Problems am Flugzeug gestrichen worden.\nAnna: Können Sie mich dann auf einen anderen Flug umbuchen?\nAngestellter: Ja, ich kann Sie auf den Flug morgen früh um neun umbuchen.\nAnna: Morgen? Ich habe aber für heute ein Hotel auf Jeju gebucht.\nAngestellter: Rufen Sie das Hotel an und ändern Sie die Buchung. Wenn Sie eine schriftliche Bestätigung brauchen, stelle ich Ihnen eine aus.\nAnna: Ja, bitte stellen Sie mir eine aus. Und wo schlafe ich heute Nacht?\nAngestellter: Ich vermittle Ihnen ein Hotel in Flughafennähe. Die Kosten übernehmen wir.\nAnna: Ach, zum Glück. Könnte ich stattdessen auch mein Geld zurückbekommen?\nAngestellter: Ja, wenn Sie möchten, erstatten wir den vollen Betrag.\nAnna: Nein, schon gut. Ich nehme den Flug morgen.\nAngestellter: In Ordnung. Es tut uns nochmals leid."
+      }
+     },
+     "notes": [
+      {
+       "id": "politely",
+       "title": {
+        "en": "Complaining politely",
+        "de": "Höflich reklamieren"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Koreans soften a complaint before they make it. Start with 저기요 or 죄송한데요 (sorry, but…) and describe the problem calmly: 이거 제가 시킨 게 아닌데요 (this isn't what I ordered). Ending a sentence on -는데요 leaves it open and sounds less blunt than a flat statement.\n\nTo ask for something to be done for you, use -아/-어 주세요 or, more politely, -아/-어 주시겠어요?: 바꿔 주시겠어요? (could you change it?). Staff answer with the humble form -아/-어 드릴게요 (I'll do it for you): 바로 바꿔 드릴게요.",
+          "de": "Koreaner mildern eine Beschwerde ab, bevor sie sie aussprechen. Fang mit 저기요 oder 죄송한데요 (Entschuldigung, aber …) an und beschreib das Problem ruhig: 이거 제가 시킨 게 아닌데요 (das habe ich nicht bestellt). Ein Satz, der auf -는데요 endet, bleibt offen und klingt weniger schroff als eine nackte Feststellung.\n\nUm jemanden zu bitten, etwas für dich zu tun, nimmst du -아/-어 주세요 oder höflicher -아/-어 주시겠어요?: 바꿔 주시겠어요? (könnten Sie es umtauschen?). Das Personal antwortet mit der bescheidenen Form -아/-어 드릴게요 (ich mache das für Sie): 바로 바꿔 드릴게요."
+         },
+         "examples": [
+          {
+           "text": "죄송한데요, 이거 제가 시킨 게 아닌데요.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, but this isn't what I ordered.",
+            "de": "Entschuldigung, aber das habe ich nicht bestellt."
+           }
+          },
+          {
+           "text": "다른 걸로 바꿔 주시겠어요?",
+           "reading": "",
+           "translation": {
+            "en": "Could you change it for something else?",
+            "de": "Könnten Sie es gegen etwas anderes tauschen?"
+           }
+          },
+          {
+           "text": "정말 죄송합니다. 바로 바꿔 드릴게요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm very sorry. I'll change it right away.",
+            "de": "Das tut mir sehr leid. Ich tausche es sofort um."
+           }
+          },
+          {
+           "text": "계산이 잘못된 것 같아요. 확인해 주시겠어요?",
+           "reading": "",
+           "translation": {
+            "en": "I think the bill is wrong. Could you check it?",
+            "de": "Ich glaube, die Rechnung stimmt nicht. Könnten Sie das prüfen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Exchanges (교환) and refunds (환불) are easy in most shops if you have the receipt and the tags are still on, usually within a week or two. Say what you want: 교환하고 싶어요 or 환불해 주세요. If the first answer is no, ask politely for the manager (매니저) or the person in charge (책임자, the word on signs).\n\nLocal tip: for problems with a shop, a taxi or a guesthouse that you can't solve, call the 1330 hotline; it also takes complaints from tourists.",
+          "de": "Umtausch (교환) und Erstattung (환불) sind in den meisten Läden einfach, wenn du den Kassenbon hast und die Etiketten noch dran sind, meist innerhalb von ein, zwei Wochen. Sag, was du willst: 교환하고 싶어요 oder 환불해 주세요. Ist die erste Antwort nein, frag höflich nach dem Manager (매니저) oder dem Verantwortlichen (책임자, das Wort auf Schildern).\n\nTipp: Bei Problemen mit einem Laden, einem Taxi oder einem Gästehaus, die du nicht lösen kannst, ruf die Hotline 1330 an; sie nimmt auch Beschwerden von Touristen auf."
+         },
+         "examples": [
+          {
+           "text": "어제 샀는데 사이즈가 안 맞아요. 교환하고 싶어요.",
+           "reading": "",
+           "translation": {
+            "en": "I bought this yesterday, but it doesn't fit. I'd like to exchange it.",
+            "de": "Ich habe das gestern gekauft, aber es passt nicht. Ich möchte es umtauschen."
+           }
+          },
+          {
+           "text": "영수증 여기 있어요. 환불해 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "Here's the receipt. I'd like a refund, please.",
+            "de": "Hier ist der Kassenbon. Ich hätte gern mein Geld zurück."
+           }
+          },
+          {
+           "text": "혹시 매니저님 계세요?",
+           "reading": "",
+           "translation": {
+            "en": "Is the manager here, by any chance?",
+            "de": "Ist vielleicht der Manager da?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you start a polite complaint?",
+          "de": "Wie beginnst du eine höfliche Beschwerde?"
+         },
+         "answer": {
+          "en": "죄송한데요, …",
+          "de": "죄송한데요, …"
+         },
+         "wrong": [
+          {
+           "en": "빨리 해요!",
+           "de": "빨리 해요!"
+          },
+          {
+           "en": "왜 이래요?",
+           "de": "왜 이래요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Staff promise to change it for you. They say…",
+          "de": "Das Personal verspricht, es für dich umzutauschen. Es sagt …"
+         },
+         "answer": {
+          "en": "바로 바꿔 드릴게요.",
+          "de": "바로 바꿔 드릴게요."
+         },
+         "wrong": [
+          {
+           "en": "바로 바꿔 주세요.",
+           "de": "바로 바꿔 주세요."
+          },
+          {
+           "en": "바로 바꿨어요?",
+           "de": "바로 바꿨어요?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you need for an exchange?",
+          "de": "Was brauchst du für einen Umtausch?"
+         },
+         "answer": {
+          "en": "The receipt",
+          "de": "Den Kassenbon"
+         },
+         "wrong": [
+          {
+           "en": "Your boarding pass",
+           "de": "Deine Bordkarte"
+          },
+          {
+           "en": "A police report",
+           "de": "Eine Anzeige"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "delays",
+       "title": {
+        "en": "Delays, cancellations, changes",
+        "de": "Verspätungen, Ausfälle, Umbuchungen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A delay is 지연 (for planes and trains) or 연착 (arriving late); a cancelled flight is 결항, other cancellations 취소. On the departure board you read 지연 or 결항 next to the flight. To change a booking is 변경하다: 예약을 변경하고 싶어요.\n\nKTX tickets can be changed or refunded, even shortly after departure: well ahead it costs little or nothing, then the fee (수수료) grows as departure gets closer (higher at weekends); check the current fee in the app or at the ticket office.",
+          "de": "Eine Verspätung heißt 지연 (bei Flugzeug und Zug) oder 연착 (verspätete Ankunft); ein gestrichener Flug ist 결항, andere Absagen 취소. Auf der Abflugtafel steht 지연 oder 결항 neben dem Flug. Eine Buchung ändern heißt 변경하다: 예약을 변경하고 싶어요.\n\nKTX-Fahrkarten kann man umbuchen oder zurückgeben, sogar kurz nach der Abfahrt: lange vorher kostet es wenig oder nichts, dann steigt die Gebühr (수수료), je näher die Abfahrt rückt (am Wochenende mehr); die aktuelle Gebühr steht in der App oder am Schalter."
+         },
+         "examples": [
+          {
+           "text": "비행기가 결항됐어요.",
+           "reading": "",
+           "translation": {
+            "en": "The flight has been cancelled.",
+            "de": "Der Flug ist gestrichen worden."
+           }
+          },
+          {
+           "text": "기차가 30분 지연됩니다.",
+           "reading": "",
+           "translation": {
+            "en": "The train is delayed by 30 minutes.",
+            "de": "Der Zug hat 30 Minuten Verspätung."
+           }
+          },
+          {
+           "text": "기차가 늦게 도착했어요.",
+           "reading": "",
+           "translation": {
+            "en": "The train arrived late.",
+            "de": "Der Zug ist zu spät angekommen."
+           }
+          },
+          {
+           "text": "예약을 내일로 변경하고 싶어요.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to change my booking to tomorrow.",
+            "de": "Ich möchte meine Buchung auf morgen ändern."
+           }
+          },
+          {
+           "text": "표를 취소하면 수수료가 있어요?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a fee if I cancel the ticket?",
+            "de": "Kostet es eine Gebühr, wenn ich die Fahrkarte storniere?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "When someone apologises (사과하다) for the trouble (불편), the polite answer is 괜찮아요 (it's all right). Koreans value calm: a firm, friendly request gets further than raised voices, and staff will often go out of their way to fix a mistake (실수).",
+          "de": "Entschuldigt sich jemand (사과하다) für die Unannehmlichkeiten (불편), ist die höfliche Antwort 괜찮아요 (schon gut). Koreaner schätzen Ruhe: Eine bestimmte, freundliche Bitte bringt mehr als eine laute Stimme, und das Personal tut oft viel, um einen Fehler (실수) wiedergutzumachen."
+         },
+         "examples": [
+          {
+           "text": "불편을 드려서 죄송합니다.",
+           "reading": "",
+           "translation": {
+            "en": "We apologise for the inconvenience.",
+            "de": "Entschuldigen Sie die Unannehmlichkeiten."
+           }
+          },
+          {
+           "text": "괜찮아요. 다음 비행기로 바꿔 주세요.",
+           "reading": "",
+           "translation": {
+            "en": "That's all right. Please put me on the next flight.",
+            "de": "Schon gut. Buchen Sie mich bitte auf den nächsten Flug um."
+           }
+          },
+          {
+           "text": "다시 한번 사과드립니다.",
+           "reading": "",
+           "translation": {
+            "en": "Once again, we apologise.",
+            "de": "Wir bitten nochmals um Entschuldigung."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The board shows 결항 next to your flight. It means…",
+          "de": "Auf der Tafel steht 결항 neben deinem Flug. Das heißt …"
+         },
+         "answer": {
+          "en": "The flight is cancelled",
+          "de": "Der Flug ist gestrichen"
+         },
+         "wrong": [
+          {
+           "en": "Boarding has started",
+           "de": "Das Boarding hat begonnen"
+          },
+          {
+           "en": "The flight is on time",
+           "de": "Der Flug ist pünktlich"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "I'd like to change my booking.",
+          "de": "Ich möchte meine Buchung ändern."
+         },
+         "answer": {
+          "en": "예약을 변경하고 싶어요.",
+          "de": "예약을 변경하고 싶어요."
+         },
+         "wrong": [
+          {
+           "en": "예약을 변경해 드릴게요.",
+           "de": "예약을 변경해 드릴게요."
+          },
+          {
+           "en": "예약을 변경했어요?",
+           "de": "예약을 변경했어요?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "이거",
+        "제가",
+        "시킨",
+        "게",
+        "아닌데요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "This isn't what I ordered.",
+        "de": "Das habe ich nicht bestellt."
+       }
+      },
+      {
+       "tiles": [
+        "다른",
+        "걸로",
+        "바꿔",
+        "주시겠어요?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you change it for something else?",
+        "de": "Könnten Sie es gegen etwas anderes tauschen?"
+       }
+      },
+      {
+       "tiles": [
+        "바로",
+        "바꿔",
+        "드릴게요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll change it right away.",
+        "de": "Ich tausche es sofort um."
+       }
+      },
+      {
+       "tiles": [
+        "영수증",
+        "여기",
+        "있어요.",
+        "환불해",
+        "주세요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Here's the receipt. I'd like a refund, please.",
+        "de": "Hier ist der Kassenbon. Ich hätte gern mein Geld zurück."
+       }
+      },
+      {
+       "tiles": [
+        "예약을",
+        "내일로",
+        "변경하고",
+        "싶어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to change my booking to tomorrow.",
+        "de": "Ich möchte meine Buchung auf morgen ändern."
+       }
+      },
+      {
+       "tiles": [
+        "비행기가",
+        "결항됐어요."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The flight has been cancelled.",
+        "de": "Der Flug ist gestrichen worden."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "지연",
+       "key": "krdict:76857"
+      },
+      "취소",
+      "변경",
+      "환불",
+      "교환",
+      "수수료",
+      "잘못",
+      "죄송하다",
+      "문제",
+      "늦다",
+      "바꾸다",
+      "확인",
+      "연착",
+      "결항",
+      "책임자",
+      {
+       "word": "사과",
+       "key": "krdict:15830"
+      },
+      "시키다",
+      "불편",
+      "실수",
+      "직원"
+     ]
+    }
+   ]
+  }
+ ]
+}

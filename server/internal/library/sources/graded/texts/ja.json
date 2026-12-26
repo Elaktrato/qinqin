@@ -7,8 +7,8 @@
   "≈ N4",
   "≈ N3"
  ],
- "license": "CC-BY-4.0",
- "attribution": "qinqin graded readers (Japanese, ≈ N5–N3): short stories, dialogues and informational texts written for this project and reviewed by agents acting as Japanese teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "qinqin graded readers (Japanese, ≈ N5–N3): short stories, dialogues and informational texts written for this project and reviewed by agents acting as Japanese teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
  "humanReviewed": false,
  "texts": [
   {
@@ -44,6 +44,65 @@
      "reading": "いっぱい",
      "meaning": "full, crowded"
     }
+   ],
+   "questions": [
+    {
+     "question": "アンナさんはどこから来ましたか。",
+     "meaning": "Where is Anna from?",
+     "options": [
+      {
+       "text": "ドイツ",
+       "meaning": "Germany"
+      },
+      {
+       "text": "中国",
+       "meaning": "China"
+      },
+      {
+       "text": "アメリカ",
+       "meaning": "America"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "アンナさんはどんな料理が一番好きですか。",
+     "meaning": "What kind of food does Anna like best?",
+     "options": [
+      {
+       "text": "野菜の料理",
+       "meaning": "vegetable dishes"
+      },
+      {
+       "text": "魚の料理",
+       "meaning": "fish dishes"
+      },
+      {
+       "text": "肉の料理",
+       "meaning": "meat dishes"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "二人は来週何をしますか。",
+     "meaning": "What will the two do next week?",
+     "options": [
+      {
+       "text": "大学で勉強します。",
+       "meaning": "Study at the university."
+      },
+      {
+       "text": "電車で東京へ行きます。",
+       "meaning": "Go to Tokyo by train."
+      },
+      {
+       "text": "駅の前の店へ行きます。",
+       "meaning": "Go to the restaurant in front of the station."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -64,6 +123,65 @@
      "word": "時",
      "reading": "じ",
      "meaning": "o'clock"
+    }
+   ],
+   "questions": [
+    {
+     "question": "朝ご飯は何ですか。",
+     "meaning": "What is breakfast?",
+     "options": [
+      {
+       "text": "パンと卵とコーヒー",
+       "meaning": "bread, eggs and coffee"
+      },
+      {
+       "text": "ご飯とみそしるとお茶",
+       "meaning": "rice, miso soup and tea"
+      },
+      {
+       "text": "パンと果物と牛乳",
+       "meaning": "bread, fruit and milk"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "昼ご飯はだれと食べますか。",
+     "meaning": "Who do I eat lunch with?",
+     "options": [
+      {
+       "text": "友達と",
+       "meaning": "with friends"
+      },
+      {
+       "text": "会社の人と",
+       "meaning": "with people from work"
+      },
+      {
+       "text": "一人で",
+       "meaning": "alone"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "何時に寝ますか。",
+     "meaning": "What time do I go to bed?",
+     "options": [
+      {
+       "text": "十時",
+       "meaning": "ten o'clock"
+      },
+      {
+       "text": "十二時",
+       "meaning": "twelve o'clock"
+      },
+      {
+       "text": "十一時",
+       "meaning": "eleven o'clock"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -96,6 +214,65 @@
      "reading": "にんき",
      "meaning": "popularity (人気がある = popular)"
     }
+   ],
+   "questions": [
+    {
+     "question": "小さいパンは一ついくらですか。",
+     "meaning": "How much is one small bread roll?",
+     "options": [
+      {
+       "text": "百円",
+       "meaning": "one hundred yen"
+      },
+      {
+       "text": "三百円",
+       "meaning": "three hundred yen"
+      },
+      {
+       "text": "五百円",
+       "meaning": "five hundred yen"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "一番人気があるパンはどれですか。",
+     "meaning": "Which bread is the most popular?",
+     "options": [
+      {
+       "text": "肉のパン",
+       "meaning": "meat bread"
+      },
+      {
+       "text": "甘いパン",
+       "meaning": "sweet bread"
+      },
+      {
+       "text": "卵のパン",
+       "meaning": "egg bread"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "お客さんは何を飲みますか。",
+     "meaning": "What does the customer get to drink?",
+     "options": [
+      {
+       "text": "冷たいお茶",
+       "meaning": "cold tea"
+      },
+      {
+       "text": "熱いコーヒー",
+       "meaning": "hot coffee"
+      },
+      {
+       "text": "冷たい牛乳",
+       "meaning": "cold milk"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -123,6 +300,65 @@
      "reading": "さつ",
      "meaning": "counter for books"
     }
+   ],
+   "questions": [
+    {
+     "question": "朝、だれと公園へ行きましたか。",
+     "meaning": "Who did I go to the park with in the morning?",
+     "options": [
+      {
+       "text": "妹と",
+       "meaning": "with my younger sister"
+      },
+      {
+       "text": "母と",
+       "meaning": "with my mother"
+      },
+      {
+       "text": "友達と",
+       "meaning": "with a friend"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "昼に何を食べましたか。",
+     "meaning": "What did we eat at lunch?",
+     "options": [
+      {
+       "text": "魚の料理",
+       "meaning": "a fish dish"
+      },
+      {
+       "text": "肉の料理",
+       "meaning": "a meat dish"
+      },
+      {
+       "text": "パン",
+       "meaning": "bread"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "妹は図書館でどんな本を借りましたか。",
+     "meaning": "What kind of book did my sister borrow at the library?",
+     "options": [
+      {
+       "text": "料理の本",
+       "meaning": "a cookbook"
+      },
+      {
+       "text": "花の本",
+       "meaning": "a book about flowers"
+      },
+      {
+       "text": "動物の本",
+       "meaning": "a book about animals"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -138,6 +374,463 @@
     "わたしはこの町がとても好きです。"
    ],
    "names": [],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "駅の北には何がありますか。",
+     "meaning": "What is north of the station?",
+     "options": [
+      {
+       "text": "大きい公園",
+       "meaning": "a big park"
+      },
+      {
+       "text": "大きい川",
+       "meaning": "a big river"
+      },
+      {
+       "text": "大きい銀行",
+       "meaning": "a big bank"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "夏、子供たちはどこで遊びますか。",
+     "meaning": "Where do children play in summer?",
+     "options": [
+      {
+       "text": "公園で",
+       "meaning": "in the park"
+      },
+      {
+       "text": "川で",
+       "meaning": "in the river"
+      },
+      {
+       "text": "駅の前で",
+       "meaning": "in front of the station"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "土曜日の朝、喫茶店で何をしますか。",
+     "meaning": "What do I do at the café on Saturday mornings?",
+     "options": [
+      {
+       "text": "本を読みます。",
+       "meaning": "Read a book."
+      },
+      {
+       "text": "友達と話します。",
+       "meaning": "Talk with friends."
+      },
+      {
+       "text": "新聞を読みます。",
+       "meaning": "Read the newspaper."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "ja-n5-kyoto-trip",
+   "level": 0,
+   "kind": "story",
+   "title": "はじめての京都",
+   "chapters": [
+    {
+     "title": "東京駅で",
+     "paragraphs": [
+      "リサは東京の大学で日本語を勉強しています。夏休みに、友達のゆきさんと京都へ行きました。",
+      "朝八時に、二人は東京駅で会いました。駅はとても大きくて、人が多かったです。",
+      "「電車は何時ですか。」とリサが聞きました。",
+      "「八時半です。まだ時間がありますから、お弁当を買いましょう。」",
+      "二人はお弁当とお茶を買って、新幹線に乗りました。とても速い電車です。窓の外の山や川がきれいでした。",
+      "十一時ごろ、京都に着きました。"
+     ],
+     "glosses": [
+      {
+       "word": "新幹線",
+       "reading": "しんかんせん",
+       "meaning": "bullet train, Shinkansen"
+      }
+     ],
+     "questions": [
+      {
+       "question": "二人は何時に東京駅で会いましたか。",
+       "meaning": "What time did the two meet at Tokyo Station?",
+       "options": [
+        {
+         "text": "八時",
+         "meaning": "eight o'clock"
+        },
+        {
+         "text": "八時半",
+         "meaning": "half past eight"
+        },
+        {
+         "text": "十一時",
+         "meaning": "eleven o'clock"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "電車に乗る前に、何を買いましたか。",
+       "meaning": "What did they buy before boarding the train?",
+       "options": [
+        {
+         "text": "パンと牛乳",
+         "meaning": "bread and milk"
+        },
+        {
+         "text": "お弁当とお茶",
+         "meaning": "boxed lunches and tea"
+        },
+        {
+         "text": "お菓子とコーヒー",
+         "meaning": "sweets and coffee"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "何時ごろ京都に着きましたか。",
+       "meaning": "Around what time did they arrive in Kyoto?",
+       "options": [
+        {
+         "text": "九時ごろ",
+         "meaning": "around nine"
+        },
+        {
+         "text": "午後三時ごろ",
+         "meaning": "around three in the afternoon"
+        },
+        {
+         "text": "十一時ごろ",
+         "meaning": "around eleven"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "清水寺",
+     "paragraphs": [
+      "ホテルに荷物を置いてから、二人は清水寺へ行きました。",
+      "清水寺までの道には、小さい店がたくさんありました。お菓子の店や、きれいなお皿の店がありました。",
+      "清水寺はとても古くて、大きいお寺です。高いところから、京都の町を見ました。",
+      "「きれいですね！」とリサは言いました。",
+      "「千二百年ぐらい前に、このお寺ができました。」とゆきさんが言いました。",
+      "リサはたくさん写真を撮りました。"
+     ],
+     "glosses": [
+      {
+       "word": "お寺",
+       "reading": "おてら",
+       "meaning": "Buddhist temple"
+      }
+     ],
+     "questions": [
+      {
+       "question": "清水寺までの道には何がありましたか。",
+       "meaning": "What was along the road to Kiyomizu-dera?",
+       "options": [
+        {
+         "text": "小さい店",
+         "meaning": "small shops"
+        },
+        {
+         "text": "大きいホテル",
+         "meaning": "big hotels"
+        },
+        {
+         "text": "古い駅",
+         "meaning": "an old station"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "清水寺はいつごろできましたか。",
+       "meaning": "Around when was Kiyomizu-dera built?",
+       "options": [
+        {
+         "text": "二百年ぐらい前",
+         "meaning": "about two hundred years ago"
+        },
+        {
+         "text": "千二百年ぐらい前",
+         "meaning": "about twelve hundred years ago"
+        },
+        {
+         "text": "百年ぐらい前",
+         "meaning": "about a hundred years ago"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "リサは清水寺で何をしましたか。",
+       "meaning": "What did Lisa do at Kiyomizu-dera?",
+       "options": [
+        {
+         "text": "お菓子を食べました。",
+         "meaning": "She ate sweets."
+        },
+        {
+         "text": "お皿を買いました。",
+         "meaning": "She bought plates."
+        },
+        {
+         "text": "写真を撮りました。",
+         "meaning": "She took photos."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "金閣寺",
+     "paragraphs": [
+      "次の日、二人は店で着物を借りて、町を歩きました。リサのは青くて、ゆきさんのは赤かったです。",
+      "それから、バスで金閣寺へ行きました。金閣寺の前には、人がたくさんいました。金閣寺はとてもきれいでした。池の水の中にも、金閣寺がもう一つ見えました。",
+      "外国の人が、リサに「写真を撮ってもいいですか。」と聞きました。リサは「はい、どうぞ。」と言いました。",
+      "昼は、近くの店でおいしい料理を食べました。午後は、二人で古い町をゆっくり歩きました。とても楽しい一日でした。"
+     ],
+     "glosses": [
+      {
+       "word": "着物",
+       "reading": "きもの",
+       "meaning": "kimono"
+      },
+      {
+       "word": "見える",
+       "reading": "みえる",
+       "meaning": "to be seen, to be visible"
+      }
+     ],
+     "questions": [
+      {
+       "question": "リサの着物は何色でしたか。",
+       "meaning": "What colour was Lisa's kimono?",
+       "options": [
+        {
+         "text": "青",
+         "meaning": "blue"
+        },
+        {
+         "text": "赤",
+         "meaning": "red"
+        },
+        {
+         "text": "白",
+         "meaning": "white"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "二人はどうやって金閣寺へ行きましたか。",
+       "meaning": "How did they get to Kinkaku-ji?",
+       "options": [
+        {
+         "text": "電車で",
+         "meaning": "by train"
+        },
+        {
+         "text": "バスで",
+         "meaning": "by bus"
+        },
+        {
+         "text": "歩いて",
+         "meaning": "on foot"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "外国の人はリサに何を聞きましたか。",
+       "meaning": "What did a foreign visitor ask Lisa?",
+       "options": [
+        {
+         "text": "駅はどこですか。",
+         "meaning": "Where is the station?"
+        },
+        {
+         "text": "着物はいくらですか。",
+         "meaning": "How much is the kimono?"
+        },
+        {
+         "text": "写真を撮ってもいいですか。",
+         "meaning": "May I take a photo?"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "雨の日",
+     "paragraphs": [
+      "三日目は、朝から雨が降っていました。",
+      "「今日はどこへ行きましょうか。」とリサが聞きました。",
+      "「雨の日は、お茶の店がいいですよ。」とゆきさんが言いました。",
+      "二人は古いお茶の店に入りました。店の中は静かで、外は雨でした。リサははじめて抹茶を飲みました。先に甘いお菓子を食べて、それから抹茶を飲みました。とてもおいしかったです。",
+      "「雨の京都も、いいですね。」とリサは言いました。"
+     ],
+     "glosses": [
+      {
+       "word": "抹茶",
+       "reading": "まっちゃ",
+       "meaning": "matcha, powdered green tea"
+      }
+     ],
+     "questions": [
+      {
+       "question": "三日目の天気はどうでしたか。",
+       "meaning": "What was the weather like on the third day?",
+       "options": [
+        {
+         "text": "雨が降っていました。",
+         "meaning": "It was raining."
+        },
+        {
+         "text": "雪が降っていました。",
+         "meaning": "It was snowing."
+        },
+        {
+         "text": "晴れていました。",
+         "meaning": "It was sunny."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "二人はどこへ行きましたか。",
+       "meaning": "Where did the two go?",
+       "options": [
+        {
+         "text": "ゆきさんの家",
+         "meaning": "Yuki's home"
+        },
+        {
+         "text": "古いお茶の店",
+         "meaning": "an old tea shop"
+        },
+        {
+         "text": "新しい喫茶店",
+         "meaning": "a new café"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "抹茶を飲む前に、何を食べましたか。",
+       "meaning": "What did Lisa eat before drinking matcha?",
+       "options": [
+        {
+         "text": "辛い料理",
+         "meaning": "a spicy dish"
+        },
+        {
+         "text": "お弁当",
+         "meaning": "a boxed lunch"
+        },
+        {
+         "text": "甘いお菓子",
+         "meaning": "a sweet"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "東京へ",
+     "paragraphs": [
+      "四日目に、二人は東京へ帰りました。",
+      "駅で、リサは家族と友達に、お菓子と小さいお皿を買いました。",
+      "電車の中で、リサは京都の写真を見ました。楽しい写真がたくさんありました。",
+      "「ゆきさん、ありがとうございました。とても楽しかったです。」",
+      "「わたしも楽しかったです。また冬に来ましょう。雪の京都もきれいですよ。」",
+      "「はい、冬の京都も見たいです！」とリサは言いました。"
+     ],
+     "glosses": [],
+     "questions": [
+      {
+       "question": "リサは駅で何を買いましたか。",
+       "meaning": "What did Lisa buy at the station?",
+       "options": [
+        {
+         "text": "お菓子と小さいお皿",
+         "meaning": "sweets and small plates"
+        },
+        {
+         "text": "お弁当とお茶",
+         "meaning": "a boxed lunch and tea"
+        },
+        {
+         "text": "着物と本",
+         "meaning": "a kimono and a book"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "電車の中で、リサは何をしましたか。",
+       "meaning": "What did Lisa do on the train?",
+       "options": [
+        {
+         "text": "寝ました。",
+         "meaning": "She slept."
+        },
+        {
+         "text": "京都の写真を見ました。",
+         "meaning": "She looked at photos of Kyoto."
+        },
+        {
+         "text": "本を読みました。",
+         "meaning": "She read a book."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "ゆきさんは、いつまた京都へ来ましょうと言いましたか。",
+       "meaning": "When did Yuki suggest coming to Kyoto again?",
+       "options": [
+        {
+         "text": "春に",
+         "meaning": "in spring"
+        },
+        {
+         "text": "夏に",
+         "meaning": "in summer"
+        },
+        {
+         "text": "冬に",
+         "meaning": "in winter"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "リサ",
+    "ゆき",
+    "京都",
+    "東京",
+    "清水寺",
+    "金閣寺"
+   ],
    "glosses": []
   },
   {
@@ -169,6 +862,65 @@
      "reading": "おととい",
      "meaning": "the day before yesterday"
     }
+   ],
+   "questions": [
+    {
+     "question": "いつから熱がありますか。",
+     "meaning": "Since when has the patient had a fever?",
+     "options": [
+      {
+       "text": "おとといから",
+       "meaning": "since the day before yesterday"
+      },
+      {
+       "text": "先週から",
+       "meaning": "since last week"
+      },
+      {
+       "text": "きのうから",
+       "meaning": "since yesterday"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "医者は何と言いましたか。",
+     "meaning": "What did the doctor say?",
+     "options": [
+      {
+       "text": "すぐに大きい病院へ行ったほうがいい",
+       "meaning": "it's best to go to a big hospital right away"
+      },
+      {
+       "text": "二、三日は家で休んだほうがいい",
+       "meaning": "it's best to rest at home for two or three days"
+      },
+      {
+       "text": "明日から仕事に行ってもいい",
+       "meaning": "you may go to work from tomorrow"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "熱が高いとき、何をしてはいけませんか。",
+     "meaning": "What shouldn't the patient do while the fever is high?",
+     "options": [
+      {
+       "text": "水を飲むこと",
+       "meaning": "drink water"
+      },
+      {
+       "text": "薬を飲むこと",
+       "meaning": "take medicine"
+      },
+      {
+       "text": "お風呂に入ること",
+       "meaning": "take a bath"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -190,6 +942,65 @@
      "word": "カード",
      "reading": "かーど",
      "meaning": "(bank/credit) card"
+    }
+   ],
+   "questions": [
+    {
+     "question": "さいふがないことが分かったのはどこですか。",
+     "meaning": "Where did I notice the wallet was missing?",
+     "options": [
+      {
+       "text": "電車の中で",
+       "meaning": "on the train"
+      },
+      {
+       "text": "家で",
+       "meaning": "at home"
+      },
+      {
+       "text": "レストランで",
+       "meaning": "at the restaurant"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "駅の人は何をしてくれましたか。",
+     "meaning": "What did the station staff do?",
+     "options": [
+      {
+       "text": "お金を貸してくれた。",
+       "meaning": "Lent me money."
+      },
+      {
+       "text": "レストランに電話をかけてくれた。",
+       "meaning": "Called the restaurant for me."
+      },
+      {
+       "text": "警察に連れて行ってくれた。",
+       "meaning": "Took me to the police."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "さいふはどこにありましたか。",
+     "meaning": "Where was the wallet?",
+     "options": [
+      {
+       "text": "かばんの中",
+       "meaning": "in my bag"
+      },
+      {
+       "text": "駅のいすの上",
+       "meaning": "on a seat at the station"
+      },
+      {
+       "text": "テーブルの下",
+       "meaning": "under the table"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -215,6 +1026,65 @@
      "word": "カード",
      "reading": "かーど",
      "meaning": "IC transit card (prepaid card for trains)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "日本の電車はどうだと言っていますか。",
+     "meaning": "What does the text say about Japanese trains?",
+     "options": [
+      {
+       "text": "ほとんど遅れない",
+       "meaning": "they are hardly ever late"
+      },
+      {
+       "text": "よく遅れる",
+       "meaning": "they are often late"
+      },
+      {
+       "text": "いつもすいている",
+       "meaning": "they are always empty"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "込んでいるときは、どうするのがいいですか。",
+     "meaning": "What's best to do when the train is crowded?",
+     "options": [
+      {
+       "text": "ドアの近くに立つ",
+       "meaning": "stand near the doors"
+      },
+      {
+       "text": "中へ進む",
+       "meaning": "move further inside"
+      },
+      {
+       "text": "次の電車を待つ",
+       "meaning": "wait for the next train"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "電車の中でよくないと考えられているのは何ですか。",
+     "meaning": "What is considered bad manners on the train?",
+     "options": [
+      {
+       "text": "本を読むこと",
+       "meaning": "reading a book"
+      },
+      {
+       "text": "席に座ること",
+       "meaning": "sitting in a seat"
+      },
+      {
+       "text": "電話で話すこと",
+       "meaning": "talking on the phone"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -248,6 +1118,65 @@
      "word": "迎えに行く",
      "reading": "むかえにいく",
      "meaning": "to go to meet, to pick up"
+    }
+   ],
+   "questions": [
+    {
+     "question": "パーティーはどこでしますか。",
+     "meaning": "Where is the party?",
+     "options": [
+      {
+       "text": "さそった人の家",
+       "meaning": "at the home of the person who invited Yamada"
+      },
+      {
+       "text": "山田さんの家",
+       "meaning": "at Yamada's home"
+      },
+      {
+       "text": "駅の近くの店",
+       "meaning": "at a shop near the station"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "パーティーは何時からですか。",
+     "meaning": "What time does the party start?",
+     "options": [
+      {
+       "text": "午後一時から",
+       "meaning": "from one in the afternoon"
+      },
+      {
+       "text": "夕方の六時から",
+       "meaning": "from six in the evening"
+      },
+      {
+       "text": "夜の八時から",
+       "meaning": "from eight at night"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "山田さんは何を持って行きますか。",
+     "meaning": "What will Yamada bring?",
+     "options": [
+      {
+       "text": "料理",
+       "meaning": "food"
+      },
+      {
+       "text": "ケーキ",
+       "meaning": "cake"
+      },
+      {
+       "text": "飲み物",
+       "meaning": "drinks"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -286,7 +1215,481 @@
      "reading": "きがつく",
      "meaning": "to notice"
     }
+   ],
+   "questions": [
+    {
+     "question": "だれの誕生日に料理を作りましたか。",
+     "meaning": "For whose birthday did I cook?",
+     "options": [
+      {
+       "text": "母の",
+       "meaning": "my mother's"
+      },
+      {
+       "text": "父の",
+       "meaning": "my father's"
+      },
+      {
+       "text": "友達の",
+       "meaning": "a friend's"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "何の料理を作りましたか。",
+     "meaning": "What did I cook?",
+     "options": [
+      {
+       "text": "肉の料理",
+       "meaning": "a meat dish"
+      },
+      {
+       "text": "魚の料理",
+       "meaning": "a fish dish"
+      },
+      {
+       "text": "卵の料理",
+       "meaning": "an egg dish"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "魚はどうなりましたか。",
+     "meaning": "What happened to the fish?",
+     "options": [
+      {
+       "text": "全然焼けなかった。",
+       "meaning": "It didn't cook at all."
+      },
+      {
+       "text": "店に忘れてきた。",
+       "meaning": "I left it at the shop."
+      },
+      {
+       "text": "少し黒くなった。",
+       "meaning": "It got a little burnt."
+      }
+     ],
+     "answer": 2
+    }
    ]
+  },
+  {
+   "id": "ja-n4-obon",
+   "level": 1,
+   "kind": "story",
+   "title": "ふるさとのお盆",
+   "chapters": [
+    {
+     "title": "ふるさとへ",
+     "paragraphs": [
+      "八月、健太は東京の会社から五日間の休みをもらった。お盆にふるさとへ帰るためだ。",
+      "お盆の前は、ふるさとへ帰る人がとても多い。電車も駅も人でいっぱいだった。健太は立ったまま、二時間電車に乗った。",
+      "小さい駅に着くと、母が車で待っていた。",
+      "「おかえり。疲れたでしょう。」",
+      "「ただいま。東京より、ずっと涼しいね。」",
+      "車の窓から、緑の田んぼと山が見えた。子どものころと、何も変わっていなかった。"
+     ],
+     "glosses": [
+      {
+       "word": "田んぼ",
+       "reading": "たんぼ",
+       "meaning": "rice field"
+      }
+     ],
+     "questions": [
+      {
+       "question": "健太は何日間休みをもらいましたか。",
+       "meaning": "How many days off did Kenta get?",
+       "options": [
+        {
+         "text": "五日間",
+         "meaning": "five days"
+        },
+        {
+         "text": "七日間",
+         "meaning": "seven days"
+        },
+        {
+         "text": "三日間",
+         "meaning": "three days"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "健太は電車でどうしましたか。",
+       "meaning": "How did Kenta travel on the train?",
+       "options": [
+        {
+         "text": "二時間本を読んでいた。",
+         "meaning": "He read for two hours."
+        },
+        {
+         "text": "二時間立っていた。",
+         "meaning": "He stood for two hours."
+        },
+        {
+         "text": "二時間寝ていた。",
+         "meaning": "He slept for two hours."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "駅でだれが待っていましたか。",
+       "meaning": "Who was waiting at the station?",
+       "options": [
+        {
+         "text": "父",
+         "meaning": "his father"
+        },
+        {
+         "text": "おばあちゃん",
+         "meaning": "his grandmother"
+        },
+        {
+         "text": "母",
+         "meaning": "his mother"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "お墓参り",
+     "paragraphs": [
+      "次の日の朝、家族みんなでお墓参りに行った。家の近くの山の上だ。",
+      "まず、みんなでお墓をきれいに洗った。それから、花と食べ物を置いた。",
+      "「おじいちゃん、ただいま。」健太は手を合わせて、心の中で言った。おじいちゃんは五年前に亡くなった。健太が小さいとき、よくいっしょに川で魚を釣った。",
+      "母が「お盆には、亡くなった人がうちに帰ってくるのよ。」と言った。健太は、おじいちゃんが近くで笑っているような気がした。"
+     ],
+     "glosses": [
+      {
+       "word": "お墓参り",
+       "reading": "おはかまいり",
+       "meaning": "visiting a family grave"
+      },
+      {
+       "word": "お墓",
+       "reading": "おはか",
+       "meaning": "grave"
+      }
+     ],
+     "questions": [
+      {
+       "question": "お墓はどこにありますか。",
+       "meaning": "Where is the grave?",
+       "options": [
+        {
+         "text": "家の近くの山の上",
+         "meaning": "on a hill near the house"
+        },
+        {
+         "text": "町の小学校の近く",
+         "meaning": "near the town's primary school"
+        },
+        {
+         "text": "川の近く",
+         "meaning": "near the river"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "おじいちゃんはいつ亡くなりましたか。",
+       "meaning": "When did Grandpa die?",
+       "options": [
+        {
+         "text": "一年前",
+         "meaning": "a year ago"
+        },
+        {
+         "text": "五年前",
+         "meaning": "five years ago"
+        },
+        {
+         "text": "十年前",
+         "meaning": "ten years ago"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "健太は小さいとき、おじいちゃんと何をしましたか。",
+       "meaning": "What did Kenta do with Grandpa when he was little?",
+       "options": [
+        {
+         "text": "山に登った",
+         "meaning": "climbed mountains"
+        },
+        {
+         "text": "野菜を作った",
+         "meaning": "grew vegetables"
+        },
+        {
+         "text": "川で魚を釣った",
+         "meaning": "fished in the river"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "盆踊り",
+     "paragraphs": [
+      "その日の夜、町の小学校で盆踊りがあった。健太は父の古い浴衣を着て、出かけた。",
+      "小学校には、町のたくさんの人が集まっていた。音楽が始まると、みんなで踊り始めた。",
+      "「健太くん？」と、だれかが呼んだ。小学校のときの友達の美香だった。",
+      "「久しぶり！美香も帰ってきたの？」",
+      "「うん。わたしは大阪で働いているの。でも、お盆はここがいちばんいいね。」",
+      "二人は昔のように、いっしょに踊った。踊り方はまだ覚えていた。"
+     ],
+     "glosses": [
+      {
+       "word": "盆踊り",
+       "reading": "ぼんおどり",
+       "meaning": "Bon dance"
+      },
+      {
+       "word": "浴衣",
+       "reading": "ゆかた",
+       "meaning": "light summer kimono"
+      },
+      {
+       "word": "踊る",
+       "reading": "おどる",
+       "meaning": "to dance"
+      }
+     ],
+     "questions": [
+      {
+       "question": "盆踊りはどこでありましたか。",
+       "meaning": "Where was the Bon dance?",
+       "options": [
+        {
+         "text": "町の小学校",
+         "meaning": "at the town's primary school"
+        },
+        {
+         "text": "神社",
+         "meaning": "at a shrine"
+        },
+        {
+         "text": "駅の前",
+         "meaning": "in front of the station"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "健太はだれの浴衣を着ましたか。",
+       "meaning": "Whose yukata did Kenta wear?",
+       "options": [
+        {
+         "text": "自分の新しい浴衣",
+         "meaning": "his own new one"
+        },
+        {
+         "text": "父の古い浴衣",
+         "meaning": "his father's old one"
+        },
+        {
+         "text": "おじいちゃんの浴衣",
+         "meaning": "his grandfather's"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "美香は今どこで働いていますか。",
+       "meaning": "Where does Mika work now?",
+       "options": [
+        {
+         "text": "東京",
+         "meaning": "Tokyo"
+        },
+        {
+         "text": "ふるさとの町",
+         "meaning": "their home town"
+        },
+        {
+         "text": "大阪",
+         "meaning": "Osaka"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "川の光",
+     "paragraphs": [
+      "お盆の最後の夜、町の人たちは川に集まった。うちに帰ってきた、亡くなった人たちを送るためだ。",
+      "みんな、紙で作った小さいとうろうに火を入れて、静かに川に流した。たくさんの光が、ゆっくり川を下っていった。暗い川の上に、黄色い光がならんで、とてもきれいだった。",
+      "健太も、おじいちゃんの名前を書いたとうろうを流した。",
+      "「また来年ね。」と、母が小さい声で言った。"
+     ],
+     "glosses": [
+      {
+       "word": "とうろう",
+       "reading": "とうろう",
+       "meaning": "paper lantern"
+      },
+      {
+       "word": "流す",
+       "reading": "ながす",
+       "meaning": "to float, to let flow"
+      }
+     ],
+     "questions": [
+      {
+       "question": "お盆の最後の夜、町の人たちはどこに集まりましたか。",
+       "meaning": "Where did the townspeople gather on the last night of Obon?",
+       "options": [
+        {
+         "text": "川",
+         "meaning": "at the river"
+        },
+        {
+         "text": "小学校",
+         "meaning": "at the primary school"
+        },
+        {
+         "text": "山の上",
+         "meaning": "on the hill"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "とうろうは何で作ってありましたか。",
+       "meaning": "What were the lanterns made of?",
+       "options": [
+        {
+         "text": "ガラス",
+         "meaning": "glass"
+        },
+        {
+         "text": "紙",
+         "meaning": "paper"
+        },
+        {
+         "text": "木",
+         "meaning": "wood"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "健太のとうろうには何が書いてありましたか。",
+       "meaning": "What was written on Kenta's lantern?",
+       "options": [
+        {
+         "text": "自分の名前",
+         "meaning": "his own name"
+        },
+        {
+         "text": "母の名前",
+         "meaning": "his mother's name"
+        },
+        {
+         "text": "おじいちゃんの名前",
+         "meaning": "his grandfather's name"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "また来年",
+     "paragraphs": [
+      "東京へ帰る日の朝、おばあちゃんが大きな箱を持ってきた。中には、畑でとれた野菜がたくさん入っていた。",
+      "「こんなにたくさん、一人で食べられないよ。」と健太が言うと、おばあちゃんは「会社の人にもあげてね。」と笑った。",
+      "駅で、母が「体に気をつけてね。」と言った。電車が動き始めると、母はいつまでも手をふっていた。",
+      "健太は窓の外の山を見ながら、来年のお盆もまた帰ってこようと思った。"
+     ],
+     "glosses": [
+      {
+       "word": "畑",
+       "reading": "はたけ",
+       "meaning": "field (for vegetables)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "おばあちゃんの箱には何が入っていましたか。",
+       "meaning": "What was in Grandma's box?",
+       "options": [
+        {
+         "text": "畑でとれた野菜",
+         "meaning": "vegetables from the field"
+        },
+        {
+         "text": "お菓子",
+         "meaning": "sweets"
+        },
+        {
+         "text": "古い写真",
+         "meaning": "old photos"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "おばあちゃんは、箱の中のものをどうしてほしいと言いましたか。",
+       "meaning": "What did Grandma want Kenta to do with what was in the box?",
+       "options": [
+        {
+         "text": "一人で全部食べる",
+         "meaning": "eat them all himself"
+        },
+        {
+         "text": "会社の人にもあげる",
+         "meaning": "give some to people at work too"
+        },
+        {
+         "text": "東京で売る",
+         "meaning": "sell them in Tokyo"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "電車の中で、健太は何を思いましたか。",
+       "meaning": "What did Kenta think on the train?",
+       "options": [
+        {
+         "text": "東京に住みたくない",
+         "meaning": "he doesn't want to live in Tokyo"
+        },
+        {
+         "text": "もうふるさとへ帰らない",
+         "meaning": "he won't go home again"
+        },
+        {
+         "text": "来年のお盆もまた帰ってこよう",
+         "meaning": "he'll come home again next Obon"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "お盆",
+    "健太",
+    "東京",
+    "美香",
+    "大阪"
+   ],
+   "glosses": []
   },
   {
    "id": "ja-n3-festival",
@@ -317,6 +1720,65 @@
      "word": "つながる",
      "reading": "つながる",
      "meaning": "to come together, to be connected"
+    }
+   ],
+   "questions": [
+    {
+     "question": "祭りの日、神社やお寺の周りには何が出ますか。",
+     "meaning": "What appears around shrines and temples on festival days?",
+     "options": [
+      {
+       "text": "たくさんの屋台",
+       "meaning": "lots of food stalls"
+      },
+      {
+       "text": "たくさんの車",
+       "meaning": "lots of cars"
+      },
+      {
+       "text": "大きな店",
+       "meaning": "big shops"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "ゆかたとはどんな着物ですか。",
+     "meaning": "What kind of kimono is a yukata?",
+     "options": [
+      {
+       "text": "冬に着る、厚くて暖かい着物",
+       "meaning": "a thick, warm kimono worn in winter"
+      },
+      {
+       "text": "夏に着る、薄くて涼しい着物",
+       "meaning": "a thin, cool kimono worn in summer"
+      },
+      {
+       "text": "結婚式で着る、高い着物",
+       "meaning": "an expensive kimono worn at weddings"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "祭りは、もともと何のために行われていましたか。",
+     "meaning": "What were festivals originally held for?",
+     "options": [
+      {
+       "text": "屋台でお金をもうけるため",
+       "meaning": "to make money at the stalls"
+      },
+      {
+       "text": "外国の人に見せるため",
+       "meaning": "to show to foreigners"
+      },
+      {
+       "text": "神様に感謝するため",
+       "meaning": "to give thanks to the gods"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -354,6 +1816,65 @@
      "reading": "つかいかた",
      "meaning": "how to use"
     }
+   ],
+   "questions": [
+    {
+     "question": "わたしはどこでアルバイトを始めましたか。",
+     "meaning": "Where did I start a part-time job?",
+     "options": [
+      {
+       "text": "駅前のパン屋",
+       "meaning": "a bakery in front of the station"
+      },
+      {
+       "text": "大学の食堂",
+       "meaning": "the university canteen"
+      },
+      {
+       "text": "駅前の本屋",
+       "meaning": "a bookshop in front of the station"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "おばあさんに「いつものパン」と言われて、どうなりましたか。",
+     "meaning": "What happened when an old woman asked for \"the usual bread\"?",
+     "options": [
+      {
+       "text": "すぐにパンを出した。",
+       "meaning": "I brought the bread at once."
+      },
+      {
+       "text": "どのパンか分からなくて困った。",
+       "meaning": "I didn't know which bread and was stuck."
+      },
+      {
+       "text": "店の人に怒られた。",
+       "meaning": "The shop staff scolded me."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "先輩は何を覚えるといいと言いましたか。",
+     "meaning": "What did the senior colleague say I should remember?",
+     "options": [
+      {
+       "text": "レジの使い方",
+       "meaning": "how to use the till"
+      },
+      {
+       "text": "パンの値段",
+       "meaning": "the bread prices"
+      },
+      {
+       "text": "お客さんの顔と好きなパン",
+       "meaning": "customers' faces and their favourite bread"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -381,6 +1902,65 @@
      "reading": "やちん",
      "meaning": "rent"
     }
+   ],
+   "questions": [
+    {
+     "question": "どうして引っ越すことにしましたか。",
+     "meaning": "Why did he decide to move?",
+     "options": [
+      {
+       "text": "部屋が狭くて、となりの音が聞こえるから",
+       "meaning": "the room is small and he can hear the neighbours"
+      },
+      {
+       "text": "駅から遠くて、不便だから",
+       "meaning": "it's far from the station and inconvenient"
+      },
+      {
+       "text": "家賃が高くて、払えないから",
+       "meaning": "the rent is too high to pay"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "駅から十五分の部屋はどんな部屋ですか。",
+     "meaning": "What is the flat fifteen minutes from the station like?",
+     "options": [
+      {
+       "text": "狭くて、家賃が高い",
+       "meaning": "small and expensive"
+      },
+      {
+       "text": "広くて、家賃が安い",
+       "meaning": "spacious and cheap"
+      },
+      {
+       "text": "狭くて、家賃が安い",
+       "meaning": "small and cheap"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "今週末、何をすることにしましたか。",
+     "meaning": "What did he decide to do this weekend?",
+     "options": [
+      {
+       "text": "駅に近い部屋に決める",
+       "meaning": "take the flat near the station"
+      },
+      {
+       "text": "今のアパートの人と話す",
+       "meaning": "talk to people in his current building"
+      },
+      {
+       "text": "夜に行って、周りの様子を見る",
+       "meaning": "go at night and see what the area is like"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -404,6 +1984,65 @@
      "word": "煮物",
      "reading": "にもの",
      "meaning": "simmered dish"
+    }
+   ],
+   "questions": [
+    {
+     "question": "おばあちゃんは先月何を送ってくれましたか。",
+     "meaning": "What did Grandma send last month?",
+     "options": [
+      {
+       "text": "野菜",
+       "meaning": "vegetables"
+      },
+      {
+       "text": "手紙と写真",
+       "meaning": "a letter and photos"
+      },
+      {
+       "text": "おでん",
+       "meaning": "oden"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "友達は煮物を食べて何と言いましたか。",
+     "meaning": "What did the friend say about the simmered dish?",
+     "options": [
+      {
+       "text": "おばあちゃんの味みたい",
+       "meaning": "like Grandma's cooking"
+      },
+      {
+       "text": "お店の味みたい",
+       "meaning": "like restaurant food"
+      },
+      {
+       "text": "少し辛い",
+       "meaning": "a little spicy"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "ゆいは冬休みに何をするつもりですか。",
+     "meaning": "What does Yui plan to do in the winter holidays?",
+     "options": [
+      {
+       "text": "友達と旅行する",
+       "meaning": "travel with friends"
+      },
+      {
+       "text": "アルバイトをする",
+       "meaning": "work her part-time job"
+      },
+      {
+       "text": "おばあちゃんのところへ帰る",
+       "meaning": "go back to Grandma's"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -432,7 +2071,499 @@
      "reading": "ちけっと",
      "meaning": "ticket"
     }
+   ],
+   "questions": [
+    {
+     "question": "多くのコンビニは何時間開いていますか。",
+     "meaning": "How many hours are most convenience stores open?",
+     "options": [
+      {
+       "text": "二十四時間",
+       "meaning": "twenty-four hours"
+      },
+      {
+       "text": "十二時間",
+       "meaning": "twelve hours"
+      },
+      {
+       "text": "十八時間",
+       "meaning": "eighteen hours"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "この話によると、コンビニでできることはどれですか。",
+     "meaning": "According to the text, which of these can you do at a convenience store?",
+     "options": [
+      {
+       "text": "病院の予約をする",
+       "meaning": "book a doctor's appointment"
+      },
+      {
+       "text": "荷物を送る",
+       "meaning": "send a parcel"
+      },
+      {
+       "text": "部屋を借りる",
+       "meaning": "rent a flat"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "地震などのとき、コンビニにはどんな役割がありますか。",
+     "meaning": "What role do convenience stores play after an earthquake?",
+     "options": [
+      {
+       "text": "歩いて帰る人に車や自転車を貸す",
+       "meaning": "lending cars and bicycles to people walking home"
+      },
+      {
+       "text": "帰れない人を店に泊める",
+       "meaning": "letting people who can't get home stay in the store"
+      },
+      {
+       "text": "歩いて帰る人に水道やトイレを貸す",
+       "meaning": "lending water and toilets to people walking home"
+      }
+     ],
+     "answer": 2
+    }
    ]
+  },
+  {
+   "id": "ja-n3-ryokan",
+   "level": 2,
+   "kind": "story",
+   "title": "雪の旅館で働く",
+   "chapters": [
+    {
+     "title": "雪の町へ",
+     "paragraphs": [
+      "大学二年生の葵は、二か月の春休みの間、北海道の小さな温泉町にある旅館でアルバイトをすることにした。住む場所と食事が付いているので、お金をためたかった葵には、ちょうどいい仕事だった。",
+      "飛行機とバスを乗り継いで町に着いたのは、夕方だった。どこを見ても雪で白く、空気が冷たくて痛いほどだった。",
+      "旅館の玄関で待っていたのは、着物を着た六十歳ぐらいの女性だった。旅館の女将の松本さんだ。",
+      "「遠いところ、よく来てくれましたね。今日はゆっくり休んで、明日から頑張ってください。」",
+      "やさしい声だったが、その目は真剣だった。"
+     ],
+     "glosses": [
+      {
+       "word": "温泉",
+       "reading": "おんせん",
+       "meaning": "hot spring"
+      },
+      {
+       "word": "真剣",
+       "reading": "しんけん",
+       "meaning": "serious, earnest"
+      },
+      {
+       "word": "乗り継ぐ",
+       "reading": "のりつぐ",
+       "meaning": "to change (trains, buses)"
+      },
+      {
+       "word": "女将",
+       "reading": "おかみ",
+       "meaning": "landlady of an inn"
+      }
+     ],
+     "questions": [
+      {
+       "question": "葵はどこでアルバイトをすることにしましたか。",
+       "meaning": "Where did Aoi decide to work?",
+       "options": [
+        {
+         "text": "北海道の温泉町の旅館",
+         "meaning": "at an inn in a hot-spring town in Hokkaido"
+        },
+        {
+         "text": "東京の駅前のホテル",
+         "meaning": "at a hotel in front of a station in Tokyo"
+        },
+        {
+         "text": "沖縄の海の近くのレストラン",
+         "meaning": "at a restaurant by the sea in Okinawa"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "この仕事がちょうどよかったのはどうしてですか。",
+       "meaning": "Why was this job just right for Aoi?",
+       "options": [
+        {
+         "text": "大学から近くて、毎日家から通えるから",
+         "meaning": "it was close to her university and she could commute from home"
+        },
+        {
+         "text": "住む場所と食事が付いているから",
+         "meaning": "it came with a place to live and meals"
+        },
+        {
+         "text": "仕事が簡単で、休みがたくさんあるから",
+         "meaning": "the work was easy and there were lots of days off"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "旅館の玄関で待っていたのはだれですか。",
+       "meaning": "Who was waiting at the inn's entrance?",
+       "options": [
+        {
+         "text": "若い先輩",
+         "meaning": "a young senior colleague"
+        },
+        {
+         "text": "葵の母",
+         "meaning": "Aoi's mother"
+        },
+        {
+         "text": "女将の松本さん",
+         "meaning": "Mrs Matsumoto, the landlady"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "初めての仕事",
+     "paragraphs": [
+      "次の日の朝六時から、仕事が始まった。まず、お客さんの朝ご飯を部屋まで運ぶ。それから、部屋をそうじして、お客さんが夕ご飯を食べている間に、布団をしく。",
+      "布団をしくのは、思っていたよりずっと難しかった。シーツにしわができると、先輩がすぐに直してしまう。",
+      "言葉も大変だった。お客さんに「何を飲みますか」と聞いたら、あとで松本さんに「『何をお飲みになりますか』と言いましょうね」と注意された。",
+      "夜、部屋に帰ると、体中が痛かった。でも、窓から見える雪の町はとても静かで、きれいだった。"
+     ],
+     "glosses": [
+      {
+       "word": "シーツ",
+       "reading": "しーつ",
+       "meaning": "sheet"
+      },
+      {
+       "word": "しわ",
+       "reading": "しわ",
+       "meaning": "wrinkle, crease"
+      },
+      {
+       "word": "お飲みになる",
+       "reading": "おのみになる",
+       "meaning": "(polite) to drink"
+      }
+     ],
+     "questions": [
+      {
+       "question": "仕事は朝何時に始まりましたか。",
+       "meaning": "What time did work start in the morning?",
+       "options": [
+        {
+         "text": "六時",
+         "meaning": "six o'clock"
+        },
+        {
+         "text": "八時",
+         "meaning": "eight o'clock"
+        },
+        {
+         "text": "五時",
+         "meaning": "five o'clock"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "思っていたより難しかった仕事は何ですか。",
+       "meaning": "Which job was harder than expected?",
+       "options": [
+        {
+         "text": "部屋をそうじすること",
+         "meaning": "cleaning the rooms"
+        },
+        {
+         "text": "布団をしくこと",
+         "meaning": "laying out the futons"
+        },
+        {
+         "text": "朝ご飯を運ぶこと",
+         "meaning": "carrying breakfast"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "松本さんは葵に何を注意しましたか。",
+       "meaning": "What did Mrs Matsumoto correct Aoi on?",
+       "options": [
+        {
+         "text": "お客さんへのあいさつの時間",
+         "meaning": "when to greet guests"
+        },
+        {
+         "text": "料理の運び方",
+         "meaning": "how to carry food"
+        },
+        {
+         "text": "お客さんへの言葉づかい",
+         "meaning": "how to speak politely to guests"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "失敗",
+     "paragraphs": [
+      "働き始めて一週間たったころ、葵は大きな失敗をしてしまった。お客さんの部屋にお茶を運んでいたとき、足がすべって、お茶を畳にこぼしてしまったのだ。",
+      "「申し訳ございません！」葵は何度も頭を下げた。幸い、お客さんは笑って許してくれた。",
+      "その夜、葵は松本さんに呼ばれた。きっと怒られると思っていたが、松本さんは温かいお茶を入れてくれた。",
+      "「失敗はだれにでもあります。大切なのは、そのあとどうするかですよ。葵さんはすぐに謝って、きれいにそうじしました。それで十分です。」",
+      "葵は、涙が出そうになった。"
+     ],
+     "glosses": [
+      {
+       "word": "こぼす",
+       "reading": "こぼす",
+       "meaning": "to spill"
+      },
+      {
+       "word": "申し訳ございません",
+       "reading": "もうしわけございません",
+       "meaning": "I am terribly sorry"
+      }
+     ],
+     "questions": [
+      {
+       "question": "葵はどんな失敗をしましたか。",
+       "meaning": "What mistake did Aoi make?",
+       "options": [
+        {
+         "text": "お茶を畳にこぼした。",
+         "meaning": "She spilled tea on the tatami."
+        },
+        {
+         "text": "お客さんの部屋をまちがえた。",
+         "meaning": "She went to the wrong guest's room."
+        },
+        {
+         "text": "布団をしくのを忘れた。",
+         "meaning": "She forgot to lay out a futon."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "お客さんはどうしましたか。",
+       "meaning": "How did the guest react?",
+       "options": [
+        {
+         "text": "とても怒った。",
+         "meaning": "They got very angry."
+        },
+        {
+         "text": "笑って許してくれた。",
+         "meaning": "They laughed and forgave her."
+        },
+        {
+         "text": "松本さんを呼んだ。",
+         "meaning": "They called Mrs Matsumoto."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "松本さんは、大切なのは何だと言いましたか。",
+       "meaning": "What did Mrs Matsumoto say is important?",
+       "options": [
+        {
+         "text": "失敗をしないこと",
+         "meaning": "never making mistakes"
+        },
+        {
+         "text": "お客さんに何も言わないこと",
+         "meaning": "saying nothing to the guest"
+        },
+        {
+         "text": "失敗のあとどうするか",
+         "meaning": "what you do after a mistake"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "外国からのお客さん",
+     "paragraphs": [
+      "三月になると、外国からのお客さんも増えてきた。ある日、オーストラリアから家族がやって来た。",
+      "子どもたちは雪を見るのが初めてで、玄関の前で大喜びしていた。でも、両親は温泉の入り方が分からなくて、少し困っているようだった。",
+      "葵は英語を少し話せるので、説明することにした。体を洗ってからお湯に入ること、タオルをお湯に入れないこと。お父さんは「ありがとう、とても分かりやすかった」と喜んでくれた。",
+      "それを見ていた松本さんが、あとで「葵さんがいてくれて、本当に助かりました」と言った。葵は初めて、この仕事が楽しいと思った。"
+     ],
+     "glosses": [
+      {
+       "word": "温泉",
+       "reading": "おんせん",
+       "meaning": "hot spring"
+      },
+      {
+       "word": "助かる",
+       "reading": "たすかる",
+       "meaning": "to be a help, to be saved"
+      }
+     ],
+     "questions": [
+      {
+       "question": "家族はどこから来ましたか。",
+       "meaning": "Where was the family from?",
+       "options": [
+        {
+         "text": "オーストラリア",
+         "meaning": "Australia"
+        },
+        {
+         "text": "アメリカ",
+         "meaning": "America"
+        },
+        {
+         "text": "イギリス",
+         "meaning": "Britain"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "子どもたちは何が初めてでしたか。",
+       "meaning": "What was a first for the children?",
+       "options": [
+        {
+         "text": "日本の料理を食べること",
+         "meaning": "eating Japanese food"
+        },
+        {
+         "text": "雪を見ること",
+         "meaning": "seeing snow"
+        },
+        {
+         "text": "飛行機に乗ること",
+         "meaning": "riding a plane"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "葵が説明したことはどれですか。",
+       "meaning": "Which of these did Aoi explain?",
+       "options": [
+        {
+         "text": "タオルをお湯に入れること",
+         "meaning": "to put the towel in the water"
+        },
+        {
+         "text": "お湯に入ってから体を洗うこと",
+         "meaning": "to wash after getting into the bath"
+        },
+        {
+         "text": "体を洗ってからお湯に入ること",
+         "meaning": "to wash before getting into the bath"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "春の約束",
+     "paragraphs": [
+      "三月の終わり、アルバイトの最後の日が来た。町はまだ雪で白かったが、風は少し暖かくなっていた。",
+      "荷物をまとめていると、松本さんが小さな箱をくれた。中には、旅館の名前が書かれた手ぬぐいが入っていた。",
+      "「この二か月で、葵さんはずいぶん成長しましたね。また、いつでも来てください。」",
+      "葵は深く頭を下げた。来たときは、ただお金のために選んだアルバイトだった。でも今は、ここで学んだことが、お金よりずっと大切なものに思えた。",
+      "バスの窓から町を見ながら、葵は心の中で「また来ます」と言った。"
+     ],
+     "glosses": [
+      {
+       "word": "まとめる",
+       "reading": "まとめる",
+       "meaning": "to pack up, to gather"
+      },
+      {
+       "word": "手ぬぐい",
+       "reading": "てぬぐい",
+       "meaning": "thin cotton hand towel"
+      }
+     ],
+     "questions": [
+      {
+       "question": "松本さんは葵に何をくれましたか。",
+       "meaning": "What did Mrs Matsumoto give Aoi?",
+       "options": [
+        {
+         "text": "旅館の名前が書かれた手ぬぐい",
+         "meaning": "a hand towel with the inn's name on it"
+        },
+        {
+         "text": "温泉の入り方の本",
+         "meaning": "a book on hot-spring manners"
+        },
+        {
+         "text": "アルバイトのお金の入った箱",
+         "meaning": "a box with her wages"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "最後の日、町はどうでしたか。",
+       "meaning": "What was the town like on the last day?",
+       "options": [
+        {
+         "text": "雪がなくなっていた",
+         "meaning": "the snow had gone"
+        },
+        {
+         "text": "まだ雪で白かった",
+         "meaning": "it was still white with snow"
+        },
+        {
+         "text": "雨が降っていた",
+         "meaning": "it was raining"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "葵は今、ここで学んだことをどう思っていますか。",
+       "meaning": "How does Aoi now see what she learned here?",
+       "options": [
+        {
+         "text": "お金と同じぐらい大切",
+         "meaning": "as important as money"
+        },
+        {
+         "text": "あまり役に立たない",
+         "meaning": "not very useful"
+        },
+        {
+         "text": "お金よりずっと大切",
+         "meaning": "far more important than money"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "葵",
+    "北海道",
+    "大学",
+    "松本"
+   ],
+   "glosses": []
   }
  ]
 }

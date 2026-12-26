@@ -1,0 +1,466 @@
+[
+	{
+		"id": "n5-info-search-0001",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "レストラン　さくら\nランチ（ごぜん11時〜ごご2時）\n\n| りょうり | ねだん |\n| カレーライス | 700円 |\n| ハンバーグ | 900円 |\n| さかなのりょうり | 850円 |\n| サラダ | 300円 |\n| コーヒー・こうちゃ | 200円 |\n\n・ランチのりょうりを食べる人は、コーヒーとこうちゃが100円になります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0001-1",
+				"stem": "木下さんは、ひるの12時にこの店に来て、ハンバーグを食べて、コーヒーをのみます。木下さんは、ぜんぶでいくらはらいますか。",
+				"choices": [
+					"1,100円",
+					"1,000円",
+					"900円",
+					"1,200円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The hamburger steak is 900 yen, and with a lunch dish the coffee costs 100 yen instead of 200: 900 + 100 = 1,000 yen. 1,100 yen forgets the cheaper coffee, 900 yen leaves the coffee out, and 1,200 yen adds the salad price instead of the coffee.",
+					"ja": "ハンバーグは900円で、ランチのりょうりを食べるので、コーヒーは200円ではなく100円です。900円と100円で1,000円です。1,100円はコーヒーを200円で足しています。900円はコーヒーがありません。1,200円はサラダの300円を足しています。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0002",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "東駅前 → 大学前　バスの時間\n\n| 東駅前を出る | 大学前につく |\n| 7:40 | 8:05 |\n| 8:10 | 8:35 |\n| 8:25 | 8:55 |\n| 8:50 | 9:15 |\n\n・土よう日と日よう日は、8:10のバスはありません。\n・大学前でバスをおりてから、きょうしつまで、あるいて10分です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0002-1",
+				"stem": "リーさんは、月よう日の九時から、大学でじゅぎょうがあります。九時までにきょうしつに入りたいですが、あさはできるだけゆっくりしたいです。リーさんは、東駅前で何時のバスにのりますか。",
+				"choices": [
+					"7:40",
+					"8:25",
+					"8:10",
+					"8:50"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Lee must be in the classroom by nine, and the walk from the bus to the classroom takes ten minutes, so the bus must arrive by 8:50. The 8:10 bus arrives at 8:35 and runs on Mondays, so it is the latest one that works. The 8:25 bus arrives at 8:55 and Lee would reach the room at 9:05, the 8:50 bus is later still, and the 7:40 bus is in time but not the latest.",
+					"ja": "じゅぎょうは九時からで、バスをおりてからきょうしつまで10分なので、8:50までに大学前につくバスにのります。8:10のバスは8:35につき、月よう日にもあるので、これがいちばんおそいバスです。8:25のバスは8:55につくので、きょうしつには9:05につきます。8:50のバスはもっとおそいです。7:40のバスもまにあいますが、いちばんおそいバスではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0003",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなみまちプール\n\n【あいている時間】あさ9時からごご5時まで\n【休み】月よう日\n\n| 入る人 | 一かい |\n| おとな | 400円 |\n| 子ども（6さい〜15さい） | 200円 |\n| 5さいまで | 0円 |\n\n・5さいまでの子どもは、おとなといっしょに入ってください。\n・プールでは、ものを食べたり、のんだりしないでください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0003-1",
+				"stem": "山田さんは、日よう日に、八さいの子どもと四さいの子どもといっしょにプールへ行きます。三人で、いくらはらいますか。",
+				"choices": [
+					"800円",
+					"600円",
+					"1,000円",
+					"400円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Yamada pays 400 yen as an adult, the eight-year-old pays the child price of 200 yen, and the four-year-old is free: 400 + 200 + 0 = 600 yen. 800 yen charges the four-year-old too, 1,000 yen charges the eight-year-old the adult price, and 400 yen is the adult alone.",
+					"ja": "山田さんはおとなで400円、八さいの子どもは200円、四さいの子どもは5さいまでなので0円です。ぜんぶで600円です。800円は四さいの子どもにも200円をはらっています。1,000円は八さいの子どもをおとなの400円にしています。400円は山田さんだけのお金です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0004",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "西まちとしょかん\n\n| 日 | あいている時間 |\n| 月よう日 | 休み |\n| 火よう日〜金よう日 | あさ9時〜よる7時 |\n| 土よう日・日よう日 | あさ9時〜ごご5時 |\n\n・本は一人十さつまで、二週間かりることができます。\n・かりた本は、入口の右のカウンターにかえしてください。\n・としょかんの中では、しずかにしてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0004-1",
+				"stem": "キムさんのしごとは、月よう日から金よう日まで、ごご6時におわります。会社からとしょかんまで、三十分かかります。キムさんがしごとのあとでとしょかんに入ることができるのは、どれですか。",
+				"choices": [
+					"水よう日の、ごご6時半",
+					"月よう日の、ごご6時半",
+					"金よう日の、よる7時半",
+					"土よう日の、ごご6時半"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kim's work ends at six and the library is thirty minutes away, so she arrives at 6:30. From Tuesday to Friday the library is open until seven, so 6:30 on Wednesday works. It is closed on Mondays, 7:30 on Friday is after closing, and on Saturdays it closes at five.",
+					"ja": "しごとは六時におわって、としょかんまで三十分なので、六時半ごろにつきます。火よう日から金よう日までは、よる七時まであいているので、水よう日の六時半は入ることができます。月よう日は休みです。金よう日の七時半はしまったあとです。土よう日はごご五時までです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0005",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "りょうりきょうしつ　6月のりょうり\n\n| 日 | りょうり | お金 |\n| 6月7日（土） | すし | 1,500円 |\n| 6月11日（水） | てんぷら | 1,200円 |\n| 6月14日（土） | カレー | 800円 |\n| 6月18日（水） | ケーキ | 1,000円 |\n\n・土よう日は、ごご1時から3時までです。\n・水よう日は、ごご6時から8時までです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0005-1",
+				"stem": "マリアさんは、土よう日と日よう日だけ休みです。1,000円より安いりょうりをならいたいです。マリアさんは、どのりょうりをならいますか。",
+				"choices": [
+					"すし",
+					"てんぷら",
+					"ケーキ",
+					"カレー"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Maria can come only on Saturdays or Sundays and wants a class under 1,000 yen. Of the Saturday classes, curry costs 800 yen. Sushi is on a Saturday but costs 1,500 yen, tempura is on a Wednesday and costs 1,200 yen, and cake is on a Wednesday and costs exactly 1,000 yen, which is not cheaper.",
+					"ja": "マリアさんが行くことができるのは土よう日か日よう日で、1,000円より安いりょうりです。土よう日のカレーは800円なので、これです。すしは土よう日ですが、1,500円です。てんぷらは水よう日で1,200円です。ケーキは水よう日で、1,000円は1,000円より安くありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0006",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "東駅 → 山下駅　電車の時間\n\n| 電車 | 東駅を出る | 山下駅につく |\n| ふつう | 9:00 | 9:50 |\n| はやい | 9:15 | 9:45 |\n| ふつう | 9:20 | 10:10 |\n| はやい | 9:40 | 10:10 |\n\n・山下駅まで、ふつうは500円、はやい電車は700円です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0006-1",
+				"stem": "タンさんは、10時に山下駅で友だちと会います。お金は、あまりつかいたくないです。タンさんは、どの電車にのりますか。",
+				"choices": [
+					"9:00のふつうの電車",
+					"9:15のはやい電車",
+					"9:20のふつうの電車",
+					"9:40のはやい電車"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tan must reach Yamashita by ten and wants to pay as little as possible. The 9:00 local train arrives at 9:50 and costs 500 yen. The 9:15 fast train also arrives in time but costs 700 yen, and the 9:20 local and the 9:40 fast train both arrive at 10:10, too late.",
+					"ja": "タンさんは十時までに山下駅につきたいです。そして、お金はあまりつかいたくありません。9:00のふつうの電車は9:50について、500円です。9:15のはやい電車もまにあいますが、700円で高いです。9:20のふつうの電車と9:40のはやい電車は10:10につくので、おそいです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0007",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "カフェ　ひまわり\n\n| のみもの | 小さい | 大きい |\n| コーヒー | 250円 | 350円 |\n| こうちゃ | 250円 | 350円 |\n| ジュース | 300円 | 400円 |\n\nケーキ（一つ）　400円\n\n・ケーキとのみものをいっしょにかった人は、ぜんぶから100円安くなります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0007-1",
+				"stem": "アンさんは、大きいジュースとケーキを一つかいます。アンさんは、いくらはらいますか。",
+				"choices": [
+					"800円",
+					"600円",
+					"700円",
+					"900円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A large juice is 400 yen and a cake 400 yen, 800 yen together, and buying cake with a drink takes 100 yen off: 700 yen. 800 yen forgets the discount, 600 yen uses the small juice, and 900 yen adds the 100 yen instead of taking it off.",
+					"ja": "大きいジュースは400円、ケーキは400円で、あわせて800円です。ケーキとのみものをいっしょにかったので、100円安くなって700円です。800円は100円安くなるのをわすれています。600円は小さいジュースのねだんにしています。900円は100円を足しています。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0008",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "テニスコート　つかうときのお金\n\n| 時間 | 月よう日〜金よう日 | 土よう日・日よう日 |\n| あさ9時〜ひる12時 | 1時間 500円 | 1時間 800円 |\n| ひる12時〜ごご6時 | 1時間 600円 | 1時間 1,000円 |\n\n・コートは、1時間からかりることができます。\n・ラケットは、一本200円でかりることができます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0008-1",
+				"stem": "ジョンさんは、土よう日のごご1時から3時まで、テニスをします。ラケットはじぶんのをもっていきます。ジョンさんは、いくらはらいますか。",
+				"choices": [
+					"1,200円",
+					"1,600円",
+					"1,000円",
+					"2,000円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Saturday afternoon costs 1,000 yen an hour, and John plays from one to three, two hours: 2 × 1,000 = 2,000 yen. He brings his own racket, so nothing is added. 1,200 yen uses the weekday afternoon price, 1,600 yen the Saturday morning price, and 1,000 yen counts only one hour.",
+					"ja": "土よう日のごごは1時間1,000円で、1時から3時までは2時間なので、2,000円です。ラケットはもっているので、かりません。1,200円は月よう日から金よう日のごごのお金です。1,600円は土よう日のあさのお金です。1,000円は1時間だけのお金です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0009",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどりどうぶつえん\n【あいている時間】あさ9時30分〜ごご4時30分\n【やすみ】火よう日\n\n| 入る人 | ひとり |\n| おとな（16さいから） | 600円 |\n| 子ども（7さい〜15さい） | 300円 |\n| 6さいまで | 0円 |\n\n・10人からのグループは、ひとり100円やすくなります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0009-1",
+				"stem": "たなかさんは、おくさんと、10さいの子どもと、5さいの子どもといっしょに、どうぶつえんへ行きます。四人で、いくらはらいますか。",
+				"choices": [
+					"1,800円",
+					"1,200円",
+					"1,500円",
+					"2,400円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two adults are 600 yen each and the ten-year-old is 300 yen, while a five-year-old is free: 600 + 600 + 300 = 1,500 yen. 1,800 yen charges the five-year-old 300 yen, 1,200 yen leaves out the ten-year-old, and 2,400 yen charges everyone the adult price. The group discount starts at ten people, so it does not apply.",
+					"ja": "おとなは600円がふたりで1,200円、10さいの子どもは300円、5さいの子どもは0円です。ぜんぶで1,500円です。1,800円は5さいの子どもも300円にしています。1,200円は10さいの子どものおかねがありません。2,400円はみんなおとなのねだんです。四人なので、グループのねだんではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0010",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "スーパー　ハッピー　この日だけやすい！\n\n| 日 | やすいもの | いつも | この日 |\n| 10日（月） | たまご（10こ） | 250円 | 150円 |\n| 11日（火） | ぎゅうにゅう | 200円 | 120円 |\n| 12日（水） | パン（一つ） | 180円 | 100円 |\n| 14日（金） | りんご（3こ） | 400円 | 250円 |\n\n・毎日、ごご6時からは、パンが一つ50円やすくなります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0010-1",
+				"stem": "リンさんは、12日のごご3時に、パンを二つかいます。いくらはらいますか。",
+				"choices": [
+					"200円",
+					"100円",
+					"260円",
+					"360円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On the 12th bread is 100 yen each, so two cost 200 yen. The 50-yen discount starts only at 6 p.m., so at 3 p.m. it does not apply: 100 yen wrongly takes it off, 260 yen takes it off the usual 180 yen price, and 360 yen is two loaves at the usual price instead of the price for the 12th.",
+					"ja": "12日はパンが一つ100円なので、二つで200円です。50円やすくなるのはごご6時からなので、ごご3時はやすくなりません。100円は、50円やすくしています。260円は、いつもの180円から50円をひいています。360円は、12日のねだんではなく、いつものねだんで二つです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0011",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "さくら日本語きょうしつ\n\n| クラス | 日 | 時間 | 一か月 |\n| A | 月・水 | あさ10時〜12時 | 4,000円 |\n| B | 火・金 | よる7時〜9時 | 4,000円 |\n| C | 土 | あさ10時〜12時 | 2,500円 |\n| D | 月・水 | ごご6時〜8時 | 4,000円 |\n\n・はじめて日本語をならう人は、AクラスかCクラスに入ってください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0011-1",
+				"stem": "ホセさんは、はじめて日本語をならいます。月よう日から金よう日まで、あさ9時からごご5時まで、しごとがあります。ホセさんは、どのクラスに入りますか。",
+				"choices": [
+					"Aクラス",
+					"Bクラス",
+					"Dクラス",
+					"Cクラス"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Beginners must take class A or C. Class A is on weekday mornings, when Jose works, so class C on Saturday mornings is the one he can join. Classes B and D are in the evening, but they are not for beginners.",
+					"ja": "はじめての人は、AクラスかCクラスです。Aクラスは月よう日と水よう日のあさで、ホセさんはしごとがあります。だから、土よう日のCクラスに入ります。BクラスとDクラスはよるですが、はじめての人のクラスではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0012",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "えいがかん　ひかり　今日のえいが\n\n| えいが | はじまる | おわる |\n| ねこのまち | 10:00 | 11:40 |\n| うみのうた | 11:00 | 13:00 |\n| ねこのまち | 13:30 | 15:10 |\n| うみのうた | 16:00 | 18:00 |\n\nおとな　1,500円　／　大学生・高校生　1,000円\n・水よう日は、だれでも1,000円です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0012-1",
+				"stem": "けんさんは大学生です。水よう日に、おかあさんといっしょに「ねこのまち」を見ます。ふたりで、いくらはらいますか。",
+				"choices": [
+					"2,500円",
+					"2,000円",
+					"3,000円",
+					"1,000円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On Wednesdays everyone pays 1,000 yen, so Ken and his mother pay 1,000 + 1,000 = 2,000 yen. 2,500 yen charges the mother the usual adult price, 3,000 yen charges both the adult price, and 1,000 yen counts only one person.",
+					"ja": "水よう日は、だれでも1,000円です。けんさんもおかあさんも1,000円なので、ふたりで2,000円です。2,500円は、おかあさんをいつものおとなのねだんにしています。3,000円はふたりともおとなのねだんです。1,000円はひとりだけのねだんです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0013",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなみ駅　じてんしゃを　かします\n\n| かりる時間 | ねだん |\n| 2時間まで | 300円 |\n| 4時間まで | 500円 |\n| 1日（ごご6時まで） | 800円 |\n\n・あさ9時から、かりることができます。\n・ごご6時までに、かえしてください。\n・ごご6時よりおそくかえしたときは、1時間200円はらってください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0013-1",
+				"stem": "アリさんは、あさ10時にじてんしゃをかりて、ごご1時半にかえします。いくらはらいますか。",
+				"choices": [
+					"500円",
+					"300円",
+					"800円",
+					"700円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From 10 a.m. to 1:30 p.m. is three and a half hours, which falls under \"up to 4 hours\": 500 yen. 300 yen is only for up to two hours, 800 yen is the full-day price, and 700 yen wrongly adds the 200-yen late fee, which applies only after 6 p.m.",
+					"ja": "あさ10時からごご1時半までは3時間半なので、「4時間まで」の500円です。300円は2時間までのねだんです。800円は1日のねだんです。700円は200円を足していますが、200円はごご6時よりおそくかえすときだけです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0014",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどりびょういん\n\n| 日 | あさ 9:00〜12:00 | ごご 3:00〜6:00 |\n| 火・水・金 | あいています | あいています |\n| 月・土 | あいています | やすみ |\n\n・ほかの日は、やすみです。\n・あさは11時30分まで、ごごは5時30分までに、来てください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0014-1",
+				"stem": "サラさんは、月よう日から金よう日まで、あさ9時からごご5時まではたらいています。しごとがおわってから、このびょういんへ行きます。いつ行くと、いいですか。",
+				"choices": [
+					"月よう日のごご5時20分",
+					"土よう日のごご5時20分",
+					"火よう日のごご5時40分",
+					"金よう日のごご5時20分"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Sara can only go in the afternoon after work, and patients must arrive by 5:30 p.m. On Friday afternoon the hospital is open, so 5:20 on Friday works. Monday and Saturday afternoons are closed, and 5:40 on Tuesday is later than 5:30.",
+					"ja": "サラさんはしごとのあとなので、ごごに行きます。ごごは5時30分までに行きます。金よう日のごごはあいているので、5時20分はだいじょうぶです。月よう日と土よう日のごごはやすみです。火よう日の5時40分は5時30分よりおそいです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0015",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "駅のちかくのアパート\n\n| 名前 | 駅から | へや | 一か月 |\n| さくらハイツ | あるいて5分 | 1つ | 65,000円 |\n| みどりアパート | あるいて12分 | 2つ | 60,000円 |\n| ひまわりハウス | あるいて8分 | 2つ | 75,000円 |\n| あおぞらアパート | あるいて15分 | 1つ | 45,000円 |"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0015-1",
+				"stem": "チャンさんは、へやが二つあるアパートにすみたいです。駅からあるいて10分よりちかいところがいいです。チャンさんにいいアパートは、どれですか。",
+				"choices": [
+					"さくらハイツ",
+					"ひまわりハウス",
+					"みどりアパート",
+					"あおぞらアパート"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only Himawari House has two rooms and is within ten minutes' walk (8 minutes). Sakura Heights is close but has one room, Midori Apartment has two rooms but is 12 minutes away, and Aozora Apartment has one room and is 15 minutes away.",
+					"ja": "へやが二つで、駅からあるいて10分よりちかいのは、8分のひまわりハウスだけです。さくらハイツはちかいですが、へやが一つです。みどりアパートはへやが二つですが、12分です。あおぞらアパートはへやが一つで、15分です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-info-search-0016",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "パンや　こむぎ\n\n| パン | ねだん |\n| あんパン | 120円 |\n| カレーパン | 180円 |\n| サンドイッチ | 300円 |\n| ぎゅうにゅう | 100円 |\n\n・パンを三つかうと、ぎゅうにゅうが一つ0円になります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-info-search-0016-1",
+				"stem": "ボブさんは、あんパンを二つと、カレーパンを一つと、ぎゅうにゅうを一つかいます。ボブさんは、いくらはらいますか。",
+				"choices": [
+					"520円",
+					"300円",
+					"420円",
+					"360円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two bean-paste buns are 240 yen and a curry bun is 180 yen, and since Bob buys three buns the milk is free: 240 + 180 = 420 yen. 520 yen pays for the milk, 300 yen counts only one bean-paste bun, and 360 yen prices all three buns at 120 yen.",
+					"ja": "あんパンは120円が二つで240円、カレーパンは180円で、ぜんぶで420円です。パンを三つかうので、ぎゅうにゅうは0円です。520円はぎゅうにゅうの100円を足しています。300円はあんパンが一つだけです。360円は三つとも120円にしています。"
+				}
+			}
+		]
+	}
+]

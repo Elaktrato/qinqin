@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Aún esperando la respuesta…",
 	"journal.followup.you": "Tú",
 	"journal.gate.empty": "Escribe algo primero",
-	"journal.gate.noKey": "Añade una clave de API en «Ajustes → IA»",
 	"journal.gate.tooLong": "Acorta la entrada a 5000 caracteres para revisarla",
 	"journal.ideas.from": "Del {date}",
 	"journal.ideas.get": "Obtener ideas",

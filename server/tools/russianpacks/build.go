@@ -11,6 +11,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 type buildConfig struct {
@@ -149,11 +151,11 @@ func build(c buildConfig, out io.Writer) error {
 		wm = wk.withStressCredit(wm)
 		wordsNotes = append(wordsNotes, wk.inputs()...)
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idWords), wm, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idWords), wm, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         []byte(bySALicence("the Russian words, stress marks, grammar and inflection tables in this directory (dictionary.json), from OpenRussian's export (" + exportURL + ").")),
 		"ATTRIBUTION.md":  []byte(attribution(wm, wordsNotes...)),
@@ -172,11 +174,11 @@ func build(c buildConfig, out io.Writer) error {
 		if gov.count(p.id) > 0 {
 			m.Notice = reviewedNotice(m.Notice)
 		}
-		data, err := entriesFile(p.lines)
+		data, err := packkit.EntriesFile(p.lines)
 		if err != nil {
 			return err
 		}
-		if err := writePack(filepath.Join(c.out, p.id), m, map[string][]byte{
+		if err := packkit.WritePack(filepath.Join(c.out, p.id), m, map[string][]byte{
 			"glosses.json":   data,
 			"LICENSE":        []byte(bySALicence("the " + p.language + " meanings of Russian words in this directory (glosses.json), from OpenRussian's export (" + exportURL + ").")),
 			"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words with %d senses", p.st.words, p.st.senses))),

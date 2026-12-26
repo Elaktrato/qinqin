@@ -12,34 +12,34 @@ const linked = {
 	name: 'Personal list',
 	scope: 'personal' as const,
 	lines: [
-		'["e",100,"word",0,false,{},[["学",[],0],["學",["trad"],0]],[["pinyin","xué","xue",[],0]]]',
-		'["s",100,0,["v"],["tag1"],["to learn","to study"],["學習"],"{\\"content\\":\\"x\\"}"]',
-		'["s",100,1,[],[],["-ology"],[],""]',
-		'["l",100,101,"variant"]',
-		'["l",100,102,"radical"]',
-		'["e",101,"word",0,false,{},[["斈",[],0]],[["pinyin","xué","xue",[],0]]]',
-		'["s",101,0,[],[],["variant of 学"],[],""]',
-		'["e",102,"character",0,false,{"strokes":"3"},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
-		'["s",102,0,[],[],["child"],[],""]'
+		'["e",1000,"word",0,false,{},[["学",[],0],["學",["trad"],0]],[["pinyin","xué","xue",[],0]]]',
+		'["s",1000,0,["v"],["tag1"],["to learn","to study"],["學習"],"{\\"content\\":\\"x\\"}"]',
+		'["s",1000,1,[],[],["-ology"],[],""]',
+		'["l",1000,1001,"variant"]',
+		'["l",1000,1002,"radical"]',
+		'["e",1001,"word",0,false,{},[["斈",[],0]],[["pinyin","xué","xue",[],0]]]',
+		'["s",1001,0,[],[],["variant of 学"],[],""]',
+		'["e",1002,"character",0,false,{"strokes":"3"},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+		'["s",1002,0,[],[],["child"],[],""]'
 	]
 };
 
 describe('offlineEntry (lib/offline/entry.ts)', () => {
 	it('answers the GET /api/entries/{id} shape from the kept rows, marked offline, without sentences or badges', async () => {
 		const db = await offlineDbWith([...fixture.dictionaries, linked]);
-		const e = await offlineEntry(db, 100, 5);
+		const e = await offlineEntry(db, 1000, 5);
 		expect(e).toEqual({
-			id: 100,
+			id: 1000,
 			language: 'zh',
 			kind: 'word',
 			written: '学',
 			readings: [{ type: 'pinyin', value: 'xué', plain: 'xue', ord: 0 }],
 			attrs: {},
-			radicalId: 102,
+			radicalId: 1002,
 			badges: [],
 			variants: [
 				{
-					id: 101,
+					id: 1001,
 					language: 'zh',
 					kind: 'word',
 					written: '斈',
@@ -138,8 +138,8 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 			lines: [
 				'["e",200,"word",0,false,{},[["学子",[],0]],[["pinyin","xuézǐ","xuezi",[],0]]]',
 				'["s",200,0,[],[],["estudiante"],[],""]',
-				'["e",102,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
-				'["s",102,0,[],[],["niño"],[],""]'
+				'["e",1002,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+				'["s",1002,0,[],[],["niño"],[],""]'
 			]
 		};
 		const english = {
@@ -149,8 +149,8 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 			lines: [
 				'["e",200,"word",0,false,{},[["学子",[],0]],[["pinyin","xuézǐ","xuezi",[],0]]]',
 				'["s",200,0,[],[],["student"],[],""]',
-				'["e",102,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
-				'["s",102,0,[],[],["child"],[],""]'
+				'["e",1002,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+				'["s",1002,0,[],[],["child"],[],""]'
 			]
 		};
 		const db = await offlineDbWith([spanish, english]);

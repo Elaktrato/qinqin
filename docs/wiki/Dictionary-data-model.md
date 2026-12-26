@@ -19,7 +19,7 @@ Per language:
 - **Word lists** (levels, sentence packs, starter decks, the Starter sets) name a word by its written form and an
   optional reading. A form that an entry keeps only for searching (JMdict `sK`) never wins over an entry where it is a
   real written form: 虹 (にじ) is the rainbow, not 二次 (#347).
-- **Chinese**: one entry per simplified written form; its traditional forms are forms of the same entry (flag `trad`), so 學習 finds 学习. Homograph lines (行 xíng / háng) merge into one entry carrying all readings, with one sense per CC-CEDICT line.
+- **Chinese**: one entry per simplified written form; its traditional forms are forms of the same entry (flag `trad`), so 學習 finds 学习. Homograph lines (行 xíng / háng) merge into one entry carrying all readings, with one sense per CC-CEDICT line. Lines that are no everyday meaning (a proper noun, whose pinyin starts with a capital, or a first gloss such as "used in", "surname" or "variant of") come after the others, and so do the readings that have only such lines: 上 reads shàng "up" first, not shǎng ("used in 上聲"), and 中 means "middle" first, not "(bound form) China".
 - **Characters** (kanji and hanzi) are `character` entries with `radical` and `variant` links.
 
 Entry ids are stable per server, so user data that names an entry (cards, edits, notes) needs no re-keying when packages get new revisions. A personal backup matches words by dictionary identity, not by id, so it restores onto another server.
@@ -54,7 +54,19 @@ dictionary rebuild:
   character and script (oracle bone, bronze, seal, clerical) a drawing with its own author, licence and Commons page;
   each drawing is stored once (contract `docs/contracts/glyph-forms/`).
 
-Origins and historical forms build no data package: the server answers their routes.
+- **Word families** (`family_packs`, `family_links`, migration 150): one row per link of a pack, a word and a word it
+  is made from, with their match keys (lower case, ё as е). The server walks them per entry
+  (`docs/contracts/families/`).
+
+- **Sayings** (`saying_packs`, `sayings`, migration 153): one row per saying of a pack with its spellings, reading,
+  kind, literal meaning, meanings and examples, and the words and text a search matches. The server lists and searches
+  them (`docs/contracts/sayings/`).
+
+- **Words that go together** (`collocation_packs`, `collocations`, migration 154): one row per phrase of a pack, the
+  word, the phrase, its partner, reading and meaning, with the match keys of the word and the partner (lower case, ё
+  as е). The server reads them per entry and for the collocation drill (`docs/contracts/collocations/`).
+
+Origins, historical forms, word families, sayings and words that go together build no data package: the server answers their routes.
 
 ## Importers
 

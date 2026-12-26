@@ -7,6 +7,7 @@
 
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
+import { storedWritten } from '#lib/languages/hanScript.ts';
 import {
 	GENERAL_DECK_ID,
 	type AnswerEvent,
@@ -33,7 +34,7 @@ export interface GradeableItem {
 /** The entry data a virtual item needs to create its card. */
 export interface GradeEntry {
 	written: string;
-	/** The entry's kind; 'character' cards get no sentence and an entryKind snapshot. */
+	/** The entry's kind; a 'character' card gets an entryKind snapshot, and a sentence only on its sentence card (no example on the glyph's front). */
 	kind?: string;
 	sentences?: readonly { id: number }[];
 }
@@ -136,12 +137,13 @@ export async function gradeItem({
 		// The item's workspace (checked above), never the one selected now (#174).
 		card = await addCard(workspaceId, item.entryId, {
 			kind,
-			written: entry.written,
+			// The stored form, never the shown one (inHanScript): cards keep what the dictionary stores.
+			written: storedWritten(entry),
 			...(isCharacter ? { entryKind: 'character' as const } : {}),
-			// Only vocab (the example on its front) and sentence cards carry a
+			// Only vocab (the example on its front; a character's front is the glyph alone) and sentence cards carry a
 			// sentence; writing and tone cards never store one.
 			sentenceId:
-				!isCharacter && (kind === 'vocab' || kind === 'sentence')
+				kind === 'sentence' || (!isCharacter && kind === 'vocab')
 					? (item.sentenceId ?? entry.sentences?.[0]?.id)
 					: undefined,
 			deckIds: item.deckIds ?? [GENERAL_DECK_ID]

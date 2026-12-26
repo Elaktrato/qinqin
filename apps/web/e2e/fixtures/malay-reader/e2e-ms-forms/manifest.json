@@ -1,0 +1,10 @@
+{
+  "id": "e2e-ms-forms",
+  "name": "Malay end-to-end test word forms",
+  "version": "1",
+  "type": "lemma-forms",
+  "language": "ms",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "format": "forms-tsv"
+}

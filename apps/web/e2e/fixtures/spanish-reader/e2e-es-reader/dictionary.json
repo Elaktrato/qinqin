@@ -1,0 +1,237 @@
+{
+	"entries": [
+		{
+			"written": "dar",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"glosses": [
+				"to give"
+			]
+		},
+		{
+			"written": "me",
+			"kind": "word",
+			"pos": [
+				"pronoun"
+			],
+			"glosses": [
+				"me"
+			]
+		},
+		{
+			"written": "lo",
+			"kind": "word",
+			"pos": [
+				"pronoun"
+			],
+			"key": "lo|pronoun",
+			"glosses": [
+				"him, it"
+			]
+		},
+		{
+			"written": "lo",
+			"kind": "word",
+			"pos": [
+				"article"
+			],
+			"key": "lo|article",
+			"glosses": [
+				"the (neuter)"
+			]
+		},
+		{
+			"written": "por",
+			"kind": "word",
+			"pos": [
+				"preposition"
+			],
+			"glosses": [
+				"by; for"
+			]
+		},
+		{
+			"written": "favor",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"glosses": [
+				"favour"
+			]
+		},
+		{
+			"written": "ser",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"glosses": [
+				"to be"
+			]
+		},
+		{
+			"written": "ir",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"glosses": [
+				"to go"
+			]
+		},
+		{
+			"written": "difícil",
+			"kind": "word",
+			"pos": [
+				"adjective"
+			],
+			"glosses": [
+				"difficult"
+			]
+		},
+		{
+			"written": "levantar",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"key": "levantar|verb"
+		},
+		{
+			"written": "se",
+			"kind": "word",
+			"pos": [
+				"pronoun"
+			],
+			"glosses": [
+				"oneself"
+			]
+		},
+		{
+			"written": "temprano",
+			"kind": "word",
+			"pos": [
+				"adverb"
+			],
+			"glosses": [
+				"early"
+			]
+		},
+		{
+			"written": "ayer",
+			"kind": "word",
+			"pos": [
+				"adverb"
+			],
+			"glosses": [
+				"yesterday"
+			]
+		},
+		{
+			"written": "a",
+			"kind": "word",
+			"pos": [
+				"preposition"
+			],
+			"glosses": [
+				"to, at"
+			]
+		},
+		{
+			"written": "la",
+			"kind": "word",
+			"pos": [
+				"article"
+			],
+			"key": "la|article",
+			"glosses": [
+				"the (feminine)"
+			]
+		},
+		{
+			"written": "la",
+			"kind": "word",
+			"pos": [
+				"pronoun"
+			],
+			"key": "la|pronoun",
+			"glosses": [
+				"her, it"
+			]
+		},
+		{
+			"written": "playa",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"glosses": [
+				"beach"
+			]
+		},
+		{
+			"written": "y",
+			"kind": "word",
+			"pos": [
+				"conjunction"
+			],
+			"glosses": [
+				"and"
+			]
+		},
+		{
+			"written": "hablar",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"glosses": [
+				"to speak"
+			]
+		},
+		{
+			"written": "de",
+			"kind": "word",
+			"pos": [
+				"preposition"
+			],
+			"glosses": [
+				"of, from"
+			]
+		},
+		{
+			"written": "su",
+			"kind": "word",
+			"pos": [
+				"determiner"
+			],
+			"glosses": [
+				"his, her, your"
+			]
+		},
+		{
+			"written": "pelo",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"key": "pelo|noun",
+			"glosses": [
+				"hair"
+			]
+		},
+		{
+			"written": "pelar",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"glosses": [
+				"to peel"
+			]
+		}
+	]
+}

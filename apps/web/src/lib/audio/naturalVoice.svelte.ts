@@ -5,11 +5,13 @@
 // failure; `speak` turns a request into a playable object URL, kept in the session's clip slots like recordings. It
 // never rejects: anything that keeps the voice from sounding is null, and the caller uses its next voice (the device
 // voice). The text goes in the POST body only, never in a URL (api.json); nothing runs in the browser but playback.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { ApiError, api as moduleApi } from '../api/client';
 import {
 	fetchSpeechClip,
 	fetchSpeechStatus,
 	requestSpeech,
+	isVoice,
 	SPEECH_MAX_TEXT_RUNES,
 	speechOff,
 	type SpeakBody,
@@ -73,7 +75,7 @@ export interface NaturalVoiceDeps {
 /** The status's language row of `lang` ("zh", "ja"; a region tag reads as its language), when the server speaks it. */
 function languageOf(status: SpeechStatus | null, lang: string): SpeechLanguage | null {
 	if (status === null || !status.enabled) return null;
-	const code = lang.toLowerCase().split(/[-_]/)[0];
+	const code = primaryLanguage(lang);
 	return status.languages.find((l) => l.lang === code) ?? null;
 }
 
@@ -168,9 +170,11 @@ export class NaturalVoice implements NaturalSpeech {
 		return languageOf(this.status, lang) !== null;
 	}
 
-	/** The pack behind `lang`'s voice (for the credit), or null. */
-	pack(lang: string): SpeechLanguage['pack'] | null {
-		return languageOf(this.status, lang)?.pack ?? null;
+	/** The pack that speaks `voice` in `lang` (for the credit): the voice's own, else the language's first; or null. */
+	pack(lang: string, voice?: SpeechVoice): SpeechLanguage['pack'] | null {
+		const language = languageOf(this.status, lang);
+		if (language === null) return null;
+		return (voice === undefined ? undefined : language.packs?.[voice]) ?? language.pack;
 	}
 
 	/** usable: a play may try the natural voice for `lang` now (offered, chosen, online, not cooling down). */
@@ -220,7 +224,9 @@ export class NaturalVoice implements NaturalSpeech {
 		if (!this.online || this.cooling) return null;
 		const status = await this.getSpeechStatus();
 		const language = languageOf(status, req.lang);
-		if (language === null || !language.voices.includes(voice)) return null;
+		// A language without the voice asked for (a Piper language with one voice installed) speaks with the server's
+		// pick, its first voice: the natural voice still beats the device's.
+		if (language === null || language.voices.length === 0 || !isVoice(voice)) return null;
 		if (body.text !== undefined && [...body.text].length > (status?.maxTextRunes ?? SPEECH_MAX_TEXT_RUNES))
 			return null;
 		for (let attempt = 0; attempt < 2; attempt++) {
@@ -250,7 +256,7 @@ export class NaturalVoice implements NaturalSpeech {
 
 	/** The POST body of a request: exactly one of text and entryId (api.json); null for a request that cannot be valid. */
 	#body(req: SpeakRequest, voice: SpeechVoice): SpeakBody | null {
-		const lang = req.lang.toLowerCase().split(/[-_]/)[0];
+		const lang = primaryLanguage(req.lang);
 		if (lang === '') return null;
 		const text = typeof req.text === 'string' ? req.text.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
 		const hasEntry = req.entryId !== undefined;

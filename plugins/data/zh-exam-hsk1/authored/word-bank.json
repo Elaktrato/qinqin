@@ -1,0 +1,210 @@
+[
+	{
+		"id": "hsk1-word-bank-0001",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{坐|zuò}", "{和|hé}", "{冷|lěng}", "{吃|chī}", "{电脑|diànnǎo}", "{本|běn}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0001-1", "stem": "{今天|jīntiān}{很|hěn}（　　），{多|duō}{穿|chuān}{衣服|yīfu}。", "answer": 2, "explanation": {"en": "今天很冷，多穿衣服。"}, "tests": {"word": {"form": "冷", "reading": "lěng"}}},
+			{"id": "hsk1-word-bank-0001-2", "stem": "{中午|zhōngwǔ}{你|nǐ}{想|xiǎng}（　　）{什么|shénme}？", "answer": 3, "explanation": {"en": "中午你想吃什么？"}, "tests": {"word": {"form": "吃", "reading": "chī"}}},
+			{"id": "hsk1-word-bank-0001-3", "stem": "{我们|wǒmen}（　　）{出租车|chūzūchē}{去|qù}{吧|ba}。", "answer": 0, "explanation": {"en": "我们坐出租车去吧。"}, "tests": {"word": {"form": "坐", "reading": "zuò"}}},
+			{"id": "hsk1-word-bank-0001-4", "stem": "{我|wǒ}{想|xiǎng}{买|mǎi}{一|yī}（　　）{书|shū}。", "answer": 5, "explanation": {"en": "我想买一本书。"}, "tests": {"word": {"form": "本", "reading": "běn"}}},
+			{"id": "hsk1-word-bank-0001-5", "stem": "{我|wǒ}（　　）{妈妈|māma}{都|dōu}{喜欢|xǐhuan}{喝|hē}{茶|chá}。", "answer": 1, "explanation": {"en": "我和妈妈都喜欢喝茶。"}, "tests": {"word": {"form": "和", "reading": "hé"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0002",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{去|qù}", "{岁|suì}", "{热|rè}", "{认识|rènshi}", "{桌子|zhuōzi}", "{都|dōu}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0002-1", "stem": "{明天|míngtiān}{我们|wǒmen}（　　）{医院|yīyuàn}{看|kàn}{一下|yíxià}。", "answer": 0, "explanation": {"en": "明天我们去医院看一下。"}, "tests": {"word": {"form": "去", "reading": "qù"}}},
+			{"id": "hsk1-word-bank-0002-2", "stem": "{我|wǒ}{女儿|nǚ'ér}{今年|jīnnián}{五|wǔ}（　　）{了|le}。", "answer": 1, "explanation": {"en": "我女儿今年五岁了。"}, "tests": {"word": {"form": "岁", "reading": "suì"}}},
+			{"id": "hsk1-word-bank-0002-3", "stem": "{今天|jīntiān}{太|tài}（　　）{了|le}，{我|wǒ}{想|xiǎng}{喝|hē}{水|shuǐ}。", "answer": 2, "explanation": {"en": "今天太热了，我想喝水。"}, "tests": {"word": {"form": "热", "reading": "rè"}}},
+			{"id": "hsk1-word-bank-0002-4", "stem": "{我|wǒ}{的|de}{同学|tóngxué}（　　）{是|shì}{中国|Zhōngguó}{人|rén}。", "answer": 5, "explanation": {"en": "我的同学都是中国人。"}, "tests": {"word": {"form": "都", "reading": "dōu"}}},
+			{"id": "hsk1-word-bank-0002-5", "stem": "{你|nǐ}（　　）{那个|nàge}{人|rén}{吗|ma}？", "answer": 3, "explanation": {"en": "你认识那个人吗？"}, "tests": {"word": {"form": "认识", "reading": "rènshi"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0003",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{睡觉|shuìjiào}", "{个|gè}", "{苹果|píngguǒ}", "{在|zài}", "{喝|hē}", "{漂亮|piàoliang}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0003-1", "stem": "{你|nǐ}{想|xiǎng}（　　）{牛奶|niúnǎi}{吗|ma}？", "answer": 4, "explanation": {"en": "你想喝牛奶吗？"}, "tests": {"word": {"form": "喝", "reading": "hē"}}},
+			{"id": "hsk1-word-bank-0003-2", "stem": "{我|wǒ}{有|yǒu}{两|liǎng}（　　）{哥哥|gēge}。", "answer": 1, "explanation": {"en": "我有两个哥哥。"}, "tests": {"word": {"form": "个", "reading": "gè"}}},
+			{"id": "hsk1-word-bank-0003-3", "stem": "{你|nǐ}{女朋友|nǚpéngyou}{真|zhēn}（　　）！", "answer": 5, "explanation": {"en": "你女朋友真漂亮！"}, "tests": {"word": {"form": "漂亮", "reading": "piàoliang"}}},
+			{"id": "hsk1-word-bank-0003-4", "stem": "{十一|shíyī}{点|diǎn}{了|le}，{你|nǐ}{去|qù}（　　）{吧|ba}。", "answer": 0, "explanation": {"en": "十一点了，你去睡觉吧。"}, "tests": {"word": {"form": "睡觉", "reading": "shuìjiào"}}},
+			{"id": "hsk1-word-bank-0003-5", "stem": "{他|tā}（　　）{商店|shāngdiàn}{里|lǐ}{买|mǎi}{东西|dōngxi}。", "answer": 3, "explanation": {"en": "他在商店里买东西。"}, "tests": {"word": {"form": "在", "reading": "zài"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0004",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{块|kuài}", "{能|néng}", "{名字|míngzi}", "{下雨|xià yǔ}", "{看见|kànjiàn}", "{前|qián}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0004-1", "stem": "{你|nǐ}（　　）{我|wǒ}{的|de}{手机|shǒujī}{了|le}{吗|ma}？", "answer": 4, "explanation": {"en": "你看见我的手机了吗？"}, "tests": {"word": {"form": "看见", "reading": "kànjiàn"}}},
+			{"id": "hsk1-word-bank-0004-2", "stem": "{这个|zhège}{包子|bāozi}{三|sān}（　　）{钱|qián}。", "answer": 0, "explanation": {"en": "这个包子三块钱。"}, "tests": {"word": {"form": "块", "reading": "kuài"}}},
+			{"id": "hsk1-word-bank-0004-3", "stem": "{明天|míngtiān}{会|huì}（　　），{我们|wǒmen}{不|bú}{去|qù}{了|le}。", "answer": 3, "explanation": {"en": "明天会下雨，我们不去了。"}, "tests": {"word": {"form": "下雨", "reading": "xià yǔ"}}},
+			{"id": "hsk1-word-bank-0004-4", "stem": "{我|wǒ}（　　）{坐|zuò}{这儿|zhèr}{吗|ma}？", "answer": 1, "explanation": {"en": "我能坐这儿吗？"}, "tests": {"word": {"form": "能", "reading": "néng"}}},
+			{"id": "hsk1-word-bank-0004-5", "stem": "{学校|xuéxiào}（　　）{边|biān}{有|yǒu}{一|yí}{个|gè}{超市|chāoshì}。", "answer": 5, "explanation": {"en": "学校前边有一个超市。"}, "tests": {"word": {"form": "前", "reading": "qián"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0005",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{打电话|dǎ diànhuà}", "{点|diǎn}", "{没有|méiyǒu}", "{中国|Zhōngguó}", "{好吃|hǎochī}", "{怎么样|zěnmeyàng}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0005-1", "stem": "{明天|míngtiān}{天气|tiānqì}（　　）？", "answer": 5, "explanation": {"en": "明天天气怎么样？"}, "tests": {"word": {"form": "怎么样", "reading": "zěnmeyàng"}}},
+			{"id": "hsk1-word-bank-0005-2", "stem": "{这个|zhège}{饭店|fàndiàn}{的|de}{菜|cài}{很|hěn}（　　）。", "answer": 4, "explanation": {"en": "这个饭店的菜很好吃。"}, "tests": {"word": {"form": "好吃", "reading": "hǎochī"}}},
+			{"id": "hsk1-word-bank-0005-3", "stem": "{现在|xiànzài}{几|jǐ}（　　）{了|le}？", "answer": 1, "explanation": {"en": "现在几点了？"}, "tests": {"word": {"form": "点", "reading": "diǎn"}}},
+			{"id": "hsk1-word-bank-0005-4", "stem": "{我|wǒ}（　　）{哥哥|gēge}，{我|wǒ}{有|yǒu}{一|yí}{个|gè}{弟弟|dìdi}。", "answer": 2, "explanation": {"en": "我没有哥哥，我有一个弟弟。"}, "tests": {"word": {"form": "没有", "reading": "méiyǒu"}}},
+			{"id": "hsk1-word-bank-0005-5", "stem": "{我|wǒ}{给|gěi}{妈妈|māma}（　　）{了|le}，{她|tā}{不|bú}{在|zài}{家|jiā}。", "answer": 0, "explanation": {"en": "我给妈妈打电话了，她不在家。"}, "tests": {"word": {"form": "打电话", "reading": "dǎ diànhuà"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0006",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{哪儿|nǎr}", "{杯子|bēizi}", "{做饭|zuò fàn}", "{贵|guì}", "{件|jiàn}", "{早上|zǎoshang}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0006-1", "stem": "{我|wǒ}{昨天|zuótiān}{买|mǎi}{了|le}{两|liǎng}（　　）{衣服|yīfu}。", "answer": 4, "explanation": {"en": "件 is the measure word for 衣服."}, "tests": {"word": {"form": "件", "reading": "jiàn"}}},
+			{"id": "hsk1-word-bank-0006-2", "stem": "{今天|jīntiān}{妈妈|māma}{不|bú}{在|zài}{家|jiā}，{爸爸|bàba}{给|gěi}{我们|wǒmen}（　　）。", "answer": 2, "explanation": {"en": "With Mum away, Dad 给我们做饭 'cooks for us'."}, "tests": {"word": {"form": "做饭", "reading": "zuò fàn"}}},
+			{"id": "hsk1-word-bank-0006-3", "stem": "{我们|wǒmen}{星期天|xīngqītiān}{去|qù}（　　）{玩|wán}？", "answer": 0, "explanation": {"en": "'去哪儿玩' asks where to go out."}, "tests": {"word": {"form": "哪儿", "reading": "nǎr"}}},
+			{"id": "hsk1-word-bank-0006-4", "stem": "{我|wǒ}{想|xiǎng}{喝|hē}{水|shuǐ}，{请|qǐng}{给|gěi}{我|wǒ}{一|yí}{个|gè}（　　）。", "answer": 1, "explanation": {"en": "To drink water you need a 杯子 'cup'."}, "tests": {"word": {"form": "杯子", "reading": "bēizi"}}},
+			{"id": "hsk1-word-bank-0006-5", "stem": "{这|zhè}{家|jiā}{店|diàn}{的|de}{东西|dōngxi}{太|tài}（　　）{了|le}，{我们|wǒmen}{去|qù}{那|nà}{家|jiā}{店|diàn}{吧|ba}。", "answer": 3, "explanation": {"en": "'太……了' and going to another shop point to 贵 'expensive'."}, "tests": {"word": {"form": "贵", "reading": "guì"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0007",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{电影院|diànyǐngyuàn}", "{怎么|zěnme}", "{卖|mài}", "{两|liǎng}", "{鸡蛋|jīdàn}", "{便宜|piányi}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0007-1", "stem": "{那|nà}{个|gè}{小|xiǎo}{店|diàn}（　　）{包子|bāozi}{和|hé}{饺子|jiǎozi}。", "answer": 2, "explanation": {"en": "A shop 卖 'sells' 包子 and 饺子."}, "tests": {"word": {"form": "卖", "reading": "mài"}}},
+			{"id": "hsk1-word-bank-0007-2", "stem": "{我|wǒ}{去|qù}{超市|chāoshì}{买|mǎi}{了|le}{十|shí}{个|gè}（　　）{和|hé}{一些|yìxiē}{水果|shuǐguǒ}。", "answer": 4, "explanation": {"en": "Something bought by the 个 at the supermarket: 鸡蛋 'eggs'."}, "tests": {"word": {"form": "鸡蛋", "reading": "jīdàn"}}},
+			{"id": "hsk1-word-bank-0007-3", "stem": "{这|zhè}{家|jiā}{店|diàn}{的|de}{水果|shuǐguǒ}{很|hěn}（　　），{大家|dàjiā}{都|dōu}{来|lái}{这儿|zhèr}{买|mǎi}。", "answer": 5, "explanation": {"en": "Everyone comes to buy because the fruit is 便宜 'cheap'."}, "tests": {"word": {"form": "便宜", "reading": "piányi"}}},
+			{"id": "hsk1-word-bank-0007-4", "stem": "{我|wǒ}{和|hé}{我|wǒ}{先生|xiānsheng}{有|yǒu}（　　）{个|gè}{孩子|háizi}，{一|yí}{个|gè}{儿子|érzi}，{一|yí}{个|gè}{女儿|nǚ'ér}。", "answer": 3, "explanation": {"en": "A son and a daughter make 两 'two'; 两 goes before 个."}, "tests": {"word": {"form": "两", "reading": "liǎng"}}},
+			{"id": "hsk1-word-bank-0007-5", "stem": "{这|zhè}{个|gè}{菜|cài}（　　）{做|zuò}？", "answer": 1, "explanation": {"en": "'怎么做' asks how to cook the dish."}, "tests": {"word": {"form": "怎么", "reading": "zěnme"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0008",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{茶|chá}", "{住|zhù}", "{电视|diànshì}", "{狗|gǒu}", "{高兴|gāoxìng}", "{星期天|xīngqītiān}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0008-1", "stem": "{看见|kànjiàn}{女儿|nǚ'ér}{回|huí}{家|jiā}{了|le}，{妈妈|māma}{很|hěn}（　　）。", "answer": 4, "explanation": {"en": "Seeing her daughter come home, Mum is 高兴 'happy'."}, "tests": {"word": {"form": "高兴", "reading": "gāoxìng"}}},
+			{"id": "hsk1-word-bank-0008-2", "stem": "{他|tā}{家|jiā}{有|yǒu}{一|yì}{只|zhī}（　　），{它|tā}{非常|fēicháng}{喜欢|xǐhuan}{玩|wán}。", "answer": 3, "explanation": {"en": "An animal counted with 只 that loves to 玩: 狗 'dog'."}, "tests": {"word": {"form": "狗", "reading": "gǒu"}}},
+			{"id": "hsk1-word-bank-0008-3", "stem": "{这|zhè}{个|gè}{杯子|bēizi}{里|lǐ}{的|de}（　　）{太|tài}{热|rè}{了|le}，{我|wǒ}{不|bù}{能|néng}{喝|hē}。", "answer": 0, "explanation": {"en": "A hot drink in a 杯子: 茶 'tea'."}, "tests": {"word": {"form": "茶", "reading": "chá"}}},
+			{"id": "hsk1-word-bank-0008-4", "stem": "（　　）{我|wǒ}{不|bú}{上班|shàngbān}，{在|zài}{家|jiā}{做饭|zuò fàn}。", "answer": 5, "explanation": {"en": "'不上班' on a day off: 星期天 'Sunday'."}, "tests": {"word": {"form": "星期天", "reading": "xīngqītiān"}}},
+			{"id": "hsk1-word-bank-0008-5", "stem": "{我|wǒ}{和|hé}{姐姐|jiějie}（　　）{在|zài}{一|yí}{个|gè}{房间|fángjiān}{里|lǐ}。", "answer": 1, "explanation": {"en": "'住在一个房间里' means the sisters share a room."}, "tests": {"word": {"form": "住", "reading": "zhù"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0009",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{医生|yīshēng}", "{多少|duōshao}", "{起床|qǐchuáng}", "{苹果|píngguǒ}", "{非常|fēicháng}", "{汉字|Hànzì}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0009-1", "stem": "{早上|zǎoshang}{七|qī}{点|diǎn}{了|le}，{儿子|érzi}{还|hái}{没有|méiyǒu}（　　）。", "answer": 2, "explanation": {"en": "At 7 a.m. the son has not yet 起床 'got up'."}, "tests": {"word": {"form": "起床", "reading": "qǐchuáng"}}},
+			{"id": "hsk1-word-bank-0009-2", "stem": "{我|wǒ}（　　）{喜欢|xǐhuan}{我|wǒ}{的|de}{小|xiǎo}{狗|gǒu}。", "answer": 4, "explanation": {"en": "非常 'very much' goes before 喜欢."}, "tests": {"word": {"form": "非常", "reading": "fēicháng"}}},
+			{"id": "hsk1-word-bank-0009-3", "stem": "{我|wǒ}{想|xiǎng}{吃|chī}{水果|shuǐguǒ}，{我们|wǒmen}{去|qù}{买|mǎi}{几|jǐ}{个|gè}（　　）{吧|ba}。", "answer": 3, "explanation": {"en": "He wants fruit, so they buy some 苹果 'apples'."}, "tests": {"word": {"form": "苹果", "reading": "píngguǒ"}}},
+			{"id": "hsk1-word-bank-0009-4", "stem": "{我|wǒ}{女儿|nǚ'ér}{会|huì}{写|xiě}{一些|yìxiē}（　　）{了|le}。", "answer": 5, "explanation": {"en": "Something one can 写: 汉字 'Chinese characters'."}, "tests": {"word": {"form": "汉字", "reading": "Hànzì"}}},
+			{"id": "hsk1-word-bank-0009-5", "stem": "{你|nǐ}{的|de}{新|xīn}{手机|shǒujī}（　　）{钱|qián}？", "answer": 1, "explanation": {"en": "'多少钱' asks the price."}, "tests": {"word": {"form": "多少", "reading": "duōshao"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0010",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{还|hái}", "{给|gěi}", "{少|shǎo}", "{飞机|fēijī}", "{面条儿|miàntiáor}", "{房间|fángjiān}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0010-1", "stem": "{哥哥|gēge}（　　）{我|wǒ}{买|mǎi}{了|le}{一|yì}{本|běn}{书|shū}。", "answer": 1, "explanation": {"en": "'给我买' means bought it for me."}, "tests": {"word": {"form": "给", "reading": "gěi"}}},
+			{"id": "hsk1-word-bank-0010-2", "stem": "{我|wǒ}{回|huí}（　　）{睡觉|shuìjiào}{了|le}，{明天|míngtiān}{见|jiàn}。", "answer": 5, "explanation": {"en": "'回房间睡觉' means go to one's room to sleep."}, "tests": {"word": {"form": "房间", "reading": "fángjiān"}}},
+			{"id": "hsk1-word-bank-0010-3", "stem": "{九|jiǔ}{点|diǎn}{了|le}，{姐姐|jiějie}（　　）{在|zài}{睡觉|shuìjiào}{呢|ne}。", "answer": 0, "explanation": {"en": "'还在睡觉' means still sleeping at nine."}, "tests": {"word": {"form": "还", "reading": "hái"}}},
+			{"id": "hsk1-word-bank-0010-4", "stem": "{我|wǒ}{不|bú}{会|huì}{做饭|zuò fàn}，{我|wǒ}{只|zhǐ}{会|huì}{做|zuò}（　　）。", "answer": 4, "explanation": {"en": "A simple dish one can 做: 面条儿 'noodles'."}, "tests": {"word": {"form": "面条儿", "reading": "miàntiáor"}}},
+			{"id": "hsk1-word-bank-0010-5", "stem": "{今天|jīntiān}{超市|chāoshì}{里|lǐ}{人|rén}{很|hěn}（　　），{我们|wǒmen}{现在|xiànzài}{去|qù}{吧|ba}。", "answer": 2, "explanation": {"en": "Go now because there are 少 'few' people."}, "tests": {"word": {"form": "少", "reading": "shǎo"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0011",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{新|xīn}", "{对不起|duìbuqǐ}", "{学校|xuéxiào}", "{包子|bāozi}", "{穿|chuān}", "{店|diàn}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0011-1", "stem": "{我|wǒ}{家|jiā}{外边|wàibian}{有|yǒu}{一|yí}{个|gè}{小|xiǎo}（　　），{卖|mài}{水果|shuǐguǒ}{和|hé}{牛奶|niúnǎi}。", "answer": 5, "explanation": {"en": "A place that 卖 fruit and milk: 店 'shop'."}, "tests": {"word": {"form": "店", "reading": "diàn"}}},
+			{"id": "hsk1-word-bank-0011-2", "stem": "{这|zhè}{家|jiā}{店|diàn}{的|de}（　　）{很|hěn}{好吃|hǎochī}，{一|yí}{块|kuài}{钱|qián}{一|yí}{个|gè}。", "answer": 3, "explanation": {"en": "Food sold one by one for one yuan: 包子 'steamed buns'."}, "tests": {"word": {"form": "包子", "reading": "bāozi"}}},
+			{"id": "hsk1-word-bank-0011-3", "stem": "{我|wǒ}{家|jiā}{的|de}{电视|diànshì}{是|shì}（　　）{的|de}，{上|shàng}{个|gè}{星期|xīngqī}{买|mǎi}{的|de}。", "answer": 0, "explanation": {"en": "Bought last week, so the TV is 新 'new'."}, "tests": {"word": {"form": "新", "reading": "xīn"}}},
+			{"id": "hsk1-word-bank-0011-4", "stem": "（　　），{这|zhè}{是|shì}{我|wǒ}{的|de}{椅子|yǐzi}。", "answer": 1, "explanation": {"en": "Politely telling someone they took your seat: 对不起 'excuse me'."}, "tests": {"word": {"form": "对不起", "reading": "duìbuqǐ"}}},
+			{"id": "hsk1-word-bank-0011-5", "stem": "{今天|jīntiān}{你|nǐ}（　　）{的|de}{衣服|yīfu}{真|zhēn}{好看|hǎokàn}！", "answer": 4, "explanation": {"en": "衣服 that you 穿 'wear'."}, "tests": {"word": {"form": "穿", "reading": "chuān"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0012",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{开|kāi}", "{谁|shéi}", "{女儿|nǚ'ér}", "{字|zì}", "{喜欢|xǐhuan}", "{一点儿|yìdiǎnr}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0012-1", "stem": "{爸爸|bàba}（　　）{车|chē}{去|qù}{超市|chāoshì}{了|le}。", "answer": 0, "explanation": {"en": "'开车' means drive the car."}, "tests": {"word": {"form": "开", "reading": "kāi"}}},
+			{"id": "hsk1-word-bank-0012-2", "stem": "{你|nǐ}{多|duō}{吃|chī}（　　），{这|zhè}{是|shì}{我|wǒ}{做|zuò}{的|de}。", "answer": 5, "explanation": {"en": "'多吃一点儿' means have some more."}, "tests": {"word": {"form": "一点儿", "reading": "yìdiǎnr"}}},
+			{"id": "hsk1-word-bank-0012-3", "stem": "{请问|qǐngwèn}，（　　）{是|shì}{王|Wáng}{老师|lǎoshī}？", "answer": 1, "explanation": {"en": "Asking which person is Teacher Wang: '谁是'."}, "tests": {"word": {"form": "谁", "reading": "shéi"}}},
+			{"id": "hsk1-word-bank-0012-4", "stem": "{张|Zhāng}{先生|xiānsheng}{有|yǒu}{一|yí}{个|gè}（　　），{她|tā}{今年|jīnnián}{六|liù}{岁|suì}。", "answer": 2, "explanation": {"en": "A child referred to as 她: 女儿 'daughter'."}, "tests": {"word": {"form": "女儿", "reading": "nǚ'ér"}}},
+			{"id": "hsk1-word-bank-0012-5", "stem": "{我|wǒ}（　　）{吃|chī}{妈妈|māma}{做|zuò}{的|de}{菜|cài}。", "answer": 4, "explanation": {"en": "'喜欢吃' means likes eating Mum's cooking."}, "tests": {"word": {"form": "喜欢", "reading": "xǐhuan"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0013",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{有点儿|yǒudiǎnr}", "{回|huí}", "{水果|shuǐguǒ}", "{半|bàn}", "{老师|lǎoshī}", "{叫|jiào}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0013-1", "stem": "{吃|chī}{了|le}{饭|fàn}，{我们|wǒmen}{再|zài}{吃|chī}{一些|yìxiē}（　　）{吧|ba}。", "answer": 2, "explanation": {"en": "Something eaten after a meal: 水果 'fruit'."}, "tests": {"word": {"form": "水果", "reading": "shuǐguǒ"}}},
+			{"id": "hsk1-word-bank-0013-2", "stem": "{现在|xiànzài}{是|shì}{十|shí}{二|èr}{点|diǎn}（　　），{我们|wǒmen}{去|qù}{吃|chī}{午饭|wǔfàn}{吧|ba}。", "answer": 3, "explanation": {"en": "'十二点半' is half past twelve."}, "tests": {"word": {"form": "半", "reading": "bàn"}}},
+			{"id": "hsk1-word-bank-0013-3", "stem": "{我|wǒ}{儿子|érzi}{中午|zhōngwǔ}{不|bù}（　　）{家|jiā}{吃|chī}{饭|fàn}，{在|zài}{学校|xuéxiào}{吃|chī}。", "answer": 1, "explanation": {"en": "'不回家吃饭' means not going home for lunch."}, "tests": {"word": {"form": "回", "reading": "huí"}}},
+			{"id": "hsk1-word-bank-0013-4", "stem": "{我们|wǒmen}{家|jiā}{的|de}{猫|māo}（　　）{小白|Xiǎobái}。", "answer": 5, "explanation": {"en": "'叫小白' gives the cat's name."}, "tests": {"word": {"form": "叫", "reading": "jiào"}}},
+			{"id": "hsk1-word-bank-0013-5", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}（　　）{小|xiǎo}，{你|nǐ}{有|yǒu}{大|dà}{的|de}{吗|ma}？", "answer": 0, "explanation": {"en": "'有点儿小' means a bit too small."}, "tests": {"word": {"form": "有点儿", "reading": "yǒudiǎnr"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0014",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{饺子|jiǎozi}", "{晚饭|wǎnfàn}", "{电影|diànyǐng}", "{电话|diànhuà}", "{那边|nàbiān}", "{知道|zhīdào}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0014-1", "stem": "{今天|jīntiān}（　　）{我们|wǒmen}{吃|chī}{什么|shénme}？", "answer": 1, "explanation": {"en": "'今天晚饭吃什么' asks what's for dinner."}, "tests": {"word": {"form": "晚饭", "reading": "wǎnfàn"}}},
+			{"id": "hsk1-word-bank-0014-2", "stem": "{你|nǐ}{家|jiā}{的|de}（　　）{是|shì}{多少|duōshao}？", "answer": 3, "explanation": {"en": "'电话是多少' asks for the phone number."}, "tests": {"word": {"form": "电话", "reading": "diànhuà"}}},
+			{"id": "hsk1-word-bank-0014-3", "stem": "{你|nǐ}{看|kàn}，{我|wǒ}{的|de}{车|chē}{在|zài}（　　）。", "answer": 4, "explanation": {"en": "'你看' points to a place: the car is 那边 'over there'."}, "tests": {"word": {"form": "那边", "reading": "nàbiān"}}},
+			{"id": "hsk1-word-bank-0014-4", "stem": "{中午|zhōngwǔ}{我|wǒ}{在|zài}{饭店|fàndiàn}{吃|chī}{了|le}{十|shí}{五|wǔ}{个|gè}（　　）。", "answer": 0, "explanation": {"en": "A food counted by the 个 in a restaurant: 饺子 'dumplings'."}, "tests": {"word": {"form": "饺子", "reading": "jiǎozi"}}},
+			{"id": "hsk1-word-bank-0014-5", "stem": "{你|nǐ}（　　）{他|tā}{住|zhù}{在|zài}{哪儿|nǎr}{吗|ma}？", "answer": 5, "explanation": {"en": "'你知道……吗' asks whether you know."}, "tests": {"word": {"form": "知道", "reading": "zhīdào"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0015",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{妹妹|mèimei}", "{牛奶|niúnǎi}", "{再|zài}", "{觉得|juéde}", "{椅子|yǐzi}", "{第|dì}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0015-1", "stem": "{我|wǒ}（　　）{今年|jīnnián}{十|shí}{岁|suì}，{她|tā}{是|shì}{小学生|xiǎoxuéshēng}。", "answer": 0, "explanation": {"en": "A family member called 她 and aged ten: 妹妹 'younger sister'."}, "tests": {"word": {"form": "妹妹", "reading": "mèimei"}}},
+			{"id": "hsk1-word-bank-0015-2", "stem": "{我|wǒ}{是|shì}{家|jiā}{里|lǐ}{的|de}（　　）{二|èr}{个|gè}{孩子|háizi}。", "answer": 5, "explanation": {"en": "'第二个' means the second one."}, "tests": {"word": {"form": "第", "reading": "dì"}}},
+			{"id": "hsk1-word-bank-0015-3", "stem": "{你|nǐ}（　　）{这|zhè}{个|gè}{菜|cài}{怎么样|zěnmeyàng}？", "answer": 3, "explanation": {"en": "'你觉得……怎么样' asks for an opinion."}, "tests": {"word": {"form": "觉得", "reading": "juéde"}}},
+			{"id": "hsk1-word-bank-0015-4", "stem": "{早上|zǎoshang}{我|wǒ}{给|gěi}{孩子|háizi}{喝|hē}{一点儿|yìdiǎnr}（　　）。", "answer": 1, "explanation": {"en": "A drink given to a child in the morning: 牛奶 'milk'."}, "tests": {"word": {"form": "牛奶", "reading": "niúnǎi"}}},
+			{"id": "hsk1-word-bank-0015-5", "stem": "{这|zhè}{个|gè}{包子|bāozi}{很|hěn}{好吃|hǎochī}，{我|wǒ}{想|xiǎng}（　　）{吃|chī}{一|yí}{个|gè}。", "answer": 2, "explanation": {"en": "'再吃一个' means eat one more."}, "tests": {"word": {"form": "再", "reading": "zài"}}}
+		]
+	},
+	{
+		"id": "hsk1-word-bank-0016",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{小时|xiǎoshí}", "{好听|hǎotīng}", "{大家|dàjiā}", "{写|xiě}", "{超市|chāoshì}", "{菜|cài}"],
+		"questions": [
+			{"id": "hsk1-word-bank-0016-1", "stem": "{你|nǐ}{女儿|nǚ'ér}{唱|chàng}{的|de}{歌|gē}{真|zhēn}（　　）！", "answer": 1, "explanation": {"en": "A song is 好听 'nice to listen to'."}, "tests": {"word": {"form": "好听", "reading": "hǎotīng"}}},
+			{"id": "hsk1-word-bank-0016-2", "stem": "{饭|fàn}{好|hǎo}{了|le}，（　　）{来|lái}{吃|chī}{吧|ba}！", "answer": 2, "explanation": {"en": "Calling everyone to eat: 大家 'everybody'."}, "tests": {"word": {"form": "大家", "reading": "dàjiā"}}},
+			{"id": "hsk1-word-bank-0016-3", "stem": "{哥哥|gēge}{在|zài}{房间|fángjiān}{里|lǐ}（　　）{字|zì}。", "answer": 3, "explanation": {"en": "'写字' means write characters."}, "tests": {"word": {"form": "写", "reading": "xiě"}}},
+			{"id": "hsk1-word-bank-0016-4", "stem": "{我们|wǒmen}{家|jiā}{前|qián}{边|biān}{有|yǒu}{一|yí}{个|gè}{大|dà}（　　），{东西|dōngxi}{很|hěn}{多|duō}。", "answer": 4, "explanation": {"en": "A big place with many 东西: 超市 'supermarket'."}, "tests": {"word": {"form": "超市", "reading": "chāoshì"}}},
+			{"id": "hsk1-word-bank-0016-5", "stem": "{妈妈|māma}{做|zuò}{了|le}{一|yí}{个|gè}（　　）{的|de}{饭|fàn}。", "answer": 0, "explanation": {"en": "'一个小时' tells how long she cooked."}, "tests": {"word": {"form": "小时", "reading": "xiǎoshí"}}}
+		]
+	}
+]

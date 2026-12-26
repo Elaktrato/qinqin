@@ -1,0 +1,11 @@
+{
+  "id": "ko-travel",
+  "name": "Travel Korean",
+  "version": "1.0",
+  "type": "course",
+  "language": "ko",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Travel Korean: a specialised course (notes, word selection, sentences and dialogues) written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "course-json",
+  "notice": "Travel Korean, a specialised course beside the Korean course, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course teaches the Korean a traveller in Korea needs (polite 해요체, with the formal 합쇼체 of staff), with explanations in English and German. It holds its own explanation notes, the words it chose for each unit, sentences to build and short dialogues with their translations. The words are looked up in the dictionary installed on each server; it copies no level list. It reuses twelve lessons of the bundled ko-grammar pack (ko-grammar-de in German).\n\nThe course was reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

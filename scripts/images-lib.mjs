@@ -234,7 +234,8 @@ export function picturesFor(mapRows, concepts) {
 // ---- the two packs
 
 const UNICODE_NOTICE =
-	'The word-to-picture mapping uses the Unicode CLDR emoji annotations (Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt)) and the English glosses of CC-CEDICT and JMdict.';
+	'The word-to-picture mapping uses the Unicode CLDR emoji annotations (Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt)) and the English glosses of CC-CEDICT and JMdict; ' +
+	'the words of the other study languages are keys or headwords of their dictionaries (Basic Korean Dictionary entry numbers, CC BY-SA 2.0 KR; OpenRussian; English and German Wiktionary; qinqin\'s AI word packs, CC BY-SA 4.0) with reviewed picks.';
 
 /** What differs between the two packs. */
 export const SPECS = {
@@ -257,7 +258,8 @@ export const SPECS = {
 		notice:
 			'Pictures: [Mulberry Symbols](https://mulberrysymbols.org) 3.6.1 by Steve Lee, in colour and unmodified; only the pictures some word uses are included, and only for words the OpenMoji pack has no picture for. ' +
 			'The pictures and this pack are shared under CC BY-SA 4.0 ([legal code](https://creativecommons.org/licenses/by-sa/4.0/)).\n\n' +
-			'The word-to-picture mapping uses the English glosses of CC-CEDICT and JMdict and the English names of the symbols.',
+			'The word-to-picture mapping uses the English glosses of CC-CEDICT and JMdict and the English names of the symbols; ' +
+			'the words of the other study languages are keys or headwords of their dictionaries (Basic Korean Dictionary entry numbers, CC BY-SA 2.0 KR; OpenRussian; English and German Wiktionary; qinqin\'s AI word packs, CC BY-SA 4.0) with reviewed picks.',
 		fileOf: (c) => `EN-symbols/${c.file}.svg`
 	}
 };

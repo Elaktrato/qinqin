@@ -1,6 +1,6 @@
 {
- "_doc": "The feeds the reader suggests (docs/contracts/library/feeds.json, docs/wiki/Reader.md#news-and-feeds): news and reading sites in Chinese, Japanese, German, Russian and European Portuguese, easy to hard. level is beginner (about HSK 1-3, JLPT N5-N4, CEFR A1-A2), intermediate (HSK 4-5, N3, B1-B2) or advanced (HSK 6 and up, N2-N1, C1 and up); levelHint is the site's own range, shown as written. Only addresses are shipped: every article is fetched by the learner's server when they open it. Check them with QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive (from server/).",
- "checked": "2026-12-22",
+ "_doc": "The feeds the reader suggests (docs/contracts/library/feeds.json, docs/wiki/Reader.md#news-and-feeds): news and reading sites in Chinese, Japanese, German, Russian, European Portuguese, Malay, Lithuanian, British English and the French of France, easy to hard. level is beginner (about HSK 1-3, JLPT N5-N4, CEFR A1-A2), intermediate (HSK 4-5, N3, B1-B2) or advanced (HSK 6 and up, N2-N1, C1 and up); levelHint is the site's own range, shown as written. Only addresses are shipped: every article is fetched by the learner's server when they open it. Check them with QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive (from server/).",
+ "checked": "2026-12-23",
  "feeds": [
   {
    "id": "chinese-in-levels",
@@ -55,6 +55,15 @@
    "language": "ja",
    "level": "advanced",
    "levelHint": "N1"
+  },
+  {
+   "id": "nachrichtenleicht",
+   "name": "nachrichtenleicht",
+   "url": "https://www.nachrichtenleicht.de/nachrichten-leicht-startseite-100.rss",
+   "siteUrl": "https://www.nachrichtenleicht.de/",
+   "language": "de",
+   "level": "beginner",
+   "levelHint": "A2 (Einfache Sprache)"
   },
   {
    "id": "dw-top-thema",
@@ -125,6 +134,87 @@
    "url": "https://www.rtp.pt/noticias/rss",
    "siteUrl": "https://www.rtp.pt/noticias/",
    "language": "pt",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "kosmo",
+   "name": "Kosmo!",
+   "url": "https://www.kosmo.com.my/feed/",
+   "siteUrl": "https://www.kosmo.com.my/",
+   "language": "ms",
+   "level": "intermediate",
+   "levelHint": "B1–B2"
+  },
+  {
+   "id": "utusan-malaysia",
+   "name": "Utusan Malaysia",
+   "url": "https://www.utusan.com.my/feed/",
+   "siteUrl": "https://www.utusan.com.my/",
+   "language": "ms",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "15min",
+   "name": "15min",
+   "url": "https://www.15min.lt/rss",
+   "siteUrl": "https://www.15min.lt/",
+   "language": "lt",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "bernardinai",
+   "name": "Bernardinai.lt",
+   "url": "https://www.bernardinai.lt/feed/",
+   "siteUrl": "https://www.bernardinai.lt/",
+   "language": "lt",
+   "level": "advanced",
+   "levelHint": "C1+"
+  },
+  {
+   "id": "bbc-6-minute-english",
+   "name": "BBC Learning English: 6 Minute English",
+   "url": "https://feeds.bbci.co.uk/learningenglish/english/features/6-minute-english/rss",
+   "siteUrl": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+   "language": "en",
+   "level": "intermediate",
+   "levelHint": "B1–B2"
+  },
+  {
+   "id": "bbc-news",
+   "name": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/rss.xml",
+   "siteUrl": "https://www.bbc.co.uk/news",
+   "language": "en",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "rfi-francais-facile",
+   "name": "RFI Journal en français facile",
+   "url": "https://www.rfi.fr/fr/podcasts/journal-fran%C3%A7ais-facile/podcast",
+   "siteUrl": "https://francaisfacile.rfi.fr/",
+   "language": "fr",
+   "level": "intermediate",
+   "levelHint": "A2–B1"
+  },
+  {
+   "id": "france24-fr",
+   "name": "France 24",
+   "url": "https://www.france24.com/fr/rss",
+   "siteUrl": "https://www.france24.com/fr/",
+   "language": "fr",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "franceinfo",
+   "name": "franceinfo",
+   "url": "https://www.francetvinfo.fr/titres.rss",
+   "siteUrl": "https://www.francetvinfo.fr/",
+   "language": "fr",
    "level": "advanced",
    "levelHint": "B2–C1"
   }

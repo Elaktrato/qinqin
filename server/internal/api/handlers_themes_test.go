@@ -87,10 +87,10 @@ func TestListThemes(t *testing.T) {
 	for i, p := range want.BuiltinPacks {
 		gp := got.Packs[i]
 		// The full licence text of a built-in pack, its embedded LICENSE.
-		// The qinqin packs are CC BY 4.0 (#217), the third-party palettes MIT.
+		// The qinqin packs are CC BY-SA 4.0 (#217), the third-party palettes MIT.
 		wantText, wantLic := "Permission is hereby granted", "MIT"
 		if strings.HasPrefix(p.PackID, "qinqin") {
-			wantText, wantLic = "Attribution 4.0 International", "CC-BY-4.0"
+			wantText, wantLic = "Attribution-ShareAlike 4.0 International", "CC-BY-SA-4.0"
 		}
 		if gp.LicenseText != builtin[i].License || !strings.Contains(gp.LicenseText, wantText) {
 			t.Errorf("pack %s licenseText = %q", gp.PackID, gp.LicenseText)

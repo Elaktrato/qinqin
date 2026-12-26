@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badgeScheme, badgeSchemeParts } from './badgeText';
+import { badgeScheme, badgeSchemeParts, shortScheme } from './badgeText';
 
 describe('badgeScheme', () => {
 	it('turns a parenthesised qualifier into a plain one', () => {
@@ -18,6 +18,9 @@ describe('badgeScheme', () => {
 		expect(badgeScheme('My own list')).toBe('My own list');
 		expect(badgeScheme('  Jōyō  ')).toBe('Jōyō');
 		expect(badgeScheme('HSK mini (sample) list')).toBe('HSK mini (sample) list');
+		expect(badgeScheme('OpenRussian levels (not official ТРКИ levels)')).toBe(
+			'OpenRussian levels (not official ТРКИ levels)'
+		);
 	});
 });
 
@@ -32,5 +35,17 @@ describe('badgeSchemeParts', () => {
 	it('has no qualifier for any other scheme name', () => {
 		expect(badgeSchemeParts('JLPT (vocabulary)')).toEqual({ base: 'JLPT vocabulary', qualifier: null });
 		expect(badgeSchemeParts('My own list')).toEqual({ base: 'My own list', qualifier: null });
+	});
+});
+
+describe('shortScheme', () => {
+	it('gives a level pack with a long manifest name its short name, and keeps every other name', () => {
+		expect(shortScheme('Korean levels (Basic Korean Dictionary, not TOPIK)')).toBe('Korean');
+		expect(badgeScheme('Korean levels (Basic Korean Dictionary, not TOPIK) ')).toBe('Korean');
+		expect(shortScheme('Lithuanian levels, estimated (not official)')).toBe('Lithuanian');
+		expect(shortScheme('HSK 3.0 (words)')).toBe('HSK 3.0 (words)');
+		expect(shortScheme('OpenRussian levels (not official ТРКИ levels)')).toBe(
+			'OpenRussian levels (not official ТРКИ levels)'
+		);
 	});
 });

@@ -13,12 +13,19 @@ import type { SetupWrite } from './setup';
 
 export interface SetupDeps {
 	createWorkspace(language: string): Promise<Workspace>;
+	/**
+	 * Deletes a workspace of a language not picked when it holds nothing; the server checks every table in the
+	 * delete's transaction and refuses (throws) when it holds anything.
+	 */
+	deleteIfEmpty(workspace: number): Promise<void>;
 	/** Stores the account's interface language and reloads the app in it (false: it could not switch here). */
 	setAppLanguage(language: string): Promise<boolean>;
 	/** The declarable schemes of a language, the first one's levels. */
 	levelsOf(language: string): Promise<{ scheme: Scheme; data: SchemeLevels } | null>;
 	knownIds(workspace: number): Promise<ReadonlySet<number>>;
 	setKnown(workspace: number, ids: readonly number[], batch: KnownBatch): Promise<void>;
+	/** Notes on the workspace that Setup asked where it starts (the workspace-settings key START_ASKED_KEY). */
+	markStartAsked(workspace: number): Promise<void>;
 	saveGoal(workspace: number, row: NonNullable<ReturnType<typeof goalRow>>): Promise<void>;
 	/** Turns the reminder on for this device (the Android shell's own notifications). */
 	remind(time: string): Promise<void>;
@@ -79,6 +86,9 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 				if (ids.length > 0) await deps.setKnown(w.workspace, ids, batch);
 				break;
 			}
+			case 'startAsked':
+				await deps.markStartAsked(w.workspace);
+				break;
 			case 'goal': {
 				const row = goalRow(w.minutes, deps.today());
 				if (row !== null) await deps.saveGoal(w.workspace, row);
@@ -107,7 +117,10 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 	return out;
 }
 
-/** The first declarable scheme of a language and its levels (Settings → What you already know offers the same first). */
+/**
+ * The first declarable scheme of a language (a word scheme before a character one) and its levels (Settings → What
+ * you already know offers the same first).
+ */
 export async function firstSchemeLevels(
 	language: string,
 	load: (scheme: Scheme) => Promise<SchemeLevels>,

@@ -84,6 +84,7 @@ function open(settings: Record<string, unknown> = {}, events: StudyEvent[] = [])
 			'POST /api/drills/conjugation/words': { words: [TABERU] },
 			// The counter drills (#179): nothing to count here.
 			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] },
 			'GET /api/drills/counters': { counters: [] }
 		}
 	});
@@ -113,9 +114,9 @@ describe('the conjugation drill', () => {
 	it('is listed for Japanese with one item per word and family switched on', async () => {
 		open();
 		show('');
-		expect(await screen.findByRole('link', { name: /^Conjugation/ })).toBeTruthy();
+		const link = await screen.findByRole('link', { name: /^Conjugation/ });
 		// The five beginner families of 食べる.
-		expect(screen.getByText('5 new')).toBeTruthy();
+		expect(within(link).getByText('5 new')).toBeTruthy();
 	});
 
 	it('asks a new item to be recognised; a right form name is Good', async () => {

@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b1-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein Bus, den die Nachbarn fahren\n\nIn Waldbrunn, einem Dorf mit 1.800 Einwohnern, fuhr bis vor fünf Jahren nur zweimal am Tag ein Bus in die nächste Stadt. Wer kein Auto hatte, musste oft Nachbarn oder Verwandte um Hilfe bitten. Heute ist das anders: Von Montag bis Freitag fährt jede Stunde ein kleiner weißer Bus mit acht Sitzplätzen durch das Dorf und in die Stadt. Am Steuer sitzen keine Profis, sondern Freiwillige aus dem Ort.\n\nDie Idee hatte Werner Stahl, ein früherer Lehrer. „Meine Nachbarin konnte nach einer Operation nicht mehr Auto fahren“, erzählt der 70-Jährige. „Plötzlich musste sie für jeden Arztbesuch ein Taxi bezahlen. Da habe ich gedacht: Das muss auch anders gehen.“ Zusammen mit dem Bürgermeister gründete er einen Verein. Den Bus bezahlte zum größten Teil das Bundesland, den Rest haben Firmen aus der Gegend gespendet.\n\nHeute gehören 22 Fahrerinnen und Fahrer zum Team. Jeder fährt ungefähr zweimal im Monat einen halben Tag. Einen besonderen Führerschein braucht man für den kleinen Bus nicht, aber alle müssen einen Erste-Hilfe-Kurs machen und regelmäßig zum Arzt gehen. Geld bekommen die Fahrer nicht. „Dafür höre ich jeden Tag ein Dankeschön“, sagt Fahrerin Ute Krause. Eine Fahrt kostet 1,50 Euro, Kinder unter sechs Jahren fahren kostenlos.\n\nProbleme gibt es trotzdem. Weil viele Fahrer schon über 65 sind, sucht der Verein dringend jüngere Leute. Und am Wochenende fährt der Bus bis jetzt gar nicht, weil sich dafür nicht genug Freiwillige finden.\n\nFür viele Fahrgäste ist der Bus mehr als ein Verkehrsmittel. Die 84-jährige Gertrud Lenz fährt jeden Donnerstag zum Markt in die Stadt. „Im Bus erfahre ich alles, was im Dorf passiert“, sagt sie und lacht. „Das ist besser als jede Zeitung.“ Auch Schüler nutzen den Bus gern, wenn sie nachmittags zum Sport oder zur Musikschule wollen.\n\nFahrgäste brauchen keine Anmeldung, sie warten einfach an einer der zwölf Haltestellen. Wer selbst fahren möchte, kann am 3. Mai zu einem Informationsabend ins Rathaus kommen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0001-1",
+				"stem": "Warum hat Werner Stahl den Bürgerbus gegründet?",
+				"choices": [
+					"Er wollte selbst nicht mehr Auto fahren.",
+					"Seine Nachbarin musste teure Taxis zahlen.",
+					"Der Bürgermeister hatte ihn darum gebeten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His neighbour could no longer drive and suddenly had to pay for a taxi for every visit to the doctor. The mayor only helped him found the club.",
+					"hr": "Njegova susjeda više nije mogla voziti i odjednom je za svaki odlazak liječniku morala plaćati taksi. Gradonačelnik mu je samo pomogao osnovati udrugu."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-2",
+				"stem": "Wer hat den Bus bezahlt?",
+				"choices": [
+					"Vor allem das Land, dazu einige Firmen.",
+					"Die Fahrgäste mit ihren Fahrkarten.",
+					"Werner Stahl und seine Nachbarn."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Den Bus bezahlte zum größten Teil das Bundesland, den Rest haben Firmen aus der Gegend gespendet.“",
+					"hr": "„Den Bus bezahlte zum größten Teil das Bundesland, den Rest haben Firmen aus der Gegend gespendet.” (Autobus je većinom platila savezna pokrajina, a ostatak su donirale tvrtke.)"
+				}
+			},
+			{
+				"id": "b1-long-text-0001-3",
+				"stem": "Was müssen die Fahrerinnen und Fahrer tun?",
+				"choices": [
+					"Einen Busführerschein machen.",
+					"Jede Woche einen ganzen Tag fahren.",
+					"Lernen, wie man bei Unfällen hilft."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "All drivers must take a first-aid course („Erste-Hilfe-Kurs“). No special licence is needed, and they drive about twice a month.",
+					"hr": "Svi vozači moraju završiti tečaj prve pomoći („Erste-Hilfe-Kurs”). Posebna vozačka dozvola nije potrebna, a voze otprilike dvaput mjesečno."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-4",
+				"stem": "Welches Problem hat der Verein?",
+				"choices": [
+					"Der Bus ist am Wochenende zu voll.",
+					"Es fehlen jüngere Freiwillige.",
+					"Viele finden die Fahrt zu teuer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Many drivers are over 65, so the club urgently needs younger people. At weekends the bus does not run at all.",
+					"hr": "Mnogi vozači imaju više od 65 godina, pa udruga hitno traži mlađe ljude. Vikendom autobus uopće ne vozi."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-5",
+				"stem": "Warum fährt Gertrud Lenz gern mit dem Bus?",
+				"choices": [
+					"Sie hört dort Neues aus dem Dorf.",
+					"Sie kann dort in Ruhe Zeitung lesen.",
+					"Sie darf dort kostenlos mitfahren."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says: „Im Bus erfahre ich alles, was im Dorf passiert.“ The bus is better than a newspaper for her.",
+					"hr": "Kaže: „Im Bus erfahre ich alles, was im Dorf passiert.” (U autobusu saznam sve što se događa u selu.) Za nju je to bolje od novina."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vom Schreibtisch hinters Lenkrad\n\nMerve Yıldız (29) hat sechs Jahre als Bürokauffrau bei einer Versicherung gearbeitet. Seit einem Jahr fährt sie Linienbus in Kassel. Wir haben mit ihr gesprochen.\n\nFrau Yıldız, warum haben Sie Ihren Beruf gewechselt?\nIch saß den ganzen Tag vor dem Bildschirm und hatte das Gefühl, dass niemand meine Arbeit sieht. Außerdem hatte ich ständig Rückenschmerzen. Als ich dann eine Anzeige der Verkehrsbetriebe gelesen habe, habe ich mich sofort beworben. Die Firma suchte dringend Fahrer und hat die Ausbildung bezahlt.\n\nWie lange hat die Ausbildung gedauert?\nEtwa vier Monate. Ich musste den Busführerschein machen und viel über Technik und Sicherheit lernen. Die Prüfung war nicht leicht, besonders der theoretische Teil. Danach bin ich zwei Wochen lang mit einem erfahrenen Kollegen gefahren, bevor ich allein fahren durfte.\n\nWas gefällt Ihnen an der Arbeit?\nIch bin den ganzen Tag unterwegs und sehe die Stadt zu allen Jahreszeiten. Und ich habe Kontakt zu Menschen. Viele Fahrgäste kenne ich inzwischen. Eine ältere Dame bringt mir manchmal sogar Kekse mit.\n\nGibt es auch schwierige Seiten?\nNatürlich. Die Arbeitszeiten sind unregelmäßig. Manchmal beginnt meine Schicht um halb fünf am Morgen, manchmal bin ich erst nach Mitternacht fertig. Für mein Privatleben ist das nicht immer einfach. Und im Berufsverkehr braucht man gute Nerven, zum Beispiel wenn Autos in zweiter Reihe parken oder Fahrgäste unfreundlich sind, weil der Bus Verspätung hat.\n\nSind die Fahrgäste überrascht, wenn eine junge Frau am Steuer sitzt?\nAm Anfang manchmal. Ein Mann hat mich einmal gefragt, ob ich wirklich die Fahrerin bin. Aber heute arbeiten in unserem Betrieb schon über vierzig Frauen als Fahrerinnen. Das ist ganz normal geworden.\n\nWürden Sie den Schritt wieder machen?\nAuf jeden Fall. Ich verdiene zwar etwas weniger als früher, aber ich bin viel zufriedener. Und meine Rückenschmerzen sind fast weg, obwohl ich auch jetzt viel sitze. Ich glaube, das liegt daran, dass ich weniger Stress habe. Wer sich für den Beruf interessiert, kann übrigens einen Tag bei uns mitfahren. Das bietet unser Betrieb an."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0002-1",
+				"stem": "Warum hat Merve ihren alten Beruf aufgegeben?",
+				"choices": [
+					"Ihre Versicherung hat ihr nach sechs Jahren gekündigt.",
+					"Ihr Rücken tat oft weh, und ihre Arbeit war für andere kaum sichtbar.",
+					"Sie wollte in einem neuen Beruf mehr Geld verdienen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Merve felt „dass niemand meine Arbeit sieht“ and had „ständig Rückenschmerzen“. She now earns less, so money was not the reason.",
+					"hr": "Merve je imala osjećaj „dass niemand meine Arbeit sieht“ i „ständig Rückenschmerzen“. Sada zarađuje manje, pa novac nije bio razlog."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-2",
+				"stem": "Was passierte nach Merves Prüfung?",
+				"choices": [
+					"Sie durfte vom ersten Tag an allein fahren.",
+					"Sie musste den theoretischen Teil noch einmal machen.",
+					"Sie fuhr zuerst eine Zeit lang mit einem Kollegen zusammen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the exam she drove for two weeks „mit einem erfahrenen Kollegen“ before she was allowed to drive alone.",
+					"hr": "Nakon ispita dva je tjedna vozila „mit einem erfahrenen Kollegen“ prije nego što je smjela voziti sama."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-3",
+				"stem": "Was gefällt Merve an ihrer Arbeit?",
+				"choices": [
+					"Sie hat jeden Tag die gleichen Arbeitszeiten.",
+					"Sie hat viel Kontakt mit Menschen.",
+					"Sie muss nie vor dem Mittag anfangen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She likes being out all day „und ich habe Kontakt zu Menschen“. Her working hours are irregular and can start at half past four.",
+					"hr": "Sviđa joj se što je cijeli dan vani „und ich habe Kontakt zu Menschen“. Radno vrijeme joj je neredovito i može početi u pola pet."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-4",
+				"stem": "Was findet Merve an ihrem Beruf schwierig?",
+				"choices": [
+					"Ihre Arbeitszeiten wechseln oft.",
+					"Viele Kollegen akzeptieren keine Frauen.",
+					"Die Fahrgäste bringen ihr zu viele Geschenke."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Die Arbeitszeiten sind unregelmäßig“: sometimes she starts at 4:30, sometimes she finishes after midnight.",
+					"hr": "„Die Arbeitszeiten sind unregelmäßig“: ponekad počinje u 4:30, a ponekad završava tek iza ponoći."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-5",
+				"stem": "Was meint Merve heute über ihren Berufswechsel?",
+				"choices": [
+					"Sie ist froh darüber, obwohl sie weniger verdient.",
+					"Sie bereut ihn, weil sie jetzt weniger Geld hat.",
+					"Sie möchte bald wieder in einem Büro arbeiten."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She would do it again: „Ich verdiene zwar etwas weniger als früher, aber ich bin viel zufriedener.“",
+					"hr": "Ponovno bi to učinila: „Ich verdiene zwar etwas weniger als früher, aber ich bin viel zufriedener.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein Jahr ohne Auto – mein Fazit\n\nVor genau einem Jahr haben wir unser Auto verkauft. Damals hielten uns viele Freunde für verrückt: eine Familie mit zwei Kindern, ohne eigenes Auto? Heute kann ich sagen: Es funktioniert besser, als ich gedacht hatte. Aber nicht immer.\n\nWarum haben wir es überhaupt gemacht? Der Hauptgrund war ehrlich gesagt nicht die Umwelt, sondern das Geld. Als ich einmal alle Kosten zusammengerechnet habe – Versicherung, Steuer, Reparaturen, Benzin, Parkplatz –, war ich geschockt. Über 300 Euro im Monat für ein Auto, das die meiste Zeit vor dem Haus stand!\n\nIm Alltag vermissen wir das Auto kaum. Ich fahre mit dem Fahrrad ins Büro, das sind nur sechs Kilometer. Meine Frau nimmt die Straßenbahn. Die Kinder gehen zu Fuß zur Schule, was sie anfangs gar nicht toll fanden. Inzwischen treffen sie unterwegs ihre Freunde und wollen gar nicht mehr gebracht werden.\n\nFür größere Einkäufe haben wir einen Fahrradanhänger gekauft. Darin haben problemlos vier Getränkekisten Platz. Und wenn wir doch einmal ein Auto brauchen, zum Beispiel für einen Besuch bei den Großeltern auf dem Land, leihen wir uns eins beim Carsharing. Das kostet für einen Tag etwa 60 Euro. Das klingt viel, aber wir brauchen es nur ungefähr einmal im Monat.\n\nNatürlich gibt es auch Nachteile. Bei Regen mit dem Rad zu fahren, macht keinen Spaß. Und spontan am Sonntag an einen See zu fahren, ist schwieriger geworden, weil die Busse dorthin am Wochenende nur alle zwei Stunden fahren. Einmal mussten wir deshalb über eine Stunde an einer Haltestelle warten, und die Kinder hatten ziemlich schlechte Laune.\n\nWürde ich es anderen empfehlen? Das hängt davon ab, wo man wohnt. In der Stadt, mit guten Verbindungen, auf jeden Fall. Wer auf dem Dorf lebt, wird ohne Auto wahrscheinlich große Probleme haben. Für uns jedenfalls steht fest: Ein eigenes Auto kaufen wir so schnell nicht wieder. Mit dem gesparten Geld haben wir übrigens einen schönen Urlaub an der Ostsee bezahlt – natürlich sind wir mit dem Zug hingefahren."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0003-1",
+				"stem": "Warum hat die Familie ihr Auto verkauft?",
+				"choices": [
+					"Das Auto hat sie zu viel gekostet.",
+					"Sie wollten vor allem etwas für die Umwelt tun.",
+					"Das Auto musste ständig in die Werkstatt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says the main reason was „nicht die Umwelt, sondern das Geld“: over 300 euros a month.",
+					"hr": "Autor kaže da glavni razlog nije bio okoliš: „nicht die Umwelt, sondern das Geld“, više od 300 eura mjesečno."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-2",
+				"stem": "Wie finden die Kinder ihren Schulweg heute?",
+				"choices": [
+					"Sie gehen gern zu Fuß, weil sie dabei Freunde treffen.",
+					"Sie würden lieber mit der Straßenbahn fahren.",
+					"Sie möchten wieder mit dem Auto gebracht werden."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At first they did not like it, but now „treffen sie unterwegs ihre Freunde und wollen gar nicht mehr gebracht werden“.",
+					"hr": "Isprva im se nije sviđalo, ali sada „treffen sie unterwegs ihre Freunde und wollen gar nicht mehr gebracht werden“."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-3",
+				"stem": "Wann leiht sich die Familie ein Auto?",
+				"choices": [
+					"Wenn sie Getränke für die Woche einkaufen.",
+					"Wenn es morgens stark regnet.",
+					"Wenn sie die Großeltern auf dem Land besuchen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They use car sharing „für einen Besuch bei den Großeltern auf dem Land“. For shopping they use a bike trailer.",
+					"hr": "Dijeljeni auto koriste „für einen Besuch bei den Großeltern auf dem Land“. Za kupovinu imaju prikolicu za bicikl."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-4",
+				"stem": "Welchen Nachteil nennt der Autor?",
+				"choices": [
+					"Am Wochenende kann man kein Carsharing-Auto leihen.",
+					"Die Straßenbahn fährt nicht bis zu seinem Büro.",
+					"Am Wochenende kommt man nur schlecht zum See."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Going to a lake on Sunday is harder „weil die Busse dorthin am Wochenende nur alle zwei Stunden fahren“.",
+					"hr": "Nedjeljni izlet na jezero teži je „weil die Busse dorthin am Wochenende nur alle zwei Stunden fahren“."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-5",
+				"stem": "Was meint der Autor?",
+				"choices": [
+					"Ein Leben ohne Auto passt vor allem zu Menschen in der Stadt.",
+					"Jede Familie sollte ihr Auto so bald wie möglich verkaufen.",
+					"Auf dem Dorf ist ein Leben ohne Auto leichter als in der Stadt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says it depends on where you live: in the city „auf jeden Fall“, but in a village there will probably be big problems.",
+					"hr": "Kaže da to ovisi o tome gdje živiš: u gradu „auf jeden Fall“, a na selu će vjerojatno biti velikih problema."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hausordnung – Studentenwohnheim Am Mühlbach\n\nLiebe Bewohnerinnen und Bewohner,\n\nin unserem Haus leben über 120 junge Menschen aus mehr als 30 Ländern. Damit das Zusammenleben gut funktioniert, bitten wir Sie, die folgenden Regeln zu beachten.\n\nRuhe\nZwischen 22 und 7 Uhr muss es im ganzen Haus ruhig sein. Wenn Sie eine Party feiern möchten, ist das im Gemeinschaftsraum im Erdgeschoss möglich. Melden Sie die Feier spätestens eine Woche vorher beim Hausmeister an. Die Party muss um Mitternacht zu Ende sein.\n\nKüchen\nAuf jeder Etage gibt es eine Gemeinschaftsküche. Bitte spülen Sie Ihr Geschirr direkt nach dem Essen und lassen Sie es nicht stehen. Lebensmittel im Kühlschrank sollen mit Namen und Datum beschriftet sein. Einmal pro Monat, immer am letzten Freitag, wird der Kühlschrank geleert. Was dann keinen Namen hat, wird weggeworfen.\n\nMüll\nBitte trennen Sie Ihren Müll: Papier, Verpackungen, Glas und Restmüll. Die Container stehen im Hof hinter dem Fahrradkeller. Biomüll kommt in die braunen Tonnen neben dem Eingang.\n\nBesuch\nGäste sind herzlich willkommen. Wenn ein Gast länger als drei Nächte bleibt, muss er bei der Verwaltung angemeldet werden. Länger als zwei Wochen dürfen Gäste nicht im Wohnheim übernachten.\n\nFahrräder\nFahrräder dürfen nicht im Treppenhaus oder in den Zimmern stehen. Dafür gibt es den Fahrradkeller. Den Schlüssel bekommen Sie gegen 10 Euro Pfand bei der Verwaltung.\n\nWaschraum\nDie Waschmaschinen im Keller können von 7 bis 22 Uhr benutzt werden. Bitte nehmen Sie Ihre Wäsche gleich aus der Maschine, wenn sie fertig ist, damit andere nicht warten müssen.\n\nReparaturen\nWenn in Ihrem Zimmer etwas kaputt ist, schreiben Sie bitte eine E-Mail an den Hausmeister, Herrn Lewandowski. In dringenden Fällen, zum Beispiel wenn Wasser aus einer Leitung läuft, rufen Sie ihn direkt an. Seine Nummer hängt am Eingang. Bitte versuchen Sie nicht, größere Reparaturen selbst zu machen.\n\nWer sich mehrmals nicht an diese Regeln hält, bekommt zuerst eine schriftliche Warnung. Im schlimmsten Fall kann der Mietvertrag gekündigt werden.\n\nWir wünschen Ihnen eine schöne Zeit bei uns!\nIhre Wohnheimverwaltung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0004-1",
+				"stem": "Was muss man tun, wenn man eine Party feiern möchte?",
+				"choices": [
+					"Man darf sie bis Mitternacht im eigenen Zimmer feiern.",
+					"Man muss am Tag vorher alle Nachbarn fragen.",
+					"Man muss sie rechtzeitig beim Hausmeister anmelden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Parties are possible in the common room; „Melden Sie die Feier spätestens eine Woche vorher beim Hausmeister an.“",
+					"hr": "Zabave su moguće u zajedničkoj prostoriji; „Melden Sie die Feier spätestens eine Woche vorher beim Hausmeister an.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0004-2",
+				"stem": "Was passiert am letzten Freitag im Monat?",
+				"choices": [
+					"Alle Bewohner putzen gemeinsam die Küchen auf ihrer Etage.",
+					"Essen im Kühlschrank ohne Namen landet im Müll.",
+					"Die Container im Hof werden vom Hausmeister geleert."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On the last Friday the fridge is emptied: „Was dann keinen Namen hat, wird weggeworfen.“",
+					"hr": "Zadnjeg petka u mjesecu prazni se hladnjak: „Was dann keinen Namen hat, wird weggeworfen.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0004-3",
+				"stem": "Ein Freund möchte fünf Nächte bei Ihnen übernachten. Was gilt?",
+				"choices": [
+					"Er kann ohne Anmeldung bis zu zwei Wochen bleiben.",
+					"Er darf nicht bleiben, weil nur drei Nächte erlaubt sind.",
+					"Sie müssen ihn bei der Verwaltung anmelden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A guest who stays „länger als drei Nächte“ must be registered. Guests may stay up to two weeks, but only with registration after three nights.",
+					"hr": "Gost koji ostaje „länger als drei Nächte“ mora se prijaviti. Gosti smiju ostati do dva tjedna, ali nakon tri noći uz prijavu."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-4",
+				"stem": "Wo sollen die Bewohner ihre Fahrräder abstellen?",
+				"choices": [
+					"Im Hof neben den Containern.",
+					"In einem besonderen Raum im Keller.",
+					"Im Treppenhaus vor ihrer Tür."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bikes may not stand in the stairwell or rooms: „Dafür gibt es den Fahrradkeller.“",
+					"hr": "Bicikli ne smiju stajati na stubištu ni u sobama: „Dafür gibt es den Fahrradkeller.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0004-5",
+				"stem": "Was sollen die Bewohner tun, wenn in ihrem Zimmer etwas kaputt ist?",
+				"choices": [
+					"Es selbst reparieren und die Rechnung schicken.",
+					"Dem Hausmeister Bescheid sagen.",
+					"Bei der Verwaltung einen neuen Vertrag unterschreiben."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They should write an e-mail to the caretaker, or call him if it is urgent; they should not do bigger repairs themselves.",
+					"hr": "Trebaju poslati e-mail domaru ili ga nazvati ako je hitno; veće popravke ne smiju raditi sami."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tomaten über den Dächern der Stadt\n\nWer im Zentrum von Bielefeld mit dem Aufzug des alten Parkhauses in der Friedrichstraße ganz nach oben fährt, erlebt eine Überraschung: Statt Autos stehen hier über hundert Holzkisten mit Tomaten, Salat, Kräutern und Erdbeeren. Seit zwei Jahren gibt es auf dem obersten Deck einen Gemeinschaftsgarten.\n\nDie Idee hatte Leyla Demir, eine Lehrerin aus dem Viertel. „Hier in der Gegend wohnen fast alle in Mietwohnungen ohne Garten oder Balkon“, erklärt sie. „Gleichzeitig stand das oberste Deck des Parkhauses fast immer leer, weil die Autofahrer lieber weiter unten parken.“ Sie schrieb einen Brief an die Stadt, und nach einigen Monaten bekam sie die Erlaubnis, die Fläche zu nutzen. Miete muss der Verein nicht bezahlen.\n\nHeute gärtnern hier rund 60 Menschen, darunter Familien, Studenten und Rentner. Jedes Mitglied bekommt eine eigene Kiste, zahlt 20 Euro im Jahr und darf alles behalten, was darin wächst. Daneben gibt es einige Beete, um die sich alle gemeinsam kümmern. Was dort geerntet wird, bekommt eine Kita in der Nähe.\n\nLeicht ist das Gärtnern auf dem Dach nicht. Im Sommer wird es auf dem Beton sehr heiß, und die Pflanzen brauchen viel Wasser. Weil es oben keinen Wasseranschluss gibt, sammelt der Verein Regenwasser in großen Tanks. In trockenen Wochen reicht das aber nicht, dann muss das Wasser in Kanistern nach oben gebracht werden. „Das ist anstrengend, aber man lernt seine Nachbarn dabei sehr gut kennen“, sagt Leyla und lacht.\n\nAuch Andrzej Nowak, 71, ist von Anfang an dabei. Früher hatte er einen großen Garten in Polen. „Als ich nach Deutschland gezogen bin, habe ich die Arbeit mit der Erde sehr vermisst“, erzählt er. Inzwischen gibt er den jüngeren Mitgliedern Tipps, wann man was pflanzen sollte und wie man Schnecken von den Salatköpfen fernhält.\n\nIm Moment stehen über 40 Namen auf der Warteliste. Der Verein möchte deshalb im nächsten Jahr auch auf einem zweiten Parkhaus einen Garten anlegen. Die Gespräche mit dem Besitzer laufen bereits."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0005-1",
+				"stem": "Wie kam Leyla Demir auf die Idee für den Garten?",
+				"choices": [
+					"Die Stadt suchte Leute für ein neues Projekt auf dem Parkhaus.",
+					"Viele Leute im Viertel haben keinen Garten, und oben parkte kaum jemand.",
+					"Ihre Schüler sollten dort im Biologieunterricht Gemüse pflanzen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Leyla explains that almost everyone lives „ohne Garten oder Balkon“ and that the top deck „stand fast immer leer“. She herself wrote to the city.",
+					"hr": "Leyla objašnjava da gotovo svi žive „ohne Garten oder Balkon“ i da je gornja etaža „stand fast immer leer“. Ona je sama pisala gradu."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-2",
+				"stem": "Was bekommen die Mitglieder für 20 Euro im Jahr?",
+				"choices": [
+					"Frisches Gemüse aus den gemeinsamen Beeten.",
+					"Einen festen Parkplatz im Parkhaus.",
+					"Eine Kiste, deren Ernte ihnen allein gehört."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each member gets „eine eigene Kiste“ and „darf alles behalten, was darin wächst“. The harvest from the shared beds goes to a nursery.",
+					"hr": "Svaki član dobiva „eine eigene Kiste“ i „darf alles behalten, was darin wächst“. Urod sa zajedničkih gredica ide vrtiću."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-3",
+				"stem": "Was passiert mit dem Gemüse aus den gemeinsamen Beeten?",
+				"choices": [
+					"Kinder aus einer nahen Kita bekommen es.",
+					"Die Mitglieder verkaufen es auf dem Wochenmarkt.",
+					"Es wird unter allen Mitgliedern verteilt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text says: „Was dort geerntet wird, bekommt eine Kita in der Nähe.“",
+					"hr": "U tekstu piše: „Was dort geerntet wird, bekommt eine Kita in der Nähe.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0005-4",
+				"stem": "Welches Problem gibt es im Garten auf dem Dach?",
+				"choices": [
+					"Für die Tomaten gibt es oben zu wenig Sonne.",
+					"Wenn es lange nicht regnet, fehlt Wasser.",
+					"Die Autofahrer beschweren sich über die Kisten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The rainwater in the tanks is not enough „in trockenen Wochen“, so water has to be carried up.",
+					"hr": "Kišnica u spremnicima nije dovoljna „in trockenen Wochen“, pa se voda mora nositi gore."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-5",
+				"stem": "Was erfährt man über Andrzej Nowak?",
+				"choices": [
+					"Er ist erst seit Kurzem Mitglied im Verein.",
+					"Er gibt sein Wissen an jüngere Mitglieder weiter.",
+					"Er hat in Polen noch immer einen großen Garten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Andrzej „gibt den jüngeren Mitgliedern Tipps“. He has been there from the start, and his garden in Poland was in the past („Früher hatte er“).",
+					"hr": "Andrzej „gibt den jüngeren Mitgliedern Tipps“. Član je od početka, a vrt u Poljskoj imao je nekada („Früher hatte er“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Teilnahmebedingungen der Volkshochschule Rosenfeld\n\nAnmeldung\nSie können sich online, per E-Mail oder persönlich in unserer Geschäftsstelle in der Bahnhofstraße 12 anmelden. Telefonische Anmeldungen sind leider nicht möglich. Die Plätze werden in der Reihenfolge der Anmeldungen vergeben. Nach der Anmeldung bekommen Sie eine Bestätigung per E-Mail. Wenn ein Kurs schon voll ist, setzen wir Sie gern auf die Warteliste.\n\nGebühren\nDie Kursgebühr wird etwa zwei Wochen vor Kursbeginn von Ihrem Konto abgebucht. Bücher und andere Materialien sind in der Gebühr nicht enthalten, außer es steht so im Programm. Schüler, Studierende und Arbeitslose zahlen nur die Hälfte. Bitte zeigen Sie dafür bei der Anmeldung einen Nachweis, zum Beispiel Ihren Studentenausweis.\n\nAbmeldung\nBis sieben Tage vor dem ersten Kurstermin können Sie sich kostenlos abmelden. Wenn Sie sich später abmelden, müssen Sie die volle Gebühr bezahlen. Das gilt nicht, wenn Sie selbst eine andere Person finden, die Ihren Platz übernimmt. Eine Abmeldung muss immer schriftlich sein. Wer einfach nicht zum Kurs kommt, ist damit nicht abgemeldet.\n\nWenn ein Kurs ausfällt\nFür jeden Kurs ist eine Mindestzahl von Teilnehmenden nötig, meistens acht Personen. Melden sich weniger an, findet der Kurs nicht statt. Wir informieren Sie dann spätestens drei Tage vorher und zahlen Ihnen das Geld vollständig zurück. Fällt einmal ein einzelner Termin aus, zum Beispiel weil die Kursleitung krank ist, wird er später nachgeholt.\n\nVerpasste Termine\nWenn Sie selbst an einem oder mehreren Terminen nicht teilnehmen können, bekommen Sie dafür kein Geld zurück.\n\nBescheinigung\nAuf Wunsch bekommen Sie am Ende des Kurses eine Teilnahmebescheinigung. Dafür müssen Sie an mindestens 80 Prozent der Termine teilgenommen haben.\n\nWertsachen\nBitte lassen Sie keine Taschen, Jacken oder Wertsachen in den Kursräumen liegen. Für verlorene Gegenstände kann die Volkshochschule leider nicht bezahlen.\n\nBei Fragen hilft Ihnen unser Team gern weiter: montags bis donnerstags von 9 bis 16 Uhr, freitags von 9 bis 12 Uhr."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0006-1",
+				"stem": "Welche Art der Anmeldung ist nicht möglich?",
+				"choices": [
+					"Per E-Mail.",
+					"Persönlich in der Geschäftsstelle.",
+					"Per Telefon."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The leaflet says: „Telefonische Anmeldungen sind leider nicht möglich.“ E-mail and registering in person are possible.",
+					"hr": "U letku piše: „Telefonische Anmeldungen sind leider nicht möglich.“ Prijava e-mailom i osobno je moguća."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-2",
+				"stem": "Wer zahlt weniger für einen Kurs?",
+				"choices": [
+					"Jeder, der sich sehr früh anmeldet.",
+					"Eine Studentin, die ihren Ausweis zeigt.",
+					"Alle, die schon einmal einen Kurs besucht haben."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Pupils, students and unemployed people pay half if they show proof, „zum Beispiel Ihren Studentenausweis“.",
+					"hr": "Učenici, studenti i nezaposleni plaćaju pola ako pokažu dokaz, „zum Beispiel Ihren Studentenausweis“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-3",
+				"stem": "Herr Petrović meldet sich drei Tage vor Kursbeginn schriftlich ab. Was gilt?",
+				"choices": [
+					"Er bekommt die Hälfte der Gebühr zurück.",
+					"Er muss nichts bezahlen, weil er schriftlich abgesagt hat.",
+					"Er muss alles bezahlen, wenn niemand seinen Platz übernimmt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Free cancellation is only possible up to seven days before; later „müssen Sie die volle Gebühr bezahlen“, unless someone else takes the place.",
+					"hr": "Besplatna odjava moguća je samo do sedam dana prije; kasnije „müssen Sie die volle Gebühr bezahlen“, osim ako netko drugi preuzme mjesto."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-4",
+				"stem": "Was passiert, wenn sich nur fünf Personen für einen Kurs anmelden?",
+				"choices": [
+					"Der Kurs findet nicht statt, und alle bekommen ihr Geld zurück.",
+					"Der Kurs beginnt später, wenn mehr Leute kommen.",
+					"Die fünf Personen müssen eine höhere Gebühr zahlen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Usually eight people are needed; with fewer „findet der Kurs nicht statt“ and the money is paid back in full.",
+					"hr": "Obično je potrebno osam osoba; s manje njih „findet der Kurs nicht statt“, a novac se vraća u cijelosti."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-5",
+				"stem": "Wann bekommt man eine Teilnahmebescheinigung?",
+				"choices": [
+					"Wenn man am Ende eine Prüfung bestanden hat.",
+					"Wenn man an mindestens vier von fünf Terminen da war.",
+					"Wenn man die ganze Gebühr bezahlt hat."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You must have attended „mindestens 80 Prozent der Termine“, that is at least four out of five. No exam is mentioned.",
+					"hr": "Morate prisustvovati na „mindestens 80 Prozent der Termine”, dakle na najmanje četiri od pet termina. Ispit se ne spominje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Nicht nur Ćevapčići: Marijas Küche von der Küste\n\nWer mittags im Gewerbegebiet von Heilbronn Hunger hat, kennt den kleinen blauen Wagen mit der Aufschrift „Marijas Jadran“ vielleicht schon. Dahinter steht Marija Jurić, 34, geboren in Zadar, seit zwölf Jahren in Deutschland. In ihrem Foodtruck kocht sie Gerichte von der kroatischen Küste, und zwar nicht die, die die meisten Deutschen kennen.\n\n„Viele denken bei kroatischem Essen nur an Fleisch vom Grill“, sagt Marija. „Aber an der Küste essen wir viel Fisch, Gemüse und Olivenöl. Das wollte ich den Leuten hier zeigen.“ Auf ihrer Karte stehen deshalb zum Beispiel Tintenfisch-Risotto, gefüllte Paprika und ein Eintopf mit Bohnen, den schon ihre Großmutter gekocht hat. Jeden Tag gibt es nur drei Gerichte, darunter immer ein vegetarisches.\n\nGelernt hat Marija eigentlich etwas ganz anderes. In Kroatien hat sie Tourismus studiert, in Deutschland arbeitete sie zuerst an der Rezeption eines großen Hotels. „Die Arbeit war sicher, aber langweilig“, erzählt sie. Am Wochenende kochte sie oft für Freunde, und alle sagten ihr, sie solle ein Restaurant eröffnen. Ein Restaurant war ihr aber zu teuer und zu riskant. Ein gebrauchter Foodtruck kostete deutlich weniger.\n\nDer Anfang war hart. Marija musste viele Formulare ausfüllen und Kurse zum Thema Hygiene besuchen. In den ersten Wochen kamen manchmal nur zehn Gäste am Tag. Doch dann schrieb eine Lokalzeitung über sie, und plötzlich standen mittags lange Schlangen vor dem Wagen. Heute verkauft sie an guten Tagen über 150 Portionen.\n\nIhr Arbeitstag beginnt um sechs Uhr. Dann kauft sie auf dem Großmarkt ein und bereitet alles in einer gemieteten Küche vor. Von 11 bis 14 Uhr steht sie im Wagen, danach wird geputzt und für den nächsten Tag geplant. „Ich arbeite heute mehr als früher im Hotel“, sagt sie, „aber ich gehe jeden Abend zufrieden nach Hause.“\n\nFür die Zukunft hat Marija schon Pläne: Im Sommer möchte sie mit ihrem Wagen auch zu Festivals fahren. Und ein eigenes Restaurant? „Vielleicht irgendwann“, sagt sie und lächelt."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0007-1",
+				"stem": "Was möchte Marija den Leuten mit ihrem Essen zeigen?",
+				"choices": [
+					"Wie man Fleisch auf dem Grill richtig zubereitet.",
+					"Dass kroatisches Essen besonders billig ist.",
+					"Dass man an der kroatischen Küste nicht nur Fleisch isst."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many people think only of grilled meat, but „an der Küste essen wir viel Fisch, Gemüse und Olivenöl. Das wollte ich den Leuten hier zeigen.“",
+					"hr": "Mnogi misle samo na meso s roštilja, ali „an der Küste essen wir viel Fisch, Gemüse und Olivenöl. Das wollte ich den Leuten hier zeigen.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0007-2",
+				"stem": "Was gibt es jeden Tag in Marijas Foodtruck?",
+				"choices": [
+					"Jeden Tag das Risotto mit Tintenfisch und Gemüse.",
+					"Unter anderem ein Gericht ohne Fleisch und Fisch.",
+					"Mehr als zehn verschiedene warme Gerichte."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There are only three dishes a day, „darunter immer ein vegetarisches“.",
+					"hr": "Svaki dan postoje samo tri jela, „darunter immer ein vegetarisches“."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-3",
+				"stem": "Warum hat Marija kein Restaurant eröffnet?",
+				"choices": [
+					"Sie hatte nie eine Ausbildung als Köchin gemacht.",
+					"Ihre Freunde fanden die Idee nicht so gut.",
+					"Es war ihr zu teuer und zu unsicher."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Ein Restaurant war ihr aber zu teuer und zu riskant.“ Her friends actually told her to open one.",
+					"hr": "„Ein Restaurant war ihr aber zu teuer und zu riskant.“ Prijatelji su joj zapravo savjetovali da ga otvori."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-4",
+				"stem": "Wodurch bekam Marija plötzlich viel mehr Gäste?",
+				"choices": [
+					"Durch einen Kurs zum Thema Hygiene.",
+					"Durch einen neuen Platz für ihren Wagen.",
+					"Durch einen Bericht in der Zeitung."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Doch dann schrieb eine Lokalzeitung über sie, und plötzlich standen mittags lange Schlangen vor dem Wagen.“",
+					"hr": "„Doch dann schrieb eine Lokalzeitung über sie, und plötzlich standen mittags lange Schlangen vor dem Wagen.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0007-5",
+				"stem": "Wie findet Marija ihr Arbeitsleben heute?",
+				"choices": [
+					"Sie hat heute weniger zu tun als im Hotel.",
+					"Sie arbeitet mehr als früher, ist aber zufrieden.",
+					"Sie findet die Arbeit sicher, aber langweilig."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: „Ich arbeite heute mehr als früher im Hotel, aber ich gehe jeden Abend zufrieden nach Hause.“ „Sicher, aber langweilig“ was her old job.",
+					"hr": "Kaže: „Ich arbeite heute mehr als früher im Hotel, aber ich gehe jeden Abend zufrieden nach Hause.“ „Sicher, aber langweilig“ bio je njezin stari posao."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Arbeiten im Wohnzimmer: Was eine neue Umfrage zeigt\n\nSeit einigen Jahren arbeiten in Deutschland viel mehr Menschen ganz oder teilweise von zu Hause aus. Eine Krankenkasse hat jetzt 2000 Angestellte gefragt, wie es ihnen damit geht. Das Ergebnis ist nicht so klar, wie man vielleicht denkt.\n\nDie meisten Befragten sind im Großen und Ganzen zufrieden. Fast drei Viertel sagen, dass sie im Homeoffice konzentrierter arbeiten können, weil sie nicht ständig von Kollegen gestört werden. Besonders beliebt ist, dass der Weg zur Arbeit wegfällt. Wer früher jeden Tag eine Stunde im Stau oder im Zug saß, hat jetzt mehr Zeit für Familie, Sport oder Schlaf.\n\nTrotzdem gibt es auch Probleme. Etwa 40 Prozent der Befragten haben zu Hause keinen richtigen Arbeitsplatz. Sie sitzen am Küchentisch oder sogar auf dem Sofa. Viele von ihnen klagen über Schmerzen im Nacken und im Rücken. Außerdem fällt es vielen schwer, abends abzuschalten. „Wenn der Laptop immer auf dem Tisch steht, liest man schnell noch eine E-Mail, auch um zehn Uhr abends“, erklärt die Psychologin Dr. Sabine Hartmann, die an der Studie mitgearbeitet hat.\n\nEin weiteres Thema ist das Gefühl, allein zu sein. Vor allem jüngere Menschen und Mitarbeiter, die neu in einer Firma sind, vermissen den Kontakt zu Kollegen. Kurze Gespräche in der Kaffeeküche, bei denen man sich gegenseitig hilft oder einfach zusammen lacht, fehlen ihnen. Ältere Angestellte mit Familie sehen das dagegen seltener als Problem.\n\nWas empfiehlt die Expertin? Am besten ist eine Mischung, meint Dr. Hartmann: zwei oder drei Tage zu Hause, die anderen im Büro. Wer zu Hause arbeitet, sollte feste Arbeitszeiten haben und Pausen machen, so wie im Büro. Gut ist auch ein eigener Raum oder wenigstens eine Ecke, die nur zum Arbeiten benutzt wird. „Wenn man nach Feierabend den Laptop in eine Schublade legt, ist der Arbeitstag auch im Kopf vorbei“, sagt sie.\n\nViele Firmen haben übrigens schon reagiert. Sie geben ihren Mitarbeitern Geld für einen guten Bürostuhl oder einen zweiten Bildschirm."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0008-1",
+				"stem": "Was gefällt vielen Befragten am Homeoffice besonders?",
+				"choices": [
+					"Sie müssen nicht mehr zur Arbeit fahren.",
+					"Sie verdienen zu Hause mehr Geld.",
+					"Sie haben mehr Kontakt zu ihren Kollegen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Besonders beliebt ist, dass der Weg zur Arbeit wegfällt“: no more hours in traffic or on the train.",
+					"hr": "„Besonders beliebt ist, dass der Weg zur Arbeit wegfällt“: nema više sati u prometu ili vlaku."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-2",
+				"stem": "Warum haben manche Menschen im Homeoffice Schmerzen?",
+				"choices": [
+					"Sie machen in ihren Pausen zu viel Sport.",
+					"Ihnen fehlt zu Hause ein echter Schreibtisch.",
+					"Sie sitzen jeden Morgen lange im Stau."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "About 40 per cent have no proper workplace and sit „am Küchentisch oder sogar auf dem Sofa“; many of them have neck and back pain.",
+					"hr": "Oko 40 posto nema pravo radno mjesto i sjedi „am Küchentisch oder sogar auf dem Sofa“; mnoge od njih bole vrat i leđa."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-3",
+				"stem": "Was will Dr. Hartmann mit dem Beispiel der E-Mail um zehn Uhr abends sagen?",
+				"choices": [
+					"Man sollte seine E-Mails am besten abends lesen.",
+					"Zu Hause hört man oft nicht rechtzeitig mit der Arbeit auf.",
+					"Abends kann man sich besonders gut konzentrieren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The example shows that „fällt es vielen schwer, abends abzuschalten“: with the laptop always on the table, work goes on late.",
+					"hr": "Primjer pokazuje da se mnogi navečer teško isključe iz posla: kad je laptop stalno na stolu, rad traje dokasna."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-4",
+				"stem": "Wer vermisst die Kollegen am meisten?",
+				"choices": [
+					"Junge Leute und Mitarbeiter, die neu in der Firma sind.",
+					"Ältere Angestellte, die Kinder haben.",
+					"Menschen, die einen weiten Weg zur Arbeit haben."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Vor allem jüngere Menschen und Mitarbeiter, die neu in einer Firma sind, vermissen den Kontakt.“ Older employees see it less often as a problem.",
+					"hr": "„Vor allem jüngere Menschen und Mitarbeiter, die neu in einer Firma sind, vermissen den Kontakt.“ Stariji zaposlenici to rjeđe vide kao problem."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-5",
+				"stem": "Was empfiehlt Dr. Hartmann?",
+				"choices": [
+					"Jeden Tag zu Hause zu arbeiten, aber kürzer.",
+					"Den Laptop immer auf dem Tisch zu lassen.",
+					"Nur an manchen Tagen zu Hause zu arbeiten."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Am besten ist eine Mischung“: two or three days at home, the others in the office.",
+					"hr": "„Am besten ist eine Mischung“: dva ili tri dana kod kuće, ostali u uredu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mit 38 endlich schwimmen gelernt\n\nLange war es mein kleines Geheimnis: Ich konnte nicht schwimmen. In meiner Kindheit in Albanien gab es in unserer Stadt kein Schwimmbad, und meine Eltern hatten keine Zeit, es mir am See beizubringen. Später war es mir peinlich, darüber zu sprechen. Im Urlaub am Meer bin ich immer nur bis zu den Knien ins Wasser gegangen und habe gesagt, dass es mir zu kalt ist.\n\nLetzten Sommer wollte meine Tochter, dass ich mit ihr ins Schwimmbad gehe. Da habe ich gemerkt: So geht es nicht weiter. Im Internet habe ich einen Schwimmkurs für Erwachsene gefunden, zehn Termine, jeden Montagabend im Hallenbad. Er hat 120 Euro gekostet.\n\nVor der ersten Stunde war ich furchtbar nervös. Ich hatte Angst, dass alle anderen schon viel besser sind als ich. Aber in der Gruppe waren sechs Menschen zwischen 25 und 60, und keiner konnte richtig schwimmen. Das hat mir sehr geholfen. Unsere Trainerin Doris war sehr geduldig. In den ersten beiden Stunden haben wir nur im flachen Wasser gestanden und gelernt, ruhig zu atmen und das Gesicht ins Wasser zu legen.\n\nAm schwierigsten war es für mich, mich auf den Rücken zu legen und dem Wasser zu vertrauen. Beim dritten Versuch hat es plötzlich geklappt, und ich bin einfach liegen geblieben. Ich war so glücklich, dass ich fast geweint habe.\n\nNatürlich lief nicht alles glatt. In der sechsten Woche hatte ich eine Erkältung und musste zwei Termine absagen. Danach hatte ich das Gefühl, wieder ganz von vorn anzufangen.\n\nNach zehn Wochen kann ich jetzt 25 Meter ohne Pause schwimmen. Das ist nicht viel, aber für mich ist es ein großer Erfolg. Im Februar mache ich einen zweiten Kurs, damit ich auch im tiefen Wasser sicherer werde. Und im Sommer gehe ich mit meiner Tochter ins Freibad, diesmal nicht nur bis zu den Knien.\n\nMein Rat an alle, die sich nicht trauen: Es ist nie zu spät. Und ihr seid bestimmt nicht allein.\n\nArben"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0009-1",
+				"stem": "Warum hat Arben als Kind nicht schwimmen gelernt?",
+				"choices": [
+					"Er hatte große Angst vor dem Wasser.",
+					"Seine Stadt hatte kein Schwimmbad.",
+					"Das Wasser im See war ihm zu kalt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In his home town in Albania „gab es kein Schwimmbad“, and his parents had no time to teach him at the lake.",
+					"hr": "U njegovu gradu u Albaniji „gab es kein Schwimmbad” (nije bilo bazena), a roditelji ga nisu stigli naučiti na jezeru."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-2",
+				"stem": "Was hat Arben dazu gebracht, einen Kurs zu machen?",
+				"choices": [
+					"Seine Tochter wollte mit ihm ins Bad.",
+					"Er wollte im Urlaub im Meer baden.",
+					"Ein Freund hatte ihm den Kurs empfohlen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When his daughter wanted him to go to the pool with her, he realised „So geht es nicht weiter“.",
+					"hr": "Kad je kći htjela da ide s njom na bazen, shvatio je: „So geht es nicht weiter” (ovako više ne ide)."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-3",
+				"stem": "Was hat Arben in der ersten Stunde geholfen?",
+				"choices": [
+					"Die Trainerin hat nur mit ihm geübt.",
+					"Die anderen konnten auch kaum schwimmen.",
+					"Er durfte zuerst vom Rand aus zuschauen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Nobody in the group of six could really swim („keiner konnte richtig schwimmen“), and that helped him a lot.",
+					"hr": "Nitko u skupini od šest osoba nije zapravo znao plivati („keiner konnte richtig schwimmen”), i to mu je mnogo pomoglo."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-4",
+				"stem": "Was war für Arben am schwersten?",
+				"choices": [
+					"Das Gesicht ins Wasser zu legen.",
+					"Im Wasser ganz ruhig zu atmen.",
+					"Sich auf den Rücken zu legen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Am schwierigsten war es für mich, mich auf den Rücken zu legen.“ Breathing and putting the face in the water were the first exercises.",
+					"hr": "„Am schwierigsten war es für mich, mich auf den Rücken zu legen.” (Najteže mi je bilo leći na leđa.) Disanje i uranjanje lica bile su prve vježbe."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-5",
+				"stem": "Was hat Arben vor?",
+				"choices": [
+					"Einen weiteren Kurs zu machen.",
+					"Bald 25 Meter ohne Pause zu schaffen.",
+					"Anderen Erwachsenen Schwimmen beizubringen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In February he will take a second course to feel safer in deep water. He can already swim 25 metres.",
+					"hr": "U veljači će upisati drugi tečaj da bude sigurniji u dubokoj vodi. Već sada može preplivati 25 metara."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "„Ohne Humor geht es nicht“\n\nMałgorzata Zielińska kommt aus Posen und arbeitet seit acht Jahren als Krankenpflegerin in einem Krankenhaus in Görlitz. Im Interview erzählt sie von ihrem Alltag.\n\nFrau Zielińska, warum sind Sie nach Deutschland gekommen?\nIch hatte in Polen schon einige Jahre als Pflegerin gearbeitet. Eine Freundin, die schon in Görlitz war, hat mir erzählt, dass hier dringend Personal gesucht wird. Außerdem ist Görlitz nur drei Stunden von meiner Familie entfernt. Das war für mich sehr wichtig.\n\nWar der Anfang schwer?\nJa, vor allem wegen der Sprache. Ich hatte in Polen einen Deutschkurs gemacht, aber im Krankenhaus sprechen alle sehr schnell und benutzen viele Fachwörter. Dazu kommt der Dialekt mancher älterer Patienten. In den ersten Monaten habe ich jeden Abend Vokabeln gelernt. Meine Kolleginnen waren zum Glück sehr geduldig.\n\nWie sieht ein typischer Arbeitstag aus?\nDas hängt von der Schicht ab. Wir arbeiten im Wechsel: Frühdienst, Spätdienst und Nachtdienst. Im Frühdienst beginne ich um sechs Uhr. Ich messe Blutdruck und Temperatur, verteile Medikamente, helfe Patienten beim Waschen und bereite sie auf Operationen vor. Dazwischen muss ich alles genau aufschreiben. Das kostet leider immer mehr Zeit, die mir dann für die Patienten fehlt.\n\nWas mögen Sie an Ihrem Beruf?\nIch freue mich, wenn ein Patient, der nach einer Knieoperation kaum laufen konnte, eine Woche später allein über den Flur geht. Dann weiß ich, warum ich das mache. Und das Team ist toll. Wir lachen viel zusammen. Ohne Humor geht es in diesem Beruf nicht.\n\nUnd was ist anstrengend?\nDie Nachtdienste. Nach einer Woche Nachtschicht brauche ich mehrere Tage, bis ich wieder normal schlafe. Außerdem fehlt in vielen Krankenhäusern Personal. Wenn eine Kollegin krank ist, muss man oft für sie arbeiten, auch an einem freien Tag.\n\nWas würden Sie jungen Menschen sagen, die überlegen, Pflegerin oder Pfleger zu werden?\nDass es ein Beruf mit Zukunft ist und dass man jeden Tag etwas Sinnvolles tut. Man sollte aber gesund sein und mit Stress umgehen können. Und man darf nicht zu schnell aufgeben. Das erste Jahr ist das schwerste, danach wird es leichter."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0010-1",
+				"stem": "Warum hat Małgorzata gerade in Görlitz angefangen?",
+				"choices": [
+					"Dort suchte man Pflegekräfte, und ihre Familie ist nicht weit weg.",
+					"Sie hatte in Görlitz einen Deutschkurs besucht.",
+					"Ihre Familie war schon vorher nach Görlitz gezogen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A friend told her „dass hier dringend Personal gesucht wird“, and Görlitz is only three hours from her family.",
+					"hr": "Prijateljica joj je rekla „dass hier dringend Personal gesucht wird“, a Görlitz je samo tri sata udaljen od njezine obitelji."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-2",
+				"stem": "Was war am Anfang für Małgorzata schwierig?",
+				"choices": [
+					"Sie verstand die Leute im Krankenhaus oft nicht gut.",
+					"Ihre Kolleginnen hatten wenig Geduld mit ihr.",
+					"Sie musste abends Kurse für neue Kolleginnen geben."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The language was hard: people speak fast, use many technical words, and some older patients speak dialect. Her colleagues were „sehr geduldig“.",
+					"hr": "Jezik joj je bio težak: ljudi govore brzo, koriste mnogo stručnih riječi, a neki stariji pacijenti govore dijalektom. Kolegice su bile „sehr geduldig“."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-3",
+				"stem": "Was stört Małgorzata bei ihrer Arbeit?",
+				"choices": [
+					"Sie muss die Patienten auf schwierige Operationen vorbereiten.",
+					"Sie muss die Medikamente für die Station selbst bezahlen.",
+					"Wegen der Schreibarbeit hat sie weniger Zeit für Patienten."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Writing everything down takes more and more time, „die mir dann für die Patienten fehlt“.",
+					"hr": "Zapisivanje svega oduzima sve više vremena, „die mir dann für die Patienten fehlt“."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-4",
+				"stem": "Wann ist Małgorzata besonders froh über ihren Beruf?",
+				"choices": [
+					"Wenn sie nach dem Nachtdienst frei hat.",
+					"Wenn sich ein Patient gut erholt hat.",
+					"Wenn es auf der Station sehr ruhig ist."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She is happy when a patient who could hardly walk after a knee operation „eine Woche später allein über den Flur geht“.",
+					"hr": "Sretna je kad pacijent koji nakon operacije koljena jedva hoda „eine Woche später allein über den Flur geht“."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-5",
+				"stem": "Was rät Małgorzata jungen Menschen, die Pfleger werden möchten?",
+				"choices": [
+					"Im ersten Jahr nicht gleich aufzugeben.",
+					"Zuerst einige Jahre einen anderen Beruf zu lernen.",
+					"Möglichst nur im Frühdienst zu arbeiten."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Man darf nicht zu schnell aufgeben. Das erste Jahr ist das schwerste, danach wird es leichter.“",
+					"hr": "„Man darf nicht zu schnell aufgeben. Das erste Jahr ist das schwerste, danach wird es leichter.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bohrmaschine statt Roman: Die Stadtbibliothek verleiht jetzt auch Dinge\n\nEine Bohrmaschine benutzt man im ganzen Leben oft nur wenige Stunden, und trotzdem hat fast jeder Haushalt eine. Das soll sich ändern, wenn es nach der Stadtbibliothek Freising geht. Seit März können Leser dort nicht nur Bücher und Filme ausleihen, sondern auch über 200 Gegenstände: von der Nähmaschine über Zelte und Spiele bis zum Beamer.\n\n„Die Idee kam von unseren Besuchern“, erzählt die Leiterin der Bibliothek, Claudia Reiter. „Bei einer Umfrage haben sich viele gewünscht, dass wir auch Dinge anbieten, die man nur selten braucht.“ Einige Geräte hat die Bibliothek selbst gekauft, viele andere haben Bürger gespendet. Ein Elektrogeschäft aus der Stadt hat außerdem zehn neue Werkzeuge geschenkt.\n\nDas Ausleihen funktioniert genauso wie bei Büchern: Man braucht nur einen Bibliotheksausweis, der für Erwachsene 15 Euro im Jahr kostet. Die meisten Gegenstände kann man zwei Wochen behalten. Für besonders teure Geräte muss man eine Kaution bezahlen, die man bei der Rückgabe zurückbekommt. Werkzeuge mit Strom dürfen nur Erwachsene ausleihen.\n\nBesonders beliebt sind bisher die Gartengeräte und ein Messgerät, mit dem man herausfinden kann, wie viel Strom ein Kühlschrank oder eine Waschmaschine verbraucht. „Das Gerät ist fast immer ausgeliehen“, sagt Claudia Reiter. „Viele Leute wollen Energie sparen und wissen nicht, wo sie anfangen sollen.“ Auch eine Spielkonsole, mit der Senioren zum Beispiel am Bildschirm Bowling spielen können, ist sehr gefragt.\n\nNatürlich fragen sich manche: Was passiert, wenn etwas kaputtgeht? „Bisher ist das nur zweimal vorgekommen“, sagt Reiter. „In beiden Fällen war es ein kleiner Schaden, den ein Mitarbeiter selbst reparieren konnte.“ Die Leute gehen sehr vorsichtig mit den Sachen um, vielleicht, weil sie wissen, dass nach ihnen noch andere damit arbeiten wollen.\n\nDer Student Deniz Aksoy hat sich gerade ein Zelt für ein Festival ausgeliehen. „Sonst hätte ich mir ein billiges gekauft, das nach einem Wochenende kaputt ist“, sagt er. „So spare ich Geld, und auf dem Festivalgelände bleibt kein Müll liegen.“\n\nDie Bibliothek möchte das Angebot weiter vergrößern. Wer etwas spenden möchte, kann sich an der Information melden."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0011-1",
+				"stem": "Wie kam die Bibliothek auf die Idee, Dinge zu verleihen?",
+				"choices": [
+					"Besucher haben es sich in einer Umfrage gewünscht.",
+					"Ein Elektrogeschäft hat es vorgeschlagen.",
+					"Die Stadt wollte weniger Bücher kaufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Claudia Reiter says: „Die Idee kam von unseren Besuchern“, who wished for it in a survey. The shop only gave tools.",
+					"hr": "Claudia Reiter kaže: „Die Idee kam von unseren Besuchern“, koji su to poželjeli u anketi. Trgovina je samo poklonila alat."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-2",
+				"stem": "Was gilt beim Ausleihen?",
+				"choices": [
+					"Für teure Geräte zahlt man Geld, das man später zurückbekommt.",
+					"Für jeden Gegenstand zahlt man extra 15 Euro.",
+					"Kinder dürfen auch elektrische Werkzeuge ausleihen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For expensive devices „muss man eine Kaution bezahlen, die man bei der Rückgabe zurückbekommt“. The 15 euros are for the yearly library card.",
+					"hr": "Za skupe uređaje „muss man eine Kaution bezahlen, die man bei der Rückgabe zurückbekommt“. 15 eura je godišnja članarina."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-3",
+				"stem": "Warum wird das Messgerät so oft ausgeliehen?",
+				"choices": [
+					"Viele Waschmaschinen in der Stadt sind kaputt.",
+					"Es ist ein Spiel, das Senioren besonders gern spielen.",
+					"Viele möchten wissen, wie sie Strom sparen können."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Viele Leute wollen Energie sparen und wissen nicht, wo sie anfangen sollen.“ The device shows how much electricity an appliance uses.",
+					"hr": "„Viele Leute wollen Energie sparen und wissen nicht, wo sie anfangen sollen.“ Uređaj pokazuje koliko struje troši neki aparat."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-4",
+				"stem": "Was sagt Claudia Reiter über kaputte Sachen?",
+				"choices": [
+					"Viele Geräte kommen beschädigt zurück.",
+					"Bis jetzt ist kaum etwas kaputtgegangen.",
+					"Schäden muss immer eine Firma reparieren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It has happened „nur zweimal“, and a staff member could fix both small damages himself.",
+					"hr": "To se dogodilo „nur zweimal“, a oba mala oštećenja popravio je sam djelatnik."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-5",
+				"stem": "Warum hat Deniz ein Zelt ausgeliehen?",
+				"choices": [
+					"Er will Geld sparen und keinen Müll machen.",
+					"Sein eigenes Zelt ist auf einem Festival kaputtgegangen.",
+					"In den Geschäften gab es keine Zelte mehr."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Otherwise he would have bought a cheap tent: „So spare ich Geld, und auf dem Festivalgelände bleibt kein Müll liegen.“",
+					"hr": "Inače bi kupio jeftin šator: „So spare ich Geld, und auf dem Festivalgelände bleibt kein Müll liegen.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gut vorbereitet ins Vorstellungsgespräch: fünf Tipps\n\nSie haben eine Einladung zum Vorstellungsgespräch bekommen? Herzlichen Glückwunsch! Damit haben Sie schon einen wichtigen Schritt geschafft. Damit auch das Gespräch gut läuft, sollten Sie sich gut vorbereiten.\n\n1. Informieren Sie sich über die Firma\nLesen Sie die Internetseite der Firma genau. Was produziert sie oder was bietet sie an? Wie viele Mitarbeiter hat sie? Personalchefs fragen nämlich oft: Warum möchten Sie gerade bei uns arbeiten? Überlegen Sie sich dafür zwei oder drei gute Gründe.\n\n2. Üben Sie typische Fragen\nFast in jedem Gespräch werden Sie gebeten, etwas über sich zu erzählen. Bereiten Sie dafür eine kurze Antwort von zwei bis drei Minuten vor. Erzählen Sie nicht Ihr ganzes Leben, sondern nur das, was für die Stelle wichtig ist. Am besten üben Sie mit jemandem, der Ihnen ehrlich sagt, wie Sie wirken.\n\n3. Planen Sie den Weg\nKommen Sie pünktlich, aber nicht zu früh. Zehn Minuten vor dem Termin ist ideal. Wenn Sie den Weg nicht kennen, fahren Sie ihn am besten ein paar Tage vorher einmal. Wenn Sie trotzdem im Stau stehen, rufen Sie sofort an und sagen Sie Bescheid.\n\n4. Denken Sie an die Kleidung\nWelche Kleidung passt, hängt davon ab, wo Sie arbeiten möchten. In einer Bank trägt man meistens Anzug oder Kostüm, in einer Werbeagentur darf es lockerer sein. Wichtig ist vor allem, dass die Kleidung sauber ist und Sie sich darin wohlfühlen. Wer in einem zu engen Anzug schwitzt, wirkt schnell nervös.\n\n5. Stellen Sie selbst Fragen\nAm Ende des Gesprächs dürfen Sie meistens auch Fragen stellen. Nutzen Sie diese Chance! Fragen Sie zum Beispiel, wie die ersten Wochen in der Firma aussehen oder wer zum Team gehört. Das zeigt echtes Interesse. Nach dem Gehalt sollten Sie im ersten Gespräch lieber nicht als Erstes fragen, außer die Firma spricht das Thema selbst an.\n\nUnd zum Schluss: Bleiben Sie Sie selbst. Ein bisschen Nervosität ist ganz normal, und das wissen auch die Personalchefs. Wenn es diesmal nicht klappt, ist das kein Grund aufzugeben. Jedes Gespräch ist eine gute Übung für das nächste."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0012-1",
+				"stem": "Wozu soll man sich vorher über die Firma informieren?",
+				"choices": [
+					"Um dem Personalchef die Zahl der Mitarbeiter zu nennen.",
+					"Um gut erklären zu können, warum man gerade dort arbeiten will.",
+					"Um gleich am Anfang nach dem Gehalt fragen zu können."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Personnel managers often ask „Warum möchten Sie gerade bei uns arbeiten?“, and the information helps you find two or three good reasons. You should not ask about pay first.",
+					"hr": "Voditelji kadrovske službe često pitaju „Warum möchten Sie gerade bei uns arbeiten?”, a podaci o firmi pomažu naći dva ili tri dobra razloga. Za plaću ne treba pitati prvo."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-2",
+				"stem": "Wie soll man antworten, wenn man etwas über sich erzählen soll?",
+				"choices": [
+					"Ausführlich und mit dem ganzen Lebenslauf.",
+					"Spontan, ohne vorher zu üben.",
+					"Kurz und mit dem, was zur Stelle passt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Prepare a short answer of two or three minutes: „Erzählen Sie nicht Ihr ganzes Leben, sondern nur das, was für die Stelle wichtig ist.“",
+					"hr": "Pripremite kratak odgovor od dvije do tri minute: „Erzählen Sie nicht Ihr ganzes Leben, sondern nur das, was für die Stelle wichtig ist.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0012-3",
+				"stem": "Wann sollte man laut Text zum Gespräch da sein?",
+				"choices": [
+					"Eine halbe Stunde vor dem Termin.",
+					"Etwa zehn Minuten vor dem Termin.",
+					"Ein paar Minuten nach dem Termin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: „Zehn Minuten vor dem Termin ist ideal.“ Too early is not good either.",
+					"hr": "U tekstu piše: „Zehn Minuten vor dem Termin ist ideal.“ Ni prerano nije dobro."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-4",
+				"stem": "Was ist bei der Kleidung am wichtigsten?",
+				"choices": [
+					"Man soll immer einen Anzug oder ein Kostüm tragen.",
+					"Sie soll möglichst modern und locker sein.",
+					"Sie soll sauber sein, und man soll sich darin wohlfühlen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Wichtig ist vor allem, dass die Kleidung sauber ist und Sie sich darin wohlfühlen.“ A suit depends on the kind of workplace.",
+					"hr": "„Wichtig ist vor allem, dass die Kleidung sauber ist und Sie sich darin wohlfühlen.“ Odijelo ovisi o vrsti radnog mjesta."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-5",
+				"stem": "Was rät der Text für das Ende des Gesprächs?",
+				"choices": [
+					"Als Erstes nach dem Gehalt zu fragen.",
+					"Sich möglichst schnell zu verabschieden.",
+					"Selbst Fragen zur Arbeit und zum Team zu stellen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "You should use the chance to ask questions, for example about the first weeks or the team: „Das zeigt echtes Interesse.“",
+					"hr": "Treba iskoristiti priliku za pitanja, npr. o prvim tjednima ili o timu: „Das zeigt echtes Interesse.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wenn die Enkel zu Lehrern werden\n\nJeden Dienstagnachmittag riecht es im Seniorentreff „Sonnenhof“ in Kiel nach Kaffee, und an den Tischen sitzen junge und alte Menschen nebeneinander. Die Jungen sind Schülerinnen und Schüler der neunten Klasse einer Gesamtschule in der Nähe. Die Alten sind zwischen 70 und 89 Jahre alt. Gemeinsam haben sie ein Ziel: Die Senioren wollen lernen, mit Smartphone und Tablet umzugehen.\n\nDas Projekt hat die Informatiklehrerin Katrin Möller vor zwei Jahren gestartet. „Meine Schüler haben oft erzählt, dass sie ihren Großeltern immer wieder dasselbe erklären müssen und dabei ungeduldig werden“, sagt sie. „Ich dachte: Mit fremden Menschen sind sie bestimmt geduldiger. Und genau so ist es.“\n\nDie Schüler bereiten jede Stunde vor. Vorher fragen sie die Senioren, was sie lernen möchten. Die Wünsche sind ganz unterschiedlich: Der eine möchte Fotos an seine Enkel in Australien schicken, die andere will online einen Arzttermin vereinbaren oder den Busfahrplan auf dem Handy finden. Fast alle wollen wissen, wie man Videoanrufe macht.\n\nDie 81-jährige Hannelore Peters ist seit einem halben Jahr dabei. Früher hatte sie Angst, auf dem Handy etwas falsch zu machen. „Mein Sohn hat mir alles immer so schnell gezeigt, dass ich nichts verstanden habe“, erzählt sie. Ihr Lehrer heißt Jonas und ist 15. „Er erklärt alles ganz langsam und schreibt es mir sogar auf einen Zettel“, sagt sie stolz. Inzwischen telefoniert sie jeden Sonntag per Video mit ihrer Schwester in München.\n\nAber auch die Schüler lernen viel. „Ich habe gemerkt, dass Dinge, die für mich ganz normal sind, für andere ziemlich schwierig sein können“, sagt Jonas. Und manchmal erzählen die Senioren aus ihrem Leben, zum Beispiel, wie sie sich früher ohne Handy verabredet haben. „Das finde ich total spannend“, meint seine Mitschülerin Aylin.\n\nAm Ende des Schuljahres bekommen die Schüler eine Bescheinigung über ihre Arbeit im Projekt, die sie später bei Bewerbungen benutzen können. Weil so viele Senioren mitmachen möchten, will der Seniorentreff das Angebot im nächsten Jahr auch an einem zweiten Nachmittag anbieten. Dafür werden noch weitere Schulen gesucht."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0013-1",
+				"stem": "Warum hat Katrin Möller das Projekt gestartet?",
+				"choices": [
+					"Sie dachte, dass Schüler mit fremden Senioren mehr Geduld haben.",
+					"Die Großeltern ihrer Schüler hatten sie um Hilfe gebeten.",
+					"Ihre Schüler sollten dort für eine Informatikprüfung üben."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her pupils became impatient with their own grandparents, so she thought: „Mit fremden Menschen sind sie bestimmt geduldiger.“",
+					"hr": "Njezini su učenici bili nestrpljivi s vlastitim bakama i djedovima, pa je pomislila: „Mit fremden Menschen sind sie bestimmt geduldiger.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0013-2",
+				"stem": "Was machen die Schüler, bevor sie eine Stunde vorbereiten?",
+				"choices": [
+					"Sie kaufen neue Tablets für die Senioren.",
+					"Sie finden heraus, was die Senioren interessiert.",
+					"Sie schreiben selbst einen Test über Computer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before each lesson the pupils ask the seniors what they want to learn, so they find out their wishes.",
+					"hr": "Prije svakog sata učenici pitaju starije što žele naučiti, dakle saznaju njihove želje."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-3",
+				"stem": "Was möchten fast alle Senioren lernen?",
+				"choices": [
+					"Wie man online einen Arzttermin macht.",
+					"Wie man Fotos nach Australien schickt.",
+					"Wie man telefoniert und sich dabei sieht."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Fast alle wollen wissen, wie man Videoanrufe macht.“ The other wishes are those of single people.",
+					"hr": "„Fast alle wollen wissen, wie man Videoanrufe macht.“ Ostale želje imaju samo pojedinci."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-4",
+				"stem": "Warum lernt Hannelore Peters jetzt besser als früher?",
+				"choices": [
+					"Ihr Sohn zeigt ihr jetzt alles langsamer.",
+					"Sie hat sich ein einfacheres Handy gekauft.",
+					"Jonas erklärt langsam und schreibt ihr alles auf."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her son explained too fast, but Jonas „erklärt alles ganz langsam und schreibt es mir sogar auf einen Zettel“.",
+					"hr": "Sin joj je objašnjavao prebrzo, a Jonas „erklärt alles ganz langsam und schreibt es mir sogar auf einen Zettel“."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-5",
+				"stem": "Was bekommen die Schüler für ihre Arbeit im Projekt?",
+				"choices": [
+					"Eine bessere Note im Fach Informatik.",
+					"Einen Nachweis für spätere Bewerbungen.",
+					"Ein kleines Taschengeld vom Seniorentreff."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At the end of the school year they get „eine Bescheinigung“ that they can use for job applications later.",
+					"hr": "Na kraju školske godine dobivaju „eine Bescheinigung“ koju kasnije mogu koristiti pri prijavama za posao."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sechs Tage, 400 Kilometer: Unsere Radtour an der Weser\n\nLange haben wir überlegt, wo wir in diesem Sommer Urlaub machen sollen. Am Meer war es uns im August zu voll. Am Ende hat meine Freundin Clara vorgeschlagen, mit dem Fahrrad an der Weser entlangzufahren, von Hannoversch Münden bis nach Bremen. Ich war zuerst nicht sicher, ob ich das schaffe. Ich fahre zwar jeden Tag mit dem Rad zur Arbeit, aber nie mehr als zehn Kilometer.\n\nDie Vorbereitung war einfacher als gedacht. Wir haben unsere Räder in einer Werkstatt kontrollieren lassen und uns zwei wasserdichte Taschen gekauft. Die Hotels haben wir vorher gebucht, weil wir abends nicht noch lange suchen wollten. Mit dem Zug sind wir zum Start gefahren. Die Plätze für die Fahrräder mussten wir extra reservieren.\n\nDie ersten beiden Tage waren wunderschön. Der Weg führt fast immer direkt am Fluss entlang, durch kleine Dörfer und an Wiesen mit Kühen vorbei. Es gibt kaum Berge, deshalb ist die Strecke auch für Anfänger gut. Am dritten Tag war der Radweg wegen Bauarbeiten gesperrt. Wir mussten über die Landstraße ausweichen, und die Strecke wurde dadurch 25 Kilometer länger. Am Abend waren wir völlig erschöpft.\n\nBesonders gefallen haben uns die Menschen, die wir unterwegs getroffen haben. In einem Café in Hameln haben wir ein älteres Ehepaar aus Dänemark kennengelernt, das schon zum fünften Mal an der Weser unterwegs war. Die beiden haben uns einen Campingplatz mit einem tollen Restaurant empfohlen, wo wir am nächsten Abend gegessen haben.\n\nEin Problem gab es dann doch: Kurz vor Nienburg war plötzlich ein Reifen an Claras Fahrrad kaputt. Leider hatten wir kein Werkzeug dabei. Ein Bauer, der gerade auf seinem Feld arbeitete, hat uns geholfen und den Reifen in zehn Minuten repariert. Geld wollte er dafür nicht.\n\nNach sechs Tagen sind wir müde, aber glücklich in Bremen angekommen. Meine Beine taten weh, aber ich war stolz. Unser Fazit: Ein Urlaub mit dem Rad ist nicht nur gut für die Umwelt, man sieht auch viel mehr vom Land als aus dem Auto. Nächstes Jahr möchten wir an der Elbe fahren, diesmal mit Werkzeug!\n\nMatteo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0014-1",
+				"stem": "Warum war Matteo am Anfang nicht sicher, ob er die Tour schafft?",
+				"choices": [
+					"Er fährt sonst überhaupt nicht Fahrrad.",
+					"Er wollte eigentlich lieber ans Meer.",
+					"Er fährt sonst nur kurze Strecken."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He cycles to work every day, „aber nie mehr als zehn Kilometer“. So he does ride, but only short distances.",
+					"hr": "Svaki dan vozi bicikl na posao, „aber nie mehr als zehn Kilometer“. Dakle vozi, ali samo kratke dionice."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-2",
+				"stem": "Warum haben Matteo und Clara die Hotels schon vorher gebucht?",
+				"choices": [
+					"Sie wollten abends nicht lange nach einem Zimmer suchen.",
+					"Im August waren an der Weser fast alle Hotels voll.",
+					"Die Zimmer waren so billiger."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They booked „weil wir abends nicht noch lange suchen wollten“. Full hotels are not mentioned; it was the seaside that was too full.",
+					"hr": "Rezervirali su „weil wir abends nicht noch lange suchen wollten“. Puni hoteli se ne spominju; previše gužve bilo je na moru."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-3",
+				"stem": "Was passierte am dritten Tag?",
+				"choices": [
+					"Sie blieben den ganzen Tag im Hotel.",
+					"Sie mussten viele steile Berge hinauffahren.",
+					"Ihre Strecke wurde deutlich länger."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The cycle path was closed because of building work, so they had to ride on the country road, which made the route 25 kilometres longer. The route has hardly any hills.",
+					"hr": "Biciklistička staza bila je zatvorena zbog radova, pa su morali voziti cestom, zbog čega je ruta bila 25 kilometara duža. Na ruti gotovo da nema brda."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-4",
+				"stem": "Was haben die beiden Dänen für Matteo und Clara getan?",
+				"choices": [
+					"Sie haben ihnen einen Platz zum Essen empfohlen.",
+					"Sie haben sie in ihr Hotel eingeladen.",
+					"Sie haben einen kaputten Reifen repariert."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They recommended „einen Campingplatz mit einem tollen Restaurant“. The tyre was repaired by a farmer.",
+					"hr": "Preporučili su im „einen Campingplatz mit einem tollen Restaurant“. Gumu je popravio jedan seljak."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-5",
+				"stem": "Was meint Matteo am Ende seines Berichts?",
+				"choices": [
+					"Eine Radtour ist nur etwas für sehr sportliche Menschen.",
+					"Mit dem Rad lernt man ein Land besser kennen als mit dem Auto.",
+					"Nächstes Jahr wollen sie dieselbe Tour noch einmal machen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His conclusion: „man sieht auch viel mehr vom Land als aus dem Auto.“ Next year they want to ride along the Elbe, not the Weser.",
+					"hr": "Njegov zaključak: „man sieht auch viel mehr vom Land als aus dem Auto.“ Sljedeće godine žele voziti uz Labu, a ne uz Weser."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Warum Jugendliche morgens so müde sind\n\nEs ist sieben Uhr, der Wecker klingelt, und der 15-jährige Finn zieht sich die Decke über den Kopf. Seine Eltern halten ihn für faul. Doch Schlafforscher sagen: Das ist nicht ganz fair. Finn kann nämlich wahrscheinlich gar nichts dafür.\n\nBei Jugendlichen verändert sich die innere Uhr des Körpers. Der Stoff, der uns abends müde macht, wird bei ihnen etwa zwei Stunden später gebildet als bei Kindern oder Erwachsenen. Deshalb können viele Teenager vor elf oder zwölf Uhr nachts einfach nicht einschlafen, auch wenn sie früh ins Bett gehen. Wenn die Schule dann um acht Uhr beginnt, fehlen ihnen jeden Tag ein bis zwei Stunden Schlaf. Experten empfehlen für Jugendliche nämlich acht bis zehn Stunden pro Nacht.\n\nDie Folgen sind nicht nur schlechte Laune. Wer über lange Zeit zu wenig schläft, kann sich schlechter konzentrieren, vergisst mehr und wird öfter krank. In den ersten Schulstunden können manche Schüler kaum etwas lernen.\n\nHandys und Tablets machen das Problem noch größer. Ihr helles Licht sagt dem Körper, dass es noch Tag ist, und so dauert das Einschlafen noch länger. Außerdem ist es spannend, abends noch mit Freunden zu chatten oder Videos zu schauen. Die Schlafforscherin Dr. Miriam Kaya rät deshalb: „Eine Stunde vor dem Schlafen sollten alle Bildschirme aus sein. Am besten bleibt das Handy über Nacht gar nicht im Kinderzimmer.“\n\nEinige Schulen in Deutschland haben schon reagiert. An einem Gymnasium in Nordrhein-Westfalen können die älteren Schüler selbst entscheiden, ob sie um acht oder erst um neun Uhr mit dem Unterricht beginnen. Wer später anfängt, muss die Stunde am Nachmittag nachholen. Die Erfahrungen sind gut: Die Schüler sind wacher, und es kommen weniger zu spät.\n\nWas können Eltern tun? Dr. Kaya empfiehlt vor allem Verständnis. Statt zu schimpfen, sollten Eltern mit ihren Kindern über das Thema sprechen und gemeinsam Regeln finden. Und am Wochenende? „Ausschlafen ist erlaubt“, sagt die Expertin, „aber nicht bis zwei Uhr nachmittags. Sonst kommt die innere Uhr noch mehr durcheinander.“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0015-1",
+				"stem": "Was sagen Schlafforscher über Jugendliche wie Finn?",
+				"choices": [
+					"Es ist nicht ihre Schuld, dass sie morgens müde sind.",
+					"Sie sind morgens müde, weil sie faul sind.",
+					"Sie brauchen weniger Schlaf als Erwachsene."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The researchers say it is not fair to call him lazy: „Finn kann nämlich wahrscheinlich gar nichts dafür.“ Teenagers need eight to ten hours.",
+					"hr": "Istraživači kažu da nije pošteno zvati ga lijenim: „Finn kann nämlich wahrscheinlich gar nichts dafür.“ Tinejdžerima treba osam do deset sati sna."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-2",
+				"stem": "Warum können viele Jugendliche abends nicht früh einschlafen?",
+				"choices": [
+					"Sie haben abends noch zu viele Hausaufgaben.",
+					"Sie haben am Nachmittag zu lange geschlafen.",
+					"Ihr Körper wird erst später am Abend müde."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The substance that makes us tired „wird bei ihnen etwa zwei Stunden später gebildet“, so they cannot sleep even if they go to bed early.",
+					"hr": "Tvar od koje postajemo umorni „wird bei ihnen etwa zwei Stunden später gebildet“, pa ne mogu zaspati ni kad rano legnu."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-3",
+				"stem": "Was rät Dr. Kaya zu Handys und Tablets?",
+				"choices": [
+					"Man soll sie 60 Minuten vor dem Schlafen ausmachen.",
+					"Man soll abends nur noch kurz mit Freunden chatten.",
+					"Man soll den Bildschirm am Abend dunkler stellen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says screens should be off an hour before sleeping: „Eine Stunde vor dem Schlafen sollten alle Bildschirme aus sein.“",
+					"hr": "Kaže da zasloni trebaju biti ugašeni sat vremena prije spavanja: „Eine Stunde vor dem Schlafen sollten alle Bildschirme aus sein.”"
+				}
+			},
+			{
+				"id": "b1-long-text-0015-4",
+				"stem": "Was ist an dem Gymnasium in Nordrhein-Westfalen anders?",
+				"choices": [
+					"Alle Schüler haben jeden Nachmittag frei.",
+					"Ältere Schüler dürfen eine Stunde später anfangen.",
+					"Der Unterricht beginnt für alle erst um neun Uhr."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The older pupils „können selbst entscheiden, ob sie um acht oder erst um neun Uhr“ start; whoever starts later makes up the lesson in the afternoon.",
+					"hr": "Stariji učenici „können selbst entscheiden, ob sie um acht oder erst um neun Uhr“ počinju; tko počne kasnije, nadoknađuje sat poslijepodne."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-5",
+				"stem": "Was sollen Eltern laut Dr. Kaya tun?",
+				"choices": [
+					"Ihre Kinder auch am Wochenende früh wecken.",
+					"Ihre Kinder am Wochenende bis zum Nachmittag schlafen lassen.",
+					"Mit ihren Kindern reden, statt mit ihnen zu schimpfen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Statt zu schimpfen, sollten Eltern mit ihren Kindern über das Thema sprechen.“ Sleeping in is fine, but not until two in the afternoon.",
+					"hr": "„Statt zu schimpfen, sollten Eltern mit ihren Kindern über das Thema sprechen.“ Duže spavanje je u redu, ali ne do dva poslijepodne."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "„Hier darf jeder Fehler machen“\n\nJeden Donnerstagabend treffen sich im Stadtteilzentrum von Erfurt bis zu fünfzig Menschen aus über zwanzig Ländern, um Deutsch zu sprechen. Gegründet hat das Sprachcafé Karim Nasser, 31, ein Ingenieur aus Jordanien. Wir haben ihn gefragt, wie es dazu kam.\n\nHerr Nasser, wie sind Sie auf die Idee gekommen?\nAls ich vor sechs Jahren zum Studium nach Erfurt kam, konnte ich schon ganz gut Deutsch, zumindest auf dem Papier. Ich hatte viel Grammatik gelernt, aber kaum gesprochen. An der Uni haben alle mit mir Englisch geredet, sobald sie meinen Akzent gehört haben. Das war nett gemeint, aber so konnte ich nicht üben. Ich habe einen Ort gesucht, an dem man ohne Stress Deutsch sprechen kann. Den gab es nicht, also habe ich ihn selbst organisiert.\n\nWie läuft ein Abend ab?\nWir sitzen an kleinen Tischen, und an jedem Tisch sitzt mindestens eine Person, deren Muttersprache Deutsch ist. Jede Woche gibt es ein Thema, zum Beispiel Essen, Reisen oder Wohnungssuche. Auf den Tischen liegen Karten mit Fragen, damit niemand lange überlegen muss, worüber man reden könnte. Nach einer halben Stunde wechseln alle den Tisch, so lernt man immer neue Leute kennen.\n\nWer kommt zu Ihnen?\nGanz unterschiedliche Menschen: Studenten, Pflegekräfte, Au-pairs, aber auch Rentner aus Erfurt, die einfach gern neue Leute kennenlernen. Einige Deutsche kommen auch, weil sie selbst eine Sprache lernen und hier jemanden für ein Tandem suchen.\n\nWas ist die wichtigste Regel?\nHier darf jeder Fehler machen. Niemand wird ausgelacht. Wir korrigieren nur, wenn jemand das möchte. Viele sind am Anfang sehr schüchtern und sagen kaum ein Wort. Nach ein paar Wochen reden sie dann plötzlich am meisten.\n\nKostet die Teilnahme etwas?\nNein, es ist kostenlos. Das Stadtteilzentrum gibt uns den Raum umsonst. Für Kaffee und Tee steht eine Spendenbox auf dem Tisch.\n\nWas wünschen Sie sich für die Zukunft?\nMehr Deutsche, die mitmachen! An manchen Abenden haben wir zu wenige Muttersprachler für alle Tische. Man braucht keine Ausbildung als Lehrer, man muss nur zuhören können und Zeit haben. Und ehrlich gesagt sind diese Abende für mich das Schönste an der ganzen Woche."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0016-1",
+				"stem": "Warum konnte Karim an der Uni kaum Deutsch üben?",
+				"choices": [
+					"Er hatte vorher nie Deutsch gelernt.",
+					"Viele sprachen mit ihm gleich Englisch.",
+					"Die anderen Studenten wollten nicht mit ihm reden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "As soon as people heard his accent, „haben alle mit mir Englisch geredet“. He had already learned a lot of grammar.",
+					"hr": "Čim bi čuli njegov naglasak, „haben alle mit mir Englisch geredet“. Gramatiku je već dobro naučio."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-2",
+				"stem": "Wozu liegen Karten auf den Tischen?",
+				"choices": [
+					"Man schreibt darauf seine Fehler auf.",
+					"Sie helfen dabei, ein Gesprächsthema zu finden.",
+					"Sie zeigen, an welchem Tisch man sitzen soll."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The cards have questions on them „damit niemand lange überlegen muss, worüber man reden könnte“.",
+					"hr": "Na karticama su pitanja „damit niemand lange überlegen muss, worüber man reden könnte“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-3",
+				"stem": "Warum kommen manche Deutsche ins Sprachcafé?",
+				"choices": [
+					"Sie arbeiten dort als bezahlte Deutschlehrer.",
+					"Sie sollen dort die Fehler der anderen korrigieren.",
+					"Sie suchen einen Partner für eine Fremdsprache."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Some Germans come „weil sie selbst eine Sprache lernen und hier jemanden für ein Tandem suchen“.",
+					"hr": "Neki Nijemci dolaze „weil sie selbst eine Sprache lernen und hier jemanden für ein Tandem suchen“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-4",
+				"stem": "Was gilt im Sprachcafé bei Fehlern?",
+				"choices": [
+					"Korrekturen gibt es nur auf eigenen Wunsch.",
+					"Jeder Fehler wird sofort korrigiert.",
+					"Wer viele Fehler macht, soll erst einmal zuhören."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Everyone may make mistakes, and „wir korrigieren nur, wenn jemand das möchte“.",
+					"hr": "Svatko smije griješiti, a „wir korrigieren nur, wenn jemand das möchte“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-5",
+				"stem": "Was wünscht sich Karim für die Zukunft?",
+				"choices": [
+					"Dass die Teilnehmer für den Raum bezahlen.",
+					"Dass nur ausgebildete Lehrer an den Tischen sitzen.",
+					"Dass mehr Menschen mit Deutsch als Muttersprache kommen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He wants „mehr Deutsche, die mitmachen“, because on some evenings there are too few native speakers. No teacher training is needed.",
+					"hr": "Želi „mehr Deutsche, die mitmachen“, jer nekim večerima nema dovoljno izvornih govornika. Nije potrebno obrazovanje za učitelja."
+				}
+			}
+		]
+	}
+]

@@ -2,7 +2,7 @@
 
 `humanReviewed: false`. The 91 lessons of ≈ A1–B1 and the 12 sounds-and-spelling lessons were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of European Portuguese and by agents acting as native German speakers, not yet by a
-person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+person**; the manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

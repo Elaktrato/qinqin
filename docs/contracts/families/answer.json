@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "rule": "families/answer",
+ "note": "GET /api/entries/{id}/families (README, The answer). One German family pack (links as [word, from]), one frequency pack (ranks) and one dictionary (entries: written form, glosses, sense tags; vulg marks a rude meaning) are installed; each case asks for the entry written `entry` and expects the families as root, whether the root has an entry, the shown words as [word, from, first gloss], total and source pack id. decode: what a client keeps of a raw answer.",
+ "links": [
+  ["Fahrer", "fahren"],
+  ["Fahrt", "fahren"],
+  ["Fahrzeug", "fahren"],
+  ["Abfahrt", "Fahrt"],
+  ["Fahrerin", "Fahrer"],
+  ["Rüpelfahrer", "Fahrer"],
+  ["Gärtner", "Garten"],
+  ["Gartenhaus", "Garten"]
+ ],
+ "ranks": [["Fahrt", 1], ["Fahrzeug", 2], ["Fahrer", 5], ["Abfahrt", 9], ["Rüpelfahrer", 3]],
+ "entries": [
+  {"written": "fahren", "glosses": ["to drive"]},
+  {"written": "Fahrer", "glosses": ["driver"]},
+  {"written": "Fahrerin", "glosses": ["female driver"]},
+  {"written": "Fahrt", "glosses": ["journey"]},
+  {"written": "Abfahrt", "glosses": ["departure"]},
+  {"written": "Rüpelfahrer", "glosses": ["road hog"], "tags": ["vulg"]},
+  {"written": "Gärtner", "glosses": ["gardener"]},
+  {"written": "Haus", "glosses": ["house"]}
+ ],
+ "cases": [
+  {
+   "name": "ranked words first, then unranked by depth; the entry itself, a word without an entry and a rude-only word are left out",
+   "entry": "Fahrer",
+   "families": [
+    {
+     "root": "fahren",
+     "rootEntry": true,
+     "words": [["Fahrt", "fahren", "journey"], ["Abfahrt", "Fahrt", "departure"], ["Fahrerin", "Fahrer", "female driver"]],
+     "total": 6,
+     "source": "de-families"
+    }
+   ]
+  },
+  {
+   "name": "a root no dictionary has comes with a null entry",
+   "entry": "Gärtner",
+   "families": [{"root": "Garten", "rootEntry": false, "words": [], "total": 2, "source": "de-families"}]
+  },
+  {
+   "name": "a word without a family answers an empty list",
+   "entry": "Haus",
+   "families": []
+  }
+ ],
+ "decode": [
+  {
+   "name": "a family keeps its root, its words with an entry id and its credit",
+   "raw": {"families": [{"root": {"word": "fahren", "from": "", "entry": {"id": 1, "written": "fahren", "glosses": [{"dictionaryId": 1, "gloss": "to drive", "glossLanguage": "en"}]}}, "words": [{"word": "Fahrt", "from": "fahren", "entry": {"id": 4, "written": "Fahrt", "glosses": [{"dictionaryId": 1, "gloss": "journey", "glossLanguage": "en"}]}}], "total": 6, "source": {"packId": "de-families", "name": "German word families (Wiktionary)", "license": "CC BY-SA 4.0"}}]},
+   "families": [{"root": {"word": "fahren", "entryId": 1, "gloss": "to drive"}, "words": [{"word": "Fahrt", "entryId": 4, "gloss": "journey"}], "total": 6, "source": "German word families (Wiktionary)", "license": "CC BY-SA 4.0"}]
+  },
+  {
+   "name": "a word without an entry is dropped, a root without one is kept without a link",
+   "raw": {"families": [{"root": {"word": "Garten", "from": "", "entry": null}, "words": [{"word": "Gärtner", "from": "Garten", "entry": null}, {"word": "Gärtnerei", "from": "Gärtner", "entry": {"id": 9, "written": "Gärtnerei", "glosses": []}}], "total": 2, "source": {"packId": "de-families", "name": "N", "license": "L"}}]},
+   "families": [{"root": {"word": "Garten", "entryId": null, "gloss": ""}, "words": [{"word": "Gärtnerei", "entryId": 9, "gloss": ""}], "total": 2, "source": "N", "license": "L"}]
+  },
+  {
+   "name": "a family without a root word or words is dropped; a malformed answer is no family",
+   "raw": {"families": [{"root": {}, "words": [], "total": 0}, "x"]},
+   "families": []
+  },
+  {
+   "name": "not an object",
+   "raw": null,
+   "families": []
+  }
+ ]
+}

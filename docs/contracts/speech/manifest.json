@@ -1,9 +1,9 @@
 {
  "version": 1,
  "rule": "speech/manifest",
- "note": "The manifest.json of a speech pack (README.md, Packs and fetching): the pack manifest of every type (id, name, version, type, language, license, attribution, notice, format) plus files. type speech, format kokoro-onnx-1, language ja or zh. files: [{name, role, bytes, sha256}] with role model (exactly one), voice (exactly two, each with voice female or male, one of each), tokenizer (exactly one), g2p-dict (ja only, and then exactly the nine naist-jdic files named naist-jdic/<file>) and licence (any number). Names are relative, '/'-separated, without empty, '.' or '..' segments; only g2p-dict files sit in a folder. bytes > 0; sha256 64 lowercase hex (the installed files are checked against them). It is fetchpack's stage that writes it (fetch.json); an upload of a speech pack is 422 pack_type_unsupported. Go: server/internal/pack (manifest_speech_test.go, task C1); the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts. In invalid cases change applies dotted paths to the valid case named base (null deletes the member).",
+ "note": "The manifest.json of a speech pack (README.md, Packs and fetching): the pack manifest of every type (id, name, version, type, language, license, attribution, notice, format) plus files. type speech. A Kokoro pack (format kokoro-onnx-1, language ja or zh) has files: [{name, role, bytes, sha256}] with role model (exactly one), voice (exactly two, each with voice female or male, one of each), tokenizer (exactly one), g2p-dict (ja only, and then exactly the nine naist-jdic files named naist-jdic/<file>) and licence (any number); no config, and its model states no voice. A Piper voice (format piper-onnx-1, one pack per voice so that one voice can be dropped alone; language de, en, es, pt or ru) has files: model (exactly one, with voice female or male), config (exactly one, the voice's .onnx.json) and licence (any number: the model card ATTRIBUTION-MODEL_CARD.md and the licence texts); nothing else, every file at the root. Names are relative, '/'-separated, without empty, '.' or '..' segments; only g2p-dict files sit in a folder. bytes > 0; sha256 64 lowercase hex (the installed files are checked against them). It is fetchpack's stage that writes it (fetch.json); an upload of a speech pack is 422 pack_type_unsupported. Go: server/internal/pack (manifest_speech_test.go, task C1); the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts. In invalid cases change applies dotted paths to the valid case named base (null deletes the member).",
  "dictFiles": ["metadata.json", "char_def.bin", "matrix.mtx", "dict.trie", "dict.vals", "dict.valsidx", "unk.bin", "dict.wordsidx", "dict.words"],
- "roles": ["model", "voice", "tokenizer", "g2p-dict", "licence"],
+ "roles": ["model", "voice", "tokenizer", "g2p-dict", "licence", "config"],
  "valid": [
   {
    "name": "kokoro-zh",
@@ -44,10 +44,25 @@
      {"name": "LICENSE", "role": "licence", "bytes": 11357, "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"}
     ]
    }
+  },
+  {
+   "name": "piper-de-kerstin",
+   "manifest": {
+    "id": "piper-de-kerstin", "name": "Piper German voice Kerstin (female)", "version": "1.5-6f75de49", "type": "speech", "language": "de", "license": "CC0-1.0 AND CC-BY-4.0",
+    "attribution": "Piper voice de_DE-kerstin-medium (Open Home Foundation); recordings kerstin (CC0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)", "notice": "", "format": "piper-onnx-1",
+    "files": [
+     {"name": "de_DE-kerstin-medium.onnx", "role": "model", "voice": "female", "bytes": 63221984, "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"},
+     {"name": "de_DE-kerstin-medium.onnx.json", "role": "config", "bytes": 6390, "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"},
+     {"name": "ATTRIBUTION-MODEL_CARD.md", "role": "licence", "bytes": 388, "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"},
+     {"name": "LICENSE-CC0-1.0.txt", "role": "licence", "bytes": 7048, "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"},
+     {"name": "LICENSE-CC-BY-4.0.txt", "role": "licence", "bytes": 17023, "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"},
+     {"name": "ATTRIBUTION.md", "role": "licence", "bytes": 2279, "sha256": "64f29415452596e7949de8ba63d0d1f9ef61d87016148b573ec28b24d2451799"}
+    ]
+   }
   }
  ],
  "invalid": [
-  {"name": "an unknown role", "base": "kokoro-zh", "change": {"files.3.role": "vocab"}, "reason": "role is model, voice, tokenizer, g2p-dict or licence"},
+  {"name": "an unknown role", "base": "kokoro-zh", "change": {"files.3.role": "vocab"}, "reason": "role is model, voice, tokenizer, g2p-dict, licence or config"},
   {"name": "no model", "base": "kokoro-zh", "change": {"files.0.role": "licence"}, "reason": "exactly one model"},
   {"name": "two models", "base": "kokoro-zh", "change": {"files.4.role": "model"}, "reason": "exactly one model"},
   {"name": "Spanish", "base": "kokoro-zh", "change": {"language": "es"}, "reason": "language is ja or zh"},
@@ -61,6 +76,13 @@
   {"name": "a folder for a model", "base": "kokoro-zh", "change": {"files.0.name": "onnx/model_quantized.onnx"}, "reason": "only g2p-dict files sit in a folder"},
   {"name": "another format", "base": "kokoro-zh", "change": {"format": "sherpa-kokoro"}, "reason": "format kokoro-onnx-1"},
   {"name": "a hash in upper case", "base": "kokoro-zh", "change": {"files.0.sha256": "A39469BE791EEAA3089C1ED5E58B8731D1F2462EA0E7DAE2BC44388E58F973D8"}, "reason": "sha256 64 lowercase hex"},
-  {"name": "no files", "base": "kokoro-zh", "change": {"files": []}, "reason": "exactly one model"}
+  {"name": "no files", "base": "kokoro-zh", "change": {"files": []}, "reason": "exactly one model"},
+  {"name": "a config in a Kokoro pack", "base": "kokoro-zh", "change": {"files.3.role": "config"}, "reason": "config files are for piper-onnx-1 packs only"},
+  {"name": "a voice on a Kokoro model", "base": "kokoro-zh", "change": {"files.0.voice": "female"}, "reason": "a Kokoro model states no voice"},
+  {"name": "Piper in Croatian", "base": "piper-de-kerstin", "change": {"language": "hr"}, "reason": "a Piper voice's language is de, en, es, pt or ru"},
+  {"name": "a Piper voice without its config", "base": "piper-de-kerstin", "change": {"files.1.role": "licence"}, "reason": "exactly one config"},
+  {"name": "a Piper model without a voice", "base": "piper-de-kerstin", "change": {"files.0.voice": null}, "reason": "the model states female or male"},
+  {"name": "a tokenizer in a Piper voice", "base": "piper-de-kerstin", "change": {"files.2.role": "tokenizer"}, "reason": "model, config and licence files only"},
+  {"name": "a Piper file in a folder", "base": "piper-de-kerstin", "change": {"files.2.name": "card/MODEL_CARD.md"}, "reason": "every file at the root"}
  ]
 }

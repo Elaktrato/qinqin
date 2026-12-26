@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,6 +8,7 @@ vi.mock('#lib/api/libraryShare.ts', async (orig) => ({
 	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
 }));
 vi.mock('#lib/api/library.ts', () => ({
+	listSources: vi.fn(() => Promise.resolve([{ id: 'graded', name: 'Graded readers', languages: ['ja', 'zh'] }])),
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
 	previewImport: vi.fn(),
@@ -25,6 +26,7 @@ import Library from './Library.svelte';
 let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
+	setAi(ctx.session);
 });
 
 const book = (id: number): Book => ({
@@ -72,12 +74,32 @@ describe('the Read place (#362)', () => {
 		expect(href('Add text')).toBe('/reader/import');
 	});
 
+	it('leaves the Graded tile out in a language without graded readers', async () => {
+		ctx.session.workspaces.set({
+			list: [{ id: 1, language: 'de', name: 'German' } as never],
+			current: { id: 1, language: 'de', name: 'German' } as never
+		});
+		render(Library, { context: ctx.context });
+		const places = await screen.findByRole('navigation', { name: 'Places to read' });
+		await waitFor(() => expect(within(places).queryByRole('link', { name: 'Graded' })).toBeNull());
+		expect(within(places).getByRole('link', { name: 'Libraries' })).toBeTruthy();
+	});
+
 	it('leaves the Journal tile out while the journal is switched off', async () => {
 		journal(false);
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		expect(within(places).queryByRole('link', { name: 'Journal' })).toBeNull();
 		expect(within(places).getAllByRole('link')).toHaveLength(5);
+	});
+
+	it('leaves the Story tile out without an AI key', async () => {
+		journal(true);
+		render(Library, { context: ctx.context });
+		const places = await screen.findByRole('navigation', { name: 'Places to read' });
+		expect(within(places).getByRole('link', { name: 'Story' }).getAttribute('href')).toBe('/reader/story');
+		setAi(ctx.session, false);
+		await waitFor(() => expect(within(places).queryByRole('link', { name: 'Story' })).toBeNull());
 	});
 
 	it('lists the books under Continue as rows with the chapter reached; no primary on the place', async () => {

@@ -16,7 +16,7 @@
 //   joyo-grades/levels.json      the jōyō kanji (KANJIDIC2, CC BY-SA 4.0)
 // with their LICENSE files and manifest versions, and the project lists in
 // <lists> (default scripts/jlpt-words: core.tsv, grammar.tsv, anchors.tsv,
-// CC BY 4.0). And, outside the repository, a clone of OpenJLPT (CC BY-SA
+// CC BY-SA 4.0). And, outside the repository, a clone of OpenJLPT (CC BY-SA
 // 4.0) at the commit scripts/prepare-level-packs.mjs pins (--openjlpt <dir>;
 // only data/json/vocab/n5.json … n1.json and LICENSE are read, nothing is
 // executed). It (re)writes <out>/jlpt-words (default <out> = <packs>); the
@@ -25,7 +25,7 @@
 // No official JLPT vocabulary list has been published since 2010. The
 // levels, in this order:
 //   - the core list scripts/jlpt-words/core.tsv (N5/N4 textbook words,
-//     written for qinqin, CC BY 4.0) sets its words' level directly;
+//     written for qinqin, CC BY-SA 4.0) sets its words' level directly;
 //   - a word on Waller's lists (openjlptLevels: matched by OpenJLPT's
 //     jmdict_id, else by form and reading; unmatched and ambiguous words go
 //     to UNMATCHED.tsv, never guessed) keeps Waller's level;
@@ -125,14 +125,14 @@ export const THRESHOLDS = { R5: 896, R4: 1073, R3: 2739, R2: 3881, R1: 6087 };
 export const SHIPPED_CUTS = 'base';
 
 /** The credit of the lists the project writes. */
-const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
+const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
 export const JLPT_WORDS_NOTICE =
 	'The JLPT word levels are approximate: no official JLPT vocabulary list has been published since 2010. ' +
 	"About 7,700 words take their level from [Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/) " +
 	'(CC BY), the community lists most learning tools use, as cleaned up by ' +
 	'[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). About 630 basic textbook words have their ' +
-	'≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY 4.0) and reviewed by agents; it ' +
+	'≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY-SA 4.0) and reviewed by agents; it ' +
 	'overrides Waller where the reviewers placed a basic word easier or harder, and a short list of corrections from a ' +
 	'teacher review comes first (counters such as 枚 and 回 at ≈ N5, 自信 at ≈ N3). The other words are an estimate ' +
 	"qinqin computes from data it already bundles: a word's level comes mainly from how often it is used " +
@@ -674,7 +674,7 @@ function classMatches(e, name, classes) {
 
 /**
  * deinflect undoes one rule of the ja-lemma table (plugins/data/ja-lemma/rules.json,
- * CC BY 4.0, the server's own): every {text, out} a suffix rule turns text into,
+ * CC BY-SA 4.0, the server's own): every {text, out} a suffix rule turns text into,
  * out naming the class the result must have.
  */
 export function deinflect(text, rules) {

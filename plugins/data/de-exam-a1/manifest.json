@@ -1,0 +1,11 @@
+{
+  "id": "de-exam-a1",
+  "name": "German practice exam (≈ A1)",
+  "version": "1.0",
+  "type": "exam",
+  "language": "de",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "German practice-exam questions written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Modelled on the kinds of reading and language tasks of common CEFR A1 German exams; no question, text or instruction is taken from an exam paper, a preparation book or other published material. Not an official exam; scores are estimates. Not reviewed by a native speaker.",
+  "format": "exam-json",
+  "notice": "German practice-exam questions written for qinqin, released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe exam follows the kinds of tasks of common CEFR level A1 German exams: words and grammar in sentences and a short text, and reading (short messages, notices, a longer text). There is no listening, writing or speaking part. Every question, text and instruction is written for qinqin; none is taken from an exam paper, a preparation book or other published material. This pack is not connected with the Goethe-Institut, telc, ÖSD or any other exam provider, and its scores are estimates, not exam results. Version 1.0 holds 482 questions, about 16 full exams with no question repeated. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers. It has not been reviewed by a native speaker."
+}

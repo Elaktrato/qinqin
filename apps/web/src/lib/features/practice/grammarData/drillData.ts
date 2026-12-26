@@ -3,9 +3,10 @@
 // frames of the `case-endings` drill (one per case, `___` the gap) with the form a preposition before the gap takes
 // (о → об, с → со), the words the noun drills leave out (in both, in one drill, or in one case) and the nouns a case
 // is asked of when only some are (the dative). Written for the
-// project (CC BY 4.0) and reviewed by agents acting as native teachers (REVIEW.md). A file with a problem is never
+// project (CC BY-SA 4.0) and reviewed by agents acting as native teachers (REVIEW.md). A file with a problem is never
 // used: the drills then have no items.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { stripStress } from '#lib/languages/stress.ts';
 
 /** The cases a frame asks, in table order (the nominative is the word shown). */
@@ -230,7 +231,7 @@ export function stableOrder(values: readonly string[], seed: string): string[] {
 
 /** loadDrillData: the grammar drills' data of a workspace language's primary subtag, or null. */
 export async function loadDrillData(language: string): Promise<DrillData | null> {
-	const primary = language.trim().toLowerCase().split(/[-_]/)[0];
+	const primary = primaryLanguage(language);
 	if (primary === 'ru') return parseDrillData((await import('./ru.json')).default);
 	return null;
 }

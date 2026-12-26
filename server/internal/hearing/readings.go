@@ -5,6 +5,8 @@ import (
 	"unicode"
 
 	"golang.org/x/text/unicode/norm"
+
+	"qinqin/internal/lang"
 )
 
 // Lookup answers, for the written forms the server's dictionaries hold,
@@ -26,13 +28,13 @@ const maxForm = 8
 // the dictionary cannot read safely): the comparison is then made as
 // written. Punctuation and spaces are skipped.
 func ReadingOf(language, text string, lookup Lookup) (string, bool) {
-	lang := strings.ToLower(strings.SplitN(language, "-", 2)[0])
+	base := lang.Primary(language)
 	rs := []rune(stripPunct(norm.NFKC.String(text)))
 	if len(rs) == 0 || lookup == nil {
 		return "", false
 	}
 	han := func(r rune) bool { return unicode.Is(unicode.Han, r) || r == '々' }
-	switch lang {
+	switch base {
 	case "zh":
 		for _, r := range rs {
 			if !han(r) {
@@ -57,7 +59,7 @@ func ReadingOf(language, text string, lookup Lookup) (string, bool) {
 		}
 	}
 	if len(forms) == 0 {
-		if lang == "ja" && isKana(string(rs)) {
+		if base == "ja" && isKana(string(rs)) {
 			return string(rs), true
 		}
 		return "", false
@@ -69,7 +71,7 @@ func ReadingOf(language, text string, lookup Lookup) (string, bool) {
 	var out []string
 	for i := 0; i < len(rs); {
 		if !han(rs[i]) {
-			if lang == "ja" && isKana(string(rs[i])) {
+			if base == "ja" && isKana(string(rs[i])) {
 				out = append(out, string(rs[i]))
 				i++
 				continue
@@ -79,7 +81,7 @@ func ReadingOf(language, text string, lookup Lookup) (string, bool) {
 		n := 0
 		for j := min(len(rs), i+maxForm); j > i; j-- {
 			if v := strings.TrimSpace(found[string(rs[i:j])]); v != "" {
-				if lang == "ja" && (!isKana(stripPunct(v))) {
+				if base == "ja" && (!isKana(stripPunct(v))) {
 					continue
 				}
 				out = append(out, v)
@@ -90,12 +92,12 @@ func ReadingOf(language, text string, lookup Lookup) (string, bool) {
 		if n == 0 {
 			return "", false
 		}
-		if lang == "ja" && n == 1 && i+1 < len(rs) && unicode.Is(unicode.Hiragana, rs[i+1]) {
+		if base == "ja" && n == 1 && i+1 < len(rs) && unicode.Is(unicode.Hiragana, rs[i+1]) {
 			return "", false
 		}
 		i += n
 	}
-	if lang == "ja" {
+	if base == "ja" {
 		return kanaOnly(strings.Join(out, "")), true
 	}
 	return strings.Join(out, " "), true

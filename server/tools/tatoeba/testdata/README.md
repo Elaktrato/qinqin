@@ -17,3 +17,10 @@ hand-written samples.
 - `golden/`: the packs the tool must write from this fixture
   (`UPDATE_GOLDEN=1 go test ./tools/tatoeba` regenerates them).
 - `russian/`: the hand-made files of the Russian packs (#720); its own README says what is there.
+- `korean/`: the hand-made files of the Korean packs (#209): six Korean sentences with English and German
+  translations, their links and owners, and a 16-entry dictionary in the shape of `ko-words` (invented `krdict:fx-*`
+  keys, not copied from the Basic Korean Dictionary). The test leads the words with the shipped
+  `plugins/data/ko-lemma` rules.
+- `spanish/`: the hand-made files of the Spanish packs (#207); its own README says what is there.
+- `italian/` and `french/`: the files of the Italian and French packs; their own READMEs say what is there and under
+  which licence.

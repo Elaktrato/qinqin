@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"unicode"
@@ -26,6 +27,9 @@ type bundledCourse struct {
 	languages []string
 	// latin is whether the course's language is written in Latin letters (its texts may have them).
 	latin bool
+	// grammarLevels is how many levels of the grammar pack one section may hold (default 1): Korean puts ko-grammar's
+	// four levels in ko-levels' two.
+	grammarLevels int
 }
 
 var bundledCourseList = []bundledCourse{
@@ -43,10 +47,38 @@ var bundledCourseList = []bundledCourse{
 	// ≈ B1 has its reading texts too.
 	{id: "pt-course", language: "pt", grammarPack: "pt-grammar", wordScheme: "pt-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
+	// Spanish of Spain (#207): as Portuguese, a sounds-and-spelling start that opens es-grammar's sounds lessons and a
+	// reading text in every unit of ≈ A1–B1.
+	{id: "es-course", language: "es", grammarPack: "es-grammar", wordScheme: "es-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de"}, latin: true},
+	// Standard Italian: as Spanish, a sounds-and-spelling start that opens it-grammar's sounds lessons and a reading text
+	// in every unit of ≈ A1–B1.
+	{id: "it-course", language: "it", grammarPack: "it-grammar", wordScheme: "it-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de"}, latin: true},
+	// The French of France: as Italian, a sounds-and-spelling start that opens fr-grammar's sounds lessons and a
+	// reading text set in France in every unit of ≈ A1–B1.
+	{id: "fr-course", language: "fr", grammarPack: "fr-grammar", wordScheme: "fr-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de"}, latin: true},
+	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
+	{id: "ms-course", language: "ms", grammarPack: "ms-grammar", wordScheme: "ms-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en"}, latin: true},
+	// Lithuanian (#206): English only, in Latin letters; the start section opens lt-grammar's letters and accents
+	// lessons, and every unit of ≈ A1–B1 has a reading text.
+	{id: "lt-course", language: "lt", grammarPack: "lt-grammar", wordScheme: "lt-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en"}, latin: true},
+	// Korean (#209): in Hangul only, titles, notes and translations in English and German; the start section opens the
+	// Hangul trainer, and each level section holds two levels of ko-grammar.
+	{id: "ko-course", language: "ko", grammarPack: "ko-grammar", wordScheme: "ko-levels", written: []string{"beginner", "intermediate"},
+		languages: []string{"en", "de"}, grammarLevels: 2},
+	// British English: titles and notes in English, German and Croatian; its texts and examples translated into German
+	// and Croatian only (an English course has no English translation); the start section opens en-grammar-de's sounds
+	// lessons, and every unit of ≈ A1–B1 has a reading text.
+	{id: "en-course", language: "en", grammarPack: "en-grammar-de", wordScheme: "en-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de", "hr"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
-// CC BY 4.0 and credits the project, names a bundled level scheme, references only lessons of the bundled grammar
+// CC BY-SA 4.0 and credits the project, names a bundled level scheme, references only lessons of the bundled grammar
 // pack and every lesson of a level its section covers once, introduces only characters of the bundled character
 // list, and has a reading text with an English translation in every unit of its fully written sections and none
 // elsewhere, and, where the course names them, every title, note and translation in each of its languages. The real
@@ -59,8 +91,8 @@ func TestBundledCourses(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if p.Manifest.ID != b.id || p.Manifest.Language != b.language || p.Manifest.License != "CC-BY-4.0" ||
-				!strings.Contains(p.Manifest.Attribution, "qinqin contributors, CC BY 4.0") ||
+			if p.Manifest.ID != b.id || p.Manifest.Language != b.language || p.Manifest.License != "CC-BY-SA-4.0" ||
+				!strings.Contains(p.Manifest.Attribution, "qinqin contributors, CC BY-SA 4.0") ||
 				!strings.Contains(strings.ToLower(p.Manifest.Attribution), "reviewed by agents") {
 				t.Fatalf("manifest: %+v", p.Manifest)
 			}
@@ -122,7 +154,7 @@ func TestBundledCourses(t *testing.T) {
 							t.Errorf("unit %s: %s is not in %s levels 1–%d", u.ID, ch, b.charScheme, b.charLevels)
 						}
 					}
-					hasText := u.Text != nil && u.Text.Translation["en"] != ""
+					hasText := u.Text != nil && (u.Text.Translation["en"] != "" || c.Language == "en" && len(u.Text.Translation) > 0)
 					if b.charScheme == "" && len(u.Characters) > 0 {
 						t.Errorf("unit %s: characters in a course without a character list", u.ID)
 					}
@@ -133,8 +165,9 @@ func TestBundledCourses(t *testing.T) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
 				}
-				// A section's grammar is one level of the grammar pack, every lesson of it once.
-				if len(levels) > 1 {
+				// A section's grammar is one level of the grammar pack (or as many as the course allows), every lesson of
+				// it once.
+				if len(levels) > max(1, b.grammarLevels) {
 					t.Errorf("section %s: grammar from several levels %v", s.ID, levels)
 				}
 				for id, l := range levelOf {
@@ -203,13 +236,25 @@ func untranslated(c *courses.Course, languages []string) []string {
 			}
 		}
 	}
+	// an English course translates its texts and examples into the other languages only
+	lines := languages
+	if c.Language == "en" {
+		lines = slices.DeleteFunc(slices.Clone(languages), func(l string) bool { return l == "en" })
+	}
+	needLine := func(where string, t courses.Title) {
+		for _, l := range lines {
+			if t[l] == "" {
+				out = append(out, where+" ("+l+")")
+			}
+		}
+	}
 	need("course title", c.Title)
 	for _, s := range c.Sections {
 		need("section "+s.ID, s.Title)
 		for _, u := range s.Units {
 			need("unit "+u.ID, u.Title)
 			if u.Text != nil {
-				need("unit "+u.ID+" text", u.Text.Translation)
+				needLine("unit "+u.ID+" text", u.Text.Translation)
 			}
 			for _, n := range u.Notes {
 				w := "unit " + u.ID + " note " + n.ID
@@ -217,7 +262,7 @@ func untranslated(c *courses.Course, languages []string) []string {
 				for _, p := range n.Pages {
 					need(w+" page", p.Body)
 					for _, e := range p.Examples {
-						need(w+" example "+e.Text, e.Translation)
+						needLine(w+" example "+e.Text, e.Translation)
 					}
 				}
 				for _, ch := range n.Checks {

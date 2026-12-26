@@ -31,7 +31,14 @@ var repoRoot = filepath.Join("..", "..", "..")
 // ships (plugins/data/cedict and plugins/data/jmdict), imported with the real importer but cut down to the entries
 // that carry one of the set's forms or readings (every entry the resolver could choose between), and the Russian set
 // against its cut of ru-words and the two OpenRussian meaning packs (testdata/ru, rufixture_test.go), the Portuguese
-// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go). Every word must
+// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go), the Malay set
+// against its cut of enwiktionary-ms-en and ms-en-ai (testdata/ms, msfixture_test.go), the Spanish set against its cut
+// of es-words and its two Wiktionary meaning packs (testdata/es, esfixture_test.go), the Korean set against its cut of
+// ko-words and krdict-en (testdata/ko, kofixture_test.go), the Lithuanian set against its cut of lt-words, lt-words-ai
+// and the four meaning packs (testdata/lt, ltfixture_test.go), the German set against its cut of enwiktionary-de-en,
+// dewiktionary-hr and de-hr-ai (testdata/de, defixture_test.go), the Italian set against its cut of it-words and its two
+// Wiktionary meaning packs (testdata/it, itfixture_test.go), the French set against its cut of fr-words and its two
+// Wiktionary meaning packs (testdata/fr, frfixture_test.go). Every word must
 // resolve, to its own entry (its key's, when it names one), carrying the word's form (or kana) and its reading when
 // the set names one, and the picture
 // the server would serve for that entry (the best row of the committed images mappings for its targets,
@@ -77,7 +84,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 	for _, fx := range []struct {
 		language, dir string
 		packs         []struct{ dir, file string }
-	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}} {
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}, {"lt", ltFixture, ltFixturePacks}, {"de", deFixture, deFixturePacks}, {"en", enFixture, enFixturePacks}, {"it", itFixture, itFixturePacks}, {"fr", frFixture, frFixturePacks}} {
 		if words[fx.language] == nil {
 			continue
 		}
@@ -153,7 +160,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 			if len(e.Senses) > 0 && len(e.Senses[0].Glosses) > 0 {
 				gloss = e.Senses[0].Glosses[0]
 			}
-			t.Logf("%s\t%s\t%s\t%s\tgloss=%q\twant=%q\twantDe=%q\tpicture=%s\ttopics=%s", s.ID, w.Form, w.Reading, e.Key, gloss, w.Gloss, w.GlossDe, w.Picture.Concept, strings.Join(slices.Compact(themes), ","))
+			t.Logf("%s\t%s\t%s\t%s\tgloss=%q\twant=%q\twantDe=%q\twantHr=%q\tpicture=%s\ttopics=%s", s.ID, w.Form, w.Reading, e.Key, gloss, w.Gloss, w.GlossDe, w.GlossHr, w.Picture.Concept, strings.Join(slices.Compact(themes), ","))
 		}
 		// Section 0 of a course is the Starter set itself, so a word needs no topic to be placed; the words the
 		// topic labels (#220) do not cover yet are reported for the people who extend them.

@@ -1,0 +1,933 @@
+# The teacher review's meaning fixes for the Spanish meaning packs (#207, the Starter set and theme decks review), read
+# by `spanishpacks build` (--gloss-overrides); the extracts are never edited. One line per gloss: the meaning language
+# (en or de), the word's key as the packs write it, the gloss exactly as the build writes it, its replacement, and the
+# reason (the review's finding: S… a Starter word, survival-…, food-…, es-latam-…, ff-en-…, ff-de-… a deck card;
+# pron: an object pronoun, levels: a ≈ A1–A2 word of es-levels, REVIEW.md "Follow-ups round 1"; S-levels: a rare sense of a ≈ A1–A2 word, "Follow-ups round 2"). A
+# vulgar or slang meaning of a beginner word is removed where it is regional or marginal, and labelled where it is
+# real usage in Spain; a regional meaning is labelled; a definition before the word gives way to the word. A gloss "+"
+# adds the new gloss as the word's first meaning (several "+" lines of one word in file order: the order the
+# adjudicator listed them), "+last" as its last, also to a word with none in the language; a new gloss "-" removes
+# the gloss (a sense left empty is dropped, and a word's line with its last gloss). A meaning that must come first is
+# removed, then added again with "+". The other lines apply in file order, each to a gloss the extract wrote. A line
+# that finds no gloss (or no es-words key) is listed in REPORT.md. Reviewed by agents acting as native teachers of the
+# Spanish of Spain (two) and an adjudicator (REVIEW.md "Starter and decks review"), not yet by a person.
+lang	key	gloss	new	reason
+en	gato|noun	C-clamp	(car) jack	S3: in Spain the tool sense of gato is the car jack; a clamp is a sargento
+de	gato|noun	Schraubzwinge	Wagenheber	S3: gato = car jack (Wagenheber)
+en	perro|noun	dog (the species Canis familiaris (sometimes designated Canis lupus familiaris), domesticated for thousands of years and of highly variable appearance because of human breeding)	dog	S15: headword-length gloss
+en	perro|noun	(derogatory) asshole (despicable person)	-	S15: vulgar insult as meaning 2 of a beginner picture word
+en	perro|noun	lazy person	(colloquial, Spain) lazy person	S15: label register
+de	perro|noun	vierbeiniges Haustier; Hund	Hund	S15/general: definition before the word Hund
+de	pelota|noun	Testikel	(vulgär, meist Plural) Eier	S19: vulgar sense shown unlabelled
+en	leche|noun	(slang, vulgar) cum, semen	(colloquial, Spain) mala leche: bad temper	S25: vulgar sense is one of two on the milk card; the everyday Spain idiom instead
+de	avión|noun	Mauersegler (Apus apus)	-	S29: wrong (that bird is vencejo)
+de	avión|noun	Mehlschwalbe (Delichon urbica)	-	S29: bird shown before Flugzeug; re-added last
+de	avión|noun	+last	Mehlschwalbe (Vogel)	S29: correct but minor sense, moved last
+en	cuchara|noun	(Guatemala, Venezuela, colloquial, slang, vulgar) cunt	-	S30: regional vulgarism as meaning 2 of spoon
+de	cuchara|noun	(Lateinamerika) Rosalöffler	-	S30: noise on a kitchen word
+de	cama|noun	Heia	-	S31: baby talk
+de	arroz|noun	Reis (Oryza sativa)	Reis (Pflanze)	S33: tidy
+de	arroz|noun	Frucht von [1]; Reis	Reis	S33: raw cross-reference [1] shown to learner
+de	hombre|noun	vernunftbegabtes Lebewesen; Mensch	Mensch	S34: definition, not a word
+de	hombre|noun	erwachsener Mensch männlichen Geschlechts; Mann	-	S34: definition; Mann moved to first place (next line)
+de	hombre|noun	+	Mann	S34: gloss is Mann; card opened with Mensch
+de	lluvia|noun	Dusche	-	S35: lluvia is not a shower
+de	barco|noun	großes, bauchiges Wasserfahrzeug; Schiff	Schiff	S41/general: definition before Schiff
+de	huevo|noun	umgangssprachlich: Testikel	(vulgär, meist Plural) Eier	S43: register is vulgar, not colloquial
+en	carta|noun	map	playing card	S51/ff-en-49/ff-de-12: carta is a map only as carta náutica; playing card is the everyday sense
+en	carta|noun	playing card	-	S51: the last meaning, moved second (the line above)
+de	carta|noun	Zuschrift	Spielkarte	S51/ff-de-12: everyday sense (jugar a las cartas) instead of a rare one
+de	silla|noun	einfaches Möbelstück zum Sitzen; Stuhl	Stuhl	S52/general: definition before Stuhl
+de	silla|noun	Kinderwagen	(silla de paseo) Buggy, Sportwagen	S52: silla alone is not a pram
+de	tren|noun	eine aus mehreren zusammengekuppelten Reisezugwagen oder Güterwagen bestehende Einheit, die von mindestens einem Triebfahrzeug bewegt wird	Zug	S53: card never says Zug
+en	café|noun	brown	(chiefly Latin America) brown	S56: in Spain the colour is marrón
+en	oso|noun	(slang) bear (large hairy man, especially homosexual)	-	S59: slang on a bear picture card
+de	beber|verb	Flüssigkeiten zu sich nehmen	trinken	S60: word trinken missing
+de	beber|verb	alkoholische Getränke zu sich nehmen	(Alkohol) trinken	S60: definition instead of word
+de	comer|verb	fressen	(Spanien) zu Mittag essen	S61: everyday Spain sense (¿a qué hora coméis?), as in the EN pack
+en	queso|noun	(Venezuela, Panama, vulgar) sexual desire	-	S69: regional vulgar sense on cheese
+en	hermano|noun	(informal) bro, dude (friendly term of address for a male of similar age.)	(chiefly Latin America, informal) bro, dude	S73: Spain says tío, colega
+de	uva|noun	Wein (eine Traubenart)	-	S80: uva is not wine
+de	móvil|noun	(Spanien) Natel	-	S86/es-latam-7: Natel is Swiss German, label wrong
+en	caballo|noun	(slang) heroin	-	S87: dated drug slang on a beginner horse card
+en	playa|noun	car park	(Latin America) car park	S89: unlabelled LatAm sense
+de	playa|noun	in ein Gewässer hineinragender, langgestreckter, flacher, sandiger oder kiesiger Streifen Land, besonders der bespülte Saum des Meeres	Strand	S89: card never says Strand
+de	música|noun	Musiker	Musikerin	S90: la música (person) is female
+en	tarta|noun	(Spain) cake	-	S97: moved first (next line)
+en	tarta|noun	+	cake	S97: Spain sense first; picture is a birthday cake
+de	tarta|noun	+	Torte	S97: tarta de cumpleaños = Geburtstagstorte
+de	pájaro|noun	Schlaukopf	(umgangssprachlich, Spanien) zwielichtiger Typ, Gauner	S99: Spain colloquial sense is a shady character
+en	pájaro|noun	(Canary Islands, Costa Rica, Cuba, Dominican Republic, Ecuador, Panama, US, slang) homosexual	-	S99: slur-like regional slang on a bird card
+en	pantalón|noun	trousers, pants, shorts	trousers, (US) pants	S105: shorts are pantalones cortos
+de	maleta|noun	Tölpel, Koffer^([2])	-	S108: raw footnote markup
+de	televisión|noun	+last	Fernseher (Gerät)	S110: picture and glossDe are the set
+en	carne|noun	+	meat	S111: gloss is meat; card opened with flesh
+de	ratón|noun	Mouse	-	S113: duplicate anglicism
+de	ratón|noun	+	Maus (Tier)	S113: animal sense missing under a rodent picture
+en	cocinar|verb	(intransitive, Internet slang) to cook	-	S114: internet slang
+de	limón|noun	(Lateinamerika) Limone	(Lateinamerika) Limette	S118: German Limone is a lemon; LatAm limón is a lime
+en	profesor|noun	(especially Spain) teacher	-	S119: moved first (next line)
+en	profesor|noun	+	teacher	S119: in Spain profesor is any teacher
+de	profesor|noun	Person, die lehrt; Lehrer, Professor	Lehrer, Professor	S119/general: definition before the word
+de	hospital|noun	größeres Gebäude oder Gebäudekomplex mit einer medizinischen Einrichtung, in dem Krankheiten, Leiden oder körperliche Schäden bei Menschen festgestellt und jene durch stationäre oder ambulante Behandlung geheilt oder gelindert sowie Geburtshilfe und Sterbebegleitung geleistet werden	Krankenhaus	S131/survival-42: word Krankenhaus missing
+de	hospital|noun	freundlich und aufmerksam zu Gästen	-	S131: belongs to hospitalario
+de	abuelo|noun	Vater einer Mutter oder eines Vaters	Großvater	S139/family-10: definition only
+de	abuelo|noun	Koseformen zu [1]: Opa, Opapa	Opa	S139: raw [1] and odd Opapa
+de	bebé|noun	Kind im ersten Lebensjahr: Baby, Säugling, KLeinkind	Baby, Säugling	S149/family-46: typo, and Kleinkind is a toddler
+en	buenas noches|interjection	(Latin America) greeting used after sunset (roughly after 6 PM), good evening	good evening (greeting after dark, in Spain from about nine)	survival-4: Spain greets with buenas noches too, later than Latin America
+de	adiós|interjection	+	auf Wiedersehen, tschüss	survival-5: missing German
+de	hasta mañana|phrase	+	bis morgen	survival-7: missing German
+de	muchas gracias|interjection	+	vielen Dank, danke schön	survival-9: missing German
+de	de nada|interjection	+	bitte (schön), gern geschehen, keine Ursache	survival-11: missing German
+de	lo siento|interjection	+	es tut mir leid	survival-15: missing German
+de	con permiso|interjection	+	Entschuldigung, darf ich (vorbei)?	survival-16: missing German
+de	oiga|interjection	+	Entschuldigen Sie!, hören Sie! (gesiezt)	survival-17/address-24: missing German
+de	no|interjection	+	nein	survival-19: missing German
+de	no|interjection	+	(am Satzende) oder?, nicht wahr?	survival-19: missing German (tag question)
+de	vale|interjection	+	(Spanien) okay, in Ordnung	survival-20: missing German on the key Spain word
+de	de acuerdo|interjection	+	einverstanden, in Ordnung	survival-21: missing German
+de	claro|interjection	+	klar, natürlich	survival-22: missing German
+en	no pasa nada|phrase	(Peru) meh	-	survival-24: regional noise
+de	no pasa nada|phrase	+	macht nichts, kein Problem	survival-24: missing German
+de	encantado|adjective	+	(beim Kennenlernen) sehr erfreut, freut mich	survival-25: the survival use is missing
+en	llamar|verb	+	(llamarse) to be called (me llamo Ana: my name is Ana)	survival-27/note: the deck files me llamo here
+de	llamar|verb	+	(llamarse) heißen	survival-27: heißen missing
+de	llamar|verb	+	anrufen	survival-27: anrufen missing
+en	entender|verb	(intransitive, slang) to be queer; to bat for the other team	-	survival-29: slang on a survival verb
+de	entender|verb	+	verstehen	survival-29: basic verb verstehen missing
+de	socorro|interjection	+	Hilfe!	survival-31: missing German
+de	porque|conjunction	+	weil	survival-37: weil is the everyday equivalent (and has the same word order)
+de	servicio|noun	Dienst (die Hilfe, der Beistand)	(meist Plural: los servicios) Toilette	survival-40: the survival sense is missing in German
+en	policía|noun	Civility, polity, public order, police, fineness, neatness, urbanity	-	survival-44: archaic definition shown first
+en	policía|noun	+last	(el/la policía) police officer	survival-44
+de	policía|noun	+	Polizei	survival-44: missing German
+de	policía|noun	+	(el/la policía) Polizist, Polizistin	survival-44: missing German
+de	billete|noun	ein Dokument, das zur Nutzung öffentlicher Verkehrsmittel berechtigt	Fahrkarte, Ticket	survival-47: definition, no headword
+de	billete|noun	ein Dokument, das zur Nutzung öffentlicher Verkehrsmittel berechtigt kurz für den Flugverkehr: billete de avión	Flugticket (billete de avión)	survival-47: definition
+de	billete|noun	Dokument, das zur Teilnahme als Besucher, Zuhörer, Zuschauer an einer Veranstaltung berechtigt	Geldschein, Banknote	survival-47: banknote sense missing; an event ticket in Spain is una entrada
+en	cuenta|noun	bill	-	survival-49: moved first (next line)
+en	cuenta|noun	+	bill (la cuenta, por favor)	survival-49/food-74: card opened with count, tally
+de	izquierda|noun	Linke (Sport, Boxsport: ein Boxhieb von links)	linke Seite, links (a la izquierda)	survival-54: only a boxing punch was shown
+de	izquierda|noun	+last	(Politik) die Linke	survival-54
+de	derecha|noun	Rechte	rechte Seite, rechts (a la derecha)	survival-55: bare Rechte is ambiguous
+de	derecha|noun	+last	(Politik) die Rechte	survival-55
+en	entrada|noun	(linear algebra) entry	ticket (for a show, a match)	survival-57: everyday Spain sense missing in EN
+de	abierto|adjective	uneingeschränkt, nicht umzäunt oder eingeschlossen	offen, geöffnet	survival-58: paraphrase shown first
+de	abierto|adjective	geöffnet	-	survival-58: now in the first meaning
+de	cerrado|adjective	scharf (spitz, mit spitzem Winkel)	geschlossen, zu	survival-59: only meaning shown was wrong
+de	cerrado|adjective	+last	verschlossen (Person)	survival-59
+de	primero|adjective	+	erste(r, s)	numbers-36: erste never shown
+de	segundo|adjective	+	zweite(r, s)	numbers-37: missing German
+de	tercero|adjective	+	dritte(r, s)	numbers-38: missing German
+de	medio|adjective	+	halb (media hora, las dos y media)	numbers-39: missing German
+de	medio|adjective	+	mittlere(r, s)	numbers-39: missing German
+de	cuarto|noun	Viertel (vierter Teil von etwas)	-	numbers-41: replaced by the next line, shown first
+de	cuarto|noun	+	Viertel (y cuarto = Viertel nach, menos cuarto = Viertel vor)	numbers-41: EN opens with quarter; time deck
+de	segundo|noun	Unterteilung der Minute	Sekunde	numbers-44: word Sekunde missing
+de	ahora|adverb	nun, in diesem Moment	jetzt, nun	numbers-50: jetzt missing
+de	ahora|adverb	(Lateinamerika) heute	-	numbers-50: dubious
+de	mediodía|noun	der Süden	(Spanien) Mittagszeit (gegen zwei)	numbers-57: matches EN pack and deck note; Süden is literary
+en	medianoche|noun	a small meat pie	(Spain) small soft bun (for mini sandwiches)	numbers-58: the Spain sense
+en	medianoche|noun	(Cuba) a type of sandwich with spherical shaped roles and meats ranging from Sobrasada sausage, York ham or chorizo, containing cheese and even sometimes pieces of a Spanish omelette	-	numbers-58: garbled
+de	en punto|adverb	+	Punkt, genau (a las tres en punto: um Punkt drei Uhr)	numbers-59: missing German
+de	lunes|noun	der erste Wochentag	Montag	numbers-60: name missing
+de	martes|noun	der zweite Wochentag	Dienstag	numbers-61: name missing
+en	martes|noun	Tuesday (the third day of the week in many religious traditions, and the second day of the week in systems that use the ISO 8601 norm; it follows Monday and precedes Wednesday)	Tuesday	numbers-61: long definition
+de	miércoles|noun	der dritte Wochentag im bürgerlichen Kalender	Mittwoch	numbers-62: name missing
+de	jueves|noun	der vierte Wochentag im bürgerlichen Kalender	Donnerstag	numbers-63: name missing
+de	viernes|noun	der fünfte Wochentag	Freitag	numbers-64: name missing
+en	tía|noun	+	aunt	family-15: no family meaning in the family deck
+en	primo|noun	(slang, Spain, chiefly masculine) cuz, man, bro, homie	(colloquial, Spain) sucker, mug (hacer el primo)	family-16: the Spain colloquial use
+de	sobrino|noun	+	Neffe	family-18: missing German
+de	novio|noun	der Freund	-	family-25: moved first (next line)
+de	novio|noun	+	der (feste) Freund	family-25: everyday Spain sense is boyfriend
+en	novia|noun	(El Salvador) a type of sweet roll	-	family-26: only EN meaning was a Salvadoran pastry
+en	novia|noun	+	girlfriend	family-26
+en	novia|noun	+	fiancée	family-26
+en	novia|noun	+	bride	family-26
+de	pareja|noun	+last	Partner, Partnerin, Lebensgefährte, Lebensgefährtin	family-27: mi pareja = my partner
+de	soltero|adjective	alleinerziehend	-	family-29: that is madre/padre soltero(a)
+en	chica|noun	A spice made from the Sobralia orchid.	-	family-50: irrelevant
+en	chica|noun	+	girl, young woman	family-50: basic meaning missing
+en	café solo|noun	black coffee	espresso (small black coffee)	food-2: café solo is an espresso (deck note)
+de	café solo|noun	+	Espresso	food-2: missing German
+de	cortado|noun	+	Espresso mit etwas Milch	food-3: missing German
+en	caña|noun	slim, cylindrical type of glass, used to serve beer	-	food-10: replaced by the next line, shown first
+en	caña|noun	+	(Spain) small draught beer	food-10: the bar sense, the point of the card
+de	caña|noun	Rohr	Rohr, Schilf	food-10
+de	caña|noun	+	(Spanien) kleines Bier vom Fass	food-10: bar sense missing
+en	almuerzo|noun	+last	(Spain) mid-morning snack	food-17/food-note: in much of Spain the mid-morning bite
+de	merienda|noun	Brotzeit	Nachmittagsimbiss, Vesper	food-19: Brotzeit is Bavarian, not tied to the afternoon
+de	cena|noun	Abendbrot, Abendessen, Abendmahl	Abendessen, Abendbrot	food-20: Abendmahl is the Last Supper
+de	jamón serrano|noun	+	luftgetrockneter Schinken, Serranoschinken	food-26: missing German
+de	jamón york|noun	+	(Spanien) Kochschinken	food-27: missing German
+en	chorizo|noun	(vulgar, slang) a penis	(colloquial, Spain) thief, crook	food-28: Spain slang sense is thief
+en	chorizo|noun	(Uruguay) a foolish person	-	food-28: regional noise
+de	chorizo|noun	+	Chorizo (Paprikawurst)	food-28: missing German
+de	chorizo|noun	+	(umgangssprachlich, Spanien) Gauner, Dieb	food-28: missing German
+de	tortilla española|noun	+	Kartoffelomelett, spanische Tortilla	food-32: missing German
+en	churro|noun	(colloquial) joint (marijuana cigarette)	-	food-35: not the usual Spain sense (that is botch)
+de	churro|noun	+	Churro (frittiertes Spritzgebäck)	food-35: missing German
+en	tapa|noun	+	(Spain) tapa (small bite served with a drink)	food-36: bar sense missing in the bar deck
+de	tapa|noun	+	(Spanien) Tapa, Häppchen	food-36: bar sense missing
+de	ración|noun	+	Portion (in der Bar: größere Portion zum Teilen)	food-37: missing German
+en	pincho|noun	(slang) shank	-	food-38: slang
+en	pincho|noun	+	(Spain) bar snack, often on bread with a cocktail stick (pincho de tortilla)	food-38: the bar sense of the note
+de	pincho|noun	+	(Spanien) Häppchen (oft auf Brot)	food-38: the bar sense of the note
+en	gamba|noun	(Spain) shrimp	prawn, shrimp	food-42/es-latam-65: a gamba is a prawn
+en	gamba|noun	(Spain, derogatory slang) butterface, prawn	-	food-42: offensive slang on a menu word
+de	gamba|noun	Shrimp	Garnele, Gamba	food-42: Garnele is the natural German word
+de	pollo|noun	Küken	-	food-46: moved last (next line); pollo on a menu is the meat
+de	pollo|noun	+last	Küken	food-46
+de	patatas fritas|noun	+last	Kartoffelchips	food-50: Spain uses patatas fritas for both
+de	patatas bravas|noun	+	frittierte Kartoffelstücke mit scharfer Soße	food-51: missing German
+de	ensalada|noun	+	Salat	food-52: missing German
+de	fruta|noun	Kernobst	-	food-53: not a meaning of fruta
+en	menú del día|noun	set menu	set lunch menu (at a fixed price)	food-65
+de	menú del día|noun	Tageskarte	Tagesmenü, Mittagsmenü (zum Festpreis)	food-65: a Tageskarte is a menu card
+de	tenedor|noun	+	Gabel	food-67: missing German
+de	terraza|noun	Veranda	-	food-72: not the bar sense
+de	terraza|noun	+last	(Bar, Café) Außenbereich, Straßencafé	food-72
+en	carro|noun	(slang) cocaine paste	-	es-latam-2: slang noise
+de	carro|noun	+	Karren, Wagen	es-latam-2: missing German
+de	carro|noun	+	(Lateinamerika) Auto	es-latam-2: missing German
+de	portátil|noun	+	Laptop, Notebook	es-latam-5: missing German
+de	laptop|noun	+	(Lateinamerika) Laptop	es-latam-6: missing German
+de	celular|noun	+	(Lateinamerika) Handy	es-latam-8: missing German
+de	jugo|noun	+	(Lateinamerika) Saft	es-latam-10: missing German
+de	jugo|noun	+	Saft (von Fleisch), Essenz	es-latam-10: missing German
+de	conducir|verb	+	(Auto) fahren	es-latam-11: fahren missing on the driving pair
+de	manejar|verb	+last	(Lateinamerika) Auto fahren	es-latam-12: the LatAm sense the pair is about
+en	coger|verb	to fish	(vulgar, much of Latin America) to have sex	es-latam-13: the contrast the deck note explains
+de	papa|noun|2	Kartoffel	(Lateinamerika, Kanaren, Andalusien) Kartoffel	es-latam-16: unlabelled
+de	lentes|noun	+	(Lateinamerika) Brille	es-latam-18: missing German
+en	lentes|noun	+last	(Spain) lenses (lentes de contacto: contact lenses)	es-latam-18: Spain sense
+en	boleto|noun	ticket	(Latin America) ticket	es-latam-20: unlabelled, suggests a Spain ticket
+en	boleto|noun	+last	(Spain) lottery or betting slip	es-latam-20
+de	boleto|noun	+	(Lateinamerika) Fahrkarte, Eintrittskarte	es-latam-20: missing German
+de	boletería|noun	+	(Lateinamerika) Kasse, Ticketschalter	es-latam-22: missing German
+de	metro|noun|2	+	U-Bahn	es-latam-25: missing German
+de	subte|noun	+	(Argentinien) U-Bahn	es-latam-26: missing German
+en	piso|noun	(Spain) flat, apartment	-	es-latam-27: moved first (next line)
+en	piso|noun	+	(Spain) flat, apartment	es-latam-27: the pair is about flats
+de	piso|noun	+	(Spanien) Wohnung	es-latam-27: Wohnung missing
+de	departamento|noun	Abteilung (das Abteilen)	(Lateinamerika) Wohnung	es-latam-28: pair sense missing; replaced gloss is noise
+de	aparcar|verb	ein Fahrzeug auf einem Platz abstellen	parken	es-latam-29: parken missing
+de	aparcar|verb	sich Zeit lassen	(übertragen) auf Eis legen, aufschieben	es-latam-29: wrong sense
+en	estacionamiento|noun	(Latin America) parking	parking (in Spain formal and on signs: estacionamiento regulado)	es-latam-32: normal in Spain in official use
+de	estacionamiento|noun	(Lateinamerika) Parkplatz	Parken (in Spanien förmlich, auf Schildern)	es-latam-32
+de	licencia de conducir|noun	+	(Lateinamerika) Führerschein	es-latam-34: missing German
+de	nafta|noun	+	(Río de la Plata) Benzin	es-latam-36: missing German
+en	cola|noun	line (US), queue (UK)	queue (hacer cola), line (US)	es-latam-43: Spain usage explicit
+en	fila|noun	queue (British), line (US)	(Latin America) queue (hacer fila)	es-latam-44: in Spain fila is a row
+de	fila|noun	Reihe, Schlange	Reihe, (Lateinamerika) Schlange	es-latam-44
+en	durazno|noun	(informal) buttock or bottom	-	es-latam-48: dubious sense shown first
+de	durazno|noun	+	(Lateinamerika) Pfirsich	es-latam-48: missing German
+de	damasco|noun	Aprikose	(Südamerika, Andalusien) Aprikose	es-latam-50: unlabelled
+de	arveja|noun	+	(Lateinamerika) Erbse	es-latam-52: missing German
+en	frutilla|noun	(Costa Rica, Honduras) trichina	-	es-latam-56: noise
+en	frutilla|noun	(Costa Rica) trichinosis	-	es-latam-56: noise
+de	frutilla|noun	+	(Südamerika) Erdbeere	es-latam-56: missing German
+en	plátano|noun	(vulgar, slang, colloquial) penis	-	es-latam-57: vulgar sense on a fruit card
+de	plátano|noun	+	Banane	es-latam-57: missing German
+de	plátano|noun	+	Kochbanane	es-latam-57: missing German
+de	banana|noun	+	(Lateinamerika) Banane	es-latam-58: missing German
+de	palta|noun	Avocado	(Südamerika) Avocado	es-latam-60: unlabelled
+de	jitomate|noun	+	(Mexiko) Tomate	es-latam-62: missing German
+de	maní|noun	+	(Lateinamerika) Erdnuss	es-latam-64: missing German
+de	manteca|noun	die Butter	Schmalz, Fett	es-latam-68: in Spain manteca is lard
+de	manteca|noun	+last	(Río de la Plata) Butter	es-latam-68
+en	crema|noun	+last	(Latin America) cream (dairy)	es-latam-70: pair sense missing; in Spain cream is nata
+de	crema|noun	Sahne	(Lateinamerika) Sahne	es-latam-70: unlabelled
+de	crema|noun	Rahm	-	es-latam-70: same LatAm sense, unlabelled
+de	licuado|noun	+	(Lateinamerika) Smoothie, Milchshake	es-latam-72: missing German
+de	popote|noun	+	(Mexiko) Strohhalm	es-latam-74: missing German
+de	frigorífico|noun	+	Kühlschrank	es-latam-75: missing German
+en	refrigerador|noun	refrigerator	(chiefly Latin America) refrigerator	es-latam-76: pair meaning names no country
+de	refrigerador|noun	+	(vor allem Lateinamerika) Kühlschrank	es-latam-76: missing German
+de	canilla|noun	+	(Río de la Plata) Wasserhahn	es-latam-78: missing German
+de	alberca|noun	+	Wasserbecken	es-latam-82: missing German
+de	alberca|noun	+	(Mexiko) Schwimmbecken	es-latam-82: missing German
+de	campera|noun|2	+	(Südamerika) Jacke	es-latam-84: missing German
+en	suéter|noun	pullover, sweater, jumper	(chiefly Latin America) pullover, sweater	es-latam-86: Spain says jersey
+de	suéter|noun	+	(vor allem Lateinamerika) Pullover	es-latam-86: missing German
+de	falda|noun	+	Rock	es-latam-87/ff-de-6: missing German
+de	arete|noun	(Lateinamerika) Creole	(Lateinamerika) Ohrring	es-latam-90: a Creole is only a hoop earring
+de	birome|noun	+	(Río de la Plata) Kugelschreiber	es-latam-92: missing German
+en	cartera|noun	handbag	(Latin America) handbag	es-latam-93: unlabelled LatAm sense
+de	cartera|noun	Schulranzen	Schulranzen, Aktentasche	es-latam-93: Spain senses
+en	billetera|noun	wallet	(chiefly Latin America) wallet	es-latam-94: Spain usually says cartera
+de	billetera|noun	Geldbörse	(vor allem Lateinamerika) Geldbörse, Portemonnaie	es-latam-94
+de	billetera|noun	Geldbörsl	-	es-latam-94: Austrian dialect
+de	billetera|noun	Börsl	-	es-latam-94: Austrian dialect
+de	tirita|noun	+	(Spanien) Pflaster	es-latam-95: missing German
+de	curita|noun	+	(Lateinamerika) Pflaster	es-latam-96: missing German
+de	plata|noun	+last	(Lateinamerika) Geld	es-latam-98: the pair sense is missing in German
+de	chamaco|noun	+	(Mexiko, Mittelamerika) Junge, Bursche	es-latam-100: missing German
+en	enojado|adjective	angry, mad	(chiefly Latin America) angry, mad	es-latam-106: Spain says enfadado
+de	vos|pronoun|2	+	(Teile Lateinamerikas) du	es-latam-108: missing German
+de	ustedes|pronoun	+	Sie (Plural)	es-latam-110/address-5: missing German
+de	ustedes|pronoun	+	(Lateinamerika) ihr	es-latam-110/address-5: missing German
+en	vosotras|pronoun	(Louisiana, formal) you; second person feminine plural personal pronoun	-	address-4: junk sense
+de	tutear|verb	sich duzen	(jemanden) duzen	address-7: tutear is transitive
+de	tutear|verb	+last	(tutearse) sich duzen	address-7
+de	señora|noun	+	Frau (Anrede: la señora García = Frau García)	address-9: address form missing
+de	señorita|noun	Fräulein	Fräulein (veraltet), junge Frau	address-10: Fräulein is outdated in German
+en	caballero|noun	gentleman	-	address-11: moved first (next line)
+en	caballero|noun	+	gentleman, sir	address-11: the address sense first
+de	caballero|noun	reitend	-	address-11: adjective as first meaning
+de	caballero|noun	+	Herr (höfliche Anrede, an Türen: Herren)	address-11: address sense missing
+de	doña|noun	+	Frau (respektvoll vor dem Vornamen: doña Carmen)	address-13: missing German
+en	amigo|noun	(Rioplatense, slang) penis	-	address-14: vulgar regional sense as meaning 2
+de	amigo|noun	ein sehr nahestehender Mensch	Freund	address-14: definition
+de	amigo|noun	männliche Person, mit welcher man in einer Beziehung ist	-	address-14: boyfriend is novio in Spain
+de	querido|adjective	+last	Liebe(r) (Briefanrede)	address-17: letter use
+de	estimado|adjective	beliebt	geschätzt	address-18: beliebt is wrong
+de	estimado|adjective	+	sehr geehrte(r) (Briefanrede)	address-18: the use the deck teaches
+de	atentamente|adverb	+	(Briefschluss) mit freundlichen Grüßen	address-19: missing German
+de	atentamente|adverb	+	aufmerksam, höflich	address-19: missing German
+de	abrazo|noun	das Umfassen des Oberkörpers oder des Halses mit beiden Armen	Umarmung	address-22: definition only
+de	oye|interjection	+	hör mal!, sag mal! (geduzt)	address-23: missing German
+de	embarazado|adjective	+	(meist weiblich: embarazada) schwanger	ff-en-1: missing German
+en	constipado|adjective	(medicine) blocked up (nasally congested)	having a cold, (nasally) blocked up	ff-en-2: state the actual meaning
+de	constipado|adjective	+	erkältet, verschnupft	ff-en-2: missing German
+en	carpeta|noun	(Louisiana) carpet	-	ff-en-4: contradicts the false friend
+en	eventualmente|adverb	(proscribed) eventually	-	ff-en-8: confirms the false friend
+de	realizar|verb	erlangen	-	ff-en-9: not a meaning of realizar
+de	realizar|verb	+	durchführen, verwirklichen	ff-en-9
+de	atender|verb	kümmern	sich kümmern um	ff-en-11: kümmern without sich is wrong
+de	atender|verb	erhören	(Kunden) bedienen	ff-en-11: everyday Spain use
+de	excitado|adjective	+	(sexuell) erregt	ff-en-15: missing German
+en	lectura|noun	(nonstandard, slang) lecture	-	ff-en-18: contradicts the false friend
+de	decepción|noun	Täuschung	Enttäuschung	ff-en-21: Täuschung is engaño, the wrong meaning
+en	suceso|noun	(US) (obsolete, US) success	-	ff-en-23: contradicts the false friend
+de	soportar|verb	befürworten	(Last) tragen	ff-en-24: befürworten is apoyar, the false friend itself
+en	discusión|noun	argument	-	ff-en-25: moved first (next line)
+en	discusión|noun	+	argument, row	ff-en-25: in everyday Spain una discusión is a row
+de	discusión|noun	+	Streit, Auseinandersetzung	ff-en-25: Streit missing
+de	bizarro|adjective	+	(gehoben) tapfer, schneidig	ff-en-26: missing German
+en	bizarro|adjective	+last	(colloquial, anglicism) weird, bizarre	ff-en-26: increasingly heard in Spain; honest about a partial false friend
+de	bizarro|adjective	+last	(umgangssprachlich, Anglizismus) seltsam, bizarr	ff-en-26
+en	colegio|noun	(Spain, specifically) school before secondary school	(Spain) primary school, also a private or state-subsidised school (colegio concertado)	ff-en-28: colegio also covers private secondary
+de	colegio|noun	Kollegium	Schule (bes. Grundschule oder Privatschule)	ff-en-28/ff-de-5: card opened with the false friend
+de	colegio|noun	+last	Kammer, Kollegium (Colegio de Abogados)	ff-de-5
+en	red|noun	+	net, network (la red: the internet)	ff-en-32: everyday meanings hidden behind web/mesh
+de	mascota|noun	Maskottchen, Glücksbringer	-	ff-en-38: moved last (next line)
+de	mascota|noun	+last	Maskottchen, Glücksbringer	ff-en-38: in Spain mascota is first a pet
+en	particular|adjective	personal	private, personal (clases particulares)	ff-en-39: key sense missing
+en	billón|noun	(cardinal number, nonstandard) billion (10⁹)	-	ff-en-42: contradicts the false friend
+en	educado|adjective	educated	-	ff-en-44: moved last (next line)
+en	educado|adjective	+last	educated	ff-en-44: card opened with the false friend
+de	educado|adjective	stubenrein	höflich, wohlerzogen	ff-en-44: stubenrein means house-trained
+de	educado|adjective	+last	gebildet	ff-en-44
+en	injuria|noun	injury (violation of character)	insult, offence	ff-en-45: card opened with the false friend
+en	intoxicación|noun	intoxication	poisoning (intoxicación alimentaria: food poisoning)	ff-en-46: the only EN meaning was the false friend
+de	intoxicación|noun	+	Vergiftung	ff-en-46: missing German
+en	suburbio|noun	suburb	poor outlying district	ff-en-47: in Spain a suburbio is a deprived outskirt
+de	suburbio|noun	Vorort	Armenviertel am Stadtrand	ff-en-47
+de	en absoluto|adverb	mitnichten	überhaupt nicht, keineswegs	ff-en-48: mitnichten is dated
+de	gimnasio|noun	Halle	Fitnessstudio	ff-de-3: the note says Fitnessstudio
+en	bravo|adjective	angry, furious	(Latin America) angry, furious	ff-de-4: unlabelled LatAm sense first
+en	bravo|adjective	+	(of animals) fierce, wild (toro bravo)	ff-de-4: the Spain sense
+de	bravo|adjective	brav (Mut und Tapferkeit beweisend)	-	ff-de-4: brav is the false friend the deck warns about
+de	bravo|adjective	+	wild, kampflustig (toro bravo)	ff-de-4
+de	bravo|adjective	+last	(Meer) rau, stürmisch	ff-de-4
+en	rata|noun	+last	(colloquial, Spain) stingy person	ff-de-8: ¡qué rata eres!
+de	rata|noun	+last	(umgangssprachlich, Spanien) Geizhals	ff-de-8
+de	local|noun	Lokal	Räumlichkeiten, Geschäftsraum	ff-de-13: Lokal alone makes it look like a true friend
+de	local|noun	+last	(auch) Lokal, Bar	ff-de-13
+en	concurso|noun	concourse	-	ff-de-14: card opened with a wrong English look-alike
+de	concurrencia|noun	+	Publikum, Zuschauer, Andrang	ff-de-15: missing German
+de	promoción|noun	+last	Werbeaktion, Sonderangebot	ff-de-17: everyday Spain sense
+de	prospecto|noun	Prospekt	Beipackzettel, Packungsbeilage	ff-de-18: Prospekt is the false friend (folleto)
+de	término|noun	Abbruch	Ende, Schluss	ff-de-19: Abbruch is not end
+de	término|noun	Term	Begriff, Fachausdruck	ff-de-19
+de	cura|noun|2	+	Pfarrer, Priester	ff-de-23: missing German
+de	renta|noun	Mietpreis	Einkommen (declaración de la renta: Einkommensteuererklärung)	ff-de-24: main Spain sense is income
+de	renta|noun	+last	Miete (in Spanien meist alquiler)	ff-de-24
+en	renta|noun	rent	rent (in Spain usually alquiler)	ff-de-24
+en	tapete|noun	runner, carpet, rug	table runner, doily	ff-de-29: in Spain a tapete is a small cloth
+en	tapete|noun	+last	(Mexico) rug	ff-de-29
+de	tapete|noun	+	Zierdeckchen, Tischläufer	ff-de-29: missing German
+de	tapete|noun	+	(grüner) Spieltischbezug	ff-de-29: missing German
+de	pomada|noun	+	Salbe	ff-de-30: missing German
+en	me|pronoun	+	me (direct/indirect object), myself	pron: the object and reflexive senses were dropped as forms of yo (REVIEW.md "Follow-ups round 1")
+de	me|pronoun	+	mich, mir	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	lo|pronoun	+	ihn, es; (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	la|pronoun	+	sie, es; (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	los|pronoun	+	sie (Plural); (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	las|pronoun	+	sie (Plural, weiblich); (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	le|pronoun	+	ihm, ihr; (höflich) Ihnen	pron: the dative first, ihn is leísmo (REVIEW.md "Follow-ups round 1")
+de	les|pronoun	+	ihnen; (höflich) Ihnen	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	nos|pronoun	+	uns	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	os|pronoun	+	euch	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	en|preposition	+	in, an, auf	levels A1: the fill gave only auf; in comes first (REVIEW.md "Fill round 1")
+de	muy|adverb	+	sehr	levels A1: the fill's meanings were all wrong (REVIEW.md "Fill round 1")
+de	olvidar|verb	+	vergessen	levels A1: the fill gave only verlernen (REVIEW.md "Fill round 1")
+de	quién|pronoun	+	wer?, wen?, wem?	levels A1: the fill gave only wen (REVIEW.md "Fill round 1")
+de	quién|pronoun	+last	(mit Imperfekt des Subjunktivs) wenn doch nur	levels A1: missing German
+de	un|article	+	ein, eine	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	lo|article	+	das (vor substantiviertem Adjektiv: lo bueno, das Gute)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	las|article	+	die (Plural, weiblich)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	su|determiner	+	sein, ihr; (höflich) Ihr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tu|determiner	+	dein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	del|contraction	+	vom, des (de + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	al|contraction	+	zum, an den (a + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	al|contraction	+last	(mit Infinitiv) als, beim	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	o|conjunction	+	oder	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	nuestro|determiner	+	unser	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	nuestro|pronoun	+	unserer, unsere, unseres	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tan|adverb	+	so	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	mí|pronoun	+	mir, mich (nach Präposition)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hasta|preposition	+	bis	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hasta|adverb	+	sogar	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	donde|pronoun	+	wo (relativ)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	donde|adverb	+	wo	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	buen|adjective	+	gut (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	conmigo|adverb	+	mit mir	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	contigo|adverb	+	mit dir	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	palabra|noun	+	Wort	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	primer|adjective	+	erster (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tuyo|determiner	+	dein (nachgestellt: un amigo tuyo, ein Freund von dir)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	tuyo|pronoun	+	deiner, deine, deines	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tampoco|adverb	+	auch nicht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vuestro|determiner	+	euer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vuestro|pronoun	+	eurer, eure, eures	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	encima|adverb	+	oben, darauf; (encima de) auf, über	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	edad|noun	+	Alter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	suyo|determiner	+	sein, ihr; (höflich) Ihr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	suyo|pronoun	+	seiner, ihrer; (höflich) Ihrer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ellas|pronoun	+	sie (Plural, weiblich)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	debajo|adverb	+	unten, darunter; (debajo de) unter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vacación|noun	+	Urlaub, Ferien (meist Plural: vacaciones)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tercer|adjective	+	dritter (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|adjective	+	italienisch	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|noun	+	Italiener	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|noun|2	+	Italienisch (Sprache)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	idioma|noun	+	Sprache	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	aquello|pronoun	+	das (dort), jenes	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ellos|pronoun	+	sie (Plural)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	eso|pronoun	+	das	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ti|pronoun	+	dir, dich (nach Präposition)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	una|pronoun	+	eine; (unpersönlich, von einer Frau) man	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	unos|determiner	+	einige, ein paar; (mit Zahl) etwa, ungefähr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	gran|adjective	+	groß, großartig (vor dem Substantiv)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tanto|determiner	+	so viel; (Plural) so viele	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tanto|adverb	+	so sehr, so viel	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	algún|determiner	+	irgendein, ein (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cualquier|determiner	+	irgendein, jeder beliebige	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ninguno|determiner	+	kein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ninguno|pronoun	+	keiner	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ningún|determiner	+	kein (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	alegrar|verb	+	freuen, erfreuen; (alegrarse) sich freuen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	peor|adjective	+	schlechter, schlimmer; (el peor) der schlechteste, der schlimmste	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	peor|adverb	+	schlechter, schlimmer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	anoche|adverb	+	gestern Abend, letzte Nacht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cliente|noun	+	Kunde, Kundin	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	enamorar|verb	+	verliebt machen, bezaubern; (enamorarse) sich verlieben	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	mudar|verb	+	(mudarse) umziehen; wechseln, ändern	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	enfadar|verb	+	ärgern; (enfadarse) sich ärgern, böse werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|adjective	+	chinesisch	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|noun	+	Chinese	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|noun|2	+	Chinesisch (Sprache)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	favorito|adjective	+	Lieblings-, bevorzugt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ganas|noun	+	Lust (tener ganas de: Lust haben auf, Lust haben zu)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	despacio|adverb	+	langsam	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	varios|determiner	+	mehrere, einige	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	asustado|adjective	+	erschrocken, verängstigt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	deprisa|adverb	+	schnell, eilig	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	rápidamente|adverb	+	schnell	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	moda|noun	+	Mode	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	emocionado|adjective	+	gerührt, bewegt; aufgeregt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	madera|noun	+	Holz	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cansar|verb	+	ermüden; (cansarse) müde werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	quinto|adjective	+	fünfter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tele|noun	+	(umgangssprachlich) Fernseher, Fernsehen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	compañera|noun	+	Kollegin, Mitschülerin, Partnerin	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hamburguesa|noun	+	Hamburger	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	izquierdo|adjective	+	linker, linke, linkes	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	enhorabuena|interjection	+	herzlichen Glückwunsch!	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	sexto|adjective	+	sechster	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tenis|noun	+	Tennis	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	correos|noun	+	Post, Postamt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	séptimo|adjective	+	siebter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cajero|noun	+	Kassierer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cajero|noun|2	+	Geldautomat	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ruidoso|adjective	+	laut, lärmend	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	noveno|adjective	+	neunter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tos|noun	+	Husten	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	esquiar|verb	+	Ski fahren	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	microondas|noun	+	Mikrowelle	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	pimiento|noun	+	Paprika (Gemüse)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	merendar|verb	+	nachmittags eine Kleinigkeit essen, vespern (südd.)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	frutería|noun	+	Obstladen, Obst- und Gemüseladen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	maestra|noun	+	Lehrerin (Grundschule)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	felicidades|interjection	+	herzlichen Glückwunsch!, alles Gute!	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hacer falta|verb	+	nötig sein, gebraucht werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+en	a|interjection	(Internet slang, text messaging, colloquial) Used to express indifference or sarcasm.	-	S-levels: internet texting slang (rare sense of an A1–A2 word)
+en	haber|verb	(obsolete) to hold, to possess	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	ir|verb	(intransitive, card games) to play	-	S-levels: narrow card-game sense (rare sense of an A1–A2 word)
+en	poder|verb	(El Salvador, colloquial, reflexive) to be familiar with something, or with someone's personality	-	S-levels: obscure El Salvador slang (rare sense of an A1–A2 word)
+en	para|noun	(Colombia, derogatory) paramilitary	-	S-levels: obscure Colombian slang (rare sense of an A1–A2 word)
+en	mi|noun	mu; the Greek letter Μ, μ	-	S-levels: Greek letter mu, not needed (rare sense of an A1–A2 word)
+en	saber|verb	(Internet slang, colloquial) to know about, to be good at [with dative] le	-	S-levels: internet slang (rare sense of an A1–A2 word)
+en	saber|verb	(colloquial, Honduras, El Salvador, Nicaragua, Argentina, Ecuador, Peru) synonym of soler (in several senses: (auxiliary) to be accustomed to; (imperfect) to used to)	-	S-levels: obscure regional sense (rare sense of an A1–A2 word)
+en	dar|verb	(reflexive, transitive, vulgar, El Salvador) to fuck (used with third person direct objects only)	-	S-levels: obscure regional vulgar (rare sense of an A1–A2 word)
+en	dar|verb	(Ecuador, colloquial, periphrastic, chiefly imperative, chiefly Quito) used for polite requests, following a gerund	-	S-levels: obscure Quito usage (rare sense of an A1–A2 word)
+en	ahora|adverb	(correlative, literary) sometimes...other times	-	S-levels: literary correlative (rare sense of an A1–A2 word)
+en	padre|noun	(soccer, Internet slang) team that often defeats another team	-	S-levels: soccer internet slang (rare sense of an A1–A2 word)
+en	papá|noun	(soccer, Internet slang) team that usually defeats other team	-	S-levels: soccer internet slang (rare sense of an A1–A2 word)
+en	hijo|noun	(soccer, Internet slang) team that is often defeated by another team	-	S-levels: soccer internet slang (rare sense of an A1–A2 word)
+en	trabajar|verb	(obsolete) to suffer	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	hombre|noun	(gay slang) top	-	S-levels: rare slang (rare sense of an A1–A2 word)
+en	hombre|noun	ombre (a popular 17th- and 18th-century European card game of Spanish origin)	-	S-levels: historical card game (rare sense of an A1–A2 word)
+en	chico|noun|2	(Mexico) raccoon (Procyon lotor)	-	S-levels: obscure regional animal name (rare sense of an A1–A2 word)
+en	gustar|verb	(transitive, uncommon) to taste, to try (determine the flavour of something by putting it in one's mouth)	-	S-levels: uncommon, literary (rare sense of an A1–A2 word)
+en	gustar|verb	(transitive, uncommon) to experiment, to try	-	S-levels: uncommon, literary (rare sense of an A1–A2 word)
+en	dónde|adverb	(interrogative, archaic, obsolete) from where? whence?	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	donde|adverb	(archaic, obsolete) whence	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	donde|conjunction	(Chile, colloquial) because	-	S-levels: obscure Chilean colloquial (rare sense of an A1–A2 word)
+en	conocer|verb	(archaic) to know, have sex with.	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	primero|noun	one of the five bids in the card game of Primero, consisting of a combination of four cards in the hand	-	S-levels: historical card game (rare sense of an A1–A2 word)
+en	mal|adverb	(Argentina, colloquial) Used as an intensifier, very	-	S-levels: narrow Argentine slang (rare sense of an A1–A2 word)
+en	mal|adverb	(Argentina, colloquial) yes	-	S-levels: narrow Argentine slang (rare sense of an A1–A2 word)
+en	madre|noun	dregs (of a drink)	-	S-levels: obscure (dregs) (rare sense of an A1–A2 word)
+en	persona|verb	only used in te ... persona, syntactic variant of persónate, second-person singular imperative of personarse	-	S-levels: grammatical oddity of personarse (rare sense of an A1–A2 word)
+en	jugar|verb	(Louisiana) to play (an instrument)	-	S-levels: Louisiana dialect (rare sense of an A1–A2 word)
+en	bajar|verb	(colloquial) to kill (a person)	-	S-levels: rare slang (kill) (rare sense of an A1–A2 word)
+en	bajar|verb	(transitive, colloquial, El Salvador) to deceive and take advantage of (someone).	-	S-levels: obscure El Salvador slang (rare sense of an A1–A2 word)
+en	bajar|verb	(transitive, colloquial, El Salvador) to steal.	-	S-levels: obscure El Salvador slang (rare sense of an A1–A2 word)
+en	mano|noun	mano (a stone resembling a rolling pin, used to grind maize or other grain on a metate)	-	S-levels: narrow technical (metate stone) (rare sense of an A1–A2 word)
+en	mano|noun	A group of people united for a job	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	cuenta|noun	(sports) count (in boxing)	-	S-levels: boxing jargon (rare sense of an A1–A2 word)
+en	familia|noun	(Canary Islands) relative, relation (member of one's family)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	entre|preposition	(uncommon) within, inside	-	S-levels: uncommon (rare sense of an A1–A2 word)
+en	grande|noun	grandee	-	S-levels: historical title (grandee) (rare sense of an A1–A2 word)
+en	cerrar|verb	(linguistics, phonetics, phonology) to close	-	S-levels: phonetics jargon (rare sense of an A1–A2 word)
+en	correr|verb	(reflexive, Chile) to cop out, to shirk	-	S-levels: obscure Chilean slang (rare sense of an A1–A2 word)
+en	agua|noun	(archaic) river; stream	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	agua|noun	(Guatemala) pop, soda (soft drink)	-	S-levels: narrow Guatemalan usage (rare sense of an A1–A2 word)
+en	perro|noun	(Chile) clothes peg, clothespin	-	S-levels: obscure Chilean usage (rare sense of an A1–A2 word)
+en	comer|verb	(double entendre, Mexico) to have sexual intercourse (because of similarity to coger)	-	S-levels: obscure double entendre (rare sense of an A1–A2 word)
+en	bien|noun	(dated) darling	-	S-levels: dated (rare sense of an A1–A2 word)
+en	señor|adjective	free	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	alto|noun|2	(traffic) red light	-	S-levels: unlabelled regional traffic sense (rare sense of an A1–A2 word)
+en	coche|noun	(Guatemala, slang) clipping of cochino (“pig”)	-	S-levels: rare Guatemalan slang (rare sense of an A1–A2 word)
+en	cuerpo|noun	(printing) body (shank of a type)	-	S-levels: typography jargon (rare sense of an A1–A2 word)
+en	cuerpo|noun	(algebra) field	-	S-levels: algebra jargon (rare sense of an A1–A2 word)
+en	teléfono|noun	rotary dial telephone	-	S-levels: overly narrow subtype (rare sense of an A1–A2 word)
+en	teléfono|noun	pothos (Epipremnum aureum)	-	S-levels: plant name (rare sense of an A1–A2 word)
+en	teléfono|noun	heartleaf philodendron (Philodendron hederaceum)	-	S-levels: plant name (rare sense of an A1–A2 word)
+en	levantar|verb	(hunting) to flush out	-	S-levels: hunting jargon (rare sense of an A1–A2 word)
+en	levantar|verb	to take, make (a census)	-	S-levels: narrow administrative (rare sense of an A1–A2 word)
+en	levantar|verb	(card games) to pick (a card)	-	S-levels: card-game jargon (rare sense of an A1–A2 word)
+en	levantar|verb	(card games) to beat (a hand)	-	S-levels: card-game jargon (rare sense of an A1–A2 word)
+en	levantar|verb	to levitate	-	S-levels: rare (rare sense of an A1–A2 word)
+en	mayor|adjective	enhanced	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	mayor|noun	(literary, in the plural) ancestors	-	S-levels: literary, archaic (rare sense of an A1–A2 word)
+en	escuela|noun	(climbing) crag	-	S-levels: climbing jargon (rare sense of an A1–A2 word)
+en	habitación|noun	habitation (the act of inhabiting)	-	S-levels: archaic/formal (rare sense of an A1–A2 word)
+en	habitación|noun	habitat (place where an organism occurs)	-	S-levels: technical biology (rare sense of an A1–A2 word)
+en	fácil|adjective	(obsolete) gullible, credulous	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	bonito|noun	(zoology) skipjack	-	S-levels: narrow fish species (rare sense of an A1–A2 word)
+en	pie|noun	(historical, measure) pie, a Spanish foot (a former unit of length equivalent to about 27.9 cm)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	pie|noun	(poetry) foot (a part of a poetic line)	-	S-levels: poetry jargon (rare sense of an A1–A2 word)
+en	comida|noun	(slang) cunnilingus	-	S-levels: rare slang (rare sense of an A1–A2 word)
+en	blanco|adjective	(heraldry) argent	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	niña|noun	(Latin America) maiden (virgin)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	abuelo|noun	loose tufts of hair in the nape when one's hair is messed up	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	oficina|noun	laboratory (in a pharmacy)	-	S-levels: narrow pharmacy sense (rare sense of an A1–A2 word)
+en	cuarto|noun	(historical) watch (one of the four approximately equal divisions of the night, especially for shifts of watchmen)	-	S-levels: historical (rare sense of an A1–A2 word)
+en	cuarto|noun	(military) watch (one of the four equal divisions of soldiers, guards, police, &c. for routine patrols)	-	S-levels: military jargon (rare sense of an A1–A2 word)
+en	cuarto|noun	(historical) cuarto, quarter-sack (a traditional unit of dry measure equal to ¹⁄₄ saco, equivalent to about 27.8 L)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	cuarto|noun	(historical) quarter (one of the four main divisions of the body of criminals for public display)	-	S-levels: historical (rare sense of an A1–A2 word)
+en	cuarto|noun	(sewing) quarter (one of four main pieces of cloth used to tailor a garment)	-	S-levels: sewing jargon (rare sense of an A1–A2 word)
+en	cuarto|noun	(genealogy) line, lineage (any of the four main lines of ancestry through one's various grandparents)	-	S-levels: genealogy jargon (rare sense of an A1–A2 word)
+en	cuarto|noun	watch, shift (the time that a soldier, guard, police, etc. spends on patrol)	-	S-levels: narrow/dated (rare sense of an A1–A2 word)
+en	cuarto|noun	lot (a piece of real estate, especially one of the divisions of a large piece of land being put to sale)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	cuarto|noun	service (particularly to a king or queen)	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	cuarto|noun	(chiefly in the plural) well-proportioned limbs (especially in discussion of art and horses)	-	S-levels: art/horse jargon (rare sense of an A1–A2 word)
+en	cuarto|noun	(historical) cuarto (a former copper Spanish coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	viaje|noun	(Andalusia, colloquial) a lot, loads [with de ‘of’]	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	llave|noun	key (in heraldry)	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	llave|noun	curly bracket ({ and })	-	S-levels: typography (rare sense of an A1–A2 word)
+en	llave|noun	(firearms) lock	-	S-levels: firearms jargon (rare sense of an A1–A2 word)
+en	llave|noun	(wrestling) hold (position or grip used to control the opponent)	-	S-levels: wrestling jargon (rare sense of an A1–A2 word)
+en	llave|noun	(uncountable) a game where a small metal disc is thrown at a small metal structure	-	S-levels: folk game (rare sense of an A1–A2 word)
+en	rojo|noun	(Costa Rica) a 1000 colón bill	-	S-levels: narrow regional (rare sense of an A1–A2 word)
+en	rojo|noun	(Chile) A grade of 3,9 or below in the Chilean academic grading.	-	S-levels: narrow regional grading (rare sense of an A1–A2 word)
+en	largo|adjective	(soccer) (used with words for "ball" or "pass") long, high-distance	-	S-levels: football jargon (rare sense of an A1–A2 word)
+en	largo|noun	(climbing) pitch	-	S-levels: climbing jargon (rare sense of an A1–A2 word)
+en	mesa|noun	(geography) mesa	-	S-levels: geography jargon (rare sense of an A1–A2 word)
+en	avión|noun	(colloquial, playground games, Mexico, Guatemala, El Salvador, Honduras, Venezuela) hopscotch	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	acostar|verb	(nautical) to land, put in, berth	-	S-levels: nautical jargon (rare sense of an A1–A2 word)
+en	acostar|verb	to arrive at the coast	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	siete|noun	(South America, vulgar) butthole	-	S-levels: rare regional vulgar (rare sense of an A1–A2 word)
+en	ventana|noun	small gap or opening; forest clearing	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	piso|noun	(Spain) sole	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	piso|noun	(Chile) footstool	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	piso|noun	(Chile) rug, carpet	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	media|noun	(historical) synonym of cuarto, half-fanega (a traditional unit of dry measure equivalent to about 27.8 L)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	media|noun	(anatomy) midline (the medial line of the human body)	-	S-levels: anatomy jargon (rare sense of an A1–A2 word)
+en	ocho|noun	figure of eight (knot)	-	S-levels: knot jargon (rare sense of an A1–A2 word)
+en	ocho|noun	(colloquial, vulgar, El Salvador, Honduras) butthole; anus	-	S-levels: rare regional vulgar (rare sense of an A1–A2 word)
+en	color|noun	(usually feminine, archaic or dialectal) complexion	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	color|noun|2	(poker) flush	-	S-levels: poker jargon (rare sense of an A1–A2 word)
+en	dedo|noun	thimble (a small device to protect a thumb or finger during sewing)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	dedo|noun	(historical) dedo (a traditional Spanish unit of measurement about equal to 1.75 cm)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	guapo|adjective	bold, fearless	-	S-levels: dated (rare sense of an A1–A2 word)
+en	guapo|adjective	(Dominican Republic) angry, upset	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	mar|noun	(selenology) lunar mare	-	S-levels: selenology jargon (rare sense of an A1–A2 word)
+en	cocina|noun	(Dominican Republic, slang) back seats of a bus	-	S-levels: rare regional slang (rare sense of an A1–A2 word)
+en	azul|noun	(Chile) A grade of 4,0 or above in the Chilean academic grading.	-	S-levels: narrow regional grading (rare sense of an A1–A2 word)
+en	metro|noun	(measuring instruments) folding rule	-	S-levels: narrow tool (rare sense of an A1–A2 word)
+en	metro|noun	(poetry, music) metre (the rhythm or measure in verse and musical composition)	-	S-levels: poetry jargon (rare sense of an A1–A2 word)
+en	gato|noun	(Mexico) servant	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	gato|noun	(Costa Rica) person with blue or green eyes	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	gato|noun|3	(vulgar, slang, Argentina) a prostitute woman	-	S-levels: rare regional slang (rare sense of an A1–A2 word)
+en	gordo|adjective	coarse	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	gordo|noun	(informal, euphemistic) feces, the act of defecation, number two	-	S-levels: rare euphemism (rare sense of an A1–A2 word)
+en	pollo|noun	(colloquial, gay slang) twink (a young, attractive, slim man)	-	S-levels: rare slang (rare sense of an A1–A2 word)
+en	cine|noun	(Internet slang, uncountable) cinema; A sophisticated or exemplary film, representative of the art of cinema.	-	S-levels: internet slang (rare sense of an A1–A2 word)
+en	cine|noun	(by extension, humorous) Any media or event that is exemplary.	-	S-levels: internet slang (rare sense of an A1–A2 word)
+en	plato|noun	plate (of a gear)	-	S-levels: mechanical jargon (rare sense of an A1–A2 word)
+en	plato|noun	(cycling) chainring	-	S-levels: cycling jargon (rare sense of an A1–A2 word)
+en	plato|noun	(colloquial, Bolivia, Rioplatense) a ridiculous situation, a farce	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	viento|noun	guy rope	-	S-levels: narrow technical (rare sense of an A1–A2 word)
+en	rosa|noun	(heraldry) rose	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	parque|noun	(Mexico) ammo	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	abierto|adjective	(phonetics) open (uttered with a wide opening of articulators)	-	S-levels: phonetics jargon (rare sense of an A1–A2 word)
+en	camisa|noun	gas mantle	-	S-levels: obsolete technical (rare sense of an A1–A2 word)
+en	camisa|noun	(colloquial, El Salvador) condom	-	S-levels: rare regional slang (rare sense of an A1–A2 word)
+en	sábado|noun	the letter S in the Spanish spelling alphabet	-	S-levels: spelling alphabet (rare sense of an A1–A2 word)
+en	queso|noun	(Ecuador, colloquial) nosy, intrusive	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	chocolate|noun	(Early Modern Spanish, now historical) an Aztec drink, chocolātl, made from roasted cacao powder and water	-	S-levels: historical (rare sense of an A1–A2 word)
+en	salón|noun	(Panama) operating room	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	abrigo|noun	(agriculture) blanket, quilt	-	S-levels: agriculture jargon (rare sense of an A1–A2 word)
+en	abrigo|noun	(nautical) haven, harbor	-	S-levels: nautical jargon (rare sense of an A1–A2 word)
+en	italiano|adjective	(Chile) (of a hot dog or a sandwich) having avocado, mayonnaise, and tomato	-	S-levels: narrow regional food (rare sense of an A1–A2 word)
+en	manzana|noun	(Guatemala, Honduras, Nicaragua, Costa Rica, Bolivia) an area corresponding to 10,000 varas, equivalent to c. 6987 m²	-	S-levels: obscure regional measure (rare sense of an A1–A2 word)
+en	amarillo|adjective	(heraldry) or (colour on a coat of arms)	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	sopa|noun	(uncommon) sopped bread	-	S-levels: uncommon (rare sense of an A1–A2 word)
+en	primavera|noun	primrose	-	S-levels: botany name (rare sense of an A1–A2 word)
+en	bicicleta|noun	(soccer) step over, pedalada (a dribbling move, or feint, in football (soccer), used to fool a defensive player into thinking the offensive player, in possession of the ball, is going to move in a direction he does not intend to move in)	-	S-levels: football move (rare sense of an A1–A2 word)
+en	bicicleta|noun	(climbing) bicycle	-	S-levels: climbing jargon (rare sense of an A1–A2 word)
+en	bicicleta|noun	(Peru, slang, colloquial) diarrhea	-	S-levels: rare regional slang (rare sense of an A1–A2 word)
+en	huevo|noun	(biology) zygote	-	S-levels: biology jargon (rare sense of an A1–A2 word)
+en	huevo|noun	(biology) ovule	-	S-levels: biology jargon (rare sense of an A1–A2 word)
+en	plaza|noun	fortified town	-	S-levels: historical/military (rare sense of an A1–A2 word)
+en	naranja|adjective	(politics, Spain) Pertaining to Ciudadanos, a Spanish political party	-	S-levels: narrow political (rare sense of an A1–A2 word)
+en	mayo|noun	maypole	-	S-levels: folk custom (rare sense of an A1–A2 word)
+en	mayo|noun	bouquet left by a boyfriend in front of his girlfriend's door	-	S-levels: folk custom (rare sense of an A1–A2 word)
+en	mayo|noun	(in the plural) singing performed by young men to bachelorettes on the last day of April (May eve)	-	S-levels: folk custom (rare sense of an A1–A2 word)
+en	ensalada|noun	a genre of secular polyphonic music popular in 16th century Spain	-	S-levels: historical music genre (rare sense of an A1–A2 word)
+en	rubio|noun	gurnard (fish)	-	S-levels: fish species (rare sense of an A1–A2 word)
+en	corto|adjective	(Andalusia, Málaga) A type of coffee made out of roughly 70% milk and 30% coffee	-	S-levels: local coffee, misfiled (rare sense of an A1–A2 word)
+en	zumo|noun	extract; herbal tincture	-	S-levels: technical/rare (rare sense of an A1–A2 word)
+en	zumo|noun	(figurative) profit; gain	-	S-levels: rare figurative (rare sense of an A1–A2 word)
+en	tomate|noun	(colloquial, Chile) a hair bun, or a short ponytail	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	vestido|adjective	(Andalusia) dressed up	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	les|pronoun	(gender-neutral, neologism) dative of elles; to them, for them	-	S-levels: neologism, rare (rare sense of an A1–A2 word)
+en	morado|adjective	(heraldry) murrey	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	morado|noun	(heraldry) murrey	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	morado|noun	(Colombia) Someone of African descent; a black person.	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	nos|pronoun|2	(archaic, formal) first person nominative, prepositional and vocative plural pronoun	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	nos|pronoun|2	(archaic, formal) first person (except in vocative, and in the oblique it requires a preposition); I (singular; compare vos)	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	sentar|verb	to report	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	sentar|verb	(reflexive, colloquial) to leave a mark on (the skin)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	parecer|verb	(rare) to appear	-	S-levels: rare (rare sense of an A1–A2 word)
+en	morir|verb	(passive voice) to kill	-	S-levels: literary, rare (rare sense of an A1–A2 word)
+en	quedar|verb	(intransitive) to die	-	S-levels: rare (rare sense of an A1–A2 word)
+en	vida|noun	(Philippines, theater) protagonist	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	seguro|adverb	(Philippines) probably; maybe; possibly; perhaps	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	momento|noun	(physics) momentum	-	S-levels: physics jargon (rare sense of an A1–A2 word)
+en	mundo|noun	(Peru) hopscotch	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	mundo|noun	(Peru) a considerable amount	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	traer|verb	In dialectal usage, the preterite and imperfect subjunctive may be conjugated as in classical Spanish (truje, etc., and trujera, etc., respectively). This may occur in Chilean dialects.	-	S-levels: usage note, not a sense (rare sense of an A1–A2 word)
+en	recordar|verb	(intransitive, dialectal) to wake up	-	S-levels: dialectal (rare sense of an A1–A2 word)
+en	recordar|verb	(transitive, dialectal) to wake up	-	S-levels: dialectal (rare sense of an A1–A2 word)
+en	tanto|noun	poker chip; counter	-	S-levels: narrow (gaming counter) (rare sense of an A1–A2 word)
+en	conseguir|verb	(transitive, slang, crime) to score	-	S-levels: crime slang (rare sense of an A1–A2 word)
+en	ganar|verb	(reflexive, Chile) to position oneself, to situate oneself	-	S-levels: obscure Chilean (rare sense of an A1–A2 word)
+en	sacar|verb	(transitive, pronominal, El Salvador) treat someone to (something)	-	S-levels: obscure Salvadoran (rare sense of an A1–A2 word)
+en	olvidar|verb	(disused) to make forget	-	S-levels: disused (rare sense of an A1–A2 word)
+en	cuidar|verb	(transitive, Costa Rica, rustic) to feed (an animal)	-	S-levels: rustic Costa Rican (rare sense of an A1–A2 word)
+en	probar|verb	to suit	-	S-levels: dated (to suit) (rare sense of an A1–A2 word)
+en	tocar|verb	(transitive, baseball) to bunt	-	S-levels: baseball jargon (rare sense of an A1–A2 word)
+en	tocar|verb|2	to don a hat, scarf or other head covering	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	historia|noun	the letter H in the Spanish spelling alphabet	-	S-levels: spelling alphabet (rare sense of an A1–A2 word)
+en	cariño|noun	gift	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	cariño|noun	wistfulness	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	genial|adjective	(literary) genial, pleasant	-	S-levels: literary (rare sense of an A1–A2 word)
+en	genial|adjective	(literary) splendid, gorgeous	-	S-levels: literary (rare sense of an A1–A2 word)
+en	genial|adjective	(archaic) ingenious, genius	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	medio|adjective	(art) tasteful, bourgeois (well decorated or executed but not sublime)	-	S-levels: art jargon (rare sense of an A1–A2 word)
+en	medio|adjective	(linguistics) mid (of or related to the position of vowel articulation between open and closed)	-	S-levels: linguistics jargon (rare sense of an A1–A2 word)
+en	medio|adjective	(grammar) middle, mediopassive (of or related to grammatical voices neither active nor passive)	-	S-levels: grammar jargon (rare sense of an A1–A2 word)
+en	medio|noun	(mathematics) half (any fraction with a denominator of 2)	-	S-levels: maths, redundant (rare sense of an A1–A2 word)
+en	medio|noun	(historical) medio, half-celemin (a traditional unit of dry measure equivalent to about 2.3 L)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	medio|noun	(historical) medio (the usual container used to measure medios)	-	S-levels: historical measure (rare sense of an A1–A2 word)
+en	medio|noun	synonym of médium (“medium”) (a person claiming to the ability to communicate with the dead)	-	S-levels: rare synonym (rare sense of an A1–A2 word)
+en	medio|noun	(politics, business) cut (the payment demanded to permit or facilitate some action, especially as a bribe)	-	S-levels: obscure (bribe) (rare sense of an A1–A2 word)
+en	medio|noun	(philosophy) middle term (the general category that appears in both premises and disappears in the conclusion)	-	S-levels: philosophy jargon (rare sense of an A1–A2 word)
+en	medio|noun	(mathematics, usually in the plural) mean (the second and third terms of a proportion)	-	S-levels: maths jargon (rare sense of an A1–A2 word)
+en	medio|noun	synonym of diligencia (“diligence, hard work”) (as the generally effective means to achieve any goal)	-	S-levels: obscure synonym (rare sense of an A1–A2 word)
+en	medio|noun	(physics) medium (the physical space and substance through which some phenomenon occurs)	-	S-levels: physics jargon (rare sense of an A1–A2 word)
+en	medio|noun	(art) medium (the physical substances with which art is made)	-	S-levels: art jargon (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Guatemala, Colombia, Ecuador, Venezuela) medio, half-real (a former coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Dominican Republic) medio, half-peso (a former coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Ecuador) medio, half-sucre (a former coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Panama) medio, half-balboa (a former coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Bolivia) medio, half-boliviano (a former coin)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(historical, Mexico) medio, half-octavo (a former coin equal to ¹⁄₁₆ real)	-	S-levels: historical coin (rare sense of an A1–A2 word)
+en	medio|noun	(slang, Mexico, Guatemala, El Salvador, Honduras, Costa Rica, Peru) medio (following decimalization, the notional amount of 6+¹⁄₄ centavos as half of the notional amount of a ¹⁄₈-peseta real and later by extension any 5 centavo coin)	-	S-levels: obsolete coin slang (rare sense of an A1–A2 word)
+en	jefe|noun	(military) colonel; major; rank between captain and general	-	S-levels: military rank jargon (rare sense of an A1–A2 word)
+en	jefe|noun	(heraldry) chief	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	echar|verb	(reflexive, of birds) to sit on eggs	-	S-levels: narrow (birds brooding) (rare sense of an A1–A2 word)
+en	suerte|noun	oracular response	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	suerte|noun	(bullfighting) stage in a bullfight	-	S-levels: bullfighting jargon (rare sense of an A1–A2 word)
+en	suerte|noun	(informal) a small white spot on the nails	-	S-levels: folk/obscure (rare sense of an A1–A2 word)
+en	punto|noun	bombshell (great surprise or shock)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	punto|noun	(historical) punto, Spanish point (traditional small unit of length, equivalent to about 0.16 mm)	-	S-levels: historical unit (rare sense of an A1–A2 word)
+en	parar|verb	(Chile) see pararlas	-	S-levels: cross-reference only (rare sense of an A1–A2 word)
+en	parar|verb	(Peru, colloquial, periphrastic or semicopulative) to tend to do or to be (followed by a gerund)	-	S-levels: obscure Peruvian (rare sense of an A1–A2 word)
+en	juego|noun	(BDSM) play	-	S-levels: BDSM jargon (rare sense of an A1–A2 word)
+en	divertir|verb	(transitive, dated) to distract	-	S-levels: dated (rare sense of an A1–A2 word)
+en	divertir|verb	(transitive, dated) to divert	-	S-levels: dated (rare sense of an A1–A2 word)
+en	tierra|noun	(alchemy) earth (one of the four or five classical elements)	-	S-levels: alchemy (rare sense of an A1–A2 word)
+en	quitar|verb	(transitive, Canary Islands) to take (e.g. a photograph)	-	S-levels: obscure Canarian (rare sense of an A1–A2 word)
+en	fuerte|adjective	(Canary Islands) what (a/an) (intensifier, followed by a noun)	-	S-levels: obscure Canarian (rare sense of an A1–A2 word)
+en	fuerte|noun	(colloquial, Chile, Ecuador) booze	-	S-levels: obscure regional slang (rare sense of an A1–A2 word)
+en	mandar|verb	(reflexive, of rooms) to enjoin	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	mandar|verb	(dance) to lead	-	S-levels: dance jargon (rare sense of an A1–A2 word)
+en	par|noun	(physics) two equal non-collinear forces; that is a force couple in Newtonian mechanics	-	S-levels: physics jargon (rare sense of an A1–A2 word)
+en	sitio|noun	(Cuba) ranch	-	S-levels: obscure Cuban (rare sense of an A1–A2 word)
+en	descubrir|verb	to invent	-	S-levels: dated (invent) (rare sense of an A1–A2 word)
+en	libre|adjective	(grammar) free (that can be unattached to another morpheme)	-	S-levels: linguistics jargon (rare sense of an A1–A2 word)
+en	señorita|noun	(female) snob	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	guardar|verb	to order	-	S-levels: dubious/obscure (rare sense of an A1–A2 word)
+en	guardar|verb	to clean	-	S-levels: dubious/obscure (rare sense of an A1–A2 word)
+en	continuar|verb	to go off on, to go off of (idiomatic)	-	S-levels: dubious gloss (rare sense of an A1–A2 word)
+en	devolver|verb	to devolve	-	S-levels: obscure (devolve) (rare sense of an A1–A2 word)
+en	campo|noun	(New Mexico, anglicism) camp	-	S-levels: New Mexico anglicism (rare sense of an A1–A2 word)
+en	caja|noun	snare drum	-	S-levels: music jargon (rare sense of an A1–A2 word)
+en	caja|noun	(typography) case	-	S-levels: typography (rare sense of an A1–A2 word)
+en	caballo|noun	(slang) ox (strong clumsy person)	-	S-levels: rare slang (rare sense of an A1–A2 word)
+en	servicio|noun	silverware	-	S-levels: narrow (rare sense of an A1–A2 word)
+en	cámara|noun	(nautical) cabin	-	S-levels: nautical jargon (rare sense of an A1–A2 word)
+en	cámara|noun	bowel movement	-	S-levels: dated medical (rare sense of an A1–A2 word)
+en	aire|noun	(Latin America) A type of muscle pain.	-	S-levels: folk medicine (rare sense of an A1–A2 word)
+en	estrella|noun	(heraldry) mullet, star	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	maestro|noun	(Canary Islands) gentleman	-	S-levels: obscure Canarian (rare sense of an A1–A2 word)
+en	normal|adjective	(geometry) perpendicular	-	S-levels: geometry jargon (rare sense of an A1–A2 word)
+en	accidente|noun	(music) accidental	-	S-levels: music jargon (rare sense of an A1–A2 word)
+en	accidente|noun	(geography) feature	-	S-levels: geography jargon (rare sense of an A1–A2 word)
+en	carrera|noun	(baseball) run	-	S-levels: baseball jargon (rare sense of an A1–A2 word)
+en	reunión|noun	powwow	-	S-levels: odd gloss (rare sense of an A1–A2 word)
+en	reunión|noun	(climbing) belay station	-	S-levels: climbing jargon (rare sense of an A1–A2 word)
+en	gracioso|noun	(historical, theater) gracioso (bawdy clown or jester in 16th-century Spanish comedy)	-	S-levels: historical theatre (rare sense of an A1–A2 word)
+en	acordar|verb	(transitive) to flush, to make flush, to level	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	acordar|verb	(transitive, music) to tune	-	S-levels: music jargon (rare sense of an A1–A2 word)
+en	acordar|verb	(reflexive, also with con, rare) to reach agreement	-	S-levels: rare (rare sense of an A1–A2 word)
+en	acordar|verb	(intransitive, dated) to accord	-	S-levels: dated (rare sense of an A1–A2 word)
+en	compartir|verb	to compartmentalize	-	S-levels: wrong gloss (rare sense of an A1–A2 word)
+en	tema|noun	(linguistics) theme; topic	-	S-levels: linguistics jargon (rare sense of an A1–A2 word)
+en	apagar|verb	(transitive, obsolete) to satisfy	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	prestar|verb	(transitive) to take	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	ordenar|verb	to enjoin	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	curar|verb	to ripen	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	curar|verb	to dress, tan (animal hides)	-	S-levels: tanning jargon (rare sense of an A1–A2 word)
+en	curar|verb	to season, dry (wood)	-	S-levels: woodworking jargon (rare sense of an A1–A2 word)
+en	curar|verb	to bleach (linen)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	curar|verb	to intoxicate, make drunk	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	curar|verb	to think	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	salud|interjection	(dated) greetings!	-	S-levels: dated (rare sense of an A1–A2 word)
+en	árbol|noun	(nautical) mast (tall, slim post or tower used to support the sails on a ship)	-	S-levels: nautical jargon (rare sense of an A1–A2 word)
+en	bolsa|noun	pouch (of marsupials)	-	S-levels: zoology jargon (rare sense of an A1–A2 word)
+en	bolsa|noun	(Spain, colloquial) sock	-	S-levels: dubious regional (rare sense of an A1–A2 word)
+en	bolsa|noun	(Venezuela, Bolivia, vulgar) testicle, ball	-	S-levels: rare regional vulgar (rare sense of an A1–A2 word)
+en	contra|noun|2	Contra (guerrilla)	-	S-levels: historical (rare sense of an A1–A2 word)
+en	caer|verb	(transitive, nonstandard or proscribed or dialectal) to drop	-	S-levels: nonstandard (rare sense of an A1–A2 word)
+en	luz|noun	(anatomy) lumen	-	S-levels: anatomy jargon (rare sense of an A1–A2 word)
+en	luz|noun	(architecture) span	-	S-levels: architecture jargon (rare sense of an A1–A2 word)
+en	volar|verb	(transitive) to rouse	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	volar|verb	(transitive) to make fly out	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	volar|verb	(transitive) to release (a hunting falcon)	-	S-levels: falconry (rare sense of an A1–A2 word)
+en	volar|verb	(transitive) to raise to the top of the line (e.g., a letter or number)	-	S-levels: typography (rare sense of an A1–A2 word)
+en	volar|verb	(transitive) to jut out, to project	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	volar|verb	(intransitive, colloquial, El Salvador) to hasten; to hurry up	-	S-levels: obscure Salvadoran (rare sense of an A1–A2 word)
+en	luna|noun	ellipsis of pez luna (“sunfish”)	-	S-levels: sunfish ellipsis (rare sense of an A1–A2 word)
+en	luna|noun	(Germanía) shirt	-	S-levels: Germanía slang (rare sense of an A1–A2 word)
+en	luna|noun	(Germanía) shield	-	S-levels: Germanía slang (rare sense of an A1–A2 word)
+en	privado|adjective	(Canary Islands) excited, ecstatic	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	privado|adjective	(colloquial, Honduras, El Salvador, Nicaragua, Costa Rica) fast asleep	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	chino|noun|3	(colloquial, Spain) heroin (taken by chasing the dragon)	-	S-levels: rare drug slang (rare sense of an A1–A2 word)
+en	chino|adjective|2	(colloquial, El Salvador, Guatemala, Honduras) fed up	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	chino|adjective|2	(colloquial, Guatemala, Honduras, El Salvador, Cuba, Puerto Rico) beardless; having little or no body hair	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	chino|noun|6	(Latin America) boy, servant	-	S-levels: dated (rare sense of an A1–A2 word)
+en	excelente|adjective	copacetic (US slang)	-	S-levels: odd slang gloss (rare sense of an A1–A2 word)
+en	visita|noun	(Philippines, historical) chapel at the center of a barrio	-	S-levels: historical Philippines (rare sense of an A1–A2 word)
+en	norte|noun	(El Salvador) strong wind	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	repetir|verb	(Mexico) to burp	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	copa|noun	hollow of a hat	-	S-levels: technical (rare sense of an A1–A2 word)
+en	copa|noun	brake head	-	S-levels: technical (rare sense of an A1–A2 word)
+en	asiento|noun	sediment, deposit	-	S-levels: technical (rare sense of an A1–A2 word)
+en	asiento|noun	treaty, pact	-	S-levels: historical (rare sense of an A1–A2 word)
+en	asiento|noun	register office, registry	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	asiento|noun	stability	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	asiento|noun	common sense	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	asiento|noun	(nautical) trim (manner in which a boat floats)	-	S-levels: nautical (rare sense of an A1–A2 word)
+en	piedra|noun	crack (potent, relatively cheap, addictive variety of cocaine)	-	S-levels: drug slang (rare sense of an A1–A2 word)
+en	piedra|noun	pumice	-	S-levels: only in compound (rare sense of an A1–A2 word)
+en	anillo|noun	(mycology) annulus	-	S-levels: mycology (rare sense of an A1–A2 word)
+en	anillo|noun	(heraldry) annulet	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	vecino|noun	(historical) freeman, person of relatively high status associated with a place	-	S-levels: historical (rare sense of an A1–A2 word)
+en	mono|noun	(Costa Rica, slang) vagina, vulva	-	S-levels: obscure regional slang (rare sense of an A1–A2 word)
+en	hueso|noun	(politics, Mexico, slang) political position (appointed or elected)	-	S-levels: regional political slang (rare sense of an A1–A2 word)
+en	hueso|noun	(Colombia, slang) a corny joke	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	puente|noun	(nautical) bridge, bridge deck (elevated platform above the upper deck of a mechanically propelled ship from which it is navigated and from which all activities on deck can be seen and controlled by the captain)	-	S-levels: nautical (rare sense of an A1–A2 word)
+en	puente|noun	(wrestling, gymnastics) bridge (bodily position)	-	S-levels: sports jargon (rare sense of an A1–A2 word)
+en	natural|adjective	Said about the lord that he has vassals, or that by his lineage, he has a right to lordship, even though he was not of the land.	-	S-levels: archaic feudal (rare sense of an A1–A2 word)
+en	natural|adjective	(of a child) illegitimate (born to unmarried parents)	-	S-levels: dated (rare sense of an A1–A2 word)
+en	natural|adjective	(bullfighting) Said about the pass of the red flag with the left hand without the sword	-	S-levels: bullfighting (rare sense of an A1–A2 word)
+en	natural|adjective	(Philippines, of a child) of indigenous parentage on both parents (unlike a mestizo)	-	S-levels: Philippines narrow (rare sense of an A1–A2 word)
+en	natural|adjective	(Ecuador, euphemistic) native; indigenous (as called by the native Amerindians of Ecuador about themselves)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	natural|noun	(bullfighting) the pass of the red flag with the left hand without the sword	-	S-levels: bullfighting (rare sense of an A1–A2 word)
+en	natural|noun	instinct or inclination of irrational animals	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	natural|noun	(obsolete) homeland; birthplace	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	natural|noun	(obsolete) naturalist; physicist; astrologer (a person who studies nature or natural history)	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	grado|noun|2	liking, preference	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	siglo|noun	(poetic) eon	-	S-levels: poetic (rare sense of an A1–A2 word)
+en	llenar|verb	(intransitive, rare, of the moon) to become full	-	S-levels: rare (rare sense of an A1–A2 word)
+en	paseo|noun	(Spain, historical) a summary execution committed as part of the White Terror during the Spanish Civil War	-	S-levels: historical (rare sense of an A1–A2 word)
+en	paseo|noun	(Dominican Republic, Puerto Rico) shoulder (verge to the side of a road)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lección|noun	lesson (a section of a religious text)	-	S-levels: religious technical (rare sense of an A1–A2 word)
+en	sencillo|noun	(baseball) single	-	S-levels: baseball (rare sense of an A1–A2 word)
+en	curso|noun	(colloquial, Mexico, Central America) diarrhea	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	anciano|adjective	(rare) ancient	-	S-levels: rare (rare sense of an A1–A2 word)
+en	trabajador|noun	(Chile) Wren-like rushbird (Phleocryptes melanops)	-	S-levels: bird name (rare sense of an A1–A2 word)
+en	alegría|noun	Any of various amaranths	-	S-levels: botany (rare sense of an A1–A2 word)
+en	alegría|noun	Mexican candy made from amaranth seeds with honey or sugar	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	regalar|verb	to regale, entertain	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	hoja|noun	pad (floating leaf of a water lily or similar plant)	-	S-levels: botany (rare sense of an A1–A2 word)
+en	hoja|noun	pane (individual sheet of glass in a window)	-	S-levels: rare (rare sense of an A1–A2 word)
+en	hoja|noun	side (of bacon)	-	S-levels: rare (rare sense of an A1–A2 word)
+en	vaca|noun	leather	-	S-levels: rare (rare sense of an A1–A2 word)
+en	pasillo|noun	(music, Latin America) pasillo	-	S-levels: music genre (rare sense of an A1–A2 word)
+en	plano|noun	(sports) shot	-	S-levels: sports jargon (rare sense of an A1–A2 word)
+en	cuadro|noun	(baseball) diamond, infield (the region of the field roughly bounded by the home plate, first base, second base and third base)	-	S-levels: baseball (rare sense of an A1–A2 word)
+en	piscina|noun	fishpond	-	S-levels: rare (rare sense of an A1–A2 word)
+en	piscina|noun	(Christianity) piscina	-	S-levels: religious technical (rare sense of an A1–A2 word)
+en	nube|noun	baby's breath	-	S-levels: botany (rare sense of an A1–A2 word)
+en	nube|noun	cataract	-	S-levels: medical (rare sense of an A1–A2 word)
+en	león|noun	antlion	-	S-levels: insect (rare sense of an A1–A2 word)
+en	león|noun	(heraldry) lion	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	león|noun	(soccer) a person connected with Athletic Bilbao, a Spanish football team from the city of Bilbao	-	S-levels: sports club jargon (rare sense of an A1–A2 word)
+en	kilo|noun	the letter K in the Spanish spelling alphabet	-	S-levels: spelling alphabet (rare sense of an A1–A2 word)
+en	kilo|noun	(Spain, colloquial, historical) a million pesetas	-	S-levels: historical (rare sense of an A1–A2 word)
+en	conejo|noun	(Spain, colloquial) type of bedpan (specially shaped bottle used to collect urine from bedridden men)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	conejo|noun	(Central America) detective	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	conejo|noun	(Mexico, anatomy) contracted biceps (having athletic or semi-athletic features, specially when exhibiting, intentionally or not)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	añadir|verb	to annex	-	S-levels: odd sense (rare sense of an A1–A2 word)
+en	barra|noun	(typography) bar (various lines used as punctuation or diacritics, such as the pipe ⟨|⟩, fraction bar (as in ¹⁄₂))	-	S-levels: typography (rare sense of an A1–A2 word)
+en	barra|noun	(computing, rare, proscribed) backslash ("\" symbol)	-	S-levels: rare proscribed (rare sense of an A1–A2 word)
+en	barra|noun	(heraldry) bend sinister	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	cultura|noun	(rare) cultivation (of plants)	-	S-levels: rare (rare sense of an A1–A2 word)
+en	pantalla|noun	(Puerto Rico) earring, piercing	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	cinturón|noun	(religion) cincture	-	S-levels: religious technical (rare sense of an A1–A2 word)
+en	quinto|noun	a boy who takes part in any of various rites of passage upon turning 18 in various towns in Spain	-	S-levels: folk custom (rare sense of an A1–A2 word)
+en	quinto|noun	(obsolete, Spain) conscript	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	flor|noun	virginity	-	S-levels: dated (rare sense of an A1–A2 word)
+en	flor|noun	(archaic) A globular buildup of carbon on the end of a wick.	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	flor|noun	(Honduras, Puerto Rico, Bolivia) Something excellent, magnificent, beautiful	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	flor|noun	(Guatemala, Nicaragua) gay man	-	S-levels: obscure regional slang (rare sense of an A1–A2 word)
+en	flor|noun	(Guatemala) end of a split end	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	gallina|noun	(soccer, Rioplatense) Club Atlético River Plate fan	-	S-levels: sports club jargon (rare sense of an A1–A2 word)
+en	lata|noun	(colloquial) clipping of lástima (“pity”)	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	lata|noun	unit of measurement for	-	S-levels: vague unit (rare sense of an A1–A2 word)
+en	lata|noun	(Colombia, Ecuador) an oven-safe metal container	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lata|noun	(Ecuador) baking sheet	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lata|noun	(Argentina, botany) Mimozyganthus	-	S-levels: botany (rare sense of an A1–A2 word)
+en	lata|noun	(Venezuela) reed	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lata|noun	(Guatemala, Honduras, Nicaragua, rustic) weight / volume of coffee beans (approximately 5.66 kilograms or 12.5 pounds).	-	S-levels: obscure regional unit (rare sense of an A1–A2 word)
+en	lata|noun	(Guatemala, Nicaragua) third of a quintal of grain	-	S-levels: obscure regional unit (rare sense of an A1–A2 word)
+en	lata|noun	(Bolivia) 20 liters of chicha	-	S-levels: obscure regional unit (rare sense of an A1–A2 word)
+en	lata|noun	(El Salvador) ounce of marijuana (approximately 28.75 grams)	-	S-levels: regional drug slang (rare sense of an A1–A2 word)
+en	lata|noun	(Costa Rica, colloquial) bus	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lata|noun	(Rioplatense, rustic) weaner for a calf	-	S-levels: rustic regional (rare sense of an A1–A2 word)
+en	lata|noun	(Peru, rustic) A long and tiring trip.	-	S-levels: rustic regional (rare sense of an A1–A2 word)
+en	lata|noun	(Venezuela, youth slang) a makeout	-	S-levels: rare slang (rare sense of an A1–A2 word)
+en	lata|noun	(Bolivia) lie	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lata|noun	(Paraguay, obsolete) hide and seek	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	lata|noun	(Guatemala) a trifle	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	vaquero|noun	a kind of bird	-	S-levels: bird name (rare sense of an A1–A2 word)
+en	vaquero|noun	squirrel cuckoo (Piaya cayana)	-	S-levels: bird name (rare sense of an A1–A2 word)
+en	vaquero|noun	laughing falcon (Herpetotheres cachinnans)	-	S-levels: bird name (rare sense of an A1–A2 word)
+en	vaquero|noun	lesser ground cuckoo (Morococcyx erythropygus)	-	S-levels: bird name (rare sense of an A1–A2 word)
+en	texto|noun	(printing, dated) a medium size of type standardized as 14-point	-	S-levels: typography (rare sense of an A1–A2 word)
+en	izquierdo|adjective	crooked	-	S-levels: rare (rare sense of an A1–A2 word)
+en	guitarra|noun	guitarfish	-	S-levels: fish name (rare sense of an A1–A2 word)
+en	recto|adjective	(Canary Islands) stern, authoritarian, inflexible	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	recto|noun	(anatomy) rectus	-	S-levels: anatomy jargon (rare sense of an A1–A2 word)
+en	mediodía|noun	meridian	-	S-levels: dated (rare sense of an A1–A2 word)
+en	mediodía|noun	south	-	S-levels: dated (rare sense of an A1–A2 word)
+en	manta|noun	a fish trap shaped like a blanket	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	lámpara|noun	(regional) clothing stain	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	lámpara|noun	(Cuba, El Salvador, Nicaragua) smart cookie (clever person)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	duro|adjective	(pornography) hardcore	-	S-levels: duplicate jargon (rare sense of an A1–A2 word)
+en	duro|adjective	(Mexico) drunk, tipsy	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	mochila|noun	mochila, saddle-cover	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	goma|noun	(botany, Bolivia) rubber tree	-	S-levels: obscure regional botany (rare sense of an A1–A2 word)
+en	goma|noun	(Bolivia) teether	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	goma|noun|2	(Mexico, Nicaragua, Cuba, Dominican Republic, Puerto Rico, Venezuela) home plate	-	S-levels: baseball (rare sense of an A1–A2 word)
+en	goma|noun|2	(Colombia, Eastern Venezuela) obsession	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	goma|noun|2	(Peru, Chile) spanking	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	goma|noun|2	(Bolivia) airbag	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	goma|noun|2	(Bolivia, vulgar) A promiscuous woman.	-	S-levels: obscure regional slang (rare sense of an A1–A2 word)
+en	goma|noun|2	(Chile, slang) illicit pills	-	S-levels: regional drug slang (rare sense of an A1–A2 word)
+en	goma|noun|2	(El Salvador) the freshness of freshly-washed clothing	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	goma|noun|2	(Paraguay) physical discomfort	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	bañera|noun	(nautical) cockpit	-	S-levels: nautical (rare sense of an A1–A2 word)
+en	bañera|noun	the bed of a dump truck	-	S-levels: technical (rare sense of an A1–A2 word)
+en	bañera|noun	A type of torture consisting of keeping someone's head underwater for long periods of time without drowning them.	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	ayuntamiento|noun	(obsolete, uncountable) sexual intercourse	-	S-levels: obsolete (rare sense of an A1–A2 word)
+en	planchar|verb	(computing) to overwrite	-	S-levels: computing jargon (rare sense of an A1–A2 word)
+en	planchar|verb	to be a wallflower (not dance)	-	S-levels: dated (rare sense of an A1–A2 word)
+en	planchar|verb	(Mexico) to talk or chat romantically with one's girlfriend/boyfriend	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	planchar|verb	(transitive, Mexico, Cuba) to stand someone up	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	zapatilla|noun	cleat	-	S-levels: narrow (rare sense of an A1–A2 word)
+en	blando|adjective	(music) flat	-	S-levels: music jargon (rare sense of an A1–A2 word)
+en	blando|adjective	(pornography) softcore	-	S-levels: jargon (rare sense of an A1–A2 word)
+en	décimo|noun	(Panama) clipping of decimotercer mes; a bonus payment established by law (see Thirteenth salary)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	décimo|noun	(Panama, rare) 10-centésimo coin	-	S-levels: rare regional (rare sense of an A1–A2 word)
+en	terraza|noun	(heraldry) compartment	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	gasolinera|noun	petrol can, gas can	-	S-levels: rare (rare sense of an A1–A2 word)
+en	gasolinera|noun	petrol-powered boat	-	S-levels: rare (rare sense of an A1–A2 word)
+en	céntimo|noun	¹⁄₁₀₀ of a Costa Rican colón	-	S-levels: foreign currency detail (rare sense of an A1–A2 word)
+en	céntimo|noun	¹⁄₁₀₀ of a Peruvian nuevo sol	-	S-levels: foreign currency detail (rare sense of an A1–A2 word)
+en	céntimo|noun	¹⁄₁₀₀ of a Venezuelan bolívar	-	S-levels: foreign currency detail (rare sense of an A1–A2 word)
+en	céntimo|noun	¹⁄₁₀₀ of a Philippine peso	-	S-levels: foreign currency detail (rare sense of an A1–A2 word)
+en	pizarra|noun	(sports) scoreboard	-	S-levels: narrow (rare sense of an A1–A2 word)
+en	pizarra|noun	(Cuba) dashboard (panel with instruments or controls facing the driver in a vehicle)	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	piña|noun	(Canary Islands) corncob	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	piña|noun	(El Salvador, colloquial) gay male	-	S-levels: obscure regional slang (rare sense of an A1–A2 word)
+en	piña|noun	(Peru, colloquial) bad luck	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	pera|noun	(boxing) speed bag	-	S-levels: boxing jargon (rare sense of an A1–A2 word)
+en	gamba|noun	(Chile, colloquial) 100 pesos	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	merienda|noun	nuncheon	-	S-levels: archaic gloss (rare sense of an A1–A2 word)
+en	mueble|noun	(Spain, colloquial) in the reality show Big Brother, a contestant who does not generate content, who isn't the source of so many comments and who wanders around the house without generating any interest in the viewer	-	S-levels: TV jargon (rare sense of an A1–A2 word)
+en	mueble|noun	(rustic, Mexico, colloquial) car	-	S-levels: rustic regional (rare sense of an A1–A2 word)
+en	mueble|noun	(Mexico, colloquial, derogatory) A person who is irrelevant, inactive, or unimportant in a situation.	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	mueble|noun	(Mexico, colloquial, figurative, often in storytelling; Mexican usage) A character who has no development or whose role is negligible, essentially "background furniture."	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	chorizo|noun	(slang, Costa Rica) corruption	-	S-levels: obscure regional (rare sense of an A1–A2 word)
+en	prima|noun|2	(music) the highest-pitched string on a string instrument	-	S-levels: music jargon (rare sense of an A1–A2 word)
+en	partido|adjective	(heraldry) divided into two equal parts vertically, per pale	-	S-levels: heraldry (rare sense of an A1–A2 word)
+en	partido|adjective	departed	-	S-levels: archaic (rare sense of an A1–A2 word)
+en	Navidad|name	Navidad (a city in Chile)	-	S-levels: place name (rare sense of an A1–A2 word)
+en	Navidad|name	(rare) a surname	-	S-levels: surname (rare sense of an A1–A2 word)
+en	entrada|noun	(sports) inning	-	S-levels: baseball (rare sense of an A1–A2 word)
+en	entrada|noun	(engineering) inlet, intake	-	S-levels: engineering (rare sense of an A1–A2 word)
+en	ida|noun	march	-	S-levels: obscure (rare sense of an A1–A2 word)
+en	roto|adjective	(video games, slang) broken, that gives or has a big advantage	-	S-levels: gaming slang (rare sense of an A1–A2 word)
+en	suegra|noun|2	(El Salvador, historical, colloquial) one Salvadoran colón; the coin of that value	-	S-levels: historical regional (rare sense of an A1–A2 word)
+en	tapa|noun	sluicegate	-	S-levels: technical (rare sense of an A1–A2 word)

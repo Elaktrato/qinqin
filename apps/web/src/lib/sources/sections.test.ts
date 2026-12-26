@@ -17,7 +17,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 		name: 'Project Gutenberg',
 		url: 'https://www.gutenberg.org/',
 		license: 'Public domain in the USA',
-		notice: 'Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”'
+		notice: "Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a text ebook in the workspace's language from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”"
 	},
 	{
 		name: 'opencc-js',
@@ -42,6 +42,9 @@ import {
 	originsSection,
 	glyphFormsSection,
 	pitchSection,
+	familiesSection,
+	sayingsSection,
+	collocationsSection,
 	packTable,
 	featureCredits,
 	sentencePackSources,
@@ -238,23 +241,33 @@ describe('featureCredits', () => {
 		expect(lucide.notice).toMatch(/icons/i);
 	});
 
-	it('credits the compiled-in fallback palette (qinqin themes, CC BY 4.0) with its licence text', () => {
+	it('credits the compiled-in fallback palette (qinqin themes, CC BY-SA 4.0) with its licence text', () => {
 		const house = coreCredits.find((credit) => credit.name === 'qinqin themes')!;
 		expect(house).toBeDefined();
 		expect(house.url).toBe('https://github.com/Elaktrato/qinqin');
-		expect(house.license).toBe('CC BY 4.0');
-		expect(house.attribution).toBe('qinqin contributors, CC BY 4.0');
-		expect(house.licenseTexts).toEqual([{ label: 'CC BY 4.0 license text', path: '/QINQIN-LICENSE.TXT' }]);
+		expect(house.license).toBe('CC BY-SA 4.0');
+		expect(house.attribution).toBe('qinqin contributors, CC BY-SA 4.0');
+		expect(house.licenseTexts).toEqual([{ label: 'CC BY-SA 4.0 license text', path: '/QINQIN-LICENSE.TXT' }]);
 		expect(house.notice).toMatch(/Day and qinqin Night/);
 	});
 
-	it('credits the Starter words (CC BY 4.0) and says who reviewed them (#275)', () => {
+	it('credits the Starter words (CC BY-SA 4.0) and says who reviewed them (#275)', () => {
 		const starter = coreCredits.find((credit) => credit.name === 'qinqin Starter words')!;
 		expect(starter).toBeDefined();
 		expect(starter.url).toBe('https://github.com/Elaktrato/qinqin');
-		expect(starter.license).toBe('CC BY 4.0');
-		expect(starter.attribution).toBe('qinqin contributors, CC BY 4.0');
+		expect(starter.license).toBe('CC BY-SA 4.0');
+		expect(starter.attribution).toBe('qinqin contributors, CC BY-SA 4.0');
 		expect(starter.notice).toMatch(/reviewed by agents acting as native-speaker teachers/);
+	});
+
+	it('credits the Korean topic labels under the Basic Korean Dictionary licence and says only agents reviewed them (#209)', () => {
+		const ko = coreCredits.find((credit) => credit.name === 'qinqin Korean topic labels')!;
+		expect(ko).toBeDefined();
+		expect(ko.license).toBe('CC BY-SA 2.0 KR');
+		expect(ko.attribution).toMatch(/Basic Korean Dictionary/);
+		expect(ko.notice).toMatch(
+			/suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person/
+		);
 	});
 
 	it('credits the feature sources from the real features', () => {
@@ -267,12 +280,21 @@ describe('featureCredits', () => {
 		]);
 		expect(result[1].credits.map((credit) => credit.name)).toEqual(['qinqin script charts']);
 		// The counters table and the measure-word corrections of the Practice drills (#179), the look-alike sets (#228),
-		// the Russian grammar drills' data (#722), the Portuguese ones' (#746).
+		// the Russian grammar drills' data (#722), the Portuguese ones' (#746), the Spanish ones' (#207), the French
+		// ones', the Italian ones', the Malay ones', the Korean ones' (#209) and the German ones'.
 		expect(result[2].credits.map((credit) => credit.name)).toEqual([
 			'qinqin counters and measure words',
 			'qinqin look-alike sets',
 			'qinqin Russian grammar drills',
-			'qinqin Portuguese grammar drills'
+			'qinqin Portuguese grammar drills',
+			'qinqin Spanish grammar drills',
+			'qinqin French grammar drills',
+			'qinqin Italian grammar drills',
+			'qinqin Malay grammar drills',
+			'qinqin Korean grammar drills',
+			'qinqin German grammar drills',
+			'qinqin sound pairs',
+			'qinqin similar words'
 		]);
 	});
 });
@@ -718,6 +740,75 @@ describe('pitchSection (#182)', () => {
 	});
 });
 
+describe('familiesSection', () => {
+	const pack = {
+		packId: 'de-families',
+		name: 'German word families (Wiktionary)',
+		version: '2026-12-24',
+		language: 'de',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors',
+		notice: 'Which German word is made from which, from [English Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(familiesSection([], '').show).toBe(false);
+		expect(familiesSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = familiesSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['German word families (Wiktionary)', 'de', '2026-12-24', 'CC BY-SA 4.0', 'English Wiktionary contributors']
+		]);
+		expect(s.table.notes[0].id).toBe('note-families-0');
+	});
+});
+
+describe('collocationsSection', () => {
+	const pack = {
+		packId: 'ja-collocations',
+		name: 'Japanese words that go together (JMdict)',
+		version: '2026-12-25',
+		language: 'ja',
+		license: 'CC BY-SA 4.0',
+		attribution: 'EDRDG',
+		notice: 'Phrases like 電話を切る.'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(collocationsSection([], '').show).toBe(false);
+		expect(collocationsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = collocationsSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['Japanese words that go together (JMdict)', 'ja', '2026-12-25', 'CC BY-SA 4.0', 'EDRDG']
+		]);
+		expect(s.table.notes[0].id).toBe('note-collocations-0');
+	});
+});
+
+describe('sayingsSection', () => {
+	const pack = {
+		packId: 'zh-sayings',
+		name: 'Chinese sayings and idioms (Wiktionary)',
+		version: '2026-12-25',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors',
+		notice: 'Chengyu and proverbs from [English Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(sayingsSection([], '').show).toBe(false);
+		expect(sayingsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = sayingsSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.license])).toEqual([
+			['Chinese sayings and idioms (Wiktionary)', 'zh', 'CC BY-SA 4.0']
+		]);
+		expect(s.table.notes[0].id).toBe('note-sayings-0');
+	});
+});
+
 describe('speechSection (the natural voice)', () => {
 	const status = {
 		enabled: true,
@@ -731,15 +822,37 @@ describe('speechSection (the natural voice)', () => {
 					version: '1.0-1939ad2a',
 					licence: 'Apache-2.0 AND BSD-3-Clause',
 					attribution: 'Kokoro-82M v1.0 by hexgrad'
+				},
+				packs: {}
+			},
+			{
+				lang: 'de',
+				voices: ['female' as const, 'male' as const],
+				pack: {
+					id: 'piper-de-kerstin',
+					version: '1',
+					licence: 'CC0-1.0 AND CC-BY-4.0',
+					attribution: 'Kerstin'
+				},
+				packs: {
+					female: {
+						id: 'piper-de-kerstin',
+						version: '1',
+						licence: 'CC0-1.0 AND CC-BY-4.0',
+						attribution: 'Kerstin'
+					},
+					male: { id: 'piper-de-thorsten', version: '1', licence: 'CC0-1.0', attribution: 'Thorsten' }
 				}
 			}
 		]
 	};
-	it('lists each language the server speaks with its pack, licence and attribution as stated', () => {
+	it('lists each pack the server speaks with (one per Piper voice), its licence and attribution as stated', () => {
 		const s = speechSection(status, speechCredits);
 		expect(s.offered).toBe(true);
 		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
-			['kokoro-ja', 'ja', '1.0-1939ad2a', 'Apache-2.0 AND BSD-3-Clause', 'Kokoro-82M v1.0 by hexgrad']
+			['kokoro-ja', 'ja', '1.0-1939ad2a', 'Apache-2.0 AND BSD-3-Clause', 'Kokoro-82M v1.0 by hexgrad'],
+			['piper-de-kerstin', 'de', '1', 'CC0-1.0 AND CC-BY-4.0', 'Kerstin'],
+			['piper-de-thorsten', 'de', '1', 'CC0-1.0', 'Thorsten']
 		]);
 	});
 	it('offers no table when the voice is off or unknown, and always keeps the credits', () => {
@@ -758,6 +871,7 @@ describe('speechSection (the natural voice)', () => {
 			'cutlet',
 			'jpreprocess',
 			'naist-jdic',
+			'espeak-ng',
 			'ONNX Runtime',
 			'ort'
 		]);

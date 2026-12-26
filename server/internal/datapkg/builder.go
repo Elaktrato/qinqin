@@ -22,6 +22,8 @@ type Builder struct {
 	queued    map[string]bool
 	reconcile bool
 	running   bool
+	// kicks counts the Kick and KickReconcile calls (Kicks).
+	kicks uint64
 	// panicked counts the reconciles and builds that panicked (Panicked).
 	panicked int
 	wake     chan struct{}
@@ -119,6 +121,7 @@ func (b *Builder) Registry() Registry {
 // strings are ignored.
 func (b *Builder) Kick(ids ...string) {
 	b.mu.Lock()
+	b.kicks++
 	for _, id := range ids {
 		if b.queued[id] {
 			continue
@@ -137,6 +140,7 @@ func (b *Builder) Kick(ids ...string) {
 func (b *Builder) KickReconcile() {
 	b.mu.Lock()
 	b.reconcile = true
+	b.kicks++
 	b.mu.Unlock()
 	b.signal()
 }
@@ -160,6 +164,15 @@ func (b *Builder) signal() {
 	case b.wake <- struct{}{}:
 	default:
 	}
+}
+
+// Kicks counts the calls of Kick and KickReconcile (a pack changed, a
+// rebuild was asked for): what was read of the packages before a change of
+// it may be out of date.
+func (b *Builder) Kicks() uint64 {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.kicks
 }
 
 // Busy reports whether work is queued or running.

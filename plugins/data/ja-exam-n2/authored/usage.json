@@ -1,0 +1,1842 @@
+[
+	{
+		"id": "n2-usage-0001",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "取り組む",
+		"choices": [
+			"地域の人たちと協力して、ごみを減らす活動に取り組んでいる。",
+			"駅前で友達と取り組んで、一緒に映画館へ向かった。",
+			"強い風で、ベランダの洗濯物が取り組んでしまった。",
+			"新しい社員を三人取り組んで、仕事を分担することにした。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "取り組む: to work hard on a task or problem, used as 〜に取り組む. Meeting a friend is 待ち合わせる, washing that gets tangled is 絡まる, and hiring staff is 雇う or 採用する.",
+			"ja": "「取り組む」は、問題や仕事に熱心に向き合うことで、「〜に取り組む」の形で使う。友達と会うのは「待ち合わせる」、洗濯物がからむのは「絡まる」、社員を入れるのは「雇う・採用する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り組む",
+				"reading": "とりくむ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0002",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "引き止める",
+		"choices": [
+			"古い時計が引き止めてしまったので、電池を替えた。",
+			"壊れた時計を、時計屋で引き止めてもらった。",
+			"帰ろうとする客を、店の人が何度も引き止めた。",
+			"車の窓ガラスを引き止めて、外の空気を入れた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "引き止める: to hold someone back, to urge someone not to leave. A clock that stops by itself 止まる, a repaired clock is 直してもらう, and a car window is opened (開ける) or lowered (下ろす).",
+			"ja": "「引き止める」は、帰ろうとしたり去ろうとしたりする人を止めることである。時計が動かなくなるのは「止まる」、修理は「直す」、窓ガラスは「開ける・下ろす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "引き止める",
+				"reading": "ひきとめる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0003",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見分ける",
+		"choices": [
+			"空港まで、海外へ旅立つ友人を見分けに行った。",
+			"この二つの花はよく似ていて、素人には見分けるのが難しい。",
+			"先生に作文を見分けてもらい、間違いを直した。",
+			"大雪のため、今日の試合は見分けることになった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "見分ける: to tell things apart by looking, such as two similar flowers. Seeing a friend off is 見送る, having a teacher check an essay is 見てもらう or 添削してもらう, and calling off a match for snow is 見合わせる or 中止する.",
+			"ja": "「見分ける」は、見て違いを区別することである。友人を空港で送るのは「見送る」、先生に作文を確かめてもらうのは「見てもらう・添削してもらう」、雪で試合をやめるのは「見合わせる・中止する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見分ける",
+				"reading": "みわける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0004",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "恵まれる",
+		"choices": [
+			"寝坊したが、バスが遅れたおかげで遅刻を恵まれた。",
+			"道で財布を拾ったので、交番に恵まれた。",
+			"毎日練習を恵まれて、ついに大会で一位になった。",
+			"今回の旅行は天気に恵まれて、毎日青空の下で観光を楽しめた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "恵まれる: to be blessed with something good, here fine weather (天気に恵まれる). Escaping being late is 遅刻を免れる or 遅刻せずに済む, handing in a wallet is 届ける, and practising day after day is 練習を重ねる.",
+			"ja": "「恵まれる」は、よいものや運を与えられることで、「天気に恵まれる」は自然な使い方である。遅刻しないで済むのは「遅刻を免れる」、財布を交番に持って行くのは「届ける」、練習を続けるのは「練習を重ねる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "恵まれる",
+				"reading": "めぐまれる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0005",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "張り切る",
+		"choices": [
+			"部屋が張り切っていて、足の踏み場もない。",
+			"雨にぬれた服が、体に張り切って気持ちが悪い。",
+			"初めての試合なので、弟は朝から張り切っている。",
+			"財布のお金を全部張り切ってしまい、帰りの電車代がない。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "張り切る: to be full of energy and eager, as before a first match. A messy room is 散らかっている, wet clothes cling (張り付く) to the body, and spending all one’s money is 使い切る.",
+			"ja": "「張り切る」は、やる気に満ちて元気よく取りかかる様子である。部屋が汚いのは「散らかる」、服が体にくっつくのは「張り付く」、お金を全部使うのは「使い切る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "張り切る",
+				"reading": "はりきる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0006",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "途切れる",
+		"choices": [
+			"トンネルに入ると、電話の声が途切れて聞こえなくなった。",
+			"料理に使う野菜を、細かく途切れておいてください。",
+			"駅前の店は、来月で営業を途切れることになった。",
+			"冷蔵庫の牛乳が途切れていたので、買いに行った。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "途切れる: something continuous, such as a voice on the phone, breaks off. It takes no object, so cutting vegetables is 切る and ending a shop’s business is 営業をやめる; running out of milk is 切れる.",
+			"ja": "「途切れる」は、続いていたものが途中で切れることで、目的語をとらない。野菜は「切る」、店の営業は「やめる・終える」、牛乳がなくなるのは「切れる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "途切れる",
+				"reading": "とぎれる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0007",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "目安",
+		"choices": [
+			"私の目安は、将来自分の店を開くことだ。",
+			"目安が悪くなったので、眼鏡を作り直した。",
+			"このお菓子は目安がよくて、とてもおいしそうに見える。",
+			"一日に飲む水の量は、二リットルを目安にしてください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "目安: a rough standard or guide, here how much water to drink. A goal for the future is 目標, eyesight is 視力, and how food looks is 見た目.",
+			"ja": "「目安」は、だいたいの基準のこと。将来の目指すところは「目標」、目の力は「視力」、食べ物の見かけは「見た目」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "目安",
+				"reading": "めやす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0008",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "行き詰まる",
+		"choices": [
+			"電車が人で行き詰まっていて、一本見送ることにした。",
+			"研究が行き詰まったときは、少し休んで散歩をするようにしている。",
+			"来月は予定が行き詰まっていて、旅行に行く暇がない。",
+			"駅に行き詰まる前に、財布を忘れたことに気がついた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "行き詰まる: to reach a dead end, so that work cannot go forward. A packed train is 混んでいる or 詰まっている, a full schedule is 予定が詰まっている, and arriving at the station is 着く or 行き着く.",
+			"ja": "「行き詰まる」は、物事がうまく進まなくなること。満員の電車は「混んでいる」、予定がいっぱいなのは「予定が詰まっている」、駅に着くのは「着く・行き着く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "行き詰まる",
+				"reading": "いきづまる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0009",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "和らげる",
+		"choices": [
+			"パンを和らげるために、少し電子レンジで温めた。",
+			"この薬には、痛みを和らげる働きがある。",
+			"長い話し合いの末、二人はようやく和らげた。",
+			"お湯を少し和らげてから、赤ちゃんをお風呂に入れた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "和らげる: to ease pain, tension or a strong feeling. Making bread soft is 柔らかくする, two people making peace is 和解する, and making bath water less hot is ぬるくする or 冷ます.",
+			"ja": "「和らげる」は、痛みや緊張、強い気持ちなどを穏やかにすること。パンを柔らかくするのは「柔らかくする」、仲直りするのは「和解する」、お湯の温度を下げるのは「ぬるくする・冷ます」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "和らげる",
+				"reading": "やわらげる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0010",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "甘やかす",
+		"choices": [
+			"苦いので、コーヒーに砂糖を入れて甘やかした。",
+			"子どもが母親に甘やかして、抱っこをせがんでいる。",
+			"テストの点が悪かったが、先生が少し甘やかして採点してくれた。",
+			"祖父母は孫を甘やかして、欲しがる物を何でも買ってしまう。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "甘やかす: to spoil someone by being too soft with them. Making coffee sweet is 甘くする, a child acting babyish toward its mother is 甘える (the child is the one who 甘える), and lenient marking is 甘く採点する.",
+			"ja": "「甘やかす」は、厳しくせずにわがままを許すこと。コーヒーを甘くするのは「甘くする」、子どもが親に頼るのは「甘える」、点数を厳しくしないのは「甘く採点する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "甘やかす",
+				"reading": "あまやかす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0011",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "確保",
+		"choices": [
+			"人気のコンサートなので、早めに席を確保しておいた。",
+			"この薬を飲めば、風邪はすぐに確保するだろう。",
+			"彼の話が本当かどうか、もう一度確保してください。",
+			"彼女は確保な性格で、約束を一度も破ったことがない。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "確保: to secure something one needs, such as seats. Getting over a cold is 回復, checking whether a story is true is 確認, and a reliable person is 誠実 or 真面目; 確保 is not a na-adjective.",
+			"ja": "「確保」は、必要なものを確実に手に入れておくことである。風邪が治るのは「回復」、本当かどうか確かめるのは「確認」、約束を守る性格は「誠実・真面目」と言い、「確保」には「〜な」の形もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "確保",
+				"reading": "かくほ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0012",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "中断",
+		"choices": [
+			"迷子になった子どもを、交番で中断してもらった。",
+			"古くなった家具を中断して、新しいものを買った。",
+			"急な雨で、試合は一時中断された。",
+			"彼女は中断な人で、決めたことを最後までやらない。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "中断: to stop something partway through for a while, such as a match in a sudden shower. A lost child is looked after (保護する), old furniture is got rid of (処分する), and a person who never finishes things is 中途半端 or 飽きっぽい; 中断 is not a na-adjective.",
+			"ja": "「中断」は、続いていたことを途中でいったん止めることである。迷子は「保護する」、古い家具は「処分する」と言い、最後までやらない人は「中途半端・飽きっぽい」と言う。「中断」に「〜な」の形はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "中断",
+				"reading": "ちゅうだん"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0013",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "有利",
+		"choices": [
+			"この店は有利なので、いつも客でいっぱいだ。",
+			"彼は有利な人で、どんな問題もすぐに解いてしまう。",
+			"この部屋は南向きで有利なので、冬でも暖かい。",
+			"英語が話せると、就職のときに有利だ。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "有利: advantageous, giving one an edge over others, such as speaking English when job hunting. A shop full of customers is 人気がある or 安い, a person who solves problems quickly is 頭がいい or 有能, and a sunny room is 日当たりがいい.",
+			"ja": "「有利」は、ほかより都合がよく、勝ったり成功したりしやすいことである。客が多い店は「人気がある」、問題をすぐ解く人は「有能・頭がいい」、南向きで暖かい部屋は「日当たりがいい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "有利",
+				"reading": "ゆうり"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0014",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "改める",
+		"choices": [
+			"古くなった家を改めて、カフェとして使っている。",
+			"先生に注意されて、自分の態度を改めることにした。",
+			"パソコンが動かなくなったので、店で改めてもらった。",
+			"交通事故に遭ったが、一か月ですっかり体が改めた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "改める: to change something for the better, such as one's behaviour or a rule. Renovating a house is 改装する, getting a computer repaired is 直す or 修理する, and recovering is 治る or 回復する; 改める also needs an object.",
+			"ja": "「改める」は、態度や規則などをよい方向に変えること。家を新しくするのは「改装する」、パソコンを直すのは「修理する」、体がよくなるのは「治る・回復する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "改める",
+				"reading": "あらためる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0015",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "把握",
+		"choices": [
+			"電車の中では、つり革をしっかり把握してください。",
+			"彼は把握な人で、仕事のミスがほとんどない。",
+			"新しい部長は、部下一人一人の仕事の状況をよく把握している。",
+			"壊れたいすを把握して、また使えるようにした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "把握: to grasp a situation, to have a clear understanding of it. Holding a strap with the hand is つかまる or 握る, a careful person is 慎重 or 丁寧, and fixing a chair is 修理; 把握 is not a na-adjective.",
+			"ja": "「把握」は、物事の内容や状態をしっかり理解することである。手でつり革を持つのは「つかまる・握る」、ミスが少ない人は「丁寧・慎重」、いすを直すのは「修理」と言い、「把握」に「〜な」の形はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "把握",
+				"reading": "はあく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0016",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "外れる",
+		"choices": [
+			"天気予報が外れて、一日中雨が降った。",
+			"この服は小さくなったので、妹に外れることにした。",
+			"財布が外れていると思ったら、かばんの底にあった。",
+			"熱が外れて、やっと起き上がれるようになった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "外れる: of a forecast or guess, to turn out wrong. Giving clothes to a sister is 譲る, a wallet one cannot find is 見当たらない or なくなる, and a fever that goes down is 熱が下がる.",
+			"ja": "「外れる」は、予想や予報が当たらないことにも使う。服を人にあげるのは「譲る」、財布が見つからないのは「見当たらない・なくなる」、熱がなくなるのは「熱が下がる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "外れる",
+				"reading": "はずれる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0017",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "及ぼす",
+		"choices": [
+			"睡眠不足は、仕事にも悪い影響を及ぼす。",
+			"大雨で川の水があふれ、道路にまで及ぼした。",
+			"新しい店の宣伝のために、町中にチラシを及ぼした。",
+			"先生は学生たちに、毎日の復習の大切さを及ぼした。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "及ぼす: to cause an influence or damage to reach something (影響を及ぼす). Water reaching the road is the intransitive 及ぶ, handing out flyers is 配る, and teaching the importance of review is 説く or 伝える.",
+			"ja": "「及ぼす」は、影響や害などを他のものに与えること。水が道路まで来るのは自動詞の「及ぶ」、チラシは「配る」、大切さを教えるのは「説く・伝える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "及ぼす",
+				"reading": "およぼす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0018",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "保つ",
+		"choices": [
+			"大切な書類は、この引き出しに保ってください。",
+			"一度した約束は、必ず保つようにしている。",
+			"試合では相手の攻撃をよく保って、一点も取らせなかった。",
+			"健康を保つために、毎朝三十分歩いている。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "保つ: to keep a state the same, such as one's health. Putting documents away is しまう or 保管する, keeping a promise is 約束を守る, and holding off an attack is 防ぐ or 守る.",
+			"ja": "「保つ」は、ある状態を変わらないように続けること。書類を入れておくのは「しまう・保管する」、約束は「守る」、相手の攻撃は「防ぐ・守る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "保つ",
+				"reading": "たもつ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0019",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "怠ける",
+		"choices": [
+			"この時計は五分怠けているので、直しておいた。",
+			"練習を怠けていたら、すっかり下手になってしまった。",
+			"この店は料金を怠けてくれるので、学生に人気がある。",
+			"年をとって、足腰が少し怠けてきた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "怠ける: to neglect what one should do out of laziness. A slow clock is 遅れている, a shop that lowers its price is まけてくれる, and legs getting weaker with age is 弱る or 衰える.",
+			"ja": "「怠ける」は、するべきことをしないでさぼること。時計が遅いのは「遅れている」、値段を安くするのは「まける」、体の力がなくなるのは「弱る・衰える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "怠ける",
+				"reading": "なまける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0020",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "そそっかしい",
+		"choices": [
+			"駅前は人が多くて、いつもそそっかしい。",
+			"年末はそそっかしくて、ゆっくり休む暇もない。",
+			"兄はそそっかしくて、よく電車に傘を忘れてくる。",
+			"彼はそそっかしい性格で、何をするにもじっくり考えてから動く。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "そそっかしい: careless and hasty, so one often makes slips. A noisy station square is 騒がしい, a hectic end of the year is 慌ただしい, and someone who thinks everything through is 慎重, the opposite.",
+			"ja": "「そそっかしい」は、落ち着きがなく不注意で失敗が多いこと。人が多くてうるさいのは「騒がしい」、忙しく落ち着かないのは「慌ただしい」、よく考えてから動く人は「慎重」で、意味が反対である。"
+		},
+		"tests": {
+			"word": {
+				"form": "そそっかしい",
+				"reading": "そそっかしい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0021",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "迫る",
+		"choices": [
+			"友達と駅前で迫って、カフェで話をした。",
+			"この料理は、もう少し塩を迫ったほうがおいしい。",
+			"締め切りが迫っているので、今夜は寝ないで作業するつもりだ。",
+			"鍵をかけたかどうか迫って、家に戻った。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "迫る: a time or event draws near, as a deadline does. Meeting a friend is 会う or 落ち合う, adding salt is 塩を加える, and worrying whether the door is locked is 気になる.",
+			"ja": "「迫る」は、時間や出来事がすぐ近くまで来ることで、「締め切りが迫る」は自然な使い方である。友達と会うのは「会う」、塩を入れるのは「加える」、鍵が心配なのは「気になる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "迫る",
+				"reading": "せまる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0022",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "配慮",
+		"choices": [
+			"会議の資料を、参加者全員に配慮した。",
+			"高齢の参加者に配慮して、休憩を多めに取ることにした。",
+			"娘の帰りが遅いので、母は配慮して何度も時計を見ている。",
+			"お菓子をどうぞ。配慮しないで、たくさん食べてくださいね。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "配慮: consideration, care taken for others' needs. Handing out materials is 配る or 配布する, worrying about a daughter is 心配する, and holding back politely is 遠慮する.",
+			"ja": "「配慮」は、相手のことを考えて心を配ること。資料を渡すのは「配る・配布する」、帰りが遅い娘を気にするのは「心配する」、控えめにするのは「遠慮する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "配慮",
+				"reading": "はいりょ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0023",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見かける",
+		"choices": [
+			"空港まで、留学する友達を見かけに行った。",
+			"テストの答えを、出す前にもう一度見かけた。",
+			"彼は人を見かけるような態度で、いつも偉そうに話す。",
+			"最近、駅前でよく外国人の観光客を見かける。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "見かける: to happen to see, to come across, such as tourists at the station. Seeing a friend off is 見送る, checking answers again is 見直す, and looking down on people is 見下す.",
+			"ja": "「見かける」は、たまたま目にすることである。空港で友達を送るのは「見送る」、答えをもう一度確かめるのは「見直す」、人をばかにするのは「見下す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見かける",
+				"reading": "みかける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0024",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "乗り越える",
+		"choices": [
+			"チーム全員で力を合わせて、困難を乗り越えた。",
+			"本を読んでいて、降りる駅を乗り越えてしまった。",
+			"この会社は、来年から新しい分野に乗り越える予定だ。",
+			"新宿で地下鉄に乗り越えて、会社に向かう。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "乗り越える: to get over a difficulty. Riding past one's stop is 乗り越す, a company moving into a new field is 乗り出す, and changing trains is 乗り換える.",
+			"ja": "「乗り越える」は、困難などを切り抜けて先へ進むこと。降りる駅を過ぎるのは「乗り越す」、新しいことを始めるのは「乗り出す」、別の電車に移るのは「乗り換える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "乗り越える",
+				"reading": "のりこえる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0025",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "一斉に",
+		"choices": [
+			"この仕事は難しいので、一斉に頑張らないと終わらない。",
+			"夏休みは家族と一斉に、海の近くで過ごした。",
+			"欲しい物が多すぎて、給料を一斉に使ってしまった。",
+			"試験開始の合図で、受験者は一斉に問題用紙を開いた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "一斉に: all at the same moment, everyone together. Working hard is 一生懸命, spending time with family is 一緒に, and spending all one's pay at one time is 一度に.",
+			"ja": "「一斉に」は、大勢が同時にそろって何かをすること。力を尽くすのは「一生懸命」、ともに過ごすのは「一緒に」、一回で全部使うのは「一度に」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "一斉に",
+				"reading": "いっせいに"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0026",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "あいにく",
+		"choices": [
+			"せっかくお越しいただいたのに、あいにく父は出かけております。",
+			"昨夜は遅くまで起きていて、あいにく寝坊してしまいました。",
+			"祖父は先月、病気であいにく亡くなりました。",
+			"旅行の日はあいにくよく晴れて、海がとてもきれいに見えた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "あいにく: unluckily, said of circumstances that go against what someone hoped, often as a polite apology. Oversleeping is one's own fault (うっかり), a death calls for 残念ながら or nothing at all, and good weather is lucky (幸い).",
+			"ja": "「あいにく」は、期待や都合に合わない状況を残念に思う言葉で、丁寧に断るときによく使う。自分の不注意の寝坊には使わず、人の死には「残念ながら」などを使う。よく晴れたのはよいことなので「幸い」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "あいにく",
+				"reading": "あいにく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0027",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "思い切って",
+		"choices": [
+			"彼は自分の考えが正しいと思い切って、人の意見を聞こうとしない。",
+			"この問題は、思い切って考えればきっと解けるはずだ。",
+			"ずっと迷っていたが、思い切って会社を辞め、留学することにした。",
+			"子どものころのことを思い切って、懐かしくなった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "思い切って: making up one’s mind to do something bold after hesitating. Firmly believing oneself right is 思い込む, thinking a problem through is じっくり考える, and recalling childhood is 思い出す.",
+			"ja": "「思い切って」は、迷っていたことを決心して行うこと。正しいと信じて疑わないのは「思い込む」、ゆっくりよく考えるのは「じっくり考える」、昔を頭に浮かべるのは「思い出す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "思い切って",
+				"reading": "おもいきって"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0028",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "せっせと",
+		"choices": [
+			"朝から雨がせっせと降り続いている。",
+			"母は朝から、せっせと庭の草取りをしている。",
+			"彼はせっせとした性格で、細かいことは気にしない。",
+			"このシャツは小さくて、着るとせっせとする。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "せっせと: busily and diligently, of a person working without rest, such as weeding the garden. Steady quiet rain falls しとしと, an easy-going person is おおらか, and a shirt that is too small feels きつい or 窮屈.",
+			"ja": "「せっせと」は、人が休まず熱心に働く様子を表す。雨が静かに降り続くのは「しとしと」、細かいことを気にしない性格は「おおらか」、小さいシャツは「きつい・窮屈」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "せっせと",
+				"reading": "せっせと"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0029",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "妥当",
+		"choices": [
+			"彼は妥当な性格で、誰とでもうまく付き合える。",
+			"この品質なら、一万円という値段は妥当だと思う。",
+			"この服は私の体に妥当で、とても着やすい。",
+			"試合は妥当に進み、予定どおり三時に終わった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "妥当: reasonable, appropriate for the situation, as with a fair price. A calm, gentle person is 穏やか, clothes that fit well are ぴったり, and a match going smoothly is 順調に進む.",
+			"ja": "「妥当」は、その場合に適していて無理がないこと。人の性格は「穏やか」、体に合う服は「ぴったり」、問題なく進むのは「順調」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "妥当",
+				"reading": "だとう"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0030",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "支度",
+		"choices": [
+			"会議の資料は、課長の支度に従って作りました。",
+			"交通費は、会社から全額支度される。",
+			"もうすぐ出かけるから、早く支度をしなさい。",
+			"多くの国民が、新しい政策を支度している。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "支度: getting ready, such as to go out. A manager's instructions are 指示, travel costs paid by a company are 支給される, and supporting a policy is 支持する.",
+			"ja": "「支度」は、出かけるためなどの準備のこと。上司の命令は「指示」、会社が払うのは「支給」、政策に賛成するのは「支持」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "支度",
+				"reading": "したく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0031",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "案外",
+		"choices": [
+			"難しいと思っていた試験は、案外簡単だった。",
+			"大切なお客様を、駅から会場まで案外した。",
+			"彼の案外によって、計画は大きく変わった。",
+			"彼女は案外そうな顔で、『本当ですか』と聞き返した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "案外: unexpectedly, contrary to what one thought. Showing a guest the way is 案内, a proposal is 提案 or 案, and a surprised look is 意外そうな顔; 案外 does not take そう like this.",
+			"ja": "「案外」は、予想していたことと違うという意味。道を教えて連れていくのは「案内」、考えを出すのは「提案」、驚いた顔は「意外そうな顔」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "案外",
+				"reading": "あんがい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0032",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "発揮",
+		"choices": [
+			"来月、新しい雑誌が発揮されることになった。",
+			"工場で火事が発揮し、大勢の人が避難した。",
+			"駅で急病人が出たため、電車の発揮が遅れた。",
+			"彼女は留学で身につけた語学力を、新しい仕事で十分に発揮している。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "発揮: putting one's ability or strength to full use. Publishing a magazine is 発行, a fire breaking out is 発生, and a train leaving is 発車.",
+			"ja": "「発揮」は、持っている力や能力を十分に表すこと。雑誌を出すのは「発行」、火事が起きるのは「発生」、電車が出るのは「発車」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "発揮",
+				"reading": "はっき"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0033",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "いちいち",
+		"choices": [
+			"会場には、いちいち千人の客が集まった。",
+			"雨がいちいち強くなってきた。",
+			"母は私のすることに、いちいち文句を言う。",
+			"このお菓子は、いちいち三百円です。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "いちいち: one by one, about every single thing, often with annoyance, as with a mother who complains about everything. About a thousand people is およそ, rain that gets heavier is だんだん, and a price per item is 一つ or 一個.",
+			"ja": "「いちいち」は、一つ一つすべてについて、という意味で、うるさいという気持ちを含むことが多い。人数のだいたいは「およそ」、雨が強くなるのは「だんだん」、一個の値段は「一つ・一個」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "いちいち",
+				"reading": "いちいち"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0034",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "わざわざ",
+		"choices": [
+			"財布を忘れたことに、駅でわざわざ気がついた。",
+			"このケーキは、わざわざおいしい。",
+			"わざわざ時間があったので、本屋に寄った。",
+			"雨の中、わざわざ遠くから来てくださって、ありがとうございます。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "わざわざ: going to the trouble of doing something specially, as coming a long way in the rain. Only noticing at the station is やっと or 駅で初めて, a very good cake is とても, and happening to have time is ちょうど or たまたま.",
+			"ja": "「わざわざ」は、手間をかけて特別にするという意味で、感謝の言葉とよく使う。駅で気がつくのは「やっと・初めて」、ケーキがおいしいのは「とても」、時間がたまたまあるのは「ちょうど・たまたま」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "わざわざ",
+				"reading": "わざわざ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0035",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "交代",
+		"choices": [
+			"友達と、旅行先で撮った写真を交代した。",
+			"運転は疲れるので、友達と二時間ずつ交代することにした。",
+			"この道は車の交代が多いので、気をつけて渡ってください。",
+			"田中さんとは、三年前から交代している。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "交代: taking turns, one person taking over from another. Exchanging photos is 交換, heavy traffic is 交通量が多い, and going out with someone is 交際する or 付き合う.",
+			"ja": "「交代」は、役目などを入れ替わって行うこと。物を取りかえるのは「交換」、車の行き来は「交通」、恋人として付き合うのは「交際」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "交代",
+				"reading": "こうたい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0036",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "引き受ける",
+		"choices": [
+			"忙しい時期だったが、先輩に頼まれてスピーチの役を引き受けた。",
+			"駅前の店で、注文しておいた本を引き受けた。",
+			"父の病気をきっかけに、家族は田舎へ引き受けた。",
+			"銀行で、旅行のためのお金を引き受けた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "引き受ける: to take on a task or role someone asks of you. Picking up an ordered book is 受け取る, moving to the countryside is 引っ越す, and withdrawing money is 引き出す.",
+			"ja": "「引き受ける」は、頼まれた仕事や役目を自分の責任で受けること。本をもらうのは「受け取る」、住む場所を変えるのは「引っ越す」、お金を出すのは「引き出す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "引き受ける",
+				"reading": "ひきうける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0037",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "地道",
+		"choices": [
+			"彼は毎日地道に努力を続けて、ついに試験に合格した。",
+			"この服は地道な色なので、どこにでも着ていける。",
+			"台風が近づいているので、地道な雨に注意してください。",
+			"地道で生まれたので、この町のことはよく知っている。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "地道: steady and patient, doing plain work little by little. A plain colour is 地味, heavy rain is 激しい雨, and the town one was born in is 地元; 地味 and 地元 look like 地道 but mean other things.",
+			"ja": "「地道」は、目立たなくても着実に努力を続ける様子である。目立たない色は「地味」、強い雨は「激しい雨」、生まれ育った町は「地元」と言う。「地味」「地元」は形が似ているが別の言葉である。"
+		},
+		"tests": {
+			"word": {
+				"form": "地道",
+				"reading": "じみち"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0038",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ふと",
+		"choices": [
+			"この料理は、ふと砂糖を入れるとおいしくなる。",
+			"電車の窓から外を見ていたら、ふと子どものころのことを思い出した。",
+			"このかばんは、ふと大きすぎて持ち歩けない。",
+			"試験の前日は、ふと勉強しなさい。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ふと: suddenly and without meaning to, as a memory that comes to mind. A little sugar is 少し, a bag that is a bit too big is ちょっと, and studying hard is しっかり.",
+			"ja": "「ふと」は、特に理由もなく、急に何かを思ったりしたりする様子である。砂糖の量は「少し」、かばんの大きさは「ちょっと」、勉強の仕方は「しっかり」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ふと",
+				"reading": "ふと"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0039",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ぎりぎり",
+		"choices": [
+			"今日は朝から、ぎりぎり暑い。",
+			"この料理は、ぎりぎり砂糖を入れるとおいしい。",
+			"テストが終わって、ぎりぎりした気分だ。",
+			"急いで走ったので、発車の時間にぎりぎり間に合った。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ぎりぎり: only just, at the very limit, as catching a train with no time to spare. Very hot is とても暑い, a little sugar is 少し, and the relieved feeling after a test is すっきり.",
+			"ja": "「ぎりぎり」は、限界に近く、余裕がほとんどない様子である。暑さが強いのは「とても」、砂糖の量は「少し」、テストの後の晴れやかな気分は「すっきり」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぎりぎり",
+				"reading": "ぎりぎり"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0040",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "さっぱり",
+		"choices": [
+			"彼は約束の時間にさっぱり来た。",
+			"急な雨で、服がさっぱり濡れてしまった。",
+			"先生の説明は難しくて、さっぱり分からなかった。",
+			"赤ちゃんがこちらを見て、さっぱり笑った。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "さっぱり with a negative: not at all, as in さっぱり分からない. Arriving right on time is ぴったり, getting soaked is びっしょり, and a baby's smile is にっこり.",
+			"ja": "「さっぱり」は、後に否定の言葉が来て「まったく〜ない」という意味になる。時間ちょうどは「ぴったり」、ひどく濡れるのは「びっしょり」、笑顔は「にっこり」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "さっぱり",
+				"reading": "さっぱり"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0041",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "手配",
+		"choices": [
+			"母は毎朝、庭の花に水を手配している。",
+			"台風で電車が止まったので、会議は来週に手配した。",
+			"旅行会社に頼んで、ホテルと新幹線の切符を手配してもらった。",
+			"年末なので、部屋の中をすみずみまで手配した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手配: to arrange or book what is needed (tickets, rooms, cars, staff). Watering flowers is 水をやる, moving a meeting to next week is 延期する, and cleaning a room thoroughly is 掃除する.",
+			"ja": "「手配」は必要な物や人を前もって用意することで、切符やホテルの予約に使う。花に水をあげるのは「水をやる」、会議を後にずらすのは「延期する」、部屋をきれいにするのは「掃除する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "手配",
+				"reading": "てはい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0042",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "取り寄せる",
+		"choices": [
+			"雨が降りそうなので、洗濯物を急いで取り寄せた。",
+			"近くの店になかったので、その本を出版社から取り寄せてもらった。",
+			"遠くに住む友人を、結婚式に取り寄せた。",
+			"会議で出た意見を、ノートに取り寄せた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "取り寄せる: to order something to be sent from elsewhere, such as a book a shop does not have. Bringing in the washing is 取り込む, inviting a friend to a wedding is 呼ぶ, and noting opinions in a notebook is 書き留める.",
+			"ja": "「取り寄せる」は、ほかの場所にある物を注文して送ってもらうことである。洗濯物を家の中に入れるのは「取り込む」、友人に結婚式に来てもらうのは「呼ぶ」、意見をノートに書くのは「書き留める」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り寄せる",
+				"reading": "とりよせる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0043",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "心がける",
+		"choices": [
+			"入院している祖母のことを、いつも心がけている。",
+			"試合に負けて、チーム全員がすっかり心がけていた。",
+			"健康のために、毎日野菜を多く食べるように心がけている。",
+			"彼の失礼な態度に、とても心がけた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "心がける: to keep something in mind as a habit or aim, often 〜ように心がける. Thinking about a sick grandmother is 心配する or 気にかける, a team after a defeat is 落ち込む or がっかりする, and reacting to rudeness is 腹を立てる.",
+			"ja": "「心がける」は、いつも気をつけてそうしようと努めることで、「〜ように心がける」の形でよく使う。入院中の祖母を思うのは「心配する・気にかける」、負けて元気がないのは「落ち込む」、失礼な態度におこるのは「腹を立てる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "心掛ける",
+				"reading": "こころがける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0044",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "打ち消す",
+		"choices": [
+			"消しゴムで、ノートの字を打ち消した。",
+			"大雨のため、来週の運動会は打ち消しになった。",
+			"社長は記者会見で、会社を売るといううわさをはっきり打ち消した。",
+			"部長の誘いを、仕事が忙しいので打ち消した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "打ち消す: to deny a statement or rumour, to say it is not true. Rubbing out pencil marks is 消す, calling off a sports day is 中止, and turning down an invitation is 断る.",
+			"ja": "「打ち消す」は、言われていることが本当ではないと言うことで、うわさなどに使う。ノートの字は「消す」、運動会をやめるのは「中止」、誘いを受けないのは「断る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち消す",
+				"reading": "うちけす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0045",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "重なる",
+		"choices": [
+			"今年は祝日が日曜日と重なったので、月曜日が休みになる。",
+			"兄は弟より三歳重なっている。",
+			"二つの町は、川を重なって向かい合っている。",
+			"この靴は私の足にちょうど重なる。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "重なる: to overlap, or to fall on the same day or time as something else. Being three years older is 三歳上だ, two towns facing each other across a river is 川をはさんで, and shoes that fit are 合う.",
+			"ja": "「重なる」は物の上に物が乗ること、または二つのことが同じ時に起こることである。年が上なのは「三歳上だ」、川の両側にあるのは「川をはさんで」、靴の大きさがちょうどいいのは「合う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "重なる",
+				"reading": "かさなる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0046",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ずれる",
+		"choices": [
+			"地震で、壁にかけてあった絵の位置が少しずれていた。",
+			"寒くなってきたので、エアコンの温度をずれた。",
+			"熱いお茶をこぼして、手をずれてしまった。",
+			"この店のケーキは、甘さがずれていておいしい。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ずれる: to slip out of place, or to be slightly off from where it should be; it is intransitive. Raising the air-conditioner temperature is 上げる, a hand scalded by tea is やけどする, and a cake that is not too sweet is 甘さが控えめだ.",
+			"ja": "「ずれる」は物の位置や時間が正しいところから少し外れることで、自動詞である。温度を高くするのは「上げる」、熱いお茶で手を痛めるのは「やけどする」、甘さが強すぎないのは「控えめだ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずれる",
+				"reading": "ずれる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0047",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "解消",
+		"choices": [
+			"古くなった冷蔵庫を、粗大ごみとして解消した。",
+			"週末に思い切り体を動かして、仕事のストレスを解消している。",
+			"雪が解消して、道が歩きやすくなった。",
+			"先生の説明を聞いて、問題の答えを解消した。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "解消: to get rid of a bad state such as stress, a shortage or a problem. Getting rid of an old fridge is 処分する, snow that melts is とける, and working out an answer is 解く.",
+			"ja": "「解消」はストレスや不足など、よくない状態をなくすことである。古い冷蔵庫を捨てるのは「処分する」、雪がなくなるのは「とける」、問題の答えを出すのは「解く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "解消",
+				"reading": "かいしょう"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0048",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "冷める",
+		"choices": [
+			"冷蔵庫に入れておいたジュースが、よく冷めている。",
+			"冬の朝は手が冷めて、うまく字が書けない。",
+			"エアコンをつけたので、部屋がすぐに冷めた。",
+			"温かい料理が冷めないうちに、早く食べましょう。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "冷める: for something hot to lose its heat and cool down, like food or a bath. A drink chilled in the fridge is 冷えている, hands numb with cold are 冷たくなる or かじかむ, and a room cooled by air conditioning is 涼しくなる.",
+			"ja": "「冷める」は熱かったものの温度が下がることで、料理やお風呂などに使う。冷蔵庫のジュースは「冷えている」、寒さで手が動かないのは「冷たくなる・かじかむ」、エアコンで部屋の温度が下がるのは「涼しくなる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷める",
+				"reading": "さめる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0049",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "しみる",
+		"choices": [
+			"雨が降ってきたので、洗濯物を急いでしみた。",
+			"毎朝、ベランダの植物に水をしみている。",
+			"転んでできた傷に消毒液がしみて、思わず声が出た。",
+			"彼の話はとても長くて、聞いていてしみてしまった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しみる: for a liquid to soak in, or to sting, as antiseptic does on a cut. Bringing in the washing is 取り込む, watering plants is 水をやる, and getting bored with a long story is 飽きる.",
+			"ja": "「しみる」は液体が中に入っていくことや、傷などにしみてひりひり痛むことである。洗濯物を中に入れるのは「取り込む」、植物に水をあげるのは「水をやる」、長い話がいやになるのは「飽きる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "染みる",
+				"reading": "しみる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0050",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "応募",
+		"choices": [
+			"写真コンテストに応募したら、思いがけず賞をもらった。",
+			"店の前に、セール品を求める客が大勢応募した。",
+			"先輩に、この仕事を手伝ってほしいと応募した。",
+			"地域のお祭りのために、住民からお金を応募した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "応募: to enter a contest or apply for something that has been advertised. Customers crowding outside a shop is 集まる, asking a senior colleague for help is 頼む, and collecting money from residents is 集める or 募る; 応募 is what the applicant does, not the organiser.",
+			"ja": "「応募」は呼びかけに応じて、コンテストや仕事などに申し込むことである。客が多く来るのは「集まる」、手伝いを求めるのは「頼む」、住民からお金をもらうのは「集める・募る」で、「応募」は申し込む側の行為である。"
+		},
+		"tests": {
+			"word": {
+				"form": "応募",
+				"reading": "おうぼ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0051",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "修正",
+		"choices": [
+			"壊れた自転車を、近所の店で修正してもらった。",
+			"祖父は病気がすっかり修正して、元気になった。",
+			"雨が降らなかったので、運動会は予定どおり修正された。",
+			"先生に注意された部分を修正して、レポートを出し直した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "修正: to correct mistakes or problems in a text, plan or figure. Fixing a broken bicycle is 修理, getting over an illness is 治る, and an event held as planned is 行われる.",
+			"ja": "「修正」は文章や計画などの間違いや悪いところを直すことである。壊れた自転車を直すのは「修理」、病気がよくなるのは「治る」、運動会が予定どおりあるのは「行われる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "修正",
+				"reading": "しゅうせい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0052",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "申し出る",
+		"choices": [
+			"授業中に先生に申し出られて、黒板の問題を解いた。",
+			"新しい商品が、来月から店に申し出る予定だ。",
+			"会議の始めに、部長が今日の予定を申し出た。",
+			"隣の人が、引っ越しの手伝いをしたいと申し出てくれた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "申し出る: to offer, or to put forward a request or wish of one's own accord, such as offering to help with a move. Being called on by the teacher is 指名される or 当てられる, goods coming on sale are 店に出る or 並ぶ, and telling people the day's plan is 説明する or 伝える.",
+			"ja": "「申し出る」は自分の希望や考えを、自分から相手に言うことである。先生に呼ばれて答えるのは「指名される・当てられる」、商品が店に置かれるのは「店に出る・並ぶ」、予定を知らせるのは「説明する・伝える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "申し出る",
+				"reading": "もうしでる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0053",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "延期",
+		"choices": [
+			"台風が近づいているため、明日の試合は来週に延期された。",
+			"ズボンが短くなったので、すそを二センチ延期した。",
+			"この道路は来年、隣の町まで延期される予定だ。",
+			"彼は毎朝、ジョギングの距離を少しずつ延期している。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "延期: to postpone an event to a later date. Letting down trouser hems is 伸ばす or 出す, extending a road is 延長 or 延びる, and gradually running further is 延ばす.",
+			"ja": "「延期」は予定していた日や時間を後にずらすことである。ズボンのすそを長くするのは「伸ばす・出す」、道路を長くするのは「延長」、走る距離を長くするのは「延ばす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "延期",
+				"reading": "えんき"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0054",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "つまずく",
+		"choices": [
+			"指にとげがつまずいて、痛い。",
+			"彼は約束をつまずいて、一時間も遅れて来た。",
+			"暗い廊下で段ボール箱につまずいて、転びそうになった。",
+			"ポケットに手をつまずいたまま歩くのは危ない。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "つまずく: to trip over something with one's foot, or figuratively to stumble in a plan. A splinter in a finger is 刺さる, forgetting an appointment is 忘れる, and hands kept in pockets are 入れる.",
+			"ja": "「つまずく」は歩いているときに足が物に当たって転びそうになることで、計画がうまくいかないときにも使う。とげが指に入るのは「刺さる」、約束を覚えていないのは「忘れる」、手をポケットに入れるのは「入れる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "躓く",
+				"reading": "つまずく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0055",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "はまる",
+		"choices": [
+			"最近、パズルゲームにはまって、毎晩遅くまで遊んでいる。",
+			"寒いので、手袋をはまって出かけた。",
+			"急に雨が降ってきて、服がすっかりはまってしまった。",
+			"冬になると、この池の水ははまる。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "はまる: to fit into something, or to get hooked on a hobby. Putting on gloves is 手袋をはめる (transitive), clothes soaked by rain are ぬれる, and a pond that freezes is 凍る.",
+			"ja": "「はまる」は物がぴったり入ることや、趣味などに夢中になることである。手袋を手に着けるのは他動詞の「はめる」、雨で服に水がつくのは「ぬれる」、池の水が氷になるのは「凍る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "はまる",
+				"reading": "はまる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0056",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "実施",
+		"choices": [
+			"長年の夢が実施して、ついに自分の店を開いた。",
+			"この市では、毎年秋に防災訓練を実施している。",
+			"彼は口ばかりで、言ったことをなかなか実施しない人だ。",
+			"その小説は、実施にあった事件をもとにしている。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "実施: to carry out an official plan, event or system, such as a drill or a survey. A dream coming true is 実現する, a person who does what he says is 実行する, and a real event is 実際にあった.",
+			"ja": "「実施」は計画や行事、制度などを実際に行うことで、訓練や調査などに使う。夢がかなうのは「実現する」、個人が言ったことをするのは「実行する」、本当にあった事件は「実際にあった」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "実施",
+				"reading": "じっし"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0057",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "引き出す",
+		"choices": [
+			"重い荷物を、二人で二階まで引き出した。",
+			"彼女は来月、新しい部屋に引き出す予定だ。",
+			"強い風で、庭の木が根元から引き出された。",
+			"給料日の前なので、銀行から少しお金を引き出した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "引き出す: to draw something out, such as money from a bank or a hidden ability. Carrying luggage upstairs is 運び上げる, moving house is 引っ越す, and a tree torn up by the wind is 倒れる or 根こそぎ抜ける.",
+			"ja": "「引き出す」は中にある物を引いて外へ出すことで、銀行のお金や人の能力などに使う。荷物を上の階へ運ぶのは「運び上げる」、住む所を変えるのは「引っ越す」、風で木がたおれるのは「倒れる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "引き出す",
+				"reading": "ひきだす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0058",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "長引く",
+		"choices": [
+			"この川は、山から海まで長引いている。",
+			"かぜが長引いて、もう二週間もせきが止まらない。",
+			"子どもの背がずいぶん長引いた。",
+			"祖父は九十歳まで長引いた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "長引く: to drag on longer than expected, used of illness, meetings or negotiations. A river running from mountains to the sea is 流れている, a child growing taller is 背が伸びる, and living to ninety is 長生きする.",
+			"ja": "「長引く」は病気や会議などが予想より長く続くことである。川が山から海まで続くのは「流れている」、子どもの背が高くなるのは「伸びる」、長く生きるのは「長生きする」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "長引く",
+				"reading": "ながびく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0059",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かすか",
+		"choices": [
+			"この部屋はかすかで、ベッドを置くといっぱいになる。",
+			"財布の中には、かすかなお金しか残っていない。",
+			"彼はかすかな性格で、だれにでも優しい。",
+			"遠くの方から、かすかに波の音が聞こえる。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かすか: faint, barely perceptible, used of sounds, light, smells or memories. A small room is 狭い, a small sum of money is わずかな, and a gentle character is 穏やかな.",
+			"ja": "「かすか」は音や光、においなどがやっと感じられるほど弱い様子である。部屋が小さいのは「狭い」、お金が少しなのは「わずかな」、優しい性格は「穏やかな」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "微か",
+				"reading": "かすか"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0060",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "気楽",
+		"choices": [
+			"この問題は気楽なので、小学生でも解ける。",
+			"荷物が気楽になるように、本を何冊か置いていった。",
+			"彼は気楽な人で、困っている人がいるとすぐに助ける。",
+			"一人暮らしは寂しいこともあるが、だれにも気をつかわなくていいので気楽だ。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "気楽: carefree, without worry or the need to consider others. An easy problem is 簡単 or 易しい, lighter luggage is 軽くなる, and someone who helps others at once is 親切.",
+			"ja": "「気楽」は心配や気づかいがなく、のんびりできる様子である。問題がやさしいのは「簡単・易しい」、荷物の重さが減るのは「軽くなる」、すぐに人を助ける人は「親切」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "気楽",
+				"reading": "きらく"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0061",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "打ち解ける",
+		"choices": [
+			"冬の間に凍った湖の氷が、春になって打ち解けた。",
+			"難しい数学の問題を、一時間かけて打ち解けた。",
+			"最初は緊張していたが、話しているうちに隣の席の人とすっかり打ち解けた。",
+			"ほどけた靴ひもを、しゃがんで打ち解けた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "打ち解ける: to open up and become friendly with someone, losing one's stiffness. Ice that melts is とける, solving a maths problem is 解く, and doing up a loose shoelace is 結び直す.",
+			"ja": "「打ち解ける」は緊張や遠慮がなくなって、相手と親しくなることである。氷が水になるのは「とける」、問題の答えを出すのは「解く」、ほどけたひもを結ぶのは「結び直す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち解ける",
+				"reading": "うちとける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0062",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "解散",
+		"choices": [
+			"疲れがたまっていたので、温泉に入って疲れを解散した。",
+			"強い風で、机の上の書類が部屋中に解散した。",
+			"数学の問題を、時間をかけて解散した。",
+			"遠足は、学校に戻ってきてから校庭で解散した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "解散: for a group to break up and go their separate ways, or for an organisation to be dissolved. Getting rid of tiredness is 疲れをとる, papers scattered by the wind are 散らばる, and working out a maths problem is 解く.",
+			"ja": "「解散」は集まっていた人々が別れること、また団体がなくなることである。疲れをなくすのは「疲れをとる」、書類がばらばらになるのは「散らばる」、問題の答えを出すのは「解く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "解散",
+				"reading": "かいさん"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0063",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "経由",
+		"choices": [
+			"東京からソウル経由で、シンガポールへ行った。",
+			"この仕事を経由して、多くのことを学んだ。",
+			"来月で、入社してから三年が経由する。",
+			"家から駅まで、歩いて十分経由する。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "経由: going by way of a place on the way to somewhere else. Learning through work is 仕事を通して, three years passing is 三年がたつ, and a walk that takes ten minutes is 十分かかる.",
+			"ja": "「経由」は目的地へ行く途中で、ある場所を通ることである。仕事を手段として学ぶのは「仕事を通して」、時間が過ぎるのは「三年がたつ」、時間が必要なのは「十分かかる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "経由",
+				"reading": "けいゆ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0064",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "そらす",
+		"choices": [
+			"ズボンが長かったので、すそを三センチそらした。",
+			"暑いので、部屋の窓を少しそらしておいた。",
+			"都合の悪い質問をされると、彼はすぐに話をそらす。",
+			"事故で電車が止まったので、仕事の予定をそらした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "そらす: to turn something aside, such as one's eyes or the topic of conversation. Shortening trousers is 短くする or 詰める, opening a window a little is 開ける, and shifting a schedule is ずらす.",
+			"ja": "「そらす」は視線や話題などをほかの方向へ向けることである。ズボンを短くするのは「詰める」、窓を少し開くのは「開ける」、予定の時間を動かすのは「ずらす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "逸らす",
+				"reading": "そらす"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0065",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほどほど",
+		"choices": [
+			"駅までは、ここからほどほど五分です。",
+			"お酒は好きでも、体のためにほどほどにしておいたほうがいい。",
+			"この問題はほどほど難しくて、だれも解けなかった。",
+			"祖母の家はほどほど遠いので、あまり行けない。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ほどほど: in moderation, not too much, usually ほどほどにする. 'About five minutes' is だいたい or ほぼ, a problem nobody could solve is 非常に or かなり難しい, and a grandmother's house that is hard to visit is かなり遠い.",
+			"ja": "「ほどほど」はやりすぎず、ちょうどよい程度にすることで、「ほどほどにする」の形でよく使う。時間のおおよそは「だいたい・ほぼ」、だれも解けない問題は「非常に・かなり難しい」、あまり行けないほど遠いのは「かなり遠い」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "程々",
+				"reading": "ほどほど"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0066",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "すっきり",
+		"choices": [
+			"部屋のいらない物を捨てたら、気分まですっきりした。",
+			"雨が一日中すっきり降り続いている。",
+			"長い間会っていなかったので、彼の顔をすっきり忘れてしまった。",
+			"この荷物はすっきり重くて、一人では持てない。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "すっきり: refreshed, neat and uncluttered, free of anything unpleasant. Steady, quiet rain is しとしと, completely forgetting is すっかり忘れる, and a heavy load is ずっしり重い.",
+			"ja": "「すっきり」はいやなものやむだなものがなく、気持ちよく整っている様子である。静かに降り続く雨は「しとしと」、全部忘れるのは「すっかり忘れる」、重さを感じるのは「ずっしり重い」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "すっきり",
+				"reading": "すっきり"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0067",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "きっかけ",
+		"choices": [
+			"会議のきっかけに、今日の予定を説明します。",
+			"この絵のきっかけは、色の使い方が美しいところだ。",
+			"レストランのきっかけを予約するため、電話をかけた。",
+			"旅行で京都に行ったことがきっかけで、日本の歴史に興味を持った。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きっかけ: the thing that triggers or starts something, such as a trip that sparks an interest. The start of a meeting is 初め, what makes a picture appealing is its 魅力 or よさ, and booking at a restaurant is 席を予約する.",
+			"ja": "「きっかけ」は何かが始まる原因や機会のことである。会議の最初は「初め」、絵のよいところは「魅力・よさ」、レストランで予約するのは「席」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "きっかけ",
+				"reading": "きっかけ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0068",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "さほど",
+		"choices": [
+			"さほど急がないと、電車に間に合わない。",
+			"彼はさほど有名な歌手で、だれでも知っている。",
+			"天気予報では寒くなると言っていたが、さほど寒くなかった。",
+			"雨がさほど降り出したので、試合は中止になった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "さほど: not so much, used with a negative (さほど〜ない). Hurrying more is もっと急ぐ, a singer everyone knows is とても有名だ, and rain that suddenly starts is 急に or 激しく降り出す.",
+			"ja": "「さほど」は「それほど」と同じで、後ろに「〜ない」がついて、程度が大きくないことを表す。もっと急ぐのは「もっと」、だれでも知っているのは「とても有名」、雨が急に降るのは「急に・激しく」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "然程",
+				"reading": "さほど"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0069",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "そっくり",
+		"choices": [
+			"双子の姉妹は顔も声もそっくりで、母親でもときどき間違える。",
+			"試験に合格して、弟はそっくり喜んだ。",
+			"彼は毎朝そっくり六時に起きる。",
+			"新しい靴が、足にそっくり合う。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "そっくり: exactly alike, or the whole of something untouched (給料をそっくり使う). Being very happy is 大いに or とても喜ぶ, getting up at exactly six is きっかり or ちょうど六時に, and shoes that fit well are ぴったり合う.",
+			"ja": "「そっくり」はとてもよく似ている様子、または全部そのままという意味である。とても喜ぶのは「大いに・とても」、時間がぴったりなのは「ちょうど・きっかり」、靴の大きさがちょうどいいのは「ぴったり合う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "そっくり",
+				"reading": "そっくり"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0070",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "打ち込む",
+		"choices": [
+			"彼女の話に打ち込んで、思わず泣いてしまった。",
+			"兄は大学時代、山登りに打ち込んでいた。",
+			"雨に打ち込まれて、服がびしょびしょになった。",
+			"新しいメンバーがチームに打ち込むまで、時間がかかった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "打ち込む: to throw oneself into an activity (〜に打ち込む), or to type in data or drive in a nail. Being moved by a story is 引き込まれる or 感動する, being caught in the rain is 雨に打たれる, and fitting into a team is なじむ or 溶け込む.",
+			"ja": "「打ち込む」は一つのことに熱心に取り組むことで、「〜に打ち込む」の形で使う。話に心を動かされるのは「引き込まれる・感動する」、雨にぬれるのは「雨に打たれる」、チームに慣れるのは「なじむ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち込む",
+				"reading": "うちこむ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0071",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "受け持つ",
+		"choices": [
+			"友達から誕生日のプレゼントを受け持った。",
+			"田中先生は、今年は三年生のクラスを受け持っている。",
+			"先生の注意を受け持って、もう遅刻しないようにした。",
+			"重そうだったので、おばあさんのかばんを受け持ってあげた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "受け持つ: to be in charge of a class, area or task as one's own responsibility. Receiving a present is 受け取る or もらう, taking a teacher's warning to heart is 受け止める, and carrying someone's bag is 持ってあげる.",
+			"ja": "「受け持つ」は仕事やクラスなどを自分の担当として引き受けることである。プレゼントをもらうのは「受け取る」、注意を真剣に聞くのは「受け止める」、人のかばんを運ぶのは「持ってあげる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "受け持つ",
+				"reading": "うけもつ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0072",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "思い込む",
+		"choices": [
+			"会議は明日だと思い込んでいて、今日の会議に出られなかった。",
+			"祖父は、昔のことをよく思い込んでいる。",
+			"旅行の計画を、ノートに思い込んだ。",
+			"いい考えを思い込んだので、すぐに友達に話した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "思い込む: to be convinced of something, often wrongly. Recalling the past is 思い出す, writing plans in a notebook is 書き込む, and coming up with an idea is 思いつく.",
+			"ja": "「思い込む」は、本当かどうか確かめずに、そうだと強く信じることである。昔のことを頭に浮かべるのは「思い出す」、ノートに書くのは「書き込む」、考えが頭に浮かぶのは「思いつく」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "思い込む",
+				"reading": "おもいこむ"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0073",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "立ち寄る",
+		"choices": [
+			"バスが混んでいて、駅までずっと立ち寄っていた。",
+			"会社の帰りに、本屋に立ち寄って雑誌を買った。",
+			"大きな台風が、日本に立ち寄っている。",
+			"疲れたので、壁に立ち寄って少し休んだ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "立ち寄る: to drop in somewhere on the way to another place. Standing all the way on a crowded bus is 立っている, a typhoon approaching is 近づいている, and leaning on a wall is 寄りかかる.",
+			"ja": "「立ち寄る」は、どこかへ行く途中でついでにある所に寄ることである。座らずにいるのは「立っている」、台風が来そうなのは「近づいている」、壁に体をあずけるのは「寄りかかる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "立ち寄る",
+				"reading": "たちよる"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0074",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "欠ける",
+		"choices": [
+			"お気に入りの茶わんの縁が欠けてしまったので、新しいのを買った。",
+			"テストで、名前を書くのを欠けてしまった。",
+			"彼は体調が悪くて、今日の授業を欠けた。",
+			"階段で足を欠けて、けがをした。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "欠ける: for part of something to chip off, or for something to be lacking; it is intransitive. Forgetting to write one's name is 忘れる, missing a class is 休む or 欠席する, and missing a step is 踏み外す.",
+			"ja": "「欠ける」は物の一部がこわれてなくなることや、必要なものが足りないことで、自動詞である。名前を書かないのは「忘れる」、授業に出ないのは「休む・欠席する」、階段で足をすべらせるのは「踏み外す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "欠ける",
+				"reading": "かける"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0075",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "鮮やか",
+		"choices": [
+			"この魚は鮮やかなので、刺身で食べられる。",
+			"彼はいつも鮮やかで、だれとでもすぐ仲よくなる。",
+			"秋になると、山の木々が鮮やかな赤や黄色に変わる。",
+			"部屋を掃除したら、ずいぶん鮮やかになった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "鮮やか: vivid and bright in colour, or skilfully done. Fresh fish is 新鮮, a friendly person is 明るい or 社交的, and a tidy room is きれい or すっきり.",
+			"ja": "「鮮やか」は色や形がはっきりしていて美しい様子、また技がみごとな様子である。魚がとれたてなのは「新鮮」、人と仲よくなれる人は「明るい・社交的」、片付いた部屋は「きれい・すっきり」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "鮮やか",
+				"reading": "あざやか"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0076",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "有効",
+		"choices": [
+			"この地方は果物の栽培で有効だ。",
+			"このチケットは、買った日から一週間有効です。",
+			"この店は値段が有効なので、いつも混んでいる。",
+			"有効な友達と、週末に映画を見た。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "有効: valid, or effective for a purpose (有効な方法, 一週間有効). A region known for fruit is 有名, a shop with low prices is 値段が手ごろ or 安い, and a close friend is 仲のいい友達.",
+			"ja": "「有効」は使える期間内であることや、役に立つことを表す。よく知られているのは「有名」、値段が安いのは「手ごろ」または「安い」、親しい友達は「仲のいい友達」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "有効",
+				"reading": "ゆうこう"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0077",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "厳重",
+		"choices": [
+			"父は厳重な人で、門限を一分でも過ぎると怒る。",
+			"この問題は厳重で、すぐには解決できない。",
+			"大切な書類は、かぎのかかった金庫に厳重に保管している。",
+			"冬の山は寒さが厳重なので、十分な準備が必要だ。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "厳重: strict and careful, used of security, checks or storage (厳重な警備). A strict father is 厳格 or 厳しい, a grave problem is 深刻, and severe cold is 寒さが厳しい.",
+			"ja": "「厳重」は警備や保管などを、少しのすきもなくきびしく行う様子である。きびしい父は「厳格・厳しい」、重大な問題は「深刻」、ひどい寒さは「寒さが厳しい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "厳重",
+				"reading": "げんじゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0078",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "勘違い",
+		"choices": [
+			"二人は性格が勘違いなので、よくけんかをする。",
+			"この部屋は、昼と夜で温度がずいぶん勘違いする。",
+			"道に勘違いして、目的地に着くまで一時間かかった。",
+			"待ち合わせは三時だと勘違いして、一時間も早く着いてしまった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "勘違い: a mistaken belief, thinking something is so when it is not. Two people with very different characters are 性格が正反対だ, a temperature that changes is 違う or 変わる, and getting lost is 道に迷う.",
+			"ja": "「勘違い」は、事実とちがうことをそうだと思いこむことである。性格がまったくちがうのは「正反対」、温度が変わるのは「違う・変わる」、行き方がわからなくなるのは「道に迷う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "勘違い",
+				"reading": "かんちがい"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0079",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "回収",
+		"choices": [
+			"手術のあと、祖父の体はすっかり回収した。",
+			"地球は一年かけて、太陽の周りを回収している。",
+			"店員に頼んで、サイズの合わない服を別のものと回収してもらった。",
+			"この地域では、古い新聞や雑誌を月に二回回収している。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "回収: to collect things back, such as used paper, questionnaires or faulty products. Recovering after an operation is 回復, the Earth going round the Sun is 回っている, and swapping clothes for another size is 交換.",
+			"ja": "「回収」は配った物や使った物を集めて戻すことで、古新聞やアンケートなどに使う。体がよくなるのは「回復」、地球が太陽の周りを動くのは「回っている」、服を別の物と取り替えるのは「交換」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "回収",
+				"reading": "かいしゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-usage-0080",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "反省",
+		"choices": [
+			"先生の質問に、大きな声で反省した。",
+			"試合のあと、負けた原因をチームで話し合って反省した。",
+			"鏡に自分の顔を反省して、髪を直した。",
+			"彼の意見に、私は反省だ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "反省: to look back on one's own actions and think about what was wrong. Answering a question is 答える or 返事をする, looking in a mirror is 映す, and disagreeing with an opinion is 反対だ.",
+			"ja": "「反省」は自分のしたことをふり返って、悪かった点を考えることである。質問に答えるのは「答える・返事をする」、鏡に顔を見せるのは「映す」、意見に賛成しないのは「反対だ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "反省",
+				"reading": "はんせい"
+			}
+		}
+	}
+]

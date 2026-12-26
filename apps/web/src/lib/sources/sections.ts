@@ -6,6 +6,9 @@ import type { SentencePack } from '#lib/api/packs.ts';
 import type { ThemePack } from '#lib/api/themes.ts';
 import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
 import type { GlyphFormPack, OriginPack } from '#lib/api/origins.ts';
+import type { FamilyPack } from '#lib/api/families.ts';
+import type { SayingPack } from '#lib/api/sayings.ts';
+import type { CollocationPack } from '#lib/api/collocations.ts';
 import type { PitchPack } from '#lib/api/pitch.ts';
 import type { FontList } from '#lib/api/fonts.ts';
 import type { SpeechStatus } from '#lib/api/speech.ts';
@@ -101,6 +104,69 @@ export function pitchSection(list: PitchPack[], error: string): { show: boolean;
 }
 
 /**
+ * familiesSection is the Sources page's "Word families" block (docs/contracts/families/): the table of GET
+ * /api/family-packs with each pack's notice. It shows only while a pack is installed, or on a load error (so the retry
+ * is reachable).
+ */
+export function familiesSection(list: FamilyPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'families',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * collocationsSection is the Sources page's "Words that go together" block (docs/contracts/collocations/): the table
+ * of GET /api/collocation-packs with each pack's notice. It shows only while a pack is installed, or on a load error
+ * (so the retry is reachable).
+ */
+export function collocationsSection(list: CollocationPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'collocations',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * sayingsSection is the Sources page's "Sayings and idioms" block (docs/contracts/sayings/): the table of GET
+ * /api/saying-packs with each pack's notice. It shows only while a pack is installed, or on a load error (so the retry
+ * is reachable).
+ */
+export function sayingsSection(list: SayingPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'sayings',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
  * originsSection is the Sources page's "Character origins" block (#230): the table of GET /api/origin-packs with
  * each pack's notice. It shows only while a pack is installed, or on a load error (so the retry is reachable).
  */
@@ -150,15 +216,21 @@ export function speechSection(
 	credits: readonly SourceCredit[]
 ): { table: PackTable; offered: boolean; credits: CreditView[] } {
 	const languages = status?.enabled ? status.languages : [];
+	// Every pack once: a Kokoro language has one, a Piper language one per installed voice.
+	const packs = languages.flatMap((l) =>
+		[l.pack, ...Object.values(l.packs ?? {})]
+			.filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i)
+			.map((p) => ({ lang: l.lang, p }))
+	);
 	const table = packTable(
 		'speech',
-		languages.map((l, i) => ({
+		packs.map(({ lang, p }, i) => ({
 			id: i,
-			name: l.pack.id,
-			language: l.lang,
-			version: l.pack.version,
-			license: l.pack.licence,
-			attribution: l.pack.attribution
+			name: p.id,
+			language: lang,
+			version: p.version,
+			license: p.licence,
+			attribution: p.attribution
 		}))
 	);
 	return { table, offered: languages.length > 0, credits: credits.map(creditView) };

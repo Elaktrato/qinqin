@@ -1,6 +1,6 @@
 # Translating qinqin
 
-qinqin's interface speaks English, German, Spanish, Croatian, Japanese and Simplified Chinese (`zh-Hans`). Every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a reviewed translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
+qinqin's interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese (`zh-Hans`). Every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a reviewed translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
 
 ## Adding a language
 
@@ -12,7 +12,7 @@ qinqin's interface speaks English, German, Spanish, Croatian, Japanese and Simpl
 
 Each translated language keeps a glossary, a review history and a per-string review record in `docs/i18n/<lang>/` (`GLOSSARY.md`, `REVIEW.md`, `reviewed.json`).
 
-No machine bulk translation is committed unreviewed: by someone who reads the language, or, where nobody is available, by agents acting as native teachers, which the language's `docs/i18n/<lang>/REVIEW.md` then says plainly (German, Spanish, Croatian, Japanese and Simplified Chinese have only agent reviews so far). Product names, dictionary and pack names, licences, attributions and book data are never translated.
+No machine bulk translation is committed unreviewed: by someone who reads the language, or, where nobody is available, by agents acting as native teachers, which the language's `docs/i18n/<lang>/REVIEW.md` then says plainly (German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese have only agent reviews so far). Product names, dictionary and pack names, licences, attributions and book data are never translated.
 
 ## Translating and reviewing through pull requests
 

@@ -48,7 +48,22 @@ describe('GradedPanel (#231)', () => {
 		expect(first.textContent).toContain(ZH[0].levelName);
 		expect(first.textContent).toContain(`${ZH[0].length} characters`);
 		expect(first.textContent).toContain('Reviewed by agents');
+		expect(first.textContent).not.toContain('chapter');
 		expect(within(first).getByRole('button', { name: 'Read' })).toBeTruthy();
+	});
+
+	it('says how many chapters a story has', async () => {
+		vi.mocked(gradedCatalogue).mockResolvedValue([...ZH, { ...ZH[0], id: 'zh-hsk2-story', chapters: 5 }]);
+		open();
+		const list = await screen.findByTestId('graded-texts');
+		const items = within(list)
+			.getAllByRole('listitem')
+			.filter((li) => li.parentElement === list);
+		expect(items.at(-1)!.textContent).toContain('5 chapters');
+		// The parts of the line are spaced: "491 words · 5 chapters · Reviewed by agents".
+		expect(items.at(-1)!.querySelector('.meta')!.textContent!.replace(/\s+/gu, ' ')).toMatch(
+			/ · 5 chapters · Reviewed by agents/
+		);
 	});
 
 	it('filters by level', async () => {
@@ -87,15 +102,43 @@ describe('GradedPanel (#231)', () => {
 		expect(document.body.textContent).toContain(g.meaning);
 	});
 
+	it('shows a German noun once, with its article, and spaces the meaning off', async () => {
+		const de = {
+			...ZH[0],
+			id: 'de-a2-zug',
+			language: 'de',
+			glosses: [{ word: 'Nachtzug', reading: 'der Nachtzug', meaning: 'night train' }]
+		} as GradedText;
+		vi.mocked(gradedCatalogue).mockResolvedValue([de]);
+		const ctx = testContext();
+		const ws: Workspace = { id: 1, language: 'de', name: '', settings: {}, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		render(GradedPanel, {
+			props: { language: 'de', books: {}, busy: null, onread: vi.fn() },
+			context: ctx.context
+		});
+		const list = await screen.findByTestId('graded-texts');
+		const item = list.querySelector('.glosses li')!;
+		expect(item.textContent!.replace(/\s+/gu, ' ').trim()).toBe('der Nachtzug — night train');
+	});
+
 	it('reads a text, and offers Open for one in the library', async () => {
 		const onread = vi.fn();
-		const book = { id: 7 } as Book;
+		const book = { id: 7, position: '', chapterCount: 1 } as Book;
 		open({ onread, books: { [ZH[1].id]: book } });
 		const list = await screen.findByTestId('graded-texts');
 		await fireEvent.click(within(list).getAllByRole('button', { name: 'Read' })[0]);
 		expect(onread).toHaveBeenCalledWith(ZH[0]);
 		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
 		expect(link.getAttribute('href')).toBe('/reader/book/7/0');
+	});
+
+	it('opens a story in the library at the chapter it is at', async () => {
+		const book = { id: 8, position: '2:4', chapterCount: 5 } as Book;
+		open({ books: { [ZH[1].id]: book } });
+		const list = await screen.findByTestId('graded-texts');
+		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
+		expect(link.getAttribute('href')).toBe('/reader/book/8/2');
 	});
 
 	it('disables Read while a text is added and says which', async () => {

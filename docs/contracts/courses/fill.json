@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "courses/fill",
- "note": "The unit fill rule (#221, README \"The fill rule\"): a course, the installed level pack (or none), the frequency rows (the level words' ranks, or the rows a fallback estimates levels from), the topic labels by dictionary key (`sense` absent = the word row) and the installed grammar points → the filled course a server serves in GET /api/courses/{id} (`expect`, without the pack's credits and the `fill` hash). Go: server/internal/courses/fill_contract_test.go (Fill); web: apps/web/src/lib/api/courses.test.ts (decodes every `expect`).",
+ "note": "The unit fill rule (#221, README \"The fill rule\"): a course, the installed level pack (or none), the frequency rows (the level words' ranks, or the rows a fallback estimates levels from), the topic labels by dictionary key (`sense` absent = the word row) the installed grammar points, (`explained`) the languages of the installed grammar packs not explained in English and the course's listed words resolved by the dictionary (`listed`, by the spelling the course lists; a spelling missing there is in no dictionary) → the filled course a server serves in GET /api/courses/{id} (`expect`, without the pack's credits and the `fill` hash). Go: server/internal/courses/fill_contract_test.go (Fill); web: apps/web/src/lib/api/courses.test.ts (decodes every `expect`).",
  "cases": [
   {
    "name": "topics first, then frequency; quotas; characters before the words that need them; a word whose character comes later is unplaced",
@@ -3642,6 +3642,943 @@
      "candidates": 4,
      "placed": 4,
      "byTopic": 2,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "grammar explained in another language than English: the named lesson says which (explained)",
+   "note": "A German course names the lessons of de-grammar-hr, explained in Croatian (its glossLanguage), and `grammarLanguages` names the English de-grammar-en. `explained` (the input: the installed packs not explained in English, by pack id) gives a lesson of such a pack its language, so a client knows that the named lesson is not the English one: a1-sein carries explained hr; a1-haben is not installed in Croatian (only in English) and carries none; x-grammar is explained in English and carries none.",
+   "course": {
+    "version": 1,
+    "language": "de",
+    "title": {
+     "en": "German",
+     "hr": "Njemački"
+    },
+    "levels": {
+     "scheme": "de-test"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "A1"
+      },
+      "units": [
+       {
+        "id": "u1",
+        "title": {
+         "en": "U1"
+        },
+        "grammar": [
+         "de-grammar-hr:a1-sein",
+         "de-grammar-hr:a1-haben",
+         "x-grammar:a1-x"
+        ]
+       }
+      ]
+     }
+    ],
+    "grammarLanguages": {
+     "de-grammar-hr": {
+      "en": "de-grammar-en"
+     }
+    }
+   },
+   "input": {
+    "levels": null,
+    "frequency": null,
+    "labels": [],
+    "grammar": [
+     "de-grammar-hr:a1-sein",
+     "de-grammar-en:a1-sein",
+     "de-grammar-en:a1-haben",
+     "x-grammar:a1-x"
+    ],
+    "explained": {
+     "de-grammar-hr": "hr"
+    }
+   },
+   "expect": {
+    "language": "de",
+    "title": {
+     "en": "German",
+     "hr": "Njemački"
+    },
+    "source": {
+     "kind": "none",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "a1",
+      "level": 1,
+      "levelName": null,
+      "title": {
+       "en": "A1"
+      },
+      "exam": true,
+      "units": [
+       {
+        "id": "u1",
+        "title": {
+         "en": "U1"
+        },
+        "topics": [],
+        "grammar": [
+         "de-grammar-hr:a1-sein",
+         "de-grammar-hr:a1-haben",
+         "x-grammar:a1-x"
+        ],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [],
+        "lessons": [
+         {
+          "id": "grammar-a1-sein",
+          "kind": "grammar",
+          "point": "de-grammar-hr:a1-sein",
+          "available": true,
+          "in": {
+           "en": {
+            "point": "de-grammar-en:a1-sein",
+            "available": true
+           }
+          },
+          "explained": "hr"
+         },
+         {
+          "id": "grammar-a1-haben",
+          "kind": "grammar",
+          "point": "de-grammar-hr:a1-haben",
+          "available": false,
+          "in": {
+           "en": {
+            "point": "de-grammar-en:a1-haben",
+            "available": true
+           }
+          }
+         },
+         {
+          "id": "grammar-a1-x",
+          "kind": "grammar",
+          "point": "x-grammar:a1-x",
+          "available": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 0,
+     "placed": 0,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "a specialised course: each unit's listed words in the course's order, a word in no dictionary unplaced, a word listed again under another spelling taught once",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "存じ上げる",
+         "方|かた"
+        ]
+       },
+       {
+        "id": "again",
+        "title": {
+         "en": "Again"
+        },
+        "words": [
+         "めしあがる"
+        ],
+        "test": false
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "frequency": {
+     "pack": "freq-test",
+     "rows": [
+      {
+       "key": "召し上がる",
+       "form": "召し上がる",
+       "reading": "めしあがる",
+       "entryId": 2,
+       "rank": 900
+      }
+     ]
+    },
+    "grammar": [
+     "ja-grammar:n3-sonkeigo"
+    ],
+    "listed": {
+     "いらっしゃる": {
+      "key": "いらっしゃる",
+      "form": "いらっしゃる",
+      "reading": "いらっしゃる",
+      "taiwan": "",
+      "entryId": 1
+     },
+     "召し上がる": {
+      "key": "召し上がる",
+      "form": "召し上がる",
+      "reading": "めしあがる",
+      "taiwan": "",
+      "entryId": 2
+     },
+     "方|かた": {
+      "key": "方[かた]",
+      "form": "方",
+      "reading": "かた",
+      "taiwan": "",
+      "entryId": 3
+     },
+     "めしあがる": {
+      "key": "召し上がる",
+      "form": "召し上がる",
+      "reading": "めしあがる",
+      "taiwan": "",
+      "entryId": 2
+     }
+    }
+   },
+   "expect": {
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "source": {
+     "kind": "listed",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Respect"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "topics": [],
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "いらっしゃる",
+          "form": "いらっしゃる",
+          "reading": "いらっしゃる",
+          "taiwan": "",
+          "entryId": 1,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "召し上がる",
+          "form": "召し上がる",
+          "reading": "めしあがる",
+          "taiwan": "",
+          "entryId": 2,
+          "bopomofo": "",
+          "rank": 900,
+          "topics": []
+         },
+         {
+          "key": "方[かた]",
+          "form": "方",
+          "reading": "かた",
+          "taiwan": "",
+          "entryId": 3,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "いらっしゃる",
+           "召し上がる",
+           "方[かた]"
+          ]
+         },
+         {
+          "id": "grammar-n3-sonkeigo",
+          "kind": "grammar",
+          "point": "ja-grammar:n3-sonkeigo",
+          "available": true
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [
+     {
+      "key": "",
+      "form": "存じ上げる",
+      "reading": "",
+      "level": 0,
+      "reason": "not-in-dictionary"
+     }
+    ],
+    "counts": {
+     "candidates": 5,
+     "placed": 3,
+     "byTopic": 0,
+     "unplaced": 1
+    }
+   }
+  },
+  {
+   "name": "a specialised course: a listed word's named meaning is served with the word",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Travel Korean"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Korean for travellers."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "help",
+      "level": null,
+      "title": {
+       "en": "Help"
+      },
+      "units": [
+       {
+        "id": "health",
+        "title": {
+         "en": "Health"
+        },
+        "words": [
+         "약국",
+         {
+          "word": "약",
+          "key": "krdict:72379",
+          "meaning": {
+           "en": "medicine",
+           "de": "Medizin"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "grammar": [],
+    "listed": {
+     "약국": {
+      "key": "krdict:72406",
+      "form": "약국",
+      "reading": "",
+      "taiwan": "",
+      "entryId": 7
+     },
+     "약": {
+      "key": "krdict:72379",
+      "form": "약",
+      "reading": "",
+      "taiwan": "",
+      "entryId": 8
+     }
+    }
+   },
+   "expect": {
+    "language": "ko",
+    "title": {
+     "en": "Travel Korean"
+    },
+    "source": {
+     "kind": "listed",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "help",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Help"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "health",
+        "title": {
+         "en": "Health"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "krdict:72406",
+          "form": "약국",
+          "reading": "",
+          "taiwan": "",
+          "entryId": 7,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "krdict:72379",
+          "form": "약",
+          "reading": "",
+          "taiwan": "",
+          "entryId": 8,
+          "bopomofo": "",
+          "rank": null,
+          "topics": [],
+          "meaning": {
+           "de": "Medizin",
+           "en": "medicine"
+          }
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "krdict:72406",
+           "krdict:72379"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 2,
+     "placed": 2,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "a specialised course: a listed word's named reading is served as its pin",
+   "course": {
+    "version": 1,
+    "language": "de",
+    "title": {
+     "en": "German for work"
+    },
+    "kind": "special",
+    "about": {
+     "en": "German at work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "pay",
+      "level": null,
+      "title": {
+       "en": "Pay"
+      },
+      "units": [
+       {
+        "id": "contract",
+        "title": {
+         "en": "Contract"
+        },
+        "words": [
+         "Vertrag",
+         "Gehalt|das Gehalt, die Gehälter"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "grammar": [],
+    "listed": {
+     "Vertrag": {
+      "key": "Vertrag",
+      "form": "Vertrag",
+      "reading": "der Vertrag, die Verträge",
+      "taiwan": "",
+      "entryId": 7
+     },
+     "Gehalt|das Gehalt, die Gehälter": {
+      "key": "Gehalt",
+      "form": "Gehalt",
+      "reading": "das/der Gehalt, die Gehälter",
+      "taiwan": "",
+      "entryId": 8,
+      "pin": "das/der Gehalt, die Gehälter"
+     }
+    }
+   },
+   "expect": {
+    "language": "de",
+    "title": {
+     "en": "German for work"
+    },
+    "source": {
+     "kind": "listed",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "pay",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Pay"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "contract",
+        "title": {
+         "en": "Contract"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "Vertrag",
+          "form": "Vertrag",
+          "reading": "der Vertrag, die Verträge",
+          "taiwan": "",
+          "entryId": 7,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "Gehalt",
+          "form": "Gehalt",
+          "reading": "das/der Gehalt, die Gehälter",
+          "taiwan": "",
+          "entryId": 8,
+          "pin": "das/der Gehalt, die Gehälter",
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "Vertrag",
+           "Gehalt"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 2,
+     "placed": 2,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "name": "a word a start unit lists is not placed again by its level",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "levels": {
+     "scheme": "hsk-test"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello"
+        },
+        "words": [
+         "你好"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "one",
+      "level": 1,
+      "title": {
+       "en": "Level 1"
+      },
+      "units": [
+       {
+        "id": "food",
+        "title": {
+         "en": "Food"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "levels": {
+     "pack": "hsk-test",
+     "levels": [
+      {
+       "name": "HSK 1",
+       "words": [
+        {
+         "key": "你好",
+         "form": "你好",
+         "reading": "nǐ hǎo",
+         "taiwan": "",
+         "entryId": 1
+        },
+        {
+         "key": "吃",
+         "form": "吃",
+         "reading": "chī",
+         "taiwan": "",
+         "entryId": 3
+        }
+       ]
+      }
+     ]
+    },
+    "grammar": [],
+    "listed": {
+     "你好": {
+      "key": "你好",
+      "form": "你好",
+      "reading": "nǐ hǎo",
+      "taiwan": "",
+      "entryId": 1
+     }
+    }
+   },
+   "expect": {
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "source": {
+     "kind": "levels",
+     "pack": "hsk-test"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Start"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "你好",
+          "form": "你好",
+          "reading": "nǐ hǎo",
+          "taiwan": "",
+          "entryId": 1,
+          "bopomofo": "ㄋㄧˇ ㄏㄠˇ",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "你好"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "one",
+      "level": 1,
+      "levelName": "HSK 1",
+      "title": {
+       "en": "Level 1"
+      },
+      "exam": true,
+      "units": [
+       {
+        "id": "food",
+        "title": {
+         "en": "Food"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "吃",
+          "form": "吃",
+          "reading": "chī",
+          "taiwan": "",
+          "entryId": 3,
+          "bopomofo": "ㄔ",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "吃"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 2,
+     "placed": 2,
+     "byTopic": 0,
      "unplaced": 0
     }
    }

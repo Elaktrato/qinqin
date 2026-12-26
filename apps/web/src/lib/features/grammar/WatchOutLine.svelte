@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// The watch-out line of a grammar point (#375; restyled for the GrammarPoint board, #360: a section heading, the
 	// learner's own sentence struck through, the correction and the entry under it): the learner's own journal corrections that
 	// match the point, each linked to its entry. Shown only in a workspace of the lesson's language
@@ -17,14 +18,13 @@
 		$props();
 
 	const session = useSession();
-	const primary = (code: string) => code.toLowerCase().split('-')[0];
 	const journalOn = $derived(
 		session.features.status === 'ready' && session.features.list.find((s) => s.id === 'journal')?.enabled !== false
 	);
 	const workspaceId = $derived(
 		session.workspaces.current &&
 			language !== '' &&
-			primary(session.workspaces.current.language) === primary(language)
+			primaryLanguage(session.workspaces.current.language) === primaryLanguage(language)
 			? session.workspaces.current.id
 			: null
 	);

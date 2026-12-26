@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "rule": "languages/hangul",
+ "note": "Korean Hangul (#209, Korean plan K1). Go: server/internal/lang/hangul.go (hangul_test.go); web: apps/web/src/lib/languages/hangul.ts (hangul.test.ts). decompose: a syllable block's initial, medial and final as compatibility jamo (final empty when it has none), by the Unicode syllable formula. compose is the reverse; a letter that cannot stand in its place gives no syllable. initials: the initial consonant of every syllable block, other characters left out. batchim: whether the last syllable block ends in a final consonant. normalize: conjoining jamo (U+1100 block) become the precomposed syllable (NFC). romanize: the Revised Romanization of Korean (Ministry of Culture and Tourism notice 2000-8), lower case, read across the syllables of a word: every value in romanize is an example the notice itself gives (chapter 1 sections 1-2, chapter 3 section 1), lower-cased; unsupported lists the notice's examples whose spelling does not show the sound (an added n between the parts of a compound, an l read as n in a compound, the aspiration of a verb's g/d/b before h) and that the rules from the spelling do not give; extra are common words checked against the notice's tables (liaison of a final before a silent initial, the representative final sounds). searchKey: a written form's search key in Korean, its romanization with only a-z and 0-9 kept; empty for a form without a syllable block. queryKey: the key of a query typed in Latin letters: lower case, letters and digits kept, spaces, hyphens and apostrophes dropped; empty for any other character or fewer than two letters. initialQuery: a query of initial consonants (also mixed with syllable blocks, as an IME leaves a word being typed) matches the forms that begin with syllables of those initials (and those blocks); a final cluster (ㅄ, as a desktop IME joins two lone consonants) stands for its two consonants; a query without a consonant, or with any other character, is no initial query (null); so is a query of more than 32 characters or of more than 32 initials once its clusters are split.",
+ "decompose": [
+  {"syllable": "가", "initial": "ㄱ", "medial": "ㅏ", "final": ""},
+  {"syllable": "한", "initial": "ㅎ", "medial": "ㅏ", "final": "ㄴ"},
+  {"syllable": "값", "initial": "ㄱ", "medial": "ㅏ", "final": "ㅄ"},
+  {"syllable": "뷁", "initial": "ㅂ", "medial": "ㅞ", "final": "ㄺ"},
+  {"syllable": "힣", "initial": "ㅎ", "medial": "ㅣ", "final": "ㅎ"},
+  {"syllable": "쌍", "initial": "ㅆ", "medial": "ㅏ", "final": "ㅇ"}
+ ],
+ "composeRefused": [
+  {"initial": "ㅏ", "medial": "ㅏ", "final": ""},
+  {"initial": "ㄱ", "medial": "ㅏ", "final": "ㄸ"}
+ ],
+ "initials": [
+  {"text": "사랑", "initials": "ㅅㄹ"},
+  {"text": "한국어 공부", "initials": "ㅎㄱㅇㄱㅂ"},
+  {"text": "TV를 봐요", "initials": "ㄹㅂㅇ"},
+  {"text": "hello", "initials": ""}
+ ],
+ "batchim": [
+  {"word": "책", "batchim": true},
+  {"word": "나무", "batchim": false},
+  {"word": "선생님", "batchim": true},
+  {"word": "학교", "batchim": false},
+  {"word": "닭", "batchim": true},
+  {"word": "TV", "batchim": false}
+ ],
+ "normalize": [
+  {"input": "\u1112\u1161\u11ab\u1100\u116e\u11a8", "output": "한국"},
+  {"input": "한국", "output": "한국"}
+ ],
+ "romanize": [
+  {"hangul": "구미", "rr": "gumi"},
+  {"hangul": "영동", "rr": "yeongdong"},
+  {"hangul": "백암", "rr": "baegam"},
+  {"hangul": "옥천", "rr": "okcheon"},
+  {"hangul": "합덕", "rr": "hapdeok"},
+  {"hangul": "호법", "rr": "hobeop"},
+  {"hangul": "월곶", "rr": "wolgot"},
+  {"hangul": "벚꽃", "rr": "beotkkot"},
+  {"hangul": "한밭", "rr": "hanbat"},
+  {"hangul": "구리", "rr": "guri"},
+  {"hangul": "설악", "rr": "seorak"},
+  {"hangul": "칠곡", "rr": "chilgok"},
+  {"hangul": "임실", "rr": "imsil"},
+  {"hangul": "울릉", "rr": "ulleung"},
+  {"hangul": "대관령", "rr": "daegwallyeong"},
+  {"hangul": "백마", "rr": "baengma"},
+  {"hangul": "종로", "rr": "jongno"},
+  {"hangul": "왕십리", "rr": "wangsimni"},
+  {"hangul": "별내", "rr": "byeollae"},
+  {"hangul": "신라", "rr": "silla"},
+  {"hangul": "해돋이", "rr": "haedoji"},
+  {"hangul": "같이", "rr": "gachi"},
+  {"hangul": "굳히다", "rr": "guchida"},
+  {"hangul": "좋고", "rr": "joko"},
+  {"hangul": "놓다", "rr": "nota"},
+  {"hangul": "낳지", "rr": "nachi"},
+  {"hangul": "묵호", "rr": "mukho"},
+  {"hangul": "집현전", "rr": "jiphyeonjeon"},
+  {"hangul": "압구정", "rr": "apgujeong"},
+  {"hangul": "낙동강", "rr": "nakdonggang"},
+  {"hangul": "죽변", "rr": "jukbyeon"},
+  {"hangul": "낙성대", "rr": "nakseongdae"},
+  {"hangul": "합정", "rr": "hapjeong"},
+  {"hangul": "팔당", "rr": "paldang"},
+  {"hangul": "샛별", "rr": "saetbyeol"},
+  {"hangul": "울산", "rr": "ulsan"}
+ ],
+ "unsupported": [
+  {"hangul": "신문로", "rr": "sinmunno"},
+  {"hangul": "학여울", "rr": "hangnyeoul"},
+  {"hangul": "알약", "rr": "allyak"},
+  {"hangul": "잡혀", "rr": "japyeo"}
+ ],
+ "extra": [
+  {"hangul": "사람", "rr": "saram"},
+  {"hangul": "한국말", "rr": "hangungmal"},
+  {"hangul": "음악", "rr": "eumak"},
+  {"hangul": "앉아", "rr": "anja"},
+  {"hangul": "읽어", "rr": "ilgeo"},
+  {"hangul": "좋아", "rr": "joa"},
+  {"hangul": "없어", "rr": "eopseo"},
+  {"hangul": "서울", "rr": "seoul"},
+  {"hangul": "김치", "rr": "gimchi"},
+  {"hangul": "값", "rr": "gap"},
+  {"hangul": "닭", "rr": "dak"},
+  {"hangul": "공부 하다", "rr": "gongbu hada"}
+ ],
+ "searchKey": [
+  {"text": "사람", "key": "saram"},
+  {"text": "공부하다", "key": "gongbuhada"},
+  {"text": "공부 하다", "key": "gongbuhada"},
+  {"text": "TV", "key": ""},
+  {"text": "\u1109\u1161\u1105\u1161\u11b7", "key": "saram"}
+ ],
+ "queryKey": [
+  {"query": "saram", "key": "saram"},
+  {"query": "Gongbu hada", "key": "gongbuhada"},
+  {"query": "a", "key": ""},
+  {"query": "사람", "key": ""},
+  {"query": "sa-ram", "key": "saram"}
+ ],
+ "initialQuery": [
+  {"query": "ㅅㄹ", "matches": ["사랑", "사람", "서랍", "소리개"], "misses": ["사", "나라", "아랑"]},
+  {"query": "사ㄹ", "matches": ["사랑", "사람"], "misses": ["서랍", "사과"]},
+  {"query": "ㄲ", "matches": ["꽃", "까치"], "misses": ["가"]},
+  {"query": "ㅄ", "matches": ["버스", "비서"], "misses": ["바다", "서"]},
+  {"query": "ㄳ", "matches": ["가수", "감사"], "misses": ["가", "가나"]},
+  {"query": "ㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄㅄ", "isQuery": false},
+  {"query": "사랑", "isQuery": false},
+  {"query": "ㅏ", "isQuery": false},
+  {"query": "ㅅa", "isQuery": false},
+  {"query": "ㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱㄱ", "isQuery": false}
+ ]
+}

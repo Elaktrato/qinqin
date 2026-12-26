@@ -1,0 +1,325 @@
+name: korean-packs
+
+# Builds the Korean packs with `go run ./tools/koreanpacks` (#209, Korean plan K2, K4, K5a, K5b): ko-words (the
+# language-only words), krdict-en and krdict-es (one meaning pack per language pair), all from the Basic Korean
+# Dictionary's full XML export, cloned at the commit server/tools/koreanpacks/pin.json names (the build checks every
+# file's SHA-256 against the pin); then, from kaikki.org's extract of English Wiktionary's Korean entries (downloaded
+# here, its URL, size and SHA-256 and the licence statements read at download time in the summary), ko-words-wiktionary
+# (the words ko-words lacks) and enwiktionary-ko-en (their English meanings); then ko-frequency (Hermit Dave's
+# FrequencyWords list for Korean, downloaded at the commit server/tools/koreanpacks/frequency-pin.json names and checked
+# against its size and SHA-256, its counts led to the words of ko-words and ko-words-wiktionary by the ko-lemma rules)
+# with gaps.tsv; then ko-levels (krdict's own learner levels, not TOPIK, ordered and the advanced level split by
+# ko-frequency); then ko-sentences-tatoeba-en and ko-sentences-tatoeba-de (`go run ./tools/tatoeba korean`: Tatoeba's
+# Korean sentences with English or German translations, downloaded with the downloads page as read on the day, which
+# must state CC BY 2.0 FR, filed under the ko-words entries through the ko-lemma rules; the teacher review's sample is
+# in the log); then ko-de-ai (`go run ./tools/koreanpacks aipack`: the German meanings an AI model wrote for the
+# beginner and intermediate words, from the committed server/tools/koreanpacks/ai-glosses-de.jsonl.gz, once it exists).
+# ko-lemma is bundled in git and not built here. It uploads the pack folders, the reports and the release zips as
+# workflow artifacts, with the reports and the pin lines in the job summary. Nothing is published or committed: a
+# maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md).
+# A pull request runs it when labelled `korean-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'korean-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: korean-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tool's last commit names the build (the version).
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Clone the Basic Korean Dictionary's export at the pinned commit
+        run: |
+          set -euo pipefail
+          pin=server/tools/koreanpacks/pin.json
+          repo="$(jq -r .repository "$pin")"
+          commit="$(jq -r .commit "$pin")"
+          up="$RUNNER_TEMP/korean-dict-nikl"
+          git init -q "$up"
+          git -C "$up" fetch -q --depth 1 "$repo" "$commit"
+          git -C "$up" checkout -q FETCH_HEAD
+          mkdir -p "$RUNNER_TEMP/report"
+          {
+            printf '## Input\n\n- %s at %s\n' "$repo" "$(git -C "$up" rev-parse HEAD)"
+            for f in "$up"/krdict/*.xml; do
+              printf -- '- krdict/%s (%s bytes, sha256 %s)\n' "$(basename "$f")" "$(stat -c %s "$f")" "$(sha256sum "$f" | cut -d' ' -f1)"
+            done
+            # The mirror's README states NIKL's licence for the export (CC BY-SA 2.0 KR, media not open).
+            printf -- '- README.md, the lines that name a licence:\n\n```\n'
+            grep -iE 'CC BY|CC-BY|licen|저작' "$up/README.md" | head -c 1500 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build ko-words, krdict-en and krdict-es
+        working-directory: server
+        run: |
+          set -euo pipefail
+          commit="$(jq -r .commit tools/koreanpacks/pin.json)"
+          # The version names the export's commit and the tool's (overrides') last commit.
+          version="krdict@${commit:0:7}+qinqin@$(git log -1 --format=%h -- tools/koreanpacks)"
+          go run ./tools/koreanpacks build --krdict "$RUNNER_TEMP/korean-dict-nikl/krdict" --version "$version" --out "$RUNNER_TEMP/packs"
+          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      # The extract is the JSONL of all Korean entries the kaikki.org page links (.jsonl or .jsonl.gz). The licence is read
+      # at download time: English Wiktionary's licence page must name CC BY-SA (the build stops otherwise), and
+      # kaikki.org's page text goes into the summary and the report artifact.
+      - name: Download the Wiktionary extract and read its licence
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/wiktionary"
+          mkdir -p "$up"
+          get() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
+          }
+          text() {
+            sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
+          }
+          base=https://kaikki.org/dictionary/Korean/
+          licence=https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+          get "$base" "$up/en.html"
+          file="$(grep -oE 'href="[^"]*kaikki\.org-dictionary-Korean[^"]*\.jsonl(\.gz)?"' "$up/en.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+          if [ -z "$file" ]; then
+            echo "No link to the Korean JSONL on $base; its links:"
+            grep -oE 'href="[^"]*"' "$up/en.html" | head -n 80
+            exit 1
+          fi
+          case "$file" in
+            http://* | https://*) url="$file" ;;
+            /*) url="https://kaikki.org$file" ;;
+            *) url="$base$file" ;;
+          esac
+          get "$url" "$up/ko.jsonl"
+          get "$licence" "$up/licence.html"
+          text "$up/licence.html" > "$RUNNER_TEMP/report/licence-en-wiktionary.txt"
+          text "$up/en.html" > "$RUNNER_TEMP/report/licence-en-kaikki.txt"
+          if ! grep -qiE 'CC[ -]BY-SA|Creative Commons Attribution-ShareAlike' "$RUNNER_TEMP/report/licence-en-wiktionary.txt"; then
+            echo "$licence does not name CC BY-SA: read the licence again before building"
+            exit 1
+          fi
+          {
+            printf '\n## Wiktionary input\n\n- English Wiktionary extract: %s (%s bytes, sha256 %s), read %s\n' "$url" "$(stat -c %s "$up/ko.jsonl")" "$(sha256sum "$up/ko.jsonl" | cut -d' ' -f1)" "$(date -u +%F)"
+            printf -- '- its licence page %s, the lines that name the licence:\n\n```\n' "$licence"
+            grep -iE 'CC[ -]BY-SA|Creative Commons|GFDL|GNU Free' "$RUNNER_TEMP/report/licence-en-wiktionary.txt" | head -c 1500 || true
+            printf '\n```\n- kaikki.org page text about the data:\n\n```\n'
+            head -c 3000 "$RUNNER_TEMP/report/licence-en-kaikki.txt"
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build ko-words-wiktionary and enwiktionary-ko-en
+        working-directory: server
+        run: |
+          set -euo pipefail
+          # The version names the day the extract was downloaded and the tool's last commit.
+          version="kaikki@$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/koreanpacks)"
+          go run ./tools/koreanpacks wiktionary --words "$RUNNER_TEMP/packs/ko-words" --extract "$RUNNER_TEMP/wiktionary/ko.jsonl" \
+            --version "$version" --out "$RUNNER_TEMP/packs"
+          mv "$RUNNER_TEMP/packs/REPORT-wiktionary.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-wiktionary.md" >> "$GITHUB_STEP_SUMMARY"
+      # The committed theme decks (ko-decks, K17) name ko-words keys: a build whose words lack one, or write it otherwise,
+      # stops here, and a decks.json that differs from theme-decks.json fails too.
+      - name: Check ko-decks against ko-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/koreanpacks decks --words "$RUNNER_TEMP/packs/ko-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/ko-decks/decks.json
+      # FrequencyWords' README states "CC-by-sa-4.0 for content"; it is read again here into the summary.
+      - name: Download FrequencyWords' Korean list at the pinned commit
+        run: |
+          set -euo pipefail
+          pin=server/tools/koreanpacks/frequency-pin.json
+          commit="$(jq -r .commit "$pin")"
+          raw="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit"
+          url="$raw/$(jq -r .path "$pin")"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$RUNNER_TEMP/ko_full.txt" "$url"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$RUNNER_TEMP/report/frequencywords-README.md" "$raw/README.md"
+          if ! grep -qi 'CC-by-sa-4.0' "$RUNNER_TEMP/report/frequencywords-README.md"; then
+            echo "FrequencyWords' README at $commit does not name CC BY-SA 4.0: read the licence again before building"
+            exit 1
+          fi
+          {
+            printf '\n## FrequencyWords\n\n- %s (%s bytes, sha256 %s)\n- README.md, the lines that name a licence:\n\n```\n' "$url" "$(stat -c %s "$RUNNER_TEMP/ko_full.txt")" "$(sha256sum "$RUNNER_TEMP/ko_full.txt" | cut -d' ' -f1)"
+            grep -iE 'licen|CC-by' "$RUNNER_TEMP/report/frequencywords-README.md" | head -c 1000 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build ko-frequency and ko-levels
+        working-directory: server
+        run: |
+          set -euo pipefail
+          tool="$(git log -1 --format=%h -- tools/koreanpacks)"
+          packs="$RUNNER_TEMP/packs"
+          # The versions name the list's commit (the export's for the levels) and the tool's (stoplist's) last commit.
+          version="FrequencyWords@$(jq -r .commit tools/koreanpacks/frequency-pin.json | cut -c1-7)+qinqin@$tool"
+          go run ./tools/koreanpacks frequency --words "$packs/ko-words" --words "$packs/ko-words-wiktionary" \
+            --list "$RUNNER_TEMP/ko_full.txt" --meanings "$packs/krdict-en" --meanings "$packs/enwiktionary-ko-en" \
+            --meanings "$packs/krdict-es" --version "$version" --out "$packs"
+          version="krdict@$(jq -r .commit tools/koreanpacks/pin.json | cut -c1-7)+qinqin@$tool"
+          go run ./tools/koreanpacks levels --words "$packs/ko-words" --frequency "$packs/ko-frequency" --version "$version" --out "$packs"
+          mv "$packs/REPORT-frequency.md" "$packs/REPORT-levels.md" "$packs/gaps.tsv" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-frequency.md" "$RUNNER_TEMP/report/REPORT-levels.md" >> "$GITHUB_STEP_SUMMARY"
+          # gaps.tsv in the log too (gzip, base64, between markers): some sandboxes can read job logs but not artifacts.
+          echo "--- gaps.tsv.gz.b64 begin ---"
+          gzip -9n < "$RUNNER_TEMP/report/gaps.tsv" | base64
+          echo "--- gaps.tsv.gz.b64 end ---"
+      # ko-de-ai: the German meanings an AI model wrote for the beginner and intermediate words from the input batches of
+      # `koreanpacks ai-input`, committed as server/tools/koreanpacks/ai-glosses-de.jsonl.gz, checked against this
+      # build's ko-words and krdict-en. Until the answers are committed there is no ko-de-ai, and the step says so.
+      - name: Build ko-de-ai
+        working-directory: server
+        run: |
+          set -euo pipefail
+          answers=tools/koreanpacks/ai-glosses-de.jsonl.gz
+          if [ ! -f "$answers" ]; then
+            printf '\n## ko-de-ai\n\nNot built: %s is not committed yet.\n' "$answers" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version="krdict@$(jq -r .commit tools/koreanpacks/pin.json | cut -c1-7)+qinqin@$(git log -1 --format=%h -- tools/koreanpacks)"
+          packs="$RUNNER_TEMP/packs"
+          go run ./tools/koreanpacks aipack --words "$packs/ko-words" --meanings "$packs/krdict-en" --glosses "$answers" \
+            --version "$version" --out "$packs" | tee "$RUNNER_TEMP/report/REPORT-ai.md"
+          printf '\n' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/report/REPORT-ai.md" >> "$GITHUB_STEP_SUMMARY"
+      # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
+      # size and SHA-256 in the summary, the downloads page (its licence statement, which must say CC BY 2.0 FR) goes
+      # into the report and the packs' ATTRIBUTION.md. The per-language files where Tatoeba has them; the tags, user
+      # languages and reviews only exist for the whole export.
+      - name: Download Tatoeba's Korean, English and German sentences and read the licence
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/tatoeba"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
+          tat=https://downloads.tatoeba.org/exports
+          printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1"; return 1; }
+            printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://tatoeba.org/en/downloads "$up/downloads.html"
+          sed -e 's/<[^>]*>/ /g' "$up/downloads.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"
+          if ! grep -qiE 'CC[ -]?BY[ -]2\.0[ -]FR' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"; then
+            echo "https://tatoeba.org/en/downloads does not state CC BY 2.0 FR: read the licence again before building"
+            exit 1
+          fi
+          {
+            printf -- '- the downloads page, the lines that name a licence:\n\n```\n'
+            grep -iE 'CC[ -]?BY|CC0|licen' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt" | head -c 1500 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for l in kor eng deu; do
+            fetch "$tat/per_language/$l/${l}_sentences_detailed.tsv.bz2" "$up/${l}_sentences_detailed.tsv.bz2"
+          done
+          # CC0: the per-language lists of the three languages, else the whole export's list.
+          cc0=yes
+          for l in kor eng deu; do
+            if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+          done
+          if [ "$cc0" = no ]; then
+            rm -f "${up:?}"/*_sentences_CC0.tsv.bz2
+            fetch "$tat/sentences_CC0.tar.bz2" "$up/sentences_CC0.tar.bz2"
+            tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
+          fi
+          # The links of the two pairs, else the whole links file (both directions, every language).
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/kor-eng_links.tsv.bz2" "$tat/per_language/kor/kor-eng_links.tsv.bz2" &&
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/kor-deu_links.tsv.bz2" "$tat/per_language/kor/kor-deu_links.tsv.bz2"; then
+            printf -- '- %s\n- %s\n' "$tat/per_language/kor/kor-eng_links.tsv.bz2" "$tat/per_language/kor/kor-deu_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f "${up:?}"/kor-*_links.tsv.bz2
+            fetch "$tat/links.tar.bz2" "$up/links.tar.bz2"
+            tar -xjf "$up/links.tar.bz2" -C "$up"
+          fi
+          fetch "$tat/tags.tar.bz2" "$up/tags.tar.bz2"
+          fetch "$tat/user_languages.tar.bz2" "$up/user_languages.tar.bz2"
+          fetch "$tat/users_sentences.csv" "$up/users_sentences.csv"
+          tar -xjf "$up/tags.tar.bz2" -C "$up"
+          tar -xjf "$up/user_languages.tar.bz2" -C "$up"
+          ls -l "$up"
+      # The Korean sentences are filed under the ko-words entries this run built, each word led to its headword by the
+      # ko-lemma rules bundled in git (server/tools/tatoeba/korean_link.go).
+      - name: Build the Tatoeba sentence packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/tatoeba"
+          day="$(date -u +%F)"
+          version="tatoeba@$day+qinqin@$(git log -1 --format=%h -- tools/tatoeba ../plugins/data/ko-lemma)"
+          args=()
+          for l in kor eng deu; do args+=(--sentences "$up/${l}_sentences_detailed.tsv.bz2"); done
+          for f in "$up"/*_sentences_CC0.tsv.bz2 "$up"/sentences_CC0.csv; do
+            if [ -f "$f" ]; then args+=(--cc0 "$f"); fi
+          done
+          for f in "$up"/kor-eng_links.tsv.bz2 "$up"/kor-deu_links.tsv.bz2 "$up"/links.csv; do
+            if [ -f "$f" ]; then args+=(--links "$f"); fi
+          done
+          go run ./tools/tatoeba korean "${args[@]}" --words "$RUNNER_TEMP/packs/ko-words" --lemma ../plugins/data/ko-lemma \
+            --tags "$up/tags.csv" --user-languages "$up/user_languages.csv" --reviews "$up/users_sentences.csv" \
+            --licence-page "$up/downloads.html" --export-date "$day" --version "$version" \
+            --out "$RUNNER_TEMP/packs" --reports "$RUNNER_TEMP/report"
+          {
+            printf '\n## Tatoeba sentence packs\n\n```\n'
+            cat "$RUNNER_TEMP/report/report-ko.txt"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The teacher review's sample in the log too (gzip, base64, between markers): some sandboxes can read job logs
+          # but not artifacts (server/tools/tatoeba/REVIEW-ko.md).
+          echo "--- review-ko.tsv.gz.b64 begin ---"
+          gzip -9n < "$RUNNER_TEMP/report/review-ko.tsv" | base64
+          echo "--- review-ko.tsv.gz.b64 end ---"
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids=""
+          for id in ko-words krdict-en krdict-es ko-words-wiktionary enwiktionary-ko-en ko-frequency ko-levels \
+            ko-sentences-tatoeba-en ko-sentences-tatoeba-de ko-de-ai; do
+            # ko-de-ai is built only once its answers are committed.
+            if [ ! -d "$RUNNER_TEMP/packs/$id" ]; then continue; fi
+            ids="$ids $id"
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `korean-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: korean-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: korean-packs-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: korean-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30

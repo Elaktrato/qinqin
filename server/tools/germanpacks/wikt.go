@@ -87,18 +87,30 @@ type headword struct {
 	allForms []string          // every single-word form, for the form index
 	weight   int               // senses and translations into any language: how established the word is
 	tables   map[string]string // its declension, conjugation or comparison attrs (tables.go)
+	entries  int               // the extract entries read into it
+	nouns    map[int]nounEntry // its noun entries by entry number: their own gender and plural
+}
+
+// nounEntry is the gender and plural of one noun entry of a word. Two
+// entries of one word can differ (das Gehalt, die Gehälter: salary; der
+// Gehalt, die Gehalte: content), and each meaning keeps its own.
+type nounEntry struct {
+	genders []string
+	plural  string
 }
 
 // gSense is one German meaning: its index ("1", "2a"), its gloss and its
 // Croatian register note (register.go), "" for none.
 type gSense struct {
 	index, gloss, note string
+	entry              int // the extract entry it comes from (headword.nouns)
 }
 
 // hrSense is the target-language translations of one or more senses.
 type hrSense struct {
 	keys  []string // the sense indexes they belong to ("" when the extract gives none)
 	words []string
+	entry int // the extract entry they come from (headword.nouns)
 }
 
 // formOf is a form of a lemma with the kind the form line names.
@@ -120,6 +132,7 @@ const (
 // lexicon is the German lemmas of an extract and the forms that point to
 // them.
 type lexicon struct {
+	fixes  fixSet // croatian-fixes.tsv's lines for dewiktionary-hr (nil: none)
 	lemmas map[string]*headword
 	order  []string            // lemma words in first-seen order
 	formOf map[string][]string // a form (as written) → the lemmas it is a form of
@@ -214,10 +227,18 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 	if e.Pos != "" && !slices.Contains(l.pos, e.Pos) {
 		l.pos = append(l.pos, e.Pos)
 	}
+	entry := l.entries
+	l.entries++
+	var noun nounEntry
 	if e.Pos == "noun" {
 		for _, t := range e.Tags {
-			if a, ok := genderArticle[t]; ok && !slices.Contains(l.genders, a) {
-				l.genders = append(l.genders, a)
+			if a, ok := genderArticle[t]; ok {
+				if !slices.Contains(l.genders, a) {
+					l.genders = append(l.genders, a)
+				}
+				if !slices.Contains(noun.genders, a) {
+					noun.genders = append(noun.genders, a)
+				}
 			}
 		}
 	}
@@ -243,10 +264,13 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		if g == "" || len(g) > maxGlossBytes {
 			continue
 		}
-		l.senses = append(l.senses, gSense{index: prefix + s.SenseIndex, gloss: g, note: registerNote(s.Tags, s.RawTags)})
+		l.senses = append(l.senses, gSense{index: prefix + s.SenseIndex, gloss: g, note: registerNote(s.Tags, s.RawTags), entry: entry})
 	}
 	l.weight += len(e.Senses) + len(e.Translations)
-	l.trans = append(l.trans, translations(e.Translations, lang, prefix, lx.stats.otherCodes)...)
+	for _, t := range translations(e.Translations, lang, prefix, lx.stats.otherCodes) {
+		t.entry = entry
+		l.trans = append(l.trans, t)
+	}
 	var in inflection
 	for _, f := range e.Forms {
 		form := cleanText(f.Form)
@@ -276,8 +300,54 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 				l.plural = form
 			}
 		}
+		if formKind(e.Pos, f.Tags) == kindPlural && e.Pos == "noun" && noun.plural == "" {
+			noun.plural = form
+		}
 	}
 	l.addTables(&in)
+	if e.Pos == "noun" && len(noun.genders) == 0 && pluralOnly(e) {
+		// die Leute, die Eltern, die Ferien: a plural-only noun has no
+		// gender, its table's article is die.
+		noun.genders, noun.plural = []string{"die"}, ""
+		if !slices.Contains(l.genders, "die") {
+			l.genders = append(l.genders, "die")
+		}
+	}
+	if len(noun.genders) > 1 {
+		// The order of the entry's table (das Gehalt, then the Austrian der
+		// Gehalt), not of its tags.
+		var table []string
+		for _, f := range e.Forms {
+			if a := cleanText(f.Article); slices.Contains(noun.genders, a) && !slices.Contains(table, a) &&
+				slices.Contains(f.Tags, "nominative") && slices.Contains(f.Tags, "singular") {
+				table = append(table, a)
+			}
+		}
+		if len(table) == len(noun.genders) {
+			noun.genders = table
+		}
+	}
+	if len(noun.genders) > 0 {
+		if l.nouns == nil {
+			l.nouns = map[int]nounEntry{}
+		}
+		l.nouns[entry] = noun
+	}
+}
+
+// pluralOnly tells whether a noun entry is plural-only: its table has the word as its nominative plural (die
+// Leute) and no nominative singular.
+func pluralOnly(e wEntry) bool {
+	plural := false
+	for _, f := range e.Forms {
+		if slices.Contains(f.Tags, "nominative") {
+			if slices.Contains(f.Tags, "singular") {
+				return false
+			}
+			plural = plural || slices.Contains(f.Tags, "plural") && cleanText(f.Form) == e.Word && cleanText(f.Article) == "die"
+		}
+	}
+	return plural
 }
 
 // subordinateForm is the one-word form of a verb's indicative or

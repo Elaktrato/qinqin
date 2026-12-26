@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/offline/longest-match.json';
+import searchFixture from '../../../../../docs/contracts/offline/search.json';
 import jaRules from '../../../../../docs/contracts/lemma/ja.rules.json?raw';
 import type { OverlayItem } from '#lib/api/offline.ts';
 import { offlineDbWith } from '#lib/testing/offlineDb.ts';
@@ -91,6 +92,32 @@ describe('offlineLookup', () => {
 				(r) => r.entryId
 			)
 		).toEqual([13, 34]);
+	});
+
+	it('reads Korean text as written: the initials and romanization keys of the form index are search-only (#209)', async () => {
+		const db = await offlineDbWith(searchFixture.dictionaries);
+		const look = async (text: string) =>
+			(await offlineLookup(db, { lang: 'ko', text, offset: 0, rules: null, userId: null })).map((r) => r.entryId);
+		expect(await look('사람')).toHaveLength(1);
+		expect(await look('ㅅㄹ')).toEqual([]);
+		expect(await look('saram')).toEqual([]);
+	});
+
+	it("reads a typographic apostrophe as the dictionaries write it in a language with elision (l’uomo: l')", async () => {
+		const db = await offlineDbWith([
+			{
+				id: 9,
+				language: 'it',
+				lines: ['["e",1,"word",0,false,{},[["l\'",[],0]],[]]', '["s",1,0,[],[],["the"],[],""]']
+			}
+		]);
+		const look = async (lang: string) =>
+			(await offlineLookup(db, { lang, text: 'l’uomo', offset: 0, rules: null, userId: null })).map((r) => [
+				r.entryId,
+				r.matched
+			]);
+		expect(await look('it')).toEqual([[1, 'l’']]);
+		expect(await look('de')).toEqual([]);
 	});
 
 	it("shows the signed-in person's corrections on the result, never another person's", async () => {

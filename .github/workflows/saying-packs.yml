@@ -1,0 +1,97 @@
+name: saying-packs
+
+# Builds the saying packs (docs/contracts/sayings/) with `go run ./tools/sayingpacks build`: zh-, ja-, ko-, de-, es-,
+# pt-, ru-, lt-, ms- and en-sayings, each from kaikki.org's extract of English Wiktionary's entries of the language
+# (downloaded here; its URL, size and SHA-256 go into the summary). It uploads the pack folders with their
+# reports and the release zips as workflow artifacts, with the reports and the pin lines in the job summary. Nothing is
+# published or committed: a maintainer uploads the zips to the data release and commits the pins
+# (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `saying-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'saying-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: saying-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Download the English Wiktionary extracts
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$up"
+          printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          for name in Chinese Japanese Korean German Spanish Portuguese Russian Lithuanian Malay English; do
+            url="https://kaikki.org/dictionary/$name/kaikki.org-dictionary-$name.jsonl.gz"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/$name.jsonl.gz" "$url"
+            printf -- '- %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/$name.jsonl.gz")" "$(sha256sum "$up/$name.jsonl.gz" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$RUNNER_TEMP/packs" "$RUNNER_TEMP/reports"
+          for pair in zh:Chinese ja:Japanese ko:Korean de:German es:Spanish pt:Portuguese ru:Russian lt:Lithuanian ms:Malay en:English; do
+            code="${pair%%:*}"
+            go run ./tools/sayingpacks build --extract "$up/${pair#*:}.jsonl.gz" --language "$code" \
+              --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs"
+            mv "$RUNNER_TEMP/packs/$code-sayings.report.md" "$RUNNER_TEMP/reports/"
+            cat "$RUNNER_TEMP/reports/$code-sayings.report.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids="zh-sayings ja-sayings ko-sayings de-sayings es-sayings pt-sayings ru-sayings lt-sayings ms-sayings en-sayings"
+          for id in $ids; do
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `saying-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: saying-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: saying-packs-reports
+          path: ${{ runner.temp }}/reports
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: saying-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30

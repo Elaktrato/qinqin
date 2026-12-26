@@ -1,11 +1,11 @@
-# Starter words: review notes (#275, #724, #748)
+# Starter words: review notes (#275, #724, #748, #207, #209)
 
-The Russian set (#724) and the European Portuguese set (#748) have their own sections, "Russian (#724)" and
-"European Portuguese (#748)", at the end.
+The Russian set (#724), the European Portuguese set (#748), the Spanish set (#207) and the Korean set (#209) have their
+own sections, "Russian (#724)", "European Portuguese (#748)", "Spanish (#207)" and "Korean (#209)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
-reviews them later, in use. Licence: CC BY 4.0 (`NOTICE`).
+reviews them later, in use. Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ## How they were made
 
@@ -211,7 +211,7 @@ Follow-ups the adjudicator raised:
 ## Russian (#724)
 
 `starter-ru.json` (150 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -312,7 +312,7 @@ The card shows the installed meaning pack's meaning, not the set's gloss, so the
 ## European Portuguese (#748)
 
 `starter-pt.json` (151 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -383,3 +383,363 @@ guarda-chuva.
 
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
+
+## Malay (#210, 2026-12-23)
+
+`starter-ms.json`: 158 everyday words of Standard Malay of Malaysia, each named by its `enwiktionary-ms-en` key (the
+word itself; four, matahari, sup, tiket and sofa, resolve to `ms-en-ai`), with an English review gloss and no German
+one (no Malay pack has German meanings). The pictures reuse the Portuguese set's concepts for the same meanings; the
+seasons, snow, the tram, the metro, cheese and church were left out as not everyday in Malaysia, and local words with
+OpenMoji pictures were added (masjid, kelapa, mangga, cili, gajah, monyet, harimau, nanas, tembikai, teksi, pulau).
+
+**Review.** One agent acting as a teacher of Malaysian Malay (DBP usage) read every word, gloss and picture. Applied:
+abang "older brother" and kakak "older sister" (not "brother", "sister"); ayam "chicken" (not "hen"); baju "top
+(clothing)"; bandar "town, city"; kaki "foot, leg"; oren with an orange-fruit picture (OpenMoji 1F34A, so it does not
+read as the colour); added nyamuk, cicak, ketam, udang, jagung, mi, penyu, kampung and orang utan. sifar, not kosong,
+for zero (kosong's first meaning is "empty"). Kept: bapa (ayah is the home word; bapa the standard one), datuk (also
+a title; atuk/tok at home), the bare roots dengar and tulis beside berenang (all common as written), anjing.
+
+**Meanings.** The card shows the meaning pack's first meaning: buku, bintang, teh, surat and others led with a rare
+meaning in Wiktionary's order; `server/tools/malaypacks/sense-first.tsv` (REVIEW-senses.md there) puts the everyday one
+first in the pack build. lelaki and perempuan lead with "male", "female" (fine for man, woman).
+
+## Spanish (#207)
+
+`starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
+Spain and **reviewed by agents acting as native-speaker teachers, not yet by a person** (two teachers, one of them
+German-speaking, and an adjudicator; "The review" below). `humanReviewed: false`; the `attribution` says so. Licence:
+CC BY-SA 4.0 (`NOTICE`).
+
+### How it was made
+
+1. **Pool.** Common, picturable words of Spain from `es-words` (the release packs of 2026-12-23): Spain's vocabulary
+   only (coche, zumo, móvil, ordenador, patata, gafas, autobús, bolígrafo, nevera, tarta), never a word `es-words`
+   labels Latin American (`variety` LatAm) or old. Each word names its `es-words` entry by key, so a homograph whose
+   first entry is another word takes the right one: `café|noun` (not the Latin American adjective "brown"),
+   `helado|noun`, `chico|noun`, `vestido|noun`, `cerdo|noun`, `móvil|noun`, `naranja|noun`; the colours name the
+   adjective (`negro|adjective`, `rosa|adjective`).
+2. **Draft (the builder, 2026-12-23).** The Portuguese set's structure and order, word for word where Spain has the
+   same everyday word, with the same pictures (hand-made map rows keyed by the `es-words` key in
+   `scripts/images/<pack>/manual.tsv` and `map.tsv`, 103 OpenMoji and 48 Mulberry; no new picture). Every word has an
+   English and a German review gloss and a meaning in both `enwiktionary-es-en` and `dewiktionary-es-de`.
+3. **Changes against the Portuguese list.** Out for want of a German meaning in `dewiktionary-es-de`: plátano (banana),
+   metro (`metro|noun|2`), falda, tenedor, váter, frigorífico (nevera instead), pantalones (pantalón instead). Out
+   because the card's first meaning is another word: tienda (tent), billete (banknote); entrada (entrance) not taken
+   for the ticket picture. Out: conejo (a common vulgar slang meaning in Spain). In their places: tomate, oso,
+   elefante, limón, camión, sandía, galleta, león.
+4. **Checked by the tests**: every word resolves to its key in a cut of the release packs (`../testdata/es`), the
+   variety is not Latin American or old, every noun has a gender (for el/la on the Starter front), the word has a
+   meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
+   used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
+
+### Open questions for the reviewers (answered in "The review" below)
+
+- **Meaning packs (the card shows them):** German avión opens with "Mehlschwalbe" (house martin), ratón with
+  "Computermaus", uva with "Wein", pelota and huevo list "Testikel", leche, perro and pez carry slang or insults
+  second; English carne opens with "flesh", profesor with "professor", coche with a regional label, zapatilla's first
+  meaning is Catalan. Which are release-blocking (as Portuguese listed them)?
+- **Words:** madre/padre or mamá/papá for a first list; escuela or colegio for the school picture; nevera or
+  frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
+- **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
+  camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
+- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 289): added after the
+  review. A Spanish workspace offers the set; the front shows a noun with el, la, los or las from its `es-words`
+  grammar, and el before a feminine noun with a stressed initial a (*el agua*: the IPA begins with ˈa; la abuela keeps
+  la); in this set that is agua alone, and gafas is the one plural-only noun (las gafas); mar, médico and bebé are of
+  common gender and stay bare. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight
+  languages) names Spanish.
+
+### The review (2026-12-23)
+
+The set and the Spanish theme decks (`plugins/data/es-decks/REVIEW.md`) went as one packet each to two agents working
+independently (no tools), then to an adjudicator who saw both reviews and decided every finding:
+
+- `es-teacher-1`: a native speaker of the Spanish of Spain from Salamanca, who teaches Spanish to adult beginners.
+- `es-teacher-2`: a native speaker of the Spanish of Spain from Madrid who also speaks German and teaches
+  German-speaking learners; read the German glosses and meanings with the Spanish.
+- `es-adjudicator`.
+
+On the set, `es-teacher-1` raised 28 findings (22 accepted as proposed, 4 with changes, 2 refused), `es-teacher-2` 39
+(35, 3, 1). Refused: escuela → colegio (S45: escuela is the general word and fits the picture; colegio is taught in both
+false-friend decks), dropping „rücken“ from correr (S125: *córrete un poco* is everyday Spain usage) and a plural note
+(S105).
+
+Applied to `starter-es.json`: pelota's picture is OpenMoji 1F3BE (a small ball; a football is a *balón*), barco is
+"boat, ship" / „Schiff, Boot“ with the ship 1F6A2 (a sailing boat is a *velero*), tarta „Torte, Kuchen“, televisión
+"television, TV" / „Fernsehen, Fernseher“, regalo "gift, present"; the map rows of pelota and barco changed with them
+(`scripts/images/openmoji/manual.tsv` and `map.tsv`; the images packs need a rebuild to serve them). Not applied:
+naranja's picture stays Mulberry `orange`, which the review took for the colour swatch: Mulberry's
+`symbol-info.csv` (the pinned 3.6.1) files it under Food Fruit, and `pt` uses it for laranja.
+
+62 of the 339 lines of `server/tools/spanishpacks/gloss-overrides.tsv` are the Starter words' meanings (vulgar and
+slang senses removed or labelled: perro, pelota, huevo, leche, cuchara, oso …; avión's „Mauersegler“ out and
+„Mehlschwalbe“ last; the word before its definition: hombre „Mann“, silla „Stuhl“, barco „Schiff“, profesor; carta's
+"map" now "playing card"; gato the car jack).
+
+Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). Resolved
+(2026-12-23): English Wiktionary tags *escripto* Argentina and Uruguay, and the tables now leave out forms of the
+Americas only as they leave out voseo's (`server/tools/spanishpacks/REVIEW.md`, "Follow-ups round 1").
+
+## Korean (#209)
+
+`starter-ko.json` (153 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
+
+**How the review was run, plainly:** the session that built the set had no tool to start separate reviewer agents, so
+rounds 1 and 2 below were done by the building agent itself, acting in turn as each reviewer named. Round 3 was run by
+two **independent** agents started for it, each with only the list (form, English and German gloss, picture) in front
+of it. **A review by a person is still owed** before `humanReviewed` changes.
+
+### How it was made
+
+1. **Pool.** Common, picturable words of the Basic Korean Dictionary (`ko-words`), its beginner level (`level` attr)
+   first and by frequency (`ko-frequency`), plus one intermediate word (포크) and none of the advanced level.
+   Homographs are common, so every word names its `ko-words` entry by key (`krdict:66371`, 사과 the apple, not
+   `krdict:15830` the apology; 차 the tea `krdict:61117`, not the car; 눈 the eye, 배 the ship, 말 the horse, 이 the
+   tooth, 다리 the leg, 달리다 to run, 쓰다 to write, 듣다 to hear, 기타 the guitar). A set may hold one word per written
+   form, so of 눈 (eye, snow) only the eye is in. The numbers are the native ones (하나 to 열) by their numeral entries,
+   the colours the -색 nouns (빨간색, 파란색). No reading is named: the key tells the homographs apart, and the front
+   takes the entry's standard pronunciation (`pron`) itself, in brackets where it differs from the spelling (학교 [학꾜]).
+2. **Draft (the builder, 2026-12-23).** 212 words, cut to 153 (the intermediate animals, the bathroom things, most
+   buildings, the less common clothes and foods out). Pictures from `images-openmoji` and `images-mulberry` only, each
+   concept one already in the committed maps (most of them the pictures the Russian and Portuguese reviews passed);
+   hand-made map rows keyed by the `ko-words` key (`scripts/images/<pack>/manual.tsv`, 105 OpenMoji and 48 Mulberry);
+   the matcher does not run for Korean.
+3. **Round 1:** `ko-teacher-1` (a Seoul teacher of Korean to adult beginners) and `de-reviewer-1` (a German editor of
+   picture dictionaries) on the 153 words.
+4. **Round 2:** `ko-teacher-2` (a maker of Korean picture materials for children, strict about how a Korean child reads
+   a picture) on the reordered list, then the same German reviewer.
+5. **Round 3 (independent agents, 2026-12-23):** `ko-teacher-3` (a Seoul teacher of Korean to English-speaking
+   beginners) and `de-teacher-3` (a German teacher who knows Korean), each started fresh on the list alone. Neither
+   found a blocking point.
+6. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/ko`), writes the
+   form the key gives, is not an advanced word, has a meaning in `krdict-en`, gets the picture the set names, and no
+   English gloss, German gloss or picture is used twice (`dictionaries_test.go`, `kofixture_test.go`, `starter_test.go`).
+
+### What the review changed
+
+- **Round 1:** 휴대폰 → 핸드폰 (`krdict:58170`; both beginner words, 핸드폰 the one people say, more frequent in the
+  frequency list). The Mulberry family diagrams (할머니, 할아버지, 아들, 딸, 남편, 아내, which differ only by the
+  highlighted face) were six in a row; now at least 15 places apart. The colour swatches in two groups (검은색, 흰색,
+  분홍색 after 밤). 자동차 moved away from 차 (the tea at 13: a learner who meets 차 as tea next to 자동차 as car is
+  confused, as 차 alone also means car).
+- **Round 2:** 경찰 en "police", de "Polizei" (the word is the police; the picture of an officer still fits).
+- **Round 3:** 경찰 en "police officer", de "Polizist" (both reviewers: the picture is one officer, and everyday
+  speech uses 경찰 for the person); 모자 en "hat" → "cap" (the picture is a cap; de "Mütze" was right); 할머니, 할아버지
+  de "Großmutter", "Großvater" → "Oma", "Opa" (the register of 엄마, 아빠 "Mama", "Papa"); 편의점 de "Minimarkt" →
+  "24-Stunden-Laden"; the seven -색 colours de as nouns ("Rot", "Weiß"), as the Korean words are nouns. Not taken:
+  Lehrer/Lehrerin-style pairs (the other sets use one form), 녹차 for 차 or 뛰다 for 달리다 (both reviewers called the
+  current choice acceptable). Words they found missing (사람, 친구, 옷, 신발, 방, 컵, 하늘, 김치, 동생, 보다) are for a
+  second set; most have no plain picture.
+- **Kept against a reviewer:** 먹다 with OpenMoji 1F37D (fork and knife with plate; Korean meals use spoon and
+  chopsticks, but no plain picture of a person eating exists, as the Portuguese review found) and 20 places from 포크;
+  하나 to 열 with Mulberry's digits (a Korean reads the digit 1 as 일, but the native numbers are the counting words a
+  beginner needs and no picture of a quantity exists); 대학생 with the graduation cap (reads as a graduate too; the
+  Russian set has the same picture); 이 for tooth (standard; 이빨 is the children's and slightly coarse word).
+
+### Follow-ups for the meaning packs
+
+The card shows `krdict-en`'s meaning, not the set's gloss. Its other meanings include a slur for 개 ("son of a
+bitch"), "pretty woman" for 꽃 and "sleep with, have sex" for 자다 (krdict's fifth sense); 커피 starts with "coffee fruit,
+coffee powder"; 바지 is "pants" (US). 개's insult sense is now labelled "(derogatory)" (so it is marked rude and
+never a plain meaning) and 커피's first sense reads "coffee, coffee beans, ground coffee" (since the ko-decks review, round 1; `server/tools/koreanpacks/overrides.tsv`,
+from the next Korean data build). The others are worth an override or a reordering in the pack build before Korean Starter mode is offered to children. There is no German
+meaning pack for Korean yet; the set's German glosses are review notes only.
+
+### Wanted
+
+A picture of a person eating (먹다), a snow picture for a second set (눈 the snow cannot share a form with the eye), a
+Korean-style pear (배 the fruit; OpenMoji's pear is the European shape), a picture of a quantity for the native numbers.
+
+## Lithuanian (#206, 2026-12-23)
+
+`starter-lt.json`: 148 everyday words of Standard Lithuanian, each named by its `lt-words` key (`katė|noun`; six
+words Wiktionary lacks, tėtis, suknelė, striukė, rašiklis, salotos and šventė, name their `lt-words-ai` entry),
+with the entry's accented reading (vaĩkas), an English and a German review gloss. The pictures reuse the Russian set's
+concepts for the same meanings. Left out: the metro and the tram (Lithuania has neither), the husband (vyras is already
+the man), the exercise book, pink and the handbag (their everyday words, sąsiuvinis, rožinis and rankinė, are not in the
+dictionary yet). Added: medis, mėnulis, jūra, valgyti.
+
+**Review.** One agent acting as a teacher of Standard Lithuanian read every word, gloss, accent and picture, in two
+rounds. Applied: dukra, not duktė (the everyday word for daughter), and two glosses. Kept after the second round:
+berniukas for the boy (vaikinas is a lad or a boyfriend), tėtis for dad (tėvas is formal), ryžis for rice (Lithuanians
+say ryžiai, the plural is in its forms), rudas for brown (its second sense is the reddish brown of a fox), kinas for the
+cinema, skambinti and telefonas with the receiver and the mobile as in the Russian set.
+
+**Dictionary follow-ups** (next data refresh, not set changes): no accent marks for tėtis, berniukas, suknelė, striukė,
+rašiklis, salotos, ledai, šakutė and šventė, so their front shows the word as written; berniukas has no English meaning
+and nulis, sūris, dviratis and lietus no German one; ryžiai, rudas's "red" sense and kinas's "a Chinese" homonym want
+their own rows or notes.
+
+## German (2026-12-24)
+
+`starter-de.json`: 161 everyday German words, each named by its written form, which is the key of every German
+dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with an English and a Croatian review
+gloss (`glossHr`): German is learnt here with English meanings (`enwiktionary-de-en`) or Croatian ones
+(`dewiktionary-hr`, `de-hr-ai`), and every word has a meaning in both. The pictures reuse the other sets' concepts for
+the same meanings. A noun's Starter front shows the first article of its article line (`dewiktionary-hr` merges
+regional and homograph genders into one line, der/das Tee, der/die Hut, whose first article is the standard one;
+`TestGermanSetNamesItsKeysArticlesAndBothMeanings` checks the first article is the same in every pack).
+
+**How it was made.** The builder drafted 159 words from the Spanish set's order and the German glosses of the other
+sets, kept only words with a meaning in both languages, and left out Bank (bench and bank), See (der See, die See),
+Eis (English Wiktionary leads with "genitive of Ei"), Messer ("measurer" first) and weiß ("I know" first). Two teacher
+agents reviewed it independently: a native German DaF teacher of English-speaking adults, and a bilingual teacher of
+German to Croatian learners who checked the Croatian meanings and false friends. An adjudicator decided every point.
+
+**What the review changed.** People earlier (Mann, Frau, Kind, Junge, Mädchen in the first 45); Fisch/Tisch, Zahn/zehn
+and Kuchen/kochen kept apart; Stuhl kept away from Tisch (Croatian stol is the table); Oma and Opa closer; the food and
+kitchen run at the end broken up; seasons spread out. Pictures: Ball takes the football (OpenMoji 26BD, not the tennis
+racquet), blau the Mulberry blue, Kuchen a plain cake (E0C7; the birthday cake is a Torte), Orange the fruit (1F34A).
+Dropped: Wurst (its second English sense is vulgar), Wassermelone, Traube, Motorrad, Affe, Löwe, Straßenbahn, Gitarre,
+Kugelschreiber. Added: Toilette, Bahnhof, arbeiten, Salz, Frühling, Herbst; the adjudicator's Messer and weiß were
+swapped by the builder for Zeitung and Ente (their first English meanings, above). Kept: Sohn and Tochter (the family
+pictures every set uses), laufen ("to run, to walk"), Bär, Schwein.
+
+**Dictionary follow-ups** (data work, not set changes; full list in the adjudicator's notes; PR 979 put the everyday
+meaning first for Fuß, Glas, Tasche, Junge, Kino, Uhr, Fleisch, Messer, weiß and Eis, so the last three can join a
+later round): Croatian first meanings
+that name the wrong thing (Fuß noga before stopalo, so it clashes with Bein; Glas staklo before čaša; Tasche džep
+before torba; null nikakav before nula), non-standard Croatian first (braon, muzika, lađa, bioskop, dite), Junge's
+"dјečak" with a Cyrillic ј; English first meanings (Glas the material, Uhr "o'clock", Kuchen "pie", Fleisch "flesh",
+Messer, weiß); slang and political senses on beginner words (Ei, schlafen, Schnee, Wurst, blau "drunk", braun); Reis's
+article line lists the plural die Reise. Wurst, Student, Taxi and Zucker are
+candidates for a later round. After the code review the builder swapped Lehrer and Teller for Polizist and Schal:
+English Wiktionary gives them no article line, so an English-meaning workspace would show them bare (the test now
+requires an article line in the English pack and in a Croatian one for every noun); they come back when the English
+pack carries their articles.
+
+**Added after the first-meaning fix (PR 979).** weiß, Messer and Teller, words the review wanted that had been left
+out for their dictionary entries: English Wiktionary now leads with "white" and "knife", and gives Teller its article
+line (der Teller). Still out: Eis (both dictionaries list "ice", led, first, so the ice-cream picture would contradict
+the card's first meaning) and Lehrer (English Wiktionary still has no article line for it).
+
+## English (2026-12-25)
+
+`starter-en.json`: 163 everyday words of British English, each named by its `en-words` key (`cat|noun`) and written as
+the key gives it, with no reading (the Starter front shows the word as written, never IPA), and with an English review
+gloss, a German (`glossDe`) and a Croatian one (`glossHr`): English is learnt here with German meanings
+(`dewiktionary-en-de`), Croatian ones (`enwiktionary-en-hr`, `en-hr-ai`) or English definitions
+(`enwiktionary-en-en`). No word is one `en-words` marks `US`. Pictures: 109 OpenMoji and 54 Mulberry rows, keyed by the
+same keys.
+
+**How it was made.** The builder drafted 161 words from the German set's concepts and pictures, in British forms
+(trousers, biscuit, autumn, mobile phone, railway station, fridge). Two teacher agents reviewed it independently: a
+British English teacher of German-speaking adults (forms, pictures, the German gloss and first German meaning, the
+English definition, order), and a bilingual teacher of British English to Croatian speakers (the Croatian gloss and
+first meaning, false friends, non-standard Croatian). The builder adjudicated.
+
+**What the review changed.** `glossDe`: watch → Armbanduhr, run → rennen. `glossHr`: run → trčati, watch → ručni sat,
+tree → stablo (drvo), hand → ruka (šaka). The numbers eight to ten and the colours spread out. Added: cup and lorry
+(163 words). Kept: hear (the German reviewer wanted read instead, but the only picture for read in the packs, the open book, is already book's).
+
+**Meanings fixed in the packs.** Many first meanings named the wrong thing: German dog "der Rüde", train "die
+Schleppe" (and Croatian "šlep"), Croatian biscuit "biskvit", Serbian forms such as hljeb and kafa first, and English
+definitions that led with the wrong sense (duck's caving passage, hotel's town house, train's back of a dress). They
+became 163 lines in `server/tools/englishpacks/gloss-overrides.tsv` (a separate pull request, "fix(englishpacks)",
+which also fixed how the build orders Wiktionary's translation tables); fridge got its German meaning, trousers and
+glasses their Croatian ones that way.
+
+**Follow-ups** (data work, not set changes; the full reviews are the teachers' notes): chips (en-words has no British
+`chip|noun` line for "chips", so the word is out); IPA gaps (cow, mobile phone, railway station and police officer have
+no IPA; two is /tu/, four is in brackets, hat /hat/, dress /dɹes/, city /sɪtɪ/); pejorative and colloquial meanings
+still after the first word of some meaning lines (pare under money); moon's first English
+definition is "any natural satellite of a planet".
+
+## Italian (2026-12-25)
+
+`starter-it.json`: 150 everyday words of standard Italian, each named by its `it-words` key (`gatto|noun`; the rice is
+`riso|noun|2`, `riso|noun` being laughter; pink is `rosa|adjective`) and written as the key gives it, with no reading
+(the Starter front shows a noun with its article by its first sound: il gatto, lo zaino, l'acqua; never IPA), and with
+an English and a German review gloss: Italian is learnt here with English (`enwiktionary-it-en`) or German
+(`dewiktionary-it-de`) meanings. No word is one `it-words` marks `regional` or `old`. Pictures: 102 OpenMoji and 48
+Mulberry rows, keyed by the same keys.
+
+**How it was made.** An agent acting as an Italian teacher of beginners drafted the list from the Spanish set's
+pictures (148 of 151 kept; carta, vestido and oír dropped for misleading first meanings, then lettera took carta's
+envelope once its first meaning was fixed). One agent then reviewed it as
+two teachers, of English-speaking adults in Florence and of German-speaking adults at a Volkshochschule, and decided
+together.
+
+**What the review changed.** Added sentire (to hear; the Spanish set's oír picture), so only vestido's picture is
+left out (150 words). The code review then swapped soldi for denaro: the dictionary does not mark soldi plural-only, so
+the front would have read il soldi. donna and figlia (two female
+figures) and a run of six food words were spread out. Kept: anguria (cocomero is as standard in central and southern
+Italy, but its first meaning was odd), madre and padre beside figlio, figlia, nonno and nonna, estate and latte (false
+friends for English speakers, but the only words). Not added: vestito (its first German meaning is "der Anzug", a suit,
+next to a dress picture).
+
+**Meanings fixed in the packs.** The first meanings of tè (the plant), zuppa ("one of several types of soup"), torta,
+succo, uomo ("person"), topo ("mouse, rat"), insegnante (German "die Lehrerin" only), lettera (the letter of the
+alphabet, next to an envelope) and sentire ("to feel") became lines in `server/tools/romancepacks/gloss-overrides-it.tsv`.
+
+**Follow-ups.** topo's entry lists the feminine topa, whose first English meaning is vulgar.
+
+## French (2026-12-25)
+
+`starter-fr.json`: 150 everyday words of the French of France, each named by its `fr-words` key (`chat|noun`; the
+book is `livre|noun`; the mouse is `souris|noun`; pink is `rose|adjective`) and written as
+the key gives it, with no reading, and with an English and a German review gloss: French is learnt here with English
+(`enwiktionary-fr-en`) or German (`dewiktionary-fr-de`) meanings. No word is one `fr-words` marks `regional` or `old`.
+Pictures: 105 OpenMoji and 45 Mulberry rows, keyed by the same keys.
+
+**The front.** A noun is shown with its definite article, so its gender is learnt with it: le chat, la maison. Where
+the article is elided (before a vowel or a mute h) l' hides the gender, so the gender follows in the way French
+dictionaries write it: l'eau (f.), l'arbre (m.), l'hôtel (m.). Italian shows l'acqua alone; its gender drill asks un
+or un' where the article is l', and the French gender drill asks un or une the same way, but a Starter front with an
+indefinite article reads oddly for the mass nouns of the set (une eau, un argent), so the front keeps l' and adds the
+gender. An aspirated h keeps le or la (the project's list in `frenchArticles.ts`: le hibou, la hache); the set has no
+such noun (huit has one, but a numeral shows no article). Every noun of the set has a gender of its own (a noun of common gender, enfant, médecin, bus, would stand
+bare), so enfant, médecin and bus are not in it (autobus is).
+
+**How it was made.** The agent that built it drafted the list from the concepts and pictures of the Italian set, then reviewed it in two teacher roles, of English-speaking adults in
+Paris and of German-speaking adults at a Volkshochschule, and decided as the builder. Fresh agents in the same teacher role
+reviewed it twice afterwards (below).
+
+**What the review changed.** Left out: enfant and médecin (common gender), bus (common gender in the data; autobus
+instead), glace (its first meaning is ice, next to an ice cream), lunettes (not marked plural-only, so the front would
+read la lunettes), orange (no German meaning in the pack; poire instead). Added: banane, pizza, lapin, singe, poire.
+fille is the girl (OpenMoji's girl, beside garçon's boy; its first meaning is girl, daughter second), and the
+daughter's picture is not used. Kept: réfrigérateur (frigo is what people say, but it is colloquial), télévision
+(télé likewise), autobus, petit déjeuner (the pack's headword; petit-déjeuner is a spelling of it), professeur (the
+masculine; professeure is in its feminine forms).
+
+**Meanings fixed in the packs.** The first meanings of voiture ("(historical) car"), argent (silver), cochon
+("(obsolete) piglet"), hôtel (the town house), lettre (the letter of the alphabet, next to an envelope) and verre (the
+substance, next to a drinking glass), and the German definitions in place of a translation (Katze, Mutter, Mädchen,
+Junge, Wasser, Sonne, Apfel, Mund, Schlüssel, Zug, Fuß, Fahrrad, Kirche, Straßenbahn, Bank, Schokolade, Großvater,
+Auto, Schwein, Kaffee, trinken, Geld, Brief, Glas) became lines in `server/tools/romancepacks/gloss-overrides-fr.tsv`.
+They reach the packs and `testdata/fr` with the next build.
+
+**Second review (2026-12-25).** A fresh agent acting as a native-speaker teacher of French (France) for adult English-
+and German-speaking beginners checked every word, gender, article, gloss and picture again. One fix: bleu showed
+Mulberry's `blue_dark` (taken over from the Italian set, where blu is the darker blue beside azzurro); French bleu is
+plain blue, so it shows `blue`, as the English and German sets do. Everything else stands: every noun's gender and
+elided article is right (homme, hôtel, hôpital and hiver have a mute h), no picture is a near thing or a look-alike of
+another word's (neige keeps the snowflake, so it does not look like pluie's rain cloud), and ballon keeps the football
+(the Italian palla's tennis ball would be une balle).
+
+**Third review (2026-12-25, round 2).** A fresh agent in the same teacher role checked the words, articles, glosses,
+pictures, the front rule and the words left out again, this time against the installed meaning packs' first meanings.
+Twenty-two lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line had come in already):
+- English: cinéma's first meaning was the art of film-making (the place, "cinema (movie theatre)", the picture's,
+  moves first); gâteau's was a narrow definition ("a sponge cake … as opposed to a denser torte"), now cake.
+- German, a definition before the translation, as with the words fixed before: chien (der Hund), cuillère (der
+  Löffel), fils (der Sohn), œil (das Auge), nez (die Nase), chapeau (der Hut), femme (die Frau), souris (die Maus),
+  beurre (die Butter), couteau (das Messer), guitare (die Gitarre), lion (der Löwe), réfrigérateur (der Kühlschrank),
+  bébé (das Baby), été (der Sommer), professeur (der Lehrer).
+- German, other: cadeau's list ended in Spende and Vermächtnis (donation, bequest), now das Geschenk; banane's glosses
+  carried footnote marks (Banane ^([1])), now die Banane and die Gürteltasche; télévision's first meaning was the medium (Fernsehen), now
+  der Fernseher, the set the picture shows and the Starter gloss names.
+
+No Starter word, gender, gloss of the set or picture changed, so `testdata/fr` stands (the lines reach it with the next
+build). Checked and kept: every gender and elided article (huit is the set's only word with an aspirated h, and a numeral shows no article); the front rule
+l'eau (f.), which is how French dictionaries and classroom word lists mark the gender l' hides; the words left out
+(enfant, médecin and bus of common gender, glace, lunettes, orange), each for the reason above; the pictures, none a
+near thing or a look-alike (plage's beach umbrella and parapluie's rain umbrella are different scenes). Left as they
+are, being right if not ideal: tomate and pastèque, whose first English meaning names the plant ("tomato (plant)")
+before the fruit; pomme de terre, whose first German meaning starts with the regional Erdapfel before Kartoffel;
+autobus, which in France is said le bus (the data gives bus common gender, so it stays out).
+
+**Follow-ups.** Many German first meanings of words outside the set are still definitions (das Tier jener Gattung…);
+the lines above fix the Starter words only.

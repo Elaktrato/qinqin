@@ -2,6 +2,7 @@ package segment_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -52,5 +53,86 @@ func TestSegmentGermanWords(t *testing.T) {
 	m, err := svc.MatchAt(context.Background(), "xg", "Die Hundehütte", 10)
 	if err != nil || m == nil || m.Lemma != "Hütte" || m.Start != 9 {
 		t.Errorf("MatchAt(hütte) = %+v, %v", m, err)
+	}
+}
+
+// TestSegmentElidedWords: in a language with elision (Italian, French) a word with an
+// apostrophe is a token per piece the dictionary has (l' and uomo, dell' and
+// acqua), a whole word when the dictionary has it with its apostrophe (po'),
+// and the batched path reads it alike.
+func TestSegmentElidedWords(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "it-test", Name: "it", Version: "1", Type: "dictionary", Language: "it",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", `{"entries": [
+	 {"written": "l'", "kind": "word", "glosses": ["the"]},
+	 {"written": "dell'", "kind": "word", "glosses": ["of the"]},
+	 {"written": "po'", "kind": "word", "glosses": ["a bit"]},
+	 {"written": "uomo", "kind": "word", "glosses": ["man"]},
+	 {"written": "acqua", "kind": "word", "glosses": ["water"]},
+	 {"written": "un", "kind": "word", "glosses": ["a"]}]}`)
+	svc := service(sqlDB)
+	text := "L’uomo beve un po' dell'acqua."
+	got, err := svc.Segment(context.Background(), "it", text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	type tok struct {
+		surface, lemma string
+		start, end     int
+	}
+	want := []tok{{"L’", "l'", 0, 2}, {"uomo", "uomo", 2, 6}, {"un", "un", 12, 14}, {"po'", "po'", 15, 18}, {"dell'", "dell'", 19, 24}, {"acqua", "acqua", 24, 29}}
+	if len(got) != len(want) {
+		t.Fatalf("Segment = %+v, want %v", got, want)
+	}
+	for i, m := range got {
+		if w := want[i]; m.Surface != w.surface || m.Lemma != w.lemma || m.Start != w.start || m.End != w.end {
+			t.Errorf("token %d = %+v, want %+v", i, m, w)
+		}
+	}
+	m, err := svc.MatchAt(context.Background(), "it", text, 3)
+	if err != nil || m == nil || m.Lemma != "uomo" || m.Start != 2 {
+		t.Errorf("MatchAt(uomo) = %+v, %v", m, err)
+	}
+	if m, err := svc.MatchAt(context.Background(), "it", "parola' l'uomo", 6); err != nil || m != nil {
+		t.Errorf("MatchAt at a closing apostrophe with no entry = %+v, %v", m, err)
+	}
+	if m, err := svc.MatchAt(context.Background(), "it", text, 1); err != nil || m == nil || m.Lemma != "l'" {
+		t.Errorf("MatchAt at the apostrophe of L’uomo = %+v, %v", m, err)
+	}
+	sameSegments(t, svc, "it", []string{text, "l'xyzzy parola' 'acqua'"})
+}
+
+// TestSegmentHyphenatedWords: in a language with elision (French) a word with
+// a hyphen no entry has whole is a token per piece the dictionary has (dit
+// and il; qu', est and ce), the hyphen in neither; peut-être stays one.
+func TestSegmentHyphenatedWords(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "fr-test", Name: "fr", Version: "1", Type: "dictionary", Language: "fr",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", `{"entries": [
+	 {"written": "qu'", "kind": "word", "glosses": ["that"]},
+	 {"written": "dit", "kind": "word", "glosses": ["said"]},
+	 {"written": "il", "kind": "word", "glosses": ["he"]},
+	 {"written": "est", "kind": "word", "glosses": ["is"]},
+	 {"written": "ce", "kind": "word", "glosses": ["this"]},
+	 {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]},
+	 {"written": "mange", "kind": "word", "glosses": ["eats"]},
+	 {"written": "t", "kind": "word", "glosses": ["you"]},
+	 {"written": "t'", "kind": "word", "glosses": ["you"]},
+	 {"written": "va", "kind": "word", "glosses": ["go"]},
+	 {"written": "en", "kind": "word", "glosses": ["of it"]}]}`)
+	got, err := service(sqlDB).Segment(context.Background(), "fr", "Qu'est-ce, dit-il, peut-être ? Mange-t-il ? Va-t'en.")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lemmas []string
+	for _, m := range got {
+		lemmas = append(lemmas, m.Lemma)
+	}
+	if want := "qu' est ce dit il peut-être mange il va t' en"; strings.Join(lemmas, " ") != want {
+		t.Errorf("Segment lemmas = %v, want %s", lemmas, want)
 	}
 }

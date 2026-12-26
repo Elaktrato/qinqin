@@ -29,7 +29,7 @@ Rulings (copied from the implementation plan, because they define the numbers):
   at the mastery threshold), not the decks page's "Mastered" (cards only) — the reader and the starter decks
   use the same predicate, so the number matches what the reader underlines — cost: it can be higher than
   "Mastered" on the decks page.
-- Ruling: "studied this month" = flashcards study time (`studySeconds`, the `flashcards:studyTime` goal metric
+- Ruling: "studied this month" = study time (`studySeconds`: cards and finished course lessons, the `flashcards:studyTime` goal metric
   and the weekly "Study time" row) over the learner days of the current calendar month; reading time stays in
   its own widget — one definition of "studied" across goal, week and Stats — cost: a learner who only reads
   sees 0 here (the reading widget sits below).
@@ -155,6 +155,46 @@ Progress → Forecast draws the review forecast (above) with:
   `ceil(left / daysLeft)` a day, the pace that would make it). A plan whose date has passed has no line.
 - **The exam:** a study plan target whose date falls in the range is marked on its day.
 
+## Your year (`year.json`)
+
+Progress → Your year counts one calendar year (Jan 1 to Dec 31, or to today while it runs) of one workspace; nothing
+is stored. Web: `lib/stats/year/` (`yearReview.ts`, `yearSeries.ts`, `yearHabits.ts`, `knownInYear.ts`).
+
+- **The days.** Every learner day of the year through the last counted one. A day's reviews are the workspace's valid
+  reviews (`scheduler/`); new cards and study seconds are the goal amounts (`goals/`: the first valid review of a card
+  ever, capped answer time plus finished course lessons); reading seconds are the `read` events' clamped seconds
+  (`readingTime`, `events/`); points are the activity cells of the workspace (`activity-api.json`), null for every
+  day when the cells could not be read. Items of other workspaces, invalid reviews and items outside the year in the
+  learner's day rule (`study-day/`) are left out.
+- **Active days** have a valid review, a practice answer, a grammar lesson run, a drill answer, a course step, tracked
+  reading (a `read` event worth more than 0 s) or more than 0 points. The **first** active day starts the charts.
+  **Began this year**: there is an active day and no study item or reading before Jan 1; a client that reads the
+  activity cells also needs the 366 days before Jan 1 to hold no points (and when it cannot read them, says nothing).
+  The oldest year offered is the earliest of the study items, the reading and those earlier points.
+- **Hours**: each study item and read event adds one to the hour of the learner's day it starts in (its instant minus
+  the start of its learner day, `dayStart`). A **morning** learner has at least half of at least 10 moments from 04:00
+  to before 12:00, an **evening** learner from 18:00 to before 04:00, anyone else studies all day.
+- **The streak** is the longest run (`streakRuns`, vacation days neutral) of the year's dates with a study item (not
+  reading or points, as the app's streak), with its first and last date; the first of equal runs.
+- **Grades** count valid reviews by grade; **kinds** by the payload's mode (most first, then by name); **recall by
+  month** is `(reviews − Again) / reviews` for each month with at least 10 reviews.
+- **Hardest words** group the year's valid reviews by their card's entry (cards no longer present are left out): the
+  Again count and the reviews, entries with at least one Again, most Again first, then most reviews, then the lower
+  entry id; at most 10. The word is the first non-empty `written` snapshot of the entry's cards.
+- **Books**: reading seconds per book id (`bookIdOf`, null without one), most first, at most 5. **Mix**: points per
+  activity type, most first, then by name.
+- **Records**: the day with the most reviews; the day, the week (Monday's date, `weekly/` weeks) and the month with
+  the most time (study and reading seconds). A record needs a value above 0; the first of equal values wins. A week is
+  shown by its counted days (never before Jan 1 or after the last counted date).
+- **Series**: a measure (`time` = study + reading seconds, `reviews`, `newCards`, `reading`, `points`) summed by day,
+  week or month, from the bucket of the first active day to the last counted day; a bucket never starts before Jan 1.
+  Without a pick the grain is days for a span (first active day to last day) of up to 45 days, weeks up to 180,
+  months beyond. The **weekday** average divides each weekday's sum by the number of such dates in the span. The
+  **calendar** shades a day 0 with nothing, else `ceil(4 × value / best day's value)` (1–4).
+- **Words known** is one point a week from the week of the first active day, as "Known words over time" (above), at
+  the end of each week's last counted date; a running year's last point is now. The gain is from the start of the
+  first week (never before Jan 1).
+
 ## Fixtures
 
 `activity-api.json` (#419): the answer of `GET /api/stats/activity` (the cells the heatmap and these numbers read):
@@ -162,6 +202,10 @@ Progress → Forecast draws the review forecast (above) with:
 `server/internal/api/contract_dictionary_test.go` (a live server); web: `lib/api/stats.contract.test.ts`.
 
 `what-if.json`: cases `{name, perDay, rates, waiting, plan, expect}` (web: `lib/stats/whatIf.contract.test.ts`).
+
+`year.json`: cases `{name, note, year, now, zone, workspace, cards, reviews, grammar, reads, cells, vacation, expect}`;
+`cells` null is offline, a review's `workspace` overrides the case's; `expect.hours` lists the hours with a count and
+`expect.series` the views of one measure (web: `lib/stats/year/yearReview.contract.test.ts`).
 
 `summary-numbers.json`: cases
 `{name, note, now, zone, history?, cards, reviews, marks, vacation, schedules?, expect}`.

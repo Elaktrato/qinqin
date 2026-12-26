@@ -1,0 +1,2766 @@
+{
+ "version": 1,
+ "language": "es",
+ "scheme": "es-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "es-a1-bakery",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "En la panadería",
+   "paragraphs": [
+    "— Buenos días. ¿Qué quiere?",
+    "— Buenos días. Quiero pan, por favor.",
+    "— ¿Algo más?",
+    "— Sí, dos cruasanes de chocolate.",
+    "— Muy bien. ¿Es todo?",
+    "— Sí, es todo. ¿Cuánto es?",
+    "— Son tres euros con cincuenta.",
+    "— Aquí tiene.",
+    "— Gracias. ¡Que tenga un buen día!",
+    "— Gracias, usted también. ¡Adiós!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "por favor",
+     "reading": "",
+     "meaning": "please"
+    },
+    {
+     "word": "cruasanes",
+     "reading": "",
+     "meaning": "croissants"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Qué quiere primero el cliente?",
+     "meaning": "What does the customer ask for first?",
+     "options": [
+      {
+       "text": "Pan.",
+       "meaning": "Bread."
+      },
+      {
+       "text": "Leche.",
+       "meaning": "Milk."
+      },
+      {
+       "text": "Café.",
+       "meaning": "Coffee."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cuántos cruasanes compra?",
+     "meaning": "How many croissants does the customer buy?",
+     "options": [
+      {
+       "text": "Uno.",
+       "meaning": "One."
+      },
+      {
+       "text": "Dos.",
+       "meaning": "Two."
+      },
+      {
+       "text": "Tres.",
+       "meaning": "Three."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Cuánto cuesta todo?",
+     "meaning": "How much is everything?",
+     "options": [
+      {
+       "text": "Dos euros con cincuenta.",
+       "meaning": "Two euros fifty."
+      },
+      {
+       "text": "Tres euros con veinte.",
+       "meaning": "Three euros twenty."
+      },
+      {
+       "text": "Tres euros con cincuenta.",
+       "meaning": "Three euros fifty."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a1-first-class",
+   "level": 0,
+   "kind": "story",
+   "title": "Mi primera clase",
+   "paragraphs": [
+    "Me llamo Emma y soy de Irlanda. Tengo veinticinco años. Ahora vivo en Sevilla.",
+    "Hoy es mi primer día en la escuela de idiomas. La clase es pequeña: somos ocho personas de muchos países.",
+    "La profesora se llama Carmen. Es muy simpática. Primero, todos decimos nuestro nombre y de dónde somos.",
+    "Después, aprendemos los números y los días de la semana. Es fácil y divertido. Después de la clase, tomamos un café. ¡Me gusta mucho mi clase!"
+   ],
+   "names": [
+    "Emma",
+    "Irlanda",
+    "Sevilla",
+    "Carmen"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "¿De dónde es Emma?",
+     "meaning": "Where is Emma from?",
+     "options": [
+      {
+       "text": "De Irlanda.",
+       "meaning": "From Ireland."
+      },
+      {
+       "text": "De Inglaterra.",
+       "meaning": "From England."
+      },
+      {
+       "text": "De Escocia.",
+       "meaning": "From Scotland."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cuántas personas hay en la clase?",
+     "meaning": "How many people are in the class?",
+     "options": [
+      {
+       "text": "Cinco.",
+       "meaning": "Five."
+      },
+      {
+       "text": "Ocho.",
+       "meaning": "Eight."
+      },
+      {
+       "text": "Doce.",
+       "meaning": "Twelve."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué hacen después de la clase?",
+     "meaning": "What do they do after the class?",
+     "options": [
+      {
+       "text": "Comen juntos.",
+       "meaning": "They eat together."
+      },
+      {
+       "text": "Van al parque.",
+       "meaning": "They go to the park."
+      },
+      {
+       "text": "Toman un café.",
+       "meaning": "They have a coffee."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a1-weather",
+   "level": 0,
+   "kind": "info",
+   "title": "El tiempo en España",
+   "paragraphs": [
+    "España es un país grande. El tiempo no es el mismo en todo el país.",
+    "En el norte llueve mucho. Por eso, todo está muy verde. En verano no hace mucho calor.",
+    "En el sur hace mucho sol. En verano hace mucho calor. En invierno no hace mucho frío.",
+    "En Madrid, los inviernos son fríos, pero en verano hace mucho calor.",
+    "¿Y en tu país? ¿Qué tiempo hace hoy?"
+   ],
+   "names": [
+    "España",
+    "Madrid"
+   ],
+   "glosses": [
+    {
+     "word": "mismo",
+     "reading": "",
+     "meaning": "same"
+    },
+    {
+     "word": "norte",
+     "reading": "",
+     "meaning": "north"
+    },
+    {
+     "word": "sur",
+     "reading": "",
+     "meaning": "south"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Dónde llueve mucho?",
+     "meaning": "Where does it rain a lot?",
+     "options": [
+      {
+       "text": "En el norte.",
+       "meaning": "In the north."
+      },
+      {
+       "text": "En el sur.",
+       "meaning": "In the south."
+      },
+      {
+       "text": "En Madrid.",
+       "meaning": "In Madrid."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cómo es el invierno en el sur?",
+     "meaning": "What is winter like in the south?",
+     "options": [
+      {
+       "text": "Hace mucho frío.",
+       "meaning": "It is very cold."
+      },
+      {
+       "text": "No hace mucho frío.",
+       "meaning": "It is not very cold."
+      },
+      {
+       "text": "Llueve mucho.",
+       "meaning": "It rains a lot."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Cómo son los inviernos en Madrid?",
+     "meaning": "What are winters like in Madrid?",
+     "options": [
+      {
+       "text": "Calurosos.",
+       "meaning": "Hot."
+      },
+      {
+       "text": "Verdes.",
+       "meaning": "Green."
+      },
+      {
+       "text": "Fríos.",
+       "meaning": "Cold."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a1-park",
+   "level": 0,
+   "kind": "story",
+   "title": "En el parque",
+   "paragraphs": [
+    "Es domingo. Pablo y su hija Lucía van al parque con su perro, Toby.",
+    "Hace buen tiempo. En el parque hay muchos niños y muchas familias. Lucía juega con otros niños y Toby corre detrás de una pelota.",
+    "Pablo lee un libro. Después compra dos helados: uno de fresa para Lucía y otro de chocolate para él.",
+    "A las dos, vuelven a casa para comer. Toby está cansado, pero muy contento."
+   ],
+   "names": [
+    "Pablo",
+    "Lucía",
+    "Toby"
+   ],
+   "glosses": [
+    {
+     "word": "pelota",
+     "reading": "",
+     "meaning": "ball"
+    },
+    {
+     "word": "fresa",
+     "reading": "",
+     "meaning": "strawberry"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Quién es Toby?",
+     "meaning": "Who is Toby?",
+     "options": [
+      {
+       "text": "El perro.",
+       "meaning": "The dog."
+      },
+      {
+       "text": "El hijo de Pablo.",
+       "meaning": "Pablo's son."
+      },
+      {
+       "text": "Un amigo de Lucía.",
+       "meaning": "A friend of Lucía's."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Qué hace Pablo en el parque?",
+     "meaning": "What does Pablo do in the park?",
+     "options": [
+      {
+       "text": "Juega con los niños.",
+       "meaning": "He plays with the children."
+      },
+      {
+       "text": "Lee un libro.",
+       "meaning": "He reads a book."
+      },
+      {
+       "text": "Corre con el perro.",
+       "meaning": "He runs with the dog."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿De qué es el helado de Lucía?",
+     "meaning": "What flavour is Lucía's ice cream?",
+     "options": [
+      {
+       "text": "De chocolate.",
+       "meaning": "Chocolate."
+      },
+      {
+       "text": "De limón.",
+       "meaning": "Lemon."
+      },
+      {
+       "text": "De fresa.",
+       "meaning": "Strawberry."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a1-birthday",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "¡Feliz cumpleaños!",
+   "paragraphs": [
+    "— ¡Hola, Marta! ¡Feliz cumpleaños!",
+    "— ¡Gracias, Luis! Entra, entra.",
+    "— Esto es para ti.",
+    "— ¡Un libro! ¡Qué bonito! Muchas gracias.",
+    "— De nada. ¿Cuántos años tienes?",
+    "— Tengo treinta años. ¡Ya soy mayor!",
+    "— ¡No, mujer! ¿Quién viene hoy?",
+    "— Mis amigos del trabajo y mi hermana. Hay tarta de chocolate.",
+    "— ¡Qué bien! Me encanta el chocolate."
+   ],
+   "names": [
+    "Marta",
+    "Luis"
+   ],
+   "glosses": [
+    {
+     "word": "tarta",
+     "reading": "",
+     "meaning": "cake"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Qué le regala Luis a Marta?",
+     "meaning": "What does Luis give Marta?",
+     "options": [
+      {
+       "text": "Un libro.",
+       "meaning": "A book."
+      },
+      {
+       "text": "Unas flores.",
+       "meaning": "Some flowers."
+      },
+      {
+       "text": "Una tarta.",
+       "meaning": "A cake."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cuántos años tiene Marta?",
+     "meaning": "How old is Marta?",
+     "options": [
+      {
+       "text": "Veinte.",
+       "meaning": "Twenty."
+      },
+      {
+       "text": "Treinta.",
+       "meaning": "Thirty."
+      },
+      {
+       "text": "Cuarenta.",
+       "meaning": "Forty."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Quién viene a la fiesta?",
+     "meaning": "Who is coming to the party?",
+     "options": [
+      {
+       "text": "Sus padres y su hermano.",
+       "meaning": "Her parents and her brother."
+      },
+      {
+       "text": "Sus vecinos y sus primos.",
+       "meaning": "Her neighbours and her cousins."
+      },
+      {
+       "text": "Sus amigos del trabajo y su hermana.",
+       "meaning": "Her friends from work and her sister."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-keys",
+   "level": 1,
+   "kind": "story",
+   "title": "Las llaves",
+   "paragraphs": [
+    "El viernes pasado, Ana volvió a casa muy tarde después del trabajo. Estaba cansada y quería cenar y dormir.",
+    "Delante de la puerta, buscó las llaves en el bolso, pero no estaban allí. Las buscó en los bolsillos del abrigo. Nada.",
+    "Entonces llamó a su compañera de piso, pero Clara estaba de viaje en Valencia. Ana se sentó en la escalera sin saber qué hacer.",
+    "En ese momento, salió el vecino del segundo, el señor Ruiz. «¿Ha perdido algo?», preguntó. Ana le explicó el problema.",
+    "El señor Ruiz sonrió. «Clara me dejó una llave el mes pasado, por si acaso», dijo, y le abrió la puerta. Ana le dio las gracias muchas veces. Al día siguiente, encontró las llaves en la oficina."
+   ],
+   "names": [
+    "Ana",
+    "Clara",
+    "Valencia",
+    "Ruiz"
+   ],
+   "glosses": [
+    {
+     "word": "bolsillos",
+     "reading": "",
+     "meaning": "pockets"
+    },
+    {
+     "word": "por si acaso",
+     "reading": "",
+     "meaning": "just in case"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Dónde buscó Ana las llaves primero?",
+     "meaning": "Where did Ana look for the keys first?",
+     "options": [
+      {
+       "text": "En el bolso.",
+       "meaning": "In her bag."
+      },
+      {
+       "text": "En el abrigo.",
+       "meaning": "In her coat."
+      },
+      {
+       "text": "En el coche.",
+       "meaning": "In the car."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Por qué no la ayudó Clara?",
+     "meaning": "Why didn't Clara help her?",
+     "options": [
+      {
+       "text": "Estaba dormida.",
+       "meaning": "She was asleep."
+      },
+      {
+       "text": "Estaba de viaje.",
+       "meaning": "She was away travelling."
+      },
+      {
+       "text": "Estaba en el trabajo.",
+       "meaning": "She was at work."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Dónde encontró Ana sus llaves al día siguiente?",
+     "meaning": "Where did Ana find her keys the next day?",
+     "options": [
+      {
+       "text": "En casa del vecino.",
+       "meaning": "At the neighbour's."
+      },
+      {
+       "text": "En la escalera.",
+       "meaning": "On the stairs."
+      },
+      {
+       "text": "En la oficina.",
+       "meaning": "At the office."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-pharmacy",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "En la farmacia",
+   "paragraphs": [
+    "— Buenas tardes. ¿En qué puedo ayudarle?",
+    "— Buenas tardes. Desde ayer me duele mucho la garganta y tengo tos.",
+    "— ¿Tiene fiebre?",
+    "— No, creo que no. Pero anoche no dormí bien.",
+    "— Le voy a dar estas pastillas para la garganta. Tome una cada cuatro horas.",
+    "— ¿Y para la tos?",
+    "— Este jarabe es muy bueno. Una cucharada después de cada comida.",
+    "— Muy bien. ¿Cuánto es todo?",
+    "— Son nueve euros con veinte. Si en tres días no está mejor, vaya al médico.",
+    "— De acuerdo. Muchas gracias."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "garganta",
+     "reading": "",
+     "meaning": "throat"
+    },
+    {
+     "word": "tos",
+     "reading": "",
+     "meaning": "cough"
+    },
+    {
+     "word": "pastillas",
+     "reading": "",
+     "meaning": "tablets"
+    },
+    {
+     "word": "jarabe",
+     "reading": "",
+     "meaning": "syrup"
+    },
+    {
+     "word": "cucharada",
+     "reading": "",
+     "meaning": "spoonful"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Qué le pasa al cliente?",
+     "meaning": "What is wrong with the customer?",
+     "options": [
+      {
+       "text": "Le duele la garganta y tiene tos.",
+       "meaning": "They have a sore throat and a cough."
+      },
+      {
+       "text": "Le duele la cabeza y tiene fiebre.",
+       "meaning": "They have a headache and a fever."
+      },
+      {
+       "text": "Le duele el estómago y no come.",
+       "meaning": "They have a stomach ache and aren't eating."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cada cuánto tiene que tomar las pastillas?",
+     "meaning": "How often does the customer have to take the tablets?",
+     "options": [
+      {
+       "text": "Cada dos horas.",
+       "meaning": "Every two hours."
+      },
+      {
+       "text": "Cada cuatro horas.",
+       "meaning": "Every four hours."
+      },
+      {
+       "text": "Cada ocho horas.",
+       "meaning": "Every eight hours."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Cuándo tiene que ir al médico?",
+     "meaning": "When does the customer have to go to the doctor?",
+     "options": [
+      {
+       "text": "Mañana por la mañana.",
+       "meaning": "Tomorrow morning."
+      },
+      {
+       "text": "Si tiene fiebre esta noche.",
+       "meaning": "If they have a fever tonight."
+      },
+      {
+       "text": "Si en tres días no está mejor.",
+       "meaning": "If they aren't better in three days."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-tapas",
+   "level": 1,
+   "kind": "info",
+   "title": "Las tapas",
+   "paragraphs": [
+    "En España, ir de tapas es muy popular. Una tapa es un plato pequeño de comida que se toma con una bebida.",
+    "Hay muchas tapas diferentes: tortilla de patatas, croquetas, queso o jamón. En cada ciudad hay tapas típicas.",
+    "Normalmente, la gente no se queda en un solo bar. Toma algo en un sitio y después va a otro. Así puede probar muchas cosas y hablar con los amigos.",
+    "En algunas ciudades, como Granada, la tapa es gratis: con cada bebida, el camarero trae algo de comer. ¡Por eso Granada es famosa entre los estudiantes!"
+   ],
+   "names": [
+    "España",
+    "Granada"
+   ],
+   "glosses": [
+    {
+     "word": "tortilla de patatas",
+     "reading": "",
+     "meaning": "Spanish potato omelette"
+    },
+    {
+     "word": "croquetas",
+     "reading": "",
+     "meaning": "croquettes"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Qué es una tapa?",
+     "meaning": "What is a tapa?",
+     "options": [
+      {
+       "text": "Un plato pequeño de comida.",
+       "meaning": "A small plate of food."
+      },
+      {
+       "text": "Una bebida típica.",
+       "meaning": "A typical drink."
+      },
+      {
+       "text": "Un bar pequeño.",
+       "meaning": "A small bar."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Qué hace normalmente la gente?",
+     "meaning": "What do people normally do?",
+     "options": [
+      {
+       "text": "Se queda toda la noche en un bar.",
+       "meaning": "They stay all night in one bar."
+      },
+      {
+       "text": "Toma algo en un bar y va a otro.",
+       "meaning": "They have something in one bar and go to another."
+      },
+      {
+       "text": "Come tapas solo en casa.",
+       "meaning": "They only eat tapas at home."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Por qué es famosa Granada entre los estudiantes?",
+     "meaning": "Why is Granada famous among students?",
+     "options": [
+      {
+       "text": "Las bebidas son muy baratas.",
+       "meaning": "The drinks are very cheap."
+      },
+      {
+       "text": "Los bares abren toda la noche.",
+       "meaning": "The bars are open all night."
+      },
+      {
+       "text": "La tapa es gratis con cada bebida.",
+       "meaning": "The tapa is free with each drink."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-beach",
+   "level": 1,
+   "kind": "story",
+   "title": "Un día en la playa",
+   "paragraphs": [
+    "El sábado pasado, Javier y unos amigos fueron a la playa. Salieron de Madrid muy temprano en el coche de Raúl y llegaron a Valencia a las once.",
+    "Hacía mucho calor. Primero se bañaron en el mar y después jugaron a la pelota en la arena. Javier no se puso crema y la espalda se le puso muy roja.",
+    "A las tres comieron una paella en un restaurante cerca de la playa. Estaba muy buena.",
+    "Por la tarde, descansaron bajo una sombrilla. Volvieron a casa muy tarde, cansados pero felices. Eso sí, por la noche a Javier le dolía mucho la espalda."
+   ],
+   "names": [
+    "Javier",
+    "Madrid",
+    "Raúl",
+    "Valencia"
+   ],
+   "glosses": [
+    {
+     "word": "arena",
+     "reading": "",
+     "meaning": "sand"
+    },
+    {
+     "word": "crema",
+     "reading": "",
+     "meaning": "sun cream"
+    },
+    {
+     "word": "sombrilla",
+     "reading": "",
+     "meaning": "beach umbrella"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Cómo fueron a la playa?",
+     "meaning": "How did they get to the beach?",
+     "options": [
+      {
+       "text": "En coche.",
+       "meaning": "By car."
+      },
+      {
+       "text": "En tren.",
+       "meaning": "By train."
+      },
+      {
+       "text": "En autobús.",
+       "meaning": "By bus."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Qué comieron?",
+     "meaning": "What did they eat?",
+     "options": [
+      {
+       "text": "Pescado.",
+       "meaning": "Fish."
+      },
+      {
+       "text": "Paella.",
+       "meaning": "Paella."
+      },
+      {
+       "text": "Bocadillos.",
+       "meaning": "Sandwiches."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué le pasó a Javier?",
+     "meaning": "What happened to Javier?",
+     "options": [
+      {
+       "text": "Perdió las llaves del coche.",
+       "meaning": "He lost the car keys."
+      },
+      {
+       "text": "Se cayó en la arena.",
+       "meaning": "He fell in the sand."
+      },
+      {
+       "text": "Se quemó la espalda.",
+       "meaning": "He burned his back."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-bike",
+   "level": 1,
+   "kind": "story",
+   "title": "En bici al trabajo",
+   "paragraphs": [
+    "Hace un mes, Sofía decidió dejar el autobús y ir al trabajo en bicicleta. Su oficina está a cinco kilómetros de su casa.",
+    "El primer día fue difícil. Había mucho tráfico y llegó al trabajo con mucho calor. Pero poco a poco, encontró calles más tranquilas y un carril bici junto al río.",
+    "Ahora tarda veinte minutos, más o menos lo mismo que en autobús. Además, ahorra dinero y se siente mejor.",
+    "Antes, los compañeros de Sofía se reían de ella. Ahora dos de ellos también van en bici, y los viernes vuelven juntos a casa."
+   ],
+   "names": [
+    "Sofía"
+   ],
+   "glosses": [
+    {
+     "word": "carril bici",
+     "reading": "",
+     "meaning": "bike lane"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Cómo iba Sofía al trabajo antes?",
+     "meaning": "How did Sofía go to work before?",
+     "options": [
+      {
+       "text": "En autobús.",
+       "meaning": "By bus."
+      },
+      {
+       "text": "En coche.",
+       "meaning": "By car."
+      },
+      {
+       "text": "A pie.",
+       "meaning": "On foot."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cuánto tarda ahora en bici?",
+     "meaning": "How long does it take her now by bike?",
+     "options": [
+      {
+       "text": "Diez minutos.",
+       "meaning": "Ten minutes."
+      },
+      {
+       "text": "Veinte minutos.",
+       "meaning": "Twenty minutes."
+      },
+      {
+       "text": "Una hora.",
+       "meaning": "An hour."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué hacen ahora dos compañeros?",
+     "meaning": "What do two colleagues do now?",
+     "options": [
+      {
+       "text": "Se ríen de ella.",
+       "meaning": "They laugh at her."
+      },
+      {
+       "text": "La llevan en coche.",
+       "meaning": "They drive her."
+      },
+      {
+       "text": "También van en bici.",
+       "meaning": "They go by bike too."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-a2-asturias",
+   "level": 1,
+   "kind": "story",
+   "title": "De viaje por Asturias",
+   "chapters": [
+    {
+     "title": "Lluvia en agosto",
+     "paragraphs": [
+      "Laura y Carlos viven en Madrid. En agosto, en Madrid hace mucho calor, así que este año decidieron pasar las vacaciones en el norte, en Asturias.",
+      "Llegaron a Oviedo en tren un lunes por la tarde. Cuando bajaron del tren, estaba lloviendo.",
+      "— ¡Lluvia en agosto! — dijo Laura. — ¡Qué bien!",
+      "Carlos no estaba tan contento. No tenía paraguas y su chaqueta no era para la lluvia.",
+      "Por la noche cenaron en un restaurante pequeño en el centro. Pidieron fabada, el plato más famoso de Asturias: alubias con chorizo y otras carnes. Era un plato enorme.",
+      "— Esto no es una cena, es una comida para tres días — dijo Carlos, pero se lo comió todo."
+     ],
+     "glosses": [
+      {
+       "word": "paraguas",
+       "reading": "el paraguas",
+       "meaning": "umbrella"
+      },
+      {
+       "word": "fabada",
+       "reading": "la fabada",
+       "meaning": "Asturian bean stew"
+      },
+      {
+       "word": "alubias",
+       "reading": "la alubia",
+       "meaning": "bean"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Por qué fueron Laura y Carlos a Asturias?",
+       "meaning": "Why did Laura and Carlos go to Asturias?",
+       "options": [
+        {
+         "text": "En Madrid hacía mucho calor.",
+         "meaning": "It was very hot in Madrid."
+        },
+        {
+         "text": "Tenían familia allí.",
+         "meaning": "They had family there."
+        },
+        {
+         "text": "Querían visitar a unos amigos.",
+         "meaning": "They wanted to visit some friends."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué tiempo hacía cuando llegaron?",
+       "meaning": "What was the weather like when they arrived?",
+       "options": [
+        {
+         "text": "Hacía mucho sol.",
+         "meaning": "It was very sunny."
+        },
+        {
+         "text": "Estaba lloviendo.",
+         "meaning": "It was raining."
+        },
+        {
+         "text": "Estaba nevando.",
+         "meaning": "It was snowing."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué cenaron la primera noche?",
+       "meaning": "What did they have for dinner on the first night?",
+       "options": [
+        {
+         "text": "Pescado fresco.",
+         "meaning": "Fresh fish."
+        },
+        {
+         "text": "Queso de la zona.",
+         "meaning": "Local cheese."
+        },
+        {
+         "text": "Fabada.",
+         "meaning": "Fabada (bean stew)."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La sidra",
+     "paragraphs": [
+      "Al día siguiente, fueron a una sidrería. Allí la gente bebe sidra, una bebida de manzana típica de Asturias.",
+      "El camarero levantó la botella por encima de la cabeza y bajó el vaso hasta la cintura. La sidra cayó desde arriba hasta el vaso, y él no miraba el vaso. Echó solo un poco. Casi no cayó nada al suelo.",
+      "— ¿Cómo lo hace? — preguntó Laura.",
+      "— Muchos años de trabajo — dijo el camarero y sonrió. — Hay que beberla rápido, toda de una vez.",
+      "Carlos quiso probar. Levantó la botella, pero la mitad le cayó en los zapatos. Toda la gente del bar empezó a reír, y él también."
+     ],
+     "glosses": [
+      {
+       "word": "sidrería",
+       "reading": "la sidrería",
+       "meaning": "cider bar"
+      },
+      {
+       "word": "sidra",
+       "reading": "la sidra",
+       "meaning": "cider"
+      },
+      {
+       "word": "cintura",
+       "reading": "la cintura",
+       "meaning": "waist"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿De qué es la sidra?",
+       "meaning": "What is cider made from?",
+       "options": [
+        {
+         "text": "De manzana.",
+         "meaning": "From apples."
+        },
+        {
+         "text": "De uva.",
+         "meaning": "From grapes."
+        },
+        {
+         "text": "De naranja.",
+         "meaning": "From oranges."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Cómo hay que beber la sidra?",
+       "meaning": "How should cider be drunk?",
+       "options": [
+        {
+         "text": "Muy despacio.",
+         "meaning": "Very slowly."
+        },
+        {
+         "text": "Rápido, toda de una vez.",
+         "meaning": "Quickly, all at once."
+        },
+        {
+         "text": "Con hielo.",
+         "meaning": "With ice."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué pasó cuando Carlos probó?",
+       "meaning": "What happened when Carlos tried?",
+       "options": [
+        {
+         "text": "Lo hizo muy bien.",
+         "meaning": "He did it very well."
+        },
+        {
+         "text": "Se rompió la botella.",
+         "meaning": "The bottle broke."
+        },
+        {
+         "text": "La sidra le cayó en los zapatos.",
+         "meaning": "The cider fell on his shoes."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Los lagos",
+     "paragraphs": [
+      "El miércoles alquilaron un coche y fueron a Cangas de Onís. En verano no se puede subir en coche a los Lagos de Covadonga, en las montañas, así que tomaron un autobús. La carretera era estrecha y tenía muchas curvas.",
+      "Cuando llegaron, había mucha niebla. No se veía nada, ni los lagos ni las montañas.",
+      "— Vamos a caminar un poco — dijo Laura. — A lo mejor se va la niebla.",
+      "Caminaron media hora entre vacas con cencerros. Después, la niebla se fue y vieron un lago azul, rodeado de montañas verdes.",
+      "— ¡Qué bonito! — dijo Carlos. Se sentaron en una piedra y comieron unos bocadillos mirando el lago."
+     ],
+     "glosses": [
+      {
+       "word": "curvas",
+       "reading": "la curva",
+       "meaning": "bend, curve"
+      },
+      {
+       "word": "niebla",
+       "reading": "la niebla",
+       "meaning": "fog"
+      },
+      {
+       "word": "cencerros",
+       "reading": "el cencerro",
+       "meaning": "cowbell"
+      },
+      {
+       "word": "rodeado",
+       "reading": "rodeado",
+       "meaning": "surrounded"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Cómo subieron a los lagos?",
+       "meaning": "How did they go up to the lakes?",
+       "options": [
+        {
+         "text": "En autobús.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "En coche.",
+         "meaning": "By car."
+        },
+        {
+         "text": "A pie.",
+         "meaning": "On foot."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué había cuando llegaron?",
+       "meaning": "What was there when they arrived?",
+       "options": [
+        {
+         "text": "Mucha gente.",
+         "meaning": "Lots of people."
+        },
+        {
+         "text": "Mucha niebla.",
+         "meaning": "Lots of fog."
+        },
+        {
+         "text": "Mucha nieve.",
+         "meaning": "Lots of snow."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué hicieron delante del lago?",
+       "meaning": "What did they do in front of the lake?",
+       "options": [
+        {
+         "text": "Se bañaron.",
+         "meaning": "They swam."
+        },
+        {
+         "text": "Hicieron fotos.",
+         "meaning": "They took photos."
+        },
+        {
+         "text": "Comieron unos bocadillos.",
+         "meaning": "They ate some sandwiches."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Perdidos",
+     "paragraphs": [
+      "Al volver, Carlos quiso tomar otro camino.",
+      "— Por aquí es más corto — dijo.",
+      "Pero después de una hora, el camino terminaba en medio del bosque. No había nadie y el móvil no tenía cobertura.",
+      "— ¿Y ahora qué hacemos? — preguntó Laura.",
+      "En ese momento, llegó un hombre mayor con un perro y un bastón. Se llamaba Manolo y vivía en un pueblo cerca de allí.",
+      "— Esto les pasa a muchos turistas — dijo, y les enseñó el camino correcto. Después los invitó a su casa a tomar un café y a probar el queso de la zona."
+     ],
+     "glosses": [
+      {
+       "word": "cobertura",
+       "reading": "la cobertura",
+       "meaning": "(phone) signal"
+      },
+      {
+       "word": "bastón",
+       "reading": "el bastón",
+       "meaning": "walking stick"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Por qué tomaron otro camino?",
+       "meaning": "Why did they take another path?",
+       "options": [
+        {
+         "text": "Carlos dijo que era más corto.",
+         "meaning": "Carlos said it was shorter."
+        },
+        {
+         "text": "Laura quería ver el bosque.",
+         "meaning": "Laura wanted to see the forest."
+        },
+        {
+         "text": "El otro camino estaba cerrado.",
+         "meaning": "The other path was closed."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Quién los ayudó?",
+       "meaning": "Who helped them?",
+       "options": [
+        {
+         "text": "Una mujer joven.",
+         "meaning": "A young woman."
+        },
+        {
+         "text": "Un hombre mayor.",
+         "meaning": "An older man."
+        },
+        {
+         "text": "Un camarero.",
+         "meaning": "A waiter."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué hicieron en casa de Manolo?",
+       "meaning": "What did they do at Manolo's house?",
+       "options": [
+        {
+         "text": "Cenaron fabada y bebieron sidra.",
+         "meaning": "They had fabada and drank cider."
+        },
+        {
+         "text": "Comieron pescado y descansaron.",
+         "meaning": "They ate fish and rested."
+        },
+        {
+         "text": "Tomaron café y probaron queso.",
+         "meaning": "They had coffee and tried cheese."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "El mar",
+     "paragraphs": [
+      "Los dos últimos días, Laura y Carlos fueron a Gijón, una ciudad junto al mar. La playa era grande y el agua estaba muy fría, pero Laura se bañó igual.",
+      "Por la tarde pasearon por el puerto y comieron pescado fresco. El cielo estaba gris, pero no llovió.",
+      "En el tren de vuelta a Madrid, Laura miraba por la ventana las montañas verdes.",
+      "— ¿Volvemos el año que viene? — preguntó.",
+      "— Sí — dijo Carlos. — Pero esta vez con paraguas."
+     ],
+     "glosses": [
+      {
+       "word": "puerto",
+       "reading": "el puerto",
+       "meaning": "harbour"
+      },
+      {
+       "word": "paraguas",
+       "reading": "el paraguas",
+       "meaning": "umbrella"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Cómo estaba el agua en Gijón?",
+       "meaning": "What was the water like in Gijón?",
+       "options": [
+        {
+         "text": "Muy fría.",
+         "meaning": "Very cold."
+        },
+        {
+         "text": "Muy caliente.",
+         "meaning": "Very hot."
+        },
+        {
+         "text": "Muy sucia.",
+         "meaning": "Very dirty."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué hicieron por la tarde?",
+       "meaning": "What did they do in the afternoon?",
+       "options": [
+        {
+         "text": "Fueron a una sidrería.",
+         "meaning": "They went to a cider bar."
+        },
+        {
+         "text": "Pasearon por el puerto.",
+         "meaning": "They walked around the port."
+        },
+        {
+         "text": "Subieron a las montañas.",
+         "meaning": "They went up into the mountains."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué quiere llevar Carlos la próxima vez?",
+       "meaning": "What does Carlos want to bring next time?",
+       "options": [
+        {
+         "text": "Una chaqueta.",
+         "meaning": "A jacket."
+        },
+        {
+         "text": "Un mapa.",
+         "meaning": "A map."
+        },
+        {
+         "text": "Un paraguas.",
+         "meaning": "An umbrella."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Cangas de Onís",
+    "Covadonga",
+    "Asturias",
+    "Carlos",
+    "Madrid",
+    "Manolo",
+    "Oviedo",
+    "Gijón",
+    "Laura"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "es-b1-timetable",
+   "level": 2,
+   "kind": "info",
+   "title": "Los horarios de España",
+   "paragraphs": [
+    "A muchos extranjeros les sorprenden los horarios de España. Aquí la gente come y cena mucho más tarde que en el resto de Europa.",
+    "La comida, que es la principal del día, suele ser entre las dos y las tres y media. La cena casi nunca empieza antes de las nueve, y en verano puede ser a las diez o más tarde.",
+    "Una de las razones es la hora oficial: España usa la misma hora que Alemania o Polonia, aunque está mucho más al oeste. Por eso, el sol sale y se pone más tarde.",
+    "La famosa siesta, en cambio, es menos común de lo que se piensa. En las ciudades, la mayoría de la gente trabaja por la tarde y no tiene tiempo para dormir. Sin embargo, muchas tiendas pequeñas todavía cierran entre las dos y las cinco.",
+    "Para muchos españoles, cenar tarde con los amigos es una costumbre y una parte importante de la vida social."
+   ],
+   "names": [
+    "España",
+    "Europa",
+    "Alemania",
+    "Polonia"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "¿A qué hora suele ser la comida en España?",
+     "meaning": "When is lunch usually eaten in Spain?",
+     "options": [
+      {
+       "text": "Entre las dos y las tres y media.",
+       "meaning": "Between two and half past three."
+      },
+      {
+       "text": "Entre las doce y la una y media.",
+       "meaning": "Between twelve and half past one."
+      },
+      {
+       "text": "Entre las cinco y las seis y media.",
+       "meaning": "Between five and half past six."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Según el texto, ¿por qué el sol se pone tan tarde?",
+     "meaning": "According to the text, why does the sun set so late?",
+     "options": [
+      {
+       "text": "Porque en España hay mucho sol.",
+       "meaning": "Because Spain has a lot of sun."
+      },
+      {
+       "text": "Porque España usa la misma hora que Alemania.",
+       "meaning": "Because Spain uses the same time as Germany."
+      },
+      {
+       "text": "Porque España está muy al este.",
+       "meaning": "Because Spain is very far east."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué dice el texto de la siesta?",
+     "meaning": "What does the text say about the siesta?",
+     "options": [
+      {
+       "text": "Está prohibida en las oficinas.",
+       "meaning": "It is banned in offices."
+      },
+      {
+       "text": "Todo el mundo la duerme en las ciudades.",
+       "meaning": "Everyone has one in the cities."
+      },
+      {
+       "text": "Es menos común de lo que se piensa.",
+       "meaning": "It is less common than people think."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-b1-camino",
+   "level": 2,
+   "kind": "info",
+   "title": "El Camino de Santiago",
+   "paragraphs": [
+    "El Camino de Santiago es una ruta que lleva a la ciudad de Santiago de Compostela, en Galicia. Desde la Edad Media, miles de personas la recorren a pie.",
+    "Hoy en día, la hacen personas de todo el mundo y por razones muy distintas: unos por motivos religiosos, otros por deporte, por la naturaleza o simplemente para pensar.",
+    "Hay varios caminos, pero el más conocido es el Camino Francés, que empieza en los Pirineos y tiene unos ochocientos kilómetros. Mucha gente solo hace los últimos cien kilómetros.",
+    "Por el camino hay albergues donde los peregrinos pueden dormir por poco dinero. Lo más bonito, dicen muchos, no es llegar, sino conocer a gente durante el viaje."
+   ],
+   "names": [
+    "Camino de Santiago",
+    "Santiago",
+    "Compostela",
+    "Galicia",
+    "Edad Media",
+    "Camino Francés",
+    "Pirineos"
+   ],
+   "glosses": [
+    {
+     "word": "religiosos",
+     "reading": "",
+     "meaning": "religious"
+    },
+    {
+     "word": "recorren",
+     "reading": "",
+     "meaning": "travel along, cover"
+    },
+    {
+     "word": "albergues",
+     "reading": "",
+     "meaning": "hostels"
+    },
+    {
+     "word": "peregrinos",
+     "reading": "",
+     "meaning": "pilgrims"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Adónde lleva el Camino de Santiago?",
+     "meaning": "Where does the Camino de Santiago lead?",
+     "options": [
+      {
+       "text": "A Santiago de Compostela, en Galicia.",
+       "meaning": "To Santiago de Compostela, in Galicia."
+      },
+      {
+       "text": "A los Pirineos, en Francia.",
+       "meaning": "To the Pyrenees, in France."
+      },
+      {
+       "text": "A Madrid, en el centro de España.",
+       "meaning": "To Madrid, in central Spain."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Cuántos kilómetros hace mucha gente?",
+     "meaning": "How many kilometres do many people walk?",
+     "options": [
+      {
+       "text": "Solo los primeros cien.",
+       "meaning": "Only the first hundred."
+      },
+      {
+       "text": "Solo los últimos cien.",
+       "meaning": "Only the last hundred."
+      },
+      {
+       "text": "Los ochocientos completos.",
+       "meaning": "The whole eight hundred."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Según muchos, ¿qué es lo más bonito del camino?",
+     "meaning": "According to many, what is the best part of the Camino?",
+     "options": [
+      {
+       "text": "Llegar a la catedral.",
+       "meaning": "Reaching the cathedral."
+      },
+      {
+       "text": "Dormir en los albergues.",
+       "meaning": "Sleeping in the hostels."
+      },
+      {
+       "text": "Conocer a gente durante el viaje.",
+       "meaning": "Meeting people on the way."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-b1-neighbour",
+   "level": 2,
+   "kind": "story",
+   "title": "La vecina del tercero",
+   "paragraphs": [
+    "Cuando Daniel se mudó a Zaragoza por trabajo, no conocía a nadie. Los vecinos lo saludaban en el ascensor, pero nada más.",
+    "Una tarde de invierno, oyó a alguien llamar a su puerta. Era doña Pilar, la vecina del tercero, una señora de ochenta años. Se le había roto la calefacción y no sabía a quién llamar. La situación era seria, porque hacía mucho frío.",
+    "Daniel no sabía mucho de calefacciones, pero buscó el teléfono de un técnico e incluso se quedó con ella hasta que llegó. Mientras esperaban, doña Pilar le contó historias del barrio de cuando era joven.",
+    "Desde entonces, ambos tienen una relación muy especial. Daniel le sube la compra los sábados y ella, para agradecérselo, le prepara croquetas. Hace poco, doña Pilar le presentó a su nieta. Daniel dice que ahora Zaragoza ya es su casa."
+   ],
+   "names": [
+    "Daniel",
+    "Zaragoza",
+    "Pilar"
+   ],
+   "glosses": [
+    {
+     "word": "calefacción",
+     "reading": "",
+     "meaning": "heating"
+    },
+    {
+     "word": "calefacciones",
+     "reading": "",
+     "meaning": "heating systems"
+    },
+    {
+     "word": "croquetas",
+     "reading": "",
+     "meaning": "croquettes"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Por qué llamó doña Pilar a la puerta de Daniel?",
+     "meaning": "Why did Doña Pilar knock on Daniel's door?",
+     "options": [
+      {
+       "text": "Se le había roto la calefacción.",
+       "meaning": "Her heating had broken."
+      },
+      {
+       "text": "Había perdido las llaves.",
+       "meaning": "She had lost her keys."
+      },
+      {
+       "text": "Se sentía mal.",
+       "meaning": "She felt ill."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Qué hizo Daniel?",
+     "meaning": "What did Daniel do?",
+     "options": [
+      {
+       "text": "Arregló la calefacción él solo.",
+       "meaning": "He fixed the heating himself."
+      },
+      {
+       "text": "Llamó a un técnico y esperó con ella.",
+       "meaning": "He called a technician and waited with her."
+      },
+      {
+       "text": "La llevó a casa de su nieta.",
+       "meaning": "He took her to her granddaughter's."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué hace Daniel los sábados?",
+     "meaning": "What does Daniel do on Saturdays?",
+     "options": [
+      {
+       "text": "Le prepara croquetas.",
+       "meaning": "He makes her croquettes."
+      },
+      {
+       "text": "Sale con su nieta.",
+       "meaning": "He goes out with her granddaughter."
+      },
+      {
+       "text": "Le sube la compra.",
+       "meaning": "He carries her shopping up."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-b1-return",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Quiero devolver esto",
+   "paragraphs": [
+    "— Buenos días. Quería devolver esta chaqueta. La compré la semana pasada.",
+    "— Buenos días. ¿Hay algún problema?",
+    "— Sí, la lavé una vez, como dice la etiqueta, y se ha roto la cremallera.",
+    "— Vaya, lo siento mucho. ¿Tiene el tique de compra?",
+    "— Sí, aquí está.",
+    "— Perfecto. Puedo cambiársela por otra igual o devolverle el dinero. ¿Qué prefiere?",
+    "— Si tienen otra en la misma talla, prefiero cambiarla. Me gusta mucho el color.",
+    "— Un momento, voy a mirar en el almacén... Sí, queda una de su talla.",
+    "— Estupendo. ¿Puedo probármela?",
+    "— Claro, los probadores están al fondo a la derecha."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "etiqueta",
+     "reading": "",
+     "meaning": "label"
+    },
+    {
+     "word": "cremallera",
+     "reading": "",
+     "meaning": "zip"
+    },
+    {
+     "word": "tique",
+     "reading": "",
+     "meaning": "receipt"
+    },
+    {
+     "word": "almacén",
+     "reading": "",
+     "meaning": "stockroom"
+    },
+    {
+     "word": "probadores",
+     "reading": "",
+     "meaning": "fitting rooms"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Qué problema tiene la chaqueta?",
+     "meaning": "What is wrong with the jacket?",
+     "options": [
+      {
+       "text": "Se ha roto la cremallera.",
+       "meaning": "The zip has broken."
+      },
+      {
+       "text": "Es de otra talla.",
+       "meaning": "It is the wrong size."
+      },
+      {
+       "text": "Ha perdido el color.",
+       "meaning": "The colour has faded."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Qué prefiere hacer con la chaqueta?",
+     "meaning": "What does the customer prefer to do with the jacket?",
+     "options": [
+      {
+       "text": "Recuperar el dinero.",
+       "meaning": "To get the money back."
+      },
+      {
+       "text": "Cambiarla por otra igual.",
+       "meaning": "To exchange it for the same one."
+      },
+      {
+       "text": "Comprar una de otro color.",
+       "meaning": "To buy one in another colour."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Dónde están los probadores?",
+     "meaning": "Where are the fitting rooms?",
+     "options": [
+      {
+       "text": "A la entrada, a la izquierda.",
+       "meaning": "At the entrance, on the left."
+      },
+      {
+       "text": "En el almacén.",
+       "meaning": "In the stockroom."
+      },
+      {
+       "text": "Al fondo a la derecha.",
+       "meaning": "At the back on the right."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-b1-volunteer",
+   "level": 2,
+   "kind": "story",
+   "title": "Los sábados en el comedor",
+   "paragraphs": [
+    "Hace dos años, Irene perdió su trabajo y pasó unos meses muy difíciles. Una amiga le propuso dedicar los sábados a ayudar en un comedor social de su barrio, en Bilbao.",
+    "Al principio, Irene no estaba segura. Pensaba que no tenía nada que ofrecer. Pero el primer sábado tuvo la sensación de que allí era útil y descubrió que había muchas cosas que hacer: cortar verduras, poner las mesas, servir la comida y, sobre todo, escuchar.",
+    "Allí conoció a personas de todas las edades y de muchos países. Algunas solo necesitaban un plato caliente; otras, alguien de confianza con quien hablar.",
+    "Ahora Irene tiene un nuevo trabajo, pero sigue yendo al comedor todos los sábados. «Fui a ayudar», dice, «pero en realidad ellos me ayudaron más a mí»."
+   ],
+   "names": [
+    "Irene",
+    "Bilbao"
+   ],
+   "glosses": [
+    {
+     "word": "comedor social",
+     "reading": "",
+     "meaning": "soup kitchen"
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Por qué pasó Irene unos meses difíciles?",
+     "meaning": "Why did Irene have some difficult months?",
+     "options": [
+      {
+       "text": "Perdió su trabajo.",
+       "meaning": "She lost her job."
+      },
+      {
+       "text": "Se mudó a Bilbao.",
+       "meaning": "She moved to Bilbao."
+      },
+      {
+       "text": "Estuvo enferma.",
+       "meaning": "She was ill."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "¿Quién le propuso ayudar en el comedor?",
+     "meaning": "Who suggested she help at the soup kitchen?",
+     "options": [
+      {
+       "text": "Su madre.",
+       "meaning": "Her mother."
+      },
+      {
+       "text": "Una amiga.",
+       "meaning": "A friend."
+      },
+      {
+       "text": "Un vecino.",
+       "meaning": "A neighbour."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "¿Qué hace Irene ahora?",
+     "meaning": "What does Irene do now?",
+     "options": [
+      {
+       "text": "Ya no va al comedor.",
+       "meaning": "She no longer goes to the soup kitchen."
+      },
+      {
+       "text": "Trabaja en el comedor todos los días.",
+       "meaning": "She works at the soup kitchen every day."
+      },
+      {
+       "text": "Tiene trabajo y sigue yendo los sábados.",
+       "meaning": "She has a job and still goes on Saturdays."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "es-b1-fallas",
+   "level": 2,
+   "kind": "story",
+   "title": "Las Fallas de Valencia",
+   "chapters": [
+    {
+     "title": "Una ciudad diferente",
+     "paragraphs": [
+      "Hannah es alemana y vive en Valencia desde hace seis meses. Trabaja en una empresa de turismo y comparte piso con Marc, un chico de Valencia muy simpático.",
+      "A principios de marzo, Hannah notó que la ciudad estaba cambiando: había luces de colores en las calles y ruido de petardos a todas horas. Hacia el quince de marzo, en muchas plazas y cruces de calles aparecieron enormes figuras de madera y cartón: personas, animales, políticos famosos, todos muy grandes y muy graciosos.",
+      "— ¿Qué es todo esto? — le preguntó a Marc.",
+      "— Son las fallas — respondió él, con los ojos brillantes. — Prepárate. Durante unos días, Valencia se vuelve loca."
+     ],
+     "glosses": [
+      {
+       "word": "petardos",
+       "reading": "el petardo",
+       "meaning": "firecracker"
+      },
+      {
+       "word": "cruces",
+       "reading": "el cruce",
+       "meaning": "crossroads"
+      },
+      {
+       "word": "cartón",
+       "reading": "el cartón",
+       "meaning": "cardboard"
+      },
+      {
+       "word": "graciosos",
+       "reading": "gracioso",
+       "meaning": "funny"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Dónde trabaja Hannah?",
+       "meaning": "Where does Hannah work?",
+       "options": [
+        {
+         "text": "En una empresa de turismo.",
+         "meaning": "At a tourism company."
+        },
+        {
+         "text": "En una escuela de idiomas.",
+         "meaning": "At a language school."
+        },
+        {
+         "text": "En un restaurante.",
+         "meaning": "In a restaurant."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué notó Hannah a principios de marzo?",
+       "meaning": "What did Hannah notice in early March?",
+       "options": [
+        {
+         "text": "Llovía mucho.",
+         "meaning": "It rained a lot."
+        },
+        {
+         "text": "Había luces y ruido de petardos.",
+         "meaning": "There were lights and firecracker noise."
+        },
+        {
+         "text": "Las tiendas estaban cerradas.",
+         "meaning": "The shops were closed."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿De qué son las figuras enormes?",
+       "meaning": "What are the huge figures made of?",
+       "options": [
+        {
+         "text": "De piedra y metal.",
+         "meaning": "Stone and metal."
+        },
+        {
+         "text": "De papel y plástico.",
+         "meaning": "Paper and plastic."
+        },
+        {
+         "text": "De madera y cartón.",
+         "meaning": "Wood and cardboard."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La mascletà",
+     "paragraphs": [
+      "Del quince al diecinueve de marzo, la ciudad no duerme. Pero la fiesta empieza antes: desde el uno de marzo, cada día a las dos de la tarde, hay una mascletà en la plaza del Ayuntamiento.",
+      "— Tienes que vivirlo al menos una vez — dijo Marc.",
+      "La plaza estaba llena de gente. Hacía calor y todos esperaban con atención. Según Marc, cada mascletà tiene su propia personalidad, y mucha gente de Valencia no se pierde ni una. A las dos en punto empezó: un ruido enorme, como una tormenta, durante casi diez minutos. El suelo temblaba. Hannah sentía el sonido incluso en el pecho.",
+      "Cuando terminó, toda la plaza gritó de alegría. Hannah se quedó sin palabras.",
+      "Marc la miraba, orgulloso.",
+      "— No son fuegos artificiales para ver — explicó, riendo. — En realidad son para escuchar y sentir."
+     ],
+     "glosses": [
+      {
+       "word": "Ayuntamiento",
+       "reading": "el ayuntamiento",
+       "meaning": "town hall"
+      },
+      {
+       "word": "tormenta",
+       "reading": "la tormenta",
+       "meaning": "storm"
+      },
+      {
+       "word": "temblaba",
+       "reading": "temblar",
+       "meaning": "to shake"
+      },
+      {
+       "word": "pecho",
+       "reading": "el pecho",
+       "meaning": "chest"
+      },
+      {
+       "word": "artificiales",
+       "reading": "artificial",
+       "meaning": "artificial (fuegos artificiales: fireworks)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿A qué hora es la mascletà?",
+       "meaning": "What time is the mascletà?",
+       "options": [
+        {
+         "text": "A las dos de la tarde.",
+         "meaning": "At two in the afternoon."
+        },
+        {
+         "text": "A las doce de la noche.",
+         "meaning": "At midnight."
+        },
+        {
+         "text": "A las ocho de la tarde.",
+         "meaning": "At eight in the evening."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Cuánto dura la mascletà?",
+       "meaning": "How long does the mascletà last?",
+       "options": [
+        {
+         "text": "Casi una hora.",
+         "meaning": "Almost an hour."
+        },
+        {
+         "text": "Casi diez minutos.",
+         "meaning": "Almost ten minutes."
+        },
+        {
+         "text": "Casi dos minutos.",
+         "meaning": "Almost two minutes."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Según Marc, ¿para qué es la mascletà?",
+       "meaning": "According to Marc, what is the mascletà for?",
+       "options": [
+        {
+         "text": "Para ver los colores.",
+         "meaning": "For seeing the colours."
+        },
+        {
+         "text": "Para bailar en la plaza.",
+         "meaning": "For dancing in the square."
+        },
+        {
+         "text": "Para escuchar y sentir.",
+         "meaning": "For hearing and feeling."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Flores para la Virgen",
+     "paragraphs": [
+      "Los días diecisiete y dieciocho, miles de falleros y falleras caminan por la ciudad con trajes tradicionales. Las mujeres llevan vestidos de seda muy elegantes y un peinado especial.",
+      "Marc invitó a Hannah a ver la Ofrenda con su abuela Pepa, que había sido fallera de joven.",
+      "Cada persona lleva un ramo de flores hasta la plaza de la Virgen. Allí, unos hombres colocan las flores en una gran figura de madera. Poco a poco, con miles de flores de colores, se forma el manto de la Virgen, con un dibujo diferente cada año.",
+      "La abuela Pepa lloraba de emoción.",
+      "— Cada año lloro — le dijo a Hannah. — Y cada año me parece más bonito."
+     ],
+     "glosses": [
+      {
+       "word": "seda",
+       "reading": "la seda",
+       "meaning": "silk"
+      },
+      {
+       "word": "peinado",
+       "reading": "el peinado",
+       "meaning": "hairstyle"
+      },
+      {
+       "word": "Ofrenda",
+       "reading": "la ofrenda",
+       "meaning": "offering (of flowers)"
+      },
+      {
+       "word": "ramo",
+       "reading": "el ramo",
+       "meaning": "bunch, bouquet"
+      },
+      {
+       "word": "manto",
+       "reading": "el manto",
+       "meaning": "mantle, cloak"
+      },
+      {
+       "word": "Virgen",
+       "reading": "la Virgen",
+       "meaning": "the Virgin Mary"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Con quién vio Hannah la Ofrenda?",
+       "meaning": "Who did Hannah watch the Ofrenda with?",
+       "options": [
+        {
+         "text": "Con Marc y su abuela Pepa.",
+         "meaning": "With Marc and his grandmother Pepa."
+        },
+        {
+         "text": "Con Marc y su madre.",
+         "meaning": "With Marc and his mother."
+        },
+        {
+         "text": "Con unas compañeras de trabajo.",
+         "meaning": "With some work colleagues."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué lleva cada persona a la plaza?",
+       "meaning": "What does each person carry to the square?",
+       "options": [
+        {
+         "text": "Una vela.",
+         "meaning": "A candle."
+        },
+        {
+         "text": "Un ramo de flores.",
+         "meaning": "A bunch of flowers."
+        },
+        {
+         "text": "Una figura pequeña.",
+         "meaning": "A small figure."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué hacía la abuela Pepa?",
+       "meaning": "What was Grandma Pepa doing?",
+       "options": [
+        {
+         "text": "Bailaba con los falleros.",
+         "meaning": "She was dancing with the falleros."
+        },
+        {
+         "text": "Cantaba una canción.",
+         "meaning": "She was singing a song."
+        },
+        {
+         "text": "Lloraba de emoción.",
+         "meaning": "She was crying with emotion."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "El ninot indultado",
+     "paragraphs": [
+      "Hannah aprendió que cada falla está formada por muchas figuras, grandes y pequeñas, que se llaman ninots. Muchas de ellas se ríen de los políticos, de los famosos o de los problemas de la sociedad.",
+      "Antes de la fiesta, cada falla lleva un ninot a una exposición y la gente vota por su favorito. El ganador, el ninot indultado, se salva del fuego y se guarda en un museo.",
+      "Marc la llevó al Museo Fallero. Allí había ninots de muchos años: una abuela con su gato, unos niños comiendo churros, un señor durmiendo en el sofá.",
+      "— Mira este — dijo Marc. — Es de cuando yo nací.",
+      "— ¿Y todas las otras figuras? — preguntó Hannah.",
+      "Marc sonrió. — Eso lo verás el diecinueve por la noche."
+     ],
+     "glosses": [
+      {
+       "word": "indultado",
+       "reading": "indultado",
+       "meaning": "pardoned, spared"
+      },
+      {
+       "word": "exposición",
+       "reading": "la exposición",
+       "meaning": "exhibition"
+      },
+      {
+       "word": "vota",
+       "reading": "votar",
+       "meaning": "to vote"
+      },
+      {
+       "word": "churros",
+       "reading": "el churro",
+       "meaning": "churro (fried dough)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Cómo se llaman las figuras de una falla?",
+       "meaning": "What are the figures of a falla called?",
+       "options": [
+        {
+         "text": "Ninots.",
+         "meaning": "Ninots."
+        },
+        {
+         "text": "Falleros.",
+         "meaning": "Falleros."
+        },
+        {
+         "text": "Mascletàs.",
+         "meaning": "Mascletàs."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué pasa con el ninot indultado?",
+       "meaning": "What happens to the pardoned ninot?",
+       "options": [
+        {
+         "text": "Se quema el primero.",
+         "meaning": "It is burned first."
+        },
+        {
+         "text": "Se guarda en un museo.",
+         "meaning": "It is kept in a museum."
+        },
+        {
+         "text": "Se vende a un turista.",
+         "meaning": "It is sold to a tourist."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Adónde llevó Marc a Hannah?",
+       "meaning": "Where did Marc take Hannah?",
+       "options": [
+        {
+         "text": "A una exposición de cuadros.",
+         "meaning": "To a painting exhibition."
+        },
+        {
+         "text": "Al taller de su barrio.",
+         "meaning": "To his neighbourhood's workshop."
+        },
+        {
+         "text": "Al Museo Fallero.",
+         "meaning": "To the Fallas Museum."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La cremà",
+     "paragraphs": [
+      "La noche del diecinueve, el día de San José, todas las fallas de la ciudad se queman. Es la cremà.",
+      "Hannah y Marc estaban delante de la falla de su barrio. Los bomberos mojaban las casas de alrededor con agua. A medianoche, apagaron las luces de la calle y la fallera mayor del barrio encendió el fuego.",
+      "En pocos minutos, la enorme figura se convirtió en una montaña de llamas. Hacía tanto calor que tuvieron que dar unos pasos atrás. Algunos falleros lloraban, incluso los más fuertes: habían trabajado todo el año en aquella falla y estaban orgullosos de ella.",
+      "— ¿No es triste? — preguntó Hannah. — Tanto trabajo para nada.",
+      "— En realidad no es para nada — dijo Marc. — Es un sentimiento difícil de explicar. El fuego lo limpia todo. Mañana empezamos la falla del año que viene.",
+      "Hannah miró el fuego un rato en silencio. Sentía pena y felicidad a la vez. Ya sabía que el próximo marzo no se iría de Valencia por nada del mundo."
+     ],
+     "glosses": [
+      {
+       "word": "bomberos",
+       "reading": "el bombero",
+       "meaning": "firefighter"
+      },
+      {
+       "word": "mojaban",
+       "reading": "mojar",
+       "meaning": "to wet"
+      },
+      {
+       "word": "llamas",
+       "reading": "la llama",
+       "meaning": "flame"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Qué pasa la noche del diecinueve?",
+       "meaning": "What happens on the night of the nineteenth?",
+       "options": [
+        {
+         "text": "Se queman las fallas.",
+         "meaning": "The fallas are burned."
+        },
+        {
+         "text": "Hay una mascletà.",
+         "meaning": "There is a mascletà."
+        },
+        {
+         "text": "Se hace la Ofrenda.",
+         "meaning": "The Ofrenda takes place."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Quién encendió el fuego?",
+       "meaning": "Who lit the fire?",
+       "options": [
+        {
+         "text": "Un bombero.",
+         "meaning": "A firefighter."
+        },
+        {
+         "text": "La fallera mayor del barrio.",
+         "meaning": "The neighbourhood's fallera mayor."
+        },
+        {
+         "text": "Marc.",
+         "meaning": "Marc."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué decidió Hannah?",
+       "meaning": "What did Hannah decide?",
+       "options": [
+        {
+         "text": "Pasar el próximo marzo en Alemania.",
+         "meaning": "To spend next March in Germany."
+        },
+        {
+         "text": "No ver nunca más la cremà.",
+         "meaning": "Never to watch the cremà again."
+        },
+        {
+         "text": "No irse de Valencia el próximo marzo.",
+         "meaning": "Not to leave Valencia next March."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "San José",
+    "Valencia",
+    "falleras",
+    "falleros",
+    "mascletà",
+    "Fallero",
+    "fallera",
+    "fallero",
+    "Hannah",
+    "fallas",
+    "ninots",
+    "cremà",
+    "falla",
+    "ninot",
+    "Marc",
+    "Pepa"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "es-b1-salamanca",
+   "level": 2,
+   "kind": "story",
+   "title": "Un año en Salamanca",
+   "chapters": [
+    {
+     "title": "La llegada",
+     "paragraphs": [
+      "Giulia estudia Historia en la Universidad de Bolonia, en Italia. Este año ha conseguido una beca Erasmus para estudiar un curso completo en la Universidad de Salamanca, una de las más antiguas de Europa.",
+      "Llegó a principios de septiembre con dos maletas y muy poco español. Iba a vivir con una señora mayor, doña Carmen, que alquilaba una habitación a estudiantes desde hacía veinte años.",
+      "Doña Carmen la recibió con un abrazo y un plato de lentejas.",
+      "— Aquí se come bien — le dijo. — Con hambre no se puede estudiar.",
+      "Por la noche, Giulia llamó a su madre: — Mamá, creo que he encontrado una segunda abuela."
+     ],
+     "glosses": [
+      {
+       "word": "beca",
+       "reading": "la beca",
+       "meaning": "grant, scholarship"
+      },
+      {
+       "word": "lentejas",
+       "reading": "la lenteja",
+       "meaning": "lentil"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Dónde estudia Giulia en Italia?",
+       "meaning": "Where does Giulia study in Italy?",
+       "options": [
+        {
+         "text": "En Bolonia.",
+         "meaning": "In Bologna."
+        },
+        {
+         "text": "En Roma.",
+         "meaning": "In Rome."
+        },
+        {
+         "text": "En Milán.",
+         "meaning": "In Milan."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Con quién va a vivir?",
+       "meaning": "Who is she going to live with?",
+       "options": [
+        {
+         "text": "Con otras estudiantes.",
+         "meaning": "With other students."
+        },
+        {
+         "text": "Con una señora mayor.",
+         "meaning": "With an older lady."
+        },
+        {
+         "text": "Con una familia con niños.",
+         "meaning": "With a family with children."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué le dio doña Carmen al llegar?",
+       "meaning": "What did Doña Carmen give her when she arrived?",
+       "options": [
+        {
+         "text": "Un mapa y unas llaves.",
+         "meaning": "A map and some keys."
+        },
+        {
+         "text": "Un café y un pastel.",
+         "meaning": "A coffee and a cake."
+        },
+        {
+         "text": "Un abrazo y un plato de lentejas.",
+         "meaning": "A hug and a plate of lentils."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La rana",
+     "paragraphs": [
+      "El primer día de clase, Giulia fue a la universidad con otros estudiantes Erasmus. En la puerta del edificio más antiguo, había un grupo de turistas mirando hacia arriba.",
+      "— ¿Qué buscan? — le preguntó Giulia a un chico que estaba a su lado. Se llamaba Álvaro y era de Salamanca.",
+      "— La rana — respondió él. — En la fachada hay una rana pequeña de piedra, encima de una calavera. Según la tradición, si logras encontrarla sin ayuda, aprobarás todos tus exámenes.",
+      "Giulia miró durante diez minutos, pero no logró verla. Tal vez era una broma.",
+      "— Tranquila — dijo Álvaro. — Yo tardé dos años en encontrarla. Y aprobé de todas maneras."
+     ],
+     "glosses": [
+      {
+       "word": "rana",
+       "reading": "la rana",
+       "meaning": "frog"
+      },
+      {
+       "word": "fachada",
+       "reading": "la fachada",
+       "meaning": "front (of a building)"
+      },
+      {
+       "word": "calavera",
+       "reading": "la calavera",
+       "meaning": "skull"
+      },
+      {
+       "word": "aprobarás",
+       "reading": "aprobar",
+       "meaning": "to pass (an exam)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Qué buscaban los turistas?",
+       "meaning": "What were the tourists looking for?",
+       "options": [
+        {
+         "text": "Una rana de piedra.",
+         "meaning": "A stone frog."
+        },
+        {
+         "text": "Una puerta antigua.",
+         "meaning": "An old door."
+        },
+        {
+         "text": "Un gato de piedra.",
+         "meaning": "A stone cat."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Según la tradición, ¿qué pasa si la encuentras sin ayuda?",
+       "meaning": "According to tradition, what happens if you find it without help?",
+       "options": [
+        {
+         "text": "Vuelves a Salamanca.",
+         "meaning": "You come back to Salamanca."
+        },
+        {
+         "text": "Apruebas todos tus exámenes.",
+         "meaning": "You pass all your exams."
+        },
+        {
+         "text": "Tienes buena suerte en el amor.",
+         "meaning": "You have good luck in love."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Cuánto tardó Álvaro en encontrarla?",
+       "meaning": "How long did Álvaro take to find it?",
+       "options": [
+        {
+         "text": "Diez minutos.",
+         "meaning": "Ten minutes."
+        },
+        {
+         "text": "Un mes.",
+         "meaning": "A month."
+        },
+        {
+         "text": "Dos años.",
+         "meaning": "Two years."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La Plaza Mayor",
+     "paragraphs": [
+      "Por las tardes, después de clase, Giulia quedaba con Álvaro y otros amigos en la Plaza Mayor. Es una plaza enorme y cuadrada, rodeada de edificios de piedra dorada, con cafés en todos los lados.",
+      "Allí se sentaban en el suelo, hablaban de todo y practicaban idiomas: Giulia les enseñaba italiano y ellos la ayudaban con el español. Poco a poco, empezó a entender incluso las bromas y a contestar más rápido.",
+      "Por la noche, cuando se encendían las luces, la piedra de la plaza parecía de oro. Giulia hacía fotos casi todos los días.",
+      "— ¿No te cansas de hacer fotos de lo mismo? — le preguntó Álvaro.",
+      "— En realidad nunca es lo mismo — contestó ella. — Cada día la luz es distinta."
+     ],
+     "glosses": [
+      {
+       "word": "cuadrada",
+       "reading": "cuadrado",
+       "meaning": "square"
+      },
+      {
+       "word": "dorada",
+       "reading": "dorado",
+       "meaning": "golden"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Dónde quedaba Giulia con sus amigos?",
+       "meaning": "Where did Giulia meet her friends?",
+       "options": [
+        {
+         "text": "En la Plaza Mayor.",
+         "meaning": "In the Plaza Mayor."
+        },
+        {
+         "text": "En la biblioteca.",
+         "meaning": "In the library."
+        },
+        {
+         "text": "En casa de doña Carmen.",
+         "meaning": "At Doña Carmen's house."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué hacían allí?",
+       "meaning": "What did they do there?",
+       "options": [
+        {
+         "text": "Estudiaban historia.",
+         "meaning": "They studied history."
+        },
+        {
+         "text": "Practicaban idiomas.",
+         "meaning": "They practised languages."
+        },
+        {
+         "text": "Jugaban a las cartas.",
+         "meaning": "They played cards."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Por qué hacía Giulia fotos casi todos los días?",
+       "meaning": "Why did Giulia take photos almost every day?",
+       "options": [
+        {
+         "text": "Quería enviarlas a su madre.",
+         "meaning": "She wanted to send them to her mother."
+        },
+        {
+         "text": "Era para una clase de la universidad.",
+         "meaning": "It was for a university class."
+        },
+        {
+         "text": "La luz era distinta cada día.",
+         "meaning": "The light was different every day."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Invierno castellano",
+     "paragraphs": [
+      "En diciembre llegó el frío. Salamanca está en una meseta alta y, en invierno, las mañanas son heladas. Una mañana hizo siete grados bajo cero.",
+      "Giulia no estaba preparada. En Bolonia también hace frío, pero no así. Doña Carmen le prestó un abrigo enorme que había sido de su marido y le preparó una sopa de ajo: pan, ajo, huevo y jamón.",
+      "— Esto lo cura todo — le dijo.",
+      "En Navidad, Giulia no volvió a Italia. Celebró la noche del veinticuatro con doña Carmen, su hija y los nietos. Cantaron villancicos y comieron turrón hasta tarde. Giulia se sintió parte de la familia."
+     ],
+     "glosses": [
+      {
+       "word": "meseta",
+       "reading": "la meseta",
+       "meaning": "plateau"
+      },
+      {
+       "word": "heladas",
+       "reading": "helado",
+       "meaning": "freezing"
+      },
+      {
+       "word": "villancicos",
+       "reading": "el villancico",
+       "meaning": "Christmas carol"
+      },
+      {
+       "word": "turrón",
+       "reading": "el turrón",
+       "meaning": "turrón (nougat)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Qué le prestó doña Carmen a Giulia?",
+       "meaning": "What did Doña Carmen lend Giulia?",
+       "options": [
+        {
+         "text": "Un abrigo de su marido.",
+         "meaning": "A coat of her husband's."
+        },
+        {
+         "text": "Una bufanda de su hija.",
+         "meaning": "A scarf of her daughter's."
+        },
+        {
+         "text": "Unas botas de su nieto.",
+         "meaning": "Some boots of her grandson's."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué sopa le preparó?",
+       "meaning": "What soup did she make her?",
+       "options": [
+        {
+         "text": "Sopa de pescado.",
+         "meaning": "Fish soup."
+        },
+        {
+         "text": "Sopa de ajo.",
+         "meaning": "Garlic soup."
+        },
+        {
+         "text": "Sopa de lentejas.",
+         "meaning": "Lentil soup."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Dónde pasó Giulia la Navidad?",
+       "meaning": "Where did Giulia spend Christmas?",
+       "options": [
+        {
+         "text": "En Bolonia con su madre.",
+         "meaning": "In Bologna with her mother."
+        },
+        {
+         "text": "En Madrid con Álvaro.",
+         "meaning": "In Madrid with Álvaro."
+        },
+        {
+         "text": "En Salamanca con doña Carmen.",
+         "meaning": "In Salamanca with Doña Carmen."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La despedida",
+     "paragraphs": [
+      "El curso pasó muy rápido. En junio, Giulia aprobó todos los exámenes, y además en español.",
+      "La última semana, Álvaro la llevó de nuevo a ver la fachada de la universidad.",
+      "— Inténtalo otra vez — le dijo.",
+      "Giulia miró con calma, piedra por piedra. Y de repente la vio: una rana pequeña sobre una calavera.",
+      "— ¡La he encontrado! — gritó.",
+      "— Demasiado tarde — dijo Álvaro, riendo. — Ya has aprobado.",
+      "El día que se fue, doña Carmen le dio una bolsa con bocadillos para el viaje y lloró un poco. Giulia le prometió volver cada año. En el autobús, miró por última vez las torres de Salamanca y pensó que se llevaba mucho más que un año de estudios."
+     ],
+     "glosses": [
+      {
+       "word": "aprobó",
+       "reading": "aprobar",
+       "meaning": "to pass (an exam)"
+      },
+      {
+       "word": "fachada",
+       "reading": "la fachada",
+       "meaning": "front (of a building)"
+      },
+      {
+       "word": "rana",
+       "reading": "la rana",
+       "meaning": "frog"
+      },
+      {
+       "word": "calavera",
+       "reading": "la calavera",
+       "meaning": "skull"
+      }
+     ],
+     "questions": [
+      {
+       "question": "¿Qué pasó en junio?",
+       "meaning": "What happened in June?",
+       "options": [
+        {
+         "text": "Giulia aprobó todos los exámenes.",
+         "meaning": "Giulia passed all her exams."
+        },
+        {
+         "text": "Giulia suspendió un examen.",
+         "meaning": "Giulia failed one exam."
+        },
+        {
+         "text": "Giulia empezó un curso nuevo.",
+         "meaning": "Giulia started a new course."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "¿Qué encontró Giulia la última semana?",
+       "meaning": "What did Giulia find in the last week?",
+       "options": [
+        {
+         "text": "Una puerta secreta.",
+         "meaning": "A secret door."
+        },
+        {
+         "text": "La rana de la fachada.",
+         "meaning": "The frog on the façade."
+        },
+        {
+         "text": "Un libro antiguo.",
+         "meaning": "An old book."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "¿Qué le dio doña Carmen para el viaje?",
+       "meaning": "What did Doña Carmen give her for the journey?",
+       "options": [
+        {
+         "text": "Un abrigo.",
+         "meaning": "A coat."
+        },
+        {
+         "text": "Turrón.",
+         "meaning": "Turrón (nougat)."
+        },
+        {
+         "text": "Bocadillos.",
+         "meaning": "Sandwiches."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Plaza Mayor",
+    "Salamanca",
+    "Bolonia",
+    "Erasmus",
+    "Carmen",
+    "Europa",
+    "Giulia",
+    "Italia",
+    "Álvaro"
+   ],
+   "glosses": []
+  }
+ ]
+}

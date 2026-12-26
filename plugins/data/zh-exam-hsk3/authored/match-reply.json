@@ -1,0 +1,418 @@
+[
+	{
+		"id": "hsk3-match-reply-0001",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["没关系，我也刚到。", "不是，那是我哥哥的。", "好的，我下午给他打电话。", "太好了！我们几点出发？", "不用了，我自己能拿。", "我觉得有点儿冷，你把门关上吧。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0001-1", "stem": "对不起，路上车太多，我来晚了。", "answer": 0, "explanation": {"en": "An apology for being late is answered with 没关系 (\"no problem\")."}},
+			{"id": "hsk3-match-reply-0001-2", "stem": "这辆自行车是你的吗？", "answer": 1, "explanation": {"en": "A yes/no question about whose bike it is: \"No, it's my older brother's.\""}},
+			{"id": "hsk3-match-reply-0001-3", "stem": "明天天气不错，我们去爬山吧。", "answer": 3, "explanation": {"en": "A suggestion to go hiking is welcomed with \"Great! What time do we leave?\""}},
+			{"id": "hsk3-match-reply-0001-4", "stem": "你的东西太多了，我帮你拿吧。", "answer": 4, "explanation": {"en": "An offer to help carry things is turned down politely: \"No need, I can carry them myself.\""}},
+			{"id": "hsk3-match-reply-0001-5", "stem": "王经理让你给他回个电话。", "answer": 2, "explanation": {"en": "A message to call the manager back is answered with \"OK, I'll call him this afternoon.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0002",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我已经吃过了，你们去吧。", "在桌子上，你自己找一下。", "他病了，今天在家休息。", "还没有，我打算周末去买。", "坐地铁吧，比打车快多了。", "一共八十五块。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0002-1", "stem": "你看见我的手机了吗？", "answer": 1, "explanation": {"en": "\"Have you seen my phone?\" is answered with where it is: \"On the table.\""}},
+			{"id": "hsk3-match-reply-0002-2", "stem": "小李今天怎么没来上班？", "answer": 2, "explanation": {"en": "怎么没来 asks why he didn't come; the reason is that he is ill."}},
+			{"id": "hsk3-match-reply-0002-3", "stem": "我们怎么去机场？", "answer": 4, "explanation": {"en": "怎么去 asks how to get there: \"Take the underground, it's much faster than a taxi.\""}},
+			{"id": "hsk3-match-reply-0002-4", "stem": "你的新电脑买了吗？", "answer": 3, "explanation": {"en": "\"Have you bought the new computer?\" — \"Not yet, I plan to buy it at the weekend.\""}},
+			{"id": "hsk3-match-reply-0002-5", "stem": "我们去吃饭，你一起来吗？", "answer": 0, "explanation": {"en": "An invitation to eat together is declined because the speaker has already eaten."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0003",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["对，我昨天刚到北京。", "八点半，你别迟到。", "不太远，走路十分钟就到。", "没问题，你什么时候要？", "我也不知道，你问问老师吧。", "谢谢，这是我妈妈送给我的。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0003-1", "stem": "你来北京了？什么时候到的？", "answer": 0, "explanation": {"en": "The question asks when he arrived in Beijing: \"Yes, I only arrived yesterday.\""}},
+			{"id": "hsk3-match-reply-0003-2", "stem": "明天的会几点开始？", "answer": 1, "explanation": {"en": "几点 asks the time: \"Half past eight, don't be late.\""}},
+			{"id": "hsk3-match-reply-0003-3", "stem": "你的手表真漂亮！", "answer": 5, "explanation": {"en": "A compliment on the watch is answered with thanks and where it came from."}},
+			{"id": "hsk3-match-reply-0003-4", "stem": "能把你的词典借我用一下吗？", "answer": 3, "explanation": {"en": "A request to borrow the dictionary: \"No problem, when do you need it?\""}},
+			{"id": "hsk3-match-reply-0003-5", "stem": "你家离学校远吗？", "answer": 2, "explanation": {"en": "远吗 asks the distance: \"Not very far, ten minutes on foot.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0004",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我觉得蓝色的更好看。", "好啊，我正想休息一下。", "我在超市，马上就回家。", "因为他生病了。", "他是我们公司新来的经理。", "我已经买好了。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0004-1", "stem": "你现在在哪儿呢？", "answer": 2, "explanation": {"en": "在哪儿 asks where: \"I'm at the supermarket, I'll be home soon.\""}},
+			{"id": "hsk3-match-reply-0004-2", "stem": "站在门口的那个人是谁？", "answer": 4, "explanation": {"en": "是谁 asks who the man is: \"Our company's new manager.\""}},
+			{"id": "hsk3-match-reply-0004-3", "stem": "这两件衬衫，你喜欢哪件？", "answer": 0, "explanation": {"en": "哪件 asks which one: \"I think the blue one looks better.\""}},
+			{"id": "hsk3-match-reply-0004-4", "stem": "咱们去喝杯咖啡吧？", "answer": 1, "explanation": {"en": "An invitation to coffee is accepted: \"Sure, I was just about to take a break.\""}},
+			{"id": "hsk3-match-reply-0004-5", "stem": "明天的火车票你买了吗？", "answer": 5, "explanation": {"en": "Asked whether the train ticket is bought: \"I've already bought it.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0005",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["别担心，医生说没什么大问题。", "我们坐出租车去吧。", "今天太晚了，明天再说吧。", "是啊，比昨天热多了。", "不好意思，我打错了。", "可以，但是别动我的电脑。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0005-1", "stem": "你奶奶的病怎么样了？", "answer": 0, "explanation": {"en": "Asked about grandmother's illness: \"Don't worry, the doctor says it's nothing serious.\""}},
+			{"id": "hsk3-match-reply-0005-2", "stem": "今天天气真热啊！", "answer": 3, "explanation": {"en": "Agreeing about the heat: \"Yes, much hotter than yesterday.\""}},
+			{"id": "hsk3-match-reply-0005-3", "stem": "喂，你找谁？", "answer": 4, "explanation": {"en": "On the phone, \"Who do you want?\" — the caller has dialled the wrong number."}},
+			{"id": "hsk3-match-reply-0005-4", "stem": "我能进你的房间看看吗？", "answer": 5, "explanation": {"en": "Asking to come into the room: \"Yes, but change your shoes first.\""}},
+			{"id": "hsk3-match-reply-0005-5", "stem": "快八点了，公交车还没来。", "answer": 1, "explanation": {"en": "The bus has not come and it is late: \"Let's take a taxi.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0006",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["当然记得，她是我的同学。", "这个周末我要去看奶奶。", "一点儿也不难。", "还没呢，等一会儿再吃。", "冰箱里还有一些。", "他去机场接朋友了。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0006-1", "stem": "你吃饭了吗？", "answer": 3, "explanation": {"en": "Asked whether they have eaten: \"Not yet, I'll eat in a while.\""}},
+			{"id": "hsk3-match-reply-0006-2", "stem": "你还记得王小雨吗？", "answer": 0, "explanation": {"en": "记得吗 asks whether they remember her: \"Of course, she was my classmate.\""}},
+			{"id": "hsk3-match-reply-0006-3", "stem": "家里还有牛奶吗？", "answer": 4, "explanation": {"en": "Asked whether there is milk left: \"There's still some in the fridge.\""}},
+			{"id": "hsk3-match-reply-0006-4", "stem": "你觉得这次考试难不难？", "answer": 2, "explanation": {"en": "难不难 asks if the exam was hard: \"Not hard at all.\""}},
+			{"id": "hsk3-match-reply-0006-5", "stem": "小张怎么不在办公室？", "answer": 5, "explanation": {"en": "Asked why Xiao Zhang is not in the office: he went to the airport to meet a friend."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0007",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我今天不太舒服。", "好的，我下次一定注意。", "两个，一个儿子，一个女儿。", "那我们换一个时间吧。", "就在前面，往右走就到了。", "因为我想去中国工作。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0007-1", "stem": "你为什么学习汉语？", "answer": 5, "explanation": {"en": "为什么 asks the reason: \"Because I want to work in China.\""}},
+			{"id": "hsk3-match-reply-0007-2", "stem": "请问，洗手间在哪儿？", "answer": 4, "explanation": {"en": "Asking for the toilet: \"Just ahead, turn right and you're there.\""}},
+			{"id": "hsk3-match-reply-0007-3", "stem": "你上课又迟到了。", "answer": 1, "explanation": {"en": "A rebuke for being late again is answered with a promise to be careful next time."}},
+			{"id": "hsk3-match-reply-0007-4", "stem": "你有几个孩子？", "answer": 2, "explanation": {"en": "几个孩子 asks how many: \"Two, a son and a daughter.\""}},
+			{"id": "hsk3-match-reply-0007-5", "stem": "星期五下午我有事，不能去了。", "answer": 3, "explanation": {"en": "Someone can't come on Friday afternoon: \"Then let's pick another time.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0008",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["不用谢，这是我应该做的。", "我想要一杯绿茶。", "你说得对，我们走吧。", "对不起，大一号的已经卖完了。", "一个星期两次。", "我觉得还可以，就是有点儿贵。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0008-1", "stem": "你经常去游泳吗？", "answer": 4, "explanation": {"en": "经常 asks how often: \"Twice a week.\""}},
+			{"id": "hsk3-match-reply-0008-2", "stem": "你好，有大一号的吗？", "answer": 3, "explanation": {"en": "Asked for a bigger size, the shop assistant says the bigger ones are sold out."}},
+			{"id": "hsk3-match-reply-0008-3", "stem": "你觉得这家饭馆怎么样？", "answer": 5, "explanation": {"en": "怎么样 asks for an opinion: \"Not bad, just a bit expensive.\""}},
+			{"id": "hsk3-match-reply-0008-4", "stem": "真是太谢谢你了！", "answer": 0, "explanation": {"en": "Thanks are answered with 不用谢."}},
+			{"id": "hsk3-match-reply-0008-5", "stem": "你喝点儿什么？", "answer": 1, "explanation": {"en": "Asked what they'd like to drink: \"A cup of green tea.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0009",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["她在楼下等你呢。", "我在忙结婚的事，下个月就结婚了。", "我们从九点开始上课。", "我也不会，我们去问问别人吧。", "你先坐一下，他马上回来。", "雨这么大，我们还是别去了。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0009-1", "stem": "你看见小李了吗？", "answer": 0, "explanation": {"en": "Asked whether they have seen Xiao Li: \"She's waiting for you downstairs.\""}},
+			{"id": "hsk3-match-reply-0009-2", "stem": "天又下雨了，我们还去爬山吗？", "answer": 5, "explanation": {"en": "With heavy rain, the reply suggests not going."}},
+			{"id": "hsk3-match-reply-0009-3", "stem": "王老师在吗？我有问题想问他。", "answer": 4, "explanation": {"en": "Teacher Wang is out: \"Sit down a moment, he'll be right back.\""}},
+			{"id": "hsk3-match-reply-0009-4", "stem": "好久不见，你最近忙什么呢？", "answer": 1, "explanation": {"en": "Asked what they've been busy with: \"Getting ready for my wedding next month.\""}},
+			{"id": "hsk3-match-reply-0009-5", "stem": "这道题你会做吗？", "answer": 3, "explanation": {"en": "Asked if they can do the exercise: \"I can't either, let's ask someone.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0010",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["今天不行，我晚上还有课。", "还行，就是人太多了。", "我跟你一起去吧。", "我觉得你应该多锻炼身体。", "你放在桌子上就可以了。", "听说明天会下雪。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0010-1", "stem": "这些书放在哪儿？", "answer": 4, "explanation": {"en": "Asked where to put the books: \"Just leave them on the table.\""}},
+			{"id": "hsk3-match-reply-0010-2", "stem": "晚上一起去看电影怎么样？", "answer": 0, "explanation": {"en": "An invitation for tonight is declined: \"Not today, I have a class this evening.\""}},
+			{"id": "hsk3-match-reply-0010-3", "stem": "我最近总是觉得很累。", "answer": 3, "explanation": {"en": "Someone feels tired all the time: \"You should exercise more.\""}},
+			{"id": "hsk3-match-reply-0010-4", "stem": "你们昨天去的那个公园怎么样？", "answer": 1, "explanation": {"en": "Asked about the park: \"Not bad, just too crowded.\""}},
+			{"id": "hsk3-match-reply-0010-5", "stem": "我要去银行，你去吗？", "answer": 2, "explanation": {"en": "Asked whether they are coming to the bank: \"I'll go with you.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0011",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["坏了，我已经给商店打电话了。", "行啊，那我多做几个菜。", "不用了，我已经吃饱了。", "我上午打扫了两个小时。", "马上就好，你先去洗手吧。", "听说他们去南方旅游了，下周才回来。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0011-1", "stem": "楼上的邻居好像不在家，他们去哪儿了？", "answer": 5, "explanation": {"en": "Asked where the neighbours went, the reply says \"去南方旅游了\"."}},
+			{"id": "hsk3-match-reply-0011-2", "stem": "晚饭好了吗？我饿了。", "answer": 4, "explanation": {"en": "\"晚饭好了吗\" is answered with \"马上就好\"."}},
+			{"id": "hsk3-match-reply-0011-3", "stem": "你家的空调怎么不开？", "answer": 0, "explanation": {"en": "Asked why the air conditioner is off, the reply says it is \"坏了\"."}},
+			{"id": "hsk3-match-reply-0011-4", "stem": "妈妈，我晚上想请两个同学来家里吃饭。", "answer": 1, "explanation": {"en": "Inviting classmates for dinner is answered with \"我多做几个菜\"."}},
+			{"id": "hsk3-match-reply-0011-5", "stem": "你的房间怎么这么干净？", "answer": 3, "explanation": {"en": "The clean room is explained by \"打扫了两个小时\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0012",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["昨天踢了三个小时足球，现在还有点儿疼。", "一天三次，饭后吃。", "好多了，已经不发烧了。", "我有点儿不舒服，不想吃。", "我每天早上都去公园跑步。", "八点，但是人很多，你最好早点儿去。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0012-1", "stem": "你感冒好点儿了吗？", "answer": 2, "explanation": {"en": "Asked about the cold, the reply says \"好多了\"."}},
+			{"id": "hsk3-match-reply-0012-2", "stem": "医生让你每天吃几次药？", "answer": 1, "explanation": {"en": "\"吃几次药\" is answered with \"一天三次\"."}},
+			{"id": "hsk3-match-reply-0012-3", "stem": "你的腿怎么了？", "answer": 0, "explanation": {"en": "Asked about the leg, the reply says it \"有点儿疼\" after football."}},
+			{"id": "hsk3-match-reply-0012-4", "stem": "你怎么一口饭也不吃？", "answer": 3, "explanation": {"en": "Not eating is explained by \"有点儿不舒服\"."}},
+			{"id": "hsk3-match-reply-0012-5", "stem": "医院早上几点开门？", "answer": 5, "explanation": {"en": "\"几点开门\" is answered with \"八点\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0013",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["不冷不热，是一年里最舒服的季节。", "这件大衣是我姐姐送给我的。", "路上车太多，骑车比坐车快。", "挺大的，你多穿一件衣服吧。", "不，等下午凉快一点儿再去。", "我出门的时候还是晴天呢。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0013-1", "stem": "外面风大不大？", "answer": 3, "explanation": {"en": "Asked if the wind is strong, the reply says \"挺大的\"."}},
+			{"id": "hsk3-match-reply-0013-2", "stem": "这么冷的天，你怎么还骑自行车？", "answer": 2, "explanation": {"en": "Cycling in the cold because \"骑车比坐车快\"."}},
+			{"id": "hsk3-match-reply-0013-3", "stem": "北京的秋天怎么样？", "answer": 0, "explanation": {"en": "Asked about autumn, the reply says \"不冷不热\"."}},
+			{"id": "hsk3-match-reply-0013-4", "stem": "你怎么没带伞？", "answer": 5, "explanation": {"en": "No umbrella because it was \"晴天\" when leaving."}},
+			{"id": "hsk3-match-reply-0013-5", "stem": "太阳这么大，你现在就去打网球？", "answer": 4, "explanation": {"en": "Strong sun, so play \"等下午凉快一点儿\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0014",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["会一点儿，是小时候爸爸教我的。", "八十二分，比他们多五分。", "我更喜欢看足球比赛。", "没问题，这个星期六下午怎么样？", "差不多四十分钟，周末会多跑一会儿。", "我搬家了，那儿离新家太远了。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0014-1", "stem": "你每天跑多长时间？", "answer": 4, "explanation": {"en": "\"跑多长时间\" is answered with \"四十分钟\"."}},
+			{"id": "hsk3-match-reply-0014-2", "stem": "昨天的篮球比赛你们得了多少分？", "answer": 1, "explanation": {"en": "\"得了多少分\" is answered with \"八十二分\"."}},
+			{"id": "hsk3-match-reply-0014-3", "stem": "你会游泳吗？", "answer": 0, "explanation": {"en": "\"会游泳吗\" is answered with \"会一点儿\"."}},
+			{"id": "hsk3-match-reply-0014-4", "stem": "我想学打羽毛球，你能教我吗？", "answer": 3, "explanation": {"en": "Asked to teach badminton, the reply agrees: \"没问题\"."}},
+			{"id": "hsk3-match-reply-0014-5", "stem": "你怎么不去体育馆锻炼了？", "answer": 5, "explanation": {"en": "No more gym because it is \"离新家太远\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0015",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我想再去别的店看看。", "可以，请在这儿写一下您的名字。", "十块钱三斤，都很新鲜。", "不好意思，这已经很便宜了。", "还有黑色和白色的，我拿给您看看。", "十点，周末开到十一点。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0015-1", "stem": "这个包有没有别的颜色？", "answer": 4, "explanation": {"en": "\"别的颜色\" is answered with \"黑色和白色的\"."}},
+			{"id": "hsk3-match-reply-0015-2", "stem": "这些苹果怎么卖？", "answer": 2, "explanation": {"en": "\"怎么卖\" is answered with a price, \"十块钱三斤\"."}},
+			{"id": "hsk3-match-reply-0015-3", "stem": "你们晚上几点关门？", "answer": 5, "explanation": {"en": "\"几点关门\" is answered with \"十点\"."}},
+			{"id": "hsk3-match-reply-0015-4", "stem": "这条裙子太贵了，能便宜点儿吗？", "answer": 3, "explanation": {"en": "Asked for a discount, the seller says \"已经很便宜了\"."}},
+			{"id": "hsk3-match-reply-0015-5", "stem": "可以用银行卡吗？", "answer": 1, "explanation": {"en": "Paying by card is answered with \"可以\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0016",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我奶奶，那时候爸爸妈妈工作很忙。", "对，晚上我们一家人去饭馆吃饭。", "八十多了，身体还很好。", "她是医生，在市医院工作。", "他已经上小学了。", "很多人都这么说，但是她比我高一点儿。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0016-1", "stem": "你爷爷今年多大了？", "answer": 2, "explanation": {"en": "\"多大了\" is answered with \"八十多了\"."}},
+			{"id": "hsk3-match-reply-0016-2", "stem": "你和你姐姐长得真像！", "answer": 5, "explanation": {"en": "\"长得真像\" is answered with \"很多人都这么说\"."}},
+			{"id": "hsk3-match-reply-0016-3", "stem": "你妻子做什么工作？", "answer": 3, "explanation": {"en": "Asked about the wife's job, the reply says \"她是医生\"."}},
+			{"id": "hsk3-match-reply-0016-4", "stem": "今天是你儿子的生日吧？", "answer": 1, "explanation": {"en": "Confirming the son's birthday with \"对\" and a family dinner."}},
+			{"id": "hsk3-match-reply-0016-5", "stem": "你小时候是谁照顾你的？", "answer": 0, "explanation": {"en": "\"谁照顾你\" is answered with \"我奶奶\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0017",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["公园的门票二十块一张。", "现在是下班时间，每天都这样。", "上班方便，走路十分钟就到公司。", "习惯了，只是冬天太冷。", "去过一次，又大又安静。", "有一个，就在银行旁边。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0017-1", "stem": "这儿的房子这么贵，你为什么还住在这儿？", "answer": 2, "explanation": {"en": "Living there despite the prices because \"上班方便\"."}},
+			{"id": "hsk3-match-reply-0017-2", "stem": "你们小区附近有超市吗？", "answer": 5, "explanation": {"en": "\"有超市吗\" is answered with \"有一个\" next to the bank."}},
+			{"id": "hsk3-match-reply-0017-3", "stem": "这个城市你住习惯了吗？", "answer": 3, "explanation": {"en": "\"住习惯了吗\" is answered with \"习惯了\"."}},
+			{"id": "hsk3-match-reply-0017-4", "stem": "这条路上车怎么这么多？", "answer": 1, "explanation": {"en": "So many cars because it is \"下班时间\"."}},
+			{"id": "hsk3-match-reply-0017-5", "stem": "新开的图书馆你去过吗？", "answer": 4, "explanation": {"en": "\"你去过吗\" is answered with \"去过一次\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0018",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["冰箱里还有鱼和鸡蛋，我来做吧。", "不是，是在超市买的。", "只会做几个简单的菜。", "很好吃，只是有点儿甜。", "好，要大的还是小的？", "我下午去超市买点儿水果。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0018-1", "stem": "你的饺子是自己包的吗？", "answer": 1, "explanation": {"en": "\"自己包的吗\" is answered with \"不是，是在超市买的\"."}},
+			{"id": "hsk3-match-reply-0018-2", "stem": "今天晚上吃什么？", "answer": 0, "explanation": {"en": "\"吃什么\" is answered with fish and eggs from the \"冰箱\"."}},
+			{"id": "hsk3-match-reply-0018-3", "stem": "这个菜你觉得怎么样？", "answer": 3, "explanation": {"en": "Asked for an opinion of the dish, the reply says \"很好吃\"."}},
+			{"id": "hsk3-match-reply-0018-4", "stem": "你会做饭吗？", "answer": 2, "explanation": {"en": "\"会做饭吗\" is answered with \"只会做几个简单的菜\"."}},
+			{"id": "hsk3-match-reply-0018-5", "stem": "你帮我拿几个盘子，好吗？", "answer": 4, "explanation": {"en": "Asked to fetch plates, the reply agrees and asks \"大的还是小的\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0019",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["三岁了，是我从路边带回家的。", "我想跟朋友去爬山。", "是啊，去年在山上照的。", "谢谢，我已经学了五年了。", "看书、听音乐，有时候也画画儿。", "我对历史不太感兴趣。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0019-1", "stem": "你平时喜欢做什么？", "answer": 4, "explanation": {"en": "\"喜欢做什么\" is answered with hobbies: \"看书、听音乐\"."}},
+			{"id": "hsk3-match-reply-0019-2", "stem": "这些照片都是你照的吗？", "answer": 2, "explanation": {"en": "\"是你照的吗\" is answered with \"是啊\"."}},
+			{"id": "hsk3-match-reply-0019-3", "stem": "你跳舞跳得真好！", "answer": 3, "explanation": {"en": "The compliment on dancing gets \"谢谢\"."}},
+			{"id": "hsk3-match-reply-0019-4", "stem": "你家的猫多大了？", "answer": 0, "explanation": {"en": "\"多大了\" for the cat is answered with \"三岁了\"."}},
+			{"id": "hsk3-match-reply-0019-5", "stem": "你这个周末有什么打算？", "answer": 1, "explanation": {"en": "\"周末有什么打算\" is answered with \"去爬山\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0020",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["不知道，我们只能走楼梯了。", "是啊，去超市买点儿菜。", "真对不起，它可能是饿了。", "一对年轻夫妻，还有一个可爱的女儿。", "没问题，要每天给它们吃东西吗？", "我住在十二层，你呢？"],
+		"questions": [
+			{"id": "hsk3-match-reply-0020-1", "stem": "你家楼下新搬来的是什么人？", "answer": 3, "explanation": {"en": "Asked who moved in, the reply says \"一对年轻夫妻\"."}},
+			{"id": "hsk3-match-reply-0020-2", "stem": "张阿姨，您要出门啊？", "answer": 1, "explanation": {"en": "\"您要出门啊\" is answered with \"是啊，去超市\"."}},
+			{"id": "hsk3-match-reply-0020-3", "stem": "我下个星期出国，你能帮我照顾一下我的鱼吗？", "answer": 4, "explanation": {"en": "Asked to look after the fish, the reply agrees and asks about feeding \"它们\"."}},
+			{"id": "hsk3-match-reply-0020-4", "stem": "电梯怎么又坏了？", "answer": 0, "explanation": {"en": "The broken lift means \"只能走楼梯\"."}},
+			{"id": "hsk3-match-reply-0020-5", "stem": "你家的狗晚上一直叫，我睡不好。", "answer": 2, "explanation": {"en": "The complaint about the dog gets \"真对不起\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0021",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我想在上班以前去游个泳。", "参加，我要跑一千米。", "我每天晚饭以后都去跑步。", "医院就在我家旁边，很方便。", "他说再住三天就可以了。", "没事，只是昨天晚上没睡好。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0021-1", "stem": "你最近怎么瘦了这么多？", "answer": 2, "explanation": {"en": "Losing weight is explained by \"每天晚饭以后都去跑步\"."}},
+			{"id": "hsk3-match-reply-0021-2", "stem": "你看起来不太舒服，是不是病了？", "answer": 5, "explanation": {"en": "\"是不是病了\" is answered with \"没事\"."}},
+			{"id": "hsk3-match-reply-0021-3", "stem": "医生说你什么时候能出院？", "answer": 4, "explanation": {"en": "\"什么时候能出院\" is answered with \"再住三天\"."}},
+			{"id": "hsk3-match-reply-0021-4", "stem": "你今天怎么起得这么早？", "answer": 0, "explanation": {"en": "Up early because of a swim \"在上班以前\"."}},
+			{"id": "hsk3-match-reply-0021-5", "stem": "下个月的运动会你参加吗？", "answer": 1, "explanation": {"en": "\"你参加吗\" is answered with \"参加\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0022",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["对，要在那儿住三天。", "经理让我把这个写完再走。", "我坐地铁上班，大概四十分钟。", "我打电话叫人来看看。", "明天上午就能做完。", "行，我也要去三楼。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0022-1", "stem": "你什么时候能把这些工作做完？", "answer": 4, "explanation": {"en": "Asked when the work will be finished, the reply gives a time: \"明天上午就能做完\"."}},
+			{"id": "hsk3-match-reply-0022-2", "stem": "办公室的电脑好像又坏了。", "answer": 3, "explanation": {"en": "A broken office computer is answered with \"我打电话叫人来看看\"."}},
+			{"id": "hsk3-match-reply-0022-3", "stem": "你明天要去上海开会吗？", "answer": 0, "explanation": {"en": "A question about a meeting in Shanghai is confirmed with \"要在那儿住三天\"."}},
+			{"id": "hsk3-match-reply-0022-4", "stem": "你能帮我把这些本子送到三楼吗？", "answer": 5, "explanation": {"en": "A request to take notebooks to the third floor is accepted: \"行，我也要去三楼\"."}},
+			{"id": "hsk3-match-reply-0022-5", "stem": "你怎么还不下班？", "answer": 1, "explanation": {"en": "Why not leaving work yet: \"经理让我把这个写完再走\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0023",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["好啊，叫上你们班的小周一起。", "我们的汉语老师是从上海来的。", "五节，星期一到星期五每天一节。", "还在这儿，不用换。", "我每天早上都读半个小时课文。", "还差一点儿，马上就写完了。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0023-1", "stem": "你们一个星期有几节汉语课？", "answer": 2, "explanation": {"en": "\"几节课\" is answered with a number of lessons: \"五节\"."}},
+			{"id": "hsk3-match-reply-0023-2", "stem": "下节课在哪个教室上？", "answer": 3, "explanation": {"en": "Asked which classroom the next lesson is in: \"还在这儿，不用换\"."}},
+			{"id": "hsk3-match-reply-0023-3", "stem": "你的作业写完了没有？", "answer": 5, "explanation": {"en": "Homework not quite finished: \"还差一点儿\"."}},
+			{"id": "hsk3-match-reply-0023-4", "stem": "下课以后我们去打篮球吧。", "answer": 0, "explanation": {"en": "An invitation to play basketball is accepted: \"好啊，叫上……小周一起\"."}},
+			{"id": "hsk3-match-reply-0023-5", "stem": "你的汉语成绩怎么这么好？", "answer": 4, "explanation": {"en": "Good grades are explained by daily study: \"每天早上都读半个小时课文\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0024",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["有，七点到九点，在一层吃。", "放心，在我包里呢。", "挺冷的，你最好多带一件。", "四五天吧，下星期三回来。", "今天的卖完了，只有后天的。", "我是第一次坐飞机，有点儿害怕。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0024-1", "stem": "这次去北京，你们打算玩几天？", "answer": 3, "explanation": {"en": "\"玩几天\" is answered with a length of time: \"四五天吧\"."}},
+			{"id": "hsk3-match-reply-0024-2", "stem": "护照你带了没有？", "answer": 1, "explanation": {"en": "Asked about the passport, the reply says where it is: \"在我包里呢\"."}},
+			{"id": "hsk3-match-reply-0024-3", "stem": "我们住的宾馆有早饭吗？", "answer": 0, "explanation": {"en": "Whether the hotel serves breakfast: \"有，七点到九点\"."}},
+			{"id": "hsk3-match-reply-0024-4", "stem": "去长城的票还能买到吗？", "answer": 4, "explanation": {"en": "Tickets for the Great Wall: \"今天的卖完了，只有后天的\"."}},
+			{"id": "hsk3-match-reply-0024-5", "stem": "那儿晚上冷不冷？要多带衣服吗？", "answer": 2, "explanation": {"en": "Whether to bring warm clothes: \"挺冷的，你最好多带一件\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0025",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["没有，你坐吧。", "听说前面有点儿问题，还要等一会儿。", "不到，您得到马路那边去坐。", "路上车太多，现在坐地铁，又快又方便。", "下车的时候别忘了拿东西。", "路上车不多的话，二十分钟就到。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0025-1", "stem": "请问，这辆车到火车站吗？", "answer": 2, "explanation": {"en": "Asked if the bus goes to the station: \"不到，您得到马路那边去坐\"."}},
+			{"id": "hsk3-match-reply-0025-2", "stem": "请问，坐出租车到北京大学要多长时间？", "answer": 5, "explanation": {"en": "Asked how long the ride takes: \"二十分钟就到\"."}},
+			{"id": "hsk3-match-reply-0025-3", "stem": "你怎么不开车上班了？", "answer": 3, "explanation": {"en": "Why they stopped driving to work: \"路上车太多，现在坐地铁\"."}},
+			{"id": "hsk3-match-reply-0025-4", "stem": "火车怎么还不开？", "answer": 1, "explanation": {"en": "Why the train has not left: \"前面有点儿问题，还要等一会儿\"."}},
+			{"id": "hsk3-match-reply-0025-5", "stem": "这儿有人坐吗？", "answer": 0, "explanation": {"en": "Whether the seat is taken: \"没有，你坐吧\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0026",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["可以，我现在就发到你手机上。", "不一定，忙的时候一个小时也没有。", "还不太习惯，很多东西我都找不到。", "对不起，我在开会，把手机关了。", "我的电脑是去年买的。", "别着急，先关机，过一会儿再打开试试。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0026-1", "stem": "我给你打了三次电话，你怎么都没接？", "answer": 3, "explanation": {"en": "Unanswered calls are explained: \"我在开会，把手机关了\"."}},
+			{"id": "hsk3-match-reply-0026-2", "stem": "这个新手机你用得习惯吗？", "answer": 2, "explanation": {"en": "Asked if they are used to the new phone: \"还不太习惯\"."}},
+			{"id": "hsk3-match-reply-0026-3", "stem": "你能把那张照片发给我吗？", "answer": 0, "explanation": {"en": "A request to send a photo: \"我现在就发到你手机上\"."}},
+			{"id": "hsk3-match-reply-0026-4", "stem": "你每天上网多长时间？", "answer": 1, "explanation": {"en": "Time spent online: \"不一定……一个小时也没有\"."}},
+			{"id": "hsk3-match-reply-0026-5", "stem": "我的手机怎么上不了网了？", "answer": 5, "explanation": {"en": "A phone that cannot get online: \"先关机，过一会儿再打开试试\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0027",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["快了，再走二十分钟就到了。", "我家门口也有很多树。", "是啊，在城市里很少能看到这么大的。", "看起来很干净，但是最好别喝。", "太远了，我看不清楚。", "开了，这个周末去看正合适。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0027-1", "stem": "山上的花开了吗？", "answer": 5, "explanation": {"en": "Asked if the flowers are out: \"开了，这个周末去看正合适\"."}},
+			{"id": "hsk3-match-reply-0027-2", "stem": "那条河的水能喝吗？", "answer": 3, "explanation": {"en": "Whether the river water is drinkable: \"最好别喝\"."}},
+			{"id": "hsk3-match-reply-0027-3", "stem": "你看，树上那只鸟是什么颜色的？", "answer": 4, "explanation": {"en": "Asked the bird's colour, the speaker \"看不清楚\"."}},
+			{"id": "hsk3-match-reply-0027-4", "stem": "爬到山上还要多长时间？", "answer": 0, "explanation": {"en": "Time left to the top: \"再走二十分钟就到了\"."}},
+			{"id": "hsk3-match-reply-0027-5", "stem": "今天晚上的月亮真大啊！", "answer": 2, "explanation": {"en": "Such a big moon is rarely seen \"在城市里\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0028",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["什么都不要，大家一起吃个饭就行。", "三天，从星期六到下星期一。", "一家人坐在一起吃饭、看月亮。", "不回了，今年在这儿跟朋友一起过。", "对，过节的时候很多东西都是红色的。", "谢谢你，新年快乐！"],
+		"questions": [
+			{"id": "hsk3-match-reply-0028-1", "stem": "春节你回家吗？", "answer": 3, "explanation": {"en": "Asked about going home for Spring Festival: \"不回了……跟朋友一起过\"."}},
+			{"id": "hsk3-match-reply-0028-2", "stem": "中秋节的晚上你们家一般做什么？", "answer": 2, "explanation": {"en": "Mid-Autumn evening: \"一家人坐在一起吃饭、看月亮\"."}},
+			{"id": "hsk3-match-reply-0028-3", "stem": "你过生日想要什么礼物？", "answer": 0, "explanation": {"en": "A birthday present: \"什么都不要\"."}},
+			{"id": "hsk3-match-reply-0028-4", "stem": "听说中国人很喜欢红色？", "answer": 4, "explanation": {"en": "Chinese people liking red: \"很多东西都是红色的\"."}},
+			{"id": "hsk3-match-reply-0028-5", "stem": "新年放假能放几天？", "answer": 1, "explanation": {"en": "Days off at New Year: \"三天，从星期六到下星期一\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0029",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["一般是六点，但是我常常七点以后才走。", "我们公司一共有两百多人。", "还不错，只是离家有点儿远。", "快五年了，时间过得真快。", "可以，八点以前我就到。", "不行，这个会很重要，大家都得来。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0029-1", "stem": "你在这家公司工作多久了？", "answer": 3, "explanation": {"en": "\"多久\" is answered with \"快五年了\"."}},
+			{"id": "hsk3-match-reply-0029-2", "stem": "明天你能早点儿来吗？", "answer": 4, "explanation": {"en": "Asked to come early tomorrow: \"可以，八点以前我就到\"."}},
+			{"id": "hsk3-match-reply-0029-3", "stem": "你们公司每天几点下班？", "answer": 0, "explanation": {"en": "Finishing time: \"一般是六点\"."}},
+			{"id": "hsk3-match-reply-0029-4", "stem": "你觉得新工作怎么样？", "answer": 2, "explanation": {"en": "Opinion of the new job: \"还不错，只是离家有点儿远\"."}},
+			{"id": "hsk3-match-reply-0029-5", "stem": "下午的会我能不能不参加？", "answer": 5, "explanation": {"en": "Skipping the meeting is refused: \"不行，这个会很重要\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0030",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["你先自己查查词典，不懂再来问我。", "我们的教室在三楼。", "应该是小文，她还参加过比赛呢。", "可以，回去多休息。", "带上笔就行，别的都不用。", "我想去一家公司工作两个月。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0030-1", "stem": "老师，这个词是什么意思？", "answer": 0, "explanation": {"en": "The teacher tells the student to \"查查词典\" first."}},
+			{"id": "hsk3-match-reply-0030-2", "stem": "明天考试要带什么？", "answer": 4, "explanation": {"en": "What to bring to the exam: \"带上笔就行\"."}},
+			{"id": "hsk3-match-reply-0030-3", "stem": "你们班谁的歌唱得最好？", "answer": 2, "explanation": {"en": "Who sings best: \"应该是小文\"."}},
+			{"id": "hsk3-match-reply-0030-4", "stem": "放假以后你打算做什么？", "answer": 5, "explanation": {"en": "Holiday plans: \"去一家公司工作两个月\"."}},
+			{"id": "hsk3-match-reply-0030-5", "stem": "老师，我有点儿不舒服，今天能早点儿走吗？", "answer": 3, "explanation": {"en": "A student who feels unwell asks to leave early: \"可以，回去多休息\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0031",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["听说开店的人搬到别的城市去了。", "我在看新闻，我们这儿要开第三条地铁了。", "是啊，路上的车也比以前多多了。", "自己带水比在外面买便宜多了。", "我们去几位老人家里帮他们打扫房间了。", "我每个星期都给爷爷奶奶打电话。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0031-1", "stem": "你在手机上看什么呢？这么高兴。", "answer": 1, "explanation": {"en": "Asked what they are reading on the phone: \"我在看新闻\"."}},
+			{"id": "hsk3-match-reply-0031-2", "stem": "这个城市的人越来越多了。", "answer": 2, "explanation": {"en": "More people in the city, and also \"车也比以前多多了\"."}},
+			{"id": "hsk3-match-reply-0031-3", "stem": "你们上个周末去做什么了？", "answer": 4, "explanation": {"en": "Last weekend they helped old people \"打扫房间\"."}},
+			{"id": "hsk3-match-reply-0031-4", "stem": "你怎么每天都自己带杯子？", "answer": 3, "explanation": {"en": "Why they bring their own cup: \"自己带水比在外面买便宜多了\"."}},
+			{"id": "hsk3-match-reply-0031-5", "stem": "楼下那家小店怎么关门了？", "answer": 0, "explanation": {"en": "Why the shop closed: \"开店的人搬到别的城市去了\"."}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0032",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["别着急，再看看你的包里有没有。", "差不多五个小时。", "八点吧，吃完早饭就走。", "好，你们站近一点儿，笑一笑。", "这个地方我去年来过一次。", "可以，您走的时候来这儿拿就行。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0032-1", "stem": "明天早上我们几点在宾馆门口见？", "answer": 2, "explanation": {"en": "Asked what time to meet: \"八点吧\"."}},
+			{"id": "hsk3-match-reply-0032-2", "stem": "从这儿到上海，坐火车要多长时间？", "answer": 1, "explanation": {"en": "Asked how long the train takes: \"差不多五个小时\"."}},
+			{"id": "hsk3-match-reply-0032-3", "stem": "我的火车票找不到了，怎么办？", "answer": 0, "explanation": {"en": "A lost train ticket: \"再看看你的包里有没有\"."}},
+			{"id": "hsk3-match-reply-0032-4", "stem": "请问，行李可以放在这儿吗？", "answer": 5, "explanation": {"en": "Asked whether luggage can be left here: \"可以，您走的时候来这儿拿\"."}},
+			{"id": "hsk3-match-reply-0032-5", "stem": "你帮我们照张相，好吗？", "answer": 3, "explanation": {"en": "Asked to take a photo: \"好，你们站近一点儿\"."}}
+		]
+	}
+]

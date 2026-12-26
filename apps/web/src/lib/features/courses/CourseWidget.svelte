@@ -4,6 +4,7 @@
 	// the widget is in the default layout, and a card saying "no course" on every visit would be noise. The model is
 	// home.ts (docs/contracts/courses/home.json); the course comes from what the session or device holds (courseData).
 	import { t, getLanguage } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { onStudyChange, touches, loadStudyHistory } from '#lib/studycore/data.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Button } from '#lib/ui/index.ts';
@@ -93,14 +94,14 @@
 {#if course !== null && model !== null}
 	<WidgetCard title={titleText(course.title, getLanguage())} headingId="course-continue-heading" status="ready">
 		{#snippet actions()}
-			<Button variant="plain" href={courseHref({ view: 'roadmap', course: null })}>
+			<Button variant="plain" href={courseHref({ view: 'roadmap', course: course.id })}>
 				{t('widgets.course.roadmap')}
 			</Button>
 		{/snippet}
 		<div class="course" data-testid="course-widget">
 			{#if model.status === 'done'}
 				<p class="where">{t('widgets.course.done')}</p>
-				<Button variant="primary" href={courseHref({ view: 'roadmap', course: null })}>
+				<Button variant="primary" href={courseHref({ view: 'roadmap', course: course.id })}>
 					{t('widgets.course.whatNext')}
 				</Button>
 			{:else if model.next !== null}
@@ -120,10 +121,10 @@
 			{/if}
 			<p class="progress">
 				{t('widgets.course.progress', {
-					done: model.units.done,
-					units: model.units.total,
-					met: model.words.met,
-					words: model.words.total
+					done: formatNumber(model.units.done),
+					units: formatNumber(model.units.total),
+					met: formatNumber(model.words.met),
+					words: formatNumber(model.words.total)
 				})}
 			</p>
 		</div>

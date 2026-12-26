@@ -1,0 +1,29 @@
+{
+	"doc": "The sayings-jsonl file of a saying pack (README 'The pack'): one JSON object per line. valid lines parse to the sayings given (a repeated text kept once, the first); each invalid case is one line that makes the whole file an error. Go: server/internal/sayings/sayings_test.go.",
+	"valid": {
+		"lines": [
+			"{\"text\":\"画蛇添足\",\"variants\":[\"畫蛇添足\"],\"reading\":\"huàshétiānzú\",\"kind\":\"chengyu\",\"meanings\":[\"to ruin something by adding what is not needed\"],\"origin\":\"From the Annals of the Warring States.\"}",
+			"",
+			"{\"text\":\"nicht die Bohne\",\"kind\":\"idiom\",\"literal\":\"not the bean\",\"meanings\":[\"not at all\"],\"examples\":[{\"text\":\"Das interessiert mich nicht die Bohne.\",\"translation\":\"I don't care at all.\"}]}",
+			"{\"text\":\"nicht die Bohne\",\"kind\":\"proverb\",\"meanings\":[\"a second line with the same text\"]}",
+			"{\"text\":\"jemanden am Arsch lecken\",\"kind\":\"idiom\",\"meanings\":[\"to go to hell\"],\"rude\":true}"
+		],
+		"sayings": [
+			{ "text": "画蛇添足", "variants": ["畫蛇添足"], "reading": "huàshétiānzú", "kind": "chengyu", "meanings": ["to ruin something by adding what is not needed"], "origin": "From the Annals of the Warring States." },
+			{ "text": "nicht die Bohne", "kind": "idiom", "literal": "not the bean", "meanings": ["not at all"], "examples": [{ "text": "Das interessiert mich nicht die Bohne.", "translation": "I don't care at all." }] },
+			{ "text": "jemanden am Arsch lecken", "kind": "idiom", "meanings": ["to go to hell"], "rude": true }
+		]
+	},
+	"invalid": [
+		{ "name": "not JSON", "line": "画蛇添足\tchengyu" },
+		{ "name": "unknown field", "line": "{\"text\":\"a\",\"kind\":\"idiom\",\"meanings\":[\"b\"],\"level\":3}" },
+		{ "name": "unknown kind", "line": "{\"text\":\"a\",\"kind\":\"riddle\",\"meanings\":[\"b\"]}" },
+		{ "name": "no text", "line": "{\"text\":\"\",\"kind\":\"idiom\",\"meanings\":[\"b\"]}" },
+		{ "name": "text with surrounding space", "line": "{\"text\":\" a\",\"kind\":\"idiom\",\"meanings\":[\"b\"]}" },
+		{ "name": "no meaning", "line": "{\"text\":\"a\",\"kind\":\"idiom\",\"meanings\":[]}" },
+		{ "name": "empty meaning", "line": "{\"text\":\"a\",\"kind\":\"idiom\",\"meanings\":[\"\"]}" },
+		{ "name": "variant equal to the text", "line": "{\"text\":\"a\",\"variants\":[\"a\"],\"kind\":\"idiom\",\"meanings\":[\"b\"]}" },
+		{ "name": "example without text", "line": "{\"text\":\"a\",\"kind\":\"idiom\",\"meanings\":[\"b\"],\"examples\":[{\"text\":\"\",\"translation\":\"c\"}]}" },
+		{ "name": "two values on a line", "line": "{\"text\":\"a\",\"kind\":\"idiom\",\"meanings\":[\"b\"]} {}" }
+	]
+}

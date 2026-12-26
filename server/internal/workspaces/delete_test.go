@@ -6,6 +6,7 @@ import (
 	"errors"
 	"slices"
 	"sort"
+	"strconv"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -323,5 +324,68 @@ func TestDeleteRefusals(t *testing.T) {
 	db.QueryRow(`SELECT COUNT(*) FROM auth_audit`).Scan(&audits)
 	if audits != 0 {
 		t.Errorf("%d audit rows, want none", audits)
+	}
+}
+
+func TestDeleteIfEmptyKeepsEveryLearnerTable(t *testing.T) {
+	db := dbtest.Open(t)
+	ctx := context.Background()
+	for i, r := range workspaces.Rules() {
+		if r.Keep != "" {
+			continue
+		}
+		alice := dbtest.User(t, db, "alice"+strconv.Itoa(i))
+		dbtest.Workspace(t, db, alice, "ja") // so the one below is not the last
+		ws := dbtest.Workspace(t, db, alice, "zh")
+		for _, q := range seedSQL[r.Table] {
+			if _, err := db.Exec(q, alice, ws, i); err != nil {
+				t.Fatalf("seed %s: %v", r.Table, err)
+			}
+		}
+		_, err := workspaces.DeleteIfEmpty(ctx, db, alice, ws)
+		if workspaces.Derived(r.Table) {
+			if err != nil {
+				t.Errorf("%s: a workspace with only derived rows was kept: %v", r.Table, err)
+			}
+			continue
+		}
+		if !errors.Is(err, workspaces.ErrNotEmpty) {
+			t.Errorf("%s: DeleteIfEmpty = %v, want ErrNotEmpty", r.Table, err)
+		}
+		var n int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM workspaces WHERE id = ?`, ws).Scan(&n); err != nil || n != 1 {
+			t.Errorf("%s: the workspace row is gone (n=%d, err=%v)", r.Table, n, err)
+		}
+	}
+	bob := dbtest.User(t, db, "bob")
+	dbtest.Workspace(t, db, bob, "ja")
+	named := dbtest.Workspace(t, db, bob, "de")
+	set := dbtest.Workspace(t, db, bob, "ru")
+	if _, err := db.Exec(`UPDATE workspaces SET name = 'Mine' WHERE id = ?`, named); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`UPDATE workspaces SET settings = '{"script":"traditional"}' WHERE id = ?`, set); err != nil {
+		t.Fatal(err)
+	}
+	for _, ws := range []int64{named, set} {
+		if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, ws); !errors.Is(err, workspaces.ErrNotEmpty) {
+			t.Errorf("workspace %d with a name or settings: DeleteIfEmpty = %v, want ErrNotEmpty", ws, err)
+		}
+	}
+	empty := dbtest.Workspace(t, db, bob, "zh")
+	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, empty); err != nil {
+		t.Fatalf("empty workspace: %v", err)
+	}
+	// The app opened in a workspace (a "session" event) is not work in it: it goes, its events with it.
+	opened := dbtest.Workspace(t, db, bob, "ko")
+	if _, err := db.Exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at) VALUES ('opened', ?, ?, 'web', 't', 'session', 'null', 't')`, bob, opened); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, opened); err != nil {
+		t.Fatalf("workspace with only a session event: %v", err)
+	}
+	var left int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM study_events WHERE workspace_id = ?`, opened).Scan(&left); err != nil || left != 0 {
+		t.Errorf("%d study events of the deleted workspace left (err=%v)", left, err)
 	}
 }

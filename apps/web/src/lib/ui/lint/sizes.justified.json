@@ -43,16 +43,23 @@
 	},
 	{
 		"rule": "spacing",
-		"file": "lib/groups/GroupDashboard.svelte",
+		"file": "lib/admin/UsageChart.svelte",
 		"text": "gap: 1px",
 		"count": 1,
 		"reason": "The usage chart's hairline between day bars (#382): 90 bars must fit a 360px phone, so the gap stays one pixel and must not grow with the spacing setting."
 	},
 	{
 		"rule": "radius",
-		"file": "lib/groups/GroupDashboard.svelte",
+		"file": "lib/admin/UsageChart.svelte",
 		"text": "border-radius: 2px 2px 0 0",
 		"count": 1,
 		"reason": "The usage chart's bar tops (#382): a bar is as narrow as 3px on a phone, so a corner token (8px and up) would turn it into a pill; only the top corners round."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/features/flashcards/print/WritingSheet.svelte",
+		"text": "margin: 0 -1px -1px 0",
+		"count": 1,
+		"reason": "The writing sheet's practice boxes: each box overlaps its neighbours by its own 1px border, so two boxes share one line as on a squared exercise sheet; it is the border's width, not a space."
 	}
 ]

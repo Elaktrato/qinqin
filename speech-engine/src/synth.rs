@@ -1,4 +1,4 @@
-//! Kokoro synthesis through ONNX Runtime, loaded at run time from the system library (ort `load-dynamic`).
+//! Kokoro and Piper (VITS) synthesis through ONNX Runtime, loaded at run time from the system library (ort `load-dynamic`).
 
 use std::path::{Path, PathBuf};
 
@@ -7,7 +7,7 @@ use ort::session::Session;
 use ort::session::builder::GraphOptimizationLevel;
 use ort::value::Tensor;
 
-use crate::protocol::{Code, Failure, ModelFiles, Voice};
+use crate::protocol::{Code, Failure, ModelFiles, VitsFiles, Voice};
 
 /// Alpine's onnxruntime package: the runtime has only the versioned name (the unversioned `.so` is in `-dev`).
 pub const DEFAULT_ORT_DYLIB_PATH: &str = "/usr/lib/libonnxruntime.so.1";
@@ -162,6 +162,81 @@ impl Model {
             .get("waveform")
             .ok_or_else(|| Failure::new(Code::SynthFailed, "the model gave no waveform"))?;
         let (_, data) = waveform.try_extract_tensor::<f32>().map_err(failed)?;
+        let samples = data.to_vec();
+        let non_finite = samples.iter().filter(|x| !x.is_finite()).count();
+        Ok(Samples {
+            samples,
+            non_finite,
+        })
+    }
+}
+
+/// A Piper voice: one VITS model, single-speaker (inputs `input`, `input_lengths`, `scales`; output `output`).
+pub struct VitsModel {
+    session: Session,
+}
+
+impl VitsModel {
+    pub fn load(rt: &Runtime, files: &VitsFiles) -> Result<Self, Failure> {
+        if !files.model.is_file() {
+            return Err(Failure::new(Code::LoadFailed, "the model cannot be read"));
+        }
+        let model_failed = |e: String| {
+            eprintln!("qinqin-speech: vits model: {e}");
+            Failure::new(Code::LoadFailed, "the model cannot be loaded")
+        };
+        let session = Session::builder(&rt.env)
+            .map_err(|e| model_failed(e.to_string()))?
+            .with_optimization_level(GraphOptimizationLevel::Level3)
+            .map_err(|e| model_failed(e.to_string()))?
+            .with_intra_threads(files.threads)
+            .map_err(|e| model_failed(e.to_string()))?
+            .with_inter_threads(1)
+            .map_err(|e| model_failed(e.to_string()))?
+            .commit_from_file(&files.model)
+            .map_err(|e| model_failed(e.to_string()))?;
+        let names: Vec<&str> = session.inputs().iter().map(|i| i.name()).collect();
+        if names.contains(&"sid") {
+            return Err(Failure::new(
+                Code::LoadFailed,
+                "the model has several speakers (sid); only single-speaker voices are served",
+            ));
+        }
+        for want in ["input", "input_lengths", "scales"] {
+            if !names.contains(&want) {
+                return Err(Failure::new(
+                    Code::LoadFailed,
+                    "the model does not take input, input_lengths and scales",
+                ));
+            }
+        }
+        if !session.outputs().iter().any(|o| o.name() == "output") {
+            return Err(Failure::new(
+                Code::LoadFailed,
+                "the model has no output named output",
+            ));
+        }
+        Ok(VitsModel { session })
+    }
+
+    /// Runs the model on phoneme ids (BOS, pads and EOS included, as the server made them).
+    pub fn synth(&mut self, ids: &[i64], scales: [f32; 3]) -> Result<Samples, Failure> {
+        let failed = |e: ort::Error| {
+            eprintln!("qinqin-speech: vits synth: {e}");
+            Failure::new(Code::SynthFailed, "onnxruntime returned an error")
+        };
+        let input =
+            Tensor::from_array((vec![1i64, ids.len() as i64], ids.to_vec())).map_err(failed)?;
+        let lengths = Tensor::from_array((vec![1i64], vec![ids.len() as i64])).map_err(failed)?;
+        let scales = Tensor::from_array((vec![3i64], scales.to_vec())).map_err(failed)?;
+        let outputs = self
+            .session
+            .run(ort::inputs!["input" => input, "input_lengths" => lengths, "scales" => scales])
+            .map_err(failed)?;
+        let output = outputs
+            .get("output")
+            .ok_or_else(|| Failure::new(Code::SynthFailed, "the model gave no output"))?;
+        let (_, data) = output.try_extract_tensor::<f32>().map_err(failed)?;
         let samples = data.to_vec();
         let non_finite = samples.iter().filter(|x| !x.is_finite()).count();
         Ok(Samples {

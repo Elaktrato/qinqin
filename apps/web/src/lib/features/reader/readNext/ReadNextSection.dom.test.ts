@@ -39,7 +39,7 @@ function graded(key: string, known: number, bookId: number | null = 7): ReadNext
 		percent: known,
 		newWords: 100 - known,
 		sampled: false,
-		graded: { id: key, level: 0, levelName: 'HSK 1', bookId }
+		graded: { id: key, level: 0, levelName: 'HSK 1', bookId, chapter: 0 }
 	};
 }
 
@@ -113,7 +113,7 @@ describe('ReadNextSection', () => {
 	});
 
 	it('is not shown for a language without word counts', () => {
-		render(ReadNextSection, { context: ctx.context, props: { workspace: ws({}, 'es') } });
+		render(ReadNextSection, { context: ctx.context, props: { workspace: ws({}, 'nl') } });
 		expect(screen.queryByTestId('read-next')).toBeNull();
 		expect(loadReadNext).not.toHaveBeenCalled();
 	});

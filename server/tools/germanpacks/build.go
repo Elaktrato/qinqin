@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"io"
 	"os"
@@ -15,8 +16,10 @@ import (
 
 type buildConfig struct {
 	wiktionary, freq, tatoebaDE, tatoebaHR, tatoebaLinks, tatoebaVersion string
+	tatoebaEN, tatoebaLinksEN                                            string // optional: the English pair
 	rules, out, version                                                  string
 	answered                                                             string // ai-glosses.jsonl(.gz): words kept as gaps past gapLimit
+	fixes                                                                string // the corrections (loadFixes)
 	gapLimit, perWord                                                    int
 }
 
@@ -50,20 +53,26 @@ func build(c buildConfig, out io.Writer) error {
 		return fmt.Errorf("%s: no German lemma with a Croatian translation: is this the German edition's German extract?", c.wiktionary)
 	}
 
+	fixes, err := loadFixes(c.fixes)
+	if err != nil {
+		return err
+	}
+	lx.fixes = fixes[idDictionary]
 	lines, ds := lx.dictionaryLines(rules)
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
 	fmt.Fprintf(&rep, "\n## %s\n\n- %d words, %d senses, %d Croatian glosses, %d form lines, %d words with an inflection table\n", idDictionary, ds.entries, ds.senses, ds.glosses, ds.formLines, ds.tables)
+	fmt.Fprintf(&rep, "- croatian-fixes.tsv lines that match nothing (the extract changed: review them): %v\n", lx.fixes.unused())
 	rep.WriteString(tableReport(lx, []string{"Haus", "Frau", "Kind", "gehen", "machen", "sein", "haben", "gut", "schön"}))
 	rep.WriteString("\n" + sample(lines, 40))
 	rep.WriteString("\nGlosses that may hold other text (brackets, digits, capitals inside), the first 60:\n\n")
 	rep.WriteString(oddGlosses(lines, 60))
 	m := dictionaryManifest(c.version)
-	if err := writePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
 		"dictionary.json": data,
-		"LICENSE":         []byte(bySALicence("the dictionary in this directory (dictionary.json), extracted from German Wiktionary (" + wiktURL + ") by wiktextract via kaikki.org.")),
+		"LICENSE":         []byte(packkit.BySALicence("the dictionary in this directory (dictionary.json), extracted from German Wiktionary (" + wiktURL + ") by wiktextract via kaikki.org.")),
 		"ATTRIBUTION.md":  []byte(attribution(m)),
 	}); err != nil {
 		return err
@@ -85,9 +94,9 @@ func build(c buildConfig, out io.Writer) error {
 			return err
 		}
 		fm := frequencyManifest(c.version)
-		if err := writePack(filepath.Join(c.out, idFrequency), fm, map[string][]byte{
+		if err := packkit.WritePack(filepath.Join(c.out, idFrequency), fm, map[string][]byte{
 			"freq.csv":       csvData,
-			"LICENSE":        []byte(bySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL + "), grouped by German Wiktionary's inflection tables.")),
+			"LICENSE":        []byte(packkit.BySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL + "), grouped by German Wiktionary's inflection tables.")),
 			"ATTRIBUTION.md": []byte(attribution(fm)),
 		}); err != nil {
 			return err
@@ -110,19 +119,32 @@ func build(c buildConfig, out io.Writer) error {
 	}
 
 	if c.tatoebaDE != "" {
-		groups, ss, err := lx.tatoeba(c, idx, rules)
+		// One pack per translation language: Croatian, and English when --tatoeba-en names its sentences.
+		pairs := []tatoebaPair{{gloss: "hr", lang3: "hrv", name: "Croatian", sentences: c.tatoebaHR, links: c.tatoebaLinks}}
+		if c.tatoebaEN != "" {
+			pairs = append(pairs, tatoebaPair{gloss: "en", lang3: "eng", name: "English", sentences: c.tatoebaEN, links: cmp.Or(c.tatoebaLinksEN, c.tatoebaLinks)})
+		}
+		de, err := readTatoeba(c.tatoebaDE, "deu")
 		if err != nil {
 			return err
 		}
-		fmt.Fprintf(&rep, "\n## %s\n\n- %d German and %d Croatian sentences, %d German sentences with a translation, filed %d times under %d words\n",
-			idSentences, ss.german, ss.translations, ss.pairs, ss.filed, ss.words)
-		if len(groups) > 0 {
-			data, err := entriesFile(groups)
+		for _, p := range pairs {
+			groups, ss, err := lx.tatoeba(c, p, de, idx, rules)
 			if err != nil {
 				return err
 			}
-			sm := sentencesManifest(c.tatoebaVersion)
-			if err := writePack(filepath.Join(c.out, idSentences), sm, map[string][]byte{
+			id := sentencesID(p.gloss)
+			fmt.Fprintf(&rep, "\n## %s\n\n- %d German and %d %s sentences, %d German sentences with a translation, filed %d times under %d words\n",
+				id, ss.german, ss.translations, p.name, ss.pairs, ss.filed, ss.words)
+			if len(groups) == 0 {
+				continue
+			}
+			data, err := packkit.EntriesFile(groups)
+			if err != nil {
+				return err
+			}
+			sm := sentencesManifest(c.tatoebaVersion, p.gloss, p.name)
+			if err := packkit.WritePack(filepath.Join(c.out, id), sm, map[string][]byte{
 				"sentences.json": data,
 				"LICENSE":        []byte(sentencesLicence()),
 				"ATTRIBUTION.md": []byte(attribution(sm)),
@@ -146,31 +168,35 @@ func build(c buildConfig, out io.Writer) error {
 	return os.WriteFile(filepath.Join(c.out, "REPORT.md"), []byte(rep.String()), 0o644)
 }
 
-func (lx *lexicon) tatoeba(c buildConfig, idx map[string][]string, rules *lemma.Table) ([]outGroup, sentenceStats, error) {
-	read := func(path, lang string) (map[int64]tSentence, error) {
-		r, err := openMaybeGzip(path)
-		if err != nil {
-			return nil, err
-		}
-		defer r.Close()
-		m, _ := readSentences(r, lang)
-		return m, nil
+// tatoebaPair is one translation language of the German sentences: its code (the pack's glossLanguage), Tatoeba's
+// three-letter code, its English name, its sentences export and the links file that pairs them with German.
+type tatoebaPair struct {
+	gloss, lang3, name, sentences, links string
+}
+
+// readTatoeba reads one per-language sentences export (plain or gzip).
+func readTatoeba(path, lang string) (map[int64]tSentence, error) {
+	r, err := openMaybeGzip(path)
+	if err != nil {
+		return nil, err
 	}
-	de, err := read(c.tatoebaDE, "deu")
+	defer r.Close()
+	m, _ := readSentences(r, lang)
+	return m, nil
+}
+
+func (lx *lexicon) tatoeba(c buildConfig, p tatoebaPair, de map[int64]tSentence, idx map[string][]string, rules *lemma.Table) ([]outGroup, sentenceStats, error) {
+	tr, err := readTatoeba(p.sentences, p.lang3)
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
-	hr, err := read(c.tatoebaHR, "hrv")
+	lr, err := openMaybeGzip(p.links)
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
-	lr, err := openMaybeGzip(c.tatoebaLinks)
-	if err != nil {
-		return nil, sentenceStats{}, err
-	}
-	links := readLinks(lr, de, hr)
+	links := readLinks(lr, de, tr)
 	_ = lr.Close()
-	groups, st := lx.fileSentences(de, hr, links, c.perWord, idx, rules)
+	groups, st := lx.fileSentences(de, tr, links, c.perWord, idx, rules)
 	return groups, st, nil
 }
 
@@ -179,7 +205,7 @@ func sample(lines []dictLine, n int) string {
 	var b strings.Builder
 	b.WriteString("```\n")
 	for _, l := range lines[:min(n, len(lines))] {
-		j, _ := marshal(l, "")
+		j, _ := packkit.Marshal(l, "")
 		b.Write(j)
 	}
 	b.WriteString("```\n")

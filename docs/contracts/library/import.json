@@ -168,6 +168,108 @@
    ]
   },
   {
+   "name": "Chapter n in the study languages",
+   "input": "Bab 1\nSaya makan.\nKapitel II\nIch esse.\nГлава 3\nЯ ем.\nCapítulo 4\nComo.\n5 skyrius\nValgau.\n제6장\n먹어요.\nBabak baru\nBab di rumah\nBab 2 menerangkan tatabahasa.\n제1장에서 문법을 배웠다.\nTidak.",
+   "want": [
+    {
+     "title": "Bab 1",
+     "paragraphs": [
+      "Saya makan."
+     ]
+    },
+    {
+     "title": "Kapitel II",
+     "paragraphs": [
+      "Ich esse."
+     ]
+    },
+    {
+     "title": "Глава 3",
+     "paragraphs": [
+      "Я ем."
+     ]
+    },
+    {
+     "title": "Capítulo 4",
+     "paragraphs": [
+      "Como."
+     ]
+    },
+    {
+     "title": "5 skyrius",
+     "paragraphs": [
+      "Valgau."
+     ]
+    },
+    {
+     "title": "제6장",
+     "paragraphs": [
+      "먹어요.",
+      "Babak baru",
+      "Bab di rumah",
+      "Bab 2 menerangkan tatabahasa.",
+      "제1장에서 문법을 배웠다.",
+      "Tidak."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "A study-language heading with a title after a colon",
+   "input": "Kapitel 7: Der Anfang\nIch esse.\n제8장: 시작\n먹어요.\nBab 9:\nSaya makan.",
+   "want": [
+    {
+     "title": "Kapitel 7: Der Anfang",
+     "paragraphs": [
+      "Ich esse."
+     ]
+    },
+    {
+     "title": "제8장: 시작",
+     "paragraphs": [
+      "먹어요."
+     ]
+    },
+    {
+     "title": "Bab 9:",
+     "paragraphs": [
+      "Saya makan."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "A French heading: Chapitre with a number, a capital Roman numeral or a title after a colon",
+   "input": "Chapitre 1\nJe mange.\nCHAPITRE IV\nJe bois.\nChapitre 5 : La fin\nJe dors.\nChapitre premier de ma vie.\nChapitre\u00a06\u202f: Le retour\nJe reviens.",
+   "want": [
+    {
+     "title": "Chapitre 1",
+     "paragraphs": [
+      "Je mange."
+     ]
+    },
+    {
+     "title": "CHAPITRE IV",
+     "paragraphs": [
+      "Je bois."
+     ]
+    },
+    {
+     "title": "Chapitre 5 : La fin",
+     "paragraphs": [
+      "Je dors.",
+      "Chapitre premier de ma vie."
+     ]
+    },
+    {
+     "title": "Chapitre\u00a06\u202f: Le retour",
+     "paragraphs": [
+      "Je reviens."
+     ]
+    }
+   ]
+  },
+  {
    "name": "control characters go, a tab is a space",
    "input": "水\u0007を\t飲む。",
    "want": [

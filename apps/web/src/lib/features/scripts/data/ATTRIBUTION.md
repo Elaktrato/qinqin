@@ -1,10 +1,10 @@
 # Script data: attribution and licence
 
-Files: `kana.json` (hiragana and katakana), `hangul.json`, `cyrillic.json`, `bopomofo.json`.
+Files: `kana.json` (hiragana and katakana), `hangul.json`, `hangul-strokes.json`, `cyrillic.json`, `bopomofo.json`.
 
-**Licence: CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/), credit "qinqin contributors, CC BY 4.0 —
+**Licence: CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/), credit "qinqin contributors, CC BY-SA 4.0 —
 https://github.com/Elaktrato/qinqin". The full legal code is `plugins/data/ja-lemma/LICENSE`; see `NOTICE` here.
-(Issue #204 asked for CC0; the owner decided on 2026-11-26 that these files follow the project's CC BY 4.0, see
+(Issue #204 asked for CC0; the owner decided on 2026-11-26 that these files follow the project's CC BY-SA 4.0, see
 `LICENSING.md`.) The Sources page credits them under the feature.
 
 ## Where the data comes from
@@ -28,6 +28,13 @@ All of it was written by the qinqin project; no third-party data file was downlo
   the Russian ЙЦУКЕН layout, and of each bopomofo symbol on the standard (Dai-Chien) bopomofo layout. Layout facts,
   written down by the project.
 - **Notes** (look-alike letters, italic and handwriting forms, soft and hard sign) are the project's own sentences.
+- **Korean reading content** (Korean plan K10): the eleven double final consonants (겹받침) and their notes, the words
+  with English and German glosses and Revised Romanization, the standard pronunciations in Hangul brackets (값 [갑],
+  음악 [으막]) and the five sound-change rules in English and German are the project's own text, written from the
+  standard pronunciation rules (표준 발음법). **Not yet reviewed by a person** (`REVIEW.md`).
+- **Hangul strokes** (`hangul-strokes.json`, K10, owner answer Q7 a): the centre line of every stroke of the 51 jamo,
+  drawn for qinqin in a unit square in the stroke order taught in Korean schools; the web app turns them into outlines.
+  Not traced from a font or another stroke data set.
 
 ## What is not here
 

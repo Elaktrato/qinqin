@@ -1,0 +1,946 @@
+[
+	{
+		"id": "n2-opinion-text-0001",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "知らない町を歩くとき、私たちはすぐにスマートフォンの地図アプリを開く。目的地を入力すれば、どの道を通ればいいか、何分で着くかまで教えてくれる。道に迷って時間を無駄にすることは、ほとんどなくなった。待ち合わせに遅れることも減り、初めての場所へ出かけるときの不安も小さくなった。\n\nだが、最近になって、私は少し物足りなさを感じるようになった。アプリの指示どおりに歩いていると、画面ばかり見ていて、周りの景色をほとんど覚えていないのだ。同じ場所に二度目に行くときでも、またアプリを開かなければたどり着けない。便利になった代わりに、町を自分の目で見て、頭の中に地図を作っていく力が弱くなったような気がする。実際、地図アプリを使うようになってから、自分の住んでいる町の地図さえ、頭の中で描けなくなったという友人もいる。\n\n学生のころ、紙の地図を手に、初めての町を歩き回ったことがある。何度も道を間違え、通りがかりの人に道を尋ねた。そのとき偶然入った小さな喫茶店の主人とは、今でも年賀状のやり取りが続いている。遠回りをしたからこそ出会えたものが、あの旅にはたくさんあった。\n\nもちろん、時間に追われているときや、夜に知らない道を歩くときには、アプリはとても頼りになる。初めての土地で、予定の電車に乗り遅れそうなときに、アプリのおかげで助かったことは何度もある。私は、アプリを使うのをやめようと言いたいわけではない。ただ、急ぐ必要のない日まで、最短の道ばかりを選ぶ必要はないと思うのだ。\n\n最近、休みの日には、出かける前に地図で大体の方向だけを確かめ、あとはスマートフォンをかばんにしまって歩くことにしている。気になる路地があれば入ってみるし、迷ったら人に聞く。そうすると、目的地に着くまでの時間は長くなるが、その町のにおいや音、人々の暮らしの様子が少しずつ見えてくる。一度自分の足で迷った道は、不思議と忘れないものだ。先月も、地元の人しか知らないような小さな公園や、昔ながらの豆腐屋を見つけた。アプリの画面に表示される道を歩いているだけでは、決して気づかなかっただろう。\n\n効率よく目的地に着くことだけが、移動の目的ではないはずだ。迷う自由を少しだけ自分に残しておくことで、見慣れた町でさえ、新しい表情を見せてくれるかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0001-1",
+				"stem": "筆者が「物足りなさ」を感じるようになったのはなぜか。",
+				"choices": [
+					"アプリの指示が間違っていて、目的地に着けないことがあるから",
+					"アプリに頼って歩くと、周りの景色や道が記憶に残らないから",
+					"アプリを使うと、目的地に着くまでに時間がかかるから",
+					"アプリがあるために、人に道を尋ねにくくなったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer looks only at the screen, remembers almost none of the scenery and needs the app again even on a second visit. The app is never said to give wrong directions; it is praised for saving time. Asking people the way comes up only in the student trip and the writer's walks now.",
+					"ja": "画面ばかり見ていて周りの景色を覚えておらず、二度目でもアプリがなければたどり着けないことに、物足りなさを感じている。アプリの指示が間違っているとは述べておらず、むしろ時間を無駄にしなくなったと述べている。人に道を尋ねる話は、学生時代の旅と最近の散歩の中で出てくるだけである。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0001-2",
+				"stem": "学生のころの旅について、筆者はどのように述べているか。",
+				"choices": [
+					"紙の地図が正確だったので、道に迷わずに歩けた。",
+					"道に迷ってばかりで、疲れるだけの旅だった。",
+					"喫茶店の主人に道を教えてもらい、時間を無駄にせずに済んだ。",
+					"道を間違えて遠回りしたおかげで、思いがけない出会いがあった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer took wrong turns many times and, by chance, met a café owner who still exchanges New Year cards, saying the detours brought many encounters. The writer did get lost, but the trip was not merely tiring. The café was entered by chance; the owner is not said to have given directions.",
+					"ja": "何度も道を間違えるうちに偶然入った喫茶店の主人とは今でも年賀状のやり取りがあり、遠回りをしたからこそ出会えたものがたくさんあったと述べている。道には何度も迷っているが、疲れるだけの旅だったとは言っていない。喫茶店には偶然入ったのであり、主人に道を教えてもらったとは書かれていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0001-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"急ぐ必要のないときは、アプリに頼らずに歩くことで得られるものがある。",
+					"地図アプリは人の能力を弱めるので、使わないほうがいい。",
+					"知らない町では、迷わないように必ずアプリを使うべきだ。",
+					"出かける前には、紙の地図で道を細かく調べておくべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer keeps the app for busy times and night walks, but on days without hurry puts it away and finds the smells, sounds and life of the town. Giving up the app is explicitly denied, and the writer chooses to get lost rather than always use it. Before going out, only the rough direction is checked, not the route in detail.",
+					"ja": "急ぐときや夜道ではアプリが頼りになると認めたうえで、急ぐ必要のない日はアプリをしまって歩くと、町のにおいや音、暮らしの様子が見えてくると述べている。アプリをやめようと言いたいのではないと明言している。迷う自由を残したいと述べており、必ずアプリを使えとは言っていない。出かける前に確かめるのは大体の方向だけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0002",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「好きなことを仕事にしよう」という言葉をよく目にする。好きなことなら、つらいことがあっても頑張れるし、毎日を楽しく過ごせる、というわけだ。本屋に行けば、好きなことで成功した人の本がたくさん並んでいる。進路に迷う若い人たちに向けて、この言葉が励ましとして使われることも多い。\n\nたしかに、好きなことを仕事にして生き生きと働いている人はいる。そうした人の話を聞くと、うらやましく思うこともある。しかし、この言葉には注意が必要だと私は考えている。\n\n一つは、好きなことが仕事になったとたん、楽しめなくなる場合があるということだ。趣味で絵を描いているうちは、好きなものを好きなように描ける。ところが、仕事になれば、客の注文に合わせなければならないし、締め切りもある。私の友人に、料理が好きで店を開いたものの、売り上げや材料の値段ばかりが気になって、料理を楽しむ気持ちを失ってしまった人がいる。好きだったはずのことが、いつの間にか義務になってしまったのだ。\n\nもう一つは、「好きなこと」がはっきりしていない人を焦らせてしまうことだ。若いうちから夢中になれるものを持っている人ばかりではない。好きなことが見つからない自分はだめなのではないかと悩み、なかなか進路を決められない学生を、私は何人も見てきた。周りの友人が夢を語るのを聞くたびに、自分だけが取り残されているように感じるという学生もいた。\n\nでは、仕事はどう選べばいいのか。私は、最初から好きなことを探すより、少しでも興味が持てることや、人から得意だと言われることを手がかりにすればいいと思う。好きかどうかは、実際にやってみなければわからないことも多いからだ。私自身、今の仕事を選んだのは、たまたま募集を見つけたからにすぎない。それでも、続けているうちに少しずつできることが増え、人の役に立っている実感が持てるようになって、今ではこの仕事が好きだと言える。初めから好きだったわけではないからこそ、うまくいかない時期も、冷静に乗り越えられたのかもしれない。\n\n好きだから仕事を選ぶのではなく、仕事を続けるうちに好きになっていくこともある。「好き」は最初から持っていなければならないものではなく、後から育っていくものでもあるのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0002-1",
+				"stem": "料理が好きな友人の例で、筆者が言いたいことは何か。",
+				"choices": [
+					"店を開くには、料理の腕よりも経営の知識が大切だ。",
+					"好きなことを仕事にすれば、つらいことがあっても頑張れる。",
+					"好きなことでも、仕事になると楽しめなくなることがある。",
+					"料理の仕事は、材料の値段が高いので続けるのが難しい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The friend opened a restaurant out of love for cooking but, worried about sales and costs, lost the joy of it, which illustrates the first problem: a hobby can stop being fun once it is a job. Business knowledge and the difficulty of running a restaurant are not the point. Persevering through hardship is the slogan's promise that the writer questions.",
+					"ja": "料理が好きで店を開いた友人が、売り上げや材料の値段が気になって料理を楽しめなくなった例で、好きなことが仕事になると楽しめなくなる場合があることを示している。経営の知識や、料理の仕事を続ける難しさを言いたいのではない。つらくても頑張れるというのは、筆者が注意が必要だとしている言葉の側の考えである。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0002-2",
+				"stem": "筆者によると、「好きなことを仕事に」という言葉には、どのような問題があるか。",
+				"choices": [
+					"好きなことがまだ見つからない人を不安にさせる。",
+					"若い人に、仕事は楽なものだと思わせてしまう。",
+					"好きなことしかしない人を増やしてしまう。",
+					"進路を早く決めすぎる学生を増やしてしまう。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The second problem named is that the slogan makes people without a clear passion anxious, wondering if something is wrong with them. The writer never says it makes work look easy or makes people do only what they like. The students described cannot decide their path, the opposite of deciding too early.",
+					"ja": "二つ目の問題として、好きなことがはっきりしない人を焦らせ、自分はだめなのではないかと悩ませることを挙げている。仕事が楽だと思わせるとも、好きなことしかしない人を増やすとも述べていない。筆者が見てきたのは進路をなかなか決められない学生であり、早く決めすぎる学生ではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0002-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"仕事は、好きかどうかではなく、給料で選ぶべきだ。",
+					"好きなことは、仕事にせずに趣味として続けるべきだ。",
+					"好きなことが見つかるまで、進路を決めないほうがいい。",
+					"仕事を続けるうちに、その仕事を好きになることもある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer chose the job by chance and came to love it while doing it, concluding that liking can grow later. Pay is not mentioned, and the writer warns about the slogan without saying a hobby should never become a job. Waiting until a passion appears is what traps the anxious students.",
+					"ja": "筆者はたまたま選んだ仕事を続けるうちに好きになったと述べ、「好き」は後から育つものでもあると結論づけている。給料で選べとは言っていない。好きなことを仕事にすることには注意が必要だとしているが、趣味にとどめるべきだとまでは言っていない。好きなことが見つかるまで決めないのは、筆者が心配している学生の姿である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0003",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「最近どう？」と聞かれて、「忙しくて」と答える人は多い。私もその一人だった。忙しいと言うと、なんとなく頑張っているように聞こえるし、相手もそれ以上は聞いてこない。気がつくと、忙しいことが一種の自慢のようになっていた。\n\nところが数年前、仕事を詰め込みすぎて体を壊し、一か月ほど休まなければならなくなった。初めのうちは、職場に迷惑をかけていることが気になって落ち着かなかった。休みの間も、何度もパソコンを開いてメールを確かめようとした。しかし、仕事は私がいなくても、同僚たちが分担して進めてくれていた。自分がいなければ回らないと思い込んでいたのは、私だけだったのだ。\n\n休んでいる間、私は久しぶりにゆっくり本を読み、近所を散歩した。すると、それまで見えていなかったことに気づいた。毎日忙しく働いていたが、実際には、同じ資料を何度も作り直したり、出る必要のない会議に出たりと、時間の使い方に無駄が多かったのだ。忙しいという気持ちに追われて、仕事の順番を考えずに、目の前のものから手をつけていたせいだろう。忙しさは、仕事がたくさんあることを示しているとは限らない。何が大切かを考える余裕がないことの表れである場合もある。\n\n職場に戻ってから、私は仕事を引き受ける前に、それが本当に自分がするべきものかを考えるようにした。急がない仕事は後回しにし、人に任せられることは任せる。会議も、自分が出なくてよいものは、後で記録を読むだけにした。初めは手を抜いているようで気が引けたが、結果として仕事の質はむしろ上がり、周りからの評価も下がらなかった。\n\n日本の職場では、長く働くことや忙しくしていることが、まじめさの証拠のように見られがちだ。だが、余裕のない状態で働き続ければ、いつか体か心のどちらかが悲鳴を上げる。私がそうだったように、気づいたときには手遅れということもある。それに、いつも忙しそうな人には、周りも相談しにくい。私自身、後輩から「忙しそうだったので声をかけられませんでした」と言われたことがある。\n\n忙しいことは、決して誇るようなことではない。むしろ、自分の時間の使い方を自分で選び、余裕を持って働けることこそ、本当の意味で仕事ができるということではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0003-1",
+				"stem": "筆者が体を壊して休んだとき、職場はどうだったか。",
+				"choices": [
+					"筆者がいなかったので、仕事がほとんど進まなかった。",
+					"同僚が忙しくなりすぎて、筆者に早く戻るよう求めた。",
+					"筆者の仕事は、筆者が戻るまでそのままにされていた。",
+					"同僚たちが仕事を分け合って、問題なく進めていた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Colleagues shared out the writer's work and carried on, showing that only the writer had believed things could not run without them. Work did not stop or wait for the writer's return. Nothing says colleagues asked the writer to come back early; the writer's own unease came from feeling a burden.",
+					"ja": "同僚たちが分担して仕事を進めてくれており、自分がいなければ回らないと思っていたのは筆者だけだったと述べている。仕事が止まったとも、戻るまでそのままだったとも書かれていない。落ち着かなかったのは筆者が迷惑をかけていると感じたからで、同僚が早く戻るよう求めたわけではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0003-2",
+				"stem": "筆者は、忙しさについてどのように考えているか。",
+				"choices": [
+					"忙しいのは、それだけ多くの仕事を任されているからだ。",
+					"忙しいのは、大切なことを考える余裕がないからである場合もある。",
+					"忙しさは、まじめに働いていることの証拠である。",
+					"忙しいと感じるのは、本を読んだり散歩したりする時間がないからだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says busyness does not always mean a lot of work and can be a sign of having no room to think about what matters. That it always reflects a heavy workload is directly denied. Seeing busyness as proof of seriousness is the workplace attitude the writer criticises. Reading and walks are what the writer did while off work, not the cause of feeling busy.",
+					"ja": "筆者は、忙しさは仕事が多いことを示すとは限らず、何が大切かを考える余裕がないことの表れである場合もあると述べている。多くの仕事を任されているからだという考えは、本文で否定されている。まじめさの証拠と見るのは、筆者が批判している職場の見方である。本や散歩は休んでいる間にしたことで、忙しさの原因として述べたものではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0003-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"仕事の質を上げるためには、長い時間働く必要がある。",
+					"忙しい人は周りに相談しにくいので、一人で仕事を抱えるべきだ。",
+					"仕事を選んで余裕を持って働くことが、本当に仕事ができるということだ。",
+					"体を壊さないために、一か月ほど休みを取るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The conclusion is that choosing how to use one's time and working with room to spare is what being good at a job really means. The writer's quality rose after cutting work, not by working longer. It is other people who find a busy person hard to approach, and the writer says to hand work to others. The month off was the result of illness, not advice.",
+					"ja": "最後の段落で、時間の使い方を自分で選び、余裕を持って働けることこそ本当に仕事ができることだと述べている。仕事を減らした結果、質はむしろ上がっており、長く働く必要があるとは言っていない。相談しにくいのは周りの人のほうであり、筆者は人に任せられることは任せると述べている。一か月の休みは体を壊した結果で、勧めているわけではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0004",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "最近、職場での雑談が減っていると言われる。在宅勤務が増えたこともあるが、会社で顔を合わせていても、昼食は一人で済ませ、必要なことはチャットで伝える人が多い。隣の席の人にさえ、声をかけずにメッセージを送ることもあるという。雑談は仕事の邪魔になるから、なるべく減らしたほうがいい、と考える人もいるだろう。\n\n私も以前はそう考えていた。営業の仕事をしていたころ、私は無駄話をせず、決められた仕事を早く終わらせることだけを心がけていた。昼休みも自分の席で食事を済ませ、同僚が楽しそうに話していても、加わろうとはしなかった。ところが、あるとき大きな失敗をした。客から聞いていた条件を、別の部署に正しく伝えていなかったのだ。後でわかったことだが、その部署の担当者は、私の説明を少しおかしいと感じていたという。それでも、ふだんほとんど話したことのない私に、確認するのをためらったそうだ。結局、客には大きな迷惑をかけ、謝りに行くことになった。\n\nこの経験から、私は雑談の意味を考えるようになった。天気や週末の過ごし方といった、仕事とは関係のない話は、一見無駄に思える。しかし、そうした会話を重ねることで、相手がどんな人なのかがわかり、「この人になら気軽に聞ける」という関係ができていく。いざというときに「ちょっといいですか」と声をかけられるかどうかは、ふだんの何気ない会話にかかっているのだ。\n\nまた、雑談の中から、仕事のヒントが生まれることもある。私の部署で好評だった新しいサービスは、昼休みの何気ない会話がきっかけだった。会議の場では、きちんとした意見を言わなければと構えてしまうが、雑談なら、思いつきを気軽に口にできる。半分冗談のような一言に、ほかの人が別の考えを重ねていくうちに、形になっていったのである。\n\nもちろん、雑談が長くなりすぎて仕事が進まないのは困る。また、話すのが苦手な人に無理に参加させるべきでもない。私の部署では、週に一度、希望者だけでお茶を飲みながら話す時間を設けているが、参加するかどうかは自由にしている。大切なのは量ではなく、誰もが気軽に話せる雰囲気があることだ。\n\n雑談は、仕事の合間の息抜きにとどまらない。人と人とをつなぎ、仕事を支える土台なのだと、私は考えている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0004-1",
+				"stem": "筆者の失敗の原因について、筆者はどう考えているか。",
+				"choices": [
+					"別の部署の担当者と、ふだんから話す関係ができていなかった。",
+					"客の条件が複雑で、筆者自身もよく理解していなかった。",
+					"別の部署の担当者が、筆者の説明をよく聞いていなかった。",
+					"チャットで伝えたために、内容が正しく伝わらなかった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The other department's contact sensed something was wrong but hesitated to check with someone they had hardly ever talked to, which led the writer to value small talk. Complex conditions and chat messages are never mentioned. The contact did listen, since they noticed the explanation seemed odd.",
+					"ja": "相手の担当者は説明がおかしいと感じていたが、ふだんほとんど話したことのない筆者に確認するのをためらった。筆者はこの経験から雑談の意味を考えるようになっている。条件が複雑だったことや、チャットで伝えたことは書かれていない。担当者はおかしいと気づいているので、説明をよく聞いていなかったわけではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0004-2",
+				"stem": "筆者によると、会議と比べて、雑談にはどのような良さがあるか。",
+				"choices": [
+					"決まった時間に、全員の意見を聞くことができる。",
+					"相手を言い負かさずに、議論を進めることができる。",
+					"きちんとした意見でなくても、思いついたことを気軽に言える。",
+					"仕事の条件を、正しく確認することができる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In meetings people feel they must give a proper opinion, while in small talk they can voice passing ideas freely, which is how the new service started. Hearing everyone at a set time describes a meeting, and winning arguments is not discussed. Checking conditions is what the relationship built by small talk later makes easier, not the contrast with meetings.",
+					"ja": "会議ではきちんとした意見を言わなければと構えてしまうが、雑談なら思いつきを気軽に口にできると述べている。決まった時間に全員の意見を聞くのは会議の特徴で、言い負かすことについては触れていない。条件の確認は、雑談でできた関係があれば聞きやすくなるという話で、会議との比較で述べた良さではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0004-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"職場では、全員がなるべく多く雑談をするべきだ。",
+					"雑談は、人と人とをつなぎ、仕事を支える大切なものだ。",
+					"雑談は仕事の息抜きなので、昼休みにするべきだ。",
+					"仕事の失敗を防ぐには、チャットより会議で確認するほうがいい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph calls small talk more than a break: it connects people and supports the work. The writer says the amount does not matter and that no one should be forced to join. Small talk is said to be more than a break, and meetings are where people hold back, so the writer does not recommend them for checking.",
+					"ja": "最後の段落で、雑談は息抜きにとどまらず、人と人とをつなぎ、仕事を支える土台だと述べている。大切なのは量ではないとし、苦手な人に無理に参加させるべきではないとも述べている。息抜きにとどまらないと言っているので、息抜きだから昼休みに、という考えとは合わない。会議では構えてしまうと述べており、会議で確認することを勧めてはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0005",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "店を選ぶとき、私たちはまずインターネットの口コミを調べる。星の数や点数を見れば、行ったことのない店でも、だいたいの評判がわかる。料理の写真も載っているので、注文する前からどんな料理が出てくるかまで見当がつく。失敗したくないという気持ちから、点数の高い店ばかりを選ぶ人も多いだろう。\n\n口コミは確かに便利だ。初めての土地で食事をするときや、高い買い物をするときには、ほかの人の経験が大いに参考になる。実際に使った人でなければわからない欠点を、教えてくれることもある。しかし、私は、口コミに頼りすぎることには問題があると感じている。\n\nまず、点数はあくまで、書いた人たちの好みを平均したものにすぎない。辛い料理が好きな人と苦手な人とでは、同じ店の評価がまったく違うはずだ。点数が高いからといって、自分にとっても良い店だとは限らない。逆に、点数が低い店の中に、自分の好みにぴったり合う店が隠れていることもある。静かな店が好きな人にとっては、「にぎやかで楽しい」という口コミは、むしろ避けたい理由になるだろう。\n\n次に、口コミを先に読むと、自分の感じ方がそれに引っ張られてしまう。「スープが絶品」と書かれていれば、実際に飲む前からおいしいものだと思い込み、自分の舌で味わう前に評価が決まってしまう。それでは、自分で発見する楽しみがなくなってしまう。\n\nさらに、口コミの少ない新しい店や小さな店は、どうしても選ばれにくい。多くの人が点数の高い店にばかり集まれば、まだ知られていない良い店が、客を得る前に閉店してしまうかもしれない。そうなれば、私たちが選べる店も少なくなってしまう。\n\n私は時々、何も調べずに、店の外観や入り口に置かれたメニューだけを見て店を選ぶことにしている。もちろん外れることもある。だが、思いがけずおいしい店に出会えたときの喜びは、点数を頼りに選んだときとは比べものにならない。外れた店も、話の種として後々まで記憶に残る。友人と「あの店はひどかったね」と笑い合えるのも、自分で選んだからこそだ。\n\n口コミは、上手に使えば役に立つ道具だ。しかし、それを答えだと思い込まず、最後は自分の目と舌で確かめるという姿勢を忘れないようにしたい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0005-1",
+				"stem": "筆者によると、点数が高い店について言えることは何か。",
+				"choices": [
+					"多くの人が行くので、自分にとっても良い店である。",
+					"口コミを書いた人の好みが、自分と同じである。",
+					"自分の好みに合うかどうかは、わからない。",
+					"料理の味よりも、店の雰囲気が評価されている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Scores are only the average of reviewers' tastes, so a high score does not guarantee the shop is good for you. That it must be good for you is exactly what the writer denies, and reviewers' tastes differ, as the spicy-food example shows. The text never says high scores reward atmosphere rather than taste.",
+					"ja": "点数は書いた人たちの好みの平均にすぎず、点数が高くても自分にとって良い店だとは限らないと述べている。自分にとっても良い店だという考えは、筆者が否定しているものである。辛い料理の例のように、書いた人の好みは人によって違う。料理の味より雰囲気が評価されているとは述べていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0005-2",
+				"stem": "口コミを先に読むことについて、筆者はどのように述べているか。",
+				"choices": [
+					"店の情報が前もってわかるので、安心して料理を楽しめる。",
+					"おいしい料理を選びやすくなるので、失敗が少なくなる。",
+					"ほかの人の意見がわかるので、自分の評価が正しいか確かめられる。",
+					"自分で味わう前に、その料理への印象が決まってしまう。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Reading reviews first pulls your impressions along, so you decide a soup is excellent before tasting it and lose the pleasure of discovery. The writer presents this as a drawback, not as a way to enjoy food with peace of mind or avoid failures. Checking whether your own judgement is right is not mentioned; the writer worries the review replaces it.",
+					"ja": "先に口コミを読むと感じ方が引っ張られ、自分の舌で味わう前に評価が決まってしまうと述べている。筆者はこれを問題として挙げており、安心して楽しめるとも失敗が少なくなるとも言っていない。自分の評価を確かめられるという話はなく、むしろ口コミが自分の評価に取って代わることを心配している。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0005-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"口コミは参考にしながらも、最後は自分で確かめることが大切だ。",
+					"口コミは信用できないので、読まないほうがいい。",
+					"新しい店を助けるために、口コミをたくさん書くべきだ。",
+					"店は外観やメニューだけで選んだほうが、外れが少ない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer calls reviews a useful tool but asks readers not to treat them as the answer and to check with their own eyes and tongue. Reviews are said to be convenient, so not reading them is not the claim. Writing more reviews is not suggested, and the writer admits that choosing by appearance sometimes misses.",
+					"ja": "口コミは上手に使えば役に立つ道具だとしたうえで、答えだと思い込まず、最後は自分の目と舌で確かめたいと述べている。口コミは便利だと認めているので、読まないほうがいいとは言っていない。口コミをたくさん書くようにとも述べていない。外観で選ぶと外れることもあると認めている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0006",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先日、十年以上使っている掃除機が動かなくなった。電器店に持って行くと、修理には一万円近くかかると言われた。店員は「新しいものを買ったほうが安いですよ」と勧めてくれたし、実際、店には同じくらいの値段で最新の掃除機が並んでいた。吸い込む力も強く、音も静かになっているという。\n\nそれでも私は修理を頼んだ。理由の一つは、まだ使えるものを捨てることへのためらいだ。壊れたのは部品の一つにすぎず、ほかの部分にはまったく問題がない。それを丸ごと捨てるのは、どうしてももったいなく思えた。十年使ってきて手になじんでいる、という気持ちもあった。\n\n今の社会では、物は壊れたら買い替えるのが当たり前になっている。製品の値段が下がり、修理代のほうが高くつくことも多い。メーカーも次々に新しい製品を出し、古い製品の部品をいつまでも用意してくれるわけではない。修理を引き受ける店そのものも、以前に比べてずいぶん減った。こうした中で、修理を選ぶのは損な選択だと思われるかもしれない。\n\nしかし、値段だけで比べるのは、少し単純すぎるのではないだろうか。一つの製品を作るためには、多くの資源やエネルギーが使われている。捨てられた製品の多くは、ごみとして処理されることになる。その処理にも、多くのお金とエネルギーがかかっている。買い替えのほうが安く見えるのは、そうした費用が値段に含まれていないからでもある。\n\nもう一つ、修理には、物との付き合い方を見直させてくれる面もある。修理を待つ間、私は掃除機の仕組みについて少し調べてみた。どこに負担がかかりやすいのか、どう使えば長持ちするのかを知って、それまでいかに乱暴に扱っていたかに気づいた。戻ってきた掃除機は、前よりも大切に使っている。ほこりをこまめに捨て、ときどき部品の掃除もするようになった。\n\nもちろん、すべての物を修理すべきだと言うつもりはない。古い製品は電気を多く使うこともあるし、安全のために買い替えたほうがよい場合もある。修理代があまりに高いときには、無理をする必要もないだろう。ただ、壊れたらすぐに捨てるのではなく、直して使えないかを一度考えてみる。そうした習慣が広がれば、物を使い捨てにする暮らし方も、少しずつ変わっていくのではないかと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0006-1",
+				"stem": "筆者が修理を頼んだ理由として、本文で述べられているものはどれか。",
+				"choices": [
+					"修理したほうが、新しいものを買うより安かったから",
+					"一部が壊れただけで、ほかはまだ使えたから",
+					"店員に、修理したほうがいいと勧められたから",
+					"新しい掃除機は、使い方を覚えるのが大変だから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only one part was broken and the rest had no problem, so throwing the whole machine away felt wasteful. A new one cost about the same, and the clerk actually recommended buying new. Learning to use a new machine is never mentioned.",
+					"ja": "壊れたのは部品の一つだけで、ほかの部分には問題がなかったので、丸ごと捨てるのはもったいないと感じたと述べている。新しいものも同じくらいの値段で、店員はむしろ買い替えを勧めている。新しい掃除機の使い方については触れていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0006-2",
+				"stem": "筆者によると、買い替えのほうが安く見えるのはなぜか。",
+				"choices": [
+					"資源を使うことやごみを処理することにかかる費用が、値段に入っていないから",
+					"メーカーが古い製品の部品を安く売らないから",
+					"新しい製品のほうが、電気を使う量が少ないから",
+					"修理を頼む人が少なく、修理代が高くなっているから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says buying new only looks cheaper partly because the resources, energy and waste disposal involved are not included in the price. Makers not keeping old parts is mentioned, but not as the reason for this. Electricity use is a reason one may replace a product, not why it looks cheap, and few repair requests are never mentioned.",
+					"ja": "製品を作るための資源やエネルギー、捨てた製品の処理にかかる費用が値段に含まれていないから、買い替えが安く見えると述べている。部品を用意しないという話はあるが、安く見える理由としてではない。電気の使用量は買い替えたほうがよい場合の例であり、修理を頼む人が少ないという話はない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0006-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"古い製品は電気を多く使うので、早めに買い替えるべきだ。",
+					"物が壊れたときは、必ず修理して使い続けるべきだ。",
+					"メーカーは、古い製品の部品をいつまでも用意するべきだ。",
+					"壊れた物を捨てる前に、直して使えないか考えることが大切だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph asks people to think once about repairing something before throwing it away. Higher power use is only one case where replacing may be better, not a general rule. The writer explicitly does not say everything should be repaired, and makers' parts are described, not demanded.",
+					"ja": "最後の段落で、壊れたらすぐに捨てるのではなく、直して使えないかを一度考えてみることを勧めている。電気を多く使う古い製品は買い替えたほうがよい場合の一例で、早めに買い替えるべきだという主張ではない。すべての物を修理すべきだとは言うつもりはないと述べている。メーカーの部品については事情を説明しているだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0007",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "会議や授業で、話の内容がわからなくなったとき、すぐに「わかりません」と言える人は少ない。周りの人はみな理解しているように見えるし、質問をすれば、話の流れを止めて迷惑をかけるかもしれない。何より、こんなこともわからないのかと思われるのが恥ずかしい。そう考えて、わかったふりをしてしまうのだろう。\n\n私も長い間そうだった。新人のころ、上司の説明がよくわからないまま「はい」と答え、後で見当違いの資料を作ってしまったことが何度もある。上司に何度も聞き返すのは、仕事のできない人間だと思われそうで怖かったのだ。結局、作り直すことになり、上司にも自分にも、かえって多くの時間を使わせてしまった。その場で一言聞いていれば、数分で済んだはずだ。\n\nわからないことを、わからないと言うのは勇気がいる。しかし、働くようになって気づいたのは、本当に仕事ができる人ほど、わからないことを素直に尋ねるということだ。ある先輩は、取引先との打ち合わせでも、知らない言葉が出てくると「それはどういう意味ですか」と気軽に聞いていた。相手はそれで先輩を見下すどころか、むしろ丁寧に説明し、話はより具体的になっていった。その先輩は、取引先からも信頼され、大きな仕事を次々と任されていた。\n\nそれに、一人がわからないことは、ほかの誰かもわかっていない場合が多い。私が勇気を出して質問したとき、会議の後で同僚から「実は自分も同じところがわからなかった。聞いてくれて助かった」と言われたことがある。質問は、自分のためだけでなく、その場にいるみんなのためにもなるのだ。\n\n一方で、質問しやすい雰囲気をつくるのは、説明する側の役目でもある。質問をした人に「さっき言ったでしょう」とあきれた顔をすれば、次からは誰も聞かなくなる。私が今、後輩に説明するとき、最後に必ず「わかりにくかったところはない？」と聞くようにしているのは、そのためだ。わからないと言ってくれたことに感謝するくらいの姿勢が必要だろう。\n\nわかったふりをするのは、その場をやり過ごすには楽な方法だ。だが、それを続けていては、いつまでも本当の理解には届かない。わからないと言える人と、それを受け止める人がいて初めて、学びや仕事は前に進むのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0007-1",
+				"stem": "筆者が新人のころの経験から学んだことは何か。",
+				"choices": [
+					"上司の説明は、資料を作りながら聞くべきだ。",
+					"わからないことは、後で自分で調べれば十分だ。",
+					"上司に質問すると、仕事の時間を奪ってしまう。",
+					"その場で聞かなかったために、かえって時間がかかった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Not asking led to the wrong documents being made and redone, costing far more time than the few minutes a question would have taken. Taking notes while listening or looking things up later are not mentioned. The writer concludes the opposite of the claim that asking takes up the boss's time: not asking wasted the boss's time.",
+					"ja": "その場で聞かずに見当違いの資料を作り、作り直すことになって、かえって多くの時間を使わせてしまったと述べている。一言聞けば数分で済んだはずだとしている。資料を作りながら聞くことや、後で自分で調べることは述べていない。質問しなかったために上司の時間を使わせたのであり、三つ目の選択肢とは逆である。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0007-2",
+				"stem": "筆者が同僚の言葉を例に挙げて言いたいことは何か。",
+				"choices": [
+					"会議では、ほかの人に代わりに質問してもらうとよい。",
+					"わからないことがあれば、会議の後で同僚に聞くほうがいい。",
+					"一人の質問が、ほかの人の役にも立つことがある。",
+					"質問をすると、周りの人から感謝されるので気分がいい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The colleague had not understood the same point and was helped by the writer's question, showing that a question benefits everyone present. Letting others ask for you or asking after the meeting are not suggested. The thanks illustrate the benefit to others; the writer is not saying to ask in order to feel good.",
+					"ja": "同僚も同じところがわからず、筆者の質問に助けられた。この例から、質問は自分のためだけでなく、その場にいるみんなのためにもなると述べている。代わりに質問してもらうことや、会議の後で同僚に聞くことは勧めていない。感謝された話は、ほかの人の役に立つことの例であり、気分がいいから質問しようという主張ではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0007-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"質問しやすい雰囲気は、質問する側が自分でつくるものだ。",
+					"わからないと言う人と、それを受け止める人の両方が大切だ。",
+					"仕事ができる人は、わからないことがほとんどない。",
+					"わかったふりをするのは、相手に迷惑をかけないための工夫だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The essay ends by saying learning and work move forward only when there are people who say they do not understand and people who accept that. The writer gives the job of creating the atmosphere to the explainer. Capable people are said to ask more readily, not to understand everything. Pretending to understand is called an easy way out that blocks real understanding.",
+					"ja": "最後に、わからないと言える人と、それを受け止める人がいて初めて学びや仕事は前に進むと述べている。質問しやすい雰囲気づくりは説明する側の役目だとしている。仕事ができる人ほど素直に尋ねると述べており、わからないことがないとは言っていない。わかったふりは、その場をやり過ごす楽な方法で、本当の理解に届かないと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0008",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "パソコンやスマートフォンが普及し、文字を手で書く機会はずいぶん減った。仕事の書類も、友人への連絡も、ほとんどが画面の上で済む。漢字を思い出せなくても、変換すれば正しい字が出てくる。年賀状でさえ、宛名まで印刷して済ませる人が多い。手で書くことは、もう時代に合わないと考える人もいるかもしれない。\n\nたしかに、速さや読みやすさでは、キーボードにかなわない。修正も簡単だし、書いたものをすぐに送ったり、保存したりできる。後から必要な言葉を探すのも簡単だ。私自身、仕事ではほとんど手書きをしない。\n\nそれでも私は、手で書くことには、キーボードでは得られない良さがあると考えている。\n\nその一つは、考えを整理する助けになることだ。私は、企画を考えるとき、まず白い紙に思いつくことを書き出す。言葉と言葉を線で結んだり、図をかいたり、端に小さくメモを加えたりしているうちに、ばらばらだった考えがつながっていく。思いもしなかった組み合わせが目に入り、新しいアイデアが生まれることもある。消した跡や矢印も、考えた道筋として残るので、後から見直したときに役に立つ。画面の上では、どうしても行の順番に沿って文章を書くことになり、こうした自由な書き方は難しい。\n\nもう一つは、書いた人の気持ちが伝わりやすいことだ。昨年、入院していたとき、友人から手書きの手紙が届いた。決してきれいな字ではなかったが、何度も書き直した跡があり、忙しい中で時間をかけて書いてくれたことが伝わってきた。同じ文面をメールで受け取っていたら、あれほど心を動かされはしなかっただろう。その手紙は、今も机の引き出しに大切にしまってある。\n\n手で書くことが記憶を助けるという話もよく聞く。私も、大事なことはノートに書いたほうが覚えていられると感じる。ただ、これは人によって違うだろうから、ここでは強くは言わないでおく。\n\n私は、すべてを手書きに戻すべきだと言いたいのではない。目的に応じて道具を選べばよいのだ。急いで正確に伝えたい連絡はメールで、ゆっくり考えたいことは紙の上で、というように。ただ、便利さを理由に、手で書くことをすっかり手放してしまうのは惜しい。考えをまとめたいときや、気持ちを届けたいときには、ペンを手に取ってみてはどうだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0008-1",
+				"stem": "筆者が企画を考えるときに紙に書くのはなぜか。",
+				"choices": [
+					"自由に書き込むうちに、考えがまとまっていくから",
+					"画面で書くよりも、速くきれいに書けるから",
+					"書いたものをすぐに保存したり送ったりできるから",
+					"漢字を忘れないように練習できるから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Linking words with lines, drawing diagrams and adding notes in the margins lets scattered ideas connect, which is hard on a screen. The writer says the keyboard wins on speed and readability, and saving and sending are the keyboard's advantages. Practising kanji is not given as a reason.",
+					"ja": "言葉を線で結んだり、図をかいたり、メモを加えたりしているうちに、ばらばらだった考えがつながっていくと述べている。速さや読みやすさではキーボードにかなわないとしている。すぐに保存したり送ったりできるのはキーボードの良さである。漢字の練習のためとは述べていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0008-2",
+				"stem": "友人の手紙について、筆者はどのように述べているか。",
+				"choices": [
+					"字がきれいだったので、とても読みやすかった。",
+					"時間をかけて書いてくれたことが伝わり、心を動かされた。",
+					"書き直した跡が多く、読むのに苦労した。",
+					"メールで送ってくれたほうが、早く読めてよかった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The traces of rewriting showed the friend had taken time to write despite being busy, and the writer was moved in a way an email would not have done. The handwriting is said to be far from neat. The rewriting is what showed the effort, not a difficulty, and the writer says an email would have meant less.",
+					"ja": "何度も書き直した跡から、忙しい中で時間をかけて書いてくれたことが伝わり、メールではあれほど心を動かされなかっただろうと述べている。字は決してきれいではなかったと書かれている。書き直した跡は気持ちが伝わった理由であり、読みにくかったとは述べていない。メールのほうがよかったという考えとは逆である。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0008-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"手で書くと記憶に残りやすいので、勉強はノートでするべきだ。",
+					"キーボードは不便なので、仕事でも手で書くべきだ。",
+					"目的によっては、手で書くことを選ぶのがよい。",
+					"手で書く機会が減ったので、漢字を書く練習を増やすべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer says to choose the tool by purpose and suggests picking up a pen to organise ideas or convey feelings. The memory point is deliberately not pressed, since it may differ between people. The writer hardly writes by hand at work and praises the keyboard's convenience. Kanji practice is never proposed.",
+					"ja": "筆者は、目的に応じて道具を選べばよいとし、考えをまとめたいときや気持ちを届けたいときにはペンを手に取ってみてはどうかと述べている。記憶については人によって違うので強くは言わないとしている。筆者自身、仕事ではほとんど手書きをせず、キーボードの便利さを認めている。漢字の練習を増やすべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0009",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "注文した品物が翌日に届く。動画は好きなところからすぐに見られる。知りたいことは、検索すれば数秒でわかる。私たちの暮らしからは、「待つ」時間がどんどん減っている。それ自体は、確かにありがたいことだ。忙しい毎日の中で、待たずに済むことで生まれた時間を、ほかのことに使えるようになった。\n\nしかし、待つことに慣れていないと、少しの待ち時間にもいらいらするようになる。先日、駅の券売機で、前の人が切符の買い方に迷っていた。ほんの一、二分のことだったが、後ろに並んでいた人の中には、舌打ちをする人もいた。私自身、ウェブサイトの画面が数秒で表示されないだけで、落ち着かなくなることがある。速さが当たり前になると、それより遅いものが、すべて「遅れ」に感じられてしまうのだ。\n\n子どもの頃、祖母の家で、一緒に梅干しを漬けたことがある。梅干しができるまでには、何か月もかかる。祖母は、「待っている間に、おいしくなるんだよ」と言っていた。私は毎日のように瓶をのぞいては、まだかまだかと祖母に聞いたものだ。ようやく食べられたときの味は、今でも覚えている。待った時間があったからこそ、あれほどおいしく感じたのだろう。\n\n待つ時間は、ただの空白ではない。手紙の返事を待つ間には、相手のことを考える。種をまいて芽が出るのを待つ間には、毎日土の様子を気にかける。待つ間に、私たちは相手や物事との関係を育てているのではないだろうか。\n\nすべてを昔に戻すべきだとは思わない。急ぐ必要のあることは、速いほうがよい。ただ、何でもすぐに手に入る時代だからこそ、あえて待つ時間を楽しむ余裕を持っていたい。待つことができる人は、きっと他人にも自分にも、少しやさしくなれるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0009-1",
+				"stem": "筆者によると、速さが当たり前になると、どうなるか。",
+				"choices": [
+					"待たずに済んだ時間を、ほかのことに使えなくなる。",
+					"機械の使い方に迷う人が、増えるようになる。",
+					"速いものと遅いものの違いが、わからなくなる。",
+					"少しでも時間がかかると、いらいらするようになる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Once speed is normal, anything slower feels like a delay, as with the people clicking their tongues at the ticket machine and the writer's own impatience with slow websites. The writer says the time saved can be used for other things. The person at the machine is an example of a short wait, not a trend, and the problem is noticing slowness too much, not failing to notice it.",
+					"ja": "速さが当たり前になると、それより遅いものがすべて「遅れ」に感じられ、券売機の例のように少しの待ち時間にもいらいらすると述べている。待たずに済んだ時間はほかのことに使えるようになったとある。券売機で迷う人は待ち時間の例で、そういう人が増えるという話ではない。遅さを強く感じるようになるのであって、違いがわからなくなるのではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0009-2",
+				"stem": "筆者が梅干しの例で言いたいことは何か。",
+				"choices": [
+					"梅干しは、祖母に作り方を教わらなければうまく作れない。",
+					"手作りの食べ物は、店で買った物よりおいしい。",
+					"待った時間があることで、得られたものの価値が大きく感じられる。",
+					"子どもは待つことが苦手なので、待たせないほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer remembers the taste because of the months of waiting, saying it tasted so good precisely because they had waited. Learning the method, sparing children waits and comparing with shop-bought food are not the point of the story.",
+					"ja": "何か月も待った時間があったからこそ、あれほどおいしく感じたのだろうと述べている。作り方を教わることや、子どもを待たせないほうがいいという話ではない。店で買った物との比較もしていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0009-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"待たされるといらいらするので、何でも速くするべきだ。",
+					"何でもすぐ手に入る時代だからこそ、待つ時間を大切にしたい。",
+					"便利になりすぎたので、昔の暮らしに戻るべきだ。",
+					"待つ時間を減らして、ほかのことに時間を使うべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer wants to keep the leisure to enjoy waiting precisely because everything is instant, since waiting builds relationships and patience. Going back to the old life is explicitly rejected, and speeding everything up or cutting waiting further is the opposite of the conclusion.",
+					"ja": "何でもすぐに手に入る時代だからこそ、あえて待つ時間を楽しむ余裕を持ちたいと述べている。すべてを昔に戻すべきだとは思わないとはっきり書いている。何でも速くすることや、待つ時間を減らすことは、筆者の結論とは逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0010",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「もう年だから」という言葉を、私たちはよく口にする。新しいことを勧められたとき、断る理由としてこれほど便利な言葉はない。私も四十代になってから、何度この言葉を使ったかわからない。\n\n先日、ある市民講座でパソコンを教える機会があった。受講者の多くは六十代以上で、中には八十歳を超える女性もいた。その女性は、マウスの使い方から覚え、授業のたびに質問をノートに書いてきた。三か月後、彼女は遠くに住む孫に、初めて自分でメールを送ることができた。「年を取ってからでも、できることは増えるのね」と、うれしそうに話していた。\n\nその姿を見て、私は自分が恥ずかしくなった。私が「もう年だから」と言うとき、本当に年齢が問題だったのだろうか。実際には、失敗するのが怖かったり、面倒だったりしただけではないか。年齢は、やらないための言い訳として、とても使いやすい。誰も反論できないからだ。\n\nもちろん、年を取れば体力は落ちるし、物覚えも若い頃ほどよくはない。それは事実だ。しかし、大人には大人の学び方がある。若い頃のように、覚えたことをすぐに暗記するのは難しくても、これまでの経験と結びつけて理解することはできる。あの女性も、長年手紙を書いてきた経験があったからこそ、メールの書き方をすぐに理解できたのだという。\n\n何かを始めるのに、遅すぎるということはない。少なくとも、始めなければ何も変わらないのは確かだ。私も最近、ずっと先延ばしにしていたギターを習い始めた。指は思うように動かないが、少しずつ弾ける曲が増えていくのは楽しい。「もう年だから」ではなく、「今が一番若い」と考えるようにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0010-1",
+				"stem": "筆者が自分を恥ずかしく思ったのはなぜか。",
+				"choices": [
+					"受講者の女性より、パソコンが使えなかったから",
+					"年齢を、やらないことの言い訳にしていたと気づいたから",
+					"講座で、女性の質問に答えられなかったから",
+					"年を取って、物覚えが悪くなったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Seeing the woman in her eighties learn email, the writer realised their own 'I'm too old' was really fear of failure or laziness, using age as an excuse. The writer was the teacher, so not worse at computers, there is no unanswered question, and failing memory is admitted as a fact, not a source of shame.",
+					"ja": "八十歳を超える女性が学ぶ姿を見て、自分が「もう年だから」と言うのは、本当は失敗が怖いか面倒なだけで、年齢を言い訳にしていたと気づいたからである。筆者は教える側で、パソコンが使えなかったわけではない。質問に答えられなかった話もない。物覚えのことは事実として認めているだけである。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0010-2",
+				"stem": "大人の学び方について、筆者はどのように述べているか。",
+				"choices": [
+					"若い人と同じように、すぐに暗記することができる。",
+					"若い人に教わらなければ、学ぶことはできない。",
+					"体力が落ちるので、学ぶことは難しくなる。",
+					"これまでの経験と結びつけて理解することができる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Adults may find quick memorising hard but can understand by linking new things to past experience, as the woman did with her letter-writing. Quick memorising is what the writer says is difficult, lower stamina is admitted without concluding that learning is hard, and being taught by the young is never mentioned.",
+					"ja": "すぐに暗記するのは難しくても、これまでの経験と結びつけて理解することはできると述べ、女性の手紙の経験を例に挙げている。すぐに暗記するのは難しいと書いている。体力が落ちることは認めているが、だから学べないとは言っていない。若い人に教わる話もない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0010-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"年齢を理由にせず、やりたいことを始めてみるべきだ。",
+					"新しいことは、市民講座で学ぶのが一番よい。",
+					"年を取ると物覚えが悪くなるので、若いうちに学び始めるべきだ。",
+					"年を取ったら、無理をせず体を大切にするべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer argues it is never too late, has taken up the guitar and now thinks 'I am the youngest I will ever be'. Advice to start young or to take it easy runs against this, and the class is just where the writer met the woman.",
+					"ja": "何かを始めるのに遅すぎることはないと述べ、自分もギターを習い始めて「今が一番若い」と考えるようにしている。若いうちに始めるべきだという考えや、無理をしないほうがいいという考えは、筆者の主張とは逆である。市民講座は、女性と出会った場所として出てくるだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0011",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "子どもをほめて育てよう、と言われるようになって久しい。叱るよりほめるほうが、子どもは伸びるという考え方だ。私もそれには賛成だが、最近、ほめ方にも気をつける必要があると感じている。\n\n近所に住む小学生の男の子は絵が上手で、周りの大人から「天才だね」とよく言われている。ところがある日、その子が描きかけの絵を破っているのを見かけた。理由を聞くと、「うまく描けないから」と言う。天才と言われ続けているうちに、上手に描けない自分を見せるのが怖くなってしまったのかもしれない。\n\n「天才だね」「頭がいいね」といった言葉は、生まれつきの力をほめる言葉だ。言われた子は、その評価を失いたくないと思うようになる。すると、失敗しそうな難しいことには挑戦しなくなる。ほめたつもりが、かえって子どもを縛ってしまうこともあるのだ。\n\nでは、どのようにほめればよいのか。私は、結果や才能ではなく、具体的な行動に目を向けることが大切だと思う。「この空の色、何回も塗り重ねたんだね」「最後まであきらめずに描いたね」というように、その子がしたことをそのまま言葉にする。そうすれば、子どもは、工夫したことや努力したことが認められたと感じる。うまくいかなかったときでも、もう一度やってみようと思えるはずだ。\n\nこれは、子どもに限った話ではない。職場で部下や後輩をほめるときも、「さすがだね」の一言で済ませていないだろうか。相手のしたことをよく見ていなければ、具体的にほめることはできない。ほめるとは、相手をよく見ることなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0011-1",
+				"stem": "男の子が描きかけの絵を破ったのはなぜだと、筆者は考えているか。",
+				"choices": [
+					"「天才」と言われ続け、上手に描けない自分を見せるのが怖くなったから",
+					"周りの大人に、絵が下手だと言われたから",
+					"絵を描くことが、嫌いになってしまったから",
+					"もっと上手な子に、絵を見られたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer suspects that being called a genius made the boy afraid to show work that was not good. Adults praised him rather than criticised him, he is not said to dislike drawing, and no other child is mentioned.",
+					"ja": "天才と言われ続けているうちに、上手に描けない自分を見せるのが怖くなったのかもしれないと筆者は考えている。周りの大人はほめていたのであり、下手だとは言っていない。絵が嫌いになったとも、ほかの子に見られたとも書かれていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0011-2",
+				"stem": "筆者が勧めるほめ方はどれか。",
+				"choices": [
+					"子どもの才能を見つけて、「天才だね」と伝える。",
+					"結果がよかったときだけ、大きくほめる。",
+					"失敗したときは、ほめずに叱るようにする。",
+					"子どもが工夫したことや努力したことを、具体的に言葉にする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer suggests putting into words what the child actually did, such as layering the sky colour or not giving up. The writer says to look at actions rather than results or talent, warns against calling children geniuses, and agrees that praise works better than scolding.",
+					"ja": "「何回も塗り重ねたんだね」のように、子どもがしたことを具体的に言葉にするほめ方を勧めている。結果や才能ではなく行動に目を向けるべきだとしており、「天才だね」は問題のあるほめ方の例である。叱るよりほめるほうがよいという考えには賛成している。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0011-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"子どもは、ほめるより叱るほうが伸びる。",
+					"ほめるときは、相手の行動をよく見て、具体的に伝えることが大切だ。",
+					"職場では、部下をあまりほめないほうがよい。",
+					"才能のある子どもには、難しいことに挑戦させるべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer concludes that praising means watching the other person closely, for children and for colleagues alike. The writer agrees with praise over scolding, does not discuss pushing talented children, and wants workplace praise to be specific, not reduced.",
+					"ja": "子どもにも職場の部下にも、相手のしたことをよく見て具体的にほめることが大切で、ほめるとは相手をよく見ることだと述べている。叱るほうが伸びるとは言っていない。才能のある子に挑戦させる話ではなく、職場でもほめ方を具体的にすべきだと言っているので、ほめないほうがよいわけではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0012",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「普通はこうするでしょう」。私たちは、この言葉を何気なく使っている。しかし、ここで言う「普通」とは、いったい誰にとっての普通なのだろうか。\n\n私は大学を卒業した後、三年ほど海外で働いていた。日本に戻ってきたとき、周りから何度も「普通は、新卒で入った会社に長く勤めるものだ」と言われた。言った人たちに悪気はなかったと思う。自分たちの経験から、それが当たり前だと感じていたのだろう。だが、私が働いていた国では、仕事を何度か変えながら経験を積むのが一般的だった。場所が変われば、普通も変わるのである。\n\n普通は、時代によっても変わる。私の祖父の時代には、男性が台所に立つことは珍しかったという。今では、料理をする男性は少しも珍しくない。かつての普通が、今では普通でなくなっていることは、いくらでもある。\n\nもちろん、社会の中で多くの人が共有している習慣やルールには意味がある。それがあるからこそ、私たちは初めて会う人とも、安心してやり取りができる。普通を否定したいわけではない。\n\n問題は、「普通」という言葉が、相手を説得する道具になってしまうときだ。「普通はこうする」と言われると、それ以上反論しにくくなる。理由を説明しなくても、自分の意見が正しいように聞こえてしまうからだ。しかし、本当にそうしたほうがよい理由があるなら、普通という言葉に頼らず、その理由を伝えればよい。\n\n自分が「普通」と言いかけたとき、少し立ち止まって考えてみたい。それは本当に誰にとっても当たり前のことなのか。それとも、自分が慣れ親しんできたことにすぎないのか。そう問い直すだけで、他人との違いを、もう少し穏やかに受け止められるようになるのではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0012-1",
+				"stem": "筆者が海外で働いた経験から述べていることは何か。",
+				"choices": [
+					"日本に戻ってから、周りの人に悪気があったと感じた。",
+					"何が普通かは、場所によって違う。",
+					"海外では、仕事を変えない人のほうが高く評価される。",
+					"新卒で入った会社に長く勤めるのが、どこの国でも一般的だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the country where the writer worked, changing jobs to gain experience was normal, so 'normal changes with the place'. Staying at one company is only the Japanese assumption, the opposite is said of the other country, and the writer believes people meant no harm.",
+					"ja": "働いていた国では仕事を何度か変えながら経験を積むのが一般的で、場所が変われば普通も変わると述べている。長く勤めるのが普通というのは日本で言われたことで、どこの国でも同じではない。海外では仕事を変えるのが一般的だった。周りの人に悪気はなかったと思うと書いている。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0012-2",
+				"stem": "筆者によると、「普通」という言葉の問題点は何か。",
+				"choices": [
+					"理由を説明しなくても、自分の意見が正しいように聞こえてしまう点",
+					"時代が変わると、言葉の意味がわからなくなる点",
+					"初めて会う人と、安心してやり取りができなくなる点",
+					"社会の習慣やルールを、すべて否定してしまう点"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Saying 'normally' makes an opinion sound right without reasons and makes it hard to argue back. The writer values shared customs and says they let strangers interact safely, so those choices reverse the text. Changing times alter what is normal, not the meaning of the word.",
+					"ja": "「普通はこうする」と言うと、理由を説明しなくても自分の意見が正しいように聞こえ、反論しにくくなる点を問題にしている。筆者は習慣やルールには意味があり、それがあるから初めて会う人とも安心してやり取りできると述べている。時代で変わるのは何が普通かであって、言葉の意味ではない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0012-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"普通と違うことをする人は、その理由をきちんと説明するべきだ。",
+					"海外の普通のほうが、日本の普通よりも正しい。",
+					"「普通」と言う前に、それが自分の慣れにすぎないのではないかと考えてみるべきだ。",
+					"社会の習慣やルールには意味がないので、従う必要はない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer urges stopping before saying 'normal' to ask whether it is just what one is used to. Shared customs are said to have meaning, no country's norms are ranked above another's, and it is the person appealing to 'normal' who should give reasons, not the one who differs.",
+					"ja": "「普通」と言いかけたら、それが自分の慣れ親しんできたことにすぎないのではないかと問い直したいと述べている。習慣やルールには意味があると認めており、どちらの国の普通が正しいとも言っていない。理由を伝えるべきなのは「普通」という言葉で説得しようとする側で、普通と違うことをする人ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0013",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "入社して間もないころ、私は小さなミスを隠したことがある。取引先に送る書類の数字を一つ間違えていたのだが、怒られるのが怖くて、誰にも言わずに自分で直してしまったのだ。幸い大きな問題にはならなかったが、その後何日も、いつ気づかれるかと落ち着かなかった。\n\nそんな私の考えを変えたのは、当時の課長だった。ある日の会議で、課長は自分の若い頃の失敗を話し始めた。大事な契約の日に寝坊したこと、お客様の名前を間違えて呼んだこと。会議室は笑いに包まれた。そして課長は最後に、「失敗したら、すぐに言ってほしい。早くわかれば、たいていのことは何とかなる」と言った。\n\nそれから、課の雰囲気は少しずつ変わっていった。ミスがあると誰かがすぐに報告するようになり、皆で対策を考えるようになった。私も、あのとき隠したミスのことを課長に打ち明けた。課長は怒るどころか、「話してくれてありがとう」と言った。\n\n人が失敗を隠すのは、失敗そのものより、失敗した後に責められることが怖いからだ。「失敗するな」と言うだけでは、失敗はなくならない。かえって、見えないところに隠されるだけである。隠された失敗は、気づいたときには取り返しのつかない大きな問題になっていることもある。\n\nもちろん、何度も同じ失敗を繰り返してよいわけではない。大切なのは、失敗から学び、次に生かすことだ。そのためには、まず失敗を口に出せる環境が必要なのである。上に立つ人が自分の失敗を話すことは、その第一歩になるのではないだろうか。今、私も後輩を持つ立場になった。課長がそうしてくれたように、私も自分の失敗を笑って話せる先輩でありたいと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0013-1",
+				"stem": "筆者が入社して間もないころにミスを隠したのはなぜか。",
+				"choices": [
+					"大きな問題にはならないと思ったから",
+					"課長が忙しそうで、話しかけにくかったから",
+					"怒られるのが怖かったから",
+					"取引先に知られたくなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer hid the mistake because they were afraid of being told off. That it caused no big problem was luck discovered afterwards, and the manager's being busy or the client finding out are not given as reasons.",
+					"ja": "怒られるのが怖くて、誰にも言わずに直したと書かれている。大きな問題にならなかったのは結果として幸いだったことで、隠した理由ではない。課長が忙しそうだったことや、取引先に知られたくなかったことは書かれていない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0013-2",
+				"stem": "課長が自分の失敗を話した後、課はどのように変わったか。",
+				"choices": [
+					"ミスがあると、すぐに報告して皆で対策を考えるようになった。",
+					"課長に怒られないように、ミスを自分で直すようになった。",
+					"失敗が一度も起こらなくなった。",
+					"失敗をした人を、皆で笑うようになった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the talk, people reported mistakes at once and worked out fixes together. The laughter was at the manager's stories, not at colleagues, mistakes still happened, and quietly fixing them alone is what the writer did before.",
+					"ja": "ミスがあると誰かがすぐに報告し、皆で対策を考えるようになった。笑いが起きたのは課長が自分の失敗を話したときで、失敗した人を笑うようになったのではない。ミスはその後も起きている。自分で黙って直すのは、筆者が以前したことである。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0013-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"同じ失敗を何度しても、責めるべきではない。",
+					"失敗を隠さずに話せる環境を作ることが大切だ。",
+					"上司は、部下の失敗を厳しく叱るべきだ。",
+					"失敗をしないように、もっと注意して仕事をするべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer argues that people hide mistakes for fear of blame, so learning from them first needs an environment where they can be spoken about, and leaders sharing their own failures is a first step. Simply telling people not to fail only drives mistakes into hiding, repeating the same mistake is not excused, and harsh scolding is the opposite of the message.",
+					"ja": "人は責められるのが怖くて失敗を隠すので、失敗から学ぶには、まず失敗を口に出せる環境が必要だと述べている。「失敗するな」と言うだけでは隠されるだけだとしている。同じ失敗を繰り返してよいわけではないと書いており、厳しく叱るべきだという考えは筆者の主張とは逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0014",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の生まれ育った町には、三百年以上続く夏祭りがある。町の男たちが重いみこしを担ぎ、町中を練り歩く。子どもの頃、私はその姿を見るのが何より好きだった。\n\nところが、ここ十年ほどで、祭りを続けることが難しくなってきた。若い人が町を出ていき、みこしを担ぐ人が足りないのだ。昔は町内の男性だけで担ぐことになっていたが、それではとても人数が集まらない。数年前には、祭りをやめるかどうかという話し合いまで行われた。\n\nそこで、祭りを運営する保存会は思い切った決断をした。町の外に住む人や女性にも、みこしを担いでもらうことにしたのだ。当然、反対する声もあった。「昔からのやり方を変えたら、祭りの意味がなくなる」というのだ。年配の人たちの気持ちも、わからないではない。\n\nしかし、実際に新しい担ぎ手を受け入れてみると、祭りは以前よりにぎやかになった。参加した人の中には、翌年から準備の段階で手伝いに来てくれる人もいる。町を出た若者が、友人を連れて帰ってくるようにもなった。祭りの日だけでなく、一年を通じて、町と外の人とのつながりが生まれたのだ。\n\n伝統を守るとは、昔のやり方をそのまま続けることだけを意味するのではないと思う。形を何も変えずにいて担い手がいなくなってしまえば、伝統そのものが途絶えてしまう。何を残し、何を変えるのかを考え続けることこそが、伝統を次の世代に手渡すということなのではないだろうか。みこしを担ぐ若い女性たちの笑顔を見ながら、そう感じた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0014-1",
+				"stem": "祭りを続けることが難しくなったのはなぜか。",
+				"choices": [
+					"年配の人たちが、祭りのやり方に反対したから",
+					"町の外から来る人が増えて、混雑するようになったから",
+					"若い人が町を出ていき、みこしを担ぐ人が足りなくなったから",
+					"祭りの費用が足りなくなったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Young people left town and there were not enough bearers for the portable shrine. The older residents objected to the later change, not causing the shortage, outsiders were brought in as a solution, and money is never mentioned.",
+					"ja": "若い人が町を出ていき、みこしを担ぐ人が足りなくなったからである。年配の人の反対は、新しい担ぎ手を受け入れることに対するもので、難しくなった原因ではない。町の外の人は解決のために受け入れたのであり、費用の話はない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0014-2",
+				"stem": "新しい担ぎ手を受け入れた結果として、本文に合うのはどれか。",
+				"choices": [
+					"祭りの意味がなくなり、参加者が減った。",
+					"年配の人たちが、祭りに参加しなくなった。",
+					"祭りの日以外にも、町と外の人とのつながりができた。",
+					"町内の男性だけで、みこしを担げるようになった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "New bearers came back to help with preparations and young people returned with friends, creating year-round ties. Older people withdrawing is not mentioned, the festival became livelier, which disproves the fear that it would lose its meaning, and outsiders and women now carry the shrine.",
+					"ja": "準備の段階から手伝いに来る人や、友人を連れて帰る若者が現れ、一年を通じて町と外の人とのつながりが生まれた。年配の人が参加しなくなったとは書かれていない。祭りは以前よりにぎやかになったので、意味がなくなって参加者が減ったわけではない。今は町の外の人や女性も担いでいる。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0014-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"伝統を受け継ぐには、何を残し何を変えるかを考え続けることが必要だ。",
+					"祭りは、町の外の人が中心になって行うべきだ。",
+					"伝統を守るためには、昔のやり方を変えてはいけない。",
+					"担い手が足りない祭りは、やめたほうがよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer concludes that handing on a tradition means continually deciding what to keep and what to change, since an unchanged form with no bearers would die out. Refusing all change is the view the writer argues against, outsiders are helpers rather than the centre, and stopping the festival is what the change avoided.",
+					"ja": "何を残し何を変えるかを考え続けることこそが、伝統を次の世代に手渡すことだと述べている。何も変えずにいれば伝統が途絶えると言っているので、変えてはいけないという考えとは逆である。外の人が中心になるべきだとは言っていない。祭りをやめないために担ぎ手を広げたのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0015",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "最近、誕生日や結婚祝いに、相手に欲しい物を聞いてから贈る人が増えているそうだ。インターネット上に「欲しい物リスト」を作っておき、友人にそこから選んでもらうという人もいる。確かに合理的な方法だ。贈った物が使われずにしまい込まれることもないし、同じ物が重なる心配もない。\n\n私も以前は、プレゼント選びが苦手だった。何を贈れば喜ばれるのかわからず、店の中を何時間も歩き回ったあげく、結局無難な物を選んでしまう。相手に欲しい物を聞けば、そんな苦労はしなくて済む。\n\nそれでも、私はやはり、相手のことを考えて自分で選ぶ贈り物を大切にしたいと思っている。そう思うようになったのは、数年前に友人からもらった一冊の本がきっかけだ。私が自分では絶対に手に取らないような、遠い国の旅行記だった。添えられたカードには、「前に、いつか遠くへ行きたいと言っていたから」と書かれていた。そんな話をしたことさえ、私は忘れていた。\n\nその本は、正直に言えば、私の好みとは少し違っていた。しかし、友人が私の何気ない一言を覚えていて、私のために選んでくれたことが、何よりうれしかった。贈り物の価値は、物そのものだけで決まるのではない。相手が自分のことを考えてくれた時間が、贈り物には込められているのだ。\n\nもちろん、何でも自分で選べばよいというわけではない。生活に必要な物や、好みがはっきりしている物なら、聞いてから贈るほうがよい場合もある。ただ、時には失敗を恐れずに、相手のことを思い浮かべながら選んでみてはどうだろうか。たとえ好みに合わなかったとしても、その気持ちはきっと伝わるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0015-1",
+				"stem": "欲しい物を聞いてから贈る方法について、筆者はどのように述べているか。",
+				"choices": [
+					"選ぶのに時間がかかり、手間が多い。",
+					"相手に失礼なので、するべきではない。",
+					"贈った物が使われない心配がなく、合理的だ。",
+					"同じ物が重なりやすく、不便だ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer calls it rational: gifts are not left unused and duplicates are avoided. The writer never calls it rude and even says it suits some items. Duplicates are what it prevents, and it saves the trouble of choosing rather than adding to it.",
+					"ja": "贈った物がしまい込まれることも、同じ物が重なる心配もなく、合理的な方法だと述べている。失礼だとは言っておらず、聞いてから贈るほうがよい場合もあると認めている。同じ物が重なる心配はないとあり、選ぶ苦労もしなくて済むと書かれている。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0015-2",
+				"stem": "友人からもらった本について、筆者がうれしかったのはなぜか。",
+				"choices": [
+					"友人と一緒に、遠い国へ旅行することになったから",
+					"本の内容が、自分の好みにぴったり合っていたから",
+					"ずっと読みたいと思っていた本だったから",
+					"自分の何気ない一言を覚えて、自分のために選んでくれたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The friend remembered a passing remark the writer had forgotten and chose a book for them. It was a book the writer would never pick up and admits was not quite to their taste, and no joint trip is mentioned.",
+					"ja": "友人が自分の何気ない一言を覚えていて、自分のために選んでくれたことがうれしかったと述べている。自分では絶対に手に取らない本で、好みとも少し違っていたと書いている。一緒に旅行する話はない。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0015-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"相手のことを考えて選ぶ贈り物には、物以上の価値がある。",
+					"生活に必要な物は、贈り物にしないほうがよい。",
+					"贈り物は、相手の好みに合わなければ意味がない。",
+					"贈り物は、相手の欲しい物を聞いてから選ぶべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says a gift carries the time the giver spent thinking of you, and encourages choosing without fear of getting it wrong. Asking first is accepted only for some items, necessities are mentioned as a case where asking works, and a gift not to one's taste still conveys the feeling.",
+					"ja": "贈り物には相手が自分のことを考えてくれた時間が込められているとして、相手を思い浮かべて選んでみてはどうかと述べている。聞いてから贈るのは、生活に必要な物などの場合によいとしているだけである。生活に必要な物を贈るなとは言っていない。好みに合わなくても気持ちは伝わると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-opinion-text-0016",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "腕時計の形をした機械を着けるようになって、一年になる。歩いた歩数や睡眠の時間、心拍数までが、毎日数字で表示される。初めのうちは、それが楽しくて仕方がなかった。一日一万歩という目標を決め、達成できない日は、夜に家の周りを歩いてまで数字を合わせた。\n\nしかし、しばらくすると、どこかおかしいと感じるようになった。散歩をしていても、景色を楽しむより、画面の数字ばかり気にしている。睡眠の点数が低いと、よく眠れたと感じた朝でも、なんとなく体がだるいような気がしてくる。自分の体のことなのに、自分の感覚より、機械の数字のほうを信じるようになっていたのだ。\n\n数字は、とても便利だ。あいまいなものをはっきりさせ、他人と比べたり、昨日の自分と比べたりすることを可能にする。仕事の成果も、売り上げや件数で示されれば、誰にでもわかりやすい。\n\nだが、数字にできるのは、物事のほんの一面にすぎない。歩数がわかっても、その散歩が楽しかったかどうかはわからない。売り上げの数字には、お客様との信頼関係を築くために費やした時間は表れない。数字で測れるものばかりを追いかけていると、測れないものは、まるで存在しないかのように扱われてしまう。\n\n最近、私は歩数の目標をやめた。機械は今も着けているが、数字を見るのは週に一度だけにしている。そのかわり、歩いているときは、空の色や季節の花に目を向けるようにした。不思議なことに、以前より歩くことが楽しくなり、結果的に歩数も増えている。\n\n数字を使うのは悪いことではない。問題は、数字に振り回されて、自分の感覚や、数字にならない大切なものを見失ってしまうことだ。数字はあくまで道具であって、目的ではないのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-opinion-text-0016-1",
+				"stem": "筆者が「どこかおかしい」と感じたのは、どのようなことか。",
+				"choices": [
+					"機械に表示される数字が、間違っていたこと",
+					"一日一万歩の目標を、一度も達成できなかったこと",
+					"散歩の途中で、景色ばかり見ていたこと",
+					"自分の感覚より、機械の数字のほうを信じるようになっていたこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer trusted the device's numbers over their own feelings, even feeling tired after a good night because the sleep score was low. The numbers are not said to be wrong, the writer walked extra at night to hit the target, and they watched the screen rather than the scenery.",
+					"ja": "自分の体のことなのに、自分の感覚より機械の数字を信じるようになっていたことである。数字が間違っていたとは書かれていない。目標に届かない日は夜に歩いてまで数字を合わせていた。散歩中は景色より数字ばかり見ていたので、景色ばかり見ていたのは逆である。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0016-2",
+				"stem": "筆者によると、数字にはどのような問題があるか。",
+				"choices": [
+					"あいまいなものを、はっきりさせてしまうこと",
+					"数字で測れないものが、ないもののように扱われてしまうこと",
+					"仕事の成果が、誰にもわかりにくくなること",
+					"他人と比べることが、できなくなること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Chasing only what can be measured treats the unmeasurable as if it did not exist. Making vague things clear, allowing comparison and making work results easy to understand are listed as the strengths of numbers.",
+					"ja": "数字で測れるものばかり追いかけると、測れないものが存在しないかのように扱われてしまうと述べている。あいまいなものをはっきりさせること、他人と比べられること、仕事の成果がわかりやすくなることは、数字の便利な点として挙げられている。"
+				}
+			},
+			{
+				"id": "n2-opinion-text-0016-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"仕事の成果は、数字だけで評価するべきだ。",
+					"健康のためには、毎日数字で目標を決めるべきだ。",
+					"数字は物事の一面しか示さないので、使わないほうがよい。",
+					"数字は道具として使い、数字にならない大切なものを見失わないようにするべきだ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer says using numbers is not bad; the problem is being ruled by them, since numbers are a tool, not the goal. The writer still wears the device, has given up the daily step target, and points out that sales figures miss the time spent building trust.",
+					"ja": "数字を使うのは悪いことではなく、問題は数字に振り回されて大切なものを見失うことで、数字は道具であって目的ではないと述べている。機械は今も着けており、使わないほうがよいとは言っていない。歩数の目標はやめている。売り上げの数字には信頼関係を築いた時間が表れないと述べている。"
+				}
+			}
+		]
+	}
+]

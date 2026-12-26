@@ -46,10 +46,15 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:articles',
 		'drill:genders',
 		'drill:aspect-pairs',
-		'drill:plurals'
+		'drill:plurals',
+		'drill:classifiers',
+		'drill:number-readings',
+		'drill:similar-words',
+		'drill:collocations'
 	],
 	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating (also
-	// Portuguese's verb forms) and putting nouns into their case.
+	// Portuguese's and Spanish's verb forms, Malay's verb prefixes, Korean's polite forms), putting nouns into their case
+	// and Korean's particles.
 	reading: [
 		'area:reader',
 		'area:grammar',
@@ -57,7 +62,14 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:translation',
 		'drill:conjugation',
 		'drill:case-endings',
-		'drill:verb-forms'
+		'drill:verb-forms',
+		'drill:affixes',
+		'drill:particles',
+		'drill:polite-forms',
+		'drill:cases',
+		'drill:adjective-endings',
+		'drill:separable-verbs',
+		'drill:word-order'
 	],
 	// Listen and speak: cards by ear and out loud, the tone and pitch drills, dictation, talking with the AI partner.
 	listening: [
@@ -68,6 +80,7 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:tone-pairs',
 		'drill:hear-tones',
 		'drill:hear-pitch',
+		'drill:sound-pairs',
 		'drill:sentence-dictation'
 	],
 	// Write: the writing-system trainer, telling look-alike characters apart, and the journal with corrections.
@@ -131,12 +144,19 @@ export interface ModeChoice {
 
 /**
  * modeChoice: what the step writes. Practice is on while any listed drill is on; a workspace's drills are the
- * registered drills of its language, each shown or hidden.
+ * registered drills of its language, each shown or hidden. `aiKey`: the learner has an AI key now (aiReady); without
+ * one the AI drills are not offered, so they keep Practice on no more than with AI switched off.
  */
+/** aiModeOn: the AI switch of the setup screen, on unless the learner switched it off. */
+export function aiModeOn(own: Readonly<Record<string, boolean>>): boolean {
+	return own[AI_MODE] ?? true;
+}
+
 export function modeChoice(
 	modes: readonly Mode[],
 	goals: readonly Goal[],
-	own: Readonly<Record<string, boolean>>
+	own: Readonly<Record<string, boolean>>,
+	aiKey: boolean
 ): ModeChoice {
 	const on = (m: Mode): boolean => modeOn(m.key, goals, own);
 	const areas: Record<string, boolean> = {};
@@ -144,9 +164,9 @@ export function modeChoice(
 	const drillModes = modes.filter((m) => m.group === 'drill');
 	// Practice follows its drills, unless the account stored its own Practice switch (always kept: not listed here).
 	// The AI switch belongs to no goal: on unless the learner switched it off (SetupModes shows it under the goals).
-	areas[AI_ID] = own[AI_MODE] ?? true;
-	// With AI off the AI drills are hidden, so they do not keep Practice on.
-	const counted = (m: Mode): boolean => areas[AI_ID] || !AI_DRILLS.includes(m.id);
+	areas[AI_ID] = aiModeOn(own);
+	// With AI off, or no AI key, the AI drills are hidden, so they do not keep Practice on.
+	const counted = (m: Mode): boolean => (areas[AI_ID] && aiKey) || !AI_DRILLS.includes(m.id);
 	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some((m) => counted(m) && on(m));
 	const cardTypes = OPT_IN_KINDS.filter((kind) => modes.some((m) => m.key === `card:${kind}` && on(m)));
 	return {

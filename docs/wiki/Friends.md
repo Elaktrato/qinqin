@@ -61,7 +61,7 @@ can send up to 20 a day.
 ## The shared goal
 
 On a friend's profile, propose "both study N minutes a day this week" (5 to 240 minutes). Once your friend accepts,
-you both see on how many days this week each of you reached the minutes (flashcards study time) and a small shared
+you both see on how many days this week each of you reached the minutes (study time: cards and course lessons) and a small shared
 bar. Either of you can end it; it ends with the week.
 
 ## Privacy and safety

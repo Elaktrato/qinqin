@@ -6,6 +6,7 @@
 // kana, deinflection) stays language code. The Go table is
 // server/internal/lang/profile.go; both are pinned to the fixture.
 
+import { primaryLanguage } from './primary';
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export type Script = 'han' | 'latin' | 'other';
@@ -16,16 +17,32 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
  * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
  * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
- * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts).
+ * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts); Korean (#209,
+ * docs/contracts/languages/hangul.json): `hangul` (search in NFC, a form also found by its Revised Romanization and by
+ * its initial consonants: saram and ㅅㄹ find 사람; hangul.ts).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'accents' | 'hangul';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
- * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
+ * `grammar` attr, Russian, #721, Portuguese, #745, and Spanish, #207), or none.
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms';
+export type GrammarDrill =
+	| 'genders'
+	| 'aspect-pairs'
+	| 'case-endings'
+	| 'plurals'
+	| 'verb-forms'
+	| 'affixes'
+	| 'classifiers'
+	| 'particles'
+	| 'polite-forms'
+	| 'number-readings'
+	| 'cases'
+	| 'adjective-endings'
+	| 'separable-verbs'
+	| 'word-order';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -62,8 +79,13 @@ export interface LanguageProfile {
 	/**
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
-	 * sentence), Russian's; `genders` (by the article o or a), `plurals` (a noun's plural in -ão, -l or -m) and
-	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746).
+	 * sentence), Russian's; `genders` (by the article o or a, el or la), `plurals` (a noun's plural that is not just -s) and
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207); `affixes` (a verb's
+	 * prefixed form, meN-, di- or ber-, in a sentence) and `classifiers` (a noun's counting word), Malay's; `particles`
+	 * (이/가, 은/는 or 을/를 in a short frame), `polite-forms` (a verb's polite present or past from its class) and
+	 * `number-readings` (a number with a counter, native or Sino-Korean), Korean's (#209); `cases` (der, die, das, den,
+	 * dem or des in a frame), `adjective-endings`, `plurals` (by German plural patterns), `separable-verbs` and
+	 * `word-order`, German's.
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -74,16 +96,31 @@ export interface LanguageProfile {
 	clitics: Readonly<Record<string, string>>;
 	/**
 	 * The dictionaries give IPA transcriptions (readings of type `ipa`) that follow the workspace's Show IPA on cards
-	 * setting (Portuguese, #745, ipaCards.ts): never a hint on a card's front, shown with the answer unless the setting
-	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
+	 * setting (Portuguese, #745, Spanish, #207, ipaCards.ts): never a hint on a card's front, shown with the answer
+	 * unless the setting says never, and the first one in the lookup popup. German's IPA stays a plain reading.
 	 */
 	ipa: boolean;
+	/**
+	 * The language writes words of Chinese origin in Hangul and keeps their Han characters in the word's `origin` attr
+	 * (Korean, #209 K9): a search of Han characters also finds the words whose origin holds them (學 finds 학교), and a
+	 * character page lists those words instead of the words that start with the character.
+	 */
+	hanja: boolean;
 	/**
 	 * The particles a separable verb leaves at the end of its clause (German: "Er steht um sieben auf" is aufstehen). A
 	 * lookup sends the clause around the word (lookupWindow.ts) and the server also finds the verb written with its
 	 * particle. Empty elsewhere.
 	 */
 	separableParticles: readonly string[];
+	/**
+	 * The language writes a word cut short before a vowel with an apostrophe joined to the next word (Italian l'uomo,
+	 * dell'acqua; French l'homme, qu'il) or ends a word with one (Italian po'): an apostrophe after a letter belongs to
+	 * the word a lookup sends (lookupWindow.ts), and the server reads the pieces up to each apostrophe, and on each side of
+	 * a hyphen between letters (French dit-il) (lemma/README.md, "Elided words"). English has it for its contractions,
+	 * cut the other way and only before its clitics ('s, 'll, 've, 'm, 're, 'd, the apostrophe starting the clitic; n't
+	 * before the n of a verb that takes it: did + n't), never at a hyphen; a lookup at a clitic's apostrophe answers it.
+	 */
+	elision: boolean;
 }
 
 /** German's separable verb particles (aufstehen, zurückgeben, kennenlernen); the inseparable prefixes are left out. */
@@ -174,6 +211,21 @@ const DE_PARTICLES: readonly string[] = [
 	'über'
 ];
 
+/** The Spanish object pronouns joined to an infinitive, a gerund or an affirmative imperative without a hyphen (#207: dámelo, levantarse). */
+const ES_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	os: 'pronoun',
+	lo: 'pronoun',
+	la: 'pronoun',
+	los: 'pronoun',
+	las: 'pronoun',
+	le: 'pronoun',
+	les: 'pronoun'
+};
+
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
 	me: 'pronoun',
@@ -247,7 +299,9 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
-		separableParticles: []
+		hanja: false,
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'ja',
@@ -270,7 +324,9 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
-		separableParticles: []
+		hanja: false,
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'es',
@@ -285,15 +341,17 @@ export const PROFILES: readonly LanguageProfile[] = [
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
 		writingSystems: [],
-		folding: [],
-		genderAid: '',
-		wordCounts: false,
-		translation: false,
-		compounds: true,
-		grammarDrills: [],
-		clitics: {},
-		ipa: false,
-		separableParticles: []
+		folding: ['diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
+		clitics: ES_CLITICS,
+		ipa: true,
+		hanja: false,
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'de',
@@ -313,15 +371,17 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
-		grammarDrills: [],
+		grammarDrills: ['cases', 'adjective-endings', 'plurals', 'separable-verbs', 'word-order'],
 		clitics: {},
 		ipa: false,
-		separableParticles: DE_PARTICLES
+		hanja: false,
+		separableParticles: DE_PARTICLES,
+		elision: false
 	},
 	{
 		code: 'ko',
 		script: 'other',
-		readings: [],
+		readings: ['pron'],
 		romanisations: [],
 		segmentation: 'spaces',
 		tones: false,
@@ -331,15 +391,17 @@ export const PROFILES: readonly LanguageProfile[] = [
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['hangul'],
-		folding: [],
+		folding: ['hangul'],
 		genderAid: '',
-		wordCounts: false,
-		translation: false,
-		compounds: true,
-		grammarDrills: [],
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: ['particles', 'polite-forms', 'number-readings'],
 		clitics: {},
 		ipa: false,
-		separableParticles: []
+		hanja: true,
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'ru',
@@ -362,7 +424,9 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
 		ipa: false,
-		separableParticles: []
+		hanja: false,
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'pt',
@@ -385,7 +449,134 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true,
-		separableParticles: []
+		hanja: false,
+		separableParticles: [],
+		elision: false
+	},
+	{
+		code: 'lt',
+		script: 'latin',
+		readings: ['stress'],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['accents', 'diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false,
+		hanja: false,
+		separableParticles: [],
+		elision: false
+	},
+	{
+		code: 'ms',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: [],
+		genderAid: '',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: ['affixes', 'classifiers'],
+		clitics: {},
+		ipa: false,
+		hanja: false,
+		separableParticles: [],
+		elision: false
+	},
+	{
+		code: 'it',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
+		clitics: {},
+		ipa: true,
+		hanja: false,
+		separableParticles: [],
+		elision: true
+	},
+	{
+		code: 'fr',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
+		clitics: {},
+		ipa: true,
+		hanja: false,
+		separableParticles: [],
+		elision: true
+	},
+	{
+		code: 'en',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics'],
+		genderAid: '',
+		wordCounts: true,
+		translation: false,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: true,
+		hanja: false,
+		separableParticles: [],
+		elision: true
 	},
 	{
 		code: '*',
@@ -408,7 +599,9 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
-		separableParticles: []
+		hanja: false,
+		separableParticles: [],
+		elision: false
 	}
 ];
 
@@ -416,7 +609,7 @@ const FALLBACK = PROFILES[PROFILES.length - 1];
 
 /** profileOf resolves a language code by its primary subtag (`zh-TW` → zh); any other code gets the fallback. */
 export function profileOf(code: string): LanguageProfile {
-	const primary = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const primary = primaryLanguage(code);
 	return PROFILES.find((p) => p.code === primary && p.code !== '*') ?? FALLBACK;
 }
 
@@ -442,11 +635,32 @@ export function isInWordReading(type: string): boolean {
 }
 
 /**
+ * The pronunciation readings written beside the word in brackets, never over the text: Korean `pron`, the standard
+ * pronunciation in Hangul (plan K7, ruling 8.4). The Reader does not draw them: a Reader match is the lemma's entry,
+ * and the lemma's sound is not the sound of the inflected form on the page.
+ */
+const BRACKET_READINGS: ReadonlySet<string> = new Set(['pron']);
+
+/** isBracketReading: a reading of this type is shown as `[학꾜]` beside the word, never as ruby over it. */
+export function isBracketReading(type: string): boolean {
+	return BRACKET_READINGS.has(type.trim().toLowerCase());
+}
+
+/**
+ * soundsAsWritten: a bracket reading (Korean `pron`) that is the written form itself, spaces aside. It is shown
+ * nowhere: the standard pronunciation matters only where the sound differs from the spelling (plan ruling 8.4:
+ * 학교 [학꾜], 값 [갑]; not 나무 [나무]).
+ */
+export function soundsAsWritten(reading: { type: string; value: string }, written: string): boolean {
+	return isBracketReading(reading.type) && reading.value.replace(/\s+/g, '') === written.replace(/\s+/g, '');
+}
+
+/**
  * hasReadings: entries carry a reading system drawn over the text (pinyin, kana), so the reader's Display tab
- * applies: `readings`, without the readings written in the word (stress).
+ * applies: `readings`, without the readings written in the word (stress) or beside it (Korean `pron`).
  */
 export function hasReadings(code: string): boolean {
-	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r));
+	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r) && !BRACKET_READINGS.has(r));
 }
 
 /**

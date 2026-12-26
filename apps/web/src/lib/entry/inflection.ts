@@ -5,9 +5,13 @@
 // server/tools/portuguesepacks write. Whatever does not parse is no table; unknown members, cases, slots and non-string
 // forms are skipped, so a newer pack never breaks an older app.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { stripStress } from '#lib/languages/stress.ts';
 
-/** The declension rows: the German four cases, the Russian six, and a Russian adjective's short form. */
+/**
+ * The declension rows: the German four cases, the Russian six, the Lithuanian seven (its locative and vocative, #206),
+ * and a Russian adjective's short form.
+ */
 export const CASES = [
 	'nominative',
 	'genitive',
@@ -15,13 +19,29 @@ export const CASES = [
 	'accusative',
 	'instrumental',
 	'prepositional',
+	'locative',
+	'vocative',
 	'short'
 ] as const;
 export type Case = (typeof CASES)[number];
-/** The declension columns: a noun's numbers; a Russian adjective's genders and the plural. */
-export const NUMBERS = ['singular', 'masculine', 'feminine', 'neuter', 'plural'] as const;
+/**
+ * The declension columns: a noun's numbers; a Russian adjective's genders and the plural; a Lithuanian adjective's
+ * genders in the singular and the plural (#206).
+ */
+export const NUMBERS = [
+	'singular',
+	'masculine',
+	'feminine',
+	'neuter',
+	'plural',
+	'masculine-plural',
+	'feminine-plural'
+] as const;
 export type GrammaticalNumber = (typeof NUMBERS)[number];
-/** The tenses in table order: German's and Russian's, and Portuguese's (indicative, conditional, subjunctive, personal infinitive). */
+/**
+ * The tenses in table order: German's and Russian's, Portuguese's (indicative, conditional, subjunctive, personal
+ * infinitive) and Lithuanian's past frequentative (#206).
+ */
 export const TENSES = [
 	'present',
 	'preterite',
@@ -30,6 +50,7 @@ export const TENSES = [
 	'future',
 	'conditional',
 	'past',
+	'past-frequentative',
 	'perfect',
 	'subjunctive-ii',
 	'present-subjunctive',
@@ -196,7 +217,7 @@ export function hasInflection(i: Inflection): boolean {
 
 /**
  * The pronoun of each row of a conjugation table in the studied language (data in that language, not interface text):
- * German, Russian (its past by gender: он, она́, оно́, они́) and European Portuguese (#736); a language without a list
+ * German, Russian (its past by gender: он, она́, оно́, они́), European Portuguese (#736), Lithuanian (#206), Spanish (#207), Italian and French; a language without a list
  * shows none.
  */
 const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
@@ -213,25 +234,52 @@ const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, str
 		neuter: 'оно́',
 		plural: 'они́'
 	},
-	pt: { '1s': 'eu', '2s': 'tu', '3s': 'ele/ela/você', '1p': 'nós', '2p': 'vós', '3p': 'eles/elas/vocês' }
+	pt: { '1s': 'eu', '2s': 'tu', '3s': 'ele/ela/você', '1p': 'nós', '2p': 'vós', '3p': 'eles/elas/vocês' },
+	lt: { '1s': 'aš', '2s': 'tu', '3s': 'jis/ji', '1p': 'mes', '2p': 'jūs', '3p': 'jie/jos' },
+	// The Spanish of Spain (#207): vosotros is taught, ustedes is the formal plural.
+	es: {
+		'1s': 'yo',
+		'2s': 'tú',
+		'3s': 'él/ella/usted',
+		'1p': 'nosotros/nosotras',
+		'2p': 'vosotros/vosotras',
+		'3p': 'ellos/ellas/ustedes'
+	},
+	// Standard Italian (Italian plan I6): Lei is the formal you, Loro its plural.
+	it: { '1s': 'io', '2s': 'tu', '3s': 'lui/lei/Lei', '1p': 'noi', '2p': 'voi', '3p': 'loro' },
+	// The French of France: je is j' before a vowel or a mute h (j'aime), on shares il's form, vous is also the formal you.
+	fr: { '1s': "je/j'", '2s': 'tu', '3s': 'il/elle/on', '1p': 'nous', '2p': 'vous', '3p': 'ils/elles' }
 };
 
 /** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */
 export function pronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
-	return PRONOUN_LISTS[language.toLowerCase().split('-')[0] ?? ''] ?? {};
+	return PRONOUN_LISTS[primaryLanguage(language)] ?? {};
 }
 
 /**
  * The imperative's addressees where they differ from the conjugation's pronouns: a Portuguese imperative's third
- * persons are said to você and vocês (#736).
+ * persons are said to você and vocês (#736), a Spanish one's to usted and ustedes (#207).
  */
 const IMPERATIVE_PRONOUNS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
-	pt: { '3s': 'você', '3p': 'vocês' }
+	pt: { '3s': 'você', '3p': 'vocês' },
+	es: { '3s': 'usted', '3p': 'ustedes' },
+	it: { '3s': 'Lei', '3p': 'Loro' }
 };
+
+/**
+ * The word a study language's negative imperative puts before the forms its tables list without it: Italian non
+ * (non parlare, non parliamo), which English Wiktionary's tables leave out (Italian plan I6).
+ */
+const NEGATIONS: Readonly<Record<string, string>> = { it: 'non' };
+
+/** negationOf: the word before a study language's negative imperative forms, or '' where they hold it. */
+export function negationOf(language: string): string {
+	return NEGATIONS[primaryLanguage(language)] ?? '';
+}
 
 /** imperativePronounsOf: the pronoun shown beside each imperative form of a study language. */
 export function imperativePronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
-	const primary = language.toLowerCase().split('-')[0] ?? '';
+	const primary = primaryLanguage(language);
 	return { ...pronounsOf(language), ...IMPERATIVE_PRONOUNS[primary] };
 }
 
@@ -243,7 +291,7 @@ const FOLDED_PERSONS: Readonly<Record<string, readonly Person[]>> = { pt: ['2p']
 
 /** foldedPersonsOf: the persons a study language's tables fold; empty for a language without. */
 export function foldedPersonsOf(language: string): readonly Person[] {
-	return FOLDED_PERSONS[language.toLowerCase().split('-')[0] ?? ''] ?? [];
+	return FOLDED_PERSONS[primaryLanguage(language)] ?? [];
 }
 
 /**
@@ -289,7 +337,7 @@ const VERB_NOTES: Readonly<Record<string, VerbNotes>> = {
 };
 
 function notesOf(language: string): VerbNotes | undefined {
-	return VERB_NOTES[language.toLowerCase().split('-')[0] ?? ''];
+	return VERB_NOTES[primaryLanguage(language)];
 }
 
 /** The written form of a headword for the lists: no stress marks, lower case. */

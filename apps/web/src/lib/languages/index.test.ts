@@ -50,6 +50,8 @@ describe('flagFor', () => {
 		expect(flagFor('ja')).toBe('jp');
 		expect(flagFor('es')).toBe('es');
 		expect(flagFor('de')).toBe('de');
+		expect(flagFor('ms')).toBe('my');
+		expect(flagFor('ko')).toBe('kr');
 	});
 
 	it('uses the primary subtag, case-insensitively', () => {
@@ -64,11 +66,16 @@ describe('flagFor', () => {
 
 	it('gives Portuguese the flag of Portugal, the variety taught (#735, Portuguese plan ruling 8.8)', () => {
 		expect([flagFor('pt'), flagFor('pt-PT'), flagFor('PT_br')]).toEqual(['pt', 'pt', 'pt']);
+		expect([flagFor('lt'), flagFor('lt-LT')]).toEqual(['lt', 'lt']);
 	});
 
+	it('gives English a letter badge too: it is spoken in many states', () => {
+		expect([flagFor('en'), flagFor('en-GB'), flagFor('EN_us')]).toEqual(['en', 'en', 'en']);
+		expect([flagFor('it'), flagFor('it-CH')]).toEqual(['it', 'it']);
+		expect([flagFor('fr'), flagFor('fr-CA')]).toEqual(['fr', 'fr']);
+	});
 	it('shows a globe for anything else', () => {
 		expect(flagFor('jp')).toBe('globe');
-		expect(flagFor('fr')).toBe('globe');
 		expect(flagFor('')).toBe('globe');
 	});
 });

@@ -10,10 +10,15 @@ import (
 // languageNames maps the codes the app uses to English names for prompts.
 // Portuguese is the European variety the app teaches (Portuguese plan §1, #752):
 // stories, translation reviews, journal corrections and transcriptions follow
-// Portugal's usage and spelling, not Brazil's.
+// Portugal's usage and spelling, not Brazil's. Spanish likewise is Spain's (#207,
+// Spanish plan §1): vosotros and Spain's words, not Latin America's. Malay is
+// Malaysia's Standard Malay (#210): close to Indonesian, but its words and
+// spellings differ (wang, not uang; boleh, not bisa). French is France's (the variety
+// taught), not Quebec's.
 var languageNames = map[string]string{
-	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "hr": "Croatian", "it": "Italian",
+	"en": "English", "de": "German", "fr": "French (France)", "es": "Spanish (Spain)", "hr": "Croatian", "it": "Italian",
 	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
+	"ms": "Malay (Standard Malay of Malaysia, not Indonesian)", "lt": "Lithuanian",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",
 }
 
@@ -104,7 +109,7 @@ func transcribeUserMessage(r TranscribeRequest) string {
 
 // systemPrompt returns the system prompt of a task ("review", "suggest",
 // "transcribe", "converse", "examples", "translate", "followup", "translation-review",
-// "translation-prompts", "comprehension", "comprehension-judge", "coach", "mnemonic" or "story"). The base constants are byte-identical for every adapter; the
+// "translation-prompts", "comprehension", "comprehension-judge", "coach", "exam-tutor", "mnemonic", "story" or "explain"). The base constants are byte-identical for every adapter; the
 // modes without a schema parameter append the schema as a constant suffix.
 func systemPrompt(task string, mode Structured) string {
 	base, schema := "", ""
@@ -133,10 +138,14 @@ func systemPrompt(task string, mode Structured) string {
 		base, schema = judgeSystemPrompt, judgeSchema
 	case "coach":
 		base, schema = coachSystemPrompt, coachSchema
+	case "exam-tutor":
+		base, schema = examTutorSystemPrompt, examTutorSchema
 	case "mnemonic":
 		base, schema = mnemonicSystemPrompt, mnemonicSchema
 	case "story":
 		base, schema = storySystemPrompt, storySchema
+	case "explain":
+		base, schema = explainSystemPrompt, explainSchema
 	default:
 		panic("ai: unknown task " + task)
 	}
@@ -170,10 +179,14 @@ func taskSchema(task string) string {
 		return judgeSchema
 	case "coach":
 		return coachSchema
+	case "exam-tutor":
+		return examTutorSchema
 	case "mnemonic":
 		return mnemonicSchema
 	case "story":
 		return storySchema
+	case "explain":
+		return explainSchema
 	}
 	return transcribeSchema
 }

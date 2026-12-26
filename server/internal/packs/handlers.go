@@ -7,10 +7,13 @@ import (
 	"slices"
 
 	"qinqin/internal/audio"
+	"qinqin/internal/collocations"
 	"qinqin/internal/components"
 	"qinqin/internal/courses"
 	"qinqin/internal/deckpacks"
 	"qinqin/internal/dict"
+	"qinqin/internal/exampacks"
+	"qinqin/internal/families"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
 	"qinqin/internal/glyphforms"
@@ -21,7 +24,9 @@ import (
 	"qinqin/internal/levels"
 	"qinqin/internal/origins"
 	"qinqin/internal/pack"
+	"qinqin/internal/phrasebooks"
 	"qinqin/internal/pitch"
+	"qinqin/internal/sayings"
 	"qinqin/internal/sentences"
 	"qinqin/internal/speechpack"
 	"qinqin/internal/strokes"
@@ -364,6 +369,71 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return deckpacks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeExam,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := exampacks.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d exam items, %d questions", r.Items, r.Questions), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return exampacks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeFamilies,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := families.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d word family links", r.Links), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return families.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypePhrasebook,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := phrasebooks.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d situations, %d phrases", r.Situations, r.Phrases), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return phrasebooks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeSayings,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := sayings.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d sayings", r.Sayings), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return sayings.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeCollocations,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := collocations.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d collocations", r.Rows), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return collocations.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

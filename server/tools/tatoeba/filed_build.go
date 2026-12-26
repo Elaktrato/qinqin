@@ -111,6 +111,11 @@ func buildFiled(c filedConfig) error {
 	if run.words, err = loadWords(c.Words, c.lang); err != nil {
 		return err
 	}
+	if c.lang.pieces && c.table == nil {
+		if run.words.joined, err = loadJoinedForms(c.Forms, c.lang.code); err != nil {
+			return err
+		}
+	}
 
 	// The text filters of each pack (its translation language).
 	lr := LangRules{Tatoeba: rr.Tatoeba, MinRunes: rr.MinRunes, MaxRunes: rr.MaxRunes, DenyWords: rr.DenyWords}
@@ -124,7 +129,7 @@ func buildFiled(c filedConfig) error {
 		run.packs = append(run.packs, &filedPack{rules: p, read: read, drops: drops, filtered: len(list)})
 		for _, cand := range list {
 			if run.sentences[cand.s.ID] == nil {
-				run.sentences[cand.s.ID] = &filedSentence{tokens: splitWords(cand.s.Text, c.lang)}
+				run.sentences[cand.s.ID] = &filedSentence{tokens: joinPieces(splitWords(cand.s.Text, c.lang), c.lang, run.words)}
 				run.text[cand.s.ID] = cand.s.Text
 			}
 		}
@@ -138,7 +143,7 @@ func buildFiled(c filedConfig) error {
 		if s.Lang != rr.Tatoeba {
 			continue
 		}
-		toks := splitWords(s.Text, c.lang)
+		toks := joinPieces(splitWords(s.Text, c.lang), c.lang, run.words)
 		names.add(toks)
 		if fs := run.sentences[s.ID]; fs != nil {
 			for i, t := range fs.tokens {
@@ -151,9 +156,9 @@ func buildFiled(c filedConfig) error {
 				}
 			}
 		}
-		if c.lang.variety {
+		if c.lang.variety != nil {
 			for _, t := range ex.tags[s.ID] {
-				if varietyTag(t) {
+				if c.lang.variety.varietyTag(t) {
 					run.tagCounts[t]++
 				}
 				if topicTags[normTag(t)] {
@@ -165,15 +170,20 @@ func buildFiled(c filedConfig) error {
 			}
 		}
 	}
-	fmt.Fprintf(c.Log, "reading the form index for %d distinct words\n", len(need))
-	if run.forms, err = loadForms(c.Forms, c.lang.code, need); err != nil {
-		return err
+	if c.table != nil {
+		fmt.Fprintf(c.Log, "leading %d distinct words to their headwords with the lemma rules\n", len(need))
+		run.forms = tableForms(c.table, c.tablePack, run.words, need)
+	} else {
+		fmt.Fprintf(c.Log, "reading the form index for %d distinct words\n", len(need))
+		if run.forms, err = loadForms(c.Forms, c.lang.code, need); err != nil {
+			return err
+		}
 	}
 	skipWords := map[string]bool{}
 	for _, w := range rr.SkipWords {
 		skipWords[w] = true
 	}
-	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords, headwords: c.lang.headwords, held: map[string]bool{}}
+	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords, headwords: c.lang.headwords, held: map[string]bool{}, table: c.table}
 	for _, w := range rr.HeldWords {
 		linker.held[w] = true
 	}
@@ -181,8 +191,8 @@ func buildFiled(c filedConfig) error {
 		linker.context = newContextLinker(rr.Context, run.words)
 	}
 	var vf *varietyFilter
-	if c.lang.variety {
-		vf = newVarietyFilter(rr.Variety, linker)
+	if c.lang.variety != nil {
+		vf = newVarietyFilter(rr.Variety, c.lang.variety, linker)
 	}
 	for _, id := range sortedIDs(run.sentences) {
 		s := run.sentences[id]
@@ -249,8 +259,8 @@ func buildFiled(c filedConfig) error {
 func (r *filedRun) file(p *filedPack, list []*candidate) {
 	rr := r.cfg.lang.section(r.cfg.Rules)
 	steps := []string{stepFiledCoverage}
-	if r.cfg.lang.variety {
-		steps = append(steps, varietyMarks...)
+	if r.cfg.lang.variety != nil {
+		steps = append(steps, r.cfg.lang.variety.marks...)
 	}
 	steps = append(steps, stepFiledNoWord, stepFiledSkip)
 	if len(rr.HeldWords) > 0 {

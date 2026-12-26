@@ -74,7 +74,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
    is anonymous. Any page served at a name under `localhost` (a developer's own machine) can read what an anonymous client
    can read already, and nothing more without a token.
 2. **Android WebView shell bridge.** The shell loads the server's origin and exposes Capacitor plugins (`ShellPlugin`,
-   `FilesPlugin`, `SharePlugin`, `SpeechPlugin`, `NotificationsPlugin` in
+   `FilesPlugin`, `SharePlugin`, `PrintPlugin`, `SpeechPlugin`, `NotificationsPlugin` in
    `apps/android/android/app/src/main/java/qinqin/shell/`) to that origin and the bundled first-run page only; other
    hosts open in the system browser; `setServer` and `retry` work only from the first-run page
    (`docs/architecture/0010-android-shell-and-native-bridge.md`). An XSS on the server's origin reaches the rest. Other
@@ -102,7 +102,10 @@ header and passed to the chosen AI provider, never parsed further and run throug
    code points. Each runs as its own process with a timeout and a concurrency limit and a minimal environment; the
    speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as their own
    user (uid 10002) through a launcher, with no access to `/data` or the server's process; the speech engine reads its
-   pack through descriptors the server hands it. Both share the container's network.
+   pack through descriptors the server hands it. Both share the container's network. The speech engine also hands
+   that text to espeak-ng (a C library, loaded at run time for the Piper voices of German, English, Spanish, Portuguese and Russian), and a Piper
+   voice's model and config come from a fetched pack (pinned by SHA-256; the config is parsed and capped by the Go
+   server, `server/internal/speech/piper`, before any id reaches the engine).
 10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt
    (the learner's own writing, a fetched page, a book) can steer it (prompt injection). The model has no tools and no
    actions: every text answer is decoded into a fixed shape (the provider's structured output, or the strict decoder

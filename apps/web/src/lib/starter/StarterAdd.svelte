@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// "Add the Starter words" (#214): copies the Starter set of the workspace's language into the learner's own deck
 	// and, when asked, switches Starter mode on. Used by Settings and by Home's offer, so both do the same thing.
 	// Renders nothing when the server ships no set for the language.
@@ -39,7 +40,7 @@
 	let seq = 0;
 
 	$effect(() => {
-		const code = language.toLowerCase().split('-')[0];
+		const code = primaryLanguage(language);
 		const mine = ++seq;
 		set = undefined;
 		starterSets().then(

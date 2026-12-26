@@ -67,6 +67,8 @@
 	"app.home.start.known": "A way to start a fresh workspace (Home, #358): declare levels already known in Settings.",
 	"app.home.start.knownSub": "Line under \"I know some already\" (Home start offer, #358).",
 	"app.home.start.later": "Text button of Home's start offer (#358): hides it on this device.",
+	"app.home.start.next": "A way to start a workspace whose levels Setup marked known (Home start offer): open the next level's deck. {level} is the level name, e.g. \"N3\".",
+	"app.home.start.nextSub": "Line under \"Study {level} next\" (Home start offer). {scheme} is the level list's name, e.g. \"JLPT\"; {level} e.g. \"N3\".",
 	"app.home.start.starter": "A way to start a fresh workspace (Home, #358): add the Starter words and turn on Starter mode.",
 	"app.home.start.starterSub": "Line under \"Start with the most useful words\" (Home start offer, #358). Starter mode is the feature name of #214.",
 	"app.home.start.title": "Heading of Home's start offer for a fresh workspace (#358).",

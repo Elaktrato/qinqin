@@ -23,7 +23,9 @@ describe('device files', () => {
 		// What else the web app keeps in IndexedDB, and why moving to the other origin loses nothing.
 		const elsewhere: Record<string, string> = {
 			'qinqin-outbox': 'counted as the outbox (studycore/outboxStore.ts)',
-			'qinqin-offline-v1': "the server's dictionaries, downloaded again (offline/db.ts)"
+			'qinqin-offline-v1': "the server's dictionaries, downloaded again (offline/db.ts)",
+			'qinqin-phrasebook-audio':
+				"the phrasebook's audio, saved again from the server's voice (courses/phrasebook/offlineAudio.ts)"
 		};
 		const known = new Set<string>([...DEVICE_FILE_DATABASES, ...Object.keys(elsewhere)]);
 		const names = new Set<string>();

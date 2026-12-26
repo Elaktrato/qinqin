@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"key":"tėtis|noun","senses":[["dad","daddy"]],"word":"tėtis"},
+    {"key":"suknelė|noun","senses":[["dress"]],"word":"suknelė"},
+    {"key":"šventė|noun","senses":[["holiday","feast"],["celebration","party"]],"word":"šventė"},
+    {"key":"rašiklis|noun","senses":[["pen"]],"word":"rašiklis"},
+    {"key":"salotos|noun","senses":[["salad"],["lettuce"]],"word":"salotos"},
+    {"key":"striukė|noun","senses":[["jacket"]],"word":"striukė"},
+    {"key":"stotis|verb","senses":[["to stand up","to get up"],["to join (a queue, side)"]],"word":"stotis"}
+  ]
+}

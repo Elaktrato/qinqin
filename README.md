@@ -3,7 +3,7 @@
 [![build](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml?query=branch%3Adevelop)
 [![CodeQL](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml?query=branch%3Adevelop)
 [![release](https://img.shields.io/github/v/release/Elaktrato/qinqin?sort=semver)](https://github.com/Elaktrato/qinqin/releases/latest)
-[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
 qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages: Chinese and Japanese in the most depth,
 German, Russian and European Portuguese too. It brings dictionary lookup, character readings and stroke order, FSRS
@@ -26,7 +26,7 @@ embedded in the binary, with an Android app and a browser add-on.
   writing-system trainer for kana, Hangul and Cyrillic.
 - **Practice**: conjugation, measure words, counters, tone pairs, hearing tones and pitch, look-alikes, der/die/das,
   Russian gender, aspect and cases, Portuguese plurals and verbs, translation, dictation, a mistake notebook.
-- **Reader**: Chinese, Japanese, German, Russian and Portuguese books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
+- **Reader**: Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian and Malay books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
   news by RSS (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a
   Yomitan-style lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from
   your due words, highlights and notes.
@@ -34,15 +34,15 @@ embedded in the binary, with an Android app and a browser add-on.
   you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral,
   xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and photo import
   read offline (Tesseract) or by AI.
-- **Speaking and sound**: a natural voice the server runs itself (Kokoro, for Japanese and Chinese), recorded audio,
-  pitch accent, and a check whether your spoken take was understood.
+- **Speaking and sound**: a natural voice the server runs itself (Kokoro for Japanese and Chinese, Piper for German,
+  English, Spanish, Portuguese and Russian), recorded audio, pitch accent, and a check whether your spoken take was understood.
 - **Progress**: an activity heatmap, daily goals, an exam target with a study plan, recall by card type, words known
   over time, a weekly summary with a coach for next week, a character mastery map and a full list of achievements.
 - **Together**: friends and profiles, groups with a weekly board, challenges, shared decks, books, journals and
   mnemonics, corrections, classes with assignments and an activity feed, all on your own server.
 - **Workspaces and themes**: one workspace per language, or split one language into several; a light and a dark theme of
   your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
-- **Interface language**: English, German, Spanish, Croatian, Japanese and Simplified Chinese, per person or workspace.
+- **Interface language**: English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese, per person or workspace.
 - **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in, passkeys
   (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail, personal
   backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates from the app
@@ -206,13 +206,13 @@ including the doc checks and the repository layout: [Development](https://github
 
 ## Licence and credits
 
-The MIT licence covers the code only. The bundled data keeps its own licences: CC-CEDICT, JMdict and KANJIDIC2 (CC BY-SA 4.0), Unihan (Unicode
+The AGPL licence covers the code only. The bundled data keeps its own licences: CC-CEDICT, JMdict and KANJIDIC2 (CC BY-SA 4.0), Unihan (Unicode
 License v3), the Jiten frequency list (CC BY-SA 4.0), KanjiVG components and stroke order (CC BY-SA 3.0), the stroke-order
 data (Arphic Public License), HanDeDict (CC BY-SA 3.0), the historical character forms from Wikimedia Commons
 (public domain, CC0, CC BY or CC BY-SA, per drawing), the HSK 3.0 lists (no reuse licence granted; included with
 attribution) and more. The large packs are not in git but zips on `data-*` releases, each with its licence inside. [`docs/sources.md`](docs/sources.md) is the licence and attribution reference for every pack, theme,
 font and library, and the app's public **Sources** page (`/sources`) shows the credits of what is installed.
 
-qinqin's own code is under the [MIT licence](LICENSE). Content the project writes (the grammar packs, the
-lemmatizer rule table and the qinqin themes) is under CC BY 4.0, credited as "qinqin contributors, CC BY 4.0".
+qinqin's own code is under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). Content the project writes (the grammar packs, the
+lemmatizer rule table and the qinqin themes) is under CC BY-SA 4.0, credited as "qinqin contributors, CC BY-SA 4.0".
 [`LICENSING.md`](LICENSING.md) explains the split.

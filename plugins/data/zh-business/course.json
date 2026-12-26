@@ -1,0 +1,4829 @@
+{
+ "version": 1,
+ "language": "zh",
+ "kind": "special",
+ "title": {
+  "en": "Business Chinese"
+ },
+ "about": {
+  "en": "Meetings, emails, dinners and deals in Chinese. ≈ A2–B1."
+ },
+ "mark": "商务",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "bz-meet",
+   "level": null,
+   "title": {
+    "en": "Meeting people"
+   },
+   "units": [
+    {
+     "id": "bz-intro",
+     "title": {
+      "en": "Introductions, cards and titles"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-zuowei-anzhao"
+     ],
+     "text": {
+      "title": "第一次见客户",
+      "body": "王总：各位好！欢迎来我们公司。我来介绍一下，这位是我们的销售经理，陈静。\n陈静：您好，我是陈静，负责华东地区的客户。这是我的名片。\n施密特：幸会幸会！我叫汉斯·施密特，是德国一家机器公司的采购经理。不好意思，我的名片是英文的。\n陈静：没关系。施经理，您的中文说得真好！\n施密特：哪里哪里，还在学习。作为采购经理，我经常来中国出差，所以学了一点儿。\n王总：施经理，我们一直很想跟贵公司合作。今天先带您参观一下，下午再谈具体的问题。\n施密特：好的。很荣幸有这个机会。\n陈静：施经理，加个微信吧？以后发资料比较方便。\n施密特：好，我扫您吧。\n陈静：好了。以后请多关照！\n施密特：彼此彼此，希望我们合作愉快！",
+      "translation": {
+       "en": "Mr Wang: Hello, everyone! Welcome to our company. Let me introduce you: this is our sales manager, Chen Jing.\nChen Jing: Hello, I'm Chen Jing; I'm in charge of clients in East China. Here's my card.\nSchmidt: A real pleasure! I'm Hans Schmidt, purchasing manager at a German machinery company. Sorry, my card is in English.\nChen Jing: That's fine. Mr Schmidt, your Chinese is really good!\nSchmidt: Oh no, I'm still learning. As purchasing manager I often come to China on business, so I've learned a little.\nMr Wang: Mr Schmidt, we've long wanted to work with your company. Today we'll first show you round, and this afternoon we'll talk about the details.\nSchmidt: Fine. I'm honoured to have this chance.\nChen Jing: Mr Schmidt, shall we add each other on WeChat? It'll be easier to send you documents.\nSchmidt: Sure, I'll scan your code.\nChen Jing: Done. I look forward to working with you!\nSchmidt: Likewise; I hope our cooperation goes well!"
+      }
+     },
+     "notes": [
+      {
+       "id": "intro",
+       "title": {
+        "en": "Introducing yourself and others"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a first business meeting people usually stand, shake hands and say who they are and where they work: the company first, then the job. 我是……公司的…… is the basic frame; add what you do with 负责 (to be in charge of). To speak in your role, use 作为 (as): 作为销售经理…… sounds professional and is common in meetings and emails.\n\nTo introduce someone else, use 我来介绍一下 and 这位是…… (位 is the polite measure word for people). The more senior person is usually introduced first to the guest, and the host side introduces itself before the visitors."
+         },
+         "examples": [
+          {
+           "text": "您好，我是东方贸易公司的李明。",
+           "reading": "Nín hǎo, wǒ shì Dōngfāng Màoyì Gōngsī de Lǐ Míng.",
+           "translation": {
+            "en": "Hello, I'm Li Ming from Dongfang Trading."
+           }
+          },
+          {
+           "text": "我负责华东地区的客户。",
+           "reading": "Wǒ fùzé Huádōng dìqū de kèhù.",
+           "translation": {
+            "en": "I'm in charge of clients in East China."
+           }
+          },
+          {
+           "text": "作为销售经理，我先简单做个自我介绍。",
+           "reading": "Zuòwéi xiāoshòu jīnglǐ, wǒ xiān jiǎndān zuò ge zìwǒ jièshào.",
+           "translation": {
+            "en": "As sales manager, let me first briefly introduce myself."
+           }
+          },
+          {
+           "text": "我来介绍一下，这位是我们的总经理，王总。",
+           "reading": "Wǒ lái jièshào yíxià, zhè wèi shì wǒmen de zǒngjīnglǐ, Wáng zǒng.",
+           "translation": {
+            "en": "Let me introduce you: this is our general manager, Mr Wang."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Set phrases for the first meeting: 幸会 (a pleasure to meet you) is short and formal; 久仰 (I have long heard of you) is literary and a little old-fashioned: you will hear it, often half in jest (久仰久仰！), but 认识您很高兴 or 幸会 is the safer choice. 很荣幸 (it is an honour) fits a speech. 认识您很高兴 works everywhere. At the end, 以后请多关照 (please look after me in future) is a polite way to start a working relationship, especially for someone new.\n\nTalk about the cooperation you hope for: 希望我们以后合作愉快. Many people call a long-term client or supplier a 合作伙伴 (partner)."
+         },
+         "examples": [
+          {
+           "text": "幸会幸会！",
+           "reading": "Xìnghuì xìnghuì!",
+           "translation": {
+            "en": "A real pleasure to meet you!"
+           }
+          },
+          {
+           "text": "久仰大名，今天终于见到您了。",
+           "reading": "Jiǔyǎng dàmíng, jīntiān zhōngyú jiàndào nín le.",
+           "translation": {
+            "en": "I've long heard of you; at last I meet you today."
+           }
+          },
+          {
+           "text": "很荣幸能跟贵公司合作。",
+           "reading": "Hěn róngxìng néng gēn guì gōngsī hézuò.",
+           "translation": {
+            "en": "It's an honour to work with your company."
+           }
+          },
+          {
+           "text": "我刚来公司，以后请多关照。",
+           "reading": "Wǒ gāng lái gōngsī, yǐhòu qǐng duō guānzhào.",
+           "translation": {
+            "en": "I've just joined the company; I look forward to working with you."
+           }
+          },
+          {
+           "text": "他们是我们最重要的合作伙伴。",
+           "reading": "Tāmen shì wǒmen zuì zhòngyào de hézuò huǒbàn.",
+           "translation": {
+            "en": "They are our most important partners."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which phrase says 'I have long heard of you' (very formal, rather old-fashioned)?"
+         },
+         "answer": {
+          "en": "久仰"
+         },
+         "wrong": [
+          {
+           "en": "幸会"
+          },
+          {
+           "en": "你好"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: ___财务经理，我想说两点。"
+         },
+         "answer": {
+          "en": "作为"
+         },
+         "wrong": [
+          {
+           "en": "因为"
+          },
+          {
+           "en": "为了"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "At a meeting in the host's office, who usually opens the introductions?"
+         },
+         "answer": {
+          "en": "The host"
+         },
+         "wrong": [
+          {
+           "en": "The visitors"
+          },
+          {
+           "en": "Whoever is youngest"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cards",
+       "title": {
+        "en": "Business cards, titles and 您"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Business cards (名片) are still common at meetings and fairs, although many people now scan each other's WeChat code instead. Give and take a card with both hands (双手), the writing turned to the other person. Look at it for a moment, read the name and title, and put it on the table in front of you or in a card case, not straight into a back pocket.\n\nA Chinese card shows the title (头衔) under the name; the back is often in English. Ask for contact details with 能留一下您的联系方式吗？"
+         },
+         "examples": [
+          {
+           "text": "这是我的名片，请多指教。",
+           "reading": "Zhè shì wǒ de míngpiàn, qǐng duō zhǐjiào.",
+           "translation": {
+            "en": "Here's my card; I look forward to your advice."
+           }
+          },
+          {
+           "text": "谢谢，我没带名片，加个微信吧？",
+           "reading": "Xièxie, wǒ méi dài míngpiàn, jiā ge Wēixìn ba?",
+           "translation": {
+            "en": "Thanks, I haven't brought cards; shall we add each other on WeChat?"
+           }
+          },
+          {
+           "text": "请用双手递名片。",
+           "reading": "Qǐng yòng shuāngshǒu dì míngpiàn.",
+           "translation": {
+            "en": "Please hand over cards with both hands."
+           }
+          },
+          {
+           "text": "能留一下您的联系方式吗？",
+           "reading": "Néng liú yíxià nín de liánxì fāngshì ma?",
+           "translation": {
+            "en": "Could you leave me your contact details?"
+           }
+          },
+          {
+           "text": "名片上的头衔是销售总监。",
+           "reading": "Míngpiàn shang de tóuxián shì xiāoshòu zǒngjiān.",
+           "translation": {
+            "en": "The title on the card is sales director."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "People are addressed by family name + title, not by the given name: 王总 for a general manager or director (总经理, 总监, 总裁), 李经理 for a manager, 张主任 for a head of office. Use the title on the card; when unsure, a slightly higher one is safer than a lower one. A deputy general manager is also called 王总, never 王副总, and many owners of small firms are called 某总 too. Foreign surnames are often cut to their first syllable with a title: 施密特 becomes 施经理 or 施总. In media, education and the arts, 老师 is a polite title for many professionals, not only teachers. Many offices also use English names.\n\nSay 您 to clients, older people and anyone senior (领导). 贵公司 (your honourable company) is the polite way to name the other side's company; your own is 我们公司 or, in writing, 我司."
+         },
+         "examples": [
+          {
+           "text": "王总，您好！",
+           "reading": "Wáng zǒng, nín hǎo!",
+           "translation": {
+            "en": "Hello, Mr Wang! (to a director)"
+           }
+          },
+          {
+           "text": "刘老师是这个节目的主持人。",
+           "reading": "Liú lǎoshī shì zhège jiémù de zhǔchírén.",
+           "translation": {
+            "en": "Ms Liu is the host of this programme."
+           }
+          },
+          {
+           "text": "贵公司的产品在国内很有名。",
+           "reading": "Guì gōngsī de chǎnpǐn zài guónèi hěn yǒumíng.",
+           "translation": {
+            "en": "Your company's products are well known in China."
+           }
+          },
+          {
+           "text": "我们领导明天上午有空。",
+           "reading": "Wǒmen lǐngdǎo míngtiān shàngwǔ yǒu kòng.",
+           "translation": {
+            "en": "Our boss is free tomorrow morning."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you take a business card?"
+         },
+         "answer": {
+          "en": "With both hands, and read it"
+         },
+         "wrong": [
+          {
+           "en": "With one hand, quickly"
+          },
+          {
+           "en": "Put it straight into your back pocket"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a polite way to say 'your company'?"
+         },
+         "answer": {
+          "en": "贵公司"
+         },
+         "wrong": [
+          {
+           "en": "你公司"
+          },
+          {
+           "en": "我司"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You meet Zhang Wei, a general manager. How do you address him?"
+         },
+         "answer": {
+          "en": "张总"
+         },
+         "wrong": [
+          {
+           "en": "张伟"
+          },
+          {
+           "en": "小张"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "我",
+        "是",
+        "东方公司",
+        "的",
+        "李明。"
+       ],
+       "reading": "Wǒ shì Dōngfāng Gōngsī de Lǐ Míng.",
+       "translation": {
+        "en": "I'm Li Ming from Dongfang."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "来",
+        "介绍",
+        "一下，",
+        "这位",
+        "是",
+        "王总。"
+       ],
+       "reading": "Wǒ lái jièshào yíxià, zhè wèi shì Wáng zǒng.",
+       "translation": {
+        "en": "Let me introduce you: this is Mr Wang."
+       }
+      },
+      {
+       "tiles": [
+        "作为",
+        "经理，",
+        "我",
+        "负责",
+        "市场",
+        "工作。"
+       ],
+       "reading": "Zuòwéi jīnglǐ, wǒ fùzé shìchǎng gōngzuò.",
+       "translation": {
+        "en": "As a manager, I'm in charge of marketing."
+       }
+      },
+      {
+       "tiles": [
+        "这",
+        "是",
+        "我",
+        "的",
+        "名片。"
+       ],
+       "reading": "Zhè shì wǒ de míngpiàn.",
+       "translation": {
+        "en": "This is my business card."
+       }
+      },
+      {
+       "tiles": [
+        "很",
+        "荣幸",
+        "能",
+        "跟",
+        "贵公司",
+        "合作。"
+       ],
+       "reading": "Hěn róngxìng néng gēn guì gōngsī hézuò.",
+       "translation": {
+        "en": "It's an honour to work with your company."
+       }
+      },
+      {
+       "tiles": [
+        "以后",
+        "请",
+        "多",
+        "关照。"
+       ],
+       "reading": "Yǐhòu qǐng duō guānzhào.",
+       "translation": {
+        "en": "I look forward to working with you."
+       }
+      }
+     ],
+     "words": [
+      "名片",
+      "自我介绍",
+      "总经理",
+      "头衔",
+      "贵公司",
+      "负责",
+      "客户",
+      "合作",
+      "幸会",
+      "久仰",
+      "采购",
+      "荣幸",
+      "联系方式",
+      "各位",
+      "合作伙伴",
+      {
+       "word": "领导",
+       "meaning": {
+        "en": "boss; leader"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bz-contact",
+     "title": {
+      "en": "WeChat and the phone"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-ba-place-recipient"
+     ],
+     "text": {
+      "title": "微信上的工作聊天",
+      "body": "陈静：施经理，您好！我是东方公司的陈静。今天的会议资料我已经整理好了，现在发给您吗？\n施密特：好的，谢谢！请把文件直接发到这里。\n陈静：已经发了，一共三个文件。报价单在第二个文件里。\n施密特：收到。我现在在机场，不方便打电话，晚上回酒店再仔细看。\n陈静：没问题。您看完以后，有问题随时联系我。\n施密特：好的。对了，我建个群吧，把我们技术部的同事也拉进来，他比较了解机器的细节。\n陈静：太好了，欢迎！\n施密特：陈经理，刚才我打您电话，一直占线。\n陈静：不好意思，刚才在跟工厂通电话。您找我有什么事？\n施密特：您今天在会上给我们看的交货时间表，能不能截个图发给我？\n陈静：可以，稍等，我马上截。\n施密特：收到了，谢谢。不好意思，您这么忙还打扰您。\n陈静：没关系，祝您一路平安！",
+      "translation": {
+       "en": "Chen Jing: Hello, Mr Schmidt! This is Chen Jing from Dongfang. I've put together the documents from today's meeting; shall I send them now?\nSchmidt: Yes, thank you! Please send the files straight here.\nChen Jing: Sent: three files in all. The quote is in the second one.\nSchmidt: Received. I'm at the airport now and can't easily call; I'll look carefully this evening at the hotel.\nChen Jing: No problem. When you've read them, contact me any time if you have questions.\nSchmidt: Fine. By the way, let me start a group and add my colleague from our technical department; he knows the details of the machines better.\nChen Jing: Great, welcome!\nSchmidt: Ms Chen, I tried to call you just now, but your line was busy.\nChen Jing: Sorry, I was on the phone with the factory. What can I do for you?\nSchmidt: Could you send me a screenshot of the delivery schedule you showed us in the meeting today?\nChen Jing: Sure, one moment, I'll take it right away.\nSchmidt: Got it, thanks. Sorry to bother you when you're so busy.\nChen Jing: Not at all. Have a safe trip!"
+      }
+     },
+     "notes": [
+      {
+       "id": "wechat",
+       "title": {
+        "en": "WeChat at work"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In China much of the daily work runs on WeChat (微信): clients, suppliers and colleagues add each other as contacts (好友), send files and make calls there. To add someone, one person shows their QR code (二维码) and the other scans it: 我扫你还是你扫我？ Inside the company, chat, clock-in, leave and approvals often run on a work app (企业微信, 钉钉 or 飞书) and video meetings on 腾讯会议; WeChat is where you usually reach people outside.\n\nWork groups (群聊, 工作群) gather a project or a department. Read what is posted, answer when you are named, and keep jokes and stickers (表情包) for friendlier groups. A WeChat post on your Moments (朋友圈) is seen by your contacts, clients included; many people keep a separate work account or hide their Moments from work contacts. Short replies: 好的, 收到, 好嘞 (a cheerful OK) or 嗯嗯; a bare 嗯 can read as cold, and 已读不回 (read, no reply) annoys many people."
+         },
+         "examples": [
+          {
+           "text": "我扫你还是你扫我？",
+           "reading": "Wǒ sǎo nǐ háishi nǐ sǎo wǒ?",
+           "translation": {
+            "en": "Shall I scan you, or will you scan me?"
+           }
+          },
+          {
+           "text": "您扫我的二维码吧。",
+           "reading": "Nín sǎo wǒ de èrwéimǎ ba.",
+           "translation": {
+            "en": "Scan my QR code."
+           }
+          },
+          {
+           "text": "好的，收到！",
+           "reading": "Hǎo de, shōudào!",
+           "translation": {
+            "en": "OK, got it!"
+           }
+          },
+          {
+           "text": "我把你拉进项目群了。",
+           "reading": "Wǒ bǎ nǐ lā jìn xiàngmù qún le.",
+           "translation": {
+            "en": "I've added you to the project group."
+           }
+          },
+          {
+           "text": "群聊里的消息太多了，我看不过来。",
+           "reading": "Qúnliáo li de xiāoxi tài duō le, wǒ kàn bu guòlái.",
+           "translation": {
+            "en": "There are too many messages in the group chat; I can't keep up."
+           }
+          },
+          {
+           "text": "他发了一个很可爱的表情包。",
+           "reading": "Tā fā le yí ge hěn kě'ài de biǎoqíngbāo.",
+           "translation": {
+            "en": "He sent a very cute sticker."
+           }
+          },
+          {
+           "text": "很多人不让客户看自己的朋友圈。",
+           "reading": "Hěn duō rén bú ràng kèhù kàn zìjǐ de péngyouquān.",
+           "translation": {
+            "en": "Many people don't let clients see their Moments."
+           }
+          },
+          {
+           "text": "你通过我的好友申请以后，我把报价单发给你。",
+           "reading": "Nǐ tōngguò wǒ de hǎoyǒu shēnqǐng yǐhòu, wǒ bǎ bàojiàdān fā gěi nǐ.",
+           "translation": {
+            "en": "Once you accept my contact request, I'll send you the quote."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Voice messages (语音) are popular, but at work many people prefer text: it can be read in a meeting, searched and forwarded. Keep voice messages short, or ask first: 我可以发语音吗？ For anything with numbers, write it down. 语音 is also the WeChat call: 打个语音 or 打微信电话.\n\nFiles: 把文件发给我 (send me the file) is the everyday sentence. A screenshot (截图) is a quick way to show a problem. After office hours and at weekends many people still answer messages, but start with an apology if it is late: 不好意思，这么晚打扰您。"
+         },
+         "examples": [
+          {
+           "text": "我在开会，不方便听语音，你打字吧。",
+           "reading": "Wǒ zài kāihuì, bù fāngbiàn tīng yǔyīn, nǐ dǎzì ba.",
+           "translation": {
+            "en": "I'm in a meeting and can't listen to voice messages; please type."
+           }
+          },
+          {
+           "text": "请把合同文件发给我。",
+           "reading": "Qǐng bǎ hétong wénjiàn fā gěi wǒ.",
+           "translation": {
+            "en": "Please send me the contract file."
+           }
+          },
+          {
+           "text": "我把截图放在群里了。",
+           "reading": "Wǒ bǎ jiétú fàng zài qún li le.",
+           "translation": {
+            "en": "I've put the screenshot in the group."
+           }
+          },
+          {
+           "text": "不好意思，这么晚打扰您。",
+           "reading": "Bù hǎoyìsi, zhème wǎn dǎrǎo nín.",
+           "translation": {
+            "en": "Sorry to bother you so late."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why do many people prefer text to voice messages at work?"
+         },
+         "answer": {
+          "en": "Text can be read in a meeting and searched"
+         },
+         "wrong": [
+          {
+           "en": "Voice messages cost money"
+          },
+          {
+           "en": "Text is more polite in every situation"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 朋友圈?"
+         },
+         "answer": {
+          "en": "Moments, the posts your contacts see"
+         },
+         "wrong": [
+          {
+           "en": "A group chat"
+          },
+          {
+           "en": "A list of clients"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 请___文件发给我。"
+         },
+         "answer": {
+          "en": "把"
+         },
+         "wrong": [
+          {
+           "en": "被"
+          },
+          {
+           "en": "给"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "phone",
+       "title": {
+        "en": "Phone calls and video meetings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Answer the phone with 喂，您好 (wéi, nín hǎo); at a company desk add its name. Say who you are at once: 您好，我是东方公司的李明。 Ask 您现在方便说话吗？ before a long call. If the person isn't there, leave a message (留言), or ask the person who answers to pass it on (转告): 麻烦您转告他，让他给我回个电话。\n\nMany people text before calling someone they don't know well, and in WeChat a call without warning can feel abrupt: 我给您打个电话，方便吗？ The line is busy: 占线. Hold on: 稍等."
+         },
+         "examples": [
+          {
+           "text": "喂，您好，东方贸易公司。",
+           "reading": "Wéi, nín hǎo, Dōngfāng Màoyì Gōngsī.",
+           "translation": {
+            "en": "Hello, Dongfang Trading."
+           }
+          },
+          {
+           "text": "您现在方便说话吗？",
+           "reading": "Nín xiànzài fāngbiàn shuōhuà ma?",
+           "translation": {
+            "en": "Is now a good time to talk?"
+           }
+          },
+          {
+           "text": "他的电话一直占线。",
+           "reading": "Tā de diànhuà yìzhí zhànxiàn.",
+           "translation": {
+            "en": "His line has been busy all the time."
+           }
+          },
+          {
+           "text": "请稍等，我帮您转一下。",
+           "reading": "Qǐng shāo děng, wǒ bāng nín zhuǎn yíxià.",
+           "translation": {
+            "en": "One moment, please, I'll put you through."
+           }
+          },
+          {
+           "text": "我给您打个电话，方便吗？",
+           "reading": "Wǒ gěi nín dǎ ge diànhuà, fāngbiàn ma?",
+           "translation": {
+            "en": "May I give you a call?"
+           }
+          },
+          {
+           "text": "麻烦您转告他，让他给我回个电话。",
+           "reading": "Máfan nín zhuǎngào tā, ràng tā gěi wǒ huí ge diànhuà.",
+           "translation": {
+            "en": "Could you please tell him to call me back?"
+           }
+          },
+          {
+           "text": "他不在的话，我可以给他留言吗？",
+           "reading": "Tā bú zài dehuà, wǒ kěyǐ gěi tā liúyán ma?",
+           "translation": {
+            "en": "If he isn't in, may I leave him a message?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Phone and video meetings (电话会议, 视频会议) are a normal part of work, often on 腾讯会议 (Tencent Meeting) or the company's own app. Join on time, say who has joined (我进来了), mute when you are not speaking, and close with a summary of who does what.\n\nUseful lines: 听得见吗？ (can you hear me?), 你那边有点儿卡 (your side is lagging), 我把屏幕共享一下 (let me share my screen)."
+         },
+         "examples": [
+          {
+           "text": "喂，听得见吗？",
+           "reading": "Wéi, tīng de jiàn ma?",
+           "translation": {
+            "en": "Hello, can you hear me?"
+           }
+          },
+          {
+           "text": "你那边有点儿卡，能再说一遍吗？",
+           "reading": "Nǐ nàbiān yǒudiǎnr kǎ, néng zài shuō yí biàn ma?",
+           "translation": {
+            "en": "Your side is lagging a bit; could you say that again?"
+           }
+          },
+          {
+           "text": "明天上午十点开视频会议。",
+           "reading": "Míngtiān shàngwǔ shí diǎn kāi shìpín huìyì.",
+           "translation": {
+            "en": "The video meeting is tomorrow at ten in the morning."
+           }
+          },
+          {
+           "text": "下午的电话会议改到三点了。",
+           "reading": "Xiàwǔ de diànhuà huìyì gǎi dào sān diǎn le.",
+           "translation": {
+            "en": "This afternoon's conference call has moved to three o'clock."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you usually answer a work call?"
+         },
+         "answer": {
+          "en": "喂，您好"
+         },
+         "wrong": [
+          {
+           "en": "干什么？"
+          },
+          {
+           "en": "再见"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 占线 mean?"
+         },
+         "answer": {
+          "en": "The line is busy"
+         },
+         "wrong": [
+          {
+           "en": "Hold on"
+          },
+          {
+           "en": "Leave a message"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "我",
+        "扫",
+        "你",
+        "还是",
+        "你",
+        "扫",
+        "我？"
+       ],
+       "reading": "Wǒ sǎo nǐ háishi nǐ sǎo wǒ?",
+       "translation": {
+        "en": "Shall I scan you, or will you scan me?"
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "把",
+        "文件",
+        "发",
+        "给",
+        "我。"
+       ],
+       "reading": "Qǐng bǎ wénjiàn fā gěi wǒ.",
+       "translation": {
+        "en": "Please send me the file."
+       }
+      },
+      {
+       "tiles": [
+        "您",
+        "现在",
+        "方便",
+        "说话",
+        "吗？"
+       ],
+       "reading": "Nín xiànzài fāngbiàn shuōhuà ma?",
+       "translation": {
+        "en": "Is now a good time to talk?"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "在",
+        "开会，",
+        "你",
+        "打字",
+        "吧。"
+       ],
+       "reading": "Wǒ zài kāihuì, nǐ dǎzì ba.",
+       "translation": {
+        "en": "I'm in a meeting; please type."
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "稍等，",
+        "我",
+        "帮",
+        "您",
+        "转",
+        "一下。"
+       ],
+       "reading": "Qǐng shāo děng, wǒ bāng nín zhuǎn yíxià.",
+       "translation": {
+        "en": "One moment, please, I'll put you through."
+       }
+      },
+      {
+       "tiles": [
+        "不好意思，",
+        "这么",
+        "晚",
+        "打扰",
+        "您。"
+       ],
+       "reading": "Bù hǎoyìsi, zhème wǎn dǎrǎo nín.",
+       "translation": {
+        "en": "Sorry to bother you so late."
+       }
+      }
+     ],
+     "words": [
+      "微信",
+      {
+       "word": "好友",
+       "meaning": {
+        "en": "contact (on an app)"
+       }
+      },
+      {
+       "word": "语音",
+       "meaning": {
+        "en": "voice message; voice call (WeChat)"
+       }
+      },
+      "文件",
+      "打电话",
+      "留言",
+      "群聊",
+      "消息",
+      {
+       "word": "朋友圈",
+       "meaning": {
+        "en": "WeChat Moments"
+       }
+      },
+      "表情包",
+      "占线",
+      "稍等",
+      "视频会议",
+      "电话会议",
+      "截图",
+      "打扰",
+      "二维码",
+      "转告"
+     ]
+    },
+    {
+     "id": "bz-email",
+     "title": {
+      "en": "Formal emails"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-prep-jiang-you-jiao-rang"
+     ],
+     "text": {
+      "title": "一封商务邮件",
+      "body": "主题：关于新型号机器的报价\n尊敬的施经理：\n您好！\n感谢您上周来我公司参观。根据您在会议上提出的要求，我们重新计算了价格，现将报价单发给您，详见附件，请查收。\n这次报价包括机器、运输和一年的维修服务。如果贵公司在本月底前确认订单，我们将于四月中旬发货。付款和发票的问题由我们财务部的张经理负责，这封邮件也抄送给了他。\n另外，您提到的样品已经准备好了，下周可以寄出。烦请告知收件地址。\n如有任何问题，请随时联系我。盼复。\n此致\n敬礼！\n陈静\n东方贸易公司 销售部\n2027年3月5日",
+      "translation": {
+       "en": "Subject: quote for the new model of machine\nDear Mr Schmidt,\nThank you for visiting our company last week. Following the requirements you raised in the meeting, we have recalculated the price and hereby send you the quote; please find it attached.\nThis quote includes the machines, transport and one year of maintenance. If your company confirms the order before the end of this month, we will ship in mid-April. Payment and invoice questions are handled by Mr Zhang of our finance department, who is copied on this email.\nIn addition, the samples you mentioned are ready and can be sent next week. Would you please let us know the delivery address?\nIf you have any questions, please contact me at any time. I look forward to your reply.\nWith respect,\nChen Jing\nSales department, Dongfang Trading\n5 March 2027"
+      }
+     },
+     "notes": [
+      {
+       "id": "shape",
+       "title": {
+        "en": "The shape of a formal email"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Emails are used more for formal things than for daily chat: offers, contracts, invoices, reports, anything sent to a new client or abroad. A clear subject line (主题) helps: 关于……的报价, ……会议通知.\n\nOpen with a greeting: 尊敬的王总： for a very formal letter, or simply 王总，您好！ For a group: 各位同事：. Then one or two sentences that say why you write."
+         },
+         "examples": [
+          {
+           "text": "主题：关于新产品报价的说明",
+           "reading": "Zhǔtí: Guānyú xīn chǎnpǐn bàojià de shuōmíng",
+           "translation": {
+            "en": "Subject: about the quote for the new product"
+           }
+          },
+          {
+           "text": "尊敬的王总：",
+           "reading": "Zūnjìng de Wáng zǒng:",
+           "translation": {
+            "en": "Dear Mr Wang, (very formal)"
+           }
+          },
+          {
+           "text": "李经理，您好！",
+           "reading": "Lǐ jīnglǐ, nín hǎo!",
+           "translation": {
+            "en": "Dear Ms Li, (formal, common)"
+           }
+          },
+          {
+           "text": "各位同事：",
+           "reading": "Gèwèi tóngshì:",
+           "translation": {
+            "en": "Dear colleagues,"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Close with a wish and your name. The classic formal ending is 此致 at the end of the text, then 敬礼 on the next line, at the left margin: 'with respect'. It is still used in formal letters, applications and official mail. In everyday business email many people write 祝好 (all the best), 谢谢！ or 顺祝商祺 (wishing your business well) instead.\n\nUnder the wish come your name, company and date, and many people add a signature (签名) with the title and phone number. In email the date is often left out, since the mail client dates it; where it is written, use figures: 2027年3月5日 (二〇二七年 is for formal letters and certificates)."
+         },
+         "examples": [
+          {
+           "text": "此致\n敬礼！",
+           "reading": "Cǐzhì\njìnglǐ!",
+           "translation": {
+            "en": "With respect, (formal closing on two lines)"
+           }
+          },
+          {
+           "text": "顺祝商祺！",
+           "reading": "Shùn zhù shāngqí!",
+           "translation": {
+            "en": "With best wishes for your business!"
+           }
+          },
+          {
+           "text": "祝好！\n陈静",
+           "reading": "Zhù hǎo!\nChén Jìng",
+           "translation": {
+            "en": "All the best,\nChen Jing"
+           }
+          },
+          {
+           "text": "我的签名里有电话号码。",
+           "reading": "Wǒ de qiānmíng li yǒu diànhuà hàomǎ.",
+           "translation": {
+            "en": "My phone number is in my signature."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does 敬礼 go?"
+         },
+         "answer": {
+          "en": "On its own line, under 此致"
+         },
+         "wrong": [
+          {
+           "en": "In the subject line"
+          },
+          {
+           "en": "Before the greeting"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which ending is common in everyday business email?"
+         },
+         "answer": {
+          "en": "祝好！"
+         },
+         "wrong": [
+          {
+           "en": "再见！"
+          },
+          {
+           "en": "拜拜！"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "phrases",
+       "title": {
+        "en": "Written phrases: 附件, 收到 and polite requests"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Written Chinese uses short, formal words. Attachments: 详见附件 (see the attachment for details), 附件是……. Ask the reader to check it: 请查收 (please check that you received it). Inform: 现将……告知如下 (we hereby inform you as follows). 将 is the written 把 or 'will': 我们将于三月五日发货 (we will ship on 5 March). 由 names who is in charge: 由财务部负责.\n\nPolite requests: 烦请 (would you please), 请您……, 盼复 (I look forward to your reply), 如有问题，请随时联系我。"
+         },
+         "examples": [
+          {
+           "text": "报价单详见附件，请查收。",
+           "reading": "Bàojiàdān xiáng jiàn fùjiàn, qǐng cháshōu.",
+           "translation": {
+            "en": "Please find the quote attached."
+           }
+          },
+          {
+           "text": "我们将于三月五日发货。",
+           "reading": "Wǒmen jiāng yú sān yuè wǔ rì fāhuò.",
+           "translation": {
+            "en": "We will ship on 5 March."
+           }
+          },
+          {
+           "text": "付款问题由财务部负责。",
+           "reading": "Fùkuǎn wèntí yóu cáiwùbù fùzé.",
+           "translation": {
+            "en": "Payment questions are handled by the finance department."
+           }
+          },
+          {
+           "text": "烦请在周五前确认，盼复。",
+           "reading": "Fánqǐng zài zhōuwǔ qián quèrèn, pàn fù.",
+           "translation": {
+            "en": "Would you please confirm before Friday? I look forward to your reply."
+           }
+          },
+          {
+           "text": "会议时间如有变化，我们会及时告知。",
+           "reading": "Huìyì shíjiān rú yǒu biànhuà, wǒmen huì jíshí gàozhī.",
+           "translation": {
+            "en": "If the meeting time changes, we will let you know promptly."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Answering: 收到 (received, noted) is the short reply that shows you have read a message, in email and in chat; 收到，谢谢！ is friendlier. A full reply (回复) should come soon; if you need time, say so: 收到，我们研究后再回复您。\n\n抄送 (Cc) and 转发 (forward) work as in English; tell people why you add them: 抄送财务部的张经理."
+         },
+         "examples": [
+          {
+           "text": "收到，谢谢！",
+           "reading": "Shōudào, xièxie!",
+           "translation": {
+            "en": "Received, thank you!"
+           }
+          },
+          {
+           "text": "收到，我们研究以后再回复您。",
+           "reading": "Shōudào, wǒmen yánjiū yǐhòu zài huífù nín.",
+           "translation": {
+            "en": "Noted; we'll reply after looking into it."
+           }
+          },
+          {
+           "text": "这封邮件已抄送财务部的张经理。",
+           "reading": "Zhè fēng yóujiàn yǐ chāosòng cáiwùbù de Zhāng jīnglǐ.",
+           "translation": {
+            "en": "This email has been copied to Mr Zhang of the finance department."
+           }
+          },
+          {
+           "text": "我把客户的邮件转发给你了。",
+           "reading": "Wǒ bǎ kèhù de yóujiàn zhuǎnfā gěi nǐ le.",
+           "translation": {
+            "en": "I've forwarded you the client's email."
+           }
+          },
+          {
+           "text": "请把您的邮箱地址告诉我。",
+           "reading": "Qǐng bǎ nín de yóuxiāng dìzhǐ gàosu wǒ.",
+           "translation": {
+            "en": "Please tell me your email address."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 请查收 ask the reader to do?"
+         },
+         "answer": {
+          "en": "Check that they received it"
+         },
+         "wrong": [
+          {
+           "en": "Pay the invoice"
+          },
+          {
+           "en": "Call back"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A colleague sends you a document in chat. What is the short polite reply?"
+         },
+         "answer": {
+          "en": "收到，谢谢！"
+         },
+         "wrong": [
+          {
+           "en": "此致敬礼"
+          },
+          {
+           "en": "盼复"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In 我们将于五月发货, what does 将 mean?"
+         },
+         "answer": {
+          "en": "will"
+         },
+         "wrong": [
+          {
+           "en": "take (like 把)"
+          },
+          {
+           "en": "by"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "报价单",
+        "详见",
+        "附件，",
+        "请",
+        "查收。"
+       ],
+       "reading": "Bàojiàdān xiáng jiàn fùjiàn, qǐng cháshōu.",
+       "translation": {
+        "en": "Please find the quote attached."
+       }
+      },
+      {
+       "tiles": [
+        "我们",
+        "将",
+        "于",
+        "三月",
+        "五日",
+        "发货。"
+       ],
+       "reading": "Wǒmen jiāng yú sān yuè wǔ rì fāhuò.",
+       "translation": {
+        "en": "We will ship on 5 March."
+       }
+      },
+      {
+       "tiles": [
+        "付款",
+        "问题",
+        "由",
+        "财务部",
+        "负责。"
+       ],
+       "reading": "Fùkuǎn wèntí yóu cáiwùbù fùzé.",
+       "translation": {
+        "en": "Payment questions are handled by the finance department."
+       }
+      },
+      {
+       "tiles": [
+        "收到，",
+        "我们",
+        "研究",
+        "以后",
+        "再",
+        "回复",
+        "您。"
+       ],
+       "reading": "Shōudào, wǒmen yánjiū yǐhòu zài huífù nín.",
+       "translation": {
+        "en": "Noted; we'll reply after looking into it."
+       }
+      },
+      {
+       "tiles": [
+        "如有",
+        "问题，",
+        "请",
+        "随时",
+        "联系",
+        "我。"
+       ],
+       "reading": "Rú yǒu wèntí, qǐng suíshí liánxì wǒ.",
+       "translation": {
+        "en": "If you have any questions, please contact me at any time."
+       }
+      }
+     ],
+     "words": [
+      "邮件",
+      "邮箱",
+      "主题",
+      {
+       "word": "附件",
+       "meaning": {
+        "en": "(email) attachment"
+       }
+      },
+      "收到",
+      "此致",
+      {
+       "word": "敬礼",
+       "meaning": {
+        "en": "with respect (closing a letter)"
+       }
+      },
+      "尊敬",
+      {
+       "word": "回复",
+       "meaning": {
+        "en": "to reply"
+       }
+      },
+      "抄送",
+      "转发",
+      "查收",
+      "祝好",
+      "盼复",
+      "告知",
+      "烦请",
+      "详见",
+      "签名"
+     ]
+    },
+    {
+     "id": "bz-office",
+     "title": {
+      "en": "The office: departments, ranks and leave"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-fixed-formats-scope"
+     ],
+     "text": {
+      "title": "新同事的第一天",
+      "body": "小周：安娜，欢迎你！我是人事部的小周。今天我带你认识一下公司。\n安娜：谢谢！我们公司有几个部门？\n小周：一共六个：销售部、市场部、财务部、技术部、行政部和我们人事部。你在市场部，你的直属领导是刘总监。\n安娜：好的。上班时间是几点到几点？\n小周：早上九点到下午六点，中午休息一个小时。上班和下班都要在手机上打卡。\n安娜：周末要上班吗？\n小周：一般双休。除了忙的时候以外，加班不多。如果周末加班，可以调休，也可以拿加班费。\n安娜：请假怎么请？\n小周：在公司的软件上申请，你的领导同意就可以了。请病假要交病假条。\n安娜：明白了。还有别的要注意的吗？\n小周：从这周起，每个周五下班以前要给刘总监发周报。对了，这是员工手册，有时间看看。\n安娜：好的，谢谢你！\n小周：不客气。有问题来人事部办公室找我，就在三楼。",
+      "translation": {
+       "en": "Xiao Zhou: Welcome, Anna! I'm Xiao Zhou from HR. Today I'll show you round the company.\nAnna: Thanks! How many departments does the company have?\nXiao Zhou: Six in all: sales, marketing, finance, technology, administration and us in HR. You're in marketing; your direct boss is Director Liu.\nAnna: OK. What are the working hours?\nXiao Zhou: Nine in the morning to six in the evening, with an hour's break at noon. You clock in and out on your phone.\nAnna: Do we work at weekends?\nXiao Zhou: Usually it's two days off. Apart from busy times there isn't much overtime. If you work at a weekend, you can take the time off later or get overtime pay.\nAnna: How do I ask for leave?\nXiao Zhou: You apply in the company app; once your boss agrees, that's it. For sick leave you hand in a doctor's note.\nAnna: I see. Anything else to watch out for?\nXiao Zhou: From this week on, you send Director Liu a weekly report before the end of each Friday. Oh, and here's the staff handbook; have a look when you have time.\nAnna: OK, thank you!\nXiao Zhou: You're welcome. If you have questions, come and find me in the HR office; it's on the third floor."
+      }
+     },
+     "notes": [
+      {
+       "id": "org",
+       "title": {
+        "en": "Departments and ranks"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Departments (部门) are named with 部 (or 处, 科 in public bodies): 人事部 or 人力资源部 (HR), 财务部 (finance: pay, invoices and expense claims, 报销), 销售部 (sales), 市场部 (marketing), 行政部 (administration: offices, travel, supplies), 技术部 or 研发部 (technology, R&D). Ask 你在哪个部门？\n\nRanks, from the top: 董事长 (chair of the board), 总经理 or 总裁 (CEO), 副总 (deputy), 总监 (director of a function), 经理 (manager), 主管 (supervisor, team lead), 员工 (staff) and 实习生 (intern). Your direct boss is your 领导 in speech, or 上级 / 直属领导 in more formal language (老板 in a private firm); 上司 is understood but less common in the mainland. The people under you are your 下属."
+         },
+         "examples": [
+          {
+           "text": "你在哪个部门工作？",
+           "reading": "Nǐ zài nǎge bùmén gōngzuò?",
+           "translation": {
+            "en": "Which department do you work in?"
+           }
+          },
+          {
+           "text": "我在财务部，她在销售部。",
+           "reading": "Wǒ zài cáiwùbù, tā zài xiāoshòubù.",
+           "translation": {
+            "en": "I'm in finance; she's in sales."
+           }
+          },
+          {
+           "text": "报销的事情去找财务部。",
+           "reading": "Bàoxiāo de shìqing qù zhǎo cáiwùbù.",
+           "translation": {
+            "en": "For expense claims, go to finance."
+           }
+          },
+          {
+           "text": "订机票、订酒店找行政部。",
+           "reading": "Dìng jīpiào, dìng jiǔdiàn zhǎo xíngzhèngbù.",
+           "translation": {
+            "en": "For flights and hotels, go to administration."
+           }
+          },
+          {
+           "text": "新来的实习生由王主管带。",
+           "reading": "Xīn lái de shíxíshēng yóu Wáng zhǔguǎn dài.",
+           "translation": {
+            "en": "The new intern is trained by supervisor Wang."
+           }
+          },
+          {
+           "text": "他是我的直属领导，我是他的下属。",
+           "reading": "Tā shì wǒ de zhíshǔ lǐngdǎo, wǒ shì tā de xiàshǔ.",
+           "translation": {
+            "en": "He's my direct boss; I report to him."
+           }
+          },
+          {
+           "text": "请假要经过上级同意。",
+           "reading": "Qǐngjià yào jīngguò shàngjí tóngyì.",
+           "translation": {
+            "en": "Leave needs your superior's approval."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "HR (人事部) handles contracts, leave and pay. Ask it about 五险一金 (social insurance and the housing fund), forms and the staff handbook (员工手册).\n\nMany offices clock in (打卡) at the door or in the work app (钉钉, 企业微信 or 飞书); being late is often recorded. Outside work 打卡 also means to check in at a famous spot (网红店打卡). Many people send a short weekly report (周报) to their boss."
+         },
+         "examples": [
+          {
+           "text": "我早上九点打卡。",
+           "reading": "Wǒ zǎoshang jiǔ diǎn dǎkǎ.",
+           "translation": {
+            "en": "I clock in at nine in the morning."
+           }
+          },
+          {
+           "text": "每个员工都要看员工手册。",
+           "reading": "Měi ge yuángōng dōu yào kàn yuángōng shǒucè.",
+           "translation": {
+            "en": "Every employee has to read the staff handbook."
+           }
+          },
+          {
+           "text": "周五下班以前要交周报。",
+           "reading": "Zhōuwǔ xiàbān yǐqián yào jiāo zhōubào.",
+           "translation": {
+            "en": "The weekly report is due before the end of Friday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which department deals with contracts and leave?"
+         },
+         "answer": {
+          "en": "人事部"
+         },
+         "wrong": [
+          {
+           "en": "销售部"
+          },
+          {
+           "en": "市场部"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 实习生?"
+         },
+         "answer": {
+          "en": "An intern"
+         },
+         "wrong": [
+          {
+           "en": "A supervisor"
+          },
+          {
+           "en": "A client"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 打卡 mean at work?"
+         },
+         "answer": {
+          "en": "To clock in or out"
+         },
+         "wrong": [
+          {
+           "en": "To pay by card"
+          },
+          {
+           "en": "To send a card"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "time",
+       "title": {
+        "en": "Working time, overtime and leave"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The standard is eight hours a day and forty a week, usually with a two-day weekend (双休). The law sets overtime pay (加班费) at 150% of the wage on a workday evening, 200% on a rest day (if no day off is given instead) and 300% on a public holiday. In practice many people in fast-moving fields work long hours; whether overtime is paid or given back as days off depends on the company and the contract. Some tech and manufacturing firms still work 大小周 (a six-day week every other week). 调休 is time off in place of overtime pay; around public holidays it also means the national swap that turns a weekend day into a working day (补班; the culture course explains it).\n\n从……起 and 除了……以外 are useful for rules: 从下个月起 (from next month on), 除了周末以外 (apart from weekends)."
+         },
+         "examples": [
+          {
+           "text": "这个月我加了三天班。",
+           "reading": "Zhège yuè wǒ jiā le sān tiān bān.",
+           "translation": {
+            "en": "I worked overtime three days this month."
+           }
+          },
+          {
+           "text": "十月一号加班有三倍的加班费。",
+           "reading": "Shí yuè yī hào jiābān yǒu sān bèi de jiābānfèi.",
+           "translation": {
+            "en": "Overtime on 1 October (a public holiday) is paid triple."
+           }
+          },
+          {
+           "text": "从下个月起，每周五可以在家办公。",
+           "reading": "Cóng xià ge yuè qǐ, měi zhōuwǔ kěyǐ zài jiā bàngōng.",
+           "translation": {
+            "en": "From next month on, we can work from home on Fridays."
+           }
+          },
+          {
+           "text": "除了经理以外，所有员工都要打卡。",
+           "reading": "Chúle jīnglǐ yǐwài, suǒyǒu yuángōng dōu yào dǎkǎ.",
+           "translation": {
+            "en": "Apart from managers, all staff clock in."
+           }
+          },
+          {
+           "text": "今年国庆节前的周日要调休上班。",
+           "reading": "Jīnnián Guóqìngjié qián de zhōurì yào tiáoxiū shàngbān.",
+           "translation": {
+            "en": "This year the Sunday before National Day is a make-up working day."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Leave (请假) is asked for in advance, today usually in the work app, and approved by your boss. Sick leave (病假) usually needs a doctor's note (病假条). Paid annual leave (年假) grows with your years of work; the culture course gives the days.\n\nA polite request: 王经理，我下周三想请一天假，家里有点儿事。 After a day away, thank whoever covered for you."
+         },
+         "examples": [
+          {
+           "text": "王经理，我下周三想请一天假。",
+           "reading": "Wáng jīnglǐ, wǒ xià zhōusān xiǎng qǐng yì tiān jià.",
+           "translation": {
+            "en": "Mr Wang, I'd like to take a day off next Wednesday."
+           }
+          },
+          {
+           "text": "我发烧了，今天请病假。",
+           "reading": "Wǒ fāshāo le, jīntiān qǐng bìngjià.",
+           "translation": {
+            "en": "I have a fever; I'm taking sick leave today."
+           }
+          },
+          {
+           "text": "请病假要交医院开的病假条。",
+           "reading": "Qǐng bìngjià yào jiāo yīyuàn kāi de bìngjiàtiáo.",
+           "translation": {
+            "en": "For sick leave you hand in a note from the hospital."
+           }
+          },
+          {
+           "text": "我想把年假跟春节假期连起来休。",
+           "reading": "Wǒ xiǎng bǎ niánjià gēn Chūnjié jiàqī lián qǐlái xiū.",
+           "translation": {
+            "en": "I want to take my annual leave together with the Spring Festival holiday."
+           }
+          },
+          {
+           "text": "我们办公室在十二楼。",
+           "reading": "Wǒmen bàngōngshì zài shí'èr lóu.",
+           "translation": {
+            "en": "Our office is on the twelfth floor."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "By law, what is overtime pay on a public holiday?"
+         },
+         "answer": {
+          "en": "300% of the wage"
+         },
+         "wrong": [
+          {
+           "en": "150% of the wage"
+          },
+          {
+           "en": "Nothing extra"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you usually need for sick leave?"
+         },
+         "answer": {
+          "en": "A doctor's note"
+         },
+         "wrong": [
+          {
+           "en": "Your boss's WeChat code"
+          },
+          {
+           "en": "A note from a colleague"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: ___下个月起，周五在家办公。"
+         },
+         "answer": {
+          "en": "从"
+         },
+         "wrong": [
+          {
+           "en": "除了"
+          },
+          {
+           "en": "对"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "你",
+        "在",
+        "哪个",
+        "部门",
+        "工作？"
+       ],
+       "reading": "Nǐ zài nǎge bùmén gōngzuò?",
+       "translation": {
+        "en": "Which department do you work in?"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "下周三",
+        "想",
+        "请",
+        "一天",
+        "假。"
+       ],
+       "reading": "Wǒ xià zhōusān xiǎng qǐng yì tiān jià.",
+       "translation": {
+        "en": "I'd like to take a day off next Wednesday."
+       }
+      },
+      {
+       "tiles": [
+        "从",
+        "下个月",
+        "起，",
+        "周五",
+        "在家",
+        "办公。"
+       ],
+       "reading": "Cóng xià ge yuè qǐ, zhōuwǔ zài jiā bàngōng.",
+       "translation": {
+        "en": "From next month on, we work from home on Fridays."
+       }
+      },
+      {
+       "tiles": [
+        "除了",
+        "周末",
+        "以外，",
+        "每天",
+        "都",
+        "要",
+        "打卡。"
+       ],
+       "reading": "Chúle zhōumò yǐwài, měitiān dōu yào dǎkǎ.",
+       "translation": {
+        "en": "Apart from weekends, you clock in every day."
+       }
+      },
+      {
+       "tiles": [
+        "这个",
+        "月",
+        "我",
+        "加",
+        "了",
+        "三天",
+        "班。"
+       ],
+       "reading": "Zhège yuè wǒ jiā le sān tiān bān.",
+       "translation": {
+        "en": "I worked overtime three days this month."
+       }
+      },
+      {
+       "tiles": [
+        "新",
+        "实习生",
+        "由",
+        "王主管",
+        "带。"
+       ],
+       "reading": "Xīn shíxíshēng yóu Wáng zhǔguǎn dài.",
+       "translation": {
+        "en": "The new intern is trained by supervisor Wang."
+       }
+      }
+     ],
+     "words": [
+      "部门",
+      "人事部",
+      "财务",
+      "销售",
+      "行政",
+      {
+       "word": "上级",
+       "meaning": {
+        "en": "superior (one's boss)"
+       }
+      },
+      "下属",
+      "员工",
+      "实习生",
+      "主管",
+      "加班",
+      "加班费",
+      "年假",
+      "请假",
+      "病假",
+      "打卡",
+      {
+       "word": "周报",
+       "meaning": {
+        "en": "weekly report"
+       }
+      },
+      "报销",
+      {
+       "word": "调休",
+       "meaning": {
+        "en": "time off in lieu; swapped working day"
+       }
+      },
+      "双休"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bz-deal",
+   "level": null,
+   "title": {
+    "en": "Doing business"
+   },
+   "units": [
+    {
+     "id": "bz-meeting",
+     "title": {
+      "en": "Meetings and opinions"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-coordinate-clauses"
+     ],
+     "text": {
+      "title": "周一的部门会议",
+      "body": "刘总监：大家早！人都到齐了，我们开始吧。今天的议程有三项：第一，上个月的销售情况；第二，新产品的广告；第三，下个月的展会。\n小王：我先说第一项。上个月的销量还可以，不过比计划少了一点儿。\n刘总监：原因是什么？\n小王：我认为主要原因不是价格，而是交货太慢，有两个客户等不及了。\n安娜：我补充一点。一方面工厂最近订单很多，另一方面运输也受到了天气的影响。\n刘总监：有道理。这个问题我会跟工厂谈。第二项呢？\n安娜：关于广告，我建议多在短视频平台上投放，那里年轻客户比较多。大家看怎么样？\n小王：我同意，不过预算可能不够。\n刘总监：预算的问题我们下次再讨论。安娜，你先做一个方案，周五以前发给我。\n安娜：好的。\n刘总监：第三项是展会。下午两点我们跟行政部一起开会讨论，请大家准时参加。今天就到这里。小王，会议纪要麻烦你发一下。\n小王：没问题。",
+      "translation": {
+       "en": "Director Liu: Morning, everyone! We're all here, let's begin. Today's agenda has three items: first, last month's sales; second, advertising for the new product; third, next month's trade fair.\nXiao Wang: I'll start with the first. Last month's sales were all right, but a little below plan.\nDirector Liu: What was the reason?\nXiao Wang: I believe the main reason wasn't the price but slow delivery; two clients couldn't wait.\nAnna: Let me add one point. On the one hand the factory has had a lot of orders lately; on the other, transport was also affected by the weather.\nDirector Liu: That makes sense. I'll talk to the factory about it. And the second item?\nAnna: For advertising, I suggest placing more ads on short-video platforms, where there are more young customers. What do you all think?\nXiao Wang: I agree, but the budget may not be enough.\nDirector Liu: We'll discuss the budget next time. Anna, first draw up a plan and send it to me before Friday.\nAnna: OK.\nDirector Liu: The third item is the trade fair. At two this afternoon we'll meet with administration to discuss it; please all be on time. That's all for today. Xiao Wang, could you send round the minutes?\nXiao Wang: No problem."
+      }
+     },
+     "notes": [
+      {
+       "id": "run",
+       "title": {
+        "en": "Running a meeting"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A meeting (会议) is announced with its time, place and agenda (议程): 明天上午十点在三号会议室开会. The person who chairs it (主持) opens with 我们开始吧 and goes through the points: 今天的议程有三项. Be on time (准时); arriving a few minutes early is polite, above all when the boss or a client is there.\n\nThe most senior person often speaks first or last, and their view weighs heavily. A meeting with a client can be formal: people speak in turn (发言), thank each other and avoid open conflict."
+         },
+         "examples": [
+          {
+           "text": "明天上午十点在三号会议室开会。",
+           "reading": "Míngtiān shàngwǔ shí diǎn zài sān hào huìyìshì kāihuì.",
+           "translation": {
+            "en": "The meeting is tomorrow at ten in meeting room 3."
+           }
+          },
+          {
+           "text": "今天的议程有三项。",
+           "reading": "Jīntiān de yìchéng yǒu sān xiàng.",
+           "translation": {
+            "en": "Today's agenda has three items."
+           }
+          },
+          {
+           "text": "今天的会议由我来主持。",
+           "reading": "Jīntiān de huìyì yóu wǒ lái zhǔchí.",
+           "translation": {
+            "en": "I'll chair today's meeting."
+           }
+          },
+          {
+           "text": "请大家准时参加。",
+           "reading": "Qǐng dàjiā zhǔnshí cānjiā.",
+           "translation": {
+            "en": "Please everyone be on time."
+           }
+          },
+          {
+           "text": "下面请张经理发言。",
+           "reading": "Xiàmiàn qǐng Zhāng jīnglǐ fāyán.",
+           "translation": {
+            "en": "Next, Ms Zhang will speak."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Changing the time: 会议推迟到下午三点 (postponed to three), 会议取消了 (cancelled). At the end someone writes the minutes (纪要) and sends them round: who does what by when. 我们就这么决定了 closes a point."
+         },
+         "examples": [
+          {
+           "text": "因为王总还在路上，会议推迟半个小时。",
+           "reading": "Yīnwèi Wáng zǒng hái zài lù shang, huìyì tuīchí bàn ge xiǎoshí.",
+           "translation": {
+            "en": "Mr Wang is still on his way, so the meeting is put back half an hour."
+           }
+          },
+          {
+           "text": "会后我把会议纪要发给大家。",
+           "reading": "Huì hòu wǒ bǎ huìyì jìyào fā gěi dàjiā.",
+           "translation": {
+            "en": "After the meeting I'll send everyone the minutes."
+           }
+          },
+          {
+           "text": "好，这件事我们就这么决定了。",
+           "reading": "Hǎo, zhè jiàn shì wǒmen jiù zhème juédìng le.",
+           "translation": {
+            "en": "Right, that's what we decide on this."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 议程?"
+         },
+         "answer": {
+          "en": "The agenda"
+         },
+         "wrong": [
+          {
+           "en": "The minutes"
+          },
+          {
+           "en": "The meeting room"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 推迟 mean?"
+         },
+         "answer": {
+          "en": "To postpone"
+         },
+         "wrong": [
+          {
+           "en": "To cancel"
+          },
+          {
+           "en": "To chair"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "views",
+       "title": {
+        "en": "Giving opinions, agreeing and disagreeing"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Opinions: 我认为…… (I believe), 我觉得…… (I feel; softer), 在我看来…… (in my view). Agree: 我同意, 有道理 (that makes sense), 我支持这个建议. Add a point: 我补充一点.\n\nWeigh two sides with 一方面……另一方面…… and correct a view with 不是……而是……: 问题不是价格，而是交货期."
+         },
+         "examples": [
+          {
+           "text": "我认为这个方案可行。",
+           "reading": "Wǒ rènwéi zhège fāng'àn kěxíng.",
+           "translation": {
+            "en": "I believe this plan is workable."
+           }
+          },
+          {
+           "text": "您说得有道理。",
+           "reading": "Nín shuō de yǒu dàolǐ.",
+           "translation": {
+            "en": "What you say makes sense."
+           }
+          },
+          {
+           "text": "我补充一点：预算也要考虑。",
+           "reading": "Wǒ bǔchōng yì diǎn: yùsuàn yě yào kǎolǜ.",
+           "translation": {
+            "en": "Let me add one point: we must think about the budget too."
+           }
+          },
+          {
+           "text": "一方面价格比较高，另一方面质量很好。",
+           "reading": "Yì fāngmiàn jiàgé bǐjiào gāo, lìng yì fāngmiàn zhìliàng hěn hǎo.",
+           "translation": {
+            "en": "On the one hand the price is rather high; on the other, the quality is very good."
+           }
+          },
+          {
+           "text": "问题不是价格，而是交货时间。",
+           "reading": "Wèntí bú shì jiàgé, ér shì jiāohuò shíjiān.",
+           "translation": {
+            "en": "The problem isn't the price but the delivery time."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Disagreeing openly (我反对) is rare in many meetings, especially with someone senior or a client. People often soften it: agree first, then add a 'but' (我同意您的意见，不过……), or ask a question (我们是不是可以再讨论一下？). A suggestion (建议) is often framed as a question: 我建议……，您看怎么样？ Silence or 我们再研究研究 can mean 'not yet' rather than 'yes'. Clearer, more direct talk is common in many private and younger companies."
+         },
+         "examples": [
+          {
+           "text": "我同意您的意见，不过时间可能有点儿紧。",
+           "reading": "Wǒ tóngyì nín de yìjiàn, búguò shíjiān kěnéng yǒudiǎnr jǐn.",
+           "translation": {
+            "en": "I agree with you, though the time may be a little tight."
+           }
+          },
+          {
+           "text": "我建议下周再讨论一次，您看怎么样？",
+           "reading": "Wǒ jiànyì xià zhōu zài tǎolùn yí cì, nín kàn zěnmeyàng?",
+           "translation": {
+            "en": "I suggest we discuss it once more next week; what do you think?"
+           }
+          },
+          {
+           "text": "这个问题我们是不是可以再讨论一下？",
+           "reading": "Zhège wèntí wǒmen shì bu shì kěyǐ zài tǎolùn yíxià?",
+           "translation": {
+            "en": "Could we perhaps discuss this a bit more?"
+           }
+          },
+          {
+           "text": "如果大家没有意见，就这样决定。",
+           "reading": "Rúguǒ dàjiā méiyǒu yìjiàn, jiù zhèyàng juédìng.",
+           "translation": {
+            "en": "If nobody objects, we'll decide this way."
+           }
+          },
+          {
+           "text": "我个人反对这个计划。",
+           "reading": "Wǒ gèrén fǎnduì zhège jìhuà.",
+           "translation": {
+            "en": "Personally, I'm against this plan."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do many people soften a disagreement in a meeting?"
+         },
+         "answer": {
+          "en": "Agree first, then add 不过"
+         },
+         "wrong": [
+          {
+           "en": "Say 我反对 at once"
+          },
+          {
+           "en": "Leave the room"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 问题不是价格，___是质量。"
+         },
+         "answer": {
+          "en": "而"
+         },
+         "wrong": [
+          {
+           "en": "也"
+          },
+          {
+           "en": "就"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A client says 我们再研究研究. What can it mean?"
+         },
+         "answer": {
+          "en": "Not yet, or maybe no"
+         },
+         "wrong": [
+          {
+           "en": "Yes, sign now"
+          },
+          {
+           "en": "They have already agreed"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今天",
+        "的",
+        "议程",
+        "有",
+        "三项。"
+       ],
+       "reading": "Jīntiān de yìchéng yǒu sān xiàng.",
+       "translation": {
+        "en": "Today's agenda has three items."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "认为",
+        "这个",
+        "方案",
+        "可行。"
+       ],
+       "reading": "Wǒ rènwéi zhège fāng'àn kěxíng.",
+       "translation": {
+        "en": "I believe this plan is workable."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "同意",
+        "您",
+        "的",
+        "意见，",
+        "不过",
+        "时间",
+        "有点儿",
+        "紧。"
+       ],
+       "reading": "Wǒ tóngyì nín de yìjiàn, búguò shíjiān yǒudiǎnr jǐn.",
+       "translation": {
+        "en": "I agree with you, though time is a little tight."
+       }
+      },
+      {
+       "tiles": [
+        "问题",
+        "不是",
+        "价格，",
+        "而是",
+        "交货",
+        "时间。"
+       ],
+       "reading": "Wèntí bú shì jiàgé, ér shì jiāohuò shíjiān.",
+       "translation": {
+        "en": "The problem isn't the price but the delivery time."
+       }
+      },
+      {
+       "tiles": [
+        "会议",
+        "推迟",
+        "到",
+        "下午",
+        "三点。"
+       ],
+       "reading": "Huìyì tuīchí dào xiàwǔ sān diǎn.",
+       "translation": {
+        "en": "The meeting is postponed to three in the afternoon."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "补充",
+        "一点。"
+       ],
+       "reading": "Wǒ bǔchōng yì diǎn.",
+       "translation": {
+        "en": "Let me add one point."
+       }
+      }
+     ],
+     "words": [
+      "开会",
+      "会议",
+      "议程",
+      "会议室",
+      "主持",
+      "发言",
+      "认为",
+      "意见",
+      "同意",
+      "反对",
+      "建议",
+      "讨论",
+      "决定",
+      "补充",
+      {
+       "word": "纪要",
+       "meaning": {
+        "en": "minutes (of a meeting)"
+       }
+      },
+      "有道理",
+      "推迟",
+      "准时",
+      "方案",
+      "到齐"
+     ]
+    },
+    {
+     "id": "bz-numbers",
+     "title": {
+      "en": "Money, figures and dates"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-decimals-fractions"
+     ],
+     "text": {
+      "title": "报价单上的数字",
+      "body": "安娜：张经理，我在看工厂的报价单，有几个数字想问问您。\n张经理：好，哪里不清楚？\n安娜：这里写单价八十五元，数量一万二千个，合计一百零二万元。这个价格含税吗？\n张经理：含税。下面那行小字写着呢：含百分之十三的增值税。\n安娜：哦，看到了。那这行汉字“壹佰零贰万元整”是什么？\n张经理：那是大写，是为了防止别人改数字。合同和发票上都要写。\n安娜：原来是这样。还有，报价的有效期是多长时间？\n张经理：三十天，有效期到四月十五日。过了这个日期，价格可能会变。\n安娜：明白了。跟去年比，价格贵了多少？\n张经理：大概贵了百分之六，因为原材料涨价了。\n安娜：我们今年的预算是一百万，好像不太够。\n张经理：差得不多。你可以问问工厂，如果我们提前付款，单价能不能便宜一点儿。\n安娜：好主意，我今天下午就给他们打电话。",
+      "translation": {
+       "en": "Anna: Mr Zhang, I'm looking at the factory's quote and have a few questions about the figures.\nMr Zhang: Sure, what isn't clear?\nAnna: Here it says unit price 85 yuan, quantity 12,000, total 1,020,000 yuan. Does this price include tax?\nMr Zhang: It does. The small print below says so: including 13% VAT.\nAnna: Oh, I see it. And this line of characters, 'one million and twenty thousand yuan exactly'?\nMr Zhang: That's the amount in formal numerals, so nobody can change the figures. Contracts and invoices must have it.\nAnna: I see. Also, how long is the quote valid?\nMr Zhang: Thirty days; it's valid until 15 April. After that date the price may change.\nAnna: Understood. How much more expensive is it than last year?\nMr Zhang: About 6% more, because raw materials have gone up in price.\nAnna: Our budget this year is a million; that doesn't seem quite enough.\nMr Zhang: It's not far off. You could ask the factory whether the unit price could come down a bit if we paid in advance.\nAnna: Good idea; I'll call them this afternoon."
+      }
+     },
+     "notes": [
+      {
+       "id": "big",
+       "title": {
+        "en": "万, 亿 and percentages"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Chinese counts large numbers in groups of four digits: 万 is ten thousand and 亿 a hundred million. So 十万 is 100,000, 一百万 one million, 一千万 ten million and 十亿 one billion. In figures you will often see 1.5万 or 3亿 in reports and adverts. To convert, move the decimal point: 2,500,000 is 250万.\n\nMoney: 人民币 (renminbi), the unit 元 in writing and 块 in speech; 美元 (US dollars), 欧元 (euros). Amounts in documents: 金额 (amount), 合计 (total). Turnover is 营业额; reports today often say 营收."
+         },
+         "examples": [
+          {
+           "text": "这个项目的预算是三百二十万元。",
+           "reading": "Zhège xiàngmù de yùsuàn shì sānbǎi èrshí wàn yuán.",
+           "translation": {
+            "en": "This project's budget is 3.2 million yuan."
+           }
+          },
+          {
+           "text": "公司去年的营业额超过了三亿。",
+           "reading": "Gōngsī qùnián de yíngyè'é chāoguò le sān yì.",
+           "translation": {
+            "en": "Last year the company's turnover passed 300 million."
+           }
+          },
+          {
+           "text": "一万美元大概是多少人民币？",
+           "reading": "Yí wàn měiyuán dàgài shì duōshao rénmínbì?",
+           "translation": {
+            "en": "About how much is ten thousand US dollars in renminbi?"
+           }
+          },
+          {
+           "text": "金额合计十二万八千元。",
+           "reading": "Jīn'é héjì shí'èr wàn bāqiān yuán.",
+           "translation": {
+            "en": "The total amount is 128,000 yuan."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Percentages put the whole first: 百分之二十 (20%), 百分之三点五 (3.5%). Change: 增长 (grow), 增长了百分之十 (grew by 10%), 增长到 (grew to); 下降 (fall). 增长 is for good growth (sales, profit); prices and costs 上涨, or 涨价 (go up in price). 同比 compares with the same period last year, 环比 with the period before. 倍 is 'times': 增加了一倍 means it doubled.\n\nA quarter of a year is a 季度: 第一季度 (Q1)."
+         },
+         "examples": [
+          {
+           "text": "今年第一季度销售额同比增长了百分之十五。",
+           "reading": "Jīnnián dì-yī jìdù xiāoshòu'é tóngbǐ zēngzhǎng le bǎi fēn zhī shíwǔ.",
+           "translation": {
+            "en": "Sales in Q1 this year grew 15% year on year."
+           }
+          },
+          {
+           "text": "成本比去年增加了一倍。",
+           "reading": "Chéngběn bǐ qùnián zēngjiā le yí bèi.",
+           "translation": {
+            "en": "Costs have doubled compared with last year."
+           }
+          },
+          {
+           "text": "利润率是百分之八点五。",
+           "reading": "Lìrùnlǜ shì bǎi fēn zhī bā diǎn wǔ.",
+           "translation": {
+            "en": "The profit margin is 8.5%."
+           }
+          },
+          {
+           "text": "三月的订单环比下降了百分之三。",
+           "reading": "Sān yuè de dìngdān huánbǐ xiàjiàng le bǎi fēn zhī sān.",
+           "translation": {
+            "en": "Orders in March fell 3% on the month before."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 1,000,000 in Chinese?"
+         },
+         "answer": {
+          "en": "一百万"
+         },
+         "wrong": [
+          {
+           "en": "一千万"
+          },
+          {
+           "en": "十万"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 3亿?"
+         },
+         "answer": {
+          "en": "300 million"
+         },
+         "wrong": [
+          {
+           "en": "3 million"
+          },
+          {
+           "en": "30 million"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 同比增长 compare with?"
+         },
+         "answer": {
+          "en": "The same period last year"
+         },
+         "wrong": [
+          {
+           "en": "The month before"
+          },
+          {
+           "en": "The plan"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "docs",
+       "title": {
+        "en": "Quotes, formal numerals, dates and deadlines"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A quote (报价, 报价单) lists the price per unit, the amount, whether tax is included (含税; VAT on goods is 13% at the time of writing, many services pay less) and how long it is valid (有效期). Contracts, invoices and bank forms write money twice: in figures and in 大写, the formal numerals that are hard to alter: 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾, with 佰 (hundred), 仟 (thousand), 万 and 元整 ('yuan exactly').\n\nCosts (成本), profit (利润) and the budget (预算) are words you meet in every report."
+         },
+         "examples": [
+          {
+           "text": "这是我们的报价，价格含税。",
+           "reading": "Zhè shì wǒmen de bàojià, jiàgé hán shuì.",
+           "translation": {
+            "en": "Here is our quote; the price includes tax."
+           }
+          },
+          {
+           "text": "报价有效期三十天。",
+           "reading": "Bàojià yǒuxiàoqī sānshí tiān.",
+           "translation": {
+            "en": "The quote is valid for thirty days."
+           }
+          },
+          {
+           "text": "合同金额要写大写。",
+           "reading": "Hétong jīn'é yào xiě dàxiě.",
+           "translation": {
+            "en": "The contract amount must be written in formal numerals."
+           }
+          },
+          {
+           "text": "人民币壹万伍仟元整",
+           "reading": "Rénmínbì yíwàn wǔqiān yuán zhěng",
+           "translation": {
+            "en": "RMB fifteen thousand yuan exactly"
+           }
+          },
+          {
+           "text": "我们的成本太高，利润太低。",
+           "reading": "Wǒmen de chéngběn tài gāo, lìrùn tài dī.",
+           "translation": {
+            "en": "Our costs are too high and our profit too low."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Dates go from big to small: 2027年3月5日, often written 2027-03-05 or 2027/3/5 in forms. Times in documents use the 24-hour clock (14:30); in speech people say 下午两点半. Read a year digit by digit: 二〇二七年.\n\n截止 means 'to close': 截止日期 is the deadline. 截至 (as of) gives the date a figure is valid for: 截至三月底 (as of the end of March)."
+         },
+         "examples": [
+          {
+           "text": "报名截止日期是五月二十日。",
+           "reading": "Bàomíng jiézhǐ rìqī shì wǔ yuè èrshí rì.",
+           "translation": {
+            "en": "The deadline for registering is 20 May."
+           }
+          },
+          {
+           "text": "截至三月底，我们收到了两百个订单。",
+           "reading": "Jiézhì sān yuè dǐ, wǒmen shōudào le liǎngbǎi ge dìngdān.",
+           "translation": {
+            "en": "As of the end of March we had received two hundred orders."
+           }
+          },
+          {
+           "text": "会议时间：14:30-16:00",
+           "reading": "Huìyì shíjiān: shísì diǎn sānshí dào shíliù diǎn",
+           "translation": {
+            "en": "Meeting time: 14:30 to 16:00"
+           }
+          },
+          {
+           "text": "请在下周五以前付款。",
+           "reading": "Qǐng zài xià zhōuwǔ yǐqián fùkuǎn.",
+           "translation": {
+            "en": "Please pay before next Friday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why are amounts written in 大写 on contracts?"
+         },
+         "answer": {
+          "en": "They are hard to alter"
+         },
+         "wrong": [
+          {
+           "en": "They are shorter"
+          },
+          {
+           "en": "They are easier to read"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 5 March 2027 written in Chinese?"
+         },
+         "answer": {
+          "en": "2027年3月5日"
+         },
+         "wrong": [
+          {
+           "en": "5日3月2027年"
+          },
+          {
+           "en": "3月5日2027年"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 截止日期 mean?"
+         },
+         "answer": {
+          "en": "Deadline"
+         },
+         "wrong": [
+          {
+           "en": "Starting date"
+          },
+          {
+           "en": "Date of birth"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "预算",
+        "是",
+        "三百二十万",
+        "元。"
+       ],
+       "reading": "Yùsuàn shì sānbǎi èrshí wàn yuán.",
+       "translation": {
+        "en": "The budget is 3.2 million yuan."
+       }
+      },
+      {
+       "tiles": [
+        "销售额",
+        "同比",
+        "增长",
+        "了",
+        "百分之十五。"
+       ],
+       "reading": "Xiāoshòu'é tóngbǐ zēngzhǎng le bǎi fēn zhī shíwǔ.",
+       "translation": {
+        "en": "Sales grew 15% year on year."
+       }
+      },
+      {
+       "tiles": [
+        "成本",
+        "比",
+        "去年",
+        "增加",
+        "了",
+        "一倍。"
+       ],
+       "reading": "Chéngběn bǐ qùnián zēngjiā le yí bèi.",
+       "translation": {
+        "en": "Costs have doubled on last year."
+       }
+      },
+      {
+       "tiles": [
+        "报价",
+        "有效期",
+        "三十天。"
+       ],
+       "reading": "Bàojià yǒuxiàoqī sānshí tiān.",
+       "translation": {
+        "en": "The quote is valid for thirty days."
+       }
+      },
+      {
+       "tiles": [
+        "截止",
+        "日期",
+        "是",
+        "五月",
+        "二十日。"
+       ],
+       "reading": "Jiézhǐ rìqī shì wǔ yuè èrshí rì.",
+       "translation": {
+        "en": "The deadline is 20 May."
+       }
+      },
+      {
+       "tiles": [
+        "利润率",
+        "是",
+        "百分之",
+        "八点五。"
+       ],
+       "reading": "Lìrùnlǜ shì bǎi fēn zhī bā diǎn wǔ.",
+       "translation": {
+        "en": "The profit margin is 8.5%."
+       }
+      }
+     ],
+     "words": [
+      "单价",
+      "增值税",
+      "有效期",
+      "百分之",
+      "增长",
+      "报价",
+      "金额",
+      "人民币",
+      "含税",
+      {
+       "word": "涨价",
+       "meaning": {
+        "en": "to go up in price"
+       }
+      },
+      "合计",
+      "季度",
+      {
+       "word": "截止",
+       "meaning": {
+        "en": "to end; to close (of a deadline)"
+       }
+      },
+      "预算",
+      "成本",
+      "利润",
+      "营业额",
+      "同比",
+      "环比",
+      {
+       "word": "大写",
+       "meaning": {
+        "en": "formal numerals (on money forms)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bz-negotiate",
+     "title": {
+      "en": "Prices, discounts and contracts"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-conditional-yaoshi-fouze"
+     ],
+     "text": {
+      "title": "谈价格",
+      "body": "施密特：陈经理，报价我们看过了。质量没问题，不过价格比我们想的高一些。\n陈静：施经理，这已经是很优惠的价格了。我们用的是最好的材料。\n施密特：我明白。要是我们把订单增加到一万五千台，价格能不能再低一点儿？\n陈静：要是一万五千台，我们可以打九五折。\n施密特：九折怎么样？我们是长期合作，以后每年都会下订单。\n陈静：九折我们实在做不到，我得跟王总商量一下。……王总同意打九二折，这是我们最大的让步了。\n施密特：好吧。那付款方式呢？\n陈静：签合同以后先付百分之三十的预付款，交货以后再付剩下的百分之七十。\n施密特：交货期是多长时间？\n陈静：四十五天。不过请在本月底以前签合同，否则下个月材料涨价，交货期也会更长。\n施密特：没问题。合同我们下周一签，我们这边由总经理签字。\n陈静：好的。发票开给贵公司在上海的子公司吧？麻烦把子公司的全称和税号发给我。\n施密特：好，我让财务把信息发给您。合作愉快！\n陈静：合作愉快！",
+      "translation": {
+       "en": "Schmidt: Ms Chen, we've looked at the quote. The quality is fine, but the price is a bit higher than we expected.\nChen Jing: Mr Schmidt, this is already a very good price. We use the best materials.\nSchmidt: I understand. If we increase the order to fifteen thousand units, could the price come down a little more?\nChen Jing: For fifteen thousand we can give 5% off.\nSchmidt: How about 10% off? This is a long-term partnership; we'll order every year.\nChen Jing: We really can't do 10% off; I'll have to discuss it with Mr Wang. … Mr Wang agrees to 8% off. That's the biggest concession we can make.\nSchmidt: All right. And the payment terms?\nChen Jing: After signing the contract, a 30% advance payment; the remaining 70% after delivery.\nSchmidt: How long is the delivery time?\nChen Jing: Forty-five days. But please sign before the end of this month; otherwise materials go up next month and the delivery time will be longer too.\nSchmidt: No problem. We'll sign the contract next Monday; on our side our managing director will sign.\nChen Jing: Good. Shall we invoice your company's Shanghai subsidiary? Please send me its full name and tax number.\nSchmidt: Fine, I'll have our finance team send you the details. Here's to working together!\nChen Jing: Here's to working together!"
+      }
+     },
+     "notes": [
+      {
+       "id": "price",
+       "title": {
+        "en": "Talking about price"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Negotiation (谈判) usually starts after a quote. Ask for a better price politely: 价格能不能再优惠一点儿？ or 有没有折扣？ A discount is often given as 打折: 打九折 means you pay 90% (10% off), 打八五折 is 15% off. 优惠 is any better deal: a lower price, free shipping, a gift.\n\nLink price to conditions (条件) with 要是……就…… and 如果……就……: more quantity, faster payment or a longer contract for a lower price. 否则 means 'otherwise'."
+         },
+         "examples": [
+          {
+           "text": "价格能不能再优惠一点儿？",
+           "reading": "Jiàgé néng bu néng zài yōuhuì yìdiǎnr?",
+           "translation": {
+            "en": "Could you do a slightly better price?"
+           }
+          },
+          {
+           "text": "要是订一万个，我们就打九折。",
+           "reading": "Yàoshi dìng yí wàn ge, wǒmen jiù dǎ jiǔ zhé.",
+           "translation": {
+            "en": "If you order ten thousand, we'll give you 10% off."
+           }
+          },
+          {
+           "text": "这个折扣是我们最大的让步了。",
+           "reading": "Zhège zhékòu shì wǒmen zuì dà de ràngbù le.",
+           "translation": {
+            "en": "This discount is the biggest concession we can make."
+           }
+          },
+          {
+           "text": "请在月底前确认订单，否则价格会变。",
+           "reading": "Qǐng zài yuèdǐ qián quèrèn dìngdān, fǒuzé jiàgé huì biàn.",
+           "translation": {
+            "en": "Please confirm the order before the end of the month; otherwise the price will change."
+           }
+          },
+          {
+           "text": "你们的条件是什么？",
+           "reading": "Nǐmen de tiáojiàn shì shénme?",
+           "translation": {
+            "en": "What are your terms?"
+           }
+          },
+          {
+           "text": "这个价格已经打折了。",
+           "reading": "Zhège jiàgé yǐjīng dǎzhé le.",
+           "translation": {
+            "en": "This price has already been discounted."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Negotiations in China often take several rounds, and relationships matter: a first meeting may be mostly about getting to know each other. Avoid pushing someone into a public 'no'; leave room (留余地): 这个价格我们回去再研究一下. Decisions may need the boss: 我得跟领导商量一下 is common and usually true, though it can also buy time in a negotiation."
+         },
+         "examples": [
+          {
+           "text": "这个价格我们回去再研究一下。",
+           "reading": "Zhège jiàgé wǒmen huíqu zài yánjiū yíxià.",
+           "translation": {
+            "en": "We'll go back and look at this price again."
+           }
+          },
+          {
+           "text": "我得跟领导商量一下，明天给您答复。",
+           "reading": "Wǒ děi gēn lǐngdǎo shāngliang yíxià, míngtiān gěi nín dáfù.",
+           "translation": {
+            "en": "I need to discuss it with my boss; I'll give you an answer tomorrow."
+           }
+          },
+          {
+           "text": "双方的谈判进行得很顺利。",
+           "reading": "Shuāngfāng de tánpàn jìnxíng de hěn shùnlì.",
+           "translation": {
+            "en": "The negotiations between the two sides went smoothly."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 打八折 mean?"
+         },
+         "answer": {
+          "en": "20% off"
+         },
+         "wrong": [
+          {
+           "en": "80% off"
+          },
+          {
+           "en": "8% off"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 要是你们早点儿付款，我们___多给百分之二的折扣。"
+         },
+         "answer": {
+          "en": "就"
+         },
+         "wrong": [
+          {
+           "en": "才"
+          },
+          {
+           "en": "否则"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your partner says 我得跟领导商量一下. What should you do?"
+         },
+         "answer": {
+          "en": "Wait for an answer"
+         },
+         "wrong": [
+          {
+           "en": "Insist on a decision now"
+          },
+          {
+           "en": "Lower your price at once"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "contract",
+       "title": {
+        "en": "Contracts, payment and delivery"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A contract (合同) is signed (签合同) by both sides. In practice Chinese companies also stamp it with the official seal (公章, or a special contract seal, 合同专用章): 签字盖章. A signature alone can be challenged if the signer had no authority, and many companies do not treat a contract as final without the seal, so ask for it.\n\nKey terms: 付款 (payment) and 付款方式 (method: bank transfer, letter of credit, in instalments); 交货 (delivery) and 交货期 (delivery time); 违约 (breach of contract) and what happens then. For a buyer in China the invoice (发票) needs the company name (抬头) and tax number exactly right; an export sale to a buyer abroad uses a commercial invoice instead. Invoices are now mostly electronic (数电发票), sent as a file; ask whether the buyer needs a 专票 (VAT special invoice, needed to deduct VAT) or a 普票 (ordinary invoice)."
+         },
+         "examples": [
+          {
+           "text": "我们下周签合同。",
+           "reading": "Wǒmen xià zhōu qiān hétong.",
+           "translation": {
+            "en": "We'll sign the contract next week."
+           }
+          },
+          {
+           "text": "您要开专票还是普票？",
+           "reading": "Nín yào kāi zhuānpiào háishi pǔpiào?",
+           "translation": {
+            "en": "Do you need a VAT special invoice or an ordinary one?"
+           }
+          },
+          {
+           "text": "合同要双方签字盖章。",
+           "reading": "Hétong yào shuāngfāng qiānzì gàizhāng.",
+           "translation": {
+            "en": "The contract must be signed and stamped by both sides."
+           }
+          },
+          {
+           "text": "合同上最好盖公章，不能只签字。",
+           "reading": "Hétong shang zuìhǎo gài gōngzhāng, bù néng zhǐ qiānzì.",
+           "translation": {
+            "en": "The contract should carry the company seal, not just a signature."
+           }
+          },
+          {
+           "text": "付款方式是先付百分之三十，交货后付剩下的。",
+           "reading": "Fùkuǎn fāngshì shì xiān fù bǎi fēn zhī sānshí, jiāohuò hòu fù shèngxià de.",
+           "translation": {
+            "en": "Payment terms: 30% first, the rest after delivery."
+           }
+          },
+          {
+           "text": "交货期是四十五天。",
+           "reading": "Jiāohuòqī shì sìshíwǔ tiān.",
+           "translation": {
+            "en": "The delivery time is forty-five days."
+           }
+          },
+          {
+           "text": "如果一方违约，要赔偿对方的损失。",
+           "reading": "Rúguǒ yì fāng wéiyuē, yào péicháng duìfāng de sǔnshī.",
+           "translation": {
+            "en": "If one side breaches the contract, it must pay for the other side's loss."
+           }
+          },
+          {
+           "text": "发票抬头写我们公司的全称。",
+           "reading": "Fāpiào táitóu xiě wǒmen gōngsī de quánchēng.",
+           "translation": {
+            "en": "Put our company's full name on the invoice."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two deposits sound alike: 定金 (dìngjīn) is a binding deposit in Chinese law: if the payer pulls out, it is lost; if the receiver fails, it pays back double. It can be at most 20% of the contract's value. 订金 (also dìngjīn) is an advance payment that is normally refunded, and a plain advance payment with no penalty attached is 预付款. Check which character the contract uses."
+         },
+         "examples": [
+          {
+           "text": "我们先付百分之二十的定金。",
+           "reading": "Wǒmen xiān fù bǎi fēn zhī èrshí de dìngjīn.",
+           "translation": {
+            "en": "We'll first pay a 20% deposit."
+           }
+          },
+          {
+           "text": "订金一般可以退。",
+           "reading": "Dìngjīn yìbān kěyǐ tuì.",
+           "translation": {
+            "en": "An advance payment (订金) can usually be refunded."
+           }
+          },
+          {
+           "text": "收到订单以后，我们马上安排生产。",
+           "reading": "Shōudào dìngdān yǐhòu, wǒmen mǎshàng ānpái shēngchǎn.",
+           "translation": {
+            "en": "Once we have the order, we'll schedule production at once."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do Chinese companies usually add to a contract besides the signature?"
+         },
+         "answer": {
+          "en": "The official seal (公章)"
+         },
+         "wrong": [
+          {
+           "en": "A business card"
+          },
+          {
+           "en": "A WeChat message"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which deposit is lost if the payer pulls out?"
+         },
+         "answer": {
+          "en": "定金"
+         },
+         "wrong": [
+          {
+           "en": "订金"
+          },
+          {
+           "en": "发票"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 交货期?"
+         },
+         "answer": {
+          "en": "Delivery time"
+         },
+         "wrong": [
+          {
+           "en": "Payment method"
+          },
+          {
+           "en": "Contract length"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "价格",
+        "能",
+        "不能",
+        "再",
+        "优惠",
+        "一点儿？"
+       ],
+       "reading": "Jiàgé néng bu néng zài yōuhuì yìdiǎnr?",
+       "translation": {
+        "en": "Could you do a slightly better price?"
+       }
+      },
+      {
+       "tiles": [
+        "要是",
+        "订",
+        "一万个，",
+        "我们",
+        "就",
+        "打",
+        "九折。"
+       ],
+       "reading": "Yàoshi dìng yí wàn ge, wǒmen jiù dǎ jiǔ zhé.",
+       "translation": {
+        "en": "If you order ten thousand, we'll give 10% off."
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "月底",
+        "前",
+        "确认，",
+        "否则",
+        "价格",
+        "会",
+        "变。"
+       ],
+       "reading": "Qǐng yuèdǐ qián quèrèn, fǒuzé jiàgé huì biàn.",
+       "translation": {
+        "en": "Please confirm before the end of the month, otherwise the price will change."
+       }
+      },
+      {
+       "tiles": [
+        "合同",
+        "要",
+        "双方",
+        "签字",
+        "盖章。"
+       ],
+       "reading": "Hétong yào shuāngfāng qiānzì gàizhāng.",
+       "translation": {
+        "en": "The contract must be signed and stamped by both sides."
+       }
+      },
+      {
+       "tiles": [
+        "交货期",
+        "是",
+        "四十五天。"
+       ],
+       "reading": "Jiāohuòqī shì sìshíwǔ tiān.",
+       "translation": {
+        "en": "The delivery time is forty-five days."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "得",
+        "跟",
+        "领导",
+        "商量",
+        "一下。"
+       ],
+       "reading": "Wǒ děi gēn lǐngdǎo shāngliang yíxià.",
+       "translation": {
+        "en": "I need to discuss it with my boss."
+       }
+      }
+     ],
+     "words": [
+      "合同",
+      "签字",
+      "盖章",
+      "公章",
+      "付款",
+      "交货",
+      "交货期",
+      "折扣",
+      {
+       "word": "优惠",
+       "meaning": {
+        "en": "discount; special offer"
+       }
+      },
+      "订单",
+      {
+       "word": "定金",
+       "meaning": {
+        "en": "deposit (binding)"
+       }
+      },
+      {
+       "word": "订金",
+       "meaning": {
+        "en": "advance payment (refundable)"
+       }
+      },
+      "条件",
+      "让步",
+      "违约",
+      "谈判",
+      "发票",
+      {
+       "word": "抬头",
+       "meaning": {
+        "en": "name of the buyer (on an invoice)"
+       }
+      },
+      "打折",
+      "预付"
+     ]
+    },
+    {
+     "id": "bz-present",
+     "title": {
+      "en": "Presenting results and charts"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-sequence-clauses"
+     ],
+     "text": {
+      "title": "年终汇报",
+      "body": "各位领导，各位同事，大家好！下面我来汇报一下市场部今年的工作。\n首先，我们来看一下今年的目标。我们的目标是销售额达到五千万元。截至十二月二十日，我们已经完成了五千三百万，完成了目标的百分之一百零六。\n其次，请大家看这张折线图。上半年的销售额一直在上升，七月因为天气的原因下降了一些，八月以后又上升了。总的趋势是好的。\n然后，请看这张饼图。国内市场占百分之六十左右，海外市场占百分之四十。海外的比例比去年大了很多，主要是因为我们参加了两次国际展会。\n不过，我们也有一些问题。第一，成本比去年高了百分之八；第二，新产品的广告效果不太好。\n最后，说一下明年的计划：一方面继续开发海外客户，另一方面想办法降低成本。具体的数据都在最后一页。\n我的汇报就到这里，谢谢大家！有问题请提出来。",
+      "translation": {
+       "en": "Dear managers, dear colleagues, hello everyone! Now I'll report on the marketing department's work this year.\nFirst, let's look at this year's target. Our target was sales of fifty million yuan. As of 20 December we have reached fifty-three million: 106% of the target.\nSecondly, please look at this line chart. In the first half of the year sales rose all along; in July they fell a little because of the weather, and from August they rose again. The overall trend is good.\nThen please look at this pie chart. The domestic market makes up about 60% and overseas markets 40%. The overseas share is much bigger than last year, mainly because we took part in two international trade fairs.\nBut we also have some problems. First, costs were 8% higher than last year; second, the advertising for the new product did not work very well.\nFinally, next year's plan: on the one hand we will keep developing overseas clients; on the other, we will find ways to bring costs down. The detailed figures are on the last page.\nThat's the end of my report; thank you all! Please ask if you have questions."
+      }
+     },
+     "notes": [
+      {
+       "id": "structure",
+       "title": {
+        "en": "The shape of a presentation"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A report to the boss or the team (汇报) often follows a fixed shape: the goal (目标), what was done, the results, the problems and the next steps. Link the parts with 首先 (first), 其次 (secondly), 然后 (then), 最后 (finally); end with 总结一下 (to sum up).\n\nOpen with 下面我来汇报一下……的情况 and close with 我的汇报就到这里，谢谢大家！ Slides are 幻灯片 in writing, but in the office people say PPT and count pages (页); 演示 is mostly a (product) demo. 汇报 goes upward, to your 领导 or a client, not to peers; at the end of the year many employees also write a 年终总结 (year-end review)."
+         },
+         "examples": [
+          {
+           "text": "下面我来汇报一下第一季度的销售情况。",
+           "reading": "Xiàmiàn wǒ lái huìbào yíxià dì-yī jìdù de xiāoshòu qíngkuàng.",
+           "translation": {
+            "en": "Now I'll report on sales in the first quarter."
+           }
+          },
+          {
+           "text": "首先，我们完成了第一季度的目标。",
+           "reading": "Shǒuxiān, wǒmen wánchéng le dì-yī jìdù de mùbiāo.",
+           "translation": {
+            "en": "First, we met our Q1 target."
+           }
+          },
+          {
+           "text": "其次，新客户的数量增加了不少。",
+           "reading": "Qícì, xīn kèhù de shùliàng zēngjiā le bù shǎo.",
+           "translation": {
+            "en": "Secondly, the number of new clients has risen considerably."
+           }
+          },
+          {
+           "text": "最后，总结一下。",
+           "reading": "Zuìhòu, zǒngjié yíxià.",
+           "translation": {
+            "en": "Finally, to sum up."
+           }
+          },
+          {
+           "text": "明天汇报用的材料一共二十页。",
+           "reading": "Míngtiān huìbào yòng de cáiliào yígòng èrshí yè.",
+           "translation": {
+            "en": "The slides for tomorrow's presentation run to twenty pages."
+           }
+          },
+          {
+           "text": "幻灯片请在会前发给我。",
+           "reading": "Huàndēngpiàn qǐng zài huì qián fā gěi wǒ.",
+           "translation": {
+            "en": "Please send me the slides before the meeting."
+           }
+          },
+          {
+           "text": "下午我给客户做产品演示。",
+           "reading": "Xiàwǔ wǒ gěi kèhù zuò chǎnpǐn yǎnshì.",
+           "translation": {
+            "en": "This afternoon I'm giving the client a product demo."
+           }
+          },
+          {
+           "text": "我的汇报就到这里，谢谢大家！",
+           "reading": "Wǒ de huìbào jiù dào zhèlǐ, xièxie dàjiā!",
+           "translation": {
+            "en": "That's the end of my report; thank you all!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Describe a result with 完成 (to complete) and 比例 (share): 完成了目标的百分之一百一十 (110% of target). Show modesty about success and own problems openly but briefly, with a plan: 问题是……，下一步我们打算……."
+         },
+         "examples": [
+          {
+           "text": "我们完成了全年目标的百分之一百一十。",
+           "reading": "Wǒmen wánchéng le quánnián mùbiāo de bǎi fēn zhī yìbǎi yīshí.",
+           "translation": {
+            "en": "We reached 110% of the year's target."
+           }
+          },
+          {
+           "text": "网上销售的比例越来越大。",
+           "reading": "Wǎngshàng xiāoshòu de bǐlì yuè lái yuè dà.",
+           "translation": {
+            "en": "The share of online sales keeps growing."
+           }
+          },
+          {
+           "text": "问题是成本太高，下一步我们打算换供应商。",
+           "reading": "Wèntí shì chéngběn tài gāo, xià yí bù wǒmen dǎsuàn huàn gōngyìngshāng.",
+           "translation": {
+            "en": "The problem is high costs; as a next step we plan to change suppliers."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word comes after 首先 in a list?"
+         },
+         "answer": {
+          "en": "其次"
+         },
+         "wrong": [
+          {
+           "en": "最后"
+          },
+          {
+           "en": "总结"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you close a report politely?"
+         },
+         "answer": {
+          "en": "我的汇报就到这里，谢谢大家！"
+         },
+         "wrong": [
+          {
+           "en": "我说完了，再见。"
+          },
+          {
+           "en": "首先，谢谢。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "charts",
+       "title": {
+        "en": "Charts and trends"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Chart words: 图表 (chart), 柱状图 (bar chart), 饼图 (pie chart), 折线图 (line chart), 数据 (data). Point at them: 大家请看这张图, 从这张图可以看出…… (this chart shows…), 蓝色的部分是…….\n\nTrends (趋势): 上升 (rise), 下降 (fall), 保持稳定 (stay stable), 达到 (reach), 最高 / 最低 (highest, lowest)."
+         },
+         "examples": [
+          {
+           "text": "大家请看这张柱状图。",
+           "reading": "Dàjiā qǐng kàn zhè zhāng zhùzhuàngtú.",
+           "translation": {
+            "en": "Please look at this bar chart."
+           }
+          },
+          {
+           "text": "从这张折线图可以看出，销售额一直在上升。",
+           "reading": "Cóng zhè zhāng zhéxiàntú kěyǐ kànchū, xiāoshòu'é yìzhí zài shàngshēng.",
+           "translation": {
+            "en": "This line chart shows that sales have been rising all along."
+           }
+          },
+          {
+           "text": "饼图里蓝色的部分是国内市场。",
+           "reading": "Bǐngtú li lánsè de bùfen shì guónèi shìchǎng.",
+           "translation": {
+            "en": "The blue part of the pie chart is the domestic market."
+           }
+          },
+          {
+           "text": "七月的数据下降了，八月又上升了。",
+           "reading": "Qī yuè de shùjù xiàjiàng le, bā yuè yòu shàngshēng le.",
+           "translation": {
+            "en": "The figures fell in July and rose again in August."
+           }
+          },
+          {
+           "text": "总的趋势是好的。",
+           "reading": "Zǒng de qūshì shì hǎo de.",
+           "translation": {
+            "en": "The overall trend is good."
+           }
+          },
+          {
+           "text": "这张图表的数据是去年的。",
+           "reading": "Zhè zhāng túbiǎo de shùjù shì qùnián de.",
+           "translation": {
+            "en": "The figures in this chart are from last year."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Comparing figures: 比……高/低, 是……的两倍, 占百分之…… (makes up …%). Round numbers: 左右 (about), 将近 (nearly), 超过 (more than). Questions after a presentation: 请问这个数据是哪儿来的？"
+         },
+         "examples": [
+          {
+           "text": "国内市场占百分之六十左右。",
+           "reading": "Guónèi shìchǎng zhàn bǎi fēn zhī liùshí zuǒyòu.",
+           "translation": {
+            "en": "The domestic market makes up about 60%."
+           }
+          },
+          {
+           "text": "今年的销售额是去年的两倍。",
+           "reading": "Jīnnián de xiāoshòu'é shì qùnián de liǎng bèi.",
+           "translation": {
+            "en": "This year's sales are twice last year's."
+           }
+          },
+          {
+           "text": "请问这个数据是哪儿来的？",
+           "reading": "Qǐngwèn zhège shùjù shì nǎr lái de?",
+           "translation": {
+            "en": "May I ask where this figure comes from?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which chart shows a trend over time best?"
+         },
+         "answer": {
+          "en": "折线图"
+         },
+         "wrong": [
+          {
+           "en": "饼图"
+          },
+          {
+           "en": "表格"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 下降 mean?"
+         },
+         "answer": {
+          "en": "To fall"
+         },
+         "wrong": [
+          {
+           "en": "To rise"
+          },
+          {
+           "en": "To stay stable"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 占百分之六十 mean?"
+         },
+         "answer": {
+          "en": "Makes up 60%"
+         },
+         "wrong": [
+          {
+           "en": "Grew by 60%"
+          },
+          {
+           "en": "Fell by 60%"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "下面",
+        "我",
+        "来",
+        "汇报",
+        "一下",
+        "销售",
+        "情况。"
+       ],
+       "reading": "Xiàmiàn wǒ lái huìbào yíxià xiāoshòu qíngkuàng.",
+       "translation": {
+        "en": "Now I'll report on sales."
+       }
+      },
+      {
+       "tiles": [
+        "首先，",
+        "我们",
+        "完成",
+        "了",
+        "第一季度",
+        "的",
+        "目标。"
+       ],
+       "reading": "Shǒuxiān, wǒmen wánchéng le dì-yī jìdù de mùbiāo.",
+       "translation": {
+        "en": "First, we met our Q1 target."
+       }
+      },
+      {
+       "tiles": [
+        "大家",
+        "请",
+        "看",
+        "这张",
+        "柱状图。"
+       ],
+       "reading": "Dàjiā qǐng kàn zhè zhāng zhùzhuàngtú.",
+       "translation": {
+        "en": "Please look at this bar chart."
+       }
+      },
+      {
+       "tiles": [
+        "销售额",
+        "一直",
+        "在",
+        "上升。"
+       ],
+       "reading": "Xiāoshòu'é yìzhí zài shàngshēng.",
+       "translation": {
+        "en": "Sales have been rising all along."
+       }
+      },
+      {
+       "tiles": [
+        "国内",
+        "市场",
+        "占",
+        "百分之六十",
+        "左右。"
+       ],
+       "reading": "Guónèi shìchǎng zhàn bǎi fēn zhī liùshí zuǒyòu.",
+       "translation": {
+        "en": "The domestic market makes up about 60%."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "的",
+        "汇报",
+        "就",
+        "到",
+        "这里。"
+       ],
+       "reading": "Wǒ de huìbào jiù dào zhèlǐ.",
+       "translation": {
+        "en": "That's the end of my report."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "汇报",
+       "meaning": {
+        "en": "to report (to a superior)"
+       }
+      },
+      {
+       "word": "演示",
+       "meaning": {
+        "en": "demonstration; demo"
+       }
+      },
+      {
+       "word": "幻灯片",
+       "meaning": {
+        "en": "slide (in speech: PPT)"
+       }
+      },
+      "图表",
+      "数据",
+      "柱状图",
+      "饼图",
+      "折线图",
+      "上升",
+      "下降",
+      "趋势",
+      "比例",
+      "目标",
+      "完成",
+      "总结",
+      "首先",
+      "其次",
+      "销售额"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bz-relations",
+   "level": null,
+   "title": {
+    "en": "Relationships"
+   },
+   "units": [
+    {
+     "id": "bz-dinner",
+     "title": {
+      "en": "Business dinners"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-frames-emphatic"
+     ],
+     "text": {
+      "title": "一次饭局",
+      "body": "昨天晚上，王总在一家有名的饭店宴请施经理。陈静提前订好了包间，还帮大家安排了座位。王总坐在对着门的位子，施经理是主宾，坐在王总的右边。\n菜上来以前，王总先站起来敬酒：“欢迎施经理来中国！为我们的合作干杯！”大家都喝了一口。\n施经理的酒量不太好，而且第二天一早要去工厂开会，所以喝了一杯白酒以后，他就说：“不好意思，我明天一早还有会，接下来以茶代酒吧。”王总笑着说：“没问题，您随意！”\n吃饭的时候，大家很少谈生意，主要聊德国的足球、中国的美食和孩子的学习。施经理觉得气氛很轻松。\n后来，施经理拿着茶杯去给王总敬酒。陈静小声提醒他：“碰杯的时候，杯子稍微低一点儿。”施经理照做了，王总很高兴。\n快结束的时候，施经理说想买单，王总马上说：“今天说什么也得我们做东！您是客人。”其实陈静早就悄悄去付了钱。\n施经理只好说：“那下次你们来德国，一定让我请客！”",
+      "translation": {
+       "en": "Last night Mr Wang hosted Mr Schmidt at a well-known restaurant. Chen Jing had booked a private room in advance and arranged everyone's seats. Mr Wang sat in the seat facing the door; Mr Schmidt, the guest of honour, sat on his right.\nBefore the food came, Mr Wang stood up for the first toast: 'Welcome to China, Mr Schmidt! To our cooperation!' Everyone took a sip.\nMr Schmidt can't hold his drink well, and early the next morning he had a meeting at the factory, so after one glass of baijiu he said: 'Sorry, I have a meeting first thing tomorrow; from now on I'll toast with tea.' Mr Wang laughed: 'No problem, drink as you like!'\nDuring the meal they hardly talked business; they chatted mostly about German football, Chinese food and their children's schooling. Mr Schmidt found the atmosphere relaxed.\nLater Mr Schmidt took his teacup and went to toast Mr Wang. Chen Jing reminded him quietly: 'When you clink glasses, hold yours a little lower.' He did, and Mr Wang was pleased.\nNear the end, Mr Schmidt said he wanted to pay, and Mr Wang said at once: 'Today, whatever you say, it's on us! You're our guest.' In fact Chen Jing had long since gone and paid quietly.\nMr Schmidt could only say: 'Then next time you come to Germany, it's definitely my treat!'"
+      }
+     },
+     "notes": [
+      {
+       "id": "seats",
+       "title": {
+        "en": "The invitation and the seats"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A business dinner (饭局, more formally 宴请) is often where trust is built: people talk about family, travel and food, and business only a little. The side that invites is the host (主人, 做东) and usually books a private room (包间) with a round table.\n\nSeating has rules in many places, though they vary by region. The host sits in the place of honour, usually facing the door, far from it. The guest of honour (主宾) sits on the host's right, the second guest on the left. A second host often sits opposite, near the door, and looks after ordering and the waiters; the two are called 主陪 and 副陪. As a guest, wait to be shown your seat (座位): 您请坐这儿."
+         },
+         "examples": [
+          {
+           "text": "今天晚上我们做东，请您吃饭。",
+           "reading": "Jīntiān wǎnshang wǒmen zuòdōng, qǐng nín chī fàn.",
+           "translation": {
+            "en": "Tonight dinner is on us."
+           }
+          },
+          {
+           "text": "我订了一个包间，八个人。",
+           "reading": "Wǒ dìng le yí ge bāojiān, bā ge rén.",
+           "translation": {
+            "en": "I've booked a private room for eight."
+           }
+          },
+          {
+           "text": "王总，您是主宾，请坐这边。",
+           "reading": "Wáng zǒng, nín shì zhǔbīn, qǐng zuò zhèbiān.",
+           "translation": {
+            "en": "Mr Wang, you're the guest of honour; please sit here."
+           }
+          },
+          {
+           "text": "主人一般坐在对着门的座位。",
+           "reading": "Zhǔrén yìbān zuò zài duì zhe mén de zuòwèi.",
+           "translation": {
+            "en": "The host usually sits in the seat facing the door."
+           }
+          },
+          {
+           "text": "这次宴请的客人都是重要的客户。",
+           "reading": "Zhè cì yànqǐng de kèrén dōu shì zhòngyào de kèhù.",
+           "translation": {
+            "en": "The guests at this dinner are all important clients."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The host orders, often more dishes than the table can eat, to show generosity; it is polite to try a bit of each. Dishes stand on a turntable (转盘): turn it clockwise and let the guest of honour take first; use the serving chopsticks (公筷) where they are laid. Who pays is settled before: the side that invited pays, often quietly away from the table. The one who pays asks for an invoice (开发票) for the expense claim (报销). If you were the guest, offer to host the next time: 下次我请客！ A strong 'I insist' uses an emphatic frame: 今天说什么也得我来买单."
+         },
+         "examples": [
+          {
+           "text": "今天说什么也得我来买单。",
+           "reading": "Jīntiān shuō shénme yě děi wǒ lái mǎidān.",
+           "translation": {
+            "en": "Today I'm paying, whatever you say."
+           }
+          },
+          {
+           "text": "下次我请客，您一定要来！",
+           "reading": "Xià cì wǒ qǐngkè, nín yídìng yào lái!",
+           "translation": {
+            "en": "Next time it's my treat; you must come!"
+           }
+          },
+          {
+           "text": "他趁大家不注意，悄悄去买单了。",
+           "reading": "Tā chèn dàjiā bú zhùyì, qiāoqiāo qù mǎidān le.",
+           "translation": {
+            "en": "While nobody was looking, he quietly went to pay."
+           }
+          },
+          {
+           "text": "麻烦开一张发票，我们要报销。",
+           "reading": "Máfan kāi yì zhāng fāpiào, wǒmen yào bàoxiāo.",
+           "translation": {
+            "en": "Could we have an invoice, please? It's for an expense claim."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does the guest of honour usually sit?"
+         },
+         "answer": {
+          "en": "On the host's right"
+         },
+         "wrong": [
+          {
+           "en": "Next to the door"
+          },
+          {
+           "en": "Anywhere free"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who usually pays for a business dinner?"
+         },
+         "answer": {
+          "en": "The side that invited"
+         },
+         "wrong": [
+          {
+           "en": "The youngest person"
+          },
+          {
+           "en": "Everyone shares"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "toasts",
+       "title": {
+        "en": "Toasts and how to say no to a drink"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The host gives the first toast (敬酒) and says why: 欢迎各位，为我们的合作干杯！ Later guests toast the host and others in turn, often standing and going to the person. When you clink glasses (碰杯) with someone senior, hold your glass a little lower than theirs.\n\n干杯 can mean 'empty the glass'; 随意 means 'drink as much as you like'. White spirit (白酒) comes in small glasses and is strong; beer, wine or tea are common too."
+         },
+         "examples": [
+          {
+           "text": "欢迎各位，为我们的合作干杯！",
+           "reading": "Huānyíng gèwèi, wèi wǒmen de hézuò gānbēi!",
+           "translation": {
+            "en": "Welcome, everyone; to our cooperation!"
+           }
+          },
+          {
+           "text": "王总，我敬您一杯。",
+           "reading": "Wáng zǒng, wǒ jìng nín yì bēi.",
+           "translation": {
+            "en": "Mr Wang, a toast to you."
+           }
+          },
+          {
+           "text": "我干了，您随意。",
+           "reading": "Wǒ gān le, nín suíyì.",
+           "translation": {
+            "en": "I'll empty mine; you drink as you like."
+           }
+          },
+          {
+           "text": "我酒量不好，喝一点儿白酒就醉了。",
+           "reading": "Wǒ jiǔliàng bù hǎo, hē yìdiǎnr báijiǔ jiù zuì le.",
+           "translation": {
+            "en": "I can't hold my drink; a little baijiu and I'm drunk."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Pressing someone to drink (劝酒) still happens, but less than before; many younger people and companies drink much less now. Saying no is accepted if you give a reason: 我开车 (drink-driving rules are strict), health or medicine. 以茶代酒 (tea in place of wine) lets you join every toast. Raise your cup, say thank you, and stay friendly. Since 2025 the rules for Party and government bodies allow no alcohol at official work meals (工作餐), and state-owned companies follow them; with such partners expect tea, and never press anyone to drink."
+         },
+         "examples": [
+          {
+           "text": "不好意思，我今天开车，以茶代酒吧。",
+           "reading": "Bù hǎoyìsi, wǒ jīntiān kāichē, yǐ chá dài jiǔ ba.",
+           "translation": {
+            "en": "Sorry, I'm driving today; I'll toast with tea."
+           }
+          },
+          {
+           "text": "我在吃药，不能喝酒，喝饮料可以吗？",
+           "reading": "Wǒ zài chī yào, bù néng hē jiǔ, hē yǐnliào kěyǐ ma?",
+           "translation": {
+            "en": "I'm on medicine and can't drink; may I have a soft drink?"
+           }
+          },
+          {
+           "text": "现在劝酒的人比以前少多了。",
+           "reading": "Xiànzài quànjiǔ de rén bǐ yǐqián shǎo duō le.",
+           "translation": {
+            "en": "Far fewer people press others to drink than before."
+           }
+          },
+          {
+           "text": "按照规定，工作餐不能喝酒。",
+           "reading": "Ànzhào guīdìng, gōngzuòcān bù néng hē jiǔ.",
+           "translation": {
+            "en": "Under the rules, no alcohol at work meals."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 您随意 tell the other person?"
+         },
+         "answer": {
+          "en": "Drink as much as you like"
+         },
+         "wrong": [
+          {
+           "en": "Empty your glass"
+          },
+          {
+           "en": "Sit anywhere"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you join a toast without alcohol?"
+         },
+         "answer": {
+          "en": "以茶代酒"
+         },
+         "wrong": [
+          {
+           "en": "我干了"
+          },
+          {
+           "en": "不醉不归"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When you clink glasses with a senior person, your glass should be…"
+         },
+         "answer": {
+          "en": "A little lower"
+         },
+         "wrong": [
+          {
+           "en": "A little higher"
+          },
+          {
+           "en": "Empty first"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今天",
+        "晚上",
+        "我们",
+        "做东。"
+       ],
+       "reading": "Jīntiān wǎnshang wǒmen zuòdōng.",
+       "translation": {
+        "en": "Tonight dinner is on us."
+       }
+      },
+      {
+       "tiles": [
+        "王总，",
+        "我",
+        "敬",
+        "您",
+        "一杯。"
+       ],
+       "reading": "Wáng zǒng, wǒ jìng nín yì bēi.",
+       "translation": {
+        "en": "Mr Wang, a toast to you."
+       }
+      },
+      {
+       "tiles": [
+        "为",
+        "我们",
+        "的",
+        "合作",
+        "干杯！"
+       ],
+       "reading": "Wèi wǒmen de hézuò gānbēi!",
+       "translation": {
+        "en": "To our cooperation!"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "干",
+        "了，",
+        "您",
+        "随意。"
+       ],
+       "reading": "Wǒ gān le, nín suíyì.",
+       "translation": {
+        "en": "I'll empty mine; you drink as you like."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "今天",
+        "开车，",
+        "以茶代酒",
+        "吧。"
+       ],
+       "reading": "Wǒ jīntiān kāichē, yǐ chá dài jiǔ ba.",
+       "translation": {
+        "en": "I'm driving today; I'll toast with tea."
+       }
+      },
+      {
+       "tiles": [
+        "今天",
+        "说",
+        "什么",
+        "也",
+        "得",
+        "我",
+        "买单。"
+       ],
+       "reading": "Jīntiān shuō shénme yě děi wǒ mǎidān.",
+       "translation": {
+        "en": "Today I'm paying, whatever you say."
+       }
+      }
+     ],
+     "words": [
+      "饭局",
+      "宴请",
+      "包间",
+      "主宾",
+      {
+       "word": "主人",
+       "meaning": {
+        "en": "host"
+       }
+      },
+      "座位",
+      "做东",
+      "敬酒",
+      "干杯",
+      "白酒",
+      {
+       "word": "随意",
+       "meaning": {
+        "en": "as you like (drink as you wish)"
+       }
+      },
+      "酒量",
+      "劝酒",
+      {
+       "word": "开车",
+       "meaning": {
+        "en": "to drive (a car)"
+       }
+      },
+      "请客",
+      "买单",
+      "饮料"
+     ]
+    },
+    {
+     "id": "bz-gifts",
+     "title": {
+      "en": "Gifts, red envelopes, face and connections"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-adversative-clauses"
+     ],
+     "text": {
+      "title": "春节前后",
+      "body": "安娜在广州的一家公司工作，这是她在中国过的第一个春节。\n春节前，公司发了年终奖，还给每个员工发了一份年货礼盒。安娜也给自己的客户准备了礼品：从德国带来的巧克力和一本照片书。她送给张经理的时候，张经理先推辞了一下：“你太客气了！”安娜又说了一次：“一点儿心意，请收下。”张经理这才高兴地收下了。\n不过，另一位客户很感谢她，却说：“尽管我很喜欢，但是我们公司有规定，不能收礼品。”安娜一开始有点儿不好意思，后来同事告诉她，这很正常，不用担心。\n春节以后的第一个工作日，老板站在门口给大家发开工红包。同事们笑着说：“恭喜发财，利是逗来！”这是广东话，意思是“请给红包”。那天下午，老板还在工作群里发了个红包，大家都抢得很开心。\n安娜的同事小林说：“红包里钱不多，主要是图个吉利。”安娜觉得，这样的小习惯让大家的关系更近了。",
+      "translation": {
+       "en": "Anna works for a company in Guangzhou, and this is her first Spring Festival in China.\nBefore the festival the company paid the year-end bonus and gave every employee a New Year gift box. Anna prepared gifts for her clients too: chocolate brought from Germany and a book of photos. When she gave hers to Mr Zhang, he first declined a little: 'You're too kind!' Anna said again: 'Just a small thought, please accept it.' Only then did Mr Zhang accept it happily.\nAnother client, however, thanked her warmly but said: 'Although I like it very much, our company has rules: we can't accept gifts.' At first Anna felt a bit embarrassed; later a colleague told her this was quite normal and nothing to worry about.\nOn the first working day after the festival, the boss stood at the door handing out red envelopes for the start of work. The colleagues laughed: 'Happy New Year, lai see please!' That's Cantonese for 'please give us a red envelope'. That afternoon the boss also sent a red envelope in the work group, and everyone had fun grabbing a share.\nAnna's colleague Xiaolin said: 'There isn't much money in it; it's mostly for good luck.' Anna felt that little customs like this brought everyone closer."
+      }
+     },
+     "notes": [
+      {
+       "id": "gifts",
+       "title": {
+        "en": "Business gifts"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Gifts (礼品) between companies are common at a first visit, at the end of a project and before Spring Festival. A good choice is something from your own country or region (特产): food, a book of photos, a product of your firm with its logo. Wrap it neatly and give it with both hands, with a modest word: 一点儿小意思 or 一点儿心意. The culture course lists the taboo gifts.\n\nThe other person may decline (推辞) once or twice before accepting (收下); offer again kindly. Many people do not open a gift in front of the giver. A return gift (回礼) later keeps the balance."
+         },
+         "examples": [
+          {
+           "text": "这是我们公司的一点儿小意思，请收下。",
+           "reading": "Zhè shì wǒmen gōngsī de yìdiǎnr xiǎoyìsi, qǐng shōuxià.",
+           "translation": {
+            "en": "This is a small token from our company; please accept it."
+           }
+          },
+          {
+           "text": "这是我老家的特产，一点儿心意。",
+           "reading": "Zhè shì wǒ lǎojiā de tèchǎn, yìdiǎnr xīnyì.",
+           "translation": {
+            "en": "This is a speciality from my home town, just a small thought."
+           }
+          },
+          {
+           "text": "他推辞了两次才收下。",
+           "reading": "Tā tuīcí le liǎng cì cái shōuxià.",
+           "translation": {
+            "en": "He declined twice before accepting it."
+           }
+          },
+          {
+           "text": "下次见面我们准备一份回礼吧。",
+           "reading": "Xià cì jiànmiàn wǒmen zhǔnbèi yí fèn huílǐ ba.",
+           "translation": {
+            "en": "Let's prepare a return gift for the next meeting."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many companies, and public bodies, have strict rules (规定) about gifts and meals; an expensive gift or cash can be seen as a bribe. Never give cash or a WeChat 红包 to a client or an official: it counts as a bribe, and a business gift should be an object. Keep gifts modest and ask what is allowed: 贵公司对礼品有什么规定吗？ Although a gift is a kind gesture, refusing one because of rules is normal and should not offend: 尽管很想收下，但是公司有规定."
+         },
+         "examples": [
+          {
+           "text": "尽管很想收下，但是公司有规定，不能收礼品。",
+           "reading": "Jǐnguǎn hěn xiǎng shōuxià, dànshì gōngsī yǒu guīdìng, bù néng shōu lǐpǐn.",
+           "translation": {
+            "en": "Although I'd love to accept, the company has rules: we can't accept gifts."
+           }
+          },
+          {
+           "text": "礼品不用太贵，有意义就好。",
+           "reading": "Lǐpǐn búyòng tài guì, yǒu yìyì jiù hǎo.",
+           "translation": {
+            "en": "A gift needn't be expensive; it just needs to mean something."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A partner declines your gift the first time. What do you do?"
+         },
+         "answer": {
+          "en": "Offer it again kindly"
+         },
+         "wrong": [
+          {
+           "en": "Take it back at once"
+          },
+          {
+           "en": "Open it for them"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which gift is safest for a business partner?"
+         },
+         "answer": {
+          "en": "A speciality from your region"
+         },
+         "wrong": [
+          {
+           "en": "An envelope of cash"
+          },
+          {
+           "en": "A very expensive watch"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "face",
+       "title": {
+        "en": "Red envelopes at work, face and connections"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Red envelopes (红包) also appear at work. Many companies, especially in the south, give small 开工红包 on the first working day after Spring Festival (in Guangdong called 利是, a regional word). In WeChat work groups, a boss or colleague may send a group red envelope to celebrate; people tap to grab a share (抢红包) and say thank you. The year-end bonus (年终奖) is often paid before Spring Festival."
+         },
+         "examples": [
+          {
+           "text": "开工第一天，老板给每个人发了红包。",
+           "reading": "Kāigōng dì-yī tiān, lǎobǎn gěi měi ge rén fā le hóngbāo.",
+           "translation": {
+            "en": "On the first day back at work, the boss gave everyone a red envelope."
+           }
+          },
+          {
+           "text": "广东人把红包叫利是。",
+           "reading": "Guǎngdōngrén bǎ hóngbāo jiào lìshì.",
+           "translation": {
+            "en": "In Guangdong people call red envelopes lai see."
+           }
+          },
+          {
+           "text": "王总在群里发了个红包，大家都去抢。",
+           "reading": "Wáng zǒng zài qún li fā le ge hóngbāo, dàjiā dōu qù qiǎng.",
+           "translation": {
+            "en": "Mr Wang sent a red envelope in the group, and everyone rushed to grab a share."
+           }
+          },
+          {
+           "text": "年终奖一般在春节前发。",
+           "reading": "Niánzhōngjiǎng yìbān zài Chūnjié qián fā.",
+           "translation": {
+            "en": "The year-end bonus is usually paid before Spring Festival."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "面子 (face) is a person's standing in the eyes of others. In business it means: praise in public, criticise in private, and let the other side say no without losing face. 关系 (connections) are networks of trust built over time through meetings, meals and help; many people prefer to work with someone they or a friend know. 人情 is a favour that is remembered and later returned. These ideas exist everywhere; in China people talk about them openly."
+         },
+         "examples": [
+          {
+           "text": "有意见私下说，给他留点儿面子。",
+           "reading": "Yǒu yìjiàn sīxià shuō, gěi tā liú diǎnr miànzi.",
+           "translation": {
+            "en": "Raise problems in private, to leave him some face."
+           }
+          },
+          {
+           "text": "他们两家公司关系很好，合作了十年。",
+           "reading": "Tāmen liǎng jiā gōngsī guānxi hěn hǎo, hézuò le shí nián.",
+           "translation": {
+            "en": "The two companies have a good relationship; they've worked together for ten years."
+           }
+          },
+          {
+           "text": "他帮了我一个大忙，我欠他一个人情。",
+           "reading": "Tā bāng le wǒ yí ge dà máng, wǒ qiàn tā yí ge rénqíng.",
+           "translation": {
+            "en": "He did me a big favour; I owe him one."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a 开工红包?"
+         },
+         "answer": {
+          "en": "A red envelope on the first workday after Spring Festival"
+         },
+         "wrong": [
+          {
+           "en": "A year-end bonus"
+          },
+          {
+           "en": "A wedding gift"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you keep someone's face when there is a problem?"
+         },
+         "answer": {
+          "en": "Talk to them in private"
+         },
+         "wrong": [
+          {
+           "en": "Criticise them in the meeting"
+          },
+          {
+           "en": "Tell the client"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 我欠他一个人情 mean?"
+         },
+         "answer": {
+          "en": "I owe him a favour"
+         },
+         "wrong": [
+          {
+           "en": "I owe him money"
+          },
+          {
+           "en": "I don't like him"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "这",
+        "是",
+        "一点儿",
+        "小意思，",
+        "请",
+        "收下。"
+       ],
+       "reading": "Zhè shì yìdiǎnr xiǎoyìsi, qǐng shōuxià.",
+       "translation": {
+        "en": "This is a small token; please accept it."
+       }
+      },
+      {
+       "tiles": [
+        "这",
+        "是",
+        "我",
+        "老家",
+        "的",
+        "特产。"
+       ],
+       "reading": "Zhè shì wǒ lǎojiā de tèchǎn.",
+       "translation": {
+        "en": "This is a speciality from my home town."
+       }
+      },
+      {
+       "tiles": [
+        "尽管",
+        "很",
+        "想",
+        "收下，",
+        "但是",
+        "公司",
+        "有",
+        "规定。"
+       ],
+       "reading": "Jǐnguǎn hěn xiǎng shōuxià, dànshì gōngsī yǒu guīdìng.",
+       "translation": {
+        "en": "Although I'd love to accept, the company has rules."
+       }
+      },
+      {
+       "tiles": [
+        "老板",
+        "给",
+        "每个人",
+        "发",
+        "了",
+        "红包。"
+       ],
+       "reading": "Lǎobǎn gěi měi ge rén fā le hóngbāo.",
+       "translation": {
+        "en": "The boss gave everyone a red envelope."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "欠",
+        "他",
+        "一个",
+        "人情。"
+       ],
+       "reading": "Wǒ qiàn tā yí ge rénqíng.",
+       "translation": {
+        "en": "I owe him a favour."
+       }
+      },
+      {
+       "tiles": [
+        "给",
+        "他",
+        "留",
+        "点儿",
+        "面子。"
+       ],
+       "reading": "Gěi tā liú diǎnr miànzi.",
+       "translation": {
+        "en": "Leave him some face."
+       }
+      }
+     ],
+     "words": [
+      "礼品",
+      "回礼",
+      {
+       "word": "面子",
+       "meaning": {
+        "en": "face (social standing)"
+       }
+      },
+      {
+       "word": "关系",
+       "meaning": {
+        "en": "relationship; connections"
+       }
+      },
+      {
+       "word": "人情",
+       "meaning": {
+        "en": "favour (owed)"
+       }
+      },
+      {
+       "word": "红包",
+       "meaning": {
+        "en": "red envelope (gift money)"
+       }
+      },
+      {
+       "word": "开工",
+       "meaning": {
+        "en": "to start work (after a holiday)"
+       }
+      },
+      {
+       "word": "利是",
+       "meaning": {
+        "en": "red envelope (Cantonese)"
+       }
+      },
+      "收下",
+      {
+       "word": "心意",
+       "meaning": {
+        "en": "kind thought (a gift)"
+       }
+      },
+      "小意思",
+      "特产",
+      "年终奖",
+      "规定",
+      "推辞",
+      "老板"
+     ]
+    },
+    {
+     "id": "bz-fair",
+     "title": {
+      "en": "Trade fairs and factory visits"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-comparison-buru"
+     ],
+     "text": {
+      "title": "从展会到工厂",
+      "body": "四月，施经理第一次参加广交会。展会非常大，他走了一整天，脚都疼了。\n在一个展位前，他看到了一种新的咖啡机。销售员热情地给他介绍：“这是我们今年的新产品，可以定制颜色和包装。”施经理要了一份目录，还问了起订量和价格。销售员说：“起订量是五百台，批发价每台四百二十元。样品可以免费寄给您。”\n施经理又看了几家供应商。跟别的工厂相比，这家的价格不是最低的，但是质量看起来最好。别的工厂的样品不如这家的结实。\n一个星期以后，他去佛山参观了这家工厂。厂长带他看了三条生产线，告诉他工厂每个月的产量是两万台。每台机器出厂以前都要经过质检，有问题的不能出厂。施经理问：“如果我们的订单很急，库存够吗？”厂长说：“黑色和白色有库存，别的颜色要等二十天左右。”\n参观完，施经理觉得很放心。回到酒店，他就给公司写邮件，建议下第一个订单。",
+      "translation": {
+       "en": "In April Mr Schmidt went to the Canton Fair for the first time. The fair was huge; he walked all day and his feet hurt.\nAt one booth he saw a new coffee machine. The salesperson introduced it warmly: 'This is our new product this year; the colour and packaging can be made to order.' Mr Schmidt took a catalogue and asked about the minimum order and the price. The salesperson said: 'The minimum order is five hundred units, the wholesale price 420 yuan each. We can send you a sample free.'\nMr Schmidt looked at a few more suppliers. Compared with the other factories, this one's price wasn't the lowest, but the quality looked the best. The other factories' samples weren't as solid as this one's.\nA week later he visited the factory in Foshan. The director showed him three production lines and told him the factory's monthly output is twenty thousand machines. Every machine passes quality inspection before it leaves; faulty ones can't go out. Mr Schmidt asked: 'If our order is urgent, is there enough stock?' The director said: 'There's stock in black and white; other colours take about twenty days.'\nAfter the visit Mr Schmidt felt reassured. Back at the hotel he wrote to his company and recommended placing a first order."
+      }
+     },
+     "notes": [
+      {
+       "id": "fair",
+       "title": {
+        "en": "At the trade fair"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Trade fairs (展会) are where many buyers find suppliers (供应商). The best known is the Canton Fair (广交会) in Guangzhou, held twice a year, in spring (April–May) and autumn (October–November), each in three phases by product type (at the time of writing; the phase layout has changed in recent years). Check the dates on its site before you travel.\n\nAt a booth (展位) ask for the catalogue (目录) and the price list, samples (样品) and the minimum order (起订量). Wholesale (批发) prices depend on quantity; ask whether goods are in stock (库存) or made to order (定制)."
+         },
+         "examples": [
+          {
+           "text": "我们的展位在三号馆。",
+           "reading": "Wǒmen de zhǎnwèi zài sān hào guǎn.",
+           "translation": {
+            "en": "Our booth is in hall 3."
+           }
+          },
+          {
+           "text": "能给我一份产品目录吗？",
+           "reading": "Néng gěi wǒ yí fèn chǎnpǐn mùlù ma?",
+           "translation": {
+            "en": "Could I have a product catalogue?"
+           }
+          },
+          {
+           "text": "样品免费吗？",
+           "reading": "Yàngpǐn miǎnfèi ma?",
+           "translation": {
+            "en": "Are the samples free?"
+           }
+          },
+          {
+           "text": "这款产品的起订量是多少？",
+           "reading": "Zhè kuǎn chǎnpǐn de qǐdìngliàng shì duōshao?",
+           "translation": {
+            "en": "What is the minimum order for this product?"
+           }
+          },
+          {
+           "text": "有现货吗，还是要定制？",
+           "reading": "Yǒu xiànhuò ma, háishi yào dìngzhì?",
+           "translation": {
+            "en": "Is it in stock, or made to order?"
+           }
+          },
+          {
+           "text": "这些颜色库存不多了。",
+           "reading": "Zhèxiē yánsè kùcún bù duō le.",
+           "translation": {
+            "en": "There's not much stock left in these colours."
+           }
+          },
+          {
+           "text": "我们只做批发，不零售。",
+           "reading": "Wǒmen zhǐ zuò pīfā, bù língshòu.",
+           "translation": {
+            "en": "We only sell wholesale, not retail."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Compare suppliers with 跟……相比 and 不如 (not as good as): 跟那家相比，这家的价格高一点儿，但是质量更好; 他们的包装不如我们的好. Take notes and photos with permission; follow up after the fair on WeChat or by email."
+         },
+         "examples": [
+          {
+           "text": "跟那家相比，这家的价格高一点儿，但是质量更好。",
+           "reading": "Gēn nà jiā xiāngbǐ, zhè jiā de jiàgé gāo yìdiǎnr, dànshì zhìliàng gèng hǎo.",
+           "translation": {
+            "en": "Compared with that one, this supplier's price is a bit higher, but the quality is better."
+           }
+          },
+          {
+           "text": "他们的包装不如我们的好看。",
+           "reading": "Tāmen de bāozhuāng bùrú wǒmen de hǎokàn.",
+           "translation": {
+            "en": "Their packaging isn't as nice as ours."
+           }
+          },
+          {
+           "text": "可以拍一下这个产品吗？",
+           "reading": "Kěyǐ pāi yíxià zhège chǎnpǐn ma?",
+           "translation": {
+            "en": "May I take a photo of this product?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When is the Canton Fair held?"
+         },
+         "answer": {
+          "en": "Twice a year, in spring and autumn"
+         },
+         "wrong": [
+          {
+           "en": "Once a year in summer"
+          },
+          {
+           "en": "Every month"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 样品?"
+         },
+         "answer": {
+          "en": "A sample"
+         },
+         "wrong": [
+          {
+           "en": "A price list"
+          },
+          {
+           "en": "A booth"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 这家的质量___那家好。"
+         },
+         "answer": {
+          "en": "不如"
+         },
+         "wrong": [
+          {
+           "en": "比如"
+          },
+          {
+           "en": "如果"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "factory",
+       "title": {
+        "en": "Visiting a factory"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A factory visit (参观工厂) often starts in a meeting room with tea and a short video, then goes to the production lines (生产线). The factory director (厂长) or a manager shows you round. Ask about daily or monthly output (产量), how quality (质量) is checked (质检) and how long an order takes.\n\nFollow the safety rules: shoe covers, a helmet, no photos where there is a sign. Praise what is good before you ask about a problem."
+         },
+         "examples": [
+          {
+           "text": "厂长带我们参观了生产线。",
+           "reading": "Chǎngzhǎng dài wǒmen cānguān le shēngchǎnxiàn.",
+           "translation": {
+            "en": "The factory director showed us the production lines."
+           }
+          },
+          {
+           "text": "这个工厂每天的产量是多少？",
+           "reading": "Zhège gōngchǎng měitiān de chǎnliàng shì duōshao?",
+           "translation": {
+            "en": "What is this factory's daily output?"
+           }
+          },
+          {
+           "text": "每个产品出厂前都要经过质检。",
+           "reading": "Měi ge chǎnpǐn chūchǎng qián dōu yào jīngguò zhìjiǎn.",
+           "translation": {
+            "en": "Every product passes quality inspection before it leaves the factory."
+           }
+          },
+          {
+           "text": "车间里不能拍照。",
+           "reading": "Chējiān li bù néng pāizhào.",
+           "translation": {
+            "en": "No photos in the workshop."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Quality problems are raised calmly and in private, with facts and photos: 这批货里有百分之三的产品有质量问题. Ask for a plan, not an apology: 你们打算怎么解决？ Agree on the packaging (包装) and marks before shipping."
+         },
+         "examples": [
+          {
+           "text": "这批货里有百分之三的产品有质量问题。",
+           "reading": "Zhè pī huò li yǒu bǎi fēn zhī sān de chǎnpǐn yǒu zhìliàng wèntí.",
+           "translation": {
+            "en": "3% of the products in this batch have quality problems."
+           }
+          },
+          {
+           "text": "你们打算怎么解决这个问题？",
+           "reading": "Nǐmen dǎsuàn zěnme jiějué zhège wèntí?",
+           "translation": {
+            "en": "How do you plan to solve this problem?"
+           }
+          },
+          {
+           "text": "包装要按照我们的要求做。",
+           "reading": "Bāozhuāng yào ànzhào wǒmen de yāoqiú zuò.",
+           "translation": {
+            "en": "The packaging must follow our requirements."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 产量?"
+         },
+         "answer": {
+          "en": "Output"
+         },
+         "wrong": [
+          {
+           "en": "Quality"
+          },
+          {
+           "en": "Stock"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How are quality problems best raised?"
+         },
+         "answer": {
+          "en": "Calmly, in private, with facts"
+         },
+         "wrong": [
+          {
+           "en": "Loudly, in front of the workers"
+          },
+          {
+           "en": "Only after the contract ends"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "能",
+        "给",
+        "我",
+        "一份",
+        "产品",
+        "目录",
+        "吗？"
+       ],
+       "reading": "Néng gěi wǒ yí fèn chǎnpǐn mùlù ma?",
+       "translation": {
+        "en": "Could I have a product catalogue?"
+       }
+      },
+      {
+       "tiles": [
+        "样品",
+        "免费",
+        "吗？"
+       ],
+       "reading": "Yàngpǐn miǎnfèi ma?",
+       "translation": {
+        "en": "Are the samples free?"
+       }
+      },
+      {
+       "tiles": [
+        "跟",
+        "那家",
+        "相比，",
+        "这家",
+        "质量",
+        "更",
+        "好。"
+       ],
+       "reading": "Gēn nà jiā xiāngbǐ, zhè jiā zhìliàng gèng hǎo.",
+       "translation": {
+        "en": "Compared with that one, this supplier's quality is better."
+       }
+      },
+      {
+       "tiles": [
+        "他们",
+        "的",
+        "包装",
+        "不如",
+        "我们",
+        "的",
+        "好看。"
+       ],
+       "reading": "Tāmen de bāozhuāng bùrú wǒmen de hǎokàn.",
+       "translation": {
+        "en": "Their packaging isn't as nice as ours."
+       }
+      },
+      {
+       "tiles": [
+        "厂长",
+        "带",
+        "我们",
+        "参观",
+        "了",
+        "生产线。"
+       ],
+       "reading": "Chǎngzhǎng dài wǒmen cānguān le shēngchǎnxiàn.",
+       "translation": {
+        "en": "The factory director showed us the production lines."
+       }
+      },
+      {
+       "tiles": [
+        "你们",
+        "打算",
+        "怎么",
+        "解决",
+        "这个",
+        "问题？"
+       ],
+       "reading": "Nǐmen dǎsuàn zěnme jiějué zhège wèntí?",
+       "translation": {
+        "en": "How do you plan to solve this problem?"
+       }
+      }
+     ],
+     "words": [
+      "展会",
+      {
+       "word": "展位",
+       "meaning": {
+        "en": "booth (at a fair)"
+       }
+      },
+      "广交会",
+      "样品",
+      "产品",
+      {
+       "word": "目录",
+       "meaning": {
+        "en": "catalogue"
+       }
+      },
+      "工厂",
+      "生产线",
+      "产量",
+      {
+       "word": "质量",
+       "meaning": {
+        "en": "quality"
+       }
+      },
+      {
+       "word": "质检",
+       "meaning": {
+        "en": "quality inspection"
+       }
+      },
+      "厂长",
+      "供应商",
+      "批发",
+      "库存",
+      "定制",
+      "包装",
+      "现货"
+     ]
+    },
+    {
+     "id": "bz-jobs",
+     "title": {
+      "en": "CVs, interviews and the job offer"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-time-since-action"
+     ],
+     "text": {
+      "title": "一次面试",
+      "body": "面试官：你好，请坐。请先介绍一下你自己。\n李华：您好！我叫李华，大学学的是国际贸易，毕业四年了。毕业以后一直在一家外贸公司做销售。\n面试官：你为什么想应聘我们公司的这个职位？\n李华：贵公司的产品在海外很有名，我对海外市场很感兴趣。而且我有四年的销售经验，我负责的客户去年增加了百分之三十。\n面试官：很好。你觉得自己的优点和缺点是什么？\n李华：我的优点是认真、有耐心，缺点是有时候太着急，不过我在慢慢改。\n面试官：你离开上一家公司多长时间了？\n李华：两个月了。我想找一个发展空间更大的平台。\n面试官：明白了。你的期望薪资是多少？\n李华：税前一万五左右。请问公司交五险一金吗？\n面试官：交。另外，年底还有年终奖。劳动合同签三年，试用期三个月，试用期的工资是正式工资的百分之八十，转正以后就是全额。\n李华：好的，我明白了。\n面试官：我们一周以内会通知你结果。如果通过，下个月一号可以入职吗？\n李华：可以。谢谢您！",
+      "translation": {
+       "en": "Interviewer: Hello, please sit down. Please introduce yourself first.\nLi Hua: Hello! My name is Li Hua. I studied international trade at university and graduated four years ago. Since then I've worked in sales at a foreign-trade company.\nInterviewer: Why do you want to apply for this post with us?\nLi Hua: Your company's products are well known abroad, and I'm very interested in overseas markets. And I have four years' sales experience; the clients I'm responsible for grew by 30% last year.\nInterviewer: Very good. What do you see as your strengths and weaknesses?\nLi Hua: My strengths are that I'm conscientious and patient; my weakness is that I'm sometimes too impatient for results, but I'm slowly working on it.\nInterviewer: How long ago did you leave your last company?\nLi Hua: Two months ago. I'd like to find a place with more room to grow.\nInterviewer: I see. What salary do you expect?\nLi Hua: About fifteen thousand a month before tax. May I ask whether the company pays social insurance and the housing fund?\nInterviewer: It does. There's also a year-end bonus. The labour contract is for three years, with three months' probation at 80% of the full wage; after you become a regular employee, it's the full amount.\nLi Hua: Fine, I understand.\nInterviewer: We'll let you know the result within a week. If you pass, could you start on the first of next month?\nLi Hua: Yes. Thank you!"
+      }
+     },
+     "notes": [
+      {
+       "id": "apply",
+       "title": {
+        "en": "The CV and the interview"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Companies recruit (招聘) on job sites and apps, at university fairs (校园招聘, for 应届生, graduates of the year) and through contacts. You apply (应聘) for a post (职位) with a CV (简历). A Chinese CV is usually one page and often has a photo, your date of birth, education (学历), work experience (经验) and skills; many people also write a short self-assessment.\n\nSay how long ago something ended with V + time + 了: 我大学毕业三年了 (I graduated three years ago), 我离开那家公司半年了."
+         },
+         "examples": [
+          {
+           "text": "我想应聘贵公司的销售经理职位。",
+           "reading": "Wǒ xiǎng yìngpìn guì gōngsī de xiāoshòu jīnglǐ zhíwèi.",
+           "translation": {
+            "en": "I'd like to apply for the sales manager post at your company."
+           }
+          },
+          {
+           "text": "这个职位要求本科学历和三年经验。",
+           "reading": "Zhège zhíwèi yāoqiú běnkē xuélì hé sān nián jīngyàn.",
+           "translation": {
+            "en": "This post requires a degree and three years' experience."
+           }
+          },
+          {
+           "text": "很多公司秋天去大学招聘应届生。",
+           "reading": "Hěn duō gōngsī qiūtiān qù dàxué zhāopìn yìngjièshēng.",
+           "translation": {
+            "en": "Many companies recruit new graduates at universities in autumn."
+           }
+          },
+          {
+           "text": "我大学毕业三年了。",
+           "reading": "Wǒ dàxué bìyè sān nián le.",
+           "translation": {
+            "en": "I graduated from university three years ago."
+           }
+          },
+          {
+           "text": "简历上一般有照片。",
+           "reading": "Jiǎnlì shang yìbān yǒu zhàopiàn.",
+           "translation": {
+            "en": "A CV usually has a photo."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A job interview (面试) often begins with 请先介绍一下你自己 and asks about your strengths (优点) and weaknesses (缺点), why you are leaving your job, and your expected pay (期望薪资 on job sites, also 期望工资). Job ads often mention 十三薪 (a 13th month's pay), and graduates apply in the 秋招 and 春招 (autumn and spring recruitment). Dress neatly, arrive early and bring a printed CV. Show what you can do with numbers: 我负责的客户增加了百分之三十."
+         },
+         "examples": [
+          {
+           "text": "请先介绍一下你自己。",
+           "reading": "Qǐng xiān jièshào yíxià nǐ zìjǐ.",
+           "translation": {
+            "en": "Please introduce yourself first."
+           }
+          },
+          {
+           "text": "我的优点是认真，缺点是有时候太着急。",
+           "reading": "Wǒ de yōudiǎn shì rènzhēn, quēdiǎn shì yǒu shíhou tài zháojí.",
+           "translation": {
+            "en": "My strength is that I'm conscientious; my weakness is that I'm sometimes too impatient."
+           }
+          },
+          {
+           "text": "你为什么想跳槽？",
+           "reading": "Nǐ wèishénme xiǎng tiàocáo?",
+           "translation": {
+            "en": "Why do you want to change jobs?"
+           }
+          },
+          {
+           "text": "我离开上一家公司半年了。",
+           "reading": "Wǒ líkāi shàng yì jiā gōngsī bàn nián le.",
+           "translation": {
+            "en": "I left my last company six months ago."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does a Chinese CV often include that British or American ones leave out?"
+         },
+         "answer": {
+          "en": "A photo and the date of birth"
+         },
+         "wrong": [
+          {
+           "en": "A list of hobbies only"
+          },
+          {
+           "en": "Your salary history"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 我毕业三年了 mean?"
+         },
+         "answer": {
+          "en": "I graduated three years ago"
+         },
+         "wrong": [
+          {
+           "en": "I studied for three years"
+          },
+          {
+           "en": "I'll graduate in three years"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "offer",
+       "title": {
+        "en": "Pay, probation and the contract"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Pay (工资) is usually given per month, before tax (税前) or after tax (税后); ask which. A job offer also lists 五险一金: the five social insurances (pension, medical, unemployment, work injury, maternity; maternity is now run together with medical insurance, but the name stays) and the housing fund. The employer pays into all of them; the employee pays into pension, medical, unemployment and the housing fund, deducted from the wage. Social insurance is compulsory: since 1 September 2025 a Supreme People's Court interpretation makes any agreement not to pay it void. What differs is the base (缴费基数): ask 五险一金按什么基数交？ Many companies add a year-end bonus.\n\nA written labour contract (劳动合同) must be signed within a month of starting work (入职). By law the probation period (试用期) depends on the contract's length: none for a contract under three months, at most one month for three months to a year, two months for one to three years, six months for three years or more or an open-ended contract; an employer may set it only once. Probation pay is at least 80% of the agreed wage and never below the local minimum wage. After probation you become regular staff (转正)."
+         },
+         "examples": [
+          {
+           "text": "这个职位的工资是税前一万二。",
+           "reading": "Zhège zhíwèi de gōngzī shì shuìqián yíwàn'èr.",
+           "translation": {
+            "en": "This post pays twelve thousand a month before tax."
+           }
+          },
+          {
+           "text": "税后大概能拿到一万。",
+           "reading": "Shuìhòu dàgài néng ná dào yí wàn.",
+           "translation": {
+            "en": "After tax it's about ten thousand."
+           }
+          },
+          {
+           "text": "公司给员工交五险一金吗？",
+           "reading": "Gōngsī gěi yuángōng jiāo wǔxiǎn yìjīn ma?",
+           "translation": {
+            "en": "Does the company pay social insurance and the housing fund?"
+           }
+          },
+          {
+           "text": "五险一金按什么基数交？",
+           "reading": "Wǔxiǎn yìjīn àn shénme jīshù jiāo?",
+           "translation": {
+            "en": "On what base are social insurance and the housing fund paid?"
+           }
+          },
+          {
+           "text": "试用期三个月，工资是正式工资的百分之八十。",
+           "reading": "Shìyòngqī sān ge yuè, gōngzī shì zhèngshì gōngzī de bǎi fēn zhī bāshí.",
+           "translation": {
+            "en": "Probation is three months, at 80% of the full wage."
+           }
+          },
+          {
+           "text": "入职第一天就签了劳动合同。",
+           "reading": "Rùzhí dì-yī tiān jiù qiān le láodòng hétong.",
+           "translation": {
+            "en": "I signed the labour contract on my first day."
+           }
+          },
+          {
+           "text": "试用期过了，我下个月转正。",
+           "reading": "Shìyòngqī guò le, wǒ xià ge yuè zhuǎnzhèng.",
+           "translation": {
+            "en": "My probation is over; I become a regular employee next month."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Leaving: an employee who resigns (离职) gives thirty days' written notice, or three days during probation. Changing jobs (跳槽) for better pay is common, especially among younger staff; a polite talk with your boss and a good handover keep the relationship."
+         },
+         "examples": [
+          {
+           "text": "我已经提交了离职申请，下个月离职。",
+           "reading": "Wǒ yǐjīng tíjiāo le lízhí shēnqǐng, xià ge yuè lízhí.",
+           "translation": {
+            "en": "I've handed in my resignation; I leave next month."
+           }
+          },
+          {
+           "text": "离职要提前三十天书面通知公司。",
+           "reading": "Lízhí yào tíqián sānshí tiān shūmiàn tōngzhī gōngsī.",
+           "translation": {
+            "en": "To resign you give the company thirty days' written notice."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the longest probation period for a three-year contract?"
+         },
+         "answer": {
+          "en": "Six months"
+         },
+         "wrong": [
+          {
+           "en": "One year"
+          },
+          {
+           "en": "One month"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 转正?"
+         },
+         "answer": {
+          "en": "Becoming a regular employee after probation"
+         },
+         "wrong": [
+          {
+           "en": "Getting a pay rise"
+          },
+          {
+           "en": "Changing jobs"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 税前 mean?"
+         },
+         "answer": {
+          "en": "Before tax"
+         },
+         "wrong": [
+          {
+           "en": "After tax"
+          },
+          {
+           "en": "Including bonus"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "我",
+        "想",
+        "应聘",
+        "销售经理",
+        "的",
+        "职位。"
+       ],
+       "reading": "Wǒ xiǎng yìngpìn xiāoshòu jīnglǐ de zhíwèi.",
+       "translation": {
+        "en": "I'd like to apply for the sales manager post."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "大学",
+        "毕业",
+        "三年",
+        "了。"
+       ],
+       "reading": "Wǒ dàxué bìyè sān nián le.",
+       "translation": {
+        "en": "I graduated from university three years ago."
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "先",
+        "介绍",
+        "一下",
+        "你",
+        "自己。"
+       ],
+       "reading": "Qǐng xiān jièshào yíxià nǐ zìjǐ.",
+       "translation": {
+        "en": "Please introduce yourself first."
+       }
+      },
+      {
+       "tiles": [
+        "工资",
+        "是",
+        "税前",
+        "还是",
+        "税后？"
+       ],
+       "reading": "Gōngzī shì shuìqián háishi shuìhòu?",
+       "translation": {
+        "en": "Is the pay before or after tax?"
+       }
+      },
+      {
+       "tiles": [
+        "试用期",
+        "过",
+        "了，",
+        "我",
+        "下个月",
+        "转正。"
+       ],
+       "reading": "Shìyòngqī guò le, wǒ xià ge yuè zhuǎnzhèng.",
+       "translation": {
+        "en": "My probation is over; I become a regular employee next month."
+       }
+      },
+      {
+       "tiles": [
+        "公司",
+        "给",
+        "员工",
+        "交",
+        "五险一金",
+        "吗？"
+       ],
+       "reading": "Gōngsī gěi yuángōng jiāo wǔxiǎn yìjīn ma?",
+       "translation": {
+        "en": "Does the company pay social insurance and the housing fund?"
+       }
+      }
+     ],
+     "words": [
+      "简历",
+      "面试",
+      "工资",
+      "试用期",
+      "招聘",
+      {
+       "word": "应聘",
+       "meaning": {
+        "en": "to apply for a job"
+       }
+      },
+      "职位",
+      "经验",
+      "学历",
+      "应届生",
+      "五险一金",
+      "税前",
+      "税后",
+      {
+       "word": "转正",
+       "meaning": {
+        "en": "to become a regular employee (after probation)"
+       }
+      },
+      "劳动合同",
+      "入职",
+      {
+       "word": "离职",
+       "meaning": {
+        "en": "to leave one's job"
+       }
+      },
+      "跳槽",
+      "优点",
+      "缺点"
+     ]
+    }
+   ]
+  }
+ ]
+}

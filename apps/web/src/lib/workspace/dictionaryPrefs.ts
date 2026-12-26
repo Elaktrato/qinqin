@@ -5,6 +5,7 @@
 // licences. The entry (#361), the reader popup (#362) and the flashcards (#503: every face, in the card's own
 // workspace, cardView.ts `cardDictionaries`) read it; Settings → Dictionaries writes it.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Workspace } from '#lib/api/types.ts';
 
 export const DICTIONARY_ORDER_KEY = 'dictionaryOrder';
@@ -44,13 +45,9 @@ export interface GlossView {
 	language: string;
 }
 
-function primary(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /** sameLanguage: whether two language codes name one language (their primary subtags agree: `es`, `es-MX`). */
 export function sameLanguage(a: string, b: string): boolean {
-	return primary(a) !== '' && primary(a) === primary(b);
+	return primaryLanguage(a) !== '' && primaryLanguage(a) === primaryLanguage(b);
 }
 
 /** glossLanguageOf: a dictionary's meaning language, English when it states none. */

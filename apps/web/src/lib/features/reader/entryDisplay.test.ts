@@ -16,7 +16,8 @@ import {
 	firstVisible,
 	dictionaryLabelShown,
 	senseChips,
-	shownSenses
+	shownSenses,
+	articleShown
 } from './entryDisplay';
 
 function result(patch: Partial<LookupResult>): LookupResult {
@@ -90,6 +91,14 @@ describe('readingLine', () => {
 			]
 		});
 		expect(readingLine(r, 'zh')).toBe('xíng · háng');
+	});
+
+	it("shows a Korean word's pronunciation in brackets only where it differs from the spelling (K7)", () => {
+		const pron = (value: string) => ({ type: 'pron', value, plain: '', flags: [] });
+		expect(readingLine(result({ term: '학교', readings: [pron('학꾜')] }), 'ko')).toBe('[학꾜]');
+		expect(readingLine(result({ term: '값', readings: [pron('갑')] }), 'ko')).toBe('[갑]');
+		expect(readingLine(result({ term: '나무', readings: [pron('나무')] }), 'ko')).toBe('');
+		expect(readingLine(result({ term: '공부하다', readings: [pron('공부하다')] }), 'ko')).toBe('');
 	});
 
 	it('falls back to the single reading of a Chinese entry without typed readings', () => {
@@ -230,6 +239,36 @@ describe('shownSenses', () => {
 			[['variant of 雞|鸡[ji1]'], null, false, []],
 			[['(slang) prostitute'], 'vulg', true, []]
 		]);
+	});
+});
+
+describe('shownSenses of a noun whose meanings differ in gender (Gehalt)', () => {
+	it("names each meaning's article line where it changes", () => {
+		const content = 'der Gehalt, die Gehalte';
+		const salary = 'das Gehalt, die Gehälter';
+		const r = result({
+			term: 'Gehalt',
+			readings: [
+				{ type: 'article', value: content },
+				{ type: 'article', value: salary }
+			] as LookupResult['readings'],
+			senses: [
+				sense({ glosses: ['content'], tags: [`reading:${content}`] }),
+				sense({ glosses: ['fraction'], tags: [`reading:${content}`] }),
+				sense({ glosses: ['salary'], tags: [`reading:${salary}`, 'reading:ɡəˈhalt'] })
+			]
+		});
+		const shown = shownSenses(r);
+		expect(shown.map((s) => s.article)).toEqual([content, content, salary]);
+		expect(shown.map((_, i) => articleShown(shown, i))).toEqual([true, false, true]);
+	});
+	it('names none for a noun of one article line', () => {
+		const line = 'das Haus, die Häuser';
+		const r = result({
+			readings: [{ type: 'article', value: line }] as LookupResult['readings'],
+			senses: [sense({ glosses: ['house'], tags: [`reading:${line}`] })]
+		});
+		expect(shownSenses(r).map((s) => s.article)).toEqual([null]);
 	});
 });
 
@@ -395,6 +434,12 @@ describe('levelChips (#102)', () => {
 		]);
 		// An older server sends no levels.
 		expect(levelChips({} as LookupResult)).toEqual([]);
+		// A pack whose manifest name is too long for a chip shows its short name (ko-levels, #209).
+		expect(
+			levelChips({
+				levels: [{ scheme: 'Korean levels (Basic Korean Dictionary, not TOPIK)', level: 'Beginner' }]
+			} as LookupResult)
+		).toEqual(['Korean Beginner']);
 	});
 });
 

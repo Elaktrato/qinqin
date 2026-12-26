@@ -14,7 +14,7 @@ export interface HeatCell {
 	future: boolean;
 	/** The tooltip and the screen-reader text of the day. */
 	label: string;
-	/** The flower stage (text only until the drawings exist); null without a goal. */
+	/** The flower stage (drawn by the month calendar, and today in the week); null without a goal. */
 	stage: DayStage | null;
 	/** Under a large tile: "21/50" with a goal, else the points. */
 	amountText: string;

@@ -72,12 +72,45 @@ func decksPack(t *testing.T) pack.Pack {
 
 const esForms = "casas\tcasa\tnoun\tplur\nhablé\thablar\tverb\tpast,1per,sing\n"
 
+// esExam is a small exam.json in the format of docs/contracts/exam-packs/ (#659).
+const esExam = `{"version":1,"language":"es","level":"a1","paper":{"minutes":10,"shortMinutes":5,"types":[` +
+	`{"type":"context","items":1,"short":1,"instruction":{"es":"Elige."}}]},"items":[` +
+	`{"id":"a1-context-0001","section":"vocab","type":"context","stem":"Bebo （　） fría.","choices":["agua","casa","hola","mesa"],"answer":0,"explanation":{"en":"Water."}}]}`
+
+func examPack(t *testing.T) pack.Pack {
+	return buildPack(t, "exam", "es-exam", "Spanish exam", "CC-BY-4.0", "exam-json", map[string]string{"exam.json": esExam})
+}
+
+// esPhrasebook is a small phrasebook.json in the format of docs/contracts/phrasebooks/.
+const esPhrasebook = `{"version":1,"language":"es","translations":["en"],"situations":[` +
+	`{"id":"essentials","phrases":[{"text":"Hola.","reading":"","translation":{"en":"Hello."}}]}]}`
+
+func phrasebookPack(t *testing.T) pack.Pack {
+	return buildPack(t, "phrasebook", "es-phrasebook", "Spanish phrasebook", "CC-BY-SA-4.0", "phrasebook-json", map[string]string{"phrasebook.json": esPhrasebook})
+}
+
 func formsPack(t *testing.T) pack.Pack {
 	return buildPack(t, "lemma-forms", "es-forms", "Word forms", "CC0-1.0", "forms-tsv", map[string]string{"forms.tsv": esForms})
 }
 
 func pitchPack(t *testing.T) pack.Pack {
 	return buildPack(t, "pitch", "es-pitch", "Pitch accents", "CC0-1.0", "pitch-tsv", map[string]string{"pitch.tsv": esPitch})
+}
+
+func familiesPack(t *testing.T) pack.Pack {
+	return buildPack(t, "families", "es-families", "Word families", "CC BY-SA 4.0", "families-tsv",
+		map[string]string{"families.tsv": "panadero\tpan\npanadería\tpan\n"})
+}
+
+func sayingsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "sayings", "es-sayings", "Sayings", "CC BY-SA 4.0", "sayings-jsonl",
+		map[string]string{"sayings.jsonl": `{"text":"meter la pata","kind":"idiom","meanings":["to mess up"]}` + "\n" +
+			`{"text":"no hay mal que por bien no venga","kind":"proverb","meanings":["every cloud has a silver lining"]}` + "\n"})
+}
+
+func collocationsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "collocations", "es-collocations", "Collocations", "CC BY-SA 4.0", "collocations-tsv",
+		map[string]string{"collocations.tsv": "perro\tperro callejero\tcallejero\t\tstray dog\nhuevo\tponer un huevo\tponer\t\t\n"})
 }
 
 func dictPack(t *testing.T) pack.Pack {

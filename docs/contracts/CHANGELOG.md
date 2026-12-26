@@ -5,6 +5,702 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French theme decks, course and topic labels (contract 328)
+
+- **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
+  `deck-packs/` (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and
+  politeness, getting around, false friends for English and for German speakers), each word an `fr-words` entry key
+  (`<word>|<part of speech>[|n]`) with its `form` and no `reading`, as `it-decks` has them. No change to the routes or
+  the format.
+- **A bundled `fr-course`**: the course list (`GET /api/courses`) can now hold a French course, with a start section
+  whose units open `fr-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `fr-levels`, `grammarLanguages`
+  naming `fr-grammar-de` and a `skip` list of 12 forms. The course format and the answers are unchanged.
+- **Suggested feeds** (`GET /api/library/feeds/suggested`): French ones (RFI's Journal en français facile, France 24,
+  franceinfo); `language` may be `fr`.
+- **`topics/`** (`README.md`): French labels (`labels/fr.json`) are
+  keyed to `fr-words` entries like the Italian ones and carry no reading; the course fill reads them for a French
+  course.
+
+## French grammar drills and Starter words (contract 327)
+
+- **`languages/profiles.json`**: `fr` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
+- **`conjugation/tables.json`**: the `fr` families (présent, imparfait, futur simple on at the start; passé simple,
+  conditionnel, present and imperfect subjunctive), so a French workspace gets the conjugation drill.
+- **`drills/README.md`** "Grammar drills": the French rules (le or la, un or une before a vowel or h, the project's
+  list of aspirated h, the plural candidates, invariable nouns, pronominal and phrasal verbs left out, j' in the
+  frame before a vowel).
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `fr` (French) with Russian's three stages;
+  the reading is a noun with its definite article, with the gender after an elided one (`frArticles`: le chat, la
+  maison, l'eau (f.), l'arbre (m.), le hibou), never IPA. A new history covers it.
+- The server's Starter sets gain `starter-fr` (150 words of the French of France, each naming its `fr-words` key, with
+  an English and a German review gloss).
+
+## Italian theme decks, course and topic labels (contract 326)
+
+- **A bundled deck pack, `it-decks`**: eight theme decks of standard Italian in the `decks-json` format of
+  `deck-packs/` (survival words and phrases, numbers and time, family, food, drink and the bar, forms of address,
+  getting around, false friends for English and for German speakers), each word an `it-words` entry key
+  (`<word>|<part of speech>[|n]`) with its `form` and no `reading`, as `es-decks` has them. No change to the routes or
+  the format.
+- **A bundled `it-course`**: the course list (`GET /api/courses`) can now hold an Italian course, with a start section
+  whose units open `it-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `it-levels`, a reading text
+  with English and German translations in every level unit, `grammarLanguages` naming `it-grammar-de` and a `skip`
+  list of 27 forms. The course format and the answers are unchanged; a client shows it as any other course.
+- **`topics/`** (`README.md`): Italian labels (`labels/it.json`) are keyed to `it-words` entries like the Spanish ones
+  and carry no reading; the course fill reads them for an Italian course.
+
+## English contractions in the Reader and English news feeds (contract 325)
+
+- **`languages/profiles.json`**: `en` has `elision` `true`. An English word-mode lookup keeps an apostrophe after a
+  letter in the word (a closing one too, *students'*) and reads a contraction no entry matches whole as its parts, cut
+  only before its clitics (*it* + *'s*, *we* + *'ll*: `s`, `ll`, `ve`, `m`, `re`, `d`; *n't* before the *n* of a verb
+  that takes it, *did* + *n't*), never at a hyphen; a lookup at that apostrophe answers the part it starts, so a
+  client sends the apostrophe's own offset there (`lemma/README.md`, "Elided words").
+- **Suggested feeds** (`GET /api/library/feeds/suggested`): English ones (BBC Learning English's 6 Minute English, BBC
+  News).
+
+## Italian grammar drills and Starter words (contract 324)
+
+- **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
+- **`conjugation/tables.json`**: the `it` families (present, imperfect, future on at the start; preterite,
+  conditional, present and imperfect subjunctive), so an Italian workspace gets the conjugation drill.
+- **`drills/README.md`** "Grammar drills": the Italian rules (articles by the noun's first sound, the plural
+  candidates, invariable nouns, pronominal verbs left out).
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `it` (Italian) with Russian's three stages;
+  the reading is a noun with its definite article by its first sound (`itArticles`: il gatto, lo zaino, l'acqua, gli
+  occhiali), never IPA. A new history covers it.
+- The server's Starter sets gain `starter-it` (150 words of standard Italian, each naming its `it-words` key, with an
+  English and a German review gloss).
+
+## French hyphenated words and the œ ligature (contract 323)
+
+- **`lemma/README.md`** "Elided words": in a language with `elision` a word no entry matches whole is also cut at each
+  hyphen between two letters, the hyphen in neither piece (*dit-il*: *dit* + *il*; *qu'est-ce*: *qu'* + *est* + *ce*;
+  *peut-être*, an entry, stays whole). Italian words with a hyphen are read the same way.
+- **`languages/diacritics.json`**: `strip` writes the ligatures œ, Œ, æ, Æ as oe, Oe, ae, Ae, so *coeur* finds *cœur*
+  and a typed *soeur* is *sœur* with a slip. New `strip` and `formFold` cases (fr).
+
+## English Starter words and an English course (contract 322)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
+  the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
+  it.
+- The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
+  German and a Croatian review gloss).
+- **`courses/pack.json`**: an English course (`language` `en`) translates its texts, examples and sentences to build
+  into other languages only: such a translation has no `en` and at least one other language (no `en-…` either; five
+  new cases). A client shows the translation in the interface language, else none (an English interface, or one the
+  course is not translated into, sees the English alone); a sentence to build takes its first translation as the
+  prompt.
+
+## Words that go together (contract 321)
+
+- **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,
+  meaning per line), how a word's phrases are found, `GET /api/entries/{id}/collocations` (up to 40 phrases, total,
+  credit), `POST /api/drills/collocations/words` (up to 3 phrases per word, each with its partner and 3 wrong choices)
+  and `GET /api/collocation-packs`; the drill `collocations` (mode `choose`). **`packages/pack-types.json`**: the
+  type `collocations` (registry `collocation_packs`, no package). Fixtures: `pack.json`, `choices.json`,
+  `answer.json`.
+
+## Sayings and idioms (contract 320)
+
+- **New `docs/contracts/sayings/`**: the `sayings` pack type (format `sayings-jsonl`: `sayings.jsonl` or
+  `sayings.jsonl.gz`, one saying per line with `text`, `variants`, `reading`, `kind` chengyu/yojijukugo/proverb/idiom,
+  `literal`, `meanings`, `examples`, `origin`, `rude`; `pack.json`), which sayings a list and an entry page get
+  (`search.json`: kind, a search folded for case, accents and tone marks, a reading also matched without its spaces,
+  the rude last; a whole word, in Korean a word's start, or in Chinese and Japanese any run of characters with a
+  kanji) and `GET /api/sayings` / `GET /api/entries/{id}/sayings` (`answer.json`: the saying's entry, a chengyu's
+  characters with their first meaning, the source; 400 on a bad kind, limit or offset, or a `q` over 100 characters).
+  `GET /api/saying-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `sayings` row (registry `saying_packs`, one language, uploadable, no package).
+## Starter decks skip regional words and old spellings (contract 319)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` values `regional` (a word
+  of a region only, in the Romance packs: Italian teaches the Italian of Italy, French the French of France) and `old`
+  (a spelling or form no longer used; also the Spanish packs' value) join `BR`, `pre1990` and `US` as varieties not
+  taught: their rows take no place in a Top 500/1000/2000 deck. The fixture's lexicon entries and packs may name their
+  own `language` (`packLanguages`); new case: the Italian pack `italian` (Tuscan *babbo*, the old spelling *giuoco*).
+
+## Explain this sentence (contract 318)
+
+- **`explain/README.md`** (new): `POST /api/reader/explain {language, sentence, explanationLanguage?, again?}` answers
+  a sentence's translation, its words (reading, meaning, role) and grammar points linked to installed lessons, written
+  by the learner's AI key and saved per user, language, explanation language and sentence; a saved answer comes back
+  with `saved: true` and no provider call, `again: true` asks anew.
+
+## French (contract 317)
+
+- **`languages/profiles.json`**: an **`fr`** profile (the French of France: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds, translation exercises) with **`elision`** true:
+  *l'homme* is read as *l'* and *homme*, *qu'il* as *qu'* and *il*, while *aujourd'hui* stays whole. Resolve cases
+  `fr`, `fr-CA`, `FR_fr`.
+- **`offline/search.json`**: the `fr` case (*maison*) now has the capitalised spelling and prefixes of a profiled Latin
+  language (*Maison*), as Go's `lang.WrittenSpellings` and `lang.WrittenPrefixes` give them.
+- **`library/import.json`**: a text's chapter heading may be French *Chapitre* with a number (*Chapitre 1*, *CHAPITRE
+  IV*, *Chapitre 5 : La fin*, the colon after a space, a no-break space or a narrow no-break space as French writes
+  it; the other languages' headings keep their rule). New case.
+- `GET /api/sources`: Project Gutenberg lists `fr` among its languages (the French books of its catalogue).
+
+## Phrasebooks (contract 316)
+
+- **New `docs/contracts/phrasebooks/`**: the `phrasebook` pack type (format `phrasebook-json`, registry
+  `phrasebook_packs`, migration 151; `pack.json`): phrases of one language by situation, each with its reading, its
+  translations, an optional note and `hear`, and an optional tip per situation; the situation ids of
+  `situations.json`; `GET /api/phrasebooks?language=` (public, credits, hash, phrase count) and
+  `GET /api/phrasebooks/{id}` (signed in, every phrase), both kept by the service worker for offline use.
+  **`packages/pack-types.json`** gains `phrasebook`.
+
+## German drills: cases, adjective endings, separable verbs, word order (contract 315)
+
+- **`drills/drills.json`**: the registry gains `cases`, `adjective-endings`, `separable-verbs` and `word-order`
+  (German, `drills/README.md`, "Grammar drills"); **`events/activity.json`** a count rule for each, and
+  **`notebook/notebook.json`** puts them in the `grammar` group. **`languages/profiles.json`**: German's
+  `grammarDrills` are `cases`, `adjective-endings`, `plurals`, `separable-verbs` and `word-order` (German joins the
+  plural drill, by its article line). `word-order` answers are mode `order`.
+
+## TOPIK-style practice exams (contract 314)
+
+- **`exam-packs/README.md`**: a fourth scoring, `topik`: a paper of reading types only, scored right ÷ questions × 100
+  and read as the TOPIK level the score reaches (TOPIK I: level 1 from 40, level 2 from 70; TOPIK II: level 3 from 40,
+  4 from 50, 5 from 64, 6 from 77; the real marks scaled to the reading points). Eight new reading types for the
+  Korean papers: `topic`, `blank` (one gap), `similar-meaning` (one underline), `main-idea`, `sentence-sequence`,
+  `insert-sentence`, `headline` (texts with questions) and `cloze-long` (numbered blanks). The pack list and the `exam`
+  event carry `"scoring": "topik"`; a TOPIK paper marks its choices ①–④. **`exam-packs/items.json`**: cases for the
+  new types. First pack: `ko-exam-topik1`.
+
+## German practice exams: CEFR scoring and notices to match (contract 313)
+
+- **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
+  out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
+  writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
+  fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
+  **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
+
+## The `print` bridge feature (contract 312)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
+
+## Your year (contract 311)
+
+- **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
+  the reader's `read` events and the activity cells: the active days, the totals, reviews by grade and card kind,
+  study moments by hour, the longest streak inside the year, the hardest words, the most read books, points by
+  activity type, the records, and the chart series (a measure by day, week or month, its weekday average, the default
+  grain). `stats/README.md` "Your year" has the rule. In-app only; no route changes.
+
+## Graded readers: questions about each chapter (contract 310)
+
+- **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
+  questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
+  English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
+  **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
+  The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
+## Similar-words drill (contract 309)
+
+- **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
+  gap and two to four words of a similar meaning (知道 · 认识, wissen · kennen); only one fits. Its item is a group id
+  of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
+  "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
+## Italian, and elided words in a lookup (contract 308)
+
+- **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
+  for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
+  dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'` or `’`) after a letter belongs to the
+  word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
+  its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
+  `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
+
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
+
+## English entries: the US variety and the American IPA (contract 306)
+
+- **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;
+  the app teaches British English), `spelling` names an American spelling's British headword (*color*: *colour*), and
+  the new attr **`ipaUS`** holds the American IPA where it differs from the British reading. The word page labels such
+  an entry ("American spelling · in Britain: colour") and shows the American IPA last in the line under the headword.
+
+## Piper voices for Spanish, Portuguese and Russian (contract 305)
+
+- **`speech/fetch.json`**: four more Piper recipes, one pack per voice: `piper-es-davefx` (male, CC0-1.0),
+  `piper-pt-tugao` (female, CC0-1.0 AND CC-BY-4.0; the voice `pt_PT-tugão-medium`, stored under an ASCII name),
+  `piper-ru-denis` (male, CC0-1.0) and `piper-ru-natasha` (female, CC-BY-4.0). Available to install lists them, and
+  Server admin → Speech lists `es`, `pt` and `ru` as languages. **`speech/piper.json`**: cases for an `es`, a `pt`
+  and an `ru` voice (derived with piper-tts 1.9.2), with their maps.
+
+## Piper voices for German and English (contract 304)
+
+- **`speech/manifest.json`**: a speech pack may be format **`piper-onnx-1`**, one Piper voice per pack (language
+  `de`, `en`, `es`, `pt` or `ru`): one `model` stating its `voice`, the new role **`config`** (the voice's
+  `.onnx.json`) and `licence` files. **`speech/fetch.json`**: recipes gain **`format`**; the three Piper recipes
+  `piper-de-kerstin`, `piper-de-thorsten`, `piper-en-cori` (Hugging Face `rhasspy/piper-voices` at a pinned commit);
+  the Speech admin's `engine` gains **`espeak`** (the espeak-ng version, empty when the engine cannot load it), and
+  `de` and `en` join its languages. **`speech/engine.json`**: protocol **2** (hello's `espeak`, `phonemize`, the Piper
+  `load` with `vits` and `synth` with `scales`). New fixture **`speech/piper.json`** (espeak-ng clauses → Piper ids).
+- **`speech/api.json`** status: a Piper language lists the voices of its installed packs (one or both); a client
+  asks for the learner's voice and the server speaks with the language's first pack when that voice is not installed.
+## Word families (contract 303)
+
+- **New `docs/contracts/families/`**: the `families` pack type (format `families-tsv`: `families.tsv` or
+  `families.tsv.gz`, one link "word, a word it is made from" per line; `pack.json`), how a word's families are found
+  (`lookup.json`: up the links to the roots, down to every member, each once at its least depth, at most 3 families,
+  the largest first) and `GET /api/entries/{id}/families` (`answer.json`: per family its root, up to 24 words a
+  dictionary has, ranked by the installed frequency packs, the entry itself and rude-only words left out, the total
+  and the source; a client's lenient decode). `GET /api/family-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `families` row (registry `family_packs`, one language, uploadable, no package).
+
+## Sound-pair drill (contract 302)
+
+- **`drills/drills.json`** `registry` gains **`sound-pairs`** (Go `drills.IDs`, web `DRILL_IDS`): a word is played
+  with no text and the learner picks it among two or three words that differ in one sound. Its item is a contrast id
+  of the language's sound-pair data (`p-pp-ph`), its mode `hear`, with `asked` and `given` (`drills/README.md`, "Sound
+  pairs"). **`events/activity.json`** gains the rule `drill.sound-pairs` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
+## An English language profile (contract 301)
+
+- **`languages/profiles.json` gains `en`**: English as a study language, in Latin script, read word by word
+  (`wordCounts`), with IPA readings (`ipa`: the Show IPA on cards setting applies), accents folded (`diacritics`:
+  cafe finds café), no compounds and no gender. No translation exercises yet (their prompts would be English). `en`, `en-GB` and `EN_us` resolve to it; until
+  now English had the fallback profile. English stays the default meaning language of the other study languages.
+  Clients that copy the table add the profile; nothing else changes.
+
+## Health checks show at once, the dashboard no longer runs them (contract 300)
+
+- **`health/`** `GET /api/admin/health?fast=1` runs every check but the slow ones (new `report.json` `slowChecks`:
+  `database.integrity`, `database.foreignKeys`, `packs.orphans`) and names them in the new answer key `pending`
+  (always present, `[]` after a full run). The Health page shows the fast answer at once and asks again without
+  `fast` for the rest.
+- **`dashboard/`** new `healthRecent`: the dashboard answers in `health` the counts of a full health run of the last
+  five minutes (`healthRecent` true), else zeros (`healthRecent` false), and no longer runs the checks itself (on a
+  server with every language installed they took 13 s or more). The admin home and dashboard then ask
+  `GET /api/admin/health` and show its summary; an older client, such as an app's built-in web app, shows the zeros.
+
+## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
+
+- **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,
+  public domain, CC0) now takes **CC BY-SA 4.0** instead of CC BY 4.0, the licence of the content qinqin writes since
+  2026-12-24 (`LICENSING.md`). A correction of a share-alike dictionary keeps that dictionary's licence, as before.
+  The server stores the licence when the correction is suggested, so corrections suggested before keep CC BY 4.0. The
+  suggest form and the review dialog name the new licence.
+
+## German Starter words (contract 298)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `de` (German) with Russian's three stages;
+  the reading is a noun with the first article of its first `article` reading (new `deArticles` cases: die Katze, der
+  Teller from der/das Teller, essen bare). Two new histories cover it.
+- **`starter/set.json`**: a word may carry a Croatian review gloss, `glossHr` (at most 100 bytes, not shown), beside
+  the English one. New valid and refused cases. The server's Starter sets gain `starter-de` (158 words, each keyed by
+  its written form).
+
+## A course word pins its reading; a German noun's article per meaning (contract 297)
+
+- **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `pin`, the reading a `form|reading`
+  word names (as the entry writes it). A client pins the word's card to it and glosses the word in lessons with that
+  reading's first meaning. A German article line (`Gehalt|das Gehalt, die Gehälter`) also matches the entry's one
+  article line with that plural. New fill case.
+- **`aids/README.md`, "Gender colours"**: a German noun with several article lines (one per noun entry, each sense
+  tagged with its line) has the genders of all of them, or of the card's pinned line alone; a reverse card accepts
+  the articles the same way; the popup names each meaning's line.
+
+## A whole word before a substring in a meaning search (contract 296)
+
+- **`offline/search.json`**, `GET /api/search`: among the words a meaning search finds by plain meanings, one whose
+  gloss holds the query as whole words (no letter or digit right before or after it: "eat out", "eat-in") now ranks
+  after a whole or labelled meaning and before one that holds it only inside a longer word ("heat"); the device ranks
+  the same way (it finds no meaning inside a longer word). New Korean case `eat` (먹다, 외식하다, then 가열하다 on the
+  server).
+
+## A course word names its entry and meaning (contract 295)
+
+- **`courses/pack.json`**: a unit's listed word may be `{"word", "key", "meaning"}` as well as a string: `key` picks
+  the dictionary entry among several with the spelling, `meaning` (a title) is the meaning shown in place of the
+  entry's first sense. New valid and refused cases (no key and no meaning, an unknown member, a meaning without
+  English, a padded key).
+- **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `meaning` (a title), the meaning the
+  course names for it; a client shows it, in the interface language or English, instead of the entry's first sense.
+
+## A session event keeps no workspace from Setup's delete (contract 294)
+
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`** (contract 275; `auth/errors.json` `not_empty`): a `session` study event,
+  which the web app records on the active workspace when it opens, no longer counts as something the workspace holds.
+  A workspace whose only rows are session events is deleted (204, its events with it) instead of answering 409
+  `not_empty`, so Setup removes the default workspace the app opened in before the learner picked another language.
+
+## Graded stories in chapters (contract 293)
+
+- **`graded/format.json`**: a graded text may be a story in chapters: `chapters` (2–12 `{title, paragraphs,
+  glosses}`) instead of the text's own `paragraphs` and `glosses`, at most 20 names; each chapter is held to the story's
+  level on its own (`graded/README.md`, Level rule). New valid and refused cases.
+- **`graded/catalogue.json`, `GET /api/library/graded`**: every entry gains `chapters` (1 for a short text); a story's
+  `length` and `glosses` are all its chapters'. A story is imported as a book with one chapter per story chapter.
+- **`readnext/suggest.json`, `POST /api/library/read-next`**: a graded candidate gains `graded.chapter`, the chapter
+  its book is at (0 without one); it is counted from that chapter on and opens there.
+
+## HSK 5 and 6: cloze and paragraph order (contract 292)
+
+- **Exam packs** (`exam-packs/README.md`, Question types and Items): two HSK reading types. `cloze` is a text item
+  like `text-grammar` (blanks `[1]` … `[n]`, each question with its own choices, stems may be empty).
+  `paragraph-order` is a bank item whose bank holds the parts of a text out of order and whose questions, one per
+  part, take the places 1, 2, … in turn; every part is used once, the bank is not already in the right order, and
+  stems may be empty. `items.json` gains their valid and refused cases.
+
+## Conjugation in Korean (contract 291)
+
+- **`conjugation/tables.json` `korean`**: the conjugation drill applies to a Korean workspace. Its families
+  (`conjugation.families`) are `polite` (해요체) and `formal` (합니다체), on at the start, and `connective` (-고,
+  -아서/-어서), off; their slots (`present`, `past`; `and`, `so`) take turns as a table language's persons. The forms
+  are built by rule from a verb's class (the Korean drill data's list, else 하 for a word in -하다); a typed answer is
+  compared as jamo (compound vowels and final clusters as their two keys) without spaces, and an uncontracted
+  standard spelling (보아요, 되었습니다, 하였습니다) is accepted. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
+  events as before (`drills/drills.json` unchanged).
+## Search finds the word of an inflected form (contract 290)
+
+- **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
+  or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
+  `source: "form"`, in the lookup's order, after the hits written exactly as typed (capitals, stress and accent marks
+  the query adds aside: `Como` keeps como first; and #835's form words) and before every other hit, a word found as a
+  prefix moving up (`habla` finds hablar first), within the limit. Only an inflection counts (a verb with an attached
+  pronoun too: `comerlo` finds comer), not another spelling or other accents alone, a clitic's pronoun or a
+  contraction's part (`al` does not find a, el), nor a variant-only entry; not for `kind=character`, a `scheme` filter,
+  a query with a space, or Chinese and Japanese (their readings rank in the search). The step spends a token of the
+  `lookup` rate limit; with none left, or when the lookup fails, the search answers its hits without the lookup's form
+  words (#835's stay). The answer's shape is unchanged. The device's search does not do this.
+
+## Spanish Starter mode (contract 289)
+
+- **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
+  is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
+  brackets, and both before a gloss that only holds the text, rank order within each (server `lexicon.glossFit`,
+  device `glossFit`). The fixture's "money" case now lists деньги ("money") before бабки ("(slang) money, dough").
+- **Search by an inflected form**: a query that is no entry's written form but an inflected form in the form index
+  finds that word first (comí: comer), also with no other hit (hablábamos: hablar). The device has no form index.
+- **Lookup order**: a noun's own headword ranks before a noun the form index makes it a form of (hermana "sister"
+  before hermano's feminine), whatever their frequency.
+
+- **Starter stages for Spanish** (`starter/stages.json`, #207): the profile `es` with Portuguese's thresholds
+  `[0, 2, 4]` and stages (the picture and the noun with its article, then the same with the picture as a hint, then the
+  normal card). The reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el,
+  la, los, las for a plural-only noun); a feminine noun that begins with a stressed a takes el in the singular (el
+  agua, el hacha; its IPA begins with ˈa or, without IPA, its letters with á or há), la abuela keeps la; a noun of
+  common gender or with no gender and every other word stay bare; IPA is never on a front. `starterProfile` gives `es`
+  for a Spanish workspace, so the Starter offer, the Settings section and the Starter deck `d-starter-es` appear there.
+  Three Spanish histories. `GET /api/starter-sets` already listed `starter-es`; its answers are unchanged.
+
+## Pinyin over every word on HSK 1 and 2 papers (contract 288)
+
+- **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han
+  character of a stem, choice, bank option, text or label stands in a `{word|reading}` group, which a client draws
+  as the word with its pinyin over it and reads as the plain word elsewhere; a paper without `pinyin` holds no group.
+  `items.json` cases may set `pinyin` and gain the valid and refused cases.
+## The Korean course; Korean particle, polite-form and number drills (contract 287)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
+- **`drills/drills.json`** (#209, Korean plan K19): `registry` adds `particles`, `polite-forms` and `number-readings`,
+  so a server counts their answers as activity (`events/activity.json`: one `count` rule each, feature `practice`) and
+  `notebook/notebook.json` groups them (`particles` and `polite-forms` grammar, `number-readings` words). Item keys:
+  `<frame id>:<noun>` (`eat:사과`), `<dictionary form>:<tense>` (`먹다:past`), `<counter>:<number>` (`개:3`). Each
+  answer is mode `choose`, grade 3 or 1, with `given`.
+- **`languages/profiles.json`, `ko`**: `grammarDrills` lists the three, so the Practice page shows them for a Korean
+  workspace. Their items come from the project's drill data (`grammarData/ko.json`), not from the learner's cards.
+
+## Lithuanian Starter words, interface and explanation language (contract 286)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  word with its accent marks (the entry's `stress` reading), or the written word where the dictionary has none. Two new
+  histories cover it. The server's Starter sets gain `starter-lt` (148 words, each naming its `lt-words` or
+  `lt-words-ai` entry by key).
+- **`journal/entries.json`**: `explanationLanguages` gains `lt` (Lithuanian, #206), so the journal's AI can explain in
+  Lithuanian; `interfaceLanguages` gains `lt`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ko", "lt", "ms", "zh-Hans"]`). A browser asking for `lt-LT` gets Lithuanian.
+
+## Malay grammar drills (contract 285)
+
+- **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a
+  sentence) and `classifiers` (a Malay noun's counting word), in `registry` (`drills.json`), Go `drills.IDs` and the
+  web's `DRILL_IDS`; their `drill.<id>` activity rules (`events/activity.json`) and notebook groups (`affixes`
+  grammar, `classifiers` words, `notebook/notebook.json`).
+- **Profiles** (`languages/profiles.json`): `ms` lists `grammarDrills` `affixes` and `classifiers`.
+
+## Specialised courses (contract 284)
+
+- **Course packs** (`courses/README.md`, The pack; `courses/pack.json`): `course.json` may carry `kind` (`base`, the
+  default, or `special`: a specialised course with only sections without a level, so no levels, placement or section
+  exams), `about` (its one line, a title in the interface languages) and `mark` (a short word of at most 24 bytes, no
+  control characters, shown on its card while it has no picture). A unit of a section without a level may list its own
+  `words` (a written form or `form|reading`, at most 40, each spelling once in the course); listed words in a levelled
+  section are refused. New valid and refused cases.
+- **The fill** (`courses/README.md`, Listed words; `courses/fill.json`): listed words fill their unit in the listed
+  order with `source.kind: "listed"`, are never candidates of a level, and a spelling in no dictionary (or with a
+  reading its entry does not have) is unplaced with the reason `not-in-dictionary`. The input gains `listed`. Two new
+  cases.
+- **Course list** (`GET /api/courses`): each course gains `kind`, `about` and `mark`; a client reads a missing `kind`
+  as `base`.
+
+## JLPT N2–N5 exam types and scores (contract 283)
+
+- **Exam packs** (`exam-packs/README.md`, Question types): new `vocab` types `orthography` (a word underlined in kana,
+  `__…__`; the choices are kanji spellings) and `word-formation` (one gap `（　　）` for a prefix, suffix or compound part),
+  in exam order after `kanji-reading`. `items.json` gains their valid and refused cases.
+- **JLPT scores per level** (`exam-packs/README.md`, Scores): the pass mark follows the pack's level (the real one of
+  180 scaled to 120 and rounded up: N1 67, N2 60, N3 64, N4 60, N5 54). N1–N3: one part at half, rounded up; at N4 and N5
+  language knowledge and reading are one section out of 120, and a one-part exam is on that scale at the full mark. An
+  exam with no questions in one part counts as one part at every level (`partOnly`).
+
+## Single characters and Malay learner test (contract 282)
+
+- **Character companions** (`cards/README.md`, `deck-session.json`): a character vocab card (`entryKind: "character"`,
+  a Chinese word written with one character such as 是) gets sentence, tone and the opt-in cloze companions as a word
+  does; writing still only from the learner day after its first review; never reverse, listening, dictation or
+  speaking. The server's eligibility rules are unchanged (they already allowed these).
+- **Sentence packs** (Data pack format): a group may carry `"kind": "character"` and is then filed under the character
+  entry of its word; another kind is refused. The bundled `zh-sentences-tatoeba-chars` uses it.
+- **Text import headings** (`library/import.json`): besides 第…章, "Chapter n" and Markdown headings, a line that is
+  only "Kapitel", "Capítulo", "Глава", "Bab", "Skyrius" or "Poglavlje" with a number (Roman numerals in capitals),
+  optionally followed by a colon and a title ("Kapitel 7: Der Anfang"), "n skyrius", or 제n장, starts a chapter;
+  the whole line is its title. New fixture cases.
+
+## Conjugation in the table languages (contract 281)
+
+- **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill
+  `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
+  `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
+  the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+
+## Graded readers in word languages: German, Russian, Portuguese and Malay (contract 280)
+
+- **`graded/format.json`**: a file of a word language (a language whose profile has `segmentation: spaces`) writes its
+  paragraphs in the language's own script: digits and letters outside its script are refused (Chinese and Japanese
+  keep refusing Latin letters and digits); a gloss `reading` may be empty; new cases: a valid German file with an
+  empty reading, a valid Russian file, German digits, Russian Latin letters, German Han characters.
+- **`graded/catalogue.json`**: the catalogue lists `de`, `ms`, `pt` and `ru` texts beside `ja` and `zh`; a word
+  language's `length` counts words (letters for Chinese and Japanese). New entries: `de-a1-new-flat`, `ru-a1-hello`.
+
+## HSK 4 sentences into a passage (contract 279)
+
+- **Exam packs** (`exam-packs/README.md`): new reading type `passage-sentences`, a bank item with a `passage` whose
+  texts number their blanks `[1]` … `[n]`, one question per blank in order, each answering with a different bank
+  option; its questions' stems may be empty. `items.json` gains its valid and refused cases. The `exam` event keeps
+  such an item's texts and bank as it keeps the others'.
+
+## German grammar explained in English: a course lesson's own explanation language (contract 278)
+
+- **`courses/fill.json`**: a grammar lesson of the filled course carries `explained`, the language the named lesson is
+  explained in, when the lesson is installed and its pack is not explained in English (de-course names de-grammar-hr, explained in
+  Croatian, and lists the English de-grammar-en in `in`); absent means English. A client reads it as the named
+  lesson's language when it picks the lesson of the workspace's explanation language. New case: "grammar explained in
+  another language than English"; the fill input gains `explained` (pack id → language).
+
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 277)
+
+- **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
+  from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
+  0.40): the labelling agent's suggestion, which no teacher agent has reviewed yet; `by` names the labeller. A new
+  `files` case pins both. The server embeds `labels/ko.json`: the 11,613 beginner and intermediate entries of
+  `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
+  fills its units by theme. No route's answer changes shape.
+
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
+
+## Learner-test choices (contract 275)
+
+- **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
+  course lesson: from the latest `lesson-started` of the same lesson (course, unit, lesson) after its previous finish
+  to the `lesson-finished`, at most 30 minutes, on the learner day of the finish; a finish without a start counts
+  nothing. New fixture case. Friends' goal amounts, shared week minutes, the shared goal's days (`friends/`), the
+  group board's minutes (`group-board/`), the weekly summary's study time (`weekly/`) and Stats' "studied this month"
+  (`stats/`) follow it.
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`**: deletes only a workspace with no name, no settings and no row in any
+  table of its delete rules but the derived ones (search index, reminder snapshot); otherwise 409 with the new error
+  `not_empty` (`auth/errors.json`), and nothing is deleted.
+- **Workspace settings** (`settings/`): new key `setupStart` (boolean): Setup acted on where the learner starts; Home's
+  start offer then leaves out "Find my level first" and "I know some already".
+
+## HSK practice exams (contract 274)
+
+- **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types
+  together, sections in their usual order; an `hsk` paper holds only reading and writing, a `jlpt` paper no writing).
+  exam.json is read to its exact shape: no null member, member names spelled exactly. New section `writing` and
+  question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
+  bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
+  answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
+- **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
+  questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
+- **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
+
+## Korean in the Reader, Korean Starter words (contract 273)
+
+- **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
+  Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
+  endings taken off), and the translation exercises' AI review is written for Korean.
+- **Starter stages for Korean** (`starter/stages.json`, #209, Korean plan K15): the profile `ko` with Russian's
+  thresholds `[0, 2, 4]` (the picture and the word, then the word with the picture as a hint, then the normal card).
+  The front's main text is the written word; its annotation is the entry's standard pronunciation (`pron`) in brackets
+  below the word where it differs from the spelling (`koFronts`: 학교 [학꾜]; a word that sounds as written or has no
+  pronunciation stands alone); no romanisation. `starterProfile` gives `ko` for a Korean workspace, so the Starter
+  offer, the Settings section and the Starter deck `d-starter-ko` appear there. Three Korean histories.
+- `GET /api/starter-sets` lists the new set `starter-ko` (153 words named by `ko-words` key, `krdict:<id>`); its
+  answers are unchanged.
+
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
+
+- **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
+  true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
+  the object pronouns Spanish joins to a verb (me, te, se, nos, os, lo, la, los, las, le, les: `pronoun`). A lookup of
+  a verb with pronouns joined (dámelo, levantarse, diciéndole) gives the verb with the chain `pronoun me`, `pronoun
+  lo` before the form's reason, then each pronoun as a part with the reason `attached pronoun`
+  (`lemma/README.md`, "Spanish enclitic pronouns"). The lookup answer's shape is unchanged.
+
+- **A bundled `es-course`** (#207, Spanish plan S7): the course list (`GET /api/courses`) can now hold a Spanish course,
+  with a start section whose units open `es-grammar`'s sounds lessons and level sections filled from `es-levels`. The
+  course format and the answers are unchanged; a client shows it as any other course.
+- **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
+  true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
+  `["genders", "plurals", "verb-forms"]` (#207, Spanish plan S6).
+- **`drills/README.md`, "Grammar drills"**: Spanish's drill data (`grammarData/es.json`: el, los; la, las; the
+  present, preterite and imperfect with a frame for each of the six persons, vosotros included) read by the parser it
+  shares with Portuguese; `genders` asks el or la and never a feminine noun whose IPA begins with a stressed a (el
+  agua); `plurals` asks a noun ending in a consonant whose plural changes a letter or an accent, with the -es and -s
+  forms of the word with and without its accents (and -ces for -z) as the other choices; `verb-forms` asks six persons.
+  The drill ids and events are unchanged.
+- `GET /api/starter-sets` lists the new set `starter-es` (151 words of the Spanish of Spain named by `es-words` key,
+  #207); its answers are unchanged. Spanish has no Starter profile yet (`starter/README.md`), so no Starter deck or
+  Starter mode appears for it.
+- **`topics/`** (`README.md`): Spanish labels (`labels/es.json`) are keyed to `es-words` entries like the Portuguese
+  ones; review `disputed` (0.50) also marks a word no teacher has read yet, with `by` naming only the labeller.
+- **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
+  `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
+  and Latin America deck in pairs. No change to the routes or the format.
+
+## Lithuanian tables and forms (contract 271)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
+
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
+
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
+
+## Practice exams (contract 268)
+
+- **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with
+  their paper, `GET /api/exam-packs/{id}` serves a pack's items with their answers, `POST /api/exam-packs/words`
+  resolves a report's words against the dictionaries, and `POST /api/exams/tutor` writes the AI tutor's note.
+- **Two new study events** (`events/README.md`): `exam`, a handed-in practice exam with a copy of its questions and
+  the answers (`exam-packs/README.md`, Exams), which counts one point under `practice` in activity
+  (`events/activity.json`); and `exam.note`, the tutor's note on one exam, which counts nothing.
+
+## Lithuanian: profile and accent marks (contract 267)
+
+- **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented
+  spelling written in the word), `folding: ["accents", "diacritics"]`, gender from the `grammar` attr, word counts.
+- **New fixture `languages/accents.json`**: the Lithuanian acute, grave and tilde (and the dot an accented i keeps)
+  are stripped for search and typed answers (`accents` folding); an accented spelling's marks are written into the
+  word as `stress.json`'s apply does, now with the mark the spelling writes (acute, grave or tilde), not only U+0301.
+- **`languages/diacritics.json`**: `strip` also removes the ogonek, caron, dot above and macron (ą č ė ū), so a
+  Lithuanian form's search key folds them (zmogus finds žmogus); Portuguese keys are unchanged.
+
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
+
+- **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
+  rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
+  syllables), the stem predicate `lastIn` (the stem's last code point is in a script) and the scripts `jamo-vowel` and
+  `jamo-final`. A format-2 table that uses any of them is refused; an engine of format 2 keeps its bundled copy of a
+  format-3 table (`parse.json` and `budget.json` gain cases).
+- **New `lemma/ko.json`**: decomposition and composition cases and Korean deinflections derived from the grammar
+  (particles, the polite, past and formal endings, honorific 시, the -아/-어 form of irregular verbs), with the work and
+  candidates of the table on hard words. The table is the bundled `ko-lemma` pack (`plugins/data/ko-lemma/rules.json`,
+  #209, Korean plan K3); Go and the web engine run it unit for unit.
+- **Korean interface** (`journal/entries.json` `interfaceLanguages`, `i18n/README.md`): `ko` is an interface
+  language (web catalogue, mails, Android widget and first-run screen).
+- **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
+  romanisation), `folding` `["hangul"]`, `compounds` false (#209, Korean plan K1).
+- **New `languages/hangul.json`**: syllable blocks and their jamo, initial consonants, batchim, NFC, the Revised
+  Romanization (only search reads it: owner answer Q3 b), a form's and a query's search key, initial-consonant queries.
+- **`GET /api/search` and the device search** (`offline/search.json`): in Korean the query is read in NFC; a query in
+  Latin letters finds the forms whose Revised Romanization it is or begins (`saram` and `sar` find 사람; the server
+  keeps the key in `forms.fold`, the device in its form index), and an initial-consonant query, also mixed with
+  syllables, finds the forms that begin with syllables of those initials (`ㅅㄹ` and `사ㄹ` find 사랑), after the
+  spellings. The answer's shape is unchanged. A Korean dictionary kept on a device needs installing again to be found
+  these ways (no Korean dictionary has shipped yet).
+- **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
+  romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## Malay interface and explanation language (contract 265)
+
+- **`journal/entries.json`**: `explanationLanguages` gains `ms` (Malay, #210), so the journal's AI can explain in
+  Malay; `interfaceLanguages` gains `ms`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`). A browser asking for `ms-MY` gets Malay; Indonesian (`id`) still
+  gets English.
+
+## Exam packs (contract 264)
+
+- **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture
+  `exam-packs/items.json`; `packages/pack-types.json` gains the row): practice-exam questions for one level of one
+  language (#659, bundled `ja-exam-n1`), single questions and texts with their questions, each tagged with its question
+  type and optionally the word or grammar lesson it tests, and the paper the level's exam follows. An administrator
+  may upload one; the pack lists and the licence pages show it like any other. No route reads it yet.
+
+## Spanish search ignores accents (contract 263)
+
+- **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and
+  `compounds` false. Search ignores accents, the diaeresis and the tilde of ñ (`languages/diacritics.json`: árbol is
+  `arbol`, niño `nino`), after the forms as typed (`offline/search.json`: `ano` lists *ano* before *año*); migration
+  147 gives the Spanish forms already stored their key. Typed answers take a slip of marks as right with a correction
+  unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
+  wrong). The answers' shapes are unchanged.
+
+## A Malay language profile (contract 264)
+
+- **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
+  (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
+  (`id`) keeps the fallback profile. Clients that copy the table add the profile; nothing else changes.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

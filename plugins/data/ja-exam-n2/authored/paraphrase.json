@@ -1,0 +1,1842 @@
+[
+	{
+		"id": "n2-paraphrase-0001",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "会場に着いたときには、コンサートは__すでに__始まっていた。",
+		"choices": [
+			"ちょうど",
+			"予定どおり",
+			"もう",
+			"やっと"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "すでに: already, the same as もう here. ちょうど (just then) and 予定どおり (as scheduled) describe the timing differently, and やっと (at last) adds that someone had been waiting; none means already.",
+			"ja": "「すでに」は、ある時点より前にそうなっているという意味で、「もう」と同じである。「ちょうど」はその時にぴったり合うこと、「予定どおり」は予定と同じこと、「やっと」は長く待った後でという意味で、どれも「すでに」とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "既に",
+				"reading": "すでに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0002",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この交差点では、__しばしば__事故が起きている。",
+		"choices": [
+			"夜になると",
+			"最近になって",
+			"まれに",
+			"何度も"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しばしば: often, again and again, so 何度も. まれに (rarely) is the opposite, and 夜になると (at night) and 最近になって (only recently) say when the accidents happen, not how often.",
+			"ja": "「しばしば」は同じことが何度も起こる様子を表し、「何度も」と同じ意味である。「まれに」はめったにないという反対の意味、「夜になると」「最近になって」は時を表すだけで、回数の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しばしば",
+				"reading": "しばしば"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0003",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "インターネットで読んだその記事の内容は、__でたらめだった__。",
+		"choices": [
+			"古かった",
+			"難しかった",
+			"短かった",
+			"本当ではなかった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "でたらめ: made up and untrue, so 本当ではなかった. An article that is old (古い), difficult (難しい) or short (短い) may still be accurate; none of them says the content was false.",
+			"ja": "「でたらめ」は、根拠がなくいいかげんで、本当ではないことを言う。「古かった」「難しかった」「短かった」記事でも内容が正しいことはあり、どれも「でたらめ」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "でたらめ",
+				"reading": "でたらめ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0004",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "試験に落ちたことを、いつまでも__くよくよしても__仕方がない。",
+		"choices": [
+			"気にして悩んでも",
+			"人に話しても",
+			"腹を立てても",
+			"泣いても"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "くよくよする: to keep worrying and brooding over something that is past, so 気にして悩んでも. Telling people (人に話す), getting angry (腹を立てる) and crying (泣く) are other reactions to failing, but none of them is brooding.",
+			"ja": "「くよくよする」は、済んだことをいつまでも気にして悩む様子で、「気にして悩んでも」が最も近い。「人に話す」「腹を立てる」「泣く」も失敗したときの反応だが、思い悩むことは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "くよくよ",
+				"reading": "くよくよ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0005",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "このあたりは暗いので、夜一人で歩くときは__用心した__ほうがいい。",
+		"choices": [
+			"急いだ",
+			"静かにした",
+			"気をつけた",
+			"明かりをつけた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "用心する: to be careful, take precautions, so 気をつける. Hurrying (急ぐ), being quiet (静かにする) and turning on a light (明かりをつける) are particular actions, not the general meaning of being on one's guard.",
+			"ja": "「用心する」は、悪いことが起こらないように注意すること。「気をつける」が最も近い。「急ぐ」「静かにする」「明かりをつける」は具体的な行動の一つで、注意するという意味そのものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "用心",
+				"reading": "ようじん"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0006",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "急な用事ができたので、ホテルの予約を__取り消した__。",
+		"choices": [
+			"変更した",
+			"キャンセルした",
+			"確認した",
+			"延長した"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "取り消す: to cancel, so キャンセルした. Changing the booking (変更する) or extending it (延長する) keeps it in place, and checking it (確認する) does nothing to it; only キャンセル makes the booking disappear.",
+			"ja": "「取り消す」は、一度決めたことをなかったことにするという意味で、「キャンセルした」と同じである。「変更した」「延長した」は予約を残したまま内容を変えることで、「確認した」は予約を確かめるだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り消す",
+				"reading": "とりけす"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0007",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "朝から一日中歩き回ったので、もう__くたくた__だ。",
+		"choices": [
+			"おなかがすいている",
+			"足が痛い",
+			"とても疲れている",
+			"眠い"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "くたくた: completely worn out, so とても疲れている. Being hungry, having sore feet or being sleepy can follow a long walk, but くたくた names only the exhaustion.",
+			"ja": "「くたくた」は、ひどく疲れて力がない様子で、「とても疲れている」と同じ意味。空腹、足の痛み、眠さは長く歩いた結果として起こりうるが、「くたくた」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "くたくた",
+				"reading": "くたくた"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0008",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "妹は__地味な__服が好きで、明るい色の服はほとんど着ない。",
+		"choices": [
+			"高価な",
+			"動きやすい",
+			"目立たない",
+			"流行の"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "地味な: plain, not showy, so 目立たない; the sentence contrasts it with bright colours. Expensive (高価な), easy to move in (動きやすい) and fashionable (流行の) say nothing about being plain.",
+			"ja": "「地味な」は、色や形が目立たず落ち着いている様子で、明るい色と対比されている。「高価な」「動きやすい」「流行の」は、目立つかどうかとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "地味",
+				"reading": "じみ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0009",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "明日の午後、取引先の担当者と新しい企画の__打ち合わせ__がある。",
+		"choices": [
+			"話し合い",
+			"食事会",
+			"契約",
+			"発表会"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "打ち合わせ: a meeting to talk over and settle details in advance, so 話し合い. A dinner (食事会), a contract (契約) and a presentation (発表会) are different events.",
+			"ja": "「打ち合わせ」は、物事を進める前に相手と相談して決めておくこと。「話し合い」が最も近い。「食事会」「契約」「発表会」は別の行事や行為である。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち合わせ",
+				"reading": "うちあわせ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0010",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅のホームで、__たまたま__高校時代の友人に会った。",
+		"choices": [
+			"久しぶりに",
+			"約束どおり",
+			"偶然",
+			"何度も"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たまたま: by chance, so 偶然. 約束どおり (as arranged) is the opposite; 久しぶりに (after a long time) and 何度も (many times) say nothing about chance.",
+			"ja": "「たまたま」は、予定していなかったのに起こる様子で、「偶然」と同じ意味。「約束どおり」は反対の意味で、「久しぶりに」「何度も」は偶然かどうかを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "たまたま",
+				"reading": "たまたま"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0011",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "兄から借りたシャツは、私には__ぶかぶか__だった。",
+		"choices": [
+			"小さすぎた",
+			"大きすぎた",
+			"派手すぎた",
+			"古すぎた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぶかぶか: much too big and loose, so 大きすぎた. 小さすぎた is the opposite, and too loud (派手すぎた) or too old (古すぎた) are not about size.",
+			"ja": "「ぶかぶか」は、服や靴が体より大きすぎて合わない様子。「小さすぎた」は反対の意味で、「派手すぎた」「古すぎた」は大きさとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぶかぶか",
+				"reading": "ぶかぶか"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0012",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この件について、__至急__ご連絡ください。",
+		"choices": [
+			"必ず",
+			"直接",
+			"後ほど",
+			"できるだけ早く"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "至急: urgently, as soon as possible, so できるだけ早く. 必ず (without fail) and 直接 (in person) do not mean quickly, and 後ほど (later) is close to the opposite.",
+			"ja": "「至急」は、非常に急いで、という意味で「できるだけ早く」に近い。「必ず」「直接」は速さを表さず、「後ほど」はむしろ反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "至急",
+				"reading": "しきゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0013",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "台風で花火大会が中止になったのは、__やむを得ない__。",
+		"choices": [
+			"残念だ",
+			"しかたがない",
+			"予想外だ",
+			"問題だ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "やむを得ない: it cannot be helped, so しかたがない. 残念だ (a pity) is a feeling and does not say that nothing could be done; 予想外だ (unexpected) and 問題だ (a problem) mean something else.",
+			"ja": "「やむを得ない」は、ほかに方法がなく、そうするしかないという意味で「しかたがない」と同じ。「残念だ」は気持ちを表すだけで、避けられないという意味はない。「予想外だ」「問題だ」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "やむを得ない",
+				"reading": "やむをえない"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0014",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "人の家で勝手に冷蔵庫を開けるなんて、__ずうずうしい__人だ。",
+		"choices": [
+			"遠慮がない",
+			"だらしない",
+			"落ち着きがない",
+			"気が弱い"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ずうずうしい: shameless, acting without any consideration for others, so 遠慮がない. だらしない means sloppy or untidy, 落ち着きがない restless, and 気が弱い timid, which is nearly the opposite.",
+			"ja": "「ずうずうしい」は、他人への遠慮がなく、自分勝手にふるまう様子。「だらしない」はきちんとしていないこと、「落ち着きがない」はじっとしていないこと、「気が弱い」はむしろ反対の性格である。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずうずうしい",
+				"reading": "ずうずうしい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0015",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "工事は来月の末には終わる__見込み__だ。",
+		"choices": [
+			"必要",
+			"予定",
+			"約束",
+			"責任"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "見込み: an expectation of what will probably happen, so here 予定 (it is planned and expected to end). 必要 (need), 約束 (promise) and 責任 (responsibility) do not express what is expected to happen.",
+			"ja": "「見込み」は、将来こうなるだろうという予想のことで、ここでは「予定」が最も近い。「必要」「約束」「責任」は、将来の予想を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見込み",
+				"reading": "みこみ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0016",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "テストが終わったら、自分の答えを解答と__照らし合わせて__みよう。",
+		"choices": [
+			"比べて確かめて",
+			"書き写して",
+			"声に出して読んで",
+			"先生に見せて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "照らし合わせる: to check by comparing one thing with another, so 比べて確かめて. Copying (書き写す), reading aloud (声に出して読む) and showing the teacher (先生に見せる) do not involve comparing two things.",
+			"ja": "「照らし合わせる」は、二つのものを比べて、合っているかどうか確かめること。「書き写す」「声に出して読む」「先生に見せる」は、比べるという意味を含まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "照らし合わせる",
+				"reading": "てらしあわせる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0017",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "部長の発言の__意図__がよくわからない。",
+		"choices": [
+			"内容",
+			"根拠",
+			"結論",
+			"ねらい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "意図: what one means to achieve, the intention behind something, so ねらい. 内容 is what was said, 根拠 the grounds for it and 結論 the conclusion; one can understand all of these and still not see why it was said.",
+			"ja": "「意図」は、何かをしようとする考えや目的のことで、「ねらい」が最も近い。「内容」は話の中身、「根拠」は理由となる事実、「結論」は最後の考えで、発言の目的とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "意図",
+				"reading": "いと"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0018",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "新しいカメラを買ったので、__さっそく__使ってみた。",
+		"choices": [
+			"すぐに",
+			"大切に",
+			"試しに",
+			"何度も"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "さっそく: right away, without delay, so すぐに. 試しに (as a trial) fits 使ってみた well but says why, not when; 大切に (carefully) and 何度も (many times) are also different.",
+			"ja": "「さっそく」は、時間をおかずにすぐという意味で、「すぐに」が同じ意味である。「試しに」は「使ってみた」と合うが、ためすという目的を表し、時間の早さは表さない。「大切に」「何度も」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "早速",
+				"reading": "さっそく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0019",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この手紙を送った人に、何か__心当たり__はありますか。",
+		"choices": [
+			"証拠",
+			"興味",
+			"思い当たること",
+			"不安"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "心当たり: an idea of who or what it might be, so 思い当たること. 証拠 (proof) is something definite, not a guess, and 興味 (interest) and 不安 (worry) mean something else.",
+			"ja": "「心当たり」は、それについて思い当たることがあるという意味。「証拠」は確かな事実で、思い当たるという意味ではない。「興味」「不安」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "心当たり",
+				"reading": "こころあたり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0020",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ここ数か月で、景気が少しずつ__回復して__きた。",
+		"choices": [
+			"悪くなって",
+			"よくなって",
+			"変わって",
+			"遅れて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "回復する: to recover, get back to a good state, so よくなって. 悪くなって is the opposite, 変わって (change) does not say in which direction, and 遅れて (fall behind) does not fit.",
+			"ja": "「回復する」は、悪くなったものがもとのよい状態に戻ること。「悪くなる」は反対の意味、「変わる」はよくなるか悪くなるかを表さず、「遅れる」は意味が合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "回復",
+				"reading": "かいふく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0021",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "時間がないので、細かい説明は__省きます__。",
+		"choices": [
+			"後でします",
+			"詳しくします",
+			"紙に書きます",
+			"しません"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "省く: to leave out, omit, so しません. 後でします (do it later) and 紙に書きます (put it on paper) still give the explanation, and 詳しくします (make it detailed) is the opposite.",
+			"ja": "「省く」は、一部を取り除いて行わないこと。「後でします」「紙に書きます」は説明自体はするので意味が違い、「詳しくします」は反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "省く",
+				"reading": "はぶく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0022",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "掃除をみんなに任せて自分だけ休むなんて、彼は__ずるい__。",
+		"choices": [
+			"気が弱い",
+			"自分だけ得をしようとする",
+			"疲れている",
+			"まじめだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ずるい: unfair, trying to gain something for oneself at others’ expense, as by leaving the cleaning to everyone else. 気が弱い is timid, 疲れている only says he is tired, and まじめだ (serious, diligent) is the opposite.",
+			"ja": "「ずるい」は、自分だけ得をしようとして不公平なことをする様子で、「自分だけ得をしようとする」が同じ意味である。「気が弱い」は自信がない性格、「疲れている」は体の状態を言うだけで、「まじめだ」は反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずるい",
+				"reading": "ずるい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0023",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅で、十年ぶりに昔の友達に__ばったり__会った。",
+		"choices": [
+			"約束どおり",
+			"うれしそうに",
+			"偶然",
+			"急いで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ばったり会う: to run into someone by chance, so 偶然. 約束どおり (as arranged) is the opposite, and うれしそうに (happily) and 急いで (in a hurry) describe how, not that the meeting was unplanned.",
+			"ja": "「ばったり会う」は、思いがけず人に会うことで、「偶然」と同じ意味である。「約束どおり」は前から決めていたという反対の意味で、「うれしそうに」「急いで」は会い方の様子を表すだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "ばったり",
+				"reading": "ばったり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0024",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "急いで会場に着いたが、会議は__とっくに__終わっていた。",
+		"choices": [
+			"ずっと前に",
+			"ちょうど今",
+			"もうすぐ",
+			"予定どおり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "とっくに: long ago, much earlier, so ずっと前に. ちょうど今 (just now) and もうすぐ (soon) are the opposite in time, and 予定どおり (as planned) says nothing about when.",
+			"ja": "「とっくに」は、ずっと前に、すでに、という意味。「ちょうど今」「もうすぐ」は時間が逆で、「予定どおり」はいつ終わったかを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "とっくに",
+				"reading": "とっくに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0025",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この地域は水が__乏しく__、農業をするのが難しい。",
+		"choices": [
+			"汚く",
+			"少なく",
+			"冷たく",
+			"高く"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "乏しい: scarce, in short supply, so 少なく. Dirty (汚く), cold (冷たく) or expensive (高く) water could also make farming hard, but none of them means there is too little of it.",
+			"ja": "「乏しい」は、足りないほど少ないという意味で、「少なく」が最も近い。水が「汚い」「冷たい」「高い」ことも農業を難しくする理由になりうるが、量が足りないことは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "乏しい",
+				"reading": "とぼしい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0026",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "目覚まし時計が鳴らず、__慌てて__家を飛び出した。",
+		"choices": [
+			"黙って",
+			"怒って",
+			"急いで",
+			"迷って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "慌てて: in a hurry and flustered, so 急いで. Leaving silently (黙って), angrily (怒って) or after hesitating (迷って) does not fit someone whose alarm did not ring.",
+			"ja": "「慌てて」は、時間がなく落ち着きを失って急ぐ様子で、「急いで」が最も近い。「黙って」「怒って」「迷って」は、寝坊して急ぐ様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "慌てる",
+				"reading": "あわてる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0027",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "先生に出す前に、レポートを__見直した__。",
+		"choices": [
+			"書き直した",
+			"印刷した",
+			"友だちに見せた",
+			"もう一度確認した"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "見直す: to look over again to check, so もう一度確認した. 書き直した (rewrote) may follow a check but is a different act, and printing (印刷する) or showing a friend (友だちに見せる) is not checking.",
+			"ja": "「見直す」は、間違いがないかもう一度よく見ることで、「もう一度確認した」と同じ意味。「書き直した」は確認した後にすることがあるが、別の行為である。「印刷した」「友だちに見せた」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見直す",
+				"reading": "みなおす"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0028",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "空が暗くなってきたから、__おそらく__午後は雨だろう。",
+		"choices": [
+			"必ず",
+			"たぶん",
+			"ときどき",
+			"一日中"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "おそらく: probably, a guess that goes with だろう, so たぶん. 必ず (certainly) is too sure for a guess from the sky, and ときどき (now and then) and 一日中 (all day) say how the rain falls, not how likely it is.",
+			"ja": "「おそらく」は「たぶん」と同じく、そうなる可能性が高いと推量する言葉で、「だろう」とよく一緒に使う。「必ず」は確実だという意味で強すぎ、「ときどき」「一日中」は雨の降り方を表すだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "恐らく",
+				"reading": "おそらく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0029",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "このスープは味が薄くて、少し__物足りない__。",
+		"choices": [
+			"飲みにくい",
+			"満足できない",
+			"体に悪い",
+			"量が少ない"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "物足りない: not quite satisfying, something is missing, so 満足できない; here it is the weak taste. 量が少ない (too little) misreads 足りない literally, and 飲みにくい (hard to drink) and 体に悪い (unhealthy) mean something else.",
+			"ja": "「物足りない」は、何かが足りなくて満足できないという意味で、ここでは味の薄さが原因である。「量が少ない」は「足りない」を文字どおりに読んだ誤り。「飲みにくい」「体に悪い」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "物足りない",
+				"reading": "ものたりない"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0030",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__いったん__家に帰って着替えてから、また出かけます。",
+		"choices": [
+			"すぐに",
+			"急いで",
+			"必ず",
+			"一度"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いったん: once, for a short while before doing something else, so 一度. すぐに (right away), 急いで (in a hurry) and 必ず (without fail) fit the sentence but do not mean going home for a while in between.",
+			"ja": "「いったん」は、次のことをする前に一度、という意味。「すぐに」「急いで」「必ず」も文には入るが、一度区切るという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "いったん",
+				"reading": "いったん"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0031",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼は人に気を使って、なかなか__本音__を言わない。",
+		"choices": [
+			"本当の気持ち",
+			"自分の名前",
+			"人の悪口",
+			"お礼の言葉"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "本音: one's true feelings, so 本当の気持ち; he hides them because he worries about others. 自分の名前 (his name), 人の悪口 (bad things about others) and お礼の言葉 (words of thanks) are not what 本音 means.",
+			"ja": "「本音」は、表には出さない本当の気持ちのこと。人に気を使うので言わない、という文に合う。「自分の名前」「人の悪口」「お礼の言葉」は「本音」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "本音",
+				"reading": "ほんね"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0032",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "このアプリを使えば、スマホで__手軽に__写真を編集できる。",
+		"choices": [
+			"安全に",
+			"きれいに",
+			"簡単に",
+			"無料で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手軽に: easily, without trouble, so 簡単に. Safely (安全に), beautifully (きれいに) and free of charge (無料で) are other good points an app may have, but not what 手軽 means.",
+			"ja": "「手軽に」は、手間がかからず簡単に、という意味。「安全に」「きれいに」「無料で」はアプリの別の長所で、「手軽」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手軽",
+				"reading": "てがる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0033",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "山登りには、水と地図が__欠かせない__。",
+		"choices": [
+			"役に立たない",
+			"少しでいい",
+			"なくてはならない",
+			"手に入りにくい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "欠かせない: indispensable, so なくてはならない. 役に立たない (useless) and 少しでいい (a little is enough) point the other way, and 手に入りにくい (hard to get) is about availability.",
+			"ja": "「欠かせない」は、それがないと困る、という意味で「なくてはならない」と同じ。「役に立たない」「少しでいい」は反対の方向の意味で、「手に入りにくい」は手に入るかどうかのことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "欠かせない",
+				"reading": "かかせない"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0034",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "父はパソコンの画面を見ながら、「困ったな」と__つぶやいた__。",
+		"choices": [
+			"大きな声で叫んだ",
+			"何度も言った",
+			"笑いながら言った",
+			"小さな声で言った"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "つぶやく: to mutter, say something quietly, often to oneself, so 小さな声で言った. 大きな声で叫んだ (shouted) is the opposite, and saying it many times (何度も) or laughing (笑いながら) is not part of the meaning.",
+			"ja": "「つぶやく」は、小さな声でひとりごとのように言うこと。「大きな声で叫んだ」は反対の意味で、「何度も」「笑いながら」は「つぶやく」の意味に含まれない。"
+		},
+		"tests": {
+			"word": {
+				"form": "つぶやく",
+				"reading": "つぶやく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0035",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼は__ひそかに__留学の準備を進めていた。",
+		"choices": [
+			"人に知られないように",
+			"急いで",
+			"一人で",
+			"楽しそうに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひそかに: secretly, without letting others know. Doing it alone (一人で) is not the same as keeping it secret, and in a hurry (急いで) and happily (楽しそうに) are unrelated.",
+			"ja": "「ひそかに」は、人に知られないようにこっそりするという意味である。「一人で」は人の助けを借りないことで、秘密にすることとは違う。「急いで」「楽しそうに」も意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "密か",
+				"reading": "ひそか"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0036",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "初めての職場のやり方に、最初は__とまどった__。",
+		"choices": [
+			"どうしたらいいか分からなかった",
+			"がっかりした",
+			"疲れた",
+			"すぐに慣れた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "戸惑う: to be at a loss, not knowing what to do in an unfamiliar situation. がっかりする is to be disappointed and 疲れる is to get tired, while すぐに慣れた (got used to it at once) is the opposite.",
+			"ja": "「戸惑う」は、慣れないことに出会って、どうしたらいいか分からなくなることである。「がっかりした」は期待が外れた気持ち、「疲れた」は体の状態で、「すぐに慣れた」は反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "戸惑う",
+				"reading": "とまどう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0037",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ゴールを目指して、選手たちは__懸命に__走った。",
+		"choices": [
+			"楽しそうに",
+			"並んで",
+			"黙って",
+			"全力で"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "懸命に: with all one's strength, so 全力で. Running cheerfully (楽しそうに), side by side (並んで) or in silence (黙って) says nothing about effort.",
+			"ja": "「懸命に」は、力の限りを尽くして、という意味で「全力で」と同じ。「楽しそうに」「並んで」「黙って」は、努力の程度を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "懸命",
+				"reading": "けんめい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0038",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "今朝、駅前の交差点で車とバイクが__衝突した__。",
+		"choices": [
+			"すれ違った",
+			"ぶつかった",
+			"止まった",
+			"並んだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "衝突する: to collide, so ぶつかった. すれ違った (passed each other) means they did not touch, and 止まった (stopped) and 並んだ (stood side by side) describe no accident.",
+			"ja": "「衝突する」は、ものとものが激しくぶつかること。「すれ違った」はぶつからずに通り過ぎることで、「止まった」「並んだ」は事故を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "衝突",
+				"reading": "しょうとつ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0039",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "人を__外見__だけで判断してはいけない。",
+		"choices": [
+			"年齢",
+			"職業",
+			"話し方",
+			"見た目"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "外見: outward appearance, so 見た目. Age (年齢), job (職業) and way of speaking (話し方) are other things people are judged by, but not what 外見 means.",
+			"ja": "「外見」は、外から見た様子のことで、「見た目」と同じ意味。「年齢」「職業」「話し方」も人を判断するときに使われることがあるが、「外見」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "外見",
+				"reading": "がいけん"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0040",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "会場に入れる人数が限られているので、__あらかじめ__予約しておいてください。",
+		"choices": [
+			"前もって",
+			"必ず",
+			"電話で",
+			"一人ずつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "あらかじめ: beforehand, in advance, so 前もって. 必ず (without fail), 電話で (by phone) and 一人ずつ (one person at a time) fit the sentence but do not mean doing it ahead of time.",
+			"ja": "「あらかじめ」は、物事が始まる前に、という意味で「前もって」と同じ。「必ず」「電話で」「一人ずつ」は文には入るが、前に済ませておくという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "あらかじめ",
+				"reading": "あらかじめ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0041",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "三か月かかって、__ようやく__部屋の片付けが終わった。",
+		"choices": [
+			"すぐに",
+			"早くも",
+			"一度に",
+			"やっと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ようやく: finally, after a long time or effort, the same as やっと here. すぐに means immediately, 早くも means sooner than expected, and 一度に means all at once; none says that it took a long time.",
+			"ja": "「ようやく」は長い時間や苦労の後で、という意味で、「やっと」と同じである。「すぐに」は時間をおかずに、「早くも」は思ったより早く、「一度に」はまとめて同時にという意味で、時間がかかったことを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "漸く",
+				"reading": "ようやく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0042",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "祖母は最近、同じことを__たびたび__聞いてくる。",
+		"choices": [
+			"急に",
+			"何度も",
+			"小さな声で",
+			"心配そうに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たびたび: again and again, so 何度も. 急に (suddenly), 小さな声で (in a low voice) and 心配そうに (anxiously) describe how she asks, not how often.",
+			"ja": "「たびたび」は同じことが何回も起こる様子で、「何度も」と同じ意味である。「急に」「小さな声で」「心配そうに」は聞き方や様子を表すだけで、回数の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "度々",
+				"reading": "たびたび"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0043",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "一日中立って仕事をしたので、すっかり__くたびれた__。",
+		"choices": [
+			"飽きた",
+			"落ち込んだ",
+			"慣れた",
+			"疲れた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "くたびれる: to be worn out, so 疲れた. 飽きた means bored with something, 落ち込んだ means feeling down, and 慣れた means used to it; none describes physical tiredness after standing all day.",
+			"ja": "「くたびれる」は体や心がひどく疲れることで、「疲れた」と同じ意味である。「飽きた」はいやになること、「落ち込んだ」は気持ちが沈むこと、「慣れた」は何度もして普通になることで、疲れた意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "くたびれる",
+				"reading": "くたびれる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0044",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "新しい薬が開発されたが、この病気になる人は__依然として__多い。",
+		"choices": [
+			"急に",
+			"前よりずっと",
+			"今も変わらず",
+			"意外にも"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "依然として: still, just as before, so 今も変わらず. 急に means suddenly, 前よりずっと means far more than before, and 意外にも means surprisingly; none says that the situation has not changed.",
+			"ja": "「依然として」は前と同じ状態が続いている様子で、「今も変わらず」と同じ意味である。「急に」は突然、「前よりずっと」は以前より大きく変わったこと、「意外にも」は思っていたのと違うことで、変わらない意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "依然として",
+				"reading": "いぜんとして"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0045",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "隣の家の子どもは、__しょっちゅう__うちに遊びに来る。",
+		"choices": [
+			"よく",
+			"たまに",
+			"一度だけ",
+			"夜遅く"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "しょっちゅう: all the time, very often, the same as よく here. たまに (once in a while) and 一度だけ (only once) are the opposite, and 夜遅く (late at night) says when, not how often.",
+			"ja": "「しょっちゅう」はとてもよく、何回もという意味で、ここでは「よく」と同じである。「たまに」「一度だけ」は回数が少ないことで反対の意味、「夜遅く」は時を表すだけで、回数の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しょっちゅう",
+				"reading": "しょっちゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0046",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "十年前に貸した本を、彼は__いまだに__返してくれない。",
+		"choices": [
+			"今になってもまだ",
+			"もうすぐ",
+			"わざと",
+			"すぐには"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いまだに: even now, still, so 今になってもまだ. もうすぐ means soon, わざと means on purpose, and すぐには means not right away; none says that ten years later the book is still not back.",
+			"ja": "「いまだに」は長い時間がたった今でもまだ、という意味で、「今になってもまだ」と同じである。「もうすぐ」は近いうちに、「わざと」は意図して、「すぐには」は直後にはという意味で、今も続いていることを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "未だに",
+				"reading": "いまだに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0047",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "火災報知器が鳴ったら、__直ちに__建物の外に出てください。",
+		"choices": [
+			"静かに",
+			"必ず",
+			"すぐに",
+			"走って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "直ちに: at once, without delay, so すぐに. 静かに means quietly, 必ず means without fail, and 走って means running; none says that one should act immediately.",
+			"ja": "「直ちに」は時間をおかずにすぐ、という意味で、「すぐに」と同じである。「静かに」は音を立てずに、「必ず」はかならず、「走って」は走る方法を表すだけで、時間をおかない意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "直ちに",
+				"reading": "ただちに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0048",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "うちの犬は__臆病で__、知らない人を見るとすぐに隠れる。",
+		"choices": [
+			"怒りっぽくて",
+			"甘えん坊で",
+			"落ち着きがなくて",
+			"怖がりで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "臆病: timid, easily frightened, so 怖がりで. 怒りっぽい means quick to anger, 甘えん坊 means wanting to be fussed over, and 落ち着きがない means restless; none explains hiding from strangers out of fear.",
+			"ja": "「臆病」はちょっとしたことでもこわがる性格で、「怖がり」と同じ意味である。「怒りっぽい」はすぐ怒ること、「甘えん坊」は人に甘えたがること、「落ち着きがない」はじっとしていないことで、こわがる意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "臆病",
+				"reading": "おくびょう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0049",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼は服装が__だらしない__と、よく上司に注意される。",
+		"choices": [
+			"きちんとしていない",
+			"流行遅れだ",
+			"派手すぎる",
+			"季節に合わない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "だらしない: sloppy, untidy, so きちんとしていない. Clothes that are out of fashion (流行遅れ), too flashy (派手すぎる) or wrong for the season (季節に合わない) may still be neat; none means sloppy.",
+			"ja": "「だらしない」は服装や生活がきちんとしていない様子で、「きちんとしていない」と同じ意味である。「流行遅れだ」「派手すぎる」「季節に合わない」服でも、きちんと着ていることはあり、どれも「だらしない」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "だらしない",
+				"reading": "だらしない"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0050",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "デートに誘ったが、__あっさり__断られてしまった。",
+		"choices": [
+			"丁寧に",
+			"簡単に",
+			"何度も",
+			"意外にも"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "あっさり: easily, without any fuss or hesitation, so 簡単に. 丁寧に means politely, 何度も means many times, and 意外にも means surprisingly; none says that the refusal came quickly and simply.",
+			"ja": "「あっさり」はためらわずに、簡単に物事をする様子で、「簡単に」と同じ意味である。「丁寧に」は礼儀正しく、「何度も」は回数が多いこと、「意外にも」は思っていたのと違うことで、簡単に断る様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "あっさり",
+				"reading": "あっさり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0051",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "毎日同じ話を聞かされて、__うんざりしている__。",
+		"choices": [
+			"慣れている",
+			"いやになっている",
+			"感心している",
+			"驚いている"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "うんざりする: to be fed up, so いやになっている. 慣れている means used to it, 感心している means impressed, and 驚いている means surprised; none expresses being sick of hearing the same story.",
+			"ja": "「うんざりする」は同じことが続いて、すっかりいやになることで、「いやになっている」と同じ意味である。「慣れている」は普通に感じること、「感心している」はりっぱだと思うこと、「驚いている」はびっくりすることで、いやになる意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うんざり",
+				"reading": "うんざり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0052",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "事故の写真を見て、__ぞっとした__。",
+		"choices": [
+			"腹が立った",
+			"悲しくなった",
+			"感動した",
+			"怖くなった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ぞっとする: to shudder with fear or horror, so 怖くなった. 腹が立った means got angry, 悲しくなった means became sad, and 感動した means was moved; none is the cold feeling of fear.",
+			"ja": "「ぞっとする」は恐ろしさで体が冷たくなるように感じることで、「怖くなった」と同じ意味である。「腹が立った」は怒ること、「悲しくなった」は悲しい気持ち、「感動した」は心を動かされることで、恐ろしさは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぞっとする",
+				"reading": "ぞっとする"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0053",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "母に言われて、弟は__しぶしぶ__部屋の掃除を始めた。",
+		"choices": [
+			"いやいや",
+			"急いで",
+			"楽しそうに",
+			"黙って"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "しぶしぶ: reluctantly, so いやいや. 急いで means in a hurry, 楽しそうに means happily, which is the opposite, and 黙って means silently; none says he did not want to clean.",
+			"ja": "「しぶしぶ」は気が進まないまま仕方なくする様子で、「いやいや」と同じ意味である。「急いで」は早く、「楽しそうに」は反対の意味、「黙って」は何も言わずにということで、したくない気持ちは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "渋々",
+				"reading": "しぶしぶ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0054",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "風もないのに、ドアが__ひとりでに__閉まった。",
+		"choices": [
+			"静かに",
+			"大きな音を立てて",
+			"ゆっくり",
+			"自然に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ひとりでに: by itself, without anyone doing anything, so 自然に. 静かに (quietly), 大きな音を立てて (with a bang) and ゆっくり (slowly) describe how the door closed, not that nobody closed it.",
+			"ja": "「ひとりでに」はだれも何もしないのに自然にそうなる様子で、「自然に」と同じ意味である。「静かに」「大きな音を立てて」「ゆっくり」は閉まり方を表すだけで、だれも閉めていないという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ひとりでに",
+				"reading": "ひとりでに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0055",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼の考えは__ありふれた__もので、新しさが感じられない。",
+		"choices": [
+			"分かりにくい",
+			"どこにでもある",
+			"実現できない",
+			"自分勝手な"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ありふれた: commonplace, so どこにでもある. An idea can be hard to understand (分かりにくい), impossible to carry out (実現できない) or selfish (自分勝手な) and still be new; none means ordinary.",
+			"ja": "「ありふれた」はめずらしくなく、どこにでもあるという意味で、新しさがないことにつながる。「分かりにくい」「実現できない」「自分勝手な」考えでも新しいことはあり、どれも「ありふれた」の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ありふれる",
+				"reading": "ありふれる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0056",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "書類に__誤り__がないか、もう一度確認してください。",
+		"choices": [
+			"汚れ",
+			"不足",
+			"変更",
+			"間違い"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "誤り: a mistake, an error, so 間違い. 汚れ is a stain or dirt, 不足 is something missing, and 変更 is a change; none means an error in what is written.",
+			"ja": "「誤り」は正しくないところという意味で、「間違い」と同じである。「汚れ」はよごれ、「不足」は足りないこと、「変更」は変えることで、書いた内容の間違いは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誤り",
+				"reading": "あやまり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0057",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "新しいシステムを入れたことで、いくつかの問題が__生じた__。",
+		"choices": [
+			"解決した",
+			"起こった",
+			"減った",
+			"残った"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "生じる: to arise or occur, so 起こった. 解決した means was solved, 減った means decreased, and 残った means remained; none says that new problems appeared.",
+			"ja": "「生じる」は物事が新しく起こることで、「起こった」と同じ意味である。「解決した」は問題がなくなること、「減った」は少なくなること、「残った」はなくならずにあることで、新しく起こる意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "生じる",
+				"reading": "しょうじる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0058",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この料理には、地元でとれた野菜を__用いて__いる。",
+		"choices": [
+			"売って",
+			"育てて",
+			"使って",
+			"送って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "用いる: to use, so 使って. 売る is to sell, 育てる is to grow, and 送る is to send; only using the vegetables fits a dish made with them.",
+			"ja": "「用いる」はある目的のために物を使うことで、「使って」と同じ意味である。「売る」は代金と交換して渡すこと、「育てる」は大きくすること、「送る」は届けることで、使う意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "用いる",
+				"reading": "もちいる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0059",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "メールで質問したが、まだ__返答__がない。",
+		"choices": [
+			"返事",
+			"返品",
+			"説明",
+			"許可"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "返答: a reply, so 返事. 返品 is returning goods, 説明 is an explanation, and 許可 is permission; none is simply an answer to a question.",
+			"ja": "「返答」は聞かれたことに答えることで、「返事」と同じ意味である。「返品」は買った物を返すこと、「説明」はよくわかるように話すこと、「許可」は許すことで、質問への答えそのものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "返答",
+				"reading": "へんとう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0060",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "後ろから__不意に__名前を呼ばれて、驚いた。",
+		"choices": [
+			"大きな声で",
+			"何度も",
+			"突然",
+			"小さな声で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "不意に: unexpectedly, without warning, so 突然. 大きな声で (loudly), 何度も (many times) and 小さな声で (quietly) describe the call itself, not that it came without warning.",
+			"ja": "「不意に」は思いがけない時に急に、という意味で、「突然」と同じである。「大きな声で」「何度も」「小さな声で」は呼び方を表すだけで、思いがけない様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不意に",
+				"reading": "ふいに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0061",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "レポートは__大方__書き終わったので、あとは確認するだけだ。",
+		"choices": [
+			"少しだけ",
+			"急いで",
+			"ほとんど",
+			"一人で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "大方: mostly, for the most part, so ほとんど. 少しだけ means only a little, the opposite, 急いで means hurriedly, and 一人で means alone; none says that most of the report is done.",
+			"ja": "「大方」は全体の大部分という意味で、「ほとんど」と同じである。「少しだけ」は反対の意味、「急いで」は早く、「一人で」はだれの助けも借りずにということで、大部分という意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大方",
+				"reading": "おおかた"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0062",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "このスープには野菜が__たっぷり__入っている。",
+		"choices": [
+			"少しだけ",
+			"細かく切って",
+			"色々な種類が",
+			"たくさん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "たっぷり: plenty, a generous amount, so たくさん. 少しだけ is the opposite, 細かく切って describes how the vegetables are cut, and 色々な種類が is about variety, not quantity.",
+			"ja": "「たっぷり」は量が十分すぎるほど多い様子で、「たくさん」と同じ意味である。「少しだけ」は反対の意味、「細かく切って」は切り方、「色々な種類が」は種類の多さで、量の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "たっぷり",
+				"reading": "たっぷり"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0063",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼の自分勝手な行動には、みんな__あきれた__。",
+		"choices": [
+			"すっかり感心した",
+			"気の毒に思った",
+			"ひどいと思って驚いた",
+			"ほっと安心した"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "あきれる: to be dumbfounded by something foolish or outrageous, so ひどいと思って驚いた. 感心した means was impressed, 気の毒に思った means felt sorry for him, and 安心した means was relieved; none is the shocked disapproval of selfish behaviour.",
+			"ja": "「あきれる」は人の行動がひどくて、驚いてどうしようもないと思うことで、「ひどいと思って驚いた」が近い。「感心した」はりっぱだと思うこと、「気の毒に思った」はかわいそうに思うこと、「安心した」はほっとすることで、どれも合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "呆れる",
+				"reading": "あきれる"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0064",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "工事の音が__やかましくて__、勉強に集中できない。",
+		"choices": [
+			"小さくて",
+			"珍しくて",
+			"うるさくて",
+			"遠くて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "やかましい: loud and annoying, so うるさくて. A sound that is quiet (小さい), unusual (珍しい) or far away (遠い) would not stop someone from studying in the same way; none means noisy.",
+			"ja": "「やかましい」は音や声が大きくていやな感じがすることで、「うるさくて」と同じ意味である。「小さくて」は反対の意味、「珍しくて」はあまりないこと、「遠くて」は距離があることで、うるさい意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "やかましい",
+				"reading": "やかましい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0065",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "二人は__ささいな__ことでけんかをした。",
+		"choices": [
+			"重大な",
+			"小さな",
+			"昔の",
+			"不思議な"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ささいな: trivial, unimportant, so 小さな. 重大な means serious, the opposite, 昔の means from long ago, and 不思議な means strange; none says that the cause was minor.",
+			"ja": "「ささいな」は大したことのない、つまらないという意味で、ここでは「小さな」と同じである。「重大な」は反対の意味、「昔の」は時を表すこと、「不思議な」はわけがわからないことで、大したことがない意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "些細",
+				"reading": "ささい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0066",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "休みの日は、家で音楽を聞きながら__くつろぐ__のが好きだ。",
+		"choices": [
+			"掃除をする",
+			"ゆっくり休む",
+			"料理をする",
+			"勉強する"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "くつろぐ: to relax and make oneself comfortable, so ゆっくり休む. Cleaning (掃除), cooking (料理) and studying (勉強) are activities, not ways of relaxing.",
+			"ja": "「くつろぐ」は気持ちも体も楽にして休むことで、「ゆっくり休む」と同じ意味である。「掃除をする」「料理をする」「勉強する」はどれも何かの作業をすることで、楽にして休む意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寛ぐ",
+				"reading": "くつろぐ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0067",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅前の道路は工事のため、__当分__通れないそうだ。",
+		"choices": [
+			"一日中",
+			"夜の間",
+			"二度と",
+			"しばらく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "当分: for the time being, for a while, so しばらく. 一日中 means all day, 夜の間 means during the night, and 二度と means never again; none means for some time from now.",
+			"ja": "「当分」はこれからしばらくの間という意味で、「しばらく」と同じである。「一日中」は朝から晩まで、「夜の間」は夜だけ、「二度と」はもう決してという意味で、しばらくの間ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "当分",
+				"reading": "とうぶん"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0068",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この地方で雪が降るのは__まれだ__。",
+		"choices": [
+			"よくある",
+			"めったにない",
+			"毎年のことだ",
+			"危険だ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まれ: rare, so めったにない. よくある (common) and 毎年のことだ (it happens every year) are the opposite, and 危険だ (dangerous) says nothing about how often it snows.",
+			"ja": "「まれ」はほとんど起こらないという意味で、「めったにない」と同じである。「よくある」「毎年のことだ」は反対の意味、「危険だ」は危ないことで、回数の少なさは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "稀",
+				"reading": "まれ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0069",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "前の車が__のろのろ__走っているので、なかなか進めない。",
+		"choices": [
+			"ふらふら",
+			"ゆっくり",
+			"大きな音で",
+			"道の真ん中を"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "のろのろ: slowly and sluggishly, so ゆっくり. ふらふら means unsteadily, 大きな音で means noisily, and 道の真ん中を means down the middle of the road; none explains being held up by slow driving.",
+			"ja": "「のろのろ」は動きがとてもおそい様子で、「ゆっくり」と同じ意味である。「ふらふら」は安定しない様子、「大きな音で」は音の大きさ、「道の真ん中を」は場所を表すだけで、おそい意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "のろのろ",
+				"reading": "のろのろ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0070",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "毎日畑で働いている祖父の腕は__たくましい__。",
+		"choices": [
+			"太くて力が強そうだ",
+			"細くて長い",
+			"しわが多い",
+			"傷だらけだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "たくましい: strong and sturdy, so 太くて力が強そうだ. 細くて長い (thin and long) is nearly the opposite, and しわが多い (wrinkled) and 傷だらけだ (covered in scars) describe the skin, not strength.",
+			"ja": "「たくましい」は体が太くてがっしりしていて、力が強そうな様子で、「太くて力が強そうだ」と同じ意味である。「細くて長い」はほぼ反対の意味、「しわが多い」「傷だらけだ」は皮ふの様子で、強さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "逞しい",
+				"reading": "たくましい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0071",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この作家に__じかに__会って、話を聞いてみたい。",
+		"choices": [
+			"直接",
+			"一度",
+			"いつか",
+			"一人で"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じかに: in person, directly, so 直接. 一度 means once, いつか means some day, and 一人で means alone; none says meeting without anyone or anything in between.",
+			"ja": "「じかに」は間に何も入れずに直接、という意味で、「直接」と同じである。「一度」は一回、「いつか」は将来のある時、「一人で」はだれも連れずにという意味で、直接という意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "直に",
+				"reading": "じかに"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0072",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "雨が上がると、山の緑が__いっそう__美しく見えた。",
+		"choices": [
+			"少し",
+			"遠くに",
+			"意外に",
+			"さらに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いっそう: even more than before, so さらに. 少し means a little, 遠くに means far away, and 意外に means unexpectedly; none says that the green looked more beautiful than before the rain stopped.",
+			"ja": "「いっそう」は前よりもっと、という意味で、「さらに」と同じである。「少し」は程度が小さいこと、「遠くに」は場所、「意外に」は思っていたのと違うことで、前より程度が増す意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一層",
+				"reading": "いっそう"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0073",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "電気代が__大幅に__上がった。",
+		"choices": [
+			"少し",
+			"毎月",
+			"大きく",
+			"また"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "大幅に: by a large amount, so 大きく. 少し means slightly, the opposite, 毎月 means every month, and また means again; none describes the size of the rise.",
+			"ja": "「大幅に」は数や量の変わり方が大きい様子で、「大きく」と同じ意味である。「少し」は反対の意味、「毎月」は回数、「また」はもう一度ということで、上がり方の大きさは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大幅",
+				"reading": "おおはば"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0074",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "セールスの電話が__しつこくて__困っている。",
+		"choices": [
+			"夜遅くて",
+			"声が大きくて",
+			"早口で",
+			"何度もかかってきて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しつこい: persistent and annoying, here sales calls that keep coming, so 何度もかかってきて. Calls that come late (夜遅い), are loud (声が大きい) or fast (早口) are annoying in other ways; none means repeated.",
+			"ja": "「しつこい」はいやがられても何度も同じことを続ける様子で、ここでは「何度もかかってきて」と同じ意味である。「夜遅くて」は時間、「声が大きくて」「早口で」は話し方を表すだけで、何度も続くという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しつこい",
+				"reading": "しつこい"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0075",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "壁の絵が__さかさまに__かけてあった。",
+		"choices": [
+			"少し斜めに",
+			"高すぎる位置に",
+			"上下が反対に",
+			"二枚重ねて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "さかさま: upside down, so 上下が反対に. 少し斜めに means slightly crooked, 高すぎる位置に means too high, and 二枚重ねて means two on top of each other; none means turned upside down.",
+			"ja": "「さかさま」は上と下が反対になっている様子で、「上下が反対に」と同じ意味である。「少し斜めに」はかたむいていること、「高すぎる位置に」は場所、「二枚重ねて」は数や置き方で、上下が反対という意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "逆さま",
+				"reading": "さかさま"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0076",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この車の__欠点__は、ガソリンを多く使うことだ。",
+		"choices": [
+			"一番の魅力",
+			"よくないところ",
+			"新しいところ",
+			"目的"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "欠点: a flaw, a weak point, so よくないところ. 一番の魅力 (its main attraction) is the opposite, and 新しいところ (what is new) and 目的 (purpose) do not say the feature is bad.",
+			"ja": "「欠点」は足りないところや悪いところという意味で、「よくないところ」と同じである。「一番の魅力」は反対の意味、「新しいところ」「目的」は悪いところという意味を持たない。"
+		},
+		"tests": {
+			"word": {
+				"form": "欠点",
+				"reading": "けってん"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0077",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__まもなく__電車がまいります。",
+		"choices": [
+			"もうすぐ",
+			"遅れて",
+			"次々に",
+			"ゆっくり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "まもなく: shortly, very soon, so もうすぐ. 遅れて means late, 次々に means one after another, and ゆっくり means slowly; none says the train is about to arrive.",
+			"ja": "「まもなく」はあまり時間がたたないうちに、という意味で、「もうすぐ」と同じである。「遅れて」は予定より後に、「次々に」は続けて、「ゆっくり」は速くなくという意味で、すぐに来る意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "間もなく",
+				"reading": "まもなく"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0078",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "父は新聞を読みながら、何か__ぶつぶつ__言っている。",
+		"choices": [
+			"小さな声で文句を",
+			"大きな声で冗談を",
+			"楽しそうに歌を",
+			"電話で用事を"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ぶつぶつ言う: to mutter complaints under one's breath, so 小さな声で文句を言う. Telling jokes loudly (大きな声で冗談を), singing happily (楽しそうに歌を) and talking business on the phone (電話で用事を) are not muttering.",
+			"ja": "「ぶつぶつ言う」は小さな声で文句や不満を言い続けることで、「小さな声で文句を言う」と同じ意味である。「大きな声で冗談を」「楽しそうに歌を」「電話で用事を」はどれも声の大きさや内容が違い、つぶやいて不満を言う意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぶつぶつ",
+				"reading": "ぶつぶつ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0079",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "傘を持っていなかったので、__ずぶぬれ__になった。",
+		"choices": [
+			"少しぬれた状態",
+			"かぜをひいた状態",
+			"ひどくぬれた状態",
+			"寒くてふるえる状態"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ずぶぬれ: soaked through, so ひどくぬれた状態. 少しぬれた状態 (a little wet) is too weak, and catching a cold (かぜをひいた) or shivering (寒くてふるえる) may follow but is not what ずぶぬれ means.",
+			"ja": "「ずぶぬれ」は体じゅうがすっかりぬれることで、「ひどくぬれた状態」と同じ意味である。「少しぬれた状態」は程度が小さく、「かぜをひいた状態」「寒くてふるえる状態」はぬれた後に起こりうることで、ぬれた様子そのものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずぶ濡れ",
+				"reading": "ずぶぬれ"
+			}
+		}
+	},
+	{
+		"id": "n2-paraphrase-0080",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この先は__緩やかな__坂が続く。",
+		"choices": [
+			"急ではない",
+			"長い",
+			"細い",
+			"曲がった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "緩やかな坂: a gentle slope, so 急ではない. 長い (long), 細い (narrow) and 曲がった (winding) describe other features of a slope, not how steep it is.",
+			"ja": "「緩やかな坂」はかたむきが小さい坂のことで、「急ではない」と同じ意味である。「長い」「細い」「曲がった」は坂の長さや幅、形を表すだけで、かたむきの程度は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "緩やか",
+				"reading": "ゆるやか"
+			}
+		}
+	}
+]

@@ -299,3 +299,67 @@ read it: unmatched lines get their headword, and B1/B2 words that are noise or t
   plurals *pais* "parents" and *filhos* "children" on the pai and filho cards; *você* glossed with care (the polite
   default is *o senhor / a senhora*); *obrigada* on the obrigado card.
 - Homographs share one card (P5a.5): colher (verb and noun), acordo (noun and form of acordar), volta.
+
+# es-frequency and es-levels (Spanish plan S3, #207, #203)
+
+The Spanish of Spain taught; built with `--language es` from FrequencyWords' `es_full.txt` (es/pin.json) and the
+es-words/es-forms of a local build of `spanishpacks` on kaikki.org's extracts (2026-12-23). The teachers are agents
+acting as native teachers of Spanish from Spain, not yet a person (humanReviewed: false).
+
+## Builder pass (2026-12-23): what the first Top 500 showed
+
+- *me* was Latin American in es-words (its one kept sense was the Latin American expletive; "accusative of yo" is a
+  form sense): spanishpacks now looks at the form senses too before it calls a word Latin American.
+- German Wiktionary's "Konjugierte Form" pages (*estás*, *estamos*) made entries of their own: dropped.
+- *eso*, *ellos*, *ti*, *aquello*, *sobrina*, *enfermera*, *peor* were form pages only, so no entry: a pronoun's
+  neuter, prepositional or plural form, a "female equivalent" and a comparative are now entries too.
+- Apocopes (*muy*, *gran*, *buen*, *primer*, *algún*, *mi*, *tu*) took no count ("apocopic form of"): for Spanish they
+  keep their count (lang.go `apocopesAreWords`).
+- *sólo* ("superseded spelling of solo") counted for nothing: an es-words entry of variety `old` counts for its
+  `spelling`.
+- es/stoplist.tsv, first pass: the noun and interjection entries that take a verb's count (*son*, *he*, *hay*,
+  *mira*, *pasa*, *toma*, *espera*, *dicho*, *ido*, *dije*...) and `list:mas` (subtitles' *más* without its accent).
+
+## Round 1 (2026-12-23): placing A1 and A2
+
+One teacher drafted A1 (518) and A2 (774) with sets and 232 kept-out lines from the 4,000 most frequent taught words
+and the Portuguese placements as a model; the builder added the pronouns the dictionary lacked at draft time (*eso*,
+*ellos*, *ti*, *aquello*, *peor* and five female nouns). A second teacher reviewed it: 68 additions (*cosa*, *verdad*,
+*vida*, *problema*, *lugar*, *gran*/*buen*, *tener sueño*/*ganas*/*prisa*, *tapa*...), 31 moves (A2 to A1: *música*,
+*película*, *perro*, *primero*, *precio*, *rubio*/*moreno*...; A2 out to B1+: *ello*, *ambos*, *sino*, *incluso*,
+*existir*...), 22 removals and 17 keep-outs (Latin American words es-words does not mark: *auto*, *celular*, *jugo*,
+*estacionar*, *empacar*, *vos*; forms: *segunda*, *perra*, *ama*, *tenia*). All applied: A1 559, A2 790, kept out 247.
+
+Not es-words headwords, so not placed: *mis*, *tus*, *padres*, *vacaciones* (*vacación* placed), *ducharse*
+(*duchar* placed); *regresar* is Latin American in English Wiktionary (`Latin-America, colloquial`), so it gets no
+level although it is used in Spain.
+
+## Round 2 (2026-12-23): the B1/B2 fill and the Top 500
+
+A teacher read the whole automatic fill (B1 1,300, B2 2,000 words) and the Top 500 of the CI build on the round 1
+placements: 236 keep-outs (feminine and plural forms such as *casada*, *esposas*; diminutives; participles whose
+infinitive is the card; names; English words; film interjections; Latin American words es-words does not mark: *acá*,
+*enojar*, *chequear*, *voltear*, *lastimar*, *billetera*, *refrigerador*), 21 moves (13 to A2: *acuerdo*, *razón*,
+*favor*, *tele*, *bici*...; 8 to B2: *dólar*, *señoría*, *majestad*, *alteza* and the informal *mierda*, *culo*,
+*cagar*, *teta*, as pt-levels does) and 23 stoplist lines (the strongest obscenities and slurs; *Sr.*, *Dr.*, *OK*,
+*hey*, *oh*, *ah*, *eh*, *ése*, *éste*, *sus*, *auto*; and entries that take another word's count: *dado*, *lamento*,
+*ruego*, *sospecho*, *largar*). *sentar* and *casar* stay: their own forms (*siéntate*, *casarse*) earn their place;
+only their rank is raised by *siento* and *casa*. All applied: A1 559, A2 803, B2 8 by hand, 483 kept out.
+
+Still to do: a person's look at the levels (humanReviewed: false).
+
+# Level keys: the word a shared form means (2026-12-24)
+
+pt-levels and es-levels name a word by its written form, and the server took the dictionary's first entry of that form,
+which is sometimes a rare sense: *sumo* "highest" for the juice, *teste* "(obsolete) witness", *rádio* radium; in
+Spanish *de*, *a*, *te*, *o* the letter names, *vale* "voucher" for "okay". `level-keys.tsv` (and `es/level-keys.tsv`)
+name the entry the list means for such a form; the build writes it as the level entry's `key` and refuses a key that
+is not a word of the words pack written as that form.
+
+**Method**: every levelled form with more than one entry (910 Portuguese, 888 Spanish) was shown with each entry's
+first meanings and the entry the server picked to an agent acting as a native-speaker teacher of European Portuguese,
+and one for the Spanish of Spain, who named the right entry only where the pick would mislead or puzzle a learner:
+78 Portuguese and 136 Spanish forms. Left alone on purpose: two everyday senses (*quarto*, *elétrico*; *tarde*,
+*cuarto*), an adjective and noun with one meaning, and forms with no entry for the learner meaning (*tais*, *câmara*,
+*termo*; *val*). The re-pointed entries got topic labels from a labeller agent (`scripts/topics/pt/batch-21.json`,
+`es/batch-19.json`, review "suggested", not yet reviewed by teachers). Reviewed by agents, not yet by a person.

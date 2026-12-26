@@ -21,6 +21,7 @@ import {
 	type VisibilitySource
 } from '../context/deps';
 import type { Session } from '../context/session.svelte';
+import type { AiStatus } from '../api/ai';
 import type { Workspaces, WorkspacesState } from '#lib/workspace/workspaces.svelte.ts';
 import type { FeatureSwitches, FeatureSwitchesValue } from '../features/switches.svelte';
 
@@ -195,6 +196,21 @@ export function featureSwitchesValue(features: FeatureSwitches): FeatureSwitches
 /** updateWorkspaces: replaces the list and selection with `fn` of the current ones. */
 export function updateWorkspaces(workspaces: Workspaces, fn: (state: WorkspacesState) => WorkspacesState): void {
 	workspaces.set(fn(workspacesState(workspaces)));
+}
+
+/**
+ * setAi: the session's AI status as if GET /api/ai/status had answered: `available` (the person has an AI key, so the
+ * AI features show, aiReady) and any other fields of the status.
+ */
+export function setAi(session: Session, available = true, over: Partial<AiStatus> = {}): void {
+	session.ai.set({
+		available,
+		reason: available ? '' : 'no_key',
+		source: available ? 'own' : '',
+		keys: [],
+		active: null,
+		...over
+	} as AiStatus);
 }
 
 /** A signed-in test user (ada, not an admin), with the given fields replaced. */

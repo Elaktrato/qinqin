@@ -9,13 +9,19 @@ use std::path::PathBuf;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
-pub const PROTOCOL: u32 = 1;
+pub const PROTOCOL: u32 = 2;
 pub const MAX_HEADER_BYTES: usize = 64 * 1024;
 pub const MAX_PAYLOAD_BYTES: usize = 32 * 1024 * 1024;
 pub const JPREPROCESS_VERSION: &str = "0.17.0";
 
 pub const THREADS: std::ops::RangeInclusive<u64> = 1..=8;
 pub const IDS_LEN: std::ops::RangeInclusive<usize> = 2..=512;
+/// A Piper (VITS) synth: its ids are interspersed with pads, so twice as many for the same text.
+pub const VITS_IDS_LEN: std::ops::RangeInclusive<usize> = 2..=2048;
+/// noise_scale, length_scale, noise_w: each within its range.
+pub const VITS_SCALES: [std::ops::RangeInclusive<f64>; 3] = [0.0..=2.0, 0.25..=4.0, 0.0..=2.0];
+/// An espeak-ng voice name: a language code with optional subtags (de, en-gb-x-rp).
+pub const VOICE_BYTES: std::ops::RangeInclusive<usize> = 2..=32;
 pub const MAX_ID: u64 = 255;
 pub const SPEED: std::ops::RangeInclusive<f64> = 0.5..=2.0;
 pub const TEXT_BYTES: std::ops::RangeInclusive<usize> = 1..=1024;
@@ -33,6 +39,7 @@ pub enum Code {
     NoDict,
     UnknownVoice,
     SynthFailed,
+    NoPhonemizer,
 }
 
 impl Code {
@@ -48,6 +55,7 @@ impl Code {
             Code::NoDict => "no_dict",
             Code::UnknownVoice => "unknown_voice",
             Code::SynthFailed => "synth_failed",
+            Code::NoPhonemizer => "no_phonemizer",
         }
     }
 }
@@ -80,12 +88,16 @@ pub enum Answer {
         protocol: u32,
         ort_version: Option<String>,
         jpreprocess: &'static str,
+        espeak: Option<String>,
     },
     Loaded {
         ms: u64,
     },
     Njd {
         lines: Vec<String>,
+    },
+    Phonemes {
+        clauses: Vec<crate::espeak::Clause>,
     },
     Samples {
         samples: usize,
@@ -123,6 +135,13 @@ pub struct ModelFiles {
     pub threads: usize,
 }
 
+/// A Piper voice: one VITS model (no voice files; its config is read by the server).
+#[derive(Debug, Clone, PartialEq)]
+pub struct VitsFiles {
+    pub model: PathBuf,
+    pub threads: usize,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum Request {
     Hello,
@@ -131,13 +150,25 @@ pub enum Request {
         model: Option<ModelFiles>,
         dict: Option<PathBuf>,
     },
+    /// A Piper voice's model, alone (never with a Kokoro model, voices or a dictionary).
+    LoadVits(VitsFiles),
     Njd {
+        text: String,
+    },
+    /// espeak-ng's clauses of a text read with an espeak-ng voice; needs no model.
+    Phonemize {
+        voice: String,
         text: String,
     },
     Synth {
         voice: Voice,
         ids: Vec<i64>,
         speed: f32,
+    },
+    /// A synth on a loaded Piper model: ids and [noise_scale, length_scale, noise_w].
+    SynthVits {
+        ids: Vec<i64>,
+        scales: [f32; 3],
     },
     Unload,
 }
@@ -257,18 +288,11 @@ fn request(o: &Map<String, Value>) -> Result<Request, Failure> {
         "hello" => Ok(Request::Hello),
         "unload" => Ok(Request::Unload),
         "load" => load(o),
-        "njd" => {
-            let text = o
-                .get("text")
-                .and_then(Value::as_str)
-                .ok_or_else(|| bad("text must be a string"))?;
-            if !TEXT_BYTES.contains(&text.len()) {
-                return Err(bad("text must be 1 to 1024 bytes"));
-            }
-            Ok(Request::Njd {
-                text: text.to_owned(),
-            })
-        }
+        "njd" => Ok(Request::Njd {
+            text: text_member(o)?,
+        }),
+        "phonemize" => phonemize(o),
+        "synth" if o.contains_key("scales") => synth_vits(o),
         "synth" => synth(o),
         _ => Err(Failure::new(
             Code::UnknownType,
@@ -296,7 +320,64 @@ fn checked_path(p: String, what: &str) -> Result<PathBuf, Failure> {
     Ok(PathBuf::from(p))
 }
 
+/// The text member of njd and phonemize: a string of 1 to 1024 bytes.
+fn text_member(o: &Map<String, Value>) -> Result<String, Failure> {
+    let text = o
+        .get("text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| bad("text must be a string"))?;
+    if !TEXT_BYTES.contains(&text.len()) {
+        return Err(bad("text must be 1 to 1024 bytes"));
+    }
+    Ok(text.to_owned())
+}
+
+fn phonemize(o: &Map<String, Value>) -> Result<Request, Failure> {
+    let voice = o
+        .get("voice")
+        .and_then(Value::as_str)
+        .ok_or_else(|| bad("voice must be a string"))?;
+    let plain = voice
+        .bytes()
+        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+    if !VOICE_BYTES.contains(&voice.len()) || !plain || !voice.as_bytes()[0].is_ascii_lowercase() {
+        return Err(bad(
+            "voice must be an espeak-ng voice name (2 to 32 of a-z, 0-9 and -)",
+        ));
+    }
+    Ok(Request::Phonemize {
+        voice: voice.to_owned(),
+        text: text_member(o)?,
+    })
+}
+
+fn threads_member(o: &Map<String, Value>) -> Result<usize, Failure> {
+    o.get("threads")
+        .and_then(Value::as_u64)
+        .filter(|t| THREADS.contains(t))
+        .map(|t| t as usize)
+        .ok_or_else(|| bad("threads must be an integer from 1 to 8"))
+}
+
+fn load_vits(o: &Map<String, Value>) -> Result<Request, Failure> {
+    if ["model", "voices", "dict"]
+        .iter()
+        .any(|k| o.contains_key(*k))
+    {
+        return Err(bad("vits comes alone, without model, voices or dict"));
+    }
+    let model = path_member(o, "vits", "vits")?.ok_or_else(|| bad("vits must be a string"))?;
+    let threads = threads_member(o)?;
+    Ok(Request::LoadVits(VitsFiles {
+        model: checked_path(model, "vits model")?,
+        threads,
+    }))
+}
+
 fn load(o: &Map<String, Value>) -> Result<Request, Failure> {
+    if o.contains_key("vits") {
+        return load_vits(o);
+    }
     let model = path_member(o, "model", "model")?;
     let dict = path_member(o, "dict", "dict")?;
     let voices = o.get("voices");
@@ -310,11 +391,8 @@ fn load(o: &Map<String, Value>) -> Result<Request, Failure> {
                 .ok_or_else(|| bad("voices.female is missing"))?;
             let male = path_member(voices, "male", "voices.male")?
                 .ok_or_else(|| bad("voices.male is missing"))?;
-            let threads = threads
-                .and_then(Value::as_u64)
-                .filter(|t| THREADS.contains(t))
-                .ok_or_else(|| bad("threads must be an integer from 1 to 8"))?;
-            Some((model, female, male, threads as usize))
+            let threads = threads_member(o)?;
+            Some((model, female, male, threads))
         }
         None => {
             if voices.is_some() || threads.is_some() {
@@ -354,22 +432,7 @@ fn synth(o: &Map<String, Value>) -> Result<Request, Failure> {
         }
         _ => return Err(bad("voice must be a string")),
     };
-    let ids = o
-        .get("ids")
-        .and_then(Value::as_array)
-        .ok_or_else(|| bad("ids must be an array"))?;
-    if !IDS_LEN.contains(&ids.len()) {
-        return Err(bad("ids must hold 2 to 512 ids"));
-    }
-    let ids = ids
-        .iter()
-        .map(|v| {
-            v.as_u64()
-                .filter(|&id| id <= MAX_ID)
-                .map(|id| id as i64)
-                .ok_or_else(|| bad("every id must be an integer from 0 to 255"))
-        })
-        .collect::<Result<Vec<_>, _>>()?;
+    let ids = ids_member(o, IDS_LEN)?;
     let speed = o
         .get("speed")
         .and_then(Value::as_f64)
@@ -380,6 +443,54 @@ fn synth(o: &Map<String, Value>) -> Result<Request, Failure> {
         ids,
         speed: speed as f32,
     })
+}
+
+/// The ids of a synth: an array of `len` integers from 0 to 255.
+fn ids_member(
+    o: &Map<String, Value>,
+    len: std::ops::RangeInclusive<usize>,
+) -> Result<Vec<i64>, Failure> {
+    let ids = o
+        .get("ids")
+        .and_then(Value::as_array)
+        .ok_or_else(|| bad("ids must be an array"))?;
+    if !len.contains(&ids.len()) {
+        return Err(bad(format!(
+            "ids must hold {} to {} ids",
+            len.start(),
+            len.end()
+        )));
+    }
+    ids.iter()
+        .map(|v| {
+            v.as_u64()
+                .filter(|&id| id <= MAX_ID)
+                .map(|id| id as i64)
+                .ok_or_else(|| bad("every id must be an integer from 0 to 255"))
+        })
+        .collect()
+}
+
+fn synth_vits(o: &Map<String, Value>) -> Result<Request, Failure> {
+    if o.contains_key("voice") || o.contains_key("speed") {
+        return Err(bad("a synth with scales takes no voice or speed"));
+    }
+    let ids = ids_member(o, VITS_IDS_LEN)?;
+    let scales = o
+        .get("scales")
+        .and_then(Value::as_array)
+        .filter(|a| a.len() == 3)
+        .ok_or_else(|| bad("scales must be [noise_scale, length_scale, noise_w]"))?;
+    let mut out = [0f32; 3];
+    for (i, v) in scales.iter().enumerate() {
+        out[i] = v
+            .as_f64()
+            .filter(|x| VITS_SCALES[i].contains(x))
+            .ok_or_else(|| {
+                bad("scales are noise_scale 0..2, length_scale 0.25..4 and noise_w 0..2")
+            })? as f32;
+    }
+    Ok(Request::SynthVits { ids, scales: out })
 }
 
 /// Writes one answer frame: the header and, for `samples`, the samples as float32 little-endian.
@@ -573,15 +684,89 @@ mod tests {
     }
 
     #[test]
+    fn parses_the_piper_requests() {
+        assert_eq!(
+            parse_request(br#"{"type":"load","vits":"/p/v.onnx","threads":2}"#),
+            Parsed::Request(Request::LoadVits(VitsFiles {
+                model: PathBuf::from("/p/v.onnx"),
+                threads: 2
+            }))
+        );
+        assert_eq!(
+            refused(r#"{"type":"load","vits":"/p/v.onnx","dict":"/p/d","threads":2}"#),
+            Code::BadRequest
+        );
+        assert_eq!(
+            refused(r#"{"type":"load","vits":"v.onnx","threads":2}"#),
+            Code::PathNotAbsolute
+        );
+        assert_eq!(
+            refused(r#"{"type":"load","vits":"/p/v.onnx"}"#),
+            Code::BadRequest
+        );
+        assert_eq!(
+            parse_request(r#"{"type":"phonemize","voice":"en-gb-x-rp","text":"dog"}"#.as_bytes()),
+            Parsed::Request(Request::Phonemize {
+                voice: "en-gb-x-rp".into(),
+                text: "dog".into()
+            })
+        );
+        for voice in ["", "D", "de_DE", "-de", "de/../x", &"a".repeat(33)] {
+            let h =
+                serde_json::json!({"type": "phonemize", "voice": voice, "text": "x"}).to_string();
+            assert_eq!(refused(&h), Code::BadRequest, "{voice}");
+        }
+        assert_eq!(
+            refused(r#"{"type":"phonemize","voice":"de","text":""}"#),
+            Code::BadRequest
+        );
+        assert_eq!(
+            parse_request(br#"{"type":"synth","ids":[1,0,26,0,2],"scales":[0.5,1,0.333]}"#),
+            Parsed::Request(Request::SynthVits {
+                ids: vec![1, 0, 26, 0, 2],
+                scales: [0.5, 1.0, 0.333]
+            })
+        );
+        let many =
+            serde_json::json!({"type": "synth", "ids": vec![0; 2048], "scales": [0.5, 1, 0.3]});
+        assert!(matches!(
+            parse_request(many.to_string().as_bytes()),
+            Parsed::Request(Request::SynthVits { .. })
+        ));
+        let too_many =
+            serde_json::json!({"type": "synth", "ids": vec![0; 2049], "scales": [0.5, 1, 0.3]});
+        assert_eq!(refused(&too_many.to_string()), Code::BadRequest);
+        for scales in ["[0.5,1]", "[0.5,5,0.3]", "[-1,1,0.3]", "[0.5,1,3]", "\"x\""] {
+            let h = format!(r#"{{"type":"synth","ids":[1,0,2],"scales":{scales}}}"#);
+            assert_eq!(refused(&h), Code::BadRequest, "{scales}");
+        }
+        assert_eq!(
+            refused(r#"{"type":"synth","voice":"female","ids":[1,0,2],"scales":[0.5,1,0.3]}"#),
+            Code::BadRequest
+        );
+    }
+
+    #[test]
     fn answers_serialise_as_the_contract_says() {
         let s = |a: &Answer| serde_json::to_string(a).unwrap();
         assert_eq!(
             s(&Answer::Hello {
-                protocol: 1,
+                protocol: 2,
                 ort_version: Some("1.30.0".into()),
-                jpreprocess: JPREPROCESS_VERSION
+                jpreprocess: JPREPROCESS_VERSION,
+                espeak: Some("1.52.0".into()),
             }),
-            r#"{"type":"hello","protocol":1,"ortVersion":"1.30.0","jpreprocess":"0.17.0"}"#
+            r#"{"type":"hello","protocol":2,"ortVersion":"1.30.0","jpreprocess":"0.17.0","espeak":"1.52.0"}"#
+        );
+        assert_eq!(
+            s(&Answer::Phonemes {
+                clauses: vec![crate::espeak::Clause {
+                    phonemes: "dɛɾ hˈʊnt".into(),
+                    terminator: ".",
+                    sentence: true
+                }]
+            }),
+            r#"{"type":"phonemes","clauses":[{"phonemes":"dɛɾ hˈʊnt","terminator":".","sentence":true}]}"#
         );
         assert_eq!(
             s(&Answer::Samples {

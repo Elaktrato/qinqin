@@ -1,11 +1,13 @@
 // What an entry card in the lookup popup shows, derived from one lookup
 // result. Pure, so the display rules are tested without rendering.
 import { t } from '#lib/i18n/index.ts';
+import { shortScheme } from '#lib/entry/badgeText.ts';
 import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#lib/entry/richGloss.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
+import { articleLines } from '#lib/aids/genders.ts';
 import { formatReading } from '#lib/languages/format.ts';
-import { hasInWordReadings, profileOf } from '#lib/languages/profiles.ts';
+import { hasInWordReadings, isBracketReading, profileOf, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_LABELLED, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
@@ -26,7 +28,9 @@ export function rubyReading(r: LookupResult, lang: string): string {
  * readingLine is the plain-text reading shown beside the term: every
  * pinyin reading of a Chinese entry joined with " · " (Chinese keeps one
  * entry per written form), or the on/kun readings of a Japanese character
- * grouped by type. Empty for a Japanese word, whose reading is ruby.
+ * grouped by type. Empty for a Japanese word, whose reading is ruby. A
+ * Korean word shows its standard pronunciation in brackets only where the
+ * sound differs from the spelling (학교 [학꾜], nothing for 나무; plan K7).
  * `shows` is the hidden-romanisation rule (#284, useRomanisation().shows):
  * a hidden type is left out, and so is the untyped fallback of a Chinese
  * entry (its pinyin); with pinyin hidden a Chinese entry shows its bopomofo.
@@ -39,6 +43,12 @@ export function readingLine(r: LookupResult, lang: string, shows: (type: string)
 		const values = [...new Set(r.readings.filter((x) => x.type === type).map((x) => x.value))];
 		return values.length > 0 ? values.join(' · ') : type === 'pinyin' ? r.reading : '';
 	}
+	const pron = [
+		...new Set(
+			r.readings.filter((x) => isBracketReading(x.type) && !soundsAsWritten(x, r.term)).map((x) => `[${x.value}]`)
+		)
+	];
+	if (pron.length > 0) return pron.join(' ');
 	if (r.kind !== 'character') return '';
 	const byType = new Map<string, string[]>();
 	for (const reading of r.readings) {
@@ -137,6 +147,25 @@ export interface PopupSense extends Sense {
 	scopeKey: ReturnType<typeof scopeLabelKey>;
 	/** On the first unit of a corrected sense: its label (#381); null otherwise. */
 	correctedKey: 'entry.corrections.server' | 'entry.corrections.correctedGroup' | null;
+	/** The article line of the sense's noun entry when the word has several (Gehalt: der Gehalt, die Gehalte for the
+	 * content, das Gehalt, die Gehälter for the salary); null otherwise. */
+	article: string | null;
+}
+
+/** senseArticle: the article line a sense is tagged with (`reading:das Gehalt, die Gehälter`) among `lines`, or null. */
+function senseArticle(tags: readonly string[], lines: readonly string[]): string | null {
+	if (lines.length < 2) return null;
+	for (const t of tags) {
+		const v = t.startsWith(TAG_READING) ? t.slice(TAG_READING.length).trim() : '';
+		if (lines.includes(v)) return v;
+	}
+	return null;
+}
+
+/** articleShown: whether a sense starts with its article line: it has one and the sense before it another. */
+export function articleShown(shown: readonly PopupSense[], index: number): boolean {
+	const sense = shown[index];
+	return sense !== undefined && sense.article !== null && (index === 0 || shown[index - 1].article !== sense.article);
 }
 
 function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey'] {
@@ -149,6 +178,7 @@ function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey
  * (the person's, #503; a short meaning sits where its dictionary is), vulgar and derogatory units last (slang keeps its place, #789).
  */
 export function shownSenses(r: LookupResult): PopupSense[] {
+	const lines = articleLines(r.readings);
 	return unitsOf(r.senses).map((u, i, all) => {
 		const dictionaryStart = i === 0 || all[i - 1].of.dictionaryId !== u.of.dictionaryId;
 		return {
@@ -161,7 +191,8 @@ export function shownSenses(r: LookupResult): PopupSense[] {
 			info: u.firstOfSense ? parseSenseRich(u.of.rich).info : [],
 			dictionaryStart,
 			scopeKey: dictionaryStart ? scopeLabelKey(u.of.scope) : null,
-			correctedKey: u.firstOfSense ? correctedKeyOf(u.of.corrected) : null
+			correctedKey: u.firstOfSense ? correctedKeyOf(u.of.corrected) : null,
+			article: senseArticle(u.of.tags, lines)
 		};
 	});
 }
@@ -255,9 +286,8 @@ export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
  */
 export function levelChips(r: LookupResult): string[] {
 	return (r.levels ?? []).map((l) => {
-		const word = l.scheme.trim().split(/\s+/)[0] ?? '';
-		return word && l.level.startsWith(word)
-			? l.level
-			: t('reader.entry.level', { scheme: l.scheme, level: l.level });
+		const scheme = shortScheme(l.scheme);
+		const word = scheme.trim().split(/\s+/)[0] ?? '';
+		return word && l.level.startsWith(word) ? l.level : t('reader.entry.level', { scheme, level: l.level });
 	});
 }

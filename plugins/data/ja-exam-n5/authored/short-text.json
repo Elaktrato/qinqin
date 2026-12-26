@@ -1,0 +1,930 @@
+[
+	{
+		"id": "n5-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ゆみへ\n\n母は今日、しごとがありますから、七時ごろかえります。れいぞうこにケーキがあります。食べてもいいですよ。でも、ばんごはんの前に、しゅくだいをしてください。ばんごはんは、かえってからつくります。\n\n母より"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0001-1",
+				"stem": "ゆみさんは、ばんごはんの前に何をしますか。",
+				"choices": [
+					"ケーキをかいます",
+					"しゅくだいをします",
+					"ばんごはんをつくります",
+					"母に電話をします"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mother writes \"before dinner, please do your homework\", so Yumi does her homework. The cake is already in the fridge, so she does not buy one, and mother will cook dinner herself when she gets home. Phoning mother is never mentioned.",
+					"ja": "母は「ばんごはんの前に、しゅくだいをしてください」と書いています。ケーキはもうれいぞうこにあるので、かう人はいません。ばんごはんは母がかえってからつくります。電話の話はありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなさんへ\n\nあしたのじゅぎょうは、いつもの二かいの201きょうしつではありません。三かいの305きょうしつです。時間は、いつもとおなじ九時からです。じしょをもってきてください。\n\n山田"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0002-1",
+				"stem": "あした、学生は何時に、どこへ行きますか。",
+				"choices": [
+					"九時に、三かいのきょうしつへ行きます",
+					"九時に、二かいのきょうしつへ行きます",
+					"十時に、三かいのきょうしつへ行きます",
+					"八時に、三かいのきょうしつへ行きます"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tomorrow's class is not in the usual room 201 on the second floor but in room 305 on the third floor, and it starts at nine as usual. The second floor is the usual room, which is not used tomorrow, and ten and eight o'clock are not the class time.",
+					"ja": "あしたのじゅぎょうは、いつもの二かいではなく、三かいの305きょうしつで、時間はいつもとおなじ九時からです。二かいはいつものきょうしつで、あしたはつかいません。十時や八時ははじまる時間ではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五月三日（日）\n\n今日は、友だちと川へ行きました。電車で一時間ぐらいかかりました。川の水はきれいで、とてもつめたかったです。魚がたくさんいましたが、とりませんでした。ひるごはんは、川のちかくで、おべんとうを食べました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0003-1",
+				"stem": "今日、何をしましたか。",
+				"choices": [
+					"川で、魚をたくさんとりました。",
+					"川のちかくで、おべんとうを食べました。",
+					"車で、川へ行きました。",
+					"友だちと、山へ行きました。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The diary says they ate their packed lunch near the river. They saw many fish but did not catch any, they went by train, not by car, and they went to a river, not a mountain.",
+					"ja": "「ひるごはんは、川のちかくで、おべんとうを食べました」と書いてあります。魚はたくさんいましたが、とりませんでした。川へは電車で行きました。行ったのは山ではなく川です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "リンさん\n\nあしたのパーティーは、六時からです。わたしのアパートは、駅の南口からあるいて五分です。のみものは、わたしがかいます。リンさんは、何かあまいものをもってきてください。\n\nたなか"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0004-1",
+				"stem": "リンさんは、パーティーに何をもっていきますか。",
+				"choices": [
+					"ジュース",
+					"やさい",
+					"おにぎり",
+					"ケーキ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Tanaka will buy the drinks and asks Lin to bring something sweet, so cake. Juice is a drink, which Tanaka buys, and vegetables and rice balls are not sweet.",
+					"ja": "たなかさんはのみものをじぶんでかうと言って、リンさんには「あまいもの」をたのんでいます。だから、ケーキです。ジュースはのみものなので、たなかさんがかいます。やさいとおにぎりは、あまいものではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "おしらせ\n\nこの店は、三月十日（水）は休みです。三月十一日（木）からは、いつもとおなじで、あさ十時からよる八時まであいています。すみませんが、よろしくおねがいします。\n\nはなや　さくら"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0005-1",
+				"stem": "この店について、ただしいものはどれですか。",
+				"choices": [
+					"三月十日のあさ十時に行くと、店はあいています。",
+					"三月十一日のよる九時に行くと、店はあいています。",
+					"三月十一日のよる七時に行くと、店はあいています。",
+					"三月十一日は、あさ八時に店があきます。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "From 11 March the shop is open as usual, from 10 a.m. to 8 p.m., so at 7 p.m. on the 11th it is open. It is closed all day on the 10th, 9 p.m. is after closing, and it opens at ten, not at eight.",
+					"ja": "三月十一日からは、あさ十時からよる八時まであいているので、十一日のよる七時はあいています。十日は休みです。よる九時は八時より後なので、しまっています。店があくのは八時ではなく十時です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ワンさん\n\n十一時に、ABC社の木下さんから電話がありました。「あした会う時間は、二時ではありません。三時です」と言いました。ワンさんから、木下さんに電話をしてください。\n\nさとう"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0006-1",
+				"stem": "ワンさんは、このあと何をしますか。",
+				"choices": [
+					"二時に木下さんに会います。",
+					"さとうさんに電話をします。",
+					"十一時に木下さんに会います。",
+					"木下さんに電話をします。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Sato asks Wang to phone Kinoshita back. They will meet at three, not two, Sato wrote the note and is not the one to call, and eleven o'clock is when Kinoshita phoned, not a time to meet.",
+					"ja": "さとうさんは「木下さんに電話をしてください」と書いています。会う時間は二時ではなく三時です。さとうさんはメモを書いた人です。十一時は木下さんから電話があった時間で、会う時間ではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "きのう、デパートへくつをかいに行きました。くろいくつは五千円で、白いくつは三千円でした。わたしは白いくつのほうがすきでしたが、くろいくつをかいました。白いくつは、わたしの足には小さかったからです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0007-1",
+				"stem": "どうして、くろいくつをかいましたか。",
+				"choices": [
+					"くろいくつのほうが、安かったから",
+					"くろいくつのほうが、すきだったから",
+					"白いくつは、足に小さかったから",
+					"白いくつが、店になかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last sentence gives the reason: the white shoes were too small for the writer's feet. The black shoes cost more (5,000 yen against 3,000), the writer liked the white ones better, and the white shoes were in the shop.",
+					"ja": "さいごのぶんに「白いくつは、わたしの足には小さかったからです」とあります。くろいくつは五千円で、白いくつより高いです。すきだったのは白いくつのほうです。白いくつは店にありました。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "マイクさんへ\n\nあしたは雨ですから、山へは行きません。山は、来週の土よう日に行きましょう。あしたは、わたしのうちでいっしょにえいがを見ませんか。十時ごろ、うちに来てください。\n\nケン"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0008-1",
+				"stem": "マイクさんは、あした何をしますか。",
+				"choices": [
+					"ケンさんのうちで、えいがを見ます。",
+					"ケンさんと、山へ行きます。",
+					"えいがかんで、えいがを見ます。",
+					"十時ごろ、ケンさんがマイクさんのうちへ来ます。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Because of rain the mountain trip moves to next Saturday, and Ken invites Mike to watch a film at Ken's home tomorrow. They will not go to the mountain tomorrow, the film is at Ken's home, not a cinema, and Mike goes to Ken's home, not the other way round.",
+					"ja": "あしたは雨なので、山へは来週行きます。ケンさんは、あしたじぶんのうちでいっしょにえいがを見ようとさそっています。えいがかんではありません。十時ごろうちへ行くのはマイクさんのほうです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ごみの日\n\n月よう日と木よう日は、かみのごみの日です。水よう日は、びんとかんの日です。ごみは、その日のあさ七時から八時の間に、アパートの前に出してください。ほかの日には、出さないでください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0009-1",
+				"stem": "びんは、いつ出しますか。",
+				"choices": [
+					"月よう日のあさ七時半",
+					"水よう日のあさ七時半",
+					"水よう日のよる九時",
+					"木よう日のあさ七時半"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bottles and cans go out on Wednesday between seven and eight in the morning, so 7:30 on Wednesday. Monday and Thursday are for paper rubbish, and nine at night is outside the hours.",
+					"ja": "びんとかんの日は水よう日で、出す時間はあさ七時から八時の間です。だから、水よう日のあさ七時半です。月よう日と木よう日はかみのごみの日です。よる九時は出す時間ではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "六月二十日（土）　雨\n\n今日は一日中雨でした。だから、どこへも行きませんでした。あさは本を読んで、ひるは国の父に手がみを書きました。よるは、テレビで古い日本のえいがを見ました。とてもおもしろかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0010-1",
+				"stem": "この人は、ひるに何をしましたか。",
+				"choices": [
+					"本を読みました。",
+					"えいがを見ました。",
+					"手がみを書きました。",
+					"かいものに行きました。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At midday the writer wrote a letter to their father. Reading was in the morning and the film was in the evening. Because of the rain the writer did not go out at all, so no shopping.",
+					"ja": "ひるは「国の父に手がみを書きました」とあります。本を読んだのはあさ、えいがを見たのはよるです。雨でどこへも行かなかったので、かいものにも行っていません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "キムさん\n\nきのうは、かさをありがとうございました。かさは、キムさんのつくえの下におきました。それから、キムさんのきのうのノートを、少しかります。あした、かえします。\n\nジョン"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0011-1",
+				"stem": "ジョンさんは、何をしましたか。",
+				"choices": [
+					"キムさんのかさを、つくえの下におきました。",
+					"キムさんのかさを、つくえの上におきました。",
+					"キムさんに、ノートをかしました。",
+					"キムさんのかさを、うちへもってかえりました。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "John returned the umbrella by putting it under Kim's desk. It was under the desk, not on it, John is borrowing Kim's notebook, not lending one, and he did not take the umbrella home.",
+					"ja": "ジョンさんは、かさをキムさんのつくえの下におきました。上ではありません。ノートはジョンさんがキムさんからかりるので、かしたのではありません。かさはもうかえしたので、もってかえっていません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "リサさん\n\nあしたは、十時に東駅の北口で会いましょう。西口ではありませんよ。北口の前に、大きい本やがあります。わたしはその本やの前でまっています。\n\nまり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0012-1",
+				"stem": "二人は、あしたどこで会いますか。",
+				"choices": [
+					"東駅の西口の、本やの前",
+					"東駅の北口の、きっぷうりば",
+					"東駅の北口の、本やの前",
+					"西駅の北口の、本やの前"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mari will wait in front of the big bookshop outside the north exit of Higashi Station. The west exit is explicitly ruled out, the ticket office is not mentioned, and the station is Higashi, not Nishi.",
+					"ja": "まりさんは、東駅の北口の前にある大きい本やの前でまっています。西口ではないと書いてあります。きっぷうりばの話はありません。駅は東駅で、西駅ではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先週から、毎あさこうえんをはしっています。はじめは、十分ぐらいはしって、とてもつかれました。でも、今は三十分はしることができます。あしたからは、友だちのリサさんもいっしょにはしります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0013-1",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"先週から、友だちといっしょにはしっています。",
+					"今は、三十分はしることができます。",
+					"はじめから、三十分はしることができました。",
+					"毎ばん、こうえんをはしっています。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer can now run for thirty minutes. Lisa joins only from tomorrow, at first the writer was tired after about ten minutes, and the running is every morning, not every evening.",
+					"ja": "「今は三十分はしることができます」とあります。リサさんがいっしょにはしるのはあしたからです。はじめは十分ぐらいでつかれました。はしっているのは毎ばんではなく、毎あさです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "山下先生\n\nすみません。今日は、かぜをひきましたから、学校を休みます。きのうのしゅくだいは、もう書きました。あした、もっていきます。よろしくおねがいします。\n\nラオ"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0014-1",
+				"stem": "ラオさんは、どうして学校を休みますか。",
+				"choices": [
+					"しゅくだいを書かなかったから",
+					"電車がおくれたから",
+					"あたまがいたいから",
+					"かぜをひいたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Rao has caught a cold, so he stays home. The homework is already done and he will bring it tomorrow, and neither a late train nor a headache is mentioned.",
+					"ja": "ラオさんは「かぜをひきましたから、学校を休みます」と書いています。しゅくだいはもう書いてあって、あしたもっていきます。電車やあたまの話はありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "きのうは、父のたんじょう日でした。かぞく四人で、駅の前のレストランへ行きました。父はさかなのりょうりを、母とわたしはカレーを、おとうとはハンバーグを食べました。みんなでケーキも食べました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0015-1",
+				"stem": "カレーを食べたのは、だれですか。",
+				"choices": [
+					"母とわたし",
+					"父と母",
+					"おとうととわたし",
+					"父とおとうと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Mother and the writer ate curry. Father had fish and the younger brother had a hamburger steak, so any pair with father or the brother is wrong.",
+					"ja": "カレーを食べたのは母とわたしです。父はさかなのりょうり、おとうとはハンバーグを食べたので、父やおとうとが入っているものはちがいます。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "りゅうがくせいのみなさんへ\n\n六月十五日（土）に、日本のりょうりをつくる会があります。ひるの十二時から二時までです。お金はいりません。来たい人は、六月十日（月）に、学校の田中先生に名前を言ってください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0016-1",
+				"stem": "この会に行きたい人は、どうしますか。",
+				"choices": [
+					"六月十五日に、田中先生に名前を言います。",
+					"六月十日に、田中先生にお金をはらいます。",
+					"六月十二日に、田中先生に名前を言います。",
+					"六月十日に、田中先生に名前を言います。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Students who want to come give their name to Mr Tanaka, a teacher at the school, on 10 June. The 15th is the day of the cooking event itself, it costs nothing, and twelve is the hour the event starts, not a date.",
+					"ja": "来たい人は、六月十日に田中先生に名前を言います。十五日はりょうりをつくる会の日です。お金はいりません。「十二」は会がはじまる時間で、日にちではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "アンナさん\n\nわたしは、今からスーパーへかいものに行きます。四時ごろかえります。三時に、わたしのあねが、うちへにもつをもってきます。にもつを、もらってください。あねは、すぐかえりますから、おちゃはいりません。\n\nえり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0017-1",
+				"stem": "アンナさんは、三時に何をしますか。",
+				"choices": [
+					"えりさんといっしょに、スーパーへ行きます。",
+					"えりさんのあねに、にもつをわたします。",
+					"えりさんのあねから、にもつをもらいます。",
+					"えりさんのあねと、おちゃをのみます。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Eri's sister brings a parcel at three, and Eri asks Anna to receive it, so Anna gets the parcel from the sister. Eri goes shopping alone, Anna does not hand anything to the sister, and Eri says no tea is needed because her sister leaves at once.",
+					"ja": "「あねが、うちへにもつをもってきます。にもつを、もらってください」とあるので、アンナさんはあねからにもつをもらいます。スーパーへはえりさんがひとりで行きます。にもつをわたすのはアンナさんではなく、あねです。あねはすぐかえるので、おちゃはいりません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなさんへ\n\n来週の火よう日に、かんじのテストをします。テストは、あさのじゅぎょうのはじめに、二十分です。えんぴつとけしゴムをもってきてください。ペンでは書かないでください。じしょは見てはいけません。\n\nもり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0018-1",
+				"stem": "テストの日に、学生は何をもっていきますか。",
+				"choices": [
+					"えんぴつとけしゴム",
+					"ペンとけしゴム",
+					"えんぴつとじしょ",
+					"ペンとじしょ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The teacher asks the students to bring a pencil and an eraser. Pens may not be used for writing, and the dictionary may not be looked at, so any choice with a pen or a dictionary is wrong.",
+					"ja": "「えんぴつとけしゴムをもってきてください」とあります。「ペンでは書かないでください」とあるので、ペンはいりません。「じしょは見てはいけません」とあるので、じしょもいりません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "八月十日（月）　はれ\n\n今日は、かぞくでうみへ行きました。あさ八時のバスにのって、十時ごろうみにつきました。父とおとうとは、うみでおよぎました。でも、わたしはおよぎませんでした。水がとてもつめたかったからです。わたしは、うみの前の店で、アイスクリームを食べました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0019-1",
+				"stem": "この人は、うみで何をしましたか。",
+				"choices": [
+					"父といっしょに、およぎました。",
+					"おとうとといっしょに、およぎました。",
+					"十時のバスで、うみへ行きました。",
+					"店で、アイスクリームを食べました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer did not swim because the water was cold, and ate ice cream at a shop in front of the sea. Only the father and the younger brother swam. The family took the eight o'clock bus and arrived around ten, so they did not take a ten o'clock bus.",
+					"ja": "この人は「水がとてもつめたかったから」およぎませんでした。そして、うみの前の店でアイスクリームを食べました。およいだのは父とおとうとです。バスは八時のバスで、十時はうみについた時間です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどりアパートのみなさんへ\n\n十一月五日（火）は、あさ十時からごご三時まで、エレベーターをつかうことができません。この時間は、かいだんをつかってください。ごご三時からは、いつもとおなじで、エレベーターをつかうことができます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0020-1",
+				"stem": "十一月五日に、エレベーターをつかうことができるのは、いつですか。",
+				"choices": [
+					"あさ十一時",
+					"ごご四時",
+					"ごご二時",
+					"ひる十二時"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lift cannot be used from 10 a.m. to 3 p.m. and can be used again from 3 p.m., so 4 p.m. is the only time that works. Eleven in the morning, noon and two in the afternoon all fall between ten and three, when the stairs must be used.",
+					"ja": "エレベーターは、あさ十時からごご三時までつかうことができません。ごご三時からはつかうことができるので、ごご四時はだいじょうぶです。あさ十一時、ひる十二時、ごご二時は、十時から三時の間なので、つかうことができません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしのかぞくは、四人です。父は、高校の先生です。母は、まえはびょういんではたらいていましたが、今は、うちのちかくのパンやではたらいています。あには大学生で、ぎんこうでアルバイトをしています。わたしは、日本語学校の学生です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0021-1",
+				"stem": "今、母はどこではたらいていますか。",
+				"choices": [
+					"びょういん",
+					"パンや",
+					"高校",
+					"ぎんこう"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The mother used to work at a hospital, but now she works at a bakery near home. The high school is where the father teaches, and the bank is where the elder brother has a part-time job.",
+					"ja": "母は「まえはびょういんではたらいていましたが、今は、うちのちかくのパンやではたらいています」とあります。びょういんはまえのしごとです。高校は父のしごとで、ぎんこうはあにのアルバイトです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "たかしさん\n\nじてんしゃを、ありがとうございました。今日は、あのじてんしゃで、駅のちかくのとしょかんへ行きました。じてんしゃは、アパートの入口の前におきました。かぎは、あした学校でかえします。\n\nマーク"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0022-1",
+				"stem": "この手がみについて、ただしいものはどれですか。",
+				"choices": [
+					"じてんしゃは、としょかんの前にあります。",
+					"かぎは、アパートの入口の前におきました。",
+					"マークさんは、今日かぎをかえしました。",
+					"マークさんは、あした学校でかぎをかえします。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Mark writes that he will return the key at school tomorrow. The bicycle was left in front of the flat's entrance, not at the library, the key was not left at the entrance, and it has not been returned yet.",
+					"ja": "「かぎは、あした学校でかえします」とあります。じてんしゃはとしょかんではなく、アパートの入口の前にあります。入口の前においたのはかぎではなく、じてんしゃです。かぎは、まだかえしていません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "きのう、駅の前のやおやで、りんごを三つと、みかんを五つかいました。りんごは一つ150円でした。みかんは一つ50円ですが、五つかうと200円です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0023-1",
+				"stem": "この人は、ぜんぶでいくらはらいましたか。",
+				"choices": [
+					"650円",
+					"700円",
+					"450円",
+					"200円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Three apples at 150 yen are 450 yen, and five mandarins together cost 200 yen, so the total is 650 yen. 700 yen counts the mandarins at 50 yen each without the price for five, 450 yen is the apples alone, and 200 yen is the mandarins alone.",
+					"ja": "りんごは150円が三つで450円です。みかんは五つかうと200円です。450円と200円で650円です。700円は、みかんを一つ50円で五つ足しています。450円はりんごだけ、200円はみかんだけのねだんです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、毎あさ六時におきます。あさごはんは、シャワーをあびてから食べます。あさごはんのあとで、コーヒーをのみます。それから、七時半にうちを出ます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0024-1",
+				"stem": "この人は、おきてから、はじめに何をしますか。",
+				"choices": [
+					"あさごはんを食べます。",
+					"コーヒーをのみます。",
+					"シャワーをあびます。",
+					"うちを出ます。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer eats breakfast after showering, so the shower comes first. Coffee comes after breakfast, and leaving home at half past seven is the last thing.",
+					"ja": "「あさごはんは、シャワーをあびてから食べます」とあるので、はじめにシャワーをあびます。あさごはんはシャワーのあとです。コーヒーはあさごはんのあとで、うちを出るのはいちばんあとです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "えいがの会\n\n毎月さいごの金よう日に、学校の201きょうしつで、みんなでえいがを見ます。こんげつは、四月二十五日です。ごご六時からです。のみものはもってきてもいいですが、食べものはもってこないでください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0025-1",
+				"stem": "えいがの会について、ただしいものはどれですか。",
+				"choices": [
+					"毎週金よう日に、えいがを見ます。",
+					"きょうしつで、食べものを食べてもいいです。",
+					"四月二十五日の、あさ六時からです。",
+					"のみものを、もっていってもいいです。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The notice says drinks may be brought along. The films are shown on the last Friday of each month, not every Friday, food may not be brought, and the start is six in the afternoon, not six in the morning.",
+					"ja": "「のみものはもってきてもいいです」とあります。えいがの会は毎週ではなく、毎月さいごの金よう日です。食べものはもってこないでくださいとあります。はじまるのはあさではなく、ごご六時です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ブラウンさん\n\nすみません。でんしゃがとまりましたから、今日のべんきょうの会に、二十分ぐらいおくれます。わたしをまたないで、はじめてください。今日は、本の十ページからです。\n\nまつもと"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0026-1",
+				"stem": "ブラウンさんたちは、何をしますか。",
+				"choices": [
+					"二十分まってから、べんきょうをはじめます。",
+					"すぐに、本の十ページからべんきょうをはじめます。",
+					"駅へ行って、まつもとさんをまちます。",
+					"べんきょうの会を、あしたにします。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Matsumoto asks them not to wait and to start, from page ten of the book, so they begin straight away. Waiting twenty minutes is what Matsumoto asks them not to do, and nothing is said about going to the station or moving the meeting to tomorrow.",
+					"ja": "「わたしをまたないで、はじめてください」「本の十ページからです」とあるので、すぐに十ページからはじめます。二十分はまつもとさんがおくれる時間で、まつ時間ではありません。駅へ行く話や、あしたにする話はありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、しゃしんをとることがすきです。土よう日は、いつもカメラをもって、こうえんや駅のちかくをあるきます。先週は、こうえんで花のしゃしんをとりたかったですが、花はまだありませんでした。だから、こうえんにいたねこのしゃしんを、たくさんとりました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0027-1",
+				"stem": "先週、この人は何のしゃしんをとりましたか。",
+				"choices": [
+					"ねこ",
+					"花",
+					"駅",
+					"いぬ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wanted to photograph flowers, but there were none yet, so they took many pictures of a cat in the park. The station is only one of the places the writer walks around, and no dog is mentioned.",
+					"ja": "この人は花のしゃしんをとりたかったですが、花はまだありませんでした。だから、こうえんにいたねこのしゃしんをとりました。駅はいつもあるくところで、しゃしんの話ではありません。いぬの話はありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "こうたへ\n\nれいぞうこのぎゅうにゅうは、ふるいですから、のまないでください。かえりに、駅の前の店で、新しいぎゅうにゅうをかってきてください。パンは、テーブルにあります。\n\n母"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0028-1",
+				"stem": "こうたさんは、何をしますか。",
+				"choices": [
+					"れいぞうこのぎゅうにゅうをのみます。",
+					"テーブルのパンをかいます。",
+					"新しいぎゅうにゅうをかいます。",
+					"駅の前の店で、パンをかいます。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mother asks Kota to buy new milk at the shop in front of the station on his way home. The milk in the fridge is old and he must not drink it, and the bread is already on the table, so he does not buy bread.",
+					"ja": "母は「新しいぎゅうにゅうをかってきてください」と書いています。れいぞうこのぎゅうにゅうはふるいので、のみません。パンはもうテーブルにあるので、かいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "こんどの土よう日に、いもうとと、どうぶつえんへ行きます。いもうとは、パンダが見たいと言っています。どうぶつえんは、ごご五時までです。わたしたちは、うちでひるごはんを食べてから行きます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0029-1",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"この人は、パンダが見たいと言っています。",
+					"あさ、どうぶつえんへ行きます。",
+					"どうぶつえんで、ひるごはんを食べます。",
+					"ひるごはんを食べてから、どうぶつえんへ行きます。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The two will eat lunch at home and then go to the zoo. It is the younger sister who wants to see the pandas, and since they leave after lunch, they neither go in the morning nor eat lunch at the zoo.",
+					"ja": "「うちでひるごはんを食べてから行きます」とあります。パンダが見たいのはいもうとです。ひるごはんのあとで行くので、あさには行きません。ひるごはんはどうぶつえんではなく、うちで食べます。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、日本へ来てから、毎日かんじをべんきょうしています。一日に五つおぼえます。はじめは、かんじがきらいでしたが、今はすきになりました。かんじを読むのはやさしいです。でも、書くのはまだむずかしいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0030-1",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"今は、かんじがすきです。",
+					"かんじを書くのは、やさしいです。",
+					"一日に、十のかんじをおぼえます。",
+					"はじめから、かんじがすきでした。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer disliked kanji at first but has come to like them, so they like kanji now. Reading kanji is easy but writing is still hard, they learn five a day, not ten, and they did not like kanji at the start.",
+					"ja": "「今はすきになりました」とあるので、今はかんじがすきです。やさしいのは読むことで、書くのはまだむずかしいです。おぼえるのは一日に五つです。はじめはかんじがきらいでした。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "203のチェンさん\n\n今日、ゆうびんやさんが、チェンさんのにもつをもってきました。チェンさんがいませんでしたから、わたしがもらいました。わたしは、よる七時からうちにいます。七時のあとで、205にとりに来てください。\n\n205　かとう"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0031-1",
+				"stem": "チェンさんは、何をしますか。",
+				"choices": [
+					"七時より前に、205へ行きます。",
+					"七時のあとで、かとうさんのへやへ行きます。",
+					"ゆうびんきょくへ、にもつをとりに行きます。",
+					"かとうさんに、にもつをもっていきます。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kato took in Chen's parcel and asks Chen to collect it at room 205 after seven. Before seven Kato is not at home, the parcel is not at the post office, and Chen goes to get the parcel rather than bring one to Kato.",
+					"ja": "かとうさんがにもつをもらったので、チェンさんは七時のあとで205のかとうさんのへやへとりに行きます。七時より前は、かとうさんはうちにいません。にもつはゆうびんきょくにはありません。チェンさんはにもつをとりに行くので、もっていくのではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "けさは、とてもさむかったです。テレビで、「今日は、さむい一日です」と言っていました。だから、わたしは、セーターをきて、あついコートもきました。でも、ひるはあたたかくなりましたから、コートをぬいで、手にもってあるきました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-short-text-0032-1",
+				"stem": "ひる、この人はコートをどうしましたか。",
+				"choices": [
+					"コートをきて、あるきました。",
+					"コートを、うちにおいてきました。",
+					"コートをぬいで、手にもってあるきました。",
+					"新しいコートを、かいました。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It became warm at midday, so the writer took the coat off and carried it. They wore it only in the cold morning, they had it with them so it was not left at home, and buying a coat is not mentioned.",
+					"ja": "「ひるはあたたかくなりましたから、コートをぬいで、手にもってあるきました」とあります。コートをきたのはさむいあさです。コートはもってきたので、うちにはありません。コートをかった話はありません。"
+				}
+			}
+		]
+	}
+]

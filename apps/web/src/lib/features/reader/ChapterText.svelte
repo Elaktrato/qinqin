@@ -44,6 +44,7 @@
 		highlights = new Map<number, Highlight[]>(),
 		onhighlight,
 		vertical = false,
+		hidden = false,
 		container = $bindable(null)
 	}: {
 		paragraphs: Run[][];
@@ -67,6 +68,8 @@
 		onhighlight?: (id: number, mark: HTMLElement) => void;
 		/** Japanese vertical text (vertical.ts): vertical-rl, up to two digits upright. */
 		vertical?: boolean;
+		/** Listen first: the text stays in place, blurred and inert, so it cannot be read or looked up. */
+		hidden?: boolean;
 		container?: HTMLElement | null;
 	} = $props();
 
@@ -183,6 +186,8 @@
 			class:w-end={s.wordEnd}
 			class:tcy={s.upright}
 			class:stress-mark={s.stress}
+			class:accent-grave={s.stress && s.accent === 'grave'}
+			class:accent-tilde={s.stress && s.accent === 'tilde'}
 			class:concealed={s.stress && s.concealed}
 		>
 			{s.text}
@@ -192,6 +197,8 @@
 	class="chapter-text"
 	class:show-all={showAll}
 	class:vertical
+	class:hidden-text={hidden}
+	inert={hidden}
 	{lang}
 	bind:this={container}
 	style:--reader-rt-size="{display.rubyScale}em"
@@ -230,6 +237,13 @@
 </div>
 
 <style>
+	/* Listen first: the text stays in place (the sentence being read still shows where it is) but cannot be read;
+	   the blur grows with the reading text size. */
+	.chapter-text.hidden-text {
+		filter: blur(0.45em);
+		user-select: none;
+	}
+
 	/* The reading column (design §9): 40em of the reader text, centred;
 	   line height 2.2 leaves room for ruby. The reading settings (#234) scale
 	   both: the study text size and the line spacing (also in vertical text,

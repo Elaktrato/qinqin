@@ -49,7 +49,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: 'tests',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 const ev = (id: string, payload: Record<string, unknown>): StudyEvent => ({
 	id,
@@ -78,7 +81,7 @@ describe('the course roadmap (#222)', () => {
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
 		expect(screen.getByText('0 of 5 words met')).toBeTruthy();
 		// The start unit has only a listening lesson and no words: nothing to practise, so it is not on the path (#488).
-		const go = screen.getByRole('link', { name: 'Continue: Script' });
+		const go = screen.getByRole('link', { name: 'Continue: hello · Script' });
 		expect(go.getAttribute('href')).toBe('/courses/play/zh-test/hello/script');
 		expect(primaryActions(document.body)).toEqual([go]);
 		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim())).toEqual([
@@ -237,7 +240,7 @@ describe('listening without a voice (#488)', () => {
 		expect(screen.getByText('1 / 2')).toBeTruthy();
 		expect(screen.queryByRole('link', { name: /^Listening/ })).toBeNull();
 		expect(screen.queryByRole('img', { name: /^Listening/ })).toBeNull();
-		expect(screen.getByRole('link', { name: 'Continue: Practice' }).getAttribute('href')).toBe(
+		expect(screen.getByRole('link', { name: 'Continue: study · Practice' }).getAttribute('href')).toBe(
 			'/courses/play/zh-test/study/practice'
 		);
 		expect(screen.getByRole('button', { name: /^study/ }).textContent).toContain('2 lessons · 1 word');

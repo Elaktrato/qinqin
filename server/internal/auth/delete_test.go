@@ -56,6 +56,7 @@ var seedSQL = map[string][]string{
 	"ai_keys":                   {`INSERT INTO ai_keys (user_id, provider, ciphertext, nonce, secret_fp, hint, model, created_at) VALUES (?1, 'anthropic', x'00', x'00', 'fp', 'h', 'm', 't')`},
 	"ai_selection":              {`INSERT INTO ai_selection (user_id, provider, updated_at) VALUES (?1, 'anthropic', 't')`},
 	"ai_calls":                  {`INSERT INTO ai_calls (user_id, kind, model, ok, at) VALUES (?1, 'k', 'm', 1, 't')`},
+	"sentence_explanations":     {`INSERT INTO sentence_explanations (user_id, language, explanation_language, sentence, answer, provider, model, created_at) VALUES (?1, 'zh', 'en', 's', '{}', 'p', 'm', 't')`},
 	"ai_speech_clips":           {`INSERT INTO ai_speech_clips (user_id, key, provider, model, voice, lang, media_type, ext, bytes, created_at, used_at) VALUES (?1, printf('%064d', ?1), 'openai', 'tts-1', 'nova', 'zh', 'audio/mpeg', 'mp3', 10, 't', 't')`},
 	"search_docs":               {`INSERT INTO search_docs (user_id, workspace_id, language, source, ref, title, body, updated_at) VALUES (?1, (SELECT id FROM workspaces WHERE user_id = ?1), 'zh', 'journal', 'e', '', 'x', 't')`},
 	// The seeded content queued its pieces (triggers); the queue keeps one row.

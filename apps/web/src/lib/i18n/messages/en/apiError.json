@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "This provider has no AI voices. Choose OpenAI or Google Gemini.",
 	"apiError.noSubscription": "No device is subscribed to web push yet.",
 	"apiError.noVision": "This model can't read photos. Read it offline instead.",
+	"apiError.notEmpty": "This workspace holds something, so it was kept.",
 	"apiError.notEnabled": "Two-factor authentication with an authenticator is not on.",
 	"apiError.notFound": "This was not found. It may have been deleted.",
 	"apiError.notImplemented": "This is not available here.",

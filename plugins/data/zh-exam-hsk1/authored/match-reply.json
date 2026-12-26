@@ -1,0 +1,210 @@
+[
+	{
+		"id": "hsk1-match-reply-0001",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bú}{去|qù}，{今天|jīntiān}{星期天|xīngqītiān}。", "{不|bù}{喜欢|xǐhuan}，{我|wǒ}{喜欢|xǐhuan}{喝|hē}{牛奶|niúnǎi}。", "{我|wǒ}{在|zài}{医院|yīyuàn}{工作|gōngzuò}。", "{我|wǒ}{叫|jiào}{王|Wáng}{小明|Xiǎomíng}，{很|hěn}{高兴|gāoxìng}{认识|rènshi}{你|nǐ}。", "{五|wǔ}{块|kuài}{钱|qián}。", "{我|wǒ}{家|jiā}{有|yǒu}{四|sì}{口|kǒu}{人|rén}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0001-1", "stem": "{你好|nǐ hǎo}！{我|wǒ}{叫|jiào}{李|Lǐ}{月|Yuè}，{你|nǐ}{呢|ne}？", "answer": 3, "explanation": {"en": "我叫王小明，很高兴认识你。 answers 你好！我叫李月，你呢？"}},
+			{"id": "hsk1-match-reply-0001-2", "stem": "{你|nǐ}{家|jiā}{有|yǒu}{几|jǐ}{口|kǒu}{人|rén}？", "answer": 5, "explanation": {"en": "我家有四口人。 answers 你家有几口人？"}},
+			{"id": "hsk1-match-reply-0001-3", "stem": "{你|nǐ}{今天|jīntiān}{去|qù}{学校|xuéxiào}{吗|ma}？", "answer": 0, "explanation": {"en": "不去，今天星期天。 answers 你今天去学校吗？"}},
+			{"id": "hsk1-match-reply-0001-4", "stem": "{你|nǐ}{喜欢|xǐhuan}{喝|hē}{茶|chá}{吗|ma}？", "answer": 1, "explanation": {"en": "不喜欢，我喜欢喝牛奶。 answers 你喜欢喝茶吗？"}},
+			{"id": "hsk1-match-reply-0001-5", "stem": "{这个|zhège}{苹果|píngguǒ}{多少|duōshao}{钱|qián}？", "answer": 4, "explanation": {"en": "五块钱。 answers 这个苹果多少钱？"}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0002",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{她|tā}{今年|jīnnián}{七|qī}{岁|suì}。", "{在|zài}{桌子|zhuōzi}{上|shàng}。", "{明天|míngtiān}{下雨|xià yǔ}。", "{他|tā}{是|shì}{医生|yīshēng}。", "{我|wǒ}{认识|rènshi}{她|tā}。", "{下午|xiàwǔ}{五|wǔ}{点|diǎn}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0002-1", "stem": "{你|nǐ}{女儿|nǚ'ér}{今年|jīnnián}{几|jǐ}{岁|suì}{了|le}？", "answer": 0, "explanation": {"en": "她今年七岁。 answers 你女儿今年几岁了？"}},
+			{"id": "hsk1-match-reply-0002-2", "stem": "{你|nǐ}{的|de}{手机|shǒujī}{在|zài}{哪儿|nǎr}？", "answer": 1, "explanation": {"en": "在桌子上。 answers 你的手机在哪儿？"}},
+			{"id": "hsk1-match-reply-0002-3", "stem": "{明天|míngtiān}{天气|tiānqì}{怎么样|zěnmeyàng}？", "answer": 2, "explanation": {"en": "明天下雨。 answers 明天天气怎么样？"}},
+			{"id": "hsk1-match-reply-0002-4", "stem": "{你|nǐ}{什么|shénme}{时候|shíhou}{回|huí}{家|jiā}？", "answer": 5, "explanation": {"en": "下午五点。 answers 你什么时候回家？"}},
+			{"id": "hsk1-match-reply-0002-5", "stem": "{你|nǐ}{爸爸|bàba}{做|zuò}{什么|shénme}{工作|gōngzuò}？", "answer": 3, "explanation": {"en": "他是医生。 answers 你爸爸做什么工作？"}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0003",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不客气|bú kèqi}。", "{我们|wǒmen}{坐|zuò}{出租车|chūzūchē}{去|qù}{吧|ba}。", "{他|tā}{是|shì}{我|wǒ}{的|de}{汉语|Hànyǔ}{老师|lǎoshī}。", "{没关系|méi guānxi}。", "{我|wǒ}{想|xiǎng}{吃|chī}{饺子|jiǎozi}。", "{我|wǒ}{在|zài}{看|kàn}{电视|diànshì}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0003-1", "stem": "{你|nǐ}{想|xiǎng}{吃|chī}{什么|shénme}？", "answer": 4, "explanation": {"en": "我想吃饺子。 answers 你想吃什么？"}},
+			{"id": "hsk1-match-reply-0003-2", "stem": "{你|nǐ}{在|zài}{做|zuò}{什么|shénme}{呢|ne}？", "answer": 5, "explanation": {"en": "我在看电视。 answers 你在做什么呢？"}},
+			{"id": "hsk1-match-reply-0003-3", "stem": "{谢谢|xièxie}{你|nǐ}！", "answer": 0, "explanation": {"en": "不客气。 answers 谢谢你！"}},
+			{"id": "hsk1-match-reply-0003-4", "stem": "{对不起|duìbuqǐ}，{我|wǒ}{来|lái}{晚|wǎn}{了|le}。", "answer": 3, "explanation": {"en": "没关系。 answers 对不起，我来晚了。"}},
+			{"id": "hsk1-match-reply-0003-5", "stem": "{那个|nàge}{人|rén}{是|shì}{谁|shéi}？", "answer": 2, "explanation": {"en": "他是我的汉语老师。 answers 那个人是谁？"}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0004",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{她|tā}{是|shì}{我|wǒ}{妹妹|mèimei}。", "{会|huì}，{我|wǒ}{开车|kāichē}{上班|shàngbān}。", "{他|tā}{在|zài}{一|yì}{家|jiā}{公司|gōngsī}{工作|gōngzuò}。", "{上午|shàngwǔ}{八|bā}{点|diǎn}。", "{很|hěn}{好看|hǎokàn}，{我|wǒ}{很|hěn}{喜欢|xǐhuan}。", "{我|wǒ}{去|qù}{商店|shāngdiàn}{买|mǎi}{衣服|yīfu}{了|le}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0004-1", "stem": "{你们|nǐmen}{几|jǐ}{点|diǎn}{上课|shàngkè}？", "answer": 3, "explanation": {"en": "上午八点。 answers 你们几点上课？"}},
+			{"id": "hsk1-match-reply-0004-2", "stem": "{你|nǐ}{会|huì}{开车|kāichē}{吗|ma}？", "answer": 1, "explanation": {"en": "会，我开车上班。 answers 你会开车吗？"}},
+			{"id": "hsk1-match-reply-0004-3", "stem": "{你|nǐ}{哥哥|gēge}{在|zài}{哪里|nǎlǐ}{工作|gōngzuò}？", "answer": 2, "explanation": {"en": "他在一家公司工作。 answers 你哥哥在哪里工作？"}},
+			{"id": "hsk1-match-reply-0004-4", "stem": "{你|nǐ}{昨天|zuótiān}{去|qù}{哪儿|nǎr}{了|le}？", "answer": 5, "explanation": {"en": "我去商店买衣服了。 answers 你昨天去哪儿了？"}},
+			{"id": "hsk1-match-reply-0004-5", "stem": "{这|zhè}{本|běn}{书|shū}{怎么样|zěnmeyàng}？", "answer": 4, "explanation": {"en": "很好看，我很喜欢。 answers 这本书怎么样？"}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0005",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{坐|zuò}{飞机|fēijī}{去|qù}{中国|Zhōngguó}。", "{今天|jīntiān}{是|shì}{三|sān}{月|yuè}{八|bā}{号|hào}。", "{很|hěn}{大|dà}，{有|yǒu}{很|hěn}{多|duō}{学生|xuéshēng}。", "{她|tā}{不|bú}{在|zài}，{她|tā}{去|qù}{上课|shàngkè}{了|le}。", "{我|wǒ}{想|xiǎng}{喝|hē}{水|shuǐ}。", "{看见|kànjiàn}{了|le}，{它|tā}{在|zài}{房间|fángjiān}{里|lǐ}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0005-1", "stem": "{喂|wèi}，{请问|qǐngwèn}{王|Wáng}{老师|lǎoshī}{在|zài}{吗|ma}？", "answer": 3, "explanation": {"en": "她不在，她去上课了。 answers 喂，请问王老师在吗？"}},
+			{"id": "hsk1-match-reply-0005-2", "stem": "{你|nǐ}{想|xiǎng}{喝|hē}{什么|shénme}？", "answer": 4, "explanation": {"en": "我想喝水。 answers 你想喝什么？"}},
+			{"id": "hsk1-match-reply-0005-3", "stem": "{你|nǐ}{看见|kànjiàn}{我|wǒ}{的|de}{猫|māo}{了|le}{吗|ma}？", "answer": 5, "explanation": {"en": "看见了，它在房间里。 answers 你看见我的猫了吗？"}},
+			{"id": "hsk1-match-reply-0005-4", "stem": "{今天|jīntiān}{是|shì}{几|jǐ}{月|yuè}{几|jǐ}{号|hào}？", "answer": 1, "explanation": {"en": "今天是三月八号。 answers 今天是几月几号？"}},
+			{"id": "hsk1-match-reply-0005-5", "stem": "{你们|nǐmen}{学校|xuéxiào}{大|dà}{吗|ma}？", "answer": 2, "explanation": {"en": "很大，有很多学生。 answers 你们学校大吗？"}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0006",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{十|shí}{个|gè}{吧|ba}，{我|wǒ}{中午|zhōngwǔ}{没有|méiyǒu}{吃|chī}{饭|fàn}。", "{还|hái}{有|yǒu}{两|liǎng}{个|gè}，{你|nǐ}{吃|chī}{吧|ba}。", "{我|wǒ}{今天|jīntiān}{不|bù}{想|xiǎng}{喝|hē}{牛奶|niúnǎi}。", "{不|bù}{吃|chī}，{她|tā}{只|zhǐ}{喝|hē}{牛奶|niúnǎi}。", "{今天|jīntiān}{我|wǒ}{爸爸|bàba}{做|zuò}。", "{没有|méiyǒu}，{还|hái}{要|yào}{五|wǔ}{分钟|fēnzhōng}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0006-1", "stem": "{包子|bāozi}{还|hái}{有|yǒu}{吗|ma}？", "answer": 1, "explanation": {"en": "\"还有吗\" asks if any are left; \"还有两个\" answers it."}},
+			{"id": "hsk1-match-reply-0006-2", "stem": "{今天|jīntiān}{谁|shéi}{做|zuò}{晚饭|wǎnfàn}？", "answer": 4, "explanation": {"en": "\"谁做\" asks who cooks; \"我爸爸做\" names a person."}},
+			{"id": "hsk1-match-reply-0006-3", "stem": "{你|nǐ}{女儿|nǚ'ér}{吃|chī}{鸡蛋|jīdàn}{吗|ma}？", "answer": 3, "explanation": {"en": "\"你女儿吃鸡蛋吗\" is answered about her: \"不吃，她只喝牛奶\"."}},
+			{"id": "hsk1-match-reply-0006-4", "stem": "{你|nǐ}{想|xiǎng}{吃|chī}{几|jǐ}{个|gè}{饺子|jiǎozi}？", "answer": 0, "explanation": {"en": "\"几个\" asks how many; \"十个吧\" gives the number."}},
+			{"id": "hsk1-match-reply-0006-5", "stem": "{饭|fàn}{好|hǎo}{了|le}{吗|ma}？", "answer": 5, "explanation": {"en": "\"好了吗\" asks if the food is ready; \"没有，还要五分钟\" says not yet."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0007",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{两|liǎng}{件|jiàn}，{一|yí}{件|jiàn}{给|gěi}{我|wǒ}{女儿|nǚ'ér}。", "{三|sān}{百|bǎi}{二|èr}{十|shí}{块|kuài}。", "{在|zài}{我|wǒ}{家|jiā}{那边|nàbiān}{的|de}{商店|shāngdiàn}{买|mǎi}{的|de}。", "{很|hěn}{好看|hǎokàn}，{你|nǐ}{买|mǎi}{吧|ba}。", "{开|kāi}，{星期天|xīngqītiān}{人|rén}{很|hěn}{多|duō}。", "{不|bú}{是|shì}，{是|shì}{我|wǒ}{姐姐|jiějie}{的|de}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0007-1", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{多少|duōshao}{钱|qián}？", "answer": 1, "explanation": {"en": "\"多少钱\" asks the price; \"三百二十块\" gives it."}},
+			{"id": "hsk1-match-reply-0007-2", "stem": "{我|wǒ}{穿|chuān}{这|zhè}{件|jiàn}{好看|hǎokàn}{吗|ma}？", "answer": 3, "explanation": {"en": "\"好看吗\" asks about looks; \"很好看\" answers it."}},
+			{"id": "hsk1-match-reply-0007-3", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{是|shì}{在|zài}{哪儿|nǎr}{买|mǎi}{的|de}？", "answer": 2, "explanation": {"en": "\"在哪儿买的\" asks where; \"在……商店买的\" names the shop."}},
+			{"id": "hsk1-match-reply-0007-4", "stem": "{你|nǐ}{想|xiǎng}{买|mǎi}{几|jǐ}{件|jiàn}？", "answer": 0, "explanation": {"en": "\"几件\" asks how many; \"两件\" gives the number."}},
+			{"id": "hsk1-match-reply-0007-5", "stem": "{那|nà}{家|jiā}{店|diàn}{星期天|xīngqītiān}{开|kāi}{吗|ma}？", "answer": 4, "explanation": {"en": "\"星期天开吗\" is answered by \"开\"."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0008",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{家|jiā}{在|zài}{超市|chāoshì}{那边|nàbiān}。", "{他们|tāmen}{星期天|xīngqītiān}{都|dōu}{在|zài}{家|jiā}。", "{三|sān}{年|nián}{了|le}。", "{是|shì}{李|Lǐ}{先生|xiānsheng}{的|de}{儿子|érzi}。", "{它|tā}{叫|jiào}{豆豆|Dòudou}。", "{认识|rènshi}，{他们|tāmen}{都|dōu}{很|hěn}{好|hǎo}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0008-1", "stem": "{你|nǐ}{家|jiā}{住|zhù}{在|zài}{哪儿|nǎr}？", "answer": 0, "explanation": {"en": "\"住在哪儿\" asks where; \"在超市那边\" gives a place."}},
+			{"id": "hsk1-match-reply-0008-2", "stem": "{那|nà}{个|gè}{小朋友|xiǎopéngyǒu}{是|shì}{谁|shéi}{的|de}{孩子|háizi}？", "answer": 3, "explanation": {"en": "\"谁的孩子\" asks whose child; \"李先生的儿子\" answers it."}},
+			{"id": "hsk1-match-reply-0008-3", "stem": "{你|nǐ}{认识|rènshi}{他们|tāmen}{家|jiā}{的|de}{人|rén}{吗|ma}？", "answer": 5, "explanation": {"en": "\"认识……吗\" is answered by \"认识\"."}},
+			{"id": "hsk1-match-reply-0008-4", "stem": "{他们|tāmen}{家|jiā}{的|de}{狗|gǒu}{叫|jiào}{什么|shénme}{名字|míngzi}？", "answer": 4, "explanation": {"en": "\"叫什么名字\" about the dog is answered by \"它叫豆豆\"."}},
+			{"id": "hsk1-match-reply-0008-5", "stem": "{你|nǐ}{在|zài}{这儿|zhèr}{住|zhù}{了|le}{几|jǐ}{年|nián}{了|le}？", "answer": 2, "explanation": {"en": "\"住几年了\" asks how long; \"三年了\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0009",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bú}{会|huì}，{我们|wǒmen}{家|jiā}{是|shì}{妈妈|māma}{做饭|zuò fàn}。", "{我|wǒ}{和|hé}{我|wǒ}{哥哥|gēge}。", "{她|tā}{是|shì}{我|wǒ}{的|de}{同学|tóngxué}。", "{没有|méiyǒu}，{他|tā}{明年|míngnián}{上学|shàngxué}。", "{有|yǒu}，{他|tā}{是|shì}{大学生|dàxuéshēng}。", "{五|wǔ}{十|shí}{岁|suì}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0009-1", "stem": "{你|nǐ}{妈妈|māma}{今年|jīnnián}{多|duō}{大|dà}{了|le}？", "answer": 5, "explanation": {"en": "\"多大了\" asks the age; \"五十岁\" gives it."}},
+			{"id": "hsk1-match-reply-0009-2", "stem": "{你|nǐ}{弟弟|dìdi}{上|shàng}{小学|xiǎoxué}{了|le}{吗|ma}？", "answer": 3, "explanation": {"en": "\"上小学了吗\" is answered by \"没有，他明年上学\"."}},
+			{"id": "hsk1-match-reply-0009-3", "stem": "{你|nǐ}{姐姐|jiějie}{有|yǒu}{男朋友|nánpéngyou}{吗|ma}？", "answer": 4, "explanation": {"en": "\"有男朋友吗\" is answered by \"有\" and who he is."}},
+			{"id": "hsk1-match-reply-0009-4", "stem": "{你|nǐ}{爸爸|bàba}{会|huì}{做饭|zuò fàn}{吗|ma}？", "answer": 0, "explanation": {"en": "\"会做饭吗\" is answered by \"不会\" and who cooks instead."}},
+			{"id": "hsk1-match-reply-0009-5", "stem": "{你们|nǐmen}{家|jiā}{谁|shéi}{喜欢|xǐhuan}{看|kàn}{电影|diànyǐng}？", "answer": 1, "explanation": {"en": "\"谁喜欢\" asks who; \"我和我哥哥\" names people."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0010",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{不|bù}{想|xiǎng}{看|kàn}{电视|diànshì}。", "{好|hǎo}，{我|wǒ}{要|yào}{一点儿|yìdiǎnr}。", "{在|zài}{椅子|yǐzi}{上|shàng}，{你|nǐ}{看|kàn}。", "{九|jiǔ}{点|diǎn}{半|bàn}{了|le}。", "{现在|xiànzài}{太|tài}{晚|wǎn}{了|le}，{明天|míngtiān}{去|qù}{吧|ba}。", "{一|yì}{本|běn}{中文|Zhōngwén}{书|shū}，{很|hěn}{好看|hǎokàn}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0010-1", "stem": "{我|wǒ}{的|de}{杯子|bēizi}{呢|ne}？", "answer": 2, "explanation": {"en": "\"杯子呢\" asks where the cup is; \"在椅子上\" answers it."}},
+			{"id": "hsk1-match-reply-0010-2", "stem": "{你|nǐ}{要|yào}{喝|hē}{水|shuǐ}{吗|ma}？", "answer": 1, "explanation": {"en": "\"要喝水吗\" is answered by \"好，我要一点儿\"."}},
+			{"id": "hsk1-match-reply-0010-3", "stem": "{现在|xiànzài}{几|jǐ}{点|diǎn}{了|le}？", "answer": 3, "explanation": {"en": "\"几点了\" asks the time; \"九点半了\" gives it."}},
+			{"id": "hsk1-match-reply-0010-4", "stem": "{你|nǐ}{在|zài}{看|kàn}{什么|shénme}{书|shū}？", "answer": 5, "explanation": {"en": "\"什么书\" is answered by \"一本中文书\"."}},
+			{"id": "hsk1-match-reply-0010-5", "stem": "{我们|wǒmen}{去|qù}{超市|chāoshì}{吧|ba}？", "answer": 4, "explanation": {"en": "The suggestion \"去超市吧\" is put off with \"太晚了，明天去吧\"."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0011",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{不|bù}{喜欢|xǐhuan}{吃|chī}{面条儿|miàntiáor}。", "{我们|wǒmen}{四|sì}{个|gè}{人|rén}。", "{坐|zuò}{这儿|zhèr}{吧|ba}，{这儿|zhèr}{人|rén}{少|shǎo}。", "{一|yì}{百|bǎi}{零|líng}{八|bā}{块|kuài}。", "{不|bú}{要|yào}，{我|wǒ}{要|yào}{面条儿|miàntiáor}。", "{非常|fēicháng}{好吃|hǎochī}，{你|nǐ}{也|yě}{吃|chī}{一点儿|yìdiǎnr}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0011-1", "stem": "{你们|nǐmen}{几|jǐ}{个|gè}{人|rén}？", "answer": 1, "explanation": {"en": "\"几个人\" asks how many people; \"四个人\" answers it."}},
+			{"id": "hsk1-match-reply-0011-2", "stem": "{先生|xiānsheng}，{您|nín}{要|yào}{米饭|mǐfàn}{吗|ma}？", "answer": 4, "explanation": {"en": "\"要米饭吗\" is answered by \"不要，我要面条儿\"."}},
+			{"id": "hsk1-match-reply-0011-3", "stem": "{这|zhè}{个|gè}{菜|cài}{好吃|hǎochī}{吗|ma}？", "answer": 5, "explanation": {"en": "\"好吃吗\" is answered by \"非常好吃\"."}},
+			{"id": "hsk1-match-reply-0011-4", "stem": "{请问|qǐngwèn}，{我们|wǒmen}{吃|chī}{了|le}{多少|duōshao}{钱|qián}？", "answer": 3, "explanation": {"en": "\"多少钱\" asks the bill; \"一百零八块\" gives it."}},
+			{"id": "hsk1-match-reply-0011-5", "stem": "{我们|wǒmen}{坐|zuò}{哪儿|nǎr}？", "answer": 2, "explanation": {"en": "\"坐哪儿\" asks where to sit; \"坐这儿吧\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0012",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{给|gěi}{我|wǒ}{女朋友|nǚpéngyou}。", "{我|wǒ}{的|de}{手机|shǒujī}{太|tài}{小|xiǎo}{了|le}。", "{星期|xīngqī}{六|liù}{上午|shàngwǔ}。", "{能|néng}，{你|nǐ}{说|shuō}{吧|ba}。", "{有|yǒu}，{我|wǒ}{给|gěi}{你|nǐ}。", "{在|zài}{书店|shūdiàn}{看|kàn}{书|shū}{呢|ne}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0012-1", "stem": "{喂|wèi}，{你|nǐ}{现在|xiànzài}{在|zài}{哪儿|nǎr}？", "answer": 5, "explanation": {"en": "\"在哪儿\" asks where; \"在书店\" gives a place."}},
+			{"id": "hsk1-match-reply-0012-2", "stem": "{你|nǐ}{什么|shénme}{时候|shíhou}{来|lái}{我|wǒ}{家|jiā}？", "answer": 2, "explanation": {"en": "\"什么时候\" asks when; \"星期六上午\" gives a time."}},
+			{"id": "hsk1-match-reply-0012-3", "stem": "{你|nǐ}{给|gěi}{谁|shéi}{打电话|dǎ diànhuà}{呢|ne}？", "answer": 0, "explanation": {"en": "\"给谁打电话\" is answered by \"给我女朋友\"."}},
+			{"id": "hsk1-match-reply-0012-4", "stem": "{你|nǐ}{有|yǒu}{他|tā}{的|de}{电话|diànhuà}{吗|ma}？", "answer": 4, "explanation": {"en": "\"有他的电话吗\" is answered by \"有，我给你\"."}},
+			{"id": "hsk1-match-reply-0012-5", "stem": "{你|nǐ}{能|néng}{听见|tīngjiàn}{我|wǒ}{说话|shuōhuà}{吗|ma}？", "answer": 3, "explanation": {"en": "\"能听见……吗\" is answered by \"能，你说吧\"."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0013",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{她|tā}{是|shì}{我|wǒ}{的|de}{医生|yīshēng}。", "{去|qù}{了|le}，{医生|yīshēng}{说|shuō}{没有|méiyǒu}{大|dà}{问题|wèntí}。", "{三|sān}{天|tiān}{了|le}。", "{想|xiǎng}，{我|wǒ}{要|yào}{一|yí}{个|gè}{苹果|píngguǒ}。", "{十|shí}{个|gè}{小时|xiǎoshí}。", "{我|wǒ}{生病|shēngbìng}{了|le}，{有点儿|yǒudiǎnr}{冷|lěng}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0013-1", "stem": "{你|nǐ}{怎么|zěnme}{了|le}？", "answer": 5, "explanation": {"en": "\"怎么了\" asks what is wrong; \"我生病了\" explains."}},
+			{"id": "hsk1-match-reply-0013-2", "stem": "{你|nǐ}{去|qù}{医院|yīyuàn}{了|le}{吗|ma}？", "answer": 1, "explanation": {"en": "\"去医院了吗\" is answered by \"去了\" and what the doctor said."}},
+			{"id": "hsk1-match-reply-0013-3", "stem": "{你|nǐ}{想|xiǎng}{吃|chī}{水果|shuǐguǒ}{吗|ma}？", "answer": 3, "explanation": {"en": "\"想吃水果吗\" is answered by \"想\" and \"一个苹果\"."}},
+			{"id": "hsk1-match-reply-0013-4", "stem": "{你|nǐ}{病|bìng}{了|le}{几|jǐ}{天|tiān}{了|le}？", "answer": 2, "explanation": {"en": "\"几天了\" asks how many days; \"三天了\" answers it."}},
+			{"id": "hsk1-match-reply-0013-5", "stem": "{你|nǐ}{睡|shuì}{了|le}{几|jǐ}{个|gè}{小时|xiǎoshí}？", "answer": 4, "explanation": {"en": "\"几个小时\" asks how long; \"十个小时\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0014",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{给|gěi}{我|wǒ}{儿子|érzi}{买|mǎi}{的|de}。", "{六|liù}{个|gè}，{一|yí}{个|gè}{给|gěi}{你|nǐ}。", "{今天|jīntiān}{上午|shàngwǔ}。", "{一些|yìxiē}{水果|shuǐguǒ}{和|hé}{面包|miànbāo}。", "{超市|chāoshì}{里|lǐ}{人|rén}{很|hěn}{多|duō}。", "{不|bù}，{我|wǒ}{和|hé}{妈妈|māma}{去|qù}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0014-1", "stem": "{你|nǐ}{买|mǎi}{了|le}{几|jǐ}{个|gè}{苹果|píngguǒ}？", "answer": 1, "explanation": {"en": "\"几个苹果\" asks how many; \"六个\" gives the number."}},
+			{"id": "hsk1-match-reply-0014-2", "stem": "{你|nǐ}{在|zài}{超市|chāoshì}{买|mǎi}{了|le}{什么|shénme}？", "answer": 3, "explanation": {"en": "\"买了什么\" is answered by \"一些水果和面包\"."}},
+			{"id": "hsk1-match-reply-0014-3", "stem": "{这些|zhèxiē}{东西|dōngxi}{是|shì}{给|gěi}{谁|shéi}{买|mǎi}{的|de}？", "answer": 0, "explanation": {"en": "\"给谁买的\" is answered by \"给我儿子买的\"."}},
+			{"id": "hsk1-match-reply-0014-4", "stem": "{你|nǐ}{一|yí}{个|gè}{人|rén}{去|qù}{吗|ma}？", "answer": 5, "explanation": {"en": "\"一个人去吗\" is answered by \"不，我和妈妈去\"."}},
+			{"id": "hsk1-match-reply-0014-5", "stem": "{你|nǐ}{什么|shénme}{时候|shíhou}{去|qù}{的|de}{超市|chāoshì}？", "answer": 2, "explanation": {"en": "\"什么时候\" asks when; \"今天上午\" gives a time."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0015",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{喜欢|xǐhuan}，{我|wǒ}{家|jiā}{有|yǒu}{两|liǎng}{只|zhī}。", "{它|tā}{在|zài}{外边|wàibian}{玩|wán}{呢|ne}。", "{会|huì}，{我|wǒ}{会|huì}{唱|chàng}{两|liǎng}{个|gè}。", "{我|wǒ}{和|hé}{家人|jiārén}{去|qù}{看|kàn}{电影|diànyǐng}{了|le}。", "{我|wǒ}{不|bù}{喜欢|xǐhuan}{看|kàn}{电影|diànyǐng}。", "{两|liǎng}{年|nián}{了|le}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0015-1", "stem": "{昨天|zuótiān}{晚上|wǎnshang}{你|nǐ}{做|zuò}{什么|shénme}{了|le}？", "answer": 3, "explanation": {"en": "\"做什么了\" is answered by \"去看电影了\"."}},
+			{"id": "hsk1-match-reply-0015-2", "stem": "{你|nǐ}{会|huì}{唱|chàng}{中文|Zhōngwén}{歌|gē}{吗|ma}？", "answer": 2, "explanation": {"en": "\"会唱……吗\" is answered by \"会，我会唱两个\"."}},
+			{"id": "hsk1-match-reply-0015-3", "stem": "{你|nǐ}{喜欢|xǐhuan}{小|xiǎo}{猫|māo}{吗|ma}？", "answer": 0, "explanation": {"en": "\"喜欢小猫吗\" is answered by \"喜欢\" and \"我家有两只\"."}},
+			{"id": "hsk1-match-reply-0015-4", "stem": "{你|nǐ}{学|xué}{汉语|Hànyǔ}{几|jǐ}{年|nián}{了|le}？", "answer": 5, "explanation": {"en": "\"几年了\" asks how long; \"两年了\" answers it."}},
+			{"id": "hsk1-match-reply-0015-5", "stem": "{你|nǐ}{的|de}{狗|gǒu}{呢|ne}？", "answer": 1, "explanation": {"en": "\"狗呢\" asks where the dog is; \"它在外边玩呢\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk1-match-reply-0016",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{有|yǒu}，{在|zài}{我|wǒ}{的|de}{房间|fángjiān}{里|lǐ}。", "{在|zài}{公司|gōngsī}{吃|chī}。", "{我|wǒ}{下午|xiàwǔ}{去|qù}{学校|xuéxiào}。", "{会|huì}，{她|tā}{是|shì}{中国|Zhōngguó}{人|rén}。", "{很|hěn}{忙|máng}，{晚上|wǎnshang}{也|yě}{要|yào}{工作|gōngzuò}。", "{我|wǒ}{今天|jīntiān}{没有|méiyǒu}{开车|kāichē}。"],
+		"questions": [
+			{"id": "hsk1-match-reply-0016-1", "stem": "{你|nǐ}{今天|jīntiān}{忙|máng}{吗|ma}？", "answer": 4, "explanation": {"en": "\"忙吗\" is answered by \"很忙\"."}},
+			{"id": "hsk1-match-reply-0016-2", "stem": "{你们|nǐmen}{中午|zhōngwǔ}{在|zài}{哪儿|nǎr}{吃|chī}{午饭|wǔfàn}？", "answer": 1, "explanation": {"en": "\"在哪儿吃午饭\" is answered by \"在公司吃\"."}},
+			{"id": "hsk1-match-reply-0016-3", "stem": "{你|nǐ}{女朋友|nǚpéngyou}{会|huì}{说|shuō}{汉语|Hànyǔ}{吗|ma}？", "answer": 3, "explanation": {"en": "\"会说汉语吗\" is answered by \"会\" and \"她是中国人\"."}},
+			{"id": "hsk1-match-reply-0016-4", "stem": "{你|nǐ}{家|jiā}{有|yǒu}{电脑|diànnǎo}{吗|ma}？", "answer": 0, "explanation": {"en": "\"有电脑吗\" is answered by \"有\" and where it is."}},
+			{"id": "hsk1-match-reply-0016-5", "stem": "{你|nǐ}{的|de}{车|chē}{呢|ne}？", "answer": 5, "explanation": {"en": "\"车呢\" asks where the car is; \"我今天没有开车\" explains."}}
+		]
+	}
+]

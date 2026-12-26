@@ -1,0 +1,1962 @@
+[
+	{
+		"id": "n3-sentence-order-0001",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "事故で道が込んでいたのか。それでバスが ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ だね。",
+		"choices": [
+			"三十分も",
+			"わけ",
+			"来た",
+			"遅れて"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "三十分も 遅れて 来た わけ: so the road was jammed by an accident; that explains why the bus came thirty minutes late. わけだ follows the plain form 来た and gives the natural result of what was just learned, and 三十分も goes before 遅れて, which it measures. The ★ part is 来た.",
+			"ja": "「三十分も 遅れて 来た わけ」の順になる。「わけだ」は動詞の普通形に付き、「来たわけだ」で、分かった理由から当然そうなるという気持ちを表す。「三十分も」は「遅れて」の前に置き、どれぐらい遅れたかを表す。★に入るのは「来た」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-da"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0002",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "私は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ が、トマトだけはどうしても食べられない。",
+		"choices": [
+			"わけでは",
+			"ありません",
+			"野菜が",
+			"嫌いな"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "野菜が 嫌いな わけでは ありません: it is not that I dislike vegetables, but I just cannot eat tomatoes. わけではない follows the noun-modifying form 嫌いな and denies only part of what one might think; 野菜が is the object of 嫌い. The ★ part is 嫌いな.",
+			"ja": "「野菜が 嫌いな わけでは ありません」の順になる。「わけではない」は「嫌いな」のような名詞を修飾する形に付き、「全部がそうだというのではない」という意味になる。「野菜が嫌い」とまとまり、「わけではありません」が後に続く。★に入るのは「嫌いな」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-dewa-nai"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0003",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あんなに練習していた彼が、こんな簡単な ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿。",
+		"choices": [
+			"負ける",
+			"わけが",
+			"試合で",
+			"ない"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "試合で 負ける わけが ない: there is no way he, who practised so much, would lose such an easy match. わけがない follows the plain form 負ける and says something is impossible; 試合で goes right after こんな簡単な. The ★ part is ない.",
+			"ja": "「試合で 負ける わけが ない」の順になる。「わけがない」は動詞の辞書形に付き、「負けるわけがない」で、そうなる可能性はまったくないという意味になる。「こんな簡単な」は「試合」を修飾するので「試合で」がすぐ後に来る。★に入るのは「ない」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-ga-nai"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0004",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この寮では、夜十一時 ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ います。",
+		"choices": [
+			"までに",
+			"ことに",
+			"なって",
+			"戻る"
+		],
+		"answer": 0,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "までに 戻る ことに なって: in this dormitory, you are supposed to be back by eleven at night. ことになっている after the plain form 戻る states a rule, and までに follows the time 十一時. The ★ part is までに.",
+			"ja": "「までに 戻る ことに なって」の順になる。「ことになっている」は動詞の辞書形に付いて、規則や決まりを表す。「十一時までに」で時間の終わりを表し、「戻ることになっています」と続く。★に入るのは「までに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koto-ni-natteiru"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0005",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "部長に、この書類を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 言われた。",
+		"choices": [
+			"ように",
+			"までに",
+			"出す",
+			"明日"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "明日 までに 出す ように: my manager told me to hand in this document by tomorrow. ように言う reports an instruction and follows the plain form 出す; 明日までに gives the deadline before the verb. The ★ part is 出す.",
+			"ja": "「明日 までに 出す ように」の順になる。「ように言う」は、人に頼まれたことや命令されたことを伝える形で、動詞の辞書形に付く。「明日までに」が期限を表し、「出すように言われた」と続く。★に入るのは「出す」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-you-ni-iu"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0006",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その仕事、ぜひ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"せて",
+			"ください",
+			"手伝わ",
+			"私にも"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "私にも 手伝わ せて ください: please let me help with that job too. させてください asks to be allowed to do something: the nai-stem 手伝わ takes せて, and 私にも names who wants to help. The ★ part is 手伝わ.",
+			"ja": "「私にも 手伝わ せて ください」の順になる。「させてください」は、自分がすることを許してもらいたいときの言い方である。「手伝わ」に「せて」が付いて「手伝わせてください」となり、「私にも」はその前に置く。★に入るのは「手伝わ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sasete-kudasai"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0007",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "子どものころ、母に毎日 ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿、今では簡単な曲なら弾ける。",
+		"choices": [
+			"させられた",
+			"練習",
+			"ピアノを",
+			"おかげで"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "ピアノを 練習 させられた おかげで: as a child my mother made me practise the piano every day, and thanks to that I can now play easy pieces. させられた is the causative passive of 練習する, being made to do something, and おかげで follows its past form. The ★ part is ピアノを.",
+			"ja": "「ピアノを 練習 させられた おかげで」の順になる。「させられる」は、ほかの人に何かをさせられることを表す。「ピアノを練習させられた」とまとまり、その結果を「おかげで」が受ける。★に入るのは「ピアノを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-saserareru"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0008",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "はじめまして。＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ と申します。",
+		"choices": [
+			"山田",
+			"東京の",
+			"参りました",
+			"大学から"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "東京の 大学から 参りました 山田: nice to meet you; I am Yamada, from a university in Tokyo. 参りました is the humble form of 来ました and describes 山田, and 東京の modifies 大学. The ★ part is 参りました.",
+			"ja": "「東京の 大学から 参りました 山田」の順になる。「参りました」は「来ました」の謙譲語で、「東京の大学から参りました」が「山田」を修飾する。最後に「山田と申します」と名前を言う。★に入るのは「参りました」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kenjougo"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0009",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "社長は、もう ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ か。",
+		"choices": [
+			"新聞を",
+			"なりました",
+			"ご覧に",
+			"今日の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "今日の 新聞を ご覧に なりました: has the president already read today's newspaper? ご覧になる is the respectful verb for 見る, so ご覧に is followed by なりました, and 今日の modifies 新聞. The ★ part is 新聞を.",
+			"ja": "「今日の 新聞を ご覧に なりました」の順になる。「ご覧になる」は「見る」の尊敬語なので、「ご覧に」の後に「なりました」が来る。「今日の新聞を」がその前に置かれる。★に入るのは「新聞を」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sonkeigo"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0010",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この部屋は、前は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いる。",
+		"choices": [
+			"使われて",
+			"物置として",
+			"会議室",
+			"だったが、今は"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "会議室 だったが、今は 物置として 使われて: this room used to be a meeting room, but it is now used as a storeroom. として marks the role 物置 in which the room is used and comes before 使われて, and 会議室 completes 前は. The ★ part is 物置として.",
+			"ja": "「会議室 だったが、今は 物置として 使われて」の順になる。「として」は、どんな役割や立場かを表し、「物置として使われている」となる。「前は会議室だったが」で前の様子を言い、「今は」の後で今の様子を言う。★に入るのは「物置として」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-toshite"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0011",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "今日の授業では、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 話し合った。",
+		"choices": [
+			"減らす方法",
+			"ごみを",
+			"町の",
+			"について"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "町の ごみを 減らす方法 について: in today's class we discussed ways to reduce the town's rubbish. について names the topic, 減らす方法; 町の modifies ごみ, which is the object of 減らす. The ★ part is ごみを.",
+			"ja": "「町の ごみを 減らす方法 について」の順になる。「について」は話の内容を表す。「町のごみ」がまとまり、「ごみを減らす方法」となって「について」が後に付く。★に入るのは「ごみを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-tsuite"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0012",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この本は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 書かれたものだ。",
+		"choices": [
+			"町の",
+			"によって",
+			"歴史に",
+			"くわしい人"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "町の 歴史に くわしい人 によって: this book was written by someone who knows the town's history well. によって marks who did the action of a passive verb; 歴史に goes with くわしい, and 町の with 歴史. The ★ part is くわしい人.",
+			"ja": "「町の 歴史に くわしい人 によって」の順になる。受け身の文で「によって」は、その動作をした人を表す。「町の歴史」がまとまり、「歴史にくわしい人によって」と続く。★に入るのは「くわしい人」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-yotte"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0013",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿＿＿ ＿＿＿ ＿★＿、この写真は何よりも大切な宝物だ。",
+		"choices": [
+			"祖母を",
+			"私にとって",
+			"ばかりの",
+			"亡くした"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "祖母を 亡くした ばかりの 私にとって: for me, having just lost my grandmother, this photo is the most precious treasure. にとって gives the point of view of the person, 私, whom 祖母を亡くしたばかりの describes. The ★ part is 私にとって.",
+			"ja": "「祖母を 亡くした ばかりの 私にとって」の順になる。「にとって」は、その人の立場から見るとどうかを表す。「祖母を亡くしたばかりの」が「私」を修飾し、「私にとって」となる。★に入るのは「私にとって」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-totte"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0014",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "兄は数学が得意な ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"弟は",
+			"のに",
+			"国語が得意だ",
+			"対して"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "のに 対して 弟は 国語が得意だ: my older brother is good at maths, whereas my younger brother is good at Japanese. のに対して contrasts two people; のに follows 得意な, and 弟は opens the second half. The ★ part is 弟は.",
+			"ja": "「のに 対して 弟は 国語が得意だ」の順になる。「のに対して」は二つのことを比べる言い方で、「得意なのに対して」となる。その後に比べる相手の「弟は国語が得意だ」が来る。★に入るのは「弟は」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-taishite"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0015",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿★＿ ＿＿＿ ＿＿＿ ＿＿＿、今年の夏は去年より暑くなるそうだ。",
+		"choices": [
+			"ニュース",
+			"今朝",
+			"によると",
+			"見た"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "今朝 見た ニュース によると: according to the news I saw this morning, this summer will be hotter than last year. によると names the source of the information, ニュース, and 今朝見た describes it; the sentence ends with そうだ. The ★ part is 今朝.",
+			"ja": "「今朝 見た ニュース によると」の順になる。「によると」は情報が何から来たかを表し、文の終わりの「そうだ」と一緒に使う。「今朝見た」が「ニュース」を修飾し、「ニュースによると」となる。★に入るのは「今朝」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-yoru-to"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0016",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この歌を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を思い出す。",
+		"choices": [
+			"高校時代の",
+			"たびに",
+			"友だち",
+			"聞く"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "聞く たびに 高校時代の 友だち: every time I hear this song, I remember my friends from high school. たびに follows the dictionary form 聞く, and 高校時代の modifies 友だち, the object of 思い出す. The ★ part is 高校時代の.",
+			"ja": "「聞く たびに 高校時代の 友だち」の順になる。「たびに」は動詞の辞書形に付き、「〜するときはいつも」という意味になる。「高校時代の友だち」がまとまり、「を思い出す」に続く。★に入るのは「高校時代の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tabi-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0017",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父は ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ と言って、毎年海外旅行に出かけている。",
+		"choices": [
+			"足が",
+			"うちに",
+			"丈夫な",
+			"旅行したい"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "足が 丈夫な うちに 旅行したい: my grandfather says he wants to travel while his legs are still strong, and goes abroad every year. うちに follows the na-adjective form 丈夫な: do it before that state changes. The ★ part is 旅行したい.",
+			"ja": "「足が 丈夫な うちに 旅行したい」の順になる。「うちに」は「丈夫な」のような形に付き、その状態が変わる前に何かをするという意味になる。「足が丈夫なうちに旅行したい」の順になる。★に入るのは「旅行したい」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-uchi-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0018",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "大事な ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ が鳴って、困った。",
+		"choices": [
+			"している",
+			"会議を",
+			"最中に",
+			"電話"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "会議を している 最中に 電話: my phone rang right in the middle of an important meeting, which was embarrassing. 最中に follows the ている form している, and 電話 is the subject of 鳴って. The ★ part is している.",
+			"ja": "「会議を している 最中に 電話」の順になる。「最中に」は「している」のような形に付き、ちょうど何かをしている間にという意味になる。「会議をしている最中に」の後に、「電話が鳴って」が続く。★に入るのは「している」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-saichuu-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0019",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "急に飛び出してきた ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ だった。",
+		"choices": [
+			"ぶつかる",
+			"ところ",
+			"自転車に",
+			"もう少しで"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "自転車に もう少しで ぶつかる ところ: I almost crashed into a bicycle that suddenly shot out. ところだった after the dictionary form ぶつかる means something nearly happened; 飛び出してきた describes 自転車, so 自転車に comes first. The ★ part is 自転車に.",
+			"ja": "「自転車に もう少しで ぶつかる ところ」の順になる。「ところだった」は動詞の辞書形に付き、もう少しでそうなりそうだったことを表す。「飛び出してきた」が「自転車」を修飾するので、「自転車に」が最初に来る。★に入るのは「自転車に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tokoro-datta"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0020",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "先輩が ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿、レポートを早く書き終えることができた。",
+		"choices": [
+			"貸して",
+			"おかげで",
+			"資料を",
+			"くれた"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "資料を 貸して くれた おかげで: thanks to a senior student lending me materials, I could finish my report early. おかげで follows the past form くれた and gives a good reason, and 資料を is the object of 貸して. The ★ part is おかげで.",
+			"ja": "「資料を 貸して くれた おかげで」の順になる。「おかげで」は、よい結果の理由を表し、動詞のた形に付く。「資料を貸してくれた」とまとまり、「おかげで」が後に来る。★に入るのは「おかげで」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-okage-de"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0021",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿★＿ ＿＿＿ ＿＿＿、電車が一時間止まった。",
+		"choices": [
+			"大雪の",
+			"昨夜",
+			"ため",
+			"降った"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "昨夜 降った 大雪の ため: because of the heavy snow that fell last night, the trains stopped for an hour. ため after a noun with の gives a cause, and 昨夜降った describes 大雪. The ★ part is 降った.",
+			"ja": "「昨夜 降った 大雪の ため」の順になる。「ため」は「名詞＋の」に付いて、原因を表す。「昨夜降った」が「大雪」を修飾し、「大雪のため」となる。★に入るのは「降った」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tame-ni-cause"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0022",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この機械の使い方が分からないんですが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ か。",
+		"choices": [
+			"です",
+			"いい",
+			"聞けば",
+			"だれに"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "だれに 聞けば いい です: I do not know how to use this machine; who should I ask? ばいい asks what one should do: the ば form 聞けば is followed by いい, and だれに is the person asked. The ★ part is いい.",
+			"ja": "「だれに 聞けば いい です」の順になる。「ばいい」は、どうしたらいいか聞くときに使い、「聞けばいいですか」となる。「だれに」は聞く相手を表すので、最初に来る。★に入るのは「いい」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ba-ii"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0023",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この文は、＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ がよく分からない。",
+		"choices": [
+			"作者の",
+			"言いたいこと",
+			"何度",
+			"読んでも"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "何度 読んでも 作者の 言いたいこと: however many times I read this sentence, I do not really understand what the writer wants to say. 何度 + ても means no matter how often, and 作者の modifies 言いたいこと, which takes が. The ★ part is 何度.",
+			"ja": "「何度 読んでも 作者の 言いたいこと」の順になる。「何度〜ても」は、何回しても結果が同じだという意味になる。「何度読んでも」の後に、「作者の言いたいことがよく分からない」が続く。★に入るのは「何度」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-question-temo"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0024",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "日本語は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ なってくる。",
+		"choices": [
+			"するほど",
+			"おもしろく",
+			"勉強",
+			"すれば"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "勉強 すれば するほど おもしろく: the more you study Japanese, the more interesting it becomes. ば〜ほど repeats the verb, すれば するほど, and おもしろく goes before なってくる. The ★ part is するほど.",
+			"ja": "「勉強 すれば するほど おもしろく」の順になる。「ば〜ほど」は同じ動詞をくり返し、「勉強すればするほど」となる。その後に「おもしろくなってくる」が続く。★に入るのは「するほど」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ba-hodo"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0025",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "友だちの話がおもしろくて、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 笑った。",
+		"choices": [
+			"おなかが",
+			"ほど",
+			"痛く",
+			"なる"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "おなかが 痛く なる ほど: my friend's story was so funny that I laughed until my stomach hurt. ほど after the dictionary form なる shows the degree, and おなかが痛くなる is the degree reached. The ★ part is ほど.",
+			"ja": "「おなかが 痛く なる ほど」の順になる。「ほど」は動詞の辞書形に付き、どのぐらいかという程度を表す。「おなかが痛くなる」とまとまり、「ほど笑った」と続く。★に入るのは「ほど」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-hodo-kurai"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0026",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "「昨日は来てくださってありがとうございました。」「いいえ、こちら ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。」",
+		"choices": [
+			"ありがとうございました",
+			"こそ",
+			"呼んで",
+			"いただいて"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "こそ 呼んで いただいて ありがとうございました: 'thank you for coming yesterday.' 'not at all; it is I who should thank you for inviting me.' こそ goes right after こちら to stress it, and 呼んでいただいて gives the reason for the thanks. The ★ part is 呼んで.",
+			"ja": "「こそ 呼んで いただいて ありがとうございました」の順になる。「こそ」は「こちら」のすぐ後に付き、「こちらこそ」で「私のほうが」という気持ちを強く表す。「呼んでいただいて」がお礼の理由で、「ありがとうございました」が最後に来る。★に入るのは「呼んで」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koso"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0027",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "忙しくて、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"食べる",
+			"昼ご飯を",
+			"なかった",
+			"時間さえ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "昼ご飯を 食べる 時間さえ なかった: I was so busy that I did not even have time to eat lunch. さえ marks an extreme example, 時間, which 昼ご飯を食べる describes, and なかった follows it. The ★ part is 時間さえ.",
+			"ja": "「昼ご飯を 食べる 時間さえ なかった」の順になる。「さえ」は、「それもない、ほかはもちろん」という強い例を表す。「昼ご飯を食べる」が「時間」を修飾し、「時間さえなかった」となる。★に入るのは「時間さえ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sae"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0028",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あんなに優しい彼が、友だちに ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 信じられない。",
+		"choices": [
+			"うそを",
+			"ひどい",
+			"ついた",
+			"なんて"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "ひどい うそを ついた なんて: I cannot believe that someone as kind as him told his friend a terrible lie. なんて after the plain form ついた shows surprise, and ひどい modifies うそ in うそをつく. The ★ part is ひどい.",
+			"ja": "「ひどい うそを ついた なんて」の順になる。「なんて」は普通形に付き、驚いたり信じられなかったりする気持ちを表す。「ひどいうそをついた」とまとまり、「なんて信じられない」と続く。★に入るのは「ひどい」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-nanka-nante"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0029",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "最近、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 続いて、ちっとも気分が晴れない。",
+		"choices": [
+			"こと",
+			"ばかり",
+			"が",
+			"いやな"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "いやな こと ばかり が: lately nothing but unpleasant things have happened in a row, and I cannot cheer up at all. ばかり after a noun means nothing but; いやな modifies こと, and が marks the subject of 続いて. The ★ part is ばかり.",
+			"ja": "「いやな こと ばかり が」の順になる。「ばかり」は名詞に付いて、「それだけ」という意味になる。「いやなこと」がまとまり、「ことばかりが続いて」となる。★に入るのは「ばかり」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-bakari"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0030",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "息子は休みの日になると、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿、少しも外に出ない。",
+		"choices": [
+			"読んで",
+			"マンガを",
+			"ばかり",
+			"いて"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "マンガを 読んで ばかり いて: on his days off my son does nothing but read comics and never goes out. てばかりいる follows the te form 読んで, and いて links to the next clause. The ★ part is いて.",
+			"ja": "「マンガを 読んで ばかり いて」の順になる。「てばかりいる」は動詞のて形に付き、そればかりしていることを表す。「マンガを読んでばかりいて」の順になる。★に入るのは「いて」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-te-bakari-iru"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0031",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨夜は疲れていて、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ しまった。",
+		"choices": [
+			"つけた",
+			"電気を",
+			"まま",
+			"寝て"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "電気を つけた まま 寝て: I was tired last night and fell asleep with the light on. まま follows the past form つけた, and 寝て goes before しまった. The ★ part is つけた.",
+			"ja": "「電気を つけた まま 寝て」の順になる。「まま」は動詞のた形に付き、その状態を変えないで次のことをするという意味になる。「電気をつけたまま寝てしまった」の順になる。★に入るのは「つけた」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-mama"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0032",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨日は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿、本当に申し訳ありませんでした。",
+		"choices": [
+			"休んでしまい",
+			"連絡",
+			"せずに",
+			"会社に"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "会社に 連絡 せずに 休んでしまい: I am very sorry for taking the day off yesterday without telling the office. ずに is the written form of ないで; する becomes せずに, and 会社に goes with 連絡 (you take a day off with 会社を, not 会社に). The ★ part is せずに.",
+			"ja": "「会社に 連絡 せずに 休んでしまい」の順になる。「ずに」は「ないで」と同じ意味で、「する」は「せずに」となる。「会社に連絡せずに」がまとまり、「休んでしまい」が後に来る。「会社に休む」とは言わない。★に入るのは「せずに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-zuni-naide"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0033",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "私は友だちに英語を ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 教えている。",
+		"choices": [
+			"代わりに",
+			"日本語を",
+			"教えて",
+			"もらう"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "教えて もらう 代わりに 日本語を: my friend teaches me English, and in exchange I teach them Japanese. 代わりに after the dictionary form もらう means in return for, and 日本語を is the object of the last 教えている. The ★ part is 教えて.",
+			"ja": "「教えて もらう 代わりに 日本語を」の順になる。「代わりに」は動詞の辞書形に付き、「そのお返しに」という意味になる。「英語を教えてもらう代わりに」の後に、「日本語を教えている」が続く。★に入るのは「教えて」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kawari-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0034",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 作ったら、とてもおいしいケーキができた。",
+		"choices": [
+			"書いて",
+			"本に",
+			"ある",
+			"とおりに"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "本に 書いて ある とおりに: when I made it just as the book said, it turned into a very tasty cake. とおりに follows the plain form ある (書いてある) and means exactly as. The ★ part is とおりに.",
+			"ja": "「本に 書いて ある とおりに」の順になる。「とおりに」は動詞の普通形に付き、「その通りに同じように」という意味になる。「本に書いてあるとおりに」の順になる。★に入るのは「とおりに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-toori-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0035",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あれ、明日の会議は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"だった",
+			"何時",
+			"から",
+			"っけ"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "何時 から だった っけ: huh, what time does tomorrow's meeting start again? っけ follows the past form だった to ask about something you have forgotten, and 何時から is what is asked. The ★ part is だった.",
+			"ja": "「何時 から だった っけ」の順になる。「っけ」は「だった」などに付き、忘れたことを思い出そうとして聞くときに使う。「何時からだったっけ」の順になる。★に入るのは「だった」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kke"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0036",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店のケーキは、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"高い",
+			"値段が",
+			"わりに",
+			"おいしくない"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "値段が 高い わりに おいしくない: this shop's cake is not tasty, considering its high price. わりに follows the adjective 高い and means the result is not what you would expect from it. The ★ part is 高い.",
+			"ja": "「値段が 高い わりに おいしくない」の順になる。「わりに」は「高い」のような形に付き、「それから考えると、思ったのと違う」という意味になる。「値段が高いわりにおいしくない」の順になる。★に入るのは「高い」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wari-ni"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0037",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "最近、この町の ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿。",
+		"choices": [
+			"いく",
+			"人口は",
+			"減って",
+			"一方だ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "人口は 減って いく 一方だ: lately this town's population just keeps falling. 一方だ follows the dictionary form いく and means the change goes on in one direction, and 減っていく is the change. The ★ part is 一方だ.",
+			"ja": "「人口は 減って いく 一方だ」の順になる。「一方だ」は動詞の辞書形に付き、変化がどんどん一つの方向に進むことを表す。「人口は減っていく一方だ」の順になる。★に入るのは「一方だ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ippou-da"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0038",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "最終電車に ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ ない。",
+		"choices": [
+			"帰る",
+			"乗り遅れたので",
+			"歩いて",
+			"しか"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "乗り遅れたので 歩いて 帰る しか: I missed the last train, so I have no choice but to walk home. しかない follows the dictionary form 帰る and means there is no other way, and 乗り遅れたので comes first, right after 最終電車に. The ★ part is 乗り遅れたので.",
+			"ja": "「乗り遅れたので 歩いて 帰る しか」の順になる。「しかない」は動詞の辞書形に付き、ほかの方法がないという意味になる。「最終電車に乗り遅れたので」の後に、「歩いて帰るしかない」が続く。★に入るのは「乗り遅れたので」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-shika-nai"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0039",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "人に何かを ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"してもらったら",
+			"お礼を",
+			"べきだ",
+			"言う"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "してもらったら お礼を 言う べきだ: when someone does something for you, you should thank them. べきだ follows the dictionary form 言う and says what is right to do, and してもらったら follows 何かを. The ★ part is 言う.",
+			"ja": "「してもらったら お礼を 言う べきだ」の順になる。「べきだ」は動詞の辞書形に付き、そうするのが正しいという意味になる。「何かをしてもらったら」の後に、「お礼を言うべきだ」が続く。★に入るのは「言う」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-beki-da"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0040",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "買い物に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿、電話がかかってきた。",
+		"choices": [
+			"ようと",
+			"とき",
+			"した",
+			"出かけ"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "出かけ ようと した とき: just as I was about to go out shopping, the phone rang. ようとする after the stem 出かけ means being about to do something, and とき follows its past form した. The ★ part is ようと.",
+			"ja": "「出かけ ようと した とき」の順になる。「ようとする」は動詞の意向形に「とする」が付いた形で、何かを始める少し前を表す。「出かけ」に「ようと」が付き、その後に「した」「とき」が続いて「出かけようとしたとき」となる。その時に電話がかかってきた。★に入るのは「ようと」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-you-to-suru"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0041",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "来週から始まる ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"ない",
+			"楽しみで",
+			"旅行が",
+			"しょうが"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "旅行が 楽しみで しょうが ない: the speaker can hardly wait for the trip starting next week. 来週から始まる describes 旅行, and 楽しみでしょうがない is one expression meaning looking forward to it very much. The ★ part is 楽しみで.",
+			"ja": "「旅行が 楽しみで しょうが ない」の順になる。「来週から始まる」が「旅行」を説明する。「楽しみでしょうがない」は、とても楽しみでがまんできない気持ちを表す。★に入るのは「楽しみで」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0042",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店のパンは、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 人気がある。",
+		"choices": [
+			"もちろん",
+			"子ども",
+			"は",
+			"大人にも"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "子ども は もちろん 大人にも: the bread is popular with children, of course, and with adults too. Nはもちろん names the obvious group first, and 大人にも adds the second group with も. The ★ part is は.",
+			"ja": "「子ども は もちろん 大人にも」の順になる。「Nはもちろん」で当然のものを言い、その後に「大人にも」と付け加える。★に入るのは「は」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0043",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "山田さんは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 上手だ。",
+		"choices": [
+			"中国語を",
+			"話すのも",
+			"英語",
+			"だけでなく"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "英語 だけでなく 中国語を 話すのも: Yamada is good not only at English but also at speaking Chinese. だけでなく follows 英語, and the added item 中国語を話すのも ends with も before 上手だ. The ★ part is だけでなく.",
+			"ja": "「英語 だけでなく 中国語を 話すのも」の順になる。「だけでなく」は「英語」の後に付き、その後に付け加えることとして「中国語を話すのも」が来る。★に入るのは「だけでなく」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0044",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この雑誌は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 関東地方の店を紹介している。",
+		"choices": [
+			"を",
+			"した",
+			"中心に",
+			"東京"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "東京 を 中心に した: the magazine introduces shops in the Kanto area, centred on Tokyo. を中心にした follows 東京 and describes the noun 関東地方 after it. The ★ part is 中心に.",
+			"ja": "「東京 を 中心に した」の順になる。「東京を中心にした」が後ろの「関東地方」を説明し、東京がいちばん大事な部分であることを表す。★に入るのは「中心に」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0045",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この料理は、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 作ったものです。",
+		"choices": [
+			"聞いた",
+			"話を",
+			"祖母から",
+			"もとに"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "祖母から 聞いた 話を もとに: the dish was made based on what the speaker heard from the grandmother. 祖母から聞いた describes 話, and をもとに gives the basis for 作った. The ★ part is もとに.",
+			"ja": "「祖母から 聞いた 話を もとに」の順になる。「祖母から聞いた」が「話」を説明し、「をもとに」で作るときの材料を表す。★に入るのは「もとに」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0046",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "近所の人が車を貸してくれたので、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 済んだ。",
+		"choices": [
+			"車を",
+			"ずに",
+			"買わ",
+			"新しい"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "新しい 車を 買わ ずに: since a neighbour lent the car, the speaker got by without buying a new one. 新しい describes 車, the verb form 買わ takes ずに, and ずに済む is one expression. The ★ part is 買わ.",
+			"ja": "「新しい 車を 買わ ずに」の順になる。「新しい」が「車」を説明し、「買わ」に「ずに」が付いて「ずに済んだ」となる。★に入るのは「買わ」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0047",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "毎日寒いので、早く ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 思う。",
+		"choices": [
+			"かな",
+			"春が",
+			"と",
+			"来ない"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "春が 来ない かな と: it is cold every day, so the speaker wishes spring would come soon. 春が is the subject of 来ない, かな after the negative expresses the wish, and と quotes it before 思う. The ★ part is かな.",
+			"ja": "「春が 来ない かな と」の順になる。「春が来ない」に「かな」が付いて「来てほしい」という希望を表し、「と」で「思う」につながる。★に入るのは「かな」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0048",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "そんなに心配なら、一度 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ですか。",
+		"choices": [
+			"病院で",
+			"もらったら",
+			"どう",
+			"みて"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "病院で みて もらったら どう: if you are so worried, why not have a doctor look at you at the hospital? 病院で modifies みてもらう, and たらどうですか makes the suggestion. The ★ part is みて.",
+			"ja": "「病院で みて もらったら どう」の順になる。「病院で」が「みてもらう」を説明し、「たらどうですか」で相手にすすめる言い方になる。★に入るのは「みて」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0049",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この作文は、もう一度 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ と思う。",
+		"choices": [
+			"いい",
+			"ほうが",
+			"書き",
+			"直した"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "書き 直した ほうが いい: the speaker thinks this essay had better be rewritten. 直した attaches to the stem 書き, and ほうがいい follows the past form. The ★ part is 直した.",
+			"ja": "「書き 直した ほうが いい」の順になる。「直す」は動詞の「ます形」の「書き」に付き、「直したほうがいい」でアドバイスを表す。★に入るのは「直した」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0050",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "近所の人とは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ようにしている。",
+		"choices": [
+			"助け",
+			"合う",
+			"困った",
+			"ときは"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "困った ときは 助け 合う: the speaker makes a point of helping neighbours when anyone is in trouble, and being helped in turn. 困った describes とき, and 合う attaches to the stem 助け. The ★ part is 助け.",
+			"ja": "「困った ときは 助け 合う」の順になる。「困った」が「とき」を説明し、「合う」は「助け」に付いて「おたがいに助ける」という意味になる。★に入るのは「助け」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0051",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 特別な道具が必要だ。",
+		"choices": [
+			"この",
+			"登る",
+			"には",
+			"山に"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "この 山に 登る には: to climb this mountain you need special equipment. この describes 山, 山に is the goal of 登る, and には follows the verb to give the purpose. The ★ part is 山に.",
+			"ja": "「この 山に 登る には」の順になる。「この」が「山」を説明し、「山に登る」に「には」が付いて目的を表す。★に入るのは「山に」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0052",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "（店で）\n担当の者がまいりますので、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ませ。",
+		"choices": [
+			"少々",
+			"待ち",
+			"お",
+			"ください"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "少々 お 待ち ください: please wait a moment, as the person in charge is coming. 少々 comes first, and お + stem 待ち + ください make the polite request. The ★ part is 待ち.",
+			"ja": "「少々 お 待ち ください」の順になる。「少々」の後に、「お＋ます形＋ください」のていねいなお願いの形が続く。★に入るのは「待ち」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0053",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父の体の調子は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿、家族はみんな心配している。",
+		"choices": [
+			"ばかり",
+			"悪く",
+			"で",
+			"なる"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "悪く なる ばかり で: the grandfather's health keeps getting worse, and the whole family is worried. ばかり follows the dictionary form 悪くなる, and で joins it to the next clause. The ★ part is ばかり.",
+			"ja": "「悪く なる ばかり で」の順になる。「ばかり」は辞書形の「悪くなる」の後に付いて、悪い方へ変わり続けることを表し、「で」で後ろの文につながる。★に入るのは「ばかり」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0054",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この機械は、ボタンを ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ なっている。",
+		"choices": [
+			"出る",
+			"ように",
+			"お湯が",
+			"押すと"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "押すと お湯が 出る ように: the machine is made so that hot water comes out when you press the button. ボタンを押すと comes first, お湯が出る follows, and ようになっている explains the design. The ★ part is ように.",
+			"ja": "「押すと お湯が 出る ように」の順になる。「ボタンを押すと」の後に「お湯が出る」が来て、「ようになっている」で機械の仕組みを表す。★に入るのは「ように」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0055",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "（父が娘に）\n「＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。おもしろいよ。」",
+		"choices": [
+			"本を",
+			"読んで",
+			"ごらん",
+			"この"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "この 本を 読んで ごらん: the father tells his daughter to try reading this book. この describes 本, and ごらん follows the て form 読んで. The ★ part is 読んで.",
+			"ja": "「この 本を 読んで ごらん」の順になる。「この」が「本」を説明し、「ごらん」は「読んで」の後に付いて、試すようにやさしくすすめる言い方になる。★に入るのは「読んで」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0056",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "どんなに経験のある ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ あるよ。気にしないで。",
+		"choices": [
+			"間違える",
+			"ことは",
+			"だって",
+			"先生"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "先生 だって 間違える ことは: even teachers make mistakes sometimes, so don't worry. だって follows 先生, and 間違えることはある means it does happen. The ★ part is だって.",
+			"ja": "「先生 だって 間違える ことは」の順になる。「だって」は「先生」の後に付いて「先生でも」という意味になり、「間違えることはある」が続く。★に入るのは「だって」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0057",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "ここにあるお菓子は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ですよ。",
+		"choices": [
+			"好きな",
+			"いい",
+			"取って",
+			"だけ"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "好きな だけ 取って いい: you may take as many of these sweets as you like. 好きなだけ is one expression, and 取っていい gives permission. The ★ part is だけ.",
+			"ja": "「好きな だけ 取って いい」の順になる。「好きなだけ」は好きな量という意味で、「取っていい」で許可を表す。★に入るのは「だけ」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0058",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この雨は夜まで ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿、かさを買おう。",
+		"choices": [
+			"そうに",
+			"ない",
+			"やみ",
+			"から"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "やみ そうに ない から: the rain is not likely to stop before night, so let's buy an umbrella. そうにない attaches to the stem やみ, and から gives the reason. The ★ part is そうに.",
+			"ja": "「やみ そうに ない から」の順になる。「そうにない」は「やみ」に付いて、やむ様子がないことを表し、「から」で理由になる。★に入るのは「そうに」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0059",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "朝早く、私たちは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 始めた。",
+		"choices": [
+			"歩き",
+			"山の",
+			"上に",
+			"向かって"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "山の 上に 向かって 歩き: early in the morning we started walking toward the top of the mountain. 山の goes with 上, に向かって shows the direction, and the stem 歩き joins 始めた. The ★ part is 向かって.",
+			"ja": "「山の 上に 向かって 歩き」の順になる。「山の上に向かって」で進む方向を表し、「歩き」が「始めた」に付く。★に入るのは「向かって」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0060",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "田中さんは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 話せる。",
+		"choices": [
+			"韓国語も",
+			"ほかに",
+			"の",
+			"日本語"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "日本語 の ほかに 韓国語も: besides Japanese, Tanaka can also speak Korean. のほかに follows 日本語, and 韓国語も adds the second language. The ★ part is ほかに.",
+			"ja": "「日本語 の ほかに 韓国語も」の順になる。「日本語のほかに」の後に、付け加える「韓国語も」が来る。★に入るのは「ほかに」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0061",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 大好きだ。",
+		"choices": [
+			"運動が",
+			"と",
+			"兄",
+			"違って"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "兄 と 違って 運動が: unlike his elder brother, the younger brother loves sport. と違って follows 兄, and 運動が is the subject of 大好きだ. The ★ part is 違って.",
+			"ja": "「兄 と 違って 運動が」の順になる。「兄と違って」で二人を比べ、「運動が大好きだ」が続く。★に入るのは「違って」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0062",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "毎週月曜日が定休日なら、今日は店が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"という",
+			"ですね",
+			"休み",
+			"こと"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "休み という こと ですね: if the shop closes every Monday, that means it is closed today. ということですね follows 休み and draws the conclusion. The ★ part is という.",
+			"ja": "「休み という こと ですね」の順になる。「休み」に「ということですね」が付いて、聞いたことから結論を言う形になる。★に入るのは「という」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0063",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "このスープは熱いので、スプーンで冷ましながら ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"飲んで",
+			"少し",
+			"ください",
+			"ずつ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "少し ずつ 飲んで ください: the soup is hot, so cool it with a spoon and drink it a little at a time. ずつ follows 少し, 少しずつ describes how to drink, and 飲んでください makes the request at the end. The ★ part is ずつ.",
+			"ja": "「少し ずつ 飲んで ください」の順になる。「ずつ」は「少し」の後に付いて、少しの量をくり返すことを表し、「飲んで」を説明する。文の最後は「飲んでください」というお願いの形になる。★に入るのは「ずつ」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0064",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この公園は小さい ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ので、休みの日はにぎやかだ。",
+		"choices": [
+			"向きの",
+			"子ども",
+			"遊具が",
+			"多い"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "子ども 向きの 遊具が 多い: the park has a lot of play equipment suited to small children, so it is lively on days off. 小さい describes 子ども, 向きの follows it and describes 遊具, and 多い follows 遊具が. The ★ part is 向きの.",
+			"ja": "「子ども 向きの 遊具が 多い」の順になる。「小さい」が「子ども」を説明し、「向きの」が付いて「遊具」を説明する。「遊具が多い」が、にぎやかな理由になる。★に入るのは「向きの」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0065",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "当日急に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 番号までご連絡ください。",
+		"choices": [
+			"こちらの",
+			"場合は",
+			"来られなく",
+			"なった"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "来られなく なった 場合は こちらの: if you suddenly cannot come on the day, please contact this number. 場合は follows the past form 来られなくなった, and こちらの describes 番号. The ★ part is 場合は.",
+			"ja": "「来られなく なった 場合は こちらの」の順になる。「来られなくなった」の後に条件を表す「場合は」が来て、「こちらの」は「番号」を説明する。★に入るのは「場合は」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0066",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨日、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 行ってみた。",
+		"choices": [
+			"「ひまわり」",
+			"レストランに",
+			"という",
+			"名前の"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "「ひまわり」 という 名前の レストランに: yesterday the speaker tried a restaurant called Himawari. NというN gives a name, 名前の describes レストラン, and に marks where the speaker went. The ★ part is という.",
+			"ja": "「「ひまわり」 という 名前の レストランに」の順になる。「NというN」で名前を表し、「名前の」が「レストラン」を説明する。★に入るのは「という」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0067",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "妹は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ もう遊びに出かけた。",
+		"choices": [
+			"かと",
+			"思ったら",
+			"学校から",
+			"帰ってきた"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "学校から 帰ってきた かと 思ったら: no sooner had the younger sister come home from school than she went out to play. 学校から goes with 帰ってきた, and かと思ったら follows the past form. The ★ part is かと.",
+			"ja": "「学校から 帰ってきた かと 思ったら」の順になる。「学校から帰ってきた」の後に「かと思ったら」が付いて、そのすぐ後に別のことが起きたことを表す。★に入るのは「かと」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0068",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟は、宿題をしたかと母に聞かれると、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 戻ってしまう。",
+		"choices": [
+			"ふりを",
+			"して",
+			"部屋に",
+			"聞こえない"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "聞こえない ふりを して 部屋に: when his mother asks whether he did his homework, the brother pretends not to hear and goes back to his room. 聞こえない describes ふり, をして follows it, and 部屋に goes with 戻ってしまう. The ★ part is ふりを.",
+			"ja": "「聞こえない ふりを して 部屋に」の順になる。「聞こえない」が「ふり」を説明して「ふりをして」となり、「部屋に戻ってしまう」が続く。★に入るのは「ふりを」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0069",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "子どもたちは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ほうがいい。",
+		"choices": [
+			"帰った",
+			"うちに",
+			"ならない",
+			"暗く"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "暗く ならない うちに 帰った: the children had better go home before it gets dark. うちに follows the negative 暗くならない, and 帰った comes before ほうがいい. The ★ part is うちに.",
+			"ja": "「暗く ならない うちに 帰った」の順になる。「暗くならない」に「うちに」が付いて、暗くなる前にという意味になり、「帰ったほうがいい」が続く。★に入るのは「うちに」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0070",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "のどがかわいたら、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 休もう。",
+		"choices": [
+			"お茶",
+			"飲んで",
+			"か",
+			"何か"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "お茶 か 何か 飲んで: if you are thirsty, let's have tea or something and rest. か何か follows お茶, and 飲んで joins 休もう. The ★ part is か.",
+			"ja": "「お茶 か 何か 飲んで」の順になる。「お茶か何か」で「お茶のようなもの」という意味になり、「飲んで休もう」が続く。★に入るのは「か」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0071",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この歌は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ いる。",
+		"choices": [
+			"人に",
+			"世界",
+			"中の",
+			"愛されて"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "世界 中の 人に 愛されて: this song is loved by people all over the world. 中 (じゅう) follows 世界, 世界中の describes 人, and 人に marks who loves the song in the passive 愛されている. The ★ part is 中の.",
+			"ja": "「世界 中の 人に 愛されて」の順になる。「中（じゅう）」は「世界」の後に付いて「世界のどこでも」という意味になり、「世界中の人」に愛されているとなる。★に入るのは「中の」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0072",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あの店のケーキは有名なので、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 思っている。",
+		"choices": [
+			"食べて",
+			"みたい",
+			"一度",
+			"と"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "一度 食べて みたい と: the cake at that shop is famous, so the speaker would like to try it once. 一度 modifies 食べてみたい, みたい follows the て form, and と quotes it before 思っている. The ★ part is みたい.",
+			"ja": "「一度 食べて みたい と」の順になる。「一度」が「食べてみたい」を説明し、「てみたい」で試したい気持ちを表す。「と」で「思っている」につながる。★に入るのは「みたい」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0073",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "テスト用紙に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 手を挙げてください。",
+		"choices": [
+			"人は",
+			"書き",
+			"忘れた",
+			"名前を"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "名前を 書き 忘れた 人は: anyone who forgot to write their name on the test paper, please raise your hand. 忘れた attaches to the stem 書き, and the clause describes 人. The ★ part is 忘れた.",
+			"ja": "「名前を 書き 忘れた 人は」の順になる。「忘れる」は「書き」に付いて「書くのを忘れる」という意味になり、「名前を書き忘れた」が「人」を説明する。★に入るのは「忘れた」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0074",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 大学に送った。",
+		"choices": [
+			"書いて",
+			"先生に",
+			"いただいた",
+			"手紙を"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "先生に 書いて いただいた 手紙を: the speaker sent the university the letter the teacher kindly wrote. 先生に marks the giver, いただいた follows 書いて, and the clause describes 手紙. The ★ part is いただいた.",
+			"ja": "「先生に 書いて いただいた 手紙を」の順になる。「先生に」は書いてくれた人を表し、「書いていただいた」が「手紙」を説明する。★に入るのは「いただいた」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0075",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "妹は、将来 ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ いるそうだ。",
+		"choices": [
+			"思って",
+			"なりたい",
+			"医者に",
+			"と"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "医者に なりたい と 思って: the younger sister apparently wants to become a doctor in the future. と quotes 医者になりたい, and 思っている is used for another person's thoughts. The ★ part is 思って.",
+			"ja": "「医者に なりたい と 思って」の順になる。「医者になりたい」に「と」が付き、ほかの人の考えを言う「思っている」につながる。★に入るのは「思って」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0076",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "毎日眠そうだね。もっと ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ のに。",
+		"choices": [
+			"ば",
+			"早く",
+			"いい",
+			"寝れ"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "早く 寝れ ば いい: you look sleepy every day; you should go to bed earlier. 早く modifies 寝る, ば attaches to 寝れ, and いいのに expresses the wish that the listener would do so. The ★ part is いい.",
+			"ja": "「早く 寝れ ば いい」の順になる。「早く」が「寝る」を説明し、「寝れば」に「いいのに」が続いて、そうしたらいいのにという気持ちを表す。★に入るのは「いい」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0077",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟は動物を ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"動物園にも",
+			"がって",
+			"こわ",
+			"行きたがらない"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "こわ がって 動物園にも 行きたがらない: the younger brother is afraid of animals and does not even want to go to the zoo. がって attaches to こわ after 動物を, and 動物園にも goes with 行きたがらない. The ★ part is がって.",
+			"ja": "「こわ がって 動物園にも 行きたがらない」の順になる。「動物をこわがる」で弟の気持ちが様子に表れていることを表し、「動物園にも行きたがらない」が続く。★に入るのは「がって」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0078",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "これは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"意味の",
+			"「立ち入り禁止」",
+			"という",
+			"マークです"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "「立ち入り禁止」 という 意味の マークです: this is a mark meaning 'no entry'. という follows the quoted words, 意味の describes マーク, and です ends the sentence. The ★ part is 意味の.",
+			"ja": "「「立ち入り禁止」 という 意味の マークです」の順になる。「〜という意味」の後に「の」が付いて「マーク」を説明する。★に入るのは「意味の」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0079",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "ここに自転車を ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 書いてある。",
+		"choices": [
+			"ないで",
+			"止め",
+			"と",
+			"ください"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "止め ないで ください と: a notice says not to park bicycles here. ないでください follows the stem 止め, and と quotes the notice before 書いてある. The ★ part is 止め.",
+			"ja": "「止め ないで ください と」の順になる。「止めないでください」はしないようにお願いする言い方で、「と」で「書いてある」につながる。★に入るのは「止め」。"
+		}
+	},
+	{
+		"id": "n3-sentence-order-0080",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "駅前までは、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ほうが早く着くよ。",
+		"choices": [
+			"行く",
+			"より",
+			"バスで",
+			"歩いた"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "バスで 行く より 歩いた: walking will get you to the station faster than going by bus. より follows the clause バスで行く, and 歩いたほうが gives the better choice. The ★ part is 歩いた.",
+			"ja": "「バスで 行く より 歩いた」の順になる。「バスで行く」に「より」が付いて比べるものを表し、「歩いたほうが早い」となる。★に入るのは「歩いた」。"
+		}
+	}
+]

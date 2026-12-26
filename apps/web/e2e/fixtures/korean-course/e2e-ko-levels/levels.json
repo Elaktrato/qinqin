@@ -1,0 +1,7 @@
+{
+  "unit": "word",
+  "levels": [
+    {"name": "Beginner", "entries": ["사람", "이름", "친구", "선생님", "저", "네", "아니요"]},
+    {"name": "Intermediate", "entries": []}
+  ]
+}

@@ -39,7 +39,11 @@ func TestMigration141FormFolds(t *testing.T) {
 		if err := sqlDB.QueryRow(`SELECT fold FROM forms WHERE entry_id = ?`, i+1).Scan(&fold); err != nil {
 			t.Fatal(err)
 		}
-		if want := lang.FormFold(w.language, w.text); fold != want {
+		want := lang.FormFold(w.language, w.text)
+		if w.language == "es" {
+			want = "" // Spanish forms get their key only from migration 147 (#207)
+		}
+		if fold != want {
 			t.Errorf("%s %q: fold %q, want %q (lang.FormFold)", w.language, w.text, fold, want)
 		}
 	}

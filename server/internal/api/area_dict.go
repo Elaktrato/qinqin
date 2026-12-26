@@ -43,6 +43,14 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
 		// The character's historical forms (#312): signed in, like the origin; no tokens.
 		{"GET /api/entries/{id}/glyph-forms", s.handleEntryGlyphForms, accUser, nil, noTok, ownServer},
+		// The word families: signed in, like the word map's compounds; no tokens.
+		{"GET /api/entries/{id}/families", s.handleEntryFamilies, accUser, nil, noTok, ownServer},
+		// The sayings that use the entry's word: signed in, like the word families; no tokens.
+		{"GET /api/entries/{id}/sayings", s.handleEntrySayings, accUser, nil, noTok, ownServer},
+		// The sayings and idioms page: a language's sayings; signed in, no tokens.
+		{"GET /api/sayings", s.handleListSayings, accUser, nil, noTok, ownServer},
+		// The words that go together: signed in, like the word families; no tokens.
+		{"GET /api/entries/{id}/collocations", s.handleEntryCollocations, accUser, nil, noTok, ownServer},
 		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
 		// too (#504), so the browser add-on's lookup popup draws the pitch-accent lines; dictionary
 		// data like the entry itself, the same for every user.
@@ -53,6 +61,8 @@ func (s *dictAPI) routes() []route {
 		// The measure-word and counter drills (#179): their nouns, and the counters' readings; no tokens.
 		{"POST /api/drills/measure-words/words", s.handleMeasureWordsWords, accUser, nil, noTok, ownServer},
 		{"GET /api/drills/counters", s.handleCounterReadings, accUser, nil, noTok, ownServer},
+		// The collocation drill: its words, their phrases and choices; no tokens.
+		{"POST /api/drills/collocations/words", s.handleCollocationDrillWords, accUser, nil, noTok, ownServer},
 		{"POST /api/entries/frequency-ranks", s.handleFrequencyRanks, accUser, nil, noTok, ownServer},
 		{"PUT /api/entries/{id}", s.handlePutEntry, accUser, nil, tokWriteAny, ownSelf},
 		{"POST /api/entries/{id}/sentences", s.handleAddSentence, accUser, nil, tokWriteAny, ownSelf},
@@ -91,10 +101,21 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/glyph-form-packs", s.handleListGlyphFormPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
+		// The word family packs' credits (the Sources page): public, like the pitch packs'.
+		{"GET /api/family-packs", s.handleListFamilyPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/saying-packs", s.handleListSayingPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/collocation-packs", s.handleListCollocationPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
 		{"GET /api/deck-packs", s.handleListDeckPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/deck-packs/{id}", s.handleDeckPack, accUser, nil, noTok, ownServer},
+		// Exam packs (#659): the practice exams' questions; the list is public (credits), the items signed in.
+		{"GET /api/exam-packs", s.handleListExamPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/exam-packs/{id}", s.handleExamPack, accUser, nil, noTok, ownServer},
+		{"POST /api/exam-packs/words", s.handleExamWords, accUser, nil, noTok, ownServer},
+		// Phrasebooks: phrases by situation; the list is public (credits), the phrases signed in.
+		{"GET /api/phrasebooks", s.handleListPhrasebooks, accPublic, nil, noTok, ownServer},
+		{"GET /api/phrasebooks/{id}", s.handlePhrasebook, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny, ownServer},

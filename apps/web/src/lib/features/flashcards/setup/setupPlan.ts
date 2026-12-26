@@ -83,7 +83,7 @@ export interface SetupPlanInput {
 }
 
 /** Why a card type is not offered (#289). */
-export type HiddenReason = 'noSentences' | 'noWriting' | 'noPinyin' | 'notInLevels' | 'nothingNow';
+export type HiddenReason = 'onlyCharacters' | 'noSentences' | 'noWriting' | 'noPinyin' | 'notInLevels' | 'nothingNow';
 
 export interface HiddenType {
 	kind: StudyCardKind;
@@ -212,17 +212,25 @@ function allOptIns(input: SetupPlanInput): Record<string, DeckSettings> {
 	return out;
 }
 
+/** The kinds a single character makes, as the session plans them (companions.ts). */
+const CHARACTER_KINDS: readonly StudyCardKind[] = ['writing', 'sentence', 'tone', 'cloze'];
+
 /** Why a deck selection has nothing of `kind`: no word qualifies (by the index), or nothing is due or new now. */
 function deckHiddenReason(input: SetupPlanInput, kind: StudyCardKind, selected: readonly StudyCard[]): HiddenReason {
 	if (kind === 'vocab' || selected.some((card) => card.kind === kind)) return 'nothingNow';
 	const qualifies = selected.some(
 		(card) =>
 			card.kind === 'vocab' &&
-			(kind === 'writing' || card.entryKind !== 'character') &&
+			(card.entryKind !== 'character' || CHARACTER_KINDS.includes(kind)) &&
 			!(input.skip?.has(`${kind}:${card.entryId}`) ?? false) &&
 			(kind !== 'writing' || card.written === undefined || writableChars(card.written).length > 0)
 	);
 	if (qualifies) return 'nothingNow';
+	// Single characters (是, a course's script lessons) make no reverse, listening, dictation or speaking cards:
+	// those come with words.
+	const vocab = selected.filter((card) => card.kind === 'vocab');
+	if (!CHARACTER_KINDS.includes(kind) && vocab.length > 0 && vocab.every((card) => card.entryKind === 'character'))
+		return 'onlyCharacters';
 	if (kind === 'sentence' || kind === 'cloze') return 'noSentences';
 	if (kind === 'writing') return 'noWriting';
 	if (kind === 'tone') return 'noPinyin';

@@ -222,6 +222,25 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(noTone.hidden).toContainEqual({ kind: 'tone', reason: 'noPinyin' });
 	});
 
+	it('single characters (是, a course’s script lessons) get sentence and tone cards like words', () => {
+		const char = (n: number, written: string) =>
+			build.card({
+				id: `c-vocab-${n}`,
+				kind: 'vocab',
+				entryId: n,
+				written,
+				entryKind: 'character',
+				deckIds: ['general']
+			});
+		const cards = [char(1, '是'), char(2, '我')];
+		const plan = planSetup(input({ cards, language: 'zh' }), NOW);
+		expect(plan.hidden.map((h) => h.kind)).not.toContain('sentence');
+		expect(plan.hidden.map((h) => h.kind)).not.toContain('tone');
+		// Ruled out by the eligibility index (no sentence): the usual reason, not "come with words".
+		const none = planSetup(input({ cards, language: 'zh', skip: new Set(['sentence:1', 'sentence:2']) }), NOW);
+		expect(none.hidden).toContainEqual({ kind: 'sentence', reason: 'noSentences' });
+	});
+
 	it('offers Read the sentence (#184) only when the selected decks hold such a card, and never warns without one', () => {
 		const cards = [han(1, '学校')];
 		const without = planSetup(input({ cards, kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }), NOW);

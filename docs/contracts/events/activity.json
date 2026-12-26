@@ -55,6 +55,12 @@
    }
   },
   {
+   "type": "exam",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.tone-pairs",
    "rule": {
     "feature": "practice"
@@ -115,6 +121,18 @@
    }
   },
   {
+   "type": "drill.sound-pairs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.similar-words",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.articles",
    "rule": {
     "feature": "practice"
@@ -146,6 +164,66 @@
   },
   {
    "type": "drill.verb-forms",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.affixes",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.classifiers",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.particles",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.polite-forms",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.number-readings",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.cases",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.adjective-endings",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.separable-verbs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.word-order",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.collocations",
    "rule": {
     "feature": "practice"
    }

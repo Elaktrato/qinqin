@@ -29,6 +29,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -438,7 +440,7 @@ func levelsJSON(placedWords map[levelWord]placed, st *levelsStats) ([]byte, erro
 		st.final[i] = len(ws)
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
 		for j, w := range ws {
-			e, err := marshal(levelsEntry{w.written, w.stress}, "")
+			e, err := packkit.Marshal(levelsEntry{w.written, w.stress}, "")
 			if err != nil {
 				return nil, err
 			}
@@ -488,8 +490,8 @@ func homographLevels(placedWords map[levelWord]placed) []string {
 	return out
 }
 
-func levelsManifest(version string, pin levelsPin, words, moved int) manifest {
-	return manifest{
+func levelsManifest(version string, pin levelsPin, words, moved int) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idLevels, Name: levelsName, Version: version, Type: "levels",
 		Language: "ru", License: "CC BY-SA 4.0", Format: "json",
 		Attribution: "OpenRussian.org (" + openRussianLevelsURL + ") and its contributors: the word levels of its database (" + pin.Source +
@@ -555,7 +557,7 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
 		"levels.json": data,
 		"LICENSE": []byte(bySALicence("the word levels in this directory (levels.json), from OpenRussian's database (" + pin.Source +
 			"), with the words and stress of OpenRussian's export (" + exportURL + ").")),

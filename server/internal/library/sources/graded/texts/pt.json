@@ -1,0 +1,2819 @@
+{
+ "version": 1,
+ "language": "pt",
+ "scheme": "pt-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "pt-a1-cafe",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "No café",
+   "paragraphs": [
+    "— Bom dia! O que vai ser?",
+    "— Bom dia. Queria um café e uma tosta mista.",
+    "— Mais alguma coisa?",
+    "— Sim, um sumo de laranja.",
+    "— Muito bem. É para comer aqui?",
+    "— Sim, é para comer aqui.",
+    "— Aqui está. São cinco euros e cinquenta.",
+    "— Posso pagar com cartão?",
+    "— Claro que sim.",
+    "— Obrigado. Bom dia!",
+    "— De nada. Bom dia!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "tosta mista",
+     "reading": "a tosta mista",
+     "meaning": "ham and cheese toastie"
+    }
+   ],
+   "questions": [
+    {
+     "question": "O que pede o cliente para comer?",
+     "meaning": "What does the customer order to eat?",
+     "options": [
+      {
+       "text": "Uma tosta mista.",
+       "meaning": "A ham and cheese toastie."
+      },
+      {
+       "text": "Um pastel de nata.",
+       "meaning": "A custard tart."
+      },
+      {
+       "text": "Uma sopa.",
+       "meaning": "A soup."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "O que pede para beber, além do café?",
+     "meaning": "What else does the customer order to drink, besides the coffee?",
+     "options": [
+      {
+       "text": "Um chá.",
+       "meaning": "A tea."
+      },
+      {
+       "text": "Um sumo de laranja.",
+       "meaning": "An orange juice."
+      },
+      {
+       "text": "Uma água.",
+       "meaning": "A water."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Como paga o cliente?",
+     "meaning": "How does the customer pay?",
+     "options": [
+      {
+       "text": "Em dinheiro.",
+       "meaning": "In cash."
+      },
+      {
+       "text": "Com o telemóvel.",
+       "meaning": "With the phone."
+      },
+      {
+       "text": "Com cartão.",
+       "meaning": "By card."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-my-family",
+   "level": 0,
+   "kind": "story",
+   "title": "A minha família",
+   "paragraphs": [
+    "Olá! Eu chamo-me Rita e moro em Lisboa. Tenho vinte anos e sou estudante.",
+    "A minha família não é grande. O meu pai chama-se Paulo e é médico. A minha mãe chama-se Ana e é professora de inglês.",
+    "Tenho um irmão, o Tiago. Ele tem doze anos e gosta muito de futebol. Também temos um gato preto. Ele dorme o dia todo!",
+    "Ao domingo, almoçamos sempre em casa da minha avó. Ela faz uma sopa muito boa."
+   ],
+   "names": [
+    "Rita",
+    "Lisboa",
+    "Paulo",
+    "Ana",
+    "Tiago"
+   ],
+   "glosses": [
+    {
+     "word": "futebol",
+     "reading": "o futebol",
+     "meaning": "football"
+    },
+    {
+     "word": "gato",
+     "reading": "o gato",
+     "meaning": "cat"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Onde mora a Rita?",
+     "meaning": "Where does Rita live?",
+     "options": [
+      {
+       "text": "Em Lisboa.",
+       "meaning": "In Lisbon."
+      },
+      {
+       "text": "No Porto.",
+       "meaning": "In Porto."
+      },
+      {
+       "text": "Em Braga.",
+       "meaning": "In Braga."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Qual é a profissão da mãe da Rita?",
+     "meaning": "What is Rita's mother's job?",
+     "options": [
+      {
+       "text": "É médica.",
+       "meaning": "She is a doctor."
+      },
+      {
+       "text": "É professora.",
+       "meaning": "She is a teacher."
+      },
+      {
+       "text": "É estudante.",
+       "meaning": "She is a student."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Onde almoça a família ao domingo?",
+     "meaning": "Where does the family have lunch on Sundays?",
+     "options": [
+      {
+       "text": "Num restaurante.",
+       "meaning": "At a restaurant."
+      },
+      {
+       "text": "Em casa do Tiago.",
+       "meaning": "At Tiago's house."
+      },
+      {
+       "text": "Em casa da avó.",
+       "meaning": "At the grandmother's house."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-new-friend",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Uma nova amiga",
+   "paragraphs": [
+    "— Olá! Como te chamas?",
+    "— Olá! Chamo-me Sofia. E tu?",
+    "— Eu sou o Miguel. És portuguesa?",
+    "— Não, sou espanhola, mas moro no Porto. Estudo aqui na universidade.",
+    "— Que bom! Eu também estudo lá! O que estudas?",
+    "— Estudo português. E tu?",
+    "— Eu estudo para ser professor. Queres tomar um café?",
+    "— Agora não posso, tenho aula às três. Mas amanhã está bem.",
+    "— Então até amanhã!"
+   ],
+   "names": [
+    "Sofia",
+    "Miguel",
+    "Porto"
+   ],
+   "glosses": [
+    {
+     "word": "universidade",
+     "reading": "a universidade",
+     "meaning": "university"
+    }
+   ],
+   "questions": [
+    {
+     "question": "De onde é a Sofia?",
+     "meaning": "Where is Sofia from?",
+     "options": [
+      {
+       "text": "De Espanha.",
+       "meaning": "From Spain."
+      },
+      {
+       "text": "De Portugal.",
+       "meaning": "From Portugal."
+      },
+      {
+       "text": "De França.",
+       "meaning": "From France."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "O que estuda a Sofia?",
+     "meaning": "What does Sofia study?",
+     "options": [
+      {
+       "text": "Inglês.",
+       "meaning": "English."
+      },
+      {
+       "text": "Português.",
+       "meaning": "Portuguese."
+      },
+      {
+       "text": "Espanhol.",
+       "meaning": "Spanish."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Porque é que a Sofia não pode tomar café agora?",
+     "meaning": "Why can't Sofia have a coffee now?",
+     "options": [
+      {
+       "text": "Tem de trabalhar.",
+       "meaning": "She has to work."
+      },
+      {
+       "text": "Está cansada.",
+       "meaning": "She is tired."
+      },
+      {
+       "text": "Tem aula às três.",
+       "meaning": "She has a class at three."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-my-day",
+   "level": 0,
+   "kind": "story",
+   "title": "O meu dia",
+   "paragraphs": [
+    "Todos os dias acordo cedo. Às sete horas tomo o pequeno-almoço: pão com manteiga e um café com leite.",
+    "Depois vou para o trabalho de autocarro. Trabalho num escritório no centro da cidade. Ao meio-dia almoço com os meus colegas num restaurante perto do escritório.",
+    "À tarde trabalho até às seis. Depois volto para casa, faço o jantar e vejo televisão. Às onze horas vou dormir."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "acordo",
+     "reading": "",
+     "meaning": "I wake up (acordar: to wake up)"
+    },
+    {
+     "word": "colegas",
+     "reading": "o colega",
+     "meaning": "colleague"
+    },
+    {
+     "word": "televisão",
+     "reading": "a televisão",
+     "meaning": "television"
+    }
+   ],
+   "questions": [
+    {
+     "question": "O que come ao pequeno-almoço?",
+     "meaning": "What does the person eat for breakfast?",
+     "options": [
+      {
+       "text": "Pão com manteiga.",
+       "meaning": "Bread and butter."
+      },
+      {
+       "text": "Fruta e iogurte.",
+       "meaning": "Fruit and yoghurt."
+      },
+      {
+       "text": "Ovos e queijo.",
+       "meaning": "Eggs and cheese."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Como vai para o trabalho?",
+     "meaning": "How does the person get to work?",
+     "options": [
+      {
+       "text": "De carro.",
+       "meaning": "By car."
+      },
+      {
+       "text": "De autocarro.",
+       "meaning": "By bus."
+      },
+      {
+       "text": "A pé.",
+       "meaning": "On foot."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "A que horas vai dormir?",
+     "meaning": "What time does the person go to bed?",
+     "options": [
+      {
+       "text": "Às dez.",
+       "meaning": "At ten."
+      },
+      {
+       "text": "À meia-noite.",
+       "meaning": "At midnight."
+      },
+      {
+       "text": "Às onze.",
+       "meaning": "At eleven."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-lisbon",
+   "level": 0,
+   "kind": "info",
+   "title": "Lisboa",
+   "paragraphs": [
+    "Lisboa é a capital de Portugal. É uma cidade antiga e muito bonita.",
+    "Em Lisboa há muitos cafés, restaurantes e lojas. As pessoas gostam de beber uma bica: é o nome do café em Lisboa.",
+    "Na cidade há também o elétrico vinte e oito. É amarelo e velho, e muitas pessoas querem andar nele.",
+    "Em Lisboa, há sol muitos dias por ano. No verão, faz muito calor e as pessoas vão à praia."
+   ],
+   "names": [
+    "Lisboa",
+    "Portugal"
+   ],
+   "glosses": [
+    {
+     "word": "capital",
+     "reading": "a capital",
+     "meaning": "capital city"
+    },
+    {
+     "word": "antiga",
+     "reading": "",
+     "meaning": "old"
+    },
+    {
+     "word": "elétrico",
+     "reading": "o elétrico",
+     "meaning": "tram"
+    }
+   ],
+   "questions": [
+    {
+     "question": "O que é uma bica?",
+     "meaning": "What is a bica?",
+     "options": [
+      {
+       "text": "Um café.",
+       "meaning": "A coffee."
+      },
+      {
+       "text": "Um bolo.",
+       "meaning": "A cake."
+      },
+      {
+       "text": "Um elétrico.",
+       "meaning": "A tram."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "De que cor é o elétrico vinte e oito?",
+     "meaning": "What colour is tram twenty-eight?",
+     "options": [
+      {
+       "text": "Azul.",
+       "meaning": "Blue."
+      },
+      {
+       "text": "Amarelo.",
+       "meaning": "Yellow."
+      },
+      {
+       "text": "Vermelho.",
+       "meaning": "Red."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que fazem as pessoas no verão?",
+     "meaning": "What do people do in summer?",
+     "options": [
+      {
+       "text": "Vão à montanha.",
+       "meaning": "They go to the mountains."
+      },
+      {
+       "text": "Ficam em casa.",
+       "meaning": "They stay at home."
+      },
+      {
+       "text": "Vão à praia.",
+       "meaning": "They go to the beach."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-lost-phone",
+   "level": 1,
+   "kind": "story",
+   "title": "O telemóvel perdido",
+   "paragraphs": [
+    "Ontem foi um dia complicado para o Pedro. De manhã, apanhou o autocarro para o trabalho, como sempre. Quando chegou ao escritório, procurou o telemóvel no bolso, mas não o encontrou.",
+    "Primeiro, pensou que o tinha deixado em casa. Depois lembrou-se: estava a falar ao telemóvel no autocarro! Ficou muito preocupado, porque tinha lá todas as fotografias das férias.",
+    "Uma colega emprestou-lhe o telemóvel dela, e o Pedro ligou para o número dele. Depois de algum tempo, um senhor atendeu.",
+    "— Bom dia! Encontrei este telemóvel no autocarro — disse o senhor. — Estou no café da estação até à hora do almoço.",
+    "O Pedro foi lá à hora do almoço. O senhor estava à espera dele, a sorrir. O Pedro agradeceu-lhe muito e pagou-lhe um café e um pastel de nata."
+   ],
+   "names": [
+    "Pedro"
+   ],
+   "glosses": [
+    {
+     "word": "pastel de nata",
+     "reading": "o pastel de nata",
+     "meaning": "custard tart"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Onde perdeu o Pedro o telemóvel?",
+     "meaning": "Where did Pedro lose his phone?",
+     "options": [
+      {
+       "text": "No autocarro.",
+       "meaning": "On the bus."
+      },
+      {
+       "text": "Em casa.",
+       "meaning": "At home."
+      },
+      {
+       "text": "No escritório.",
+       "meaning": "At the office."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Porque é que o Pedro ficou preocupado?",
+     "meaning": "Why was Pedro worried?",
+     "options": [
+      {
+       "text": "Era um telemóvel muito caro.",
+       "meaning": "It was a very expensive phone."
+      },
+      {
+       "text": "Tinha lá as fotografias das férias.",
+       "meaning": "It had his holiday photos on it."
+      },
+      {
+       "text": "Precisava dele para o trabalho.",
+       "meaning": "He needed it for work."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que fez o Pedro para agradecer?",
+     "meaning": "What did Pedro do to say thank you?",
+     "options": [
+      {
+       "text": "Deu-lhe dinheiro pelo telemóvel.",
+       "meaning": "He gave him money for the phone."
+      },
+      {
+       "text": "Convidou-o para jantar em casa.",
+       "meaning": "He invited him to dinner at his home."
+      },
+      {
+       "text": "Pagou-lhe um café e um pastel de nata.",
+       "meaning": "He bought him a coffee and a custard tart."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-doctor",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "No centro de saúde",
+   "paragraphs": [
+    "— Bom dia, senhor Fernandes. Então, o que se passa?",
+    "— Bom dia, senhor doutor. Tenho dores de cabeça e de garganta há três dias.",
+    "— Tem febre?",
+    "— Ontem à noite tinha um pouco de febre.",
+    "— Abra a boca, por favor. Sim, a garganta está vermelha. É uma constipação.",
+    "— É grave?",
+    "— Não, não é nada grave. Vou receitar-lhe um medicamento para a febre. Tome um comprimido três vezes por dia, depois das refeições. E beba bastante água e chá.",
+    "— Posso ir trabalhar amanhã?",
+    "— É melhor ficar em casa dois ou três dias. As melhoras!",
+    "— Muito obrigado, senhor doutor."
+   ],
+   "names": [
+    "Fernandes"
+   ],
+   "glosses": [
+    {
+     "word": "centro de saúde",
+     "reading": "o centro de saúde",
+     "meaning": "health centre"
+    },
+    {
+     "word": "doutor",
+     "reading": "o doutor",
+     "meaning": "doctor (how a doctor is addressed)"
+    },
+    {
+     "word": "grave",
+     "reading": "",
+     "meaning": "serious"
+    },
+    {
+     "word": "receitar",
+     "reading": "",
+     "meaning": "to prescribe"
+    },
+    {
+     "word": "As melhoras",
+     "reading": "",
+     "meaning": "get well soon"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Há quantos dias está doente o senhor Fernandes?",
+     "meaning": "How many days has Mr Fernandes been ill?",
+     "options": [
+      {
+       "text": "Há três dias.",
+       "meaning": "For three days."
+      },
+      {
+       "text": "Há uma semana.",
+       "meaning": "For a week."
+      },
+      {
+       "text": "Desde ontem.",
+       "meaning": "Since yesterday."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "O que diz o médico que ele tem?",
+     "meaning": "What does the doctor say he has?",
+     "options": [
+      {
+       "text": "Uma gripe.",
+       "meaning": "The flu."
+      },
+      {
+       "text": "Uma constipação.",
+       "meaning": "A cold."
+      },
+      {
+       "text": "Uma alergia.",
+       "meaning": "An allergy."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que aconselha o médico?",
+     "meaning": "What does the doctor advise?",
+     "options": [
+      {
+       "text": "Ir trabalhar amanhã.",
+       "meaning": "To go to work tomorrow."
+      },
+      {
+       "text": "Voltar daqui a uma semana.",
+       "meaning": "To come back in a week."
+      },
+      {
+       "text": "Ficar em casa dois ou três dias.",
+       "meaning": "To stay at home two or three days."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-birthday",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "A festa surpresa",
+   "paragraphs": [
+    "— Joana, sabes que o Rui faz anos no sábado?",
+    "— Sei, claro! Vamos fazer alguma coisa?",
+    "— Estava a pensar numa festa surpresa. Podemos fazê-la lá em casa.",
+    "— Boa ideia! Eu faço o bolo. O Rui adora bolo de chocolate.",
+    "— Ótimo. Eu compro as bebidas e convido os amigos. Mas ele não pode saber de nada!",
+    "— E como é que ele vai lá a casa sem saber?",
+    "— Eu digo-lhe que vamos ver um filme lá em casa. Ele chega às oito e já estamos todos lá.",
+    "— Perfeito! Espero que ninguém diga nada."
+   ],
+   "names": [
+    "Joana",
+    "Rui"
+   ],
+   "glosses": [
+    {
+     "word": "fazer anos",
+     "reading": "",
+     "meaning": "to have a birthday"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quando faz anos o Rui?",
+     "meaning": "When is Rui's birthday?",
+     "options": [
+      {
+       "text": "No sábado.",
+       "meaning": "On Saturday."
+      },
+      {
+       "text": "No domingo.",
+       "meaning": "On Sunday."
+      },
+      {
+       "text": "Na sexta-feira.",
+       "meaning": "On Friday."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "O que vai fazer a Joana?",
+     "meaning": "What is Joana going to do?",
+     "options": [
+      {
+       "text": "Comprar as bebidas.",
+       "meaning": "Buy the drinks."
+      },
+      {
+       "text": "Fazer o bolo.",
+       "meaning": "Make the cake."
+      },
+      {
+       "text": "Convidar os amigos.",
+       "meaning": "Invite the friends."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que vão dizer ao Rui?",
+     "meaning": "What are they going to tell Rui?",
+     "options": [
+      {
+       "text": "Que vão jantar fora.",
+       "meaning": "That they're going out for dinner."
+      },
+      {
+       "text": "Que vão à praia.",
+       "meaning": "That they're going to the beach."
+      },
+      {
+       "text": "Que vão ver um filme.",
+       "meaning": "That they're going to watch a film."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-train-trip",
+   "level": 1,
+   "kind": "story",
+   "title": "Uma viagem de comboio",
+   "paragraphs": [
+    "No mês passado, a Inês e a irmã fizeram uma viagem de comboio de Lisboa ao Porto. A viagem demorou cerca de três horas.",
+    "No comboio, as duas irmãs conversaram muito, comeram sandes e viram as paisagens pela janela: campos verdes, pequenas aldeias e, perto do Porto, o mar.",
+    "No Porto, ficaram num hotel perto do rio Douro. À noite, comeram numa tasca típica e provaram uma francesinha, um prato muito famoso da cidade.",
+    "No dia seguinte, atravessaram a ponte D. Luís a pé e visitaram as caves do vinho do Porto, em Gaia. Ao fim da tarde, voltaram para Lisboa, cansadas mas muito contentes."
+   ],
+   "names": [
+    "Inês",
+    "Lisboa",
+    "Porto",
+    "Douro",
+    "D. Luís",
+    "Gaia"
+   ],
+   "glosses": [
+    {
+     "word": "paisagens",
+     "reading": "a paisagem",
+     "meaning": "landscape, scenery"
+    },
+    {
+     "word": "tasca",
+     "reading": "a tasca",
+     "meaning": "small traditional tavern"
+    },
+    {
+     "word": "francesinha",
+     "reading": "a francesinha",
+     "meaning": "Porto sandwich with meat, cheese and sauce"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Com quem viajou a Inês?",
+     "meaning": "Who did Inês travel with?",
+     "options": [
+      {
+       "text": "Com a irmã.",
+       "meaning": "With her sister."
+      },
+      {
+       "text": "Com a mãe.",
+       "meaning": "With her mother."
+      },
+      {
+       "text": "Com uma amiga.",
+       "meaning": "With a friend."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Quanto tempo demorou a viagem?",
+     "meaning": "How long did the journey take?",
+     "options": [
+      {
+       "text": "Cerca de uma hora.",
+       "meaning": "About an hour."
+      },
+      {
+       "text": "Cerca de três horas.",
+       "meaning": "About three hours."
+      },
+      {
+       "text": "Cerca de cinco horas.",
+       "meaning": "About five hours."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que visitaram em Gaia?",
+     "meaning": "What did they visit in Gaia?",
+     "options": [
+      {
+       "text": "Um museu de arte.",
+       "meaning": "An art museum."
+      },
+      {
+       "text": "Uma igreja antiga.",
+       "meaning": "An old church."
+      },
+      {
+       "text": "As caves do vinho do Porto.",
+       "meaning": "The port wine cellars."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-sardines",
+   "level": 1,
+   "kind": "info",
+   "title": "Os Santos Populares",
+   "paragraphs": [
+    "Em junho, há festas em muitas cidades de Portugal. Chamam-se Santos Populares. Em Lisboa, a festa mais importante é na noite de doze para treze de junho, a noite de Santo António.",
+    "Nessa noite, as ruas dos bairros antigos estão cheias de gente, de música e de luzes de muitas cores. As pessoas dançam, cantam e comem sardinhas assadas com pão.",
+    "No Porto, a grande festa é a de São João, na noite de vinte e três para vinte e quatro de junho. Aí também se anda pelas ruas até de manhã.",
+    "Para muitos portugueses, os Santos Populares são a melhor altura do ano para estar com os amigos na rua até tarde."
+   ],
+   "names": [
+    "Portugal",
+    "Lisboa",
+    "Santos Populares",
+    "Santo António",
+    "Porto",
+    "São João"
+   ],
+   "glosses": [
+    {
+     "word": "assadas",
+     "reading": "",
+     "meaning": "grilled"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Em que mês são os Santos Populares?",
+     "meaning": "In which month are the Santos Populares?",
+     "options": [
+      {
+       "text": "Em junho.",
+       "meaning": "In June."
+      },
+      {
+       "text": "Em julho.",
+       "meaning": "In July."
+      },
+      {
+       "text": "Em maio.",
+       "meaning": "In May."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Qual é a festa mais importante em Lisboa?",
+     "meaning": "What is the most important festival in Lisbon?",
+     "options": [
+      {
+       "text": "A de São João.",
+       "meaning": "Saint John's."
+      },
+      {
+       "text": "A de Santo António.",
+       "meaning": "Saint Anthony's."
+      },
+      {
+       "text": "A de São Pedro.",
+       "meaning": "Saint Peter's."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que comem as pessoas nessa noite?",
+     "meaning": "What do people eat that night?",
+     "options": [
+      {
+       "text": "Bacalhau com batatas.",
+       "meaning": "Salt cod with potatoes."
+      },
+      {
+       "text": "Bolos e fruta.",
+       "meaning": "Cakes and fruit."
+      },
+      {
+       "text": "Sardinhas assadas com pão.",
+       "meaning": "Grilled sardines with bread."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-azores",
+   "level": 1,
+   "kind": "story",
+   "title": "Uma semana nos Açores",
+   "chapters": [
+    {
+     "title": "A chegada",
+     "paragraphs": [
+      "A Clara e o Tiago vivem em Lisboa. Em maio, tiraram uma semana de férias e foram aos Açores, umas ilhas no meio do mar.",
+      "O avião demorou duas horas. Quando chegaram a São Miguel, a maior ilha, estava a chover. Mas meia hora depois, o sol voltou.",
+      "— Aqui o tempo muda muito — disse o homem que lhes alugou o carro. — Nos Açores, temos as quatro estações num só dia.",
+      "No caminho para o hotel, em Ponta Delgada, viram campos muito verdes, muitas vacas e casas brancas e pretas.",
+      "— Há mais vacas do que pessoas! — riu-se a Clara."
+     ],
+     "glosses": [],
+     "questions": [
+      {
+       "question": "Como foram a Clara e o Tiago aos Açores?",
+       "meaning": "How did Clara and Tiago get to the Azores?",
+       "options": [
+        {
+         "text": "De avião.",
+         "meaning": "By plane."
+        },
+        {
+         "text": "De barco.",
+         "meaning": "By boat."
+        },
+        {
+         "text": "De comboio.",
+         "meaning": "By train."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Que tempo estava quando chegaram?",
+       "meaning": "What was the weather like when they arrived?",
+       "options": [
+        {
+         "text": "Estava muito calor.",
+         "meaning": "It was very hot."
+        },
+        {
+         "text": "Estava a chover.",
+         "meaning": "It was raining."
+        },
+        {
+         "text": "Estava a nevar.",
+         "meaning": "It was snowing."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que viram no caminho para o hotel?",
+       "meaning": "What did they see on the way to the hotel?",
+       "options": [
+        {
+         "text": "Muitas baleias.",
+         "meaning": "Lots of whales."
+        },
+        {
+         "text": "Muitos turistas.",
+         "meaning": "Lots of tourists."
+        },
+        {
+         "text": "Muitas vacas.",
+         "meaning": "Lots of cows."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "As duas lagoas",
+     "paragraphs": [
+      "No dia seguinte, foram de carro até às Sete Cidades. A estrada subia pela montanha e havia muitas nuvens. Não se via nada.",
+      "— Que pena — disse o Tiago. — Viemos até aqui para nada.",
+      "Esperaram vinte minutos no carro. Depois, as nuvens foram embora e eles viram duas lagoas lá em baixo: uma era verde e a outra era azul.",
+      "Um senhor que vendia fruta contou-lhes uma história antiga. Uma princesa de olhos azuis gostava de um rapaz pobre de olhos verdes. O pai dela não aceitou o casamento. Os dois choraram tanto que as lágrimas fizeram as duas lagoas.",
+      "— É só uma história — disse o senhor. — Mas é bonita, não é?"
+     ],
+     "glosses": [
+      {
+       "word": "lagoas",
+       "reading": "a lagoa",
+       "meaning": "(crater) lake"
+      },
+      {
+       "word": "princesa",
+       "reading": "a princesa",
+       "meaning": "princess"
+      },
+      {
+       "word": "lágrimas",
+       "reading": "a lágrima",
+       "meaning": "tear (from crying)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Porque é que não se via nada no início?",
+       "meaning": "Why couldn't they see anything at first?",
+       "options": [
+        {
+         "text": "Havia muitas nuvens.",
+         "meaning": "There were lots of clouds."
+        },
+        {
+         "text": "Estava muito escuro.",
+         "meaning": "It was very dark."
+        },
+        {
+         "text": "Estava a chover muito.",
+         "meaning": "It was raining hard."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "De que cor eram as duas lagoas?",
+       "meaning": "What colour were the two lakes?",
+       "options": [
+        {
+         "text": "Uma verde e uma castanha.",
+         "meaning": "One green and one brown."
+        },
+        {
+         "text": "Uma verde e uma azul.",
+         "meaning": "One green and one blue."
+        },
+        {
+         "text": "Uma azul e uma preta.",
+         "meaning": "One blue and one black."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Segundo a história, o que fez as lagoas?",
+       "meaning": "According to the story, what made the lakes?",
+       "options": [
+        {
+         "text": "A chuva de muitos anos.",
+         "meaning": "Many years of rain."
+        },
+        {
+         "text": "O mar.",
+         "meaning": "The sea."
+        },
+        {
+         "text": "As lágrimas dos dois.",
+         "meaning": "The two lovers' tears."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Almoço debaixo da terra",
+     "paragraphs": [
+      "Na quarta-feira, foram às Furnas. Nesta parte da ilha, a terra é quente. Em vários sítios sai do chão água a ferver e vapor.",
+      "Ao lado da Lagoa das Furnas, há buracos no chão. De manhã cedo, os cozinheiros põem lá dentro grandes panelas com carne, chouriço, batatas e outros legumes. A comida fica a cozinhar debaixo da terra durante seis ou sete horas.",
+      "Ao meio-dia, a Clara e o Tiago viram os homens a tirar a comida da terra. Depois, num restaurante, comeram o cozido.",
+      "— Nunca comi nada assim — disse o Tiago.",
+      "À tarde, tomaram banho numa piscina de água quente e castanha, no meio de um jardim. Ficaram lá até ao fim do dia."
+     ],
+     "glosses": [
+      {
+       "word": "ferver",
+       "reading": "ferver",
+       "meaning": "to boil"
+      },
+      {
+       "word": "vapor",
+       "reading": "o vapor",
+       "meaning": "steam"
+      },
+      {
+       "word": "buracos",
+       "reading": "o buraco",
+       "meaning": "hole"
+      },
+      {
+       "word": "panelas",
+       "reading": "a panela",
+       "meaning": "pot"
+      },
+      {
+       "word": "cozido",
+       "reading": "o cozido",
+       "meaning": "stew of meats and vegetables"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Como se cozinha o cozido nas Furnas?",
+       "meaning": "How is the stew cooked in Furnas?",
+       "options": [
+        {
+         "text": "Debaixo da terra.",
+         "meaning": "Under the ground."
+        },
+        {
+         "text": "Numa fogueira na praia.",
+         "meaning": "On a fire on the beach."
+        },
+        {
+         "text": "Num forno de pão.",
+         "meaning": "In a bread oven."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Quanto tempo fica a comida a cozinhar?",
+       "meaning": "How long does the food cook?",
+       "options": [
+        {
+         "text": "Uma ou duas horas.",
+         "meaning": "One or two hours."
+        },
+        {
+         "text": "Seis ou sete horas.",
+         "meaning": "Six or seven hours."
+        },
+        {
+         "text": "Um dia inteiro.",
+         "meaning": "A whole day."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que fizeram à tarde, nas Furnas?",
+       "meaning": "What did they do in the afternoon in Furnas?",
+       "options": [
+        {
+         "text": "Foram ver baleias.",
+         "meaning": "They went whale-watching."
+        },
+        {
+         "text": "Passearam entre os campos de chá.",
+         "meaning": "They walked among the tea fields."
+        },
+        {
+         "text": "Tomaram banho em água quente.",
+         "meaning": "They bathed in hot water."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "No barco",
+     "paragraphs": [
+      "Na quinta-feira, foram ver baleias. Às nove da manhã, entraram num barco pequeno com mais quinze turistas.",
+      "O mar não estava calmo. Depois de dez minutos, o Tiago ficou branco.",
+      "— Não me sinto bem — disse ele. Ficou sentado no fim do barco, com os olhos fechados.",
+      "Durante uma hora não viram nada. Mas, às dez e meia, alguém disse muito alto: — Ali! Ali!",
+      "Perto do barco estava uma baleia muito grande. Depois vieram golfinhos, muitos, a brincar à volta do barco. Até o Tiago abriu os olhos e sorriu.",
+      "— Valeu a pena — disse ele. — Mas da próxima vez, vejo as baleias da praia."
+     ],
+     "glosses": [
+      {
+       "word": "baleias",
+       "reading": "a baleia",
+       "meaning": "whale"
+      },
+      {
+       "word": "baleia",
+       "reading": "a baleia",
+       "meaning": "whale"
+      },
+      {
+       "word": "golfinhos",
+       "reading": "o golfinho",
+       "meaning": "dolphin"
+      }
+     ],
+     "questions": [
+      {
+       "question": "O que aconteceu ao Tiago no barco?",
+       "meaning": "What happened to Tiago on the boat?",
+       "options": [
+        {
+         "text": "Sentiu-se mal.",
+         "meaning": "He felt ill."
+        },
+        {
+         "text": "Caiu à água.",
+         "meaning": "He fell into the water."
+        },
+        {
+         "text": "Adormeceu.",
+         "meaning": "He fell asleep."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "O que viram primeiro?",
+       "meaning": "What did they see first?",
+       "options": [
+        {
+         "text": "Golfinhos.",
+         "meaning": "Dolphins."
+        },
+        {
+         "text": "Uma baleia.",
+         "meaning": "A whale."
+        },
+        {
+         "text": "Tubarões.",
+         "meaning": "Sharks."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que quer o Tiago da próxima vez?",
+       "meaning": "What does Tiago want next time?",
+       "options": [
+        {
+         "text": "Ir num barco maior.",
+         "meaning": "To go on a bigger boat."
+        },
+        {
+         "text": "Não ver baleias.",
+         "meaning": "Not to see whales."
+        },
+        {
+         "text": "Ver as baleias da praia.",
+         "meaning": "To watch the whales from the beach."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Chá dos Açores",
+     "paragraphs": [
+      "No último dia, foram à Gorreana. Aqui há campos de chá desde o século dezanove. Na Europa, há muito poucos sítios onde se faz chá.",
+      "Passearam entre as plantas verdes, com o mar azul ao longe. Depois, numa sala antiga, viram as máquinas velhas que ainda hoje fazem o chá. No fim, beberam uma chávena de chá verde.",
+      "Começou a chover outra vez, mas desta vez não se importaram.",
+      "No avião para Lisboa, a Clara olhou pela janela para as ilhas verdes no meio do mar.",
+      "— Para o ano voltamos — disse ela. — Há mais oito ilhas para conhecer."
+     ],
+     "glosses": [
+      {
+       "word": "século",
+       "reading": "o século",
+       "meaning": "century"
+      },
+      {
+       "word": "poucos",
+       "reading": "pouco",
+       "meaning": "few (muito poucos: very few)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "O que se faz na Gorreana?",
+       "meaning": "What is made at Gorreana?",
+       "options": [
+        {
+         "text": "Chá.",
+         "meaning": "Tea."
+        },
+        {
+         "text": "Vinho.",
+         "meaning": "Wine."
+        },
+        {
+         "text": "Queijo.",
+         "meaning": "Cheese."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "O que beberam no fim?",
+       "meaning": "What did they drink at the end?",
+       "options": [
+        {
+         "text": "Uma chávena de café.",
+         "meaning": "A cup of coffee."
+        },
+        {
+         "text": "Uma chávena de chá verde.",
+         "meaning": "A cup of green tea."
+        },
+        {
+         "text": "Um copo de sumo de laranja.",
+         "meaning": "A glass of orange juice."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Porque quer a Clara voltar?",
+       "meaning": "Why does Clara want to come back?",
+       "options": [
+        {
+         "text": "Ainda não viu as baleias.",
+         "meaning": "She hasn't seen the whales yet."
+        },
+        {
+         "text": "Quer comer o cozido outra vez.",
+         "meaning": "She wants to eat the stew again."
+        },
+        {
+         "text": "Há mais oito ilhas para conhecer.",
+         "meaning": "There are eight more islands to see."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Lagoa das Furnas",
+    "Ponta Delgada",
+    "Sete Cidades",
+    "São Miguel",
+    "Gorreana",
+    "Açores",
+    "Europa",
+    "Furnas",
+    "Lisboa",
+    "Clara",
+    "Tiago"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "pt-b1-new-job",
+   "level": 2,
+   "kind": "story",
+   "title": "O primeiro dia de trabalho",
+   "paragraphs": [
+    "Na segunda-feira, o Hugo começou a trabalhar numa empresa de informática em Braga. Tinha acabado o curso há alguns meses e estava muito nervoso.",
+    "Acordou às seis da manhã, porque não queria chegar atrasado de maneira nenhuma. Estava tão ansioso que mal conseguiu tomar o pequeno-almoço.",
+    "Na empresa, a chefe dele, a engenheira Marta, mostrou-lhe o escritório e apresentou-o aos colegas. Todos foram simpáticos, mas o Hugo não conseguiu fixar os nomes de toda a gente.",
+    "À hora de almoço, foram todos juntos à cantina. Um colega mais velho contou que, no seu primeiro dia, tinha confundido o diretor com um estagiário novo. Toda a gente se riu e o Hugo finalmente conseguiu relaxar.",
+    "À noite, ligou à mãe. — Então, como correu? — perguntou ela. — Foi cansativo — respondeu o Hugo —, mas acho que vou gostar de trabalhar lá."
+   ],
+   "names": [
+    "Hugo",
+    "Braga",
+    "Marta"
+   ],
+   "glosses": [
+    {
+     "word": "informática",
+     "reading": "a informática",
+     "meaning": "computing, IT"
+    },
+    {
+     "word": "fixar",
+     "reading": "",
+     "meaning": "to memorise"
+    },
+    {
+     "word": "cantina",
+     "reading": "a cantina",
+     "meaning": "canteen"
+    },
+    {
+     "word": "confundir",
+     "reading": "",
+     "meaning": "to mistake one thing for another"
+    },
+    {
+     "word": "estagiário",
+     "reading": "o estagiário",
+     "meaning": "intern"
+    },
+    {
+     "word": "cansativo",
+     "reading": "",
+     "meaning": "tiring"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Onde começou o Hugo a trabalhar?",
+     "meaning": "Where did Hugo start working?",
+     "options": [
+      {
+       "text": "Numa empresa de informática.",
+       "meaning": "At an IT company."
+      },
+      {
+       "text": "Numa empresa de turismo.",
+       "meaning": "At a tourism company."
+      },
+      {
+       "text": "Numa escola de línguas.",
+       "meaning": "At a language school."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Porque acordou às seis da manhã?",
+     "meaning": "Why did he get up at six in the morning?",
+     "options": [
+      {
+       "text": "Morava muito longe.",
+       "meaning": "He lived very far away."
+      },
+      {
+       "text": "Não queria chegar atrasado.",
+       "meaning": "He didn't want to be late."
+      },
+      {
+       "text": "Tinha de ir ao ginásio.",
+       "meaning": "He had to go to the gym."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que ajudou o Hugo a relaxar?",
+     "meaning": "What helped Hugo relax?",
+     "options": [
+      {
+       "text": "Um telefonema da mãe.",
+       "meaning": "A phone call from his mother."
+      },
+      {
+       "text": "Um café com a chefe.",
+       "meaning": "A coffee with his boss."
+      },
+      {
+       "text": "A história de um colega mais velho.",
+       "meaning": "An older colleague's story."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-flat-share",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "As tarefas da casa",
+   "paragraphs": [
+    "— Malta, temos de falar. A cozinha está horrível. A loiça suja está no lava-loiça há três dias!",
+    "— Não é minha, Beatriz. Esta semana quase não comi em casa.",
+    "— Eu sei, Duarte. Não estou a culpar ninguém, mas assim não pode ser. Proponho que façamos uma escala de limpeza.",
+    "— E como é que isso funciona?",
+    "— É simples: somos três, por isso há três tarefas. Um limpa a cozinha, outro limpa a casa de banho e o terceiro leva o lixo e aspira o corredor. Todas as semanas trocamos.",
+    "— Parece-me justo. Mas o que acontece se alguém se esquecer?",
+    "— Nesse caso, tem de fazer o jantar para todos na semana seguinte — disse a Beatriz, a rir.",
+    "— Está bem, assim ninguém se esquece. Vou já pôr a escala no frigorífico."
+   ],
+   "names": [
+    "Beatriz",
+    "Duarte"
+   ],
+   "glosses": [
+    {
+     "word": "loiça",
+     "reading": "a loiça",
+     "meaning": "dishes"
+    },
+    {
+     "word": "lava-loiça",
+     "reading": "o lava-loiça",
+     "meaning": "kitchen sink"
+    },
+    {
+     "word": "escala de limpeza",
+     "reading": "a escala de limpeza",
+     "meaning": "cleaning rota"
+    },
+    {
+     "word": "aspirar",
+     "reading": "",
+     "meaning": "to vacuum"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Qual é o problema da cozinha?",
+     "meaning": "What is the problem with the kitchen?",
+     "options": [
+      {
+       "text": "A loiça suja está lá há três dias.",
+       "meaning": "The dirty dishes have been there for three days."
+      },
+      {
+       "text": "O frigorífico está avariado.",
+       "meaning": "The fridge is broken."
+      },
+      {
+       "text": "Não há comida em casa.",
+       "meaning": "There's no food in the flat."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "O que propõe a Beatriz?",
+     "meaning": "What does Beatriz suggest?",
+     "options": [
+      {
+       "text": "Pagar a alguém para limpar.",
+       "meaning": "Paying someone to clean."
+      },
+      {
+       "text": "Fazer uma escala de limpeza.",
+       "meaning": "Making a cleaning rota."
+      },
+      {
+       "text": "Comer sempre fora.",
+       "meaning": "Always eating out."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que acontece a quem se esquecer?",
+     "meaning": "What happens to whoever forgets?",
+     "options": [
+      {
+       "text": "Paga uma multa.",
+       "meaning": "They pay a fine."
+      },
+      {
+       "text": "Limpa a casa toda.",
+       "meaning": "They clean the whole flat."
+      },
+      {
+       "text": "Faz o jantar para todos.",
+       "meaning": "They cook dinner for everyone."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-coffee",
+   "level": 2,
+   "kind": "info",
+   "title": "O café em Portugal",
+   "paragraphs": [
+    "Em Portugal, o café faz parte do dia a dia. Muitas pessoas bebem vários cafés por dia: de manhã, depois do almoço e a meio da tarde.",
+    "O café mais comum é o expresso: em Lisboa chama-se bica e no Porto, às vezes, cimbalino. É um café curto e forte, servido numa chávena pequena. Quem prefere café com leite pede um galão, que vem num copo alto.",
+    "Normalmente, os portugueses bebem o café ao balcão, em pé, e não demoram muito. Mas os cafés são também locais onde as pessoas se juntam, leem o jornal e discutem futebol com os vizinhos.",
+    "Mesmo com os preços mais altos dos últimos anos, um café em Portugal continua a ser bastante barato, sobretudo em comparação com outros países. Por isso, convidar alguém para um café é uma forma simples de passar um bocado com essa pessoa."
+   ],
+   "names": [
+    "Portugal",
+    "Lisboa",
+    "Porto"
+   ],
+   "glosses": [
+    {
+     "word": "comum",
+     "reading": "",
+     "meaning": "common"
+    },
+    {
+     "word": "expresso",
+     "reading": "o expresso",
+     "meaning": "espresso"
+    },
+    {
+     "word": "comparação",
+     "reading": "a comparação",
+     "meaning": "comparison"
+    },
+    {
+     "word": "cimbalino",
+     "reading": "o cimbalino",
+     "meaning": "espresso (Porto word)"
+    },
+    {
+     "word": "balcão",
+     "reading": "o balcão",
+     "meaning": "counter"
+    }
+   ],
+   "questions": [
+    {
+     "question": "O que é um galão?",
+     "meaning": "What is a galão?",
+     "options": [
+      {
+       "text": "Um café com leite num copo alto.",
+       "meaning": "A coffee with milk in a tall glass."
+      },
+      {
+       "text": "Um café curto e forte.",
+       "meaning": "A short, strong coffee."
+      },
+      {
+       "text": "Um café com açúcar e canela.",
+       "meaning": "A coffee with sugar and cinnamon."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Como bebem normalmente os portugueses o café?",
+     "meaning": "How do Portuguese people normally drink their coffee?",
+     "options": [
+      {
+       "text": "Sentados na esplanada, durante horas.",
+       "meaning": "Sitting on a terrace for hours."
+      },
+      {
+       "text": "Ao balcão, em pé.",
+       "meaning": "At the counter, standing up."
+      },
+      {
+       "text": "Em casa, com a família.",
+       "meaning": "At home, with the family."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que diz o texto sobre o preço do café em Portugal?",
+     "meaning": "What does the text say about the price of coffee in Portugal?",
+     "options": [
+      {
+       "text": "É mais caro do que noutros países.",
+       "meaning": "It's dearer than in other countries."
+      },
+      {
+       "text": "Nunca mudou.",
+       "meaning": "It has never changed."
+      },
+      {
+       "text": "Continua a ser bastante barato.",
+       "meaning": "It is still quite cheap."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-grandma",
+   "level": 2,
+   "kind": "story",
+   "title": "A avó e o telemóvel",
+   "paragraphs": [
+    "A minha avó tem oitenta e três anos e vive sozinha numa aldeia no Alentejo. No aniversário dela, demos-lhe um telemóvel novo, para ela nos poder ver mais vezes.",
+    "Ao princípio, não ficou nada entusiasmada. — Para que é que eu quero isto? — perguntou. — Eu já tenho telefone, e funciona perfeitamente!",
+    "Por isso, no fim de semana seguinte fui visitá-la e expliquei-lhe tudo com calma: como fazer chamadas, como tirar fotografias e como escrever mensagens. Ao início, ela carregava muitas vezes nos botões errados e ficava irritada, mas não desistiu.",
+    "Duas semanas depois, recebi a primeira mensagem dela. Era curta e tinha muitos erros, mas no fim aparecia uma cara a sorrir.",
+    "Hoje em dia, liga-nos quase todas as noites por videochamada e já resolve sozinha quase todos os problemas com o telemóvel. Há pouco tempo, começou até a mandar fotografias das flores do quintal. Às vezes pergunto-me, sinceramente, quem é que ensinou quem."
+   ],
+   "names": [
+    "Alentejo"
+   ],
+   "glosses": [
+    {
+     "word": "entusiasmada",
+     "reading": "",
+     "meaning": "enthusiastic"
+    },
+    {
+     "word": "carregar",
+     "reading": "",
+     "meaning": "to press (a button)"
+    },
+    {
+     "word": "botões",
+     "reading": "o botão",
+     "meaning": "button"
+    },
+    {
+     "word": "videochamada",
+     "reading": "a videochamada",
+     "meaning": "video call"
+    }
+   ],
+   "questions": [
+    {
+     "question": "O que deram à avó no aniversário?",
+     "meaning": "What did they give the grandmother for her birthday?",
+     "options": [
+      {
+       "text": "Um telemóvel novo.",
+       "meaning": "A new mobile phone."
+      },
+      {
+       "text": "Um computador.",
+       "meaning": "A computer."
+      },
+      {
+       "text": "Uma televisão.",
+       "meaning": "A television."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Como reagiu a avó ao princípio?",
+     "meaning": "How did the grandmother react at first?",
+     "options": [
+      {
+       "text": "Ficou muito contente.",
+       "meaning": "She was very happy."
+      },
+      {
+       "text": "Não ficou nada entusiasmada.",
+       "meaning": "She wasn't at all keen."
+      },
+      {
+       "text": "Começou logo a usá-lo.",
+       "meaning": "She started using it straight away."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "O que manda a avó agora?",
+     "meaning": "What does the grandmother send now?",
+     "options": [
+      {
+       "text": "Receitas de cozinha.",
+       "meaning": "Recipes."
+      },
+      {
+       "text": "Cartas pelo correio.",
+       "meaning": "Letters by post."
+      },
+      {
+       "text": "Fotografias das flores do quintal.",
+       "meaning": "Photos of the flowers in her garden."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-cork",
+   "level": 2,
+   "kind": "info",
+   "title": "A cortiça",
+   "paragraphs": [
+    "Portugal produz mais cortiça do que qualquer outro país do mundo. Este material vem de uma árvore, o sobreiro, que cresce sobretudo no Alentejo.",
+    "O mais interessante é que não é preciso cortar a árvore. A casca da árvore é tirada à mão, normalmente de nove em nove anos, e depois volta a crescer. Uma árvore destas pode viver mais de duzentos anos.",
+    "A maior parte deste material é usada para fazer rolhas para garrafas de vinho. Mas hoje em dia também se fazem com ele sapatos, malas, chapéus e até materiais para casas.",
+    "Como as árvores não são destruídas, a cortiça é considerada um material amigo do ambiente. Além disso, o sobreiro é a árvore nacional de Portugal e é protegido por lei."
+   ],
+   "names": [
+    "Portugal",
+    "Alentejo"
+   ],
+   "glosses": [
+    {
+     "word": "cortiça",
+     "reading": "a cortiça",
+     "meaning": "cork"
+    },
+    {
+     "word": "sobreiro",
+     "reading": "o sobreiro",
+     "meaning": "cork oak"
+    },
+    {
+     "word": "casca",
+     "reading": "a casca",
+     "meaning": "bark"
+    },
+    {
+     "word": "rolhas",
+     "reading": "a rolha",
+     "meaning": "cork, stopper"
+    }
+   ],
+   "questions": [
+    {
+     "question": "De que árvore vem a cortiça?",
+     "meaning": "Which tree does cork come from?",
+     "options": [
+      {
+       "text": "Do sobreiro.",
+       "meaning": "From the cork oak."
+      },
+      {
+       "text": "Do pinheiro.",
+       "meaning": "From the pine."
+      },
+      {
+       "text": "Da oliveira.",
+       "meaning": "From the olive tree."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "De quanto em quanto tempo se tira a casca?",
+     "meaning": "How often is the bark taken off?",
+     "options": [
+      {
+       "text": "Todos os anos.",
+       "meaning": "Every year."
+      },
+      {
+       "text": "De nove em nove anos.",
+       "meaning": "Every nine years."
+      },
+      {
+       "text": "De vinte em vinte anos.",
+       "meaning": "Every twenty years."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Para que se usa a maior parte da cortiça?",
+     "meaning": "What is most cork used for?",
+     "options": [
+      {
+       "text": "Para fazer sapatos.",
+       "meaning": "To make shoes."
+      },
+      {
+       "text": "Para construir casas.",
+       "meaning": "To build houses."
+      },
+      {
+       "text": "Para fazer rolhas.",
+       "meaning": "To make bottle corks."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-fado",
+   "level": 2,
+   "kind": "story",
+   "title": "A voz do fado",
+   "chapters": [
+    {
+     "title": "A avó Rosa",
+     "paragraphs": [
+      "A Marta tem vinte e quatro anos, trabalha numa livraria e vive com a avó Rosa em Alfama, o bairro mais antigo de Lisboa. As ruas são estreitas, as casas são pequenas e, à noite, ouve-se música por todo o lado.",
+      "A avó Rosa tem oitenta anos. Quando era nova, cantava fado, e essa era a sua grande paixão. Na sala há fotografias que guardam a memória desses anos: a avó com um vestido preto e um xaile nos ombros, a cantar num grande teatro. A avó fala desse tempo com imensa alegria e, apesar da idade, ainda tem uma voz bonita.",
+      "— Avó, porque deixou de cantar? — perguntou a Marta uma noite.",
+      "— Casei-me, tive filhos, a vida mudou — respondeu a avó. — Mas tu tens a minha voz. Ouço-te cantar no banho todas as manhãs.",
+      "A Marta riu-se. Cantar no banho é fácil. Cantar à frente de outras pessoas é muito diferente: só de imaginar, a Marta fica cheia de medo."
+     ],
+     "glosses": [
+      {
+       "word": "livraria",
+       "reading": "a livraria",
+       "meaning": "bookshop"
+      },
+      {
+       "word": "estreitas",
+       "reading": "estreito",
+       "meaning": "narrow"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "ombros",
+       "reading": "o ombro",
+       "meaning": "shoulder"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Onde trabalha a Marta?",
+       "meaning": "Where does Marta work?",
+       "options": [
+        {
+         "text": "Numa livraria.",
+         "meaning": "In a bookshop."
+        },
+        {
+         "text": "Num café.",
+         "meaning": "In a café."
+        },
+        {
+         "text": "Num teatro.",
+         "meaning": "In a theatre."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Porque deixou a avó Rosa de cantar?",
+       "meaning": "Why did Grandma Rosa stop singing?",
+       "options": [
+        {
+         "text": "Perdeu a voz.",
+         "meaning": "She lost her voice."
+        },
+        {
+         "text": "Casou-se e teve filhos.",
+         "meaning": "She got married and had children."
+        },
+        {
+         "text": "Foi viver para outro país.",
+         "meaning": "She moved to another country."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Onde canta a Marta todas as manhãs?",
+       "meaning": "Where does Marta sing every morning?",
+       "options": [
+        {
+         "text": "No trabalho.",
+         "meaning": "At work."
+        },
+        {
+         "text": "Na rua.",
+         "meaning": "In the street."
+        },
+        {
+         "text": "No banho.",
+         "meaning": "In the shower."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "A casa de fados",
+     "paragraphs": [
+      "Perto da casa delas há uma pequena casa de fados. O dono é o senhor Joaquim, um velho amigo da avó. Ele também toca guitarra portuguesa.",
+      "Numa sexta-feira, a avó levou a Marta lá para jantar. A sala era pequena, com mesas de madeira e luz fraca. Quando o fado começou, as luzes ficaram ainda mais fracas e ninguém falou. Os empregados pararam de servir.",
+      "— Aqui, quando se canta, faz-se silêncio — explicou a avó baixinho. — É uma questão de respeito.",
+      "No fim da noite, o senhor Joaquim veio sentar-se com elas.",
+      "— A Rosa diz que a menina canta — disse ele à Marta. — Venha cá na segunda-feira à tarde. Quero ouvi-la."
+     ],
+     "glosses": [
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "fraca",
+       "reading": "fraco",
+       "meaning": "weak, dim"
+      },
+      {
+       "word": "fracas",
+       "reading": "fraco",
+       "meaning": "weak, dim"
+      },
+      {
+       "word": "respeito",
+       "reading": "o respeito",
+       "meaning": "respect"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Quem é o senhor Joaquim?",
+       "meaning": "Who is Senhor Joaquim?",
+       "options": [
+        {
+         "text": "O dono da casa de fados.",
+         "meaning": "The owner of the fado house."
+        },
+        {
+         "text": "O avô da Marta.",
+         "meaning": "Marta's grandfather."
+        },
+        {
+         "text": "Um cliente da livraria.",
+         "meaning": "A customer at the bookshop."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "O que acontece quando começa o fado?",
+       "meaning": "What happens when the fado starts?",
+       "options": [
+        {
+         "text": "As pessoas cantam também.",
+         "meaning": "People sing along."
+        },
+        {
+         "text": "Ninguém fala.",
+         "meaning": "Nobody talks."
+        },
+        {
+         "text": "Os empregados servem o jantar.",
+         "meaning": "The waiters serve dinner."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que pede o senhor Joaquim à Marta?",
+       "meaning": "What does Senhor Joaquim ask Marta?",
+       "options": [
+        {
+         "text": "Que trabalhe lá como empregada.",
+         "meaning": "To work there as a waitress."
+        },
+        {
+         "text": "Que cante logo nessa noite.",
+         "meaning": "To sing that very night."
+        },
+        {
+         "text": "Que vá lá na segunda-feira à tarde.",
+         "meaning": "To come on Monday afternoon."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Saudade",
+     "paragraphs": [
+      "Na segunda-feira, a Marta foi à casa de fados com o coração a bater muito depressa. O senhor Joaquim pegou na guitarra e começou a tocar um fado antigo que a avó cantava.",
+      "A Marta cantou. A voz tremia um pouco, mas ela não parou.",
+      "— A voz é bonita — disse o senhor Joaquim. — Mas falta uma coisa. O fado não é só cantar bem. É saudade.",
+      "— Saudade? — perguntou a Marta.",
+      "— É sentir falta de alguém ou de alguma coisa que está longe, ou que já passou. Pense em alguém de quem tem saudades e cante para essa pessoa.",
+      "A Marta pensou no avô, que morreu quando ela tinha doze anos. Começou outra vez. Desta vez, o senhor Joaquim fechou os olhos e não disse nada."
+     ],
+     "glosses": [
+      {
+       "word": "tremia",
+       "reading": "tremer",
+       "meaning": "to shake, to tremble"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "saudade",
+       "reading": "a saudade",
+       "meaning": "longing, missing someone or something"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Que fado tocou o senhor Joaquim?",
+       "meaning": "Which fado did Senhor Joaquim play?",
+       "options": [
+        {
+         "text": "Um fado antigo que a avó cantava.",
+         "meaning": "An old fado her grandmother used to sing."
+        },
+        {
+         "text": "Um fado novo que ele escreveu.",
+         "meaning": "A new fado he had written."
+        },
+        {
+         "text": "Um fado que a Marta escolheu.",
+         "meaning": "A fado Marta chose."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Segundo o senhor Joaquim, o que faltava?",
+       "meaning": "According to Senhor Joaquim, what was missing?",
+       "options": [
+        {
+         "text": "Uma voz mais forte.",
+         "meaning": "A stronger voice."
+        },
+        {
+         "text": "Saudade.",
+         "meaning": "Saudade (longing)."
+        },
+        {
+         "text": "Mais prática.",
+         "meaning": "More practice."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Em quem pensou a Marta?",
+       "meaning": "Who did Marta think of?",
+       "options": [
+        {
+         "text": "Na mãe.",
+         "meaning": "Her mother."
+        },
+        {
+         "text": "Na avó.",
+         "meaning": "Her grandmother."
+        },
+        {
+         "text": "No avô.",
+         "meaning": "Her grandfather."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "A primeira noite",
+     "paragraphs": [
+      "Duas semanas depois, numa sexta-feira, a Marta cantou pela primeira vez na casa de fados. Vestiu um vestido preto e pôs o xaile da avó nos ombros.",
+      "A sala estava cheia. Na primeira mesa estava a avó Rosa, com as mãos juntas.",
+      "As luzes baixaram. O senhor Joaquim começou a tocar. A Marta fechou os olhos e cantou para o avô.",
+      "Quando acabou, houve um momento de silêncio total. Depois, as pessoas bateram palmas durante muito tempo. Alguns gritavam «Bravo!» e outros gritavam «Fadista!».",
+      "A Marta abriu os olhos e procurou a avó. A avó estava a chorar e a sorrir ao mesmo tempo."
+     ],
+     "glosses": [
+      {
+       "word": "fados",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "ombros",
+       "reading": "o ombro",
+       "meaning": "shoulder"
+      },
+      {
+       "word": "palmas",
+       "reading": "as palmas",
+       "meaning": "clapping, applause (bater palmas: to clap)"
+      },
+      {
+       "word": "Fadista",
+       "reading": "o/a fadista",
+       "meaning": "fado singer"
+      }
+     ],
+     "questions": [
+      {
+       "question": "O que pôs a Marta nos ombros?",
+       "meaning": "What did Marta put on her shoulders?",
+       "options": [
+        {
+         "text": "O xaile da avó.",
+         "meaning": "Her grandmother's shawl."
+        },
+        {
+         "text": "Um casaco preto.",
+         "meaning": "A black jacket."
+        },
+        {
+         "text": "O xaile da mãe.",
+         "meaning": "Her mother's shawl."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Onde estava a avó Rosa?",
+       "meaning": "Where was Grandma Rosa?",
+       "options": [
+        {
+         "text": "Em casa.",
+         "meaning": "At home."
+        },
+        {
+         "text": "Na primeira mesa.",
+         "meaning": "At the front table."
+        },
+        {
+         "text": "Ao lado do senhor Joaquim.",
+         "meaning": "Next to Senhor Joaquim."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que aconteceu quando a Marta acabou?",
+       "meaning": "What happened when Marta finished?",
+       "options": [
+        {
+         "text": "As pessoas saíram sem bater palmas.",
+         "meaning": "People left without clapping."
+        },
+        {
+         "text": "Pediram logo outro fado.",
+         "meaning": "They asked for another fado right away."
+        },
+        {
+         "text": "Houve silêncio e depois muitas palmas.",
+         "meaning": "There was silence and then lots of applause."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Uma voz de família",
+     "paragraphs": [
+      "Agora a Marta canta todas as sextas-feiras na casa de fados do senhor Joaquim. Durante o dia, trabalha na livraria, mas à noite é fadista.",
+      "Muitas pessoas que vêm ouvi-la são turistas, e algumas regressam todos os anos. Não percebem as palavras, mas percebem o sentimento. Afinal, a saudade sente-se sem palavras. Um casal do Japão disse-lhe uma vez: «Não sabemos português, mas chorámos.»",
+      "Às vezes, no fim da noite, o senhor Joaquim pede à avó Rosa para cantar um fado, só um. A avó diz sempre que não, que já é velha. Mas depois levanta-se, põe o xaile e canta.",
+      "E a Marta, sentada na primeira mesa, ouve a voz da avó e sabe de onde vem a sua."
+     ],
+     "glosses": [
+      {
+       "word": "fadista",
+       "reading": "o/a fadista",
+       "meaning": "fado singer"
+      },
+      {
+       "word": "livraria",
+       "reading": "a livraria",
+       "meaning": "bookshop"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "saudade",
+       "reading": "a saudade",
+       "meaning": "longing, missing someone or something"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Quando canta a Marta na casa de fados?",
+       "meaning": "When does Marta sing at the fado house?",
+       "options": [
+        {
+         "text": "Às sextas-feiras.",
+         "meaning": "On Fridays."
+        },
+        {
+         "text": "Aos sábados.",
+         "meaning": "On Saturdays."
+        },
+        {
+         "text": "Todos os dias.",
+         "meaning": "Every day."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "O que disse o casal do Japão?",
+       "meaning": "What did the Japanese couple say?",
+       "options": [
+        {
+         "text": "Que queriam aprender português.",
+         "meaning": "That they wanted to learn Portuguese."
+        },
+        {
+         "text": "Que não sabiam português, mas choraram.",
+         "meaning": "That they didn't know Portuguese, but cried."
+        },
+        {
+         "text": "Que voltavam no ano seguinte.",
+         "meaning": "That they'd come back the next year."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que faz a avó quando o senhor Joaquim lhe pede para cantar?",
+       "meaning": "What does the grandmother do when Senhor Joaquim asks her to sing?",
+       "options": [
+        {
+         "text": "Recusa e vai para casa.",
+         "meaning": "She refuses and goes home."
+        },
+        {
+         "text": "Pede à Marta para cantar.",
+         "meaning": "She asks Marta to sing."
+        },
+        {
+         "text": "Diz que não, mas depois canta.",
+         "meaning": "She says no, but then sings."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Joaquim",
+    "Alfama",
+    "Lisboa",
+    "Japão",
+    "Marta",
+    "Rosa"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "pt-b1-algarve-summer",
+   "level": 2,
+   "kind": "story",
+   "title": "Um verão no Algarve",
+   "chapters": [
+    {
+     "title": "O anúncio",
+     "paragraphs": [
+      "O Diogo tem dezanove anos e estuda engenharia no Porto. No fim do primeiro ano, queria ganhar algum dinheiro durante as férias. Na internet, viu um anúncio: «Restaurante na praia, em Lagos, procura empregado de mesa para o verão. Casa e comida incluídas.»",
+      "Mandou uma mensagem logo nessa noite. No dia seguinte, o dono, o senhor Rui, telefonou-lhe.",
+      "— Já trabalhaste num restaurante? — perguntou.",
+      "— Não — respondeu o Diogo. — Mas aprendo depressa.",
+      "— Está bem. Começas no dia um de julho. Traz roupa leve e protetor solar."
+     ],
+     "glosses": [
+      {
+       "word": "engenharia",
+       "reading": "a engenharia",
+       "meaning": "engineering"
+      },
+      {
+       "word": "anúncio",
+       "reading": "o anúncio",
+       "meaning": "advert"
+      },
+      {
+       "word": "incluídas",
+       "reading": "incluído",
+       "meaning": "included"
+      },
+      {
+       "word": "protetor",
+       "reading": "o protetor",
+       "meaning": "protector (protetor solar: sun cream)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Porque procurava o Diogo um trabalho?",
+       "meaning": "Why was Diogo looking for a job?",
+       "options": [
+        {
+         "text": "Queria ganhar dinheiro nas férias.",
+         "meaning": "He wanted to earn money in the holidays."
+        },
+        {
+         "text": "Tinha acabado o curso.",
+         "meaning": "He had finished his degree."
+        },
+        {
+         "text": "Queria aprender línguas.",
+         "meaning": "He wanted to learn languages."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Onde ficava o restaurante?",
+       "meaning": "Where was the restaurant?",
+       "options": [
+        {
+         "text": "No Porto.",
+         "meaning": "In Porto."
+        },
+        {
+         "text": "Em Lagos.",
+         "meaning": "In Lagos."
+        },
+        {
+         "text": "Em Faro.",
+         "meaning": "In Faro."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Que experiência tinha o Diogo?",
+       "meaning": "What experience did Diogo have?",
+       "options": [
+        {
+         "text": "Já tinha trabalhado num restaurante em Lagos.",
+         "meaning": "He had worked in a restaurant in Lagos."
+        },
+        {
+         "text": "Já tinha trabalhado num restaurante no Porto.",
+         "meaning": "He had worked in a restaurant in Porto."
+        },
+        {
+         "text": "Nunca tinha trabalhado num restaurante.",
+         "meaning": "He had never worked in a restaurant."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Os primeiros dias",
+     "paragraphs": [
+      "O restaurante ficava mesmo em cima da areia. Tinha uma esplanada com doze mesas e uma vista linda sobre o mar e as rochas.",
+      "Os primeiros dias foram muito difíceis. O Diogo trabalhava das onze da manhã até à meia-noite, com uma pausa de duas horas à tarde. Corria entre as mesas com pratos de peixe, saladas e garrafas de vinho. À noite, os pés doíam-lhe tanto que adormecia logo.",
+      "Os clientes eram de todo o mundo. Falavam inglês, francês, alemão e espanhol. O Diogo percebia o inglês, mas o resto era difícil.",
+      "No terceiro dia, deixou cair uma bandeja com quatro copos. O senhor Rui olhou para ele e disse apenas: — Acontece a todos. Limpa e continua."
+     ],
+     "glosses": [
+      {
+       "word": "areia",
+       "reading": "a areia",
+       "meaning": "sand"
+      },
+      {
+       "word": "esplanada",
+       "reading": "a esplanada",
+       "meaning": "outdoor terrace (of a café)"
+      },
+      {
+       "word": "rochas",
+       "reading": "a rocha",
+       "meaning": "rock"
+      },
+      {
+       "word": "bandeja",
+       "reading": "a bandeja",
+       "meaning": "tray"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Como eram os primeiros dias?",
+       "meaning": "What were the first days like?",
+       "options": [
+        {
+         "text": "Muito difíceis.",
+         "meaning": "Very hard."
+        },
+        {
+         "text": "Muito calmos.",
+         "meaning": "Very quiet."
+        },
+        {
+         "text": "Muito divertidos.",
+         "meaning": "Great fun."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Que língua estrangeira percebia o Diogo?",
+       "meaning": "Which foreign language did Diogo understand?",
+       "options": [
+        {
+         "text": "O francês.",
+         "meaning": "French."
+        },
+        {
+         "text": "O inglês.",
+         "meaning": "English."
+        },
+        {
+         "text": "O alemão.",
+         "meaning": "German."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que disse o senhor Rui quando o Diogo deixou cair a bandeja?",
+       "meaning": "What did Senhor Rui say when Diogo dropped the tray?",
+       "options": [
+        {
+         "text": "Que tinha de pagar os copos.",
+         "meaning": "That he had to pay for the glasses."
+        },
+        {
+         "text": "Que não podia voltar a acontecer.",
+         "meaning": "That it mustn't happen again."
+        },
+        {
+         "text": "Que acontece a todos.",
+         "meaning": "That it happens to everyone."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Dona Fátima",
+     "paragraphs": [
+      "Na cozinha trabalhava a dona Fátima, uma senhora de sessenta anos que se ria muito alto. Ela cozinhava no restaurante havia trinta verões.",
+      "Desde o primeiro dia, a dona Fátima tratou o Diogo como um neto. Guardava-lhe sempre o melhor peixe e explicava-lhe tudo: como se grelham as sardinhas, como se faz a cataplana, porque é que o peixe do Algarve é tão bom.",
+      "— O segredo é simples — dizia ela. — Peixe fresco, sal grosso e carvão. Mais nada.",
+      "Nas pausas da tarde, quando não havia clientes, ela ensinava-lhe receitas e contava histórias da vida dela. O Diogo começou a gostar mais da cozinha do que das mesas."
+     ],
+     "glosses": [
+      {
+       "word": "neto",
+       "reading": "o neto",
+       "meaning": "grandson"
+      },
+      {
+       "word": "grelham",
+       "reading": "grelhar",
+       "meaning": "to grill"
+      },
+      {
+       "word": "cataplana",
+       "reading": "a cataplana",
+       "meaning": "cataplana (Algarve seafood dish)"
+      },
+      {
+       "word": "grosso",
+       "reading": "grosso",
+       "meaning": "coarse, thick"
+      },
+      {
+       "word": "carvão",
+       "reading": "o carvão",
+       "meaning": "charcoal"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Há quanto tempo trabalhava a dona Fátima no restaurante?",
+       "meaning": "How long had Dona Fátima worked at the restaurant?",
+       "options": [
+        {
+         "text": "Há trinta verões.",
+         "meaning": "For thirty summers."
+        },
+        {
+         "text": "Há dez verões.",
+         "meaning": "For ten summers."
+        },
+        {
+         "text": "Há sessenta verões.",
+         "meaning": "For sixty summers."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Segundo a dona Fátima, qual é o segredo do peixe?",
+       "meaning": "According to Dona Fátima, what is the secret of the fish?",
+       "options": [
+        {
+         "text": "Muito azeite e alho.",
+         "meaning": "Lots of olive oil and garlic."
+        },
+        {
+         "text": "Peixe fresco, sal grosso e carvão.",
+         "meaning": "Fresh fish, coarse salt and charcoal."
+        },
+        {
+         "text": "Um molho especial da família.",
+         "meaning": "A special family sauce."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que é que o Diogo começou a preferir?",
+       "meaning": "What did Diogo start to prefer?",
+       "options": [
+        {
+         "text": "O trabalho nas mesas.",
+         "meaning": "Working at the tables."
+        },
+        {
+         "text": "As pausas na praia.",
+         "meaning": "The breaks on the beach."
+        },
+        {
+         "text": "O trabalho na cozinha.",
+         "meaning": "Working in the kitchen."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "A noite da tempestade",
+     "paragraphs": [
+      "Em agosto, numa sexta-feira, o restaurante estava cheio. De repente, o céu ficou escuro e começou a soprar um vento muito forte. Cinco minutos depois, chegou a chuva.",
+      "Os clientes fugiram da esplanada para dentro. Os guardanapos voavam por todo o lado. O senhor Rui estava em Faro e não atendia o telefone.",
+      "— Diogo, as mesas! — gritou a dona Fátima.",
+      "O Diogo e outro empregado levaram as mesas e as cadeiras para dentro, debaixo de chuva. Depois, o Diogo acalmou os clientes, trouxe toalhas e, com a dona Fátima, serviu caldo verde quente a todos, de graça.",
+      "No dia seguinte, o senhor Rui soube de tudo. Chamou o Diogo e disse-lhe: — Fizeste bem. A partir de hoje, és o chefe da esplanada."
+     ],
+     "glosses": [
+      {
+       "word": "esplanada",
+       "reading": "a esplanada",
+       "meaning": "outdoor terrace (of a café)"
+      },
+      {
+       "word": "guardanapos",
+       "reading": "o guardanapo",
+       "meaning": "napkin"
+      },
+      {
+       "word": "soprar",
+       "reading": "soprar",
+       "meaning": "to blow"
+      },
+      {
+       "word": "caldo",
+       "reading": "o caldo",
+       "meaning": "broth (caldo verde: kale soup)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "O que aconteceu naquela sexta-feira?",
+       "meaning": "What happened that Friday?",
+       "options": [
+        {
+         "text": "Veio uma tempestade.",
+         "meaning": "A storm came."
+        },
+        {
+         "text": "Faltou a luz.",
+         "meaning": "The power went out."
+        },
+        {
+         "text": "Houve um incêndio.",
+         "meaning": "There was a fire."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Onde estava o senhor Rui?",
+       "meaning": "Where was Senhor Rui?",
+       "options": [
+        {
+         "text": "Na cozinha.",
+         "meaning": "In the kitchen."
+        },
+        {
+         "text": "Em Faro.",
+         "meaning": "In Faro."
+        },
+        {
+         "text": "Em Lisboa.",
+         "meaning": "In Lisbon."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que deu o senhor Rui ao Diogo no dia seguinte?",
+       "meaning": "What did Senhor Rui give Diogo the next day?",
+       "options": [
+        {
+         "text": "Um dia de folga no fim de semana.",
+         "meaning": "A day off at the weekend."
+        },
+        {
+         "text": "Um aumento no fim do mês.",
+         "meaning": "A pay rise at the end of the month."
+        },
+        {
+         "text": "O lugar de chefe da esplanada.",
+         "meaning": "The job of head of the terrace."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Fim do verão",
+     "paragraphs": [
+      "A meio de setembro, as praias ficaram mais calmas e o Diogo teve de voltar para o Porto. O dinheiro que ganhou era suficiente: chegava para pagar as propinas do ano seguinte.",
+      "Na última noite, a dona Fátima fez um jantar só para os empregados: sardinhas, salada de pimentos e, no fim, um bolo de amêndoa.",
+      "— Para o ano regressas? — perguntou o senhor Rui.",
+      "— Regresso — disse o Diogo. — Gostei imenso. Mas quero trabalhar na cozinha com a dona Fátima.",
+      "A dona Fátima riu-se muito alto, como sempre, e deu-lhe um abraço. Depois deu-lhe um caderno com todas as receitas dela, escritas à mão.",
+      "— Isto é para não te esqueceres de mim — disse ela."
+     ],
+     "glosses": [
+      {
+       "word": "propinas",
+       "reading": "a propina",
+       "meaning": "university tuition fee"
+      },
+      {
+       "word": "pimentos",
+       "reading": "o pimento",
+       "meaning": "pepper (vegetable)"
+      },
+      {
+       "word": "amêndoa",
+       "reading": "a amêndoa",
+       "meaning": "almond"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Para que chegava o dinheiro que o Diogo ganhou?",
+       "meaning": "What was the money Diogo earned enough for?",
+       "options": [
+        {
+         "text": "Para pagar as propinas.",
+         "meaning": "To pay his tuition fees."
+        },
+        {
+         "text": "Para comprar um carro.",
+         "meaning": "To buy a car."
+        },
+        {
+         "text": "Para fazer uma viagem.",
+         "meaning": "To go on a trip."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Onde quer o Diogo trabalhar no próximo ano?",
+       "meaning": "Where does Diogo want to work next year?",
+       "options": [
+        {
+         "text": "Nas mesas da esplanada.",
+         "meaning": "At the terrace tables."
+        },
+        {
+         "text": "Na cozinha com a dona Fátima.",
+         "meaning": "In the kitchen with Dona Fátima."
+        },
+        {
+         "text": "Num restaurante no Porto.",
+         "meaning": "At a restaurant in Porto."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "O que lhe deu a dona Fátima?",
+       "meaning": "What did Dona Fátima give him?",
+       "options": [
+        {
+         "text": "Um avental novo.",
+         "meaning": "A new apron."
+        },
+        {
+         "text": "Uma fotografia dela.",
+         "meaning": "A photo of her."
+        },
+        {
+         "text": "Um caderno com as receitas dela.",
+         "meaning": "A notebook with her recipes."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Algarve",
+    "Fátima",
+    "Diogo",
+    "Lagos",
+    "Porto",
+    "Faro",
+    "Rui"
+   ],
+   "glosses": []
+  }
+ ]
+}

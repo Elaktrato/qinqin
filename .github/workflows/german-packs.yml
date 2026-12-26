@@ -2,8 +2,8 @@ name: german-packs
 
 # Builds the packs that make German a study language for Croatian speakers with `go run ./tools/germanpacks build`:
 # dewiktionary-hr (German Wiktionary's Croatian translations, from the kaikki.org extract), de-frequency (Hermit Dave's
-# FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr (Tatoeba's German sentences with a Croatian
-# translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
+# FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr / -en (Tatoeba's German sentences with a Croatian or an
+# English translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
 # them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz), and enwiktionary-de-en, English Wiktionary's
 # English meanings of German words (`go run ./tools/germanpacks english`). It uploads
 # the pack folders, gaps.tsv and the release zips as workflow artifacts, with the report and the pin lines in the job
@@ -84,15 +84,18 @@ jobs:
           tat=https://downloads.tatoeba.org/exports/per_language
           fetch "$tat/deu/deu_sentences_detailed.tsv.bz2" "$up/deu.tsv.bz2"
           fetch "$tat/hrv/hrv_sentences_detailed.tsv.bz2" "$up/hrv.tsv.bz2"
-          bunzip2 -f "$up/deu.tsv.bz2" "$up/hrv.tsv.bz2"
+          fetch "$tat/eng/eng_sentences_detailed.tsv.bz2" "$up/eng.tsv.bz2"
+          bunzip2 -f "$up/deu.tsv.bz2" "$up/hrv.tsv.bz2" "$up/eng.tsv.bz2"
           # The links of the pair, else the full links file (both directions, every language).
-          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
-            printf -- '- %s\n' "$tat/deu/deu-hrv_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
-            bunzip2 -f "$up/links.tsv.bz2"
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2" &&
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links-en.tsv.bz2" "$tat/deu/deu-eng_links.tsv.bz2"; then
+            printf -- '- %s\n- %s\n' "$tat/deu/deu-hrv_links.tsv.bz2" "$tat/deu/deu-eng_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
+            bunzip2 -f "$up/links.tsv.bz2" "$up/links-en.tsv.bz2"
           else
             fetch https://downloads.tatoeba.org/exports/links.tar.bz2 "$up/links.tar.bz2"
             tar -xjf "$up/links.tar.bz2" -C "$up"
             mv "$up/links.csv" "$up/links.tsv"
+            cp "$up/links.tsv" "$up/links-en.tsv"
           fi
           wc -l "$up"/*.tsv
       - name: Build the packs
@@ -102,7 +105,8 @@ jobs:
           up="$RUNNER_TEMP/upstream"
           go run ./tools/germanpacks build --wiktionary "$up/wiktionary.download" --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs" \
             --freq "$up/de_full.txt" --answered tools/germanpacks/ai-glosses.jsonl.gz \
-            --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
+            --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)" \
+            --tatoeba-en "$up/eng.tsv" --tatoeba-links-en "$up/links-en.tsv"
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
           # The English meanings.
           go run ./tools/germanpacks english --extract "$up/enwiktionary-de.jsonl.gz" --version "$(date -u +%F)" \
@@ -123,7 +127,7 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai enwiktionary-de-en; do
+          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-sentences-tatoeba-en de-hr-ai enwiktionary-de-en; do
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

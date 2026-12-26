@@ -17,6 +17,7 @@ const RENDERERS: readonly string[] = [
 	'lib/aids/WordMap.svelte',
 	'lib/components/ReadingText.svelte',
 	'lib/entry/CharacterParts.svelte',
+	'lib/entry/EntryCollocations.svelte',
 	'lib/entry/Readings.svelte',
 	'lib/entry/Sentences.svelte',
 	'lib/entry/WordCharacters.svelte',
@@ -32,6 +33,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/flashcards/decks/DeckDetail.svelte',
 	'lib/features/flashcards/decks/ReadyDeckBody.svelte',
 	'lib/features/flashcards/decks/SystemDeckDetail.svelte',
+	'lib/features/flashcards/print/WordListSheet.svelte',
 	'lib/features/flashcards/shared/SharedDeckPreview.svelte',
 	'lib/features/courses/GrammarStep.svelte',
 	'lib/features/courses/ChoiceQuestion.svelte',
@@ -40,15 +42,19 @@ const RENDERERS: readonly string[] = [
 	'lib/features/courses/PlayerResult.svelte',
 	'lib/features/courses/ReadingStep.svelte',
 	'lib/features/courses/TestReview.svelte',
+	'lib/features/courses/phrasebook/PhraseRow.svelte',
+	'lib/features/courses/phrasebook/ShowThis.svelte',
 	'lib/features/grammar/LessonView.svelte',
 	'lib/features/grammar/PracticeRun.svelte',
 	'lib/features/grammar/review/ReviewExercise.svelte',
 	'lib/features/practice/conjugation/ConjugationQuestion.svelte',
 	'lib/features/practice/counters/ReadingQuestion.svelte',
+	'lib/features/practice/exam/ExamReport.svelte',
 	'lib/features/reader/ChapterText.svelte',
 	'lib/features/reader/EntryCard.svelte',
+	'lib/features/reader/ExplainSheet.svelte',
 	'lib/features/reader/SourceBrowser.svelte',
-	'lib/features/reader/graded/GradedPanel.svelte',
+	'lib/features/reader/graded/GlossList.svelte',
 	'lib/features/reader/story/StoryView.svelte',
 	'lib/features/reader/WordsPanel.svelte',
 	'lib/features/reader/video/SubtitleLine.svelte',
@@ -65,7 +71,9 @@ const EXEMPT: Readonly<Record<string, string>> = {
 	'lib/settings/VisualAidsSettings.svelte':
 		'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
 	'lib/features/flashcards/anki/AnkiImport.svelte':
-		"its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
+		"its .reading is the index of a note type's reading field (the mapping); it shows written forms only",
+	'lib/features/practice/exam/ExamStem.svelte':
+		'HSK 1 and 2 papers print pinyin over every word (paper.pinyin); it is part of the exam, so it shows whatever the setting'
 };
 
 function svelteFiles(dir: string, out: string[] = []): string[] {

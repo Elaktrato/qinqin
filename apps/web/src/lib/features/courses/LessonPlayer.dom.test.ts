@@ -53,7 +53,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: '',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 const GLOSS: Record<string, string> = { 你好: 'hello', 谢谢: 'thanks', 学习: 'to study', 银行: 'bank', 中国: 'China' };
 const READING: Record<string, string> = {
@@ -221,6 +224,50 @@ describe('the lesson player (#222)', () => {
 				[102, 3]
 			])
 		);
+	});
+
+	it('records the first review of a card a word already had but never reviewed (Listen hands-free)', async () => {
+		const waiting = {
+			id: 'c-vocab-102',
+			kind: 'vocab' as const,
+			entryId: 102,
+			deckIds: ['general'],
+			createdAt: ''
+		};
+		const reviewed = {
+			id: 'c-vocab-103',
+			kind: 'vocab' as const,
+			entryId: 101,
+			deckIds: ['general'],
+			createdAt: ''
+		};
+		const h = scriptDone();
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			...h,
+			cards: [waiting, reviewed],
+			reviews: [
+				{
+					id: 'r',
+					workspaceId: 7,
+					device: 'web',
+					ts: '2026-11-28T08:00:00Z',
+					type: 'review',
+					payload: { cardId: 'c-vocab-103', mode: 'vocab', grade: 3 }
+				}
+			]
+		} as never);
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
+		await fireEvent.click(await screen.findByRole('button', { name: 'Start lesson' }));
+		await screen.findByLabelText('New word');
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await answerAll();
+		await screen.findByRole('heading', { level: 1, name: 'Lesson done' });
+		// The created card and the waiting one; the reviewed card keeps its schedule.
+		expect(vi.mocked(recordFirstReviews).mock.calls[0][2].map((c) => c.id)).toEqual(['c-vocab-101', 'c-vocab-102']);
 	});
 
 	it('a learner of traditional characters sees them, but the cards keep the words as stored', async () => {
@@ -487,7 +534,7 @@ describe('no empty lesson (#488)', () => {
 			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } },
 			context: ctx.context
 		});
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/zh-test', { replace: true }));
 		expect(recorded).toEqual([]);
 	});
 	it('while loading: an announced, busy skeleton under a usable Close, no bare heading or text (#403 States)', async () => {
@@ -507,7 +554,7 @@ describe('no empty lesson (#488)', () => {
 		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(
 			true
 		);
-		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses');
+		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses/zh-test');
 		release();
 		await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
 	});

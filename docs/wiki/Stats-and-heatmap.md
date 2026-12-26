@@ -12,7 +12,20 @@
 - **Characters** (`/stats/characters`) is the mastery map (below). The old address `/study/map` redirects here.
 - **Forecast** (`/stats/forecast`) is the review forecast (below).
 - **Goals** (`/stats/goals`) is where you set and follow your [daily goals](Daily-goals).
-- **Your week** (`/stats/week`) is the [weekly summary](Weekly-summary), reached from the overview's **Time this week**; **Milestones** (`/stats/milestones`) lists your [milestones](Milestones). Both are pages with a back arrow to Progress, not tabs.
+- **Your week** (`/stats/week`) is the [weekly summary](Weekly-summary), reached from the overview's **Time this week**; **Milestones** (`/stats/milestones`) lists your [milestones](Milestones). **Your year** (`/stats/year`) is the year in review, linked at the end of the overview. All three are pages with a back arrow to Progress, not tabs.
+
+## Your year
+
+**Your year** (Progress → **Your {year} in review**, `/stats/year`) looks back at one calendar year of the current workspace; the arrows go to earlier years (`?year=2025`) back to the first year you studied. It is worked out each time from your study history, reading and the activity points, never stored, and works with a few weeks of data as well as a whole year.
+
+- **The head**: the days you studied (any review, practice answer, lesson, drill, course step, reading or activity point) and your study and reading time, then the numbers of the year: days studied, time, reviews, new cards, words known at the end of the year (now while it runs) with how many more than at its start, reading, and the longest streak. If you began this year, it says on which day.
+- **Over the year**: pick what to show (time, reviews, new cards, reading or points) and **by** day, week or month. The chart starts at your first active day of the year and picks the size that fills it (days for up to about six weeks, weeks up to half a year, then months); your best column is in the accent and the dashed line is the average. Point at, tap, drag across or arrow through the columns to read each one in the line above the chart. **Your weekly rhythm** shows the same measure as an average per weekday, and **Day by day** shades every day of the year by it (tap or drag across it to read a day; relative to your best day, so a light year still shows its shape; vacation days are hatched).
+- **When you study**: study moments by the hour of your day, with whether you are a morning or an evening learner (half your study before noon or after 6 pm).
+- **How you answered**: your grades, recall month by month (months with at least 10 reviews) and the card types.
+- **Words known** at the end of each week since your first active one, and your **hardest words**, the ten most often graded Again, each a link to its entry.
+- **Records** (most reviews in a day, the longest day, the best week and month, the longest streak with its dates), **what you did** (activity points by kind, as a bar or a pie) and your **most read** books.
+
+Offline the page shows everything but the points.
 
 ## Widgets on the home page
 
@@ -30,7 +43,7 @@ These widgets are on the home page only (add them with **Edit home page** at the
 | Reading time | Total, last 7 and last 30 days, five most read books | all |
 | Study plan | Your exam target, whether you are on track and the new words a day it needs; **Set a target** while there is none ([Study plan](Study-plan)) | all |
 
-The four summary numbers reuse rules defined elsewhere: the streak is the flashcards widget's streak (days with a review, a finished grammar lesson, a drill answer or a course lesson or test), **words known** is the one known-word predicate (a manual "I know this" mark or a vocabulary card at the mastery threshold), **recall** is the decks page's overall 30-day figure (shown after 10 repeat reviews; below that it says so instead of a dash) and **studied this month** is flashcard study time, the same amount as the daily goal's `flashcards:studyTime` and the Week tab's study time. With flashcards switched off the Summary widget says how to switch them on. 
+The four summary numbers reuse rules defined elsewhere: the streak is the flashcards widget's streak (days with a review, a finished grammar lesson, a drill answer or a course lesson or test), **words known** is the one known-word predicate (a manual "I know this" mark or a vocabulary card at the mastery threshold), **recall** is the decks page's overall 30-day figure (shown after 10 repeat reviews; below that it says so instead of a dash) and **studied this month** is the study time of cards and finished course lessons (the daily goal's `flashcards:studyTime`), as in the Week tab. With flashcards switched off the Summary widget says how to switch them on. 
 
 - **Words** counts vocabulary cards only (sentence, writing and tone cards practise a word already counted): **New** (never reviewed), **Learning** (in the FSRS learning or relearning state), **Young** (in review, holding under 21 days) and **Mature** (21 days or more). "N new cards waiting" counts every new vocabulary card, without the daily limit. On Stats it adds a table with one row per deck; a card in several decks counts in each deck's row but once in the totals. These word states are not the character map's stages: a word's state follows its flashcard schedule, a character's stage its mastery score.
 - **Reviews per day** shows the total and today's count in words above the bars of the last 30 learner days.
@@ -60,7 +73,7 @@ On the home page the heatmap has three layouts; choose one on the Activity widge
 
 ### Flower stages
 
-With a [daily goal](Daily-goals) in this workspace, each day has a flower stage: **Nothing yet** (nothing done), **Sprout** (under a third of the goal), **Bud** (a third or more), **Opening** (two thirds or more), **In bloom** (goal reached) or **Resting** (a vacation day). For now the stage is named in the tile's tooltip and in the screen-reader text ("21 of 50 — Bud"); the flower drawings come later, so the tiles show only the activity tint. Under **All workspaces** there are no stages (goals belong to one workspace).
+With a [daily goal](Daily-goals) in this workspace, each day has a flower stage: **Nothing yet** (nothing done), **Sprout** (under a third of the goal), **Bud** (a third or more), **Opening** (two thirds or more), **In bloom** (goal reached) or **Resting** (a vacation day). The month calendar draws each of these days as a lotus instead of the tint: the pad alone, a small closed flower, a bud, an opening flower, a flower in bloom, or a moon for a vacation day. The petals have your accent colour. Today's lotus on the home page (at the top, and in **This week**) opens the same way; without a goal it follows how much you studied today. The garden's tiles are too small for a drawing and keep the tint. Everywhere the stage is also named in the tile's tooltip and in the screen-reader text ("21 of 50 — Bud"). Under **All workspaces** there are no stages (goals belong to one workspace).
 
 ## The character map
 

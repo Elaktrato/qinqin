@@ -20,6 +20,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/intake"
+	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
@@ -362,9 +363,7 @@ func byContentType(ctype, rawURL string) (Format, error) {
 // language keeps its primary subtag, so the store refuses it as a
 // mismatch; none is "".
 func epubLanguage(tag string) string {
-	tag = strings.ToLower(strings.TrimSpace(tag))
-	primary, _, _ := strings.Cut(strings.ReplaceAll(tag, "_", "-"), "-")
-	return primary
+	return lang.Primary(tag)
 }
 
 // The language rule (docs/contracts/library/import.json "language").
@@ -412,7 +411,7 @@ func detectLanguage(text, workspace string) (string, error) {
 // alphabeticWorkspace reports whether a workspace's language is one whose
 // texts need no Han or kana: any but Chinese and Japanese ("" is unknown).
 func alphabeticWorkspace(language string) bool {
-	primary, _, _ := strings.Cut(strings.ReplaceAll(strings.ToLower(language), "_", "-"), "-")
+	primary := lang.Primary(language)
 	return primary != "" && primary != "zh" && primary != "ja"
 }
 

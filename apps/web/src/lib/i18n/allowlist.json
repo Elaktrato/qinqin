@@ -1,5 +1,25 @@
 [
 	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Hallo! Schön, dich kennenzulernen.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Hello! Nice to meet you.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Olá! Muito prazer em conhecer-te.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Здравствуйте! Очень приятно познакомиться.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
 		"file": "lib/settings/zoneSettings.ts",
 		"text": "Intl.DateTimeFormat(",
 		"reason": "Contract machinery: zone canonicalisation and the UTC offset read from formatToParts with a fixed 'en' locale; the label is a fixed technical format."
@@ -86,6 +106,11 @@
 	},
 	{
 		"file": "lib/sources/coreCredits.ts",
+		"text": "CC BY-SA 2.0 KR",
+		"reason": "A licence name (data), not prose: the Korean topic labels' licence (#209)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
 		"text": "Aozora Bunko",
 		"reason": "A credited source's proper name (data)."
 	},
@@ -118,6 +143,11 @@
 		"file": "lib/sources/coreCredits.ts",
 		"text": "Copyright (c) 2022 by JPreprocess Team",
 		"reason": "A copyright line, quoted verbatim from jpreprocess's LICENSE (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (C) 2005 to 2013 by Jonathan Duddington; Copyright (C) 2013-2017 Reece H. Dunn",
+		"reason": "Copyright lines, quoted verbatim from espeak-ng's source headers (data)."
 	},
 	{
 		"file": "lib/sources/coreCredits.ts",
@@ -166,7 +196,7 @@
 	},
 	{
 		"file": "lib/sources/coreCredits.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name, shown verbatim (data)."
 	},
 	{
@@ -206,17 +236,17 @@
 	},
 	{
 		"file": "lib/features/scripts/manifest.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
 		"file": "lib/corrections/corrections.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "The licence of a dictionary correction that is not share-alike (#333), an SPDX-style name shown verbatim (data)."
 	},
 	{
 		"file": "lib/features/practice/manifest.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
@@ -308,5 +338,15 @@
 		"file": "lib/maintenance/state.svelte.ts",
 		"text": "An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.",
 		"reason": "The fixed English message the server stores after a failed update (server/internal/update HeldMessage), matched to show app.maintenance.updateHeld instead; never shown itself (a test holds it equal to the Go string and the English catalogue)."
+	},
+	{
+		"file": "lib/features/practice/exam/tutor.ts",
+		"text": "Scores: {…}; {…} questions in all.",
+		"reason": "Facts for the AI exam tutor's prompt (POST /api/exams/tutor), English by design like the server's own prompts; never shown in the interface."
+	},
+	{
+		"file": "lib/features/practice/exam/tutor.ts",
+		"text": "Missed ({…}): {…} — {…}, right \"{…}\"{…}.",
+		"reason": "Facts for the AI exam tutor's prompt (POST /api/exams/tutor), English by design like the server's own prompts; never shown in the interface."
 	}
 ]

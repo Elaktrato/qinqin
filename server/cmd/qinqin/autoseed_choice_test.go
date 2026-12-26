@@ -71,7 +71,7 @@ func TestAutoSeedInstallsTheLanguagesNamed(t *testing.T) {
 			t.Errorf("%s not installed: %v", want, ids)
 		}
 	}
-	for _, not := range []string{"ja-mini", "jlpt-mini", "es-demo"} {
+	for _, not := range []string{"ja-mini", "jlpt-mini", "es-mini"} {
 		if ids[not] {
 			t.Errorf("%s installed for zh alone", not)
 		}
@@ -285,7 +285,7 @@ func TestSeedWithTheStoredChoiceKeepsTheDemo(t *testing.T) {
 		t.Fatal(err)
 	}
 	ids := installedIDs(t, sqlDB)
-	if !ids["zh-mini"] || !ids["es-demo"] || ids["ja-mini"] {
+	if !ids["zh-mini"] || !ids["es-mini"] || ids["ja-mini"] {
 		t.Errorf("installed %v", ids)
 	}
 }

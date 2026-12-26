@@ -54,6 +54,7 @@ const (
 	reasonFormWord = "form-word"   // an interjection, pronoun, determiner or article that is a form
 	reasonContr    = "contraction" // an inflected contraction (daquelas of daquele)
 	reasonClitic   = "clitic"      // a verb with a clitic pronoun (amo-te of amar)
+	reasonShort    = "short-form"  // an Italian joined or short form (farlo, far: finalaccent.go)
 )
 
 var (
@@ -66,6 +67,8 @@ var (
 		`|((obsolete|archaic|dated|nonstandard|eye dialect|pronunciation|apocopic|superseded)\s+)+(form|spelling)\s+of\b` +
 		`|(deliberate )?misspelling of\b|misconstruction of\b` +
 		`|the name of the latin(-| )script letter\b)`)
+	// apocopeRe is a sense that calls the entry a short form before the noun (muy, gran, primer, algún, mi).
+	apocopeRe = regexp.MustCompile(`(?i)^apocopic form of\b`)
 	// textSpellingRe is "alternative spelling of" under a text-messaging or Internet label (e, "alternative
 	// spelling of é").
 	textSpellingRe = regexp.MustCompile(`(?i)^\((?:[^)]*\b)?(text messaging|internet slang)\b[^)]*\)\s*.*\balternative spelling of\b`)
@@ -118,7 +121,11 @@ func (ix *index) addGlosses(dir string) error {
 
 // formSense reports whether a sense only says that the entry is a form or a variant of another word.
 func formSense(s string) bool {
-	return textSpellingRe.MatchString(s) || formSenseRe.MatchString(strings.TrimSpace(labelsRe.ReplaceAllString(s, "")))
+	bare := strings.TrimSpace(labelsRe.ReplaceAllString(s, ""))
+	if lg.apocopesAreWords && apocopeRe.MatchString(bare) {
+		return false
+	}
+	return textSpellingRe.MatchString(s) || formSenseRe.MatchString(bare)
 }
 
 // othersOf is the taught lower-case words of other entries that the headword of the word at i is a form of (not
@@ -213,6 +220,13 @@ func (ix *index) markFormEntries() {
 		}
 		others := ix.othersOf(i)
 		ss := ix.senses[i]
+		if ws := ix.shortFormOf(i); len(ws) > 0 { // Italian farlo, far, po' (finalaccent.go)
+			reasons[i] = reasonShort
+			for _, j := range ws {
+				ix.add(w.written, j)
+			}
+			continue
+		}
 		switch {
 		case len(ss) > 0 && !slices.ContainsFunc(ss, func(s string) bool { return !formSense(s) }):
 			reasons[i] = reasonGloss

@@ -1,6 +1,7 @@
 // Interface-language negotiation, the formatting locale and the stored setting's syntax (issue #73,
 // docs/contracts/i18n/README.md "Interface language"; fixtures negotiate.json, language-tags.json). A small written
 // algorithm, identical in TS, Kotlin and Go, instead of a matcher's distance tables (spec Ruling).
+import { primaryLanguage } from '#lib/languages/primary.ts';
 
 export const DEFAULT_LANGUAGE = 'en';
 
@@ -93,8 +94,8 @@ function regionOf(tag: string): string {
 export function formatLocale(interfaceLanguage: string, deviceLanguages: readonly string[]): string {
 	let result = interfaceLanguage;
 	if (regionOf(interfaceLanguage) === '') {
-		const primary = interfaceLanguage.split('-')[0].toLowerCase();
-		const same = deviceLanguages.find((d) => typeof d === 'string' && d.split('-')[0].toLowerCase() === primary);
+		const primary = primaryLanguage(interfaceLanguage);
+		const same = deviceLanguages.find((d) => typeof d === 'string' && primaryLanguage(d) === primary);
 		const region = same === undefined ? '' : regionOf(same);
 		if (region !== '') result = `${interfaceLanguage}-${region}`;
 	}

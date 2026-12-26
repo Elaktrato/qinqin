@@ -123,7 +123,7 @@ func (r *filedRun) attribution(p *filedPack) ([]byte, error) {
 		skipSum = sha256Hex(b)
 	}
 	d := map[string]any{
-		"Name": p.rules.Name, "Translation": languageName[p.rules.gloss()], "Words": strings.Join(r.words.packs, " and "),
+		"Name": p.rules.Name, "Translation": languageName[p.rules.gloss()], "ATranslation": withArticle(languageName[p.rules.gloss()]), "Words": strings.Join(r.words.packs, " and "),
 		"Forms": strings.Join(r.forms.packs, " and "), "ExportDate": r.cfg.ExportDate, "Statement": r.cfg.licenceStatement,
 		"RulesSum": r.cfg.Rules.sum, "MaxRunes": r.cfg.lang.section(r.cfg.Rules).MaxRunes, "MaxPerWord": r.cfg.Rules.MaxPerWord,
 		"SkipSum": skipSum, "SkipLines": len(r.skips), "Sentences": len(p.bundled), "Groups": len(p.groups),
@@ -207,7 +207,7 @@ func (r *filedRun) writeReports() error {
 			}
 		}
 	}
-	if r.cfg.lang.variety {
+	if r.cfg.lang.variety != nil {
 		r.varietyReport(&b)
 	}
 	fmt.Fprintf(&b, "\nskip list: %d lines, %d matched a sentence\n", len(r.skips), len(r.skipUsed))
@@ -219,7 +219,7 @@ func (r *filedRun) writeReports() error {
 	if err := os.WriteFile(filepath.Join(r.cfg.ReportDir, "report-"+r.cfg.lang.code+".txt"), []byte(b.String()), 0o644); err != nil {
 		return err
 	}
-	if r.cfg.lang.variety {
+	if r.cfg.lang.variety != nil {
 		if err := os.WriteFile(filepath.Join(r.cfg.ReportDir, "variety-"+r.cfg.lang.code+".tsv"), r.varietyList(), 0o644); err != nil {
 			return err
 		}
@@ -259,11 +259,11 @@ func (r *filedRun) varietyReport(b *strings.Builder) {
 		}
 	}
 	b.WriteString("\nvariety filter (sentences past the text filters and the coverage rule; variety-" + r.cfg.lang.code + ".tsv lists every one dropped):\n")
-	fmt.Fprintf(b, "  kept, tagged European Portuguese: %d\n", kept)
-	for _, m := range varietyMarks {
+	fmt.Fprintf(b, "  kept, tagged %s: %d\n", r.cfg.lang.variety.keptTagged, kept)
+	for _, m := range r.cfg.lang.variety.marks {
 		fmt.Fprintf(b, "  %s: %d\n", m, len(byMark[m]))
 	}
-	for _, m := range varietyMarks {
+	for _, m := range r.cfg.lang.variety.marks {
 		if len(byMark[m]) == 0 {
 			continue
 		}

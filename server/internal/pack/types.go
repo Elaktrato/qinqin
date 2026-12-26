@@ -48,7 +48,8 @@ const (
 	TypeFont = "font"
 	// TypeSpeech is a speech pack (the natural voice, docs/contracts/speech/):
 	// a Kokoro model, two voices, a tokenizer and, for Japanese, the
-	// naist-jdic dictionary, which the server's speech engine loads. Its
+	// naist-jdic dictionary, or a Piper voice's model and config, which the
+	// server's speech engine loads. Its
 	// manifest lists every file (Manifest.Files, manifest_speech.go). It builds no
 	// data package, and the server fetches it from a pinned recipe; it is
 	// never uploaded.
@@ -65,6 +66,31 @@ const (
 	// several decks. It builds no data package: the server resolves a deck's
 	// words when it is asked for.
 	TypeDecks = "decks"
+	// TypeExam is an exam pack (#659): the practice-exam questions of one
+	// level of one language and the paper they follow (exam.json,
+	// docs/contracts/exam-packs/). It builds no data package: the server
+	// draws an exam from it when one is started.
+	TypeExam = "exam"
+	// TypeFamilies is a word family pack: which word of a language is made
+	// from which (families.tsv, docs/contracts/families/). It builds no data
+	// package: the server walks the links when an entry's families are asked
+	// for.
+	TypeFamilies = "families"
+	// TypePhrasebook is a phrasebook pack: useful sentences of one study
+	// language by situation, with readings and translations
+	// (phrasebook.json, docs/contracts/phrasebooks/). It builds no data
+	// package: the app reads the whole phrasebook and keeps it offline.
+	TypePhrasebook = "phrasebook"
+
+	// TypeSayings is a saying pack: a language's sayings and idioms with
+	// their meanings (sayings.jsonl, docs/contracts/sayings/). It builds no
+	// data package: the server lists them when they are asked for.
+	TypeSayings = "sayings"
+	// TypeCollocations is a collocation pack: a word's typical partners in
+	// short phrases (collocations.tsv, docs/contracts/collocations/). It
+	// builds no data package: the server reads it when an entry's
+	// collocations or the collocation drill's words are asked for.
+	TypeCollocations = "collocations"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -110,9 +136,17 @@ type Descriptor struct {
 	// must use it and no other type may ("" the type uses the shared
 	// formats). It must be one of Formats.
 	Format string
+	// AltFormat is a second format of the type's own ("" none): a speech
+	// pack is a Kokoro pack or a Piper voice.
+	AltFormat string
 	// LocalColumn: the registry has a local column (#299); a local pack
 	// (the server's own copy of a user's file) builds no data package.
 	LocalColumn bool
+}
+
+// owns reports whether format is one of the type's own formats.
+func (d Descriptor) owns(format string) bool {
+	return d.Format != "" && (format == d.Format || (d.AltFormat != "" && format == d.AltFormat))
 }
 
 // LanguageColumn is the registry column of the type's languages: language,
@@ -149,10 +183,15 @@ var All = []Descriptor{
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
-	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
+	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX, AltFormat: FormatPiperONNX},
 	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
 	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
+	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
+	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
+	{Type: TypePhrasebook, Registry: "phrasebook_packs", Languages: One, Uploadable: true, Format: FormatPhrasebookJSON},
+	{Type: TypeSayings, Registry: "saying_packs", Languages: One, Uploadable: true, Format: FormatSayingsJSONL},
+	{Type: TypeCollocations, Registry: "collocation_packs", Languages: One, Uploadable: true, Format: FormatCollocationsTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

@@ -4,91 +4,175 @@
 		"file": "lib/components/Flag.svelte",
 		"text": "#de2910",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffde00",
 		"count": 2,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffffff",
-		"count": 2,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"count": 8,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#bc002d",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#000",
-		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"count": 4,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#aa151b",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#f1bf00",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#000000",
-		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"count": 3,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#dd0000",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffce00",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#da291c",
 		"count": 2,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#046a38",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffe900",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#fdb913",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#006a44",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#c1272d",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#cc0001",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#010066",
+		"count": 2,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#ffcc00",
+		"count": 2,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#cd2e3a",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#0047a0",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#009246",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#ce2b37",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#000091",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#e1000f",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal, Lithuania, Malaysia, South Korea, Italy, France): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
@@ -279,5 +363,61 @@
 		"text": "border-top: 2px dashed transparent",
 		"count": 1,
 		"reason": "The hear-the-pitch choices (contract 211) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/practice/exam/ExamPrint.svelte",
+		"text": "Canvas",
+		"count": 1,
+		"reason": "The printed exam report (@media print only): paper is white with dark text whatever the theme, so it uses the system colours of a light page."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/practice/exam/ExamPrint.svelte",
+		"text": "CanvasText",
+		"count": 1,
+		"reason": "The printed exam report (@media print only): paper is white with dark text whatever the theme, so it uses the system colours of a light page."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/PrintView.svelte",
+		"text": "Canvas",
+		"count": 2,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/PrintView.svelte",
+		"text": "CanvasText",
+		"count": 1,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/WordListSheet.svelte",
+		"text": "GrayText",
+		"count": 1,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/WritingBox.svelte",
+		"text": "CanvasText",
+		"count": 2,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/WritingBox.svelte",
+		"text": "GrayText",
+		"count": 3,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/PrintView.svelte",
+		"text": "GrayText",
+		"count": 1,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
 	}
 ]

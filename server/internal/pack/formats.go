@@ -60,6 +60,11 @@ const (
 	// named with its role in the manifest's files (docs/contracts/speech/,
 	// manifest.json).
 	FormatKokoroONNX = "kokoro-onnx-1"
+	// FormatPiperONNX is a speech pack of one Piper voice: a VITS ONNX
+	// model, its config (.onnx.json: the espeak-ng voice and the phoneme
+	// ids) and its model card, the model file naming the voice it speaks
+	// (docs/contracts/speech/manifest.json).
+	FormatPiperONNX = "piper-onnx-1"
 	// FormatFormsTSV is a form index pack: forms.tsv or forms.tsv.gz, form,
 	// lemma, part of speech, grammemes and an optional stressed form per line
 	// (docs/contracts/lemma/README.md, "Form index packs").
@@ -67,6 +72,24 @@ const (
 	// FormatDecksJSON is a deck pack: decks.json, the decks of one language
 	// with their titles and words (docs/contracts/deck-packs/).
 	FormatDecksJSON = "decks-json"
+	// FormatExamJSON is an exam pack: exam.json, the questions of one level
+	// and the paper they follow (docs/contracts/exam-packs/).
+	FormatExamJSON = "exam-json"
+	// FormatFamiliesTSV is a word family pack: families.tsv or
+	// families.tsv.gz, a word and the word it is made from per line
+	// (docs/contracts/families/).
+	FormatFamiliesTSV = "families-tsv"
+	// FormatPhrasebookJSON is a phrasebook pack: phrasebook.json, the
+	// phrases of one language by situation (docs/contracts/phrasebooks/).
+	FormatPhrasebookJSON = "phrasebook-json"
+	// FormatSayingsJSONL is a saying pack: sayings.jsonl or
+	// sayings.jsonl.gz, one saying or idiom per line with its meanings
+	// (docs/contracts/sayings/).
+	FormatSayingsJSONL = "sayings-jsonl"
+	// FormatCollocationsTSV is a collocation pack: collocations.tsv or
+	// collocations.tsv.gz, a word, a phrase of it and the phrase's partner
+	// per line (docs/contracts/collocations/).
+	FormatCollocationsTSV = "collocations-tsv"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -74,5 +97,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV, FormatPhrasebookJSON, FormatSayingsJSONL, FormatCollocationsTSV,
 }

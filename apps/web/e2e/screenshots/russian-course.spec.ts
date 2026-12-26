@@ -1,6 +1,6 @@
 // Screenshot baselines of the Russian course (#725, Russian plan R16): the course page with the start section "Before
 // the words", a note of the start section whose examples carry their stress marks (unstressed о), a letters unit's
-// script lesson with its link to the Cyrillic trainer (#729), and the first unit's reading text drawn with its stress,
+// script lesson with its trainer round and its link to the Cyrillic trainer (#729), and the first unit's reading text drawn with its stress,
 // in qinqin Day and Night at phone and desktop width in English, and in Day at phone width with a German and a
 // Japanese interface (the browser's language, which a fresh account follows). The server holds the bundled ru-course
 // and ru-grammar(-de), filled from two small fixture packs (e2e/fixtures/russian-course: seven words and a level list
@@ -110,15 +110,20 @@ async function shoot(
 	// Every shot of the worker's one learner starts from the same progress, whichever shot runs first.
 	await progress(learner);
 	if (screen === 'roadmap') {
-		await page.goto('/courses');
+		await page.goto(`/courses/${COURSE}`);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-		const cont = text['courses.roadmap.continue'].replace('{lesson}', text['courses.lesson.reading'] ?? '');
+		// "Continue: <unit> · Reading": a lesson known by its kind names its unit (courses.roadmap.unitLesson).
+		const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const [before, after] = text['courses.roadmap.continue'].split('{lesson}');
+		const cont = new RegExp(`^${esc(before)}.+${esc(text['courses.lesson.reading'] ?? '')}${esc(after ?? '')}$`);
 		await expect(page.getByRole('link', { name: cont }).first()).toBeVisible();
 	} else {
 		if (screen === 'script') {
-			// A letters unit's script lesson: the link to the Cyrillic trainer (#729).
+			// A letters unit's script lesson: its round of the Cyrillic trainer (the seeded first letter, once the
+			// progress has loaded) and the link to the trainer (#729).
 			await page.goto(`/courses/play/${COURSE}/ru-start-letters-1/script`);
 			await startLesson(page, text);
+			await expect(page.locator('.scripts-step .shown')).toBeVisible();
 			await expect(page.locator('.links a[href^="/scripts"]')).toBeVisible();
 		} else if (screen === 'note') {
 			await page.goto(`/courses/play/${COURSE}/ru-start-stress/note-reduction`);

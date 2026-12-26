@@ -1,7 +1,7 @@
 # Browser add-on
 
 The qinqin lookup add-on brings the [Reader](Reader)'s lookup popup to any web page in Chrome, Edge (and other
-Chromium browsers) and Firefox. Hold **Shift** and point at a word in your workspace's language (Chinese, Japanese, German, Russian, Portuguese): the reader's popup opens
+Chromium browsers) and Firefox. Hold **Shift** and point at a word in your workspace's language (Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian, Malay): the reader's popup opens
 beside it, with your own server's dictionaries, the word's state (new, learning, known), nested lookups (Shift over a
 word inside the popup), **Add to deck** with the page sentence as the example, **I know this**, **Save this
 sentence** and **Reading card**.
@@ -125,7 +125,7 @@ Until the add-on has a server address and an access token, or while the server r
 works. The panel never shows the token.
 
 The panel, the options page and the popups use your browser's language when qinqin has it (English, German,
-Spanish, Croatian, Japanese, Simplified Chinese), English otherwise.
+Spanish, Croatian, Japanese, Korean, Lithuanian, Malay, Simplified Chinese), English otherwise.
 
 ## Use it
 

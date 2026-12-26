@@ -1,0 +1,4879 @@
+{
+ "version": 1,
+ "language": "es",
+ "kind": "special",
+ "title": {
+  "en": "Travel Spanish (Spain)",
+  "de": "Spanisch für die Reise (Spanien)"
+ },
+ "about": {
+  "en": "Spain on the road: arriving, transport, hotel, eating out, shopping, sights, help. After ≈ A1.",
+  "de": "Unterwegs in Spanien: Ankunft, Verkehr, Hotel, Essen, Einkaufen, Sehenswertes, Hilfe. Ab ≈ A1."
+ },
+ "mark": "Viaje",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "grammarLanguages": {
+  "es-grammar": {
+   "de": "es-grammar-de"
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there",
+    "de": "Ankommen"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport",
+      "de": "Am Flughafen"
+     },
+     "grammar": [
+      "es-grammar:a1-hay"
+     ],
+     "text": {
+      "title": "En el aeropuerto de Barajas",
+      "body": "Policía: Buenos días. Su pasaporte, por favor.\nAnna: Aquí tiene.\nPolicía: ¿Viene de vacaciones o por trabajo?\nAnna: De vacaciones. Una semana en Madrid.\nPolicía: Muy bien. Bienvenida a España.\nAnna: Gracias. Perdone, ¿dónde está la cinta para el equipaje?\nPolicía: Siga todo recto. Las cintas están allí, a la derecha.\nAnna: ¿Y hay un aseo por aquí?\nPolicía: Sí, hay uno al lado de la cinta número cuatro.\nAnna: Muchas gracias.\n(Media hora después.)\nAnna: Perdone, mi maleta no ha llegado. Es una maleta azul, grande.\nEmpleado: ¿Me deja su tarjeta de embarque y el resguardo de la maleta? … Su maleta está todavía en Londres. Llega esta noche.\nAnna: ¿Y qué hago ahora?\nEmpleado: Escriba aquí la dirección de su hotel. Se la llevamos mañana por la mañana.\nAnna: Vale, gracias. ¿Dónde está la salida para el metro?\nEmpleado: Al fondo, donde pone «Salida».",
+      "translation": {
+       "en": "Police officer: Good morning. Your passport, please.\nAnna: Here you are.\nOfficer: Are you here on holiday or for work?\nAnna: On holiday. A week in Madrid.\nOfficer: Very good. Welcome to Spain.\nAnna: Thank you. Excuse me, where is the luggage belt?\nOfficer: Go straight on. The belts are over there, on the right.\nAnna: And is there a toilet around here?\nOfficer: Yes, there's one next to belt number four.\nAnna: Thank you very much.\n(Half an hour later.)\nAnna: Excuse me, my suitcase hasn't arrived. It's a big blue suitcase.\nClerk: Could I have your boarding pass and your baggage tag? … Your suitcase is still in London. It arrives tonight.\nAnna: And what do I do now?\nClerk: Write the address of your hotel here. We'll bring it to you tomorrow morning.\nAnna: OK, thanks. Where is the exit to the metro?\nClerk: At the end, where it says \"Exit\".",
+       "de": "Polizist: Guten Morgen. Ihren Pass, bitte.\nAnna: Bitte schön.\nPolizist: Sind Sie im Urlaub hier oder beruflich?\nAnna: Im Urlaub. Eine Woche in Madrid.\nPolizist: Sehr gut. Willkommen in Spanien.\nAnna: Danke. Entschuldigung, wo ist das Gepäckband?\nPolizist: Gehen Sie geradeaus. Die Bänder sind dort drüben, rechts.\nAnna: Und gibt es hier eine Toilette?\nPolizist: Ja, eine neben Band Nummer vier.\nAnna: Vielen Dank.\n(Eine halbe Stunde später.)\nAnna: Entschuldigung, mein Koffer ist nicht angekommen. Ein großer blauer Koffer.\nAngestellter: Darf ich bitte Ihre Bordkarte und den Gepäckabschnitt sehen? … Ihr Koffer ist noch in London. Er kommt heute Abend.\nAnna: Und was mache ich jetzt?\nAngestellter: Schreiben Sie hier die Adresse Ihres Hotels hin. Wir bringen ihn morgen früh vorbei.\nAnna: Gut, danke. Wo ist der Ausgang zur U-Bahn?\nAngestellter: Ganz hinten, wo „Ausgang“ steht."
+      }
+     },
+     "notes": [
+      {
+       "id": "arriving",
+       "title": {
+        "en": "Arriving: passport, luggage, signs",
+        "de": "Ankommen: Pass, Gepäck, Schilder"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a Spanish airport you follow two big words: Llegadas (arrivals) and Salidas (departures). The singular, llegada and salida, is the dictionary form; on a sign you mostly see the plural. Salida on its own also means way out, so it is the word you look for on every door.\n\nAt passport control the officer may ask for your pasaporte or, for EU citizens, the identity card. Spaniards call their own card the DNI. Short, polite answers are all you need. Coming from inside the Schengen area (from Germany, for example) there is no passport control. Coming from outside the EU you also pass la aduana (customs): with nothing to declare, take the green exit, Nada que declarar.",
+          "de": "An einem spanischen Flughafen folgst du zwei großen Wörtern: Llegadas (Ankunft) und Salidas (Abflug). Im Wörterbuch steht die Einzahl, llegada und salida; auf Schildern siehst du meist die Mehrzahl. Salida allein heißt auch Ausgang, also suchst du dieses Wort an jeder Tür.\n\nBei der Passkontrolle fragt man dich nach dem pasaporte oder, als EU-Bürger, nach dem Personalausweis. Spanier nennen ihren Ausweis DNI. Kurze, höfliche Antworten reichen völlig. Aus dem Schengen-Raum (z. B. aus Deutschland) gibt es keine Passkontrolle. Kommst du von außerhalb der EU, gehst du auch durch die aduana (Zoll): Hast du nichts anzumelden, nimm den grünen Ausgang, Nada que declarar."
+         },
+         "examples": [
+          {
+           "text": "Su pasaporte, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "Your passport, please.",
+            "de": "Ihren Pass, bitte."
+           }
+          },
+          {
+           "text": "Aquí tiene.",
+           "reading": "",
+           "translation": {
+            "en": "Here you are.",
+            "de": "Bitte schön."
+           }
+          },
+          {
+           "text": "Vengo de vacaciones, para una semana.",
+           "reading": "",
+           "translation": {
+            "en": "I'm here on holiday, for a week.",
+            "de": "Ich bin im Urlaub hier, für eine Woche."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Then you collect your luggage. The belt is la cinta, and the screens tell you which one has your vuelo. If your maleta does not come, go to the desk for lost luggage before you leave the hall.\n\nTo ask where something is, use ¿Dónde está…? for one thing and ¿Hay…? to ask if there is one at all: ¿Dónde está la salida? but ¿Hay un aseo por aquí? Aseo is a polite word for toilet; in everyday speech people say el baño (¿Dónde está el baño?), and on signs you read aseos or servicios.",
+          "de": "Dann holst du dein Gepäck. Das Band heißt la cinta, und die Bildschirme zeigen, auf welchem dein vuelo (Flug) ankommt. Kommt deine maleta (Koffer) nicht, geh zum Schalter für verlorenes Gepäck, bevor du die Halle verlässt.\n\nNach dem Ort fragst du mit ¿Dónde está…? für eine bestimmte Sache und mit ¿Hay…?, ob es so etwas überhaupt gibt: ¿Dónde está la salida?, aber ¿Hay un aseo por aquí? Aseo ist ein höfliches Wort für Toilette; im Alltag sagt man el baño (¿Dónde está el baño?), und auf Schildern liest du aseos oder servicios."
+         },
+         "examples": [
+          {
+           "text": "¿Dónde está la cinta del vuelo de Berlín?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the belt for the Berlin flight?",
+            "de": "Wo ist das Gepäckband für den Flug aus Berlin?"
+           }
+          },
+          {
+           "text": "Perdone, ¿hay un aseo por aquí?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, is there a toilet around here?",
+            "de": "Entschuldigung, gibt es hier eine Toilette?"
+           }
+          },
+          {
+           "text": "Mi maleta no ha llegado.",
+           "reading": "",
+           "translation": {
+            "en": "My suitcase hasn't arrived.",
+            "de": "Mein Koffer ist nicht angekommen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sign do you follow to leave the airport after landing?",
+          "de": "Welchem Schild folgst du nach der Landung, um den Flughafen zu verlassen?"
+         },
+         "answer": {
+          "de": "Salida",
+          "en": "Salida"
+         },
+         "wrong": [
+          {
+           "de": "Facturación",
+           "en": "Facturación"
+          },
+          {
+           "de": "Embarque",
+           "en": "Embarque"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask if there is a toilet nearby?",
+          "de": "Wie fragst du, ob es in der Nähe eine Toilette gibt?"
+         },
+         "answer": {
+          "de": "¿Hay un aseo por aquí?",
+          "en": "¿Hay un aseo por aquí?"
+         },
+         "wrong": [
+          {
+           "de": "¿Dónde hay el aseo?",
+           "en": "¿Dónde hay el aseo?"
+          },
+          {
+           "de": "¿Está un aseo por aquí?",
+           "en": "¿Está un aseo por aquí?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The officer says: Su pasaporte, por favor. You hand it over and say…",
+          "de": "Der Beamte sagt: Su pasaporte, por favor. Du gibst ihn und sagst…"
+         },
+         "answer": {
+          "de": "Aquí tiene.",
+          "en": "Aquí tiene."
+         },
+         "wrong": [
+          {
+           "de": "De nada.",
+           "en": "De nada."
+          },
+          {
+           "de": "Hasta luego.",
+           "en": "Hasta luego."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "leaving",
+       "title": {
+        "en": "Flying out: check-in and security",
+        "de": "Abflug: Check-in und Sicherheitskontrolle"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Facturar is to check in a bag. A rucksack you keep with you is equipaje de mano (hand luggage). At the desk you get your tarjeta de embarque (boarding pass), and the screen shows your terminal and your puerta (gate).\n\nAt the control de seguridad you put liquids, laptops and sometimes the mochila on the tray. Staff speak to you with usted, quickly and briefly: Quítese el cinturón (take off your belt).",
+          "de": "Facturar heißt einen Koffer aufgeben. Den Rucksack, den du bei dir behältst, nennt man equipaje de mano (Handgepäck). Am Schalter bekommst du die tarjeta de embarque (Bordkarte), und auf dem Bildschirm stehen dein terminal und deine puerta (Gate).\n\nBei der Sicherheitskontrolle (control de seguridad) legst du Flüssigkeiten, Laptop und manchmal die mochila in die Schale. Das Personal spricht dich mit usted an, schnell und knapp: Quítese el cinturón (Nehmen Sie den Gürtel ab)."
+         },
+         "examples": [
+          {
+           "text": "Quiero facturar esta maleta.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to check in this suitcase.",
+            "de": "Ich möchte diesen Koffer aufgeben."
+           }
+          },
+          {
+           "text": "La mochila es equipaje de mano.",
+           "reading": "",
+           "translation": {
+            "en": "The rucksack is hand luggage.",
+            "de": "Der Rucksack ist Handgepäck."
+           }
+          },
+          {
+           "text": "¿De qué puerta sale el vuelo a Múnich?",
+           "reading": "",
+           "translation": {
+            "en": "Which gate does the Munich flight leave from?",
+            "de": "Von welchem Gate geht der Flug nach München?"
+           }
+          },
+          {
+           "text": "Salgo de la terminal 4 y paso el control de seguridad.",
+           "reading": "",
+           "translation": {
+            "en": "I leave from terminal 4 and go through security.",
+            "de": "Ich fliege ab Terminal 4 und gehe durch die Sicherheitskontrolle."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: in Spain people arrive at the airport about two hours before a flight in summer, because the queues at security can be long in July and August. Inside the Schengen area there is usually no passport control, but airlines still ask to see your documentación at the gate.",
+          "de": "Tipp: In Spanien kommt man im Sommer etwa zwei Stunden vor dem Flug zum Flughafen, denn die Schlangen an der Kontrolle sind im Juli und August oft lang. Innerhalb des Schengen-Raums gibt es meist keine Passkontrolle, aber die Fluggesellschaft will am Gate trotzdem einen Ausweis (documentación) sehen."
+         },
+         "examples": [
+          {
+           "text": "¿Tiene usted la tarjeta de embarque?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have your boarding pass?",
+            "de": "Haben Sie Ihre Bordkarte?"
+           }
+          },
+          {
+           "text": "Sí, está en el móvil.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, it's on my phone.",
+            "de": "Ja, sie ist auf dem Handy."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is facturar una maleta?",
+          "de": "Was bedeutet facturar una maleta?"
+         },
+         "answer": {
+          "en": "To check in a suitcase",
+          "de": "Einen Koffer aufgeben"
+         },
+         "wrong": [
+          {
+           "en": "To pay for a suitcase",
+           "de": "Einen Koffer bezahlen"
+          },
+          {
+           "en": "To open a suitcase",
+           "de": "Einen Koffer öffnen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is your gate written?",
+          "de": "Wo steht dein Gate?"
+         },
+         "answer": {
+          "en": "On the tarjeta de embarque",
+          "de": "Auf der tarjeta de embarque"
+         },
+         "wrong": [
+          {
+           "en": "On the maleta",
+           "de": "Auf der maleta"
+          },
+          {
+           "en": "On the DNI",
+           "de": "Auf dem DNI"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "¿Dónde",
+        "está",
+        "la",
+        "salida?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the exit?",
+        "de": "Wo ist der Ausgang?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Hay",
+        "un",
+        "aseo",
+        "por",
+        "aquí?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a toilet around here?",
+        "de": "Gibt es hier eine Toilette?"
+       }
+      },
+      {
+       "tiles": [
+        "Quiero",
+        "facturar",
+        "esta",
+        "maleta."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to check in this suitcase.",
+        "de": "Ich möchte diesen Koffer aufgeben."
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "maleta",
+        "no",
+        "ha",
+        "llegado."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My suitcase hasn't arrived.",
+        "de": "Mein Koffer ist nicht angekommen."
+       }
+      },
+      {
+       "tiles": [
+        "Vengo",
+        "de",
+        "vacaciones."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm here on holiday.",
+        "de": "Ich bin im Urlaub hier."
+       }
+      },
+      {
+       "tiles": [
+        "¿De",
+        "qué",
+        "puerta",
+        "sale",
+        "el",
+        "vuelo?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which gate does the flight leave from?",
+        "de": "Von welchem Gate geht der Flug?"
+       }
+      }
+     ],
+     "words": [
+      "aeropuerto",
+      "pasaporte",
+      "maleta",
+      "equipaje",
+      "vuelo",
+      "llegada",
+      "salida",
+      "aduana",
+      "tarjeta de embarque",
+      {
+       "word": "puerta",
+       "meaning": {
+        "en": "gate; door",
+        "de": "Gate, Flugsteig; Tür"
+       }
+      },
+      "mochila",
+      {
+       "word": "facturar",
+       "meaning": {
+        "en": "to check in (luggage)",
+        "de": "(Gepäck) aufgeben"
+       }
+      },
+      {
+       "word": "aseo",
+       "meaning": {
+        "en": "toilet",
+        "de": "Toilette"
+       }
+      },
+      {
+       "word": "cinta",
+       "meaning": {
+        "en": "baggage belt",
+        "de": "Gepäckband"
+       }
+      },
+      {
+       "word": "terminal",
+       "key": "terminal|noun"
+      },
+      {
+       "word": "control",
+       "meaning": {
+        "en": "(security) check",
+        "de": "Kontrolle"
+       }
+      },
+      "documentación",
+      "bienvenido"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets and transport",
+      "de": "Fahrkarten und Verkehrsmittel"
+     },
+     "grammar": [
+      "es-grammar:a1-telling-time"
+     ],
+     "text": {
+      "title": "En la taquilla de la estación",
+      "body": "Empleada: Buenos días. ¿Qué desea?\nTom: Hola, buenos días. Quería un billete para Segovia, por favor.\nEmpleada: ¿De ida o de ida y vuelta?\nTom: De ida y vuelta. Vuelvo esta tarde.\nEmpleada: Hay un tren a las nueve y cuarto y otro a las diez y media.\nTom: El de las nueve y cuarto. ¿Cuánto tarda?\nEmpleada: Media hora, es un AVE. ¿Y la vuelta?\nTom: ¿Hay algún tren sobre las siete de la tarde?\nEmpleada: Sí, a las siete menos diez. Son veinticuatro euros con veinte.\nTom: Aquí tiene. ¿De qué vía sale?\nEmpleada: Todavía no lo sé. Mire el panel de salidas: la vía aparece unos veinte minutos antes. Tiene el asiento ocho en el coche tres.\nTom: Perfecto. Y en Segovia, ¿cómo llego al centro?\nEmpleada: La estación está un poco lejos. Coja el autobús número once, la parada está enfrente de la salida. Compre el billete en el autobús.\nTom: Muchas gracias.\nEmpleada: De nada. ¡Buen viaje!",
+      "translation": {
+       "en": "Clerk: Good morning. What can I do for you?\nTom: Hello, good morning. I'd like a ticket to Segovia, please.\nClerk: Single or return?\nTom: Return. I'm coming back this evening.\nClerk: There's a train at quarter past nine and another at half past ten.\nTom: The quarter past nine. How long does it take?\nClerk: Half an hour, it's an AVE. And the way back?\nTom: Is there a train around seven in the evening?\nClerk: Yes, at ten to seven. That's twenty-four euros twenty.\nTom: Here you are. Which track does it leave from?\nClerk: I don't know yet. Look at the departures board: the track comes up about twenty minutes before. You have seat eight in carriage three.\nTom: Perfect. And in Segovia, how do I get to the centre?\nClerk: The station is a bit far. Take bus number eleven, the stop is opposite the exit. Buy the ticket on the bus.\nTom: Thank you very much.\nClerk: You're welcome. Have a good trip!",
+       "de": "Angestellte: Guten Morgen. Was darf es sein?\nTom: Hallo, guten Morgen. Ich hätte gern eine Fahrkarte nach Segovia.\nAngestellte: Einfach oder hin und zurück?\nTom: Hin und zurück. Ich komme heute Abend zurück.\nAngestellte: Es gibt einen Zug um Viertel nach neun und einen um halb elf.\nTom: Den um Viertel nach neun. Wie lange braucht er?\nAngestellte: Eine halbe Stunde, es ist ein AVE. Und die Rückfahrt?\nTom: Gibt es einen Zug gegen sieben Uhr abends?\nAngestellte: Ja, um zehn vor sieben. Das macht vierundzwanzig Euro zwanzig.\nTom: Bitte schön. Von welchem Gleis fährt er?\nAngestellte: Das weiß ich noch nicht. Schauen Sie auf die Abfahrtstafel: Das Gleis wird etwa zwanzig Minuten vorher angezeigt. Sie haben Platz acht in Wagen drei.\nTom: Perfekt. Und in Segovia, wie komme ich ins Zentrum?\nAngestellte: Der Bahnhof liegt etwas weit draußen. Nehmen Sie den Bus Nummer elf, die Haltestelle ist gegenüber vom Ausgang. Die Fahrkarte kaufen Sie im Bus.\nTom: Vielen Dank.\nAngestellte: Gern geschehen. Gute Reise!"
+      }
+     },
+     "notes": [
+      {
+       "id": "train",
+       "title": {
+        "en": "Buying a ticket",
+        "de": "Eine Fahrkarte kaufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Spain you coger el tren, coger el autobús, coger un taxi: coger is the everyday verb for taking transport here (in much of Latin America people say tomar instead). A ticket is un billete. You ask for un billete de ida (single) or de ida y vuelta (return).\n\nLong-distance trains are run mostly by Renfe; its fast ones are the AVE and the cheaper Avlo. On the main high-speed lines (from Madrid to Barcelona, Valencia, Andalusia, Alicante) the companies Iryo and Ouigo run too, often cheaper: compare before you book. A ticket is only valid with the company that sold it. Local trains around the big cities are the Cercanías. You buy tickets at the taquilla (ticket office), at a machine or in the app; book high-speed trains early, they get cheaper.",
+          "de": "In Spanien sagt man coger el tren, coger el autobús, coger un taxi: coger ist hier das Alltagsverb für Verkehrsmittel nehmen (in weiten Teilen Lateinamerikas sagt man tomar). Eine Fahrkarte ist un billete. Du verlangst un billete de ida (einfach) oder de ida y vuelta (hin und zurück).\n\nFernzüge fährt vor allem die Renfe; ihre schnellen heißen AVE und, günstiger, Avlo. Auf den großen Schnellfahrstrecken (von Madrid nach Barcelona, Valencia, Andalusien, Alicante) fahren auch die Gesellschaften Iryo und Ouigo, oft billiger: Vergleiche vor dem Buchen. Eine Fahrkarte gilt nur bei der Gesellschaft, die sie verkauft hat. Nahverkehrszüge um die großen Städte sind die Cercanías. Fahrkarten gibt es an der taquilla (Schalter), am Automaten oder in der App; Schnellzüge bucht man früh, dann sind sie billiger."
+         },
+         "examples": [
+          {
+           "text": "Un billete de ida y vuelta a Toledo, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "A return ticket to Toledo, please.",
+            "de": "Eine Rückfahrkarte nach Toledo, bitte."
+           }
+          },
+          {
+           "text": "¿A qué hora sale el próximo tren?",
+           "reading": "",
+           "translation": {
+            "en": "What time does the next train leave?",
+            "de": "Um wie viel Uhr fährt der nächste Zug?"
+           }
+          },
+          {
+           "text": "Sale a las diez y cuarto, de la vía tres.",
+           "reading": "",
+           "translation": {
+            "en": "It leaves at quarter past ten, from track three.",
+            "de": "Er fährt um Viertel nach zehn von Gleis drei."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Times: ¿A qué hora…? asks when; the answer is a las + the hour: a la una, a las dos y media. Timetables (horarios) use the 24-hour clock: 17:40 is las diecisiete cuarenta, but in speech people say las seis menos veinte de la tarde.\n\nThe platform is el andén and the track is la vía; on Spanish screens you mostly see vía. Your seat (asiento) and carriage (coche) are printed on an AVE ticket.",
+          "de": "Uhrzeiten: ¿A qué hora…? fragt nach dem Zeitpunkt; die Antwort ist a las + Stunde: a la una, a las dos y media. Fahrpläne (horarios) nutzen 24 Stunden: 17:40 ist las diecisiete cuarenta, aber im Gespräch sagt man las seis menos veinte de la tarde.\n\nDer Bahnsteig ist el andén, das Gleis la vía; auf spanischen Anzeigen steht meist vía. Platz (asiento) und Wagen (coche) stehen auf einer AVE-Fahrkarte."
+         },
+         "examples": [
+          {
+           "text": "¿De qué vía sale el AVE a Sevilla?",
+           "reading": "",
+           "translation": {
+            "en": "Which track does the AVE to Seville leave from?",
+            "de": "Von welchem Gleis fährt der AVE nach Sevilla?"
+           }
+          },
+          {
+           "text": "Tiene el asiento doce en el coche cinco.",
+           "reading": "",
+           "translation": {
+            "en": "You have seat twelve in carriage five.",
+            "de": "Sie haben Platz zwölf in Wagen fünf."
+           }
+          },
+          {
+           "text": "¿Tiene un horario de trenes a Toledo?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a timetable of trains to Toledo?",
+            "de": "Haben Sie einen Fahrplan für die Züge nach Toledo?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In Spain, which verb do people use for taking the train?",
+          "de": "Welches Verb benutzt man in Spanien für den Zug nehmen?"
+         },
+         "answer": {
+          "de": "coger",
+          "en": "coger"
+         },
+         "wrong": [
+          {
+           "de": "conducir",
+           "en": "conducir"
+          },
+          {
+           "de": "llevar",
+           "en": "llevar"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You want to go and come back. You ask for a billete…",
+          "de": "Du willst hin- und zurückfahren. Du verlangst einen billete…"
+         },
+         "answer": {
+          "de": "de ida y vuelta",
+          "en": "de ida y vuelta"
+         },
+         "wrong": [
+          {
+           "de": "de ida",
+           "en": "de ida"
+          },
+          {
+           "de": "de vía",
+           "en": "de vía"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A las nueve y media means…",
+          "de": "A las nueve y media heißt…"
+         },
+         "answer": {
+          "en": "at half past nine",
+          "de": "um halb zehn"
+         },
+         "wrong": [
+          {
+           "en": "at half past eight",
+           "de": "um halb neun"
+          },
+          {
+           "en": "at nine fifteen",
+           "de": "um Viertel nach neun"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "city",
+       "title": {
+        "en": "Metro, bus and taxi",
+        "de": "U-Bahn, Bus und Taxi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Madrid and Barcelona you load trips onto a rechargeable transport card or buy a pass (abono). On the metro, look for the línea (line, by number and colour) and its last stop to know the direction. Changing lines is hacer transbordo.\n\nLocal tip: validate your ticket. On buses and trams you validar it (hold the card to the reader or stamp the ticket) as you get on; in the metro and on Cercanías you pass it through the gate, and keep it until you leave, as some exits ask for it again. Train tickets for a named train need no validating: they are checked at the gate or on board. An unvalidated ticket counts as no ticket, and inspectors fine you on the spot.",
+          "de": "In Madrid und Barcelona lädt man Fahrten auf eine aufladbare Verkehrskarte oder kauft ein Abo (abono). In der U-Bahn suchst du die línea (Linie, mit Nummer und Farbe) und ihre Endstation, um die Richtung zu kennen. Umsteigen heißt hacer transbordo.\n\nTipp: Fahrkarte entwerten! Im Bus und in der Straßenbahn musst du sie beim Einsteigen validar (die Karte ans Lesegerät halten oder das Ticket entwerten); in der U-Bahn und bei den Cercanías gehst du damit durch die Sperre und behältst sie bis zum Schluss, denn manche Ausgänge verlangen sie noch einmal. Zugfahrkarten für einen bestimmten Zug musst du nicht entwerten: Sie werden an der Sperre oder im Zug kontrolliert. Eine nicht entwertete Karte gilt als keine Karte, und Kontrolleure kassieren sofort ein Bußgeld."
+         },
+         "examples": [
+          {
+           "text": "Para ir a Sol, ¿qué línea cojo?",
+           "reading": "",
+           "translation": {
+            "en": "To get to Sol, which line do I take?",
+            "de": "Welche Linie nehme ich nach Sol?"
+           }
+          },
+          {
+           "text": "Hay que hacer transbordo en Callao.",
+           "reading": "",
+           "translation": {
+            "en": "You have to change at Callao.",
+            "de": "Man muss in Callao umsteigen."
+           }
+          },
+          {
+           "text": "No olvides validar el billete.",
+           "reading": "",
+           "translation": {
+            "en": "Don't forget to validate the ticket.",
+            "de": "Vergiss nicht, die Fahrkarte zu entwerten."
+           }
+          },
+          {
+           "text": "Me he comprado un abono para el metro.",
+           "reading": "",
+           "translation": {
+            "en": "I've bought a metro pass.",
+            "de": "Ich habe mir eine Zeitkarte für die U-Bahn gekauft."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A free taxi shows a green light or the word libre. Give the address and, if you like, ask the price before: ¿Cuánto cuesta más o menos hasta el centro? From Madrid airport there is a fixed fare to anywhere inside the M-30 ring road; in Barcelona and most other cities the meter runs, plus an airport supplement. On the bus, ask the driver: ¿Para en la plaza Mayor? (Does it stop at…?) and ask for la parada (the stop).",
+          "de": "Ein freies Taxi zeigt ein grünes Licht oder das Wort libre. Nenne die Adresse und frag, wenn du willst, vorher nach dem Preis: ¿Cuánto cuesta más o menos hasta el centro? Vom Flughafen Madrid gibt es einen Festpreis für alle Ziele innerhalb des Rings M-30; in Barcelona und den meisten anderen Städten läuft das Taxameter, plus Flughafenzuschlag. Im Bus fragst du den Fahrer: ¿Para en la plaza Mayor? (Hält der Bus an …?) und nach la parada (Haltestelle)."
+         },
+         "examples": [
+          {
+           "text": "A la calle Atocha, número veinte, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "To Atocha Street, number twenty, please.",
+            "de": "In die Calle Atocha, Nummer zwanzig, bitte."
+           }
+          },
+          {
+           "text": "¿Me avisa cuando lleguemos a mi parada?",
+           "reading": "",
+           "translation": {
+            "en": "Will you tell me when we get to my stop?",
+            "de": "Können Sie mir Bescheid sagen, wenn wir an meiner Haltestelle sind?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What must you do with a bus ticket as you get on?",
+          "de": "Was musst du beim Einsteigen mit der Busfahrkarte tun?"
+         },
+         "answer": {
+          "en": "Validate it in the machine",
+          "de": "Sie im Automaten entwerten"
+         },
+         "wrong": [
+          {
+           "en": "Give it to the driver to keep",
+           "de": "Sie dem Fahrer geben"
+          },
+          {
+           "en": "Nothing",
+           "de": "Nichts"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Hacer transbordo means…",
+          "de": "Hacer transbordo heißt…"
+         },
+         "answer": {
+          "en": "to change lines",
+          "de": "umsteigen"
+         },
+         "wrong": [
+          {
+           "en": "to buy a ticket",
+           "de": "eine Fahrkarte kaufen"
+          },
+          {
+           "en": "to get off",
+           "de": "aussteigen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Un",
+        "billete",
+        "de",
+        "ida",
+        "y",
+        "vuelta,",
+        "por",
+        "favor."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A return ticket, please.",
+        "de": "Eine Rückfahrkarte, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "¿A",
+        "qué",
+        "hora",
+        "sale",
+        "el",
+        "tren?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time does the train leave?",
+        "de": "Um wie viel Uhr fährt der Zug?"
+       }
+      },
+      {
+       "tiles": [
+        "El",
+        "tren",
+        "sale",
+        "de",
+        "la",
+        "vía",
+        "dos."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train leaves from track two.",
+        "de": "Der Zug fährt von Gleis zwei."
+       }
+      },
+      {
+       "tiles": [
+        "¿Qué",
+        "línea",
+        "cojo",
+        "para",
+        "ir",
+        "a",
+        "Sol?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which line do I take to get to Sol?",
+        "de": "Welche Linie nehme ich nach Sol?"
+       }
+      },
+      {
+       "tiles": [
+        "Hay",
+        "que",
+        "validar",
+        "el",
+        "billete."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "You have to validate the ticket.",
+        "de": "Man muss die Fahrkarte entwerten."
+       }
+      },
+      {
+       "tiles": [
+        "¿Para",
+        "este",
+        "autobús",
+        "en",
+        "la",
+        "estación?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Does this bus stop at the station?",
+        "de": "Hält dieser Bus am Bahnhof?"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "billete",
+       "meaning": {
+        "en": "ticket (transport)",
+        "de": "Fahrkarte"
+       }
+      },
+      "tren",
+      "autobús",
+      {
+       "word": "metro",
+       "key": "metro|noun|2"
+      },
+      "taxi",
+      "estación",
+      "andén",
+      {
+       "word": "vía",
+       "meaning": {
+        "en": "track, platform",
+        "de": "Gleis"
+       }
+      },
+      "ida y vuelta",
+      {
+       "word": "horario",
+       "key": "horario|noun"
+      },
+      "taquilla",
+      "validar",
+      {
+       "word": "abono",
+       "key": "abono|noun|2",
+       "meaning": {
+        "en": "travel pass",
+        "de": "Zeitkarte, Abo"
+       }
+      },
+      {
+       "word": "parada",
+       "meaning": {
+        "en": "(bus) stop",
+        "de": "Haltestelle"
+       }
+      },
+      "coger",
+      "asiento",
+      {
+       "word": "línea",
+       "meaning": {
+        "en": "(metro) line",
+        "de": "Linie"
+       }
+      },
+      "transbordo",
+      "ida",
+      {
+       "word": "coche",
+       "meaning": {
+        "en": "carriage (train)",
+        "de": "Wagen (Zug)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way",
+      "de": "Nach dem Weg fragen"
+     },
+     "grammar": [
+      "es-grammar:a2-imperative-usted"
+     ],
+     "text": {
+      "title": "¿Para ir al mercado?",
+      "body": "Lena: Disculpe, señora. ¿Para ir al mercado?\nSeñora: Ay, está cerca. ¿Ve usted ese semáforo?\nLena: ¿El de la esquina?\nSeñora: Sí. Siga todo recto hasta el semáforo y cruce la calle. Luego gire a la izquierda.\nLena: A la izquierda… vale.\nSeñora: Después coja la segunda calle a la derecha. Es una calle pequeña, con muchas tiendas. Al fondo está la plaza Mayor.\nLena: Perdone, más despacio, por favor. ¿La segunda a la derecha?\nSeñora: Eso es. Cruce la plaza Mayor y salga por el otro lado. El mercado está justo enfrente.\nLena: ¿Está lejos?\nSeñora: Qué va, a diez minutos andando. Si se pierde, pregunte otra vez, todo el mundo lo conoce.\nLena: ¿Me lo puede enseñar en el mapa?\nSeñora: Sí, claro… Mire, aquí estamos nosotras, y aquí está el mercado.\nLena: ¡Ah, perfecto! Muchas gracias, señora.\nSeñora: De nada, hija. ¡Ya verá qué bien se come allí!",
+      "translation": {
+       "en": "Lena: Excuse me, madam. How do I get to the market?\nLady: Oh, it's close. Do you see those traffic lights?\nLena: The ones on the corner?\nLady: Yes. Go straight on to the lights and cross the street. Then turn left.\nLena: Left… OK.\nLady: Then take the second street on the right. It's a small street with lots of shops. At the end is the Plaza Mayor.\nLena: Sorry, more slowly, please. The second on the right?\nLady: That's it. Cross the Plaza Mayor and leave on the other side. The market is right opposite.\nLena: Is it far?\nLady: Not at all, ten minutes on foot. If you get lost, ask again, everyone knows it.\nLena: Could you show me on the map?\nLady: Yes, of course… Look, here we are, and here's the market.\nLena: Ah, perfect! Thank you very much.\nLady: You're welcome, dear. You'll see how well you eat there!",
+       "de": "Lena: Entschuldigen Sie. Wie komme ich zur Markthalle?\nDame: Ach, das ist nah. Sehen Sie die Ampel dort?\nLena: Die an der Ecke?\nDame: Ja. Gehen Sie geradeaus bis zur Ampel und überqueren Sie die Straße. Dann biegen Sie links ab.\nLena: Links… gut.\nDame: Danach nehmen Sie die zweite Straße rechts. Eine kleine Straße mit vielen Läden. Am Ende liegt die Plaza Mayor.\nLena: Entschuldigung, langsamer bitte. Die zweite rechts?\nDame: Genau. Überqueren Sie die Plaza Mayor und gehen Sie auf der anderen Seite hinaus. Die Markthalle ist direkt gegenüber.\nLena: Ist es weit?\nDame: Ach was, zehn Minuten zu Fuß. Wenn Sie sich verlaufen, fragen Sie noch mal, jeder kennt sie.\nLena: Können Sie es mir auf der Karte zeigen?\nDame: Ja, natürlich… Schauen Sie, hier sind wir, und hier ist die Markthalle.\nLena: Ah, perfekt! Vielen Dank.\nDame: Gern geschehen, meine Liebe. Sie werden sehen, wie gut man dort isst!"
+      }
+     },
+     "notes": [
+      {
+       "id": "asking",
+       "title": {
+        "en": "Asking politely",
+        "de": "Höflich fragen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start with Disculpe or Perdone (excuse me, usted form) to a stranger; with a young person tú is fine too: Perdona. Then ask: ¿Para ir a…? (How do I get to…?) or ¿Dónde está…? Spaniards often answer fast and with gestures, so a short question back helps: ¿Está cerca o lejos? (Is it near or far?)\n\nThank people with Muchas gracias; they will answer De nada.",
+          "de": "Sprich Fremde mit Disculpe oder Perdone (Entschuldigen Sie, usted-Form) an; bei jungen Leuten geht auch tú: Perdona. Dann fragst du: ¿Para ir a…? (Wie komme ich zu…?) oder ¿Dónde está…? Spanier antworten oft schnell und mit Gesten, daher hilft eine kurze Rückfrage: ¿Está cerca o lejos? (Ist es nah oder weit?)\n\nBedanke dich mit Muchas gracias; die Antwort ist De nada."
+         },
+         "examples": [
+          {
+           "text": "Disculpe, ¿para ir a la plaza Mayor?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, how do I get to the Plaza Mayor?",
+            "de": "Entschuldigung, wie komme ich zur Plaza Mayor?"
+           }
+          },
+          {
+           "text": "¿Está lejos de aquí?",
+           "reading": "",
+           "translation": {
+            "en": "Is it far from here?",
+            "de": "Ist es weit von hier?"
+           }
+          },
+          {
+           "text": "No, está muy cerca, a cinco minutos andando.",
+           "reading": "",
+           "translation": {
+            "en": "No, it's very close, five minutes on foot.",
+            "de": "Nein, ganz nah, fünf Minuten zu Fuß."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "If you do not understand, say so: Perdone, no entiendo. ¿Puede hablar más despacio? (Could you speak more slowly?) Or show the mapa on your phone: ¿Me lo puede enseñar en el mapa?\n\nIn Spain people usually count streets: Está a dos calles (it's two streets away). In grid districts, such as Barcelona's Eixample, you also hear manzanas (blocks): Está a dos manzanas.",
+          "de": "Wenn du nichts verstehst, sag es: Perdone, no entiendo. ¿Puede hablar más despacio? (Können Sie langsamer sprechen?) Oder zeig die Karte (mapa) auf dem Handy: ¿Me lo puede enseñar en el mapa?\n\nIn Spanien zählt man meist Straßen: Está a dos calles (zwei Straßen weiter). In Vierteln mit Schachbrettmuster, etwa im Eixample in Barcelona, hört man auch manzanas (Häuserblocks): Está a dos manzanas."
+         },
+         "examples": [
+          {
+           "text": "¿Me lo puede enseñar en el mapa?",
+           "reading": "",
+           "translation": {
+            "en": "Could you show me on the map?",
+            "de": "Können Sie es mir auf der Karte zeigen?"
+           }
+          },
+          {
+           "text": "El museo está a dos calles.",
+           "reading": "",
+           "translation": {
+            "en": "The museum is two streets away.",
+            "de": "Das Museum ist zwei Straßen weiter."
+           }
+          },
+          {
+           "text": "En el Eixample, la farmacia está a dos manzanas.",
+           "reading": "",
+           "translation": {
+            "en": "In the Eixample, the pharmacy is two blocks away.",
+            "de": "Im Eixample ist die Apotheke zwei Blocks weiter."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The polite way to stop a stranger in the street:",
+          "de": "Die höfliche Art, einen Fremden auf der Straße anzusprechen:"
+         },
+         "answer": {
+          "de": "Disculpe…",
+          "en": "Disculpe…"
+         },
+         "wrong": [
+          {
+           "de": "Oye, tú…",
+           "en": "Oye, tú…"
+          },
+          {
+           "de": "¡Hola, guapo!",
+           "en": "¡Hola, guapo!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Está a dos calles means…",
+          "de": "Está a dos calles heißt…"
+         },
+         "answer": {
+          "en": "It's two streets away",
+          "de": "Es ist zwei Straßen weiter"
+         },
+         "wrong": [
+          {
+           "en": "It's two houses away",
+           "de": "Es ist zwei Häuser weiter"
+          },
+          {
+           "en": "It's two hours away",
+           "de": "Es ist zwei Stunden entfernt"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "answers",
+       "title": {
+        "en": "Understanding the answer",
+        "de": "Die Antwort verstehen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The answer comes as usted commands: siga (keep going), gire (turn), cruce (cross), coja (take). With the direction: a la derecha (right), a la izquierda (left), todo recto (straight on). Recto is the key word: Siga todo recto hasta el semáforo.\n\nOrdinals give the street: la primera (first), la segunda (second), la tercera (third) a la derecha.",
+          "de": "Die Antwort kommt als Befehlsform mit usted: siga (gehen Sie weiter), gire (biegen Sie ab), cruce (überqueren Sie), coja (nehmen Sie). Mit der Richtung: a la derecha (rechts), a la izquierda (links), todo recto (geradeaus). Recto ist das Schlüsselwort: Siga todo recto hasta el semáforo.\n\nOrdnungszahlen nennen die Straße: la primera (die erste), la segunda (die zweite), la tercera (die dritte) a la derecha."
+         },
+         "examples": [
+          {
+           "text": "Siga todo recto hasta el semáforo.",
+           "reading": "",
+           "translation": {
+            "en": "Go straight on as far as the traffic lights.",
+            "de": "Gehen Sie geradeaus bis zur Ampel."
+           }
+          },
+          {
+           "text": "Coja la segunda calle a la izquierda.",
+           "reading": "",
+           "translation": {
+            "en": "Take the second street on the left.",
+            "de": "Nehmen Sie die zweite Straße links."
+           }
+          },
+          {
+           "text": "Cruce la plaza y está enfrente.",
+           "reading": "",
+           "translation": {
+            "en": "Cross the square and it's opposite.",
+            "de": "Überqueren Sie den Platz, dann ist es gegenüber."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Landmarks: en la esquina (on the corner), al lado de (next to), enfrente de (opposite), al fondo (at the end, at the far side). People also point to shops: Al lado del banco, enfrente de la farmacia.\n\nLocal tip: in old town centres street names are on tiles on the corners of buildings, not on posts, so look up.",
+          "de": "Orientierungspunkte: en la esquina (an der Ecke), al lado de (neben), enfrente de (gegenüber), al fondo (ganz hinten, am Ende). Man zeigt auch auf Geschäfte: Al lado del banco, enfrente de la farmacia.\n\nTipp: In Altstädten stehen die Straßennamen auf Fliesen an den Hausecken, nicht an Pfosten, also nach oben schauen."
+         },
+         "examples": [
+          {
+           "text": "El hotel está en la esquina, al lado del banco.",
+           "reading": "",
+           "translation": {
+            "en": "The hotel is on the corner, next to the bank.",
+            "de": "Das Hotel ist an der Ecke, neben der Bank."
+           }
+          },
+          {
+           "text": "La parada está al fondo de la calle.",
+           "reading": "",
+           "translation": {
+            "en": "The stop is at the end of the street.",
+            "de": "Die Haltestelle ist am Ende der Straße."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Todo recto means…",
+          "de": "Todo recto heißt…"
+         },
+         "answer": {
+          "en": "straight on",
+          "de": "geradeaus"
+         },
+         "wrong": [
+          {
+           "en": "all right",
+           "de": "alles klar"
+          },
+          {
+           "en": "turn round",
+           "de": "umkehren"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is an usted command?",
+          "de": "Welche ist eine Befehlsform mit usted?"
+         },
+         "answer": {
+          "de": "gire",
+          "en": "gire"
+         },
+         "wrong": [
+          {
+           "de": "giras",
+           "en": "giras"
+          },
+          {
+           "de": "girar",
+           "en": "girar"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Enfrente del banco means…",
+          "de": "Enfrente del banco heißt…"
+         },
+         "answer": {
+          "en": "opposite the bank",
+          "de": "gegenüber der Bank"
+         },
+         "wrong": [
+          {
+           "en": "inside the bank",
+           "de": "in der Bank"
+          },
+          {
+           "en": "behind the bank",
+           "de": "hinter der Bank"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Disculpe,",
+        "¿para",
+        "ir",
+        "a",
+        "la",
+        "estación?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, how do I get to the station?",
+        "de": "Entschuldigung, wie komme ich zum Bahnhof?"
+       }
+      },
+      {
+       "tiles": [
+        "Siga",
+        "todo",
+        "recto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go straight on.",
+        "de": "Gehen Sie geradeaus."
+       }
+      },
+      {
+       "tiles": [
+        "Gire",
+        "a",
+        "la",
+        "derecha",
+        "en",
+        "el",
+        "semáforo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Turn right at the traffic lights.",
+        "de": "Biegen Sie an der Ampel rechts ab."
+       }
+      },
+      {
+       "tiles": [
+        "¿Está",
+        "cerca",
+        "o",
+        "lejos?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is it near or far?",
+        "de": "Ist es nah oder weit?"
+       }
+      },
+      {
+       "tiles": [
+        "El",
+        "museo",
+        "está",
+        "enfrente",
+        "de",
+        "la",
+        "plaza."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The museum is opposite the square.",
+        "de": "Das Museum ist gegenüber dem Platz."
+       }
+      },
+      {
+       "tiles": [
+        "Cruce",
+        "la",
+        "calle",
+        "y",
+        "está",
+        "en",
+        "la",
+        "esquina."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Cross the street and it's on the corner.",
+        "de": "Überqueren Sie die Straße, dann ist es an der Ecke."
+       }
+      }
+     ],
+     "words": [
+      "izquierda",
+      "derecha",
+      {
+       "word": "recto",
+       "meaning": {
+        "en": "straight on",
+        "de": "geradeaus"
+       }
+      },
+      {
+       "word": "cerca",
+       "key": "cerca|adverb",
+       "meaning": {
+        "en": "near, nearby",
+        "de": "in der Nähe"
+       }
+      },
+      "lejos",
+      "calle",
+      "plaza",
+      "esquina",
+      "semáforo",
+      "cruzar",
+      "girar",
+      "seguir",
+      "mapa",
+      "enfrente",
+      {
+       "word": "manzana",
+       "meaning": {
+        "en": "(city) block",
+        "de": "Häuserblock"
+       }
+      },
+      "al lado",
+      "disculpe",
+      {
+       "word": "fondo",
+       "meaning": {
+        "en": "end, back (al fondo)",
+        "de": "hinten, Ende (al fondo)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "The hotel or flat",
+      "de": "Hotel oder Ferienwohnung"
+     },
+     "grammar": [
+      "es-grammar:a1-tener"
+     ],
+     "text": {
+      "title": "En la recepción",
+      "body": "Recepcionista: Buenas tardes, bienvenidos. ¿En qué puedo ayudarles?\nJonas: Buenas tardes. Tenemos una reserva a nombre de Jonas Weber.\nRecepcionista: Un momento… Sí, una habitación doble, tres noches, con desayuno. ¿Me dejan sus pasaportes, por favor?\nJonas: Aquí tiene.\nRecepcionista: Gracias. Es la habitación 305, en la tercera planta. El ascensor está a la izquierda. Esta es su llave.\nClara: ¿A qué hora es el desayuno?\nRecepcionista: De siete y media a once, en la planta baja.\n(Diez minutos después, por teléfono.)\nJonas: Hola, llamo de la habitación 305. Perdone, pero tenemos un problema. El aire acondicionado no funciona y hace mucho calor.\nRecepcionista: Lo siento mucho. Ahora mismo sube un técnico.\nJonas: Gracias. Y otra cosa: no hay toallas en el baño.\nRecepcionista: Disculpen, se las subimos enseguida. ¿Necesitan algo más?\nJonas: Bueno, hay bastante ruido de la calle. ¿Tienen una habitación interior para mañana?\nRecepcionista: Mañana sí. Les cambio a la 312, que es muy tranquila.\nJonas: Perfecto, muchas gracias.",
+      "translation": {
+       "en": "Receptionist: Good afternoon, welcome. How can I help you?\nJonas: Good afternoon. We have a booking in the name of Jonas Weber.\nReceptionist: One moment… Yes, a double room, three nights, with breakfast. May I have your passports, please?\nJonas: Here you are.\nReceptionist: Thank you. It's room 305, on the third floor. The lift is on the left. This is your key.\nClara: What time is breakfast?\nReceptionist: From half past seven to eleven, on the ground floor.\n(Ten minutes later, on the phone.)\nJonas: Hello, I'm calling from room 305. I'm sorry, but we have a problem. The air conditioning doesn't work and it's very hot.\nReceptionist: I'm very sorry. A technician is coming up right now.\nJonas: Thanks. And another thing: there are no towels in the bathroom.\nReceptionist: Sorry, we'll bring them up right away. Do you need anything else?\nJonas: Well, there's quite a lot of noise from the street. Do you have a room facing the courtyard for tomorrow?\nReceptionist: Tomorrow, yes. I'll move you to 312, which is very quiet.\nJonas: Perfect, thank you very much.",
+       "de": "Rezeptionistin: Guten Tag, willkommen. Wie kann ich Ihnen helfen?\nJonas: Guten Tag. Wir haben eine Reservierung auf den Namen Jonas Weber.\nRezeptionistin: Einen Moment… Ja, ein Doppelzimmer, drei Nächte, mit Frühstück. Darf ich bitte Ihre Pässe sehen?\nJonas: Bitte schön.\nRezeptionistin: Danke. Es ist Zimmer 305 im dritten Stock. Der Aufzug ist links. Hier ist Ihr Schlüssel.\nClara: Um wie viel Uhr gibt es Frühstück?\nRezeptionistin: Von halb acht bis elf, im Erdgeschoss.\n(Zehn Minuten später, am Telefon.)\nJonas: Hallo, ich rufe aus Zimmer 305 an. Entschuldigung, aber wir haben ein Problem. Die Klimaanlage geht nicht, und es ist sehr heiß.\nRezeptionistin: Das tut mir sehr leid. Ein Techniker kommt sofort hoch.\nJonas: Danke. Und noch etwas: Im Bad sind keine Handtücher.\nRezeptionistin: Verzeihung, wir bringen sie sofort hoch. Brauchen Sie noch etwas?\nJonas: Na ja, es ist ziemlich laut von der Straße. Haben Sie für morgen ein Zimmer zum Innenhof?\nRezeptionistin: Morgen ja. Ich gebe Ihnen die 312, die ist sehr ruhig.\nJonas: Perfekt, vielen Dank."
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in",
+        "de": "Einchecken"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At reception (la recepción) say: Tengo una reserva a nombre de… (I have a booking in the name of…). Tener is the verb for having a booking, a room, a question: Tengo una pregunta.\n\nIn Spain the hotel must register every guest, so they ask for your pasaporte or identity card. In some regions, such as Catalonia and the Balearic Islands, you also pay a small tourist tax (tasa turística) per night.",
+          "de": "An der Rezeption (la recepción) sagst du: Tengo una reserva a nombre de… (Ich habe eine Reservierung auf den Namen…). Tener ist das Verb für eine Reservierung, ein Zimmer, eine Frage haben: Tengo una pregunta.\n\nIn Spanien muss das Hotel jeden Gast melden, daher will man deinen Pass oder Ausweis sehen. In manchen Regionen, etwa in Katalonien und auf den Balearen, zahlst du außerdem eine kleine Touristensteuer (tasa turística) pro Nacht."
+         },
+         "examples": [
+          {
+           "text": "Buenas tardes. Tengo una reserva a nombre de Schmidt.",
+           "reading": "",
+           "translation": {
+            "en": "Good afternoon. I have a booking in the name of Schmidt.",
+            "de": "Guten Tag. Ich habe eine Reservierung auf den Namen Schmidt."
+           }
+          },
+          {
+           "text": "Una habitación doble para tres noches.",
+           "reading": "",
+           "translation": {
+            "en": "A double room for three nights.",
+            "de": "Ein Doppelzimmer für drei Nächte."
+           }
+          },
+          {
+           "text": "¿A qué hora es el desayuno?",
+           "reading": "",
+           "translation": {
+            "en": "What time is breakfast?",
+            "de": "Um wie viel Uhr gibt es Frühstück?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Floors: in Spain the ground floor is la planta baja, and la primera planta is one floor up. The lift is el ascensor. Your llave may be a card.\n\nIn older buildings there may be an entresuelo or a principal between the planta baja and the primera, so the first floor can be two or three flights up. Piso means both a flat and a floor (el tercer piso).\n\nA holiday flat is usually un piso or un apartamento. With a flat the owner often meets you to give you the keys, so send a message with your arrival time.",
+          "de": "Stockwerke: In Spanien ist das Erdgeschoss la planta baja, la primera planta liegt eine Etage höher. Der Aufzug heißt el ascensor. Deine llave (Schlüssel) ist oft eine Karte.\n\nIn Altbauten liegt zwischen planta baja und primera oft noch ein entresuelo oder principal; der erste Stock kann also zwei oder drei Treppen hoch sein. Piso heißt Wohnung und Stockwerk (el tercer piso).\n\nEine Ferienwohnung ist meist un piso oder un apartamento. Bei einer Wohnung trifft dich der Vermieter oft zur Schlüsselübergabe, also schick ihm deine Ankunftszeit."
+         },
+         "examples": [
+          {
+           "text": "Su habitación está en la tercera planta.",
+           "reading": "",
+           "translation": {
+            "en": "Your room is on the third floor.",
+            "de": "Ihr Zimmer ist im dritten Stock."
+           }
+          },
+          {
+           "text": "El ascensor está al fondo, a la derecha.",
+           "reading": "",
+           "translation": {
+            "en": "The lift is at the back, on the right.",
+            "de": "Der Aufzug ist hinten rechts."
+           }
+          },
+          {
+           "text": "Llegamos al piso sobre las ocho.",
+           "reading": "",
+           "translation": {
+            "en": "We'll get to the flat around eight.",
+            "de": "Wir kommen gegen acht an der Wohnung an."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say you have a booking?",
+          "de": "Wie sagst du, dass du eine Reservierung hast?"
+         },
+         "answer": {
+          "de": "Tengo una reserva.",
+          "en": "Tengo una reserva."
+         },
+         "wrong": [
+          {
+           "de": "Soy una reserva.",
+           "en": "Soy una reserva."
+          },
+          {
+           "de": "Hay una reserva mía.",
+           "en": "Hay una reserva mía."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "La primera planta in a Spanish hotel is…",
+          "de": "La primera planta in einem spanischen Hotel ist…"
+         },
+         "answer": {
+          "en": "one floor above the ground floor",
+          "de": "eine Etage über dem Erdgeschoss"
+         },
+         "wrong": [
+          {
+           "en": "the ground floor",
+           "de": "das Erdgeschoss"
+          },
+          {
+           "en": "the basement",
+           "de": "der Keller"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "problems",
+       "title": {
+        "en": "Problems with the room",
+        "de": "Probleme mit dem Zimmer"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Say what does not work with no funciona: El aire acondicionado no funciona. Say what is missing with no hay: No hay toallas. Ask for something extra with ¿Me puede dar…?: ¿Me puede dar otra almohada?\n\nHay mucho ruido (it is very noisy) is a classic in Spain, where streets stay busy late. A room facing the inner courtyard (interior) is quieter than one facing the street (exterior).",
+          "de": "Was nicht geht, sagst du mit no funciona: El aire acondicionado no funciona. Was fehlt, mit no hay: No hay toallas. Um etwas zusätzlich bittest du mit ¿Me puede dar…?: ¿Me puede dar otra almohada?\n\nHay mucho ruido (es ist sehr laut) ist ein Klassiker in Spanien, wo die Straßen bis spät belebt sind. Ein Zimmer zum Innenhof (interior) ist ruhiger als eines zur Straße (exterior)."
+         },
+         "examples": [
+          {
+           "text": "La ducha no funciona.",
+           "reading": "",
+           "translation": {
+            "en": "The shower doesn't work.",
+            "de": "Die Dusche funktioniert nicht."
+           }
+          },
+          {
+           "text": "No hay toallas en el baño.",
+           "reading": "",
+           "translation": {
+            "en": "There are no towels in the bathroom.",
+            "de": "Im Bad sind keine Handtücher."
+           }
+          },
+          {
+           "text": "Hay mucho ruido. ¿Tiene una habitación interior?",
+           "reading": "",
+           "translation": {
+            "en": "It's very noisy. Do you have a room facing the courtyard?",
+            "de": "Es ist sehr laut. Haben Sie ein Zimmer zum Innenhof?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two beds or one? Una cama de matrimonio is a double bed; dos camas are twin beds. Una habitación individual is a single room.\n\nAt the end: ¿A qué hora hay que dejar la habitación? (What time is check-out?) Many hotels keep your luggage after check-out: ¿Puedo dejar la maleta aquí hasta las cinco?",
+          "de": "Zwei Betten oder eins? Una cama de matrimonio ist ein Doppelbett, dos camas sind zwei Einzelbetten. Una habitación individual ist ein Einzelzimmer.\n\nZum Schluss: ¿A qué hora hay que dejar la habitación? (Wann muss man auschecken?) Viele Hotels bewahren dein Gepäck danach auf: ¿Puedo dejar la maleta aquí hasta las cinco?"
+         },
+         "examples": [
+          {
+           "text": "Queríamos dos camas, no una cama de matrimonio.",
+           "reading": "",
+           "translation": {
+            "en": "We wanted two beds, not a double bed.",
+            "de": "Wir wollten zwei Einzelbetten, kein Doppelbett."
+           }
+          },
+          {
+           "text": "¿Puedo dejar la maleta aquí hasta las cinco?",
+           "reading": "",
+           "translation": {
+            "en": "Can I leave my suitcase here until five?",
+            "de": "Kann ich den Koffer bis fünf Uhr hierlassen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The air conditioning is broken. You say…",
+          "de": "Die Klimaanlage ist kaputt. Du sagst…"
+         },
+         "answer": {
+          "de": "El aire acondicionado no funciona.",
+          "en": "El aire acondicionado no funciona."
+         },
+         "wrong": [
+          {
+           "de": "El aire acondicionado no hay.",
+           "en": "El aire acondicionado no hay."
+          },
+          {
+           "de": "No tengo aire acondicionado.",
+           "en": "No tengo aire acondicionado."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Una cama de matrimonio is…",
+          "de": "Una cama de matrimonio ist…"
+         },
+         "answer": {
+          "en": "a double bed",
+          "de": "ein Doppelbett"
+         },
+         "wrong": [
+          {
+           "en": "a wedding room",
+           "de": "ein Hochzeitszimmer"
+          },
+          {
+           "en": "two single beds",
+           "de": "zwei Einzelbetten"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Tengo",
+        "una",
+        "reserva",
+        "a",
+        "nombre",
+        "de",
+        "Müller."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a booking in the name of Müller.",
+        "de": "Ich habe eine Reservierung auf den Namen Müller."
+       }
+      },
+      {
+       "tiles": [
+        "¿A",
+        "qué",
+        "hora",
+        "es",
+        "el",
+        "desayuno?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time is breakfast?",
+        "de": "Um wie viel Uhr ist das Frühstück?"
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "ducha",
+        "no",
+        "funciona."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The shower doesn't work.",
+        "de": "Die Dusche funktioniert nicht."
+       }
+      },
+      {
+       "tiles": [
+        "¿Me",
+        "puede",
+        "dar",
+        "otra",
+        "almohada?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you give me another pillow?",
+        "de": "Können Sie mir noch ein Kissen geben?"
+       }
+      },
+      {
+       "tiles": [
+        "Hay",
+        "mucho",
+        "ruido",
+        "en",
+        "la",
+        "habitación."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's very noisy in the room.",
+        "de": "Im Zimmer ist es sehr laut."
+       }
+      },
+      {
+       "tiles": [
+        "¿Tiene",
+        "una",
+        "habitación",
+        "individual?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have a single room?",
+        "de": "Haben Sie ein Einzelzimmer?"
+       }
+      }
+     ],
+     "words": [
+      "hotel",
+      "reserva",
+      "habitación",
+      "llave",
+      "recepción",
+      "desayuno",
+      "ducha",
+      "toalla",
+      "aire acondicionado",
+      "ascensor",
+      {
+       "word": "planta",
+       "meaning": {
+        "en": "floor, storey",
+        "de": "Stockwerk, Etage"
+       }
+      },
+      "cama",
+      "noche",
+      "doble",
+      {
+       "word": "individual",
+       "meaning": {
+        "en": "single (room)",
+        "de": "Einzel- (Zimmer)"
+       }
+      },
+      "almohada",
+      "ruido",
+      "piso",
+      "nombre",
+      {
+       "word": "baño",
+       "meaning": {
+        "en": "bathroom; toilet",
+        "de": "Bad; Toilette"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about",
+    "de": "Unterwegs"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Café and restaurant",
+      "de": "Café und Restaurant"
+     },
+     "grammar": [
+      "es-grammar:a2-conditional-courtesy"
+     ],
+     "text": {
+      "title": "El menú del día",
+      "body": "Camarero: Hola, buenas. ¿Cuántos sois?\nMarta: Somos dos. ¿Tienes una mesa en la terraza?\nCamarero: Sí, esa de la esquina. ¿Vais a comer de menú?\nMarta: Sí, por favor. ¿Qué hay hoy?\nCamarero: De primero, gazpacho o ensalada mixta. De segundo, pollo asado o merluza a la plancha.\nMarta: Para mí, el gazpacho y la merluza.\nPaul: Y yo, la ensalada y el pollo. Una pregunta: tengo alergia a los frutos secos. ¿La ensalada lleva nueces?\nCamarero: No, no lleva. Tranquilo. ¿Y de beber?\nMarta: Una caña y agua del grifo, por favor.\n(Más tarde.)\nCamarero: ¿Qué tal todo?\nPaul: Buenísimo, gracias. ¿Qué hay de postre?\nCamarero: Flan, fruta o arroz con leche. También podéis tomar café.\nMarta: Un flan y un cortado, por favor.\nPaul: Para mí, un café con leche.\n(Media hora después.)\nMarta: ¿Nos cobras, por favor?\nCamarero: Son veintiocho euros.\nPaul: ¿Puedo pagar con tarjeta?\nCamarero: Claro.\n(Marta deja dos euros de propina en la mesa.)",
+      "translation": {
+       "en": "Waiter: Hi there. How many of you are there?\nMarta: Two. Have you got a table on the terrace?\nWaiter: Yes, that one in the corner. Are you having the set menu?\nMarta: Yes, please. What is there today?\nWaiter: To start, gazpacho or mixed salad. For the main course, roast chicken or grilled hake.\nMarta: For me, the gazpacho and the hake.\nPaul: And I'll have the salad and the chicken. A question: I'm allergic to nuts. Has the salad got walnuts in it?\nWaiter: No, it hasn't. Don't worry. And to drink?\nMarta: A small beer and tap water, please.\n(Later.)\nWaiter: How is everything?\nPaul: Delicious, thank you. What is there for dessert?\nWaiter: Crème caramel, fruit or rice pudding. You can also have coffee.\nMarta: A crème caramel and a cortado, please.\nPaul: For me, a white coffee.\n(Half an hour later.)\nMarta: Could we pay, please?\nWaiter: That's twenty-eight euros.\nPaul: Can I pay by card?\nWaiter: Of course.\n(Marta leaves a two-euro tip on the table.)",
+       "de": "Kellner: Hallo. Wie viele seid ihr?\nMarta: Zwei. Hast du einen Tisch auf der Terrasse?\nKellner: Ja, den in der Ecke. Esst ihr das Tagesmenü?\nMarta: Ja, bitte. Was gibt es heute?\nKellner: Als Vorspeise Gazpacho oder gemischten Salat. Als Hauptgericht Brathähnchen oder gegrillten Seehecht.\nMarta: Für mich den Gazpacho und den Seehecht.\nPaul: Und ich den Salat und das Hähnchen. Eine Frage: Ich bin allergisch gegen Nüsse. Sind Walnüsse im Salat?\nKellner: Nein, keine. Keine Sorge. Und zu trinken?\nMarta: Ein kleines Bier und Leitungswasser, bitte.\n(Später.)\nKellner: Schmeckt alles?\nPaul: Super, danke. Was gibt es zum Nachtisch?\nKellner: Flan, Obst oder Milchreis. Ihr könnt auch einen Kaffee nehmen.\nMarta: Einen Flan und einen Cortado, bitte.\nPaul: Für mich einen Milchkaffee.\n(Eine halbe Stunde später.)\nMarta: Zahlen, bitte!\nKellner: Das macht achtundzwanzig Euro.\nPaul: Kann ich mit Karte zahlen?\nKellner: Klar.\n(Marta lässt zwei Euro Trinkgeld auf dem Tisch.)"
+      }
+     },
+     "notes": [
+      {
+       "id": "ordering",
+       "title": {
+        "en": "A table, the menu, ordering",
+        "de": "Ein Tisch, die Karte, bestellen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Spain eats late. Breakfast is light; lunch (la comida) is the main meal, from about two to four; dinner (la cena) starts at nine or later. A restaurant that opens for dinner at eight is early by Spanish standards.\n\nOn weekdays at lunchtime many places offer el menú del día: a first course, a second course, a dessert or coffee, bread and a drink for a fixed price. It is the best-value meal in Spain. La carta is the full menu.",
+          "de": "Spanien isst spät. Das Frühstück ist leicht; das Mittagessen (la comida) ist die Hauptmahlzeit, etwa von zwei bis vier; das Abendessen (la cena) beginnt um neun oder später. Ein Restaurant, das um acht zum Abendessen öffnet, ist für spanische Verhältnisse früh.\n\nWerktags gibt es mittags in vielen Lokalen el menú del día: Vorspeise, Hauptgericht, Nachtisch oder Kaffee, Brot und ein Getränk zum Festpreis. Es ist das Essen mit dem besten Preis-Leistungs-Verhältnis in Spanien. La carta ist die ganze Speisekarte."
+         },
+         "examples": [
+          {
+           "text": "Una mesa para dos, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "A table for two, please.",
+            "de": "Einen Tisch für zwei, bitte."
+           }
+          },
+          {
+           "text": "¿Tienen menú del día?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a set lunch menu?",
+            "de": "Haben Sie ein Tagesmenü?"
+           }
+          },
+          {
+           "text": "De primero, ensalada, y de segundo, pescado.",
+           "reading": "",
+           "translation": {
+            "en": "Salad for the first course, and fish for the second.",
+            "de": "Als Vorspeise Salat und als Hauptgericht Fisch."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To order, Spaniards are direct: saying ¿Me pones una caña? (Will you get me a small beer?) to the waiter, with tú, is normal and not rude. In everyday speech people say Quería… (the imperfect, but here it means I'd like) far more often than the conditional: Quería un café. The extra-polite form uses the conditional: Querría… or ¿Me podría traer…? It is never wrong.\n\nIn a bar you order tapas (small plates, sometimes free with a drink in Granada, León and other cities) or raciones (bigger plates to share). ¿Algo para picar? is something to nibble; un bocadillo is a sandwich in a baguette. Coffee: un cortado is espresso with a dash of milk, un café con leche a big milky coffee, mostly drunk in the morning. To pay, most people say ¿Me cobras? or ¿Nos cobras? (Can I / we pay?).",
+          "de": "Beim Bestellen sind Spanier direkt: Den Kellner mit tú zu fragen, ¿Me pones una caña? (Bringst du mir ein kleines Bier?), ist normal und nicht unhöflich. Im Alltag sagt man viel öfter Quería… (Imperfekt, heißt hier aber ich hätte gern) als den Konditional: Quería un café. Die besonders höfliche Form nutzt den Konditional: Querría… oder ¿Me podría traer…? Das ist nie falsch.\n\nIn der Bar bestellt man tapas (kleine Teller, in Granada, León und anderen Städten manchmal gratis zum Getränk) oder raciones (größere Teller zum Teilen). ¿Algo para picar? heißt etwas zum Knabbern; un bocadillo ist ein belegtes Baguette. Kaffee: un cortado ist ein Espresso mit einem Schuss Milch, un café con leche ein großer Milchkaffee, meist morgens. Zum Zahlen sagen die meisten ¿Me cobras? oder ¿Nos cobras? (Kann ich / Können wir zahlen?)."
+         },
+         "examples": [
+          {
+           "text": "¿Me pones una caña y un cortado?",
+           "reading": "",
+           "translation": {
+            "en": "Can I have a small beer and a cortado?",
+            "de": "Ein kleines Bier und einen Cortado, bitte."
+           }
+          },
+          {
+           "text": "¿Me podría traer la carta, por favor?",
+           "reading": "",
+           "translation": {
+            "en": "Could you bring me the menu, please?",
+            "de": "Könnten Sie mir bitte die Karte bringen?"
+           }
+          },
+          {
+           "text": "Una ración de calamares para compartir.",
+           "reading": "",
+           "translation": {
+            "en": "A plate of squid to share.",
+            "de": "Eine Portion Tintenfisch zum Teilen."
+           }
+          },
+          {
+           "text": "¿Nos pone algo para picar?",
+           "reading": "",
+           "translation": {
+            "en": "Could we have something to nibble?",
+            "de": "Bringen Sie uns eine Kleinigkeit zum Knabbern?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When do Spaniards usually have lunch?",
+          "de": "Wann essen Spanier normalerweise zu Mittag?"
+         },
+         "answer": {
+          "en": "From about 2 to 4 pm",
+          "de": "Etwa von 14 bis 16 Uhr"
+         },
+         "wrong": [
+          {
+           "en": "At 12 noon",
+           "de": "Um 12 Uhr"
+          },
+          {
+           "en": "At 11 am",
+           "de": "Um 11 Uhr"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The fixed-price weekday lunch is called…",
+          "de": "Das Mittagsmenü zum Festpreis heißt…"
+         },
+         "answer": {
+          "de": "el menú del día",
+          "en": "el menú del día"
+         },
+         "wrong": [
+          {
+           "de": "la carta",
+           "en": "la carta"
+          },
+          {
+           "de": "la ración",
+           "en": "la ración"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which request is the most polite?",
+          "de": "Welche Bitte ist am höflichsten?"
+         },
+         "answer": {
+          "de": "¿Me podría traer agua?",
+          "en": "¿Me podría traer agua?"
+         },
+         "wrong": [
+          {
+           "de": "Agua.",
+           "en": "Agua."
+          },
+          {
+           "de": "Tráeme agua ya.",
+           "en": "Tráeme agua ya."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "bill",
+       "title": {
+        "en": "Allergies, the bill and tipping",
+        "de": "Allergien, Rechnung und Trinkgeld"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Allergies: Tengo alergia a los frutos secos (I'm allergic to nuts). ¿Lleva gluten? (Does it contain gluten?) Soy vegetariano / vegetariana. Restaurants must tell you about allergens, so ask without worry.\n\nWater: ask for agua del grifo (tap water). Since 2022 bars and restaurants must by law offer it free of charge, and it is safe to drink in most of Spain.",
+          "de": "Allergien: Tengo alergia a los frutos secos (Ich bin allergisch gegen Nüsse). ¿Lleva gluten? (Ist Gluten drin?) Soy vegetariano / vegetariana. Restaurants müssen über Allergene informieren, also frag ohne Scheu.\n\nWasser: Bitte um agua del grifo (Leitungswasser). Seit 2022 müssen Bars und Restaurants es gesetzlich kostenlos anbieten, und es ist in den meisten Teilen Spaniens trinkbar."
+         },
+         "examples": [
+          {
+           "text": "Tengo alergia al marisco. ¿Este plato lleva gambas?",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to seafood. Does this dish have prawns in it?",
+            "de": "Ich bin allergisch gegen Meeresfrüchte. Sind in diesem Gericht Garnelen?"
+           }
+          },
+          {
+           "text": "¿Nos trae una jarra de agua del grifo?",
+           "reading": "",
+           "translation": {
+            "en": "Could you bring us a jug of tap water?",
+            "de": "Könnten Sie uns eine Karaffe Leitungswasser bringen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The bill never comes on its own: in Spain lingering at the table after the meal (la sobremesa) is normal, and a waiter who brought the bill unasked would seem to be throwing you out. Ask: La cuenta, por favor, or with a gesture of writing in the air.\n\nTipping (la propina) is not expected the way it is in some countries. People round up or leave some coins for good service; five to ten per cent in a good restaurant is generous. Friends often pay for each other's rounds: Hoy invito yo.",
+          "de": "Die Rechnung kommt nie von selbst: In Spanien ist es normal, nach dem Essen sitzen zu bleiben (la sobremesa), und ein Kellner, der ungefragt die Rechnung brächte, würde wirken, als wolle er dich loswerden. Frag: La cuenta, por favor, oder mach die Schreibgeste in der Luft.\n\nTrinkgeld (la propina) wird nicht so erwartet wie in manchen Ländern. Man rundet auf oder lässt ein paar Münzen bei gutem Service liegen; fünf bis zehn Prozent im guten Restaurant sind großzügig. Freunde zahlen oft abwechselnd die Runde: Hoy invito yo."
+         },
+         "examples": [
+          {
+           "text": "La cuenta, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "The bill, please.",
+            "de": "Die Rechnung, bitte."
+           }
+          },
+          {
+           "text": "¿Puedo pagar con tarjeta?",
+           "reading": "",
+           "translation": {
+            "en": "Can I pay by card?",
+            "de": "Kann ich mit Karte zahlen?"
+           }
+          },
+          {
+           "text": "Está todo muy bueno, gracias.",
+           "reading": "",
+           "translation": {
+            "en": "Everything is very good, thank you.",
+            "de": "Alles ist sehr gut, danke."
+           }
+          },
+          {
+           "text": "Después de comer hacemos sobremesa con un café.",
+           "reading": "",
+           "translation": {
+            "en": "After the meal we sit and chat over a coffee.",
+            "de": "Nach dem Essen bleiben wir bei einem Kaffee sitzen und plaudern."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why doesn't the waiter bring the bill on his own?",
+          "de": "Warum bringt der Kellner die Rechnung nicht von selbst?"
+         },
+         "answer": {
+          "en": "It would seem rude: you stay for the sobremesa",
+          "de": "Es wäre unhöflich: man bleibt zur sobremesa"
+         },
+         "wrong": [
+          {
+           "en": "Because the meal is always free",
+           "de": "Weil das Essen immer gratis ist"
+          },
+          {
+           "en": "Because you pay at the door",
+           "de": "Weil man an der Tür zahlt"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Tipping in Spain:",
+          "de": "Trinkgeld in Spanien:"
+         },
+         "answer": {
+          "en": "Round up or leave some coins",
+          "de": "Aufrunden oder ein paar Münzen liegen lassen"
+         },
+         "wrong": [
+          {
+           "en": "Always 20 per cent",
+           "de": "Immer 20 Prozent"
+          },
+          {
+           "en": "It's forbidden",
+           "de": "Es ist verboten"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Una",
+        "mesa",
+        "para",
+        "dos,",
+        "por",
+        "favor."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A table for two, please.",
+        "de": "Einen Tisch für zwei, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "¿Me",
+        "pones",
+        "una",
+        "caña?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I have a small beer?",
+        "de": "Ein kleines Bier, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "¿Me",
+        "podría",
+        "traer",
+        "la",
+        "carta?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you bring me the menu?",
+        "de": "Könnten Sie mir die Karte bringen?"
+       }
+      },
+      {
+       "tiles": [
+        "Tengo",
+        "alergia",
+        "a",
+        "los",
+        "frutos",
+        "secos."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm allergic to nuts.",
+        "de": "Ich bin allergisch gegen Nüsse."
+       }
+      },
+      {
+       "tiles": [
+        "¿Este",
+        "plato",
+        "lleva",
+        "gluten?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Does this dish contain gluten?",
+        "de": "Ist in diesem Gericht Gluten?"
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "cuenta,",
+        "por",
+        "favor."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The bill, please.",
+        "de": "Die Rechnung, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "Querría",
+        "el",
+        "menú",
+        "del",
+        "día."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like the set lunch menu.",
+        "de": "Ich hätte gern das Tagesmenü."
+       }
+      }
+     ],
+     "words": [
+      "mesa",
+      {
+       "word": "carta",
+       "meaning": {
+        "en": "menu",
+        "de": "Speisekarte"
+       }
+      },
+      "menú del día",
+      "camarero",
+      "caña",
+      "tapa",
+      {
+       "word": "ración",
+       "meaning": {
+        "en": "portion (to share)",
+        "de": "Portion (zum Teilen)"
+       }
+      },
+      "cuenta",
+      "propina",
+      "alergia",
+      "postre",
+      "terraza",
+      "bocadillo",
+      "agua del grifo",
+      {
+       "word": "cortado",
+       "key": "cortado|noun",
+       "meaning": {
+        "en": "coffee with a dash of milk",
+        "de": "Espresso mit etwas Milch"
+       }
+      },
+      "café con leche",
+      "vegetariano",
+      {
+       "word": "picar",
+       "meaning": {
+        "en": "to nibble, snack",
+        "de": "eine Kleinigkeit essen"
+       }
+      },
+      {
+       "word": "sobremesa",
+       "key": "sobremesa|noun",
+       "meaning": {
+        "en": "after-meal chat at the table",
+        "de": "Plaudern am Tisch nach dem Essen"
+       }
+      },
+      "gluten"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying",
+      "de": "Einkaufen und bezahlen"
+     },
+     "grammar": [
+      "es-grammar:a1-demonstratives"
+     ],
+     "text": {
+      "title": "En el mercado y en la tienda",
+      "body": "(En un puesto del mercado.)\nFrutero: ¡Buenos días! ¿Qué le pongo?\nSara: Buenos días. ¿A cuánto están estas fresas?\nFrutero: A cuatro euros el kilo. Son de Huelva, muy dulces.\nSara: Póngame medio kilo. Y esos tomates, ¿cuánto cuestan?\nFrutero: Dos cincuenta el kilo.\nSara: Un kilo, por favor. ¿Puedo pagar con tarjeta?\nFrutero: Lo siento, aquí solo efectivo. Hay un cajero en la esquina.\nSara: No pasa nada, tengo cambio. Aquí tiene.\n(Más tarde, en una tienda de ropa.)\nSara: Hola. ¿Tiene esta camisa en una talla más pequeña?\nDependienta: Sí, en la M. ¿Esta azul o aquella blanca?\nSara: La azul. ¿Me la puedo probar?\nDependienta: Claro, el probador está al fondo.\nSara: Me queda bien. Me la llevo. ¿Está rebajada?\nDependienta: Sí, ahora estamos de rebajas: veinte euros en lugar de treinta.\nSara: ¡Qué barato!\nDependienta: ¿Quiere bolsa?\nSara: No, gracias. ¿Me da el tique, por si quiero cambiarla?\nDependienta: Aquí tiene. Tiene treinta días para cambios.",
+      "translation": {
+       "en": "(At a market stall.)\nFruit seller: Good morning! What can I get you?\nSara: Good morning. How much are these strawberries?\nSeller: Four euros a kilo. They're from Huelva, very sweet.\nSara: Give me half a kilo. And those tomatoes, how much are they?\nSeller: Two fifty a kilo.\nSara: A kilo, please. Can I pay by card?\nSeller: Sorry, only cash here. There's a cashpoint on the corner.\nSara: No problem, I have change. Here you are.\n(Later, in a clothes shop.)\nSara: Hello. Do you have this shirt in a smaller size?\nShop assistant: Yes, in M. This blue one or that white one over there?\nSara: The blue one. Can I try it on?\nAssistant: Of course, the fitting room is at the back.\nSara: It fits me well. I'll take it. Is it reduced?\nAssistant: Yes, the sales are on now: twenty euros instead of thirty.\nSara: That's cheap!\nAssistant: Do you want a bag?\nSara: No, thanks. Could I have the receipt, in case I want to change it?\nAssistant: Here you are. You have thirty days for exchanges.",
+       "de": "(An einem Marktstand.)\nObsthändler: Guten Morgen! Was darf es sein?\nSara: Guten Morgen. Was kosten diese Erdbeeren?\nHändler: Vier Euro das Kilo. Aus Huelva, sehr süß.\nSara: Ein halbes Kilo, bitte. Und die Tomaten da, was kosten die?\nHändler: Zwei fünfzig das Kilo.\nSara: Ein Kilo, bitte. Kann ich mit Karte zahlen?\nHändler: Tut mir leid, hier nur bar. An der Ecke ist ein Geldautomat.\nSara: Kein Problem, ich habe Kleingeld. Bitte schön.\n(Später, in einem Kleidergeschäft.)\nSara: Hallo. Haben Sie diese Bluse eine Nummer kleiner?\nVerkäuferin: Ja, in M. Diese blaue oder die weiße dort?\nSara: Die blaue. Kann ich sie anprobieren?\nVerkäuferin: Natürlich, die Umkleide ist hinten.\nSara: Sie passt mir gut. Ich nehme sie. Ist sie reduziert?\nVerkäuferin: Ja, gerade ist Schlussverkauf: zwanzig Euro statt dreißig.\nSara: Wie günstig!\nVerkäuferin: Möchten Sie eine Tüte?\nSara: Nein, danke. Kann ich den Kassenbon haben, falls ich sie umtauschen möchte?\nVerkäuferin: Bitte schön. Sie haben dreißig Tage zum Umtauschen."
+      }
+     },
+     "notes": [
+      {
+       "id": "buying",
+       "title": {
+        "en": "Prices, sizes and this one",
+        "de": "Preise, Größen und dieses hier"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask the price with ¿Cuánto cuesta? (one thing) or ¿Cuánto cuestan? (several). At the market: ¿A cuánto está el kilo de tomates? Prices are in euros and céntimos: 3,50 € is tres euros con cincuenta (Spain writes a comma for decimals).\n\nPoint with este (this, near me), ese (that, near you) and aquel (that over there): ¿Cuánto cuesta este? Me llevo esa (I'll take that one).",
+          "de": "Nach dem Preis fragst du mit ¿Cuánto cuesta? (eine Sache) oder ¿Cuánto cuestan? (mehrere). Auf dem Markt: ¿A cuánto está el kilo de tomates? Preise sind in Euro und céntimos: 3,50 € ist tres euros con cincuenta.\n\nZeig mit este (dieser, bei mir), ese (der da, bei dir) und aquel (der dort drüben): ¿Cuánto cuesta este? Me llevo esa (Ich nehme die da)."
+         },
+         "examples": [
+          {
+           "text": "¿Cuánto cuesta este bolso?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this bag?",
+            "de": "Wie viel kostet diese Tasche?"
+           }
+          },
+          {
+           "text": "¿A cuánto está el kilo de fresas?",
+           "reading": "",
+           "translation": {
+            "en": "How much is a kilo of strawberries?",
+            "de": "Was kostet das Kilo Erdbeeren?"
+           }
+          },
+          {
+           "text": "Me llevo esas dos camisetas.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take those two T-shirts.",
+            "de": "Ich nehme die zwei T-Shirts da."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Clothes: ¿Tiene una talla más grande / más pequeña? (a bigger / smaller size?) ¿Me lo puedo probar? (Can I try it on? For clothes the verb is reflexive, probarse) and ¿Dónde está el probador? (the fitting room). Spain uses European sizes.\n\nLocal tip: the big sales (rebajas) traditionally start around 7 January and at the end of June or on 1 July. In small towns, shops close at lunchtime, often from two to five, and many close on Sunday; in Madrid and in tourist areas big shops and shopping centres open on Sundays too, elsewhere only on some Sundays a year.",
+          "de": "Kleidung: ¿Tiene una talla más grande / más pequeña? (eine größere / kleinere Größe?) ¿Me lo puedo probar? (Kann ich es anprobieren? Bei Kleidung reflexiv: probarse) und ¿Dónde está el probador? (die Umkleide). Spanien nutzt europäische Größen.\n\nTipp: Der große Schlussverkauf (rebajas) beginnt traditionell um den 7. Januar und Ende Juni oder am 1. Juli. In kleinen Orten schließen die Läden mittags, oft von zwei bis fünf, und viele sonntags; in Madrid und in Touristengebieten haben große Läden und Einkaufszentren auch sonntags offen, anderswo nur an einigen Sonntagen im Jahr."
+         },
+         "examples": [
+          {
+           "text": "¿Tiene esta camisa en una talla más grande?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have this shirt in a bigger size?",
+            "de": "Haben Sie dieses Hemd eine Nummer größer?"
+           }
+          },
+          {
+           "text": "¿Me lo puedo probar?",
+           "reading": "",
+           "translation": {
+            "en": "Can I try it on?",
+            "de": "Kann ich es anprobieren?"
+           }
+          },
+          {
+           "text": "Es un poco caro. ¿Tiene algo más barato?",
+           "reading": "",
+           "translation": {
+            "en": "It's a bit expensive. Do you have anything cheaper?",
+            "de": "Das ist etwas teuer. Haben Sie etwas Günstigeres?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The shirt is in the shop assistant's hand, near her. You say: ¿Cuánto cuesta …?",
+          "de": "Das Hemd ist in der Hand der Verkäuferin. Du sagst: ¿Cuánto cuesta …?"
+         },
+         "answer": {
+          "de": "esa camisa",
+          "en": "esa camisa"
+         },
+         "wrong": [
+          {
+           "de": "esta camisa",
+           "en": "esta camisa"
+          },
+          {
+           "de": "este camisa",
+           "en": "este camisa"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you try on clothes?",
+          "de": "Wo probierst du Kleidung an?"
+         },
+         "answer": {
+          "de": "en el probador",
+          "en": "en el probador"
+         },
+         "wrong": [
+          {
+           "de": "en la caja",
+           "en": "en la caja"
+          },
+          {
+           "de": "en el mercado",
+           "en": "en el mercado"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "paying",
+       "title": {
+        "en": "Paying: card, cash, receipt",
+        "de": "Bezahlen: Karte, bar, Beleg"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Card payment is everywhere, even for a coffee, and contactless is normal: at the till (la caja) you hold your card to the datáfono (card reader). Cash (efectivo) is still welcome at markets and small bars. A cashpoint is un cajero. Small change is suelto (or cambio): No llevo suelto.\n\nThe shop assistant may ask: ¿Efectivo o tarjeta? and ¿Quiere bolsa? Plastic bags cost a few céntimos.",
+          "de": "Kartenzahlung geht überall, selbst für einen Kaffee, und kontaktlos ist normal: An der Kasse (la caja) hältst du die Karte an das datáfono (Kartenlesegerät). Bargeld (efectivo) ist auf Märkten und in kleinen Bars noch willkommen. Ein Geldautomat heißt un cajero. Kleingeld heißt suelto (oder cambio): No llevo suelto.\n\nDie Verkäuferin fragt vielleicht: ¿Efectivo o tarjeta? und ¿Quiere bolsa? Plastiktüten kosten ein paar Cent."
+         },
+         "examples": [
+          {
+           "text": "¿Se puede pagar con tarjeta?",
+           "reading": "",
+           "translation": {
+            "en": "Can you pay by card?",
+            "de": "Kann man mit Karte zahlen?"
+           }
+          },
+          {
+           "text": "No llevo suelto, solo un billete de cincuenta.",
+           "reading": "",
+           "translation": {
+            "en": "I don't have any change, only a fifty-euro note.",
+            "de": "Ich habe kein Kleingeld, nur einen Fünfziger."
+           }
+          },
+          {
+           "text": "No, gracias, no necesito bolsa.",
+           "reading": "",
+           "translation": {
+            "en": "No thanks, I don't need a bag.",
+            "de": "Nein danke, ich brauche keine Tüte."
+           }
+          },
+          {
+           "text": "¿Pago aquí o en la caja?",
+           "reading": "",
+           "translation": {
+            "en": "Do I pay here or at the till?",
+            "de": "Zahle ich hier oder an der Kasse?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Keep the receipt (el tique; recibo in writing) if you may change something. Prices include VAT (IVA). Visitors who live outside the EU can get the IVA back; Spain sets no minimum amount, but some shops do, so ask. Ask the shop for the electronic tax-free form and validate it at a DIVA machine at the airport or port before you check in your bags.",
+          "de": "Heb den Kassenbon auf (el tique; schriftlich recibo), wenn du etwas umtauschen willst. Die Preise enthalten Mehrwertsteuer (IVA). Wer außerhalb der EU wohnt, bekommt die IVA zurück; Spanien kennt keinen Mindestbetrag, manche Läden aber schon, also frag nach. Verlange im Laden das elektronische Tax-free-Formular und bestätige es vor dem Gepäck-Check-in an einem DIVA-Automaten am Flughafen oder Hafen."
+         },
+         "examples": [
+          {
+           "text": "¿Me da el tique, por favor?",
+           "reading": "",
+           "translation": {
+            "en": "Could I have the receipt, please?",
+            "de": "Kann ich bitte den Kassenbon haben?"
+           }
+          },
+          {
+           "text": "¿El precio incluye el IVA?",
+           "reading": "",
+           "translation": {
+            "en": "Does the price include VAT?",
+            "de": "Ist die Mehrwertsteuer im Preis enthalten?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Efectivo means…",
+          "de": "Efectivo heißt…"
+         },
+         "answer": {
+          "en": "cash",
+          "de": "Bargeld"
+         },
+         "wrong": [
+          {
+           "en": "card",
+           "de": "Karte"
+          },
+          {
+           "en": "receipt",
+           "de": "Beleg"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who can get the IVA back?",
+          "de": "Wer bekommt die IVA zurück?"
+         },
+         "answer": {
+          "en": "Visitors living outside the EU",
+          "de": "Besucher mit Wohnsitz außerhalb der EU"
+         },
+         "wrong": [
+          {
+           "en": "Every tourist",
+           "de": "Jeder Tourist"
+          },
+          {
+           "en": "Students only",
+           "de": "Nur Studenten"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "¿Cuánto",
+        "cuesta",
+        "este",
+        "bolso?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is this bag?",
+        "de": "Wie viel kostet diese Tasche?"
+       }
+      },
+      {
+       "tiles": [
+        "Me",
+        "llevo",
+        "esa",
+        "camiseta."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll take that T-shirt.",
+        "de": "Ich nehme das T-Shirt da."
+       }
+      },
+      {
+       "tiles": [
+        "¿Tiene",
+        "una",
+        "talla",
+        "más",
+        "pequeña?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have a smaller size?",
+        "de": "Haben Sie eine kleinere Größe?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Dónde",
+        "está",
+        "el",
+        "probador?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the fitting room?",
+        "de": "Wo ist die Umkleide?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Se",
+        "puede",
+        "pagar",
+        "con",
+        "tarjeta?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can you pay by card?",
+        "de": "Kann man mit Karte zahlen?"
+       }
+      },
+      {
+       "tiles": [
+        "Un",
+        "kilo",
+        "de",
+        "tomates,",
+        "por",
+        "favor."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A kilo of tomatoes, please.",
+        "de": "Ein Kilo Tomaten, bitte."
+       }
+      }
+     ],
+     "words": [
+      "precio",
+      "talla",
+      "probador",
+      {
+       "word": "tarjeta",
+       "meaning": {
+        "en": "(bank) card",
+        "de": "Karte (Bankkarte)"
+       }
+      },
+      {
+       "word": "efectivo",
+       "key": "efectivo|noun",
+       "meaning": {
+        "en": "cash",
+        "de": "Bargeld"
+       }
+      },
+      {
+       "word": "cambio",
+       "meaning": {
+        "en": "change (money)",
+        "de": "Wechselgeld; Kleingeld"
+       }
+      },
+      "mercado",
+      {
+       "word": "tique",
+       "meaning": {
+        "en": "receipt (in a shop)",
+        "de": "Kassenbon"
+       }
+      },
+      "rebaja",
+      "bolsa",
+      {
+       "word": "caja",
+       "meaning": {
+        "en": "checkout, till",
+        "de": "Kasse"
+       }
+      },
+      "barato",
+      {
+       "word": "caro",
+       "meaning": {
+        "en": "expensive",
+        "de": "teuer"
+       }
+      },
+      {
+       "word": "probar",
+       "meaning": {
+        "en": "to try (on); to taste",
+        "de": "(an)probieren"
+       }
+      },
+      {
+       "word": "cajero",
+       "key": "cajero|noun|2",
+       "meaning": {
+        "en": "cashpoint, ATM",
+        "de": "Geldautomat"
+       }
+      },
+      {
+       "word": "suelto",
+       "key": "suelto|noun",
+       "meaning": {
+        "en": "small change",
+        "de": "Kleingeld"
+       }
+      },
+      "datáfono",
+      "IVA",
+      {
+       "word": "puesto",
+       "meaning": {
+        "en": "(market) stall",
+        "de": "Marktstand"
+       }
+      },
+      {
+       "word": "dependienta",
+       "meaning": {
+        "en": "shop assistant",
+        "de": "Verkäuferin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing",
+      "de": "Sehenswürdigkeiten"
+     },
+     "grammar": [
+      "es-grammar:a2-se-impersonal"
+     ],
+     "text": {
+      "title": "Un día de museos",
+      "body": "Hoy por la mañana voy al Museo del Prado. Abre a las diez, pero a las diez menos cuarto ya hay mucha cola. Por suerte, he comprado la entrada por internet. Los estudiantes no pagan, y los jubilados tienen descuento. Entre las seis y las ocho de la tarde la entrada es gratis, pero entonces la cola es todavía más larga.\nDentro no se pueden hacer fotos y no se puede entrar con mochila grande, así que la dejo en la consigna. Cojo una audioguía en inglés y paso tres horas delante de Velázquez y Goya.\nPor la tarde voy a un pueblo cerca de Madrid para ver su iglesia. Llego a las tres y media: está cerrada. En el pueblo todo cierra de dos a cinco. Espero en una terraza con un café y a las cinco hago una visita guiada. La guía habla despacio y la entiendo bastante bien. Al final, subo a un mirador y veo todo el casco antiguo. Le pido a un señor: «¿Me puede hacer una foto, por favor?». ¡Qué bonito!",
+      "translation": {
+       "en": "This morning I'm going to the Prado Museum. It opens at ten, but at quarter to ten there's already a long queue. Luckily I've bought my ticket online. Students don't pay, and pensioners get a discount. Between six and eight in the evening entry is free, but then the queue is even longer.\nInside you can't take photos and you can't go in with a big rucksack, so I leave it in the cloakroom. I take an audio guide in English and spend three hours in front of Velázquez and Goya.\nIn the afternoon I go to a town near Madrid to see its church. I arrive at half past three: it's closed. In the town everything closes from two to five. I wait on a terrace with a coffee, and at five I go on a guided tour. The guide speaks slowly and I understand her quite well. At the end I go up to a viewpoint and see the whole old town. I ask a man: \"Could you take a photo of me, please?\" How beautiful!",
+       "de": "Heute Vormittag gehe ich ins Prado-Museum. Es öffnet um zehn, aber um Viertel vor zehn ist die Schlange schon lang. Zum Glück habe ich die Karte im Internet gekauft. Studenten zahlen nichts, Rentner bekommen Ermäßigung. Zwischen sechs und acht Uhr abends ist der Eintritt frei, aber dann ist die Schlange noch länger.\nDrinnen darf man nicht fotografieren und nicht mit großem Rucksack hinein, also gebe ich ihn an der Garderobe ab. Ich nehme einen englischen Audioguide und verbringe drei Stunden vor Velázquez und Goya.\nAm Nachmittag fahre ich in einen Ort bei Madrid, um seine Kirche zu sehen. Ich komme um halb vier an: geschlossen. Im Ort schließt alles von zwei bis fünf. Ich warte mit einem Kaffee auf einer Terrasse, und um fünf mache ich eine Führung. Die Führerin spricht langsam, und ich verstehe sie ziemlich gut. Zum Schluss steige ich zu einem Aussichtspunkt hinauf und sehe die ganze Altstadt. Ich bitte einen Herrn: „Könnten Sie bitte ein Foto von mir machen?“ Wie schön!"
+      }
+     },
+     "notes": [
+      {
+       "id": "visit",
+       "title": {
+        "en": "Opening hours and tickets",
+        "de": "Öffnungszeiten und Eintritt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask when a place is open: ¿A qué hora abre / cierra? ¿Está abierto los lunes? Many museums close one day a week, often Monday, and some have free hours in the late afternoon or on Sunday: check the website.\n\nA ticket for a sight is una entrada (not un billete, which is for transport). Ask for discounts: ¿Hay descuento para estudiantes? Pensioners (jubilados) and children often pay less.",
+          "de": "Frag, wann ein Ort geöffnet ist: ¿A qué hora abre / cierra? ¿Está abierto los lunes? Viele Museen schließen einen Tag pro Woche, oft montags, und manche haben am späten Nachmittag oder sonntags freien Eintritt: auf der Website nachsehen.\n\nEine Eintrittskarte heißt una entrada (nicht un billete, das ist für Verkehrsmittel). Frag nach Ermäßigung: ¿Hay descuento para estudiantes? Rentner (jubilados) und Kinder zahlen oft weniger."
+         },
+         "examples": [
+          {
+           "text": "¿A qué hora cierra el museo?",
+           "reading": "",
+           "translation": {
+            "en": "What time does the museum close?",
+            "de": "Um wie viel Uhr schließt das Museum?"
+           }
+          },
+          {
+           "text": "Dos entradas, por favor. ¿Hay descuento para estudiantes?",
+           "reading": "",
+           "translation": {
+            "en": "Two tickets, please. Is there a student discount?",
+            "de": "Zwei Eintrittskarten, bitte. Gibt es eine Ermäßigung für Studenten?"
+           }
+          },
+          {
+           "text": "Los domingos por la tarde la entrada es gratis.",
+           "reading": "",
+           "translation": {
+            "en": "On Sunday afternoons entry is free.",
+            "de": "Sonntagnachmittags ist der Eintritt frei."
+           }
+          },
+          {
+           "text": "La exposición de Goya está en la primera planta.",
+           "reading": "",
+           "translation": {
+            "en": "The Goya exhibition is on the first floor.",
+            "de": "Die Goya-Ausstellung ist im ersten Stock."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: in small towns and villages, churches, shops and some sights close in the early afternoon, roughly from two to five, the hours of the siesta and of the long lunch. Plan the visit for the morning or the evening, and in summer avoid walking in the midday heat.\n\nFor popular places (the Alhambra, the Sagrada Familia) buy the entrada online, often weeks ahead; at the door there is a long cola (queue) or no tickets at all.",
+          "de": "Tipp: In Kleinstädten und Dörfern schließen Kirchen, Läden und manche Sehenswürdigkeiten am frühen Nachmittag, etwa von zwei bis fünf, zur Zeit der Siesta und des langen Mittagessens. Plane den Besuch für den Vormittag oder den Abend und lauf im Sommer nicht in der Mittagshitze herum.\n\nFür beliebte Orte (Alhambra, Sagrada Família) kaufst du die entrada online, oft Wochen im Voraus; an der Tür gibt es eine lange cola (Schlange) oder gar keine Karten mehr."
+         },
+         "examples": [
+          {
+           "text": "La iglesia está cerrada de dos a cinco.",
+           "reading": "",
+           "translation": {
+            "en": "The church is closed from two to five.",
+            "de": "Die Kirche ist von zwei bis fünf geschlossen."
+           }
+          },
+          {
+           "text": "Hay mucha cola. ¿Has comprado las entradas por internet?",
+           "reading": "",
+           "translation": {
+            "en": "There's a long queue. Have you bought the tickets online?",
+            "de": "Die Schlange ist lang. Hast du die Karten im Internet gekauft?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A ticket for a museum is…",
+          "de": "Eine Eintrittskarte fürs Museum ist…"
+         },
+         "answer": {
+          "de": "una entrada",
+          "en": "una entrada"
+         },
+         "wrong": [
+          {
+           "de": "un billete",
+           "en": "un billete"
+          },
+          {
+           "de": "una receta",
+           "en": "una receta"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In a small town at 3 pm, the church is probably…",
+          "de": "In einer Kleinstadt um 15 Uhr ist die Kirche wahrscheinlich…"
+         },
+         "answer": {
+          "de": "cerrada",
+          "en": "cerrada"
+         },
+         "wrong": [
+          {
+           "de": "abierta",
+           "en": "abierta"
+          },
+          {
+           "de": "gratis",
+           "en": "gratis"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rules",
+       "title": {
+        "en": "Photos, tours and rules",
+        "de": "Fotos, Führungen und Regeln"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Rules are often given with se: Se puede (you can), No se puede (you can't), Se prohíbe (it is forbidden). Ask: ¿Se pueden hacer fotos? ¿Se puede entrar con mochila? The answer on a sign: Prohibido hacer fotos con flash.\n\nAsking someone to take your photo: ¿Nos puede hacer una foto, por favor? (alone: ¿Me puede…?) Show the button and say Solo hay que pulsar aquí (you just press here).",
+          "de": "Regeln werden oft mit se ausgedrückt: Se puede (man darf), No se puede (man darf nicht), Se prohíbe (es ist verboten). Frag: ¿Se pueden hacer fotos? ¿Se puede entrar con mochila? Auf dem Schild: Prohibido hacer fotos con flash.\n\nJemanden bitten, dich zu fotografieren: ¿Nos puede hacer una foto, por favor? (allein: ¿Me puede…?) Zeig den Knopf und sag Solo hay que pulsar aquí (Sie müssen nur hier drücken)."
+         },
+         "examples": [
+          {
+           "text": "¿Se pueden hacer fotos dentro?",
+           "reading": "",
+           "translation": {
+            "en": "Can you take photos inside?",
+            "de": "Darf man drinnen fotografieren?"
+           }
+          },
+          {
+           "text": "¿Nos puede hacer una foto, por favor?",
+           "reading": "",
+           "translation": {
+            "en": "Could you take a photo of us, please?",
+            "de": "Könnten Sie bitte ein Foto von uns machen?"
+           }
+          },
+          {
+           "text": "No se puede entrar con mochila grande.",
+           "reading": "",
+           "translation": {
+            "en": "You can't go in with a big rucksack.",
+            "de": "Mit großem Rucksack darf man nicht hinein."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A guided tour is una visita guiada, led by un guía or una guía; an audioguía is an audio guide. Ask: ¿Hay visitas guiadas en inglés? ¿A qué hora empieza la próxima? Many old towns (el casco antiguo) have free walking tours; a tip for the guide at the end is customary there.\n\nIn a church still used for worship, cover shoulders and keep quiet, and do not visit during mass.",
+          "de": "Eine Führung heißt una visita guiada, geleitet von un guía oder una guía; eine audioguía ist ein Audioguide. Frag: ¿Hay visitas guiadas en inglés? ¿A qué hora empieza la próxima? Viele Altstädte (el casco antiguo) haben kostenlose Stadtführungen; am Ende gibt man dort dem Guide üblicherweise ein Trinkgeld.\n\nIn einer Kirche, in der noch Gottesdienst ist, bedeckt man die Schultern, ist leise und besichtigt nicht während der Messe."
+         },
+         "examples": [
+          {
+           "text": "¿Hay visitas guiadas en alemán?",
+           "reading": "",
+           "translation": {
+            "en": "Are there guided tours in German?",
+            "de": "Gibt es Führungen auf Deutsch?"
+           }
+          },
+          {
+           "text": "La visita empieza a las once en la puerta de la catedral.",
+           "reading": "",
+           "translation": {
+            "en": "The tour starts at eleven at the cathedral door.",
+            "de": "Die Führung beginnt um elf am Portal der Kathedrale."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask if photos are allowed?",
+          "de": "Wie fragst du, ob Fotos erlaubt sind?"
+         },
+         "answer": {
+          "de": "¿Se pueden hacer fotos?",
+          "en": "¿Se pueden hacer fotos?"
+         },
+         "wrong": [
+          {
+           "de": "¿Me hacen fotos?",
+           "en": "¿Me hacen fotos?"
+          },
+          {
+           "de": "¿Hay fotos?",
+           "en": "¿Hay fotos?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Una visita guiada is…",
+          "de": "Una visita guiada ist…"
+         },
+         "answer": {
+          "en": "a guided tour",
+          "de": "eine Führung"
+         },
+         "wrong": [
+          {
+           "en": "a visitor's ticket",
+           "de": "eine Besucherkarte"
+          },
+          {
+           "en": "a guidebook",
+           "de": "ein Reiseführer"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "¿A",
+        "qué",
+        "hora",
+        "abre",
+        "el",
+        "museo?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time does the museum open?",
+        "de": "Um wie viel Uhr öffnet das Museum?"
+       }
+      },
+      {
+       "tiles": [
+        "Dos",
+        "entradas,",
+        "por",
+        "favor."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Two tickets, please.",
+        "de": "Zwei Eintrittskarten, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "¿Hay",
+        "descuento",
+        "para",
+        "estudiantes?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a student discount?",
+        "de": "Gibt es Ermäßigung für Studenten?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Se",
+        "pueden",
+        "hacer",
+        "fotos?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can you take photos?",
+        "de": "Darf man fotografieren?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Nos",
+        "puede",
+        "hacer",
+        "una",
+        "foto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you take a photo of us?",
+        "de": "Könnten Sie ein Foto von uns machen?"
+       }
+      },
+      {
+       "tiles": [
+        "El",
+        "palacio",
+        "está",
+        "cerrado",
+        "los",
+        "lunes."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The palace is closed on Mondays.",
+        "de": "Der Palast ist montags geschlossen."
+       }
+      }
+     ],
+     "words": [
+      "museo",
+      {
+       "word": "entrada",
+       "meaning": {
+        "en": "(entrance) ticket",
+        "de": "Eintrittskarte"
+       }
+      },
+      "catedral",
+      "visita",
+      "guía",
+      "foto",
+      "abierto",
+      "cerrado",
+      {
+       "word": "exposición",
+       "meaning": {
+        "en": "exhibition",
+        "de": "Ausstellung"
+       }
+      },
+      "audioguía",
+      "descuento",
+      "gratis",
+      "estudiante",
+      {
+       "word": "jubilado",
+       "key": "jubilado|noun",
+       "meaning": {
+        "en": "pensioner",
+        "de": "Rentner"
+       }
+      },
+      {
+       "word": "cola",
+       "meaning": {
+        "en": "queue",
+        "de": "Schlange (Warteschlange)"
+       }
+      },
+      "mirador",
+      "casco antiguo",
+      "palacio",
+      "siesta",
+      "consigna"
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk with locals",
+      "de": "Smalltalk mit Einheimischen"
+     },
+     "grammar": [
+      "es-grammar:a1-gustar"
+     ],
+     "text": {
+      "title": "En la playa",
+      "body": "Carmen: Hola, perdona, ¿tienes hora?\nFelix: Sí, son las cinco y media.\nCarmen: Gracias. No eres de aquí, ¿verdad?\nFelix: No, soy alemán, de Múnich. Estoy de vacaciones.\nCarmen: ¡Qué bien! Yo soy Carmen, soy de aquí, de Cádiz.\nFelix: Encantado. Yo me llamo Felix.\nCarmen: Encantada. ¿Y qué tal? ¿Te gusta Cádiz?\nFelix: Me encanta. La ciudad es preciosa y la gente es muy simpática. Pero ¡qué calor hace!\nCarmen: Ya, en agosto siempre hace calor. ¿En Múnich hace frío?\nFelix: En invierno, mucho. Y llueve bastante.\nCarmen: ¿Te gusta el pescado? Aquí el pescado frito es buenísimo.\nFelix: Sí, me gusta mucho. Ayer comí en el puerto.\nCarmen: Pues tienes que probar las tortillitas de camarones. Hay un bar en mi barrio que las hace muy bien.\nFelix: ¿Cómo se llama?\nCarmen: Te lo escribo… Y si te gustan los pueblos, ve a Vejer. Es muy bonito, todo blanco.\nFelix: ¡Muchas gracias! Hablas muy rápido, pero te entiendo.\nCarmen: Perdona, perdona. ¡Que lo pases muy bien!",
+      "translation": {
+       "en": "Carmen: Hi, sorry, do you have the time?\nFelix: Yes, it's half past five.\nCarmen: Thanks. You're not from here, are you?\nFelix: No, I'm German, from Munich. I'm on holiday.\nCarmen: How nice! I'm Carmen, I'm from here, from Cádiz.\nFelix: Nice to meet you. My name's Felix.\nCarmen: Nice to meet you. So how is it going? Do you like Cádiz?\nFelix: I love it. The city is beautiful and people are very friendly. But it's so hot!\nCarmen: Yes, in August it's always hot. Is it cold in Munich?\nFelix: In winter, very. And it rains quite a lot.\nCarmen: Do you like fish? Fried fish here is delicious.\nFelix: Yes, I like it a lot. Yesterday I ate at the harbour.\nCarmen: Then you have to try the shrimp fritters. There's a bar in my neighbourhood that makes them very well.\nFelix: What's it called?\nCarmen: I'll write it down for you… And if you like small towns, go to Vejer. It's very pretty, all white.\nFelix: Thank you very much! You speak very fast, but I understand you.\nCarmen: Sorry, sorry. Have a great time!",
+       "de": "Carmen: Hallo, entschuldige, weißt du, wie spät es ist?\nFelix: Ja, halb sechs.\nCarmen: Danke. Du bist nicht von hier, oder?\nFelix: Nein, ich bin Deutscher, aus München. Ich mache Urlaub.\nCarmen: Wie schön! Ich bin Carmen, ich bin von hier, aus Cádiz.\nFelix: Freut mich. Ich heiße Felix.\nCarmen: Freut mich. Und, wie ist es? Gefällt dir Cádiz?\nFelix: Ich liebe es. Die Stadt ist wunderschön, und die Leute sind sehr nett. Aber ist das heiß!\nCarmen: Ja, im August ist es immer heiß. Ist es in München kalt?\nFelix: Im Winter sehr. Und es regnet ziemlich viel.\nCarmen: Magst du Fisch? Frittierter Fisch ist hier super.\nFelix: Ja, sehr gern. Gestern habe ich am Hafen gegessen.\nCarmen: Dann musst du die Krabbenküchlein probieren. In meinem Viertel gibt es eine Bar, die sie sehr gut macht.\nFelix: Wie heißt sie?\nCarmen: Ich schreibe es dir auf… Und wenn du kleine Orte magst, fahr nach Vejer. Sehr hübsch, ganz weiß.\nFelix: Vielen Dank! Du sprichst sehr schnell, aber ich verstehe dich.\nCarmen: Entschuldige, entschuldige. Viel Spaß noch!"
+      }
+     },
+     "notes": [
+      {
+       "id": "meeting",
+       "title": {
+        "en": "Greetings and where you're from",
+        "de": "Begrüßung und Herkunft"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Spaniards greet friends of friends with dos besos, a light kiss on each cheek, starting on the right; men usually shake hands with each other. People switch to tú very quickly, even with strangers of their age; usted is for older people and formal situations.\n\nFirst questions: ¿De dónde eres? (Where are you from?) Soy alemana, soy de Hamburgo. ¿Qué tal? (How's it going?) is the all-purpose greeting.",
+          "de": "Spanier begrüßen Freunde von Freunden mit dos besos, einem angedeuteten Kuss auf jede Wange, rechts zuerst; Männer geben sich untereinander meist die Hand. Man wechselt sehr schnell zum tú, auch bei Fremden im gleichen Alter; usted ist für Ältere und förmliche Situationen.\n\nErste Fragen: ¿De dónde eres? (Woher kommst du?) Soy alemana, soy de Hamburgo. ¿Qué tal? (Wie geht's?) ist der Allzweckgruß."
+         },
+         "examples": [
+          {
+           "text": "Hola, ¿qué tal? Soy Laura.",
+           "reading": "",
+           "translation": {
+            "en": "Hi, how's it going? I'm Laura.",
+            "de": "Hallo, wie geht's? Ich bin Laura."
+           }
+          },
+          {
+           "text": "Encantado. Yo soy Max, de Austria.",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you. I'm Max, from Austria.",
+            "de": "Freut mich. Ich bin Max, aus Österreich."
+           }
+          },
+          {
+           "text": "¿Estás aquí de vacaciones?",
+           "reading": "",
+           "translation": {
+            "en": "Are you here on holiday?",
+            "de": "Bist du im Urlaub hier?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Encantado (said by a man) and encantada (said by a woman) mean nice to meet you. Talking about the weather works here too: ¿Qué tiempo hace? (What's the weather like?) ¡Qué calor! (It's so hot!), Hace mucho frío hoy (It's very cold today). Weather takes hacer: hace calor, hace frío, hace sol. Va a llover (It's going to rain). Spaniards also love to recommend: ¿Has probado el salmorejo? (Have you tried…?) Holidays are always plural: las vacaciones, estar de vacaciones.",
+          "de": "Encantado (sagt ein Mann) und encantada (sagt eine Frau) heißen freut mich. Übers Wetter reden klappt auch hier: ¿Qué tiempo hace? (Wie ist das Wetter?) ¡Qué calor! (Was für eine Hitze!), Hace mucho frío hoy (Heute ist es sehr kalt). Wetter geht mit hacer: hace calor, hace frío, hace sol. Va a llover (Es wird regnen). Spanier geben auch gern Tipps: ¿Has probado el salmorejo? (Hast du schon … probiert?) Urlaub steht immer im Plural: las vacaciones, estar de vacaciones."
+         },
+         "examples": [
+          {
+           "text": "¡Qué calor hace hoy!",
+           "reading": "",
+           "translation": {
+            "en": "It's so hot today!",
+            "de": "Ist das heute heiß!"
+           }
+          },
+          {
+           "text": "Dicen que mañana va a llover.",
+           "reading": "",
+           "translation": {
+            "en": "They say it's going to rain tomorrow.",
+            "de": "Morgen soll es regnen."
+           }
+          },
+          {
+           "text": "¿Qué tiempo hace hoy en Sevilla? Estoy de vacaciones allí.",
+           "reading": "",
+           "translation": {
+            "en": "What's the weather like in Seville today? I'm on holiday there.",
+            "de": "Wie ist das Wetter heute in Sevilla? Ich mache dort Urlaub."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A woman says nice to meet you:",
+          "de": "Eine Frau sagt freut mich:"
+         },
+         "answer": {
+          "de": "Encantada.",
+          "en": "Encantada."
+         },
+         "wrong": [
+          {
+           "de": "Encantado.",
+           "en": "Encantado."
+          },
+          {
+           "de": "De nada.",
+           "en": "De nada."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do friends of friends usually greet each other in Spain?",
+          "de": "Wie begrüßen sich Freunde von Freunden in Spanien meistens?"
+         },
+         "answer": {
+          "en": "Two kisses on the cheeks",
+          "de": "Mit zwei Wangenküssen"
+         },
+         "wrong": [
+          {
+           "en": "A bow",
+           "de": "Mit einer Verbeugung"
+          },
+          {
+           "en": "Nothing, just a nod",
+           "de": "Gar nicht, nur ein Nicken"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "likes",
+       "title": {
+        "en": "What you like",
+        "de": "Was dir gefällt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Gustar works backwards: the thing you like is the subject. Me gusta Madrid (Madrid pleases me), me gustan las tapas (plural thing, plural verb). Ask: ¿Te gusta…? Encantar is stronger: Me encanta este pueblo (I love this town).\n\nCompliments are welcome and easy: ¡Qué bonito! (How lovely!), Es una ciudad preciosa. La gente es muy simpática (people are very friendly).",
+          "de": "Gustar funktioniert umgekehrt: Was gefällt, ist das Subjekt. Me gusta Madrid (Madrid gefällt mir), me gustan las tapas (Mehrzahl, Verb in der Mehrzahl). Frag: ¿Te gusta…? Encantar ist stärker: Me encanta este pueblo (Ich liebe diesen Ort).\n\nKomplimente kommen gut an und sind einfach: ¡Qué bonito! (Wie schön!), Es una ciudad preciosa. La gente es muy simpática (Die Leute sind sehr nett)."
+         },
+         "examples": [
+          {
+           "text": "Me gustan mucho las tapas de aquí.",
+           "reading": "",
+           "translation": {
+            "en": "I really like the tapas here.",
+            "de": "Die Tapas hier mag ich sehr."
+           }
+          },
+          {
+           "text": "¿Te gusta la playa o prefieres la montaña?",
+           "reading": "",
+           "translation": {
+            "en": "Do you like the beach or do you prefer the mountains?",
+            "de": "Magst du den Strand, oder lieber die Berge?"
+           }
+          },
+          {
+           "text": "Me encanta tu país. La gente es muy simpática.",
+           "reading": "",
+           "translation": {
+            "en": "I love your country. People are very friendly.",
+            "de": "Ich liebe dein Land. Die Leute sind sehr nett."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Topics that work: food, football, the town, holidays, family. Topics to leave for later: politics and, in some regions, the question of independence. If you do not understand, Spaniards will happily repeat: ¿Puedes repetir, por favor? Hablo un poco de español.",
+          "de": "Themen, die funktionieren: Essen, Fußball, der Ort, Urlaub, Familie. Themen für später: Politik und in manchen Regionen die Frage der Unabhängigkeit. Wenn du nichts verstehst, wiederholen Spanier gern: ¿Puedes repetir, por favor? Hablo un poco de español."
+         },
+         "examples": [
+          {
+           "text": "Hablo un poco de español. ¿Puedes hablar más despacio?",
+           "reading": "",
+           "translation": {
+            "en": "I speak a little Spanish. Can you speak more slowly?",
+            "de": "Ich spreche ein bisschen Spanisch. Kannst du langsamer sprechen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "I like the beaches here:",
+          "de": "Mir gefallen die Strände hier:"
+         },
+         "answer": {
+          "de": "Me gustan las playas de aquí.",
+          "en": "Me gustan las playas de aquí."
+         },
+         "wrong": [
+          {
+           "de": "Me gusta las playas de aquí.",
+           "en": "Me gusta las playas de aquí."
+          },
+          {
+           "de": "Yo gusto las playas de aquí.",
+           "en": "Yo gusto las playas de aquí."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which compliment means How lovely!?",
+          "de": "Welches Kompliment heißt Wie schön!?"
+         },
+         "answer": {
+          "de": "¡Qué bonito!",
+          "en": "¡Qué bonito!"
+         },
+         "wrong": [
+          {
+           "de": "¡Qué calor!",
+           "en": "¡Qué calor!"
+          },
+          {
+           "de": "¡Qué tal!",
+           "en": "¡Qué tal!"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "¿De",
+        "dónde",
+        "eres?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where are you from?",
+        "de": "Woher kommst du?"
+       }
+      },
+      {
+       "tiles": [
+        "Soy",
+        "de",
+        "Alemania,",
+        "de",
+        "Colonia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from Germany, from Cologne.",
+        "de": "Ich komme aus Deutschland, aus Köln."
+       }
+      },
+      {
+       "tiles": [
+        "Me",
+        "encanta",
+        "este",
+        "pueblo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I love this town.",
+        "de": "Ich liebe diesen Ort."
+       }
+      },
+      {
+       "tiles": [
+        "¿Te",
+        "gustan",
+        "las",
+        "tapas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you like tapas?",
+        "de": "Magst du Tapas?"
+       }
+      },
+      {
+       "tiles": [
+        "¡Qué",
+        "calor",
+        "hace",
+        "hoy!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's so hot today!",
+        "de": "Ist das heute heiß!"
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "gente",
+        "es",
+        "muy",
+        "simpática."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "People are very friendly.",
+        "de": "Die Leute sind sehr nett."
+       }
+      }
+     ],
+     "words": [
+      "calor",
+      "frío",
+      "sol",
+      "llover",
+      {
+       "word": "encantado",
+       "meaning": {
+        "en": "pleased to meet you",
+        "de": "freut mich"
+       }
+      },
+      {
+       "word": "precioso",
+       "meaning": {
+        "en": "lovely, beautiful",
+        "de": "wunderschön"
+       }
+      },
+      "bonito",
+      "simpático",
+      {
+       "word": "vacación",
+       "meaning": {
+        "en": "holidays (las vacaciones)",
+        "de": "Urlaub (las vacaciones)"
+       }
+      },
+      "playa",
+      "pueblo",
+      "país",
+      {
+       "word": "encantar",
+       "meaning": {
+        "en": "to love (me encanta)",
+        "de": "sehr gefallen (me encanta)"
+       }
+      },
+      "qué tal",
+      {
+       "word": "tiempo",
+       "meaning": {
+        "en": "weather; time",
+        "de": "Wetter; Zeit"
+       }
+      },
+      "muchas gracias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong",
+    "de": "Wenn etwas schiefgeht"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor",
+      "de": "Apotheke und Arzt"
+     },
+     "grammar": [
+      "es-grammar:a2-gustar-type-verbs"
+     ],
+     "text": {
+      "title": "En la farmacia",
+      "body": "Farmacéutica: Buenas tardes. ¿Qué le pasa?\nJulia: Buenas tardes. Me duele mucho la garganta y tengo un poco de tos.\nFarmacéutica: ¿Desde cuándo?\nJulia: Desde ayer por la noche. Creo que es por el aire acondicionado del tren.\nFarmacéutica: Es muy típico en verano. ¿Tiene fiebre?\nJulia: No, creo que no. Pero esta mañana estaba un poco mareada.\nFarmacéutica: ¿Es alérgica a algún medicamento?\nJulia: No, a ninguno.\nFarmacéutica: Entonces le doy estas pastillas para la garganta y un jarabe para la tos. Tome una pastilla cada cuatro horas y el jarabe por la noche.\nJulia: ¿Necesito receta?\nFarmacéutica: No, no hace falta. Si en tres días no está mejor o tiene fiebre, vaya al centro de salud. Está en la calle de al lado.\nJulia: ¿Con la tarjeta sanitaria europea me atienden?\nFarmacéutica: Sí, claro. Pida cita por la mañana.\nJulia: Muchas gracias. ¿Cuánto es?\nFarmacéutica: Once euros con cuarenta. ¡Que se mejore!",
+      "translation": {
+       "en": "Pharmacist: Good afternoon. What's the matter?\nJulia: Good afternoon. My throat really hurts and I have a bit of a cough.\nPharmacist: Since when?\nJulia: Since last night. I think it's from the air conditioning on the train.\nPharmacist: That's very common in summer. Do you have a temperature?\nJulia: No, I don't think so. But this morning I felt a bit dizzy.\nPharmacist: Are you allergic to any medicine?\nJulia: No, none.\nPharmacist: Then I'll give you these throat lozenges and a cough syrup. Take a lozenge every four hours and the syrup at night.\nJulia: Do I need a prescription?\nPharmacist: No, there's no need. If you're not better in three days or you have a temperature, go to the health centre. It's in the next street.\nJulia: Will they see me with the European health insurance card?\nPharmacist: Yes, of course. Ask for an appointment in the morning.\nJulia: Thank you very much. How much is it?\nPharmacist: Eleven euros forty. Get well soon!",
+       "de": "Apothekerin: Guten Tag. Was fehlt Ihnen?\nJulia: Guten Tag. Mir tut der Hals sehr weh, und ich habe etwas Husten.\nApothekerin: Seit wann?\nJulia: Seit gestern Abend. Ich glaube, es kommt von der Klimaanlage im Zug.\nApothekerin: Das ist im Sommer ganz typisch. Haben Sie Fieber?\nJulia: Nein, ich glaube nicht. Aber heute Morgen war mir etwas schwindlig.\nApothekerin: Sind Sie gegen ein Medikament allergisch?\nJulia: Nein, gegen keins.\nApothekerin: Dann gebe ich Ihnen diese Halstabletten und einen Hustensaft. Nehmen Sie alle vier Stunden eine Tablette und den Saft abends.\nJulia: Brauche ich ein Rezept?\nApothekerin: Nein, nicht nötig. Wenn es in drei Tagen nicht besser ist oder Sie Fieber bekommen, gehen Sie ins Gesundheitszentrum. Es ist in der Nebenstraße.\nJulia: Werde ich mit der Europäischen Krankenversicherungskarte behandelt?\nApothekerin: Ja, natürlich. Holen Sie sich vormittags einen Termin.\nJulia: Vielen Dank. Was macht das?\nApothekerin: Elf Euro vierzig. Gute Besserung!"
+      }
+     },
+     "notes": [
+      {
+       "id": "pharmacy",
+       "title": {
+        "en": "At the pharmacy",
+        "de": "In der Apotheke"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For small problems go first to the farmacia, marked by a green cross. Spanish pharmacists give good advice and sell many medicines without a prescription (receta): paracetamol, ibuprofeno, something for a cold (resfriado) or a cough (tos), plasters (tiritas). Antibiotics, though, are sold only with a receta. Careful: estoy constipado means I have a cold, not constipation.\n\nLocal tip: at night and on Sundays one pharmacy in each area stays open, la farmacia de guardia. Every pharmacy has the list on its door or window, and the town hall websites show it too.",
+          "de": "Bei kleinen Beschwerden gehst du zuerst in die farmacia mit dem grünen Kreuz. Spanische Apotheker beraten gut und verkaufen viele Medikamente ohne Rezept (receta): Paracetamol, Ibuprofen, etwas gegen Erkältung (resfriado) oder Husten (tos), Pflaster (tiritas). Antibiotika gibt es aber nur mit receta. Vorsicht: estoy constipado heißt ich bin erkältet, nicht verstopft.\n\nTipp: Nachts und sonntags hat in jedem Viertel eine Apotheke Notdienst, la farmacia de guardia. Jede Apotheke hängt die Liste an Tür oder Schaufenster, und auch die Websites der Gemeinden zeigen sie."
+         },
+         "examples": [
+          {
+           "text": "¿Tiene algo para el dolor de garganta?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have anything for a sore throat?",
+            "de": "Haben Sie etwas gegen Halsschmerzen?"
+           }
+          },
+          {
+           "text": "¿Necesito receta para esto?",
+           "reading": "",
+           "translation": {
+            "en": "Do I need a prescription for this?",
+            "de": "Brauche ich dafür ein Rezept?"
+           }
+          },
+          {
+           "text": "¿Dónde está la farmacia de guardia?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the duty pharmacy?",
+            "de": "Wo ist die Notdienstapotheke?"
+           }
+          },
+          {
+           "text": "¿Tiene algo para el resfriado?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have something for a cold?",
+            "de": "Haben Sie etwas gegen Erkältung?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To say what hurts, Spanish uses doler like gustar: the body part is the subject. Me duele la cabeza (my head hurts), me duelen los pies (my feet hurt). Or with tener: tengo dolor de estómago, tengo fiebre (I have a temperature), tengo tos.\n\nEstoy mareado / mareada means I feel dizzy or sick. The pharmacist will ask: ¿Desde cuándo? (Since when?) and ¿Es alérgico a algún medicamento?",
+          "de": "Was wehtut, sagt man mit doler wie mit gustar: Der Körperteil ist das Subjekt. Me duele la cabeza (mir tut der Kopf weh), me duelen los pies (mir tun die Füße weh). Oder mit tener: tengo dolor de estómago, tengo fiebre (ich habe Fieber), tengo tos.\n\nEstoy mareado / mareada heißt mir ist schwindlig oder übel. Der Apotheker fragt: ¿Desde cuándo? (Seit wann?) und ¿Es alérgico a algún medicamento?"
+         },
+         "examples": [
+          {
+           "text": "Me duele mucho la cabeza.",
+           "reading": "",
+           "translation": {
+            "en": "I have a bad headache.",
+            "de": "Ich habe starke Kopfschmerzen."
+           }
+          },
+          {
+           "text": "Me duelen los oídos desde ayer.",
+           "reading": "",
+           "translation": {
+            "en": "My ears have been hurting since yesterday.",
+            "de": "Mir tun seit gestern die Ohren weh."
+           }
+          },
+          {
+           "text": "Tengo fiebre y estoy un poco mareado.",
+           "reading": "",
+           "translation": {
+            "en": "I have a temperature and feel a bit dizzy.",
+            "de": "Ich habe Fieber und mir ist etwas schwindlig."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "My feet hurt:",
+          "de": "Mir tun die Füße weh:"
+         },
+         "answer": {
+          "de": "Me duelen los pies.",
+          "en": "Me duelen los pies."
+         },
+         "wrong": [
+          {
+           "de": "Me duele los pies.",
+           "en": "Me duele los pies."
+          },
+          {
+           "de": "Yo duelo los pies.",
+           "en": "Yo duelo los pies."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "At 11 pm on a Sunday you need medicine. You look for…",
+          "de": "Sonntag, 23 Uhr, du brauchst ein Medikament. Du suchst…"
+         },
+         "answer": {
+          "de": "la farmacia de guardia",
+          "en": "la farmacia de guardia"
+         },
+         "wrong": [
+          {
+           "de": "el centro comercial",
+           "en": "el centro comercial"
+          },
+          {
+           "de": "la comisaría",
+           "en": "la comisaría"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Una receta at the pharmacy is…",
+          "de": "Una receta in der Apotheke ist…"
+         },
+         "answer": {
+          "en": "a prescription",
+          "de": "ein Rezept vom Arzt"
+         },
+         "wrong": [
+          {
+           "en": "a recipe",
+           "de": "ein Kochrezept"
+          },
+          {
+           "en": "a receipt",
+           "de": "ein Kassenbon"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "Seeing a doctor",
+        "de": "Zum Arzt gehen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For a doctor go to a centro de salud (local health centre) and ask for una cita (an appointment), or to urgencias (A&E) in a hospital when it cannot wait. For a real emergency call 112.\n\nInsurance (el seguro): EU visitors bring the European Health Insurance Card, the tarjeta sanitaria europea (UK visitors the GHIC), which covers necessary care in the public system. Private clinics, common in tourist areas, accept neither card and charge you; your travel insurance may pay you back: keep every factura.",
+          "de": "Zum Arzt gehst du ins centro de salud (Gesundheitszentrum) und bittest um una cita (einen Termin), oder in die urgencias (Notaufnahme) eines Krankenhauses, wenn es nicht warten kann. Im echten Notfall wählst du die 112.\n\nVersicherung (el seguro): EU-Besucher bringen die Europäische Krankenversicherungskarte mit, die tarjeta sanitaria europea (bei gesetzlich Versicherten die Rückseite der Krankenkassenkarte); sie deckt nötige Behandlungen im öffentlichen System. Privatkliniken, in Urlaubsorten häufig, nehmen die Karte nicht an und stellen dir eine Rechnung; die Reiseversicherung erstattet sie vielleicht: Heb jede factura auf."
+         },
+         "examples": [
+          {
+           "text": "Quería una cita con el médico, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like an appointment with the doctor, please.",
+            "de": "Ich hätte gern einen Arzttermin, bitte."
+           }
+          },
+          {
+           "text": "Tengo la tarjeta sanitaria europea.",
+           "reading": "",
+           "translation": {
+            "en": "I have the European health insurance card.",
+            "de": "Ich habe die Europäische Krankenversicherungskarte."
+           }
+          },
+          {
+           "text": "¿Dónde están las urgencias del hospital?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the hospital's A&E department?",
+            "de": "Wo ist die Notaufnahme des Krankenhauses?"
+           }
+          },
+          {
+           "text": "Tengo un seguro de viaje privado.",
+           "reading": "",
+           "translation": {
+            "en": "I have private travel insurance.",
+            "de": "Ich habe eine private Reiseversicherung."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The doctor asks ¿Qué le pasa? (What's the matter?) and ¿Dónde le duele? (Where does it hurt?) with usted. Answer with the body part: aquí, en el estómago. You get a receta for the pharmacy; ask how to take it: ¿Cuántas pastillas al día? (How many tablets a day?)",
+          "de": "Der Arzt fragt ¿Qué le pasa? (Was fehlt Ihnen?) und ¿Dónde le duele? (Wo tut es weh?), mit usted. Antworte mit dem Körperteil: aquí, en el estómago. Du bekommst eine receta für die Apotheke; frag, wie du es nimmst: ¿Cuántas pastillas al día? (Wie viele Tabletten am Tag?)"
+         },
+         "examples": [
+          {
+           "text": "¿Qué le pasa? — Me duele el estómago desde anoche.",
+           "reading": "",
+           "translation": {
+            "en": "What's the matter? — My stomach has hurt since last night.",
+            "de": "Was fehlt Ihnen? — Mir tut seit gestern Abend der Magen weh."
+           }
+          },
+          {
+           "text": "Tome una pastilla cada ocho horas.",
+           "reading": "",
+           "translation": {
+            "en": "Take one tablet every eight hours.",
+            "de": "Nehmen Sie alle acht Stunden eine Tablette."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The emergency number in Spain (and the EU):",
+          "de": "Die Notrufnummer in Spanien (und der EU):"
+         },
+         "answer": {
+          "de": "112",
+          "en": "112"
+         },
+         "wrong": [
+          {
+           "de": "911",
+           "en": "911"
+          },
+          {
+           "de": "110",
+           "en": "110"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Una cita at the centro de salud is…",
+          "de": "Una cita im centro de salud ist…"
+         },
+         "answer": {
+          "en": "an appointment",
+          "de": "ein Termin"
+         },
+         "wrong": [
+          {
+           "en": "a quotation",
+           "de": "ein Zitat"
+          },
+          {
+           "en": "a bill",
+           "de": "eine Rechnung"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Me",
+        "duele",
+        "la",
+        "cabeza."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a headache.",
+        "de": "Ich habe Kopfschmerzen."
+       }
+      },
+      {
+       "tiles": [
+        "¿Tiene",
+        "algo",
+        "para",
+        "la",
+        "tos?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have anything for a cough?",
+        "de": "Haben Sie etwas gegen Husten?"
+       }
+      },
+      {
+       "tiles": [
+        "Tengo",
+        "fiebre",
+        "desde",
+        "ayer."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've had a temperature since yesterday.",
+        "de": "Ich habe seit gestern Fieber."
+       }
+      },
+      {
+       "tiles": [
+        "¿Necesito",
+        "receta",
+        "para",
+        "esto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do I need a prescription for this?",
+        "de": "Brauche ich dafür ein Rezept?"
+       }
+      },
+      {
+       "tiles": [
+        "Quería",
+        "una",
+        "cita",
+        "con",
+        "el",
+        "médico."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like an appointment with the doctor.",
+        "de": "Ich hätte gern einen Arzttermin."
+       }
+      },
+      {
+       "tiles": [
+        "¿Cuántas",
+        "pastillas",
+        "tomo",
+        "al",
+        "día?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How many tablets do I take a day?",
+        "de": "Wie viele Tabletten nehme ich am Tag?"
+       }
+      }
+     ],
+     "words": [
+      "farmacia",
+      "médico",
+      "receta",
+      "pastilla",
+      "dolor",
+      "fiebre",
+      "tos",
+      {
+       "word": "seguro",
+       "key": "seguro|noun",
+       "meaning": {
+        "en": "(health) insurance",
+        "de": "Versicherung"
+       }
+      },
+      "centro de salud",
+      "urgencias",
+      "cabeza",
+      "estómago",
+      "garganta",
+      "doler",
+      {
+       "word": "resfriado",
+       "key": "resfriado|noun",
+       "meaning": {
+        "en": "a cold",
+        "de": "Erkältung"
+       }
+      },
+      "mareado",
+      "tirita",
+      "hospital",
+      "jarabe",
+      {
+       "word": "cita",
+       "meaning": {
+        "en": "appointment",
+        "de": "Termin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies",
+      "de": "Verlorenes und Notfälle"
+     },
+     "grammar": [
+      "es-grammar:a1-preterito-perfecto"
+     ],
+     "text": {
+      "title": "En la comisaría",
+      "body": "Policía: Buenos días. ¿Qué le ha pasado?\nBen: Buenos días. Me han robado la cartera y el móvil.\nPolicía: ¿Dónde ha sido?\nBen: En el metro, en la línea uno, hace una hora. Había mucha gente.\nPolicía: Seguramente han sido carteristas. ¿Qué había en la cartera?\nBen: Unos ochenta euros, dos tarjetas y el carné de conducir. El pasaporte no, porque lo he dejado en el hotel.\nPolicía: Menos mal. ¿Ha llamado ya al banco?\nBen: Sí, he bloqueado las tarjetas desde el ordenador del hotel.\nPolicía: Muy bien. Ahora vamos a poner la denuncia. ¿Nombre y apellidos?\nBen: Ben Hoffmann. Soy alemán.\nPolicía: ¿Y su dirección en España?\nBen: Hotel Sol, en la calle Arenal.\nPolicía: ¿Cómo es el móvil?\nBen: Es negro, con una funda azul.\nPolicía: Bien. Firme aquí, por favor. Esta es su copia de la denuncia; la necesita para el seguro. Y si encontramos algo, le llamamos al hotel.\nBen: Muchas gracias por su ayuda.\nPolicía: De nada. Y tenga cuidado en el metro.",
+      "translation": {
+       "en": "Police officer: Good morning. What has happened to you?\nBen: Good morning. My wallet and my phone have been stolen.\nOfficer: Where was it?\nBen: On the metro, on line one, an hour ago. It was very crowded.\nOfficer: Pickpockets, probably. What was in the wallet?\nBen: About eighty euros, two cards and my driving licence. Not my passport, because I left it at the hotel.\nOfficer: Just as well. Have you called the bank yet?\nBen: Yes, I've blocked the cards from the hotel computer.\nOfficer: Very good. Now let's write the report. First name and surnames?\nBen: Ben Hoffmann. I'm German.\nOfficer: And your address in Spain?\nBen: Hotel Sol, on Calle Arenal.\nOfficer: What does the phone look like?\nBen: It's black, with a blue case.\nOfficer: Fine. Sign here, please. This is your copy of the report; you need it for the insurance. And if we find anything, we'll call you at the hotel.\nBen: Thank you very much for your help.\nOfficer: You're welcome. And be careful on the metro.",
+       "de": "Polizistin: Guten Morgen. Was ist Ihnen passiert?\nBen: Guten Morgen. Mir wurden die Brieftasche und das Handy gestohlen.\nPolizistin: Wo war das?\nBen: In der U-Bahn, Linie eins, vor einer Stunde. Es war sehr voll.\nPolizistin: Sicher Taschendiebe. Was war in der Brieftasche?\nBen: Etwa achtzig Euro, zwei Karten und der Führerschein. Der Pass nicht, den habe ich im Hotel gelassen.\nPolizistin: Zum Glück. Haben Sie schon die Bank angerufen?\nBen: Ja, ich habe die Karten vom Hotelcomputer aus gesperrt.\nPolizistin: Sehr gut. Jetzt nehmen wir die Anzeige auf. Vor- und Nachnamen?\nBen: Ben Hoffmann. Ich bin Deutscher.\nPolizistin: Und Ihre Adresse in Spanien?\nBen: Hotel Sol, in der Calle Arenal.\nPolizistin: Wie sieht das Handy aus?\nBen: Schwarz, mit einer blauen Hülle.\nPolizistin: Gut. Unterschreiben Sie bitte hier. Das ist Ihre Kopie der Anzeige; die brauchen Sie für die Versicherung. Und wenn wir etwas finden, rufen wir Sie im Hotel an.\nBen: Vielen Dank für Ihre Hilfe.\nPolizistin: Gern geschehen. Und passen Sie in der U-Bahn auf."
+      }
+     },
+     "notes": [
+      {
+       "id": "emergency",
+       "title": {
+        "en": "Emergencies: 112",
+        "de": "Notfälle: 112"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The number for every emergency in Spain is 112: ambulance, fire brigade (bomberos), police. The operators speak English and often other languages too. Say first where you are, then what happened. On signs you read: En caso de emergencia, llame al 112.\n\nShout ¡Socorro! (Help!) when you need help at once, or ¡Ayuda, por favor! For a fire: ¡Fuego! Call an ambulance: ¡Llamen a una ambulancia! If someone grabs your bag: ¡Al ladrón! (Stop thief!)",
+          "de": "Die Nummer für jeden Notfall in Spanien ist die 112: Krankenwagen, Feuerwehr (bomberos), Polizei. Die Leitstelle spricht Englisch und oft weitere Sprachen. Sag zuerst, wo du bist, dann, was passiert ist. Auf Schildern steht: En caso de emergencia, llame al 112.\n\nRuf ¡Socorro! (Hilfe!), wenn du sofort Hilfe brauchst, oder ¡Ayuda, por favor! Bei Feuer: ¡Fuego! Einen Krankenwagen rufen: ¡Llamen a una ambulancia! Wenn dir jemand die Tasche entreißt: ¡Al ladrón! (Haltet den Dieb!)"
+         },
+         "examples": [
+          {
+           "text": "Ha habido un accidente en la calle Mayor.",
+           "reading": "",
+           "translation": {
+            "en": "There has been an accident in the Calle Mayor.",
+            "de": "In der Calle Mayor ist ein Unfall passiert."
+           }
+          },
+          {
+           "text": "¡Llamen a una ambulancia, por favor!",
+           "reading": "",
+           "translation": {
+            "en": "Call an ambulance, please!",
+            "de": "Rufen Sie bitte einen Krankenwagen!"
+           }
+          },
+          {
+           "text": "Estoy en la plaza de España, al lado del hotel.",
+           "reading": "",
+           "translation": {
+            "en": "I'm in the Plaza de España, next to the hotel.",
+            "de": "Ich bin auf der Plaza de España, neben dem Hotel."
+           }
+          },
+          {
+           "text": "¡Socorro! ¡Al ladrón!",
+           "reading": "",
+           "translation": {
+            "en": "Help! Stop thief!",
+            "de": "Hilfe! Haltet den Dieb!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Spain's police: the Policía Nacional (091) in cities, the Guardia Civil (062) in the countryside and on roads, and the local police (Policía Local or Municipal, 092). Any of them helps you, and 112 puts you through to the right one. In Catalonia the Mossos d'Esquadra and in the Basque Country the Ertzaintza take your report.\n\nLocal tip: pickpockets (carteristas) work in the metro, on crowded squares and on terraces. Keep your phone off the table and your bag closed and in front of you.",
+          "de": "Spaniens Polizei: die Policía Nacional (091) in den Städten, die Guardia Civil (062) auf dem Land und auf den Straßen und die Ortspolizei (Policía Local oder Municipal, 092). Jede hilft dir, und die 112 verbindet dich mit der richtigen. In Katalonien nehmen die Mossos d'Esquadra, im Baskenland die Ertzaintza die Anzeige auf.\n\nTipp: Taschendiebe (carteristas) arbeiten in der U-Bahn, auf vollen Plätzen und auf Terrassen. Lass das Handy nicht auf dem Tisch liegen und trag die Tasche geschlossen vor dem Körper."
+         },
+         "examples": [
+          {
+           "text": "¡Cuidado con los carteristas en el metro!",
+           "reading": "",
+           "translation": {
+            "en": "Watch out for pickpockets on the metro!",
+            "de": "Vorsicht vor Taschendieben in der U-Bahn!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You shout for help at once:",
+          "de": "Du rufst sofort um Hilfe:"
+         },
+         "answer": {
+          "de": "¡Socorro!",
+          "en": "¡Socorro!"
+         },
+         "wrong": [
+          {
+           "de": "¡Salud!",
+           "en": "¡Salud!"
+          },
+          {
+           "de": "¡Vale!",
+           "en": "¡Vale!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say first when you call 112?",
+          "de": "Was sagst du zuerst, wenn du die 112 anrufst?"
+         },
+         "answer": {
+          "en": "Where you are",
+          "de": "Wo du bist"
+         },
+         "wrong": [
+          {
+           "en": "Your date of birth",
+           "de": "Dein Geburtsdatum"
+          },
+          {
+           "en": "Your hotel's price",
+           "de": "Den Preis deines Hotels"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "report",
+       "title": {
+        "en": "Reporting a theft or a loss",
+        "de": "Einen Diebstahl oder Verlust melden"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For something that just happened, Spain uses the pretérito perfecto: he perdido (I have lost), me han robado (someone has stolen from me). Me han robado la cartera (my wallet has been stolen). He perdido el pasaporte.\n\nFor insurance you need a police report, una denuncia (for a theft, una denuncia por robo). You make it at the comisaría (police station), or start it online or by phone and sign it at the station. Forms ask for nombre and apellidos (Spaniards have two surnames); just give yours.",
+          "de": "Für etwas gerade Geschehenes nimmt man in Spanien das pretérito perfecto: he perdido (ich habe verloren), me han robado (man hat mir gestohlen). Me han robado la cartera (Mir wurde die Brieftasche gestohlen). He perdido el pasaporte.\n\nFür die Versicherung brauchst du eine Anzeige, una denuncia (bei Diebstahl una denuncia por robo). Du erstattest sie auf der comisaría (Polizeiwache) oder beginnst sie online oder telefonisch und unterschreibst auf der Wache. Formulare fragen nach nombre und apellidos (Spanier haben zwei Nachnamen); du nennst einfach deinen Nachnamen."
+         },
+         "examples": [
+          {
+           "text": "Me han robado el móvil en el metro.",
+           "reading": "",
+           "translation": {
+            "en": "My phone has been stolen on the metro.",
+            "de": "Mir wurde in der U-Bahn das Handy gestohlen."
+           }
+          },
+          {
+           "text": "Quiero poner una denuncia.",
+           "reading": "",
+           "translation": {
+            "en": "I want to report it to the police.",
+            "de": "Ich möchte Anzeige erstatten."
+           }
+          },
+          {
+           "text": "He perdido el bolso. Es negro y pequeño.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my bag. It's small and black.",
+            "de": "Ich habe meine Tasche verloren. Sie ist schwarz und klein."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A lost passport or identity card (Spaniards call theirs the DNI): report it to the police, then go to your country's consulado or embajada (in Madrid) for an emergency travel document. Bring the denuncia and a photo.\n\nThings left in a taxi or on a bus often reach the lost-property office, the oficina de objetos perdidos of the town hall. Ask there: ¿Han encontrado un bolso negro?",
+          "de": "Pass oder Ausweis verloren (Spanier sagen zu ihrem DNI): Melde es der Polizei und geh dann zum consulado (Konsulat) oder zur embajada (Botschaft, in Madrid) deines Landes, um ein Notreisedokument zu bekommen. Bring die denuncia und ein Foto mit.\n\nWas im Taxi oder Bus liegen bleibt, landet oft im Fundbüro der Stadt, der oficina de objetos perdidos. Frag dort: ¿Han encontrado un bolso negro?"
+         },
+         "examples": [
+          {
+           "text": "¿Dónde está el consulado de Alemania?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the German consulate?",
+            "de": "Wo ist das deutsche Konsulat?"
+           }
+          },
+          {
+           "text": "¿Han encontrado una cartera marrón?",
+           "reading": "",
+           "translation": {
+            "en": "Have you found a brown wallet?",
+            "de": "Haben Sie eine braune Brieftasche gefunden?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "I've lost my passport (just now):",
+          "de": "Ich habe meinen Pass verloren (gerade eben):"
+         },
+         "answer": {
+          "de": "He perdido el pasaporte.",
+          "en": "He perdido el pasaporte."
+         },
+         "wrong": [
+          {
+           "de": "Perdo el pasaporte.",
+           "en": "Perdo el pasaporte."
+          },
+          {
+           "de": "Ha perdido el pasaporte yo.",
+           "en": "Ha perdido el pasaporte yo."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Una denuncia is…",
+          "de": "Una denuncia ist…"
+         },
+         "answer": {
+          "en": "a police report",
+          "de": "eine Anzeige bei der Polizei"
+         },
+         "wrong": [
+          {
+           "en": "a fine",
+           "de": "ein Bußgeld"
+          },
+          {
+           "en": "a lost-property office",
+           "de": "ein Fundbüro"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who gives you an emergency travel document?",
+          "de": "Wer stellt dir ein Notreisedokument aus?"
+         },
+         "answer": {
+          "en": "Your consulate or embassy",
+          "de": "Dein Konsulat oder deine Botschaft"
+         },
+         "wrong": [
+          {
+           "en": "The hotel",
+           "de": "Das Hotel"
+          },
+          {
+           "en": "The pharmacy",
+           "de": "Die Apotheke"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Me",
+        "han",
+        "robado",
+        "la",
+        "cartera."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My wallet has been stolen.",
+        "de": "Mir wurde die Brieftasche gestohlen."
+       }
+      },
+      {
+       "tiles": [
+        "He",
+        "perdido",
+        "el",
+        "pasaporte."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've lost my passport.",
+        "de": "Ich habe meinen Pass verloren."
+       }
+      },
+      {
+       "tiles": [
+        "Quiero",
+        "poner",
+        "una",
+        "denuncia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I want to report it to the police.",
+        "de": "Ich möchte Anzeige erstatten."
+       }
+      },
+      {
+       "tiles": [
+        "¿Dónde",
+        "está",
+        "la",
+        "comisaría?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the police station?",
+        "de": "Wo ist die Polizeiwache?"
+       }
+      },
+      {
+       "tiles": [
+        "Ha",
+        "habido",
+        "un",
+        "accidente."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "There has been an accident.",
+        "de": "Es hat einen Unfall gegeben."
+       }
+      },
+      {
+       "tiles": [
+        "¡Llamen",
+        "a",
+        "una",
+        "ambulancia!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Call an ambulance!",
+        "de": "Rufen Sie einen Krankenwagen!"
+       }
+      }
+     ],
+     "words": [
+      "policía",
+      "comisaría",
+      "denuncia",
+      "robar",
+      "perder",
+      "cartera",
+      {
+       "word": "bolso",
+       "meaning": {
+        "en": "handbag",
+        "de": "Handtasche"
+       }
+      },
+      {
+       "word": "ladrón",
+       "key": "ladrón|noun",
+       "meaning": {
+        "en": "thief",
+        "de": "Dieb"
+       }
+      },
+      "emergencia",
+      "ayuda",
+      {
+       "word": "socorro",
+       "key": "socorro|interjection",
+       "meaning": {
+        "en": "help!",
+        "de": "Hilfe!"
+       }
+      },
+      "ambulancia",
+      "bombero",
+      "consulado",
+      "embajada",
+      "carterista",
+      "accidente",
+      "robo",
+      "DNI",
+      "apellido"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet",
+      "de": "Telefon und Internet"
+     },
+     "grammar": [
+      "es-grammar:a1-stem-o-ue"
+     ],
+     "text": {
+      "title": "Una llamada al hotel",
+      "body": "Recepción: Hotel Mirador, ¿dígame?\nNora: Hola, buenas noches. Me llamo Nora Klein y tengo una reserva para esta noche.\nRecepción: Sí, señora Klein, la tengo aquí. ¿Hay algún problema?\nNora: Mi tren lleva retraso y voy a llegar sobre las doce. ¿Puedo hacer el check-in tan tarde?\nRecepción: No se preocupe, la recepción está abierta toda la noche.\nNora: Perfecto. Otra pregunta: ¿me puede pedir un taxi para que me recoja en la estación?\nRecepción: Mejor coja uno en la parada de taxis, delante de la estación. Siempre hay.\nNora: Vale. Una cosa más: casi no tengo batería. Si me quedo sin batería, ¿cómo llego al hotel?\nRecepción: Le mando la dirección por mensaje ahora mismo. ¿Es este su número, el seiscientos cuarenta y nueve…?\nNora: Sí, ese es. Perdone, se corta un poco… ¿Me oye?\nRecepción: Sí, ahora la oigo bien. Y en la habitación tiene un enchufe al lado de la cama y wifi gratis. La contraseña está en la llave.\nNora: Estupendo. Muchas gracias, hasta luego.\nRecepción: A usted. Buen viaje.",
+      "translation": {
+       "en": "Reception: Hotel Mirador, hello?\nNora: Hello, good evening. My name is Nora Klein and I have a booking for tonight.\nReception: Yes, Ms Klein, I have it here. Is there a problem?\nNora: My train is delayed and I'll arrive around midnight. Can I check in so late?\nReception: Don't worry, reception is open all night.\nNora: Perfect. Another question: can you order me a taxi to pick me up at the station?\nReception: It's better to take one at the taxi rank in front of the station. There always are some.\nNora: OK. One more thing: my battery is almost dead. If my battery dies, how do I get to the hotel?\nReception: I'll send you the address by message right now. Is this your number, six, four, nine…?\nNora: Yes, that's it. Sorry, you're breaking up a bit… Can you hear me?\nReception: Yes, now I can hear you well. And in the room you have a socket next to the bed and free Wi-Fi. The password is on the key.\nNora: Great. Thank you very much, see you later.\nReception: Thank you. Have a good trip.",
+       "de": "Rezeption: Hotel Mirador, guten Abend.\nNora: Hallo, guten Abend. Ich heiße Nora Klein und habe eine Reservierung für heute Nacht.\nRezeption: Ja, Frau Klein, ich habe sie hier. Gibt es ein Problem?\nNora: Mein Zug hat Verspätung, und ich komme gegen zwölf an. Kann ich so spät einchecken?\nRezeption: Keine Sorge, die Rezeption ist die ganze Nacht besetzt.\nNora: Perfekt. Noch eine Frage: Können Sie mir ein Taxi bestellen, das mich am Bahnhof abholt?\nRezeption: Nehmen Sie lieber eins am Taxistand vor dem Bahnhof. Da stehen immer welche.\nNora: Gut. Noch etwas: Mein Akku ist fast leer. Wenn mein Akku leer ist, wie komme ich zum Hotel?\nRezeption: Ich schicke Ihnen die Adresse sofort per Nachricht. Ist das Ihre Nummer, sechs, vier, neun…?\nNora: Ja, genau. Entschuldigung, die Verbindung bricht etwas ab… Hören Sie mich?\nRezeption: Ja, jetzt höre ich Sie gut. Im Zimmer haben Sie eine Steckdose neben dem Bett und kostenloses WLAN. Das Passwort steht auf der Schlüsselkarte.\nNora: Wunderbar. Vielen Dank, bis später.\nRezeption: Ich danke Ihnen. Gute Reise."
+      }
+     },
+     "notes": [
+      {
+       "id": "online",
+       "title": {
+        "en": "SIM card, Wi-Fi and charging",
+        "de": "SIM-Karte, WLAN und Aufladen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Inside the EU your own phone plan works in Spain at no extra cost (no roaming charges; Spaniards say el roaming, officially itinerancia). From outside the EU, a Spanish prepaid SIM, or an eSIM bought online before the trip, is cheap; for a SIM in a shop you need your passport, and when your saldo (credit) runs out you top it up (recargar) in the shop or the app.\n\nWi-Fi is wifi in Spanish, pronounced like güifi. Cafés and hotels give the contraseña (password) if you ask: ¿Cuál es la contraseña del wifi?",
+          "de": "Innerhalb der EU funktioniert dein eigener Tarif in Spanien ohne Aufpreis (keine Roaming-Gebühren; Spanier sagen el roaming, amtlich itinerancia). Von außerhalb der EU ist eine spanische Prepaid-SIM oder eine vor der Reise online gekaufte eSIM günstig; für eine SIM im Laden brauchst du den Pass, und ist dein saldo (Guthaben) aufgebraucht, lädst du sie im Laden oder in der App auf (recargar).\n\nWLAN heißt auf Spanisch wifi, ausgesprochen etwa güifi. Cafés und Hotels geben dir die contraseña (Passwort), wenn du fragst: ¿Cuál es la contraseña del wifi?"
+         },
+         "examples": [
+          {
+           "text": "¿Cuál es la contraseña del wifi?",
+           "reading": "",
+           "translation": {
+            "en": "What's the Wi-Fi password?",
+            "de": "Wie ist das WLAN-Passwort?"
+           }
+          },
+          {
+           "text": "Quería una tarjeta SIM con datos.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a SIM card with data.",
+            "de": "Ich hätte gern eine SIM-Karte mit Datenvolumen."
+           }
+          },
+          {
+           "text": "No tengo cobertura aquí.",
+           "reading": "",
+           "translation": {
+            "en": "I have no signal here.",
+            "de": "Ich habe hier keinen Empfang."
+           }
+          },
+          {
+           "text": "No puedo conectarme al wifi.",
+           "reading": "",
+           "translation": {
+            "en": "I can't connect to the Wi-Fi.",
+            "de": "Ich komme nicht ins WLAN."
+           }
+          },
+          {
+           "text": "Quiero recargar diez euros, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to top up ten euros, please.",
+            "de": "Ich möchte bitte zehn Euro aufladen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Poder is the verb for asking permission, and it changes its stem: puedo, puedes, puede, but podemos and podéis. ¿Puedo cargar el móvil aquí? (Can I charge my phone here?) ¿Me puedes dejar tu cargador? (Can you lend me your charger?)\n\nSpain uses the European two-pin plug (enchufe), so phones from the EU need no adapter. A flat battery: Me he quedado sin batería.",
+          "de": "Poder ist das Verb, um Erlaubnis zu bitten, und es ändert seinen Stamm: puedo, puedes, puede, aber podemos und podéis. ¿Puedo cargar el móvil aquí? (Kann ich das Handy hier aufladen?) ¿Me puedes dejar tu cargador? (Kannst du mir dein Ladegerät leihen?)\n\nSpanien hat den europäischen Stecker (enchufe), Handys aus der EU brauchen also keinen Adapter. Akku leer: Me he quedado sin batería."
+         },
+         "examples": [
+          {
+           "text": "¿Puedo cargar el móvil aquí? Hay un enchufe.",
+           "reading": "",
+           "translation": {
+            "en": "Can I charge my phone here? There's a socket.",
+            "de": "Kann ich das Handy hier aufladen? Da ist eine Steckdose."
+           }
+          },
+          {
+           "text": "Me he quedado sin batería.",
+           "reading": "",
+           "translation": {
+            "en": "My battery has died.",
+            "de": "Mein Akku ist leer."
+           }
+          },
+          {
+           "text": "¿Podemos usar el wifi del hotel?",
+           "reading": "",
+           "translation": {
+            "en": "Can we use the hotel Wi-Fi?",
+            "de": "Können wir das WLAN des Hotels benutzen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Can I charge my phone?",
+          "de": "Kann ich mein Handy aufladen?"
+         },
+         "answer": {
+          "de": "¿Puedo cargar el móvil?",
+          "en": "¿Puedo cargar el móvil?"
+         },
+         "wrong": [
+          {
+           "de": "¿Podo cargar el móvil?",
+           "en": "¿Podo cargar el móvil?"
+          },
+          {
+           "de": "¿Pueda cargar el móvil?",
+           "en": "¿Pueda cargar el móvil?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does an EU visitor pay for roaming in Spain?",
+          "de": "Was zahlt ein EU-Besucher in Spanien fürs Roaming?"
+         },
+         "answer": {
+          "en": "Nothing extra",
+          "de": "Nichts extra"
+         },
+         "wrong": [
+          {
+           "en": "A daily fee",
+           "de": "Eine Tagesgebühr"
+          },
+          {
+           "en": "Double the price",
+           "de": "Den doppelten Preis"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calling",
+       "title": {
+        "en": "Calling a hotel or a taxi",
+        "de": "Hotel oder Taxi anrufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Spaniards answer the phone with ¿Sí?, ¿Dígame? or Hola. Say who you are and what you want: Hola, buenas tardes. Llamo por la reserva de esta noche (I'm calling about tonight's booking).\n\nPhone numbers are said in pairs or threes: 91 234 56 78 is noventa y uno, doscientos treinta y cuatro, cincuenta y seis, setenta y ocho. Ask: ¿Me lo puede repetir más despacio? On hold you hear No cuelgue (don't hang up): colgar is to hang up.",
+          "de": "Spanier melden sich am Telefon mit ¿Sí?, ¿Dígame? oder Hola. Sag, wer du bist und was du willst: Hola, buenas tardes. Llamo por la reserva de esta noche (Ich rufe wegen der Reservierung für heute Abend an).\n\nTelefonnummern sagt man in Zweier- oder Dreiergruppen: 91 234 56 78 ist noventa y uno, doscientos treinta y cuatro, cincuenta y seis, setenta y ocho. Frag: ¿Me lo puede repetir más despacio? In der Warteschleife hörst du No cuelgue (Legen Sie nicht auf): colgar heißt auflegen."
+         },
+         "examples": [
+          {
+           "text": "Hola, buenas tardes. Llamo por la reserva de esta noche.",
+           "reading": "",
+           "translation": {
+            "en": "Hello, good afternoon. I'm calling about tonight's booking.",
+            "de": "Hallo, guten Tag. Ich rufe wegen der Reservierung für heute Abend an."
+           }
+          },
+          {
+           "text": "Vamos a llegar tarde, sobre las once.",
+           "reading": "",
+           "translation": {
+            "en": "We're going to arrive late, around eleven.",
+            "de": "Wir kommen spät an, gegen elf."
+           }
+          },
+          {
+           "text": "¿Me lo puede repetir más despacio?",
+           "reading": "",
+           "translation": {
+            "en": "Could you repeat that more slowly?",
+            "de": "Können Sie das langsamer wiederholen?"
+           }
+          },
+          {
+           "text": "Perdone, tengo que colgar.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I have to hang up.",
+            "de": "Entschuldigung, ich muss auflegen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To call a taxi, give the address where it should pick you up and your name: ¿Me puede mandar un taxi a la calle Goya, número doce? A nombre de Weber. Many towns have a taxi aplicación too. If the line breaks up: Perdone, se corta (you're breaking up). Te mando un mensaje means I'll text you; Spaniards use WhatsApp for almost everything, even with hotels and flat owners.",
+          "de": "Für ein Taxi nennst du die Adresse, wo es dich abholen soll, und deinen Namen: ¿Me puede mandar un taxi a la calle Goya, número doce? A nombre de Weber. Viele Städte haben auch eine Taxi-aplicación (App). Wenn die Verbindung abbricht: Perdone, se corta. Te mando un mensaje heißt ich schreibe dir; Spanier nutzen WhatsApp für fast alles, auch mit Hotels und Vermietern."
+         },
+         "examples": [
+          {
+           "text": "¿Me puede mandar un taxi a la calle Goya, número doce?",
+           "reading": "",
+           "translation": {
+            "en": "Could you send a taxi to Calle Goya, number twelve?",
+            "de": "Können Sie mir ein Taxi in die Calle Goya, Nummer zwölf, schicken?"
+           }
+          },
+          {
+           "text": "Perdone, no le oigo bien, se corta.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I can't hear you well, you're breaking up.",
+            "de": "Entschuldigung, ich höre Sie schlecht, die Verbindung bricht ab."
+           }
+          },
+          {
+           "text": "¿Hay una aplicación para pedir un taxi?",
+           "reading": "",
+           "translation": {
+            "en": "Is there an app to order a taxi?",
+            "de": "Gibt es eine App, um ein Taxi zu bestellen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A Spaniard answers the phone. You might hear…",
+          "de": "Ein Spanier geht ans Telefon. Du hörst vielleicht…"
+         },
+         "answer": {
+          "de": "¿Dígame?",
+          "en": "¿Dígame?"
+         },
+         "wrong": [
+          {
+           "de": "¿Qué tal?",
+           "en": "¿Qué tal?"
+          },
+          {
+           "de": "¿Me pones?",
+           "en": "¿Me pones?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Te mando un mensaje means…",
+          "de": "Te mando un mensaje heißt…"
+         },
+         "answer": {
+          "en": "I'll send you a message",
+          "de": "Ich schicke dir eine Nachricht"
+         },
+         "wrong": [
+          {
+           "en": "I'll call you back",
+           "de": "Ich rufe dich zurück"
+          },
+          {
+           "en": "Send me your number",
+           "de": "Schick mir deine Nummer"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "¿Cuál",
+        "es",
+        "la",
+        "contraseña",
+        "del",
+        "wifi?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What's the Wi-Fi password?",
+        "de": "Wie ist das WLAN-Passwort?"
+       }
+      },
+      {
+       "tiles": [
+        "¿Puedo",
+        "cargar",
+        "el",
+        "móvil",
+        "aquí?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I charge my phone here?",
+        "de": "Kann ich mein Handy hier aufladen?"
+       }
+      },
+      {
+       "tiles": [
+        "Me",
+        "he",
+        "quedado",
+        "sin",
+        "batería."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My battery has died.",
+        "de": "Mein Akku ist leer."
+       }
+      },
+      {
+       "tiles": [
+        "No",
+        "tengo",
+        "cobertura."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have no signal.",
+        "de": "Ich habe keinen Empfang."
+       }
+      },
+      {
+       "tiles": [
+        "Llamo",
+        "por",
+        "la",
+        "reserva",
+        "de",
+        "esta",
+        "noche."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm calling about tonight's booking.",
+        "de": "Ich rufe wegen der Reservierung für heute Abend an."
+       }
+      },
+      {
+       "tiles": [
+        "¿Me",
+        "puedes",
+        "dejar",
+        "tu",
+        "cargador?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can you lend me your charger?",
+        "de": "Kannst du mir dein Ladegerät leihen?"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "móvil",
+       "key": "móvil|noun",
+       "meaning": {
+        "en": "mobile phone",
+        "de": "Handy"
+       }
+      },
+      "wifi",
+      "contraseña",
+      {
+       "word": "cargador",
+       "key": "cargador|noun",
+       "meaning": {
+        "en": "charger",
+        "de": "Ladegerät"
+       }
+      },
+      "enchufe",
+      "batería",
+      "datos",
+      {
+       "word": "cobertura",
+       "meaning": {
+        "en": "(phone) signal, coverage",
+        "de": "Empfang, Netz"
+       }
+      },
+      {
+       "word": "llamar",
+       "meaning": {
+        "en": "to call (on the phone)",
+        "de": "anrufen"
+       }
+      },
+      "llamada",
+      "número",
+      "mensaje",
+      {
+       "word": "recargar",
+       "meaning": {
+        "en": "to top up, recharge",
+        "de": "aufladen"
+       }
+      },
+      {
+       "word": "aplicación",
+       "meaning": {
+        "en": "app",
+        "de": "App"
+       }
+      },
+      "saldo",
+      {
+       "word": "sim",
+       "meaning": {
+        "en": "SIM card",
+        "de": "SIM-Karte"
+       }
+      },
+      "conectar",
+      {
+       "word": "colgar",
+       "meaning": {
+        "en": "to hang up (the phone)",
+        "de": "auflegen"
+       }
+      },
+      "roaming"
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes",
+      "de": "Beschwerden und Änderungen"
+     },
+     "grammar": [
+      "es-grammar:a2-ya-todavia"
+     ],
+     "text": {
+      "title": "Un tren cancelado",
+      "body": "Megafonía: Atención, por favor. El tren con destino Barcelona de las 15:30 ha sido cancelado.\nPia: ¡Qué mala suerte! (En el mostrador de atención al cliente.) Perdone, mi tren a Barcelona está cancelado. ¿Qué puedo hacer?\nEmpleado: Lo siento mucho. Hay una huelga y hoy solo hay servicios mínimos. ¿Me deja su billete?\nPia: Aquí tiene. ¿Puedo cambiarlo por otro tren?\nEmpleado: Hoy ya no quedan plazas. Puedo cambiarlo para mañana a las nueve, sin coste.\nPia: Mmm, ¿y si prefiero el autobús? ¿Me devuelven el dinero?\nEmpleado: Sí, el reembolso es completo. Tarda unos siete días en llegar a su tarjeta.\nPia: Vale, entonces quiero el reembolso. Pero tengo un problema: ya he pagado el hotel en Barcelona para esta noche.\nEmpleado: Entiendo. Para eso puede presentar una reclamación. Aquí tiene la hoja de reclamaciones, o puede hacerla en la web.\nPia: ¿Todavía tengo tiempo de coger el autobús de las cinco?\nEmpleado: Sí, la estación de autobuses está a diez minutos. Aquí tiene el justificante del reembolso.\nPia: Gracias. Perdone si he hablado un poco fuerte, estoy nerviosa.\nEmpleado: No pasa nada. Es normal. ¡Buen viaje!",
+      "translation": {
+       "en": "Announcement: Attention, please. The 15:30 train to Barcelona has been cancelled.\nPia: What bad luck! (At the customer service desk.) Excuse me, my train to Barcelona is cancelled. What can I do?\nClerk: I'm very sorry. There's a strike and today there are only minimum services. May I have your ticket?\nPia: Here you are. Can I change it for another train?\nClerk: There are no seats left today. I can change it for tomorrow at nine, at no cost.\nPia: Hmm, and if I'd rather take the bus? Do I get my money back?\nClerk: Yes, the refund is in full. It takes about seven days to reach your card.\nPia: OK, then I want the refund. But I have a problem: I've already paid for the hotel in Barcelona for tonight.\nClerk: I understand. For that you can file a complaint. Here's the complaint form, or you can do it on the website.\nPia: Do I still have time to catch the five o'clock bus?\nClerk: Yes, the bus station is ten minutes away. Here's the proof of your refund.\nPia: Thanks. Sorry if I spoke a bit loudly, I'm nervous.\nClerk: Don't worry. It's normal. Have a good trip!",
+       "de": "Durchsage: Achtung, bitte. Der Zug nach Barcelona um 15:30 Uhr fällt aus.\nPia: So ein Pech! (Am Kundenschalter.) Entschuldigung, mein Zug nach Barcelona fällt aus. Was kann ich tun?\nAngestellter: Das tut mir sehr leid. Es wird gestreikt, und heute gibt es nur einen Notfahrplan. Darf ich Ihre Fahrkarte sehen?\nPia: Bitte schön. Kann ich sie für einen anderen Zug umtauschen?\nAngestellter: Heute gibt es keine Plätze mehr. Ich kann sie kostenlos auf morgen um neun umbuchen.\nPia: Hm, und wenn ich lieber den Bus nehme? Bekomme ich mein Geld zurück?\nAngestellter: Ja, Sie bekommen alles erstattet. Es dauert etwa sieben Tage, bis es auf Ihrer Karte ist.\nPia: Gut, dann möchte ich die Erstattung. Aber ich habe ein Problem: Ich habe das Hotel in Barcelona für heute Nacht schon bezahlt.\nAngestellter: Verstehe. Dafür können Sie eine Beschwerde einreichen. Hier ist das Beschwerdeformular, oder Sie machen es auf der Website.\nPia: Schaffe ich noch den Bus um fünf?\nAngestellter: Ja, der Busbahnhof ist zehn Minuten entfernt. Hier ist der Beleg für die Erstattung.\nPia: Danke. Entschuldigen Sie, wenn ich etwas laut geworden bin, ich bin nervös.\nAngestellter: Kein Problem. Das ist normal. Gute Reise!"
+      }
+     },
+     "notes": [
+      {
+       "id": "polite",
+       "title": {
+        "en": "Complaining politely",
+        "de": "Höflich reklamieren"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start softly: Perdone, creo que hay un error (Excuse me, I think there's a mistake). Lo siento, pero… (I'm sorry, but…) works too. Then say what is wrong: Esto no es lo que he pedido (This isn't what I ordered). Una queja is a complaint; to complain is quejarse.\n\nYa and todavía help a lot here: Todavía no ha llegado la comida (the food still hasn't come), Ya hemos esperado una hora (we've already waited an hour; in speech people usually say Llevamos una hora esperando), ¿Ya está arreglado? (Is it fixed yet?)\n\nTo get attention, people say Oiga (usted) or Oye (tú): Oiga, perdone… It is direct, not rude.",
+          "de": "Fang sanft an: Perdone, creo que hay un error (Entschuldigung, ich glaube, da ist ein Fehler). Lo siento, pero… (Tut mir leid, aber…) geht auch. Dann sag, was nicht stimmt: Esto no es lo que he pedido (Das habe ich nicht bestellt). Una queja ist eine Beschwerde; sich beschweren heißt quejarse.\n\nYa und todavía helfen hier sehr: Todavía no ha llegado la comida (das Essen ist immer noch nicht da), Ya hemos esperado una hora (wir haben schon eine Stunde gewartet; meist sagt man Llevamos una hora esperando), ¿Ya está arreglado? (Ist es schon repariert?)\n\nUm Aufmerksamkeit zu bekommen, sagt man Oiga (usted) oder Oye (tú): Oiga, perdone… Das ist direkt, aber nicht unhöflich."
+         },
+         "examples": [
+          {
+           "text": "Perdone, creo que hay un error en la cuenta.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, I think there's a mistake in the bill.",
+            "de": "Entschuldigung, ich glaube, die Rechnung stimmt nicht."
+           }
+          },
+          {
+           "text": "Esto no es lo que he pedido.",
+           "reading": "",
+           "translation": {
+            "en": "This isn't what I ordered.",
+            "de": "Das habe ich nicht bestellt."
+           }
+          },
+          {
+           "text": "Todavía no nos han traído el segundo plato.",
+           "reading": "",
+           "translation": {
+            "en": "They still haven't brought us the main course.",
+            "de": "Wir haben das Hauptgericht immer noch nicht bekommen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "If nothing helps, ask for the manager (el encargado) and for la hoja de reclamaciones. Every business in Spain, from a bar to a hotel, must have these official complaint forms and give you one when you ask. Often just asking for it solves the problem.\n\nStay calm and friendly: Spaniards may speak loudly, but a calm complaint gets further.",
+          "de": "Hilft nichts, verlang den Verantwortlichen (el encargado) und la hoja de reclamaciones. Jedes Geschäft in Spanien, von der Bar bis zum Hotel, muss diese amtlichen Beschwerdeformulare haben und dir auf Wunsch eines geben. Oft löst schon die Frage danach das Problem.\n\nBleib ruhig und freundlich: Spanier sprechen vielleicht laut, aber eine ruhige Beschwerde kommt weiter."
+         },
+         "examples": [
+          {
+           "text": "¿Puedo hablar con el encargado, por favor?",
+           "reading": "",
+           "translation": {
+            "en": "Can I speak to the manager, please?",
+            "de": "Kann ich bitte den Verantwortlichen sprechen?"
+           }
+          },
+          {
+           "text": "Quería una hoja de reclamaciones.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a complaint form.",
+            "de": "Ich hätte gern ein Beschwerdeformular."
+           }
+          },
+          {
+           "text": "¿Qué solución me pueden dar?",
+           "reading": "",
+           "translation": {
+            "en": "What solution can you offer me?",
+            "de": "Welche Lösung können Sie mir anbieten?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The food still hasn't come:",
+          "de": "Das Essen ist immer noch nicht da:"
+         },
+         "answer": {
+          "de": "Todavía no ha llegado la comida.",
+          "en": "Todavía no ha llegado la comida."
+         },
+         "wrong": [
+          {
+           "de": "Ya no ha llegado la comida.",
+           "en": "Ya no ha llegado la comida."
+          },
+          {
+           "de": "Todavía ha llegado la comida.",
+           "en": "Todavía ha llegado la comida."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which official form must every business in Spain have?",
+          "de": "Welches amtliche Formular muss jedes Geschäft in Spanien haben?"
+         },
+         "answer": {
+          "de": "la hoja de reclamaciones",
+          "en": "la hoja de reclamaciones"
+         },
+         "wrong": [
+          {
+           "de": "la tarjeta de embarque",
+           "en": "la tarjeta de embarque"
+          },
+          {
+           "de": "la receta",
+           "en": "la receta"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A soft way to start a complaint:",
+          "de": "Ein sanfter Anfang für eine Beschwerde:"
+         },
+         "answer": {
+          "de": "Perdone, creo que hay un error.",
+          "en": "Perdone, creo que hay un error."
+         },
+         "wrong": [
+          {
+           "de": "¡Esto es horrible!",
+           "en": "¡Esto es horrible!"
+          },
+          {
+           "de": "¡Esto es una vergüenza!",
+           "en": "¡Esto es una vergüenza!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "changes",
+       "title": {
+        "en": "Delays, cancellations and refunds",
+        "de": "Verspätungen, Ausfälle und Erstattungen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the station or airport: El tren lleva retraso (the train is delayed), El vuelo está cancelado. Strikes (huelgas) happen in Spain and are announced in advance, with minimum services; check the news before a trip.\n\nAsk what you can do: ¿Puedo cambiar el billete? (Can I change the ticket?) ¿Me devuelven el dinero? (Do I get my money back?) A refund is un reembolso or la devolución.",
+          "de": "Am Bahnhof oder Flughafen: El tren lleva retraso (der Zug hat Verspätung), El vuelo está cancelado. Streiks (huelgas) gibt es in Spanien; sie werden vorher angekündigt, mit Mindestbetrieb. Schau vor einer Reise in die Nachrichten.\n\nFrag, was du tun kannst: ¿Puedo cambiar el billete? (Kann ich die Fahrkarte umbuchen?) ¿Me devuelven el dinero? (Bekomme ich mein Geld zurück?) Eine Erstattung ist un reembolso oder la devolución."
+         },
+         "examples": [
+          {
+           "text": "El tren lleva una hora de retraso.",
+           "reading": "",
+           "translation": {
+            "en": "The train is an hour late.",
+            "de": "Der Zug hat eine Stunde Verspätung."
+           }
+          },
+          {
+           "text": "Han cancelado mi vuelo. ¿Qué puedo hacer?",
+           "reading": "",
+           "translation": {
+            "en": "My flight has been cancelled. What can I do?",
+            "de": "Mein Flug wurde gestrichen. Was kann ich tun?"
+           }
+          },
+          {
+           "text": "¿Me pueden devolver el dinero?",
+           "reading": "",
+           "translation": {
+            "en": "Can you give me my money back?",
+            "de": "Können Sie mir das Geld zurückgeben?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Shops: Quería devolver esto (I'd like to return this), with the receipt. Many chains give money back within 30 days; small shops may only give a voucher (un vale).\n\nIf you made the mistake yourself, say so: Perdón, me he equivocado (Sorry, I made a mistake). Lo siento mucho is the full apology.",
+          "de": "Läden: Quería devolver esto (Ich möchte das zurückgeben), mit Kassenbon. Viele Ketten erstatten das Geld innerhalb von 30 Tagen; kleine Läden geben oft nur einen Gutschein (un vale).\n\nHast du selbst den Fehler gemacht, sag es: Perdón, me he equivocado (Entschuldigung, ich habe mich geirrt). Lo siento mucho ist die volle Entschuldigung."
+         },
+         "examples": [
+          {
+           "text": "Quería devolver estos zapatos. Aquí tiene el tique.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to return these shoes. Here's the receipt.",
+            "de": "Ich möchte diese Schuhe zurückgeben. Hier ist der Kassenbon."
+           }
+          },
+          {
+           "text": "Perdón, me he equivocado de mesa.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I've got the wrong table.",
+            "de": "Entschuldigung, ich bin am falschen Tisch."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "El tren lleva retraso means…",
+          "de": "El tren lleva retraso heißt…"
+         },
+         "answer": {
+          "en": "The train is delayed",
+          "de": "Der Zug hat Verspätung"
+         },
+         "wrong": [
+          {
+           "en": "The train is full",
+           "de": "Der Zug ist voll"
+          },
+          {
+           "en": "The train is early",
+           "de": "Der Zug ist zu früh"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Un reembolso is…",
+          "de": "Un reembolso ist…"
+         },
+         "answer": {
+          "en": "a refund",
+          "de": "eine Erstattung"
+         },
+         "wrong": [
+          {
+           "en": "a reservation",
+           "de": "eine Reservierung"
+          },
+          {
+           "en": "a delay",
+           "de": "eine Verspätung"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Perdone,",
+        "creo",
+        "que",
+        "hay",
+        "un",
+        "error."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, I think there's a mistake.",
+        "de": "Entschuldigung, ich glaube, da ist ein Fehler."
+       }
+      },
+      {
+       "tiles": [
+        "Todavía",
+        "no",
+        "ha",
+        "llegado",
+        "la",
+        "comida."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The food still hasn't arrived.",
+        "de": "Das Essen ist immer noch nicht da."
+       }
+      },
+      {
+       "tiles": [
+        "El",
+        "tren",
+        "lleva",
+        "retraso."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train is delayed.",
+        "de": "Der Zug hat Verspätung."
+       }
+      },
+      {
+       "tiles": [
+        "¿Puedo",
+        "cambiar",
+        "el",
+        "billete?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I change the ticket?",
+        "de": "Kann ich die Fahrkarte umbuchen?"
+       }
+      },
+      {
+       "tiles": [
+        "Quería",
+        "devolver",
+        "esta",
+        "camisa."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to return this shirt.",
+        "de": "Ich möchte dieses Hemd zurückgeben."
+       }
+      },
+      {
+       "tiles": [
+        "Ya",
+        "hemos",
+        "esperado",
+        "una",
+        "hora."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We've already waited an hour.",
+        "de": "Wir haben schon eine Stunde gewartet."
+       }
+      },
+      {
+       "tiles": [
+        "¿Puedo",
+        "hablar",
+        "con",
+        "el",
+        "encargado?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I speak to the manager?",
+        "de": "Kann ich den Verantwortlichen sprechen?"
+       }
+      }
+     ],
+     "words": [
+      "retraso",
+      "cancelar",
+      "queja",
+      {
+       "word": "reclamación",
+       "meaning": {
+        "en": "formal complaint",
+        "de": "Beschwerde, Reklamation"
+       }
+      },
+      {
+       "word": "hoja",
+       "meaning": {
+        "en": "sheet, form",
+        "de": "Blatt, Formular"
+       }
+      },
+      "devolver",
+      "reembolso",
+      "equivocar",
+      "error",
+      "perdón",
+      "lo siento",
+      "huelga",
+      "problema",
+      {
+       "word": "encargado",
+       "key": "encargado|noun",
+       "meaning": {
+        "en": "manager, person in charge",
+        "de": "Verantwortlicher, Geschäftsführer"
+       }
+      },
+      "solución",
+      "quejarse",
+      {
+       "word": "esperar",
+       "meaning": {
+        "en": "to wait",
+        "de": "warten"
+       }
+      },
+      "oiga"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -58,6 +58,17 @@ describe('decodeCourse', () => {
 		expect(decodeCourse(c)).toBeNull();
 	});
 
+	it('refuses a word whose own meaning is malformed (contract 295)', () => {
+		for (const meaning of [{ de: 'Arznei' }, { en: '' }, { en: 'medicine', de: 3 }, null, 'medicine']) {
+			const b = good();
+			(unitsOf(b)[0]!.words as Record<string, unknown>[])[0]!.meaning = meaning;
+			expect(decodeCourse(b)).toBeNull();
+		}
+		const ok = good();
+		(unitsOf(ok)[0]!.words as Record<string, unknown>[])[0]!.meaning = { en: 'medicine', de: 'Arznei' };
+		expect(decodeCourse(ok)).not.toBeNull();
+	});
+
 	it('reads a missing Taiwan reading or bopomofo as empty (a server before contract 178)', () => {
 		// Case 7 has Taiwan readings on a word, a note example and a build item.
 		const b = structuredClone({ ...META, ...fixture.cases[6]!.expect }) as Record<string, unknown>;
@@ -118,11 +129,18 @@ describe('decodeCourse', () => {
 					license: 'CC-BY-4.0',
 					attribution: 'A',
 					notice: '',
-					title: { en: 'T' }
+					title: { en: 'T' },
+					kind: 'special',
+					about: { en: 'For work' },
+					mark: '敬語'
 				}
 			]
 		};
 		expect(decodeCourseList(list)).toEqual(list.courses);
+		// An older server's list: a base course with no line and no mark; a kind this client does not know is special.
+		const [{ kind: _k, about: _a, mark: _m, ...old }] = list.courses;
+		expect(decodeCourseList({ courses: [old] })).toEqual([{ ...old, kind: 'base', about: {}, mark: '' }]);
+		expect(decodeCourseList({ courses: [{ ...old, kind: 'workshop' }] })[0]!.kind).toBe('special');
 		expect(decodeCourseList({ courses: [{ id: 3 }] })).toEqual([]);
 		expect(decodeCourseList(null)).toEqual([]);
 	});

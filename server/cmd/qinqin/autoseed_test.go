@@ -14,10 +14,10 @@ import (
 )
 
 // autoSeedRoot builds a pack root with the real-pack stand-ins ja-mini and
-// zh-mini, the demo es-demo and a strokes pack.
+// zh-mini, the demo es-mini and a strokes pack.
 func autoSeedRoot(t *testing.T) string {
 	t.Helper()
-	root := smallPacks(t) // es-demo, ja-mini, zh-mini, hsk-mini, jlpt-mini
+	root := smallPacks(t) // es-mini, ja-mini, zh-mini, hsk-mini, jlpt-mini
 	writeStrokesPack(t, root)
 	return root
 }
@@ -49,7 +49,7 @@ func TestAutoSeedFreshInstanceSkipsDemos(t *testing.T) {
 			t.Errorf("%s not installed: %v", want, ids)
 		}
 	}
-	for _, demo := range []string{"es-demo"} {
+	for _, demo := range []string{"es-mini"} {
 		if ids[demo] {
 			t.Errorf("demo pack %s installed", demo)
 		}
@@ -91,7 +91,7 @@ func TestAutoSeedLeavesAnExistingInstanceAlone(t *testing.T) {
 	sqlDB, dir := openTestDB(t)
 	root := autoSeedRoot(t)
 	one := filepath.Join(t.TempDir(), "x")
-	copyTree(t, filepath.Join(root, "es-demo"), one)
+	copyTree(t, filepath.Join(root, "es-mini"), one)
 	if err := seed(ctx, sqlDB, dir, []string{one}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
@@ -99,8 +99,8 @@ func TestAutoSeedLeavesAnExistingInstanceAlone(t *testing.T) {
 	if err := autoSeed(ctx, sqlDB, dir, []string{root}, seedEvery, rec.logf); err != nil {
 		t.Fatal(err)
 	}
-	if ids := installedIDs(t, sqlDB); len(ids) != 1 || !ids["es-demo"] {
-		t.Fatalf("installed %v, want only es-demo", ids)
+	if ids := installedIDs(t, sqlDB); len(ids) != 1 || !ids["es-mini"] {
+		t.Fatalf("installed %v, want only es-mini", ids)
 	}
 	if done, _ := autoSeedDone(ctx, sqlDB); !done {
 		t.Error("marker not set after skipping")
@@ -165,8 +165,8 @@ func TestManualSeedStillImportsDemos(t *testing.T) {
 	if err := seed(context.Background(), sqlDB, dir, []string{smallPacks(t)}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
-	if !installedIDs(t, sqlDB)["es-demo"] {
-		t.Fatal("seed skipped es-demo")
+	if !installedIDs(t, sqlDB)["es-mini"] {
+		t.Fatal("seed skipped es-mini")
 	}
 }
 

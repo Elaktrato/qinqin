@@ -11,6 +11,7 @@ import { LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
 import { HIDDEN_DICTIONARIES_KEY } from '#lib/workspace/dictionaryVisibility.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
+import { getLanguage } from '#lib/i18n/index.ts';
 import { search } from '#lib/api/search.ts';
 import type { Entry, SearchHit } from '#lib/api/types.ts';
 import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
@@ -20,7 +21,9 @@ import type { KnownIndex } from '#lib/studycore/known.ts';
 import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
-import { shortGloss, type WordInfo } from './flow';
+import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+import { fitsReading } from '#lib/entry/senseDisplay.ts';
+import { grammarIn, shortGloss, type WordInfo } from './flow';
 import type { GapItem } from './tests';
 
 const CONCURRENCY = 4;
@@ -62,7 +65,8 @@ export function courseGlosses(
 	return held.byEntry;
 }
 
-/** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects; an entry that
+/** loadWordInfo: the words by key, in order, each with the short gloss of its entry, or the meaning the course names
+ * for it (in `language`, the interface language, else English), whose entry it then does not read. Never rejects; an entry that
  * could not be loaded (not one that is gone) sets report.failed. `held` (the session's CourseCache.glosses) keeps the
  * glosses read this session, so a lesson opened again asks the server only for entries it has not read yet; a failed
  * read is never kept. */
@@ -71,12 +75,14 @@ export async function loadWordInfo(
 	fetchEntry: (id: number) => Promise<Entry> = getEntry,
 	report?: LoadReport,
 	held?: Map<number, string | null>,
-	order: readonly number[] = []
+	order: readonly number[] = [],
+	language: string = getLanguage()
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
+	const pinned = new Map<string, string | null>();
 	const missing: number[] = [];
-	for (const id of new Set(unique.map((w) => w.entryId))) {
+	for (const id of new Set(unique.filter((w) => w.meaning === undefined && !w.pin).map((w) => w.entryId))) {
 		if (held?.has(id)) glosses.set(id, held.get(id) ?? null);
 		else missing.push(id);
 	}
@@ -91,6 +97,18 @@ export async function loadWordInfo(
 			else if (report) report.failed = true;
 		}
 	});
+	// A word pinned to a reading (Gehalt: das Gehalt, die Gehälter) glosses with that reading's first meaning.
+	await each(
+		unique.filter((w) => w.meaning === undefined && w.pin),
+		async (w) => {
+			try {
+				pinned.set(w.key, pinnedGloss(await fetchEntry(w.entryId), w.pin ?? '', order));
+			} catch (err) {
+				pinned.set(w.key, null);
+				if (!gone(err) && report) report.failed = true;
+			}
+		}
+	);
 	return new Map(
 		unique.map((w) => [
 			w.key,
@@ -101,9 +119,29 @@ export async function loadWordInfo(
 				taiwan: w.taiwan,
 				bopomofo: w.bopomofo,
 				entryId: w.entryId,
-				gloss: glosses.get(w.entryId) ?? null
+				gloss:
+					w.meaning !== undefined
+						? (w.meaning[language] ?? w.meaning.en)
+						: w.pin
+							? (pinned.get(w.key) ?? null)
+							: (glosses.get(w.entryId) ?? null)
 			}
 		])
+	);
+}
+
+/** pinnedGloss: the short gloss of an entry's senses of the pinned reading (all of them when none is of it). */
+export function pinnedGloss(
+	entry: Pick<Entry, 'senseGroups' | 'senses'>,
+	pin: string,
+	order: readonly number[] = []
+): string | null {
+	const groups = entry.senseGroups ?? [];
+	const fit = groups.filter((g) => g.glosses.length > 0 && fitsReading(g, pin));
+	if (fit.length === 0) return shortGloss(entry.senses ?? [], order);
+	return shortGloss(
+		fit.map((g) => ({ gloss: g.glosses[0], dictionaryId: g.dictionaryId })),
+		order
 	);
 }
 
@@ -184,4 +222,40 @@ export function courseKnownIndex(
 	clock: StudyClock
 ): KnownIndex {
 	return historyKnownIndex(history, clock);
+}
+
+/**
+ * testGrammarPoints: for each grammar point a test's units name, the point of the lesson the grammar step shows
+ * (grammarIn: the workspace's explanation `languages`, #766); points whose lesson is not installed are left out.
+ */
+export function testGrammarPoints(units: readonly Pick<CourseUnit, 'lessons'>[], languages: readonly string[]) {
+	const shownOf = new Map<string, string>();
+	for (const u of units)
+		for (const l of u.lessons) {
+			if (l.kind !== 'grammar') continue;
+			const shown = grammarIn(l, languages, l.explained);
+			if (shown.available) shownOf.set(l.point, shown.point);
+		}
+	return shownOf;
+}
+
+/** shownPoint: the pack and lesson a grammar lesson's step shows (grammarIn), null when none is installed or the lesson
+ * is not a grammar lesson. */
+export function shownPoint(lesson: CourseLesson, languages: readonly string[]) {
+	if (lesson.kind !== 'grammar') return null;
+	const shown = grammarIn(lesson, languages, lesson.explained);
+	return shown.available ? splitPoint(shown.point) : null;
+}
+
+/** fileUnderNamed: the items loaded by shown point, filed under the named points; an item of another pack says so. */
+export function fileUnderNamed(
+	shownOf: ReadonlyMap<string, string>,
+	byShown: ReadonlyMap<string, GapItem[]>
+): Map<string, GapItem[]> {
+	const out = new Map<string, GapItem[]>();
+	for (const [named, shown] of shownOf) {
+		const items = byShown.get(shown);
+		if (items) out.set(named, named === shown ? items : items.map((i) => ({ ...i, from: shown })));
+	}
+	return out;
 }

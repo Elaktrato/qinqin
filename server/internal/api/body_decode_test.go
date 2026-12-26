@@ -220,6 +220,7 @@ var bodyCases = []bodyCase{
 	// Study, entries, drills.
 	{pattern: "POST /api/drills/conjugation/words", body: `{"ids":[{entry}]}`},
 	{pattern: "POST /api/drills/measure-words/words", body: `{"ids":[{entry}]}`},
+	{pattern: "POST /api/drills/collocations/words", body: `{"ids":[{entry}]}`},
 	{pattern: "POST /api/entries/bases", body: `{"ids":[{entry}],"with":["glosses"]}`},
 	{pattern: "POST /api/entries/frequency-ranks", body: `{"language":"zh","ids":[{entry}]}`},
 	{pattern: "POST /api/entries/{id}/examples", path: "/api/entries/{entry}/examples?workspace={wsB}", body: `{"level":"none","requestId":""}`},
@@ -251,7 +252,10 @@ var bodyCases = []bodyCase{
 	// AI and speech.
 	{pattern: "POST /api/reader/comprehension", body: `{"language":"","level":"","text":""}`},
 	{pattern: "POST /api/reader/comprehension/judge", body: `{"language":"","text":"","question":"","expected":"","quote":"","answer":""}`},
+	{pattern: "POST /api/reader/explain", body: `{"language":"","sentence":""}`},
 	{pattern: "POST /api/weekly/coach", body: `{"language":"","facts":[]}`},
+	{pattern: "POST /api/exams/tutor", body: `{"language":"","facts":[]}`},
+	{pattern: "POST /api/exam-packs/words", body: `{"language":"","words":[]}`},
 	{pattern: "POST /api/reader/story", body: `{"workspaceId":0,"level":"","words":[]}`},
 	{pattern: "POST /api/ai/speech", body: `{"text":"","lang":"zh","provider":"none"}`},
 	{pattern: "PUT /api/ai/active", body: `{"provider":"none"}`},

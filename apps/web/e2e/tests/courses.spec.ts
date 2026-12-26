@@ -1,4 +1,4 @@
-// Courses (#222, #224) on a phone: the roadmap of the workspace's course, a word lesson in the full-screen player (no
+// Courses (#222, #224) on a phone: the overview's card for the workspace's course, its roadmap of the workspace's course, a word lesson in the full-screen player (no
 // bottom bar), its check and summary, then the path moves on and the words have cards in the course's deck; placement
 // through the section exams, and a failed unit test that shows what to review.
 
@@ -58,9 +58,14 @@ async function switchToChinese(page: Page): Promise<void> {
 test('a learner finishes the first word lesson of the course and the path moves on', async ({ page }) => {
 	await switchToChinese(page);
 	await page.goto('/courses');
+	// The overview: one card per course, the card opens the course's roadmap.
+	await expect(page.getByRole('heading', { level: 1, name: 'Courses' })).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the courses overview');
+	await page.getByRole('link', { name: 'End-to-end course' }).click();
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'End-to-end course' })).toBeVisible();
 	await expect(page.getByText('0 of 3 words met')).toBeVisible();
-	await expectNoSidewaysScroll(page, '/courses');
+	await expectNoSidewaysScroll(page, 'the roadmap');
 
 	await page.getByRole('link', { name: 'Continue: New words 1' }).click();
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/first\/words-1$/);
@@ -93,7 +98,7 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	// The next step is the unit's next lesson.
 	await page.getByRole('link', { name: 'Back to the course' }).click();
 	await expect(page.getByText('2 of 3 words met')).toBeVisible();
-	await expect(page.getByRole('link', { name: /^Continue: Practice$/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Continue: .+ · Practice$/ })).toBeVisible();
 
 	// The words are cards in the course's deck.
 	// In the app (the session holds the rows it wrote; a reload within the same second could miss them, the pull's
@@ -105,7 +110,7 @@ test('a learner finishes the first word lesson of the course and the path moves 
 
 test('a learner who knows some finds their place through the section exams (#224)', async ({ page }) => {
 	await switchToChinese(page);
-	await page.goto('/courses');
+	await page.goto('/courses/e2e-zh-course');
 	await page.getByRole('link', { name: 'Already know some? Find your place' }).click();
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/section\/level-1\/placement$/);
 	await expect(page.getByText(/Placement asks the section exams/)).toBeVisible();
@@ -119,7 +124,7 @@ test('a learner who knows some finds their place through the section exams (#224
 	await page.getByRole('button', { name: /^Start at .+ instead$/ }).click();
 
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
-	await expect(page).toHaveURL(/\/courses$/);
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute(
 		'href',
 		'/courses/play/e2e-zh-course/second/words-1'
@@ -172,7 +177,9 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	await expectNoSidewaysScroll(page, 'the course without a voice');
 
 	for (const name of ['New words 1', 'Practice']) {
-		await page.getByRole('link', { name: `Continue: ${name}` }).click();
+		// A lesson known only by its kind names its unit ("Continue: <unit> · Practice").
+		const label = name === 'Practice' ? /^Continue: .+ · Practice$/ : `Continue: ${name}`;
+		await page.getByRole('link', { name: label }).click();
 		await page.getByRole('button', { name: 'Start lesson' }).click();
 		if (name === 'New words 1') {
 			await expect(page.getByLabel('New word')).toBeVisible();
@@ -187,8 +194,8 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	// The unit is done without its listening lesson, and so is the course.
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await expect(page.getByRole('button', { name: /^A country/ })).toContainText('Done');
-	// An old link to the listening lesson never shows an empty lesson: it goes on, here back to the course.
+	// An old link to the listening lesson never shows an empty lesson: it goes on, here back to the course's roadmap.
 	await page.goto('/courses/play/e2e-zh-course/second/listening');
-	await expect(page).toHaveURL(/\/courses$/);
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByText(/nothing to practise/i)).toHaveCount(0);
 });

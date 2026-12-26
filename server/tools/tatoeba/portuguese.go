@@ -31,7 +31,7 @@ var portugueseLang = &filedLang{
 	code: "pt", name: "European Portuguese", issue: "#744",
 	section:   func(r Rules) *FiledRules { return r.Portuguese },
 	letter:    func(c rune) bool { return unicode.Is(unicode.Latin, c) },
-	headwords: true, clitics: true, variety: true,
+	headwords: true, clitics: true, variety: portugueseVariety,
 	licence:     ptLicence,
 	attribution: ptAttribution(),
 	notice:      ptNotice, licenceText: ptLicenceText, attributionTemplate: ptAttributionTemplate,
@@ -91,7 +91,7 @@ func ptNotice(p FiledPack, date string, perWord int) string {
 		"Brazilian Portuguese: it dropped those tagged Brazilian and those with a Brazilian word or spelling, a spelling from before " +
 		"1990 or without its accent, the progressive with a gerund (estou falando), a pronoun before the verb at the start (Me diga) or a phrase " +
 		"the teachers listed (todo mundo). " +
-		"It kept sentences with a " + tr + " translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and " +
+		"It kept sentences with " + withArticle(tr) + " translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and " +
 		"those with words its form index does not know, and filed each under the dictionary words its words are forms of, through " +
 		"the pt-forms index (Wiktionary, [CC BY-SA 4.0](" + bySAURI + ")), at most " + fmt.Sprint(perWord) + " a word: first those " +
 		"without a usage less common in Portugal (você, em um), then the shortest; a word that could be a form of several words is not filed unless the word before it tells which. Sentences that a review by agents acting as " +
@@ -124,7 +124,7 @@ under the Creative Commons Attribution-ShareAlike 4.0 International licence
 (CC BY-SA 4.0): ` + bySAURI + `
 The full CC BY-SA 4.0 text ships with those packs. Words joined to their
 pronouns by a hyphen (chama-se, dar-lhe-ei) were led to their verb with
-qinqin's pt-lemma rules (CC BY 4.0).
+qinqin's pt-lemma rules (CC BY-SA 4.0).
 
 CC0 1.0 Universal, verbatim from
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
@@ -152,14 +152,14 @@ written by its contributors.
   through the form index {{.Forms}} (English and German Wiktionary via
   kaikki.org, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/),
   by each entry's key; words joined to pronouns by a hyphen (chama-se) are led
-  to their verb by qinqin's pt-lemma rules (CC BY 4.0).
+  to their verb by qinqin's pt-lemma rules (CC BY-SA 4.0).
 - Source: Tatoeba's files downloaded on {{.ExportDate}} by the
   portuguese-packs workflow (their URLs, sizes and SHA-256 are in that run's
   summary).
 - Licence check: Tatoeba's downloads page as read on {{.ExportDate}}:
   {{.Statement}}
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 {{.RulesSum}}): only sentences with a {{.Translation}}
+  rules.json (SHA-256 {{.RulesSum}}): only sentences with {{.ATranslation}}
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over {{.MaxRunes}} characters)
   sentences dropped, and those with a word the form index does not know.

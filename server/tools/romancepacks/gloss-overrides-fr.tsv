@@ -1,0 +1,360 @@
+# The teacher review's meaning fixes for the French meaning packs, read by `romancepacks build --language fr`
+# (--gloss-overrides); the extracts are never edited. One line per gloss: the meaning language (en or de), the word's
+# key as the packs write it, the gloss exactly as the build writes it, its replacement (+ / +last adds, - removes), and
+# the reason. The rules are spanishpacks/gloss-overrides.tsv's (tools/internal/packkit). A line that finds no gloss is
+# listed in REPORT.md.
+lang	key	gloss	new	reason
+# 2026-12-25 teacher review of the French Starter words' first meanings, agents acting as teachers of French.
+en	voiture|noun	+	car	Starter words: the historical carriage came first; the everyday meaning is car
+en	argent|noun	+	money	Starter words: silver came first; the everyday meaning is money
+en	cochon|noun	+	pig	Starter words: an obsolete piglet came first
+en	hôtel|noun	+	hotel	Starter words: the town house came first; the everyday meaning is hotel
+en	lettre|noun	+	letter (written message)	Starter words: the letter of the alphabet came first, next to an envelope
+en	verre|noun	+	glass (for drinking)	Starter words: the substance came first, next to a drinking glass
+de	argent|noun	+	das Geld	Starter words: Silber came first; the everyday meaning is Geld
+de	lettre|noun	+	der Brief	Starter words: a definition of the letter of the alphabet came first
+de	verre|noun	+	das Glas	Starter words: a definition of the substance came first
+de	voiture|noun	+	das Auto	Starter words: a definition, not a translation
+de	cochon|noun	+	das Schwein	Starter words: a definition, not a translation
+de	chat|noun	+	die Katze	Starter words: a definition, not a translation
+de	mère|noun	+	die Mutter	Starter words: a definition first, not a translation
+de	fille|noun	+	das Mädchen	Starter words: a definition, not a translation
+de	garçon|noun	+	der Junge	Starter words: a definition, not a translation
+de	eau|noun	+	das Wasser	Starter words: a definition, not a translation
+de	soleil|noun	+	die Sonne	Starter words: a definition, not a translation
+de	pomme|noun	+	der Apfel	Starter words: a definition, not a translation
+de	bouche|noun	+	der Mund	Starter words: a definition, not a translation
+de	clé|noun	+	der Schlüssel	Starter words: a definition, not a translation
+de	train|noun	+	der Zug	Starter words: a definition, not a translation
+de	pied|noun	+	der Fuß	Starter words: a definition, not a translation
+de	vélo|noun	+	das Fahrrad	Starter words: a definition, not a translation
+de	église|noun	+	die Kirche	Starter words: a definition, not a translation
+de	tramway|noun	+	die Straßenbahn	Starter words: a definition, not a translation
+de	banque|noun	+	die Bank	Starter words: a definition, not a translation
+de	chocolat|noun	+	die Schokolade	Starter words: a definition, not a translation
+de	grand-père|noun	+	der Großvater	Starter words: a definition, not a translation
+de	café|noun	+	der Kaffee	Starter words: the beans came first; the drink is Kaffee
+de	boire|verb	+	trinken	Starter words: a definition, not a translation
+de	cinéma|noun	+	das Kino	Starter words: the art form (Film) came first; the everyday meaning is Kino
+# 2026-12-25 second teacher review (round 2): the Starter words' first meanings still a definition, a sense next to the
+# picture's, or a list with wrong members.
+en	cinéma|noun	+	cinema (movie theatre)	Starter words: the art of film-making came first; the picture and the everyday meaning are the place
+en	gâteau|noun	+	cake	Starter words: a narrow definition (sponge cake, not a torte) came first; gâteau is any cake
+de	chien|noun	+	der Hund	Starter words: a list with a definition, not a translation
+de	cuillère|noun	+	der Löffel	Starter words: a definition first, not a translation
+de	fils|noun	+	der Sohn	Starter words: a definition first, not a translation
+de	œil|noun	+	das Auge	Starter words: a definition first, not a translation
+de	nez|noun	+	die Nase	Starter words: a definition first, not a translation
+de	chapeau|noun	+	der Hut	Starter words: a definition first, not a translation
+de	femme|noun	+	die Frau	Starter words: a definition first, not a translation
+de	souris|noun	+	die Maus	Starter words: a definition first, not a translation
+de	beurre|noun	+	die Butter	Starter words: a definition first, not a translation
+de	couteau|noun	+	das Messer	Starter words: a definition first, not a translation
+de	guitare|noun	+	die Gitarre	Starter words: a definition first, not a translation
+de	lion|noun	+	der Löwe	Starter words: a definition first, not a translation
+de	réfrigérateur|noun	+	der Kühlschrank	Starter words: a definition first, not a translation
+de	bébé|noun	+	das Baby	Starter words: a definition first, not a translation
+de	été|noun	+	der Sommer	Starter words: a definition first, not a translation
+de	professeur|noun	+	der Lehrer	Starter words: a definition first, not a translation
+de	cadeau|noun	Geschenk n, Präsent n, Angebinde, Gabe, Spende, Vermächtnis	das Geschenk	Starter words: the list ends in Spende and Vermächtnis (donation, bequest), not a gift
+de	banane|noun	Banane ^([1])	die Banane	Starter words: a footnote mark (^([1])) in the gloss
+de	banane|noun	Gürteltasche, Banane ^([3])	die Gürteltasche	Starter words: a footnote mark (^([3])) in the gloss; the bum bag sense
+de	télévision|noun	+	der Fernseher	Starter words: the medium (Fernsehen) came first; the picture is the set
+# 2026-12-26 first draft of the theme decks (fr-decks): deck words whose first English meaning is archaic, literary or
+# missing, so the card would teach the wrong word. The deck review may add more.
+en	assiette|noun	+	plate	theme decks (food): an archaic sense (manner of sitting) came first
+en	à point|adjective	+	medium (of meat)	theme decks (food): the literary "at the right moment" came first; the steak order is medium
+en	guichet|noun	+	ticket office, counter	theme decks (getting around): an archaic small door came first
+en	droite|noun	+	the right, the right-hand side	theme decks (getting around): the geometric straight line came first
+en	essence|noun	+	petrol	theme decks (getting around, false friends): the philosophical essence came first
+en	partir|verb	+	to leave, to go away	theme decks (getting around): an obsolete "to share out" came first
+en	librairie|noun	+	bookshop	theme decks (false friends): an archaic "library" came first, the very false friend the deck warns of
+en	formidable|adjective	+	great, terrific	theme decks (false friends): the dated "fearsome" came first
+en	gentil|adjective	+	kind, nice	theme decks (politeness, false friends): an archaic "noble" came first
+en	divorcé|adjective	+	divorced	theme decks (family): no English meaning
+en	enceinte|adjective	+	pregnant	theme decks (family): no English meaning
+# 2026-12-26 theme deck review, round 1 (fresh teacher agent): deck words whose first English or German meaning
+# would teach the wrong word, was a definition, a wrong translation or a stray label, or was missing (a German card
+# with no meaning). plugins/data/fr-decks/REVIEW.md lists them.
+en	bonjour|interjection	+	hello, good morning (a greeting until the evening)	survival: "good day; good afternoon" came first; bonjour is the everyday hello
+en	il y a|preposition	+	there is, there are	survival: only "ago" was given; the deck teaches il y a as there is
+en	urgence|noun	emergency, urgency [from 1550; rare before late 18th c.]	emergency, urgency	survival: a dating note in the gloss
+de	interdit|adjective	+	verboten	survival: sprachlos (stupefied) came first
+de	là-bas|adverb	+	dort, dort drüben	survival: only dorthin (direction) was given
+de	pourquoi|adverb	warum, aus welchem Grund, weshalb, weswegen, woher	warum, weshalb	survival: woher (where from) is wrong
+de	qui|pronoun	+	wer	survival: the relative der, die, das came first; the deck teaches the question word
+de	d'accord|interjection	+	einverstanden, okay	survival: no German meaning
+de	désolé|interjection	+	tut mir leid, Entschuldigung	survival: no German meaning
+de	excuse-moi|interjection	+	Entschuldigung (beim Duzen)	survival: no German meaning
+de	merci beaucoup|interjection	+	vielen Dank	survival: no German meaning
+de	à tout à l'heure|phrase	+	bis später, bis nachher (am selben Tag)	survival: no German meaning
+de	voilà|verb	+	da ist, hier ist; bitte schön	survival: no German meaning
+de	ça va|interjection	+	wie geht's?; es geht (mir) gut	survival: no German meaning
+de	allô|interjection	+	hallo? (am Telefon)	survival: no German meaning
+de	attention|interjection	+	Achtung!, Vorsicht!	survival: no German meaning
+de	au secours|interjection	+	Hilfe!	survival: no German meaning
+de	s'appeler|verb	+	heißen	survival: no German meaning
+de	je ne comprends pas|phrase	+	ich verstehe nicht	survival: no German meaning
+de	je ne sais pas|phrase	+	ich weiß nicht	survival: no German meaning
+de	qu'est-ce que|pronoun	+	was (in Fragen)	survival: no German meaning
+de	est-ce que|particle	+	leitet eine Ja-Nein-Frage ein	survival: no German meaning
+de	police|noun	Police, Versicherungspolice	-	survival: the insurance policy is police|noun|2, not this word
+en	mois|noun	month [from c. 1100]	month	numbers and time: a dating note in the gloss
+en	minute|noun	minute (etymology 1, time unit, all same senses)	minute	numbers and time: an editing note in the gloss
+de	midi|noun	+	der Mittag, zwölf Uhr	numbers and time: Süden (south) came first; the deck teaches noon
+de	aujourd'hui|adverb	+	heute	numbers and time: heutzutage (nowadays) came first
+de	déjà|adverb	+	schon, bereits	numbers and time: a definition, not a translation
+de	en retard|adjective	+	zu spät, verspätet	numbers and time: überfällig (overdue) came first
+de	matinée|noun	+	der Vormittag	numbers and time: Morgen; matinée is the whole morning, Vormittag
+de	vendredi|noun	+	der Freitag	numbers and time: a definition without the word Freitag
+de	deuxième|adjective	+	zweite, zweiter, zweites	numbers and time: a definition, not a translation
+de	million|numeral	+	die Million	numbers and time: a definition, not a translation
+de	soixante-dix|numeral	+	siebzig	numbers and time: no German meaning
+de	date|noun	+	das Datum	numbers and time: no German meaning
+de	tard|adverb	+	spät	numbers and time: no German meaning
+de	à l'heure|adverb	+	pünktlich	numbers and time: no German meaning
+de	en avance|adjective	+	zu früh, vorzeitig	numbers and time: no German meaning
+en	parent|noun	+	parent (mother or father); relative	family: "relative" came first; mes parents are my parents
+de	parent|noun	+	der Elternteil; die Eltern (Plural)	family: a definition, not a translation
+de	âge|noun	+	das Alter	family: Leben (life) came first
+de	beau-frère|noun	Schwager masculin	der Schwager	family: a stray French label in the gloss
+de	gendre|noun	Eidam, Schwiegersohn	der Schwiegersohn	family: the archaic Eidam came first
+de	cousin|noun	+	der Cousin	family: a definition, not a translation
+de	cousine|noun	+	die Cousine	family: a definition, not a translation
+en	cousine|noun	+	cousin (female)	family: "female equivalent of cousin" is no translation
+de	couple|noun	+	das Paar	family: no German meaning
+de	marier|verb	+	verheiraten; se marier: heiraten	family: a definition, not a translation
+de	petit ami|noun	+	der feste Freund	family: no German meaning
+de	petite amie|noun	+	die feste Freundin	family: Geliebte (mistress) in the first gloss
+de	belle-fille|noun	+	die Schwiegertochter; die Stieftochter	family: a definition, not a translation
+de	jumelle|noun	+	der Zwilling (Mädchen), die Zwillingsschwester	family: no German meaning
+de	aîné|adjective	+	älter, ältest	family: no German meaning
+de	cadet|adjective	+	jünger, jüngst	family: no German meaning
+de	famille nombreuse|noun	+	die kinderreiche Familie	family: no German meaning
+de	élever|verb	+	großziehen, erziehen	family: heben (to lift) came first; the deck teaches raising children
+en	bœuf|noun	+	beef	food: ox came first; on a menu bœuf is beef
+de	bœuf|noun	+	das Rindfleisch	food: Rind; on a menu bœuf is beef
+en	croissant|noun	+	croissant	food: crescent came first
+de	croissant|noun	+	das Croissant	food: Halbmond (crescent) came first
+en	baguette|noun	+	baguette (French bread)	food: stick, rod came first
+en	glace|noun	+	ice cream	food: ice came first; in a café glace is ice cream
+en	plat|noun	+	dish, course (of a meal)	food: a flat area of ground came first
+de	plat|noun	+	das Gericht, der Gang	food: Schale, Schüssel (bowl) is not the course of a meal
+en	menu|noun	+	set menu (a fixed-price meal); menu	food: "detailed list" came first; in a French restaurant le menu is the set meal
+de	menu|noun	+	das Menü (Festpreismenü)	food: Speisekarte came first, the classic mistake (the list is la carte)
+en	formule|noun	+	set meal, fixed-price menu (in a café or restaurant)	food: formula is right, but the deck teaches the set meal
+de	formule|noun	+	das Festpreismenü (im Restaurant); die Formel	food: only Formel was given
+de	carte|noun	+	die Karte; die Speisekarte	food: Zettel, Karton came first
+en	addition|noun	+	bill, check (in a restaurant)	food: the arithmetic sense came first
+de	addition|noun	+	die Rechnung (im Restaurant)	food: the arithmetic sense came first
+en	goûter|noun	+	afternoon snack (around four o'clock)	food: the obscure "nuncheon" came first
+de	goûter|noun	+	der Nachmittagsimbiss (gegen vier Uhr)	food: a vague Zwischenmahlzeit; the deck teaches the four o'clock snack
+en	déjeuner|noun	(France, Vietnam, Cambodia, Laos, Algeria, Tunisia, New Caledonia, Réunion, Morocco, West Africa) lunch, luncheon	lunch	food: a long list of regions before the word
+de	déjeuner|noun	Diner, Mittagessen	das Mittagessen	food: Diner (dinner) first, the opposite meal
+en	petit déjeuner|noun	(chiefly France, New Caledonia, Réunion, West Africa) breakfast (morning meal)	breakfast	food: a long list of regions before the word
+de	repas|noun	+	die Mahlzeit, das Essen	food: a definition, not a translation
+de	serveur|noun	+	der Kellner	food: a definition, not a translation
+de	commander|verb	+	bestellen	food: befehlen came first; in a café commander is to order food
+de	délicieux|adjective	+	köstlich, lecker	food: entzückend, lustvoll came first
+de	tarte|noun	Torte	die Tarte, der flache Obstkuchen	food: a tarte is no Torte (layer cake)
+de	pomme de terre|noun	Erdapfel, Kartoffel	die Kartoffel	food: the Austrian Erdapfel came first
+de	bière|noun	Sarg	-	food: the coffin is bière|noun|2, not this word
+en	saignant|adjective	+	rare (of meat)	food: bloody, bleeding came first; the steak order is rare
+de	pain au chocolat|noun	+	das Schokoladencroissant	food: no German meaning
+de	orange|noun	+	die Orange, die Apfelsine	food: no German meaning
+de	pâtes|noun	+	die Nudeln, die Pasta	food: no German meaning
+en	vous|pronoun	+	you (polite singular, or plural)	address: "the plural personal pronoun" came first, without the polite vous the deck teaches
+de	vous|pronoun	+	Sie (Höflichkeitsform); ihr	address: only ihr and euch; the polite Sie was missing
+de	votre|determiner	dein, deinig, euer, eurige, Ihr	Ihr (Höflichkeitsform), euer	address: dein is wrong (votre is never du)
+de	ta|determiner	+	dein, deine	address: no German meaning
+en	nous|pronoun	+	we, us	address: a grammar definition came first
+en	madame|noun	+	madam, Mrs (title and form of address for a woman)	address: a long definition, not a translation
+en	tutoyer|verb	+	to say tu to someone, to address someone informally	address: the obscure "to thou" came first
+en	vouvoyer|verb	+	to say vous to someone, to address someone formally	address: a long definition with "thou"
+en	je vous en prie|phrase	+	you're welcome; please do, go ahead	address: "I beg you, I entreat you" came first; the polite reply is the everyday use
+en	je t'en prie|phrase	+	you're welcome; go ahead, help yourself	address: "I beg you" came first; the polite reply is the everyday use
+de	je vous en prie|phrase	+	bitte sehr, gern geschehen; bitte, nur zu	address: no German meaning
+de	je t'en prie|phrase	+	bitte sehr, gern geschehen; bitte, nur zu (beim Duzen)	address: no German meaning
+de	comment allez-vous|phrase	+	wie geht es Ihnen?	address: no German meaning
+de	bienvenue|interjection	+	willkommen!	address: no German meaning
+de	avec plaisir|interjection	+	gern, mit Vergnügen	address: no German meaning
+de	volontiers|adverb	+	gern	address: am liebsten, lieber came first
+de	allez-y|phrase	+	nur zu, los (Sie oder ihr)	address: no German meaning
+de	vas-y|phrase	+	nur zu, los (beim Duzen)	address: no German meaning
+de	pas de problème|interjection	+	kein Problem	address: no German meaning
+de	bonne journée|interjection	+	schönen Tag noch!	address: no German meaning
+de	bonne soirée|interjection	+	schönen Abend noch!	address: no German meaning
+de	bonne chance|interjection	Mazel tov	viel Glück!	address: Mazel tov congratulates; bonne chance wishes luck
+en	bon courage|interjection	+	hang in there!, good luck (with something hard)	address: Godspeed is not the everyday sense
+de	bon courage|interjection	+	viel Kraft!, halt durch!	address: toi, toi, toi alone misses the sense
+de	félicitations|interjection	+	herzlichen Glückwunsch!	address: no German meaning
+de	bonne année|interjection	+	frohes neues Jahr!	address: no German meaning
+de	santé|interjection	+	prost!, zum Wohl!	address: no German meaning
+en	serrer|verb	+	to squeeze, to hold tight; serrer la main: to shake hands	address: tighten a screw came first; the deck teaches serrer la main
+de	serrer|verb	+	drücken; serrer la main: die Hand geben	address: a definition, not a translation
+de	poli|adjective	+	höflich	address: artig, galant came first
+de	impoli|adjective	+	unhöflich	address: barsch, unverfroren came first
+de	gentil|adjective	+	nett, freundlich, lieb	address: a list of twenty words, most of them not the sense
+de	cher|adjective	+	lieb (vor dem Nomen: Cher Paul); teuer (nach dem Nomen)	address: teuer came first; in letters cher is lieb
+en	cordialement|adverb	+	kind regards (to end an e-mail or letter)	address: cordially came first; the deck teaches the closing formula
+de	cordialement|adverb	+	mit freundlichen Grüßen (Briefschluss)	address: zutiefst is wrong
+en	billet|noun	+	ticket (train, plane, concert); banknote	getting around: "a brief message" came first
+en	quai|noun	+	platform (at a station)	getting around: quay came first; the deck teaches the platform
+en	correspondance|noun	+	connection, change (train, métro)	getting around: correspondence came first
+de	correspondance|noun	+	der Anschluss, das Umsteigen	getting around: Übereinstimmung came first
+en	arrêt|noun	+	stop (bus, tram)	getting around: an abstract stopping came first
+de	arrêt|noun	+	die Haltestelle	getting around: Stillstand came first
+de	tram|noun	+	die Straßenbahn	getting around: a vague Bahn came first
+de	plan|noun	+	der Stadtplan, der Plan	getting around: Abriss, Entwurf came first
+de	rue|noun	zumeist mit dem bestimmten Artikel »la«:	-	getting around: a grammar note, not a meaning
+en	boulevard|noun	+	boulevard	getting around: bulwark, rampart came first
+de	boulevard|noun	+	der Boulevard	getting around: Festungswall came first
+de	quartier|noun	+	das Viertel, der Stadtteil	getting around: "vierter Teil eines Ganzen" (a quarter) came first
+de	gauche|noun	+	die linke Seite, links	getting around: a definition, not a translation
+de	droite|noun	+	die rechte Seite, rechts	getting around: the geometric straight line came first
+en	tout droit|adverb	+	straight ahead, straight on	getting around: "to the front" came first
+de	à côté|preposition	+	daneben, nebenan; à côté de: neben	getting around: no German meaning
+en	devant|preposition	+	in front of	getting around: "confronted with" came first
+en	garer|verb	+	to park (a vehicle)	getting around: to cover, shelter came first
+de	garer|verb	+	parken	getting around: in Sicherheit bringen came first
+de	partir|verb	+	weggehen, abfahren, abreisen	getting around: verschwinden, vergehen came first, and sterben second
+de	descendre|verb	+	hinuntergehen; aussteigen	getting around: a definition, not a translation
+de	monter|verb	+	hinaufgehen; einsteigen	getting around: zusammenbauen (assemble) came first
+de	aller|verb	+	gehen, fahren	getting around: a definition, not a translation
+de	tourner|verb	+	abbiegen; drehen	getting around: tournez à gauche is turn left (abbiegen)
+de	aller simple|noun	+	die einfache Fahrt (Fahrkarte)	getting around: no German meaning
+de	composter|verb	+	entwerten (eine Fahrkarte abstempeln)	getting around: no German meaning
+de	valider|verb	+	entwerten (Fahrschein); bestätigen	getting around: abnehmen came first
+de	bagage|noun	Bagage, Gepäck, Verpackung	das Gepäck	getting around: Bagage is pejorative in German (rabble)
+de	essence|noun	+	das Benzin	getting around, false friends: Essenz came first, the very trap
+en	assister|verb	+	to attend, to be present (assister à)	false friends: "to assist" came first, the very false friend the deck warns of
+de	assister|verb	+	beiwohnen, dabei sein (assister à)	false friends: fördern came first; the deck teaches assister à
+de	blesser|verb	transitiv:	-	false friends: a grammar label, not a meaning
+de	monnaie|noun	+	das Wechselgeld, das Kleingeld; die Währung	false friends: Geld; money is argent
+en	préservatif|noun	+	condom	false friends: "preserver" came first, the very false friend the deck warns of
+en	collège|noun	+	secondary school (ages 11–15)	false friends: "academy" came first
+en	coin|noun	+	corner	false friends: wedge came first
+de	propre|adjective	+	sauber; eigen (vor dem Nomen)	false friends: definitions, not translations
+de	affaires|noun	+	die Sachen; die Geschäfte	false friends: Utensil came first
+de	envie|noun	+	die Lust (avoir envie de: Lust haben auf)	false friends: Neid came first; avoir envie de is the everyday use
+de	délai|noun	+	die Frist	false friends: Zeitspanne, Termin; the deck teaches the time limit
+de	journal|noun	+	die Zeitung; das Tagebuch	false friends: definitions, not translations
+de	formidable|adjective	+	großartig, toll	false friends: furchterregend (dated) came first
+de	chef|noun|2	Führer	der Leiter, der Anführer	false friends: Führer is a loaded word in German
+en	gymnase|noun	+	sports hall, gym	false friends: the Roman gymnasium came first
+de	local|noun	+	der Raum, die Räumlichkeiten	false friends: no German meaning
+de	meeting|noun	+	die Kundgebung (politisch)	false friends: no German meaning
+de	promotion|noun	Promotion	die Beförderung; das Sonderangebot	false friends: Promotion (doctorate) is the false friend the deck warns of
+en	régime|noun	+	diet (être au régime: to be on a diet); regime	false friends: the diet the deck teaches was fifth
+de	régime|noun	+	die Diät (être au régime); das Regime	false friends: Rektion (grammar) was the only meaning
+en	tablette|noun	+	bar (of chocolate); tablet (computer)	false friends: a stone slab came first
+de	tablette|noun	+	die Tafel (Schokolade); das Tablet; das Regalbrett	false friends: only shelves; the deck teaches the bar of chocolate
+de	parfum|noun	+	das Parfüm; der Duft; die Sorte, der Geschmack (Eis)	false friends: the flavour the deck teaches was missing
+en	parfum|noun	+	perfume; flavour (of ice cream, yoghurt)	false friends: the flavour the deck teaches was third
+en	droguerie|noun	drugstore (establishment selling medications)	household goods shop (cleaning products, paint, toiletries)	false friends: a droguerie sells no medicines (that is the pharmacie)
+de	droguerie|noun	Drogerie	die Drogerie (Haushaltswaren, Putzmittel, Farben)	false friends: the deck warns that a droguerie is mostly household goods
+de	brave|adjective	brav, tapfer, tüchtig, wacker, beherzt, artig	tapfer, mutig (nach dem Nomen); gutmütig, anständig (vor dem Nomen)	false friends: brav came first, the very false friend the deck warns of
+en	costume|noun	+	suit (for a man); costume	false friends: a definition of folk dress came first
+# 2026-12-26 theme decks review round 2 (plugins/data/fr-decks/REVIEW.md): definitions in place of words, the open points
+# (months and seasons, entrée) and the false friends' first meanings.
+de	janvier|noun	erster Monat des Jahres im gregorianischen Kalender; Januar	der Januar	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	février|noun	zweiter Monat des Jahres im gregorianischen Kalender; Februar	der Februar	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	mars|noun	dritter Monat des Jahres im gregorianischen Kalender; März	der März	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	avril|noun	vierter Monat des Jahres im gregorianischen Kalender; April	der April	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	mai|noun	fünfter Monat des Jahres im gregorianischen Kalender; Mai	der Mai	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	juin|noun	sechster Monat des Jahres im gregorianischen Kalender; Juni	der Juni	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	juillet|noun	siebter Monat des Jahres im gregorianischen Kalender; Juli	der Juli	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	août|noun	achter Monat des Jahres im gregorianischen Kalender; August	der August	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	septembre|noun	neunter Monat des Jahres im gregorianischen Kalender; September	der September	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	octobre|noun	zehnter Monat des Jahres im gregorianischen Kalender; Oktober	der Oktober	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	novembre|noun	elfter Monat des Jahres im gregorianischen Kalender; November	der November	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	décembre|noun	zwölfter Monat des Jahres im gregorianischen Kalender; Dezember	der Dezember	numbers and time (round 2 open point): a calendar definition ending in the month; the card shows the word
+de	automne|noun	Jahreszeit zwischen Sommer und Winter; Herbst	der Herbst	numbers and time (round 2 open point): a definition ending in the season
+de	été|noun	Jahreszeit; Sommer	-	numbers and time: a repeat of der Sommer, which the 2025 line puts first
+en	avril|noun	April, the fourth month of the Gregorian calendar, having 30 days	April	numbers and time: a definition, not a translation
+en	septembre|noun	September (the ninth month of the Gregorian calendar, following August and preceding October, containing the southward equinox)	September	numbers and time: a definition, not a translation
+de	heure|noun	Summe von sechzig Minuten; Stunde	die Stunde	numbers and time: a definition, not a translation
+de	heure|noun	fester Zeitpunkt innerhalb eines Tages; Uhrzeit	die Uhrzeit; Uhr (il est trois heures: es ist drei Uhr)	numbers and time: a definition; the clock time is the everyday use
+de	minute|noun	Summe von sechzig Sekunden, sechzigster Teil einer Stunde; Minute	die Minute	numbers and time: a definition, not a translation
+de	nuit|noun	Zeitspanne zwischen Sonnenuntergang und Sonnenaufgang eines Tages (ohne Tageslicht): Nacht	die Nacht	numbers and time: a definition, not a translation
+de	semaine|noun	Zeitabschnitt von sieben Tagen; Woche	die Woche	numbers and time: a definition, not a translation
+de	an|noun	Zeitraum, in dem die Erde die Sonne einmal umrundet; Jahr	das Jahr	numbers and time: a definition, not a translation
+de	dernier|adjective	letzt	letzte, letzter, letztes	numbers and time: a bare stem, not a word
+de	demain|adverb	(am nächsten Tag); morgen	morgen	numbers and time: a stray bracket before the word
+de	anniversaire|noun	+	Geburtstag	numbers and time: Jahrestag came first; the everyday meaning is the birthday (joyeux anniversaire)
+de	à bientôt|interjection	Abschiedsgruß an eine Person, die man in kurzer Zeit wiedersehen wird und/oder möchte; bis bald, auf bald, bis gleich, auf baldiges Wiedersehen	bis bald, auf bald	survival: a definition first, not a translation
+de	à demain|phrase	Abschiedsgruß an eine Person, die man am folgenden Tag wiedersehen wird; bis morgen	bis morgen	survival: a definition first, not a translation
+de	coûter|verb	kosten von einer Ware, etwas Käuflichem	kosten	survival: a definition, not a translation
+de	payer|verb	eine Rechnung begleichen; etwas mit Geld bezahlen	bezahlen, zahlen	survival: a definition, not a translation
+de	bien sûr|adverb	+	natürlich, selbstverständlich	survival: gewiss and the southern freilich came first; natürlich is the everyday word
+de	ici|adverb	an diesem Ort, hier	hier	survival: a definition, not a translation
+de	toilettes|noun	Kapelle (Abtritt, Toilette)	-	survival: not a German word for the toilet
+de	sortie|noun	Ausgang, Austritt, Aufwand, Ausgabe, Auslage	der Ausgang; die Ausgabe (Geld)	survival: the expense senses (Aufwand, Auslage) ran into the sign meaning
+de	police|noun	Schriftart	-	survival: the font is police|noun|2, not this word
+de	hôpital|noun	Hospital, Krankenhaus	das Krankenhaus	survival: Hospital is dated in German
+de	anglais|noun	Englisch; germanische Sprache, die in England und anderen Teilen der Welt gesprochen wird	Englisch (die Sprache)	survival: a definition after the word
+de	quel|determiner	welche?	welcher, welche, welches?	survival: only the feminine
+en	couple|noun	two partners in a romantic or sexual relationship	couple	family: a definition, not a translation
+de	marié|adjective	sich im Stand der Ehe befindend; verheiratet, vermählt	verheiratet	family: a definition, not a translation
+de	divorcer|verb	scheiden (sich scheiden: die Ehe auflösen)	sich scheiden lassen	family: divorcer means to get divorced
+de	pacs|noun	Institution, die die Bedingungen einer Lebensgemeinschaft von zwei unverheirateten Personen definiert; Ziviler Solidaritätspakt, PACS, eheähnliche Lebensgemeinschaft, eingetragene Lebenspartnerschaft	der PACS (eingetragene Lebenspartnerschaft)	family: a long definition, not a translation
+de	enceinte|adjective	ein Kind erwartend, schwanger	schwanger	family: a definition first, not a translation
+en	eau|noun	water, a liquid that is transparent, colorless, odorless, and tasteless in its pure form, the primary constituent of lakes, rivers, seas, and oceans	water	food: a definition, not a translation
+de	eau gazeuse|noun	+	Sprudelwasser	food: Mineralwasser came first; eau gazeuse is the sparkling one (still: eau plate)
+en	sel|noun	table salt, i.e. sodium chloride (NaCl)	salt	food: a chemistry definition, not a translation
+en	bouteille|noun	bottle (container, typically made of glass or plastic and having a tapered neck, used primarily for holding liquids)	bottle	food: a definition, not a translation
+de	porc|noun	+	Schweinefleisch	food: the meat is what the food deck teaches (the animal is cochon)
+de	crêpe|noun|2	sehr dünner Pfannkuchen aus Weizen oder Buchweizen	der (oder die) Crêpe, dünner Pfannkuchen	food: a definition, not a translation
+de	crème|noun	Rahm, Sahne	die Sahne, der Rahm	food: Sahne is the common word, Rahm southern
+de	restaurant|noun	das Wirtshaus, die Gaststätte, das Restaurant	das Restaurant	food: Wirtshaus (a pub-inn) came first
+de	pâtisserie|noun	+	die Konditorei	food: the shop, the deck's meaning next to the boulangerie, was missing
+de	manger|verb	essen, fressen	essen	food: fressen is for animals
+de	assiette|noun	Teil des Essgeschirrs; Teller	der Teller	food: a definition, not a translation
+de	fourchette|noun	Teil des Bestecks: Gabel	die Gabel	food: a definition, not a translation
+de	on|pronoun	Dritte Person Singular unbestimmt; man	man	address: a grammar definition before the word
+de	toi|pronoun	du	du; dich, dir (betont: et toi?)	address: toi is the stressed form, also after a preposition (avec toi: mit dir)
+de	métro|noun	+	U-Bahn	getting around: Untergrundbahn (U-Bahn-Linie) came first
+de	taxi|noun	Mietfahrzeug mit Chauffeur für eine kürzere Zeit; Taxi	das Taxi	getting around: a definition, not a translation
+de	à pied|adverb	durch Gehen, ohne ein Transportmittel; zu Fuß	zu Fuß	getting around: a definition, not a translation
+de	vol|noun	Flug, des Tieres und der Maschine	der Flug	getting around: a definition note after the word
+de	guichet|noun	kleiner, meist mit Fensterscheibe abgeteilter Raum zum Verkauf oder zur Beratung; Schalter	der Schalter	getting around: a definition, not a translation
+de	trajet|noun	Weg zwischen zwei Punkten, Strecke	die Strecke, der Weg	getting around: a definition first
+de	feu rouge|noun	Rotlicht (Ampel, die auf Rot geschaltet ist)	die rote Ampel	getting around: Rotlicht is not the everyday word
+de	près|adverb	nahe, beiläufig, dabei, daneben, nebenan, nebenher, nebenbei	nahe, in der Nähe	getting around: beiläufig (approximately) and nebenbei are wrong here
+de	loin|adverb	weit, ab, dahin, fort, heraus, weg, hinweg, entfernt	weit, weit weg, fern	getting around: a list of German particles (ab, dahin, heraus)
+de	devant|preposition	vor (räumlich: zuerst)	vor (räumlich)	getting around: a confusing label
+de	est|noun	eine der vier Haupthimmelsrichtungen; Osten	der Osten	getting around: a definition, not a translation
+en	direction|noun	government	management (of a company); head office	getting around, false friends: the management sense the German deck points to read "government"
+de	direction|noun	die Regierung einer Körperschaft, der Vorstand einer Gesellschaft oder eines Vereins, der Vorstand, die Geschäftsführung einer Firma oder die Direktion im Allgemeinen.	die Leitung, die Geschäftsführung	getting around, false friends: a long definition
+de	covoiturage|noun	Fahrgemeinschaftssystem, Fahrgemeinschaft, Mitfahrgelegenheit	die Fahrgemeinschaft, die Mitfahrgelegenheit	getting around: a made-up compound came first
+de	venir|verb	sich zum Sprecher oder zu der Person, über die gesprochen wird, bewegen; kommen, herkommen	kommen	getting around: a definition, not a translation
+de	arriver|verb	an einem Zielort eintreffen; ankommen	ankommen	getting around: a definition, not a translation
+en	changer|verb	+	to change (trains, money, one's mind)	getting around: "to exchange" came first; changer de train is to change trains
+de	changer|verb	+	ändern, wechseln; umsteigen (changer de train)	getting around: only "sich ändern" (that is se changer, changer intransitive)
+de	rester|verb	sich nicht vom Ort (fort)bewegen: bleiben	bleiben	false friends: a definition, not a translation
+de	collège|noun	eine Schulstufe in Frankreich, die inhaltlich der deutschen Sekundarstufe I ähnelt	das Collège (Schule für 11- bis 15-Jährige, Sekundarstufe I)	false friends: a definition, not a translation
+de	large|adjective	breit, reichlich, überflüssig, überschüssig, versehen, ausgedehnt, geräumig, weit, umfassend, umfangreich	breit, weit	false friends: a list with wrong members (überflüssig, versehen)
+de	agenda|noun	Buch, in das man seine Termine eintragen kann; Terminkalender, Terminplaner, Taschenkalender, Kalender, Organizer, Agenda	der Terminkalender	false friends: a definition with a long list ending in the false friend Agenda
+en	ignorer|verb	+	to not know, to be unaware of	false friends: "to ignore" came first; the trap is ne pas savoir (j'ignore pourquoi)
+de	ignorer|verb	+	nicht wissen	false friends: the meaning not to know was missing
+en	supporter|verb	+	to bear, to stand (put up with)	false friends: "to support" came first, the very false friend (je ne le supporte pas)
+de	résumer|verb	summieren, zusammenfassen	zusammenfassen	false friends: summieren (to add up) is wrong
+de	avertissement|noun	+	die Warnung	false friends: Warnung was missing; Zuspruch is wrong
+de	avertissement|noun	Ermahnung, Zuspruch, Verweis, Rüge	Ermahnung, Verweis	false friends: Zuspruch (encouragement) is wrong
+de	serviette|noun	großes rechteckiges Stück Stoff, mit dem man sich nach dem Waschen oder Baden abtrocknet; Handtuch, Badetuch	das Handtuch	false friends: a definition, not a translation
+de	serviette|noun	große unterteilte Tasche, häufig, um Papiere oder Dokumente zu tragen; Aktentasche	die Aktentasche	false friends: a definition, not a translation
+de	serviette|noun	kleines rechteckiges Tuch, um sich nach dem Essen die Lippen zu reinigen oder die Kleidung zu schützen; Serviette	die Serviette	false friends: a definition, not a translation
+de	rente|noun	regelmäßiges Einkommen aus anderem Grund als Arbeit	die Leibrente, die Kapitalrente (die Altersrente ist la retraite)	false friends: a definition; the card must keep the German Rente apart
+de	blâmer|verb	blamieren	-	false friends: blamieren is the very false friend the deck warns of
+de	blâmer|verb	bloßstellen	-	false friends: bloßstellen is blamieren, not tadeln
+de	bureau|noun	ein spezieller Tisch, der Schreibtisch	der Schreibtisch	false friends: a definition first
+de	bureau|noun	die ihm zugedachte Räumlichkeit	das Büro	false friends: a definition that names no room
+en	entrée|noun	+	entrance, way in	round 2 open point: the sign meaning first (survival), the starter next for the food and false-friend decks
+en	entrée|noun	+	starter (of a meal)	round 2 open point: the starter second (an American main course is le plat)
+de	entrée|noun	+	Eingang	round 2 open point: the sign meaning first, the starter next
+de	entrée|noun	+	Vorspeise	round 2 open point: the starter second
+de	direction|noun	das Dirigat, das Dirigieren (z. B. bei einem Orchester).	-	getting around, false friends: conducting an orchestra, not a deck meaning, stood before the management
+de	direction|noun	eine Richtung	die Richtung	getting around: the article
+en	excuse-moi|interjection	excuse me?	excuse me (to someone you call tu)	survival: a stray question mark; the card should say the tu form
+en	prochain|adjective	+	next	Theme decks: next is the everyday meaning (la semaine prochaine)
+de	prochain|adjective	+	nächst	Theme decks: nächst is the everyday meaning (la semaine prochaine)

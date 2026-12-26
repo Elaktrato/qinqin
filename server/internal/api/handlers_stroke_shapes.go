@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"slices"
-	"strings"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/model"
 	"qinqin/internal/strokes"
 )
@@ -57,7 +57,7 @@ func (s *dictAPI) handleStrokeShapes(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return
 	}
-	primary, _, _ := strings.Cut(language, "-")
+	primary := lang.Primary(language)
 	if primary == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return

@@ -81,12 +81,17 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				const region = page.getByRole('region', { name: msg('admin.speech.title'), exact: true });
 				await expect(
 					region.getByText(
-						msg('admin.speech.engineFound', { protocol: 1, ort: '1.30.0', jpreprocess: '0.17.0' })
+						msg('admin.speech.engineFound', {
+							protocol: 2,
+							ort: '1.30.0',
+							jpreprocess: '0.17.0',
+							espeak: '1.52.0'
+						})
 					)
 				).toBeVisible();
 				await expect(
 					region.getByRole('list', { name: msg('admin.speech.languages') }).getByRole('listitem')
-				).toHaveCount(2);
+				).toHaveCount(7);
 				await capture(page, t, 'admin-speech', width, region);
 			});
 

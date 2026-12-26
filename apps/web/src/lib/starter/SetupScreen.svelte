@@ -31,7 +31,7 @@
 	import { PRACTICE_DRILLS_KEY, drillsPatch } from '#lib/features/practice/drillSwitches.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import type { Mode as ThemeMode } from '#lib/theme/appearance.ts';
-	import { DEFAULT_GOALS, modeChoice, setupModes, type Goal } from './modes';
+	import { DEFAULT_GOALS, aiModeOn, modeChoice, setupModes, type Goal } from './modes';
 	import { applyChange, lookChange, lookOf, setupLooks } from './looks';
 	import SetupModes from './SetupModes.svelte';
 	import SetupLook from './SetupLook.svelte';
@@ -68,6 +68,8 @@
 		endTarget,
 		glossChoices,
 		meaningStep,
+		pickedFirst,
+		unpickedDefaults,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
@@ -75,6 +77,7 @@
 		type StartChoice
 	} from './setup';
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
+	import { START_ASKED_KEY } from './startOffer';
 	import { getSchemes } from '#lib/api/schemes.ts';
 
 	const session = useSession();
@@ -92,6 +95,7 @@
 
 	const deps: SetupDeps = $derived({
 		createWorkspace: (language) => session.workspaces.create(language, ''),
+		deleteIfEmpty: (ws) => session.workspaces.delete(ws, { ifEmpty: true }),
 		async setAppLanguage(language) {
 			const res = await putInterfaceLanguage(language);
 			let storage: Storage | null;
@@ -115,6 +119,11 @@
 		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
 		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
 		saveGoal: (ws, row) => saveGoals(session.study, ws, row),
+		async markStartAsked(ws) {
+			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
+			if (settings?.[START_ASKED_KEY] === true) return;
+			await session.workspaces.setSettings(ws, { [START_ASKED_KEY]: true });
+		},
 		async remind(time) {
 			// The phone's own notifications: nothing is sent to the server or a push service.
 			const permission = await devicePort.requestPermission().catch(() => 'unsupported' as const);
@@ -160,8 +169,17 @@
 	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }));
 	let appLanguage = $state(getLanguage());
 	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
-	// ones picked here are the ones Setup sets up, a missing one is made. Setup never deletes a workspace.
-	const languages = $derived(installed === null ? [] : languageOptions(installed, session.workspaces.list));
+	// ones picked here are the ones Setup sets up, a missing one is made. The default workspaces of languages not
+	// picked go while they hold nothing (unpickedDefaults); Setup never deletes one with anything in it.
+	// A language without a dictionary is left out unless the learner has a workspace of it: the code languages (zh,
+	// ja) are always known to the server, also where the administrator installed only Malay.
+	const languages = $derived(
+		installed === null
+			? []
+			: languageOptions(installed, session.workspaces.list).filter(
+					(l) => l.hasDictionary || session.workspaces.list.some((ws) => ws.language === l.code)
+				)
+	);
 
 	// Step 2: where each new workspace starts.
 	type Start = { choice: StartChoice; upTo: string; levels: { value: string; label: string }[] | null };
@@ -347,6 +365,21 @@
 					)
 					.filter((id): id is number => id !== undefined);
 				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
+				// The languages not picked go from the switcher: the server's default workspace of each, while it
+				// holds nothing. Best effort: one that cannot be checked or deleted stays (Settings deletes it).
+				for (const w of unpickedDefaults(session.workspaces.list, ids)) {
+					try {
+						await deps.deleteIfEmpty(w.id);
+					} catch {
+						// Kept: it holds something, or the server could not be reached.
+					}
+				}
+				const order = pickedFirst(
+					session.workspaces.list.map((w) => w.id),
+					ids
+				);
+				// Best effort: the order only decides what another device opens first.
+				if (order !== null) await session.workspaces.setOrder(order).catch(() => {});
 				await goto(setupHref({ step: 2, workspaces: ids, check: [] }), { replace: true });
 				const language = writes.find((w) => w.kind === 'appLanguage');
 				// The app reloads in the new language and opens step 2 again.
@@ -390,7 +423,10 @@
 				if (session.features.status !== 'ready') await session.features.load();
 				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
 				takeStored();
-				const choice = modeChoice(modes, goals, ownModes);
+				// Without an AI key the AI drills are not offered (SetupModes), so they keep Practice on no more. With the
+				// screen's AI switch off the key does not matter: the status is not asked.
+				const aiKey = aiModeOn(ownModes) ? await session.ai.whenSettled() : false;
+				const choice = modeChoice(modes, goals, ownModes, aiKey);
 				const current: Record<string, boolean> = {};
 				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
 				await runWrites(

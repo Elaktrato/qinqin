@@ -42,12 +42,12 @@ The first start of a fresh instance installs the bundled packs of the languages 
 Installing every bundled language takes about 2.5 minutes (152 s measured on a busy machine with the v0.8.0 packs; the first start only), and the compose health check allows 600 s.
 
 - It runs once per database and only on a fresh instance, that is while no pack of any type is installed. An upgraded or curated instance is never touched, and packs an administrator uninstalled stay uninstalled (a marker in the database records that it ran, and which languages it installed).
-- It leaves out the demo pack `es-demo`.
+- It leaves out the demo packs (the image ships none since the Spanish demo dictionary `es-demo` was retired, #207).
 - A pack that fails to import is logged (`auto-seed failed ...`); the server starts anyway and the next start tries again with the same languages. The same holds when the container is stopped during the seed: the next start installs the chosen packs again (already installed ones are replaced as they are) and finishes. A failure during an install started from Setup is shown there, and the administrator can pick again. A plain `qinqin seed` (or `qinqin seed --languages all`, without `--packs`) that succeeds finishes a seed cut short, and the next start does not import it again.
 - `QINQIN_AUTO_SEED=0` (or `false`, `off`) turns it off, and Setup does not ask. Two packs install themselves at start even then, like before the setting existed: the stroke data when no strokes pack is installed, and the Japanese lemmatizer rules `ja-lemma` when it was never installed and no other Japanese rule table is (the server also updates an installed `ja-lemma` from a newer image; see [Data packs](Admin-data-packs#lemmatizer-rule-tables)). An uninstalled one stays uninstalled.
 - A waiting server that gets a dictionary another way (`qinqin seed`, an upload) stops waiting at its next start.
 
-`qinqin seed` is for what the auto-seed does not do: the demo pack `es-demo`, local packs, and re-seeding after an image update that ships newer packs. Without `--packs` it installs the packs of the languages the first start installed (or the languages of `QINQIN_SEED_LANGUAGES` when set), and the demo packs; with `--packs` every pack of the roots named; `--languages zh,ja` (with `--meanings de`) names the languages and leaves the demo packs out, and `--languages all` installs everything the image ships, demos included. On a fresh server that has not installed any languages yet, the languages a seed installs become the server's choice: Setup stops asking, and a later plain `qinqin seed` keeps to them.
+`qinqin seed` is for what the auto-seed does not do: local packs, and re-seeding after an image update that ships newer packs. Without `--packs` it installs the packs of the languages the first start installed (or the languages of `QINQIN_SEED_LANGUAGES` when set), and the demo packs; with `--packs` every pack of the roots named; `--languages zh,ja` (with `--meanings de`) names the languages and leaves the demo packs out, and `--languages all` installs everything the image ships, demos included. On a fresh server that has not installed any languages yet, the languages a seed installs become the server's choice: Setup stops asking, and a later plain `qinqin seed` keeps to them.
 
 ### What `qinqin seed` does
 
@@ -89,7 +89,7 @@ The published image is the full build:
 - The Kanji alive example-word audio (about +70 MB, 10,156 Japanese clips, CC BY 4.0).
 - The stroke-order data pack (`/opt/qinqin/strokes`, about 13 MB). It is a pack, not part of the web app, whose build shrank from about 50 MB to about 3 MB.
 - The Japanese stroke-order pack (`/opt/qinqin/kanjivg`, about 7 MB, KanjiVG, CC BY-SA 3.0), cloned at image build from a pinned commit; `--build-arg WITH_KANJIVG=0` leaves it out (the kana Write mode then stays hidden).
-- The speech engine of the natural voice (`/usr/libexec/qinqin/qinqin-speech` and Alpine's ONNX Runtime, about +58 MB, about 21 MB to download), without any voice model ([below](#the-natural-voice)).
+- The speech engine of the natural voice (`/usr/libexec/qinqin/qinqin-speech`, Alpine's ONNX Runtime and, for the Piper voices, Alpine's espeak-ng: about +78 MB), without any voice model ([below](#the-natural-voice)).
 
 Self-builds can leave the first two out with `docker build --build-arg WITH_OCR=0 .` and `--build-arg WITH_AUDIO=0`, and the speech engine with `--build-arg WITH_SPEECH=0`; the server starts normally and the features show as unavailable. Details in [AI providers and offline OCR](Admin-AI-and-OCR) and [Development](Development).
 
@@ -102,7 +102,7 @@ The project's package `ghcr.io/elaktrato/qinqin` is public: `docker pull` needs 
 
 ### The natural voice
 
-The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Natural voice is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
+The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese and 63 MB for each Piper voice: German, English, Spanish, Portuguese or Russian) and the switch in Server admin → Natural voice is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
 
 - **Memory:** about 400 MB per language while its model is loaded (0.3 to 0.4 GB measured); a language unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`). With both languages in use at once, allow about 0.8 GB on top of the server. If you set `mem_limit` in the compose file, leave room for it.
 - **CPU:** about a second of CPU per new word at the default two threads (`QINQIN_SPEECH_THREADS`); a word played before comes from the clip cache. The queue and the per-user limits keep a busy server from being swamped ([the natural voice](Admin-data-packs#the-natural-voice-speech-packs)).

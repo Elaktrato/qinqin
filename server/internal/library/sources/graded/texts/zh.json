@@ -8,8 +8,8 @@
   "HSK 3",
   "HSK 4"
  ],
- "license": "CC-BY-4.0",
- "attribution": "qinqin graded readers (Chinese, ≈ HSK 1–4): short stories, dialogues and informational texts written for this project and reviewed by agents acting as Chinese teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "qinqin graded readers (Chinese, ≈ HSK 1–4): short stories, dialogues and informational texts written for this project and reviewed by agents acting as Chinese teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
  "humanReviewed": false,
  "texts": [
   {
@@ -31,7 +31,66 @@
     "王明",
     "张文文"
    ],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "王明是做什么的？",
+     "meaning": "What does Wang Ming do?",
+     "options": [
+      {
+       "text": "他是大学生。",
+       "meaning": "He is a university student."
+      },
+      {
+       "text": "他是老师。",
+       "meaning": "He is a teacher."
+      },
+      {
+       "text": "他是医生。",
+       "meaning": "He is a doctor."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "张文文在哪儿工作？",
+     "meaning": "Where does Zhang Wenwen work?",
+     "options": [
+      {
+       "text": "在医院",
+       "meaning": "at a hospital"
+      },
+      {
+       "text": "在中学",
+       "meaning": "at a middle school"
+      },
+      {
+       "text": "在大学",
+       "meaning": "at a university"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "他们想去做什么？",
+     "meaning": "What do they want to go and do?",
+     "options": [
+      {
+       "text": "吃饭",
+       "meaning": "eat"
+      },
+      {
+       "text": "看电影",
+       "meaning": "see a film"
+      },
+      {
+       "text": "喝茶",
+       "meaning": "drink tea"
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "zh-hsk1-my-family",
@@ -48,7 +107,66 @@
    "names": [
     "小雨"
    ],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "小雨家有几口人？",
+     "meaning": "How many people are in Xiaoyu's family?",
+     "options": [
+      {
+       "text": "四口人",
+       "meaning": "four"
+      },
+      {
+       "text": "五口人",
+       "meaning": "five"
+      },
+      {
+       "text": "三口人",
+       "meaning": "three"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "小雨的爸爸在哪儿工作？",
+     "meaning": "Where does Xiaoyu's father work?",
+     "options": [
+      {
+       "text": "在中学",
+       "meaning": "at a middle school"
+      },
+      {
+       "text": "在医院",
+       "meaning": "at a hospital"
+      },
+      {
+       "text": "在大学",
+       "meaning": "at a university"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "晚上小雨做什么？",
+     "meaning": "What does Xiaoyu do in the evening?",
+     "options": [
+      {
+       "text": "她做饭。",
+       "meaning": "She cooks."
+      },
+      {
+       "text": "她看电视。",
+       "meaning": "She watches TV."
+      },
+      {
+       "text": "她和小猫玩。",
+       "meaning": "She plays with the cat."
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "zh-hsk1-sunday",
@@ -73,6 +191,65 @@
      "word": "杯",
      "reading": "bēi",
      "meaning": "cup (measure word)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "早上“我”喝了什么？",
+     "meaning": "What did \"I\" drink in the morning?",
+     "options": [
+      {
+       "text": "一杯牛奶",
+       "meaning": "a glass of milk"
+      },
+      {
+       "text": "一杯水",
+       "meaning": "a glass of water"
+      },
+      {
+       "text": "一杯茶",
+       "meaning": "a cup of tea"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "中午他们吃了什么？",
+     "meaning": "What did they eat at noon?",
+     "options": [
+      {
+       "text": "米饭",
+       "meaning": "rice"
+      },
+      {
+       "text": "饺子",
+       "meaning": "dumplings"
+      },
+      {
+       "text": "包子",
+       "meaning": "steamed buns"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "下午为什么回家了？",
+     "meaning": "Why did they go home in the afternoon?",
+     "options": [
+      {
+       "text": "没有钱了。",
+       "meaning": "They had no money left."
+      },
+      {
+       "text": "妈妈打电话了。",
+       "meaning": "Mum called."
+      },
+      {
+       "text": "下雨了。",
+       "meaning": "It started to rain."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -100,6 +277,65 @@
      "reading": "bù xíng",
      "meaning": "no, that won’t do"
     }
+   ],
+   "questions": [
+    {
+     "question": "一个苹果多少钱？",
+     "meaning": "How much is one apple?",
+     "options": [
+      {
+       "text": "三块",
+       "meaning": "three kuai"
+      },
+      {
+       "text": "四块",
+       "meaning": "four kuai"
+      },
+      {
+       "text": "两块",
+       "meaning": "two kuai"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "他买了几个苹果？",
+     "meaning": "How many apples did he buy?",
+     "options": [
+      {
+       "text": "三个",
+       "meaning": "three"
+      },
+      {
+       "text": "四个",
+       "meaning": "four"
+      },
+      {
+       "text": "两个",
+       "meaning": "two"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "在哪儿能买到牛奶？",
+     "meaning": "Where can he buy milk?",
+     "options": [
+      {
+       "text": "在这儿",
+       "meaning": "right here"
+      },
+      {
+       "text": "在学校",
+       "meaning": "at the school"
+      },
+      {
+       "text": "在前边的超市",
+       "meaning": "at the supermarket ahead"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -121,6 +357,65 @@
      "reading": "shítáng",
      "meaning": "canteen, dining hall"
     }
+   ],
+   "questions": [
+    {
+     "question": "“我”在中国学习什么？",
+     "meaning": "What do \"I\" study in China?",
+     "options": [
+      {
+       "text": "汉语",
+       "meaning": "Chinese"
+      },
+      {
+       "text": "英语",
+       "meaning": "English"
+      },
+      {
+       "text": "电影",
+       "meaning": "film"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "同学们在哪儿吃午饭？",
+     "meaning": "Where do the students eat lunch?",
+     "options": [
+      {
+       "text": "在饭馆",
+       "meaning": "at a restaurant"
+      },
+      {
+       "text": "在食堂",
+       "meaning": "in the canteen"
+      },
+      {
+       "text": "在房间里",
+       "meaning": "in their rooms"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "汉语老师是什么样的人？",
+     "meaning": "What is the Chinese teacher like?",
+     "options": [
+      {
+       "text": "她是外国人，话不多。",
+       "meaning": "She is a foreigner and doesn't talk much."
+      },
+      {
+       "text": "她很忙，没有时间。",
+       "meaning": "She is very busy and has no time."
+      },
+      {
+       "text": "她说话很好听，字也很漂亮。",
+       "meaning": "She speaks beautifully and her characters are lovely."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -140,6 +435,65 @@
      "word": "蛋糕",
      "reading": "dàngāo",
      "meaning": "cake"
+    }
+   ],
+   "questions": [
+    {
+     "question": "他们为什么给爸爸打电话？",
+     "meaning": "Why did they call their father?",
+     "options": [
+      {
+       "text": "手表有点儿贵，他们的钱不够。",
+       "meaning": "The watch was a bit expensive and they didn't have enough money."
+      },
+      {
+       "text": "他们想问妈妈喜欢什么。",
+       "meaning": "They wanted to ask what Mum likes."
+      },
+      {
+       "text": "他们不知道商场在哪儿。",
+       "meaning": "They didn't know where the shopping centre was."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "弟弟给妈妈做了什么？",
+     "meaning": "What did the younger brother make for Mum?",
+     "options": [
+      {
+       "text": "一件衣服",
+       "meaning": "a piece of clothing"
+      },
+      {
+       "text": "一张画",
+       "meaning": "a picture"
+      },
+      {
+       "text": "一块手表",
+       "meaning": "a watch"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "妈妈看见花、手表和画以后怎么样？",
+     "meaning": "How was Mum after she saw the flowers, the watch and the picture?",
+     "options": [
+      {
+       "text": "有点儿不高兴",
+       "meaning": "a bit unhappy"
+      },
+      {
+       "text": "有点儿累",
+       "meaning": "a bit tired"
+      },
+      {
+       "text": "非常高兴",
+       "meaning": "very happy"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -172,6 +526,65 @@
      "reading": "zǎo diǎnr",
      "meaning": "a bit earlier"
     }
+   ],
+   "questions": [
+    {
+     "question": "他哪儿不舒服？",
+     "meaning": "What is wrong with him?",
+     "options": [
+      {
+       "text": "头疼，眼睛也疼。",
+       "meaning": "His head hurts and his eyes hurt too."
+      },
+      {
+       "text": "手疼，也睡不好。",
+       "meaning": "His hand hurts and he can't sleep well."
+      },
+      {
+       "text": "不想吃饭，也睡不好。",
+       "meaning": "He has no appetite and can't sleep well."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "他每天工作的时候看电脑多长时间？",
+     "meaning": "How long does he look at the computer at work each day?",
+     "options": [
+      {
+       "text": "五个小时",
+       "meaning": "five hours"
+      },
+      {
+       "text": "八个小时",
+       "meaning": "eight hours"
+      },
+      {
+       "text": "两个小时",
+       "meaning": "two hours"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "医生让他做什么？",
+     "meaning": "What does the doctor tell him to do?",
+     "options": [
+      {
+       "text": "明天再来医院看看",
+       "meaning": "come back to the hospital tomorrow for a check"
+      },
+      {
+       "text": "每天吃药，多休息",
+       "meaning": "take medicine every day and rest more"
+      },
+      {
+       "text": "少看电脑和手机，多运动",
+       "meaning": "use the computer and phone less and exercise more"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -196,6 +609,65 @@
      "word": "路口",
      "reading": "lùkǒu",
      "meaning": "intersection"
+    }
+   ],
+   "questions": [
+    {
+     "question": "走路去火车站要多长时间？",
+     "meaning": "How long does it take to walk to the station?",
+     "options": [
+      {
+       "text": "二十分钟",
+       "meaning": "twenty minutes"
+      },
+      {
+       "text": "一个小时",
+       "meaning": "an hour"
+      },
+      {
+       "text": "五分钟",
+       "meaning": "five minutes"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "火车站在哪边？",
+     "meaning": "Which side is the station on?",
+     "options": [
+      {
+       "text": "在后边",
+       "meaning": "behind"
+      },
+      {
+       "text": "在右边",
+       "meaning": "on the right"
+      },
+      {
+       "text": "在左边",
+       "meaning": "on the left"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "坐公交车要坐几路车？",
+     "meaning": "Which bus should he take?",
+     "options": [
+      {
+       "text": "五路车",
+       "meaning": "bus number five"
+      },
+      {
+       "text": "二路车",
+       "meaning": "bus number two"
+      },
+      {
+       "text": "三路车",
+       "meaning": "bus number three"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -228,6 +700,65 @@
      "reading": "wǎn",
      "meaning": "bowl (measure word)"
     }
+   ],
+   "questions": [
+    {
+     "question": "爷爷今年多大？",
+     "meaning": "How old is Grandpa?",
+     "options": [
+      {
+       "text": "七十岁",
+       "meaning": "seventy"
+      },
+      {
+       "text": "八十岁",
+       "meaning": "eighty"
+      },
+      {
+       "text": "六十岁",
+       "meaning": "sixty"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "下雨的时候爷爷做什么？",
+     "meaning": "What does Grandpa do when it rains?",
+     "options": [
+      {
+       "text": "他不运动。",
+       "meaning": "He doesn't exercise."
+      },
+      {
+       "text": "他在家里走一走。",
+       "meaning": "He walks around at home."
+      },
+      {
+       "text": "他去公园跑步。",
+       "meaning": "He goes running in the park."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "跑完步，爷爷吃了什么？",
+     "meaning": "What did Grandpa eat after running?",
+     "options": [
+      {
+       "text": "两个包子",
+       "meaning": "two steamed buns"
+      },
+      {
+       "text": "面包和牛奶",
+       "meaning": "bread and milk"
+      },
+      {
+       "text": "一碗面条和一个鸡蛋",
+       "meaning": "a bowl of noodles and an egg"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -248,7 +779,474 @@
      "reading": "chéngshì",
      "meaning": "city"
     }
+   ],
+   "questions": [
+    {
+     "question": "地铁票可以在哪儿买？",
+     "meaning": "Where can you buy a subway ticket?",
+     "options": [
+      {
+       "text": "车站和手机上都可以买。",
+       "meaning": "Both at the station and on your phone."
+      },
+      {
+       "text": "在车上买。",
+       "meaning": "On the train."
+      },
+      {
+       "text": "只能在车站买。",
+       "meaning": "Only at the station."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "什么时候地铁里的人非常多？",
+     "meaning": "When are there a lot of people on the subway?",
+     "options": [
+      {
+       "text": "星期天",
+       "meaning": "on Sunday"
+      },
+      {
+       "text": "早上和晚上",
+       "meaning": "in the morning and evening"
+      },
+      {
+       "text": "中午",
+       "meaning": "at noon"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "坐错了怎么办？",
+     "meaning": "What should you do if you take the wrong train?",
+     "options": [
+      {
+       "text": "给朋友打电话",
+       "meaning": "call a friend"
+      },
+      {
+       "text": "马上下车，打车",
+       "meaning": "get off at once and take a taxi"
+      },
+      {
+       "text": "在下一站下车，再坐回去",
+       "meaning": "get off at the next stop and ride back"
+      }
+     ],
+     "answer": 2
+    }
    ]
+  },
+  {
+   "id": "zh-hsk2-xian-trip",
+   "level": 1,
+   "kind": "story",
+   "title": "去西安旅游",
+   "chapters": [
+    {
+     "title": "坐火车",
+     "paragraphs": [
+      "李华和朋友王丽想去西安旅游。",
+      "星期六早上，她们坐火车去西安。火车站里人非常多。",
+      "“我们的火车几点开？”王丽问。",
+      "“八点半。现在七点，我们去买一点儿吃的吧。”李华说。",
+      "她们买了面包和牛奶，就上了火车。火车开得很快。王丽吃着面包，看着外面。外面很漂亮。李华有点儿累，睡了一会儿。",
+      "下午四点，火车到西安了。"
+     ],
+     "glosses": [],
+     "questions": [
+      {
+       "question": "她们怎么去西安？",
+       "meaning": "How do they go to Xi'an?",
+       "options": [
+        {
+         "text": "坐火车",
+         "meaning": "by train"
+        },
+        {
+         "text": "坐公交车",
+         "meaning": "by bus"
+        },
+        {
+         "text": "坐飞机",
+         "meaning": "by plane"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "火车几点开？",
+       "meaning": "What time does the train leave?",
+       "options": [
+        {
+         "text": "七点",
+         "meaning": "seven o'clock"
+        },
+        {
+         "text": "八点半",
+         "meaning": "half past eight"
+        },
+        {
+         "text": "下午四点",
+         "meaning": "four in the afternoon"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "在火车上李华做了什么？",
+       "meaning": "What did Li Hua do on the train?",
+       "options": [
+        {
+         "text": "她看外面。",
+         "meaning": "She looked outside."
+        },
+        {
+         "text": "她吃面包。",
+         "meaning": "She ate bread."
+        },
+        {
+         "text": "她睡了一会儿。",
+         "meaning": "She slept for a while."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "第一个晚上",
+     "paragraphs": [
+      "出了火车站，她们打车去酒店。路上，司机问：“你们是第一次来西安吗？”",
+      "“是啊。我们想去看兵马俑。”李华说。",
+      "“兵马俑离这儿有点儿远，你们明天要早一点儿出门。”",
+      "到了酒店，她们就出去吃饭。司机说，回民街的东西很好吃。回民街上人非常多，路两边都是饭馆。她们吃了羊肉包子，还喝了奶茶。",
+      "“太好吃了！”王丽笑着说，“我想每天都来这儿吃饭。”"
+     ],
+     "glosses": [
+      {
+       "word": "司机",
+       "reading": "sījī",
+       "meaning": "driver"
+      },
+      {
+       "word": "羊肉",
+       "reading": "yángròu",
+       "meaning": "mutton, lamb"
+      }
+     ],
+     "questions": [
+      {
+       "question": "她们怎么去酒店？",
+       "meaning": "How do they get to the hotel?",
+       "options": [
+        {
+         "text": "打车",
+         "meaning": "by taxi"
+        },
+        {
+         "text": "走路",
+         "meaning": "on foot"
+        },
+        {
+         "text": "坐地铁",
+         "meaning": "by subway"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "谁告诉她们回民街的东西很好吃？",
+       "meaning": "Who told them the food on Huimin Street is good?",
+       "options": [
+        {
+         "text": "酒店的人",
+         "meaning": "someone at the hotel"
+        },
+        {
+         "text": "司机",
+         "meaning": "the driver"
+        },
+        {
+         "text": "一个朋友",
+         "meaning": "a friend"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "她们在回民街吃了什么？",
+       "meaning": "What did they eat on Huimin Street?",
+       "options": [
+        {
+         "text": "饺子和茶",
+         "meaning": "dumplings and tea"
+        },
+        {
+         "text": "面条和咖啡",
+         "meaning": "noodles and coffee"
+        },
+        {
+         "text": "羊肉包子和奶茶",
+         "meaning": "lamb buns and milk tea"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "看兵马俑",
+     "paragraphs": [
+      "第二天，她们六点就起床了。坐了一个多小时的车，她们到了兵马俑。",
+      "那里的人非常多。",
+      "她们看见了很多很多的兵马俑。它们有的高，有的不高；有的站着，有的跪着。",
+      "“他们在看我们吗？”王丽问。",
+      "李华笑了：“他们已经在这儿站了两千多年了。”",
+      "她们在那里走了三个小时，拍了很多照片。"
+     ],
+     "glosses": [
+      {
+       "word": "照片",
+       "reading": "zhàopiàn",
+       "meaning": "photo"
+      },
+      {
+       "word": "拍",
+       "reading": "pāi",
+       "meaning": "to take (a photo)"
+      },
+      {
+       "word": "跪",
+       "reading": "guì",
+       "meaning": "to kneel"
+      }
+     ],
+     "questions": [
+      {
+       "question": "第二天她们几点起床？",
+       "meaning": "What time did they get up on the second day?",
+       "options": [
+        {
+         "text": "六点",
+         "meaning": "six o'clock"
+        },
+        {
+         "text": "八点",
+         "meaning": "eight o'clock"
+        },
+        {
+         "text": "九点",
+         "meaning": "nine o'clock"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "兵马俑在那儿站了多长时间了？",
+       "meaning": "How long have the Terracotta Warriors stood there?",
+       "options": [
+        {
+         "text": "两百多年",
+         "meaning": "over two hundred years"
+        },
+        {
+         "text": "两千多年",
+         "meaning": "over two thousand years"
+        },
+        {
+         "text": "二十多年",
+         "meaning": "over twenty years"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "她们在那里走了多长时间？",
+       "meaning": "How long did they walk around there?",
+       "options": [
+        {
+         "text": "一个小时",
+         "meaning": "one hour"
+        },
+        {
+         "text": "两个小时",
+         "meaning": "two hours"
+        },
+        {
+         "text": "三个小时",
+         "meaning": "three hours"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "下雨了",
+     "paragraphs": [
+      "第三天下午，她们想去大雁塔。但是要出门的时候，外面下雨了。",
+      "“我们没有伞，怎么去呢？”王丽问。",
+      "“我们去旁边的咖啡店坐一会儿吧。”李华说。",
+      "她们喝着咖啡，看着外面的雨。咖啡店里的一个女孩儿听说她们是来旅游的，就给她们介绍了很多好玩儿的饭馆和商店。",
+      "过了一个小时，不下雨了。她们去了大雁塔。下过雨的西安非常漂亮。"
+     ],
+     "glosses": [
+      {
+       "word": "伞",
+       "reading": "sǎn",
+       "meaning": "umbrella"
+      }
+     ],
+     "questions": [
+      {
+       "question": "她们出门的时候发生了什么？",
+       "meaning": "What happened when they were going out?",
+       "options": [
+        {
+         "text": "外面下雨了。",
+         "meaning": "It started raining outside."
+        },
+        {
+         "text": "她们找不到路。",
+         "meaning": "They couldn't find the way."
+        },
+        {
+         "text": "王丽不舒服。",
+         "meaning": "Wang Li felt unwell."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "她们在咖啡店做了什么？",
+       "meaning": "What did they do in the coffee shop?",
+       "options": [
+        {
+         "text": "买雨伞",
+         "meaning": "bought an umbrella"
+        },
+        {
+         "text": "喝咖啡",
+         "meaning": "drank coffee"
+        },
+        {
+         "text": "吃午饭",
+         "meaning": "ate lunch"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "咖啡店里的女孩儿给她们介绍了什么？",
+       "meaning": "What did the girl in the coffee shop tell them about?",
+       "options": [
+        {
+         "text": "去大雁塔的路",
+         "meaning": "the way to the Big Wild Goose Pagoda"
+        },
+        {
+         "text": "便宜的酒店",
+         "meaning": "cheap hotels"
+        },
+        {
+         "text": "好玩儿的饭馆和商店",
+         "meaning": "fun restaurants and shops"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "回家",
+     "paragraphs": [
+      "第四天，她们要回家了。",
+      "上午，她们去商场给家人买东西。李华给妈妈买了一件红色的衣服，王丽给爸爸买了绿茶。",
+      "坐上回家的火车，王丽说：“这几天过得真快啊。”",
+      "李华看着手机里的照片，说：“是啊。明年我们再一起去旅游吧！”",
+      "“好啊！”王丽高兴地说。"
+     ],
+     "glosses": [
+      {
+       "word": "照片",
+       "reading": "zhàopiàn",
+       "meaning": "photo"
+      }
+     ],
+     "questions": [
+      {
+       "question": "李华给妈妈买了什么？",
+       "meaning": "What did Li Hua buy for her mother?",
+       "options": [
+        {
+         "text": "一件红色的衣服",
+         "meaning": "a red piece of clothing"
+        },
+        {
+         "text": "绿茶",
+         "meaning": "green tea"
+        },
+        {
+         "text": "一块手表",
+         "meaning": "a watch"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "王丽给谁买了绿茶？",
+       "meaning": "Who did Wang Li buy green tea for?",
+       "options": [
+        {
+         "text": "给妈妈",
+         "meaning": "for her mother"
+        },
+        {
+         "text": "给爸爸",
+         "meaning": "for her father"
+        },
+        {
+         "text": "给李华",
+         "meaning": "for Li Hua"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "李华想明年做什么？",
+       "meaning": "What does Li Hua want to do next year?",
+       "options": [
+        {
+         "text": "一个人去西安",
+         "meaning": "go to Xi'an alone"
+        },
+        {
+         "text": "搬到西安",
+         "meaning": "move to Xi'an"
+        },
+        {
+         "text": "再和王丽一起去旅游",
+         "meaning": "travel with Wang Li again"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "李华",
+    "王丽",
+    "西安",
+    "兵马俑",
+    "大雁塔",
+    "回民街"
+   ],
+   "glosses": []
   },
   {
    "id": "zh-hsk3-panda",
@@ -286,6 +1284,65 @@
      "reading": "zhōuwéi",
      "meaning": "around, surrounding"
     }
+   ],
+   "questions": [
+    {
+     "question": "大熊猫主要住在哪儿？",
+     "meaning": "Where do giant pandas mainly live?",
+     "options": [
+      {
+       "text": "四川的山里",
+       "meaning": "in the mountains of Sichuan"
+      },
+      {
+       "text": "北京的动物园",
+       "meaning": "in Beijing's zoo"
+      },
+      {
+       "text": "南方的河边",
+       "meaning": "by rivers in the south"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "大熊猫主要吃什么？",
+     "meaning": "What do giant pandas mainly eat?",
+     "options": [
+      {
+       "text": "鱼",
+       "meaning": "fish"
+      },
+      {
+       "text": "竹子",
+       "meaning": "bamboo"
+      },
+      {
+       "text": "水果",
+       "meaning": "fruit"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "现在大熊猫比以前怎么样？",
+     "meaning": "Compared with before, how are giant pandas now?",
+     "options": [
+      {
+       "text": "比以前少了",
+       "meaning": "fewer than before"
+      },
+      {
+       "text": "和以前一样",
+       "meaning": "the same as before"
+      },
+      {
+       "text": "比以前多了",
+       "meaning": "more than before"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -316,6 +1373,65 @@
      "word": "客厅",
      "reading": "kètīng",
      "meaning": "living room"
+    }
+   ],
+   "questions": [
+    {
+     "question": "从新家走路去学校要多长时间？",
+     "meaning": "How long is the walk from the new home to school?",
+     "options": [
+      {
+       "text": "十分钟",
+       "meaning": "ten minutes"
+      },
+      {
+       "text": "半个小时",
+       "meaning": "half an hour"
+      },
+      {
+       "text": "一个小时",
+       "meaning": "an hour"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "晚上谁来敲门了？",
+     "meaning": "Who knocked on the door in the evening?",
+     "options": [
+      {
+       "text": "爸爸的同事",
+       "meaning": "a colleague of Dad's"
+      },
+      {
+       "text": "住在旁边的阿姨",
+       "meaning": "the woman living next door"
+      },
+      {
+       "text": "一个司机",
+       "meaning": "a driver"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "阿姨给他们带来了什么？",
+     "meaning": "What did the woman bring them?",
+     "options": [
+      {
+       "text": "一个蛋糕",
+       "meaning": "a cake"
+      },
+      {
+       "text": "水果",
+       "meaning": "fruit"
+      },
+      {
+       "text": "她做的饺子",
+       "meaning": "dumplings she made"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -358,6 +1474,65 @@
      "reading": "cāntīng",
      "meaning": "restaurant, dining room"
     }
+   ],
+   "questions": [
+    {
+     "question": "李文要住几个晚上？",
+     "meaning": "How many nights is Li Wen staying?",
+     "options": [
+      {
+       "text": "两个晚上",
+       "meaning": "two nights"
+      },
+      {
+       "text": "三个晚上",
+       "meaning": "three nights"
+      },
+      {
+       "text": "一个晚上",
+       "meaning": "one night"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "早饭在哪儿吃？",
+     "meaning": "Where is breakfast served?",
+     "options": [
+      {
+       "text": "在十二层",
+       "meaning": "on the twelfth floor"
+      },
+      {
+       "text": "在二楼的餐厅",
+       "meaning": "in the restaurant on the second floor"
+      },
+      {
+       "text": "在房间里",
+       "meaning": "in the room"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "每天早上几点有车去长城？",
+     "meaning": "What time each morning is there a car to the Great Wall?",
+     "options": [
+      {
+       "text": "早上九点",
+       "meaning": "nine in the morning"
+      },
+      {
+       "text": "早上七点",
+       "meaning": "seven in the morning"
+      },
+      {
+       "text": "早上八点",
+       "meaning": "eight in the morning"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -384,6 +1559,65 @@
      "word": "工作人员",
      "reading": "gōngzuò rényuán",
      "meaning": "staff member"
+    }
+   ],
+   "questions": [
+    {
+     "question": "“我”的伞忘在哪儿了？",
+     "meaning": "Where did \"I\" leave the umbrella?",
+     "options": [
+      {
+       "text": "在地铁上",
+       "meaning": "on the subway"
+      },
+      {
+       "text": "在家里",
+       "meaning": "at home"
+      },
+      {
+       "text": "在公司",
+       "meaning": "at the office"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "伞上面画着什么？",
+     "meaning": "What is drawn on the umbrella?",
+     "options": [
+      {
+       "text": "很多花",
+       "meaning": "lots of flowers"
+      },
+      {
+       "text": "一只大熊猫",
+       "meaning": "a giant panda"
+      },
+      {
+       "text": "一只小猫",
+       "meaning": "a kitten"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "从那以后，“我”在地铁上怎么样？",
+     "meaning": "Since then, what do \"I\" do differently on the subway?",
+     "options": [
+      {
+       "text": "再也不带伞了",
+       "meaning": "never take an umbrella again"
+      },
+      {
+       "text": "一直站着",
+       "meaning": "always stand"
+      },
+      {
+       "text": "不再一直看手机了",
+       "meaning": "no longer look at my phone the whole time"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -414,7 +1648,497 @@
      "reading": "fēngjǐng",
      "meaning": "scenery"
     }
+   ],
+   "questions": [
+    {
+     "question": "他们打算去哪儿爬山？",
+     "meaning": "Where are they planning to go hiking?",
+     "options": [
+      {
+       "text": "城市北边的山",
+       "meaning": "the mountains north of the city"
+      },
+      {
+       "text": "城市南边的山",
+       "meaning": "the mountains south of the city"
+      },
+      {
+       "text": "很远的地方",
+       "meaning": "somewhere far away"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "他们在哪儿吃午饭？",
+     "meaning": "Where will they have lunch?",
+     "options": [
+      {
+       "text": "在山下",
+       "meaning": "at the foot of the mountain"
+      },
+      {
+       "text": "在山上的小饭馆",
+       "meaning": "at a small restaurant on the mountain"
+      },
+      {
+       "text": "在家里",
+       "meaning": "at home"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "为什么要多带一件衣服？",
+     "meaning": "Why should they bring an extra layer?",
+     "options": [
+      {
+       "text": "因为会下雨",
+       "meaning": "because it will rain"
+      },
+      {
+       "text": "因为要住一个晚上",
+       "meaning": "because they will stay a night"
+      },
+      {
+       "text": "因为山上比较冷",
+       "meaning": "because it's rather cold on the mountain"
+      }
+     ],
+     "answer": 2
+    }
    ]
+  },
+  {
+   "id": "zh-hsk3-spring-festival",
+   "level": 2,
+   "kind": "story",
+   "title": "在奶奶家过年",
+   "chapters": [
+    {
+     "title": "回奶奶家",
+     "paragraphs": [
+      "快过年了。林小雨的学校放假了，她和爸爸妈妈准备回奶奶家过年。",
+      "奶奶家在南方的一个小地方，离他们住的城市很远。以前要坐一天的火车，现在有了高铁，四个小时就到了。",
+      "高铁站里到处都是人，大家都拿着很多行李。妈妈说：“过年的时候，每个人都想回家。”",
+      "下了高铁，他们又坐了一个小时的汽车。车到了一条小河旁边，小雨看见爷爷奶奶已经在路口等他们了。",
+      "“小雨长高了！”奶奶笑着说，“快回家吧，外面冷。”"
+     ],
+     "glosses": [],
+     "questions": [
+      {
+       "question": "现在坐高铁去奶奶家要多长时间？",
+       "meaning": "How long does it take to get to Grandma's by high-speed train now?",
+       "options": [
+        {
+         "text": "四个小时",
+         "meaning": "four hours"
+        },
+        {
+         "text": "一个小时",
+         "meaning": "one hour"
+        },
+        {
+         "text": "一天",
+         "meaning": "a day"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "下了高铁，他们又坐了什么？",
+       "meaning": "What did they take after getting off the high-speed train?",
+       "options": [
+        {
+         "text": "飞机",
+         "meaning": "a plane"
+        },
+        {
+         "text": "汽车",
+         "meaning": "a car or bus"
+        },
+        {
+         "text": "地铁",
+         "meaning": "the subway"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "谁在路口等他们？",
+       "meaning": "Who was waiting for them at the crossroads?",
+       "options": [
+        {
+         "text": "小雨的表哥",
+         "meaning": "Xiaoyu's cousin"
+        },
+        {
+         "text": "一位邻居",
+         "meaning": "a neighbour"
+        },
+        {
+         "text": "爷爷奶奶",
+         "meaning": "Grandpa and Grandma"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "准备过年",
+     "paragraphs": [
+      "第二天早上，一家人一起打扫房子。爸爸打扫楼上，妈妈打扫楼下，小雨帮爷爷打扫门口。",
+      "下午，小雨的表哥小东也来了。他和小雨一起在门上贴春联。红色的纸上，用黑色的字写着对新年的希望。",
+      "“贴错了！左边那张应该贴在右边。”爷爷在下面说。他们换了一下，爷爷才满意地笑了。",
+      "晚上，奶奶开始准备明天的菜，有鱼、有肉，还有很多小雨没有吃过的东西。小雨在旁边看着，觉得每一样看起来都很好吃。"
+     ],
+     "glosses": [
+      {
+       "word": "表哥",
+       "reading": "biǎogē",
+       "meaning": "older male cousin"
+      },
+      {
+       "word": "贴",
+       "reading": "tiē",
+       "meaning": "to stick, to paste"
+      },
+      {
+       "word": "春联",
+       "reading": "chūnlián",
+       "meaning": "Spring Festival couplets"
+      }
+     ],
+     "questions": [
+      {
+       "question": "小雨帮谁打扫门口？",
+       "meaning": "Who did Xiaoyu help sweep the doorway?",
+       "options": [
+        {
+         "text": "爷爷",
+         "meaning": "Grandpa"
+        },
+        {
+         "text": "妈妈",
+         "meaning": "Mum"
+        },
+        {
+         "text": "爸爸",
+         "meaning": "Dad"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "小雨和表哥在门上贴了什么？",
+       "meaning": "What did Xiaoyu and her cousin put up on the door?",
+       "options": [
+        {
+         "text": "画",
+         "meaning": "pictures"
+        },
+        {
+         "text": "春联",
+         "meaning": "Spring Festival couplets"
+        },
+        {
+         "text": "照片",
+         "meaning": "photos"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "爷爷为什么说“贴错了”？",
+       "meaning": "Why did Grandpa say \"That's wrong\"?",
+       "options": [
+        {
+         "text": "字写得不好看。",
+         "meaning": "The characters were badly written."
+        },
+        {
+         "text": "纸的颜色不对。",
+         "meaning": "The paper was the wrong colour."
+        },
+        {
+         "text": "左边那张应该贴在右边。",
+         "meaning": "The left one should go on the right."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "年夜饭",
+     "paragraphs": [
+      "这一年的最后一个晚上，一家人坐在一起吃年夜饭。桌子上有十几个菜，每一个都是奶奶做的。",
+      "“为什么一定要吃鱼？”小雨问。",
+      "爷爷说：“‘鱼’和‘余’读起来一样。吃鱼是希望年年有余，每年都有吃不完、用不完的东西。”",
+      "吃完饭，大家一起包饺子。小东包的饺子很好看，小雨包的有大有小，大家都笑了。",
+      "奶奶给了小雨一个红包。“谢谢奶奶！”小雨高兴地说。然后，一家人坐在一起，看电视里的春节晚会。"
+     ],
+     "glosses": [
+      {
+       "word": "年夜饭",
+       "reading": "niányèfàn",
+       "meaning": "New Year's Eve dinner"
+      },
+      {
+       "word": "余",
+       "reading": "yú",
+       "meaning": "surplus, extra"
+      },
+      {
+       "word": "年年有余",
+       "reading": "niánnián yǒuyú",
+       "meaning": "may every year bring more than enough"
+      },
+      {
+       "word": "红包",
+       "reading": "hóngbāo",
+       "meaning": "red envelope with money"
+      },
+      {
+       "word": "春节晚会",
+       "reading": "Chūnjié wǎnhuì",
+       "meaning": "Spring Festival Gala (TV show)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "桌子上的菜是谁做的？",
+       "meaning": "Who cooked the dishes on the table?",
+       "options": [
+        {
+         "text": "奶奶",
+         "meaning": "Grandma"
+        },
+        {
+         "text": "爸爸",
+         "meaning": "Dad"
+        },
+        {
+         "text": "妈妈",
+         "meaning": "Mum"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "为什么过年一定要吃鱼？",
+       "meaning": "Why must you eat fish at New Year?",
+       "options": [
+        {
+         "text": "因为小雨喜欢吃鱼",
+         "meaning": "because Xiaoyu likes fish"
+        },
+        {
+         "text": "因为希望年年有余",
+         "meaning": "for the wish of having more than enough every year"
+        },
+        {
+         "text": "因为鱼很便宜",
+         "meaning": "because fish is cheap"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "奶奶给了小雨什么？",
+       "meaning": "What did Grandma give Xiaoyu?",
+       "options": [
+        {
+         "text": "新衣服",
+         "meaning": "new clothes"
+        },
+        {
+         "text": "饺子",
+         "meaning": "dumplings"
+        },
+        {
+         "text": "一个红包",
+         "meaning": "a red envelope"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "十二点",
+     "paragraphs": [
+      "快十二点的时候，小东带着小雨跑到外面。外面的人都在等新年。",
+      "“十、九、八……”大家一起大声地说。“新年快乐！”",
+      "一下子，到处都是放鞭炮的声音，天上都是烟花，有红色的、黄色的、绿色的，非常漂亮。小雨有点儿害怕，用手捂住了耳朵，但是她一直在笑。",
+      "小东说：“在大城市里不能放鞭炮，只有在这里才能过这样的新年。”",
+      "那天晚上，小雨很晚才睡觉。"
+     ],
+     "glosses": [
+      {
+       "word": "捂",
+       "reading": "wǔ",
+       "meaning": "to cover (with the hand)"
+      },
+      {
+       "word": "鞭炮",
+       "reading": "biānpào",
+       "meaning": "firecrackers"
+      },
+      {
+       "word": "烟花",
+       "reading": "yānhuā",
+       "meaning": "fireworks"
+      }
+     ],
+     "questions": [
+      {
+       "question": "十二点的时候外面怎么样？",
+       "meaning": "What was it like outside at midnight?",
+       "options": [
+        {
+         "text": "到处都是鞭炮和烟花",
+         "meaning": "firecrackers and fireworks everywhere"
+        },
+        {
+         "text": "下雨了",
+         "meaning": "it was raining"
+        },
+        {
+         "text": "很安静",
+         "meaning": "very quiet"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "小雨为什么捂住了耳朵？",
+       "meaning": "Why did Xiaoyu cover her ears?",
+       "options": [
+        {
+         "text": "她很冷。",
+         "meaning": "She was cold."
+        },
+        {
+         "text": "她有点儿害怕。",
+         "meaning": "She was a little scared."
+        },
+        {
+         "text": "她不想听表哥说话。",
+         "meaning": "She didn't want to listen to her cousin."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "小东说，在哪儿不能放鞭炮？",
+       "meaning": "Where can't you set off firecrackers, according to Xiaodong?",
+       "options": [
+        {
+         "text": "在河边",
+         "meaning": "by the river"
+        },
+        {
+         "text": "在奶奶家",
+         "meaning": "at Grandma's"
+        },
+        {
+         "text": "在大城市里",
+         "meaning": "in big cities"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "拜年",
+     "paragraphs": [
+      "新年第一天的早上，大家都穿上了新衣服。爷爷带小雨去邻居家拜年。",
+      "每到一家，小雨都说：“新年好！”邻居们给她拿糖、拿水果，还有一位老人给了她一个小红包。",
+      "过了几天，小雨一家要回城市了。奶奶给他们准备了很多吃的东西，箱子都放不下了。",
+      "上车以前，奶奶看着小雨说：“好好学习，明年早一点儿回来。”",
+      "车开了，小雨看见奶奶还站在路口。她心里有点儿难过，但是她已经开始想明年过年的事了。"
+     ],
+     "glosses": [
+      {
+       "word": "拜年",
+       "reading": "bàinián",
+       "meaning": "to pay a New Year visit"
+      },
+      {
+       "word": "红包",
+       "reading": "hóngbāo",
+       "meaning": "red envelope with money"
+      }
+     ],
+     "questions": [
+      {
+       "question": "小雨去邻居家的时候说什么？",
+       "meaning": "What did Xiaoyu say at the neighbours' homes?",
+       "options": [
+        {
+         "text": "“新年好！”",
+         "meaning": "\"Happy New Year!\""
+        },
+        {
+         "text": "“再见！”",
+         "meaning": "\"Goodbye!\""
+        },
+        {
+         "text": "“谢谢！”",
+         "meaning": "\"Thank you!\""
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "为什么箱子放不下了？",
+       "meaning": "Why wouldn't everything fit in the suitcases?",
+       "options": [
+        {
+         "text": "小雨买了很多衣服。",
+         "meaning": "Xiaoyu bought lots of clothes."
+        },
+        {
+         "text": "奶奶给他们准备了很多吃的东西。",
+         "meaning": "Grandma had packed lots of food for them."
+        },
+        {
+         "text": "邻居给了他们很多礼物。",
+         "meaning": "The neighbours gave them lots of presents."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "车开的时候，小雨心里怎么样？",
+       "meaning": "How did Xiaoyu feel when the car left?",
+       "options": [
+        {
+         "text": "非常高兴",
+         "meaning": "very happy"
+        },
+        {
+         "text": "很生气",
+         "meaning": "very angry"
+        },
+        {
+         "text": "有点儿难过",
+         "meaning": "a little sad"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "林小雨",
+    "小东"
+   ],
+   "glosses": []
   },
   {
    "id": "zh-hsk4-interview",
@@ -441,6 +2165,65 @@
      "word": "录用",
      "reading": "lùyòng",
      "meaning": "to hire, to take on (staff)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "面试那天，“我”什么时候到了公司？",
+     "meaning": "When did \"I\" arrive at the company on the interview day?",
+     "options": [
+      {
+       "text": "提前半个小时",
+       "meaning": "half an hour early"
+      },
+      {
+       "text": "晚了十分钟",
+       "meaning": "ten minutes late"
+      },
+      {
+       "text": "正好九点",
+       "meaning": "exactly nine o'clock"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "经理问“我”什么问题？",
+     "meaning": "What did the manager ask \"me\"?",
+     "options": [
+      {
+       "text": "为什么想离开以前的公司",
+       "meaning": "why I wanted to leave my last company"
+      },
+      {
+       "text": "没有工作经验，为什么适合这份工作",
+       "meaning": "why I suit the job without work experience"
+      },
+      {
+       "text": "想要多少工资",
+       "meaning": "how much salary I wanted"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "“我”最后明白了什么？",
+     "meaning": "What did \"I\" finally understand?",
+     "options": [
+      {
+       "text": "衬衫比材料重要",
+       "meaning": "a shirt matters more than documents"
+      },
+      {
+       "text": "经验比什么都重要",
+       "meaning": "experience matters more than anything"
+      },
+      {
+       "text": "诚实和自信比什么都重要",
+       "meaning": "honesty and confidence matter more than anything"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -483,6 +2266,65 @@
      "reading": "shǒuzhǐ",
      "meaning": "finger"
     }
+   ],
+   "questions": [
+    {
+     "question": "喝茶在中国有多长时间的历史？",
+     "meaning": "How long a history does tea drinking have in China?",
+     "options": [
+      {
+       "text": "两千多年",
+       "meaning": "over two thousand years"
+      },
+      {
+       "text": "两百多年",
+       "meaning": "over two hundred years"
+      },
+      {
+       "text": "一千年",
+       "meaning": "a thousand years"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "杭州人爱喝什么茶？",
+     "meaning": "What tea do people in Hangzhou like?",
+     "options": [
+      {
+       "text": "乌龙茶",
+       "meaning": "oolong tea"
+      },
+      {
+       "text": "绿茶",
+       "meaning": "green tea"
+      },
+      {
+       "text": "花茶",
+       "meaning": "flower tea"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "在广东，别人给你倒茶的时候，敲桌子表示什么？",
+     "meaning": "In Guangdong, what does tapping the table mean when someone pours you tea?",
+     "options": [
+      {
+       "text": "茶太热了",
+       "meaning": "the tea is too hot"
+      },
+      {
+       "text": "不想喝了",
+       "meaning": "you don't want more"
+      },
+      {
+       "text": "谢谢对方",
+       "meaning": "thanking the person"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -523,6 +2365,65 @@
      "reading": "chēxiāng",
      "meaning": "train carriage"
     }
+   ],
+   "questions": [
+    {
+     "question": "他为什么要换车票？",
+     "meaning": "Why does he want to change his ticket?",
+     "options": [
+      {
+       "text": "公司通知他明天要加班。",
+       "meaning": "His company told him he has to work overtime tomorrow."
+      },
+      {
+       "text": "他想去别的地方。",
+       "meaning": "He wants to go somewhere else."
+      },
+      {
+       "text": "他生病了。",
+       "meaning": "He's ill."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "他最后换了几点的票？",
+     "meaning": "Which train did he change to in the end?",
+     "options": [
+      {
+       "text": "后天上午九点",
+       "meaning": "nine o'clock the day after tomorrow"
+      },
+      {
+       "text": "后天上午十点半",
+       "meaning": "half past ten the day after tomorrow"
+      },
+      {
+       "text": "明天上午九点",
+       "meaning": "nine o'clock tomorrow"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "他的小狗怎么办？",
+     "meaning": "What will happen with his dog?",
+     "options": [
+      {
+       "text": "他带小狗上车。",
+       "meaning": "He'll take it on the train."
+      },
+      {
+       "text": "他把小狗放在车站。",
+       "meaning": "He'll leave it at the station."
+      },
+      {
+       "text": "他让朋友帮他照顾小狗。",
+       "meaning": "He'll ask a friend to look after it."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -559,6 +2460,65 @@
      "reading": "gēnshàng shídài",
      "meaning": "to keep up with the times"
     }
+   ],
+   "questions": [
+    {
+     "question": "一开始奶奶觉得新手机怎么样？",
+     "meaning": "What did Grandma think of the new phone at first?",
+     "options": [
+      {
+       "text": "太复杂了",
+       "meaning": "too complicated"
+      },
+      {
+       "text": "太贵了",
+       "meaning": "too expensive"
+      },
+      {
+       "text": "很好玩儿",
+       "meaning": "fun"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "“我”为什么把每一步写在纸上？",
+     "meaning": "Why did \"I\" write every step on a piece of paper?",
+     "options": [
+      {
+       "text": "因为奶奶看不清楚手机",
+       "meaning": "because Grandma couldn't see the phone clearly"
+      },
+      {
+       "text": "因为奶奶怕自己记不住",
+       "meaning": "because Grandma was afraid she wouldn't remember"
+      },
+      {
+       "text": "因为奶奶喜欢写字",
+       "meaning": "because Grandma likes writing"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "奶奶收到那条短信以后做了什么？",
+     "meaning": "What did Grandma do after getting that text message?",
+     "options": [
+      {
+       "text": "把密码告诉了对方",
+       "meaning": "told them her password"
+      },
+      {
+       "text": "去了银行",
+       "meaning": "went to the bank"
+      },
+      {
+       "text": "马上给“我”打了电话",
+       "meaning": "called \"me\" straight away"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -590,7 +2550,490 @@
      "reading": "guòqī",
      "meaning": "expired, out of date"
     }
+   ],
+   "questions": [
+    {
+     "question": "垃圾一般分为几种？",
+     "meaning": "Into how many kinds is rubbish usually sorted?",
+     "options": [
+      {
+       "text": "四种",
+       "meaning": "four"
+      },
+      {
+       "text": "两种",
+       "meaning": "two"
+      },
+      {
+       "text": "三种",
+       "meaning": "three"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "过期的药是哪种垃圾？",
+     "meaning": "What kind of rubbish is out-of-date medicine?",
+     "options": [
+      {
+       "text": "可以回收的垃圾",
+       "meaning": "recyclable rubbish"
+      },
+      {
+       "text": "对人有害的垃圾",
+       "meaning": "harmful rubbish"
+      },
+      {
+       "text": "厨房里的垃圾",
+       "meaning": "kitchen rubbish"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "刚开始的时候，很多人觉得垃圾分类怎么样？",
+     "meaning": "What did many people think of rubbish sorting at first?",
+     "options": [
+      {
+       "text": "很有意思",
+       "meaning": "very interesting"
+      },
+      {
+       "text": "很容易",
+       "meaning": "very easy"
+      },
+      {
+       "text": "太麻烦了",
+       "meaning": "too much trouble"
+      }
+     ],
+     "answer": 2
+    }
    ]
+  },
+  {
+   "id": "zh-hsk4-tea-house",
+   "level": 3,
+   "kind": "story",
+   "title": "静心茶馆",
+   "chapters": [
+    {
+     "title": "一个决定",
+     "paragraphs": [
+      "陈静在上海的一家大公司工作了五年。她的工资不低，可是每天都要加班到很晚，周末也常常不能休息。",
+      "有一天晚上，她一个人坐在办公室里，突然想起了小时候。那时候，她每年暑假都去杭州的爷爷家。爷爷每天早上都会泡一壶龙井，然后慢慢地喝，一边喝一边给她讲故事。",
+      "“我为什么不能过那样的生活呢？”她问自己。",
+      "第二天，她向经理提出了辞职。经理很吃惊：“你真的考虑好了吗？”",
+      "“考虑好了。”陈静说，“我想去杭州开一家小茶馆。”"
+     ],
+     "glosses": [
+      {
+       "word": "泡",
+       "reading": "pào",
+       "meaning": "to steep, to make (tea)"
+      },
+      {
+       "word": "壶",
+       "reading": "hú",
+       "meaning": "pot"
+      },
+      {
+       "word": "辞职",
+       "reading": "cízhí",
+       "meaning": "to resign, to quit a job"
+      },
+      {
+       "word": "茶馆",
+       "reading": "cháguǎn",
+       "meaning": "teahouse"
+      }
+     ],
+     "questions": [
+      {
+       "question": "陈静在上海工作的时候，生活怎么样？",
+       "meaning": "What was Chen Jing's life like when she worked in Shanghai?",
+       "options": [
+        {
+         "text": "工资不低，但是每天加班到很晚",
+         "meaning": "good pay but working late every day"
+        },
+        {
+         "text": "常常去旅游",
+         "meaning": "she often travelled"
+        },
+        {
+         "text": "工资很低，但是很轻松",
+         "meaning": "low pay but relaxed"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "小时候爷爷每天早上做什么？",
+       "meaning": "What did her grandfather do every morning when she was little?",
+       "options": [
+        {
+         "text": "去茶馆工作",
+         "meaning": "went to work at a teahouse"
+        },
+        {
+         "text": "泡一壶龙井，给她讲故事",
+         "meaning": "made a pot of Longjing tea and told her stories"
+        },
+        {
+         "text": "带她去西湖跑步",
+         "meaning": "took her running by West Lake"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "陈静辞职以后想做什么？",
+       "meaning": "What does Chen Jing want to do after quitting?",
+       "options": [
+        {
+         "text": "去上海的另一家公司",
+         "meaning": "join another company in Shanghai"
+        },
+        {
+         "text": "回学校学习",
+         "meaning": "go back to school"
+        },
+        {
+         "text": "去杭州开一家小茶馆",
+         "meaning": "open a small teahouse in Hangzhou"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "找房子",
+     "paragraphs": [
+      "到了杭州以后，陈静开始找合适的房子。她希望自己的店能离西湖近一点儿，但是西湖边的房子都很贵。",
+      "她看了十几个地方，不是太小，就是太贵。有的地方虽然便宜，可是周围太热闹了。",
+      "一个月以后，她终于在一条安静的小路上找到了一个老房子。房子有两层，窗户外面就能看到西湖。房子虽然旧了，但是不贵，陈静一看就喜欢上了。",
+      "她和朋友们一起打扫房子、买桌子和椅子，忙了两个星期。最后，她在门口挂上了一块牌子，上面写着四个字：“静心茶馆”。"
+     ],
+     "glosses": [],
+     "questions": [
+      {
+       "question": "陈静为什么没有选西湖边的房子？",
+       "meaning": "Why didn't Chen Jing choose a place right by West Lake?",
+       "options": [
+        {
+         "text": "那里的房子都很贵",
+         "meaning": "the places there were all expensive"
+        },
+        {
+         "text": "那里没有老房子",
+         "meaning": "there were no old houses there"
+        },
+        {
+         "text": "那里太安静了",
+         "meaning": "it was too quiet there"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "她最后找到的房子怎么样？",
+       "meaning": "What was the house she finally found like?",
+       "options": [
+        {
+         "text": "很小，但是很便宜",
+         "meaning": "very small but cheap"
+        },
+        {
+         "text": "在安静的小路上，能看到西湖",
+         "meaning": "on a quiet lane, with a view of West Lake"
+        },
+        {
+         "text": "在热闹的大路上，很新",
+         "meaning": "on a busy road, very new"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "茶馆叫什么名字？",
+       "meaning": "What is the teahouse called?",
+       "options": [
+        {
+         "text": "西湖茶馆",
+         "meaning": "West Lake Teahouse"
+        },
+        {
+         "text": "龙井茶馆",
+         "meaning": "Longjing Teahouse"
+        },
+        {
+         "text": "静心茶馆",
+         "meaning": "Quiet Heart Teahouse"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "第一天",
+     "paragraphs": [
+      "开业那天，陈静六点就起床了。她把每张桌子都擦得很干净，又准备好了茶和点心。",
+      "可是那天一直在下雨，路上几乎没有人。到了中午，只来了两个客人，他们喝完茶就走了。",
+      "下午，陈静一个人坐在窗户旁边，心里有点儿后悔。“我是不是做错了？”她想。",
+      "这时候，门开了，一个七十多岁的老人走了进来。他看了看周围，笑着问：“姑娘，有龙井吗？”"
+     ],
+     "glosses": [
+      {
+       "word": "开业",
+       "reading": "kāiyè",
+       "meaning": "to open (a business)"
+      },
+      {
+       "word": "点心",
+       "reading": "diǎnxin",
+       "meaning": "snacks, pastries"
+      }
+     ],
+     "questions": [
+      {
+       "question": "开业那天天气怎么样？",
+       "meaning": "What was the weather like on opening day?",
+       "options": [
+        {
+         "text": "一直在下雨",
+         "meaning": "it rained all day"
+        },
+        {
+         "text": "非常热",
+         "meaning": "very hot"
+        },
+        {
+         "text": "天气很好",
+         "meaning": "lovely weather"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "到了中午，来了几个客人？",
+       "meaning": "How many customers came by noon?",
+       "options": [
+        {
+         "text": "一个也没有",
+         "meaning": "none"
+        },
+        {
+         "text": "两个",
+         "meaning": "two"
+        },
+        {
+         "text": "十几个",
+         "meaning": "a dozen or so"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "下午走进来的老人想喝什么？",
+       "meaning": "What did the old man who came in that afternoon want to drink?",
+       "options": [
+        {
+         "text": "咖啡",
+         "meaning": "coffee"
+        },
+        {
+         "text": "奶茶",
+         "meaning": "milk tea"
+        },
+        {
+         "text": "龙井",
+         "meaning": "Longjing tea"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "周爷爷",
+     "paragraphs": [
+      "老人姓周，就住在附近。他喝了一口茶，说：“水太热了。泡龙井的时候，如果水太热，茶就苦了。”",
+      "陈静很不好意思。周爷爷却笑着告诉她，龙井要用八十度左右的水，杯子最好用玻璃的，这样能看到茶叶在水里慢慢地展开。",
+      "从那天起，周爷爷每天下午都来。他不但教陈静怎么泡茶，还给她讲了很多关于茶的历史和故事。",
+      "慢慢地，来静心茶馆的人越来越多了。有附近的老人，有来旅游的人，还有一个叫马克的留学生。马克说，他最喜欢的就是听周爷爷讲故事。"
+     ],
+     "glosses": [
+      {
+       "word": "度",
+       "reading": "dù",
+       "meaning": "degree"
+      },
+      {
+       "word": "玻璃",
+       "reading": "bōli",
+       "meaning": "glass"
+      },
+      {
+       "word": "展开",
+       "reading": "zhǎnkāi",
+       "meaning": "to unfold, to open out"
+      },
+      {
+       "word": "泡",
+       "reading": "pào",
+       "meaning": "to steep, to make (tea)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "周爷爷说，水太热了茶会怎么样？",
+       "meaning": "What does Grandpa Zhou say happens to the tea if the water is too hot?",
+       "options": [
+        {
+         "text": "味道很苦",
+         "meaning": "it tastes bitter"
+        },
+        {
+         "text": "颜色不好看",
+         "meaning": "the colour is ugly"
+        },
+        {
+         "text": "没有味道",
+         "meaning": "it has no taste"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "泡龙井最好用什么杯子？",
+       "meaning": "What kind of cup is best for Longjing tea?",
+       "options": [
+        {
+         "text": "红色的杯子",
+         "meaning": "a red cup"
+        },
+        {
+         "text": "玻璃的杯子",
+         "meaning": "a glass cup"
+        },
+        {
+         "text": "很大的杯子",
+         "meaning": "a very big cup"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "马克最喜欢做什么？",
+       "meaning": "What does Mark like most?",
+       "options": [
+        {
+         "text": "学怎么泡茶",
+         "meaning": "learning how to make tea"
+        },
+        {
+         "text": "看西湖",
+         "meaning": "looking at West Lake"
+        },
+        {
+         "text": "听周爷爷讲故事",
+         "meaning": "listening to Grandpa Zhou's stories"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "一年以后",
+     "paragraphs": [
+      "一年过去了。现在，静心茶馆每天都坐满了客人，周末的时候，还要提前打电话才有座位。",
+      "陈静每个星期六下午都会给客人上一节课，教大家怎么选茶、怎么泡茶。马克的中文越来越好，有时候还帮她给外国客人翻译。",
+      "有一天，以前的同事来杭州旅游，顺便来看她。同事问：“你现在赚的钱没有以前多，你后悔吗？”",
+      "陈静给她泡了龙井，看着窗户外面的西湖，说：“一点儿也不后悔。现在的生活，就是我小时候在爷爷家看到的那种生活。”"
+     ],
+     "glosses": [
+      {
+       "word": "泡",
+       "reading": "pào",
+       "meaning": "to steep, to make (tea)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "现在周末去茶馆要做什么？",
+       "meaning": "What do you have to do to visit the teahouse at the weekend now?",
+       "options": [
+        {
+         "text": "提前打电话",
+         "meaning": "call ahead"
+        },
+        {
+         "text": "早上六点去",
+         "meaning": "go at six in the morning"
+        },
+        {
+         "text": "带自己的茶",
+         "meaning": "bring your own tea"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "马克有时候帮陈静做什么？",
+       "meaning": "What does Mark sometimes help Chen Jing with?",
+       "options": [
+        {
+         "text": "打扫茶馆",
+         "meaning": "cleaning the teahouse"
+        },
+        {
+         "text": "给外国客人翻译",
+         "meaning": "translating for foreign guests"
+        },
+        {
+         "text": "泡茶",
+         "meaning": "making tea"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "陈静后悔离开上海吗？",
+       "meaning": "Does Chen Jing regret leaving Shanghai?",
+       "options": [
+        {
+         "text": "有一点儿后悔",
+         "meaning": "a little"
+        },
+        {
+         "text": "非常后悔",
+         "meaning": "very much"
+        },
+        {
+         "text": "一点儿也不后悔",
+         "meaning": "not at all"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "静心茶馆",
+    "陈静",
+    "上海",
+    "杭州",
+    "西湖",
+    "龙井",
+    "马克",
+    "周爷爷"
+   ],
+   "glosses": []
   }
  ]
 }

@@ -76,6 +76,7 @@
 					drillAnswers: data.drillAnswers,
 					practice: data.practice,
 					courseSteps: data.courseSteps,
+					courseEvents: data.courseEvents,
 					known: data.known,
 					vacation: ctx.vacation,
 					w: activeWeights(data),

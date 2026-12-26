@@ -1,0 +1,13 @@
+{
+  "id": "de-grammar-en",
+  "name": "German grammar (≈ A1–B2)",
+  "version": "1.0",
+  "type": "grammar",
+  "language": "de",
+  "glossLanguage": "en",
+  "translationOf": "de-grammar-hr",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "German grammar lessons explained in English, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Reviewed by agents acting as teachers of German, not yet by a person (REVIEW.md).",
+  "format": "json",
+  "notice": "German grammar lessons with explanations in English, for English speakers, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nAn AI model (Claude, by Anthropic) wrote the explanations, example sentences, translations and exercise answers. They were reviewed by agents acting as English-speaking teachers of German, not yet by a person, so an explanation or an exercise answer can be wrong; corrections are welcome.\n\nThe CEFR describes what a learner can do, not which grammar to teach: the choice of grammar points per level and their order are qinqin's own, and the levels (\"≈ A1\" to \"≈ B2\") are estimates, not official ones. Each lesson teaches the same point as the lesson of the same name in the Croatian-explained pack de-grammar-hr."
+}

@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "rule": "families/lookup",
+ "note": "A word's families (README, How a word's families are found). links is one German pack (language de) as [word, from]; each case asks for word in language and expects families in order, each a root and its members as [word, from, depth] in member order. A pack of another language (ru) is installed too.",
+ "links": [
+  ["Fahrer", "fahren"],
+  ["Fahrerin", "Fahrer"],
+  ["Fahrt", "fahren"],
+  ["abfahren", "fahren"],
+  ["Abfahrt", "abfahren"],
+  ["Abfahrt", "Fahrt"],
+  ["Kindheit", "Kind"],
+  ["Kindergarten", "Kind"],
+  ["Kindergarten", "Garten"],
+  ["Gärtner", "Garten"],
+  ["essbar", "essen"],
+  ["Ying", "Yang"],
+  ["Yang", "Ying"]
+ ],
+ "otherLanguage": {"language": "ru", "links": [["Fahrer", "фахрен"], ["Fahrerei", "фахрен"]]},
+ "cases": [
+  {
+   "name": "a word made from two words walks up both ways to the one root, each member once at its least depth",
+   "word": "Abfahrt",
+   "language": "de",
+   "families": [
+    {
+     "root": "fahren",
+     "members": [["Fahrer", "fahren", 1], ["Fahrt", "fahren", 1], ["abfahren", "fahren", 1], ["Abfahrt", "Fahrt", 2], ["Fahrerin", "Fahrer", 2]]
+    }
+   ]
+  },
+  {
+   "name": "a root asked for itself is its own family",
+   "word": "fahren",
+   "language": "de-AT",
+   "families": [
+    {
+     "root": "fahren",
+     "members": [["Fahrer", "fahren", 1], ["Fahrt", "fahren", 1], ["abfahren", "fahren", 1], ["Abfahrt", "Fahrt", 2], ["Fahrerin", "Fahrer", 2]]
+    }
+   ]
+  },
+  {
+   "name": "a compound belongs to the family of each part, ties by root",
+   "word": "Kindergarten",
+   "language": "de",
+   "families": [
+    {"root": "Garten", "members": [["Gärtner", "Garten", 1], ["Kindergarten", "Garten", 1]]},
+    {"root": "Kind", "members": [["Kindergarten", "Kind", 1], ["Kindheit", "Kind", 1]]}
+   ]
+  },
+  {
+   "name": "a spelling no link names is matched by its key",
+   "word": "Essen",
+   "language": "de",
+   "families": [{"root": "essen", "members": [["essbar", "essen", 1]]}]
+  },
+  {
+   "name": "a loop with no way out takes the word as its root",
+   "word": "Ying",
+   "language": "de",
+   "families": [{"root": "Ying", "members": [["Yang", "Ying", 1]]}]
+  },
+  {
+   "name": "a word no link names has no family",
+   "word": "Haus",
+   "language": "de",
+   "families": []
+  },
+  {
+   "name": "only the entry's language counts",
+   "word": "Fahrer",
+   "language": "ru",
+   "families": [{"root": "фахрен", "members": [["Fahrer", "фахрен", 1], ["Fahrerei", "фахрен", 1]]}]
+  },
+  {
+   "name": "a language without a pack has no family",
+   "word": "Fahrer",
+   "language": "es",
+   "families": []
+  }
+ ]
+}

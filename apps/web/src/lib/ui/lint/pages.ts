@@ -204,11 +204,12 @@ export const PAGES: PageEntry[] = [
 			'routes/courses/[...rest]/+page.svelte',
 			'lib/features/FeaturePage.svelte',
 			'lib/features/courses/CoursesPage.svelte',
+			'lib/features/courses/CoursesOverview.svelte',
 			'lib/features/courses/Roadmap.svelte',
 			'lib/features/courses/LessonPlayer.svelte'
 		],
 		owner: 'none',
-		views: ['roadmap', 'lesson', 'switched off']
+		views: ['overview', 'roadmap', 'lesson', 'switched off']
 	},
 	{
 		route: '/p/[plugin]/[...rest]',
@@ -273,6 +274,19 @@ export const PAGES: PageEntry[] = [
 		views: ['milestones', 'no milestones']
 	},
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
+	{
+		route: '/stats/year',
+		files: [
+			'routes/stats/year/+page.svelte',
+			'lib/stats/year/YearOverTime.svelte',
+			'lib/stats/year/YearHabits.svelte',
+			'lib/stats/year/YearWords.svelte',
+			'lib/stats/year/YearRecords.svelte',
+			'lib/stats/year/YearCalendar.svelte'
+		],
+		owner: 'none',
+		views: ['year', 'empty year']
+	},
 	{
 		route: '/plan',
 		files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'],
@@ -493,6 +507,12 @@ export const PAGES: PageEntry[] = [
 		views: ['notebook', 'empty notebook', 'practise round']
 	},
 	{ route: '/lookups', files: ['routes/lookups/+page.svelte'], owner: '#106', views: ['history', 'add to deck'] },
+	{
+		route: '/sayings',
+		files: ['routes/sayings/+page.svelte', 'lib/sayings/SayingsPage.svelte', 'lib/sayings/SayingCard.svelte'],
+		owner: 'none',
+		views: ['sayings', 'no sayings', 'no match']
+	},
 	{
 		route: '/sources',
 		files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'],

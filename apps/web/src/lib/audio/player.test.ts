@@ -232,6 +232,15 @@ describe('deviceVoiceFor', () => {
 		// Only Brazilian voices: one is used (silence would be worse), and the hint says so.
 		expect(deviceVoiceFor('pt', [v('pt-BR'), v('en-GB')])?.lang).toBe('pt-BR');
 		expect(deviceVoiceFor('pt', [v('pt')])?.lang).toBe('pt');
+		// Malay (#210) prefers Malaysia's voice; an Indonesian voice is another language.
+		expect(deviceVoiceFor('ms', [v('ms-SG'), v('ms-MY'), v('id-ID')])?.lang).toBe('ms-MY');
+		expect(deviceVoiceFor('ms', [v('id-ID')])).toBeNull();
+		// British English is taught: a voice of the United Kingdom first, else any English voice.
+		expect(deviceVoiceFor('en', [v('en-US'), v('en-GB')])?.lang).toBe('en-GB');
+		expect(deviceVoiceFor('en', [v('en-US'), v('en-AU')])?.lang).toBe('en-US');
+		expect(deviceVoiceFor('it', [v('it-CH'), v('it-IT')])?.lang).toBe('it-IT');
+		expect(deviceVoiceFor('fr', [v('fr-CA'), v('fr-FR')])?.lang).toBe('fr-FR');
+		expect(deviceVoiceFor('fr', [v('fr-CA')])?.lang).toBe('fr-CA');
 	});
 	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
 		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);
@@ -240,6 +249,14 @@ describe('deviceVoiceFor', () => {
 		expect(otherVariantVoice('pt', [v('pt')])).toBe(false);
 		expect(otherVariantVoice('zh', [v('zh-TW')])).toBe(false);
 		expect(otherVariantVoice('de', [v('de-AT')])).toBe(false);
+	});
+	it('prefers a voice of Spain for Spanish, the variety taught (#207); a Latin American one is another variety', () => {
+		const usFirst = [v('es-US'), v('es-MX'), v('es-ES')];
+		expect(deviceVoiceFor('es', usFirst)?.lang).toBe('es-ES');
+		expect(deviceVoiceFor('es-MX', usFirst)?.lang).toBe('es-MX');
+		expect(deviceVoiceFor('es', [v('es-US')])?.lang).toBe('es-US');
+		expect(otherVariantVoice('es', [v('es-US'), v('en-GB')])).toBe(true);
+		expect(otherVariantVoice('es', usFirst)).toBe(false);
 	});
 	it('is null when no voice speaks the language', () => {
 		expect(deviceVoiceFor('zh', [v('en-US'), v('ja-JP')])).toBeNull();

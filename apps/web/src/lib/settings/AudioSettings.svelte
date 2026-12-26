@@ -96,7 +96,7 @@
 	// The natural voice: shown only while the server offers it for this language (GET /api/speech).
 	const offered = $derived(natural !== null && language !== '' && natural.available(language));
 	const voice = $derived(pending[NATURAL_VOICE_KEY] ?? readNaturalVoice(settings));
-	const credit = $derived(natural?.pack(language) ?? null);
+	const credit = $derived(natural?.pack(language, voice === 'off' ? undefined : voice) ?? null);
 	const sample = $derived(aiVoiceSample(language));
 	// Why the device voice speaks now although a natural voice is chosen: offline, or the server failed just now.
 	const fallback = $derived(
@@ -186,7 +186,11 @@
 			<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
 		{/each}
 		{#if otherVariant}
-			<p class="hint" role="status">{t('settings.audio.voiceBrazilianOnly')}</p>
+			<p class="hint" role="status">
+				{taughtRegion(language) === 'es'
+					? t('settings.audio.voiceLatinAmericanOnly')
+					: t('settings.audio.voiceBrazilianOnly')}
+			</p>
 		{/if}
 		{#if missing.length > 0}
 			<p>

@@ -58,11 +58,41 @@ func rowCap(size int) int { return 4 * size }
 // untaughtVarieties are the values of the entry attr variety that mark a
 // word or spelling of a variety the language does not teach: BR (Brazilian
 // only) and pre1990 (a spelling from before the 1990 agreement), the
-// Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737). The
-// attr is generic: any language's dictionary may mark a word so.
-var untaughtVarieties = []string{"BR", "pre1990"}
+// Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737), and US
+// (an English word or spelling of North America only: English teaches
+// British English), regional (the Romance packs' word of a region only,
+// such as Tuscan babbo; Italian teaches the Italian of Italy, French the
+// French of France) and old (a spelling or form no longer used, such as
+// giuoco for gioco). The attr is generic: any language's dictionary may
+// mark a word so.
+var untaughtVarieties = []string{"BR", "pre1990", "US", "regional", "old"}
 
 const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
+
+// twinResolver is a Resolver that can also find a word entry of a taught
+// variety (lexicon.Store.TaughtWordID).
+type twinResolver interface {
+	TaughtWordID(ctx context.Context, language, form, reading string, untaught []string) (int64, error)
+}
+
+// TaughtWordID is the lexicon's TaughtWordID.
+func (r StarterResolver) TaughtWordID(ctx context.Context, language, form, reading string, untaught []string) (int64, error) {
+	return r.Lexicon.TaughtWordID(ctx, language, form, reading, untaught)
+}
+
+// taughtTwin is another word entry of the row that is of a taught variety,
+// 0 when there is none or r cannot tell.
+func taughtTwin(ctx context.Context, r Resolver, language, term, reading string) (int64, error) {
+	tr, ok := r.(twinResolver)
+	if !ok {
+		return 0, nil
+	}
+	id, err := tr.TaughtWordID(ctx, language, term, reading, untaughtVarieties)
+	if errors.Is(err, lexicon.ErrNotFound) {
+		return 0, nil
+	}
+	return id, err
+}
 
 // taught reports whether the entry is of a variety the language teaches
 // (untaughtVarieties).
@@ -79,9 +109,10 @@ func (s Store) taught(ctx context.Context, id int64) (bool, error) {
 }
 
 // Top resolves the pack's first size distinct word entries by rank, then
-// row position, stopping after 4*size rows; unresolved rows, entries
-// already taken by a better row and entries of a variety not taught
-// (untaughtVarieties) are skipped. A deck can hold fewer than size
+// row position, stopping after 4*size rows; unresolved rows and entries
+// already taken by a better row are skipped, and so is a row whose entry
+// is of a variety not taught (untaughtVarieties) unless another word
+// entry written so is taught: that one takes the place. A deck can hold fewer than size
 // entries. Contract: docs/contracts/frequency/starter-resolution.json and
 // starter-variety.json.
 func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]TopEntry, error) {
@@ -130,7 +161,15 @@ func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]
 		if ok, err := s.taught(ctx, id); err != nil {
 			return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
 		} else if !ok {
-			continue
+			// The best entry is of a variety not taught, but another word entry written so may be taught (when a
+			// US slang adjective sorts before the noun of the same spelling).
+			if id, err = taughtTwin(ctx, r, language, tr.term, tr.reading); err != nil {
+				return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
+			}
+			if id == 0 || taken[id] {
+				continue
+			}
+			taken[id] = true
 		}
 		out = append(out, TopEntry{EntryID: id, Rank: tr.rank, Term: tr.term, row: i})
 		if len(out) == size {

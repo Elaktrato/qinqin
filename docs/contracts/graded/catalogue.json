@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "graded/catalogue",
- "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to four texts: each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
+ "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to seven texts (a German and a Russian one: a word language's length counts words; and a Chinese story in chapters, its length and glosses all its chapters', its questions a list per chapter): each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
  "answer": {
   "texts": [
    {
@@ -14,11 +14,423 @@
     "kind": "dialogue",
     "title": "新朋友",
     "length": 82,
+    "chapters": 1,
     "names": [
      "王明",
      "张文文"
     ],
     "glosses": [],
+    "questions": [
+     [
+      {
+       "question": "王明是做什么的？",
+       "meaning": "What does Wang Ming do?",
+       "options": [
+        {
+         "text": "他是大学生。",
+         "meaning": "He is a university student."
+        },
+        {
+         "text": "他是老师。",
+         "meaning": "He is a teacher."
+        },
+        {
+         "text": "他是医生。",
+         "meaning": "He is a doctor."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "张文文在哪儿工作？",
+       "meaning": "Where does Zhang Wenwen work?",
+       "options": [
+        {
+         "text": "在医院",
+         "meaning": "at a hospital"
+        },
+        {
+         "text": "在中学",
+         "meaning": "at a middle school"
+        },
+        {
+         "text": "在大学",
+         "meaning": "at a university"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "他们想去做什么？",
+       "meaning": "What do they want to go and do?",
+       "options": [
+        {
+         "text": "吃饭",
+         "meaning": "eat"
+        },
+        {
+         "text": "看电影",
+         "meaning": "see a film"
+        },
+        {
+         "text": "喝茶",
+         "meaning": "drink tea"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
+    "humanReviewed": false
+   },
+   {
+    "id": "zh-hsk2-xian-trip",
+    "language": "zh",
+    "scheme": "hsk-words",
+    "level": 1,
+    "levelName": "HSK 2",
+    "levels": 4,
+    "kind": "story",
+    "title": "去西安旅游",
+    "length": 586,
+    "chapters": 5,
+    "names": [
+     "李华",
+     "王丽",
+     "西安",
+     "兵马俑",
+     "大雁塔",
+     "回民街"
+    ],
+    "glosses": [
+     {
+      "word": "司机",
+      "reading": "sījī",
+      "meaning": "driver"
+     },
+     {
+      "word": "羊肉",
+      "reading": "yángròu",
+      "meaning": "mutton, lamb"
+     },
+     {
+      "word": "照片",
+      "reading": "zhàopiàn",
+      "meaning": "photo"
+     },
+     {
+      "word": "拍",
+      "reading": "pāi",
+      "meaning": "to take (a photo)"
+     },
+     {
+      "word": "跪",
+      "reading": "guì",
+      "meaning": "to kneel"
+     },
+     {
+      "word": "伞",
+      "reading": "sǎn",
+      "meaning": "umbrella"
+     }
+    ],
+    "questions": [
+     [
+      {
+       "question": "她们怎么去西安？",
+       "meaning": "How do they go to Xi'an?",
+       "options": [
+        {
+         "text": "坐火车",
+         "meaning": "by train"
+        },
+        {
+         "text": "坐公交车",
+         "meaning": "by bus"
+        },
+        {
+         "text": "坐飞机",
+         "meaning": "by plane"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "火车几点开？",
+       "meaning": "What time does the train leave?",
+       "options": [
+        {
+         "text": "七点",
+         "meaning": "seven o'clock"
+        },
+        {
+         "text": "八点半",
+         "meaning": "half past eight"
+        },
+        {
+         "text": "下午四点",
+         "meaning": "four in the afternoon"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "在火车上李华做了什么？",
+       "meaning": "What did Li Hua do on the train?",
+       "options": [
+        {
+         "text": "她看外面。",
+         "meaning": "She looked outside."
+        },
+        {
+         "text": "她吃面包。",
+         "meaning": "She ate bread."
+        },
+        {
+         "text": "她睡了一会儿。",
+         "meaning": "She slept for a while."
+        }
+       ],
+       "answer": 2
+      }
+     ],
+     [
+      {
+       "question": "她们怎么去酒店？",
+       "meaning": "How do they get to the hotel?",
+       "options": [
+        {
+         "text": "打车",
+         "meaning": "by taxi"
+        },
+        {
+         "text": "走路",
+         "meaning": "on foot"
+        },
+        {
+         "text": "坐地铁",
+         "meaning": "by subway"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "谁告诉她们回民街的东西很好吃？",
+       "meaning": "Who told them the food on Huimin Street is good?",
+       "options": [
+        {
+         "text": "酒店的人",
+         "meaning": "someone at the hotel"
+        },
+        {
+         "text": "司机",
+         "meaning": "the driver"
+        },
+        {
+         "text": "一个朋友",
+         "meaning": "a friend"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "她们在回民街吃了什么？",
+       "meaning": "What did they eat on Huimin Street?",
+       "options": [
+        {
+         "text": "饺子和茶",
+         "meaning": "dumplings and tea"
+        },
+        {
+         "text": "面条和咖啡",
+         "meaning": "noodles and coffee"
+        },
+        {
+         "text": "羊肉包子和奶茶",
+         "meaning": "lamb buns and milk tea"
+        }
+       ],
+       "answer": 2
+      }
+     ],
+     [
+      {
+       "question": "第二天她们几点起床？",
+       "meaning": "What time did they get up on the second day?",
+       "options": [
+        {
+         "text": "六点",
+         "meaning": "six o'clock"
+        },
+        {
+         "text": "八点",
+         "meaning": "eight o'clock"
+        },
+        {
+         "text": "九点",
+         "meaning": "nine o'clock"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "兵马俑在那儿站了多长时间了？",
+       "meaning": "How long have the Terracotta Warriors stood there?",
+       "options": [
+        {
+         "text": "两百多年",
+         "meaning": "over two hundred years"
+        },
+        {
+         "text": "两千多年",
+         "meaning": "over two thousand years"
+        },
+        {
+         "text": "二十多年",
+         "meaning": "over twenty years"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "她们在那里走了多长时间？",
+       "meaning": "How long did they walk around there?",
+       "options": [
+        {
+         "text": "一个小时",
+         "meaning": "one hour"
+        },
+        {
+         "text": "两个小时",
+         "meaning": "two hours"
+        },
+        {
+         "text": "三个小时",
+         "meaning": "three hours"
+        }
+       ],
+       "answer": 2
+      }
+     ],
+     [
+      {
+       "question": "她们出门的时候发生了什么？",
+       "meaning": "What happened when they were going out?",
+       "options": [
+        {
+         "text": "外面下雨了。",
+         "meaning": "It started raining outside."
+        },
+        {
+         "text": "她们找不到路。",
+         "meaning": "They couldn't find the way."
+        },
+        {
+         "text": "王丽不舒服。",
+         "meaning": "Wang Li felt unwell."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "她们在咖啡店做了什么？",
+       "meaning": "What did they do in the coffee shop?",
+       "options": [
+        {
+         "text": "买雨伞",
+         "meaning": "bought an umbrella"
+        },
+        {
+         "text": "喝咖啡",
+         "meaning": "drank coffee"
+        },
+        {
+         "text": "吃午饭",
+         "meaning": "ate lunch"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "咖啡店里的女孩儿给她们介绍了什么？",
+       "meaning": "What did the girl in the coffee shop tell them about?",
+       "options": [
+        {
+         "text": "去大雁塔的路",
+         "meaning": "the way to the Big Wild Goose Pagoda"
+        },
+        {
+         "text": "便宜的酒店",
+         "meaning": "cheap hotels"
+        },
+        {
+         "text": "好玩儿的饭馆和商店",
+         "meaning": "fun restaurants and shops"
+        }
+       ],
+       "answer": 2
+      }
+     ],
+     [
+      {
+       "question": "李华给妈妈买了什么？",
+       "meaning": "What did Li Hua buy for her mother?",
+       "options": [
+        {
+         "text": "一件红色的衣服",
+         "meaning": "a red piece of clothing"
+        },
+        {
+         "text": "绿茶",
+         "meaning": "green tea"
+        },
+        {
+         "text": "一块手表",
+         "meaning": "a watch"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "王丽给谁买了绿茶？",
+       "meaning": "Who did Wang Li buy green tea for?",
+       "options": [
+        {
+         "text": "给妈妈",
+         "meaning": "for her mother"
+        },
+        {
+         "text": "给爸爸",
+         "meaning": "for her father"
+        },
+        {
+         "text": "给李华",
+         "meaning": "for Li Hua"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "李华想明年做什么？",
+       "meaning": "What does Li Hua want to do next year?",
+       "options": [
+        {
+         "text": "一个人去西安",
+         "meaning": "go to Xi'an alone"
+        },
+        {
+         "text": "搬到西安",
+         "meaning": "move to Xi'an"
+        },
+        {
+         "text": "再和王丽一起去旅游",
+         "meaning": "travel with Wang Li again"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
     "humanReviewed": false
    },
    {
@@ -31,6 +443,7 @@
     "kind": "dialogue",
     "title": "在宾馆",
     "length": 207,
+    "chapters": 1,
     "names": [
      "李文",
      "李先生",
@@ -53,6 +466,67 @@
       "meaning": "restaurant, dining room"
      }
     ],
+    "questions": [
+     [
+      {
+       "question": "李文要住几个晚上？",
+       "meaning": "How many nights is Li Wen staying?",
+       "options": [
+        {
+         "text": "两个晚上",
+         "meaning": "two nights"
+        },
+        {
+         "text": "三个晚上",
+         "meaning": "three nights"
+        },
+        {
+         "text": "一个晚上",
+         "meaning": "one night"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "早饭在哪儿吃？",
+       "meaning": "Where is breakfast served?",
+       "options": [
+        {
+         "text": "在十二层",
+         "meaning": "on the twelfth floor"
+        },
+        {
+         "text": "在二楼的餐厅",
+         "meaning": "in the restaurant on the second floor"
+        },
+        {
+         "text": "在房间里",
+         "meaning": "in the room"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "每天早上几点有车去长城？",
+       "meaning": "What time each morning is there a car to the Great Wall?",
+       "options": [
+        {
+         "text": "早上九点",
+         "meaning": "nine in the morning"
+        },
+        {
+         "text": "早上七点",
+         "meaning": "seven in the morning"
+        },
+        {
+         "text": "早上八点",
+         "meaning": "eight in the morning"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
     "humanReviewed": false
    },
    {
@@ -65,6 +539,7 @@
     "kind": "dialogue",
     "title": "パン屋で",
     "length": 183,
+    "chapters": 1,
     "names": [],
     "glosses": [
      {
@@ -78,6 +553,67 @@
       "meaning": "popularity (人気がある = popular)"
      }
     ],
+    "questions": [
+     [
+      {
+       "question": "小さいパンは一ついくらですか。",
+       "meaning": "How much is one small bread roll?",
+       "options": [
+        {
+         "text": "百円",
+         "meaning": "one hundred yen"
+        },
+        {
+         "text": "三百円",
+         "meaning": "three hundred yen"
+        },
+        {
+         "text": "五百円",
+         "meaning": "five hundred yen"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "一番人気があるパンはどれですか。",
+       "meaning": "Which bread is the most popular?",
+       "options": [
+        {
+         "text": "肉のパン",
+         "meaning": "meat bread"
+        },
+        {
+         "text": "甘いパン",
+         "meaning": "sweet bread"
+        },
+        {
+         "text": "卵のパン",
+         "meaning": "egg bread"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "お客さんは何を飲みますか。",
+       "meaning": "What does the customer get to drink?",
+       "options": [
+        {
+         "text": "冷たいお茶",
+         "meaning": "cold tea"
+        },
+        {
+         "text": "熱いコーヒー",
+         "meaning": "hot coffee"
+        },
+        {
+         "text": "冷たい牛乳",
+         "meaning": "cold milk"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
     "humanReviewed": false
    },
    {
@@ -90,6 +626,7 @@
     "kind": "dialogue",
     "title": "パーティーにさそう",
     "length": 239,
+    "chapters": 1,
     "names": [
      "山田"
     ],
@@ -104,6 +641,233 @@
       "reading": "むかえにいく",
       "meaning": "to go to meet, to pick up"
      }
+    ],
+    "questions": [
+     [
+      {
+       "question": "パーティーはどこでしますか。",
+       "meaning": "Where is the party?",
+       "options": [
+        {
+         "text": "さそった人の家",
+         "meaning": "at the home of the person who invited Yamada"
+        },
+        {
+         "text": "山田さんの家",
+         "meaning": "at Yamada's home"
+        },
+        {
+         "text": "駅の近くの店",
+         "meaning": "at a shop near the station"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "パーティーは何時からですか。",
+       "meaning": "What time does the party start?",
+       "options": [
+        {
+         "text": "午後一時から",
+         "meaning": "from one in the afternoon"
+        },
+        {
+         "text": "夕方の六時から",
+         "meaning": "from six in the evening"
+        },
+        {
+         "text": "夜の八時から",
+         "meaning": "from eight at night"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "山田さんは何を持って行きますか。",
+       "meaning": "What will Yamada bring?",
+       "options": [
+        {
+         "text": "料理",
+         "meaning": "food"
+        },
+        {
+         "text": "ケーキ",
+         "meaning": "cake"
+        },
+        {
+         "text": "飲み物",
+         "meaning": "drinks"
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
+    "humanReviewed": false
+   },
+   {
+    "id": "de-a1-new-flat",
+    "language": "de",
+    "scheme": "de-levels",
+    "level": 0,
+    "levelName": "≈ A1",
+    "levels": 3,
+    "kind": "story",
+    "title": "Die neue Wohnung",
+    "length": 71,
+    "chapters": 1,
+    "names": [
+     "Anna",
+     "Lena"
+    ],
+    "glosses": [
+     {
+      "word": "glücklich",
+      "reading": "",
+      "meaning": "happy"
+     }
+    ],
+    "questions": [
+     [
+      {
+       "question": "Wie ist Annas Wohnung?",
+       "meaning": "What is Anna's flat like?",
+       "options": [
+        {
+         "text": "Klein, aber schön.",
+         "meaning": "Small but nice."
+        },
+        {
+         "text": "Groß und neu.",
+         "meaning": "Big and new."
+        },
+        {
+         "text": "Alt und laut.",
+         "meaning": "Old and noisy."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wie fährt Anna zur Arbeit?",
+       "meaning": "How does Anna get to work?",
+       "options": [
+        {
+         "text": "Mit dem Fahrrad.",
+         "meaning": "By bike."
+        },
+        {
+         "text": "Mit dem Bus.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "Mit dem Auto.",
+         "meaning": "By car."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Wer kommt manchmal am Abend?",
+       "meaning": "Who sometimes comes in the evening?",
+       "options": [
+        {
+         "text": "Ihre Mutter.",
+         "meaning": "Her mother."
+        },
+        {
+         "text": "Ihr Bruder.",
+         "meaning": "Her brother."
+        },
+        {
+         "text": "Ihre Freundin Lena.",
+         "meaning": "Her friend Lena."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    ],
+    "humanReviewed": false
+   },
+   {
+    "id": "ru-a1-hello",
+    "language": "ru",
+    "scheme": "ru-levels",
+    "level": 0,
+    "levelName": "A1",
+    "levels": 3,
+    "kind": "dialogue",
+    "title": "Привет!",
+    "length": 62,
+    "chapters": 1,
+    "names": [
+     "Анна",
+     "Иван",
+     "Берлина",
+     "Москве"
+    ],
+    "glosses": [],
+    "questions": [
+     [
+      {
+       "question": "Откуда Анна?",
+       "meaning": "Where is Anna from?",
+       "options": [
+        {
+         "text": "Из Берлина.",
+         "meaning": "From Berlin."
+        },
+        {
+         "text": "Из Москвы.",
+         "meaning": "From Moscow."
+        },
+        {
+         "text": "Из Петербурга.",
+         "meaning": "From Petersburg."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Где работает Анна?",
+       "meaning": "Where does Anna work?",
+       "options": [
+        {
+         "text": "В ресторане.",
+         "meaning": "In a restaurant."
+        },
+        {
+         "text": "В гостинице.",
+         "meaning": "In a hotel."
+        },
+        {
+         "text": "В магазине.",
+         "meaning": "In a shop."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Где работает Иван?",
+       "meaning": "Where does Ivan work?",
+       "options": [
+        {
+         "text": "В гостинице.",
+         "meaning": "In a hotel."
+        },
+        {
+         "text": "В аптеке.",
+         "meaning": "In a pharmacy."
+        },
+        {
+         "text": "В ресторане.",
+         "meaning": "In a restaurant."
+        }
+       ],
+       "answer": 2
+      }
+     ]
     ],
     "humanReviewed": false
    }

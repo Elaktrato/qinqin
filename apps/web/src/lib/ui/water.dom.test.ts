@@ -65,18 +65,30 @@ describe('RippleMark', () => {
 });
 
 describe('LotusMark', () => {
-	it('the canvas lotus, named when it has a label', () => {
+	it('is in bloom by default, on the soft circle, named when it has a label', () => {
 		const { container } = render(LotusMark, { label: 'Today' });
-		expect(screen.getByRole('img', { name: 'Today' })).toBeTruthy();
-		expect(container.querySelectorAll('.petal')).toHaveLength(3);
-		expect(container.querySelector('.pad')).not.toBeNull();
+		const mark = screen.getByRole('img', { name: 'Today' });
+		expect(mark.dataset.stage).toBe('bloom');
+		expect(mark.classList).toContain('pool');
+		expect(container.querySelectorAll('.petal')).toHaveLength(7);
+		expect(container.querySelector('.pod')).not.toBeNull();
 	});
 
-	it('takes the owner’s drawing (#107) instead', () => {
-		const { container } = render(LotusMark, { art: '/lotus/bloom.svg' });
-		expect(container.querySelector('img')?.getAttribute('src')).toBe('/lotus/bloom.svg');
-		expect(container.querySelector('.petal')).toBeNull();
-		expect(container.querySelector('.lotus-mark')?.getAttribute('aria-hidden')).toBe('true');
+	it.each([
+		['soil', ['pad']],
+		['sprout', ['pad', 'petal', 'water']],
+		['bud', ['pad', 'petal', 'water']],
+		['opening', ['pad', 'petal', 'pod', 'water']],
+		['bloom', ['pad', 'petal', 'pod', 'water']],
+		['resting', ['moon']]
+	] as const)('%s draws %j, coloured by class only (#107)', (stage, areas) => {
+		const { container } = render(LotusMark, { stage, plain: true });
+		const paths = [...container.querySelectorAll('path')];
+		expect([...new Set(paths.map((p) => p.classList[0]))].sort()).toEqual(areas);
+		expect(paths.some((p) => p.hasAttribute('fill') || p.hasAttribute('style'))).toBe(false);
+		const mark = container.querySelector('.lotus-mark');
+		expect(mark?.getAttribute('aria-hidden')).toBe('true');
+		expect(mark?.classList).not.toContain('pool');
 	});
 });
 

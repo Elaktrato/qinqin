@@ -109,12 +109,15 @@ test('a new learner goes from a new Portuguese workspace through the sounds, the
 	await picker.click();
 	await page.getByRole('menuitemradio', { name: 'Portuguese' }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Portuguese' })).toBeVisible();
+	// The overview lists the workspace language's courses: open the course's roadmap from its card.
+	await page.locator(`[data-testid="course-card"][href="/courses/${COURSE}"]`).click();
+	await expect(page).toHaveURL(new RegExp(`/courses/${COURSE}$`));
 
 	// 2. The course starts with the sounds: a note on the Portuguese of Portugal and its checks, then how to read IPA.
 	await page.getByRole('link', { name: 'Continue: The Portuguese of Portugal' }).click();
 	await playLesson(page);
 	await page.getByRole('link', { name: msg('courses.player.backToCourse') }).click();
-	const grammar = page.getByRole('link', { name: 'Continue: Grammar' });
+	const grammar = page.getByRole('link', { name: /^Continue: .+ · Grammar$/ });
 	await grammar.click();
 	await expect(page).toHaveURL(new RegExp(`/courses/play/${COURSE}/pt-start-welcome/grammar-sounds-ipa$`));
 	await playLesson(page, 'Reading the IPA: the symbols you will meet');
@@ -152,7 +155,7 @@ test('a new learner goes from a new Portuguese workspace through the sounds, the
 			}
 		]
 	});
-	await page.goto('/courses');
+	await page.goto(`/courses/${COURSE}`);
 	await page.getByRole('link', { name: 'Continue: New words 1' }).click();
 	await expect(page).toHaveURL(new RegExp(`/courses/play/${COURSE}/a1-hello/words-1$`));
 	await playLesson(page);

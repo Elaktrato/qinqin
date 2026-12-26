@@ -1,0 +1,4150 @@
+{
+ "version": 1,
+ "language": "lt",
+ "kind": "special",
+ "title": {
+  "en": "Lithuanian culture"
+ },
+ "about": {
+  "en": "How people live, talk, eat and celebrate in Lithuania. About A2–B1."
+ },
+ "mark": "Kultūra",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "cu-people",
+   "level": null,
+   "title": {
+    "en": "People"
+   },
+   "units": [
+    {
+     "id": "cu-greetings",
+     "title": {
+      "en": "Greetings and names"
+     },
+     "grammar": [
+      "lt-grammar:a2-vocative"
+     ],
+     "text": {
+      "title": "Susipažinkime",
+      "body": "Jonas: Rūta, labas! Kaip gerai, kad atėjai.\nRūta: Labas, Jonai! Su vardadieniu! Čia tau gėlės.\nJonas: Ačiū! Susipažink: čia mano kolega iš Airijos.\nLiamas: Laba diena. Aš Liamas.\nRūta: Malonu susipažinti, aš Rūta. Ar Jūs seniai Lietuvoje?\nLiamas: Jau metai.\nRūta: Gal galime pereiti prie „tu“? Tai kaip tau patinka Vilnius?\nLiamas: Žinoma! Labai patinka. Tik iš pradžių nesupratau, kodėl mano vardas vis keičiasi: Liamas, Liamai, Liamo…\nRūta: Taip, lietuviai visiems vardams prideda galūnes. Mano pavardė irgi kitokia negu tėvo: jis Kazlauskas, o aš Kazlauskaitė.\nLiamas: O kai ištekėsi?\nRūta: Jei ištekėsiu už Petrausko, galėsiu būti Petrauskienė, Petrauskė arba likti Kazlauskaitė. Dabar galima rinktis.\nJonas: O mane močiutė vis dar vadina Jonuku!\nLiamas: Jonukas… Gražu. O kodėl šventė šiandien? Juk tavo gimtadienis rudenį.\nJonas: Šiandien Joninės, mano vardo diena. Lietuvoje daug žmonių švenčia ir vardadienį.\nRūta: Tai, Liamai, kada tavo vardadienis?\nLiamas: Neturiu supratimo!",
+      "translation": {
+       "en": "Jonas: Rūta, hi! It's so good you came.\nRūta: Hi, Jonas! Happy name day! These flowers are for you.\nJonas: Thank you! Let me introduce you: this is my colleague from Ireland.\nLiam: Hello. I'm Liam.\nRūta: Nice to meet you, I'm Rūta. Have you been in Lithuania long?\nLiam: A year now.\nRūta: Could we switch to \"tu\"? So how do you like Vilnius?\nLiam: Of course! I like it a lot. Only at first I didn't understand why my name kept changing: Liamas, Liamai, Liamo…\nRūta: Yes, Lithuanians add endings to every name. My surname is different from my father's too: he is Kazlauskas, and I am Kazlauskaitė.\nLiam: And when you get married?\nRūta: If I marry a Petrauskas, I can be Petrauskienė, Petrauskė, or stay Kazlauskaitė. Now you can choose.\nJonas: And my grandma still calls me Jonukas!\nLiam: Jonukas… That's sweet. And why is the party today? Your birthday is in autumn, isn't it?\nJonas: Today is Joninės, my name day. In Lithuania many people celebrate their name day too.\nRūta: So, Liam, when is your name day?\nLiam: I have no idea!"
+      }
+     },
+     "notes": [
+      {
+       "id": "greet",
+       "title": {
+        "en": "Handshakes, hugs and hello"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many Lithuanians greet with a handshake: at work, at a first meeting, and among men who know each other. It is short and firm, with a look in the eye. Older people sometimes still wait for a woman to offer her hand first; in offices today women and men shake hands alike. In winter take your glove off before you shake a hand.\n\nFamily and close friends often hug. A kiss on the cheek is kept for people you are close to and is less common than in southern Europe; young people in the cities hug more than their grandparents did."
+         },
+         "examples": [
+          {
+           "text": "Laba diena, malonu susipažinti.",
+           "reading": "",
+           "translation": {
+            "en": "Hello, nice to meet you."
+           }
+          },
+          {
+           "text": "Labas, Tomai! Kaip sekasi?",
+           "reading": "",
+           "translation": {
+            "en": "Hi, Tomas! How are things?"
+           }
+          },
+          {
+           "text": "Sveiki, kaip gyvenate?",
+           "reading": "",
+           "translation": {
+            "en": "Hello, how are you doing?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Laba diena is the safe hello with anyone you don't know: in a shop, an office, with a neighbour. With friends people say Labas, or Sveikas to a man, Sveika to a woman. Sveiki is for a group, and it is also a very common polite hello to one person you call Jūs, in a shop, an office or on the phone: Sveiki, kaip sekasi?\n\nKaip sekasi? (how are things?) is often a real question. Many people answer briefly and honestly: Normaliai (all right), Neblogai (not bad), or tell you about their week. A loud \"great!\" is less usual.\n\nIn the street, strangers seldom smile at each other or start a chat. Many people see this as reserve and respect for your privacy, not as coldness; once you are introduced, the tone changes quickly. In small towns and villages people often greet neighbours they pass."
+         },
+         "examples": [
+          {
+           "text": "Kaip sekasi? – Normaliai, ačiū.",
+           "reading": "",
+           "translation": {
+            "en": "How are things? – All right, thanks."
+           }
+          },
+          {
+           "text": "Sveika, Rūta!",
+           "reading": "",
+           "translation": {
+            "en": "Hi, Rūta!"
+           }
+          },
+          {
+           "text": "Labas vakaras, kaimyne!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening, neighbour!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You meet your landlord for the first time. Which greeting fits?"
+         },
+         "answer": {
+          "en": "Laba diena."
+         },
+         "wrong": [
+          {
+           "en": "Labas!"
+          },
+          {
+           "en": "Sveika!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A friend asks Kaip sekasi? Which answer is quite usual?"
+         },
+         "answer": {
+          "en": "Normaliai, ačiū."
+         },
+         "wrong": [
+          {
+           "en": "Viso gero."
+          },
+          {
+           "en": "Malonu susipažinti."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Hugs and kisses on the cheek are mostly for…"
+         },
+         "answer": {
+          "en": "Family and close friends"
+         },
+         "wrong": [
+          {
+           "en": "A first business meeting"
+          },
+          {
+           "en": "Shop staff"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "names",
+       "title": {
+        "en": "Names, surnames and titles"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanian first names show gender by their ending. Men's names end in -as, -is, -ys or -us: Jonas, Mantas, Paulius. Women's names end in -a or -ė: Rūta, Eglė, Austėja.\n\nSurnames change too. If a father is Kazlauskas, his wife traditionally takes the form Kazlauskienė and his daughter is Kazlauskaitė (other endings are -ytė, -utė, -iūtė). Since 2003 a woman may also choose a short form, Kazlauskė, which does not show whether she is married. The traditional forms are still the most common, but you will meet the short ones.\n\nForeign names get Lithuanian endings in a sentence: Mark becomes Markas, Liam becomes Liamas."
+         },
+         "examples": [
+          {
+           "text": "Mano pavardė Kazlauskaitė.",
+           "reading": "",
+           "translation": {
+            "en": "My surname is Kazlauskaitė."
+           }
+          },
+          {
+           "text": "Mano vyras – Kazlauskas, o aš – Kazlauskienė.",
+           "reading": "",
+           "translation": {
+            "en": "My husband is Kazlauskas, and I am Kazlauskienė."
+           }
+          },
+          {
+           "text": "Kuo Jūs vardu?",
+           "reading": "",
+           "translation": {
+            "en": "What is your name?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "With people you don't know well, use ponas (Mr) and ponia (Mrs, Ms) with the surname: ponas Petrauskas, ponia Kazlauskienė. Panelė (Miss) for a young unmarried woman sounds old-fashioned to many people. In many workplaces people soon use first names, still with Jūs. With older neighbours people often say ponia or ponas with the first name, which is polite and warm: ponia Ona.\n\nWhen you speak to someone, the name takes the vocative: Jonas becomes Jonai!, Rūta stays Rūta!, Eglė becomes Egle!, and ponas Petrauskas becomes pone Petrauskai! A formal e-mail often begins Gerbiamas pone… or Gerbiama ponia…, an everyday one simply Laba diena."
+         },
+         "examples": [
+          {
+           "text": "Pone Petrauskai, prašom užeiti.",
+           "reading": "",
+           "translation": {
+            "en": "Mr Petrauskas, please come in."
+           }
+          },
+          {
+           "text": "Gerbiama ponia Kazlauskiene, …",
+           "reading": "",
+           "translation": {
+            "en": "Dear Mrs Kazlauskienė, …"
+           }
+          },
+          {
+           "text": "Egle, ar ateisi?",
+           "reading": "",
+           "translation": {
+            "en": "Eglė, are you coming?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Friends and family use warm diminutives: Jonas → Jonukas, Rūta → Rūtelė, Eglė → Eglutė. A grandmother may call a grown man by his childhood name. Real nicknames (pravardės) exist too, among friends and in school.\n\nMany people celebrate their name day (vardadienis) as well as their birthday. Calendars print the names of each day, and colleagues may bring a cake or flowers. Most people called Jonas celebrate on 24 June, the midsummer feast of Joninės. To find your own name day, look your name up in a calendar or on a vardadieniai website."
+         },
+         "examples": [
+          {
+           "text": "Su vardadieniu, Jonai!",
+           "reading": "",
+           "translation": {
+            "en": "Happy name day, Jonas!"
+           }
+          },
+          {
+           "text": "Sveikinu su gimtadieniu!",
+           "reading": "",
+           "translation": {
+            "en": "Happy birthday!"
+           }
+          },
+          {
+           "text": "Močiutė mane vis dar vadina Jonuku.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma still calls me Jonukas."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Mr Petrauskas's daughter is called…"
+         },
+         "answer": {
+          "en": "Petrauskaitė"
+         },
+         "wrong": [
+          {
+           "en": "Petrauskienė"
+          },
+          {
+           "en": "Petrauskas"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Since 2003 a woman may choose a short surname such as Kazlauskė. What does it not show?"
+         },
+         "answer": {
+          "en": "Whether she is married"
+         },
+         "wrong": [
+          {
+           "en": "Her family"
+          },
+          {
+           "en": "Her gender"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you call out to Jonas?"
+         },
+         "answer": {
+          "en": "Jonai!"
+         },
+         "wrong": [
+          {
+           "en": "Jonas!"
+          },
+          {
+           "en": "Jonu!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a vardadienis?"
+         },
+         "answer": {
+          "en": "A name day"
+         },
+         "wrong": [
+          {
+           "en": "A birthday"
+          },
+          {
+           "en": "A wedding anniversary"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Malonu",
+        "susipažinti."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Nice to meet you."
+       }
+      },
+      {
+       "tiles": [
+        "Kuo",
+        "Jūs",
+        "vardu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What is your name?"
+       }
+      },
+      {
+       "tiles": [
+        "Pone",
+        "Petrauskai,",
+        "laba",
+        "diena!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Hello, Mr Petrauskas!"
+       }
+      },
+      {
+       "tiles": [
+        "Su",
+        "vardadieniu,",
+        "Jonai!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Happy name day, Jonas!"
+       }
+      },
+      {
+       "tiles": [
+        "Mano",
+        "pavardė",
+        "Kazlauskaitė."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My surname is Kazlauskaitė."
+       }
+      },
+      {
+       "tiles": [
+        "Aš",
+        "esu",
+        "Rūta,",
+        "o",
+        "čia",
+        "mano",
+        "vyras."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm Rūta, and this is my husband."
+       }
+      }
+     ],
+     "words": [
+      "vardas",
+      "pavardė",
+      {
+       "word": "ponas",
+       "meaning": {
+        "en": "Mr; sir"
+       }
+      },
+      "apkabinti",
+      "bučiuoti",
+      "pravardė",
+      "vardadienis",
+      "pažintis",
+      "sveikinti",
+      "susipažinti",
+      "prisistatyti",
+      "ranka",
+      "laba diena",
+      {
+       "word": "sveiki",
+       "meaning": {
+        "en": "hello (polite, or to a group)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cu-polite",
+     "title": {
+      "en": "Politeness"
+     },
+     "grammar": [
+      "lt-grammar:b1-conditional"
+     ],
+     "text": {
+      "title": "Ar lietuviai mandagūs?",
+      "body": "Kai atvykau į Kauną, man atrodė, kad žmonės čia labai rimti. Parduotuvėje kasininkė pasakė tik „Laba diena“ ir sumą. Gatvėje nepažįstami žmonės retai šypsojosi. Iš pradžių galvojau, kad jie nedraugiški.\n\nDabar, po dvejų metų, matau kitaip. Čia daug kas nemėgsta tuščių žodžių. Jei kaimynas sako „Užeik kada nors“, jis tikrai laukia. Jei draugas sako „Ne“, tai reiškia ne, ir niekas nesupyksta.\n\nBet atsisakyti galima ir švelniai. Mano kolegė niekada nesako tiesiog „ne“. Ji sako: „Ačiū, labai norėčiau, bet šiandien negaliu. Gal kitą kartą?“\n\nDar vienas dalykas – „Jūs“ ir „tu“. Į viršininką iš pradžių kreipiausi „Jūs“. Po mėnesio jis pasiūlė: „Gal pereikime prie ‚tu‘?“ Buvo labai malonu.\n\nO komplimentai! Pasakiau kaimynei, kad jos pyragas nuostabus. Ji atsakė: „Ai, nieko ypatingo, labai paprastas.“ Kitą savaitę ji atnešė dar vieną pyragą. Tada supratau: komplimentas jai patiko, tik ji kukli, kaip daugelis čia.\n\nDabar ir aš, kai mane giria, sakau: „Ai, nieko ypatingo.“",
+      "translation": {
+       "en": "When I arrived in Kaunas, people here seemed very serious to me. In the shop the cashier said only \"Hello\" and the total. In the street strangers seldom smiled. At first I thought they were unfriendly.\n\nNow, two years later, I see it differently. Many people here don't like empty words. If a neighbour says \"Drop in some time\", he really expects you. If a friend says \"No\", it means no, and nobody gets angry.\n\nBut you can also say no gently. My colleague never just says \"no\". She says: \"Thanks, I'd love to, but I can't today. Maybe another time?\"\n\nOne more thing: \"Jūs\" and \"tu\". At first I spoke to my boss with \"Jūs\". After a month he suggested: \"Shall we switch to 'tu'?\" It was very nice.\n\nAnd compliments! I told my neighbour that her cake was wonderful. She answered: \"Oh, it's nothing special, very simple.\" The next week she brought another cake. Then I understood: she liked the compliment, she is just modest, like many people here.\n\nNow I too say, when someone praises me: \"Oh, it's nothing special.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "address",
+       "title": {
+        "en": "Tu and Jūs, and soft requests"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanian has two words for you. Jūs is for strangers, older people, shop and office staff, teachers and anyone you want to show respect to; tu is for family, friends, children and, quite quickly, among young people. In many modern offices, especially in IT, colleagues use tu and first names from the start; in state offices and with older people Jūs stays.\n\nMoving from Jūs to tu is usually offered by the older person or the one with the higher position. In letters and messages to one person, many people write Jūs and Jums with a capital letter as a sign of respect."
+         },
+         "examples": [
+          {
+           "text": "Ar galiu Jums padėti?",
+           "reading": "",
+           "translation": {
+            "en": "Can I help you?"
+           }
+          },
+          {
+           "text": "Gal galime pereiti prie „tu“?",
+           "reading": "",
+           "translation": {
+            "en": "Shall we switch to \"tu\"?"
+           }
+          },
+          {
+           "text": "Tu ateisi vakare?",
+           "reading": "",
+           "translation": {
+            "en": "Are you coming this evening?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A request sounds softer with gal (perhaps) or with the conditional: norėčiau (I would like), ar galėtumėte (could you), būtų puiku (it would be great). A bare command to a stranger sounds rude; a command with prašom is fine in shops and offices."
+         },
+         "examples": [
+          {
+           "text": "Ar galėtumėte man padėti?",
+           "reading": "",
+           "translation": {
+            "en": "Could you help me?"
+           }
+          },
+          {
+           "text": "Norėčiau Jūsų paklausti…",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to ask you…"
+           }
+          },
+          {
+           "text": "Gal galite truputį palaukti?",
+           "reading": "",
+           "translation": {
+            "en": "Could you wait a moment?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who usually offers to switch from Jūs to tu?"
+         },
+         "answer": {
+          "en": "The older or more senior person"
+         },
+         "wrong": [
+          {
+           "en": "The younger person"
+          },
+          {
+           "en": "Whoever speaks first"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which request is the most polite?"
+         },
+         "answer": {
+          "en": "Ar galėtumėte man padėti?"
+         },
+         "wrong": [
+          {
+           "en": "Padėk man."
+          },
+          {
+           "en": "Padėkite!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In an e-mail to one person, why do many people write Jūs with a capital J?"
+         },
+         "answer": {
+          "en": "To show respect"
+         },
+         "wrong": [
+          {
+           "en": "Because it is plural"
+          },
+          {
+           "en": "Because it starts a sentence"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "directness",
+       "title": {
+        "en": "Saying no, thanking and apologising"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In practical matters many Lithuanians are fairly direct and brief: a plain Ne or Nežinau is not rude, and nobody expects a long explanation. With invitations and personal requests people soften it: thank first, then say no, then offer another time.\n\nModesty is valued. A compliment is often answered by playing it down: \"Oh, it's an old dress\", \"Oh, it's nothing special\". This is not a no to the compliment; it is a polite way to take it."
+         },
+         "examples": [
+          {
+           "text": "Ačiū už kvietimą, bet šįvakar negaliu.",
+           "reading": "",
+           "translation": {
+            "en": "Thanks for the invitation, but I can't tonight."
+           }
+          },
+          {
+           "text": "Gal kitą kartą?",
+           "reading": "",
+           "translation": {
+            "en": "Maybe another time?"
+           }
+          },
+          {
+           "text": "Ai, nieko ypatingo.",
+           "reading": "",
+           "translation": {
+            "en": "Oh, it's nothing special."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Ačiū and dėkui both mean thank you; labai ačiū is thank you very much, dėkoju a little more formal. The answer is Nėra už ką (not at all) or Prašom.\n\nAtsiprašau is for small things: passing someone, asking a question, a small mistake. For something bigger say Atleiskite (forgive me), or Atleisk to a friend.\n\nWhen you are offered food or help, a first ačiū, nereikia is often just politeness, and the host will offer again. If you really mean no, say it kindly twice."
+         },
+         "examples": [
+          {
+           "text": "Labai ačiū už pagalbą! – Nėra už ką.",
+           "reading": "",
+           "translation": {
+            "en": "Thanks a lot for your help! – Not at all."
+           }
+          },
+          {
+           "text": "Atleisk, pavėlavau.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I'm late."
+           }
+          },
+          {
+           "text": "Atsiprašau, ar čia laisva?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, is this seat free?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone thanks you. What do you answer?"
+         },
+         "answer": {
+          "en": "Nėra už ką."
+         },
+         "wrong": [
+          {
+           "en": "Atsiprašau."
+          },
+          {
+           "en": "Ačiū, nereikia."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You praise a neighbour's cake and she says Ai, nieko ypatingo. What does she mean?"
+         },
+         "answer": {
+          "en": "She is being modest and is pleased"
+         },
+         "wrong": [
+          {
+           "en": "She did not like the cake"
+          },
+          {
+           "en": "She wants you to leave"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you turn down an invitation politely?"
+         },
+         "answer": {
+          "en": "Ačiū už kvietimą, bet šįvakar negaliu."
+         },
+         "wrong": [
+          {
+           "en": "Ne, nenoriu."
+          },
+          {
+           "en": "Nežinau."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ar",
+        "galėtumėte",
+        "man",
+        "padėti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you help me?"
+       }
+      },
+      {
+       "tiles": [
+        "Ačiū,",
+        "bet",
+        "šiandien",
+        "negaliu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Thanks, but I can't today."
+       }
+      },
+      {
+       "tiles": [
+        "Gal",
+        "kitą",
+        "kartą?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Maybe another time?"
+       }
+      },
+      {
+       "tiles": [
+        "Nėra",
+        "už",
+        "ką."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Not at all."
+       }
+      },
+      {
+       "tiles": [
+        "Atleisk,",
+        "aš",
+        "pavėlavau."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Sorry, I'm late."
+       }
+      },
+      {
+       "tiles": [
+        "Norėčiau",
+        "Jūsų",
+        "paklausti."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to ask you something."
+       }
+      }
+     ],
+     "words": [
+      "mandagus",
+      "padėka",
+      "atsiprašymas",
+      "dėkoti",
+      "atsisakyti",
+      "pagarba",
+      "deja",
+      "galbūt",
+      "komplimentas",
+      "kuklus",
+      "nuoširdus",
+      "pasiūlymas",
+      "ačiū",
+      "dėkui",
+      "nėra už ką",
+      "vėluoti"
+     ]
+    },
+    {
+     "id": "cu-home",
+     "title": {
+      "en": "Visiting a home"
+     },
+     "grammar": [
+      "lt-grammar:a2-imperative"
+     ],
+     "text": {
+      "title": "Laiškas Semui",
+      "body": "Labas, Semai!\n\nLabai džiaugiuosi, kad sekmadienį važiuosi su manimi pas mano tėvus. Parašysiu tau kelis patarimus, kad nesijaudintum.\n\nMama labai mėgsta gėles. Nupirk jai tris arba penkias rožes – tik ne keturias, nes lyginį gėlių skaičių neša į laidotuves. Tėčiui gali nupirkti gerų saldainių arba butelį vyno.\n\nKai įeisime, nusiauk batus. Mama tikriausiai pasakys „Nereikia, nereikia“, bet vis tiek nusiauk – ji duos tau šlepetes.\n\nPrie stalo mama tave vaišins ir vaišins. Kai lėkštė bus tuščia, ji iškart įdės daugiau. Jei jau nebegali, palik truputį lėkštėje ir pasakyk: „Labai skanu, bet daugiau nebegaliu.“ Būtinai pagirk cepelinus – mama juos gamina visą rytą!\n\nTėtis gal pasiūlys taurelę. Jei nenori, sakyk, kad vairuosi. Niekas nesupyks.\n\nGreitai išvažiuoti nepavyks. Atsisveikinimas užtruks gal pusvalandį, ir mama tikrai įdės mums pyrago kelionei.\n\nIki sekmadienio!\nLina",
+      "translation": {
+       "en": "Hi, Sam!\n\nI'm so glad you're coming with me to my parents' on Sunday. I'll write you a few tips so you don't worry.\n\nMum loves flowers. Buy her three or five roses, but not four, because an even number of flowers is taken to funerals. For Dad you can buy some good chocolates or a bottle of wine.\n\nWhen we go in, take your shoes off. Mum will probably say \"No need, no need\", but take them off anyway: she'll give you slippers.\n\nAt the table Mum will feed you and feed you. When your plate is empty, she'll put more on it at once. If you can't eat any more, leave a little on the plate and say: \"It's delicious, but I can't eat any more.\" Be sure to praise the cepelinai: Mum makes them all morning!\n\nDad may offer you a little glass. If you don't want it, say you're driving. Nobody will mind.\n\nWe won't get away quickly. Saying goodbye will take maybe half an hour, and Mum will certainly pack us some cake for the journey.\n\nSee you on Sunday!\nLina"
+      }
+     },
+     "notes": [
+      {
+       "id": "arriving",
+       "title": {
+        "en": "Gifts, flowers and shoes"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many people meet friends in cafés, but birthdays, name days and family celebrations are often at home, and an invitation home is a sign of trust. Come on time or a few minutes late, not early.\n\nDon't come empty-handed. Usual gifts are flowers for the hostess, a box of chocolates, a bottle of wine or a cake (a tortas from a shop, or a home-made pyragas), and something small for the children. Give an odd number of flowers (one, three, five…): even numbers are for funerals and graves. Many people still take this seriously."
+         },
+         "examples": [
+          {
+           "text": "Čia Jums gėlės.",
+           "reading": "",
+           "translation": {
+            "en": "These flowers are for you."
+           }
+          },
+          {
+           "text": "Ačiū, kad pakvietėte.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you for inviting me."
+           }
+          },
+          {
+           "text": "Kokios gražios gėlės! Nereikėjo.",
+           "reading": "",
+           "translation": {
+            "en": "What lovely flowers! You shouldn't have."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In most homes people take their shoes off at the door; in a country with mud and snow half the year it is simply practical. The host often offers slippers (šlepetės). If the host says Nereikia, nereikia (no need), many guests still take them off.\n\nThe host welcomes you with imperatives, which here are warm, not bossy: Užeikite! (come in), Nusivilkite! (take your coat off), Sėskite! (sit down)."
+         },
+         "examples": [
+          {
+           "text": "Ar man nusiauti batus?",
+           "reading": "",
+           "translation": {
+            "en": "Should I take my shoes off?"
+           }
+          },
+          {
+           "text": "Prašom, štai šlepetės.",
+           "reading": "",
+           "translation": {
+            "en": "Here you are, here are some slippers."
+           }
+          },
+          {
+           "text": "Užeikite, užeikite! Sėskite prie stalo.",
+           "reading": "",
+           "translation": {
+            "en": "Come in, come in! Sit down at the table."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number of roses is right for a birthday?"
+         },
+         "answer": {
+          "en": "Three"
+         },
+         "wrong": [
+          {
+           "en": "Four"
+          },
+          {
+           "en": "Six"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The host says Nereikia, nereikia about your shoes. What do many guests do?"
+         },
+         "answer": {
+          "en": "Take them off anyway"
+         },
+         "wrong": [
+          {
+           "en": "Keep them on and walk in"
+          },
+          {
+           "en": "Leave"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Užeikite! means…"
+         },
+         "answer": {
+          "en": "Come in!"
+         },
+         "wrong": [
+          {
+           "en": "Go away!"
+          },
+          {
+           "en": "Wait outside!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "guest",
+       "title": {
+        "en": "At the table and saying goodbye"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A host often feeds guests generously and keeps offering: Imkite, imkite! (take some!), Valgykite, nesidrovėkite! (eat, don't be shy). Saying no once is normal, and taking a little more is polite. If your plate is empty, it may be filled again at once; when you are really full, leave a little and say so kindly.\n\nPraise the food: Labai skanu! At a celebration there are toasts. You don't have to drink alcohol; Aš vairuoju (I'm driving) is an excuse everyone accepts."
+         },
+         "examples": [
+          {
+           "text": "Imkite dar, nesidrovėkite!",
+           "reading": "",
+           "translation": {
+            "en": "Have some more, don't be shy!"
+           }
+          },
+          {
+           "text": "Labai skanu, bet daugiau nebegaliu.",
+           "reading": "",
+           "translation": {
+            "en": "It's delicious, but I can't eat any more."
+           }
+          },
+          {
+           "text": "Ačiū, aš vairuoju.",
+           "reading": "",
+           "translation": {
+            "en": "Thanks, I'm driving."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Offer to help with the dishes; the host will usually refuse. Leaving takes time: goodbyes in the hall can last a while, and the host may pack food for you to take home.\n\nAčiū už vaišes (thank you for the meal and the hospitality) is the set phrase as you leave. A short message of thanks the next day is a nice touch."
+         },
+         "examples": [
+          {
+           "text": "Ačiū už vaišes!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you for the lovely food!"
+           }
+          },
+          {
+           "text": "Gal Jums padėti?",
+           "reading": "",
+           "translation": {
+            "en": "Can I help you?"
+           }
+          },
+          {
+           "text": "Pasiimkite pyrago namo.",
+           "reading": "",
+           "translation": {
+            "en": "Take some cake home."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you say to thank your hosts for the meal as you leave?"
+         },
+         "answer": {
+          "en": "Ačiū už vaišes!"
+         },
+         "wrong": [
+          {
+           "en": "Skanaus!"
+          },
+          {
+           "en": "Į sveikatą!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You don't want to drink alcohol at a party. Which excuse does everyone accept?"
+         },
+         "answer": {
+          "en": "Aš vairuoju."
+         },
+         "wrong": [
+          {
+           "en": "Aš alkanas."
+          },
+          {
+           "en": "Aš skubu."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Čia",
+        "Jums",
+        "gėlės."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "These flowers are for you."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "man",
+        "nusiauti",
+        "batus?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Should I take my shoes off?"
+       }
+      },
+      {
+       "tiles": [
+        "Užeikite,",
+        "prašom!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please come in!"
+       }
+      },
+      {
+       "tiles": [
+        "Ačiū",
+        "už",
+        "vaišes!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Thank you for the meal!"
+       }
+      },
+      {
+       "tiles": [
+        "Imkite",
+        "dar",
+        "pyrago."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Have some more cake."
+       }
+      },
+      {
+       "tiles": [
+        "Labai",
+        "skanu,",
+        "bet",
+        "daugiau",
+        "nebegaliu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's delicious, but I can't eat any more."
+       }
+      }
+     ],
+     "words": [
+      "šeimininkė",
+      "lėkštė",
+      "batas",
+      "dovana",
+      "gėlė",
+      "rožė",
+      "saldainis",
+      "šokoladas",
+      "vynas",
+      "tortas",
+      {
+       "word": "pyragas",
+       "meaning": {
+        "en": "cake (home-made)"
+       }
+      },
+      "vaišės",
+      "vaišinti",
+      "kviesti",
+      "kvietimas",
+      "atsisveikinti"
+     ]
+    },
+    {
+     "id": "cu-table",
+     "title": {
+      "en": "Food and the table"
+     },
+     "grammar": [
+      "lt-grammar:a2-gen-plural"
+     ],
+     "text": {
+      "title": "Mano diena prie lietuviško stalo",
+      "body": "Jau tris mėnesius gyvenu Vilniuje pas lietuvių šeimą. Štai kaip atrodo mūsų diena prie stalo.\n\nPusryčiai būna anksti, apie septintą. Valgome košę arba sumuštinius su sūriu, o šeimininkė Daiva geria kefyrą. Ant stalo visada yra juodos duonos. Kartą numečiau duonos riekę, ir močiutė ją pakėlė, nupūtė ir pabučiavo. Ji paaiškino, kad anksčiau duona buvo šventa.\n\nPietūs – vidurdienį. Darbo dienomis daug žmonių valgo dienos pietus kavinėje: sriubą ir antrąjį patiekalą. Vakarienė būna namie, apie septintą, kai visa šeima sėdi kartu.\n\nSekmadienį būna didieji pietūs. Atvažiuoja giminės, ant stalo daug patiekalų: cepelinai, mišrainės, kelių rūšių pyragai. Prieš valgį visi sako „Skanaus!“. Daiva vis siūlo: „Imk dar, imk!“ Pirmą kartą suvalgiau tris cepelinus ir vos atsistojau.\n\nVasarą mano mėgstamiausias patiekalas – šaltibarščiai. Jie ryškiai rožiniai, šalti ir valgomi su karštomis bulvėmis. Iš pradžių atrodė keistai, bet dabar valgau juos kas savaitę.\n\nDar vienas dalykas: kai su draugais einame į kavinę, dažnai mokame atskirai. Bet kai mus pakviečia Daivos tėvai, jie visada moka patys. Ginčytis nėra prasmės!",
+      "translation": {
+       "en": "I've been living in Vilnius with a Lithuanian family for three months now. This is what our day at the table looks like.\n\nBreakfast is early, at about seven. We eat porridge or cheese sandwiches, and Daiva, my host, drinks kefir. There is always dark bread on the table. Once I dropped a slice of bread, and Grandma picked it up, blew on it and kissed it. She explained that in the old days bread was sacred.\n\nLunch is at midday. On working days many people eat the lunch of the day in a café: a soup and a main course. Dinner is at home, at about seven, when the whole family sits together.\n\nOn Sunday there is a big lunch. Relatives come, and there are many dishes on the table: cepelinai, salads, several kinds of cake. Before the meal everyone says \"Enjoy your meal!\". Daiva keeps offering: \"Have more, have more!\" The first time, I ate three cepelinai and could hardly stand up.\n\nIn summer my favourite dish is šaltibarščiai. They are bright pink, cold, and eaten with hot potatoes. At first it seemed strange, but now I eat them every week.\n\nOne more thing: when I go to a café with friends, we often pay separately. But when Daiva's parents invite us, they always pay themselves. There's no point arguing!"
+      }
+     },
+     "notes": [
+      {
+       "id": "meals",
+       "title": {
+        "en": "A day of meals"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Pusryčiai (breakfast) is often simple: porridge, sandwiches with cheese or ham, eggs, curd cheese, kefir, coffee or tea. Pietūs is lunch, around noon to one o'clock. Many people who work eat dienos pietūs, the lunch of the day in a café or canteen: a soup and a main course for a fixed price. Vakarienė (dinner) is at home, often around six or seven. At weekends a family Sunday lunch can be the biggest meal of the week.\n\nDark rye bread (juoda ruginė duona) is on many tables at every meal. Older people treat bread with respect: in the past a piece that fell on the floor was picked up and kissed, and many still don't like to see bread thrown away."
+         },
+         "examples": [
+          {
+           "text": "Ką valgai pusryčiams? – Košę ir kavą.",
+           "reading": "",
+           "translation": {
+            "en": "What do you have for breakfast? – Porridge and coffee."
+           }
+          },
+          {
+           "text": "Einam pietauti?",
+           "reading": "",
+           "translation": {
+            "en": "Shall we go for lunch?"
+           }
+          },
+          {
+           "text": "Ant stalo visada yra juodos duonos.",
+           "reading": "",
+           "translation": {
+            "en": "There is always dark bread on the table."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Potatoes come in many forms: cepelinai (large potato dumplings, often with meat), kugelis (potato pudding), potato pancakes. Sour cream (grietinė) goes on a lot of them. In summer many people eat šaltibarščiai, a bright pink cold beetroot soup served with hot potatoes. Dairy is important too: varškė (curd cheese), kefir, sour milk.\n\nFrom the forest come mushrooms and berries; from the garden, pickled cucumbers and jam (uogienė). In the cities people also eat sushi, pizza or vegan food, and younger people eat out much more than their parents did."
+         },
+         "examples": [
+          {
+           "text": "Cepelinai su grietine – mano mėgstamiausias patiekalas.",
+           "reading": "",
+           "translation": {
+            "en": "Cepelinai with sour cream are my favourite dish."
+           }
+          },
+          {
+           "text": "Šaltibarščiai valgomi su karštomis bulvėmis.",
+           "reading": "",
+           "translation": {
+            "en": "Šaltibarščiai are eaten with hot potatoes."
+           }
+          },
+          {
+           "text": "Močiutė prikepė daug blynų.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma made lots of pancakes."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is dienos pietūs?"
+         },
+         "answer": {
+          "en": "A set lunch of the day"
+         },
+         "wrong": [
+          {
+           "en": "A Sunday dinner"
+          },
+          {
+           "en": "A late breakfast"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are šaltibarščiai served with?"
+         },
+         "answer": {
+          "en": "Hot potatoes"
+         },
+         "wrong": [
+          {
+           "en": "Rye bread only"
+          },
+          {
+           "en": "Ice cream"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: lots of pancakes?"
+         },
+         "answer": {
+          "en": "daug blynų"
+         },
+         "wrong": [
+          {
+           "en": "daug blynai"
+          },
+          {
+           "en": "daug blynus"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "manners",
+       "title": {
+        "en": "At the table, and who pays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Before eating many people say Skanaus! (enjoy your meal); the answer is Ačiū, ir Jums (or ir tau). Wait for the host to sit down and start. The fork goes in the left hand, the knife in the right.\n\nWhen glasses are raised, people say Į sveikatą! (to your health) and look each other in the eye as they clink. At bigger family parties someone makes a short speech before a toast, and older generations often sing."
+         },
+         "examples": [
+          {
+           "text": "Skanaus! – Ačiū, ir Jums.",
+           "reading": "",
+           "translation": {
+            "en": "Enjoy your meal! – Thank you, you too."
+           }
+          },
+          {
+           "text": "Į sveikatą!",
+           "reading": "",
+           "translation": {
+            "en": "Cheers!"
+           }
+          },
+          {
+           "text": "Pakelkime taures už šeimininkę!",
+           "reading": "",
+           "translation": {
+            "en": "Let's raise our glasses to the hostess!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a restaurant the person who invites usually pays: Aš kviečiu means it's my treat. Friends and young people often split the bill or send each other money by bank app later. Parents and older relatives often insist on paying, and a short friendly argument at the till is common.\n\nAt work, someone with a birthday or a name day often brings a cake for the colleagues."
+         },
+         "examples": [
+          {
+           "text": "Šiandien aš kviečiu!",
+           "reading": "",
+           "translation": {
+            "en": "Today it's my treat!"
+           }
+          },
+          {
+           "text": "Mokėsime atskirai.",
+           "reading": "",
+           "translation": {
+            "en": "We'll pay separately."
+           }
+          },
+          {
+           "text": "Ne, ne, aš sumokėsiu!",
+           "reading": "",
+           "translation": {
+            "en": "No, no, I'll pay!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do people say before eating?"
+         },
+         "answer": {
+          "en": "Skanaus!"
+         },
+         "wrong": [
+          {
+           "en": "Į sveikatą!"
+          },
+          {
+           "en": "Sveiki!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A friend says Šiandien aš kviečiu! What does it mean?"
+         },
+         "answer": {
+          "en": "She will pay"
+         },
+         "wrong": [
+          {
+           "en": "She invites more people"
+          },
+          {
+           "en": "She wants to split the bill"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you look when you clink glasses?"
+         },
+         "answer": {
+          "en": "In the other person's eyes"
+         },
+         "wrong": [
+          {
+           "en": "At the table"
+          },
+          {
+           "en": "At the ceiling"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ką",
+        "valgai",
+        "pusryčiams?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What do you have for breakfast?"
+       }
+      },
+      {
+       "tiles": [
+        "Šiandien",
+        "aš",
+        "kviečiu!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Today it's my treat!"
+       }
+      },
+      {
+       "tiles": [
+        "Mokėsime",
+        "atskirai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We'll pay separately."
+       }
+      },
+      {
+       "tiles": [
+        "Vasarą",
+        "dažnai",
+        "valgome",
+        "šaltibarščius."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "In summer we often eat šaltibarščiai."
+       }
+      },
+      {
+       "tiles": [
+        "Pakelkime",
+        "taures",
+        "už",
+        "šeimininkę!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Let's raise our glasses to the hostess!"
+       }
+      },
+      {
+       "tiles": [
+        "Labai",
+        "mėgstu",
+        "juodą",
+        "duoną."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I really like dark bread."
+       }
+      }
+     ],
+     "words": [
+      "pusryčiai",
+      "pietūs",
+      "vakarienė",
+      "duona",
+      "bulvė",
+      "sriuba",
+      "šaltibarščiai",
+      "grietinė",
+      "kefyras",
+      "varškė",
+      "košė",
+      "patiekalas",
+      "uogienė",
+      "į sveikatą",
+      "skanaus",
+      "stalas",
+      "šakutė",
+      "šaukštas",
+      {
+       "word": "cepelinas",
+       "meaning": {
+        "en": "potato dumpling"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-life",
+   "level": null,
+   "title": {
+    "en": "Everyday life"
+   },
+   "units": [
+    {
+     "id": "cu-family",
+     "title": {
+      "en": "Family and generations"
+     },
+     "grammar": [
+      "lt-grammar:a2-frequentative"
+     ],
+     "text": {
+      "title": "Trys kartos",
+      "body": "Ugnė: Močiute, kaip gyveno tavo šeima, kai buvai maža?\nMočiutė: Gyvenome kaime, visi kartu: tėvai, mes keturi vaikai ir senelė. Namas buvo mažas, bet niekas nesiskundė.\nUgnė: O ką veikdavote vakarais?\nMočiutė: Vasarą dirbdavome lauke, o žiemą senelė pasakodavo pasakas. Sekmadieniais eidavome į bažnyčią.\nUgnė: Kaip atrodė tavo vestuvės?\nMočiutė: Tėvai mus pasitiko su duona ir druska. Vestuvės tęsėsi dvi dienas, dainavome visą naktį. Piršlys ir svočia vis sugalvodavo naujų žaidimų.\nUgnė: Dabar viskas kitaip. Aš gyvenu Vilniuje viena, o mama – Kaune.\nMočiutė: Taip, jaunimas dabar išvažiuoja. Tavo dėdė jau dvidešimt metų gyvena Airijoje. Bet su juo kalbamės kas savaitę per vaizdo skambutį.\nUgnė: O kas tau šeimoje svarbiausia?\nMočiutė: Kad visi susitiktume. Per mano jubiliejų visi suvažiavo – trisdešimt žmonių! Anūkai dainavo „Ilgiausių metų“. Tai buvo gražiausia diena.\nUgnė: Tai kitą vasarą vėl visi pas tave?\nMočiutė: Žinoma. Aš jau dabar laukiu.",
+      "translation": {
+       "en": "Ugnė: Grandma, how did your family live when you were little?\nGrandma: We lived in the village, all together: my parents, us four children and my grandmother. The house was small, but nobody complained.\nUgnė: And what did you use to do in the evenings?\nGrandma: In summer we worked outside, and in winter my grandmother told fairy tales. On Sundays we went to church.\nUgnė: What was your wedding like?\nGrandma: My parents welcomed us with bread and salt. The wedding went on for two days, and we sang all night. The wedding hosts kept thinking up new games.\nUgnė: Everything is different now. I live alone in Vilnius, and Mum lives in Kaunas.\nGrandma: Yes, young people move away now. Your uncle has lived in Ireland for twenty years. But we talk to him every week by video call.\nUgnė: And what matters most to you in a family?\nGrandma: That we all get together. For my big birthday everyone came: thirty people! The grandchildren sang \"Ilgiausių metų\". It was the most beautiful day.\nUgnė: So next summer everyone at yours again?\nGrandma: Of course. I'm already looking forward to it."
+      }
+     },
+     "notes": [
+      {
+       "id": "generations",
+       "title": {
+        "en": "Who lives with whom"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many young people leave home after school, often to study in Vilnius, Kaunas or Klaipėda, and living with parents in your late twenties is less common than in southern Europe, although high flat prices keep some at home longer.\n\nGrandparents play a big part. Many children spend summers at their grandparents' in the countryside, and many city families have a village house or a garden plot where everyone meets at weekends. Children call their grandmother močiutė (or senelė) and their grandfather senelis; seneliai means grandparents. Močiutė is the warmer and more common word."
+         },
+         "examples": [
+          {
+           "text": "Vasarą važiuodavau pas senelius į kaimą.",
+           "reading": "",
+           "translation": {
+            "en": "In summer I used to go to my grandparents' in the village."
+           }
+          },
+          {
+           "text": "Močiutė augina daržoves.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma grows vegetables."
+           }
+          },
+          {
+           "text": "Mano tėvai gyvena Kaune, o aš – Vilniuje.",
+           "reading": "",
+           "translation": {
+            "en": "My parents live in Kaunas, and I live in Vilnius."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Respect for age shows in small things: Jūs for older people, a seat offered on the bus, a greeting for older neighbours. Family celebrations bring the wider family (giminė) together, and cousins are often close.\n\nIn the last twenty years many people went to work abroad, in Ireland, the UK or Norway, so many families have relatives there; grandparents talk to their grandchildren by video call."
+         },
+         "examples": [
+          {
+           "text": "Mano pusbrolis gyvena Airijoje.",
+           "reading": "",
+           "translation": {
+            "en": "My cousin lives in Ireland."
+           }
+          },
+          {
+           "text": "Su močiute kalbamės per vaizdo skambutį.",
+           "reading": "",
+           "translation": {
+            "en": "We talk to Grandma by video call."
+           }
+          },
+          {
+           "text": "Seneliai dažnai pasakodavo apie savo vaikystę.",
+           "reading": "",
+           "translation": {
+            "en": "My grandparents often used to tell us about their childhood."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does seneliai mean?"
+         },
+         "answer": {
+          "en": "Grandparents"
+         },
+         "wrong": [
+          {
+           "en": "Parents"
+          },
+          {
+           "en": "Cousins"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do many children spend part of the summer?"
+         },
+         "answer": {
+          "en": "At their grandparents' in the countryside"
+         },
+         "wrong": [
+          {
+           "en": "At school"
+          },
+          {
+           "en": "At their parents' office"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Važiuodavau pas senelius means…"
+         },
+         "answer": {
+          "en": "I used to go to my grandparents'"
+         },
+         "wrong": [
+          {
+           "en": "I will go to my grandparents'"
+          },
+          {
+           "en": "I am going to my grandparents'"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "milestones",
+       "title": {
+        "en": "Christenings, birthdays and weddings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many families have their babies christened (krikštynos), even if they go to church only on big days. Godparents, krikšto tėvas and krikšto motina (in everyday speech krikšto tėtis and krikšto mama), stay important for life: they give presents, and children often stay close to them.\n\nRound birthdays (jubiliejus) of 50, 60 or 70 are often big parties with the whole family. The guests sing Ilgiausių metų (long life to you), the Lithuanian birthday song."
+         },
+         "examples": [
+          {
+           "text": "Ilgiausių metų!",
+           "reading": "",
+           "translation": {
+            "en": "Many happy returns!"
+           }
+          },
+          {
+           "text": "Sveikinu su gimtadieniu!",
+           "reading": "",
+           "translation": {
+            "en": "Happy birthday!"
+           }
+          },
+          {
+           "text": "Senelio jubiliejus – sekmadienį.",
+           "reading": "",
+           "translation": {
+            "en": "Grandpa's big birthday is on Sunday."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Weddings are often in summer, in a church or at the registry office. Parents welcome the couple (jaunieji) with bread and salt. On the way, the groom may carry the bride over bridges, and many couples hang a padlock on a bridge. At a traditional wedding a pair of hosts, the piršlys and the svočia, run songs and games, and the party can go on for two days.\n\nMany couples today live together before marrying and choose smaller, simpler weddings."
+         },
+         "examples": [
+          {
+           "text": "Tėvai pasitiko jaunuosius su duona ir druska.",
+           "reading": "",
+           "translation": {
+            "en": "The parents welcomed the couple with bread and salt."
+           }
+          },
+          {
+           "text": "Jaunieji prikabino spyną prie tilto.",
+           "reading": "",
+           "translation": {
+            "en": "The newlyweds hung a padlock on the bridge."
+           }
+          },
+          {
+           "text": "Vestuvės bus rugpjūtį.",
+           "reading": "",
+           "translation": {
+            "en": "The wedding will be in August."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do people sing at a birthday?"
+         },
+         "answer": {
+          "en": "Ilgiausių metų"
+         },
+         "wrong": [
+          {
+           "en": "Į sveikatą"
+          },
+          {
+           "en": "Linksmų Kalėdų"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do parents welcome the newlyweds with?"
+         },
+         "answer": {
+          "en": "Bread and salt"
+         },
+         "wrong": [
+          {
+           "en": "Flowers and coins"
+          },
+          {
+           "en": "Rice and wine"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A jubiliejus is…"
+         },
+         "answer": {
+          "en": "A round birthday such as 50 or 60"
+         },
+         "wrong": [
+          {
+           "en": "A christening"
+          },
+          {
+           "en": "A name day"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Vasarą",
+        "važiuodavau",
+        "pas",
+        "senelius."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "In summer I used to go to my grandparents'."
+       }
+      },
+      {
+       "tiles": [
+        "Ilgiausių",
+        "metų!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Many happy returns!"
+       }
+      },
+      {
+       "tiles": [
+        "Sveikinu",
+        "su",
+        "gimtadieniu!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Happy birthday!"
+       }
+      },
+      {
+       "tiles": [
+        "Mano",
+        "pusbrolis",
+        "gyvena",
+        "Airijoje."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My cousin lives in Ireland."
+       }
+      },
+      {
+       "tiles": [
+        "Močiutė",
+        "augina",
+        "daržoves."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Grandma grows vegetables."
+       }
+      },
+      {
+       "tiles": [
+        "Tėvai",
+        "pasitiko",
+        "jaunuosius",
+        "su",
+        "duona",
+        "ir",
+        "druska."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The parents welcomed the couple with bread and salt."
+       }
+      }
+     ],
+     "words": [
+      "šeima",
+      "senelis",
+      "senelė",
+      "močiutė",
+      "anūkas",
+      "tėvas",
+      "motina",
+      "pusbrolis",
+      "pusseserė",
+      "giminė",
+      "vestuvės",
+      "jaunikis",
+      "nuotaka",
+      "gimtadienis",
+      {
+       "word": "jubiliejus",
+       "meaning": {
+        "en": "round birthday, jubilee"
+       }
+      },
+      "kaimas",
+      "karta",
+      "vyresnis",
+      "mama",
+      "tėtis",
+      "spyna"
+     ]
+    },
+    {
+     "id": "cu-work",
+     "title": {
+      "en": "School and work"
+     },
+     "grammar": [
+      "lt-grammar:a2-ordinals"
+     ],
+     "text": {
+      "title": "Laiškas iš Kauno",
+      "body": "Sveika, Ana!\n\nJau mėnesį dirbu vienoje Kauno gimnazijoje. Mokslo metai čia prasideda rugsėjo pirmąją. Tą dieną visi mokiniai atėjo su gėlėmis, ir mano stalas buvo pilnas rožių ir astrų! Pirmokai buvo labai išsipuošę, o tėvai fotografavo kiekvieną jų žingsnį.\n\nPamokos prasideda aštuntą valandą ryto. Pertraukos trumpos, bet per ilgąją pertrauką visi eina į valgyklą. Pažymiai čia nuo vieno iki dešimties. Dešimtukas – geriausias, o ketvertas – žemiausias teigiamas pažymys.\n\nMano abiturientai jau galvoja apie brandos egzaminus. Nuo rezultatų priklausys, kur jie galės studijuoti. Gegužę bus paskutinis skambutis, o vasarą – išleistuvės.\n\nMokytojų kambaryje kolegos draugiški. Kai kas nors švenčia gimtadienį ar vardadienį, atneša tortą. Per pirmąją savaitę suvalgiau tris gabalėlius torto!\n\nRudenį bus savaitės atostogos. Gal atvažiuosi? Parodysiu tau Kauną.\n\nBučiuoju,\nMarta",
+      "translation": {
+       "en": "Hi, Ana!\n\nI've been working at a secondary school in Kaunas for a month now. The school year here starts on the first of September. That day all the pupils came with flowers, and my desk was full of roses and asters! The first-graders were all dressed up, and their parents photographed every step they took.\n\nLessons start at eight in the morning. The breaks are short, but during the long break everyone goes to the canteen. Marks here go from one to ten. A ten is the best, and a four is the lowest pass.\n\nMy school leavers are already thinking about their school-leaving exams. The results will decide where they can study. In May there will be the last bell, and in summer the leavers' ball.\n\nIn the staff room my colleagues are friendly. When someone celebrates a birthday or a name day, they bring a cake. In my first week I ate three pieces of cake!\n\nIn autumn there will be a week's holiday. Maybe you'll come? I'll show you Kaunas.\n\nLove,\nMarta"
+      }
+     },
+     "notes": [
+      {
+       "id": "school",
+       "title": {
+        "en": "The school year and exams"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The school year starts on 1 September, the Day of Knowledge. Children come with flowers for their teachers, and the first-graders (pirmokai) are the stars of the day, photographed by proud parents. Children start school at about seven, after a pre-school year.\n\nThere are short holidays in autumn, at Christmas, in winter and at Easter, and a long summer holiday from June to the end of August. Marks go from 1 to 10: a dešimtukas (10) is the best, and 4 is the lowest pass."
+         },
+         "examples": [
+          {
+           "text": "Rugsėjo pirmąją vaikai neša mokytojams gėles.",
+           "reading": "",
+           "translation": {
+            "en": "On the first of September children bring flowers to their teachers."
+           }
+          },
+          {
+           "text": "Gavau dešimtuką!",
+           "reading": "",
+           "translation": {
+            "en": "I got a ten!"
+           }
+          },
+          {
+           "text": "Mano sūnus – pirmokas.",
+           "reading": "",
+           "translation": {
+            "en": "My son is in first grade."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the end of school come the brandos egzaminai, the school-leaving exams. Everyone takes Lithuanian and at least one more subject; to go to university you also need mathematics (art studies are the exception). The exams are now taken in two parts, in the last two school years, and the results decide where you can study. Before them, in late spring, the leavers have the paskutinis skambutis (the last bell), and after them the išleistuvės, the leavers' ball."
+         },
+         "examples": [
+          {
+           "text": "Šiemet laikau brandos egzaminus.",
+           "reading": "",
+           "translation": {
+            "en": "I'm taking my school-leaving exams this year."
+           }
+          },
+          {
+           "text": "Paskutinis skambutis būna gegužę.",
+           "reading": "",
+           "translation": {
+            "en": "The last bell is in May."
+           }
+          },
+          {
+           "text": "Po išleistuvių visi sutiko saulėtekį.",
+           "reading": "",
+           "translation": {
+            "en": "After the leavers' ball everyone watched the sunrise."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When does the school year start?"
+         },
+         "answer": {
+          "en": "1 September"
+         },
+         "wrong": [
+          {
+           "en": "1 August"
+          },
+          {
+           "en": "15 September"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the best mark at a Lithuanian school?"
+         },
+         "answer": {
+          "en": "10"
+         },
+         "wrong": [
+          {
+           "en": "1"
+          },
+          {
+           "en": "5"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: on the first of September?"
+         },
+         "answer": {
+          "en": "rugsėjo pirmąją"
+         },
+         "wrong": [
+          {
+           "en": "rugsėjo vienas"
+          },
+          {
+           "en": "pirmas rugsėjis"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "office",
+       "title": {
+        "en": "Working hours, the office and holidays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A usual working week is about 40 hours, Monday to Friday; many offices work from eight to five or nine to six, with a lunch break. Since 2020 many office workers work from home on some days.\n\nIn IT companies and start-ups the tone is often relaxed, with tu and first names; in state offices it is more formal. Being on time for meetings matters. Someone with a birthday or a name day often brings a cake, and colleagues congratulate them together."
+         },
+         "examples": [
+          {
+           "text": "Darbas prasideda aštuntą valandą.",
+           "reading": "",
+           "translation": {
+            "en": "Work starts at eight o'clock."
+           }
+          },
+          {
+           "text": "Penktadieniais dirbu iš namų.",
+           "reading": "",
+           "translation": {
+            "en": "I work from home on Fridays."
+           }
+          },
+          {
+           "text": "Šiandien mano gimtadienis – vaišinu tortu!",
+           "reading": "",
+           "translation": {
+            "en": "It's my birthday today: have some cake!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "By law workers get at least 20 working days of paid leave a year, that is four weeks. Many people take two weeks off in July or August, and the country slows down in summer: people go to the seaside, to the lakes, to the countryside or abroad. Long weekends around public holidays are popular for short trips."
+         },
+         "examples": [
+          {
+           "text": "Liepą turėsiu dvi savaites atostogų.",
+           "reading": "",
+           "translation": {
+            "en": "In July I'll have two weeks off."
+           }
+          },
+          {
+           "text": "Važiuosime prie jūros.",
+           "reading": "",
+           "translation": {
+            "en": "We'll go to the seaside."
+           }
+          },
+          {
+           "text": "Rugpjūtį biure beveik nieko nėra.",
+           "reading": "",
+           "translation": {
+            "en": "In August there's almost nobody in the office."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How much paid leave does the law give at least, for a five-day week?"
+         },
+         "answer": {
+          "en": "20 working days"
+         },
+         "wrong": [
+          {
+           "en": "10 working days"
+          },
+          {
+           "en": "30 working days"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When do many Lithuanians take their long holiday?"
+         },
+         "answer": {
+          "en": "July or August"
+         },
+         "wrong": [
+          {
+           "en": "January"
+          },
+          {
+           "en": "November"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Rugsėjo",
+        "pirmąją",
+        "prasideda",
+        "mokslo",
+        "metai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The school year starts on the first of September."
+       }
+      },
+      {
+       "tiles": [
+        "Gavau",
+        "dešimtuką!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I got a ten!"
+       }
+      },
+      {
+       "tiles": [
+        "Šiemet",
+        "laikau",
+        "brandos",
+        "egzaminus."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm taking my school-leaving exams this year."
+       }
+      },
+      {
+       "tiles": [
+        "Penktadieniais",
+        "dirbu",
+        "iš",
+        "namų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I work from home on Fridays."
+       }
+      },
+      {
+       "tiles": [
+        "Liepą",
+        "turėsiu",
+        "dvi",
+        "savaites",
+        "atostogų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "In July I'll have two weeks off."
+       }
+      },
+      {
+       "tiles": [
+        "Darbas",
+        "prasideda",
+        "aštuntą",
+        "valandą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Work starts at eight o'clock."
+       }
+      }
+     ],
+     "words": [
+      "mokykla",
+      "mokinys",
+      "mokytojas",
+      "pamoka",
+      "egzaminas",
+      "universitetas",
+      "studentas",
+      "studijos",
+      "pirmokas",
+      "abiturientas",
+      "išleistuvės",
+      "biuras",
+      "pertrauka",
+      "kolega",
+      "viršininkas",
+      "darbuotojas",
+      "atlyginimas",
+      "atostogos"
+     ]
+    },
+    {
+     "id": "cu-gestures",
+     "title": {
+      "en": "Gestures, numbers and superstitions"
+     },
+     "grammar": [
+      "lt-grammar:b1-if-real"
+     ],
+     "text": {
+      "title": "Svečiuose pas močiutę",
+      "body": "Markas: Laba diena, ponia Ona! (Ištiesia ranką per slenkstį.)\nOna: Ne, ne, Markai! Per slenkstį nesisveikiname. Užeik vidun.\nMarkas: Atsiprašau! O kodėl?\nOna: Taip sakydavo mano mama: jei sveikiniesi per slenkstį, susipyksi. Na, dabar labas!\n(Prie stalo Markas pradeda švilpauti.)\nGintarė: Markai, nešvilpk namuose! Močiutė sako, kad tada nebus pinigų.\nMarkas: Gerai, gerai. Ar galiu atsisėsti čia, prie kampo?\nOna: Oi, ne! Jei sėsi prie kampo, septynerius metus nesusituoksi.\nGintarė: Močiute! (Juokiasi.)\nMarkas: Tai sėsiu čia. Beje, atvežiau Jums dovaną – gerą virtuvinį peilį.\nOna: Ačiū, vaikeli. Štai tau centas.\nMarkas: Centas? Už ką?\nOna: Peilio dovanoti negalima, nes jis „perpjauna“ draugystę. Kai sumoku centą, peilis lyg ir nupirktas.\nMarkas: Įdomu! Rytoj mano egzaminas. Ką man daryti?\nOna: Nieko ypatingo. Mes laikysime už tave kumščius. Ir pabelsk į medį – tfu tfu tfu!\nGintarė: Matai? Mes visai ne prietaringi… beveik.",
+      "translation": {
+       "en": "Mark: Hello, Mrs Ona! (He holds out his hand across the threshold.)\nOna: No, no, Mark! We don't shake hands across the threshold. Come inside.\nMark: Sorry! But why?\nOna: That's what my mother used to say: if you shake hands across the threshold, you'll quarrel. Well, hello now!\n(At the table Mark starts whistling.)\nGintarė: Mark, don't whistle indoors! Grandma says there'll be no money then.\nMark: All right, all right. Can I sit here, at the corner?\nOna: Oh, no! If you sit at the corner, you won't marry for seven years.\nGintarė: Grandma! (She laughs.)\nMark: Then I'll sit here. By the way, I've brought you a present: a good kitchen knife.\nOna: Thank you, dear. Here's a cent for you.\nMark: A cent? What for?\nOna: You mustn't give a knife as a present, because it \"cuts\" the friendship. When I pay a cent, it's as if I bought the knife.\nMark: Interesting! My exam is tomorrow. What should I do?\nOna: Nothing special. We'll keep our fingers crossed for you. And knock on wood: tfu tfu tfu!\nGintarė: See? We're not superstitious at all… almost."
+      }
+     },
+     "notes": [
+      {
+       "id": "superstitions",
+       "title": {
+        "en": "Superstitions, numbers and colours"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many people say they are not superstitious and still keep a few habits, half seriously, half as a joke:\n\n• Don't shake hands or pass something across a threshold (slenkstis): step in first.\n• Don't whistle indoors, or the money will go.\n• A young person who sits at the corner of the table will not marry for seven years.\n• Spilt salt means a quarrel.\n• If you go back home for something you forgot, look in the mirror before you leave again.\n• To keep good luck, knock on wood, or say tfu tfu tfu as if spitting three times."
+         },
+         "examples": [
+          {
+           "text": "Nesisveikink per slenkstį!",
+           "reading": "",
+           "translation": {
+            "en": "Don't shake hands across the threshold!"
+           }
+          },
+          {
+           "text": "Nešvilpk namuose – pinigų nebus.",
+           "reading": "",
+           "translation": {
+            "en": "Don't whistle indoors, or there'll be no money."
+           }
+          },
+          {
+           "text": "Jei sėsi prie stalo kampo, septynerius metus nesusituoksi.",
+           "reading": "",
+           "translation": {
+            "en": "If you sit at the corner of the table, you won't marry for seven years."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Thirteen is unlucky for some people, and Friday the 13th is known; three and seven are good numbers in folk tales (laimė means both happiness and good luck: Kad tik laimė lydėtų!). With flowers the rule is serious: an odd number for happy occasions, an even number for funerals and graves.\n\nSome people avoid giving yellow flowers to a partner, because an old belief links yellow with parting. The flag is yellow, green and red: the sun, nature and the land, as many people explain it."
+         },
+         "examples": [
+          {
+           "text": "Nupirkau tris rožes.",
+           "reading": "",
+           "translation": {
+            "en": "I bought three roses."
+           }
+          },
+          {
+           "text": "Ant kapų dedame lyginį gėlių skaičių.",
+           "reading": "",
+           "translation": {
+            "en": "We put an even number of flowers on graves."
+           }
+          },
+          {
+           "text": "Jei juoda katė perbėgs kelią, bus nesėkmė.",
+           "reading": "",
+           "translation": {
+            "en": "If a black cat crosses your path, there'll be bad luck."
+           }
+          },
+          {
+           "text": "Kad tik laimė lydėtų!",
+           "reading": "",
+           "translation": {
+            "en": "May luck be with you!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Your friend is at the door. Where do you shake hands?"
+         },
+         "answer": {
+          "en": "Inside, not across the threshold"
+         },
+         "wrong": [
+          {
+           "en": "Across the threshold"
+          },
+          {
+           "en": "Outside the gate only"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You spill salt. What does the superstition say?"
+         },
+         "answer": {
+          "en": "There will be a quarrel"
+         },
+         "wrong": [
+          {
+           "en": "You will get money"
+          },
+          {
+           "en": "You will marry soon"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which number of flowers is for a funeral?"
+         },
+         "answer": {
+          "en": "Four"
+         },
+         "wrong": [
+          {
+           "en": "Three"
+          },
+          {
+           "en": "Five"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "gestures",
+       "title": {
+        "en": "Gestures and gifts to avoid"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most gestures are the same as in the rest of Europe, but a few are worth knowing. To wish someone luck, Lithuanians \"hold their fists\" with the thumbs inside: laikyti kumščius, like crossing your fingers. A špyga, the thumb pushed between two fingers, means \"you get nothing\": teasing among friends, rude to anyone else. Pointing at people with a finger is impolite, and talking to an older person with your hands in your pockets looks disrespectful."
+         },
+         "examples": [
+          {
+           "text": "Laikysiu už tave kumščius!",
+           "reading": "",
+           "translation": {
+            "en": "I'll keep my fingers crossed for you!"
+           }
+          },
+          {
+           "text": "Jis man parodė špygą.",
+           "reading": "",
+           "translation": {
+            "en": "He showed me the fig, as if to say: you get nothing."
+           }
+          },
+          {
+           "text": "Nerodyk pirštu!",
+           "reading": "",
+           "translation": {
+            "en": "Don't point!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some gifts need care. A knife or anything sharp is said to cut a friendship, so the person who gets it gives back a small coin and \"buys\" it. A wallet is never given empty: put a coin inside. Some people think handkerchiefs bring tears.\n\nPresents are usually opened at once, in front of the giver, with thanks."
+         },
+         "examples": [
+          {
+           "text": "Štai tau centas už peilį.",
+           "reading": "",
+           "translation": {
+            "en": "Here's a cent for the knife."
+           }
+          },
+          {
+           "text": "Į piniginę įdėjau monetą.",
+           "reading": "",
+           "translation": {
+            "en": "I put a coin in the wallet."
+           }
+          },
+          {
+           "text": "Atidaryk dovaną dabar!",
+           "reading": "",
+           "translation": {
+            "en": "Open the present now!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Laikysiu už tave kumščius means…"
+         },
+         "answer": {
+          "en": "Good luck!"
+         },
+         "wrong": [
+          {
+           "en": "I'll fight you!"
+          },
+          {
+           "en": "Go away!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone gives you a knife. What do you give back?"
+         },
+         "answer": {
+          "en": "A small coin"
+         },
+         "wrong": [
+          {
+           "en": "The knife"
+          },
+          {
+           "en": "A flower"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you give a wallet as a present?"
+         },
+         "answer": {
+          "en": "With a coin inside"
+         },
+         "wrong": [
+          {
+           "en": "Empty"
+          },
+          {
+           "en": "Wrapped in black"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Laikysiu",
+        "už",
+        "tave",
+        "kumščius!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll keep my fingers crossed for you!"
+       }
+      },
+      {
+       "tiles": [
+        "Nešvilpk",
+        "namuose!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't whistle indoors!"
+       }
+      },
+      {
+       "tiles": [
+        "Nesisveikink",
+        "per",
+        "slenkstį."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't shake hands across the threshold."
+       }
+      },
+      {
+       "tiles": [
+        "Jei",
+        "išbersi",
+        "druską,",
+        "susipyksi."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "If you spill salt, you'll quarrel."
+       }
+      },
+      {
+       "tiles": [
+        "Nupirkau",
+        "tris",
+        "rožes."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I bought three roses."
+       }
+      },
+      {
+       "tiles": [
+        "Pabelsk",
+        "į",
+        "medį!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Knock on wood!"
+       }
+      }
+     ],
+     "words": [
+      "prietaras",
+      {
+       "word": "laimė",
+       "meaning": {
+        "en": "luck; happiness"
+       }
+      },
+      "nelaimė",
+      "katė",
+      "druska",
+      "veidrodis",
+      "švilpti",
+      "slenkstis",
+      "skaičius",
+      "trylika",
+      "spalva",
+      "geltonas",
+      "pirštas",
+      "kumštis",
+      "peilis",
+      "moneta",
+      "belsti",
+      "medis"
+     ]
+    },
+    {
+     "id": "cu-media",
+     "title": {
+      "en": "Free time and pop culture"
+     },
+     "grammar": [
+      "lt-grammar:a2-comparative"
+     ],
+     "text": {
+      "title": "Ką veikiate savaitgalį?",
+      "body": "Paklausėme trijų žmonių, ką jie veikia savaitgaliais.\n\nEglė, 24 metų, Vilnius: Penktadienio vakarą dažniausiai einu į koncertą arba tiesiog susitinku su draugais kavinėje. Vasarą važiuoju į muzikos festivalius. Gyva muzika man daug įdomesnė negu bet koks serialas.\n\nPaulius, 41 metų, Kaunas: Mano savaitgalis – krepšinis. Šeštadienį žaidžiu su draugais mokyklos kieme, o sekmadienį su visa šeima žiūrime Žalgirio rungtynes. Kai žaidžia rinktinė, gatvės būna tuščios – visi prie ekranų.\n\nAldona, 67 metų, Alytus: Rudenį be miško negaliu. Su vyru keliamės šeštą ryto ir važiuojame grybauti. Dzūkijos miškai – geriausi! Vasarą renkame mėlynes, o žiemą valgome uogienę.\n\nO ką veikia jaunimas? Eglė sako, kad jos draugai vis dažniau nuomojasi sodybą prie ežero: „Pirtis, maudynės, laužas, dainos iki ryto – tai geriau už bet kokį klubą.“\n\nAtrodo, kad daug lietuvių, kad ir kur gyventų, savaitgalį vis tiek bėga arčiau gamtos.",
+      "translation": {
+       "en": "We asked three people what they do at weekends.\n\nEglė, 24, Vilnius: On Friday evening I usually go to a concert or just meet friends in a café. In summer I go to music festivals. Live music is much more interesting to me than any series.\n\nPaulius, 41, Kaunas: My weekend is basketball. On Saturday I play with friends in the school yard, and on Sunday we watch the Žalgiris game with the whole family. When the national team plays, the streets are empty: everyone is in front of a screen.\n\nAldona, 67, Alytus: In autumn I can't live without the forest. My husband and I get up at six in the morning and go mushroom picking. The forests of Dzūkija are the best! In summer we pick blueberries, and in winter we eat the jam.\n\nAnd what do young people do? Eglė says her friends more and more often rent a farmstead by a lake: \"A sauna, swimming, a bonfire, songs till morning: that's better than any club.\"\n\nIt seems that many Lithuanians, wherever they live, still run off closer to nature at the weekend."
+      }
+     },
+     "notes": [
+      {
+       "id": "sport",
+       "title": {
+        "en": "Basketball, songs and screens"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Basketball (krepšinis) is often called Lithuania's second religion. There is a hoop in almost every school yard, and when the national team plays at a big tournament the streets go quiet and people watch together in bars and fan zones. Lithuania won the European championship in 1937, 1939 and 2003, and Olympic bronze in 1992, 1996 and 2000. Žalgiris Kaunas is the best-known club; Arvydas Sabonis and Šarūnas Marčiulionis are household names.\n\nTo support a team is sirgti už: Už ką sergi? (who do you support?)."
+         },
+         "examples": [
+          {
+           "text": "Už ką sergi? – Už Žalgirį!",
+           "reading": "",
+           "translation": {
+            "en": "Who do you support? – Žalgiris!"
+           }
+          },
+          {
+           "text": "Vakare žiūrėsime rungtynes.",
+           "reading": "",
+           "translation": {
+            "en": "We'll watch the match this evening."
+           }
+          },
+          {
+           "text": "Krepšinis čia populiaresnis negu futbolas.",
+           "reading": "",
+           "translation": {
+            "en": "Basketball is more popular here than football."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Singing has a special place. The Song Celebration (Dainų šventė), first held in Kaunas in 1924 and now every few years in Vilnius (the centenary one was in 2024), brings tens of thousands of singers and dancers together; it is on UNESCO's list, and so are the old many-voiced songs called sutartinės.\n\nPop culture is much like elsewhere: streaming series, Lithuanian rap and pop, summer music festivals. The national Eurovision selection is watched by many families every winter."
+         },
+         "examples": [
+          {
+           "text": "Dainų šventėje dainuoja tūkstančiai žmonių.",
+           "reading": "",
+           "translation": {
+            "en": "Thousands of people sing at the Song Celebration."
+           }
+          },
+          {
+           "text": "Ar žiūri Euroviziją?",
+           "reading": "",
+           "translation": {
+            "en": "Do you watch Eurovision?"
+           }
+          },
+          {
+           "text": "Lietuviška muzika man patinka labiau negu užsienio.",
+           "reading": "",
+           "translation": {
+            "en": "I like Lithuanian music more than foreign music."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sport is called Lithuania's second religion?"
+         },
+         "answer": {
+          "en": "Basketball"
+         },
+         "wrong": [
+          {
+           "en": "Football"
+          },
+          {
+           "en": "Ice hockey"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask: who do you support?"
+         },
+         "answer": {
+          "en": "Už ką sergi?"
+         },
+         "wrong": [
+          {
+           "en": "Ką žiūri?"
+          },
+          {
+           "en": "Kur žaidi?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: more popular than football?"
+         },
+         "answer": {
+          "en": "populiaresnis negu futbolas"
+         },
+         "wrong": [
+          {
+           "en": "populiariausias futbolas"
+          },
+          {
+           "en": "populiarus kaip futbolas"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weekend",
+       "title": {
+        "en": "Weekends and nature"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In summer many people head for the countryside. Groups of friends, families and companies rent a sodyba, a farmstead by a lake, for birthdays and weekends. Lithuania has thousands of lakes, and a pirtis (sauna) with bunches of birch or oak twigs is part of many such weekends. The seaside, Palanga and Nida, is the classic summer trip."
+         },
+         "examples": [
+          {
+           "text": "Išsinuomojome sodybą prie ežero.",
+           "reading": "",
+           "translation": {
+            "en": "We've rented a farmstead by a lake."
+           }
+          },
+          {
+           "text": "Šeštadienį eisime į pirtį.",
+           "reading": "",
+           "translation": {
+            "en": "On Saturday we're going to the sauna."
+           }
+          },
+          {
+           "text": "Vasarą važiuojame į Palangą.",
+           "reading": "",
+           "translation": {
+            "en": "In summer we go to Palanga."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "From late summer into autumn many people go mushroom picking (grybauti) and berry picking (uogauti): blueberries, lingonberries, cranberries. The forests of the south-east, Dzūkija, are famous for mushrooms. In winter there is skating, cross-country skiing and ice fishing.\n\nIn the cities weekends mean cafés, cinema, concerts, shopping centres, cycling and nature trails just outside town."
+         },
+         "examples": [
+          {
+           "text": "Savaitgalį važiuojame grybauti.",
+           "reading": "",
+           "translation": {
+            "en": "At the weekend we're going mushroom picking."
+           }
+          },
+          {
+           "text": "Prisirinkome pilną krepšį mėlynių.",
+           "reading": "",
+           "translation": {
+            "en": "We picked a whole basket of blueberries."
+           }
+          },
+          {
+           "text": "Žiemą čiuožiame ant ežero.",
+           "reading": "",
+           "translation": {
+            "en": "In winter we skate on the lake."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a sodyba?"
+         },
+         "answer": {
+          "en": "A farmstead rented for a weekend or party"
+         },
+         "wrong": [
+          {
+           "en": "A city flat"
+          },
+          {
+           "en": "A ski resort"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Grybauti means…"
+         },
+         "answer": {
+          "en": "To go mushroom picking"
+         },
+         "wrong": [
+          {
+           "en": "To go swimming"
+          },
+          {
+           "en": "To go to the sauna"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Už",
+        "ką",
+        "sergi?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Who do you support?"
+       }
+      },
+      {
+       "tiles": [
+        "Vakare",
+        "žiūrėsime",
+        "rungtynes."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We'll watch the match this evening."
+       }
+      },
+      {
+       "tiles": [
+        "Savaitgalį",
+        "važiuojame",
+        "grybauti."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At the weekend we're going mushroom picking."
+       }
+      },
+      {
+       "tiles": [
+        "Išsinuomojome",
+        "sodybą",
+        "prie",
+        "ežero."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We've rented a farmstead by a lake."
+       }
+      },
+      {
+       "tiles": [
+        "Krepšinis",
+        "man",
+        "patinka",
+        "labiau",
+        "negu",
+        "futbolas."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I like basketball more than football."
+       }
+      },
+      {
+       "tiles": [
+        "Šeštadienį",
+        "eisime",
+        "į",
+        "pirtį."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "On Saturday we're going to the sauna."
+       }
+      }
+     ],
+     "words": [
+      "laisvalaikis",
+      "krepšinis",
+      "rungtynės",
+      "sportas",
+      "muzika",
+      "daina",
+      "koncertas",
+      "festivalis",
+      "filmas",
+      "žaidimas",
+      "savaitgalis",
+      "sodyba",
+      "ežeras",
+      "pirtis",
+      "grybauti",
+      "uogauti",
+      "grybas",
+      "uoga",
+      "mėlynė"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-country",
+   "level": null,
+   "title": {
+    "en": "The country"
+   },
+   "units": [
+    {
+     "id": "cu-year",
+     "title": {
+      "en": "The shape of the year"
+     },
+     "grammar": [
+      "lt-grammar:b1-passive-participles"
+     ],
+     "text": {
+      "title": "Lietuvos metai",
+      "body": "Lietuvos metai prasideda fejerverkais, o baigiasi žvakių šviesa prie Kūčių stalo.\n\nŽiemą švenčiamos dvi svarbios valstybės šventės – Vasario 16-oji ir Kovo 11-oji. Ant namų iškeliamos trispalvės, vyksta koncertai. Vasarį arba kovo pradžioje ateina Užgavėnės: vaikai ir suaugusieji persirengia, užsideda kaukes, kepami blynai, o žiemos simbolis Morė sudeginama.\n\nPavasarį dažomi margučiai. Per Velykas vaikai daužosi margučiais: kieno margutis lieka sveikas, tas laimi.\n\nTrumpiausią metų naktį, per Jonines, kuriami laužai, pinami vainikai, o drąsiausieji eina į mišką ieškoti paparčio žiedo. Sakoma, kad jį radęs žmogus bus laimingas.\n\nLiepos 6-ąją, devintą vakaro, lietuviai visame pasaulyje kartu gieda himną. Rugpjūčio viduryje švenčiama Žolinė: į bažnyčią nešamos žolynų puokštės.\n\nLapkričio pradžioje keliai pilni automobilių: žmonės važiuoja į gimtąsias vietas aplankyti artimųjų kapų. Vakare kapinės šviečia tūkstančiais žvakių.\n\nGruodžio 24-ąją šeima susirenka prie Kūčių stalo. Ant jo – dvylika patiekalų be mėsos: silkė, grybai, kūčiukai su aguonų pienu. Kitą dieną – Kalėdos, eglutė ir dovanos.",
+      "translation": {
+       "en": "The Lithuanian year begins with fireworks and ends in candlelight at the Christmas Eve table.\n\nIn winter two important national holidays are celebrated: the 16th of February and the 11th of March. Tricolour flags are put up on the houses, and there are concerts. In February or early March comes Užgavėnės: children and adults dress up and put on masks, pancakes are fried, and Morė, the symbol of winter, is burnt.\n\nIn spring eggs are painted. At Easter children knock their painted eggs together: the one whose egg stays whole wins.\n\nOn the shortest night of the year, at Joninės, bonfires are lit and wreaths are woven, and the bravest go into the forest to look for the fern flower. It is said that whoever finds it will be happy.\n\nOn the 6th of July, at nine in the evening, Lithuanians all over the world sing the national anthem together. In mid-August Žolinė is celebrated: bunches of herbs and flowers are carried to church.\n\nAt the beginning of November the roads are full of cars: people travel to the places they come from to visit their relatives' graves. In the evening the cemeteries shine with thousands of candles.\n\nOn the 24th of December the family gathers at the Kūčios table. On it are twelve dishes without meat: herring, mushrooms, kūčiukai biscuits with poppy milk. The next day is Christmas, with the tree and presents."
+      }
+     },
+     "notes": [
+      {
+       "id": "first-half",
+       "title": {
+        "en": "January to June"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "• 1 January, Naujieji metai (New Year): fireworks at midnight, champagne, parties with friends.\n• 16 February, the Day of the Restoration of the State (the 1918 Act of Independence), and 11 March, the Day of the Restoration of Independence (1990): days off, flags on the houses, concerts.\n• Užgavėnės (Shrove Tuesday, not a day off): people dress up in masks, a fat figure, Lašininis, fights a thin one, Kanapinis, a straw figure of winter, Morė, is burnt, and everyone eats pancakes.\n• Early March, Kaziuko mugė in Vilnius: a big crafts fair with verbos, bouquets of dried flowers and grasses."
+         },
+         "examples": [
+          {
+           "text": "Su Naujaisiais metais!",
+           "reading": "",
+           "translation": {
+            "en": "Happy New Year!"
+           }
+          },
+          {
+           "text": "Vasario 16-ąją ant namų iškeliamos vėliavos.",
+           "reading": "",
+           "translation": {
+            "en": "On 16 February flags are put up on the houses."
+           }
+          },
+          {
+           "text": "Per Užgavėnes valgome blynus.",
+           "reading": "",
+           "translation": {
+            "en": "At Shrovetide we eat pancakes."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "• Velykos (Easter, Sunday and Monday off): eggs are painted (margučiai), children knock eggs together and roll them, and the Easter Granny, Velykė, brings eggs to children.\n• 1 May: a day off. Mother's Day (first Sunday of May) and Father's Day (first Sunday of June): flowers and cards.\n• 24 June, Joninės or Rasos (a day off): on the shortest night people light bonfires, weave wreaths, jump over the fire and look for the magic fern flower. Many people called Jonas or Janina celebrate their name day."
+         },
+         "examples": [
+          {
+           "text": "Linksmų Velykų!",
+           "reading": "",
+           "translation": {
+            "en": "Happy Easter!"
+           }
+          },
+          {
+           "text": "Kieno margutis stipresnis?",
+           "reading": "",
+           "translation": {
+            "en": "Whose egg is stronger?"
+           }
+          },
+          {
+           "text": "Joninių naktį ieškome paparčio žiedo.",
+           "reading": "",
+           "translation": {
+            "en": "On midsummer night we look for the fern flower."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do people eat at Užgavėnės?"
+         },
+         "answer": {
+          "en": "Pancakes"
+         },
+         "wrong": [
+          {
+           "en": "Painted eggs"
+          },
+          {
+           "en": "Twelve meatless dishes"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When is Joninės?"
+         },
+         "answer": {
+          "en": "24 June"
+         },
+         "wrong": [
+          {
+           "en": "24 December"
+          },
+          {
+           "en": "1 May"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are margučiai?"
+         },
+         "answer": {
+          "en": "Painted Easter eggs"
+         },
+         "wrong": [
+          {
+           "en": "Shrovetide masks"
+          },
+          {
+           "en": "Christmas biscuits"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "second-half",
+       "title": {
+        "en": "July to December"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "• 6 July, Statehood Day (the coronation of King Mindaugas, a day off): at nine in the evening Lithuanians at home and abroad sing the national anthem together.\n• 15 August, Žolinė (the Assumption, a day off): bunches of herbs and flowers are taken to church, the end of the harvest.\n• 1 and 2 November, All Saints' Day and Vėlinės (All Souls' Day, both days off): families travel to the graves of their relatives and light candles; at night the cemeteries glow."
+         },
+         "examples": [
+          {
+           "text": "Liepos 6-ąją devintą vakaro giedamas himnas.",
+           "reading": "",
+           "translation": {
+            "en": "On 6 July at nine in the evening the anthem is sung."
+           }
+          },
+          {
+           "text": "Per Vėlines lankome artimųjų kapus.",
+           "reading": "",
+           "translation": {
+            "en": "At Vėlinės we visit the graves of our relatives."
+           }
+          },
+          {
+           "text": "Kapinėse dega tūkstančiai žvakių.",
+           "reading": "",
+           "translation": {
+            "en": "Thousands of candles burn in the cemeteries."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "• 24 December, Kūčios (Christmas Eve, a day off): the family supper of twelve meatless dishes: herring, mushrooms, small poppy-seed biscuits (kūčiukai) in poppy milk, cranberry kisielius. Before the meal many families break and share thin Christmas wafers, kalėdaičiai. Some families put hay under the tablecloth and lay a place for relatives who have died.\n• 25 and 26 December, Kalėdos (Christmas, both days off): the tree, eglutė (a little eglė, a spruce), presents from Kalėdų Senelis (Father Christmas), visits to family. In many families Kalėdų Senelis brings the presents on Christmas Eve after the supper, in others on Christmas morning."
+         },
+         "examples": [
+          {
+           "text": "Kūčių vakarienei ruošiame dvylika patiekalų.",
+           "reading": "",
+           "translation": {
+            "en": "We prepare twelve dishes for the Christmas Eve supper."
+           }
+          },
+          {
+           "text": "Linksmų Kalėdų!",
+           "reading": "",
+           "translation": {
+            "en": "Merry Christmas!"
+           }
+          },
+          {
+           "text": "Eglutė papuošta, dovanos jau po ja.",
+           "reading": "",
+           "translation": {
+            "en": "The tree is decorated, and the presents are already under it."
+           }
+          },
+          {
+           "text": "Katedros aikštėje stovi didelė Kalėdų eglė.",
+           "reading": "",
+           "translation": {
+            "en": "A big Christmas tree stands in Cathedral Square."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What happens on 6 July at 9 pm?"
+         },
+         "answer": {
+          "en": "People sing the national anthem together"
+         },
+         "wrong": [
+          {
+           "en": "Fireworks for the New Year"
+          },
+          {
+           "en": "Bonfires are lit"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do families do at Vėlinės?"
+         },
+         "answer": {
+          "en": "Light candles on relatives' graves"
+         },
+         "wrong": [
+          {
+           "en": "Paint eggs"
+          },
+          {
+           "en": "Burn a straw figure"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How many dishes are on the Kūčios table?"
+         },
+         "answer": {
+          "en": "Twelve"
+         },
+         "wrong": [
+          {
+           "en": "Seven"
+          },
+          {
+           "en": "Three"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Su",
+        "Naujaisiais",
+        "metais!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Happy New Year!"
+       }
+      },
+      {
+       "tiles": [
+        "Per",
+        "Užgavėnes",
+        "valgome",
+        "blynus."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At Shrovetide we eat pancakes."
+       }
+      },
+      {
+       "tiles": [
+        "Linksmų",
+        "Velykų!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Happy Easter!"
+       }
+      },
+      {
+       "tiles": [
+        "Joninių",
+        "naktį",
+        "kuriami",
+        "laužai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "On midsummer night bonfires are lit."
+       }
+      },
+      {
+       "tiles": [
+        "Per",
+        "Vėlines",
+        "lankome",
+        "artimųjų",
+        "kapus."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At Vėlinės we visit the graves of our relatives."
+       }
+      },
+      {
+       "tiles": [
+        "Kūčių",
+        "vakarienei",
+        "ruošiame",
+        "dvylika",
+        "patiekalų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We prepare twelve dishes for the Christmas Eve supper."
+       }
+      }
+     ],
+     "words": [
+      "šventė",
+      "Kalėdos",
+      "kaukė",
+      "kiaušinis",
+      "dažyti",
+      {
+       "word": "vainikas",
+       "meaning": {
+        "en": "wreath (of flowers)"
+       }
+      },
+      "vėliava",
+      "žvakė",
+      "kapinės",
+      "kapas",
+      "silkė",
+      {
+       "word": "eglė",
+       "meaning": {
+        "en": "spruce; Christmas tree"
+       }
+      },
+      "mugė",
+      "papuošti",
+      "linkėti",
+      "sveikinimas",
+      "dainuoti",
+      {
+       "word": "laužas",
+       "meaning": {
+        "en": "bonfire"
+       }
+      },
+      {
+       "word": "himnas",
+       "meaning": {
+        "en": "national anthem"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cu-regions",
+     "title": {
+      "en": "Regions, cities and ways of speaking"
+     },
+     "grammar": [
+      "lt-grammar:a2-superlative"
+     ],
+     "text": {
+      "title": "Traukinyje į Klaipėdą",
+      "body": "Danielius: Atsiprašau, ar Jūs iš Klaipėdos?\nBendrakeleivė: Ne, aš žemaitė, iš Telšių. Važiuoju pas tėvus.\nDanielius: Žemaitė? Ar žemaičiai kalba kitaip?\nBendrakeleivė: Taip, žemaičių tarmė visai kitokia. Kai su močiute kalbu žemaitiškai, draugai iš Vilniaus beveik nieko nesupranta!\nDanielius: O kur kalba gražiausiai?\nBendrakeleivė: Kiekvienas pasakys, kad jo krašte! Bet bendrinė kalba labiausiai panaši į Suvalkijos tarmes.\nDanielius: Mano draugė iš Alytaus sako „dziena“, o ne „diena“.\nBendrakeleivė: Tai dzūkė! Dzūkai garsūs savo dainomis ir grybais. Dzūkijoje didžiausi miškai.\nDanielius: O Aukštaitija?\nBendrakeleivė: Ten daugiausia ežerų. Vasarą važiuokite į Aukštaitijos nacionalinį parką.\nDanielius: Aš dabar gyvenu Kaune. Kodėl mano kolegos vis juokauja apie vilniečius?\nBendrakeleivė: (Juokiasi.) Tai sena draugiška konkurencija. Tarp dviejų pasaulinių karų Kaunas buvo laikinoji sostinė, todėl kauniečiai labai didžiuojasi savo miestu.\nDanielius: O Klaipėda?\nBendrakeleivė: Tai uostamiestis: jūra, vėjas, kopos. Ir Kuršių nerija visai šalia. Pamatysite – ten gražiausi saulėlydžiai Lietuvoje.",
+      "translation": {
+       "en": "Daniel: Excuse me, are you from Klaipėda?\nFellow passenger: No, I'm a Samogitian, from Telšiai. I'm going to see my parents.\nDaniel: A Samogitian? Do Samogitians speak differently?\nFellow passenger: Yes, the Samogitian dialect is quite different. When I speak Samogitian with my grandmother, my friends from Vilnius understand almost nothing!\nDaniel: And where do people speak most beautifully?\nFellow passenger: Everyone will tell you: in their own region! But standard Lithuanian is closest to the dialects of Suvalkija.\nDaniel: My friend from Alytus says \"dziena\", not \"diena\".\nFellow passenger: Then she's a Dzūkė! Dzūkai are famous for their songs and their mushrooms. Dzūkija has the largest forests.\nDaniel: And Aukštaitija?\nFellow passenger: That's where most of the lakes are. In summer, go to the Aukštaitija National Park.\nDaniel: I live in Kaunas now. Why do my colleagues keep joking about people from Vilnius?\nFellow passenger: (She laughs.) It's an old friendly rivalry. Between the two world wars Kaunas was the temporary capital, so people from Kaunas are very proud of their city.\nDaniel: And Klaipėda?\nFellow passenger: It's a port city: the sea, the wind, the dunes. And the Curonian Spit is right next to it. You'll see: the most beautiful sunsets in Lithuania are there."
+      }
+     },
+     "notes": [
+      {
+       "id": "regions",
+       "title": {
+        "en": "Five regions and their dialects"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanians speak of five ethnographic regions, each with its own songs, food and way of speaking:\n\n• Aukštaitija, the north-east and the largest: lakes and forests.\n• Žemaitija (Samogitia), the west: a strong local identity and its own dialect.\n• Dzūkija, the south-east: pine forests, mushrooms, songs.\n• Suvalkija, the south-west: rich farmland; standard Lithuanian grew largely from its dialects.\n• Mažoji Lietuva (Lithuania Minor), the coast around Klaipėda and the Curonian Spit."
+         },
+         "examples": [
+          {
+           "text": "Aš esu žemaitis.",
+           "reading": "",
+           "translation": {
+            "en": "I'm a Samogitian."
+           }
+          },
+          {
+           "text": "Dzūkijoje daugiausia miškų.",
+           "reading": "",
+           "translation": {
+            "en": "Dzūkija has the most forests."
+           }
+          },
+          {
+           "text": "Aukštaitijoje – šimtai ežerų.",
+           "reading": "",
+           "translation": {
+            "en": "There are hundreds of lakes in Aukštaitija."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Linguists divide the dialects into two big groups, Aukštaitian and Samogitian. Samogitian can be hard for other Lithuanians to follow, and some towns have their names in Samogitian on signs too. Dzūkai are known for saying dz and c where standard Lithuanian has d and t before i, y and ie: dziena for diena, cik for tik.\n\nMost people speak standard Lithuanian at work and on television and keep the dialect for family. In Vilnius and the region around it many people also speak Polish or Russian at home, and in Klaipėda Russian is often heard; in the cities you hear a lot of English too."
+         },
+         "examples": [
+          {
+           "text": "Dzūkai sako „dziena“, o ne „diena“.",
+           "reading": "",
+           "translation": {
+            "en": "Dzūkai say \"dziena\", not \"diena\"."
+           }
+          },
+          {
+           "text": "Su močiute kalbu žemaitiškai.",
+           "reading": "",
+           "translation": {
+            "en": "I speak Samogitian with my grandmother."
+           }
+          },
+          {
+           "text": "Bendrinė kalba – mokykloje ir darbe.",
+           "reading": "",
+           "translation": {
+            "en": "Standard Lithuanian is for school and work."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which region is in the west and has its own strong dialect?"
+         },
+         "answer": {
+          "en": "Žemaitija"
+         },
+         "wrong": [
+          {
+           "en": "Dzūkija"
+          },
+          {
+           "en": "Suvalkija"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A friend says „Laba dziena“. Where is she probably from?"
+         },
+         "answer": {
+          "en": "Dzūkija"
+         },
+         "wrong": [
+          {
+           "en": "Žemaitija"
+          },
+          {
+           "en": "Mažoji Lietuva"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: the most forests?"
+         },
+         "answer": {
+          "en": "daugiausia miškų"
+         },
+         "wrong": [
+          {
+           "en": "daugiau miškų"
+          },
+          {
+           "en": "daug miškas"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cities",
+       "title": {
+        "en": "Cities and the countryside"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "• Vilnius, the capital and the largest city: a baroque old town on UNESCO's list, offices, IT firms, universities.\n• Kaunas, the second city, was the temporary capital between the two world wars; its modernist buildings of that time are now on UNESCO's list too. Many people link it with basketball.\n• Klaipėda, the port city on the sea, with ferries and the way to the Curonian Spit.\n• Šiauliai and Panevėžys are the next largest.\n\nPeople joke about a friendly rivalry between Vilnius and Kaunas, much like between big cities anywhere."
+         },
+         "examples": [
+          {
+           "text": "Vilnius – didžiausias Lietuvos miestas.",
+           "reading": "",
+           "translation": {
+            "en": "Vilnius is the largest city in Lithuania."
+           }
+          },
+          {
+           "text": "Kaunas buvo laikinoji sostinė.",
+           "reading": "",
+           "translation": {
+            "en": "Kaunas was the temporary capital."
+           }
+          },
+          {
+           "text": "Klaipėda – vienintelis didelis Lietuvos jūrų uostas.",
+           "reading": "",
+           "translation": {
+            "en": "Klaipėda is Lithuania's only big seaport."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "About two thirds of people live in towns and cities. Many villages are getting smaller as young people move away, but many city people have roots in the countryside and drive back at weekends to help their parents or rest.\n\nIn much of the country farms stand alone among fields rather than in close villages. Storks nest on poles and roofs everywhere in summer: the white stork (gandras) is the national bird."
+         },
+         "examples": [
+          {
+           "text": "Savaitgalį važiuojame pas tėvus į kaimą.",
+           "reading": "",
+           "translation": {
+            "en": "At the weekend we drive to my parents' in the village."
+           }
+          },
+          {
+           "text": "Ant stulpo – gandro lizdas.",
+           "reading": "",
+           "translation": {
+            "en": "There's a stork's nest on the pole."
+           }
+          },
+          {
+           "text": "Kaime ramiau negu mieste.",
+           "reading": "",
+           "translation": {
+            "en": "It's quieter in the countryside than in town."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which city was the temporary capital between the wars?"
+         },
+         "answer": {
+          "en": "Kaunas"
+         },
+         "wrong": [
+          {
+           "en": "Klaipėda"
+          },
+          {
+           "en": "Šiauliai"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the national bird of Lithuania?"
+         },
+         "answer": {
+          "en": "The white stork"
+         },
+         "wrong": [
+          {
+           "en": "The eagle"
+          },
+          {
+           "en": "The swan"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Aš",
+        "esu",
+        "žemaitis."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm a Samogitian."
+       }
+      },
+      {
+       "tiles": [
+        "Vilnius",
+        "–",
+        "didžiausias",
+        "Lietuvos",
+        "miestas."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Vilnius is the largest city in Lithuania."
+       }
+      },
+      {
+       "tiles": [
+        "Kaunas",
+        "buvo",
+        "laikinoji",
+        "sostinė."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Kaunas was the temporary capital."
+       }
+      },
+      {
+       "tiles": [
+        "Dzūkijoje",
+        "daugiausia",
+        "miškų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Dzūkija has the most forests."
+       }
+      },
+      {
+       "tiles": [
+        "Ant",
+        "stulpo",
+        "–",
+        "gandro",
+        "lizdas."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "There's a stork's nest on the pole."
+       }
+      },
+      {
+       "tiles": [
+        "Su",
+        "močiute",
+        "kalbu",
+        "žemaitiškai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I speak Samogitian with my grandmother."
+       }
+      }
+     ],
+     "words": [
+      "regionas",
+      "tarmė",
+      "žemaitis",
+      "akcentas",
+      "kalba",
+      "miestas",
+      "sostinė",
+      "uostamiestis",
+      "uostas",
+      "pajūris",
+      "jūra",
+      "kopa",
+      "miškas",
+      "gyventojas",
+      "gandras",
+      "gamta",
+      "nacionalinis",
+      "dzūkas"
+     ]
+    },
+    {
+     "id": "cu-icons",
+     "title": {
+      "en": "Things everyone knows"
+     },
+     "grammar": [
+      "lt-grammar:b1-reported"
+     ],
+     "text": {
+      "title": "Ekskursija po Vilnių",
+      "body": "Gidė: Sveiki atvykę į Vilnių! Stovime prie Katedros. Pažiūrėkite į kalną – ten Gedimino pilies bokštas, miesto simbolis.\nTuristas: Kodėl būtent Gedimino?\nGidė: Legenda pasakoja, kad didysis kunigaikštis Gediminas čia medžiojo ir naktį užmigo. Sapne jis išgirdo, kaip ant kalno kaukia geležinis vilkas. Žynys Lizdeika paaiškino, kad čia reikia statyti miestą ir kad jo garsas pasieks visą pasaulį. Taip, sako, ir atsirado Vilnius.\nTuristas: O kas ta plytelė su užrašu „Stebuklas“?\nGidė: Tai mėgstama vieta. Sakoma, kad jei atsistosi ant jos ir apsisuksi tris kartus, išsipildys noras.\nTuristas: O ką dar būtina pamatyti Lietuvoje?\nGidė: Trakų salos pilį, Kryžių kalną prie Šiaulių ir, žinoma, Kuršių neriją. O Kaune – Čiurlionio paveikslus. Jis buvo ir dailininkas, ir kompozitorius.\nTuristas: Mano draugas sakė, kad lietuvių kalba labai sena.\nGidė: Taip, kalbininkai sako, kad ji išlaikė daug senų indoeuropiečių kalbos bruožų. Lietuviai tuo didžiuojasi.\nTuristas: Ar galėčiau ją išmokti?\nGidė: Žinoma! Tik nesijaudinkite, jei iš pradžių nesiseks. Kaip sakoma, pirmas blynas visada prisvilęs. Einam toliau!",
+      "translation": {
+       "en": "Guide: Welcome to Vilnius! We are standing by the Cathedral. Look at the hill: up there is Gediminas' Castle Tower, the symbol of the city.\nTourist: Why Gediminas, exactly?\nGuide: A legend tells that Grand Duke Gediminas was hunting here and fell asleep at night. In a dream he heard an iron wolf howling on the hill. The pagan priest Lizdeika explained that a city must be built here and that its fame would reach the whole world. That, they say, is how Vilnius began.\nTourist: And what is that tile with the word \"Stebuklas\" (miracle)?\nGuide: It's a favourite spot. It is said that if you stand on it and turn round three times, your wish will come true.\nTourist: And what else is a must in Lithuania?\nGuide: Trakai Island Castle, the Hill of Crosses near Šiauliai and, of course, the Curonian Spit. And in Kaunas, Čiurlionis's paintings. He was both a painter and a composer.\nTourist: My friend told me that Lithuanian is a very old language.\nGuide: Yes, linguists say it has kept many old Indo-European features. Lithuanians are proud of that.\nTourist: Could I learn it?\nGuide: Of course! Just don't worry if it doesn't go well at first. As the saying goes, the first pancake is always burnt. Let's move on!"
+      }
+     },
+     "notes": [
+      {
+       "id": "places",
+       "title": {
+        "en": "Landmarks, works and people"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "• Gediminas' Tower on the castle hill in Vilnius, the symbol of the capital. A legend says that Grand Duke Gediminas dreamt of an iron wolf howling on the hill and founded the city there.\n• Trakai Island Castle, a red-brick castle on a lake.\n• Hill forts (piliakalniai), grassy hills where wooden castles once stood; the ones at Kernavė are on UNESCO's list.\n• The Hill of Crosses near Šiauliai, covered with hundreds of thousands of crosses.\n• The Curonian Spit (Kuršių nerija): high dunes between the sea and a lagoon, on UNESCO's list.\n• Amber (gintaras), found on the beaches after storms; in the legend of Jūratė and Kastytis a sea goddess lived in an amber palace."
+         },
+         "examples": [
+          {
+           "text": "Gedimino pilies bokštas – Vilniaus simbolis.",
+           "reading": "",
+           "translation": {
+            "en": "Gediminas' Castle Tower is the symbol of Vilnius."
+           }
+          },
+          {
+           "text": "Kryžių kalne – šimtai tūkstančių kryžių.",
+           "reading": "",
+           "translation": {
+            "en": "There are hundreds of thousands of crosses on the Hill of Crosses."
+           }
+          },
+          {
+           "text": "Po audros pajūryje galima rasti gintaro.",
+           "reading": "",
+           "translation": {
+            "en": "After a storm you can find amber on the beach."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At school children learn about Kristijonas Donelaitis, whose 18th-century poem Metai (The Seasons) is the first great work of Lithuanian poetry; the poet Maironis; and M. K. Čiurlionis (1875–1911), a painter and composer whose paintings feel like music.\n\nPeople are proud that Lithuanian has kept many very old Indo-European features, more than most living languages (linguists call it one of the most archaic), that Vilnius University was founded in 1579, and that Lithuanian firms make lasers used in laboratories around the world."
+         },
+         "examples": [
+          {
+           "text": "Čiurlionis buvo ir dailininkas, ir kompozitorius.",
+           "reading": "",
+           "translation": {
+            "en": "Čiurlionis was both a painter and a composer."
+           }
+          },
+          {
+           "text": "Vilniaus universitetas įkurtas 1579 metais.",
+           "reading": "",
+           "translation": {
+            "en": "Vilnius University was founded in 1579."
+           }
+          },
+          {
+           "text": "Kalbininkai sako, kad lietuvių kalba išlaikė daug senų formų.",
+           "reading": "",
+           "translation": {
+            "en": "Linguists say that Lithuanian has kept many old forms."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the symbol of Vilnius?"
+         },
+         "answer": {
+          "en": "Gediminas' Tower"
+         },
+         "wrong": [
+          {
+           "en": "The Hill of Crosses"
+          },
+          {
+           "en": "Trakai Castle"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who was both a painter and a composer?"
+         },
+         "answer": {
+          "en": "Čiurlionis"
+         },
+         "wrong": [
+          {
+           "en": "Donelaitis"
+          },
+          {
+           "en": "Maironis"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What can you find on the beach after a storm?"
+         },
+         "answer": {
+          "en": "Amber"
+         },
+         "wrong": [
+          {
+           "en": "Gold"
+          },
+          {
+           "en": "Pearls"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sayings",
+       "title": {
+        "en": "Sayings you will hear"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A few proverbs (patarlės) come up all the time:\n\n• Kaip pasiklosi, taip išsimiegosi: as you make your bed, so you will sleep (you live with your choices).\n• Obuolys nuo obels netoli nurieda: the apple doesn't roll far from the apple tree.\n• Pirmas blynas visada prisvilęs: the first pancake is always burnt (first tries go wrong).\n• Nesakyk op, kol neperšokai: don't say \"hop\" until you've jumped over.\n• Geriau vėliau negu niekada: better late than never."
+         },
+         "examples": [
+          {
+           "text": "Kaip pasiklosi, taip išsimiegosi.",
+           "reading": "",
+           "translation": {
+            "en": "As you make your bed, so you will sleep."
+           }
+          },
+          {
+           "text": "Nieko tokio – pirmas blynas visada prisvilęs.",
+           "reading": "",
+           "translation": {
+            "en": "Never mind: the first pancake is always burnt."
+           }
+          },
+          {
+           "text": "Nesakyk op, kol neperšokai!",
+           "reading": "",
+           "translation": {
+            "en": "Don't count your chickens before they hatch!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "And some everyday expressions:\n\n• Nieko tokio: never mind, no problem.\n• Ką padarysi: what can you do, that's life.\n• Bus gerai: it'll be fine.\n• Velnias!: damn! (mild). Devils in Lithuanian folk tales are often more funny than frightening; Kaunas even has a museum of devils."
+         },
+         "examples": [
+          {
+           "text": "Pavėlavau į traukinį. Ką padarysi.",
+           "reading": "",
+           "translation": {
+            "en": "I missed the train. Oh well, what can you do."
+           }
+          },
+          {
+           "text": "Nesijaudink, bus gerai.",
+           "reading": "",
+           "translation": {
+            "en": "Don't worry, it'll be fine."
+           }
+          },
+          {
+           "text": "Atsiprašau! – Nieko tokio.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry! – Never mind."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Your first try at baking goes wrong. Which saying fits?"
+         },
+         "answer": {
+          "en": "Pirmas blynas visada prisvilęs."
+         },
+         "wrong": [
+          {
+           "en": "Geriau vėliau negu niekada."
+          },
+          {
+           "en": "Obuolys nuo obels netoli nurieda."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone apologises for a small thing. What do you answer?"
+         },
+         "answer": {
+          "en": "Nieko tokio."
+         },
+         "wrong": [
+          {
+           "en": "Velnias!"
+          },
+          {
+           "en": "Ką padarysi."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A son is just like his father. Which saying fits?"
+         },
+         "answer": {
+          "en": "Obuolys nuo obels netoli nurieda."
+         },
+         "wrong": [
+          {
+           "en": "Kaip pasiklosi, taip išsimiegosi."
+          },
+          {
+           "en": "Nesakyk op, kol neperšokai."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Gedimino",
+        "pilies",
+        "bokštas",
+        "–",
+        "Vilniaus",
+        "simbolis."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Gediminas' Castle Tower is the symbol of Vilnius."
+       }
+      },
+      {
+       "tiles": [
+        "Čiurlionis",
+        "buvo",
+        "dailininkas",
+        "ir",
+        "kompozitorius."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Čiurlionis was a painter and a composer."
+       }
+      },
+      {
+       "tiles": [
+        "Kalbininkai",
+        "sako,",
+        "kad",
+        "lietuvių",
+        "kalba",
+        "išlaikė",
+        "daug",
+        "senų",
+        "formų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Linguists say that Lithuanian has kept many old forms."
+       }
+      },
+      {
+       "tiles": [
+        "Geriau",
+        "vėliau",
+        "negu",
+        "niekada."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Better late than never."
+       }
+      },
+      {
+       "tiles": [
+        "Nesijaudink,",
+        "bus",
+        "gerai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't worry, it'll be fine."
+       }
+      },
+      {
+       "tiles": [
+        "Po",
+        "audros",
+        "galima",
+        "rasti",
+        "gintaro."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "After a storm you can find amber."
+       }
+      }
+     ],
+     "words": [
+      "pilis",
+      "bokštas",
+      "katedra",
+      "kalnas",
+      "kryžius",
+      "piliakalnis",
+      "gintaras",
+      "vilkas",
+      "dailininkas",
+      "kompozitorius",
+      "poetas",
+      "rašytojas",
+      "patarlė",
+      "posakis",
+      "išradimas",
+      "žinomas",
+      {
+       "word": "legenda",
+       "meaning": {
+        "en": "legend"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cu-today",
+     "title": {
+      "en": "Life today"
+     },
+     "grammar": [
+      "lt-grammar:b1-cause-concession"
+     ],
+     "text": {
+      "title": "Grįžau po dešimties metų",
+      "body": "Prieš dešimt metų išvažiavau dirbti į Londoną. Šiemet grįžau į Vilnių ir daug ko neatpažinau.\n\nPirmiausia – pinigai. Grynųjų beveik nebereikia: net turguje už braškes sumokėjau telefonu. Draugams skolą grąžinu per banko programėlę per kelias sekundes. Prie banko ir valstybės svetainių jungiuosi su Smart-ID.\n\nAntra – šiukšlės. Kiekviename kieme stovi spalvoti konteineriai, o butelius visi neša atgal į parduotuvę, nes už kiekvieną grąžina dešimt centų. Mano mama renka butelius ir per mėnesį „uždirba“ kelis eurus.\n\nTrečia – būstas. Nors atlyginimai gerokai didesni negu prieš dešimt metų, butai Vilniuje labai pabrango. Kol neturime savo buto, su drauge nuomojamės mažą butą Naujamiestyje. Mano tėvų daugiabutis buvo renovuotas: dabar jis šiltas ir gražus.\n\nIr dar – žmonės. Darbe girdžiu anglų, ispanų, italų kalbas. Daug mano klasiokų taip pat grįžo iš Airijos ir Norvegijos. Kai kurie dirba nuotoliniu būdu iš kaimo sodybos.\n\nKadangi viskas taip pasikeitė, iš pradžių jaučiausi kaip turistas. Bet kai sekmadienį su tėvais valgėme cepelinus, supratau: aš namie.",
+      "translation": {
+       "en": "Ten years ago I went to work in London. This year I came back to Vilnius and didn't recognise much of it.\n\nFirst, money. You hardly need cash any more: even at the market I paid for strawberries by phone. I pay friends back through my bank app in a few seconds. I log in to the bank and to state websites with Smart-ID.\n\nSecond, rubbish. Coloured containers stand in every yard, and everyone takes bottles back to the shop, because you get ten cents back for each. My mum collects bottles and \"earns\" a few euros a month.\n\nThird, housing. Although salaries are much higher than ten years ago, flats in Vilnius have become very expensive. Until we have a flat of our own, my girlfriend and I rent a small flat in Naujamiestis. My parents' block of flats has been renovated: now it's warm and nice.\n\nAnd the people. At work I hear English, Spanish and Italian. Many of my classmates have come back from Ireland and Norway too. Some work remotely from a farmstead in the countryside.\n\nBecause everything has changed so much, at first I felt like a tourist. But when we ate cepelinai with my parents on Sunday, I understood: I'm home."
+      }
+     },
+     "notes": [
+      {
+       "id": "home-money",
+       "title": {
+        "en": "Housing and paying"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most Lithuanians own their home, one of the highest shares in the EU. Many live in blocks of flats built between the 1960s and the 1980s; a lot of them have been renovated with new insulation and windows. New districts and private houses keep growing around Vilnius and Kaunas.\n\nFlat prices have risen fast, so young people often take a mortgage (būsto paskola) for twenty or thirty years. Renting is common among students and young professionals in Vilnius."
+         },
+         "examples": [
+          {
+           "text": "Gyvename daugiabutyje, devintame aukšte.",
+           "reading": "",
+           "translation": {
+            "en": "We live in a block of flats, on the ninth floor."
+           }
+          },
+          {
+           "text": "Paėmėme būsto paskolą trisdešimčiai metų.",
+           "reading": "",
+           "translation": {
+            "en": "We took out a thirty-year mortgage."
+           }
+          },
+          {
+           "text": "Butą nuomojamės su draugu.",
+           "reading": "",
+           "translation": {
+            "en": "I rent a flat with a friend."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Paying by card or phone is normal almost everywhere, and friends send each other money by bank app in seconds. Many people log in to their bank and to state services with the Smart-ID app, and much paperwork is done online. Cash is still used at markets and by some older people. Lithuania has used the euro since 2015. In the cities, taxi and food-delivery apps are part of daily life."
+         },
+         "examples": [
+          {
+           "text": "Ar galiu sumokėti telefonu?",
+           "reading": "",
+           "translation": {
+            "en": "Can I pay by phone?"
+           }
+          },
+          {
+           "text": "Pervesiu tau pinigus vakare.",
+           "reading": "",
+           "translation": {
+            "en": "I'll send you the money this evening."
+           }
+          },
+          {
+           "text": "Nors visur galima mokėti kortele, močiutė moka grynaisiais.",
+           "reading": "",
+           "translation": {
+            "en": "Although you can pay by card everywhere, Grandma pays in cash."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do most Lithuanians live?"
+         },
+         "answer": {
+          "en": "In a home they own"
+         },
+         "wrong": [
+          {
+           "en": "In rented flats"
+          },
+          {
+           "en": "With their grandparents"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Since when has Lithuania used the euro?"
+         },
+         "answer": {
+          "en": "2015"
+         },
+         "wrong": [
+          {
+           "en": "2002"
+          },
+          {
+           "en": "2004"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "changes",
+       "title": {
+        "en": "Recycling, moving, returning"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Recycling is part of everyday life: there are coloured containers for packaging, paper and glass in the yards (the colours differ from town to town), and since 2024 food waste is sorted too, in separate bins or bags. Since 2016 bottles and cans carry a deposit, at the time of writing 10 cents, which you get back when you return them to a machine in a supermarket; almost all of them come back."
+         },
+         "examples": [
+          {
+           "text": "Butelius grąžinu į parduotuvę.",
+           "reading": "",
+           "translation": {
+            "en": "I take the bottles back to the shop."
+           }
+          },
+          {
+           "text": "Stiklą metame į žalią konteinerį.",
+           "reading": "",
+           "translation": {
+            "en": "We put glass into the green container."
+           }
+          },
+          {
+           "text": "Kadangi už butelį grąžina dešimt centų, niekas jo neišmeta.",
+           "reading": "",
+           "translation": {
+            "en": "Since you get ten cents back for a bottle, nobody throws it away."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "After Lithuania joined the EU in 2004, many people went to work in the UK, Ireland or Norway. Since about 2019 more people have been coming to live in Lithuania than leaving, among them many who return, and foreigners who come to work.\n\nYoung people move to Vilnius, and also to Kaunas and Klaipėda, for study and jobs; Vilnius keeps growing. Remote work lets some live in the countryside and work for a city company. Young people usually speak good English; many older people also know Russian."
+         },
+         "examples": [
+          {
+           "text": "Mano brolis grįžo iš Londono.",
+           "reading": "",
+           "translation": {
+            "en": "My brother came back from London."
+           }
+          },
+          {
+           "text": "Dirbu nuotoliniu būdu.",
+           "reading": "",
+           "translation": {
+            "en": "I work remotely."
+           }
+          },
+          {
+           "text": "Vilniuje vis daugiau užsieniečių.",
+           "reading": "",
+           "translation": {
+            "en": "There are more and more foreigners in Vilnius."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you get back for an empty bottle?"
+         },
+         "answer": {
+          "en": "A 10-cent deposit"
+         },
+         "wrong": [
+          {
+           "en": "Nothing"
+          },
+          {
+           "en": "A new bottle"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What has changed since about 2019?"
+         },
+         "answer": {
+          "en": "More people come to live in Lithuania than leave"
+         },
+         "wrong": [
+          {
+           "en": "Nobody moves to Vilnius any more"
+          },
+          {
+           "en": "Cash is used everywhere again"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: since you get ten cents back…?"
+         },
+         "answer": {
+          "en": "Kadangi grąžina dešimt centų…"
+         },
+         "wrong": [
+          {
+           "en": "Nors grąžina dešimt centų…"
+          },
+          {
+           "en": "Kol grąžina dešimt centų…"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ar",
+        "galiu",
+        "sumokėti",
+        "telefonu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I pay by phone?"
+       }
+      },
+      {
+       "tiles": [
+        "Pervesiu",
+        "tau",
+        "pinigus",
+        "vakare."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll send you the money this evening."
+       }
+      },
+      {
+       "tiles": [
+        "Mano",
+        "brolis",
+        "grįžo",
+        "iš",
+        "Londono."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My brother came back from London."
+       }
+      },
+      {
+       "tiles": [
+        "Butelius",
+        "grąžinu",
+        "į",
+        "parduotuvę."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I take the bottles back to the shop."
+       }
+      },
+      {
+       "tiles": [
+        "Dirbu",
+        "nuotoliniu",
+        "būdu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I work remotely."
+       }
+      },
+      {
+       "tiles": [
+        "Vilniuje",
+        "vis",
+        "daugiau",
+        "užsieniečių."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "There are more and more foreigners in Vilnius."
+       }
+      }
+     ],
+     "words": [
+      "būstas",
+      "butas",
+      "namas",
+      "nuoma",
+      "paskola",
+      "kaina",
+      "kortelė",
+      "grynieji",
+      "bankas",
+      "telefonas",
+      "programėlė",
+      "internetas",
+      "atliekos",
+      "šiukšlės",
+      "butelis",
+      "emigracija",
+      "grįžti",
+      "jaunimas",
+      "užsienietis"
+     ]
+    }
+   ]
+  }
+ ]
+}

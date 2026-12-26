@@ -40,7 +40,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: 'tests',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 
 beforeEach(() => {
@@ -185,5 +188,39 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		await waitFor(() => expect(getSchemes).toHaveBeenCalled());
 		await Promise.resolve();
 		expect(screen.queryByTestId('start-offer')).toBeNull();
+	});
+
+	it('after "I know up to HSK 2" in Setup: the next level\'s deck and the place in the course (usability run 2)', async () => {
+		vi.mocked(getSchemes).mockResolvedValue([
+			{
+				id: 9,
+				name: 'HSK',
+				unit: 'word',
+				language: 'zh',
+				packId: 'hsk-words',
+				levels: [
+					{ id: 1, name: '1', ord: 1 },
+					{ id: 2, name: '2', ord: 2 },
+					{ id: 3, name: '3', ord: 3 }
+				]
+			} as never
+		]);
+		const batch = { id: 'b1', source: 'range' as const, scope: 'HSK · 2' };
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({ known: [1, 2], knownDeclared: [{ entryId: 1, createdAt: 't', batch }] } as never)
+		);
+		render(StartOffer, { context: ctx.context });
+		const offer = await screen.findByTestId('start-offer');
+		const group = within(offer).getByRole('radiogroup');
+		expect(
+			within(group)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.replace(/\s+/g, ' ').trim())
+		).toEqual([
+			'Study 3 next The HSK 3 words, the level after the ones you know.',
+			'Find my level first A few short exams find your place in the course.'
+		]);
+		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+		expect(goto).toHaveBeenLastCalledWith('/flashcards/system/level/hsk-words/3');
 	});
 });

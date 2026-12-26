@@ -23,7 +23,12 @@ export type PackType =
 	| 'speech'
 	| 'glyph-forms'
 	| 'lemma-forms'
-	| 'decks';
+	| 'decks'
+	| 'exam'
+	| 'families'
+	| 'phrasebook'
+	| 'sayings'
+	| 'collocations';
 
 /** One theme of a staged theme pack with its measured contrast (docs/contracts/themes/README.md, Contrast). */
 export interface StagedTheme {

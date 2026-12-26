@@ -394,6 +394,8 @@ describe('cache.json', () => {
 /** speech/fetch.json's recipe rule, written out. */
 function recipeProblems(r: Json): string[] {
 	const out: string[] = [];
+	const piper = r.format === 'piper-onnx-1';
+	if (!['kokoro-onnx-1', 'piper-onnx-1'].includes(r.format)) out.push(`format ${r.format}`);
 	const patterns = fetchFx.recipe.urlPatterns.map((p: string) => new RegExp(p));
 	const url = (u: string) => {
 		if (!patterns.some((p: RegExp) => p.test(u))) out.push(`url ${u}`);
@@ -406,15 +408,32 @@ function recipeProblems(r: Json): string[] {
 		if (!HEX64.test(f.sha256)) out.push(`sha256 ${f.name}`);
 		if (!(f.bytes > 0)) out.push(`bytes ${f.name}`);
 		if (!safe(f.name, false)) out.push(`name ${f.name}`);
-		if ((f.role === 'voice') !== ['female', 'male'].includes(f.voice)) out.push(`voice ${f.name}`);
+		// A Kokoro voice file states its voice; a Piper voice's model does (one pack per voice).
+		const states = f.role === 'voice' || (piper && f.role === 'model');
+		if (states !== ['female', 'male'].includes(f.voice)) out.push(`voice ${f.name}`);
 	}
+	if (piper && r.files.filter((f: Json) => f.role === 'config').length !== 1) out.push('config');
 	for (const a of r.archives) {
 		url(a.url);
 		if (!HEX64.test(a.sha256) || !(a.bytes > 0)) out.push('archive');
 		for (const m of a.members)
 			if (!HEX64.test(m.sha256) || !(m.bytes > 0) || !safe(m.name, true)) out.push(`member ${m.member}`);
 	}
-	const known = ['APACHE-2.0.txt', 'JPREPROCESS-LICENSE.txt', 'NAIST-JDIC-NOTICE.txt', 'KOKORO-ATTRIBUTION.md'];
+	const known = [
+		'APACHE-2.0.txt',
+		'JPREPROCESS-LICENSE.txt',
+		'NAIST-JDIC-NOTICE.txt',
+		'KOKORO-ATTRIBUTION.md',
+		'CC0-1.0.txt',
+		'CC-BY-4.0.txt',
+		'PIPER-THORSTEN-ATTRIBUTION.md',
+		'PIPER-KERSTIN-ATTRIBUTION.md',
+		'PIPER-CORI-ATTRIBUTION.md',
+		'PIPER-DAVEFX-ATTRIBUTION.md',
+		'PIPER-TUGAO-ATTRIBUTION.md',
+		'PIPER-DENIS-ATTRIBUTION.md',
+		'PIPER-NATASHA-ATTRIBUTION.md'
+	];
 	for (const l of r.licenceFiles) if (!known.includes(l)) out.push(`licence ${l}`);
 	return out;
 }
@@ -426,7 +445,8 @@ describe('fetch.json', () => {
 		expect(recipeProblems(r)).toEqual([]);
 	});
 	it.each(byName(fetchFx.recipe.invalid))('refused: %s', (_, c) => {
-		expect(recipeProblems(changed(recipes[0], c.change))).not.toEqual([]);
+		const base = c.base === undefined ? recipes[0] : recipes.find((r) => r.id === c.base);
+		expect(recipeProblems(changed(base, c.change))).not.toEqual([]);
 	});
 	it('the recipes carry the pinned upstream inputs of the plan', () => {
 		const all = recipes.flatMap((r) => [...r.files, ...r.archives]);
@@ -498,7 +518,7 @@ describe('engine.json', () => {
 	const requestTypes = engine.messages.map((m: Json) => m.request.type);
 	it('the caps', () => {
 		expect([engine.protocol, engine.maxHeaderBytes, engine.maxPayloadBytes]).toEqual([
-			1,
+			2,
 			64 * 1024,
 			32 * 1024 * 1024
 		]);
@@ -525,12 +545,9 @@ describe('engine.json', () => {
 		for (const m of engine.messages) {
 			if (m.answer.type === 'error') expect(engine.errorCodes).toHaveProperty(m.answer.error);
 			if (m.request.type === 'load')
-				for (const p of [
-					m.request.model,
-					m.request.voices.female,
-					m.request.voices.male,
-					m.request.dict ?? '/'
-				])
+				for (const p of m.request.vits !== undefined
+					? [m.request.vits]
+					: [m.request.model, m.request.voices.female, m.request.voices.male, m.request.dict ?? '/'])
 					expect(p.startsWith('/') && !p.split('/').includes('..'), p).toBe(true);
 		}
 		for (const r of engine.requests.invalid) expect(engine.errorCodes).toHaveProperty(r.error);
@@ -539,6 +556,7 @@ describe('engine.json', () => {
 
 /** speech/manifest.json's rule, written out. */
 function manifestProblems(m: Json): string[] {
+	if (m.format === 'piper-onnx-1') return piperManifestProblems(m);
 	const out: string[] = [];
 	if (m.type !== 'speech' || m.format !== 'kokoro-onnx-1') out.push('type/format');
 	if (!['ja', 'zh'].includes(m.language)) out.push('language');
@@ -566,6 +584,22 @@ function manifestProblems(m: Json): string[] {
 	return out;
 }
 
+/** The Piper half of the rule: one voice, its model (stating the voice), its config and licence files at the root. */
+function piperManifestProblems(m: Json): string[] {
+	const out: string[] = [];
+	if (m.type !== 'speech') out.push('type');
+	if (!['de', 'en', 'es', 'pt', 'ru'].includes(m.language)) out.push('language');
+	const files: Json[] = m.files ?? [];
+	for (const f of files) {
+		if (!['model', 'config', 'licence'].includes(f.role)) out.push(`role ${f.role}`);
+		if (!HEX64.test(f.sha256) || !(f.bytes > 0)) out.push(`hash ${f.name}`);
+		if (f.name.includes('/') || f.name.startsWith('.')) out.push(`name ${f.name}`);
+		if ((f.role === 'model') !== ['female', 'male'].includes(f.voice)) out.push(`voice ${f.name}`);
+	}
+	for (const r of ['model', 'config']) if (files.filter((f) => f.role === r).length !== 1) out.push(r);
+	return out;
+}
+
 describe('manifest.json', () => {
 	it.each(byName(manifest.valid))('valid: %s', (_, c) => {
 		expect(manifestProblems(c.manifest)).toEqual([]);
@@ -575,7 +609,11 @@ describe('manifest.json', () => {
 		expect(manifestProblems(changed(base, c.change))).not.toEqual([]);
 	});
 	it('the manifests and the recipes agree', () => {
-		for (const r of fetchFx.recipe.valid) {
+		const cased = fetchFx.recipe.valid.filter((r: Json) =>
+			manifest.valid.some((v: Json) => v.manifest.id === r.id)
+		);
+		expect(cased.map((r: Json) => r.id).sort()).toEqual(['kokoro-ja', 'kokoro-zh', 'piper-de-kerstin']);
+		for (const r of cased) {
 			const m = manifest.valid.find((v: Json) => v.manifest.id === r.id).manifest;
 			expect([m.language, m.license, m.attribution, m.version, m.name]).toEqual([
 				r.language,
@@ -584,11 +622,13 @@ describe('manifest.json', () => {
 				r.version,
 				r.name
 			]);
+			// The downloaded files and members, licence files among them (a Piper model card); the embedded licence
+			// texts are the manifest's own.
 			const fromRecipe = [...r.files, ...r.archives.flatMap((a: Json) => a.members)].map(
 				(f: Json) => `${f.name} ${f.sha256}`
 			);
 			const fromManifest = m.files
-				.filter((f: Json) => f.role !== 'licence')
+				.filter((f: Json) => f.role !== 'licence' || r.files.some((x: Json) => x.name === f.name))
 				.map((f: Json) => `${f.name} ${f.sha256}`);
 			expect(fromManifest.sort()).toEqual(fromRecipe.sort());
 		}

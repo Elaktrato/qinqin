@@ -17,7 +17,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import StageMark from '#lib/ui/StageMark.svelte';
-	import { appendInk, createPalmGate, toPadUnit } from '#lib/writing/ink.ts';
+	import { createInkPointer } from '#lib/writing/inkPointer.ts';
 	import type { Pt } from '#lib/writing/strokes.ts';
 
 	interface Props {
@@ -100,14 +100,11 @@
 
 	// --- The pad: pointer input on a canvas, as the writing card's pad (lib/writing/ink.ts). ---
 
-	const acceptsDown = createPalmGate();
 	let canvas: HTMLCanvasElement | null = null;
 	let ctx: CanvasRenderingContext2D | null = null;
 	let side = 240;
 	let dpr = 1;
 	let raf = 0;
-	let live: Pt[] = [];
-	let activePointer: number | null = null;
 
 	function line(pts: readonly Pt[]): void {
 		if (ctx === null || pts.length === 0) return;
@@ -131,57 +128,20 @@
 		ctx.strokeStyle = style.getPropertyValue('--text').trim() || style.color;
 		for (const s of strokes) line(s);
 		ctx.strokeStyle = style.getPropertyValue('--accent').trim() || style.color;
-		line(live);
+		line(pen.live);
 	}
 
 	function schedule(): void {
 		if (raf === 0 && typeof requestAnimationFrame === 'function') raf = requestAnimationFrame(draw);
 	}
 
-	function down(e: PointerEvent): void {
-		if (canvas === null) return;
-		if (activePointer !== null) {
-			if (e.pointerId !== activePointer) return;
-			activePointer = null;
-			live = [];
-		}
-		if (!acceptsDown(e)) return;
-		e.preventDefault();
-		activePointer = e.pointerId;
-		try {
-			canvas.setPointerCapture(e.pointerId);
-		} catch {
-			// Synthetic or already-released pointer: drawing still works.
-		}
-		live = [];
-		appendInk(live, toPadUnit(e.clientX, e.clientY, canvas.getBoundingClientRect()));
-		schedule();
-	}
-
-	function move(e: PointerEvent): void {
-		if (e.pointerId !== activePointer || canvas === null) return;
-		const rect = canvas.getBoundingClientRect();
-		const batch = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
-		for (const c of batch.length > 0 ? batch : [e]) appendInk(live, toPadUnit(c.clientX, c.clientY, rect));
-		schedule();
-	}
-
-	function up(e: PointerEvent): void {
-		if (e.pointerId !== activePointer || canvas === null) return;
-		activePointer = null;
-		appendInk(live, toPadUnit(e.clientX, e.clientY, canvas.getBoundingClientRect()));
-		const ink = live;
-		live = [];
-		if (ink.length > 0) strokes = [...strokes, ink];
-		schedule();
-	}
-
-	function cancel(e: PointerEvent): void {
-		if (e.pointerId !== activePointer) return;
-		activePointer = null;
-		live = [];
-		schedule();
-	}
+	const pen = createInkPointer({
+		surface: () => canvas,
+		onStroke: (ink) => {
+			if (ink.length > 0) strokes = [...strokes, ink];
+		},
+		onInk: schedule
+	});
 
 	onMount(() => {
 		if (canvas === null) return;
@@ -217,11 +177,11 @@
 			bind:this={canvas}
 			class="layer ink"
 			data-testid="handwriting-pad"
-			onpointerdown={down}
-			onpointermove={move}
-			onpointerup={up}
-			onpointercancel={cancel}
-			onlostpointercapture={cancel}
+			onpointerdown={pen.down}
+			onpointermove={pen.move}
+			onpointerup={pen.up}
+			onpointercancel={pen.cancel}
+			onlostpointercapture={pen.cancel}
 		></canvas>
 	</div>
 	<div class="actions">

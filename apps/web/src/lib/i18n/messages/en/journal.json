@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Still waiting for the answer…",
 	"journal.followup.you": "You",
 	"journal.gate.empty": "Write something first",
-	"journal.gate.noKey": "Add an API key in Settings → AI",
 	"journal.gate.tooLong": "Shorten the entry to 5,000 characters to review it",
 	"journal.ideas.from": "From {date}",
 	"journal.ideas.get": "Get ideas",

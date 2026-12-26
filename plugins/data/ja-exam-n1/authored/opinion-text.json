@@ -1,0 +1,946 @@
+[
+	{
+		"id": "n1-opinion-text-0002",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "クラスの出し物から国の政治に至るまで、意見が分かれると、私たちは当然のように多数決に頼る。手を挙げてもらって数えれば、短い時間で結論が出る。しかも一人一票だから、公平だと感じられる。\n\nだが、多数決が教えてくれるのは、どちらを望む人が多いかということだけである。どちらが正しいかは教えてくれないし、それぞれの人がどれほど強く望んでいるのかもわからない。例えば、十人の職場で、六人が「どちらかといえばこちら」という程度の気持ちで選んだ案が、それでは仕事を続けられないという四人の切実な反対を押し切って通ってしまうこともある。軽い賛成も重い反対も、同じ一票として数えられるからだ。\n\nとはいえ、多数決をやめるべきだと言いたいのではない。全員が納得するまで話し合うのは理想だが、時間は限られているし、全員一致を条件にすれば、一人の反対ですべてが止まってしまう。最後に決着をつけるための手段は、やはり必要である。\n\n問題は、最後の手段であるはずの多数決が、最初の手段になっていることだ。意見が割れたと見るや採決に移ってしまえば、反対する人がなぜ反対なのか、誰も知らないまま終わる。理由がわかっていれば、案を少し手直しするだけで、四人の困難を取り除けたかもしれない。六人のほうも、事情を知れば考えを変えたかもしれない。採決の前の話し合いは、相手を言い負かして票を増やすためのものではない。数に置き換えたとたんに見えなくなるものを、見えるようにしておくためのものなのだ。\n\nもう一つ、決まった後のことがある。多数の側は、しばしば「もう決まったことだから」と言って、それ以上の議論を封じようとする。しかし、採決で決まったのは、当面どうするかということであって、少数の側が間違っていたということではない。選んだ案がうまくいかなかったとき、立て直しの手がかりは、少数の側が挙げた反対の理由の中に見つかることが多い。少数の意見を記録し、見直しの機会を設けておくことは、敗れた側への思いやりなどではなく、決定をよりよいものにしていくための備えなのである。\n\n数えることは簡単だ。簡単だからこそ、数える前と数えた後に何をするかで、その集団の成熟の度合いが問われるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0002-1",
+				"stem": "十人の職場の例で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"多数決は、人数の少ない集団には向いていない。",
+					"多数決では、少数の側の意見のほうが正しかったということが多い。",
+					"多数決の結果には、一人一人の思いの強さが反映されない。",
+					"多数決では、深く考えずに一票を投じる人が多い。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The mild preference of six beats the desperate objection of four, because every vote counts the same. The writer says a vote does not show which side is right, not that the minority usually is. The six have a weak preference, which is not the same as not thinking, and the size of the group is not the point of the example.",
+					"ja": "六人の軽い賛成が四人の切実な反対を押し切るのは、どちらも同じ一票として数えられるからである。筆者は、どちらが正しいかはわからないと述べているだけで、少数の側が正しいことが多いとは述べていない。六人は望む気持ちが弱いのであって、考えていないのではない。集団の人数も問題にしていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0002-2",
+				"stem": "筆者によると、採決の前の話し合いは何のために必要か。",
+				"choices": [
+					"賛成と反対のどちらが多いかを前もって確かめるため",
+					"賛成や反対の背後にある事情を明らかにするため",
+					"全員の意見を一致させて、採決をせずに済ませるため",
+					"反対する人を説得して、賛成の票を増やすため"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It makes visible what disappears once views are turned into numbers, that is, the reasons and circumstances behind them. Winning votes by argument is explicitly denied. Full agreement is called an ideal that would block decisions, and finding out which side is larger is what the vote itself does.",
+					"ja": "数に置き換えると見えなくなるもの、つまり賛成や反対の理由や事情を見えるようにするためだと述べている。言い負かして票を増やすためではないと明言している。全員一致は、求めればすべてが止まってしまうとしている。どちらが多いかは、採決そのものでわかることである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0002-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"多数決で決まったことには、少数の側も従って協力するべきだ。",
+					"多数決に頼るのをやめ、全員が納得するまで話し合いを続けるべきだ。",
+					"多数決で敗れた側の気持ちを思いやり、不満が残らないようにするべきだ。",
+					"多数決の前後で少数の意見をくみ取り、生かすことが大切だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer keeps voting as a last step and asks what is done before it (hearing the reasons) and after it (recording minority views and reviewing). Doing away with it is rejected in paragraph 3. Telling the minority to go along is close to the もう決まったことだから attitude that is criticised, and consideration for the losing side is expressly said not to be the reason.",
+					"ja": "筆者は、最後の手段としての多数決を認めたうえで、前の話し合いと、後の記録や見直しを重視している。多数決をやめるべきだという考えは、第三段落で否定している。決まったことに従うよう求めるのは、批判されている態度に近い。少数意見を残すのは「敗れた側への思いやりなどではなく」、決定をよりよくするためだと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0003",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町内会の夏祭りで、会計が合わないことがあった。帳簿をつけていた男性は、「責任を取って係を降ります」と頭を下げた。集まった人々は、もう十分だという顔でうなずき、その話は終わりになった。潔い態度だったと思う。ところが翌年、別の人が同じところで同じ間違いをした。釣り銭用に用意した金まで、売り上げに数えていたのだ。前の年に会計を担当した男性に聞けば、すぐに防げたことである。だが、彼はもう集まりに顔を出さなくなっており、誰も聞こうとはしなかった。\n\n私たちは「責任を取る」という言葉を、その立場を退くという意味で使うことが多い。大きな失敗があれば、誰かが辞めることを求められ、辞めれば一区切りついたと見なされる。確かに、何事もなかったように居座られては、迷惑を受けた側は納得できないだろう。しかし、何が起き、どこで判断を誤ったのかを最もよく知っているのは、たいていその当人である。辞めさせてしまえば、その知識も一緒に去っていく。幕を引くことと、同じ失敗を防ぐことは、別の事柄なのだ。\n\n「責任」という二字は、「責める」と「任せる」という字からできている。任されたことを引き受けるという意味が、この言葉の半分を占めているはずである。それなのに、私たちは「責」の字ばかりを大きく書いてきたように思う。\n\nすると、__おかしなことが起こる__。責任が重いとされる役ほど、引き受ける人がいなくなるのだ。失敗すれば責められて去るだけの役なら、断るのが賢いからである。力のある人は尻込みし、断りきれなかった人が仕方なくその席に座る。責任を厳しく問えば、皆が慎重になって物事はうまくいくと考えられがちだが、問い方を誤れば、かえって誰も責任を負おうとしない集団ができてしまう。\n\n失敗した人を黙って許せと言いたいのではない。その場にとどまって、問われたことに答え、次の人が同じ所でつまずかないように手を貸してもらいたいのだ。それは、辞めるより楽なようでいて、実はずっとつらい。自分の失敗と、何度も向き合わなければならないからである。そのつらさを引き受けることをこそ、責任を取ると呼びたい。\n\n今年の祭りの前に、私は例の男性を訪ね、帳簿のつけ方を教えてほしいと頼んだ。彼は驚いた顔をしたが、やがて奥から一冊のノートを出してきた。釣り銭の扱いをはじめ、注意すべき点が細かい字で書き込んである。誰にも聞かれないまま、二年近くしまわれていたノートだった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0003-1",
+				"stem": "夏祭りの会計の例で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"失敗した人が潔く退けば、周囲の人は気持ちを切り替えることができる。",
+					"失敗した人が退いた後は、より経験のある人に仕事を任せるべきだ。",
+					"失敗の原因は当人にもわからないので、同じことが繰り返されやすい。",
+					"失敗した人が退くと、再発を防ぐための手がかりも失われかねない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The man knew what had gone wrong, but once he had stepped down nobody asked him, and the mistake was repeated. People did consider the matter closed, but the writer tells this to show what closing it cost. The person concerned is said to know the cause best, so it was not unknown, and the experience of the successor is not discussed.",
+					"ja": "失敗の原因を知っていた男性が係を降り、誰も話を聞かなかったために、翌年も同じ間違いが起きた。人々がそれで話を終わりにしたのは事実だが、筆者はそのために失われたものを問題にしている。何を誤ったかを最もよく知っているのは当人だと述べているので、当人にもわからないというのは合わない。後任の人の経験については何も述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0003-2",
+				"stem": "__おかしなことが起こる__とあるが、どのようなことか。",
+				"choices": [
+					"責任を感じている人ほど、失敗した後も役を退こうとしないこと",
+					"責任のある役に就いた人ほど、周りの人を責めるようになること",
+					"責任の重い役ほど避けられ、力のある人が就かなくなること",
+					"責任を厳しく問われるほど、人が慎重になって失敗が減ること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The following sentences explain it: the heavier the responsibility, the fewer people take it on; capable people hold back, and those who could not refuse end up in the post. That strictness makes people careful is the common belief the writer argues against. Staying on after a failure and blaming those around one are not described as results here.",
+					"ja": "直後に、責任が重いとされる役ほど引き受ける人がいなくなり、力のある人が尻込みすると説明している。厳しく問えば慎重になってうまくいくというのは、筆者が反対している一般的な考えである。失敗した人が役を退こうとしないことや、役に就いた人が周りを責めるようになることは、ここで起こることとして述べられていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0003-3",
+				"stem": "責任について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"失敗と向き合い、その経験を次の人のために役立てることが大切だ。",
+					"責任のある役は、失敗を恐れない力のある人に任せなければならない。",
+					"失敗した人を責めずに許し、同じ役を続けられるようにすることが大切だ。",
+					"失敗によって迷惑を受けた人が納得できるように、速やかに退くべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fifth paragraph wants the person to stay, answer questions and help the next one, and calls accepting that pain 責任を取る. The writer says expressly that this is not a call simply to forgive. Stepping down so that others are satisfied is the usual meaning, which the writer finds insufficient, and capable people shying away is described as a result of blame, not turned into a rule for choosing people.",
+					"ja": "第五段落で、その場にとどまって問いに答え、次の人に手を貸すこと、そのつらさを引き受けることを、責任を取ると呼びたいと述べている。「黙って許せと言いたいのではない」とあるので、責めずに許すという主張ではない。迷惑を受けた人の気持ちには理解を示しているが、退くだけでは再発を防げないと考えている。力のある人が尻込みするというのは、責めてばかりいることの結果として挙げたもので、誰に任せるべきかを論じているのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0004",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私は、かまどで米を炊くことができない。炊飯器があるからだ。それを恥じたことも、不便に感じたこともない。便利な道具が現れるたびに、人は何らかの技能を手放してきた。それを一つ一つ嘆いていては、きりがない。「昔の人は何でも自分でできた」と言われると、私はつい、では火をおこすところから始めますかと言い返したくなる。\n\nそれでも近ごろ、手放してもかまわない技能と、そうでない技能があるような気がしている。そう感じたのは、近所のパン屋での小さな出来事からである。パンを三つと牛乳を一本買うと、若い店員がレジの画面を見て、「六千四百円です」と言った。打ち間違いに決まっている。ところが、店員は画面と私の顔を見比べるばかりで、何がおかしいのかわからない様子だった。私も人のことは言えない。翻訳ソフトが出した外国語の文を、正しいかどうか考えもせずに、そのまま相手に送ったことがあるからだ。\n\n店員に足りなかったのは、計算の速さではない。速さなら、機械に任せておけばよい。足りなかったのは、「せいぜい千円くらいだろう」という見当である。この見当は、それだけを取り出して教わるようなものではない。自分で計算し、間違え、やり直しているうちに、いつの間にか身に付くものだ。つまり、計算という技能は、答えを出す力であると同時に、答えを疑う力をも育てていたのである。道具は、前者を見事に肩代わりしてくれる。しかし、後者までは引き受けてくれない。しかも、道具が正しく動いている間は、それが失われたことに誰も気づかない。\n\n炊飯器が失敗すれば、かまどを使えない私にもすぐわかる。出来のよしあしを、自分の舌で確かめられるからだ。だが、計算や翻訳となると、技能を失った者には、結果が正しいかどうかさえ判断できない。手放してもよいかどうかの境目は、ここにあるのだと思う。\n\nだからといって、何もかも手作業に戻せと言うつもりはない。道具に答えを聞く前に、自分で見当をつけてみるだけでよいのだ。電卓をたたく前に、おおよその額を思い浮かべる。翻訳させる前に、一文だけ自分で訳してみる。当たらなくてもかまわない。道具の答えと食い違ったときに「おや」と手が止まる、その小さな引っかかりこそ、道具がどれほど便利になっても、手元に残しておくべきものなのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0004-1",
+				"stem": "筆者は、パン屋の店員に何が足りなかったと考えているか。",
+				"choices": [
+					"おおよその額を思い描き、金額がおかしいと気づく感覚",
+					"客の表情から、相手が何に困っているのかを察する心遣い",
+					"打ち間違いを防ぐために、画面をよく確かめる注意深さ",
+					"機械に頼らずに、正しい金額を素早く計算する能力"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What was missing is 「せいぜい千円くらいだろう」という見当, the rough idea that would have shown the mistake. The writer says outright that speed of calculation is not it. The clerk did look at the screen, again and again, and still saw nothing wrong. Looking at the writer's face is part of the scene, but consideration for customers is not the subject.",
+					"ja": "「せいぜい千円くらいだろう」という見当がないために、金額のおかしさに気づけなかったと述べている。計算の速さは「機械に任せておけばよい」と明言している。店員は何度も画面を見ているのに、おかしさがわからなかったのだから、画面を確かめる注意深さの問題ではない。客の顔も見てはいるが、客への心遣いについては論じていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0004-2",
+				"stem": "筆者によると、手放してもかまわないのはどのような技能か。",
+				"choices": [
+					"日々の生活の中で、実際に使う機会がなくなってしまった技能",
+					"道具に任せれば、人が行うよりもはるかに速く、しかも正確にできる技能",
+					"それを失っても、道具の出した結果のよしあしが判断できる技能",
+					"道具が故障したときに、代わりにできる人が周りにいる技能"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rice example: the writer cannot cook rice over a wood fire in a traditional かまど, but can taste whether the rice cooker has done it well. With calculation and translation the loss also takes away the power to judge, and that is where the writer draws the line. Speed is true of calculation too, which should not be given up. How often a skill is used and whether others can stand in are not the test.",
+					"ja": "かまどで炊けなくても、米の出来は自分の舌で確かめられる。結果のよしあしを判断できるかどうかを、筆者は境目としている。道具のほうが速く正確だという点は計算にも当てはまるが、計算は手放してはならない例として挙げられている。使う機会の有無や、代わりにできる人がいるかどうかは、境目として述べられていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0004-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"技能を失うのは進歩の結果なのだから、受け入れるべきだ。",
+					"道具を使いながらも、その答えを疑える力は持ち続けるべきだ。",
+					"道具の答えは、必ず自分でやり直して確かめるべきだ。",
+					"道具も間違える以上、大切なことは手作業で行うべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer accepts tools but asks us to make a guess first, so that we stop and wonder when the answer differs. Going back to doing things by hand is rejected in the last paragraph. Accepting the loss is right for rice cooking, but not for every skill. A rough guess or one sentence is enough; the writer does not ask for everything to be done again.",
+					"ja": "道具を使う前に見当をつけ、食い違ったときに手が止まるようにしておくことを勧めている。手作業に戻せと言うつもりはないと、最後の段落で断っている。技能を失うことを受け入れてよいのは米を炊くような場合で、すべてではない。求めているのはおおよその見当や一文だけの訳で、毎回すべてをやり直して確かめることではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0005",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "結婚して間もない頃、タオルの畳み方をめぐって妻と言い争いになった。私は三つ折り、妻は四つ折り。「普通は四つだよ」と妻が言い、「普通は三つだろう」と私が返した。今思えば笑い話だが、二人が口にした「普通」という言葉には、案外やっかいな働きが潜んでいる。\n\n「普通はそうする」と言うとき、私たちは、多くの人がそうしているという事実を述べているように見える。だが、あのとき私は、世間のタオルの畳み方を調べたことなどなかった。知っていたのは、自分の育った家のやり方だけである。それなのに「私はこうしたい」とは言わず、「普通は」と言った。そう言えば、理由を説明しなくて済むからだ。__説明する役目は、普通でないとされた側に回される__。なぜ酒を飲まないのか、なぜ結婚しないのか。そう尋ねる人が、なぜ自分は酒を飲み、結婚したのかと問い返されることは、めったにない。\n\nもっとも、この言葉を使うのをやめようと言うつもりはない。知らない者どうしが一列に並んで電車を待てるのは、互いに当てにできる「普通」があるからだ。何もかも一から話し合って決めていたら、朝の駅はたちまち大混乱になるだろう。目安としての「普通」は、社会を滑らかに動かしてくれる。困るのは、それが人を測る物差しとして使われるときである。\n\nしかも、__この物差しは見かけよりずっと厳しい__。仕事、健康、家族、収入、住まい。仮に、そのどれについても、八割の人が「普通」に当てはまるとしよう。一つ一つは、ごくありふれた条件である。ところが、五つが互いに無関係だとすれば、すべてを満たす人は、計算上、三人に一人ほどしかいない。「普通の暮らしでいい」という願いは控えめに聞こえるが、実は、少数派に入ることを望んでいるのに等しいのだ。どこか一つは「普通」から外れている人のほうが、数の上ではよほどありふれている。\n\nタオルの一件が片づいたのは、妻がふと「うちの母は四つだった」と言い直したときだった。「普通は」が「うちの母は」に替わっただけで、押しつけは思い出話になり、私も自分の家の話をした。それなら棚の奥行きに合わせて決めようということになり、結局、今は丸めて棚に入れている。「普通は」と言いたくなったら、それは誰のことなのかを自分に尋ねてみる。それだけのことで、説明の重荷は、もう少し公平に分け合えるようになるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0005-1",
+				"stem": "__説明する役目は、普通でないとされた側に回される__とは、どういうことか。",
+				"choices": [
+					"「普通」に合わない人ほど、自分の考えを人に話したがるということ",
+					"「普通」だと主張する人が、その根拠を示さなければならないということ",
+					"「普通」に合わない人だけが、そうする理由を求められるということ",
+					"「普通」とされることの理由は、誰にも説明できないということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Someone who does not drink or marry is asked why, while the person asking is hardly ever asked in return. The explanation is demanded of them; they are not said to be keen to give it. Whoever says 普通は gets out of giving reasons, so having to prove it is the reverse, and the text says that they do not have to explain, not that nobody could.",
+					"ja": "酒を飲まない人や結婚しない人は理由を尋ねられるのに、尋ねる側が問い返されることはめったにない、という例が続いている。理由を求められるのであって、自分から話したがるのではない。「普通は」と言う側は「理由を説明しなくて済む」のだから、根拠を示さなければならないというのは逆である。また、説明しなくて済むと述べているのであって、誰にも説明できないとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0005-2",
+				"stem": "__この物差しは見かけよりずっと厳しい__とあるが、なぜか。",
+				"choices": [
+					"何を「普通」と考えるかは人によって違い、条件が定まらないから",
+					"一つ一つの条件は満たせても、すべてを満たせる人は多くないから",
+					"一つでも条件を満たせないと、周りの人から冷たく扱われるから",
+					"八割の人が満たしている条件でも、満たすには大変な努力が要るから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each condition is met by eight people in ten, but all five together by only about one in three. The conditions are called quite ordinary (ごくありふれた), not hard to meet. That people differ over what is normal belongs to the towel story and is not the reason given here, and while the text says that those who are not 普通 are asked to explain themselves, it does not say that they are treated coldly.",
+					"ja": "一つ一つは八割の人が当てはまる条件でも、五つすべてを満たす人は三人に一人ほどになるからである。一つ一つの条件は「ごくありふれた」ものだとあり、努力が要るとは述べていない。「普通」が人によって違うことは、タオルの話からわかることだが、ここで厳しいと言う理由ではない。普通でないとされた人が理由を尋ねられることは述べているが、冷たく扱われるとは述べておらず、ここで厳しいと言う理由でもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0005-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"「普通」は目安としては役立つが、理由も示さず人に押しつけるべきではない。",
+					"「普通」という基準を皆で共有できるように、何事も話し合って決めるべきだ。",
+					"「普通」が何を指すかは人によって違うのだから、この言葉は使わないほうがよい。",
+					"「普通」の暮らしを望むのをやめて、自分らしい生き方を探すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer accepts 普通 as a guide that keeps society running, but objects to its use as a yardstick that spares the speaker from giving reasons, and suggests asking whom the word refers to. Giving up the word is expressly rejected. Talking over everything would throw the morning station into chaos. The writer points out how demanding the wish for a normal life is, but does not tell people to look for a way of life of their own.",
+					"ja": "筆者は、目安としての「普通」の働きを認めたうえで、理由の説明を避けて人を測ることに使うのを問題にし、誰のことなのかを自分に尋ねるよう勧めている。この言葉を使うのをやめようと言うつもりはないと明言している。何もかも話し合って決めていたら、朝の駅は大混乱になると述べている。「普通の暮らし」を望むことが実は控えめな願いではないと指摘しているが、自分らしい生き方を探すように勧めてはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0006",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「専門ばか」という言葉がある。自分の分野には詳しいのに、ほかのことは何も知らない人をからかって言う。学問も仕事もこれほど細かく分かれた時代だからこそ、幅広い教養が必要だ、と説く人は多い。もっともな話に聞こえるが、私は二つの点で素直にうなずけない。\n\n一つは、細かく分かれること自体が悪いとは思えないからだ。手術を受けるなら、浅く広く学んだ医師より、その病気ばかりを診てきた医師に任せたい。もう一つは、教養が、専門の外側に付け足す知識の量として語られているからである。技術者が哲学の入門書を十冊読むのは結構なことだが、それによって何が補われるのかは、実のところはっきりしない。\n\n以前、川の堤防の改修をめぐる住民集会を傍聴したことがある。土木の専門家は、堤防を高くすれば安全だと言い、生態学の専門家は、それでは川の環境が損なわれると言った。どちらの説明も丁寧で、間違ってはいなかったと思う。それなのに、議論は少しもかみ合わない。流れが変わったのは、ある住民がこう尋ねたときである。「先生のおっしゃる『安全』には、何が入っていて、何が入っていないんですか」。土木の専門家はしばらく考えてから答えた。「想定した雨量なら水があふれない、ということです。川が見えなくなって、住民の方が水の異変に気づきにくくなることは、私の計算には入っていません」。そこからようやく、話が通じ始めた。\n\nこのとき専門家が示したのは、生態学の知識でも、読書の成果でもない。自分の物差しで測れるものと、測れないものとの境目である。教養とは、これではないかと私は思った。よその分野にまで詳しくなることではなく、自分の物差しがどこまで通用するのかを知っていることだ。\n\n面白いのは、その境目が、少しかじっただけの人には見えないことである。覚えたての物差しは、何にでも当ててみたくなる。それが役に立たなくなる所まで実際に行ってみた人だけが、ここから先は別の物差しが要る、と言うことができる。そう考えれば、専門と教養は、一方を増やせば他方が減るという間柄ではない。__教養は、専門を掘り下げた底で見つかるもの__でもあるのだ。\n\nもちろん、深く掘れば誰もが底に行き着くわけではない。掘ることに夢中になり、穴の中が世界のすべてだと思い込む人もいる。境目に気づくには、あの住民のように、外から素朴な問いを投げてくれる人が要る。専門家に必要なのは、本棚の幅を広げることにもまして、その問いに腰を据えて答える時間なのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0006-1",
+				"stem": "住民集会で、話が通じ始めたのはなぜか。",
+				"choices": [
+					"住民の求めに応じて、専門家が難しい用語をわかりやすく言い換えたから",
+					"専門家が、自分の言う「安全」では扱っていないことを明らかにしたから",
+					"専門家が、住民の不安を取り除くように計画を改めると約束したから",
+					"住民の質問によって、二人の専門家の説明の誤りが明らかになったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Asked what 安全 covers, the engineer said what it means and what is not in the calculation; from then on they understood each other. No change of plan is promised. Neither explanation is said to be wrong (間違ってはいなかった). The resident did not ask for easier words but for what the word includes and leaves out.",
+					"ja": "「安全」に何が入っていて何が入っていないかを尋ねられ、専門家が「私の計算には入っていません」と、扱っていないことを示したからである。計画を改めるとは約束していない。どちらの説明も「間違ってはいなかった」とある。住民が尋ねたのは言葉の含む範囲であって、用語の易しい言い換えを求めたのではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0006-2",
+				"stem": "__教養は、専門を掘り下げた底で見つかるもの__とあるが、どういうことか。",
+				"choices": [
+					"専門を究めていくと、どの分野にも通じる一つの物差しが得られるということ",
+					"専門を究めた人は、おのずとほかの分野にも関心を持つようになるということ",
+					"専門を究めてからでなければ、幅広い知識を学んでも身に付かないということ",
+					"専門を究めることによって、その専門の限界がわかるようになるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "For the writer, 教養 is knowing how far one's own measure works, and only those who have gone as far as the point where their measure fails can see that. An interest in other fields or wide knowledge belongs to the common idea of 教養 which the writer does not share. Wanting one measure for everything is the mistake of beginners; the expert says that a different one is needed.",
+					"ja": "筆者の言う教養は、自分の物差しがどこまで通用するのかを知っていることで、それは物差しが役に立たなくなる所まで行った人にしか言えない。ほかの分野への関心や幅広い知識は、筆者がうなずけないとしている教養の見方につながる。何にでも同じ物差しを当てたがるのは少しかじっただけの人で、究めた人は、別の物差しが要ると言うのである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0006-3",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"専門家は、外からの問いに向き合い、自分の専門の及ぶ範囲を自覚することが大切だ。",
+					"専門家どうしの対立を避けるために、互いの分野の知識を学び合うことが必要だ。",
+					"専門が細かく分かれた時代だからこそ、専門家は読書によって視野を広げるべきだ。",
+					"専門家は自分の分野を究めることに専念し、それ以外の判断は住民に任せるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer redefines 教養 as knowing the edge of one's own field and ends by asking for time to answer simple questions from outside. Broadening one's view by reading is the usual advice, to which the writer cannot agree without reservation. Digging alone may end in taking the hole for the whole world. What got the meeting moving was not knowledge of ecology, so learning each other's field is not the point. Nor does the writer say that decisions should be left to residents; their part is to ask the question that shows the expert the edge.",
+					"ja": "筆者は、教養を自分の専門の境目を知ることだと捉え、外からの素朴な問いに答える時間が必要だと結んでいる。読書で視野を広げるべきだというのは、筆者が素直にうなずけないとしている意見である。掘ることに夢中になるだけでは、穴の中が世界のすべてだと思い込むおそれがあるとしている。判断を住民に任せるべきだとも述べていない。住民の役割は、境目に気づかせる問いを投げることである。集会で話が通じ始めたのは「生態学の知識」によるのではないので、互いの分野を学び合うことが主張なのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0007",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "学生時代の友人と、昔の旅行の話で言い合いになった。電車に乗り遅れたのはどちらのせいだったか、という他愛のない話である。以前なら、互いに相手のせいだと言い張り、笑って終わったはずだ。ところが、友人は携帯電話を取り出し、十年前のやり取りを画面に呼び出した。「ほら、寝坊したのは君だ」。確かにそう書いてある。私は謝り、話はそこで終わった。もう二度と話題に上ることもないだろう。\n\n誤りが正されたのだから、喜ぶべきことのはずだ。それなのに、__何かを取り上げられたような気がした__。考えてみれば、あの言い合いは、事実を決めるためのものではなかった。会うたびに少しずつ大げさになっていく話を、二人で作り直しては楽しんでいたのだ。記憶は、思い出すたびに今の自分たちに合うように編み直される。記録はそれをしない。十年前の言葉を、十年前のまま差し出してくるだけである。\n\nでは、何でも忘れるに任せるほうがよいのか。そう言い切れないのは、忘れてほしがる人が、しばしば、忘れられると得をする側にいるからだ。役所が会議の記録を残していなかったとき、「もう昔のことですから」と言うのは、決めた側であって、その決定のために立ち退いた側ではない。個人のけんかでも、「そんな昔のこと」と先に言い出すのは、たいてい傷つけたほうである。時がたてば水に流すのが大人の知恵だ、とよく言う。だが、その言葉も、誰の口から出たかによって、まるで意味が変わってしまう。\n\nつまり、記録か忘却かという問いの立て方が、そもそも間違っているのだろう。問うべきは、忘れてよいと決められるのは誰か、ということだ。電車の一件なら、忘れて困る人はいない。あいまいなまま、二人の間に置いておき、会うたびに好きなように語り直せばよい。だが、誰かが傷ついた出来事となると、話は別である。記録は残されなければならない。いつまでも相手を責め続けるためではない。もう忘れようと言えるのは傷ついた側であり、その人が自分からそう言える日が来るまで、代わりに覚えていてくれるものが要るからだ。\n\n記録は、忘れることの敵だと思われている。しかし、どこかに確かに残っているとわかっているからこそ、手放せる記憶もある。忘れるまいと固く握りしめた手を、そっと緩めさせる。それもまた、記録の働きなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0007-1",
+				"stem": "__何かを取り上げられたような気がした__とあるが、なぜか。",
+				"choices": [
+					"楽しかったはずの旅行が、失敗の思い出に変わってしまったから",
+					"友人が昔のやり取りを残していたことを、知らされていなかったから",
+					"二人で昔の話を作り変えて楽しむことが、もうできなくなったから",
+					"自分のほうが間違っていたことを、友人にはっきり示されたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The quarrel was never about settling the facts: each time the two remade the story and enjoyed it, and the record put an end to that. The writer was shown to be wrong, but calls that something to be glad about. The trip is not said to have turned into a bad memory, and the writer does not complain about the friend having kept the messages.",
+					"ja": "あの言い合いは事実を決めるためのものではなく、二人で話を作り直して楽しむものだったのに、記録が出てきたことでそれが終わってしまったからである。間違いを示されたことは事実だが、筆者はそれを「喜ぶべきことのはず」だとしており、取り上げられたと感じた理由ではない。旅行が失敗の思い出に変わったとも、やり取りが残っていたことを知らされず不満だったとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0007-2",
+				"stem": "何でも忘れるに任せるほうがよいと、筆者が言い切れないのはなぜか。",
+				"choices": [
+					"記録が残っていなければ、同じ過ちが何度でも繰り返されてしまうから",
+					"忘れようと努めても、傷つけられた側はいつまでも忘れられないから",
+					"時がたつと、どちらが正しかったのかを誰も確かめられなくなるから",
+					"忘れようと言うのは、忘れられると都合のよい側であることが多いから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Paragraph 3: those who want things forgotten are often the ones who gain by it, such as the office that made the decision or the person who did the hurting. Finding out who was right is what the record did in the story of the train, but it is not the reason given here. The writer expects a day when the hurt person can say \"let us forget it\", so it is not that they never can. Repeated mistakes are not mentioned.",
+					"ja": "第三段落で、忘れてほしがる人は、しばしば「忘れられると得をする側」にいると述べ、決定をした役所や、けんかで傷つけたほうの例を挙げている。どちらが正しいかを記録で確かめたのは電車の話で、ここで挙げている理由ではない。傷ついた人が自分から忘れようと言える日が来ることを考えているので、いつまでも忘れられないと述べているのではない。同じ過ちが繰り返されるという話はない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0007-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"記録が残っていることで、傷ついた人は自分の意志で忘れられるようになる。",
+					"記憶は時とともに変わってしまうので、大切なことは記録で確かめるべきである。",
+					"記録は人との関係を壊すおそれがあるので、必要以上に残すべきではない。",
+					"過去の過ちを責め続けるために、どんな出来事も記録しておくべきである。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last two paragraphs say that the record remembers in the hurt person's place until they can let go, so it helps forgetting instead of standing against it. The loss of a pleasant quarrel is only the starting point, and the writer goes on to insist on records. That memory changes is described as a pleasure in harmless matters. Blaming for ever is denied as a purpose, and harmless matters may stay vague.",
+					"ja": "最後の二つの段落で、記録は、傷ついた人が自分から忘れようと言える日まで代わりに覚えておくもので、残っているからこそ手放せる記憶もあると述べている。友人との話は出発点にすぎず、筆者は傷ついた人がいる場合には記録を残さなければならないとしている。記憶が変わることは、害のない話では楽しみとして描かれている。「いつまでも相手を責め続けるためではない」とあり、誰も困らないことはあいまいなままでよいとも述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0008",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "同じ量を配るのが平等、必要に応じて配るのが公平。そう説明されることがある。足の不自由な人と丈夫な人に同じ階段を用意しても、二人が同じ場所へ行けるわけではない。だから形だけの平等よりも公平を、という話になる。私もその考えに異論はない。ただ、その先に、見落とされがちなことが一つあるように思う。\n\n以前、自治会の役員をしていたとき、年に四回の清掃が問題になった。どの家からも必ず一人は出る決まりだったが、体の弱い人や、小さな子を抱えた人には負担が重い。そこで、事情のある家は申し出れば免除することにした。これで公平になったと、誰もが満足した。\n\nところが、免除を申し出た家はほとんどなかった。それどころか、次の清掃では、無理をして出てきた人が途中で座り込んでしまった。申し出るには、役員に事情を説明しなければならない。そしてその役員とは、毎朝ごみ置き場で顔を合わせる私たちだったのである。病名や家の中の悩みを知られるくらいなら、ほうきを持って立っているほうがましだ。そう考える人がいても、何の不思議もない。\n\n公平に扱うには、一人一人の違いを知らなければならない。違いを知るには、誰かが尋ね、誰かが答えることになる。そして答えさせられるのは、いつも助けを必要としている側なのだ。それに比べると、平等は何も聞かない。あなたがどんな人であろうと同じように扱う、と言うだけである。冷たいようでいて、そこには、__立ち入らずにおくという気遣い__も含まれている。\n\nでは、元の決まりに戻せばよかったのか。そうは思わない。私たちは翌年、清掃のほかに、花壇の水やりや回覧物の印刷といった仕事を書き出した表を作った。各家庭が一つずつ選び、理由は書かない。清掃を選ばなかった人が、病気なのか、単に早起きが苦手なのかは、誰にもわからないし、わからなくてよい。怠ける人が得をするという声もあったが、ふたを開けてみれば、どの仕事にもほどよく名前が並んでいた。\n\n公平か平等かと問われると、どちらかを選ばなければならないような気になる。けれども、本当に知恵を絞るべきなのは、違いに応じながら、その違いを言わせずに済む仕組みを作ることだ。どんなに手厚い配慮も、受ける人に説明という代金を払わせているうちは、まだ公平とは呼べないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0008-1",
+				"stem": "免除を申し出る家がほとんどなかったのは、なぜだと筆者は考えているか。",
+				"choices": [
+					"清掃を負担に感じている家が、実際には少なかったから",
+					"身近な人に事情を知られることに、抵抗があったから",
+					"事情があれば免除されることが、よく知られていなかったから",
+					"免除を受けると、ほかの家に不公平だと責められたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To be excused one had to explain oneself to board members one met every morning, and some would rather stand there with a broom than let their illness or worries be known. No one is said to have been blamed. A person who forced themselves to come had to sit down, so the burden was real, and nothing suggests that the rule was unknown.",
+					"ja": "免除を受けるには、毎朝顔を合わせる役員に事情を説明しなければならず、それを知られるくらいなら無理をして出るほうがましだと考えた人がいたのだろうと述べている。ほかの家から責められたという話はない。無理をして出てきた人が座り込んでいるので、負担に感じる家が少なかったのではない。免除の決まりが知られていなかったとも書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0008-2",
+				"stem": "__立ち入らずにおくという気遣い__とは、どのようなことか。",
+				"choices": [
+					"相手の事情を尋ねずに、誰でも同じように扱うこと",
+					"相手に気づかれないように、そっと手助けをしておくこと",
+					"相手の事情を知っていても、知らないふりをしておくこと",
+					"相手が自分から話し始めるまで、何も言わずに待つこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Equality asks nothing and treats everyone alike whoever they are; in that lies a certain tact. Pretending not to know requires having learned the facts first, whereas equality never asks. Waiting for the person to speak still counts on an explanation in the end, and helping in secret is a kind of special treatment, not equal treatment.",
+					"ja": "平等は何も聞かず、「あなたがどんな人であろうと同じように扱う」。そこに気遣いがあるという意味である。知らないふりをするのは、すでに事情を知っている場合のことで、初めから聞かないのとは違う。相手が話すまで待つのでは、結局は説明を期待していることになる。そっと手助けをするのは、相手に応じた特別な扱いで、誰でも同じように扱うことではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0008-3",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"怠ける人が得をしないように、免除の理由をきちんと確かめるべきだ。",
+					"一人一人の事情を丁寧に聞き取り、それに合った支援を行うべきだ。",
+					"人によって違う必要に応じつつ、事情の説明を求めない仕組みを作るべきだ。",
+					"事情を聞き出すのは失礼なので、全員に同じ負担を求めるほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The table of jobs met different needs without anyone giving a reason, and the last paragraph calls for just such a system. Going back to the same duty for all is rejected (そうは思わない). Careful interviewing is what makes the person in need pay with an explanation. Worry about the lazy is another person's objection, which turned out to be unfounded.",
+					"ja": "理由を書かずに仕事を選べる表を例に、違いに応じながら、その違いを言わせずに済む仕組みが必要だと述べている。全員に同じ負担を求める元の決まりに戻すことは、「そうは思わない」と退けている。事情を丁寧に聞き取ることは、助けの要る人に「説明という代金」を払わせることになる。怠ける人が得をするというのは周囲から出た声で、実際にはそうならなかった。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0009",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "知り合いの食堂では、客の数を予測するソフトを使っている。過去の売り上げや天気をもとに、翌日何人来るかを教えてくれるのだ。ある日の予測は「四十人」だった。店主は四十人分を仕込み、昼過ぎにはきれいに売り切れた。「ぴったり当たった」と彼は感心していたが、私は首をかしげた。その後にやって来て、売り切れの札を見て帰った人は、何人いたのだろう。四十人しか来なかったのではなく、__四十人しか入れなかった__だけかもしれないのである。\n\n天気の予報なら、こういうことは起こらない。私たちが傘を用意してもしなくても、雨は降るときには降る。ところが、人間についての予測は、それを聞いた人の行動を変え、その行動が結果まで変えてしまう。\n\n食堂の話なら、笑って済ませることもできよう。だが、人の評価で同じことが起きたらどうか。ある社員について、「近いうちに辞める可能性が高い」という予測が出たとする。上司は、長く勤めそうにない人に大事な仕事は任せにくいと考える。任されない社員は、期待されていないと感じ、やがて本当に辞めていく。記録には、的中した例がまた一つ加わるだろう。予測が未来を見抜いたのか、それとも作り出したのかを、わざわざ問う人はいない。当たったという事実が、疑う理由を消してしまうからだ。\n\n逆の場合もある。このままでは感染症が急速に広がるという予測を聞いて、人々が外出を控え、大きな流行にならずに済んだとしよう。すると、「大げさな予測だった」と責める声が必ず上がる。しかし、この場合、予測が外れたのは、それが役に立ったからなのだ。\n\n予測に頼るなと言いたいのではない。先を見通そうとする努力がなければ、備えることもできない。ただ、当たれば優れた予測、外れれば劣った予測という見方は、人間の社会については単純すぎる。社員の例では当たった予測が害をなし、感染症の例では外れた予測が人を救ったのだから。問うべきは、当たったかどうかよりも、それを聞いて私たちが何をし、何をしなかったかということだ。\n\n辞めそうだという予測は、その社員を見限る根拠にもなれば、仕事の与え方を見直すきっかけにもなる。どちらにするかは、数字には書かれていない。予測が示すのは、このまま進めば行き着くかもしれない場所である。そこへ行くかどうかまで、予測に決めさせてはならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0009-1",
+				"stem": "__四十人しか入れなかった__とは、どういうことか。",
+				"choices": [
+					"予測が外れたために、用意した料理が余ってしまったということ",
+					"予測に合わせて料理の量を決めたことが、客の数を限ってしまったということ",
+					"天気が悪かったために、予測よりも少ない数の客しか来なかったということ",
+					"店が狭いために、四十人を超える客を一度に迎えることができなかったということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The owner prepared for forty because of the forecast; once the food was gone, later customers had to go home, so acting on the forecast may itself have set the number. The weather is only something the software uses, and the number matched. The size of the restaurant is not mentioned. The food sold out, so nothing was left over.",
+					"ja": "店主が予測どおり四十人分しか仕込まなかったので、売り切れた後に来た客は帰るしかなかった。予測に従ったことが、客の数を決めてしまったかもしれないのである。天気は予測に使う材料として出てくるだけで、客が予測より少なかったのでもない。店の広さには触れていない。料理は売り切れたので、余ってもいない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0009-2",
+				"stem": "感染症の例を通して、筆者が言おうとしていることは何か。",
+				"choices": [
+					"人間の行動は複雑なので、社会についての予測は当たりにくい。",
+					"予測が外れたときには、その原因を詳しく調べる必要がある。",
+					"外れた予測でも、人々の行動を変えて役に立っていることがある。",
+					"人々に行動を起こさせるためには、予測は多少大げさなほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "People stayed at home because of the forecast, so the outbreak did not come: it missed because it had worked. 大げさ is the critics' word, and the writer does not recommend exaggeration. That predictions about people are hard to get right is not the point, as the staff example shows one coming true. Looking into the causes of a miss is not proposed.",
+					"ja": "人々が予測を聞いて外出を控えたから流行にならなかったのであり、外れたのは役に立ったからだと述べている。「大げさな予測だった」は責める人の言葉で、筆者が大げさな予測を勧めているのではない。社員の例では予測が当たっており、当たりにくいことを問題にしているのでもない。外れた原因を調べるべきだとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0009-3",
+				"stem": "予測について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"予測を結論とせず、それを受けてどう行動するかを考えるべきだ。",
+					"人の評価は数字に頼らず、直接話を聞いたうえで行うべきだ。",
+					"当たった予測と外れた予測を比べて、より正確なものにしていくべきだ。",
+					"予測は人の行動に影響を与えるので、社会については行わないほうがよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer asks what we do on hearing a forecast and says that whether to go to the place it shows must not be left to it. Doing without forecasts is rejected, as one could not prepare. Judging them by hit or miss is called too simple. The staff member is an example of how a forecast can be used; interviews in place of figures are not proposed.",
+					"ja": "問うべきなのは予測を聞いて何をするかであり、行き先まで予測に決めさせてはならないと述べている。「予測に頼るなと言いたいのではない」とあり、予測をやめるべきだとは考えていない。当たったか外れたかで見るのは単純すぎるとしている。社員の話は予測の使い方の例で、話を聞いて評価すべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0010",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "母の介護をめぐって、姉と電話で話した。「できるだけ家で見てあげたい」と私が言うと、姉も「私もそう思う」と言った。同じ考えだと安心して、私は電話を切った。二か月後、私が施設の案内を取り寄せていると知って、姉は声を荒らげた。姉の「できるだけ」は、どんなに大変でも最後まで、という意味だった。私のそれは、無理のない範囲で、という意味だった。同じ言葉にうなずき合ったせいで、私たちは、すれ違っていることにさえ気づかなかったのである。\n\n誤解は、普通、対話の失敗だとされる。だから、もっと正確に話し、もっと注意深く聞け、と言われる。薬の量や集合の時刻のことなら、それでよい。だが、「できるだけ」や「大切にする」や「自由」となると、そう単純ではない。私たちはこうした言葉の意味を、辞書からではなく、それぞれの暮らしの中で覚えてきた。違っていて当たり前のものを、言い方の工夫だけでそろえようとしても、無理がある。\n\nそう考えると、恐ろしいのは、誤解そのものよりも、わかり合えたと思い込んでいることのほうだ。誤解が表に出れば、「そんなつもりで言ったのではない」という言葉が出る。では、どんなつもりだったのかと、相手は尋ねる。__相手を深く知るきっかけは、実はそこにあるのだ__。姉の怒った声を聞いた後で、私は初めて、姉が祖母の最期に間に合わなかったことを今も悔やんでいると知った。二か月前の穏やかな電話では、どちらからも出なかった話である。\n\nだからといって、誤解を歓迎せよと言うつもりはない。誤解されるのは不愉快だし、それきり関係が切れてしまうこともある。それを防ぐのは、話のうまさよりも、自分の理解をいつでも書き直せる下書きのように扱う態度だろう。「わかった」と言いたくなったら、その前に一つ、具体的なことを尋ねてみる。あなたの言う「できるだけ」とは、例えばどんな場合のことか、と。予想と違う答えが返ってきたなら、それは話がこじれたのではなく、ようやく本題に入ったしるしである。\n\n姉との話し合いは、今も続いている。意見が一致したわけではない。それでも、「私もそう思う」と言い合って電話を切ったあの日より、私は姉のことをよほどよく知っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0010-1",
+				"stem": "姉との電話の例で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"大切な話は、電話ではなく直接会ってするほうがよい。",
+					"家族の間では、遠慮があってかえって本音を言いにくいことが多い。",
+					"あいまいな言葉を使う人は、相手を怒らせやすい。",
+					"同じ言葉に同意しても、考えが一致しているとは限らない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer and the sister both agreed to できるだけ but understood it differently, and because they had agreed they did not notice the gap. The telephone is only the setting, not the cause. The text does not say that either held back an opinion; the writer believed they thought the same. The anger came from the difference that surfaced, and the writer does not blame the use of vague words.",
+					"ja": "二人とも「できるだけ」という言葉に同意したが、その意味は違っており、同意したためにかえって違いに気づかなかった。電話は話をした場面にすぎず、会って話せばよかったとは述べていない。遠慮して本音を隠したとは書かれておらず、同じ考えだと思い込んでいたのである。姉が怒ったのは考えの違いが表れたからで、あいまいな言葉を使う人が悪いとは言っていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0010-2",
+				"stem": "__相手を深く知るきっかけは、実はそこにあるのだ__とあるが、なぜそう言えるのか。",
+				"choices": [
+					"誤解が表に出て初めて、相手の真意や事情を尋ねることになるから",
+					"誤解が解けることによって、互いの意見が一つにまとまるから",
+					"誤解した側が謝ることによって、互いに冷静に話せるようになるから",
+					"誤解されないように、互いに言葉を正確に選んで話すようになるから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When a misunderstanding surfaces, people ask what the other really meant, and that is how the writer learned of the sister's regret about the grandmother. An apology is not mentioned. Choosing words more exactly is the common advice whose limits the writer points out, and the two still do not agree, so it is not about reaching one opinion.",
+					"ja": "誤解が表に出ると、どんなつもりだったのかと尋ねることになり、筆者も姉が抱えていた後悔を初めて知った。謝ることについては述べていない。言葉を正確に選ぶというのは、一般に言われる対策で、筆者はその限界を指摘している。姉との意見は今も一致していないので、意見がまとまるからというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0010-3",
+				"stem": "人と話すときの姿勢について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"誤解が起きないように、意味のはっきりした言葉だけを使うことが大切だ。",
+					"わかったつもりにならず、言葉の意味を具体的に確かめることが大切だ。",
+					"意見が違うとわかったら、早めに話を打ち切って関係を守ることが大切だ。",
+					"誤解されることを恐れず、自分の考えを相手に強く伝えることが大切だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer advises treating one's understanding as a draft and asking for something concrete before saying わかった. Stating one's own view forcefully is not discussed. Words such as 自由 differ from person to person, so using only clear words is not a solution. An unexpected answer is a sign that the real subject has been reached, which is the opposite of a reason to stop.",
+					"ja": "自分の理解を「下書き」のように扱い、「わかった」と言う前に具体的なことを尋ねるよう勧めている。自分の考えを強く伝えることは論じていない。「自由」のような言葉の意味は人によって違って当たり前なので、言い方の工夫だけでは解決しないとしている。予想と違う答えは「ようやく本題に入ったしるし」だと述べているので、話を打ち切るのは反対の態度である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0011",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "伝統を変えてはならないと言う人に対して、歴史に詳しい人はしばしばこう言い返す。今のような初詣が広まったのは、鉄道が発達した明治以降のことだ。昔ながらの姿だと信じられているものの多くは、案外新しい。伝統は変わり続けてきたのだから、今また変えて何が悪いのか、と。\n\n前半は、そのとおりだと思う。だが、最後の一言には、__すぐにはうなずけない__。変わってきたという事実は、変えてもよいという許可にはならないからだ。町並みも時代とともに変わってきたが、だからといって、どう変えても構わないと言う人はいないだろう。「変わってきた」とは過去についての説明であって、これからどうすべきかは、そこからは出てこないのである。\n\n知人に、布を染める工房の三代目がいる。跡を継いだとき、彼はまず三年間、先代のやり方を一つも変えずに働いた。そのうえで、布を蒸すのに使っていた、まきをたく大きな釜をやめ、ボイラーを入れた。釜の役目は蒸気の温度を保つことだから、そのほうが確実だと考えたのである。一方、染めた布を手ですすぐ作業は、機械に替えられると知りながら残した。すすぐときの手触りで、余分なのりが落ちたかどうかを確かめていたからだ。見学に来た人は、工房の顔だった釜を捨てて、なぜこんな地味な手作業を残すのかと__首をかしげる__という。だが彼は、手順の一つ一つについて、それが何のためにあるのかを答えることができた。\n\n変えるか守るかを争う前に問うべきなのは、このことではないか。何のための手順かを知らずに変えれば、大切な働きを、そうと気づかずに捨ててしまう。知らずに守れば、働きを失った形だけを、ありがたがって運び続けることになる。「昔からこうだから」と「今の時代に合わないから」は、正反対の主張のようでいて、考える手間を省いている点ではよく似ている。\n\nもっとも、すべての理由がわかるわけではない。彼の工房にも、先代に尋ねても理由のわからなかった手順が一つあるそうだ。彼はそれを、わからないという理由で捨てることも、わかったふりをして説明を付けることもしなかった。手順はそのまま続け、帳面に「理由はわからない」と書いた。釜をやめた理由も、同じ帳面に記してある。\n\n次に継ぐ人は、それを読んで、すすぎを機械に任せるかもしれないし、まきの釜を復活させるかもしれない。それで構わない、と彼は言う。伝統とは、変わらない形のことでも、変わり続ける流れのことでもなく、何を変え、何を残すのかを、そのつど引き受けて考えてきた人々の営みのことなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0011-1",
+				"stem": "筆者が__すぐにはうなずけない__と述べているのはなぜか。",
+				"choices": [
+					"過去に変わってきたことは、今変えてもよいという根拠にはならないから",
+					"歴史に詳しくない人には、どう変えるべきかを判断することができないから",
+					"変わってきたと言われるものの中にも、古くから変わらない伝統が多いから",
+					"町並みと同じように、伝統も一度変えてしまえば元には戻せないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "変わってきた explains the past and gives no permission for change now. The writer accepts the first half, that much of what looks old is fairly new, so many unchanged traditions are not the point. The townscape is an example of something that changes but may not be changed in just any way; that it cannot be brought back is not said. Who is able to judge is not discussed there either.",
+					"ja": "変わってきたという事実は過去の説明であり、「変えてもよいという許可にはならない」と述べている。昔ながらだと信じられているものの多くが案外新しいという前半は認めているので、変わらない伝統が多いという理由ではない。町並みは、変わってきたからといってどう変えてもよいわけではないという例で、元に戻せないとは述べていない。歴史に詳しくない人の判断力も問題にしていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0011-2",
+				"stem": "見学に来た人が__首をかしげる__のはなぜだと考えられるか。",
+				"choices": [
+					"余分なのりが落ちたかどうかは、手で触れてもわからないように思えるから",
+					"先代のやり方を守ると言いながら、大切な釜をボイラーに替えてしまったから",
+					"機械を使えば楽になる作業を、そうとは知らずに昔のまま続けているから",
+					"いかにも伝統らしく見える物をやめ、目立たない作業のほうを残しているから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Visitors see that the big wood-fired steaming cauldron, the face of the workshop, is gone while plain rinsing by hand is kept, and find this the wrong way round. He knows that a machine could do the rinsing and has a reason for not using one. He is never said to have promised to keep the old ways. The visitors ask why the work is kept; they are not said to doubt that the hand can feel the paste.",
+					"ja": "「工房の顔だった釜を捨てて、なぜこんな地味な手作業を残すのか」という疑問で、残すものと捨てるものが逆だと感じている。彼は機械に替えられることを知ったうえで手作業を残しているので、知らずに続けているのではない。先代のやり方を守ると言っていたという記述はない。手触りで確かめられるかどうかを見学者が疑っているとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0011-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"伝統を次の世代に伝えるには、すべての手順の理由を明らかにして記録する必要がある。",
+					"伝統を受け継ぐには、手順の意味を問い、変えるか残すかを自分で考えることが必要だ。",
+					"伝統は変わり続けるものなので、時代に合わなくなった手順は思い切って改めるべきだ。",
+					"手順の意味がわからないうちは、昔からのやり方を変えずに守り続けるのが最も安全だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tradition is the work of people who have thought, each time, about what to change and what to keep, and for that one asks what each step is for. 今の時代に合わないから is named as a way of not thinking. Keeping things without knowing why is criticised too, as carrying an empty form. Not every reason can be found, as the step noted as 理由はわからない shows.",
+					"ja": "何のための手順かを問い、「何を変え、何を残すのかを、そのつど引き受けて考えてきた人々の営み」が伝統だと述べている。「今の時代に合わないから」と改めるのは、考える手間を省いた態度だとしている。意味を知らずに守ることも、形だけを運び続けることになると批判している。また、「すべての理由がわかるわけではない」と認めているので、すべてを明らかにする必要があるという主張でもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0012",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ある奨学金の選考委員を、もう十年以上務めている。毎年二百人近い応募者から、五人を選ぶ。書類で絞り、面接をして点をつけると、上の三人はたいてい誰の目にも明らかだ。難しいのはその下で、五番目と六番目の差は、百点満点で一点にも満たない。面接の順番が違っていれば入れ替わったかもしれない。正直に言えば、その程度の差である。\n\n一昨年、かつての奨学生から手紙が届いた。研究者として就職が決まったという。うれしく読み進めるうちに、「努力は必ず報われると、あのとき知りました」という一文で目が止まった。彼は、五番目に選ばれた人だった。並外れた努力をしてきたことは、私もよく知っている。だが、私は六番目の人の顔も覚えていた。同じ日に、__あの人は何を知ったことになるのだろうか__。\n\n努力が報われたと喜ぶのは、少しも悪いことではない。ただ、その言葉は、裏を返せば、報われなかった人は努力が足りなかったのだという意味にもなる。言った本人に、そのつもりがなくてもである。\n\nこの話をすると、同僚の委員は顔をしかめた。「運で決まるなどと言ったら、誰も努力しなくなりますよ」。もっともな心配だが、私はそうは思わない。二百人の中で六番目までに残るのは、運だけではとうてい無理だ。努力は、いわば、くじを引ける場所まで人を連れていってくれる。しかし、当たり外れまでは決められない。この二つを分けて考えれば、努力の値打ちは少しも下がらない。むしろ、外れを引いた人が、自分の努力まで外れだったと思わずに済む。\n\nそこで、昨年の選考から、最後まで残って選ばれなかった人への通知を改めた。「慎重に審査した結果」という決まり文句をやめ、選ばれた人との間に確かな差は見いだせなかったと、はっきり書くことにしたのである。選考の権威に傷が付くという反対もあったが、事実なのだからと押し切った。\n\nその通知を受け取った一人が、今年、再び応募してきた。面接で理由を尋ねると、「差はなかったと書いてありましたから」と答えた。運の働きを認めることは、人を投げやりにさせるとは限らない。もう一度引いてみよう、という気にさせることもあるのだ。努力の力だけを語る言葉は、勝った人の耳には心地よい。だが、負けた人に次の一歩を促すことは、それだけでは難しいのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0012-1",
+				"stem": "__あの人は何を知ったことになるのだろうか__とあるが、筆者はどのようなことを心配しているのか。",
+				"choices": [
+					"努力では上回っていたのに選ばれず、五番目の人を恨んだのではないかということ",
+					"差がほとんどなかったのに、努力が足りなかったと受け止めたのではないかということ",
+					"面接の順番のせいで落とされたと知って、選考に不信感を抱いたのではないかということ",
+					"選ばれなかった理由を知らされず、次に何をすればよいか迷ったのではないかということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If the chosen one learned that effort is always rewarded, the one who just missed out would have to conclude that their effort was too small, although the two were nearly equal. That the order of interviews may have mattered is the writer's own reflection, not something the applicant was told. The text does not say that the sixth put in more effort or bore a grudge, and the trouble lies in the lesson drawn from the result, not in a missing explanation of what to do next.",
+					"ja": "五番目の人が「努力は必ず報われる」と知ったのなら、差のほとんどなかった六番目の人は、自分の努力が足りなかったと知ったことになってしまう。次の段落でも、このことを説明している。面接の順番の話は筆者自身の考えで、本人が知らされたわけではない。六番目の人の努力が上回っていたとも、五番目の人を恨んだとも述べていない。問題にしているのは結果から引き出される教訓で、次に何をすればよいかの説明がなかったことではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0012-2",
+				"stem": "同僚の心配に対して、筆者はどのように考えているか。",
+				"choices": [
+					"努力の結果は運で決まってしまうので、努力を勧めすぎないほうがよい。",
+					"努力を続けていれば、いつかは運も味方してくれるので、必ず報われる。",
+					"努力しなければ運が働くところまで行けないので、努力の価値は変わらない。",
+					"努力する人は運を気にしないので、事実を話しても影響はない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Effort takes a person to the place where the lot is drawn, so it keeps its worth even though it cannot decide the draw. The writer does not advise against effort. That effort will surely be rewarded in the end is the idea in the letter which the writer questions. Nothing is said about hard-working people not caring about luck; the writer's point is that effort and luck should be kept apart.",
+					"ja": "努力は「くじを引ける場所まで」人を連れていくもので、当たり外れは決められなくても、その値打ちは下がらないと述べている。努力を勧めないほうがよいとは述べていない。努力すれば必ず報われるというのは、筆者が疑問を感じた手紙の言葉に近い。努力する人が運を気にしないという話はなく、筆者は努力と運を分けて考えようと言っているのである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0012-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"結果には運も関わると認めることが、報われなかった人の力になる。",
+					"結果が運に左右されることのないように、選考の方法を改めるべきだ。",
+					"努力は報われると伝えることが、人に次の挑戦を促す。",
+					"成功した人は、努力ではなく運のおかげだったと考えるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The new notice, which admitted that there was no clear difference, led one person to try again; recognising luck can encourage those who lost. The writer changed the wording of the notice, not the way of choosing. The effort of the successful is fully acknowledged, so it is not replaced by luck. That words about effort alone encourage a next step is what the last sentences doubt.",
+					"ja": "差がなかったと認めた通知をきっかけに、再び応募した人がいる。運の働きを認めることが、もう一度挑もうという気にさせるというのである。筆者が改めたのは通知の文面で、選考の方法ではない。成功した人の努力は十分に認めており、努力ではなく運だとは述べていない。努力の力だけを語る言葉では、負けた人に次の一歩を促すのは難しいとしている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0013",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "匿名の言葉は信用できない、という人がいる。名を名乗れないようなことなら、初めから言うべきではない。誰が書いたのかがわかるようにすれば、心ない言葉も減るはずだ、と。もっともな意見である。しかし、私はどこか引っかかるものを感じてきた。\n\n以前勤めていた会社の廊下に、小さな意見箱が置かれていた。ある日、そこに無署名の紙が入っていた。「裏の階段は三段目だけ高さが違い、荷物を持っていると危ない」。長年働く私たちが、誰一人気に留めていなかったことだった。書いたのは、おそらく、入って間もない人か、立場の弱い人だったのだろう。名前を書く決まりがあったら、__あの紙__は入れられなかったに違いない。しかも、誰の意見かがわからないおかげで、私たちは余計な気を回さずに、書かれている中身だけを話し合うことができた。\n\nでは、匿名のままで何の問題もないのかといえば、そうではない。同じ箱に、「課長の態度が不愉快だ」とだけ書かれた紙が入っていたこともある。どの課長の、どんな態度なのか。確かめたくても、相手がわからない。課長たちは、弁解も反省もできないまま、しばらくの間、部下の顔色をうかがっていた。階段の紙とこの紙とを分けたものは、名前ではない。どちらにも名前はないのだ。違うのは、受け取った側に、応じるすべが残されているかどうかである。階段は直せる。だが、あの一行に対しては、何をすることもできなかった。\n\nこう考えると、__名前の有無は、思われているほど大きな分かれ目ではない__。本名で書かれていても、言い放ったきり、どんな問いかけにも応じない言葉がある。反対に、仮の名前しか知らなくても、同じ場に居続け、問われれば答え、誤りを指摘されれば改める人の言葉は、十分に信用できる。私は、古い農機具の修理について語り合うネット上の集まりに長く加わっているが、最も頼りにされている人の本名を、誰も知らない。それで困ったことは一度もない。\n\n言葉の責任とは、署名を添えることではなく、相手が応じられるようにしておくことだと私は思う。事情があって名乗れない人に、無理に名乗らせる必要はない。ただ、名乗らずに何かを言うときには、顔も知らない相手が、それを読んだ後に何をすればよいのかを、一度思い浮かべてみたい。それが少しも浮かばないのなら、その言葉は、誰かに宛てたものではなく、自分の気を晴らすためのものだったということになる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0013-1",
+				"stem": "__あの紙__について、筆者はどのように述べているか。",
+				"choices": [
+					"書いた人の立場を考えて、社員たちは名前を尋ねないことにした。",
+					"書いた人がわからなかったために、すぐには信用されなかった。",
+					"書いた人が名乗っていれば、もっと早く階段が直されたはずだ。",
+					"書いた人がわからないからこそ、中身が検討された。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A rule to sign would have kept the note from being written, and not knowing the writer let everyone discuss only what it said. That anonymous words are not trusted is the general view quoted at the start; this note was taken up. The writer says that a name would have meant no note at all, not a quicker repair, and there is no word of the staff agreeing not to ask.",
+					"ja": "名前を書く決まりがあれば入れられなかったはずで、しかも誰の意見かわからないおかげで、中身だけを話し合えたと述べている。匿名の言葉は信用できないというのは、冒頭で紹介した人の意見で、この紙は取り上げられている。名乗らせれば紙そのものが入れられなかったというのだから、早く直されたというのは逆である。名前を尋ねないことにしたとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0013-2",
+				"stem": "__名前の有無は、思われているほど大きな分かれ目ではない__と筆者が考えるのはなぜか。",
+				"choices": [
+					"専門的な内容なら、名前がなくても誤りかどうかを判断できるから",
+					"信用できるかどうかは、問いかけに応じる姿勢で決まるから",
+					"仮の名前であっても、調べれば書いた人を知ることができるから",
+					"本名を出させても、心ない言葉を書く人の数は変わらないから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer sets those who sign and then answer nothing against those who go by a made-up name but stay, reply and correct themselves. Whether the number of cruel words would change is not examined; that it would fall is the opinion quoted at the start. Nobody knows the real name of the trusted member, and the trust comes from the way that person responds, not from the technical subject.",
+					"ja": "本名で書いても問いかけに応じない言葉がある一方、仮の名前でも、問われれば答え、誤りを改める人は信用できると述べている。心ない言葉の数が変わるかどうかは検討しておらず、減るはずだというのは冒頭の意見である。農機具の集まりでは、誰も本名を知らない。その人が信用されるのは、応じ方が誠実だからで、内容が専門的だからではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0013-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"名乗らずに言うときも、相手が応じられる言葉にするべきだ。",
+					"名乗らなければ言えないことは、初めから言わないほうがよい。",
+					"名乗れない人の声を守るために、匿名の場をもっと増やすべきだ。",
+					"名乗らない人の言葉は、書かれた中身だけで判断するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Responsibility lies in leaving the other person a way to respond, whether or not one gives a name. That one should keep quiet if one cannot sign is the view the writer has doubts about. The writer accepts that some people cannot give their names but does not call for more anonymous places. Looking at the content alone was a good effect in the case of the stairs, not the conclusion, which is addressed to the person who speaks.",
+					"ja": "言葉の責任は署名ではなく、相手が応じられるようにしておくことにあり、名乗らないときほど、読んだ相手が何をすればよいかを考えるべきだと述べている。名乗れないなら言うなというのは、筆者が疑問を感じている意見である。名乗れない人への理解は示しているが、匿名の場を増やせとは述べていない。中身だけで話し合えたのは階段の例のよい点であり、結論は、読む側ではなく言う側に向けられている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0014",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校で物理を教えていると、毎年のように同じ光景に出会う。振り子を使って重力の強さを求める実験をさせると、9.6だの10.1だのという値が出る。すると生徒は、教科書に載っている9.8という数字を見て、「失敗しました」と報告に来るのだ。中には、合わない測定値をこっそり消してくる者もいる。\n\n私は、消した値を元に戻させ、代わりにこう書かせることにしている。「9.6。ただし、上下に0.3ほどの幅がある」。生徒は不満そうな顔をする。幅があると書くのは、自信がないと白状するようなものだと感じるからだろう。しかし、__これは白状などではない__。自分の使った糸と時計でどこまでが言え、どこからが言えないのかを、きちんと調べた者だけが書ける一行なのだ。むしろ、幅の付いていない「9.6」のほうが頼りない。どの程度信じてよいのか、受け取る側には見当もつかないからである。\n\n教室の外でも事情は似ている。専門家が「可能性は高いが、断定はできない」と言えば歯切れが悪いと思われ、「絶対に大丈夫だ」と言い切る人のほうに耳が傾けられる。だが、言い切れるのは、よく知っているからとは限らない。よく調べていないからこそ言い切れるという場合もあるのだ。\n\nとはいえ、不確かだと言いさえすれば誠実だというわけでもない。厄介なのは、不確かさが逆の方向に使われるときである。「まだ完全に証明されたわけではない」という言葉は、しばしば、何もしないことの言い訳にされる。けれども、幅があるということは、何もわからないということではない。9.6に0.3の幅があるのなら、値が5や20でないことは、もう十分にわかっているのだ。堤防の高さを決めるにせよ、薬を使うかどうかを決めるにせよ、私たちが頼りにしてきたのは、多くの場合、そういう幅のある確かさだった。\n\nだから、科学の話を聞くときに、「それは確かなのですか」と問うだけでは足りない。確かか不確かか、二つに一つの答えを迫れば、返ってくるのは、無理な断言か、頼りない口ごもりかのどちらかになってしまう。尋ねるべきなのは、どのくらい確かなのか、そして、何が見つかればその考えを改めるのか、ということだ。この問いに答えられる人の「まだわからない」は、答えられない人の「間違いない」よりも、ずっと当てになるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0014-1",
+				"stem": "__これは白状などではない__とあるが、どういうことか。",
+				"choices": [
+					"幅を書いた生徒も、実際には自分の測定値に強い自信を持っているということ",
+					"幅を書かせるのは、測定値を消した生徒に反省させるためではないということ",
+					"幅を書けるのは、自信がないからではなく、言える範囲を確かめたからだということ",
+					"教科書の値と違っていても、実験の手順そのものは少しも間違っていなかったということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "これ is the line with the range. The student feels that it admits a lack of confidence, but the writer says that it can be written only by someone who has checked what can and cannot be said. That differing from the textbook is not a failure fits the writer's attitude, but it is not what this sentence says about the range. Making students regret having erased values is not mentioned, and the students are unhappy about writing the range, not secretly confident.",
+					"ja": "「これ」は幅を付けた一行を指す。生徒は自信のなさを認めるようなものだと感じるが、筆者は、どこまでが言えるかをきちんと調べた者だけが書けるものだと述べている。教科書の値と違っても失敗ではないという考えは筆者の態度に合うが、ここで問題にしているのは手順の正しさではなく、幅を書くことの意味である。反省させるという目的には触れていない。生徒は幅を書くことに不満そうにしており、実は自信があるとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0014-2",
+				"stem": "不確かさが「逆の方向に使われる」とは、どういうことか。",
+				"choices": [
+					"専門家が断定を避けてばかりいるために、人々の信頼をかえって失ってしまうこと",
+					"完全にはわからないことを口実に、すでにわかっていることまで生かそうとしないこと",
+					"まだ証明されていないことを、確かめられた事実であるかのように言い切ってしまうこと",
+					"幅のある値しか得られていないのに、それを頼りに重大な決定を下してしまうこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "まだ完全に証明されたわけではない is used as an excuse for doing nothing, although much is already known (the value is certainly not 5 or 20). Stating the unproved as fact is the opposite fault, dealt with in the paragraph before. That cautious experts are thought evasive also belongs there. Relying on values with a range is something the writer accepts: we have always done so with embankments and medicines.",
+					"ja": "「まだ完全に証明されたわけではない」という言葉が、何もしないことの言い訳にされ、値が5や20でないというような、もうわかっていることまで無視されることを指す。証明されていないことを言い切るのは、前の段落で述べた反対側の問題である。断定を避ける専門家が歯切れが悪いと思われるというのも、前の段落の内容である。幅のある値を頼りに決めることは、堤防や薬の例のように、筆者が認めていることである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0014-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"科学の話は、どの程度確かで、どうなれば改められるのかを問いながら聞くべきだ。",
+					"専門家は、聞く人が迷わないように、できるだけはっきりと言い切るべきだ。",
+					"科学の話には不確かさが付き物なので、完全に証明されるまでは判断に使うべきではない。",
+					"わからないことをわからないと認める人こそ、どんなときも信頼できる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph says what to ask: how certain it is, and what would make one change one's mind. Waiting for full proof is the excuse criticised in paragraph 4. Clear-cut statements are what a yes-or-no question forces out of people, and the writer calls them 無理な断言. Admitting ignorance is not enough in itself (不確かだと言いさえすれば誠実だというわけでもない); it counts when the person can answer those questions.",
+					"ja": "最後の段落で、どのくらい確かなのか、何が見つかれば考えを改めるのかを尋ねるべきだと述べている。完全に証明されるまで待つというのは、第四段落で言い訳として批判している態度である。はっきり言い切ることは「無理な断言」につながるとしている。また、「不確かだと言いさえすれば誠実だというわけでもない」とあり、わからないと認める人がいつでも信頼できるとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0015",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "都会に暮らす友人が、持ち物をほとんど手放した。車も自転車も工具も、必要になれば携帯電話で借りられる。部屋は広くなり、修理の心配も置き場の悩みも消えたという。年に数回しか使わない物を、一軒に一つずつ抱え込むのは、確かに無駄が多い。所有から共有へ、という流れは理にかなっている。私も初めはそう考え、さっそく駅前の貸し自転車を使い始めた。\n\nある朝、借りた自転車のペダルから、こつこつと妙な音がした。気にはなったが、駅に着けば返すだけだ。翌朝は別の一台を選び、それきり忘れてしまった。あの音は、私の前に乗った人も、後に乗った人も聞いたはずである。おそらく皆、私と同じように、黙って次の人へ回したのだろう。自分の自転車なら、その日のうちにしゃがみ込んで、音の出どころを探していたに違いない。\n\n私が手放したのは、自転車だけではなかったのだ。物の調子に耳を澄まし、具合が悪ければ手当てをする。そういう持ち主の役目も、一緒に手放していた。業者が見回っているのだから構わない、と言う人もいるだろう。しかし、何百台もある中の一台の小さな異変に真っ先に気づけるのは、そのとき乗っている人である。\n\nでは、所有に戻ればよいのか。そうとも思わない。私の生まれた集落には、もちつきの臼（注）が一つあり、十数軒で使い回していた。臼のそばの木箱には帳面が入っていて、「縁にささくれ。削っておいた」「雨の日は乾きが悪い。急いで片付けないこと」などと、使った家の者が書き付けてある。誰の物でもないはずの臼に対して、借りた人が皆、持ち主の顔をしていたのである。\n\n今の共有の多くは、面倒を引き受けずに済むことを売り物にしている。使う便利さだけを取り出し、世話は料金に含めてしまう。だが、世話をするのがいつも自分以外の誰かであるなら、それは持ち主が大勢になったのではない。一人もいなくなったのである。あのペダルがいつまでも直らなかったとしても、不思議はない。\n\n共有とは、所有をやめることではなく、持ち主の役目を分け持つことだ。私は今も貸し自転車に乗っている。ただ、おかしな音がしたら、返すときに一言、故障の欄に書き込むことにした。三十秒もかからない。その三十秒の分だけは、あの自転車も私の物なのだと思っている。\n\n（注）臼：もちをつくときに、蒸した米を入れる道具"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0015-1",
+				"stem": "貸し自転車の妙な音の話で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"業者の見回りが行き届かず、危険な自転車がそのまま貸し出されている。",
+					"毎日違う自転車に乗っていると、小さな異変には気づきにくくなる。",
+					"大勢の人が使う物は、個人が所有する物に比べて、どうしても傷むのが早い。",
+					"借りて使う物だと、具合が悪くても自分で何とかしようとしなくなる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer heard the noise, returned the bicycle and forgot about it, but would have looked into it at once on a bicycle of their own: with a borrowed thing the owner's part is dropped. Whether shared things wear out sooner is not discussed. The company's rounds are mentioned only as what others would say, and the riders are supposed to have noticed the noise and passed the bicycle on.",
+					"ja": "筆者は音に気づきながらそのまま返し、忘れてしまった。自分の自転車ならすぐに調べたはずで、借りた物では持ち主の役目を手放してしまうことを示している。早く傷むかどうかは述べていない。業者の見回りは、構わないと言う人の考えとして挙げただけで、不十分だと批判してはいない。乗った人たちは、異変に気づかなかったのではなく、気づいても黙って次の人へ回したのだろうと述べている。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0015-2",
+				"stem": "集落の臼は、どのような例として挙げられているか。",
+				"choices": [
+					"共有の物でも、使う人が皆、持ち主のように世話をしていた例",
+					"少人数で共有したので、誰が管理するかを決めずに済んだ例",
+					"皆で共有していたはずの物が、いつの間にか一軒の物になっていた例",
+					"決まりを細かく書いておいたので、共有する物が長持ちした例"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Everyone who borrowed the mortar mended it and left notes for the next user: they behaved like owners (持ち主の顔をしていた). The notebook held remarks by the users, not rules laid down in advance. The writer does not put it down to the small number of houses, and 持ち主の顔 means that all took care of it, not that one house took it over.",
+					"ja": "使った家の者が縁を削ったり、次の人のために書き付けを残したりしており、借りた人が皆「持ち主の顔をしていた」例である。帳面にあるのは使った人の書き込みで、前もって定めた決まりではない。軒数が少ないからうまくいったとも述べていない。「持ち主の顔」とは、皆が世話をしていたということで、一軒の物になったという意味ではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0015-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"共有を広げるために、使う人の手間をさらに減らすべきだ。",
+					"きちんと世話を続けられる数にまで、所有する物を減らすべきだ。",
+					"物を共有するなら、世話をする役目も使う人が分け合うべきだ。",
+					"共有は物への愛着を失わせるので、所有する暮らしに戻るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "共有とは…持ち主の役目を分け持つことだ is the conclusion, and the writer acts on it by reporting faults. Owning fewer things is what the friend did, not the writer's advice. Going back to owning is put as a question and turned down. Sparing users all trouble is what today's services sell and what the writer criticises.",
+					"ja": "「共有とは、所有をやめることではなく、持ち主の役目を分け持つことだ」というのが結論で、筆者自身も故障の欄に書き込むことで実行している。持ち物を減らしたのは友人で、筆者がそれを勧めているのではない。所有に戻ればよいのかという問いには、そうとも思わないと答えている。使う人の手間を省くことは、筆者が批判している今の共有の売り物である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0016",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "木工教室を開いて十五年になる。教え始めた頃、私は口数の多い先生だった。のこぎりが少しでも傾けば、すぐに「もっと立てて」と声をかける。おかげで、生徒の作る椅子は、どれも初めからそれなりの形になった。ところが、教室を離れた人に会うと、家では何も作っていないと言う。先生がそばにいないと不安で、と笑うのである。\n\nそこで、口を出すのをやめ、待つことにした。教えすぎるな、自分で気づくまで待て、とは世間でもよく言われる。私はその言葉に従い、生徒が困っていても、腕を組んで黙っていた。すると今度は、教室に来なくなる人が増えた。やめていく一人が、帰り際にこう言った。「聞けば教えてくださるのは、わかっていました。でも、何を聞けばいいのかがわからなかったんです」。\n\n__この言葉はこたえた__。私は待っているつもりで、放っておいただけだったのだ。待つという言葉には、どこか懐の深い響きがある。だからこそ用心しなければならない。手を出さないだけなら、何も考えなくてもできる。相手は今どこでつまずいているのか。あと一歩で気づくのか、それとも、まるで違うほうを向いているのか。それを見ていない人は、待っているのではない。ただ、そこに居合わせているだけである。\n\n今の私は、のこぎりの音を聞き、削りくずの形を見ながら、教室の中を歩いている。木目に逆らって板を削っている人がいても、そうとは言わない。かといって、黙って通り過ぎもしない。__「さっき削った面と、手触りを比べてみてください」__とだけ言う。どこに目を向ければよいかは教え、そこに何があるかは言わないのである。それで気づけば、その発見は本人のものになる。気づかなければ、まだ早かったのだから、今度はためらわずに手本を見せる。\n\n教えることと待つことは、とかく反対のもののように語られる。教えるのは待てないからで、待つのは教えないことだ、というように。しかし、口を出しすぎて失敗し、黙りすぎて失敗した私には、二つの失敗は同じものだったように思える。どちらのときも、私は自分がどう振る舞うかばかりを考えて、目の前の人の手元を見ていなかった。見ていなければ、教える言葉は早すぎるか遅すぎるかになるし、待つ時間は、ただの空白になる。教えるべきか、待つべきか。その答えは、教える側の信念の中にではなく、相手の手元にあるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0016-1",
+				"stem": "__この言葉はこたえた__とあるが、なぜか。",
+				"choices": [
+					"生徒の質問に、きちんと答えてこなかったことを責められたから",
+					"生徒がどこで困っているのかを、見ていなかったことを思い知らされたから",
+					"自分で気づくまで待つという考えが、生徒には理解されないと知ったから",
+					"口を出しすぎたせいで、生徒が質問しにくくなっていたと気づいたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The student did not even know what to ask, and the writer, arms folded, had not noticed: he had thought he was waiting but had only left them alone. The student says that he would have answered if asked, so his answers are not at issue. The writer does not blame the student for not understanding the idea of waiting; he sees that he himself was not really waiting. At that time he had stopped speaking up, so talking too much was not the trouble.",
+					"ja": "生徒は何を聞けばよいのかさえわからずにいたのに、筆者はそれに気づかず、待っているつもりで放っておいただけだった。生徒は「聞けば教えてくださるのは、わかっていました」と言っているので、質問への答え方を責めているのではない。筆者が悟ったのは、待つ考えが理解されないことではなく、自分が本当には待っていなかったことである。この頃の筆者は黙っていたので、口を出しすぎたことが原因でもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0016-2",
+				"stem": "筆者が__「さっき削った面と、手触りを比べてみてください」__と言うのは、何のためか。",
+				"choices": [
+					"ほかの面に移る前に、削り残した所がないか確かめてもらうため",
+					"失敗したことを責めずに、もう一度やり直してもらうため",
+					"目を向ける所だけを示して、本人に問題を見つけてもらうため",
+					"言葉で説明するよりも先に、正しい手本を見てもらうため"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The next sentence explains it: the writer tells the student where to look but not what is there, so that the discovery is the student's own. The remark is about planing against the grain, not about spots left unplaned. A model is shown only if the student does not notice. The aim is for the student to notice, not simply to do the work over again.",
+					"ja": "直後に、どこに目を向ければよいかは教え、そこに何があるかは言わないとあり、気づけばその発見は本人のものになると述べている。木目に逆らって削っていることに気づかせるための言葉で、削り残しを確かめさせるためではない。手本を見せるのは、それでも気づかなかった場合である。ただやり直させることが目的なのでもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0016-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"教えるか待つかは、相手の様子をよく見て決めるべきだ。",
+					"教えることと待つことは、相反するので両立しない。",
+					"教えることを控え、相手が自分で気づくまで待つべきだ。",
+					"生徒が質問しなくても済むように、教える側から先に説明するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The answer to whether to teach or wait lies not in the teacher's convictions but in the learner's hands, that is, in what one sees there. Keeping quiet and waiting is what the writer tried, and people left. Explaining before anyone asks is close to the writer's first way of teaching, which left people unable to work alone; the student's remark showed that he had not been watching, not that he should have explained first. That teaching and waiting are opposites is the common view the writer questions; both rest on watching the other person.",
+					"ja": "教えるべきか待つべきかの答えは、教える側の信念ではなく相手の手元にある、つまり、相手をよく見て決めるべきだと述べている。黙って待つことは、筆者が試して失敗したやり方である。先に説明するのは、口を出しすぎて失敗した初めの頃のやり方に近い。やめていく生徒の言葉から筆者が学んだのも、先に説明すべきだったということではなく、相手を見ていなかったということである。教えることと待つことが反対のものだというのは、筆者が疑問を示している世間の見方である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0017",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小学一年生の甥を連れて、川へ行った。甥は足元の石を拾っては、水に投げ込んでいる。大きい石、平たい石、ときには枝。三十分たっても飽きる様子がない。手持ちぶさたになった私は、つい声をかけた。「水の上で何回跳ねるか、数えてみようか」。石の選び方も、低く投げるこつも教えてやった。甥は初めこそ夢中になったが、三回がどうしても四回にならないとわかると、「もう帰る」と言って石を捨てた。数え始めてから、十分とたっていなかった。\n\nよかれと思ってしたことが、なぜ遊びを終わらせてしまったのか。それまでの三十分、甥の投げる石には成功も失敗もなかった。大きな音がすれば面白いし、音もなく沈めば、それもまた面白い。ところが、回数という目当てができたとたん、四回に届かない石はすべて失敗になった。私は遊びを豊かにしたつもりで、__失敗のしようがなかったところに、失敗を持ち込んだ__のである。\n\n近頃、目的のない時間が大切だという話をよく聞く。ぼんやりしているときにこそ、よい発想が浮かぶ。無駄な寄り道が、後になって仕事に生きる。近くの図書館には、何もせずに座っていてよい部屋ができた。結構なことだと思う。ただ、部屋を出るときには、そこで過ごして何が得られたかを、用紙に書かなければならないという。私は甥の石を思い出した。何も得られなかった人の一時間は、用紙を前にしたとたん、失敗した一時間に変わってしまうだろう。\n\n無駄の効用を説く人は、効率ばかりを求める世の中から、無駄を守ろうとしているのだと思う。だが、「役に立つのだから無駄も認めよう」という言い方は、役に立つかどうかで時間の値打ちを量るという、当の相手の物差しをそっくり受け入れている。それでは、守ろうとしているものを、守る手つきで壊すことになりかねない。\n\nでは、目的のない時間にはどんな値打ちがあるのか。そう問われると、答えに困る。何かを挙げれば、それがまた目的になってしまうからだ。ただ、こうは言える。目的があるとき、私たちは石を、よく跳ねる石と跳ねない石とに分けて見る。目的がなければ、石は一つ一つ違う重さや冷たさを持って、手の中にある。物であれ人であれ、何かの手段としてではなく出会える時間は、一日のうちにそう多くはない。\n\n先日、甥がまた川へ行きたいと言った。私は少し離れた所に腰を下ろし、今度は黙っていた。何が面白いのかと尋ねたくなるのをこらえるのに、ずいぶん骨が折れた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0017-1",
+				"stem": "__失敗のしようがなかったところに、失敗を持ち込んだ__とは、どういうことか。",
+				"choices": [
+					"上手に投げてみせたために、甥が自分の失敗を恥じるようになった。",
+					"口を出しすぎたために、甥が自分で工夫する機会を失ってしまった。",
+					"難しいこつを教えたために、甥が自信をなくしてしまった。",
+					"数を目当てにさせたために、結果に良しあしが生まれてしまった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Before the counting any stone was interesting; once four skips became the aim, every stone short of it was a failure. The text says that the aim created failures, not that the technique was too hard or that confidence was lost. Losing the chance to find things out for himself is a plausible complaint about adults, but not the one made here, and the writer is not said to have shown off a good throw.",
+					"ja": "数えるまではどんな石も面白かったのに、回数という目当てができて、届かない石がすべて失敗になったと述べている。問題にしているのは目当てができたことで、こつが難しくて自信をなくしたとは述べていない。自分で工夫する機会を失ったという話も出てこない。筆者は投げるこつを教えたが、手本を見せて甥に恥ずかしい思いをさせたとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0017-2",
+				"stem": "図書館の部屋の例で、筆者が問題だと感じているのはどのような点か。",
+				"choices": [
+					"用紙に書くことが多く、部屋で休む時間が短くなってしまう点",
+					"自由な時間に成果を求めることで、自由な時間ではなくしている点",
+					"利用者が何もせずに時間を過ごし、本を読もうとしない点",
+					"有意義に過ごした人もそうでない人も、同じように扱われる点"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The form asks what was gained, so an hour of doing nothing is judged by results, like the skipping stones. How people are treated according to what they write is not mentioned. A room for doing nothing is called 結構なこと, so not reading is no fault in the writer's eyes, and the trouble lies in what the form asks, not in how long it takes to fill in.",
+					"ja": "何が得られたかを用紙に書かせるので、何もしなくてよいはずの時間が成果で評価され、何も得られなければ失敗になってしまう。書いた内容によって利用者の扱いがどうなるかは述べていない。何もせずにいてよい部屋ができたことは「結構なこと」だとしており、本を読まないことを問題にしているのではない。用紙については、尋ねている内容が問題なのであって、書く量や時間には触れていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0017-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"目的のない時間を役に立つという理由で守ろうとすると、かえって損なうおそれがある。",
+					"目的のない時間は、後で思いがけない形で役に立つので、大切にしたほうがよい。",
+					"目的のない時間の値打ちは言葉にできないので、人に勧めるべきではない。",
+					"目的のない時間を楽しめるのは子どものうちだけなので、邪魔してはいけない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Defending useless time because it is useful accepts the very measure that threatens it, and so risks destroying what one wants to protect. That it turns out useful later is the common argument the writer examines and rejects. The writer finds the value hard to put into words but does describe it and does not say one should not recommend such time. The nephew is an example; the writer speaks of 私たち, not of children only.",
+					"ja": "「役に立つのだから」という理由で無駄を守ろうとすると、役に立つかどうかという相手の物差しを受け入れ、守りたいものを壊しかねないと述べている。後で役に立つから大切だというのは、筆者が取り上げて疑っている考えである。値打ちを言葉にするのは難しいとしながらも説明を試みており、人に勧めるべきではないとは述べていない。甥の話は例であって、「私たち」とあるように子どもだけの話ではない。"
+				}
+			}
+		]
+	}
+]

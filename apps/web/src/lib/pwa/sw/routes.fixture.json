@@ -624,6 +624,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/collocation-packs",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/component-packs",
 		"access": "public"
 	},
@@ -676,11 +680,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/collocations",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/compounds",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/entries/{id}/examples",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/families",
 		"access": "user"
 	},
 	{
@@ -700,6 +712,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/sayings",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
@@ -708,7 +724,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/exam-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/exam-packs/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/export/cards/{ticket}",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/family-packs",
 		"access": "public"
 	},
 	{
@@ -1028,6 +1056,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/phrasebooks",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/phrasebooks/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/pitch-packs",
 		"access": "public"
 	},
@@ -1081,6 +1117,14 @@
 	},
 	{
 		"pattern": "GET /api/safety/warnings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/saying-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/sayings",
 		"access": "user"
 	},
 	{
@@ -1644,6 +1688,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/drills/collocations/words",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/drills/conjugation/words",
 		"access": "user"
 	},
@@ -1689,6 +1737,14 @@
 	},
 	{
 		"pattern": "POST /api/events/batch",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/exam-packs/words",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/exams/tutor",
 		"access": "user"
 	},
 	{
@@ -1893,6 +1949,10 @@
 	},
 	{
 		"pattern": "POST /api/reader/comprehension/judge",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/explain",
 		"access": "user"
 	},
 	{

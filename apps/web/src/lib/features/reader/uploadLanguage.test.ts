@@ -7,10 +7,13 @@ describe('initialUploadLanguage', () => {
 		expect(initialUploadLanguage('ja')).toBe('ja');
 		expect(initialUploadLanguage('de')).toBe('de');
 		expect(initialUploadLanguage('de-AT')).toBe('de');
+		expect(initialUploadLanguage('en-GB')).toBe('en');
+		expect(initialUploadLanguage('it')).toBe('it');
+		expect(initialUploadLanguage('fr')).toBe('fr');
 	});
 
 	it('otherwise detects from the file', () => {
-		expect(initialUploadLanguage('en')).toBe('');
+		expect(initialUploadLanguage('nl')).toBe('');
 		expect(initialUploadLanguage(null)).toBe('');
 	});
 });

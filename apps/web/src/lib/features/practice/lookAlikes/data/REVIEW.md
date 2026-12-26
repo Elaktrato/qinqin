@@ -3,7 +3,7 @@
 `look-alikes-zh.json` (53 sets, 125 characters: 26 for both scripts, 16 simplified only, 11 traditional only) and
 `look-alikes-ja.json` (56 sets, 132 characters: 17 kana sets, 2 kana/kanji sets, 37 kanji sets) were written for
 qinqin and **reviewed by agents acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the
-`attribution` says so). Licence: CC BY 4.0 (`NOTICE`). The owner reviews them later (owner decision, 2026-11-26).
+`attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`). The owner reviews them later (owner decision, 2026-11-26).
 
 ## How the sets were made
 

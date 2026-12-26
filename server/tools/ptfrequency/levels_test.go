@@ -19,8 +19,9 @@ import (
 )
 
 const (
-	sampleFrequency  = "testdata/golden/" + idFrequency
+	sampleFrequency  = "testdata/golden/pt-frequency"
 	samplePlacements = "testdata/levels-placements.tsv"
+	sampleKeys       = "testdata/level-keys.tsv"
 	levelsGold       = "testdata/golden-levels"
 )
 
@@ -31,7 +32,7 @@ func buildLevelsSample(t *testing.T, placements string, extra ...string) (string
 	out := t.TempDir()
 	var log bytes.Buffer
 	args := append([]string{"levels", "--words", "testdata/pt-words", "--frequency", sampleFrequency, "--placements", placements,
-		"--brazilian", "testdata/brazilian.tsv", "--b1", "4", "--b2", "3", "--version", "test", "--out", out}, extra...)
+		"--brazilian", "testdata/brazilian.tsv", "--keys", sampleKeys, "--b1", "4", "--b2", "3", "--version", "test", "--out", out}, extra...)
 	if err := run(args, &log); err != nil {
 		t.Fatalf("levels: %v\n%s", err, log.String())
 	}
@@ -42,7 +43,7 @@ func buildLevelsSample(t *testing.T, placements string, extra ...string) (string
 // for file (LICENSE apart), and its manifest says the levels are estimated.
 func TestLevelsGolden(t *testing.T) {
 	out, _ := buildLevelsSample(t, samplePlacements)
-	for _, rel := range []string{"REPORT-levels.md", idLevels + "/manifest.json", idLevels + "/levels.json", idLevels + "/ATTRIBUTION.md"} {
+	for _, rel := range []string{"REPORT-levels.md", portuguese.levelsPack + "/manifest.json", portuguese.levelsPack + "/levels.json", portuguese.levelsPack + "/ATTRIBUTION.md"} {
 		got, err := os.ReadFile(filepath.Join(out, rel))
 		if err != nil {
 			t.Fatal(err)
@@ -66,11 +67,11 @@ func TestLevelsGolden(t *testing.T) {
 			t.Errorf("%s differs from the golden file (go test ./tools/ptfrequency -update after a deliberate change):\n%s", rel, got)
 		}
 	}
-	b, err := os.ReadFile(filepath.Join(out, idLevels, "LICENSE"))
+	b, err := os.ReadFile(filepath.Join(out, portuguese.levelsPack, "LICENSE"))
 	if err != nil || !strings.Contains(string(b), "Attribution-ShareAlike 4.0 International") {
 		t.Errorf("LICENSE: %v", err)
 	}
-	p, err := pack.LoadPack(filepath.Join(out, idLevels))
+	p, err := pack.LoadPack(filepath.Join(out, portuguese.levelsPack))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +87,7 @@ func TestLevelsGolden(t *testing.T) {
 // levelWords reads the built levels.json as level name -> forms, in order.
 func levelWords(t *testing.T, dir string) map[string][]string {
 	t.Helper()
-	f, err := os.ReadFile(filepath.Join(dir, idLevels, "levels.json"))
+	f, err := os.ReadFile(filepath.Join(dir, portuguese.levelsPack, "levels.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -180,7 +181,8 @@ func TestLevelsNeverBrazilian(t *testing.T) {
 
 // The level decks: with pt-words and pt-levels installed, the server's level
 // import (unchanged) gives a Portuguese scheme whose levels hold the pt-words
-// entries, every form resolved; colher (verb and noun) is one card.
+// entries, every form resolved; colher (verb and noun) is one card, the
+// noun level-keys.tsv names (without the key the server takes the verb).
 func TestLevelsImport(t *testing.T) {
 	out, _ := buildLevelsSample(t, samplePlacements, "--b2", "6")
 	sqlDB := dbtest.Open(t)
@@ -192,7 +194,7 @@ func TestLevelsImport(t *testing.T) {
 	if _, err := dict.ImportLexicon(ctx, sqlDB, &p); err != nil {
 		t.Fatal(err)
 	}
-	lp, err := pack.LoadPack(filepath.Join(out, idLevels))
+	lp, err := pack.LoadPack(filepath.Join(out, portuguese.levelsPack))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +209,7 @@ func TestLevelsImport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(schemes) != 1 || schemes[0].Language != "pt" || schemes[0].Name != levelsName || schemes[0].Unit != "word" {
+	if len(schemes) != 1 || schemes[0].Language != "pt" || schemes[0].Name != portuguese.levelsName || schemes[0].Unit != "word" {
 		t.Fatalf("schemes %+v", schemes)
 	}
 	lx := lexicon.Store{DB: sqlDB}
@@ -230,7 +232,7 @@ func TestLevelsImport(t *testing.T) {
 		"≈ A1": {"autocarro|noun", "casa|noun", "comboio|noun", "não|adv", "que|pron"},
 		"≈ A2": {"fazer|verb", "pato|noun", "ótimo|adj"},
 		"≈ B1": {"ação|noun", "chamar|verb", "deixar|verb", "para|prep"},
-		"≈ B2": {"colher|verb", "dar|verb", "pacto|noun", "parar|verb", "rosa|noun", "ver|verb"},
+		"≈ B2": {"colher|noun", "dar|verb", "pacto|noun", "parar|verb", "rosa|noun", "ver|verb"},
 	}
 	for _, name := range levelDeckNames {
 		if !slices.Equal(got[name], want[name]) {
@@ -285,7 +287,7 @@ func TestLevelsBadInputs(t *testing.T) {
 	}
 	levelsRun := func(extra ...string) error {
 		args := append([]string{"levels", "--words", "testdata/pt-words", "--frequency", sampleFrequency, "--placements", samplePlacements,
-			"--brazilian", "testdata/brazilian.tsv", "--version", "v", "--out", t.TempDir()}, extra...)
+			"--brazilian", "testdata/brazilian.tsv", "--keys", sampleKeys, "--version", "v", "--out", t.TempDir()}, extra...)
 		return run(args, &bytes.Buffer{})
 	}
 	if err := levelsRun("--frequency", freq); err == nil || !strings.Contains(err.Error(), "not a pt-frequency pack") {
@@ -365,4 +367,67 @@ func FuzzFrequencyRows(f *testing.F) {
 			}
 		}
 	})
+}
+
+// TestLevelKeys: a form level-keys.tsv names goes into levels.json with its
+// entry key (colher the spoon, not the verb), the others with none; a key
+// pt-words lacks, a key written as another form, a form named twice and a
+// short line are refused.
+func TestLevelKeys(t *testing.T) {
+	out, report := buildLevelsSample(t, samplePlacements)
+	data, err := os.ReadFile(filepath.Join(out, portuguese.levelsPack, "levels.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), `{"form":"colher","reading":"","key":"colher|noun"}`) {
+		t.Errorf("colher has no key:\n%s", data)
+	}
+	if strings.Count(string(data), `"key"`) != 1 {
+		t.Errorf("only colher names a key:\n%s", data)
+	}
+	if !strings.Contains(report, "entries naming their word by key (level-keys.tsv): 1") {
+		t.Errorf("report: %s", report)
+	}
+	for name, body := range map[string]string{
+		"no such key":  "colher\tcolher|adjective\tx\n",
+		"another form": "casa\tcolher|noun\tx\n",
+		"named twice":  "colher\tcolher|noun\tx\ncolher\tcolher|verb\ty\n",
+		"two columns":  "colher\tcolher|noun\n",
+	} {
+		path := filepath.Join(t.TempDir(), "keys.tsv")
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		args := []string{"levels", "--words", "testdata/pt-words", "--frequency", sampleFrequency, "--placements", samplePlacements,
+			"--brazilian", "testdata/brazilian.tsv", "--keys", path, "--version", "v", "--out", t.TempDir()}
+		if err := run(args, &bytes.Buffer{}); err == nil {
+			t.Errorf("%s: no error", name)
+		}
+	}
+}
+
+// TestCommittedLevelKeys: the committed level-keys.tsv files read against
+// their header rules (the words pack is not in git, so a key's word is
+// checked when the pack is built).
+func TestCommittedLevelKeys(t *testing.T) {
+	for _, path := range []string{"level-keys.tsv", "es/level-keys.tsv"} {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		seen := map[string]bool{}
+		for n, line := range strings.Split(strings.TrimRight(string(data), "\n"), "\n") {
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			cols := strings.Split(line, "\t")
+			if len(cols) != 3 || !strings.HasPrefix(cols[1], cols[0]+"|") || seen[cols[0]] {
+				t.Errorf("%s:%d: %q: want a form once, its key (form|pos) and a reason", path, n+1, line)
+			}
+			seen[cols[0]] = true
+		}
+		if len(seen) == 0 {
+			t.Errorf("%s names no form", path)
+		}
+	}
 }

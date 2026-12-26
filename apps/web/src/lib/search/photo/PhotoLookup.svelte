@@ -10,9 +10,10 @@
 	import { importText } from '#lib/api/library.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { bookPhotoStore, deviceIndexedDB } from '#lib/features/reader/bookPhotos.ts';
 	import { bookHref } from '#lib/features/reader/route.ts';
+	import PhotoPick from '#lib/ui/PhotoPick.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import type { Box } from '#lib/recognize/box.ts';
@@ -51,8 +52,8 @@
 	let readSeq = 0;
 
 	let engine = $state<Engine>('offline');
-	// With the learner's AI switch off (Settings → Features) only the offline reader is offered.
-	const ai = $derived(aiOn(session.features.list));
+	// Without AI (the switch off or no AI key, aiReady) only the offline reader is offered.
+	const ai = $derived(aiReady(session));
 	$effect(() => {
 		if (!ai) engine = 'offline';
 	});
@@ -202,18 +203,8 @@
 			<Notice title={t('search.photo.offlineTitle')} text={t('search.photo.offlineText')} />
 		{/if}
 		{#if pickError}<p class="error" role="alert">{pickError}</p>{/if}
-		<!-- Two inputs: with `capture` a phone's chooser opens the camera only, so the picker is its own button. In the
-	     Android app both go through the WebView's file chooser (the system camera app, the system picker): no camera
-	     permission of the app's own. A desktop browser ignores `capture`. -->
-		<div class="picks">
-			<label class="pick primary">
-				<span class="face">{t('search.photo.take')}</span>
-				<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange={onPick} />
-			</label>
-			<label class="pick">
-				<span class="face">{t('search.photo.choose')}</span>
-				<input type="file" accept="image/jpeg,image/png,image/webp" onchange={onPick} />
-			</label>
+		<div class="photo-pick">
+			<PhotoPick takeLabel={t('search.photo.take')} chooseLabel={t('search.photo.choose')} {onPick} />
 		</div>
 		<p class="hint">{t('search.photo.privacy')}</p>
 	{:else if step === 'frame' || step === 'reading'}
@@ -321,50 +312,8 @@
 		color: var(--readable-bad);
 	}
 
-	/* The two photo buttons look like the library's (Take a photo the one primary); the native input stays
-	   reachable for keyboards and screen readers. */
-	.picks {
-		display: grid;
-		gap: var(--space-2);
+	.photo-pick {
 		max-width: 26rem;
-	}
-
-	.pick {
-		position: relative;
-		display: block;
-	}
-
-	.pick .face {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: var(--control-secondary);
-		padding: 0 var(--space-4);
-		border: var(--outline-width) solid var(--line);
-		border-radius: var(--radius-button);
-		color: var(--text);
-		font-weight: var(--weight-strong);
-		cursor: pointer;
-	}
-
-	.pick.primary .face {
-		min-height: var(--control-primary);
-		border-color: transparent;
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-
-	.pick input {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		overflow: hidden;
-	}
-
-	.pick:focus-within .face {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
 	}
 
 	.frame {

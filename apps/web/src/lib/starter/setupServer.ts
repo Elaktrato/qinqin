@@ -1,5 +1,6 @@
 // Setup's server step (SetupServer.svelte): which languages start picked, which meaning languages apply to a choice,
 // and what the choice takes on disk.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { SeedMeaning, ServerLanguages } from '#lib/api/adminSetup.ts';
 
 /** The study languages picked at first when the server offers them (else the first one offered). */
@@ -16,7 +17,7 @@ export function defaultServerLanguages(
 	const offered = offer.languages.map((l) => l.code);
 	let languages = FIRST_PICKS.filter((c) => offered.includes(c));
 	if (languages.length === 0 && offered.length > 0) languages = [offered[0]];
-	const app = appLanguage.toLowerCase().split('-')[0];
+	const app = primaryLanguage(appLanguage);
 	const meanings = meaningsFor(offer, languages)
 		.filter((m) => m.code === app)
 		.map((m) => m.code);
@@ -45,4 +46,9 @@ export function seedSize(
 		total += Math.round(m.bytes * share);
 	}
 	return total;
+}
+
+/** byLabel: the items sorted by their label in the interface language (Chinese, German, Japanese…), not by code. */
+export function byLabel<T>(items: readonly T[], label: (item: T) => string, locale: string): T[] {
+	return [...items].sort((a, b) => label(a).localeCompare(label(b), locale, { sensitivity: 'base' }));
 }

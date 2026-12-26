@@ -62,6 +62,6 @@ re-deriving its value from its source of truth, never to match an implementation
 
 ## Data and licences
 
-Code is MIT, project content CC BY 4.0 ([`LICENSING.md`](LICENSING.md)). New data needs a clear licence and an entry
+Code is AGPL-3.0-or-later, project content CC BY-SA 4.0, and a contribution is accepted under the same terms ([`LICENSING.md`](LICENSING.md)). New data needs a clear licence and an entry
 in [`docs/sources.md`](docs/sources.md); data with an unclear or restrictive licence stays local and is never
 committed.

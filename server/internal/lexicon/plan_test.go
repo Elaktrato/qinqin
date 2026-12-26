@@ -88,6 +88,13 @@ func plan(t *testing.T, sqlDB *sql.DB, query string, args ...any) string {
 	return strings.Join(lines, "; ")
 }
 
+// languageIndex reports whether plan walks entries by language: the
+// (language, kind, key) index or the ranked one (idx_entries_rank).
+func languageIndex(plan string) bool {
+	return strings.Contains(plan, "SEARCH e USING INDEX sqlite_autoindex_entries_1") ||
+		strings.Contains(plan, "SEARCH e USING INDEX idx_entries_rank")
+}
+
 // keyArgs is n IN-list values followed by extra.
 func keyArgs(n int, extra ...any) []any {
 	var args []any
@@ -138,7 +145,7 @@ func TestMatchQueriesUseTheTextIndexes(t *testing.T) {
 			"old ByReading": {fmt.Sprintf(oldByReadingQuery, in), append([]any{"ja"}, keyArgs(n)...)},
 			"old Best":      {oldBestQuery, []any{"ja", "word", "f1"}},
 		} {
-			if got := plan(t, sqlDB, q.query, q.args...); !strings.Contains(got, "sqlite_autoindex_entries_1") {
+			if got := plan(t, sqlDB, q.query, q.args...); !languageIndex(got) {
 				t.Errorf("control %s plan = %q, want the language index (setup no longer discriminates)", name, got)
 			}
 		}
@@ -169,8 +176,12 @@ func TestSearchTiersUseTheTextIndexes(t *testing.T) {
 					t.Errorf("analyzed=%v form tier plan = %q", analyzed, got)
 				}
 			case "gloss":
-				if !strings.Contains(got, "SEARCH s USING INDEX idx_senses_entry") {
-					t.Errorf("analyzed=%v gloss tier plan = %q, want senses by entry index", analyzed, got)
+				// A short text walks the entries best ranked first and
+				// stops at its LIMIT: no sort of every match (only of one
+				// entry's senses, the last term of the order).
+				if !strings.Contains(got, "SEARCH e USING INDEX idx_entries_rank") || !strings.Contains(got, "SEARCH s USING INDEX idx_senses_entry") ||
+					strings.Contains(got, "USE TEMP B-TREE FOR ORDER BY") {
+					t.Errorf("analyzed=%v gloss tier plan = %q, want the ranked entries and senses by entry index, unsorted", analyzed, got)
 				}
 			default:
 				if !strings.HasPrefix(got, "SEARCH r USING INDEX idx_readings_plain") || !strings.Contains(got, "SEARCH e USING INTEGER PRIMARY KEY") {
@@ -181,9 +192,19 @@ func TestSearchTiersUseTheTextIndexes(t *testing.T) {
 			// language-index trap on this database.
 			if !analyzed && (i == 2 || i == 3) {
 				old := strings.Replace(tr.query, "CROSS JOIN", "JOIN", 1)
-				if got := plan(t, sqlDB, old+` LIMIT ?`, append(tr.args, 50)...); !strings.Contains(got, "sqlite_autoindex_entries_1") {
+				if got := plan(t, sqlDB, old+` LIMIT ?`, append(tr.args, 50)...); !languageIndex(got) {
 					t.Errorf("control %s tier plan = %q, want the language index (setup no longer discriminates)", tierNames[i], got)
 				}
+			}
+		}
+		// A short text of caseless letters reads only the senses the gloss
+		// index's terms name, whatever the size of the language.
+		for _, text := range []string{"好", "사람"} {
+			tiers := searchTiers(SearchQuery{Lang: "ja"}, text, "", "")
+			gloss := tiers[len(tiers)-1]
+			got := plan(t, sqlDB, gloss.query+` LIMIT ?`, append(gloss.args, 50)...)
+			if !strings.Contains(got, "sense_glosses_fts VIRTUAL TABLE") || !strings.Contains(got, "SEARCH e USING INTEGER PRIMARY KEY") {
+				t.Errorf("analyzed=%v gloss tier of %s plan = %q, want the index's candidates", analyzed, text, got)
 			}
 		}
 		// Scheme-filtered: no child or entry table is scanned; the

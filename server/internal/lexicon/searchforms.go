@@ -12,7 +12,9 @@ import (
 )
 
 // SourceForm is the Source of a search hit found because the query is one
-// of its inflected forms (the form index; lemmasFirst).
+// of its inflected forms: the form index's words of a variant-only query
+// (lemmasFirst) and the words the lookup reads the query as a form of, by
+// its lemma rules or form index (the search handler, contract 290).
 const SourceForm = "form"
 
 // lemmasFirst puts first, in a language with a live form index
@@ -20,7 +22,9 @@ const SourceForm = "form"
 // query is written as an entry whose every meaning only points at another
 // word (VariantOnly, #835): acabo, "(Brazil) nonstandard form of acabado",
 // is also the present 1st person singular of acabar, which is what a learner
-// typing acabo looks for. hits are Search's, best first; the query's own
+// typing acabo looks for. So does a query that is no entry's written form at
+// all (#207, new-learner test: comí and hablábamos find comer and hablar,
+// before the prefix hits cómic and comida). hits are Search's, best first; the query's own
 // written hits (those with a form whose key is the query's) keep their
 // order, those with a meaning of their own first, then the words of the
 // index (Source SourceForm), each an entry with a form whose key is the
@@ -28,25 +32,26 @@ const SourceForm = "form"
 // level) with a sense of its part of speech (or none with any) and a meaning
 // of its own, in the index's order, then the variant-only hits, then the
 // rest in their order, also those found before an own hit (a fold of the
-// query ranked above another of its spellings: acabô before ACABO). A query whose
-// written hits all have a meaning of their own, or that the index does not
-// know, keeps its hits. The device's search has no form index and keeps its
+// query ranked above another of its spellings: acabô before ACABO). A query
+// with written hits that all have a meaning of their own, or that the index
+// does not know, keeps its hits. The device's search has no form index and keeps its
 // order.
 func (s Store) lemmasFirst(ctx context.Context, q SearchQuery, hits []SearchHit) ([]SearchHit, error) {
 	text := strings.TrimSpace(q.Text)
 	q.Lang = strings.ToLower(q.Lang)
-	if q.Kind == "character" || !lemmaforms.Live(q.Lang) {
+	if text == "" || q.Kind == "character" || !lemmaforms.Live(q.Lang) {
 		return hits, nil
 	}
 	key := lemmaforms.Key(q.Lang, text)
 	own := func(h SearchHit) bool {
 		return h.Source == "written" && slices.ContainsFunc(h.Entry.Forms, func(f Form) bool { return lemmaforms.Key(q.Lang, f.Text) == key })
 	}
-	variant := false
+	variant, anyOwn := false, false
 	for _, h := range hits {
 		variant = variant || own(h) && VariantOnly(h.Entry)
+		anyOwn = anyOwn || own(h)
 	}
-	if !variant {
+	if anyOwn && !variant {
 		return hits, nil
 	}
 	byKey, err := lemmaforms.ByKeys(ctx, s.DB, q.Lang, []string{key})

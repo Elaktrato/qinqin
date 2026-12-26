@@ -32,7 +32,7 @@ type packFiles struct {
 // of the descriptors reaches them.
 func openPack(full loadRequest, share bool) (*packFiles, error) {
 	pf := &packFiles{paths: map[string]string{}}
-	names := []string{full.Model}
+	names := []string{full.Model, full.Vits}
 	if full.Voices != nil {
 		names = append(names, full.Voices.Female, full.Voices.Male)
 	}
@@ -72,7 +72,7 @@ func (r loadRequest) files() string {
 	if r.Voices != nil {
 		v = *r.Voices
 	}
-	return fmt.Sprintf("%q %q %q %q", r.Model, v.Female, v.Male, r.Dict)
+	return fmt.Sprintf("%q %q %q %q %q", r.Model, v.Female, v.Male, r.Dict, r.Vits)
 }
 
 // errNotShared is a pack file whose mode cannot be widened.

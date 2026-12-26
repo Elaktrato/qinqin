@@ -1,0 +1,946 @@
+[
+	{
+		"id": "n1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、絵画の修復を仕事とする人が書いた文章である。\n\n修復の仕事をしていると、「元どおりに直せるものですか」とよく尋ねられる。私の答えはいつも同じで、__元どおりにはなりません__、というものだ。すると相手は、たいてい少しがっかりした顔をする。\n\n百年前に描かれた絵は、描かれたその日から今日まで、絶えず変わり続けてきた。絵の具の色はあせ、表面のニス（注）は黄ばみ、細かなひびが走る。では、どの時点を「元」と呼べばよいのか。描き上げられた瞬間だろうか。しかし、その姿を見た人はもういないし、時とともに色が落ち着いていくことを、画家が見越していた可能性もある。「元どおり」という言葉は、考えれば考えるほど、何を指しているのかわからなくなる。\n\n若いころの私は、そんなことを気にもかけなかった。絵の具が剥がれ落ちた部分があれば、周囲の筆づかいをまね、どこを直したのか自分でもわからないほどに仕上げる。それが腕の見せどころだと思っていた。ある日、仕上げたばかりの絵を師匠に見せると、師匠は長いことそれを眺めてから、「うまい。__だから困る__」と言った。\n\nその意味がわかったのは、ずっと後のことだ。ある古い絵を調べていて、その画家の特徴だとされてきた力強い線が、実は後の時代の修復者が描き足したものだと判明したのである。その人も、きっと腕がよかったのだろう。悪意があったとも思えない。だが、その巧みさのせいで、人々は長い間、画家のものではない線に画家の個性を見ていたことになる。\n\n今の私は、欠けた部分を補うとき、離れて見れば絵になじみ、近づいて見れば補ったことがわかるように色を置く。使う材料も、後で取り除けるものに限っている。もっとよい方法が見つかったとき、あるいは私の判断が誤りだとわかったときに、次の人がやり直せるようにするためだ。\n\nそう話すと、「自信がないのですね」と笑われることがある。そうかもしれない。しかし、自分が最後の一人だと思って絵に向かう人と、長い列の途中にいる一人だと思って向かう人とでは、筆の運び方が違ってくるはずだ。絵は私よりも前からあり、私よりも後まで残る。私にできるのは、絵がたどる長い時間のほんの一部を預かり、できるだけ余計なものを加えずに、次の人へ手渡すことだけなのだ。\n\n（注）ニス：表面を保護するために塗る透明な塗料"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0002-1",
+				"stem": "筆者が、__元どおりにはなりません__と答えるのはなぜか。",
+				"choices": [
+					"どれほど技術が高くても、直した部分は見分けがついてしまうから",
+					"画家が色の変化を計算して描いたことが、調査で明らかになっているから",
+					"絵が描かれた当時と同じ材料は、今では手に入らないから",
+					"絵は変化し続けており、どの状態が元の姿か決められないから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Paragraph 2 asks which moment counts as the original, as the painting has never stopped changing. Materials of the period are not mentioned. That the painter foresaw the change is only a possibility (可能性もある), not something shown by research. The writer could once make repairs nobody could spot, so the idea that repairs always show (見分けがついてしまう) is contradicted.",
+					"ja": "第二段落で、絵は変わり続けており、どの時点を「元」と呼べばよいかわからないと述べている。材料が手に入らないという話はない。画家が色の変化を見越していたことは可能性にすぎない。若いころの筆者は、どこを直したかわからないほどに仕上げていたので、見分けがついてしまうというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0002-2",
+				"stem": "__だから困る__とあるが、師匠はなぜそう言ったと筆者は理解しているか。",
+				"choices": [
+					"同じ技術を持っていない人には、後になって直すことができなくなるから",
+					"修復者の個性が強く出て、絵の雰囲気が変わってしまうから",
+					"補った部分が、画家自身の筆だと誤解されるおそれがあるから",
+					"仕上がりにこだわりすぎると、修復に時間がかかってしまうから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer understood it on finding that a skilful restorer's line had been taken for the painter's own style. The trouble is that the repair cannot be told apart, not that it stands out or changes the mood. Time spent is not mentioned, and later repair depends on materials that can be removed, not on others having the same skill.",
+					"ja": "修復者の線が画家の特徴だと信じられてきた例を知って、筆者は師匠の言葉の意味を理解した。巧みすぎると区別がつかなくなるのが問題である。個性が目立って雰囲気が変わることとは逆である。かかる時間については述べていない。後で直せるかどうかは材料の問題として書かれており、技術の有無ではない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0002-3",
+				"stem": "修復について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"後の人が見直せるようにしながら、作品を次の時代に引き継ぐべきだ。",
+					"後の人がやり直さずに済むように、最善の状態に仕上げるべきだ。",
+					"画家の意図を読み取り、描かれた当時の姿に近づけるべきだ。",
+					"欠けた部分には手を加えず、作品を自然の変化に任せるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer uses removable materials so that the next person can redo the work, and sees the job as looking after the painting for a while and handing it on. Finishing it once and for all is the attitude of someone who thinks they are the last. The writer does fill in missing parts, only visibly, and doubts that a return to an original state means anything.",
+					"ja": "後の人がやり直せるように補い、次の人へ手渡すと述べている。やり直さずに済むように仕上げるのは、「自分が最後の一人だ」と考える人の態度である。筆者は欠けた部分を補っているので、手を加えないという考えではない。描かれた当時の姿に戻すことには、疑問を示している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "十五年もふたを閉じたままだったピアノを、娘が弾きたいと言い出した。紹介された調律師は六十過ぎの小柄な人で、しばらく鍵盤をたたいてから、「よく眠っていましたね」と笑った。\n\n作業は二時間余り続いた。同じ音を何度も繰り返す響きが気になって、私はとうとう部屋をのぞきに行き、見当違いなことを尋ねた。「頭の中にある正しい音に、一つずつ合わせていくのですか」。調律をする人なら、聞いた音の高さを即座に言い当てる耳を持っているに違いない。そう思い込んでいたのである。\n\n調律師は首を振った。「そんな耳はありません。私が聴いているのは、音ではなくて、音と音の間です」。\n\nそう言って、二つの音を同時に鳴らし、消えていくのを待つ。言われたとおりに耳を澄ますと、響きの中に、ゆるやかな波のようなものがあった。二つの音が、完全に溶け合う関係からわずかに外れているときに生じる「うなり」だという。では、その波を消していくのが仕事なのか。そう聞くと、__また首を振られた__。\n\n二つの音を、うなりが全くなくなるまで合わせる。それを次々に繰り返していくと、一つ一つの響きは美しいのに、一回りして元の音に戻るところで、どうしてもずれが出てしまう。誰かが間違えたのではない。音とはそういうものなのだそうだ。昔は、そのずれを、めったに使わない音の組み合わせに押しつけることもあったらしい。今のピアノでは、ずれを細かく分けて、すべての音に少しずつ引き受けてもらう。だから、ほとんどの和音には、かすかなうなりがわざと残してある。「どこも完璧ではないから、どこから弾き始めても困らないんですよ」。\n\n私はそれまで、調和とは、ずれのない状態のことだと思っていた。ずれが見つかれば、どこかに誤りがあり、それを正せば済むのだと。しかし、この人の耳が確かめているのは、ずれがないことではなかった。残すべき分だけが残っているか、一か所に偏っていないか。それを、響きが消えるまで待って聴き分けているのだ。\n\n帰り際に、次はいつ頼めばよいかと聞くと、「弦はもう緩み始めていますから」と言って、半年後の日付を手帳に書き込んだ。その夜、娘がたどたどしく鳴らす音階に耳を澄ましてみたが、私にはうなりなど聞き取れなかった。ただ、どの音も少しずつ譲り合ってそこに並んでいるのだと思うと、聞き慣れたはずの音階が、前よりも奥行きのあるものに感じられた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0003-1",
+				"stem": "__また首を振られた__とあるが、なぜか。",
+				"choices": [
+					"うなりをすべてなくすことが、調律の目的ではないから",
+					"うなりは弦の古さが原因で、調律では消せないものだから",
+					"うなりではなく、一つ一つの音の高さを聴いているから",
+					"うなりを聴き分けるのは、調律師にとっても難しいから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next paragraph explains that removing the beats everywhere makes the tuning fail when one comes full circle, so some are left on purpose. The beats come from the relation between two notes, not from old strings. Listening to each note's own pitch is the writer's first mistaken idea, already denied, and the tuner does hear the beats and shows them to the writer.",
+					"ja": "次の段落で、うなりが全くなくなるように合わせていくと最後にずれが出るため、わざとうなりを残していると説明している。うなりは二つの音の関係から生じるもので、弦の古さが原因だとは述べていない。一つ一つの音の高さを聴いているというのは、筆者が初めに抱いていた思い込みで、すでに否定されている。調律師はうなりを筆者に聴かせており、聴き分けるのが難しいとは言っていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0003-2",
+				"stem": "今のピアノの調律では、避けられないずれをどのように扱っているか。",
+				"choices": [
+					"二つの音を丁寧に合わせることを繰り返して、取り除いている。",
+					"特定の所に集まらないように、全体に薄く行き渡らせている。",
+					"弾く曲に応じて、ずれを引き受ける音をその都度変えている。",
+					"めったに使わない音の組み合わせに、まとめて負わせている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The discrepancy is divided up finely and every note takes a little of it. Putting it all on combinations that are hardly used is what was sometimes done in the past. Matching two notes perfectly again and again is exactly what produces the discrepancy, and changing the tuning for each piece is not mentioned; the point is that one can start anywhere without trouble.",
+					"ja": "ずれを細かく分け、すべての音に少しずつ引き受けてもらうとある。めったに使わない組み合わせに押しつけるのは、昔行われることのあった方法である。二つの音を完全に合わせることを繰り返すと、ずれはなくなるどころか、最後に現れてしまう。曲に応じて調律を変えるという話はなく、どこから弾いても困らないようにしてあると述べている。"
+				}
+			},
+			{
+				"id": "n1-long-text-0003-3",
+				"stem": "調律師の仕事を通して、筆者は調和についてどのように考えるようになったか。",
+				"choices": [
+					"ずれの原因となった誤りを見つけ出し、正していった結果である。",
+					"正しい音の高さを知る人だけが、作り出すことのできるものである。",
+					"ずれのない響きを目指して、少しずつ近づいていく過程である。",
+					"取り除けないずれが、偏ることなく分け合われている状態である。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer comes to see that the tuner checks whether the right amount of discrepancy is left and whether it is evenly spread, and imagines the notes giving way to one another a little. That a discrepancy is an error to be put right is what the writer believed before. The tuner says they do not have an ear that names pitches, and a sound free of discrepancies is not the goal, so harmony is not a gradual approach to it.",
+					"ja": "調律師が確かめているのは、残すべき分だけのずれが、一か所に偏らずに残っているかどうかである。筆者は、どの音も少しずつ譲り合っていると受け止めている。ずれは誤りであり、正せば済むというのは、以前の考えである。調律師は、音の高さを言い当てる耳は持っていないと話している。ずれのない響きは目標ではないので、それに近づいていく過程だとも言えない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、商談や会議の通訳を仕事とする人が書いた文章である。\n\n通訳は話す仕事だと思われている。私自身、駆け出しのころはそう信じて疑わなかった。二つの言葉の間に空白が生まれるのは、自分の力が足りない証拠だ。そう考えて、誰かが話し終えると間を置かずに訳し、訳し終えればすぐに次の言葉を待ち構えた。\n\nある商談でのことだ。日本側が価格を示すと、相手の責任者は腕を組んだまま黙り込んだ。五秒、十秒。その静けさに最初に耐えられなくなったのは、私だった。訳し方が悪かったのかもしれないと思い、先ほどの説明を、言葉を換えてもう一度繰り返したのである。すると、相手は顔を上げ、値下げを求めてきた。商談はまとまったものの、帰り道、日本側の担当者に静かに言われた。「__あの十秒は、私たちのものだったんですよ__」\n\nすぐには意味が飲み込めなかった。しかし、後で録音を聞くと、私の声には確かに焦りがにじんでいた。頼まれもしない説明の繰り返しは、相手の耳に、売る側が不安になって言い訳を始めたように響いたのだろう。相手はただ、考えていただけかもしれない。考える時間も、それを黙って待つ姿勢も、双方の大切な発言だったのに、私はそこに自分の声をかぶせてしまったのだ。\n\nそれからは、誰も話していない時間に何が起きているかを見るようになった。ためらい、怒り、計算、相手への気遣い。沈黙にも中身がある。とはいえ、それを私が言葉にするわけにはいかない。「お怒りのようです」などと言えば、それはもう通訳ではなく、私の解釈である。私にできるのは、話し手が作った間を、同じ長さのまま、向かいに座る人に手渡すことだけだ。\n\nもちろん、黙ってさえいればよいというものでもない。訳が聞き取れなかったために生まれた沈黙なら、直ちに補わなければならない。考えている沈黙か、困っている沈黙か。それを見分けるには、言葉を聞くとき以上に、視線や手元に注意を払う必要がある。何もしていないように見える数秒の間、実は、私は最も忙しく働いているのである。\n\n先日、若い同僚に、よい通訳とはどんな通訳かと聞かれた。以前の私なら、速くて正確な通訳だと答えただろう。今なら、終わった後で「通訳がいたことを忘れていました」と言われる通訳だと答える。そのためには、言葉に通じているだけでは足りない。話すことと同じくらい、話さずにいることにも、技術が要るのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0004-1",
+				"stem": "__あの十秒は、私たちのものだったんですよ__という言葉で、担当者は何を言おうとしたのか。",
+				"choices": [
+					"価格を下げるかどうかを、自分たちだけで相談する時間が必要だった。",
+					"説明を補うのは、通訳ではなく自分たちがするべきことだった。",
+					"相手の反応を黙って待つことも、自分たちの交渉の一部だった。",
+					"気まずい沈黙を破る役目は、自分たちに任せてほしかった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer comes to see that waiting in silence was itself something the Japanese side was saying, and that it was spoiled by speaking over it. A private talk about the price is not mentioned. The other two both assume that somebody should have spoken during the ten seconds, more explanation or an end to the silence, while the point is that it should have been left alone.",
+					"ja": "筆者は後で、黙って待つ姿勢も「大切な発言」だったと理解している。つまり、沈黙を保つことが交渉の一部だったのである。価格について相談する時間が欲しかったという話はない。説明を補うのも、沈黙を破るのも、誰かがその十秒の間に話すべきだったという考えになり、黙って待つことに意味があったという趣旨と合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0004-2",
+				"stem": "話し合いの途中で沈黙が生まれたとき、今の筆者はどのようにしているか。",
+				"choices": [
+					"沈黙が長引かないように、直前の訳を別の言い方で繰り返す。",
+					"沈黙に込められた気持ちを読み取って、それを相手に言葉で伝える。",
+					"理由が何であっても、誰かが口を開くまで黙って待つ。",
+					"沈黙の理由を見極め、補う必要がなければそのままにしておく。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer watches eyes and hands to tell a thinking silence from a troubled one, adds something only when the interpretation was not caught, and otherwise passes the pause on as it is. Putting the feelings into words would be 私の解釈, not interpreting. Repeating in other words is the early mistake. Waiting whatever the reason is ruled out by 黙ってさえいればよいというものでもない.",
+					"ja": "視線や手元から、考えている沈黙か困っている沈黙かを見分け、訳が聞き取れなかった場合だけ補い、そうでなければ間をそのまま手渡している。込められた気持ちを言葉にすれば「私の解釈」になってしまうと述べている。別の言い方で繰り返すのは、若いころの失敗である。「黙ってさえいればよいというものでもない」とあるので、理由にかかわらず待つというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0004-3",
+				"stem": "筆者は、どのような通訳がよい通訳だと考えているか。",
+				"choices": [
+					"当事者どうしのやり取りを妨げず、存在を感じさせない通訳",
+					"言葉の知識に頼らず、表情や態度から意味を読み取る通訳",
+					"速く正確に訳し、会話に空白を生じさせない通訳",
+					"双方の本心をくみ取り、話し合いを合意へと導く通訳"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer's answer is an interpreter of whom people say that they forgot one was there. Fast and exact, with no gap, is the ideal of the writer's early days. Leading the talks to an agreement would put the interpreter in the foreground. Knowing the languages is said to be not enough on its own, which is not the same as not relying on it.",
+					"ja": "「通訳がいたことを忘れていました」と言われるのがよい通訳だと答えている。速く正確で空白を作らないというのは、以前の筆者の理想である。話し合いを合意へ導くのでは、通訳が前に出ることになる。言葉に通じている「だけでは足りない」と述べているのであって、言葉の知識に頼らなくてよいとは言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、金属部品の町工場を営む人が書いた文章である。\n\nうちの工場は、試作を専門にしている。大量に作り始める前の、世の中にまだ一つもない部品を、図面をもとに一個だけ作る仕事だ。一個で済むなら気楽だろうと言われるが、その一個を作るのに必要なことが、すべて図面に書いてあるとは限らない。\n\n跡を継いだばかりの頃、私の誇りは寸法の正確さだけだった。図面に示された寸法は、どれも百分の一ミリの狂いもなく仕上げる。ある機械メーカーに頼まれた部品も、そうやって丸三日かけて削り上げた。相手は出来栄えに感心してくれたが、請求書を見て顔を曇らせ、それきり注文は来なかった。落ち込む私に、父は慰めの言葉をかけるどころか、こう言った。「__全部を大事にするのは、何も聞いていないのと同じだ__」\n\n父のやり方は違っていた。図面を受け取ると、父は必ず相手に尋ねる。「どこなら狂ってもいいですか」。たいていの設計者は嫌な顔をする。狂ってよいところなどない、と言い返す人もいる。「どこが大事ですか」と聞けば角も立たないのに、と私は思っていた。だが父に言わせれば、それでは「全部です」という答えが返ってくるだけだ。狂ってもよいところを聞かれて初めて、人は自分の引いた線を一本ずつ疑い始めるのだという。\n\nその意味が腑に落ちたのは、昨年のことである。介護用の器具を開発している若い技術者が、厳しい寸法で埋め尽くされた図面を持ってきた。私が父の質問をそのまま口にすると、彼女は黙り込み、図面を抱えて帰ってしまった。怒らせたかと心配したが、四日後に届いた新しい図面では、厳しい寸法は、軸を通す穴の一か所だけになっていた。お年寄りが握る取っ手は、少し遊び（注）があるほうが手になじむと気づいた、と手紙が添えてあった。費用は、初めの図面どおりに作る場合の半分で済んだが、私にはそれ以上にうれしいことがあった。その部品が何のためにあるのかを、彼女と私が同じ言葉で語れるようになっていたのだ。\n\n試作とは、頭の中にあるものを形にして確かめる作業だと、一般には考えられている。間違いではない。しかし、その頭の中が初めからはっきりしていることは、まずない。何なら譲れて、何が譲れないのか。それを問い、問われるうちに、作ろうとしているものの輪郭が、設計した本人にもようやく見えてくる。\n\n図面どおりに削るだけなら、うちより速くて安い機械がいずれ現れるだろう。それでも、図面を挟んで嫌な顔をされる仕事は、当分なくならないと思っている。\n\n（注）遊び：ここでは、部品などに持たせたわずかなゆとり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0005-1",
+				"stem": "__全部を大事にするのは、何も聞いていないのと同じだ__とは、どういうことか。",
+				"choices": [
+					"どの部分も丁寧に仕上げなければ、相手の期待に応えたことにはならない。",
+					"どこに正確さが必要かを確かめないのでは、相手の求めを理解したことにならない。",
+					"費用がいくらかかるかを先に伝えなければ、相手に信用してもらえない。",
+					"図面の指示どおりに作るだけでは、自分の技術を高めることはできない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The father blames the writer for treating every dimension alike without finding out which ones mattered to the client. Finishing every part with care is exactly what the writer had done, and the client was lost. The writer's skill was not in doubt (the client admired the work), and the bill was the result of treating everything as essential; the father's advice is to ask about the part, not to announce the price.",
+					"ja": "どの寸法も同じように厳しく仕上げたのは、どこが本当に大切かを相手に確かめなかったからだ、と父は言っているのである。どの部分も丁寧に仕上げるのは、筆者がしたことそのもので、父はそれを批判している。相手は出来栄えに感心しており、技術を高められるかどうかは問題になっていない。高い請求額はすべてを厳しく仕上げた結果で、父は費用の伝え方を注意しているのではない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0005-2",
+				"stem": "父が「どこなら狂ってもいいですか」と尋ねるのは、何のためか。",
+				"choices": [
+					"設計者に、本当に必要な条件は何かを考え直させるため",
+					"設計者が、図面に誤った寸法を書いていないか確かめるため",
+					"設計者に、加工には狂いが付き物だと理解させるため",
+					"設計者の機嫌を損ねずに、大事な部分を聞き出すため"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Asked this way, people begin to doubt each line they have drawn, and so find out what is really needed. The workshop can work to a hundredth of a millimetre, so the question is not a plea to accept errors in machining. 疑い始める is about whether a tight dimension is needed, not about mistakes in the drawing. The question does annoy designers; the one that would not is どこが大事ですか.",
+					"ja": "そう聞かれて初めて、設計者は自分の引いた線を一本ずつ疑い、どの寸法が本当に必要かを考え始めるからである。筆者の工場は百分の一ミリの狂いもなく仕上げられるのだから、加工に狂いは付き物だと理解させるためではない。「疑い始める」とは、その厳しさが必要かどうかを考えることで、書き誤りを探すことではない。また、この質問に設計者はたいてい嫌な顔をする。角が立たないのは「どこが大事ですか」と聞くほうである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0005-3",
+				"stem": "試作という仕事について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"機械にはまねのできない精密さで、部品を仕上げていく仕事だ。",
+					"設計者の頭の中に完成しているものを、忠実に形にしていく仕事だ。",
+					"設計者に代わって図面の無駄を見つけ出し、費用を安く抑えていく仕事だ。",
+					"設計者とのやり取りを通して、作るべきものを明らかにしていく仕事だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "By asking and being asked what can be given up, even the designer comes to see what is being made. The writer says that what is in the designer's head is hardly ever clear at the start. The lower cost was welcome but mattered less than the shared understanding, and it was the designer who found what could be loosened. The writer expects machines to take over exact cutting; it is the talking over the drawing that will remain.",
+					"ja": "何を譲れるかを問い、問われるうちに、作ろうとしているものの輪郭が設計した本人にも見えてくる、と述べている。設計者の頭の中が初めからはっきりしていることはまずないとあるので、完成しているものを形にするというのは合わない。費用が下がったことより、同じ言葉で語れるようになったことのほうがうれしかったとあり、緩めてよいところを見つけたのも設計者自身である。図面どおりに削ることは、いずれ機械のほうが優れるだろうと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、植物園で働く人が書いた文章である。\n\n「今は何も咲いていないんですね」。温室の裏にある栽培場をのぞいた人は、たいていそう言って引き返していく。並んでいるのは、雑草にしか見えない小さな草の鉢ばかりだ。かつて近くの川岸に生えていた草だが、護岸工事（注）で居場所を失い、今ではこの植物園にしか残っていない。その世話を、私は二十年余り続けてきた。\n\n担当になった当初、この草は気難しかった。種をまいても、芽の出ない鉢のほうが多く、出たとしても時期がまちまちで、水やりの加減もつかめない。そこで私は、早くそろって芽を出し、勢いよく育った株を選んで、翌年はその種だけをまくことにした。それを繰り返すうちに、八割、九割と芽が出るようになり、鉢は棚に収まりきらないほどに増えた。__ようやくこの草がわかってきた__。そう思った。\n\nやがて川岸の一部が元の姿に戻され、草を帰す日が来た。三百粒をまくと、春先、見事に芽が出そろった。ところが四月の半ば、遅い霜が降り、一晩で残らず枯れてしまったのである。\n\n運が悪かったと慰めてくれる人もいた。だが、その川岸で四月に霜が降りるのは、珍しいことではない。昔の草は、それをどうやって乗り越えていたのか。前任者の栽培記録を開くと、川岸から採ってきたばかりの種は、春に二割、秋に一割、残りは翌年からその次の年にかけて、ばらばらに芽を出していた。足並みがそろわないのは、気難しいからではなかった。霜や大水で一度に全滅しないための、草なりの備えだったのだ。私はその備えを、出来の悪い鉢として、毎年せっせと捨てていたことになる。育てやすくなったのは、私の腕が上がったからというより、草のほうが鉢の暮らしに合うように変わったからだった。\n\n幸い、冷蔵庫の奥に、前任者の集めた種が一袋残っていた。今はそれをまき、芽が出なくても三年は待つ。土だけの鉢に水をやっていると、見学の子どもに「何を育てているの」と不思議がられる。まだわからない、と私は答える。\n\n手をかければ、生き物は手をかける側の都合に寄ってくる。だから、思いどおりに育ったときほど、疑ってみる必要がある。ここは草にとって、仮の住まいにすぎない。私が心がけているのは、この草を、私がいなくても困らない草のままにしておくことである。\n\n（注）護岸工事：川の岸をコンクリートなどで固める工事"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0006-1",
+				"stem": "__ようやくこの草がわかってきた__とあるが、筆者はなぜそう思ったのか。",
+				"choices": [
+					"川岸に戻しても、枯れずに育つという見通しが立ったから",
+					"前任者の記録を読み、正しい育て方を知ることができたから",
+					"芽の出る時期がそろわない理由を、突き止めることができたから",
+					"芽が安定して出るようになり、鉢の数も増えていったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "By sowing seed from the quickest plants the writer got 80 or 90 percent to come up and more pots than the shelves could hold. Why the seeds come up at different times became clear only after the frost, and the old records were read at that point too. A return to the river bank came later and is not mentioned here.",
+					"ja": "よく育つ株の種だけをまくうちに、八割、九割と芽が出て、鉢が棚に収まりきらないほど増えたからである。芽の出る時期がそろわない理由がわかったのも、前任者の記録を開いたのも、霜で草が枯れた後のことである。川岸に戻す話はこの時点ではまだ出ておらず、その見通しについても述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0006-2",
+				"stem": "筆者によると、川岸にまいた草が全滅したのはなぜか。",
+				"choices": [
+					"めったに霜の降りない川岸に、その年に限って運悪く遅い霜が降りたから",
+					"芽を出す力の弱い種を除かずに、すべて川岸にまいてしまったから",
+					"選んだ株の種ばかりをまき続けた結果、芽が一斉に出る草になっていたから",
+					"工事の影響が残り、川岸が草の育つ環境に戻っていなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "By keeping only plants that came up early and together, the writer had thrown away the spread in timing that protected the plant, so one frost killed them all. Frost in April is said to be nothing unusual there. The writer had removed the slow seeds, not left them in, and the bank had been restored; the text does not blame it.",
+					"ja": "早くそろって芽を出す株だけを残してきたため、芽の時期がばらばらであるという備えが失われ、一度の霜で枯れてしまった。その川岸で四月に霜が降りるのは「珍しいことではない」とある。筆者は芽の出にくいものを捨てていたのだから、弱い種を除かなかったというのは逆である。川岸は元の姿に戻されており、環境のせいだとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0006-3",
+				"stem": "植物の世話について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"育てる側の都合で、植物を変えてしまわないようにすべきだ。",
+					"人が手をかけることをやめ、植物が育つままに任せるべきだ。",
+					"自然に帰しても枯れないように、霜に強い株を選んで増やすべきだ。",
+					"人の手で絶やさずに育てられるように、栽培の技術を高めるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer warns that living things drift towards what suits the one who tends them, and wants the plant to stay one that can do without the writer. Selecting for frost resistance would be the same kind of selection that went wrong. The writer still sows and waters, so care is not given up. The garden is only 仮の住まい, so growing the plant well there is not the goal.",
+					"ja": "手をかけると、生き物は「手をかける側の都合に寄ってくる」と述べ、筆者がいなくても困らない草のままにしておこうとしている。霜に強い株を選ぶことは、失敗の原因となった選び方と変わらない。筆者は今も種をまき、水をやっているので、手をかけるのをやめるのではない。植物園は「仮の住まい」であり、そこで上手に育て続けることが目標なのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、映画の字幕翻訳を仕事とする人が書いた文章である。\n\n字幕は、一秒につき四文字が目安だと言われる。五秒の台詞なら二十文字。俳優がどれほど早口でまくし立てても、観客が読める量は変わらない。だから、この仕事では、訳すことよりも捨てることのほうに頭を使う。そう説明すると、たいていの人は気の毒そうな顔をする。本当は全部伝えたいのでしょう、と。\n\n私も初めの数年はそう思っていた。駅で父と娘が別れる場面を訳したときのことだ。発車を待つホームで、父親は娘に向かってひっきりなしにしゃべる。向こうは雨らしい、傘は持ったか、昼は早めに食べろ、隣の席の人にはあいさつをしろ。私は一つでも多く詰め込もうと、削りに削って「雨だぞ　傘は？　昼は早めに　隣にあいさつ」という字幕を作った。情報の量でいえば、上出来のつもりだった。\n\n試写を見た先輩は、首をかしげて言った。「それで、__この人は何をしているの__」。質問の意味がわからず、傘や昼食の心配をしています、と私は答えた。先輩は黙ってもう一度その場面を映した。音を消して、である。父親は、娘の顔を見ていなかった。見ていたのは、ホームの時計だった。\n\nこの人は、別れの時を言葉で埋めて、少しでも先へ延ばそうとしているのだ。話の中身は、雨でも傘でも、実は何でもよかったのである。一晩考えた末に、私は「まだ三分ある」と書いた。原文のどこにもない台詞だった。\n\n原文にない言葉を作るのは、翻訳ではなく創作だ、と言う人もいる。__その批判はもっともだと思う__。父親は本当に娘の旅を案じていたのだ、と受け取る余地を、私は観客から奪ったのかもしれない。字数の制限さえなければ、私はすべてを訳し、判断は観客に任せていただろう。\n\nだが、すべてを訳せば判断せずに済むというのも、思い違いではないか。長い小説を訳す人も、一語ごとに何かを選び、何かを捨てている。ただ、言葉の量に紛れて、それが目立たないだけだ。二十文字の枠は、その選択を人目から隠すことを許さない。この人物は今、何をしているのか。それを自分で決めてからでなければ、一文字も書けないのである。\n\n制限に感謝している、などと言うつもりはない。あと五文字あれば、と思わない日はないのだ。それでも、捨てる言葉の前で立ち止まった時間の分だけ、私はあの父親のことをよく知っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0007-1",
+				"stem": "__この人は何をしているの__という問いで、先輩が伝えようとしたことは何か。",
+				"choices": [
+					"父親が話すことで何をしようとしているのかを、考えるべきだ。",
+					"父親の話した内容を、もっと短くわかりやすくまとめるべきだ。",
+					"父親が娘をどれほど心配しているかを、もっとはっきり表すべきだ。",
+					"父親が時計を見ていることを、字幕でも説明するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Shown the scene without sound, the writer saw that the father was filling the time to put off the parting; the point is what he is doing by talking. The writer had already taken the talk as worry, and that is what the senior colleague did not accept. The clock is the clue to his aim, not something to be described in the subtitle, and making the contents shorter still would leave the same misunderstanding.",
+					"ja": "音を消した場面を見て、筆者は、父親が話し続けることで別れを先に延ばそうとしていることに気づいた。話の内容ではなく、話すことで何をしているのかを考えよ、という問いだったのである。心配だと受け取るのは筆者の初めの答えで、先輩はそれに納得しなかった。時計は父親の気持ちを知る手がかりで、字幕で説明せよというのではない。内容をさらに短くまとめても、父親の意図を捉えていないことに変わりはない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0007-2",
+				"stem": "__その批判はもっともだと思う__とあるが、なぜか。",
+				"choices": [
+					"先輩の意見に従っただけで、自分では判断していなかったから",
+					"字数が足りないために、観客に必要な情報をいくつも落としてしまったから",
+					"観客が別の受け取り方をする可能性を、なくしたかもしれないから",
+					"父親が娘を心配していたことに、後になって気づいたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The next sentence gives the reason: by choosing one reading, the writer may have taken from the audience the room to believe that the father was really worried. The contents were dropped on purpose, as they could have been anything. That he was worried is only another possible reading (余地), not something found out later. The writer thought about it all night and decided alone.",
+					"ja": "直後で、父親は本当に娘の旅を案じていたのだと受け取る余地を、観客から奪ったのかもしれないと述べている。話の中身は何でもよかったと考えて捨てたので、必要な情報を落としたことを認めているのではない。父親が心配していたというのは、ありうる受け取り方の一つで、後で気づいた事実ではない。字幕は一晩考えて自分で決めたものである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0007-3",
+				"stem": "字数の制限について、筆者はどのように考えているか。",
+				"choices": [
+					"大切な情報を捨てさせるだけなので、できるだけ緩めるべきである。",
+					"観客が読む量を減らし、俳優の表情に集中できるようにする。",
+					"なくなれば、訳者は自分で判断をせずに訳せるようになる。",
+					"場面をどう捉えるかという判断から、訳者が逃げられないようにする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The narrow frame does not let the translator hide the choice; nothing can be written before deciding what the character is doing. That without limits no judgement would be needed is called a mistake (思い違い), since every translator chooses. The effect on the audience's attention is not discussed. The writer does wish for five more characters, but does not say that the limit only takes away or should be loosened.",
+					"ja": "字数の枠は選択を隠すことを許さず、人物が何をしているのかを決めなければ一文字も書けないと述べている。制限がなければ判断せずに済むというのは「思い違い」だとしており、長い文章を訳す人も常に選んでいる。観客が俳優の表情に集中できるという効果には触れていない。「あと五文字あれば」とは思うが、制限が情報を捨てさせるだけのものだとも、緩めるべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、郷土資料館に勤める人が書いた文章である。\n\n岬の灯台の倉庫から、古い日誌が四十冊余り見つかり、私の勤める資料館に運び込まれた。職員が家族とともに灯台に住み込んでいた時代のものである。荒れる海、孤独な暮らし、灯を守り抜く使命感。展示を任された私は、そんな言葉の並ぶページを探すつもりで、最初の一冊を開いた。\n\n期待は見事に裏切られた。並んでいるのは、日付、天候、風向き、点灯と消灯の時刻、霧の出ていた時間、それだけである。何週間分読み進めても、__人の気配がしなかった__。これでは展示にならない。それでも読むのをやめなかったのは、三月のある日の欄に「風弱し。二十三時十分、霧晴れる」とあり、その字だけがほかの日より乱れているのが、何となく気にかかったからだ。\n\n訳を知ったのは、それを書いた職員の娘さんに会ったときである。日付を告げると、彼女は「私の生まれた日です」と言った。霧で船が出せず、医者も呼べないまま、隣の部屋でお産が進んでいたのだという。父親は何度も外へ出て霧の具合を確かめ、戻っては湯を沸かしていたらしい。\n\n私は興奮した。ついに物語が見つかったのだ。この一行を大きく引き伸ばし、娘の誕生を待つ父の思い、とでも題を付ければ、見る人は胸を打たれるに違いない。そう話すと、娘さんは少し考えてから言った。「父は、書き忘れたわけではないと思います。あれは船のための帳面だと、いつも言っていましたから」\n\nその言葉を、私は何日も考え続けた。日誌を読むのは、霧の出方を調べ、海の安全に役立てようとする人々である。そこに自分の喜びや不安を書き込んでも、読む人の妨げにしかならない。彼に感情がなかったのでも、書く余裕がなかったのでもない。一生に一度の夜にさえ、彼はこの帳面が誰のためのものかを忘れなかったのだ。私が物足りなく思った四十冊は、__そうした慎み__によって書き続けられていたのである。\n\n展示では、そのページを大きくすることはしなかった。ほかの日のページと同じ大きさで並べ、娘さんの話は、少し離れた所に小さく添えた。気づかずに通り過ぎる人も多く、もったいないと同僚は言う。だが、書いた人が書かないと決めたことを、後から来た者が太い字で書き足してよいものだろうか。資料を読み解くとは、空白を物語で埋めることではなく、なぜそこが空白なのかを考えることだと、今の私は思っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0008-1",
+				"stem": "__人の気配がしなかった__とは、どういうことか。",
+				"choices": [
+					"一緒に住んでいた家族のことが、ごく短くしか書かれていなかった。",
+					"事務的な事柄ばかりで、書いた人の思いが読み取れなかった。",
+					"灯台を訪れる人がなく、寂しい暮らしだったことがわかった。",
+					"どのページも字が乱れていて、誰が書いたのかわからなかった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only dates, weather and times were listed, while the writer was looking for words about loneliness and duty. The writer is speaking of how the log reads, not of how many people visited. The handwriting stood out as untidy on one day in March. The family is not mentioned even briefly: それだけである closes the list of what was written.",
+					"ja": "日付や天候、時刻などが並ぶだけで、筆者が期待していた、孤独や使命感を語る言葉がなかったということである。日誌から受けた印象を述べたもので、灯台を訪れる人がいなかったという話ではない。字が乱れていたのは三月のある日だけである。書かれているのは「それだけである」とあり、家族のことには、一言も触れられていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0008-2",
+				"stem": "__そうした慎み__とは、どのようなことを指しているか。",
+				"choices": [
+					"つらい暮らしを嘆かず、家族の前で不安を見せずにいること",
+					"霧の観測に専念するため、日誌を書く時間を短くすること",
+					"日誌を使う人のことを考え、私的なことを書かないこと",
+					"後の時代に展示されることを考え、目立つ書き方を避けること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The keeper left out even the night his daughter was born because the log was for the ships and for the people who would use it. Nothing says that he hid his worries from his family or refused to complain about a hard life. The exhibition is the writer's concern; nothing says that the keeper foresaw one. The text says it was not that he had no time to write (書く余裕がなかったのでもない).",
+					"ja": "この帳面は船のためのものだと考え、娘が生まれた夜のことさえ書かなかった態度を指す。暮らしのつらさを嘆かなかったとも、家族に不安を隠していたとも述べていない。展示のことを考えているのは筆者で、日誌を書いた人が展示を予想していたとは書かれていない。「書く余裕がなかったのでもない」とあり、観測のために書く時間を惜しんだのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0008-3",
+				"stem": "記録を扱うことについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"書かれていないことについては、その理由を考えるべきだ。",
+					"書き手の家族の話を集め、記録の不十分な点を正すべきだ。",
+					"事実だけを並べた記録は、展示には使わないほうがよい。",
+					"書き手の隠れた思いを補い、見る人の心に届くように示すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last sentence says that reading a source means asking why there is a blank, not filling it with a story. Bringing out the father's feelings to move visitors was the writer's first plan, which was given up. The daughter's story is only added in small print at a distance, not used to correct the log. The writer did show the pages, so plain records are not kept out of the exhibition.",
+					"ja": "最後の文で、空白を物語で埋めるのではなく、なぜ空白なのかを考えることだと述べている。父の思いを補って見る人の胸を打とうとしたのは、筆者がやめた最初の計画である。娘さんの話は離れた所に小さく添えただけで、日誌の不十分な点を正すために使ってはいない。日誌のページは実際に展示しているので、事実だけの記録は使わないほうがよいとも考えていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、舞台照明を仕事とする人が書いた文章である。\n\n開演の時刻になり、客席の明かりが消えると、劇場は闇に包まれる。その数秒間が、私は一番好きだ。照明係のくせに暗いのが好きなのかと笑われるが、闇がなければ、光にも意味はない。真昼の野原で懐中電灯をつけても、誰も振り向きはしないだろう。\n\n駆け出しのころの私は、そのことがわかっていなかった。客に見えないものがあってはならないと考え、舞台の隅々にまで光を当てた。ある日の稽古の後、主演の老俳優に呼び止められた。「君の明かりは親切だね。__親切すぎて、客が迷子になる__」。褒められたのではないと気づくのに、少し時間がかかった。\n\n客席の一番後ろに座って見直し、ようやく合点がいった。主人公が、遠くに住む息子からの手紙を読んで黙り込む場面である。俳優の横顔も、壁の時計も、奥の本棚も、同じ強さで目に飛び込んでくる。私は本棚の光を消し、時計の光を消し、最後に、俳優の顔に当てていた光まで落としてみた。残ったのは、手紙を持つ指先だけである。すると不思議なことに、見えなくなったはずの表情が、見えていたときよりもはっきりと感じられた。\n\n公演が始まって数日後、客の感想の中に、「手紙を読んで涙を流す場面に胸を打たれました」という一文を見つけた。俳優は泣いてなどいない。第一、顔は闇の中にあったのだ。だが、__間違いだと笑う気にはなれなかった__。その涙は、俳優が流したものでも、私が照らし出したものでもない。暗がりの中に、客が自分で見つけたものだった。\n\n今では、数百もの光の変化を機械に記憶させ、寸分の狂いもなく再現できる。隅々まで明るく見せることも、昔よりずっと簡単だ。鮮明な映像を見慣れたせいか、暗くて見えにくいという苦情も増えた。若い同僚から、もう少し明るくしてはどうかと言われることもある。客を思ってのことだとわかるだけに、返事に困る。かつての私が、まさにそうだったからだ。\n\nしかし、すべてを見せられた客は、受け取るだけの人になってしまう。見えないところがあるからこそ、人は身を乗り出し、自分の中にあるもので、そこを埋めようとする。光を当てることは、ここを見てほしいと指し示すことだ。影を残すことは、ここから先は任せると、客に告げることなのだと思う。どこまで照らし、どこから任せるか。その境目を探して、私は今日も、誰もいない客席に座っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0009-1",
+				"stem": "__親切すぎて、客が迷子になる__とは、どういうことか。",
+				"choices": [
+					"場面の説明が丁寧すぎるために、客が自分で考える楽しみを失うということ",
+					"すべてがよく見えるために、注目すべきところがわからないということ",
+					"舞台が明るすぎるために、客が俳優の表情を見ることができないということ",
+					"明るさの変化が多いために、話の筋を追うことが難しくなるということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lighting showed face, clock and shelf with the same strength, so the audience was not led to what mattered. The problem was even light everywhere, not frequent changes. The remark is about light, not about explanations. The profile of the actor was as visible as everything else, so the light did not hide the face.",
+					"ja": "俳優の横顔も時計も本棚も同じ強さで見えていたために、客は見るべきところがわからなくなっていたのである。問題は隅々まで一様に明るいことで、明かりの変化の多さではない。「親切」と言っているのは光の当て方で、説明の丁寧さのことではない。俳優の横顔もほかのものと同じように見えていたので、表情が見えなかったのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0009-2",
+				"stem": "__間違いだと笑う気にはなれなかった__とあるが、なぜか。",
+				"choices": [
+					"客に誤解を与えるような明かりのほうが、評判がよくなるとわかったから",
+					"照明が暗すぎて、客に俳優の顔がよく見えなかったことを反省したから",
+					"俳優が実際には泣いていたのに、自分が気づかなかったのだと思ったから",
+					"見えない部分を客が想像で補い、場面を深く受け止めたのだと感じたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The tear was something the member of the audience found in the dark, and the scene moved them. The writer had put out the light on the face on purpose and does not regret it. The actor did not cry (泣いてなどいない). The writer values what the viewer added, not good reviews gained by misleading people.",
+					"ja": "その涙は「客が自分で見つけたもの」で、見えない顔を想像で補ったからこそ胸を打たれたのだと筆者は受け止めている。顔の光はわざと落としたのであり、反省しているのではない。俳優は「泣いてなどいない」と明言している。客の想像の働きに心を動かされたのであり、誤解させれば評判がよくなると考えたのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0009-3",
+				"stem": "舞台の照明について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"機械に頼らず、毎回の舞台に合わせて人の手で明るさを変えるべきだ。",
+					"客の苦情に耳を傾け、見えにくいところはできるだけなくすべきだ。",
+					"見せるところと見せないところを分け、客が想像する余地を残すべきだ。",
+					"照明は目立ってはならず、俳優の演技の邪魔をしないようにすべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last paragraph describes light as pointing and shadow as leaving the rest to the audience, and the work as finding the line between them. Making everything visible is what the writer used to do and what the younger colleague suggests. Machines are mentioned for what they can do now, not rejected. Whether lighting should go unnoticed is not discussed.",
+					"ja": "最後の段落で、光は見てほしいところを示し、影はそこから先を客に任せるものだとし、その境目を探すのが仕事だと述べている。見えにくいところをなくすのは、かつての筆者や若い同僚の考えである。機械については、できるようになったことを述べているだけで、使うことを否定していない。照明が目立ってはならないとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、花を追って移動しながら蜜蜂を飼う養蜂家が書いた文章である。\n\n雨が降れば、蜂は巣箱から出ない。気温が低くても飛ばない。だから私は、一年中、空ばかり見上げている。収入の大半は、アカシアの花が咲くわずかな間の空模様で決まってしまうのだ。\n\n先代の父も、天候を読むことに心血を注いだ人だった。残された三十冊の手帳には、花の咲いた日、雨の降った日、採れた蜜の量が細かく記されている。山の雪の消え方から花の時期を見積もる方法も、父が自分で見つけたものだ。私はそれに気象の資料を加え、開花の日をほぼ言い当てられるようになった。若い同業者が教えを請いに来ると、少々得意でもあった。\n\nその自信が崩れたのは、六年前の春である。予想した日に巣箱を運び込むと、花は確かにその日に咲いた。ところが翌日から雨になり、九日間、ほとんどやまなかった。ようやく晴れた朝、地面は散った花で白く覆われていた。__完璧に読み切ったうえで、負けたのである__。\n\nさらにこたえたのは、巣箱を開けたときだった。蜂が飢えかけていたのだ。その前の採蜜で、私は巣に蓄えられていた蜜を、いつもより多く搾り取っていた。花が咲けば、すぐにまた入ってくる。そう見込んでのことである。慌てて砂糖水を与えたが、弱った群れは、夏になっても元の勢いを取り戻さなかった。\n\n隣の谷に、花の時期をよく外す老人がいる。勘の鈍い人だと、私は内心思っていた。その年も彼は三日遅れて山に入り、蜜はやはりほとんど採れなかった。だが、__彼の蜂は元気だった__。訳を尋ねると、「俺は当たらないから、置いておくんだ」と言う。どれだけ雨が続いても困らないだけの蜜を、どの巣箱にも必ず残しているというのである。空が味方をしてくれる年なら、私のほうが多く採る。しかし、空は毎年味方をしてくれるわけではない。\n\n今も私は手帳をつけ、開花の日を予想している。読む努力をやめるつもりはない。ただ、以前は、読みに自信が持てるようになるほど、残す蜜を減らしていた。今は、どれほど確かだと思っても、残す量だけは変えない。巣の中の蜜は、私には「まだ採っていない分」に見えるが、本来は、花のない日々を生き延びるために、蜂が自分で用意したものだ。空を読むのは私の仕事である。読み違えたときの代償まで、蜂に払わせてはならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0010-1",
+				"stem": "__完璧に読み切ったうえで、負けたのである__とは、どういうことか。",
+				"choices": [
+					"雨が降ることまで予想していながら、何も手を打たなかったこと",
+					"父の方法に従ったのに、開花の日が予想とずれてしまったこと",
+					"開花の日を正確に予想したのに、ほかの養蜂家に先を越されたこと",
+					"開花の日は当てたが、雨が続いて蜜が採れなかったこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The flowers opened on the very day predicted, but nine days of rain followed and they fell before the bees could work. The rain was not foreseen. Nobody got there first: the old man in the next valley came three days later. The flowering date was not off; that is why the writer says 完璧に読み切った.",
+					"ja": "花は予想した日に咲いたが、翌日から九日間雨が続き、蜜を集められないまま散ってしまった。雨まで予想していたとは書かれていない。ほかの養蜂家に負けたのでもなく、隣の谷の老人は三日遅れて山に入っている。開花の日は予想どおりだったので、ずれてしまったというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0010-2",
+				"stem": "__彼の蜂は元気だった__とあるが、なぜか。",
+				"choices": [
+					"蜂が弱る前に、砂糖水を与えて回復させていたから",
+					"花の時期が外れても蜜を集められる、丈夫な蜂を飼っていたから",
+					"蜜が採れないときに備えて、十分な蜜が巣に残してあったから",
+					"三日遅れて山に入ったので、雨の影響をあまり受けなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The old man knows his guesses often fail, so he always leaves enough honey in every hive to last through long rain. Coming three days late did not help: he got almost no honey either. Sugar water was the writer's own emergency measure, and nothing is said about a hardier kind of bee.",
+					"ja": "老人は、自分の予想は当たらないと考え、雨が続いても困らないだけの蜜をどの巣箱にも残していた。三日遅れても蜜はほとんど採れなかったのだから、雨の影響を受けなかったわけではない。砂糖水を与えたのは筆者である。蜂の種類や丈夫さについては述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0010-3",
+				"stem": "筆者がこの経験から得た考えはどれか。",
+				"choices": [
+					"予想に自信があっても、外れたときの備えを削ってはならない。",
+					"資料や記録よりも、経験を積んだ人の勘を信じるほうが確実だ。",
+					"天候は人の力では読めないので、予想に頼るのはやめるべきだ。",
+					"予想の精度をさらに上げていけば、蜂を飢えさせることはなくなるはずだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer goes on predicting but no longer leaves less honey when feeling sure, so that the bees do not pay for a wrong forecast. Giving up on prediction is explicitly rejected (やめるつもりはない). The old man is often wrong; it was his reserve, not his intuition, that saved the bees. Growing confidence in the forecasts is exactly what had led the writer to leave less.",
+					"ja": "今は「どれほど確かだと思っても、残す量だけは変えない」と述べている。「読む努力をやめるつもりはない」とあるので、予想をやめるべきだとは考えていない。老人は花の時期をよく外す人で、蜂を救ったのは勘ではなく、残しておいた蜜である。以前は予想に自信がつくほど残す蜜を減らし、それが蜂を飢えさせることにつながったのだから、精度を上げれば解決するとは言えない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、錠の修理や解錠（注）を仕事とする人が書いた文章である。\n\n「どんな鍵でも開けられるんですか」と聞かれると、時間さえもらえれば、と答えることにしている。自慢ではない。錠とは、もともとそういうものなのだ。どれほど頑丈でも、開けるのに手間がかかるというだけで、絶対に開かないわけではない。駆け出しの頃の私は、その手間をどこまで縮められるかということばかり考えていた。\n\nある日の昼間、高校生の息子の部屋を開けてほしいという依頼があった。この頃はろくに口もきかず、部屋に鍵までかけて学校へ行くのだと、両親は疲れた顔で言う。簡単な作りの錠で、一分もあれば開く。私は工具を取り出し、そこで__手が止まった__。こんなドアは、父親が肩で強く押しただけで開いてしまう。それくらい、息子も承知しているはずだ。だとすれば、この鍵は人を入れないためのものではない。「入る前に、僕に聞いてくれ」と言っているのではないか。息子さんが帰ってからにしませんか、と私は言った。父親は、何のために呼んだと思っているんだ、と声を荒らげた。結局、代金は受け取らずに帰った。その後のことは知らない。\n\nそれ以来、錠というものが違って見えるようになった。旅行かばんの小さな錠も、庭の木戸の掛け金も、その気になれば誰にでも壊せる。それでも役に立っているのは、見た人のほとんどが、断られていると察して引き返すからだ。錠とは、いわば__金属でできた言葉__なのだと思う。\n\n去年の秋には、夫を亡くしたばかりの女性に呼ばれた。机の引き出しに鍵がかかっているが、肝心の鍵がどこにもないという。断る人はもういないのだから、今度はためらわなかった。ほどなく錠が外れ、「開きましたよ」と告げると、女性は取っ手に指をかけたまま、しばらく動かなかった。それから、引き出しを引かずに言った。「もう一度、閉めていただけますか」。いつでも開けられるとわかれば、今はそれでいいのだという。私は錠を掛け直し、新しく作った鍵を渡した。\n\n開けて、また閉める。はた目には、何もしなかったのと変わらない。だが、鍵がないうちは、どうすれば開くかということしか頭に浮かばない。開けられるようになって初めて、人は、開けるのか、開けないでおくのかを考え始める。早く開けることだけを誇りにしていた頃の私なら、あの日の仕事を無駄骨だと思っただろう。今は、鍵を手にした人が迷えるようにするところまでが、自分の仕事だと思っている。\n\n（注）解錠：かかっている錠を開けること"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0011-1",
+				"stem": "筆者の__手が止まった__のはなぜか。",
+				"choices": [
+					"本人の留守に部屋を開けてはならないという、仕事上の決まりを思い出したから",
+					"父親が力を入れて押せば開くドアなので、自分が開けるまでもないと思ったから",
+					"鍵をかけたことに、黙って入らないでほしいという息子の気持ちを感じたから",
+					"両親が疲れた顔をしていたので、先に詳しい事情を聞くべきだと思ったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The son must know that the door would give way to a push, so the lock is there to say 入る前に、僕に聞いてくれ. That the father could open it is the clue to this reading, not a reason for calling the work unnecessary. The parents' tired faces are only described. The writer suggests waiting for the son because of what the lock says, and no rule of the trade is mentioned.",
+					"ja": "父親が押せば開くことは息子も承知しているはずなので、鍵は「入る前に、僕に聞いてくれ」という気持ちを伝えるものだと考えたのである。押せば開くというのは、そう考える手がかりであって、自分が開けるまでもないという理由ではない。両親の疲れた顔は様子を述べただけで、事情を詳しく聞こうとしたとは書かれていない。本人の帰りを待とうと言ったのは鍵の意味を考えたからで、仕事上の決まりには触れていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0011-2",
+				"stem": "錠が__金属でできた言葉__だとは、どういうことか。",
+				"choices": [
+					"簡単に壊されてしまうので、口で注意するのと同じくらい効果が薄いということ",
+					"壊れにくさではなく、入るなと伝えることで役に立っているということ",
+					"頑丈であるほど、中の物を大切に思う持ち主の気持ちが強く伝わるということ",
+					"作りをよく見れば、それを取り付けた人の性格や暮らしぶりが読み取れるということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Small locks can be broken by anyone who wants to, and still work because people see that they are being refused and turn back. Strength is what the writer says does not matter here, so a sturdier lock does not say it more loudly. The writer stresses that such locks are useful, not that they have little effect. Reading the owner's character from the lock is not mentioned.",
+					"ja": "誰にでも壊せる錠が役に立つのは、見た人が「断られていると察して引き返すから」だと述べている。小さな錠でも役に立つという話なので、頑丈であるほど気持ちが強く伝わるというのは合わない。「それでも役に立っている」とあるので、効果が薄いと言いたいのでもない。錠の作りから取り付けた人の性格や暮らしぶりがわかるとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0011-3",
+				"stem": "筆者は今、自分の仕事をどのように考えているか。",
+				"choices": [
+					"開けられるようにして、開けるかどうかを本人が決められるようにする仕事",
+					"開けた後で依頼した人が悔やむことのないように、開けるべきかどうかを助言する仕事",
+					"持ち主が亡くなった後も、その人が隠しておきたかった物を人の目から守る仕事",
+					"依頼した人を待たせないように、どのような錠でもできるだけ短い時間で開ける仕事"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only when it can be opened do people begin to think about whether to open it, and the writer's work goes as far as making that possible. The widow decided by herself; the writer gave her no advice. Opening things as fast as possible was the writer's pride as a beginner. The writer did open the drawer without hesitation and handed over a key, so it is not about guarding what the dead wished to hide.",
+					"ja": "開けられるようになって初めて人は開けるかどうかを考え始めると述べ、「鍵を手にした人が迷えるようにするところまで」が仕事だとしている。引き出しを開けないと決めたのは女性自身で、筆者は助言をしていない。できるだけ早く開けることは、駆け出しの頃に誇りにしていたことである。引き出しはためらわずに開け、鍵も渡しているので、亡くなった人の隠したい物を守ろうとしているのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、盲導犬の訓練士が書いた文章である。\n\n盲導犬は、行き先を告げればそこへ連れていってくれる犬だと思われていることがある。実際には、道順を考えるのは使う人のほうで、犬は段差や曲がり角で止まり、障害物をよけて、安全に歩けるように助ける。信号の色も、犬が見分けて教えるわけではない。いわば、頭の中の地図と足元を見る目とを、人と犬とで分け持っているのである。\n\n私が初めて一頭を任されたのは、この仕事に就いて三年目のことだ。ハルという、覚えの早い犬だった。ふた月もすると、段差の前では必ず止まり、指示にもすぐに従うようになった。得意になって、先輩に歩くところを見てもらった。褒められるものと思っていたら、先輩は首を振って、「ハルは段差を見ていない。__君を見ている__」と言った。\n\n試しに、アイマスクを着けて歩いてみた。すると、あれほど正確だったハルが、段差を一つ、また一つと通り過ぎる。私は、段差が近づくたびに、自分でも気づかないまま歩幅を縮め、足元に目をやっていたらしい。ハルはその小さな変化を読み取って、止まっていただけだったのだ。目の見えない人と歩けば、そんな合図は来ない。賢い犬ほど、教える側がうっかり出した手がかりを見逃さないのである。\n\nそれからの訓練は、__自分を消していく作業__になった。視線を動かさない。歩調を変えない。ハルが自分で段差を見つけて止まったときに、初めて声をかけて褒める。慣れるまでは何度も段差につまずき、私の膝にはあざが絶えなかった。\n\nもう一つ、教えなければならないことがあった。従わないことである。進むように指示されても、目の前に車が来ていれば、犬は動いてはならない。指示に従うよう教え込んだ犬に、従ってはならない場合を教えるのは、矛盾しているように見えるだろう。だが、ただ従うだけの犬なら、人は結局、自分の判断だけを頼りに歩いているのと変わらない。使う人の気づいていない危険を伝えてこそ、隣に犬のいる意味がある。\n\nやがてハルは、六十代の女性のもとへ行くことになった。最後の訓練の日、私は少し離れて、後ろから見守った。角まで来たとき、ハルは止まり、女性が進むように促しても動かなかった。その前を、一台の自転車が音もなく横切っていった。女性は笑って、ハルの首をなでた。ハルは、一度も私のほうを振り返らなかった。寂しくなかったと言えばうそになる。けれども、あれほど誇らしい思いで犬の後ろ姿を見たことは、それまでになかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0012-1",
+				"stem": "__君を見ている__とあるが、先輩はなぜそう言ったのか。",
+				"choices": [
+					"犬が筆者に褒められることばかりを考え、落ち着いて歩けなくなっていたから",
+					"犬が段差に気づいていても、筆者の指示があるまで止まろうとはしなかったから",
+					"犬が筆者に慣れすぎて、ほかの人の指示には従わなくなっていたから",
+					"犬が段差そのものではなく、筆者の動きの変化を手がかりに止まっていたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "With the eye mask on, the writer no longer shortened the steps or looked down, and the dog walked past the kerbs: it had been reading those small changes. The dog was accurate, not restless. Whether it obeyed other people is not discussed. It stopped at every step without being told, so it was not waiting for an instruction; the cue was one the writer gave without knowing.",
+					"ja": "アイマスクを着けると、筆者の歩幅や視線の変化がなくなり、ハルは段差を通り過ぎた。段差ではなく、その小さな変化を読み取って止まっていたのである。歩き方は正確だったので、落ち着きがなくなっていたのではない。ほかの人の指示に従うかどうかは述べられていない。ハルは段差の前で必ず止まっていたのだから、指示を待っていたわけでもない。手がかりは、筆者が気づかないうちに出していたものである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0012-2",
+				"stem": "__自分を消していく作業__とは、どうすることか。",
+				"choices": [
+					"目の見えない人の不安を知るために、アイマスクを着けて生活すること",
+					"訓練を少しずつ使う人に任せ、訓練士が犬と過ごす時間を減らしていくこと",
+					"合図になるような動きをなくし、犬が自分で段差を見つけるようにすること",
+					"感情を表に出さないようにし、犬がうまくできても声をかけずにいること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer keeps eyes and pace steady so that the dog has nothing to read but the step itself. The training is still done by the writer; the user comes in only at the end. The writer does praise the dog when it finds a step on its own. The eye mask was used to test the dog, not to live in or to learn how blind people feel.",
+					"ja": "視線や歩調を変えないようにして、犬が筆者の動きに頼らず、自分で段差を見つけるようにすることである。訓練は筆者が続けており、使う人が加わるのは最後のほうである。ハルが自分で止まったときには声をかけて褒めているので、声をかけずにいるのではない。アイマスクは犬の様子を確かめるために着けたもので、着けたまま生活したとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0012-3",
+				"stem": "盲導犬の訓練について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"犬が訓練士に頼らず、自分で危険を見つけて伝えられるように育てるべきだ。",
+					"犬がどのような場合でも、使う人の指示に正確に従うように育てるべきだ。",
+					"犬が訓練士との信頼関係を、使う人と暮らし始めても保てるように育てるべきだ。",
+					"犬が道順を覚えて、使う人を目的地まで連れていけるように育てるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The dog must find steps without the trainer's cues and must refuse an order when there is a danger the user has not noticed. Obeying in every case is what the writer rejects. Planning the route is the user's part, as the first paragraph explains. That the dog did not look back at the trainer is described with pride, so keeping up the bond with the trainer is not the aim.",
+					"ja": "訓練士の合図に頼らずに段差を見つけ、使う人の気づいていない危険を伝えることに、犬のいる意味があると述べている。どのような場合でも指示に従うというのは、「従わないこと」も教えるという筆者の考えに反する。道順を考えるのは使う人だと、第一段落にある。ハルが振り返らなかったことを誇らしく思っているので、訓練士との関係を保つことが目的ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、登山ガイドを仕事とする人が書いた文章である。\n\nガイドの仕事でいちばんつらいのは、「引き返しましょう」と告げることでしょう、とよく言われる。確かに楽しくはない。だが、告げること自体は、実はそれほど難しくない。難しいのは、その日の夜である。\n\n十年ほど前の秋、五人の客を連れて山頂を目指していた。昼前から霧が濃くなり、風も出てきた。十二時までに山頂に着かなければ下りると、前もって決めてあった。十二時の時点で、残りは四十分ほど。私は予定どおり下山を告げた。客の一人は、この山のために三年も体を鍛えてきたという人で、何度も後ろを振り返りながら下りていった。ところが、ふもとに着く頃、霧はうそのように晴れ、夕日に染まった山頂がくっきりと見えた。「行けましたね」。その人は静かにそう言った。\n\n__その晩は眠れなかった__。あと四十分登り続けていれば、あの人に山頂を踏んでもらえたのだ。私は間違えたのだろうか。そう考えるうちに、前の年のことを思い出した。よく似た空模様の日、決めた時刻を過ぎても登り続け、全員が笑顔で下りてきたことがある。私はそれを、経験が生きた日として記憶していた。しかし、あの日の私が、この日の私よりも空をよく読めていたわけではない。ただ、霧が早く晴れただけである。\n\n考えてみれば、山は判断の良し悪しを採点してはくれない。無謀な登り方をしても、たいていの日は無事に帰ってこられるし、慎重に下りた日に空が晴れ渡ることもある。無事だったから正しかった、晴れたから間違いだった。そうやって結果から判断を採点していると、人は少しずつ、運のよかった日を手本にするようになる。__怖いのはこのことだ__。その手本が誤りだと知らせてくれるものは、事故のほかにはないのだから。\n\nそれ以来、私は下山した日の夜、結果には触れずに、決断した時点で何が見え、何が見えなかったかだけを手帳に書くことにしている。無事に終わった日ほど念入りに書く。誰も叱ってくれない日だからだ。\n\n客への話し方も変わった。以前は、下りると決めてから理由を説明していた。今は、朝、まだ誰も疲れておらず、空も明るいうちに、引き返す時刻とその理由を話し、納得してもらってから歩き出す。そうすれば、途中で下りることになっても、それは登頂の失敗ではなく、朝の約束を果たしたことになる。もっとも、そう言う私自身、晴れた山頂を背にして下りる日には、今でも胸が痛む。その痛みを、間違えた証拠だと取り違えないこと。それが、この仕事で身に付けた、いちばん大事な技術かもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0013-1",
+				"stem": "__その晩は眠れなかった__とあるが、なぜか。",
+				"choices": [
+					"決めておいた時刻を守らずに、客を危険な目に遭わせてしまったから",
+					"前の年と同じ誤りを、また繰り返してしまったと気づいたから",
+					"山頂に立てなかった客から、判断の誤りを厳しく責められたから",
+					"下山した後で空が晴れ、自分の判断に自信が持てなくなったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The peak came into view once they were down, and the writer wondered whether turning back had been a mistake. The client said quietly that they could have made it, which is not a harsh reproach. This time the writer kept to the time; the day on which it was ignored was the year before, and that day had been remembered as a success, not a mistake.",
+					"ja": "ふもとに着く頃に山頂が晴れたのを見て、引き返したのは間違いだったのだろうかと悩んだのである。客は「行けましたね」と静かに言っただけで、厳しく責めてはいない。この日は決めた時刻を守っている。時刻を過ぎても登ったのは前の年のことで、筆者はそれを誤りではなく、経験が生きた日として記憶していた。"
+				}
+			},
+			{
+				"id": "n1-long-text-0013-2",
+				"stem": "__怖いのはこのことだ__とあるが、「このこと」とは何か。",
+				"choices": [
+					"運よく無事だっただけなのに、正しい判断をしたと思い込むこと",
+					"事故を恐れるあまり、登れるはずの日にも引き返すようになること",
+					"判断が正しくても、山の天気しだいで事故に遭うことがあること",
+					"慎重に判断して下山しても、後で空が晴れ、客に不満を持たれること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Judging a decision by its result makes one take lucky days as a model, and nothing but an accident will show that the model is wrong. A dissatisfied client belongs to the story of that autumn, not to this fear. That accidents can follow a right decision and that one may become too timid are not what the paragraph warns of.",
+					"ja": "結果から判断を採点していると、運がよかっただけの日を手本にするようになり、事故が起きるまで誤りに気づけない。それが怖いのである。客の不満はこの秋の出来事の話で、ここで怖いと言っていることではない。正しい判断をしても事故に遭うことや、慎重になりすぎることを心配しているのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0013-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"引き返して胸が痛むのは、判断に誤りがあったからだと認めるべきだ。",
+					"引き返す時刻は、客の体力や空の様子を見ながら、歩き出した後で決めるべきだ。",
+					"判断は、結果ではなく、その時点で見えていたことから振り返るべきだ。",
+					"判断に迷ったときは、過去にうまくいった日の経験を手がかりにするべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notebook leaves out the result and records only what could and could not be seen when the decision was made. Relying on days that went well is the very habit the writer fears. The time for turning back is now explained in the morning before setting out, and the last paragraph says that the pain must not be taken as proof of a mistake.",
+					"ja": "筆者は、結果には触れず、決断した時点で何が見え、何が見えなかったかだけを手帳に書いている。うまくいった日を手本にすることは、筆者が最も恐れていることである。引き返す時刻は、朝、歩き出す前に決めて話している。胸の痛みについては、間違えた証拠だと取り違えてはならないと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、製本を仕事とする人が書いた文章である。\n\n「ばらばらの紙を、一冊にまとめるお仕事ですね」。製本をしていると言うと、よくそう返される。間違いではない。だが、私はいつも心の中で、__それではまだ半分だ__とつぶやく。まとめるだけなら、ひもで縛ってもよいし、金具で挟んでもよい。紙の束が本になるのは、まとめたうえで、どのページも楽に開けるようになったときである。\n\n弟子入りして三年目に、初めて一冊を丸ごと任された。私は張り切って、背（注）に糊をたっぷりと塗り、厚い革で固めた。落としてもびくともせず、何十年たっても形の崩れない本にしたかったのだ。仕上がったものは、棚に立てると、われながらほれぼれするほど堂々としていた。師匠は手に取って表紙をなで、それから真ん中あたりを開こうとした。本はぎしぎしと音を立て、手を離すと、ひとりでに閉じた。師匠は「__立派な箱だ__」とだけ言って、私に返した。\n\n悔しかったが、どうすればよいのかわからなかった。丈夫に作ることと、開きやすく作ることは、両立しないと思い込んでいたからだ。柔らかく作れば、すぐに壊れてしまうではないか。\n\n答えを教えてくれたのは、修理に持ち込まれる本だった。傷んだ箇所を調べていくと、意外なことに、がちがちに固められた本ほど傷みがひどい。開くたびにかかる力を逃がすことができず、一か所に集めてしまうからだ。やがてそこから背が割れ、ページが抜け落ちる。反対に、長く読み継がれてきた本の背は、開けば弓なりにしなり、閉じれば元に戻る。力に逆らわないから、力に負けないのである。私が丈夫さだと信じていたものは、ただの固さだった。\n\n紙についても同じことが言える。紙には、繊維の並ぶ向きによって「目」があり、目に沿って曲げればしなやかに曲がるが、逆らって曲げれば突っ張る。だから、目が背と平行になるように紙を裁つ。出来上がった本を見て、それに気づく人はまずいない。めくりやすい本だと思うか、それさえ思わずに読みふけるかのどちらかだ。私は、後のほうであってほしいと思っている。\n\n今では、納める前の本を必ず机に置き、真ん中を開いて手を離してみる。ページがそのまま静かに横たわっていれば合格である。棚に並んだ姿をおろそかにするつもりはない。しかし、本が本として働くのは、誰かに開かれているときなのだ。\n\n（注）背：本の、ページをとじてある側の部分"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0014-1",
+				"stem": "__それではまだ半分だ__とあるが、なぜか。",
+				"choices": [
+					"新しい本を作るだけでなく、傷んだ本を直すことも製本の仕事だから",
+					"ひもや金具でまとめたものも、広い意味では本と呼ぶことができるから",
+					"紙をまとめる作業よりも、材料の質を見極める作業のほうが難しいから",
+					"紙をまとめても、開いて読めるようにしなければ本とは言えないから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A bundle of paper becomes a book when every page opens easily, so binding it together is only half the job. Repairs come up later as the place where the writer learned something, not as the other half. String and metal clips are examples of merely holding paper together, which is not enough to make a book. Judging materials is not compared with binding.",
+					"ja": "紙の束が本になるのは、まとめたうえでどのページも楽に開けるようになったときだと述べている。修理の話は、筆者が答えを学んだきっかけとして後に出てくるもので、残りの半分のことではない。ひもや金具は、まとめるだけでは本にならないことを示す例である。材料を見極める難しさについては述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0014-2",
+				"stem": "師匠が「__立派な箱だ__」と言ったのは、どういう意味だと考えられるか。",
+				"choices": [
+					"直すところはあるが、三年目の弟子が作ったものとしては上出来だ。",
+					"堂々とした見た目だが、開きにくくて本の役目を果たしていない。",
+					"丈夫に作られてはいるが、材料を無駄に使いすぎている。",
+					"表紙の革が目立ちすぎて、中身の文章の印象が薄くなっている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The master said it just after the book creaked and closed by itself: it looks splendid but does not open, so it is a box rather than a book. The writer did use plenty of glue and thick leather, but the master reacts to how the book opens, not to waste or to the look of the leather. The writer felt 悔しかった, so it was not taken as praise.",
+					"ja": "師匠がこう言ったのは、開こうとすると音を立て、手を離すと閉じてしまった直後である。見た目は立派でも、開いて読めなければ箱と変わらないという意味だと考えられる。糊や革をたっぷり使ったのは事実だが、師匠が問題にしたのは材料の無駄でも表紙の印象でもない。筆者は悔しく思っているので、褒め言葉とは受け取っていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0014-3",
+				"stem": "本の丈夫さについて、筆者はどのように考えるようになったか。",
+				"choices": [
+					"開くときの力を受け流せるしなやかさが、本を長持ちさせる。",
+					"丁寧に開いて読む人の手に渡れば、どのような作りの本でも長持ちする。",
+					"開きやすさを多少犠牲にしても、背を固めるほうが長持ちする。",
+					"丈夫さと開きやすさは両立しないので、使い道に応じて選ぶべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Old books that have lasted bend with the force and spring back; stiff ones gather it in one spot and crack. Hardening the spine is what the writer did as an apprentice and now calls mere stiffness. That the two aims cannot be combined was a mistaken assumption (思い込んでいた). How carefully readers open a book is not mentioned.",
+					"ja": "読み継がれてきた本の背はしなって元に戻り、「力に逆らわないから、力に負けない」と述べている。背を固めるのは弟子の頃の筆者のやり方で、今は「ただの固さ」だったと考えている。丈夫さと開きやすさが両立しないというのも、当時の思い込みである。読む人の扱い方については述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、地方のラジオ局で天気を伝えている気象予報士が書いた文章である。\n\n「で、傘は要るんですか、要らないんですか」。番組に届いたはがきには、それだけが書いてあった。何日か前、私は「所により一時雨、降水確率は四十パーセント」と伝えていた。「一時」と「時々」の使い分けにも、きちんとした決まりがある。どこを突かれても困らない予報だったはずだ。だが、はがきの主が知りたかったのは、空のことではなく、自分の荷物のことだったのである。\n\n反省した私は、言い切ることにした。少しでも降る見込みがあれば、「傘をお持ちください」。親切になったと褒められもした。ところが、半年もたつと、今度は別のはがきが来た。「あなたの言うとおりにしていたら、晴れの日まで傘を持って歩くことになります」。ぬれた人に叱られるのが怖くて、私は迷うたびに傘を勧めていたのだ。わかりやすくなったのは私の言葉だけで、空のわかりにくさは少しも減っていない。それを隠していた分、__前よりも不正確になっていた__とさえ言える。\n\n考え方を変えてくれたのは、朝市で花を売る女性である。雑談の折に、四十パーセントと聞いたらどうするかと尋ねてみた。すると彼女は、「鉢植えを売る日なら店を出す。紙で包む切り花の日なら休む」と即座に答えた。同じ人が、同じ数字を聞いて、日によって反対の決断をする。降られたときに失うものが違うからだ。傘にしても同じことだろう。ぬれても着替えれば済む人と、借り物の着物で出かける人とでは、四十の重みが違う。そしてその違いは、いくら空を眺めても、私には見えない。\n\n以来、私は数字を隠さず、その代わりに、考える手がかりを添えるようにしている。「降らない見込みのほうが少し高い日です。ただ、降るとすれば夕方、急に強く来ます。ぬれて困るものをお持ちの方は、ご用心ください」。前より長くなったし、言い切ってもいない。それでも、傘は要るのかというはがきは、ぱたりと来なくなった。\n\n予報は当たるか外れるかだ、と思われている。むろん、当てるための努力を怠るつもりはない。だが、どれほど技術が進んでも、明日について言えることには、わからない部分が残る。それを黙ってこちらで片付けてしまえば、聞く人は考える材料を失う。わからないことをわからないまま、しかし使える形にして手渡すこと。それが私の仕事なのだと思う。決めるのは、いつも、傘の柄を握る人のほうなのだから。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0015-1",
+				"stem": "__前よりも不正確になっていた__とあるが、どういうことか。",
+				"choices": [
+					"「一時」や「時々」といった用語を、決まりどおりに使わなくなっていたということ",
+					"雨の降る確率を慎重に計算しなくなり、予報が外れる日が増えていたということ",
+					"傘を勧めることに気を取られて、雨の強さや時間帯を伝え忘れていたということ",
+					"降るかどうかわからない日にも、降るかのように言い切っていたということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer had said 傘をお持ちください whenever there was any doubt, hiding how uncertain the sky was (空のわかりにくさ). That is why the plain words were less exact than the old forecast. The calculation itself is not said to have become careless, the rules for 一時 and 時々 belong to the earlier forecast, and forgetting the strength or time of rain is not mentioned.",
+					"ja": "迷うたびに「傘をお持ちください」と言い切り、空のわかりにくさ、つまり降るかどうかはっきりしないことを隠していたという意味である。確率の計算がおろそかになったとは述べていない。「一時」「時々」の決まりは、言い切るようになる前の予報について述べたものである。雨の強さや時間帯を伝え忘れたという話もない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0015-2",
+				"stem": "朝市で花を売る女性の話から、筆者はどのようなことを理解したか。",
+				"choices": [
+					"外で商売をする人にとっては、雨の確率よりも雨の強さのほうが重要だ。",
+					"同じ予報を聞いても、どう行動するのがよいかは聞く人の事情で変わる。",
+					"聞く人の仕事や予定を調べたうえで、それぞれに合う行動を勧めるべきだ。",
+					"確率の数字は、天気に慣れた人でなければ判断に生かすことができない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The woman decides differently on the same 40 per cent depending on what she sells, because what she stands to lose differs; the writer applies this to everyone with an umbrella. She shows that a number can be used, not that it takes special experience. The strength of the rain does not come up in her answer, and the writer says that such differences cannot be seen from the forecaster's side.",
+					"ja": "女性は、同じ四十パーセントでも、売る花によって店を出すかどうかを変える。失うものが違えば適切な行動も違うということを、筆者は傘を持つ人にも当てはめている。慣れた人でなければ数字を使えないとは述べていない。女性の答えに雨の強さの話は出てこない。人によって違う事情は自分には見えないとしているので、それを調べて行動を勧めるという考えでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0015-3",
+				"stem": "天気の伝え方について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"伝え方を工夫するよりも、予報を当てる技術を高めることに力を注ぐべきだ。",
+					"数字や専門の用語を避けて、日常の言葉だけで短く伝えるべきだ。",
+					"わからない部分も隠さず、聞く人が自分で判断できるように伝えるべきだ。",
+					"聞く人が迷わずに済むように、するべきことをはっきり言い切るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer hands over what is uncertain in a form people can use, since they are the ones who decide. Telling people firmly what to do is what the writer tried and gave up. The number is kept, not hidden, and the message has become longer. The effort to be right goes on, but it is said that uncertainty remains however far technology advances.",
+					"ja": "わからないことをわからないまま、使える形にして手渡すべきで、決めるのは聞く人だと述べている。言い切るのは、筆者が一度試して改めたやり方である。数字は隠さずに伝え、言葉は前より長くなったとあるので、数字を避けて短く伝えるのでもない。当てる努力は怠らないとしながらも、技術が進んでもわからない部分は残ると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、鉄道会社で列車の時刻を決める仕事をしている人が書いた文章である。\n\n駅に着いた電車が、客の乗り降りが済んでもなかなか発車しない。早く出ればいいのに、と思ったことのある人は多いだろう。だが、あの一分には、たいてい理由がある。どこに何秒の余裕を置くか。それを決めるのが私の仕事だ。\n\n列車には、決められた速さで走れば何分何秒で次の駅に着くという、計算上の時間がある。しかし、そのとおりに時刻表を組むことはない。ドアに荷物が挟まれば十秒遅れ、雨が降れば乗り降りに手間取る。だから、計算した時間に少しずつ余裕を足しておくのである。\n\nこの部署に来たばかりの頃、私は__その余裕が気に入らなかった__。ある路線の時刻を調べてみると、あちこちの駅に三十秒、四十秒と足されていて、全部合わせると四分を超えていた。三分でも早く着くなら、客は喜び、会社の宣伝にもなる。私は余裕を一分だけ残してあとは削り、得意になって案を出した。案は通り、新しい時刻での運転が始まった。\n\n結果はひどいものだった。朝、どこかの駅で三十秒遅れると、それを取り戻す所がない。遅れた列車を待つ別の列車が遅れ、ホームに人があふれて、さらに遅れる。昼になっても、時刻どおりに走る列車はほとんどなかった。縮めたはずの時間を、客は毎朝、ホームで待たされて払っていたのである。\n\n私は元の時刻表を引っ張り出し、初めて腰を据えて読んだ。余裕は、適当にばらまかれていたのではなかった。ほかの路線と合流する駅の手前や、単線（注）で列車がすれ違う駅に、厚く置かれている。前任者が見ていたのは、遅れが起きる場所ではなく、遅れがほかの列車にうつる場所だったのだ。遅れをなくすことはできない。だが、一本の遅れを、その一本だけで終わらせることはできる。時刻表は、そういう考えで組まれていた。\n\n今の私は、余裕を足す前に、この列車が遅れたら次に困るのはどの列車か、と考える。遅れの多い駅は、記録を見ればすぐにわかる。だが、ほかの列車と関わりのない駅なら、そこに余裕を置いても、助かるのはその一本だけだ。反対に、めったに遅れない駅でも、合流の手前なら、三十秒が何本もの列車を救うことがある。\n\n今朝も、電車は何事もなく発車の時刻を待っていた。一分が何の役にも立たずに過ぎていく。それを見届けると、私は少しほっとする。\n\n（注）単線：上りと下りの列車が同じ一本の線路を使うこと"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0016-1",
+				"stem": "__その余裕が気に入らなかった__とあるが、なぜか。",
+				"choices": [
+					"余裕を減らせば、目的地に早く着けるはずだと思ったから",
+					"余裕の置かれた駅に、大きな偏りがあるとわかったから",
+					"雨や混雑で遅れる日には、とても足りない長さだと思ったから",
+					"余裕があるのに、列車の遅れが一向に減らなかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Adding up the odd seconds, the writer found more than four minutes and thought that customers would be pleased to arrive even three minutes sooner. The delays came after the writer had cut the margin, not before. Rain is mentioned as a reason for adding margin at all; the writer thought there was too much of it, not too little. That the margin was thick in certain places was found out only when the writer read the old timetable properly later on.",
+					"ja": "余裕を全部合わせると四分を超えるとわかり、それを削って三分でも早く着くなら客が喜ぶと考えたからである。遅れがひどくなったのは、筆者が余裕を削った後のことである。雨の日の話は、余裕を足しておく理由として出てくるだけで、筆者は余裕が足りないのではなく、多すぎると考えていた。特定の駅に厚く置かれていると気づいたのは、後になって元の時刻表をよく読んだときである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0016-2",
+				"stem": "新しい時刻での運転がうまくいかなかったのは、なぜか。",
+				"choices": [
+					"早く着くようになって客が増え、乗り降りに時間がかかったから",
+					"わずかな遅れを取り戻す所がなく、遅れが次々に膨らんでいったから",
+					"計算上の時間に誤りがあり、そのとおりに走れない列車が出たから",
+					"余裕を削った駅で、ドアに荷物が挟まれることが多くなったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the margin cut, a delay of thirty seconds could not be made up, and one delay led to the next. The platforms filled with people because the trains were late, not because faster trains had drawn more customers. The calculated running time is not said to be wrong; the trouble was that hardly anything had been added to it. Bags caught in doors are an example of the small delays that happen anyway, not something that became more frequent.",
+					"ja": "余裕を削ったために、三十秒の遅れさえ取り戻せず、一つの遅れが次の遅れを呼んでいった。ホームに人があふれたのは列車が遅れたからで、早く着くようになって客が増えたからではない。計算上の時間が誤っていたとは書かれておらず、それに足す余裕がほとんどなくなったことが問題だった。ドアに荷物が挟まれるというのは、ふだんから起こる小さな遅れの例で、それが多くなったという話ではない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0016-3",
+				"stem": "余裕の置き方について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"どこで遅れても同じように取り戻せるよう、どの駅にも均等に置くべきだ。",
+					"客をホームで待たせることのないよう、できるだけ少なくして置くべきだ。",
+					"遅れの多さよりも、遅れがほかの列車に与える影響を考えて置くべきだ。",
+					"記録を調べて、遅れの最も多い駅を選び、そこに集めて置くべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer asks which train will be in trouble next: thirty seconds before a junction can save several trains even at a station that is seldom late. Where delays are frequent can be seen from the records, but margin there may help only one train. The margin in the old timetable was thick in certain places, not even. Cutting it down was the writer's early mistake, and it was then that customers were kept waiting on the platforms.",
+					"ja": "筆者は、この列車が遅れたら次に困るのはどの列車かを考え、めったに遅れない駅でも、合流の手前なら余裕が何本もの列車を救うと述べている。遅れの多い駅は記録でわかるが、そこに置いても助かるのは一本だけのことがあるとしている。元の時刻表の余裕は特定の駅に厚く置かれており、均等ではない。余裕を減らすのは、この部署に来たばかりの頃の筆者の失敗で、客がホームで待たされたのは、むしろそのときである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0017",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、地図の製作を仕事とする人が書いた文章である。\n\nただ正確なだけの地図ほど使いにくいものはない。地図を作る仕事に就いて、最初に教わったことの一つである。\n\n例えば、幅六メートルの道を二万五千分の一に縮めると、線の太さは四分の一ミリにも満たない。これでは見づらいので、実際よりずっと太く描く。すると道沿いの家が線の下に隠れてしまうため、家のほうを少し外へずらす。位置を偽ってでも、道のどちら側に家があるのかという関係を守るのだ。細かな曲がりはならし、込み入った路地は省く。__うそをつかなければ、本当のことが伝わらない__。新人の頃の私は、この逆説がすっかり気に入り、一目でわかるように仕上げるのが腕の見せどころだと考えていた。\n\nその自信が揺らいだのは、ある山村の防災地図を手がけたときである。避難所までの道が一目でわかるようにという依頼だった。私は車の通れない細い道をすべて消し、避難所へ続く道だけを太い線で残した。われながらよい出来だった。\n\nところが、住民への説明会で、集落の外れに住む老人が、長いこと地図を眺めてからつぶやいた。「うちから下りる道が、ないね」。尾根伝いに、人一人がやっと通れる道があるのだという。車道は大雨のたびに崩れるので、その家では昔からそちらを使っていた。細い道は省いたのだと私が説明しかけたとき、隣にいた若い消防団員が顔を上げた。「私もこの地図を見て、あの家へは車道しかないものと思っていました」。私は__言葉に詰まった__。\n\n地図の空白は何も語らない。そこに何もないのか、あるのに省いたのか、それとも調べていないのか。作った者には区別がつくが、見る者にはつかない。しかも、見やすい地図であればあるほど、人は空白を疑わなくなる。私が消したのは、紙の上の一本の線だけではなかったのだ。\n\nだからといって、何もかも描き込めばよいというものではない。線で埋まった地図は、急いで逃げる人の役には立たない。省くことはやめられないし、やめるべきでもない。私が改めたのは、省いた後の仕事である。今は、刷る前の地図を持って現地を歩く。描いたものが合っているかどうかを確かめるだけでなく、地図に頼ったために見落としそうになるものを探すのだ。そして地図の隅に、どのような道を省いたかを必ず書き添える。見栄えは少し悪くなるが、その一行があれば、見る人は空白の前で立ち止まり、土地の人に尋ねてみようと思うかもしれない。\n\nあの尾根の道は、細い点線で載せることにした。長さにして二センチに満たない線である。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0017-1",
+				"stem": "__うそをつかなければ、本当のことが伝わらない__とは、どういうことか。",
+				"choices": [
+					"実際の寸法に忠実に描くことで、かえって読む人の信用を失ってしまう。",
+					"位置や太さを実際とは変えることで、物と物との関係が正しく伝わる。",
+					"細かな部分を省いて描くことで、製作者の考えが伝わりやすくなる。",
+					"目立つように大げさに描くことで、大切な場所に注意を向けられる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The road is drawn too thick and the house moved, so that one can still tell on which side of the road the house stands. The thick line is there so that the road can be seen at all, not to draw attention to an important place. What gets across is the facts on the ground, not the mapmaker's ideas, and an exact map is called hard to use, not untrustworthy.",
+					"ja": "道を太く描き、家をずらすのは、「道のどちら側に家があるのかという関係を守る」ためである。道を太くするのは見づらさを避けるためで、大切な場所を目立たせるためではない。伝えようとしているのは土地の実際の様子であって、製作者の考えではない。忠実に描いた地図については「使いにくい」と述べているだけで、信用を失うとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0017-2",
+				"stem": "筆者が__言葉に詰まった__のはなぜか。",
+				"choices": [
+					"道を省いたことが見る人に伝わらず、道がないと受け取られていたから",
+					"見やすさを優先してほしいという依頼と、住民の希望が食い違っていたから",
+					"若い消防団員が、地元の道をよく知らないことにあきれてしまったから",
+					"老人の家へ通じる道があることを、作る前の調査で見落としていたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The young volunteer firefighter had taken the missing path to mean that there was none. The writer was just explaining that narrow paths had been left out on purpose, so it had not been overlooked. The next paragraph blames the blank on the map, not the volunteer's ignorance. The request was for an easy-to-read map, but the shock comes from how the map was read, not from being caught between two wishes.",
+					"ja": "消防団員は、地図に道がないのを見て、実際に車道しかないのだと思っていた。省いたことは作った者にしかわからないと気づかされたのである。筆者は「細い道は省いたのだ」と説明しようとしており、調査で見落としたのではない。次の段落で問題にしているのは地図の空白であって、消防団員の知識ではない。依頼と住民の希望との間で困ったという話でもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0017-3",
+				"stem": "地図の省略について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"何を省くかの判断は、製作者ではなく土地の人に任せるべきだ。",
+					"安全に関わる地図に限っては、細い道も省かずにすべて描き込むべきだ。",
+					"省略は必要だが、省いたものがあることを見る人に気づかせるべきだ。",
+					"見る人が迷わないように、省いたことは知らせないほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer keeps leaving things out but now adds a line saying what kind of roads were omitted, so that people stop at a blank and ask. Drawing everything is rejected, as such a map is no use to someone fleeing. Local people are to be asked by the users of the map; the writer does not hand the decision over to them. Not telling readers is what caused the trouble.",
+					"ja": "省くことはやめるべきでもないとしたうえで、どのような道を省いたかを書き添え、空白の前で立ち止まってもらおうとしている。すべて描き込んだ地図は、急いで逃げる人の役に立たないと述べている。土地の人に尋ねるのは地図を見る人で、省く判断を任せるとは述べていない。省いたことを知らせないのは、問題を起こした以前のやり方である。"
+				}
+			}
+		]
+	}
+]

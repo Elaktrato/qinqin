@@ -81,6 +81,13 @@ type Course struct {
 	// GrammarLanguages names, per grammar pack the units' points name, the same lessons in another explanation
 	// language: pack id → language code → pack id (ru-grammar → de → ru-grammar-de, #725).
 	GrammarLanguages map[string]map[string]string `json:"grammarLanguages,omitempty"`
+	// Kind is "base" (the default) or "special": a specialised course for one scenario beside the base course
+	// (special.go).
+	Kind string `json:"kind,omitempty"`
+	// About is one line on what the course is for, shown on its card.
+	About Title `json:"about,omitempty"`
+	// Mark is a short word in the course's language its card shows while it has no picture (敬語).
+	Mark string `json:"mark,omitempty"`
 }
 
 // Levels names where the words come from: the levels pack (Scheme, a pack id) and, when it is not installed, the
@@ -133,6 +140,9 @@ type Unit struct {
 	Notes []Note `json:"notes,omitempty"`
 	// Build is the unit's sentence-building exercises (one lesson).
 	Build []BuildItem `json:"build,omitempty"`
+	// Words are the words the course chose for the unit, in teaching order, in a section without a level: a written
+	// form, or "form|reading", optionally naming the dictionary entry and the meaning to show (Word, special.go).
+	Words []Word `json:"words,omitempty"`
 }
 
 // Note is an explanation lesson: pages, then a set-up choice (if any), then quick checks.
@@ -248,6 +258,9 @@ func (c *Course) check() error {
 	if err := c.checkGrammarLanguages(); err != nil {
 		return err
 	}
+	if err := c.checkSpecial(); err != nil {
+		return err
+	}
 	if len(c.Sections) == 0 {
 		return errors.New("no sections")
 	}
@@ -281,7 +294,7 @@ func (c *Course) check() error {
 			if err := checkID(u.ID, ids); err != nil {
 				return fmt.Errorf("unit id %q%w", u.ID, err)
 			}
-			if err := u.check(chars); err != nil {
+			if err := u.check(chars, c.Language); err != nil {
 				return fmt.Errorf("unit %s: %w", u.ID, err)
 			}
 			if err := u.checkReadings(c.Language); err != nil {
@@ -332,26 +345,6 @@ func (t Title) check() error {
 	return nil
 }
 
-// checkTranslation checks a text's translations: like a title, but each up to the text limit (#223: a translation is
-// as long as its text).
-func (t Title) checkTranslation() error {
-	if t["en"] == "" {
-		return fmt.Errorf("the text's translation: %w", errNoEnglish)
-	}
-	for k, v := range t {
-		if !titleLanguage.MatchString(k) {
-			return fmt.Errorf("the text's translation: %w", errTitleLocale)
-		}
-		if v == "" || !utf8.ValidString(v) {
-			return errors.New("the text's translation is empty or not UTF-8")
-		}
-		if len(v) > maxTextBytes {
-			return fmt.Errorf("the text's translation is longer than %d bytes", maxTextBytes)
-		}
-	}
-	return nil
-}
-
 func (l *Levels) check() error {
 	if l == nil {
 		return nil
@@ -388,7 +381,7 @@ func (c Checkpoints) check() error {
 	return nil
 }
 
-func (u Unit) check(chars map[string]string) error {
+func (u Unit) check(chars map[string]string, language string) error {
 	if err := u.Title.check(); err != nil {
 		return err
 	}
@@ -451,7 +444,7 @@ func (u Unit) check(chars map[string]string) error {
 			return fmt.Errorf("the text is longer than %d bytes", maxTextBytes)
 		}
 		if u.Text.Translation != nil {
-			if err := u.Text.Translation.checkTranslation(); err != nil {
+			if err := u.Text.Translation.checkTextTranslation(language); err != nil {
 				return err
 			}
 		}
@@ -462,11 +455,11 @@ func (u Unit) check(chars map[string]string) error {
 	if u.For != "" && !slices.Contains(forValues, u.For) {
 		return fmt.Errorf("for %q, want pinyin or bopomofo", u.For)
 	}
-	return u.checkLessons()
+	return u.checkLessons(language)
 }
 
 // checkLessons checks a unit's notes and sentence-building items.
-func (u Unit) checkLessons() error {
+func (u Unit) checkLessons(language string) error {
 	if len(u.Notes) > maxNotes {
 		return fmt.Errorf("%d notes, at most %d", len(u.Notes), maxNotes)
 	}
@@ -479,7 +472,7 @@ func (u Unit) checkLessons() error {
 			// The lesson is served as note-<id>, and a progress event's lesson id is at most maxIDBytes.
 			return fmt.Errorf("note id %q is longer than %d bytes", n.ID, maxNoteIDBytes)
 		}
-		if err := n.check(); err != nil {
+		if err := n.check(language); err != nil {
 			return fmt.Errorf("note %s: %w", n.ID, err)
 		}
 	}
@@ -501,7 +494,7 @@ func (u Unit) checkLessons() error {
 		if err := checkTaiwanLine(b.Reading, b.Taiwan); err != nil {
 			return fmt.Errorf("sentence %d to build: %w", i+1, err)
 		}
-		if err := b.Translation.check(); err != nil {
+		if err := b.Translation.checkLineTranslation(language); err != nil {
 			return fmt.Errorf("sentence %d to build: translation: %w", i+1, err)
 		}
 	}
@@ -614,10 +607,10 @@ func (u Unit) checkStress(language string) error {
 		if !stress {
 			return fmt.Errorf("a stressed text is for a language that writes its stress in the word, not %s", language)
 		}
-		if u.Text.Reading != "" && (len(u.Text.Reading) > 2*maxTextBytes || lang.StripStress(u.Text.Reading) != u.Text.Body) {
+		if u.Text.Reading != "" && (len(u.Text.Reading) > 2*maxTextBytes || lang.StripReading(language, u.Text.Reading) != u.Text.Body) {
 			return errors.New("the text's reading is not the body with stress marks")
 		}
-		if u.Text.TitleReading != "" && (len(u.Text.TitleReading) > 2*maxTitleBytes || lang.StripStress(u.Text.TitleReading) != u.Text.Title) {
+		if u.Text.TitleReading != "" && (len(u.Text.TitleReading) > 2*maxTitleBytes || lang.StripReading(language, u.Text.TitleReading) != u.Text.Title) {
 			return errors.New("the text's title reading is not the title with stress marks")
 		}
 	}
@@ -627,14 +620,14 @@ func (u Unit) checkStress(language string) error {
 	for _, n := range u.Notes {
 		for i, p := range n.Pages {
 			for j, e := range p.Examples {
-				if e.Reading != "" && lang.StripStress(e.Reading) != e.Text {
+				if e.Reading != "" && lang.StripReading(language, e.Reading) != e.Text {
 					return fmt.Errorf("note %s, page %d, example %d: the reading %q is not the example with stress marks", n.ID, i+1, j+1, e.Reading)
 				}
 			}
 		}
 	}
 	for i, b := range u.Build {
-		if b.Reading != "" && lang.StripStress(b.Reading) != strings.Join(b.Tiles, " ") {
+		if b.Reading != "" && lang.StripReading(language, b.Reading) != strings.Join(b.Tiles, " ") {
 			return fmt.Errorf("sentence %d to build: the reading %q is not the tiles with stress marks", i+1, b.Reading)
 		}
 	}
@@ -649,7 +642,7 @@ func (c *Course) checkSkip() error {
 	}
 	seen := map[string]bool{}
 	for _, w := range c.Skip {
-		if w == "" || len(w) > maxIDBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w || lang.StripStress(w) != w {
+		if w == "" || len(w) > maxIDBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w || lang.StripStress(w) != w || lang.StripReading(c.Language, w) != w {
 			return fmt.Errorf("skip: the word %q is empty, long, padded or has stress marks", w)
 		}
 		if seen[w] {
@@ -680,7 +673,7 @@ func (c *Course) checkGrammarLanguages() error {
 	return nil
 }
 
-func (n Note) check() error {
+func (n Note) check(language string) error {
 	if err := n.Title.check(); err != nil {
 		return err
 	}
@@ -710,7 +703,7 @@ func (n Note) check() error {
 			if err := checkTaiwanLine(e.Reading, e.Taiwan); err != nil {
 				return fmt.Errorf("page %d, example %d: %w", i+1, j+1, err)
 			}
-			if err := e.Translation.check(); err != nil {
+			if err := e.Translation.checkLineTranslation(language); err != nil {
 				return fmt.Errorf("page %d, example %d: translation: %w", i+1, j+1, err)
 			}
 		}

@@ -73,7 +73,7 @@ errcheck's eye). `.editorconfig` sets the basics for every editor. The one commi
 
   | Variable | Test (from `server/`) | What it checks |
   |---|---|---|
-  | `QINQIN_COURSE_DB` (`QINQIN_COURSE_PACKS` another packs root, `QINQIN_COURSE_DUMP` a directory for the filled courses) | `go test ./internal/courses -run TestBundledCoursesRealFill -v` | The shipped courses fill from the real dictionaries and level lists; every reading text stays within the words its unit reached |
+  | `QINQIN_COURSE_DB` (`QINQIN_COURSE_PACKS` another packs root, `QINQIN_COURSE_DUMP` a directory for the filled courses) | `go test ./internal/courses -run 'TestBundledCoursesRealFill\|TestSpecialCoursesRealFill' -v` | The shipped courses fill from the real dictionaries and level lists; every reading text stays within the words its unit reached; every word a specialised course lists is in the dictionary |
   | `QINQIN_GRADED_DB` (`QINQIN_GRADED_DUMP` a directory for the results) | `go test ./internal/library/sources/graded -v` | The graded readers' levels against the full dictionaries and the frequency pack |
   | `QINQIN_STARTER_DB` | `go test ./internal/starter -v` | Every Starter word resolves to its own entry; logs each first meaning for review |
   | `QINQIN_IMAGES_PACKS` (comma list of directories `scripts/prepare-images-pack.mjs` built; `QINQIN_IMAGES_PACKAGES_OUT` copies the packages for the web test `imagesPackage.real.test.ts`) | `go test ./internal/images ./internal/datapkg -v` | Every picture passes the SVG check, every pack imports, the packages stay within their size budget |
@@ -192,7 +192,8 @@ may have to break a word uses `hyphens: auto` (the page's `lang` picks the dicti
 ### Screenshot baselines
 
 `apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
-screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout) in qinqin Day and
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout, Courses,
+Grammar, Practice, Groups, Setup, Server admin as the administrator, and the signed-out sign-in page) in qinqin Day and
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
@@ -237,8 +238,8 @@ permissions. It uploads one artifact, `rendered-screenshots`:
   `e2e/readme/demo.ts` gives a made-up learner ten weeks of history counted back from the pinned page clock
   (18 November 2026): cards, a second deck and reviews through the sync push, the journal and the book through a
   personal backup restore, which keeps their dates, and three sentences saved from the book. A dozen cards were
-  forgotten a few days before, so the session has a queue. The journal's AI key hint stays in its shot: the demo
-  has no key, and a fake one is not demo data.
+  forgotten a few days before, so the session has a queue. The journal's shot has no AI controls: the demo has no
+  key (so the AI features are left out), and a fake one is not demo data.
 - `baselines/` and `new-baselines.txt`: the baselines that did not exist yet, at their repository paths. They come
   from `--update-snapshots=missing` only, so an existing baseline is never rewritten; the last step fails if one
   changed anyway, and a baseline that differs fails the screenshots step as in the e2e job.
@@ -326,7 +327,7 @@ imports flashcards (`studyCoreImportFindings`); a new feature such as a drill re
 
 Interface text comes from the catalogue (`apps/web/src/lib/i18n/messages/`, [Translating qinqin](Translating-qinqin)),
 stored as one file per key area and language (#477): a new key `<area>.part.name` goes into `en/<area>.json`,
-`de/<area>.json`, `es/<area>.json`, `hr/<area>.json`, `ja/<area>.json` and `zh-Hans/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
+`de/<area>.json`, `es/<area>.json`, `hr/<area>.json`, `ja/<area>.json`, `ko/<area>.json`, `lt/<area>.json`, `ms/<area>.json` and `zh-Hans/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
 `notes/<area>.json`. A new key area is also added to the closed list in `docs/contracts/i18n/README.md` and
 `lib/i18n/keys.ts`, and its English file imported in `messages/en/index.ts`. `npx vitest run src/lib/i18n` checks the
 rest (the area of every key, parity with English, no retired key, every key used). Node tools read a whole language

@@ -54,7 +54,8 @@ type WordProbe struct {
 // pronouns (cliticProbes, no index) and reports them with the Deinflect work.
 func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe, int) {
 	l := Lang{Code: language, Rules: rules}
-	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !lang.ProfileOf(language).Compounds)
+	p := lang.ProfileOf(language)
+	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !p.Compounds, p.Elision)
 	ps = cliticProbes(l, []rune(window), ps, nil)
 	out := make([]WordProbe, len(ps))
 	for i, p := range ps {
@@ -65,3 +66,10 @@ func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe
 
 // SetOlderLeft sets how many more distinct words c lets olderParts read.
 func SetOlderLeft(c *Cache, n int) { c.olderLeft = n }
+
+// FormsRead reports whether c holds the form index's read of key, rows or
+// none.
+func FormsRead(c *Cache, key string) bool {
+	_, ok := c.lemmaForms[key]
+	return ok
+}

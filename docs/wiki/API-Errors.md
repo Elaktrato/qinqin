@@ -204,6 +204,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `workspace_not_found` | 404 | The workspace the request names does not exist (any more) or belongs to someone else. The client drops it and switches to another workspace. (Sync pull and push and token creation answer the older not_found for the same case.) |
 | `workspace_exists` | 409 | A workspace with that name already exists for this user. |
 | `last_workspace` | 409 | The workspace is the user's only one; keep at least one. |
+| `not_empty` | 409 | DELETE /api/workspaces/{id}?ifEmpty=1: the workspace has a name or settings or holds something (any table of its delete rules but the derived ones; a session study event, the app opened there, is not something), so nothing was deleted. |
 | `language_unknown` | 422 | The workspace language is not registered on this server; an administrator adds it under Admin, Languages. |
 | `language_built_in` | 409 | Admin languages: a built-in language cannot be removed. |
 | `language_in_use` | 409 | Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}. |

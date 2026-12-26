@@ -28,7 +28,7 @@ the import shows a preview first (title, detected language, format, encoding, le
 stores the book only when you confirm. The format comes from the file name's extension, else from the content
 (a zip is an epub, `WEBVTT` is WebVTT, `[Script Info]` is ASS, a numbered timing block is SRT, anything else is
 text); a picture or other binary content is refused. A PDF chosen there is read on the device instead (next paragraph). A text is split into chapters at heading lines such as
-第一章; subtitles become chapters of ten minutes, one paragraph per cue, each with its time on the video (formatting
+第一章, 제1장, "Chapter 1", "Kapitel 2", "Глава 3", "Bab 4", "Capítulo V", "6 skyrius", "Poglavlje 7" or "Chapitre 8"; subtitles become chapters of ten minutes, one paragraph per cue, each with its time on the video (formatting
 tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent from the video page is a *video text*
 (source `video`), linked to the video's file name and length; the video itself never reaches the server. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
@@ -64,7 +64,7 @@ character origins, colour themes and hanzi/kanji fonts. Audio packs are too larg
 | Cards from Anki | an Anki package (`.apkg`, `.colpkg`) or an Anki text export (`.txt`, `.csv`) | 128 MiB (export without media, or a deck at a time, if it is larger); one import at a time per person; only notes whose word is in this server's dictionaries become cards; the file is not stored | Flashcards → Decks → **Bring cards from Anki** (`/flashcards/anki`); `POST /api/import/anki` (`POST /api/import/anki/preview` shows what it would do) | [Moving a deck in and out](Flashcards-decks-limits-vacation#moving-a-deck-in-and-out) |
 | FSRS parameters | the weights as text: 17, 19 or 21 numbers, as Anki shows them | — | Scheduling → **Import / export** (`/study/scheduling`) | [Scheduling page](Scheduling-and-FSRS#scheduling-page) |
 
-Cards also go out to Anki and spreadsheets: **Export…** in the card browser, as `.apkg` or CSV.
+Cards also go out to Anki and spreadsheets: **Export…** in the card browser, as `.apkg` or CSV, or as a [printable sheet](Flashcards-decks-limits-vacation#printable-sheets) (on paper or as a PDF).
 
 ## Your data and backups
 

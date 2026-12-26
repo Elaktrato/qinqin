@@ -15,13 +15,10 @@
 	import { EMPTY_KNOWN_INDEX } from '#lib/studycore/known.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { Button, IconButton, ProgressLine, Skeleton } from '#lib/ui/index.ts';
-	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
-	import { systemLabel } from '#lib/features/scripts/labels.ts';
-	import { scriptsHref } from '#lib/features/scripts/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
 	import { readHanScript } from '#lib/languages/hanScript.ts';
-	import { addCourseCards, courseDeckId, recordFirstReviews } from './cards';
+	import { addCourseCards, courseDeckId, loadUnreviewedWordCards, recordFirstReviews } from './cards';
 	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
 	import ChooseStep from './ChooseStep.svelte';
@@ -37,7 +34,9 @@
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
+	import ScriptsStep from './ScriptsStep.svelte';
 	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import { fileUnderNamed, shownPoint, testGrammarPoints } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
@@ -61,7 +60,9 @@
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
-	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
+	let {
+		route
+	}: { route: Exclude<CourseRoute, { view: 'roadmap' } | { view: 'overview' } | { view: 'phrasebook' }> } = $props();
 
 	const session = useSession();
 	const workspace = session.workspaces.current;
@@ -70,7 +71,8 @@
 	const view = workspace === null ? null : new CourseView(session, workspace, route.course);
 	const deviceVoice = readAudioSettings(workspace?.settings).deviceVoice;
 	const roman = useRomanisation();
-	const back = courseHref({ view: 'roadmap', course: null });
+	// svelte-ignore state_referenced_locally
+	const back = courseHref({ view: 'roadmap', course: route.course });
 
 	type Found = { unit: CourseUnit | null; lesson: CourseLesson | null; title: string; locked: boolean };
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
@@ -167,9 +169,7 @@
 			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
 			// (Ruling 9): it neither passes nor records anything; the learner can try again.
 			const report = { failed: false };
-			const points = (unit ? [unit] : section!.units).flatMap((u) =>
-				u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : []))
-			);
+			const shownOf = testGrammarPoints(unit ? [unit] : section!.units, view.grammarLanguages(getLanguage()));
 			// The words and the grammar items load side by side.
 			[info, grammarItems] = await Promise.all([
 				loadWordInfo(
@@ -179,7 +179,7 @@
 					glosses,
 					order
 				),
-				loadGrammarItems(points, undefined, report)
+				loadGrammarItems([...shownOf.values()], undefined, report).then((m) => fileUnderNamed(shownOf, m))
 			]);
 			stored = info;
 			info = convertInfo(info, convert);
@@ -340,16 +340,16 @@
 				);
 				if (cards && words.length > 0) {
 					try {
-						const created = await addCourseCards(
-							session.study,
-							view.workspaceId,
-							course,
-							words.map((k) => stored.get(k)).filter((w): w is WordInfo => w !== undefined)
-						);
+						const lessonWords = words
+							.map((k) => stored.get(k))
+							.filter((w): w is WordInfo => w !== undefined);
+						// Cards the words already have but never reviewed get their first review from this check too.
+						const waiting = await loadUnreviewedWordCards(session.study, view.workspaceId, lessonWords);
+						const created = await addCourseCards(session.study, view.workspaceId, course, lessonWords);
 						added = created.length;
 						const grades = wordGrades(words, results);
 						const byEntry = new Map([...grades].map(([k, g]) => [info.get(k)?.entryId ?? -1, g]));
-						await recordFirstReviews(session, view.workspaceId, created, byEntry);
+						await recordFirstReviews(session, view.workspaceId, [...created, ...waiting], byEntry);
 					} catch (err) {
 						error = errorText(err, t('courses.summary.cardsFailed'));
 					}
@@ -461,7 +461,7 @@
 		if (!showStart || !unit || !lesson || run === null) return null;
 		const unitTitle = titleText(unit.title, getLanguage());
 		const n = unit.lessons.findIndex((l) => l.id === lesson.id);
-		const point = lesson.kind === 'grammar' && lesson.available ? splitPoint(lesson.point) : null;
+		const point = shownPoint(lesson, view?.grammarLanguages(getLanguage()) ?? [getLanguage()]);
 		return {
 			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
 			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),
@@ -595,12 +595,7 @@
 				}}
 				<WordCard word={c} {language} {variant} {deviceVoice} heading={t('courses.player.newCharacter')} />
 			{:else if step.kind === 'scripts'}
-				<p>{t('courses.player.scripts')}</p>
-				<ul class="links">
-					{#each step.scripts as id (id)}<li>
-							<a href={scriptsHref({ view: 'overview', system: id })}>{systemLabel(id)}</a>
-						</li>{/each}
-				</ul>
+				<ScriptsStep scripts={step.scripts} ondone={() => void next()} />
 			{:else if step.kind === 'say'}
 				{@const w = info.get(step.word)}
 				<p>{t('courses.player.say')}</p>
@@ -666,7 +661,7 @@
 	{/if}
 	{#if status === 'ready' && !showStart && !summary}
 		<footer class="dock">
-			{#if run && step && step.kind !== 'grammar'}
+			{#if run && step && step.kind !== 'grammar' && step.kind !== 'scripts'}
 				<Button
 					variant="primary"
 					bind:element={continueButton}
@@ -754,22 +749,6 @@
 	.meta {
 		margin: 0;
 		font-size: var(--font-size-label);
-	}
-
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		font-size: var(--font-size-l);
-	}
-
-	.links a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
 	}
 
 	/* Pinned to the bottom, clear of the phone's navigation bar (#483). */

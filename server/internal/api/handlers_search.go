@@ -2,20 +2,27 @@ package api
 
 import (
 	"errors"
+	"log"
 	"net/http"
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
+	"qinqin/internal/lookup"
 )
 
 // handleSearch serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=
 // with the ranked lexicon hits, each an entry's base fields plus the
 // source of its match, for a signed-in caller. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
-// without a scheme.
+// without a scheme. A query the lookup reads, whole, as an inflected form
+// also finds the words it is a form of, right after the entries written as
+// typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
 func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
 	q := lexicon.SearchQuery{
@@ -38,6 +45,9 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	if errors.Is(err, lexicon.ErrInvalidQuery) {
 		writeError(w, http.StatusBadRequest, "bad_request", err.Error())
 		return
+	}
+	if err == nil {
+		hits = s.withFormHits(r, store, q, hits)
 	}
 	if err != nil {
 		writeInternal(w, r, err)
@@ -83,6 +93,117 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+// withFormHits puts the words the lookup reads the whole query as an
+// inflected form of (its lemma rules or form index: comí → comer, valgiau →
+// valgyti, 먹었어요 → 먹다, детей → ребёнок) into a search's hits, in the
+// lookup's order and with Source lexicon.SourceForm: after the leading hits
+// written as typed (typedSpellings) and those #835 already put there (lemmasFirst),
+// before every other hit (a prefix match such as cómic for comí, or the word
+// itself found as a prefix: habla moves hablar up), within the search's
+// limit. Only an inflection counts (lookup.Inflected): a word the lookup
+// reaches only by another spelling or accents, a clitic's pronoun, a
+// contraction's part (al → a, el) and an entry that only points at another
+// word (lexicon.VariantOnly, which keeps its own place among the hits) are
+// left out; a verb with an attached pronoun counts (comerlo → comer). A
+// character search, one narrowed to a level list, a query with a space, a
+// language with a code pack (Chinese, Japanese: their readings rank in the
+// search itself) and a query the lookup matches only in part or as written
+// keep their hits. The lookup spends a token of the client's "lookup"
+// bucket, as GET /api/lookup does; with none left, or when the lookup
+// fails, the search answers its own hits.
+func (s *dictAPI) withFormHits(r *http.Request, store lexicon.Store, q lexicon.SearchQuery, hits []lexicon.SearchHit) []lexicon.SearchHit {
+	ctx := r.Context()
+	language := strings.ToLower(q.Lang)
+	text := strings.TrimSpace(q.Text)
+	if lang.ProfileOf(language).Folds(lang.FoldHangul) {
+		text = lang.NormalizeHangul(text)
+	}
+	n := utf8.RuneCountInString(text)
+	limit := lexicon.SearchLimit(q.Limit)
+	typed := typedSpellings(language, text)
+	head := 0
+	for head < len(hits) && (hits[head].Source == lexicon.SourceForm || writtenAs(hits[head], typed)) {
+		head++
+	}
+	if q.Kind == "character" || q.SchemeID != "" || n == 0 || n > maxLookupRunes || head >= limit ||
+		strings.ContainsFunc(text, unicode.IsSpace) || lang.Registered(language) || !segmentable(language) {
+		return hits
+	}
+	var kinds []string
+	if q.Kind != "" {
+		kinds = []string{q.Kind}
+	}
+	if ok, _ := s.authLimiter("lookup").Allow(clientKeyString(s.clientIP(r))); !ok {
+		return hits
+	}
+	found, err := s.lookupService().Lookup(ctx, language, text, 0, kinds)
+	if err != nil {
+		log.Printf("search forms %s: %v", language, err)
+		return hits
+	}
+	var ids []int64
+	for _, f := range found {
+		if f.Start == 0 && f.End == n && lookup.Inflected(f.Reasons) && !slices.Contains(ids, f.EntryID) &&
+			!slices.ContainsFunc(hits[:head], func(h lexicon.SearchHit) bool { return h.Entry.ID == f.EntryID }) {
+			ids = append(ids, f.EntryID)
+		}
+	}
+	if len(ids) == 0 {
+		return hits
+	}
+	entries, err := store.GetMany(ctx, ids)
+	if err != nil {
+		log.Printf("search forms %s: %v", language, err)
+		return hits
+	}
+	entries = slices.DeleteFunc(entries, lexicon.VariantOnly)
+	if len(entries) == 0 {
+		return hits
+	}
+	out := make([]lexicon.SearchHit, 0, len(hits)+len(entries))
+	out = append(out, hits[:head]...)
+	for _, e := range entries {
+		out = append(out, lexicon.SearchHit{Entry: e, Source: lexicon.SourceForm})
+	}
+	for _, h := range hits[head:] {
+		if !slices.ContainsFunc(entries, func(e lexicon.Entry) bool { return e.ID == h.Entry.ID }) {
+			out = append(out, h)
+		}
+	}
+	return out[:min(len(out), limit)]
+}
+
+// writtenAs reports whether a search hit is an entry written as one of
+// typed (typedSpellings), not a prefix, capitalised or meaning match.
+func writtenAs(h lexicon.SearchHit, typed []string) bool {
+	return h.Source == "written" && slices.ContainsFunc(h.Entry.Forms, func(f lexicon.Form) bool { return slices.Contains(typed, f.Text) })
+}
+
+// typedSpellings are the spellings a query counts as written exactly as:
+// itself, and without the capitals or the stress and accent marks a learner
+// may add that the written forms leave out (Como is como, мáма is мама,
+// vaĩkas is vaikas), never with capitals the query lacks (casas is not the
+// surname Casas).
+func typedSpellings(language, text string) []string {
+	out := []string{text}
+	add := func(s string) {
+		if !slices.Contains(out, s) {
+			out = append(out, s)
+		}
+	}
+	p := lang.ProfileOf(language)
+	for _, s := range []string{text, strings.ToLower(text)} {
+		add(s)
+		if p.Folds(lang.FoldStress) {
+			add(lang.StripStress(s))
+		}
+		if p.Folds(lang.FoldAccents) {
+			add(lang.StripAccents(s))
+		}
+	}
+	return out
 }
 
 // firstGlosses is the first gloss of each dictionary in the display order

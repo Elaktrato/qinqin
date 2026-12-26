@@ -181,7 +181,7 @@ Terms drafters add while translating go under a new heading at the end, with the
 | maintenance mode | el modo de mantenimiento | |
 | member (role) | miembro | |
 | mnemonic | la mnemotecnia | |
-| natural voice (server Kokoro TTS) | la voz natural | |
+| natural voice (server Kokoro/Piper TTS) | la voz natural | |
 | natural voice / clip / clip cache | la voz natural / el clip / la caché de clips | |
 | off-site backup | la copia de seguridad externa | |
 | off-site backup / passphrase | la copia de seguridad externa / la frase de contraseña | |

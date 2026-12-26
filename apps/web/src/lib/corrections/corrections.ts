@@ -10,14 +10,14 @@ export const CORRECTION_LIMITS = {
 } as const;
 
 /** The project's own licence: a correction of a dictionary that is not share-alike. */
-export const PROJECT_LICENSE = 'CC BY 4.0';
+export const PROJECT_LICENSE = 'CC BY-SA 4.0';
 
 function shareAlike(license: string): boolean {
 	const u = license.toUpperCase();
 	return u.includes('BY-SA') || u.includes('SHARE-ALIKE') || u.includes('SHAREALIKE');
 }
 
-/** The licence of a correction of a dictionary under `license`: the same share-alike licence, else CC BY 4.0. */
+/** The licence of a correction of a dictionary under `license`: the same share-alike licence, else CC BY-SA 4.0. */
 export function licenseFor(license: string): string {
 	return shareAlike(license) ? license : PROJECT_LICENSE;
 }
@@ -77,7 +77,7 @@ function isSenseKind(kind: CorrectionKind): boolean {
 }
 
 /** The licence a suggestion is shared under: the corrected dictionary's for a sense, else the first share-alike
- * dictionary's among the entry's senses, else CC BY 4.0 (the server decides; this is what the form says). */
+ * dictionary's among the entry's senses, else CC BY-SA 4.0 (the server decides; this is what the form says). */
 export function entryLicense(kind: CorrectionKind, senseKey: string, groups: readonly SenseGroup[]): string {
 	if (isSenseKind(kind)) {
 		const id = Number(senseKey.split(':')[0]);

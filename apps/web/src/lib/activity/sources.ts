@@ -19,6 +19,8 @@ export const ACTIVITY_SOURCES: readonly ActivitySource[] = [
 	{ type: 'grammar', feature: 'grammar', unit: 'count' },
 	// A course step (#225, docs/contracts/courses/counting.json): one point per step per day.
 	{ type: 'course', feature: 'courses', unit: 'count' },
+	// A practice exam handed in (#659, docs/contracts/exam-packs/README.md): one point per exam.
+	{ type: 'exam', feature: 'practice', unit: 'count' },
 	// One count rule per registered drill (docs/contracts/drills/, counting.json).
 	...DRILL_IDS.map((id): ActivitySource => ({ type: drillEventType(id), feature: DRILL_FEATURE, unit: 'count' }))
 ];
@@ -48,6 +50,11 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	},
 	'hear-tones': { label: 'activity.source.drill.hearTones.label', count: 'activity.source.drill.hearTones.count' },
 	'hear-pitch': { label: 'activity.source.drill.hearPitch.label', count: 'activity.source.drill.hearPitch.count' },
+	'sound-pairs': { label: 'activity.source.drill.soundPairs.label', count: 'activity.source.drill.soundPairs.count' },
+	'similar-words': {
+		label: 'activity.source.drill.similarWords.label',
+		count: 'activity.source.drill.similarWords.count'
+	},
 	articles: { label: 'activity.source.drill.articles.label', count: 'activity.source.drill.articles.count' },
 	genders: { label: 'activity.source.drill.genders.label', count: 'activity.source.drill.genders.count' },
 	'aspect-pairs': {
@@ -59,7 +66,32 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 		count: 'activity.source.drill.caseEndings.count'
 	},
 	plurals: { label: 'activity.source.drill.plurals.label', count: 'activity.source.drill.plurals.count' },
-	'verb-forms': { label: 'activity.source.drill.verbForms.label', count: 'activity.source.drill.verbForms.count' }
+	'verb-forms': { label: 'activity.source.drill.verbForms.label', count: 'activity.source.drill.verbForms.count' },
+	affixes: { label: 'activity.source.drill.affixes.label', count: 'activity.source.drill.affixes.count' },
+	classifiers: { label: 'activity.source.drill.classifiers.label', count: 'activity.source.drill.classifiers.count' },
+	particles: { label: 'activity.source.drill.particles.label', count: 'activity.source.drill.particles.count' },
+	'polite-forms': {
+		label: 'activity.source.drill.politeForms.label',
+		count: 'activity.source.drill.politeForms.count'
+	},
+	'number-readings': {
+		label: 'activity.source.drill.numberReadings.label',
+		count: 'activity.source.drill.numberReadings.count'
+	},
+	cases: { label: 'activity.source.drill.cases.label', count: 'activity.source.drill.cases.count' },
+	'adjective-endings': {
+		label: 'activity.source.drill.adjectiveEndings.label',
+		count: 'activity.source.drill.adjectiveEndings.count'
+	},
+	'separable-verbs': {
+		label: 'activity.source.drill.separableVerbs.label',
+		count: 'activity.source.drill.separableVerbs.count'
+	},
+	'word-order': { label: 'activity.source.drill.wordOrder.label', count: 'activity.source.drill.wordOrder.count' },
+	collocations: {
+		label: 'activity.source.drill.collocations.label',
+		count: 'activity.source.drill.collocations.count'
+	}
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {
@@ -70,6 +102,7 @@ const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> 
 	script: { label: 'activity.source.script.label', count: 'activity.source.script.count' },
 	grammar: { label: 'activity.source.grammar.label', count: 'activity.source.grammar.count' },
 	course: { label: 'activity.source.course.label', count: 'activity.source.course.count' },
+	exam: { label: 'activity.source.exam.label', count: 'activity.source.exam.count' },
 	...Object.fromEntries(
 		DRILL_IDS.filter((id) => Object.hasOwn(DRILL_WORDS, id)).map((id) => [drillEventType(id), DRILL_WORDS[id]])
 	)

@@ -13,12 +13,18 @@ import {
 	groupRows,
 	groupTopics,
 	jaTargets,
+	koSuggest,
+	koTargets,
+	koTopics,
 	exchangeFiles,
 	overlayAnnotations,
 	parseJsonLines,
 	pictureTopics,
 	ptPrune,
 	ptRekey,
+	ltTargets,
+	enTargets,
+	msTargets,
 	ptTargets,
 	ptWordInfo,
 	readAnswers,
@@ -388,6 +394,18 @@ test('ptRekey: items take the key of the entry their form resolves to in another
 	assert.deepEqual(r.missing, ['bom dia']);
 });
 
+test('ptRekey: a lone item moves to the entry its level row names; one stays where another item of its form holds it', () => {
+	const info = ptWordInfo(PT_WORDS, PT_GLOSSES);
+	// the level row of sede names sede|noun|2: a map of each form to its row's entry
+	const rows = new Map(info);
+	rows.byKey = info.byKey;
+	rows.set('sede', info.byKey.get('sede|noun|2'));
+	const lone = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun']));
+	assert.deepEqual(lone.items, [{ i: 1, key: 'sede|noun|2', form: 'sede' }]);
+	const pair = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun', 'sede|noun|2']));
+	assert.deepEqual(pair.items, [{ i: 1, key: 'sede|noun', form: 'sede' }]);
+});
+
 test('overlayAnnotations: CLDR\'s pt-PT names and keywords win over pt\'s (Brazilian) ones, emoji by emoji', () => {
 	const pt = { '🚌': { default: ['ônibus', 'veículo'], tts: ['ônibus'] }, '🍞': { default: ['pão'], tts: ['pão'] } };
 	const ptPT = { '🚌': { default: ['autocarro', 'veículo'], tts: ['autocarro'] }, '🍞': { default: ['pão', 'torrada'] } };
@@ -410,6 +428,52 @@ test('senseRows: Portuguese labels are whole words too; buildLabels writes them 
 	};
 	const file = buildLabels('pt', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
 	assert.deepEqual(file.labels, [{ key: 'pão|noun', form: 'pão', topics: ['food'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['pt-teacher-1', 'pt-teacher-2'] }]);
+});
+
+// French: fr-words entries as the romancepacks build writes them (an elided form whole, a numbered homograph), fr-levels
+// rows that name their entry when the form's first entry is not the one meant.
+const FR_WORDS = [
+	{ written: 'livre', key: 'livre|noun', pos: ['noun'] },
+	{ written: 'livre', key: 'livre|noun|2', pos: ['noun'] },
+	{ written: "aujourd'hui", key: "aujourd'hui|adverb", pos: ['adverb'] },
+	{ written: 'glace', key: 'glace|noun', pos: ['noun'] },
+	{ written: 'pas', key: 'pas|noun', pos: ['noun'] },
+	{ written: 'pas', key: 'pas|adverb', pos: ['adverb'] }
+];
+const FR_GLOSSES = new Map([['livre|noun', [['book']]], ['livre|noun|2', [['pound']]], ['glace|noun', [['ice'], ['ice cream'], ['mirror']]]]);
+const FR_LEVELS = { unit: 'word', levels: [
+	{ name: '≈ A1', entries: [{ form: 'pas', reading: '', key: 'pas|adverb' }, { form: "aujourd'hui", reading: '' }, { form: 'livre', reading: '' }] },
+	{ name: '≈ A2', entries: [{ form: 'glace', reading: '' }] },
+	{ name: '≈ B2', entries: [{ form: 'livre', reading: '' }] }
+] };
+
+test('French: senseRows is false; ptTargets keys each ≈ A1-≈ B1 form once to its fr-words entry, the elided form whole', () => {
+	assert.equal(senseRows('fr'), false);
+	const t = ptTargets(FR_LEVELS, ptWordInfo(FR_WORDS, FR_GLOSSES), new Map(), ['≈ A1', '≈ A2', '≈ B1']);
+	assert.deepEqual(t.map((w) => [w.key, w.form]), [
+		['pas|adverb', 'pas'],
+		["aujourd'hui|adverb", "aujourd'hui"],
+		['livre|noun', 'livre'],
+		['glace|noun', 'glace']
+	], 'the row of pas names pas|adverb; livre once (its ≈ B2 row is the same form)');
+	assert.deepEqual(t[3].senses.map((s) => s.glosses[0]), ['ice', 'ice cream', 'mirror']);
+});
+
+test('French: buildLabels writes whole-word labels without reading or sense (a sense entry is dropped), two topics kept in order', () => {
+	const batch = {
+		language: 'fr',
+		batch: 1,
+		reviewers: { suggest: 'fr-labeller', a: 'fr-teacher-1', b: 'fr-teacher-2', c: 'fr-adjudicator' },
+		items: [{ i: 1, key: 'glace|noun', form: 'glace' }, { i: 2, key: "aujourd'hui|adverb", form: "aujourd'hui" }],
+		suggest: [{ i: 1, t: ['food', 'feelings'], s: { 3: ['work'] } }, { i: 2, t: ['function'] }],
+		a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }]
+	};
+	const file = buildLabels('fr', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'glace|noun', form: 'glace', topics: ['food', 'feelings'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['fr-teacher-1', 'fr-teacher-2'] },
+		{ key: "aujourd'hui|adverb", form: "aujourd'hui", topics: ['function'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['fr-teacher-1', 'fr-teacher-2'] }
+	]);
 });
 
 test('exchangeFiles: a stage run by hand reads every answer file of a batch in order and names the next prompt', () => {
@@ -492,4 +556,215 @@ test('ptPrune: the words a new build no longer lists leave the batch with their 
 		round2: []
 	});
 	assert.deepEqual(ptPrune(batch, new Set(['pão', 'jack'])).dropped, []);
+});
+
+test('buildLabels: a Spanish word no teacher has read yet is the labeller’s suggestion alone (disputed, by the labeller), and the teachers who answered decide it once they have (#207)', () => {
+	assert.equal(senseRows('es'), false);
+	const batch = {
+		language: 'es',
+		batch: 1,
+		reviewers: { suggest: 'es-labeller', a: 'es-teacher-1', b: 'es-teacher-2', c: 'es-adjudicator' },
+		items: [
+			{ i: 1, key: 'pan|noun', form: 'pan' },
+			{ i: 2, key: 'zumo|noun', form: 'zumo' }
+		],
+		suggest: [{ i: 1, t: ['food'] }, { i: 2, t: ['drink'] }]
+	};
+	const file = buildLabels('es', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'pan|noun', form: 'pan', topics: ['food'], confidence: 0.5, basis: 'agent', review: 'disputed', by: ['es-labeller'] },
+		{ key: 'zumo|noun', form: 'zumo', topics: ['drink'], confidence: 0.5, basis: 'agent', review: 'disputed', by: ['es-labeller'] }
+	]);
+	// one teacher has answered: still disputed, but the teacher who read it is named, not the labeller
+	const half = { ...batch, a: [{ i: 1, v: 'ok' }] };
+	assert.deepEqual(buildLabels('es', [half], new Map(), IDS, { attribution: 'A', reviewers: [] }).labels[0].by, ['es-teacher-1']);
+	const both = { ...half, b: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }], a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }] };
+	assert.deepEqual(
+		buildLabels('es', [both], new Map(), IDS, { attribution: 'A', reviewers: [] }).labels.map((l) => [l.review, l.by]),
+		[
+			['confirmed', ['es-teacher-1', 'es-teacher-2']],
+			['confirmed', ['es-teacher-1', 'es-teacher-2']]
+		]
+	);
+});
+
+test('msTargets: A1-B1 placements in level then file order, each word once, keyed by its form, four meanings at most', () => {
+	const placements = '# comment\nmakan\tA2\nsaya\tA1\nrumah\tA1\nmasyarakat\tB2\nsaya\tA2\nbaca\tB1\n';
+	const senses = new Map([['makan', ['to eat', 'to consume', 'to take', 'to corrode', 'to bite']]]);
+	const t = msTargets(placements, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.form),
+		['saya', 'rumah', 'makan', 'baca']
+	);
+	assert.ok(t.every((w) => w.key === w.form && w.picture.length === 0));
+	assert.deepEqual(
+		t[2].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
+	assert.deepEqual(t[0].senses, []);
+});
+
+test('ltTargets: A1-B1 placements in level then file order, one item per entry key, four meanings at most', () => {
+	const placements = '# comment\nvalgyti\tvalgýti\tvalgyti|verb\tA2\naš\tàš\taš|pronoun\tA1\nir\t\tir|conjunction\tA1\nir\t\tir|particle\tA1\nvisuomenė\t\tvisuomenė|noun\tB2\naš\tàš\taš|pronoun\tA2\nskaityti\t\tskaityti|verb\tB1\n';
+	const senses = new Map([['valgyti|verb', ['to eat', 'to dine', 'to consume', 'to feed', 'to bite']]]);
+	const t = ltTargets(placements, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['aš|pronoun', 'ir|conjunction', 'ir|particle', 'valgyti|verb', 'skaityti|verb']
+	);
+	assert.deepEqual(
+		t.map((w) => w.form),
+		['aš', 'ir', 'ir', 'valgyti', 'skaityti']
+	);
+	assert.equal(t[2].pos, 'particle');
+	assert.deepEqual(
+		t[3].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
+	assert.ok(t.every((w) => w.picture.length === 0));
+	assert.deepEqual(t[0].senses, []);
+});
+
+test('enTargets: A1-B1 placements in level then file order, keyed by the first en-words entry of the form', () => {
+	const placements = '# comment\neat\tA2\nbook\tA1\nsociety\tB2\nbook\tA2\nfortnight\tA1\nread\tB1\n';
+	const entries = [
+		{ written: 'book', key: 'book|noun' },
+		{ written: 'book', key: 'book|verb' },
+		{ written: 'eat', key: 'eat|verb' },
+		{ written: 'read', key: 'read|verb' },
+		{ written: 'society', key: 'society|noun' }
+	];
+	const senses = new Map([['eat|verb', ['to consume', 'to dine', 'to corrode', 'to bother', 'to absorb']]]);
+	const t = enTargets(placements, entries, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['book|noun', 'eat|verb', 'read|verb']
+	);
+	assert.equal(t[1].pos, 'verb');
+	assert.deepEqual(
+		t[1].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
+	assert.deepEqual(t[0].senses, []);
+});
+
+test('decide: a batch without teachers keeps the suggestion as suggested (Korean, #209)', () => {
+	const d = decide({ t: ['food'], n: 'the tables give drink' }, {}, { teachers: false });
+	assert.deepEqual(d, { t: ['food'], confidence: 0.4, review: 'suggested', note: 'the tables give drink' });
+});
+
+test('decide: in a batch with teachers a word no teacher answered stays disputed', () => {
+	const d = decide({ t: ['food'], n: 's' }, {});
+	assert.equal(d.review, 'disputed');
+	assert.equal(decide({ t: ['food'] }, { a: { ok: true } }).review, 'disputed');
+});
+
+test('buildLabels: suggested only in a batch without teachers, which needs a suggest reviewer', () => {
+	const items = [{ i: 1, key: 'w', form: 'w' }];
+	const batch = (reviewers, extra = {}) => ({ batch: 1, items, suggest: [{ i: 1, t: ['food'] }], reviewers, ...extra });
+	const ids = ['food', 'drink'];
+	const meta = { attribution: 'x', reviewers: [] };
+	const only = buildLabels('ko', [batch({ suggest: 'ko-labeller' })], new Map(), ids, meta).labels;
+	assert.deepEqual(
+		only.map((l) => [l.review, l.by]),
+		[['suggested', ['ko-labeller']]]
+	);
+	const unanswered = buildLabels('ko', [batch({ suggest: 'l', a: 't1', b: 't2' })], new Map(), ids, meta).labels;
+	assert.deepEqual(
+		unanswered.map((l) => l.review),
+		['disputed']
+	);
+	assert.throws(() => buildLabels('ko', [batch({})], new Map(), ids, meta), /no suggest reviewer/);
+});
+
+test('koTargets: beginner then intermediate entries in dictionary order, keyed by entry, with category, topic and four meanings', () => {
+	const entries = [
+		{ key: 'krdict:3', written: '사과', pos: ['noun'], attrs: { level: 'intermediate', category: '사회 생활 > 언어 행위' } },
+		{ key: 'krdict:1', written: '사과', pos: ['noun'], attrs: { level: 'beginner', category: '식생활 > 과일', topic: '음식 주문하기' } },
+		{ key: 'krdict:2', written: '가결', pos: ['noun'], attrs: { level: 'advanced' } },
+		{ key: 'krdict:4/가스 요금', written: '가스 요금', pos: ['phrase'], attrs: { level: 'intermediate' } }
+	];
+	const glosses = new Map([['krdict:1', [['apple'], ['b'], ['c'], ['d'], ['e']]]]);
+	const t = koTargets(entries, glosses);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['krdict:1', 'krdict:3', 'krdict:4/가스 요금']
+	);
+	assert.deepEqual(t[0], { key: 'krdict:1', form: '사과', pos: 'noun', senses: [1, 2, 3, 4].map((n) => ({ n, glosses: [['apple'], ['b'], ['c'], ['d']][n - 1] })), picture: [], category: '식생활 > 과일', topic: '음식 주문하기' });
+	assert.equal(t[2].category, undefined);
+});
+
+test('koTopics: the category row for the part of speech wins over `*`; the krdict topic only stands in for a missing category', () => {
+	const ids = ['food', 'drink', 'actions', 'function', 'qualities', 'greetings'];
+	const of = koTopics(
+		[
+			{ category: '식생활 > 과일', pos: '*', topics: 'food' },
+			{ category: '개념 > 정도', pos: '*', topics: 'qualities' },
+			{ category: '개념 > 정도', pos: 'adverb', topics: 'function,qualities' }
+		],
+		[
+			{ topic: '음식 주문하기', topics: 'food,drink' },
+			{ topic: '인사하기', topics: 'greetings' },
+			{ topic: '한국 생활', topics: '' }
+		],
+		ids
+	);
+	assert.deepEqual(of({ form: '사과', category: '식생활 > 과일', topic: '인사하기', pos: 'noun' }), ['food']);
+	assert.deepEqual(of({ form: '너무', category: '개념 > 정도', pos: 'adverb' }), ['function', 'qualities']);
+	assert.deepEqual(of({ form: '심하다', category: '개념 > 정도', pos: 'adjective' }), ['qualities']);
+	assert.deepEqual(of({ form: '주문', topic: '음식 주문하기', pos: 'noun' }), ['food', 'drink']);
+	assert.deepEqual(of({ form: '한국', topic: '한국 생활', pos: 'noun' }), []);
+	assert.deepEqual(of({ form: '-가', pos: 'affix' }), []);
+	assert.throws(() => of({ form: 'x', key: 'k', category: '새 범주', pos: 'noun' }), /not in ko-categories.tsv/);
+	assert.throws(() => of({ form: 'x', key: 'k', topic: '새 주제', pos: 'noun' }), /not in ko-krdict-topics.tsv/);
+	assert.throws(() => koTopics([{ category: 'a', pos: '*', topics: 'sports' }], [], ids), /unknown topic sports/);
+});
+
+test('koTopics: a row naming the word wins over the part of speech and `*`; a row with no topics leaves its words to the labeller', () => {
+	const ids = ['money', 'business', 'shopping', 'actions', 'numbers', 'time', 'character'];
+	const of = koTopics(
+		[
+			{ category: '경제 행위', pos: '*', words: '', topics: 'money,business' },
+			{ category: '경제 행위', pos: '*', words: '사다, 팔다', topics: 'shopping,money' },
+			{ category: '경제 행위', pos: 'verb', words: '빌리다', topics: 'money,actions' },
+			{ category: '태도', pos: '*', words: '', topics: '' },
+			{ category: '태도', pos: 'adjective', words: '', topics: 'character' }
+		],
+		[],
+		ids
+	);
+	assert.deepEqual(of({ form: '투자', category: '경제 행위', pos: 'noun' }), ['money', 'business']);
+	assert.deepEqual(of({ form: '팔다', category: '경제 행위', pos: 'verb' }), ['shopping', 'money']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'verb' }), ['money', 'actions']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'noun' }), ['money', 'business'], 'the word row is for its part of speech only');
+	assert.deepEqual(of({ form: '착하다', category: '태도', pos: 'adjective' }), ['character']);
+	assert.deepEqual(of({ form: '함부로', category: '태도', pos: 'adverb' }), [], 'the labeller labels it');
+	assert.throws(
+		() => koTopics([{ category: 'a', pos: '*', words: 'x', topics: 'money' }, { category: 'a', pos: '*', words: 'y,x', topics: 'time' }], [], ids),
+		/a \(\*, x\) twice/
+	);
+});
+
+test('koSuggest: the labeller\'s own answers stand; the tables suggest for the other items; a word they leave bare has none', () => {
+	const batch = {
+		language: 'ko',
+		batch: 1,
+		reviewers: { suggest: 'ko-labeller' },
+		items: [
+			{ i: 1, key: 'krdict:1', form: '사과', pos: 'noun', category: 'fruit' },
+			{ i: 2, key: 'krdict:2', form: '사과', pos: 'noun', category: 'speech' },
+			{ i: 3, key: 'krdict:3', form: '-가', pos: 'affix' }
+		],
+		suggest: [{ i: 2, t: ['feelings'], n: 'the tables give work' }]
+	};
+	const topicOf = (it) => (it.category === 'fruit' ? ['food'] : it.category === 'speech' ? ['work'] : []);
+	const full = koSuggest(batch, topicOf);
+	assert.deepEqual(full.suggest, [{ i: 1, t: ['food'] }, { i: 2, t: ['feelings'], n: 'the tables give work' }]);
+	assert.equal(batch.suggest.length, 1, 'the batch itself is left as it is');
+	const file = buildLabels('ko', [full], new Map(), IDS, { license: 'CC-BY-SA-2.0-KR', attribution: 'A', reviewers: [] });
+	assert.equal(file.license, 'CC-BY-SA-2.0-KR');
+	assert.deepEqual(file.labels, [
+		{ key: 'krdict:1', form: '사과', topics: ['food'], confidence: 0.4, basis: 'agent', review: 'suggested', by: ['ko-labeller'] },
+		{ key: 'krdict:2', form: '사과', topics: ['feelings'], confidence: 0.4, basis: 'agent', review: 'suggested', by: ['ko-labeller'], note: 'the tables give work' }
+	]);
 });

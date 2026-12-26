@@ -1,5 +1,6 @@
 // AI voices (#301, docs/contracts/audio/ai-voice.json): the workspace setting `aiVoice` and the voice order of a
 // play. The session's AiVoice (aiVoice.svelte.ts) fetches the clips; the player and the read-aloud source use them.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 
 /** The workspace-settings key. */
 export const AI_VOICE_KEY = 'aiVoice';
@@ -67,12 +68,17 @@ export function aiVoicePatch(change: Partial<AiVoiceSettings>): Record<string, u
 const SAMPLES: Record<string, string> = {
 	zh: '你好！很高兴认识你。',
 	ja: 'こんにちは。今日はいい天気ですね。',
-	ko: '안녕하세요. 만나서 반갑습니다.'
+	ko: '안녕하세요. 만나서 반갑습니다.',
+	de: 'Hallo! Schön, dich kennenzulernen.',
+	en: 'Hello! Nice to meet you.',
+	es: '¡Hola! Es un placer conocerte.',
+	pt: 'Olá! Muito prazer em conhecer-te.',
+	ru: 'Здравствуйте! Очень приятно познакомиться.'
 };
 
 /** aiVoiceSample: the sample sentence for a study language ("" for one without a sample). */
 export function aiVoiceSample(lang: string): string {
-	return SAMPLES[lang.toLowerCase().split(/[-_]/)[0]] ?? '';
+	return SAMPLES[primaryLanguage(lang)] ?? '';
 }
 
 /** What decides the steps of a play (contract `order.cases[].input`). */

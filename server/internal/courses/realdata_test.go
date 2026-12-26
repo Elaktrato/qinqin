@@ -24,7 +24,10 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course", "it-course", "fr-course"}
+
+// specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
+var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "ja-yakuwarigo", "ja-goroawase", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -36,9 +39,25 @@ var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v":
 
 // grammarWords are the words of a language a text may use without the level list because the grammar lessons teach
 // them and the dictionaries have no entry of their own for them: German's contractions of a preposition and an article
-// (de-grammar-hr a1-time-prepositions, a1-place-in-nach-zu, a2-dative-prepositions).
+// (de-grammar-hr a1-time-prepositions, a1-place-in-nach-zu, a2-dative-prepositions) and the parts of English
+// contractions.
 var grammarWords = map[string]map[string]bool{
 	"de": {"am": true, "im": true, "ins": true, "zum": true, "zur": true, "beim": true, "vom": true, "ans": true, "aufs": true},
+	// Italian: the elided articles, articulated prepositions and pronouns the grammar lessons teach (it-grammar
+	// a1-definite-articles, a1-indefinite-articles, a1-articulated-prepositions, a1-ce-ci-sono, a1-ne-ci-basics), which a text writes with an
+	// apostrophe and the lookup reads apart (l'acqua: l, acqua; c'è: c, è), and the article un.
+	"it": {"l": true, "un": true, "all": true, "dell": true, "nell": true, "sull": true, "dall": true, "quest": true,
+		"quell": true, "c": true, "d": true, "n": true, "m": true, "t": true, "s": true, "v": true},
+	// French: the elided articles, pronouns, ne, de and que the grammar lessons teach (fr-grammar sounds-elision,
+	// a1-definite-articles, a1-negation), which a text writes with an apostrophe and the lookup reads apart (l'eau: l,
+	// eau; j'ai: j, ai; qu'il: qu, il); aujourd'hui, quelqu'un and d'accord stay whole.
+	"fr": {"l": true, "j": true, "d": true, "m": true, "t": true, "s": true, "n": true, "c": true, "qu": true,
+		"jusqu": true, "lorsqu": true, "puisqu": true},
+	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
+	// which a text writes with an apostrophe and this check reads apart at it (don't: don, t).
+	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,
+		"didn": true, "isn": true, "aren": true, "wasn": true, "weren": true, "haven": true, "hasn": true, "hadn": true,
+		"couldn": true, "wouldn": true, "shouldn": true, "mustn": true, "won": true, "shan": true, "needn": true},
 }
 
 // TestBundledCoursesRealFill fills the shipped courses from a database seeded with the bundled packs
@@ -376,4 +395,111 @@ func tableForms(ctx context.Context, t *testing.T, lx lexicon.Store, id int64) [
 		}
 	}
 	return out
+}
+
+// TestSpecialCoursesRealFill fills the bundled specialised courses from a seeded database (QINQIN_COURSE_DB, as
+// TestBundledCoursesRealFill): every word a unit lists is in the dictionary, no unit lists a word another took first,
+// and every grammar point is installed (a course whose language the database lacks is skipped). The texts are logged with their unmet words for review, not judged: a
+// specialised course is taken after the base course, whose words it does not list.
+func TestSpecialCoursesRealFill(t *testing.T) {
+	path := os.Getenv("QINQIN_COURSE_DB")
+	if path == "" {
+		t.Skip("QINQIN_COURSE_DB is not set")
+	}
+	db, err := sql.Open("sqlite", "file:"+path+"?mode=ro")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	lang.Register(lang.Zh{})
+	lang.Register(lang.Ja{})
+	root := os.Getenv("QINQIN_COURSE_PACKS")
+	if root == "" {
+		root = filepath.Join("..", "..", "..", "plugins", "data")
+	}
+	ctx := context.Background()
+	for _, id := range specialCourses {
+		t.Run(id, func(t *testing.T) {
+			raw, err := os.ReadFile(filepath.Join(root, id, DataFile))
+			if err != nil {
+				t.Fatal(err)
+			}
+			c, err := Parse(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var n int
+			if err := db.QueryRowContext(ctx, "SELECT count(*) FROM entries WHERE language = ?", c.Language).Scan(&n); err != nil {
+				t.Fatal(err)
+			}
+			if n == 0 {
+				t.Skipf("the database has no %s dictionary", c.Language)
+			}
+			g, err := gather(ctx, db, Pack{}, c)
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := Fill(c, g.in)
+			if os.Getenv("QINQIN_COURSE_GLOSSES") != "" {
+				logGlosses(t, ctx, db, c, g.in.Listed)
+			}
+			t.Logf("%s: %d listed, %d placed, %d unplaced", id, f.Counts.Candidates, f.Counts.Placed, f.Counts.Unplaced)
+			for _, u := range f.Unplaced {
+				t.Errorf("not in the dictionary: %s %s", u.Form, u.Reading)
+			}
+			if f.Counts.Placed+f.Counts.Unplaced != f.Counts.Candidates {
+				t.Errorf("%d listed words are taught twice", f.Counts.Candidates-f.Counts.Placed-f.Counts.Unplaced)
+			}
+			for _, s := range f.Sections {
+				for _, u := range s.Units {
+					forms := []string{}
+					for _, w := range u.Words {
+						forms = append(forms, w.Form+"【"+w.Reading+"】")
+					}
+					t.Logf("  %s: %s", u.ID, strings.Join(forms, " "))
+					for _, l := range u.Lessons {
+						if l.Kind == KindGrammar && !l.Available {
+							t.Errorf("unit %s: grammar point %s is not installed", u.ID, l.Point)
+						}
+					}
+				}
+			}
+		})
+	}
+}
+
+// logGlosses logs each listed word with the first English gloss of the entry it resolved to (QINQIN_COURSE_GLOSSES),
+// so a reviewer can see that a spelling with several entries (Korean 약: medicine or anger) became the word meant.
+func logGlosses(t *testing.T, ctx context.Context, db *sql.DB, c *Course, listed map[string]ListWord) {
+	t.Helper()
+	ids := []int64{}
+	for _, w := range listed {
+		ids = append(ids, w.EntryID)
+	}
+	es, err := entries(ctx, lexicon.Store{DB: db}, ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gloss := map[int64]string{}
+	for _, e := range es {
+		for _, s := range e.Senses {
+			if len(s.Glosses) > 0 && (s.GlossLanguage == "" || s.GlossLanguage == "en") {
+				gloss[e.ID] = strings.Join(s.Glosses, "; ")
+				break
+			}
+		}
+	}
+	for _, s := range c.Sections {
+		for _, u := range s.Units {
+			for _, w := range u.Words {
+				if lw, ok := listed[w.Spelling]; ok {
+					shown := gloss[lw.EntryID]
+					if w.Meaning != nil {
+						shown = "[course] " + w.Meaning["en"]
+					}
+					t.Logf("gloss %s\t%s\t%s", u.ID, w.Spelling, shown)
+				}
+			}
+		}
+	}
 }

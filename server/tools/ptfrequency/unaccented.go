@@ -46,7 +46,7 @@ func (ix *index) unaccented(mapped []listedForm) ([]listedForm, []string) {
 			}
 		}
 		if best < 0 || m.count >= mapped[best].count || slices.ContainsFunc(m.words, func(i int) bool {
-			return ix.isHead(i, m.form) && ix.words[i].variety != varietyPre1990
+			return ix.isHead(i, m.form) && ix.words[i].variety != lg.old
 		}) {
 			continue
 		}
@@ -73,7 +73,7 @@ func (ix *index) unaccented(mapped []listedForm) ([]listedForm, []string) {
 		if own*accentShare >= g.count {
 			continue
 		}
-		out[k].words = g.words
+		out[k].words, out[k].groups = g.words, g.groups
 		moved = append(moved, fmt.Sprintf("%s %d → %s", mapped[k].form, mapped[k].count, g.form))
 	}
 	return out, moved

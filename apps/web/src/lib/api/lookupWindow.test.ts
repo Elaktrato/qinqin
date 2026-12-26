@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { LOOKUP_CLAUSE, LOOKUP_WORD, lookupWindow, wordMode, wordSpan } from './lookupWindow';
+import {
+	LOOKUP_CLAUSE,
+	LOOKUP_WORD,
+	hangulWordStart,
+	lookupStart,
+	lookupWindow,
+	wordMode,
+	wordSpan
+} from './lookupWindow';
 
 describe('lookupWindow', () => {
 	it('sends the code points from the offset in Chinese and Japanese', () => {
@@ -61,6 +69,32 @@ describe('wordSpan', () => {
 	});
 });
 
+describe('elided words (profile elision: Italian)', () => {
+	it('keeps an apostrophe after a letter in the word, typographic or not', () => {
+		expect(lookupWindow('it', "Vedo l'uomo.", 8, 16)).toEqual({ window: "l'uomo", at: 3, base: 5 });
+		expect(lookupWindow('it', 'Vedo l’uomo.', 5, 16)).toEqual({ window: 'l’uomo', at: 0, base: 5 });
+		expect(lookupWindow('it', "un po' di pane", 3, 16)).toEqual({ window: "po'", at: 0, base: 3 });
+		expect(lookupWindow('it', "'parola'", 1, 16)).toEqual({ window: "parola'", at: 0, base: 1 });
+		// At the apostrophe itself: the word, at the letter before it (the server answers the piece it ends).
+		expect(lookupWindow('it', "Vedo l'uomo.", 6, 16)).toEqual({ window: "l'uomo", at: 0, base: 5 });
+	});
+
+	it('ends the word at an apostrophe in other languages, and keeps one apostrophe only', () => {
+		expect(lookupWindow('de', "Vedo l'uomo.", 8, 16)).toEqual({ window: 'uomo', at: 1, base: 7 });
+		expect(wordSpan(Array.from("l''uomo"), 0, true)).toEqual({ start: 0, end: 2 });
+	});
+});
+
+describe('English contractions (profile elision, cut before the apostrophe)', () => {
+	it('sends the whole word; at the apostrophe the offset stays there, where the clitic starts', () => {
+		expect(lookupWindow('en', "I think it's late.", 8, 16)).toEqual({ window: "it's", at: 0, base: 8 });
+		expect(lookupWindow('en', 'I think it’s late.', 10, 16)).toEqual({ window: 'it’s', at: 2, base: 8 });
+		expect(lookupWindow('en', "We didn't go.", 6, 16)).toEqual({ window: "didn't", at: 3, base: 3 });
+		// A closing apostrophe (the students' books) is the word's, a lookup there at the letter before it.
+		expect(lookupWindow('en', "the students' books", 12, 16)).toEqual({ window: "students'", at: 7, base: 4 });
+	});
+});
+
 describe('wordMode', () => {
 	it('is on for alphabetic letters outside Chinese and Japanese', () => {
 		expect(wordMode('de', 'ä')).toBe(true);
@@ -68,5 +102,35 @@ describe('wordMode', () => {
 		expect(wordMode('de', '7')).toBe(false);
 		expect(wordMode('ko', '한')).toBe(false);
 		expect(wordMode('ja', 'a')).toBe(false);
+	});
+});
+
+describe('Korean lookups start at the word (hangulWordStart)', () => {
+	it('sends the window from the first syllable of the word under the pointer', () => {
+		expect(lookupWindow('ko', '저는 학교에서 공부해요', 4, 12, true)).toEqual({
+			window: '학교에서 공부해요',
+			at: 0,
+			base: 3
+		});
+		expect(lookupWindow('ko', '밥을 먹었습니다.', 5, 12, true)).toEqual({ window: '먹었습니다.', at: 0, base: 3 });
+		// At the word's first syllable nothing moves.
+		expect(lookupWindow('ko', '학교에서', 0, 12)).toEqual({ window: '학교에서', at: 0, base: 0 });
+	});
+
+	it('stops at a space, punctuation, digits and Latin letters', () => {
+		const points = Array.from('「TV를」 3번');
+		expect(hangulWordStart('ko', points, 3)).toBe(3);
+		expect(hangulWordStart('ko', points, 7)).toBe(7);
+		expect(hangulWordStart('ko', points, 1)).toBeNull();
+	});
+
+	it('leaves Chinese and Japanese, read from the point by the dictionary, alone', () => {
+		expect(hangulWordStart('ja', Array.from('한국어'), 1)).toBeNull();
+		expect(lookupWindow('zh', '한국어', 1, 12)).toEqual({ window: '국어', at: 0, base: 1 });
+	});
+
+	it('moves the offline lookup to the word start too (lookupStart)', () => {
+		expect(lookupStart('ko', '밥을 먹었습니다', 5)).toBe(3);
+		expect(lookupStart('ja', '食べた', 1)).toBe(1);
 	});
 });

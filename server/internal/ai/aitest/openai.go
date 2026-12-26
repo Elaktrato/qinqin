@@ -130,8 +130,16 @@ func CannedText(system, user string) string {
 		b, _ := json.Marshal(map[string]any{"title": "故事", "title_translation": "A story (fake)", "paragraphs": []string{"我今天很好。", "完了。"},
 			"used": []any{map[string]any{"word": "今天", "form": "今天"}}})
 		return string(b)
+	case strings.Contains(system, "A learner met one sentence while reading and asks how it is built"):
+		b, _ := json.Marshal(map[string]any{"translation": "I study (fake).",
+			"words":   []any{map[string]any{"text": "我", "reading": "wǒ", "meaning": "I", "role": "subject"}, map[string]any{"text": "学习", "reading": "xuéxí", "meaning": "study", "role": "verb"}},
+			"grammar": []any{map[string]any{"point": "Subject before verb (fake)", "note": "A fake note.", "lesson": ""}}})
+		return string(b)
 	case strings.Contains(system, "writing a learner's plan for their next week"):
 		b, _ := json.Marshal(map[string]any{"text": "A weekly note (fake)."})
+		return string(b)
+	case strings.Contains(system, "has just handed in a practice exam"):
+		b, _ := json.Marshal(map[string]any{"text": "An exam note (fake)."})
 		return string(b)
 	case strings.Contains(system, "conversation partner for a language learner"):
 		// The reply is Chinese; the learner's new message (if any) gets one correction.

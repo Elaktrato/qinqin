@@ -1,28 +1,33 @@
 {
  "version": 1,
  "rule": "speech/engine",
- "note": "The sidecar protocol (server-internal; README.md, The sidecar). The Go server writes request frames to qinqin-speech's stdin and reads answer frames from its stdout, one answer per request, in order. A frame: a u32 little-endian length n, then n bytes of a UTF-8 JSON object (the header), then, when the header has payload p > 0, p bytes of binary payload. Requests never carry a payload. Caps on both sides: maxHeaderBytes and maxPayloadBytes; a reader that sees a larger length answers or treats it as fatal (see invalid). qinqin-speech --version prints the hello answer as one JSON line and exits 0. The sidecar reads only ORT_DYLIB_PATH from its environment (default /usr/lib/libonnxruntime.so.1), opens no socket, accepts only absolute paths, holds one model at a time (a second load replaces the first, and a failed load leaves nothing loaded) and answers njd without a model when dict was loaded. A load with only dict (no model, voices or threads) loads the dictionary alone; unload drops the model and the dictionary. A request that states a payload of at most maxPayloadBytes has those bytes skipped before the bad_frame answer; a larger one gets bad_frame and the sidecar exits non-zero. Exit status: 0 at end of input on a frame boundary, 1 when the input ends inside a frame (no answer), 2 after a header_too_large (or oversize payload) answer. Go: server/internal/speech/engine (frame and manager tests, the fake engine server/cmd/qinqin-speech-fake); Rust: speech-engine/tests/protocol.rs; the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
- "protocol": 1,
+ "note": "The sidecar protocol (server-internal; README.md, The sidecar). The Go server writes request frames to qinqin-speech's stdin and reads answer frames from its stdout, one answer per request, in order. A frame: a u32 little-endian length n, then n bytes of a UTF-8 JSON object (the header), then, when the header has payload p > 0, p bytes of binary payload. Requests never carry a payload. Caps on both sides: maxHeaderBytes and maxPayloadBytes; a reader that sees a larger length answers or treats it as fatal (see invalid). qinqin-speech --version prints the hello answer as one JSON line and exits 0. The sidecar reads only ORT_DYLIB_PATH from its environment (default /usr/lib/libonnxruntime.so.1), loads espeak-ng (for phonemize) by its soname libespeak-ng.so.1 with the library's own data folder, opens no socket, accepts only absolute paths, holds one model at a time, a Kokoro model with its voices or a Piper (VITS) model (a second load replaces the first, and a failed load leaves nothing loaded) and answers njd without a model when dict was loaded, and phonemize without any load. A synth takes voice and speed on a Kokoro model, scales on a Piper model. A load with only dict (no model, voices or threads) loads the dictionary alone; unload drops the model and the dictionary. A request that states a payload of at most maxPayloadBytes has those bytes skipped before the bad_frame answer; a larger one gets bad_frame and the sidecar exits non-zero. Exit status: 0 at end of input on a frame boundary, 1 when the input ends inside a frame (no answer), 2 after a header_too_large (or oversize payload) answer. Go: server/internal/speech/engine (frame and manager tests, the fake engine server/cmd/qinqin-speech-fake); Rust: speech-engine/tests/protocol.rs; the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
+ "protocol": 2,
  "maxHeaderBytes": 65536,
  "maxPayloadBytes": 33554432,
  "errorCodes": {
   "bad_frame": "the header is not a JSON object, or a request states a payload; the sidecar answers and reads on",
   "header_too_large": "a header length above maxHeaderBytes; the sidecar answers and exits with a non-zero status (the stream cannot be resynchronised)",
   "unknown_type": "type is missing or not a request type",
-  "bad_request": "a member is missing, of the wrong type or out of range (threads 1..8, ids 2..512 long with every id 0..255, speed 0.5..2, text 1..1024 bytes)",
+  "bad_request": "a member is missing, of the wrong type or out of range (threads 1..8, ids 2..512 long for Kokoro and 2..2048 for Piper with every id 0..255, speed 0.5..2, scales [noise_scale 0..2, length_scale 0.25..4, noise_w 0..2], text 1..1024 bytes without NUL, an espeak-ng voice 2..32 of a-z 0-9 - starting with a letter), or a synth whose form does not fit the loaded model",
   "path_not_absolute": "a path in load is not absolute or contains a .. segment",
-  "load_failed": "the model, a voice or the dictionary cannot be read or loaded (the message names which, never the file contents)",
+  "load_failed": "the model, a voice or the dictionary cannot be read or loaded (the message names which, never the file contents), or a Piper model takes a speaker id (only single-speaker voices are served)",
   "not_loaded": "synth before a model is loaded",
   "no_dict": "njd before a dictionary is loaded",
-  "unknown_voice": "synth names a voice other than female or male",
-  "synth_failed": "onnxruntime returned an error"
+  "unknown_voice": "synth names a voice other than female or male, or phonemize names a voice espeak-ng does not have",
+  "synth_failed": "onnxruntime returned an error",
+  "no_phonemizer": "phonemize when espeak-ng cannot be loaded or cannot read its data (hello's espeak is then null)"
  },
  "messages": [
-  {"name": "hello", "request": {"type": "hello"}, "answer": {"type": "hello", "protocol": 1, "ortVersion": "1.30.0", "jpreprocess": "0.17.0"}},
+  {"name": "hello", "request": {"type": "hello"}, "answer": {"type": "hello", "protocol": 2, "ortVersion": "1.30.0", "jpreprocess": "0.17.0", "espeak": "1.52.0"}, "_doc": "ortVersion is null when ONNX Runtime cannot be loaded, espeak null when espeak-ng cannot (then no Piper voice is offered)."},
   {"name": "load a Japanese model with its dictionary", "request": {"type": "load", "model": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/model_quantized.onnx", "voices": {"female": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/jf_alpha.bin", "male": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/jm_kumo.bin"}, "dict": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/naist-jdic", "threads": 2}, "answer": {"type": "loaded", "ms": 636}},
   {"name": "load a Chinese model (no dictionary)", "request": {"type": "load", "model": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/model_quantized.onnx", "voices": {"female": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/zf_001.bin", "male": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/zm_010.bin"}, "threads": 2}, "answer": {"type": "loaded", "ms": 1040}},
+  {"name": "load a Piper voice (one VITS model, no voices, no dictionary)", "request": {"type": "load", "vits": "/data/packs/speech/piper-de-thorsten/1.5-6f75de49/de_DE-thorsten-medium.onnx", "threads": 2}, "answer": {"type": "loaded", "ms": 457}},
   {"name": "njd", "request": {"type": "njd", "text": "学校"}, "answer": {"type": "njd", "lines": ["学校,名詞,一般,*,*,*,*,学校,ガッコウ,ガッコー,0/4,C2,-1"]}},
+  {"name": "phonemize: espeak-ng's clauses, each with its terminator and whether it ends a sentence", "request": {"type": "phonemize", "voice": "de", "text": "Guten Morgen, wie geht's? Mir geht es gut."}, "answer": {"type": "phonemes", "clauses": [{"phonemes": "ɡˈuːtən mˈɔɾɡən", "terminator": ",", "sentence": false}, {"phonemes": "viː ɡˈeːts", "terminator": "?", "sentence": true}, {"phonemes": "miːɾ ɡˈeːt ɛs ɡˈuːt", "terminator": ".", "sentence": true}]}},
+  {"name": "phonemize: no final mark ends the last sentence with an empty terminator", "request": {"type": "phonemize", "voice": "en-gb-x-rp", "text": "dog, hound"}, "answer": {"type": "phonemes", "clauses": [{"phonemes": "dˈɒɡ", "terminator": ",", "sentence": false}, {"phonemes": "hˈaʊnd", "terminator": "", "sentence": true}]}},
   {"name": "synth: the header, then samples x 4 bytes of float32 LE", "request": {"type": "synth", "voice": "female", "ids": [0, 92, 43, 148, 53, 57, 158, 0], "speed": 1}, "answer": {"type": "samples", "samples": 2, "nonFinite": 0, "payload": 8}, "payloadHex": "0000003f000080be", "payloadValues": [0.5, -0.25]},
+  {"name": "synth on a Piper model: ids with BOS, pads and EOS, and [noise_scale, length_scale, noise_w]", "request": {"type": "synth", "ids": [1, 0, 17, 0, 61, 0, 92, 0, 3, 0, 20, 0, 120, 0, 100, 0, 26, 0, 32, 0, 2], "scales": [0.5, 1, 0.333]}, "answer": {"type": "samples", "samples": 2, "nonFinite": 0, "payload": 8}, "payloadHex": "0000003f000080be", "payloadValues": [0.5, -0.25]},
   {"name": "unload", "request": {"type": "unload"}, "answer": {"type": "unloaded"}},
   {"name": "an error frame", "request": {"type": "synth", "voice": "female", "ids": [0, 92, 0], "speed": 1}, "answer": {"type": "error", "error": "not_loaded", "message": "no model is loaded"}, "when": "before any load"}
  ],
@@ -55,7 +60,14 @@
    {"name": "njd with empty text", "request": {"type": "njd", "text": ""}, "error": "bad_request"},
    {"name": "a load with neither model nor dict", "request": {"type": "load"}, "error": "bad_request"},
    {"name": "voices without a model", "request": {"type": "load", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "dict": "/a/naist-jdic"}, "error": "bad_request"},
-   {"name": "speed above 2", "request": {"type": "synth", "voice": "male", "ids": [0, 1, 0], "speed": 2.5}, "error": "bad_request"}
+   {"name": "speed above 2", "request": {"type": "synth", "voice": "male", "ids": [0, 1, 0], "speed": 2.5}, "error": "bad_request"},
+   {"name": "vits with a dictionary", "request": {"type": "load", "vits": "/a/v.onnx", "dict": "/a/naist-jdic", "threads": 2}, "error": "bad_request"},
+   {"name": "a relative vits path", "request": {"type": "load", "vits": "v.onnx", "threads": 2}, "error": "path_not_absolute"},
+   {"name": "vits without threads", "request": {"type": "load", "vits": "/a/v.onnx"}, "error": "bad_request"},
+   {"name": "phonemize with a voice that is not a voice name", "request": {"type": "phonemize", "voice": "de/../x", "text": "a"}, "error": "bad_request"},
+   {"name": "phonemize with empty text", "request": {"type": "phonemize", "voice": "de", "text": ""}, "error": "bad_request"},
+   {"name": "scales with a length scale above 4", "request": {"type": "synth", "ids": [1, 0, 2], "scales": [0.5, 5, 0.333]}, "error": "bad_request"},
+   {"name": "scales with a voice", "request": {"type": "synth", "voice": "female", "ids": [1, 0, 2], "scales": [0.5, 1, 0.333]}, "error": "bad_request"}
   ]
  }
 }

@@ -13,7 +13,7 @@ const graded = (f: object) => ({
 			language: 'ja',
 			title: 't',
 			sampled: false,
-			graded: { id: 'a', level: 0, levelName: '≈ N5', bookId: null },
+			graded: { id: 'a', level: 0, levelName: '≈ N5', bookId: null, chapter: 0 },
 			...f
 		}
 	],

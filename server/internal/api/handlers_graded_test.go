@@ -32,9 +32,9 @@ func TestGradedCatalogue(t *testing.T) {
 		decodeJSON(t, resp, &out)
 		return out.Texts
 	}
-	all, zh, ja, es := get(""), get("?language=zh"), get("?language=ja"), get("?language=es")
-	if len(all) != 35 || len(zh) != 20 || len(ja) != 15 || es == nil || len(es) != 0 {
-		t.Fatalf("all %d, zh %d, ja %d, es %v", len(all), len(zh), len(ja), es)
+	all, zh, ja, fr := get(""), get("?language=zh"), get("?language=ja"), get("?language=fr")
+	if len(all) != 161 || len(zh) != 23 || len(ja) != 18 || fr == nil || len(fr) != 0 {
+		t.Fatalf("all %d, zh %d, ja %d, fr %v", len(all), len(zh), len(ja), fr)
 	}
 	if resp := doJSON(t, http.MethodGet, ts.URL, "/api/library/graded?language=Z!", alice, nil); resp.StatusCode != http.StatusBadRequest {
 		t.Fatalf("bad language: status = %d, want 400", resp.StatusCode)
@@ -100,7 +100,7 @@ func TestGradedImport(t *testing.T) {
 		LicenseNote string `json:"licenseNote"`
 	}
 	decodeJSON(t, resp, &b)
-	if b.Source != "graded" || b.SourceID != id || b.ChapterCount != 1 || b.Author != "qinqin" || b.LicenseNote != "CC BY 4.0, qinqin contributors" {
+	if b.Source != "graded" || b.SourceID != id || b.ChapterCount != 1 || b.Author != "qinqin" || b.LicenseNote != "CC BY-SA 4.0, qinqin contributors" {
 		t.Fatalf("book = %+v", b)
 	}
 	if resp := doJSON(t, http.MethodPost, ts.URL, path, alice, importBody(id, zh)); resp.StatusCode != http.StatusConflict {

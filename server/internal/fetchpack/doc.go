@@ -1,6 +1,6 @@
 // Package fetchpack fetches the packs this server may download on an
 // administrator's request (docs/contracts/speech/fetch.json): the Kokoro
-// speech packs. recipes.json, embedded in the binary, pins every file by its
+// and Piper speech packs. recipes.json, embedded in the binary, pins every file by its
 // HTTPS URL at a commit or a release tag, its exact size and its SHA-256;
 // for an archive, every member it extracts. The licence texts each pack
 // carries are committed under licences/ and embedded too.

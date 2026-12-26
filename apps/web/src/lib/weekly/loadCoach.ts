@@ -62,17 +62,20 @@ export async function loadCoach(
 ): Promise<CoachItem[]> {
 	const journal = featureEnabled(JOURNAL_ID, features);
 	const flashcards = featureEnabled(FLASHCARDS_ID, features);
-	const [history, plan, corrections] = await Promise.all([
+	// With the AI switch off the AI status is not asked: no AI then, whatever the key.
+	const ai = aiOn(features);
+	const [history, plan, corrections, aiKey] = await Promise.all([
 		loadStudyHistory(session.study, workspace.id),
 		planOf(session, workspace, features),
-		journal ? correctionsOf(workspace.id, monday) : Promise.resolve(null)
+		journal ? correctionsOf(workspace.id, monday) : Promise.resolve(null),
+		ai ? session.ai.whenSettled() : Promise.resolve(false)
 	]);
 	return weeklyCoach({
 		plan,
 		active,
 		cards: flashcards ? history.cards : [],
-		// The AI drills' items are out of the notebook while the AI switch is off (notebook/view.ts withoutAiDrills).
-		notebook: withoutAiDrills(notebookItems(history), aiOn(features)),
+		// The AI drills' items are out of the notebook without AI: the switch off or no AI key (notebook/view.ts).
+		notebook: withoutAiDrills(notebookItems(history), ai && aiKey),
 		corrections
 	});
 }

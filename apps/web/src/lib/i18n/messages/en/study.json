@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: no characters with stroke order in these words.",
 	"study.types.hidden.notInLevels": "{types}: not studied in level sessions.",
 	"study.types.hidden.nothingNow": "{types}: nothing to study right now.",
+	"study.types.hidden.onlyCharacters": "{types}: these come with words, and the cards here are single characters.",
 	"study.types.hidden.seed": "Example sentences are installed on the server with qinqin seed.",
 	"study.types.intro": "Pick at least one. Reverse, Cloze, Listening, Dictation and Speaking apply to all decks; Advanced settings can fine-tune a deck. Sentence, writing and tone cards are made from the words in your decks the first time you study them.",
 	"study.types.saveFailed": "Could not save the card type. Try again.",

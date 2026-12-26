@@ -142,7 +142,7 @@ test('the image ships the Go dependency licence texts', () => {
 	assert.match(readFileSync(join(root, 'LICENSING.md'), 'utf8'), /\/usr\/share\/licenses\/qinqin-go\//);
 });
 
-// The natural voice's speech engine (Kokoro speech packs): the qinqin-speech sidecar, built in its own stage on the
+// The natural voice's speech engine (Kokoro and Piper speech packs): the qinqin-speech sidecar, built in its own stage on the
 // runtime's pinned Alpine with Alpine's Rust (no rust:* image; owner, option a), from Cargo.lock, and installed with
 // Alpine's onnxruntime where the server looks for it. WITH_SPEECH is on by default, gated by CI's image scan, which
 // must build with the default. The Go build stays pure Go, the ort crate never downloads a prebuilt library, and no
@@ -171,12 +171,13 @@ test('the image builds the speech engine in its own stage and installs it with W
 	assert.match(runtime, /^ARG WITH_SPEECH=1$/m);
 	const install = /RUN --mount=type=bind,from=speech,source=\/out,target=\/tmp\/speech \\\n\s+if \[ "\$WITH_SPEECH" = "1" \]; then \\\n([\s\S]*?)\n\s+fi\n/.exec(runtime);
 	assert.ok(install, 'the speech install is conditional on WITH_SPEECH');
-	assert.match(install[1], /apk add --no-cache onnxruntime \\/);
+	assert.match(install[1], /apk add --no-cache onnxruntime espeak-ng \\/);
+	assert.match(install[1], /grep -q '"espeak":"1\\\.52\\\.'/, 'the image checks that the engine loads espeak-ng');
 	// 0711: it runs as the helpers' user (#622), and an unreadable binary keeps one run from attaching to another.
 	assert.match(install[1], /install -D -m 0711 \/tmp\/speech\/qinqin-speech \/usr\/libexec\/qinqin\/qinqin-speech/);
 	assert.match(install[1], /cp -R \/tmp\/speech\/licenses\/\. \/usr\/share\/licenses\/qinqin-speech\//);
 	const outside = runtime.replace(install[0], '').replace(/^#.*\n/gm, '');
-	assert.doesNotMatch(outside, /onnxruntime|qinqin-speech/, 'nothing of the engine outside the WITH_SPEECH branch');
+	assert.doesNotMatch(outside, /onnxruntime|espeak|qinqin-speech/, 'nothing of the engine outside the WITH_SPEECH branch');
 	// The server's default engine path is where the image installs it.
 	const config = readFileSync(join(root, 'server/internal/config/speech.go'), 'utf8');
 	assert.match(config, /DefaultSpeechEngine\s+= "\/usr\/libexec\/qinqin\/qinqin-speech"/);

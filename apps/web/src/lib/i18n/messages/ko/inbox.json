@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "친구 요청, 응원, 답글, 그룹 소식이 여기에 표시돼요.",
+	"inbox.empty.title": "새 소식 없음",
+	"inbox.group.earlier": "이전",
+	"inbox.group.today": "오늘",
+	"inbox.group.week": "이번 주",
+	"inbox.item.announcement": "공지: {title}",
+	"inbox.item.challengeHalfway": "{group}: “{challenge}” 챌린지가 절반 지났어요",
+	"inbox.item.challengeLastDay": "{group}: “{challenge}” 챌린지 마지막 날",
+	"inbox.item.challengeStart": "{group}: “{challenge}” 챌린지가 오늘 시작해요",
+	"inbox.item.cheer": "{name} 님이 응원을 보냈어요",
+	"inbox.item.correctionAccepted": "{word}에 대한 수정 제안이 승인됐어요",
+	"inbox.item.deckComment": "{count, plural, other {“{deck}” 덱에 새 댓글 #개 (최근: {name} 님)}}",
+	"inbox.item.deckReply": "{name} 님이 “{deck}” 덱에 남긴 내 댓글에 답글을 달았어요",
+	"inbox.item.friendRequest": "{name} 님이 친구 요청을 보냈어요",
+	"inbox.item.journalComment": "{count, plural, other {공유한 일기에 새 댓글 #개 (최근: {name} 님)}}",
+	"inbox.item.journalCorrection": "{count, plural, other {{name} 님이 내 일기에 교정 #건을 제안했어요}}",
+	"inbox.item.studyTogether": "{name} 님이 함께 공부하자고 해요",
+	"inbox.item.upvote": "{count, plural, other {#명이 {word} 암기법을 추천했어요}}",
+	"inbox.markAll": "모두 읽음으로 표시",
+	"inbox.settings": "받을 알림 선택",
+	"inbox.unread": "읽지 않음"
+}

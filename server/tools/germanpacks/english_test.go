@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"os"
 	"strings"
 	"testing"
 )
@@ -25,6 +27,10 @@ func TestEnglish(t *testing.T) {
 {"word":"können","lang_code":"de","pos":"verb","senses":[{"raw_glosses":["(auxiliary, with an infinitive)"]},{"glosses":["can"]}]}
 {"word":"knieet","lang_code":"de","pos":"verb","senses":[{"glosses":["obsolete spelling of kniet"],"tags":["obsolete"],"form_of":[{"word":"knien"}]}]}
 {"word":"Leute","lang_code":"de","pos":"noun","senses":[{"glosses":["people"],"tags":["plural","plural-only"]}]}
+{"word":"Freund","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"m,s,e"}}],"forms":[{"form":"Freunde","tags":["plural"]}],"senses":[{"glosses":["friend"]}]}
+{"word":"Freundin","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"f"}}],"forms":[{"form":"Freundinnen","tags":["plural"]}],"senses":[{"glosses":["female equivalent of Freund"],"tags":["feminine","form-of"],"form_of":[{"word":"Freund"}]}]}
+{"word":"Lehrer","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"m","f":"in"}}],"forms":[{"form":"Lehrer","tags":["plural"]}],"senses":[{"glosses":["agent noun of lehren: one who teaches, teacher"],"tags":["agent","form-of","masculine","strong"],"form_of":[{"word":"lehren"}]}]}
+{"word":"lehren","lang_code":"de","pos":"verb","senses":[{"glosses":["to teach"]}]}
 not json
 `
 	raws, order, rst, err := readEnglish(strings.NewReader(src))
@@ -81,13 +87,20 @@ not json
 	if reading["Leute"] != "die Leute" {
 		t.Errorf("Leute: plural-only nouns take die: %q", reading["Leute"])
 	}
+	// A derived noun (agent noun, female equivalent) is a word of its own, with its article.
+	if reading["Freundin"] != "die Freundin, die Freundinnen" || len(got["Freundin"]) != 1 || got["Freundin"][0] != "female equivalent of Freund – friend" {
+		t.Errorf("Freundin: %q %v", reading["Freundin"], got["Freundin"])
+	}
+	if reading["Lehrer"] != "der Lehrer, die Lehrer" || len(got["Lehrer"]) != 1 || got["Lehrer"][0] != "agent noun of lehren: one who teaches, teacher" {
+		t.Errorf("Lehrer: %q %v", reading["Lehrer"], got["Lehrer"])
+	}
 	if got["knieet"] != nil {
 		t.Errorf("knieet: obsolete spellings get no form line: %v", got["knieet"])
 	}
-	if st.words != 8 || st.formLines != 2 {
+	if st.words != 12 || st.formLines != 2 {
 		t.Errorf("stats %+v", st)
 	}
-	if _, err := englishManifest("2026-12-22").encode(); err != nil {
+	if _, err := englishManifest("2026-12-22").Encode(); err != nil {
 		t.Error(err)
 	}
 }
@@ -116,5 +129,38 @@ func TestEnglishFirsts(t *testing.T) {
 	}
 	if _, err := readFirsts("ja\tyes\nja\tno\n"); err == nil {
 		t.Error("a word twice: no error")
+	}
+}
+
+// TestEnglishConjugation: English Wiktionary's conjugation rows (kaikki.org's
+// forms of gehen) become the table of the word's first line, in the cells
+// dewiktionary-hr writes: no Konjunktiv I, pluperfect or future.
+func TestEnglishConjugation(t *testing.T) {
+	src, err := os.ReadFile("testdata/enwiktionary-gehen.jsonl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	raws, order, _, err := readEnglish(bytes.NewReader(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	words, forms, err := enOrder(raws, order, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines, st := englishLines(words, order, forms, nil)
+	if len(lines) == 0 || st.tables != 1 {
+		t.Fatalf("lines %d, tables %d", len(lines), st.tables)
+	}
+	want := `{"auxiliary":["sein"],"imperative":{"2p":["geht"],"2s":["geh","gehe"]},"participle":["gegangen"],` +
+		`"past":{"1p":["gingen"],"1s":["ging"],"2p":["gingt"],"2s":["gingst"],"3p":["gingen"],"3s":["ging"]},` +
+		`"perfect":{"1p":["sind gegangen"],"1s":["bin gegangen"],"2p":["seid gegangen"],"2s":["bist gegangen"],"3p":["sind gegangen"],"3s":["ist gegangen"]},` +
+		`"present":{"1p":["gehen"],"1s":["gehe"],"2p":["geht"],"2s":["gehst"],"3p":["gehen"],"3s":["geht"]},` +
+		`"subjunctive-ii":{"1p":["gingen"],"1s":["ginge"],"2p":["ginget","gingt"],"2s":["gingest","gingst"],"3p":["gingen"],"3s":["ginge"]}}`
+	if got := lines[0].Attrs[attrConjugation]; got != want {
+		t.Errorf("conjugation:\n got %s\nwant %s", got, want)
+	}
+	if len(lines) > 1 && lines[1].Attrs != nil {
+		t.Errorf("a later line carries attrs: %v", lines[1].Attrs)
 	}
 }

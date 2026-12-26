@@ -4,11 +4,7 @@
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
 	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
 	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
-	import StressedText from '#lib/components/StressedText.svelte';
-	import CardGrammar from './CardGrammar.svelte';
-	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import ReadingText from '#lib/components/ReadingText.svelte';
-	import PlayButton from '#lib/components/PlayButton.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -26,7 +22,7 @@
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
 	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
-	import AnswerAids from '../face/AnswerAids.svelte';
+	import AnswerWord from './AnswerWord.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
@@ -178,35 +174,14 @@
 
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
-		<p class="fa-word" lang={studyLang(entry.language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
-				language={entry.language}
-				attrs={entry.attrs}
-			/>
-		</p>
-		<AnswerAids {entry} />
-		{#if hasReadings || (audio && sound !== 'none')}
-			<div class="fa-readings">
-				{#if hasReadings}
-					<ReadingTable
-						readings={answerReadings}
-						language={entry.language}
-						label={t('flashcards.card.readings')}
-					/>
-				{/if}
-				{#if audio && sound !== 'none'}
-					<span class="fa-play">
-						<PlayButton
-							clips={audio.clips}
-							speakText={audio.speakText}
-							lang={audio.lang}
-							deviceVoice={audio.deviceVoice}
-							label={entry.written}
-						/>
-					</span>
-				{/if}
-			</div>
-		{/if}
+		<AnswerWord
+			{entry}
+			written={faces.written}
+			stressed={faces.stressed}
+			readings={answerReadings}
+			showReadings={hasReadings}
+			audio={sound !== 'none' ? audio : null}
+		/>
 		{#if faces.glosses.length > 0}
 			{#key entry.id}<CardGlosses glosses={faces.glosses} folded={faces.folded} />{/key}
 		{:else}

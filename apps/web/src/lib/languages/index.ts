@@ -1,3 +1,4 @@
+import { primaryLanguage } from './primary';
 import { profileOf } from './profiles';
 import type { Language, Workspace } from '#lib/api/types.ts';
 import { getLanguage } from '#lib/i18n/index.ts';
@@ -13,14 +14,10 @@ export interface LanguageInfo {
 
 /**
  * A hand-drawn flag, a letter badge (`ya`: Russian, plan ruling 8.8) or the globe of every other language. Portuguese
- * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's.
+ * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's. Lithuanian gets
+ * Lithuania's (`lt`, #206), Malay Malaysia's (`my`, #210), Korean South Korea's (`kr`, #209), Italian Italy's (`it`), French France's (`fr`).
  */
-export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'globe';
-
-/** primarySubtag returns the lowercased language part of a code (`zh` of `zh-TW`). */
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'en' | 'it' | 'fr' | 'globe';
 
 /**
  * languageLabel names a language code for people (`ja` → "Japanese"),
@@ -34,10 +31,11 @@ export function languageLabel(code: string, locale: string = getLanguage()): str
 
 /**
  * flagFor picks the hand-drawn flag for a language code; Russian gets the letter Я, not a state flag (it is spoken
- * well beyond one state; #709, plan ruling 8.8); anything unknown gets a globe.
+ * well beyond one state; #709, plan ruling 8.8), and English the letters EN for the same reason; anything unknown gets a
+ * globe.
  */
 export function flagFor(code: string): FlagKind {
-	switch (primarySubtag(code)) {
+	switch (primaryLanguage(code)) {
 		case 'zh':
 			return 'cn';
 		case 'ja':
@@ -50,6 +48,18 @@ export function flagFor(code: string): FlagKind {
 			return 'ya';
 		case 'pt':
 			return 'pt';
+		case 'lt':
+			return 'lt';
+		case 'ms':
+			return 'my';
+		case 'ko':
+			return 'kr';
+		case 'en':
+			return 'en';
+		case 'it':
+			return 'it';
+		case 'fr':
+			return 'fr';
 		default:
 			return 'globe';
 	}

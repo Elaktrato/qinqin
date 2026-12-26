@@ -1,0 +1,470 @@
+[
+	{
+		"id": "hsk6-cloze-0001",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "这几年，短视频已经成为很多人获取信息的主要[1]。坐地铁、排队、睡觉前，不少人都会打开手机刷上几分钟，结果一刷就是一两个小时。有研究发现，长期观看节奏很快的短视频，可能会让人更难[2]注意力，读一篇长文章或者听一场完整的讲座都觉得很难坚持下去。[3]，这并不说明短视频本身有问题。它能让人在很短的时间里了解新鲜事，也为普通人提供了展示自己的舞台。问题在于，平台会根据每个人的兴趣不断推送相似的内容，看起来信息越来越多，人们看到的世界[4]越来越窄。专家建议，可以给自己规定每天的观看时间，同时为自己[5]一些读书、散步等不需要屏幕的时间。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0001-1", "choices": ["渠道", "频道", "车道", "轨道"], "answer": 0, "explanation": {"en": "获取信息的主要渠道: the main channel for getting information; 频道 is a TV channel, 车道/轨道 are a traffic lane and a track."}},
+			{"id": "hsk6-cloze-0001-2", "choices": ["收集", "聚集", "集合", "集中"], "answer": 3, "explanation": {"en": "集中注意力 is the fixed collocation 'concentrate one's attention'."}},
+			{"id": "hsk6-cloze-0001-3", "choices": ["不过", "于是", "因此", "而且"], "answer": 0, "explanation": {"en": "不过 turns from the harm just described to '这并不说明短视频本身有问题'; 于是/因此 would make it a result."}},
+			{"id": "hsk6-cloze-0001-4", "choices": ["反而", "果然", "未必", "偶然"], "answer": 0, "explanation": {"en": "反而: although '信息越来越多', the world people see becomes narrower, the opposite of what one expects."}},
+			{"id": "hsk6-cloze-0001-5", "choices": ["排列", "安装", "布置", "安排"], "answer": 3, "explanation": {"en": "为自己安排一些……时间: to set aside time for oneself; time cannot be 布置, 排列 or 安装."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0002",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "在网络时代，一条消息几分钟内就能传遍全国，假消息也是这样。前不久，网上出现了一条消息，说某种常见的水果“吃多了会伤害肝脏”，短短一天就被[1]了几十万次，[2]不少果农的水果一下子卖不出去。虽然专家很快站出来说明了[3]：这种水果完全可以放心吃，可是很多人已经不敢再买了。为什么假消息传得这么快？一个重要原因是，它们往往抓住了人们的担心，标题夸张，内容却十分[4]：既没有具体的时间和地点，也说不出信息来自哪里。所以，看到让人紧张的消息时，最好先别急着分享，查一查官方的说法，[5]自己成为假消息的传播者。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0002-1", "choices": ["转让", "转换", "转移", "转发"], "answer": 3, "explanation": {"en": "转发 is to forward a message online: '被转发了几十万次'."}},
+			{"id": "hsk6-cloze-0002-2", "choices": ["导致", "领导", "指导", "引导"], "answer": 0, "explanation": {"en": "导致 introduces the bad result: the farmers' fruit '一下子卖不出去'."}},
+			{"id": "hsk6-cloze-0002-3", "choices": ["主意", "话题", "真相", "实话"], "answer": 2, "explanation": {"en": "说明了真相: the experts explained the truth, '这种水果完全可以放心吃'."}},
+			{"id": "hsk6-cloze-0002-4", "choices": ["明确", "具体", "模糊", "清晰"], "answer": 2, "explanation": {"en": "模糊 (vague) matches the colon: '既没有具体的时间和地点，也说不出信息来自哪里'."}},
+			{"id": "hsk6-cloze-0002-5", "choices": ["于是", "以免", "从而", "以便"], "answer": 1, "explanation": {"en": "以免 means 'so as to avoid': check first so as not to become a spreader of false news."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0003",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "从今年三月起，本市开始实行新的控烟规定：餐厅、商场、办公楼等室内公共场所全面禁止吸烟，违反规定的人最高可罚款两百元。规定公布前，不少饭店老板都[1]政府缩小禁烟范围。他们担心，很多客人吃饭时习惯抽烟，[2]不许抽，生意就会受到影响。不过，政府还是[3]了原来的决定。半年过去了，调查结果显示，大多数饭店的生意并没有变差，有的反而更好了，因为带孩子的家庭更愿意来吃饭了。最高兴的是不抽烟的人。过去，旁边有人抽烟，他们往往只能默默[4]；现在，他们可以大大方方地提醒对方：“这里不能抽烟。”有人说，这项规定真正的作用，并不在于罚了多少钱，而在于慢慢[5]了人们的观念：在公共场所抽烟，是一件不礼貌的事。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0003-1", "choices": ["宣布", "批准", "要求", "命令"], "answer": 2, "explanation": {"en": "要求政府 + verb: the owners asked the government to narrow the ban. As business owners they could not 宣布, 批准 or 命令 anything for the government."}},
+			{"id": "hsk6-cloze-0003-2", "choices": ["一致", "一旦", "一向", "一再"], "answer": 1, "explanation": {"en": "一旦……就: once smoking is not allowed, business will suffer. 一向 'always' clashes with a new rule."}},
+			{"id": "hsk6-cloze-0003-3", "choices": ["坚持", "坚定", "坚强", "坚固"], "answer": 0, "explanation": {"en": "坚持了原来的决定: the government stuck to its decision. 坚定, 坚强 and 坚固 are adjectives that do not take 决定 this way."}},
+			{"id": "hsk6-cloze-0003-4", "choices": ["感受", "忍受", "享受", "遭受"], "answer": 1, "explanation": {"en": "只能默默忍受: they could only put up with the smoke in silence. 遭受 needs an object such as 损失; 享受 means to enjoy."}},
+			{"id": "hsk6-cloze-0003-5", "choices": ["改变", "改正", "改善", "改进"], "answer": 0, "explanation": {"en": "改变观念: to change people's way of thinking. 改正 goes with mistakes, 改善 with conditions, 改进 with methods."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0004",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "出国旅行时，越来越多的人用手机上的翻译软件和当地人交流。只要对着手机说一句话，几秒钟后它就能用另一种语言说出来，十分方便。[1]人工智能技术的发展，这类软件的翻译[2]越来越高，有些人甚至认为，以后再也不用学外语了。不过，不少翻译专家并不[3]这种看法。他们指出，机器翻译日常对话一般没什么问题，可是遇到诗歌或者带有文化背景的说法，就常常闹出[4]。比如，中文里的一些客气话，直接翻译成外语，意思可能完全不同。更重要的是，学外语不只是为了交流，也是了解另一种文化、另一种思考方式的过程，这是机器无法[5]的。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0004-1", "choices": ["按照", "根据", "随着", "对于"], "answer": 2, "explanation": {"en": "随着……的发展 is the fixed frame 'along with the development of'."}},
+			{"id": "hsk6-cloze-0004-2", "choices": ["重量", "力量", "数量", "质量"], "answer": 3, "explanation": {"en": "翻译质量越来越高: the quality of translation keeps rising."}},
+			{"id": "hsk6-cloze-0004-3", "choices": ["表扬", "赞同", "称赞", "夸奖"], "answer": 1, "explanation": {"en": "赞同看法: agree with a view; 称赞/夸奖/表扬 mean praising a person."}},
+			{"id": "hsk6-cloze-0004-4", "choices": ["笑声", "笑脸", "笑话", "笑容"], "answer": 2, "explanation": {"en": "闹出笑话 is the set phrase 'make a laughable mistake'."}},
+			{"id": "hsk6-cloze-0004-5", "choices": ["取消", "取代", "采取", "录取"], "answer": 1, "explanation": {"en": "机器无法取代: learning a language is something a machine cannot replace."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0005",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "小郑在上海工作，家却安在了苏州。每天早上，他坐二十多分钟高铁到上海，再换地铁去公司，全程不到一个半小时。像他这样“住在一座城，工作在另一座城”的人，被[1]地称为“双城族”。他们这样选择，主要是为了[2]住房条件：同样的钱，在苏州能买到大得多的房子。不过，这种生活并不轻松。高铁票一个月要花两千多元，遇到大雪天气，列车一晚点，到公司就要迟到。[3]如此，小郑并不后悔：在车上，他可以看书、回邮件，下班回到家，还能享受大城市里少有的安静。专家认为，随着交通越来越方便，城市之间的[4]正在缩短，“双城生活”可能会被越来越多的人[5]。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0005-1", "choices": ["抽象", "具体", "明显", "形象"], "answer": 3, "explanation": {"en": "被形象地称为“双城族”: vividly called 'two-city people'; 抽象, 明显 and 具体 cannot describe how a nickname is given."}},
+			{"id": "hsk6-cloze-0005-2", "choices": ["修改", "改革", "改善", "改正"], "answer": 2, "explanation": {"en": "改善住房条件 is the collocation 'improve housing', explained by '在苏州能买到大得多的房子'."}},
+			{"id": "hsk6-cloze-0005-3", "choices": ["只要", "尽管", "不仅", "除非"], "answer": 1, "explanation": {"en": "尽管如此 'even so' turns from the costs and delays to '并不后悔'; 不仅如此 would add more hardship."}},
+			{"id": "hsk6-cloze-0005-4", "choices": ["范围", "程度", "规模", "距离"], "answer": 3, "explanation": {"en": "城市之间的距离正在缩短: with faster transport the distance (travel time) between cities shrinks."}},
+			{"id": "hsk6-cloze-0005-5", "choices": ["接触", "接近", "接受", "接待"], "answer": 2, "explanation": {"en": "被越来越多的人接受: the two-city life may be accepted by more people; 接待 is for guests."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0006",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "网上购物给生活带来了方便，也留下了一个[1]：快递包装。一件小商品，常常包着好几层塑料袋和胶带，再装进一个大纸箱。有统计显示，我国一年的快递已经超过一千亿件，大部分包装用一次就被扔掉了，造成了很大的[2]。为此，一些快递公司开始试用可以反复使用的包装箱：快递员把商品送到后，[3]和顾客一起打开箱子，再把空箱子带回去，下次接着用。有的小区还设立了纸箱回收点，居民用不着的纸箱可以放在那里，让别人寄东西时使用。[4]，这些做法推广起来并不容易：这种箱子成本较高，回收也需要更多人力。专家认为，减少包装浪费，[5]要靠企业改进技术，也需要每个消费者的参与。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0006-1", "choices": ["题材", "难题", "主题", "标题"], "answer": 1, "explanation": {"en": "留下了一个难题: online shopping left a hard problem, parcel packaging that is thrown away after one use."}},
+			{"id": "hsk6-cloze-0006-2", "choices": ["浪费", "节约", "费用", "消费"], "answer": 0, "explanation": {"en": "造成了很大的浪费: packaging used once and '被扔掉了' causes great waste."}},
+			{"id": "hsk6-cloze-0006-3", "choices": ["当年", "当初", "当场", "当前"], "answer": 2, "explanation": {"en": "当场和顾客一起打开箱子: the courier opens the box on the spot; 当初/当年/当前 are time words that do not fit."}},
+			{"id": "hsk6-cloze-0006-4", "choices": ["于是", "因而", "然后", "然而"], "answer": 3, "explanation": {"en": "然而 turns from the new measures to '推广起来并不容易'; 然后/于是/因而 would make it the next step or a result."}},
+			{"id": "hsk6-cloze-0006-5", "choices": ["却", "既", "才", "再"], "answer": 1, "explanation": {"en": "既……也……: reducing waste needs both companies ('要靠企业改进技术') and consumers ('也需要每个消费者的参与')."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0007",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "在做选择的时候，人们往往会接受别人事先安排好的方案，很少主动去改变。一所大学[1]这个道理做了一次尝试。过去，学校里所有打印机一开机都是单面打印，想用双面打印的人得自己去改设置。虽然学校一再[2]大家节约用纸，但真正去改设置的人并不多。后来，学校把所有打印机都改成了一开机就是双面打印，想打单面的人也可以自己改回来。结果，一个学期下来，全校的用纸量[3]了将近一半。学生和老师的选择[4]并没有受到限制，变化的只是“什么也不做”时的结果。可见，有时候与其不停地劝人们改变习惯，不如在设计上多下点儿功夫，让正确的选择成为最[5]的选择。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0007-1", "choices": ["采取", "运用", "维持", "承受"], "answer": 1, "explanation": {"en": "运用这个道理做尝试: apply this principle; 采取 takes 措施 or 办法, 维持 keeps a state going, 承受 bears pressure."}},
+			{"id": "hsk6-cloze-0007-2", "choices": ["表扬", "批评", "宣传", "号召"], "answer": 3, "explanation": {"en": "号召大家节约用纸: call on everyone to save paper; 宣传 takes the idea as object (宣传节约), not 大家 + a verb."}},
+			{"id": "hsk6-cloze-0007-3", "choices": ["减轻", "缩短", "减少", "减弱"], "answer": 2, "explanation": {"en": "用纸量减少了: the amount of paper went down; 减轻 is for weight or burden, 缩短 for length or time, 减弱 for strength."}},
+			{"id": "hsk6-cloze-0007-4", "choices": ["自由", "自觉", "自动", "自愿"], "answer": 0, "explanation": {"en": "选择自由: freedom of choice was not limited; the others do not combine with 选择 as a noun that can be 受到限制."}},
+			{"id": "hsk6-cloze-0007-5", "choices": ["轻易", "简直", "容易", "难免"], "answer": 2, "explanation": {"en": "最容易的选择: make the right choice the easiest one; 轻易 and 简直 are adverbs that cannot follow 最 before 的, and 难免 means unavoidable."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0008",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "去年，我住的城市开通了无人驾驶出租车。第一次坐的时候，我心里很[1]：车里没有司机，车却自己转弯、加速，万一出了问题怎么办？可是一路上，车开得又稳又顺，遇到行人过马路会提前减速，看到黄灯也会慢慢停下来，完全[2]交通规则，比有些司机还守规矩。到了目的地，车门自动打开，手机上马上收到了账单，价格比普通出租车还便宜一点儿。当然，这项技术还不够成熟。有一次下大雨，车在一个路口停了十几分钟，[3]工作人员远程处理，才重新出发。也有出租车司机担心自己会因此[4]工作。我想，技术的进步总会带来变化，[5]是如何让它更安全，也让受影响的人找到新的位置。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0008-1", "choices": ["紧张", "紧密", "热烈", "紧急"], "answer": 0, "explanation": {"en": "心里很紧张: the writer was nervous, asking '万一出了问题怎么办'."}},
+			{"id": "hsk6-cloze-0008-2", "choices": ["保护", "保持", "遵守", "坚持"], "answer": 2, "explanation": {"en": "遵守交通规则: obey traffic rules."}},
+			{"id": "hsk6-cloze-0008-3", "choices": ["直到", "至于", "关于", "对于"], "answer": 0, "explanation": {"en": "直到……才: only when staff handled it remotely did the car set off again."}},
+			{"id": "hsk6-cloze-0008-4", "choices": ["失败", "失望", "失业", "失去"], "answer": 3, "explanation": {"en": "失去工作: lose one's job; 失业 already contains the object and cannot take 工作."}},
+			{"id": "hsk6-cloze-0008-5", "choices": ["关系", "关联", "关怀", "关键"], "answer": 3, "explanation": {"en": "关键是……: the key question is how to make it safer."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0009",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "我父亲做了三十年报纸编辑。他刚工作的时候，报纸是人们了解新闻的主要方式，每天早上，很多人上班路上都会买一份。后来，随着互联网的[1]，看报纸的人越来越少，报社的收入也[2]下降。有一段时间，父亲很悲观，觉得自己的职业快要被淘汰了。不过，报社并没有放弃，而是开始[3]新的方向：开设新闻网站和手机应用，用短视频讲新闻，还请读者参与讨论。父亲五十多岁了，也跟着年轻同事学剪视频、写网络文章。他说，媒体的形式可以改变，可是新闻必须真实这条[4]永远不能变。在人人都能发布消息的今天，这种坚持[5]。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0009-1", "choices": ["兴起", "升起", "提起", "引起"], "answer": 0, "explanation": {"en": "互联网的兴起: the rise of the internet."}},
+			{"id": "hsk6-cloze-0009-2", "choices": ["大量", "大幅", "大致", "大约"], "answer": 1, "explanation": {"en": "大幅下降: fall sharply; 大量 counts amounts, 大约 needs a number."}},
+			{"id": "hsk6-cloze-0009-3", "choices": ["搜集", "搜索", "探索", "收集"], "answer": 2, "explanation": {"en": "探索新的方向: explore a new direction, listed after the colon."}},
+			{"id": "hsk6-cloze-0009-4", "choices": ["原料", "原因", "原理", "原则"], "answer": 3, "explanation": {"en": "新闻必须真实这条原则: the principle that news must be true."}},
+			{"id": "hsk6-cloze-0009-5", "choices": ["一模一样", "至关重要", "人山人海", "一帆风顺"], "answer": 1, "explanation": {"en": "这种坚持至关重要: this commitment is of vital importance."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0010",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "如今，几乎每个班都有一个家长群。老师在群里发通知、讲作业要求，家长之间也能交流教育孩子的经验，这[1]方便了学校和家庭的沟通。可是，不少家长对家长群也有意见。一位妈妈说，老师一发消息，群里马上就是几十条“收到”“谢谢老师”，真正重要的通知[2]被挤到了上面，她只好一条一条往回翻。还有的老师要求家长每天在群里检查作业、上传孩子读书的视频，家长下班后还得当“助教”，[3]很大。为了[4]这些问题，一些地方作出规定：家长群主要用来发通知，不能要求家长批改作业，没有急事晚上九点以后不发消息。家长们认为，建家长群的[5]是让沟通更方便，而不是增加大家的负担。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0010-1", "choices": ["纷纷", "大大", "默默", "匆匆"], "answer": 1, "explanation": {"en": "大大方便了……沟通: greatly eased communication; 纷纷 needs many actors, 默默/匆匆 describe how a person acts."}},
+			{"id": "hsk6-cloze-0010-2", "choices": ["至今", "毕竟", "果然", "反而"], "answer": 3, "explanation": {"en": "反而: the many '收到' replies push the really important notice out of sight, the opposite of what a group is for."}},
+			{"id": "hsk6-cloze-0010-3", "choices": ["压力", "实力", "动力", "能力"], "answer": 0, "explanation": {"en": "压力很大: being a 'teaching assistant' after work puts parents under great pressure."}},
+			{"id": "hsk6-cloze-0010-4", "choices": ["解放", "讲解", "解决", "解释"], "answer": 2, "explanation": {"en": "为了解决这些问题……作出规定: the rules are made to solve the problems just described."}},
+			{"id": "hsk6-cloze-0010-5", "choices": ["目的", "目录", "目光", "节目"], "answer": 0, "explanation": {"en": "建家长群的目的是让沟通更方便: the purpose of the group is easier communication, 而不是增加大家的负担."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0011",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "语言总是在变化，网络更是[1]了这种变化。一些最早出现在网上的词语，比如用来表示支持的“点赞”，现在已经常常出现在人们的日常聊天中，有的甚至被收进了词典。对这种现象，人们的态度并不[2]。有人认为，网络用语生动有趣，能让表达更加轻松；也有人担心，年轻人过分[3]这些流行语，会让语言变得越来越单调，写文章时也找不到合适的正式表达。语言学者指出，网络用语的“寿命”往往很短，大部分词流行一两年就被[4]了，真正能留下来的只是少数。他们认为，不必把网络用语看得太可怕，但在正式[5]中，还是应该使用规范的语言。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0011-1", "choices": ["加快", "添加", "参加", "加入"], "answer": 0, "explanation": {"en": "加快了这种变化: the internet sped up language change."}},
+			{"id": "hsk6-cloze-0011-2", "choices": ["一致", "一再", "一向", "一律"], "answer": 0, "explanation": {"en": "态度并不一致: attitudes differ, as the two views after it show."}},
+			{"id": "hsk6-cloze-0011-3", "choices": ["依据", "依赖", "信任", "信赖"], "answer": 1, "explanation": {"en": "过分依赖这些流行语: rely too much on buzzwords when speaking and writing; 信赖/信任 mean to trust, 依据 means 'according to'."}},
+			{"id": "hsk6-cloze-0011-4", "choices": ["淘汰", "删除", "排除", "消除"], "answer": 0, "explanation": {"en": "被淘汰: most words drop out of use after a year or two."}},
+			{"id": "hsk6-cloze-0011-5", "choices": ["场面", "现场", "场地", "场合"], "answer": 3, "explanation": {"en": "正式场合: formal occasions."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0012",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "住在山区的李大爷血压一直很高，以前每个月都要坐两个小时的车去县医院看病，一去一回就是一整天。去年，村卫生室接通了远程医疗[1]，情况终于有了改变。现在，李大爷只要坐在卫生室的屏幕前，就能和城里大医院的医生面对面交流。医生通过视频[2]他的身体状况，查看他的血压记录，再给他开药，药品随后由快递送到村里。对住在山区的[3]来说，这样做不但节省了时间和路费，还能得到更专业的[4]。医生还会告诉他按时吃药、少吃咸的东西。不过，医生们也提醒，远程看病并不能完全代替面对面的检查，[5]复杂或者紧急的情况，还是要尽快去医院。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0012-1", "choices": ["关系", "系统", "联系", "系列"], "answer": 1, "explanation": {"en": "接通了远程医疗系统: a remote medical system was connected."}},
+			{"id": "hsk6-cloze-0012-2", "choices": ["访问", "提问", "询问", "请问"], "answer": 2, "explanation": {"en": "询问他的身体状况: ask about his health; 提问 and 请问 cannot take this object."}},
+			{"id": "hsk6-cloze-0012-3", "choices": ["读者", "记者", "患者", "作者"], "answer": 2, "explanation": {"en": "住在山区的患者: patients living in the mountains, like 李大爷."}},
+			{"id": "hsk6-cloze-0012-4", "choices": ["治理", "整理", "修理", "治疗"], "answer": 3, "explanation": {"en": "得到专业的治疗: receive professional treatment; 治理 is for rivers or society."}},
+			{"id": "hsk6-cloze-0012-5", "choices": ["遇到", "受到", "得到", "遭到"], "answer": 0, "explanation": {"en": "遇到复杂或者紧急的情况: when meeting a serious case; 遭到 takes words like 批评, 拒绝."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0013",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "夏天走在城市里，人们常常会觉得比郊外热得多。有测量数据显示，大城市中心的气温有时要比周边农村高出三四度，科学家把这种现象称作“热岛效应”。[1]这一现象的原因有很多：市中心高楼[2]，空气不容易流动；水泥路面白天吸收了大量热量，到了夜里再慢慢[3]出来；再加上汽车和空调不停地排放热气，城市就成了一座“热岛”。那么，怎样才能给城市降温呢？专家认为，增加绿化[4]是最有效的办法之一。树木不仅能挡住阳光，还能通过叶子散发水分，带走周围的热量。一些城市还在楼顶种上了花草。有研究发现，这样做可以让楼内的温度降低两三度，[5]减少空调的使用。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0013-1", "choices": ["组成", "完成", "达成", "造成"], "answer": 3, "explanation": {"en": "“造成这一现象的原因” is the fixed collocation for causing a (bad) phenomenon; 达成, 组成 and 完成 do not take 现象 in this sense."}},
+			{"id": "hsk6-cloze-0013-2", "choices": ["秘密", "密集", "密切", "亲密"], "answer": 1, "explanation": {"en": "“高楼密集” (tall buildings densely packed) explains why air cannot flow; 密切 and 亲密 describe relationships and 秘密 means secret."}},
+			{"id": "hsk6-cloze-0013-3", "choices": ["开放", "解放", "释放", "发放"], "answer": 2, "explanation": {"en": "Heat absorbed in the day is “慢慢释放出来” (slowly released) at night; 解放, 开放 and 发放 cannot take heat as their object."}},
+			{"id": "hsk6-cloze-0013-4", "choices": ["容量", "体积", "面积", "重量"], "answer": 2, "explanation": {"en": "“增加绿化面积” (enlarge the green area) is the set phrase; green space is measured by area, not volume, capacity or weight."}},
+			{"id": "hsk6-cloze-0013-5", "choices": ["然而", "从而", "不然", "反而"], "answer": 1, "explanation": {"en": "Lowering the indoor temperature leads to the result “从而减少空调的使用” (thereby using less air conditioning); there is no contrast or alternative here."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0014",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "提到蜜蜂，人们首先想到的往往是香甜的蜂蜜。其实，蜜蜂对人类更大的贡献在于传播花粉。蜜蜂在花朵之间飞来飞去，身上会粘上花粉，再把它们从一朵花带到另一朵花上，许多植物正是这样才结出果实的。有人估计，人类吃的水果和蔬菜中，有相当一部分[1]蜜蜂等昆虫的帮助。然而近些年来，不少地区的蜜蜂数量[2]减少。科学家[3]，农药的大量使用、野花越来越少以及气候的异常变化，都可能是重要原因。[4]蜜蜂大量消失，很多农产品的产量就会大幅下降，水果的价格也会随之上涨。因此，保护蜜蜂，对于保护人类自己的食物来源也[5]。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0014-1", "choices": ["信赖", "依赖", "依据", "根据"], "answer": 1, "explanation": {"en": "Fruit and vegetables “依赖蜜蜂等昆虫的帮助” (depend on the help of bees); 依据 means “on the basis of”, 信赖 means to trust a person, and 根据 is a preposition meaning “according to”."}},
+			{"id": "hsk6-cloze-0014-2", "choices": ["透明", "光明", "明显", "鲜明"], "answer": 2, "explanation": {"en": "“数量明显减少” (the number has clearly dropped); 鲜明, 透明 and 光明 cannot modify a verb of decrease."}},
+			{"id": "hsk6-cloze-0014-3", "choices": ["推广", "推行", "推销", "推测"], "answer": 3, "explanation": {"en": "Scientists “推测” (surmise) that pesticides etc. “都可能是重要原因”; the word 可能 shows a guess, while 推销, 推行 and 推广 mean to sell, carry out and promote."}},
+			{"id": "hsk6-cloze-0014-4", "choices": ["一再", "一贯", "一向", "一旦"], "answer": 3, "explanation": {"en": "“一旦……就……” (once bees disappear, yields will drop) states a condition; 一向, 一再 and 一贯 are adverbs of habit or repetition and cannot open a condition."}},
+			{"id": "hsk6-cloze-0014-5", "choices": ["众所周知", "至关重要", "千家万户", "方方面面"], "answer": 1, "explanation": {"en": "“保护蜜蜂……也至关重要” (protecting bees is also vital) completes the predicate; the other set phrases cannot serve as the predicate after 也 here."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0015",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "不少人一感冒就想吃“消炎药”，觉得这样好得快。其实，大家常说的这种药，很多属于抗生素，它的作用是杀死细菌。可是，普通感冒大多是由病毒[1]的，抗生素对病毒几乎没有作用。吃了这种药，感冒并不会因此好得更快，[2]可能带来不良反应。更值得[3]的是，如果抗生素用得过多、过于频繁，一部分细菌就会慢慢“学会”抵抗它，变得越来越难以消灭。等到真正需要用药时，原来的药就可能不再[4]了。所以，医生提醒大家：是否需要服用抗生素，应当由医生来判断；即使需要，也要按照医生的要求服用，不能凭自己的感觉[5]药量，或者提前停药。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0015-1", "choices": ["引起", "引进", "吸引", "引导"], "answer": 0, "explanation": {"en": "“由病毒引起” (caused by a virus) is the set pattern for the cause of an illness; 引导, 引进 and 吸引 mean to guide, import and attract."}},
+			{"id": "hsk6-cloze-0015-2", "choices": ["从而", "进而", "因而", "反而"], "answer": 3, "explanation": {"en": "The pill does not make you better faster “反而可能带来不良反应” (and on the contrary may cause side effects); the result is the opposite of what people expect, so only 反而 fits."}},
+			{"id": "hsk6-cloze-0015-3", "choices": ["注册", "主张", "主持", "注意"], "answer": 3, "explanation": {"en": "“更值得注意的是” (what deserves even more attention) introduces the bigger problem; 注册, 主张 and 主持 mean to register, to advocate and to host, so none fits 值得……的是."}},
+			{"id": "hsk6-cloze-0015-4", "choices": ["有利", "有限", "有趣", "有效"], "answer": 3, "explanation": {"en": "Once bacteria resist it, the old medicine is “不再有效了” (no longer effective); 有趣, 有限 and 有利 say nothing about whether a medicine works."}},
+			{"id": "hsk6-cloze-0015-5", "choices": ["改进", "改变", "改善", "改正"], "answer": 1, "explanation": {"en": "Patients must not “凭自己的感觉改变药量” (change the dose on their own); 改正 is to correct a mistake, 改善 and 改进 mean to improve, and none takes 药量."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0016",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "夏天出门，很多人只在大太阳下才想到防晒，到了阴天，就把这件事[1]了。其实，让皮肤晒伤的主要是阳光中的紫外线，而它是人的眼睛看不见的。云层虽然能挡住一部分阳光，让人觉得不那么热，却挡不住大部分紫外线。有人测量过，在薄薄的云层下面，到达地面的紫外线仍然能[2]晴天的百分之八十左右。正因为感觉不到热，人们在阴天往往在户外待得更久，[3]更容易被晒伤。另外，水面、沙地和雪地都会把紫外线“送”回来，在这些地方活动，皮肤受到的伤害会更[4]。所以，专家建议，不管是晴天还是阴天，[5]在户外待的时间比较长，都应该做好防晒，戴上帽子或者打把伞。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0016-1", "choices": ["珍惜", "重视", "忽视", "监督"], "answer": 2, "explanation": {"en": "On cloudy days people “把这件事忽视了” (neglect sun protection), which 其实 then corrects; 重视 says the opposite, and 监督 and 珍惜 (supervise, treasure) make no sense with 这件事."}},
+			{"id": "hsk6-cloze-0016-2", "choices": ["达成", "实现", "到达", "达到"], "answer": 3, "explanation": {"en": "The UV under thin cloud “仍然能达到晴天的百分之八十左右” (still reaches about 80% of a sunny day's); 到达 needs a place, and 实现 and 达成 take goals or agreements."}},
+			{"id": "hsk6-cloze-0016-3", "choices": ["难道", "毕竟", "总算", "反而"], "answer": 3, "explanation": {"en": "Cloudy days seem safer, but people stay out longer and “反而更容易被晒伤” (on the contrary are burned more easily); 毕竟, 难道 and 总算 (after all, surely not, at last) do not mark this unexpected result."}},
+			{"id": "hsk6-cloze-0016-4", "choices": ["严肃", "严重", "严厉", "严格"], "answer": 1, "explanation": {"en": "Reflected UV makes the damage to skin “更严重” (more serious); 严格, 严肃 and 严厉 (strict, solemn, stern) describe people and rules, not harm."}},
+			{"id": "hsk6-cloze-0016-5", "choices": ["既然", "尽管", "只有", "只要"], "answer": 3, "explanation": {"en": "“只要在户外待的时间比较长，都应该做好防晒” (as long as you stay outdoors for a long time, protect yourself) pairs 只要 with 都; 只有 needs 才, 既然 needs a known fact and 就, and 尽管 is a concession."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0017",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "你可能注意到过，月亮刚从地平线上升起来的时候，看起来又大又圆，等到半夜升到头顶，却好像小了不少。难道月亮真的会变大变小吗？其实并不会。如果在这两个时候各拍一张照片，再仔细[1]一下，就会发现照片里的月亮几乎一样大。[2]，月亮“变大”只是我们的眼睛和大脑造成的。至于为什么会这样，科学家至今还没有[3]的答案。一种比较[4]的解释是：月亮靠近地面时，中间隔着房子、树木和远处的山，大脑会觉得它离我们特别远，于是自动把它“看”得大一些；月亮高高挂在空中时，周围什么也没有，就显得小了。下次再看到这样的月亮，你可以伸直手臂，用手指头跟它比一比，半夜再比一次，就能亲自[5]月亮的大小并没有变。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0017-1", "choices": ["对抗", "对比", "应对", "对待"], "answer": 1, "explanation": {"en": "You take two photos and “仔细对比一下” (compare them carefully) to see the moon is the same size; 对待, 应对 and 对抗 mean to treat, to cope with and to resist."}},
+			{"id": "hsk6-cloze-0017-2", "choices": ["可见", "否则", "甚至", "不过"], "answer": 0, "explanation": {"en": "From the photos one concludes: “可见，月亮‘变大’只是我们的眼睛和大脑造成的” (so it is only our eyes and brain); 否则, 不过 and 甚至 (otherwise, but, even) do not draw a conclusion."}},
+			{"id": "hsk6-cloze-0017-3", "choices": ["均匀", "集中", "整齐", "统一"], "answer": 3, "explanation": {"en": "Scientists “还没有统一的答案” (have no agreed answer) and only offer “一种比较流行的解释”; 整齐, 集中 and 均匀 (tidy, concentrated, even) cannot describe an answer."}},
+			{"id": "hsk6-cloze-0017-4", "choices": ["流行", "流动", "熟练", "流利"], "answer": 0, "explanation": {"en": "“一种比较流行的解释” (a fairly popular explanation) is one view among several; 流利 is for speech, 流动 is for water or air moving, and 熟练 means skilled."}},
+			{"id": "hsk6-cloze-0017-5", "choices": ["证明", "批准", "发明", "说服"], "answer": 0, "explanation": {"en": "Comparing the moon with your finger at both times lets you “亲自证明月亮的大小并没有变” (prove yourself that its size has not changed); 发明, 说服 and 批准 mean to invent, to persuade a person and to approve a request."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0018",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "下过一场大雪以后，很多人会发现，外面好像变得特别安静。这并不只是因为下雪天出门的人和车少了，雪本身也有[1]声音的本领。刚落下的雪花并不是紧紧挤在一起的，雪花和雪花之间留着大量细小的空间。声音传到雪地上，一部分会钻进这些小空间，在里面碰来碰去，能量被一点点[2]，[3]就像被雪“吃”掉了一样。有人做过测量，一层厚厚的新雪，能让周围的声音明显降低。不过，雪的这种作用并不能[4]很久。几天以后，雪被太阳晒化了一部分，夜里又重新冻住，表面变得[5]而平整，声音碰到它就会被弹回来，周围也就不再那么安静了。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0018-1", "choices": ["吸引", "收藏", "吸收", "吸取"], "answer": 2, "explanation": {"en": "Snow has the ability to “吸收声音” (absorb sound): the sound goes into the small spaces and is “吃掉”; 吸引 is to attract, 吸取 is for lessons, and 收藏 is to collect valuables."}},
+			{"id": "hsk6-cloze-0018-2", "choices": ["取消", "消耗", "消灭", "消毒"], "answer": 1, "explanation": {"en": "Bouncing about in the small spaces, the sound's energy “被一点点消耗” (is used up bit by bit); 取消 is to cancel a plan, 消毒 is to disinfect, and 消灭 is to wipe out pests or enemies."}},
+			{"id": "hsk6-cloze-0018-3", "choices": ["最终", "最初", "至今", "始终"], "answer": 0, "explanation": {"en": "After its energy is used up, the sound “最终就像被雪‘吃’掉了一样” (in the end seems eaten up); 最初, 始终 and 至今 (at first, all along, until now) do not mark the end of a process."}},
+			{"id": "hsk6-cloze-0018-4", "choices": ["保证", "保障", "保持", "保护"], "answer": 2, "explanation": {"en": "This effect “并不能保持很久” (does not last long), because the snow melts and freezes again; 保护, 保证 and 保障 (protect, guarantee, secure) need an object and cannot mean “last”."}},
+			{"id": "hsk6-cloze-0018-5", "choices": ["坚定", "坚硬", "坚强", "坚决"], "answer": 1, "explanation": {"en": "Refrozen snow becomes “坚硬而平整” (hard and smooth), so sound “被弹回来”; 坚强, 坚决 and 坚定 (strong-willed, resolute, firm) describe people, not a surface."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0019",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "塑料给生活带来了很多方便，但它在自然环境中几百年都不会烂掉。更麻烦的是，大块的塑料在阳光和海水的[1]下，会慢慢变成越来越小的塑料粒。人们把比五毫米还小的塑料粒叫作“微塑料”。由于体积微小，微塑料很容易被鱼等海洋动物[2]食物吃进肚子里，再通过人们的餐桌进入人体。有研究人员在海盐、饮用水甚至空气中都[3]出了微塑料。微塑料对人体健康究竟有多大影响，科学家们目前还没有[4]的结论，但它已经引起了广泛的担忧。专家指出，减少微塑料，最根本的办法是少用一次性塑料制品。这需要[5]都行动起来，从生活中的小事做起，比如购物时自己带包、外出时自带杯子。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0019-1", "choices": ["作品", "作业", "作用", "作者"], "answer": 2, "explanation": {"en": "“在阳光和海水的作用下” (under the action of sunlight and sea water) is the fixed pattern; 作者, 作品 and 作业 mean author, a work of art and homework."}},
+			{"id": "hsk6-cloze-0019-2", "choices": ["当成", "变成", "形成", "造成"], "answer": 0, "explanation": {"en": "Fish mistake the particles, “被……当成食物吃进肚子里” (taking them for food); 变成, 形成 and 造成 do not fit the pattern “把/被 A 当成 B”."}},
+			{"id": "hsk6-cloze-0019-3", "choices": ["预测", "检测", "猜测", "推测"], "answer": 1, "explanation": {"en": "Researchers “检测出了微塑料” (detected microplastics) in salt, water and air, a result of testing; 推测, 预测 and 猜测 are guesses and cannot be followed by 出了 with a physical object."}},
+			{"id": "hsk6-cloze-0019-4", "choices": ["明确", "明亮", "鲜明", "光明"], "answer": 0, "explanation": {"en": "Science has “还没有明确的结论” (no clear conclusion yet); 明亮 describes light, 鲜明 describes colour or contrast, and 光明 describes a future."}},
+			{"id": "hsk6-cloze-0019-5", "choices": ["五颜六色", "人山人海", "千家万户", "一模一样"], "answer": 2, "explanation": {"en": "Cutting plastic use “需要千家万户都行动起来，从生活中的小事做起” (needs every household to start with small things); only 千家万户 can be the subject that acts."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0020",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "坐飞机到很远的国家旅行，不少人会遇到“倒时差”的问题：当地已经是深夜，自己却[1]睡意；第二天白天开会时，又困得睁不开眼。这是因为我们身体里有一个“生物钟”，它按照大约二十四小时的[2]，管理着人什么时候想睡、什么时候清醒。生物钟主要根据[3]的明暗来调整时间，人突然到了时间相差很大的地方，它一时还调整不过来，就会出现上面的情况。专家建议，到达后要按照当地时间生活，白天多到室外晒太阳，即使很累也尽量不要白天睡太久；晚上则要少看手机，因为屏幕的光会让大脑以为还是白天。另外，出发前几天就开始慢慢调整睡觉的时间，也能让身体更快[4]。一般来说，身体完全调整过来需要好几天，所以[5]不要一到目的地就安排重要的工作。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0020-1", "choices": ["从未", "不曾", "毫无", "毫不"], "answer": 2, "explanation": {"en": "“毫无睡意” (not the least bit sleepy) is the set pattern before a noun; 毫不, 从未 and 不曾 must be followed by a verb or adjective, not the noun 睡意."}},
+			{"id": "hsk6-cloze-0020-2", "choices": ["假期", "周期", "时期", "日期"], "answer": 1, "explanation": {"en": "The body clock works on “大约二十四小时的周期” (a cycle of about 24 hours); 日期 is a date, 时期 a period of history, and 假期 a holiday."}},
+			{"id": "hsk6-cloze-0020-3", "choices": ["路线", "热线", "光线", "线索"], "answer": 2, "explanation": {"en": "The body clock adjusts “根据光线的明暗” (according to how bright or dark the light is), as the later advice on sunlight and screens shows; 路线, 线索 and 热线 (route, clue, hotline) cannot be bright or dark."}},
+			{"id": "hsk6-cloze-0020-4", "choices": ["合适", "适当", "适合", "适应"], "answer": 3, "explanation": {"en": "Adjusting sleep before the trip helps the body “更快适应” (adapt faster); 适合 needs an object, and 合适 and 适当 are adjectives that cannot follow 更快 here."}},
+			{"id": "hsk6-cloze-0020-5", "choices": ["最终", "最初", "最好", "最后"], "answer": 2, "explanation": {"en": "Since recovery takes days, “所以最好不要……安排重要的工作” (it is best not to plan important work); 最初, 最后 and 最终 refer to time order, not advice."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0021",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "天气可以提前几天预报，那么地震能不能提前预报呢？[1]的是，以目前的科学水平，人类还无法准确预测地震会在什么时间、什么地点发生。这主要是因为地震发生在地下几公里甚至几十公里深的地方，科学家无法直接观察，只能通过地面上的[2]来收集数据。此外，人们常说的地震前的一些现象，比如井水突然变化、动物行为异常等，并不是每次都会出现，有时出现了也不一定发生地震，很难作为预测的可靠[3]。虽然不能预报，但人们并不是什么都做不了。一些国家[4]了地震预警系统，也就是在地震发生后，赶在最危险的摇动到来之前，提前几秒到几十秒向人们发出提醒。时间虽短，[5]足以让人们躲到安全的地方，或者让高速行驶的火车慢下来。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0021-1", "choices": ["遗传", "遗址", "遗产", "遗憾"], "answer": 3, "explanation": {"en": "“遗憾的是” (unfortunately) introduces the disappointing fact that earthquakes cannot be predicted; 遗产, 遗传 and 遗址 (inheritance, heredity, ruins) cannot form this opener."}},
+			{"id": "hsk6-cloze-0021-2", "choices": ["仪器", "仪式", "武器", "瓷器"], "answer": 0, "explanation": {"en": "Scientists can only collect data “通过地面上的仪器” (with instruments on the ground); 仪式, 武器 and 瓷器 are a ceremony, weapons and porcelain."}},
+			{"id": "hsk6-cloze-0021-3", "choices": ["财富", "资源", "起源", "依据"], "answer": 3, "explanation": {"en": "Signs that do not always appear are hard to use as “预测的可靠依据” (a reliable basis for prediction); 起源, 资源 and 财富 mean origin, resources and wealth."}},
+			{"id": "hsk6-cloze-0021-4", "choices": ["树立", "建立", "确立", "成立"], "answer": 1, "explanation": {"en": "Countries “建立了地震预警系统” (have set up warning systems); 成立 is for organisations, 树立 for images or examples, and 确立 for principles or goals."}},
+			{"id": "hsk6-cloze-0021-5", "choices": ["并", "却", "再", "才"], "answer": 1, "explanation": {"en": "“时间虽短，却足以……” (short as it is, it is still enough) completes the 虽……却 concession; 并, 才 and 再 do not answer 虽."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0022",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "在温暖的浅海里，生活着一种叫珊瑚的小动物。它们[1]在一起，形成了五颜六色的珊瑚礁，成为无数鱼类生活的地方，因此珊瑚礁被称为“海底森林”。珊瑚之所以颜色丰富，是因为它们体内生活着一些微小的植物，二者互相依靠：植物为珊瑚提供营养，珊瑚为植物提供住的地方。然而，这种关系十分[2]。当海水温度持续过高时，这些小植物就会离开珊瑚，珊瑚随之变成白色，这就是“白化”。白化的珊瑚如果长时间得不到[3]，就会因缺少营养而死亡。近年来，由于全球气温上升，世界各地珊瑚白化的现象越来越[4]。为了保护珊瑚，一些科学家正在培育能够[5]高温的珊瑚，并把它们放回到受到破坏的海域。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0022-1", "choices": ["采集", "聚集", "搜集", "收集"], "answer": 1, "explanation": {"en": "Coral animals “聚集在一起” (gather together) to form reefs; 收集, 搜集 and 采集 mean to collect things and need an object, so they cannot describe the corals themselves."}},
+			{"id": "hsk6-cloze-0022-2", "choices": ["柔软", "温柔", "细致", "脆弱"], "answer": 3, "explanation": {"en": "The partnership is “十分脆弱” (very fragile): a rise in water temperature breaks it; 柔软, 温柔 and 细致 (soft, gentle, meticulous) do not describe a relationship that breaks easily."}},
+			{"id": "hsk6-cloze-0022-3", "choices": ["答复", "回复", "恢复", "反复"], "answer": 2, "explanation": {"en": "Bleached coral dies if it “长时间得不到恢复” (does not recover for a long time); 回复 and 答复 mean a reply, and 反复 means repeatedly."}},
+			{"id": "hsk6-cloze-0022-4", "choices": ["繁忙", "繁荣", "频繁", "烦恼"], "answer": 2, "explanation": {"en": "With warming, bleaching “越来越频繁” (happens more and more often); 繁忙, 繁荣 and 烦恼 mean busy, prosperous and worried, which do not describe a natural event."}},
+			{"id": "hsk6-cloze-0022-5", "choices": ["对立", "抵达", "抵抗", "反对"], "answer": 2, "explanation": {"en": "Scientists breed coral that “能够抵抗高温” (can withstand high temperatures); 抵达 means to arrive, 对立 to be opposed to each other, and 反对 to object to an idea."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0023",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "在高原上煮面条，常常会遇到这样的[1]：水早就烧开了，面条煮了很久却还是硬的。这是为什么呢？原来，水烧开时的温度和“气压”有[2]的关系。气压，简单地说就是空气压在物体表面的力量。在海边，水要到一百度左右才会烧开；而地方越高，空气越少，气压就越低，[3]水在比较低的温度下就能烧开。在海拔四千米左右的地方，水烧到八十六七度就开了，再怎么加热，温度也上不去。用这样的水做饭，米饭、面条自然很难煮熟。为了解决这个问题，生活在高原上的人们常常使用高压锅。这种锅盖得很紧，能让锅里的气压[4]，水要到一百多度才会烧开。因此，在高原上做饭，用高压锅能[5]不少时间。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0023-1", "choices": ["心情", "情节", "情绪", "情况"], "answer": 3, "explanation": {"en": "The colon introduces a situation, “遇到这样的情况” (meet this situation): the water boils but the noodles stay hard; 情绪 and 心情 are moods, and 情节 is the plot of a story."}},
+			{"id": "hsk6-cloze-0023-2", "choices": ["密切", "亲密", "迫切", "亲切"], "answer": 0, "explanation": {"en": "Boiling temperature “和‘气压’有密切的关系” (is closely related to air pressure); 亲切 and 亲密 describe warmth between people, and 迫切 means urgent."}},
+			{"id": "hsk6-cloze-0023-3", "choices": ["尽管", "但是", "不管", "所以"], "answer": 3, "explanation": {"en": "Lower air pressure is the cause, “所以水在比较低的温度下就能烧开” (so water boils at a lower temperature); 但是, 尽管 and 不管 mark contrast or concession, not a result."}},
+			{"id": "hsk6-cloze-0023-4", "choices": ["增大", "扩大", "长大", "放大"], "answer": 0, "explanation": {"en": "The tightly closed pot makes “锅里的气压增大” (the pressure rise), so water boils above 100 degrees; 扩大 is for areas or scope, 放大 for images, and 长大 for children growing up."}},
+			{"id": "hsk6-cloze-0023-5", "choices": ["浪费", "节省", "消费", "保存"], "answer": 1, "explanation": {"en": "Food cooks faster in a pressure cooker, so it “能节省不少时间” (saves a lot of time); 浪费 says the opposite, 消费 is to spend as a consumer, and 保存 is to keep things."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0024",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "不少人坐车时会头晕、想吐，这就是晕车。为什么有的人一坐车就难受呢？目前，不少科学家[1]这样一种解释：晕车是因为大脑收到的信息互相“打架”。人的耳朵深处有一个专门管身体[2]的部分，车一动起来，它就会告诉大脑：“身体在动。”可是，如果你在车里低头看手机，眼睛看到的东西却是不动的。两种信息不一样，大脑一时不知道该[3]哪一个，人就会觉得不舒服。明白了这个道理，就知道怎样[4]晕车了：坐车时尽量坐在前排，眼睛看着前方远处的路，不要低头看书、看手机。这样，眼睛和耳朵送来的信息[5]一致了，大脑也就不容易“晕”了。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0024-1", "choices": ["认得", "否认", "认同", "认错"], "answer": 2, "explanation": {"en": "Many scientists “认同这样一种解释” (agree with this explanation), which the rest of the text then uses; 认得 is to recognise a person or word, 否认 contradicts “明白了这个道理”, and 认错 is to admit a mistake."}},
+			{"id": "hsk6-cloze-0024-2", "choices": ["平衡", "平静", "和平", "平等"], "answer": 0, "explanation": {"en": "A part deep in the ear “专门管身体平衡” (is in charge of the body's balance) and tells the brain the body is moving; 平等, 和平 and 平静 (equality, peace, calm) are not what the ear controls."}},
+			{"id": "hsk6-cloze-0024-3", "choices": ["相处", "相信", "相比", "交往"], "answer": 1, "explanation": {"en": "With two different messages, the brain does not know “该相信哪一个” (which one to believe); 相处, 相比 and 交往 need 和 and a partner and cannot take 哪一个 as object."}},
+			{"id": "hsk6-cloze-0024-4", "choices": ["预防", "预订", "预报", "预计"], "answer": 0, "explanation": {"en": "Knowing the cause tells us how to “预防晕车” (prevent car sickness) with the tips that follow; 预报, 预计 and 预订 mean to forecast, estimate and book."}},
+			{"id": "hsk6-cloze-0024-5", "choices": ["基本", "简直", "原本", "根本"], "answer": 0, "explanation": {"en": "Looking at the road ahead makes the two messages “基本一致了” (basically the same); 根本 is used with a negative, 原本 (originally) clashes with 了, and 简直 needs an exaggeration."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0025",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "小葛是一名地铁司机，每天要在城市的地下往返好几趟。很多人觉得这份工作很轻松：车沿着轨道走，不用自己找路，也不会堵车。其实，开车时司机要时刻注意前方的信号和站台上的情况，一刻也不能[1]。车进站时，必须停在规定的[2]上，差得太多，车门就对不上站台上的安全门。为了练好这个本领，小葛刚工作时每天下班后都要多练两个小时。一天中最[3]的是早高峰：车厢里挤满了人，有人为了赶车，在门快关上时还往里冲。每当这时，她都得[4]地按规定处理，不能因为着急就让车门夹着人出发。小葛说，乘客们[5]不知道开车的人是谁，但每一趟车都准时、安全地到站，就是她最大的成就。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0025-1", "choices": ["放松", "播放", "开放", "放大"], "answer": 0, "explanation": {"en": "Drivers must watch the signals all the time, so 一刻也不能放松: they can never relax for a moment."}},
+			{"id": "hsk6-cloze-0025-2", "choices": ["单位", "位置", "座位", "地位"], "answer": 1, "explanation": {"en": "The train must stop at the set spot: 停在规定的位置上, or the doors will not line up."}},
+			{"id": "hsk6-cloze-0025-3", "choices": ["紧张", "严肃", "激烈", "紧密"], "answer": 0, "explanation": {"en": "The morning rush is the most tense time: 最紧张的是早高峰, with crowded cars and people rushing the doors."}},
+			{"id": "hsk6-cloze-0025-4", "choices": ["寒冷", "热情", "冷静", "激动"], "answer": 2, "explanation": {"en": "She must stay calm and follow the rules: 冷静地按规定处理，不能因为着急…."}},
+			{"id": "hsk6-cloze-0025-5", "choices": ["尽管", "既然", "假如", "只要"], "answer": 0, "explanation": {"en": "尽管…但 gives the contrast: passengers do not know who the driver is, 但 a safe, on-time arrival is her greatest achievement."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0026",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "周老师是一所中学的音乐老师。十年前她在山区支教，一个[1]的机会让她发现，村里的老人会唱很多外面从没听过的民歌，可是年轻人大多外出打工，没人愿意学。她担心这些歌再过几年就会[2]，于是利用寒假和暑假，背着录音设备一个村一个村地跑。有的老人不识字，歌词全靠记在脑子里，唱到一半忘了，就得等他们慢慢想起来。十年下来，她一共[3]了四百多首民歌，还把它们整理成了一本书。[4]，她并没有让这些歌只躺在书架上，而是把其中一些改编成适合学生唱的版本，在课上教给大家。她说：“一首歌[5]有人唱，才算真正活着。”"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0026-1", "choices": ["当然", "必然", "显然", "偶然"], "answer": 3, "explanation": {"en": "一个偶然的机会 is the set phrase for a chance opportunity."}},
+			{"id": "hsk6-cloze-0026-2", "choices": ["消除", "消失", "消耗", "消灭"], "answer": 1, "explanation": {"en": "With no one learning them, the songs would disappear: 就会消失; the others need an object."}},
+			{"id": "hsk6-cloze-0026-3", "choices": ["录像", "录用", "录制", "录取"], "answer": 2, "explanation": {"en": "录制了四百多首民歌: she recorded the songs with her 录音设备; 录像 means video recording and, like 录音, takes no object here."}},
+			{"id": "hsk6-cloze-0026-4", "choices": ["因此", "不过", "假如", "否则"], "answer": 1, "explanation": {"en": "不过 turns from the book to what she did beyond it: 并没有让这些歌只躺在书架上."}},
+			{"id": "hsk6-cloze-0026-5", "choices": ["只要", "无论", "只有", "既然"], "answer": 2, "explanation": {"en": "只有…才 states the only condition: 只有有人唱，才算真正活着."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0027",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "退休前，老顾是一名桥梁工程师。退休后，他报名当了市博物馆的志愿者，给参观的人讲解。博物馆里有一个介绍古代桥梁的展览，平时去看的人不多，[1]有人进去，也大多是看一眼就走。老顾觉得很[2]，因为每一座桥背后都有很多有意思的知识。于是，他[3]自己几十年的工作经验，把讲解内容重写了一遍：少讲年代和数字，多讲古人是怎样在没有机器的条件下把桥建起来的。他还自己做了几个小模型，让孩子们动手搭一搭，看看什么样的桥能[4]更大的重量。慢慢地，这个展览成了博物馆里最受孩子们欢迎的地方之一。老顾说，讲解不是背书，要让听的人觉得这些知识和自己有关，他们才会真正[5]兴趣。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0027-1", "choices": ["只要", "就算", "既然", "除非"], "answer": 1, "explanation": {"en": "就算…也 is a concession: even if someone goes in, 也大多是看一眼就走."}},
+			{"id": "hsk6-cloze-0027-2", "choices": ["可靠", "可怕", "可惜", "可爱"], "answer": 2, "explanation": {"en": "He finds it a pity that visitors leave so fast, 因为每一座桥背后都有很多有意思的知识: 觉得很可惜."}},
+			{"id": "hsk6-cloze-0027-3", "choices": ["结合", "集合", "结束", "团结"], "answer": 0, "explanation": {"en": "He rewrote the talk drawing on his own career: 结合自己几十年的工作经验."}},
+			{"id": "hsk6-cloze-0027-4", "choices": ["感受", "接受", "承受", "享受"], "answer": 2, "explanation": {"en": "承受…重量 is the collocation for a bridge bearing a load: 什么样的桥能承受更大的重量."}},
+			{"id": "hsk6-cloze-0027-5", "choices": ["产生", "生长", "生产", "出生"], "answer": 0, "explanation": {"en": "产生兴趣 means to become interested: 他们才会真正产生兴趣."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0028",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "小林从小喜欢看历史书，高考后选专业时，她不顾家人的反对，选了考古。很多人以为考古就是挖宝贝，[1]，大部分时间是在野外做又累又脏的工作：顶着太阳，蹲在地上，用小刷子一点一点地[2]表面的土。一个夏天下来，她的皮肤晒得黑黑的，手上也起了好几个泡。有一次，她在一处遗址发现了一小块碎瓷器，上面有模糊的图案。老师拿着它看了半天，[3]这块瓷器可能有一千多年的历史。听了老师的话，小林觉得所有的辛苦都[4]了。毕业后，她留在了省里的考古研究所。她说，考古不是为了找到贵重的东西，而是为了[5]古人当年是怎样生活的。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0028-1", "choices": ["当然", "果然", "确实", "其实"], "answer": 3, "explanation": {"en": "其实 corrects the common belief 很多人以为考古就是挖宝贝."}},
+			{"id": "hsk6-cloze-0028-2", "choices": ["整理", "清理", "管理", "治理"], "answer": 1, "explanation": {"en": "用小刷子一点一点地清理表面的土: brushing away the soil."}},
+			{"id": "hsk6-cloze-0028-3", "choices": ["推荐", "推销", "推广", "推测"], "answer": 3, "explanation": {"en": "The teacher guesses the age after looking: 推测…可能有一千多年的历史."}},
+			{"id": "hsk6-cloze-0028-4", "choices": ["取得", "懂得", "值得", "获得"], "answer": 2, "explanation": {"en": "所有的辛苦都值得了: all the hard work was worth it."}},
+			{"id": "hsk6-cloze-0028-5", "choices": ["误解", "缓解", "解放", "了解"], "answer": 3, "explanation": {"en": "为了了解古人当年是怎样生活的: to find out how people lived."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0029",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "方远从小爱画画，他的课本上常常画满了各种小动物。父母觉得画画不是一个[1]的职业，一直希望他学医。大学毕业后，他按照父母的意思进了医院当医生，可是心里一直想着画画。医院里每天发生的事成了他最好的[2]：他每天下班后画两三个小时，把遇到的病人、同事画成一个个小故事，发到网上。没想到，这些漫画很受欢迎，看的人从几百个增加到了几十万个。有一家公司找到他，想把漫画[3]成动画片。面对这个机会，他[4]了很久，最后决定辞职，专心画画。父母起初很生气，后来在电视上看到了他的动画片，也[5]接受了他的选择。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0029-1", "choices": ["冷静", "坚定", "肯定", "稳定"], "answer": 3, "explanation": {"en": "Parents want a job with a steady income: 不是一个稳定的职业."}},
+			{"id": "hsk6-cloze-0029-2", "choices": ["教材", "题材", "木材", "身材"], "answer": 1, "explanation": {"en": "Hospital life gave him subjects for his comics: 最好的题材."}},
+			{"id": "hsk6-cloze-0029-3", "choices": ["改编", "改正", "改善", "改进"], "answer": 0, "explanation": {"en": "把漫画改编成动画片: adapt the comics into a cartoon."}},
+			{"id": "hsk6-cloze-0029-4", "choices": ["怀念", "抱怨", "原谅", "犹豫"], "answer": 3, "explanation": {"en": "Before deciding to quit he hesitated: 犹豫了很久，最后决定辞职."}},
+			{"id": "hsk6-cloze-0029-5", "choices": ["终于", "至今", "依然", "始终"], "answer": 0, "explanation": {"en": "After 起初很生气, they finally accepted: 也终于接受了; 始终 and 依然 contradict the change."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0030",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "你在电视上看到的外国电影，里面的中文对话大多是配音演员说的。小雅就是一名配音演员。很多人以为这份工作只要嗓子好就行，[1]事实并不是这样。配音时，演员必须根据画面上人物的[2]和动作，判断他此刻的心情：是生气、紧张，还是故意装作平静。一句只有几秒钟的话，她有时要录十几遍。为了给一位老奶奶配音，她特意去养老院住了几天，观察老人说话的[3]：哪里快，哪里慢，哪里要停一停。小雅说，配音演员的声音被几百万人听到，可是他们的名字却很少有人知道。不过她并不[4]。在她看来，观众看电影时完全忘了这是配过音的，[5]说明自己配得好。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0030-1", "choices": ["因此", "并且", "从而", "然而"], "answer": 3, "explanation": {"en": "然而 contradicts the belief: 很多人以为…，然而事实并不是这样."}},
+			{"id": "hsk6-cloze-0030-2", "choices": ["表情", "表面", "表扬", "表格"], "answer": 0, "explanation": {"en": "人物的表情和动作 show the character's feelings on screen."}},
+			{"id": "hsk6-cloze-0030-3", "choices": ["节目", "节奏", "季节", "节日"], "answer": 1, "explanation": {"en": "说话的节奏 is explained by 哪里快，哪里慢，哪里要停一停."}},
+			{"id": "hsk6-cloze-0030-4", "choices": ["同意", "注意", "在意", "得意"], "answer": 2, "explanation": {"en": "She does not mind that few people know her name: 并不在意."}},
+			{"id": "hsk6-cloze-0030-5", "choices": ["刚刚", "恰恰", "逐渐", "曾经"], "answer": 1, "explanation": {"en": "恰恰说明: the audience forgetting the dubbing is exactly what proves it is good."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0031",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "小何是一家医院急诊科的护士，已经工作八年了。急诊科的病人[1]都可能被送来，一个晚上下来，她常常连坐下来喝口水的时间都没有。刚工作时，看到受伤的病人，她紧张得不知道该怎么办；几年下来，她已经能[2]地处理各种突发情况。最让她难受的不是累，而是有些病人家属的不理解。有一次，一位家属嫌等的时间太长，对着她大喊大叫。她没有生气，而是耐心地[3]：医生正在抢救一位情况更危险的病人。家属听完，[4]地向她道了歉。小何说，护士的工作[5]平凡，却能在关键的时候帮病人一把。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0031-1", "choices": ["准时", "随时", "当时", "暂时"], "answer": 1, "explanation": {"en": "Emergency patients can arrive at any time: 随时都可能被送来."}},
+			{"id": "hsk6-cloze-0031-2", "choices": ["熟悉", "流利", "熟练", "亲切"], "answer": 2, "explanation": {"en": "With experience she handles emergencies skilfully: 熟练地处理."}},
+			{"id": "hsk6-cloze-0031-3", "choices": ["解决", "解释", "理解", "解放"], "answer": 1, "explanation": {"en": "She explains the reason to the relative: 耐心地解释：医生正在抢救…"}},
+			{"id": "hsk6-cloze-0031-4", "choices": ["尴尬", "得意", "骄傲", "兴奋"], "answer": 0, "explanation": {"en": "Embarrassed after shouting without reason, the relative apologised: 尴尬地向她道了歉."}},
+			{"id": "hsk6-cloze-0031-5", "choices": ["不但", "既然", "因为", "虽然"], "answer": 3, "explanation": {"en": "虽然…却 links the contrast: 工作虽然平凡，却能在关键的时候帮病人一把."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0032",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "王家村小学只有六十多个学生，过去一直缺少英语和音乐老师。两年前，学校和城里的一所小学[1]，开起了“远程课堂”：城里的老师在自己的教室上课，村里的孩子通过大屏幕同时听课，还能举手回答问题。刚开始，村里的孩子对着屏幕有点儿[2]，不敢开口。城里的刘老师想了个办法：每次上课前，先请几个村里的孩子讲讲村里的新鲜事。[3]，孩子们越来越放得开，有的还和城里的同学成了网友。两年下来，学生们的英语成绩有了明显的提高。不过，校长也[4]，远程课堂再好，也不能完全[5]站在孩子们身边的老师。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0032-1", "choices": ["合作", "合影", "合成", "合并"], "answer": 0, "explanation": {"en": "Two separate schools work together: 和城里的一所小学合作; 合并 would make them one school."}},
+			{"id": "hsk6-cloze-0032-2", "choices": ["激烈", "严格", "紧张", "紧急"], "answer": 2, "explanation": {"en": "The children are nervous in front of the screen: 有点儿紧张，不敢开口."}},
+			{"id": "hsk6-cloze-0032-3", "choices": ["否则", "相反", "这样一来", "假如"], "answer": 2, "explanation": {"en": "这样一来 introduces the result of the teacher's idea: 孩子们越来越放得开."}},
+			{"id": "hsk6-cloze-0032-4", "choices": ["承担", "承认", "承受", "继承"], "answer": 1, "explanation": {"en": "校长也承认 admits a limit of the classes after the good results."}},
+			{"id": "hsk6-cloze-0032-5", "choices": ["交换", "代表", "代理", "取代"], "answer": 3, "explanation": {"en": "远程课堂…也不能完全取代站在孩子们身边的老师: cannot fully replace a teacher in the room."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0033",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "老彭退休前是一名中学老师，退休后成了小区里的志愿者，专门帮邻居们[1]矛盾。小区里的矛盾大多是小事：楼上的孩子跑跳太吵，空调的水滴到了楼下的窗台上，有人把车停在了别人家门口。事情虽小，处理不好，邻居之间的[2]就会越来越差。老彭的办法很简单：先听，再说。他从不急着判断谁对谁错，而是分别到两家去坐一坐，让双方把心里的话说完。他发现，很多人生气，[3]不是因为事情本身，而是觉得自己没有被尊重。等双方的情绪[4]下来，再坐到一起商量办法，问题常常很快就解决了。老彭说，邻居之间有矛盾并不可怕，可怕的是谁都不愿意先[5]。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0033-1", "choices": ["解释", "解决", "讲解", "解放"], "answer": 1, "explanation": {"en": "解决矛盾 is the collocation: he helps neighbours settle their disputes."}},
+			{"id": "hsk6-cloze-0033-2", "choices": ["关系", "开关", "关注", "关键"], "answer": 0, "explanation": {"en": "Badly handled, 邻居之间的关系就会越来越差: relations between neighbours get worse."}},
+			{"id": "hsk6-cloze-0033-3", "choices": ["往往", "曾经", "逐渐", "立刻"], "answer": 0, "explanation": {"en": "往往 states what is usually true: people are often angry 不是因为事情本身，而是觉得自己没有被尊重."}},
+			{"id": "hsk6-cloze-0033-4", "choices": ["平均", "平常", "平等", "平静"], "answer": 3, "explanation": {"en": "情绪平静下来 means the feelings calm down, after which they can 坐到一起商量办法."}},
+			{"id": "hsk6-cloze-0033-5", "choices": ["开展", "开放", "开口", "开发"], "answer": 2, "explanation": {"en": "The worst is when nobody is willing to speak first: 谁都不愿意先开口."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0034",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "小区图书馆每个周六上午都会来一群特别的志愿者。他们来自各行各业，有医生、教师，也有退休工人。他们要做的是把书朗读出来，录成可以听的书，送给附近盲人学校的学生。朗读看起来人人都会，其实很有[1]：读得太快，听的人跟不上；声音总是一个样，又容易让人想睡觉。所以，志愿者们先要[2]专业老师的培训，学习怎样控制说话的快慢和声音的高低。一本二十万字的小说，需要五六个人轮流读一个多月才能录完。有一次，一位盲人学生请老师帮他写了一封信，说他每周最[3]的就是听新的故事。读到这封信，大家都很[4]。负责人张阿姨说，他们[5]说是在读书，不如说是在用声音为孩子们打开一扇窗。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0034-1", "choices": ["研究", "追究", "讲话", "讲究"], "answer": 3, "explanation": {"en": "很有讲究: reading aloud has its rules, as the next clauses on speed and tone show."}},
+			{"id": "hsk6-cloze-0034-2", "choices": ["接近", "接待", "承受", "接受"], "answer": 3, "explanation": {"en": "接受…培训 is the collocation for receiving training."}},
+			{"id": "hsk6-cloze-0034-3", "choices": ["看待", "对待", "期待", "招待"], "answer": 2, "explanation": {"en": "每周最期待的就是听新的故事: what he looks forward to most."}},
+			{"id": "hsk6-cloze-0034-4", "choices": ["冲动", "感动", "主动", "生动"], "answer": 1, "explanation": {"en": "The blind student's letter moved the volunteers: 大家都很感动."}},
+			{"id": "hsk6-cloze-0034-5", "choices": ["与其", "尽管", "既然", "不管"], "answer": 0, "explanation": {"en": "与其说…不如说 pairs with 不如说 later in the sentence."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0035",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "刚读研究生时，小孟最怕的就是[1]导师。导师姓严，人也像他的姓一样严格。小孟交上去的第一篇论文，被他用红笔改得满满的，连一个小小的错字也没有漏掉。小孟心里很不舒服，觉得自己辛辛苦苦写了好几个月，却被批评得这么[2]。后来，他才慢慢明白，严老师的意见虽然不太客气，但每一条都[3]了论文真正的问题。按照这些意见[4]以后，论文的质量明显提高，后来还发表在一本重要的专业杂志上。毕业时，小孟问老师为什么对学生这么严格。老师笑着说：“我现在对你严一点儿，你以后的路才能走得更[5]。”"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0035-1", "choices": ["对待", "面对", "对比", "面临"], "answer": 1, "explanation": {"en": "最怕的就是面对导师: he dreaded facing his supervisor."}},
+			{"id": "hsk6-cloze-0035-2", "choices": ["厉害", "危险", "勇敢", "伟大"], "answer": 0, "explanation": {"en": "批评得这么厉害: criticised so severely."}},
+			{"id": "hsk6-cloze-0035-3", "choices": ["指导", "指定", "指挥", "指出"], "answer": 3, "explanation": {"en": "每一条都指出了论文真正的问题: each comment pointed out a real problem."}},
+			{"id": "hsk6-cloze-0035-4", "choices": ["修建", "维修", "修改", "修理"], "answer": 2, "explanation": {"en": "按照这些意见修改: revise the paper; the others are for machines or buildings."}},
+			{"id": "hsk6-cloze-0035-5", "choices": ["流利", "便利", "顺利", "胜利"], "answer": 2, "explanation": {"en": "路才能走得更顺利: so his future path goes more smoothly."}}
+		]
+	},
+	{
+		"id": "hsk6-cloze-0036",
+		"section": "reading",
+		"type": "cloze",
+		"passage": {"texts": [{"text": "老钱是一家工厂的工人，也是厂里业余话剧团的负责人。团里的十几个演员都是普通职工，白天上班，晚上才有时间[1]。他们没有专业的舞台，就把食堂的桌子拼起来当舞台；没钱买服装，大家就从家里找来旧衣服，自己动手[2]。今年，他们排了一部讲工厂几十年变化的话剧，剧本是老钱自己写的，里面的很多故事都来自同事们的真实[3]。演出那天，食堂里[4]，不少退休的老工人也来了。当台上的“老师傅”说出那句“机器旧了，人心不能旧”时，台下响起了热烈的掌声。老钱说，他们演得也许不够专业，可是每一句话都是发自[5]的。"}]},
+		"questions": [
+			{"id": "hsk6-cloze-0036-1", "choices": ["排列", "安排", "排队", "排练"], "answer": 3, "explanation": {"en": "Amateur actors rehearse after work: 晚上才有时间排练."}},
+			{"id": "hsk6-cloze-0036-2", "choices": ["建造", "制造", "创造", "改造"], "answer": 3, "explanation": {"en": "They remake old clothes into costumes: 找来旧衣服，自己动手改造."}},
+			{"id": "hsk6-cloze-0036-3", "choices": ["经典", "经营", "经济", "经历"], "answer": 3, "explanation": {"en": "很多故事都来自同事们的真实经历: real experiences of the workers."}},
+			{"id": "hsk6-cloze-0036-4", "choices": ["人山人海", "成千上万", "千家万户", "家家户户"], "answer": 0, "explanation": {"en": "食堂里人山人海 describes the packed canteen; the others cannot be predicates here."}},
+			{"id": "hsk6-cloze-0036-5", "choices": ["内容", "室内", "内心", "内部"], "answer": 2, "explanation": {"en": "发自内心 means sincere, from the heart."}}
+		]
+	}
+]

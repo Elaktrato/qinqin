@@ -6,6 +6,7 @@
 // workspace its own setting. When `me` and the workspace list bring a different language, or the person switches to
 // a workspace in another language, the page reloads once. The reload is guarded so it can never loop (see
 // followInterfaceLanguage).
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { SUPPORTED_LANGUAGES, isLanguageSetting, negotiate } from './negotiate';
 import { resolveWorkspaceLanguage, workspaceSetting } from './workspaceLanguage';
 
@@ -251,5 +252,5 @@ export function switchInterfaceLanguage(resolved: string, o: { storage: Storage 
 /** `<html lang>` and `dir` for the interface language. */
 export function applyDocumentLanguage(el: { setAttribute(name: string, value: string): void }, language: string): void {
 	el.setAttribute('lang', language);
-	el.setAttribute('dir', RTL.has(language.split('-')[0].toLowerCase()) ? 'rtl' : 'ltr');
+	el.setAttribute('dir', RTL.has(primaryLanguage(language)) ? 'rtl' : 'ltr');
 }

@@ -1,15 +1,10 @@
 <script lang="ts">
-	import StressedText from '#lib/components/StressedText.svelte';
-	import CardGrammar from './CardGrammar.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
-	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
-	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import { onMount } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
-	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { creditLine } from '#lib/audio/button.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
@@ -25,7 +20,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
 	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
-	import AnswerAids from '../face/AnswerAids.svelte';
+	import AnswerWord from './AnswerWord.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
@@ -63,7 +58,7 @@
 	);
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
-	const accepted = $derived(acceptedReverseAnswers(entry));
+	const accepted = $derived(acceptedReverseAnswers(entry, item.card?.reading));
 	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
 	const ipa = useIpaCards();
 	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
@@ -185,35 +180,15 @@
 				</span>
 			</p>
 		{/if}
-		<p class="fa-word" lang={studyLang(language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
-				language={entry.language}
-				attrs={entry.attrs}
-			/>
-		</p>
-		<AnswerAids {entry} />
-		{#if roman.shown(answerReadings).length > 0 || audio}
-			<div class="fa-readings">
-				{#if roman.shown(answerReadings).length > 0}
-					<ReadingTable
-						readings={answerReadings}
-						language={entry.language}
-						label={t('flashcards.card.readings')}
-					/>
-				{/if}
-				{#if audio}
-					<span class="fa-play">
-						<PlayButton
-							clips={audio.clips}
-							speakText={audio.speakText}
-							lang={audio.lang}
-							deviceVoice={audio.deviceVoice}
-							label={entry.written}
-						/>
-					</span>
-				{/if}
-			</div>
-		{/if}
+		<AnswerWord
+			{entry}
+			written={faces.written}
+			stressed={faces.stressed}
+			lang={language}
+			readings={answerReadings}
+			showReadings={roman.shown(answerReadings).length > 0}
+			{audio}
+		/>
 		{#key entry.id}<CardGlosses glosses={faces.glosses} folded={faces.folded} />{/key}
 		{#if credit}
 			<p class="credit fa-source">{credit}</p>

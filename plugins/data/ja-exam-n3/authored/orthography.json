@@ -1,0 +1,2210 @@
+[
+	{
+		"id": "n3-orthography-0001",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい部屋に合う__かぐ__を探して、週末に店を見て回った。",
+		"choices": [
+			"家具",
+			"家貝",
+			"加具",
+			"家員"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "家具 (かぐ): furniture, such as tables, beds and shelves. 貝 looks like 具, 加 is also read か, and 員 looks a little like 具, but 家貝, 加具 and 家員 are not words.",
+			"ja": "「家具」は机やベッド、たななど、家の中で使う道具である。「貝」は「具」と形が似ており、「加」も「か」と読むが、「家貝」「加具」「家員」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "家具",
+				"reading": "かぐ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0002",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎月少しずつ__ちょきん__して、新しい自転車を買うつもりだ。",
+		"choices": [
+			"著金",
+			"貯全",
+			"財金",
+			"貯金"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "貯金 (ちょきん): saving money, savings. 著 is also read ちょ, 全 looks like 金, and 財 has the same left-hand part 貝 as 貯, but 著金, 貯全 and 財金 are not words.",
+			"ja": "「貯金」はお金を使わずにためておくことである。「著」も「ちょ」と読み、「全」は「金」と形が似ており、「財」は「貯」と左側が同じだが、「著金」「貯全」「財金」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "貯金",
+				"reading": "ちょきん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0003",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "強い風で、古い家の__やね__が一部飛ばされてしまった。",
+		"choices": [
+			"屋限",
+			"屋銀",
+			"屋根",
+			"屋恨"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "屋根 (やね): roof. 限, 恨 and 銀 all share the right-hand part of 根, but 屋限, 屋恨 and 屋銀 are not words.",
+			"ja": "「屋根」は建物の上をおおう部分である。「限」「恨」「銀」は「根」と右側が同じで形が似ているが、「屋限」「屋恨」「屋銀」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "屋根",
+				"reading": "やね"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0004",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "旅行の前に、空港で日本円をドルに__りょうがえ__した。",
+		"choices": [
+			"両替",
+			"両賛",
+			"量替",
+			"両換"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "両替 (りょうがえ): changing money into another currency or into smaller notes and coins. 賛 looks like 替, 量 is also read りょう, and 換 means \"exchange\" too, but 両賛, 量替 and 両換 are not words.",
+			"ja": "「両替」はお金をほかの国のお金や細かいお金に替えることである。「賛」は「替」と形が似ており、「量」も「りょう」と読み、「換」も「かえる」という意味を持つが、「両賛」「量替」「両換」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "両替",
+				"reading": "りょうがえ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0005",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "今日は暑いので、部屋の__れいぼう__を強くした。",
+		"choices": [
+			"冷防",
+			"冷房",
+			"令房",
+			"冷坊"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "冷房 (れいぼう): air conditioning that cools a room. 防 and 坊 are also read ぼう, and 令 looks like part of 冷, but 冷防, 冷坊 and 令房 are not words.",
+			"ja": "「冷房」は部屋の中を涼しくする仕組みである。「防」「坊」も「ぼう」と読み、「令」は「冷」の右側と同じ形だが、「冷防」「冷坊」「令房」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷房",
+				"reading": "れいぼう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0006",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅に近い部屋は便利だが、そのぶん__やちん__が高い。",
+		"choices": [
+			"家貨",
+			"家貸",
+			"家賃",
+			"屋賃"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "家賃 (やちん): rent for a house or flat. 貸 and 貨 look like 賃 (all have 貝 at the bottom), and 屋 is also read や, but 家貸, 家貨 and 屋賃 are not words.",
+			"ja": "「家賃」は家や部屋を借りるために払うお金である。「貸」「貨」は「賃」と下の部分が同じで形が似ており、「屋」も「や」と読むが、「家貸」「家貨」「屋賃」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "家賃",
+				"reading": "やちん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0007",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "泊まったホテルの部屋はとても__せいけつ__で、気持ちがよかった。",
+		"choices": [
+			"清潔",
+			"精潔",
+			"清結",
+			"晴潔"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "清潔 (せいけつ): clean, hygienic. 精 and 晴 look like 清 and are also read せい, and 結 is also けつ, but 精潔, 晴潔 and 清結 are not words.",
+			"ja": "「清潔」はよごれがなくきれいなことである。「精」「晴」は「清」と右側が同じで「せい」と読み、「結」も「けつ」と読むが、「精潔」「晴潔」「清結」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "清潔",
+				"reading": "せいけつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0008",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この国は__ぶっか__が安いので、旅行しやすい。",
+		"choices": [
+			"仏価",
+			"物果",
+			"物仮",
+			"物価"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "物価 (ぶっか): the general level of prices. 仮 looks like 価, 仏 is also read ぶつ, and 果 is also か, but 物仮, 仏価 and 物果 are not words.",
+			"ja": "「物価」はいろいろな物の値段の全体の高さである。「仮」は「価」と形が似ており、「仏」も「ぶつ」、「果」も「か」と読むが、「物仮」「仏価」「物果」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "物価",
+				"reading": "ぶっか"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0009",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この店では、学生は__わりびき__で映画を見ることができる。",
+		"choices": [
+			"創引",
+			"害引",
+			"割弓",
+			"割引"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "割引 (わりびき): a discount. 害 and 創 look like 割, and 弓 is part of 引, but 害引, 割弓 and 創引 are not words.",
+			"ja": "「割引」は決まった値段から安くすることである。「害」「創」は「割」と形が似ており、「弓」は「引」の一部だが、「害引」「割弓」「創引」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "割引",
+				"reading": "わりびき"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0010",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "注文した__しなもの__が、昨日やっと届いた。",
+		"choices": [
+			"晶物",
+			"品物",
+			"品者",
+			"品勿"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "品物 (しなもの): goods, an article bought or sold. 勿 is part of 物, 者 is also read もの, and 晶 looks like 品, but 品勿, 品者 and 晶物 are not words.",
+			"ja": "「品物」は売ったり買ったりする物である。「勿」は「物」の右側と同じ形、「者」も「もの」と読み、「晶」は「品」と形が似ているが、「品勿」「品者」「晶物」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "品物",
+				"reading": "しなもの"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0011",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "母は会社をやめて、今は__しゅふ__として家のことをしている。",
+		"choices": [
+			"守婦",
+			"主婦",
+			"主掃",
+			"主帰"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "主婦 (しゅふ): a housewife, a woman who runs the home. 守 is also read しゅ, and 掃 and 帰 have the same right-hand part as 婦, but 守婦, 主掃 and 主帰 are not words.",
+			"ja": "「主婦」は結婚して家の仕事をする女の人である。「守」も「しゅ」と読み、「掃」「帰」は「婦」と右側が同じで形が似ているが、「守婦」「主掃」「主帰」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "主婦",
+				"reading": "しゅふ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0012",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "インターネットで買った本の__だいきん__は、コンビニで払った。",
+		"choices": [
+			"台金",
+			"伐金",
+			"代金",
+			"代全"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "代金 (だいきん): the price paid for something bought. 台 is also read だい, 伐 looks like 代, and 全 looks like 金, but 台金, 伐金 and 代全 are not words.",
+			"ja": "「代金」は買った物に対して払うお金である。「台」も「だい」と読み、「伐」は「代」と形が似ており、「全」は「金」と形が似ているが、「台金」「伐金」「代全」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "代金",
+				"reading": "だいきん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0013",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この店はカードが使えないので、__げんきん__で払ってください。",
+		"choices": [
+			"見金",
+			"現全",
+			"原金",
+			"現金"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "現金 (げんきん): cash. 見 is part of 現, 全 looks like 金, and 原 is also read げん, but 見金, 現全 and 原金 are not words.",
+			"ja": "「現金」は紙のお金や硬貨のことである。「見」は「現」の一部、「全」は「金」と形が似ており、「原」も「げん」と読むが、「見金」「現全」「原金」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "現金",
+				"reading": "げんきん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0014",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "買い物の__ごうけい__は三千円だった。",
+		"choices": [
+			"合経",
+			"合係",
+			"号計",
+			"合計"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "合計 (ごうけい): the total. 号 is also read ごう, and 係 and 経 are also read けい, but 号計, 合係 and 合経 are not words.",
+			"ja": "「合計」はいくつかの数を全部足したものである。「号」も「ごう」、「係」「経」も「けい」と読むが、「号計」「合係」「合経」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "合計",
+				"reading": "ごうけい"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0015",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい__しょうひん__は、来月から店に並ぶ予定だ。",
+		"choices": [
+			"商品",
+			"消品",
+			"章品",
+			"商晶"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "商品 (しょうひん): goods for sale, a product. 消 and 章 are also read しょう, and 晶 looks like 品, but 消品, 商晶 and 章品 are not words.",
+			"ja": "「商品」は店で売るための物である。「消」「章」も「しょう」と読み、「晶」は「品」と形が似ているが、「消品」「商晶」「章品」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "商品",
+				"reading": "しょうひん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0016",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "注文した冷蔵庫は、来週の土曜日に__はいたつ__される。",
+		"choices": [
+			"配違",
+			"拝達",
+			"配達",
+			"配建"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "配達 (はいたつ): delivery. 建 and 違 look like 達, and 拝 is also read はい, but 配建, 拝達 and 配違 are not words.",
+			"ja": "「配達」は荷物や手紙を相手のところへ届けることである。「建」「違」は「達」と形が似ており、「拝」も「はい」と読むが、「配建」「拝達」「配違」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "配達",
+				"reading": "はいたつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0017",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "来月から、バスの__りょうきん__が少し上がるそうだ。",
+		"choices": [
+			"科金",
+			"料全",
+			"量金",
+			"料金"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "料金 (りょうきん): a fee or fare. 科 looks like 料, 量 is also read りょう, and 全 looks like 金, but 科金, 量金 and 料全 are not words.",
+			"ja": "「料金」は物を使ったりサービスを受けたりするときに払うお金である。「科」は「料」と形が似ており、「量」も「りょう」と読み、「全」は「金」と形が似ているが、「科金」「量金」「料全」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "料金",
+				"reading": "りょうきん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0018",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "暑い日が続いて、電気の__しょうひ__が増えている。",
+		"choices": [
+			"消費",
+			"消資",
+			"消貴",
+			"小費"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "消費 (しょうひ): consumption, using something up. 貴 and 資 look like 費, and 小 is also read しょう, but 消貴, 小費 and 消資 are not words.",
+			"ja": "「消費」はお金や物、エネルギーなどを使ってなくすことである。「貴」「資」は「費」と形が似ており、「小」も「しょう」と読むが、「消貴」「小費」「消資」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "消費",
+				"reading": "しょうひ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0019",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "日本では、__きせつ__によって食べる魚が変わる。",
+		"choices": [
+			"季節",
+			"季説",
+			"期節",
+			"李節"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "季節 (きせつ): season. 李 looks like 季, 説 is also read せつ, and 期 is also き, but 李節, 季説 and 期節 are not words.",
+			"ja": "「季節」は春・夏・秋・冬のように一年を分けたそれぞれの時期である。「李」は「季」と形が似ており、「説」も「せつ」、「期」も「き」と読むが、「李節」「季説」「期節」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "季節",
+				"reading": "きせつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0020",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上から見た__けしき__は、とてもきれいだった。",
+		"choices": [
+			"京色",
+			"影色",
+			"景色",
+			"景式"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "景色 (けしき): scenery, a view. 影 contains 景, 式 is also read しき, and 京 is part of 景, but 影色, 景式 and 京色 are not words.",
+			"ja": "「景色」は山や海など、目に見えるまわりのようすである。「影」は「景」を含み、「式」も「しき」と読み、「京」は「景」の一部だが、「影色」「景式」「京色」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "景色",
+				"reading": "けしき"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0021",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__てんこう__が悪くなったので、山に登るのをやめた。",
+		"choices": [
+			"点候",
+			"天侯",
+			"天後",
+			"天候"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "天候 (てんこう): the weather over a period. 侯 looks like 候 (it lacks one short stroke), 後 is also read こう, and 点 is also てん, but 天侯, 天後 and 点候 are not words.",
+			"ja": "「天候」はある期間の天気のようすである。「侯」は「候」と形がよく似ており、「後」も「こう」、「点」も「てん」と読むが、「天侯」「天後」「点候」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "天候",
+				"reading": "てんこう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0022",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "梅雨の時期は__しつど__が高くて、洗濯物がなかなか乾かない。",
+		"choices": [
+			"湿土",
+			"顕度",
+			"湿度",
+			"質度"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "湿度 (しつど): humidity. 土 is also read ど, 顕 shares a part with 湿, and 質 is also しつ, but 湿土, 顕度 and 質度 are not words.",
+			"ja": "「湿度」は空気の中にある水分の多さである。「土」も「ど」と読み、「顕」は「湿」と一部が同じ形で、「質」も「しつ」と読むが、「湿土」「顕度」「質度」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "湿度",
+				"reading": "しつど"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0023",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "夜中に大きな__じしん__があって、とても怖かった。",
+		"choices": [
+			"地震",
+			"地振",
+			"池震",
+			"地申"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "地震 (じしん): earthquake. 振 looks like 震 and is also しん, 池 looks like 地, and 申 is also しん, but 地振, 池震 and 地申 are not words.",
+			"ja": "「地震」は地面が揺れることである。「振」は「震」と形が似ていて「しん」と読み、「池」は「地」と形が似ており、「申」も「しん」と読むが、「地振」「池震」「地申」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "地震",
+				"reading": "じしん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0024",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この公園には、めずらしい__しょくぶつ__がたくさんある。",
+		"choices": [
+			"植仏",
+			"直物",
+			"植物",
+			"値物"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "植物 (しょくぶつ): plant. 値 and 直 look like 植 (same right-hand part), and 仏 is also read ぶつ, but 値物, 植仏 and 直物 are not words.",
+			"ja": "「植物」は草や木など、土に根をはって育つものである。「値」「直」は「植」と右側が同じで形が似ており、「仏」も「ぶつ」と読むが、「値物」「植仏」「直物」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "植物",
+				"reading": "しょくぶつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0025",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "朝早く、犬と一緒に__かいがん__を散歩した。",
+		"choices": [
+			"海岸",
+			"開岸",
+			"海炭",
+			"海岩"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "海岸 (かいがん): the seashore, coast. 炭 and 岩 look like 岸 (岩 is also がん), and 開 is also かい, but 海炭, 海岩 and 開岸 are not words.",
+			"ja": "「海岸」は海と陸が接するところである。「炭」「岩」は「岸」と形が似ており（「岩」は「がん」とも読む）、「開」も「かい」と読むが、「海炭」「海岩」「開岸」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "海岸",
+				"reading": "かいがん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0026",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この国の土地の半分以上は__しんりん__だ。",
+		"choices": [
+			"針林",
+			"森杯",
+			"森林",
+			"森材"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "森林 (しんりん): forest. 材 and 杯 look like 林 (both have 木 on the left), and 針 is also read しん, but 森材, 森杯 and 針林 are not words.",
+			"ja": "「森林」は木がたくさん生えている広い土地である。「材」「杯」は「林」と左側が同じで形が似ており、「針」も「しん」と読むが、「森材」「森杯」「針林」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "森林",
+				"reading": "しんりん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0027",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__たいよう__が沈むと、急に寒くなってきた。",
+		"choices": [
+			"大陽",
+			"太揚",
+			"太陽",
+			"太場"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "太陽 (たいよう): the sun. 大 differs from 太 by one dot, and 場 and 揚 look like 陽 (揚 is also よう), but 大陽, 太場 and 太揚 are not words.",
+			"ja": "「太陽」は昼に空で光って地球を照らすものである。「大」は「太」と点一つだけ違い、「場」「揚」は「陽」と右側が同じで形が似ているが、「大陽」「太場」「太揚」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "太陽",
+				"reading": "たいよう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0028",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "祖父は、この村で五十年以上__のうぎょう__を続けている。",
+		"choices": [
+			"農業",
+			"能業",
+			"濃業",
+			"農僕"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "農業 (のうぎょう): farming, agriculture. 濃 contains 農, 僕 has a right-hand part like 業, and 能 is also read のう, but 濃業, 農僕 and 能業 are not words.",
+			"ja": "「農業」は田や畑で米や野菜などを作る仕事である。「濃」は「農」を含み、「僕」は右側が「業」と似ており、「能」も「のう」と読むが、「濃業」「農僕」「能業」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "農業",
+				"reading": "のうぎょう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0029",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎日歩くのは、__けんこう__にいいと言われている。",
+		"choices": [
+			"険康",
+			"建康",
+			"健庫",
+			"健康"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "健康 (けんこう): health. 建 is part of 健, 庫 looks like 康, and 険 is also read けん, but 建康, 健庫 and 険康 are not words.",
+			"ja": "「健康」は体や心に悪いところがなく、元気な状態である。「建」は「健」の一部、「庫」は「康」と形が似ており、「険」も「けん」と読むが、「建康」「健庫」「険康」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "健康",
+				"reading": "けんこう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0030",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "朝起きて__たいおん__を測ったら、三十八度もあった。",
+		"choices": [
+			"休温",
+			"体温",
+			"体恩",
+			"体音"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "体温 (たいおん): body temperature. 休 looks like 体, and 音 and 恩 are also read おん, but 休温, 体音 and 体恩 are not words.",
+			"ja": "「体温」は体の温度である。「休」は「体」と形が似ており、「音」「恩」も「おん」と読むが、「休温」「体音」「体恩」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "体温",
+				"reading": "たいおん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0031",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "父は足の__しゅじゅつ__を受けて、一週間入院した。",
+		"choices": [
+			"手衛",
+			"手術",
+			"主術",
+			"手述"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "手術 (しゅじゅつ): a surgical operation. 述 looks like 術 and is also じゅつ, 衛 has the same outer shape as 術, and 主 is also read しゅ, but 手述, 手衛 and 主術 are not words.",
+			"ja": "「手術」は医者が体を切るなどして病気やけがを治すことである。「述」は「術」と形が似ていて「じゅつ」と読み、「衛」も外側が同じ形で、「主」も「しゅ」と読むが、「手述」「手衛」「主術」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手術",
+				"reading": "しゅじゅつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0032",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "病院でもらった紙を持って、近くの__やっきょく__へ行った。",
+		"choices": [
+			"楽局",
+			"薬曲",
+			"薬極",
+			"薬局"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "薬局 (やっきょく): pharmacy. 楽 is part of 薬, and 極 and 曲 are also read きょく, but 楽局, 薬極 and 薬曲 are not words.",
+			"ja": "「薬局」は薬を売ったり用意したりする店である。「楽」は「薬」の一部と同じ形で、「極」「曲」も「きょく」と読むが、「楽局」「薬極」「薬曲」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "薬局",
+				"reading": "やっきょく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0033",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "野菜や魚など、__えいよう__のある物をバランスよく食べよう。",
+		"choices": [
+			"栄養",
+			"営養",
+			"栄洋",
+			"栄様"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "栄養 (えいよう): nutrition. 営 looks like 栄 and is also えい, and 様 and 洋 are also read よう, but 栄様, 営養 and 栄洋 are not words.",
+			"ja": "「栄養」は体を育てたり元気にしたりするために食べ物からとるものである。「営」は「栄」と上が同じ形で「えい」と読み、「様」「洋」も「よう」と読むが、「栄様」「営養」「栄洋」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "栄養",
+				"reading": "えいよう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0034",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "寝不足のせいか、朝から__ずつう__がひどい。",
+		"choices": [
+			"頭疲",
+			"頭痛",
+			"豆痛",
+			"頭通"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "頭痛 (ずつう): headache. 通 is part of 痛 and also read つう, 豆 is part of 頭 (also ず), and 疲 has the same outer part as 痛, but 頭通, 豆痛 and 頭疲 are not words.",
+			"ja": "「頭痛」は頭が痛むことである。「通」は「痛」の一部で「つう」と読み、「豆」は「頭」の一部で「ず」とも読み、「疲」は「痛」と外側が同じだが、「頭通」「豆痛」「頭疲」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頭痛",
+				"reading": "ずつう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0035",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "走った後は、ゆっくり深く__こきゅう__をしましょう。",
+		"choices": [
+			"呼急",
+			"呼級",
+			"古吸",
+			"呼吸"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "呼吸 (こきゅう): breathing. 級 and 急 are also read きゅう (級 has the same right-hand part as 吸), and 古 is also こ, but 呼級, 呼急 and 古吸 are not words.",
+			"ja": "「呼吸」は息を吸ったりはいたりすることである。「級」は「吸」と右側が同じで「きゅう」と読み、「急」も「きゅう」、「古」も「こ」と読むが、「呼級」「呼急」「古吸」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "呼吸",
+				"reading": "こきゅう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0036",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "かぜの__よぼう__には、手をよく洗うことが大切だ。",
+		"choices": [
+			"余防",
+			"予坊",
+			"予妨",
+			"予防"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "予防 (よぼう): prevention. 坊 and 妨 look like 防 (same right-hand part 方) and 坊 is also ぼう, and 余 is also read よ, but 予坊, 余防 and 予妨 are not words.",
+			"ja": "「予防」は病気などにならないように前もって気をつけることである。「坊」「妨」は「防」と右側が同じで形が似ており、「余」も「よ」と読むが、「予坊」「余防」「予妨」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予防",
+				"reading": "よぼう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0037",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この道は車が多いので、__おうだん__するときは気をつけてください。",
+		"choices": [
+			"黄断",
+			"横断",
+			"構断",
+			"横段"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "横断 (おうだん): crossing a road. 段 is also read だん, 黄 is part of 横 and also おう, and 構 looks like 横, but 横段, 黄断 and 構断 are not words.",
+			"ja": "「横断」は道などを横切って向こう側へ渡ることである。「段」も「だん」と読み、「黄」は「横」の一部で「おう」とも読み、「構」は「横」と形が似ているが、「横段」「黄断」「構断」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "横断",
+				"reading": "おうだん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0038",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__しんごう__が青に変わってから、道を渡りましょう。",
+		"choices": [
+			"伸号",
+			"信号",
+			"心号",
+			"信合"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "信号 (しんごう): traffic light, a signal. 合 is also read ごう, and 伸 and 心 are also しん, but 信合, 伸号 and 心号 are not words.",
+			"ja": "「信号」は道で進んでいいか止まるかを色で知らせる機械である。「合」も「ごう」、「伸」「心」も「しん」と読むが、「信合」「伸号」「心号」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "信号",
+				"reading": "しんごう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0039",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "自転車で__ほどう__を走るときは、ゆっくり進まなければならない。",
+		"choices": [
+			"歩導",
+			"保道",
+			"歩道",
+			"歩遣"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "歩道 (ほどう): sidewalk, pavement. 導 contains 道 and is also どう, 保 is also read ほ, and 遣 looks a little like 道, but 歩導, 保道 and 歩遣 are not words.",
+			"ja": "「歩道」は道の中で人が歩くための部分である。「導」は「道」を含み「どう」と読み、「保」も「ほ」と読み、「遣」は「道」と形が少し似ているが、「歩導」「保道」「歩遣」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "歩道",
+				"reading": "ほどう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0040",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "荷物を送りに、__ゆうびん__局へ行ってきます。",
+		"choices": [
+			"有便",
+			"郵便",
+			"郵更",
+			"郵使"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "郵便 (ゆうびん): mail, post; 郵便局 is the post office. 使 and 更 look like 便, and 有 is also read ゆう, but 郵使, 有便 and 郵更 are not words.",
+			"ja": "「郵便」は手紙や荷物を届ける仕組みで、「郵便局」はその仕事をする所である。「使」「更」は「便」と形が似ており、「有」も「ゆう」と読むが、「郵使」「有便」「郵更」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "郵便",
+				"reading": "ゆうびん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0041",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "店の前に車を止めないで、裏の__ちゅうしゃ__場を使ってください。",
+		"choices": [
+			"注車",
+			"駐軍",
+			"柱車",
+			"駐車"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "駐車 (ちゅうしゃ): parking; 駐車場 is a car park. 注 and 柱 have the same right-hand part as 駐 and are also ちゅう, and 軍 looks like 車, but 注車, 駐軍 and 柱車 are not words.",
+			"ja": "「駐車」は車を止めておくことで、「駐車場」はそのための場所である。「注」「柱」は「駐」と右側が同じで「ちゅう」と読み、「軍」は「車」と形が似ているが、「注車」「駐軍」「柱車」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "駐車",
+				"reading": "ちゅうしゃ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0042",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "連休の初日なので、駅はとても__こんざつ__していた。",
+		"choices": [
+			"混雑",
+			"混難",
+			"婚雑",
+			"根雑"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "混雑 (こんざつ): crowding, congestion. 難 looks like 雑 (same right-hand part), and 根 and 婚 are also read こん, but 混難, 根雑 and 婚雑 are not words.",
+			"ja": "「混雑」は人や車がたくさん集まってこみ合うことである。「難」は「雑」と右側が同じで形が似ており、「根」「婚」も「こん」と読むが、「混難」「根雑」「婚雑」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "混雑",
+				"reading": "こんざつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0043",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この辺りは静かな__じゅうたく__が多い地区だ。",
+		"choices": [
+			"住宅",
+			"住宇",
+			"往宅",
+			"注宅"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "住宅 (じゅうたく): housing, a house to live in. 宇 looks like 宅, 往 looks like 住, and 注 has the same right-hand part 主, but 住宇, 往宅 and 注宅 are not words.",
+			"ja": "「住宅」は人が住むための家である。「宇」は「宅」と形が似ており、「往」「注」は「住」と右側が同じで形が似ているが、「住宇」「往宅」「注宅」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "住宅",
+				"reading": "じゅうたく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0044",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅前の__ひろば__で、毎月小さな市が開かれる。",
+		"choices": [
+			"拡場",
+			"広場",
+			"広揚",
+			"広湯"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "広場 (ひろば): an open square, plaza. 揚 and 湯 look like 場 (same right-hand part), and 拡 contains 広, but 広揚, 拡場 and 広湯 are not words.",
+			"ja": "「広場」は町の中の広く開いた場所である。「揚」「湯」は「場」と右側が同じで形が似ており、「拡」は「広」を含むが、「広揚」「拡場」「広湯」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "広場",
+				"reading": "ひろば"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0045",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この__ちいき__では、毎年夏に大きな祭りがある。",
+		"choices": [
+			"地城",
+			"地域",
+			"池域",
+			"知域"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "地域 (ちいき): a region, an area and the people living there. 城 looks like 域, 池 looks like 地, and 知 is also read ち, but 地城, 池域 and 知域 are not words.",
+			"ja": "「地域」はある決まった広さの土地とそこに住む人々である。「城」は「域」と形が似ており、「池」は「地」と形が似ており、「知」も「ち」と読むが、「地城」「池域」「知域」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "地域",
+				"reading": "ちいき"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0046",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "引っ越したら、市__やくしょ__に新しい住所を知らせなければならない。",
+		"choices": [
+			"役処",
+			"約所",
+			"役所",
+			"投所"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "役所 (やくしょ): a government office; 市役所 is the city hall. 処 is also read しょ, 投 looks like 役, and 約 is also やく, but 役処, 投所 and 約所 are not words.",
+			"ja": "「役所」は国や町などの仕事をする所で、「市役所」は市の役所である。「処」も「しょ」と読み、「投」は「役」と形が似ており、「約」も「やく」と読むが、「役処」「投所」「約所」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "役所",
+				"reading": "やくしょ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0047",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "雪のため、山の__どうろ__は今日通れなくなっている。",
+		"choices": [
+			"導路",
+			"道絡",
+			"道路",
+			"道露"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "道路 (どうろ): road. 露 and 絡 look like 路 (露 contains it and is also ろ), and 導 is also どう, but 道露, 導路 and 道絡 are not words.",
+			"ja": "「道路」は人や車が通るための道である。「露」「絡」は「路」と形が似ており（「露」は「ろ」とも読む）、「導」も「どう」と読むが、「道露」「導路」「道絡」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "道路",
+				"reading": "どうろ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0048",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "大きな__とし__に住む人は、年々増えている。",
+		"choices": [
+			"渡市",
+			"都市",
+			"都姉",
+			"部市"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "都市 (とし): a city. 部 looks like 都 (same right-hand part), 渡 is also read と, and 姉 looks like 市 on the right, but 部市, 渡市 and 都姉 are not words.",
+			"ja": "「都市」は人がたくさん住んでいる大きな町である。「部」は「都」と右側が同じで形が似ており、「渡」も「と」と読み、「姉」は「市」を右側に持つが、「部市」「渡市」「都姉」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "都市",
+				"reading": "とし"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0049",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "寒くなってきたので、押し入れから__もうふ__を出した。",
+		"choices": [
+			"手布",
+			"毛希",
+			"毛布",
+			"毛市"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "毛布 (もうふ): a blanket. 手 looks like 毛, and 希 and 市 look like 布, but 手布, 毛希 and 毛市 are not words.",
+			"ja": "「毛布」は寝るときなどに体にかける、厚くて暖かい布である。「手」は「毛」と、「希」「市」は「布」と形が似ているが、「手布」「毛希」「毛市」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "毛布",
+				"reading": "もうふ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0050",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "背の高い兄は、低い__てんじょう__に頭をぶつけた。",
+		"choices": [
+			"天井",
+			"夫井",
+			"点井",
+			"典井"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "天井 (てんじょう): the ceiling. 夫 looks like 天, and 点 and 典 are also read てん, but 夫井, 点井 and 典井 are not words.",
+			"ja": "「天井」は部屋の上の面である。「夫」は「天」と形が似ており、「点」「典」も「てん」と読むが、「夫井」「点井」「典井」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "天井",
+				"reading": "てんじょう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0051",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "電車の中で__さいふ__を落として、困ってしまった。",
+		"choices": [
+			"材布",
+			"財布",
+			"財希",
+			"才布"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "財布 (さいふ): a wallet, a purse. 材 looks like 財, 才 is also read さい, and 希 looks like 布, but 材布, 才布 and 財希 are not words.",
+			"ja": "「財布」はお金を入れて持ち歩くための入れ物である。「材」は「財」と形が似ており、「才」も「さい」と読み、「希」は「布」と似ているが、「材布」「才布」「財希」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "財布",
+				"reading": "さいふ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0052",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この本は、__ていか__の半分の値段で買えた。",
+		"choices": [
+			"定価",
+			"低価",
+			"停価",
+			"定仮"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "定価 (ていか): the list price, the regular price. 低 and 停 are also read てい, and 仮 has the same left part as 価, but 低価, 停価 and 定仮 are not words.",
+			"ja": "「定価」は店が決めた、ふつうの値段である。「低」「停」も「てい」と読み、「仮」は「価」と左側が同じだが、「低価」「停価」「定仮」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "定価",
+				"reading": "ていか"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0053",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "閉店前のスーパーでは、お弁当が__はんがく__になる。",
+		"choices": [
+			"判額",
+			"半客",
+			"半額",
+			"半頼"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "半額 (はんがく): half price. 判 is also read はん, 客 has the same top as 額, and 頼 has the same right part as 額, but 判額, 半客 and 半頼 are not words.",
+			"ja": "「半額」はもとの値段の半分である。「判」も「はん」と読み、「客」「頼」は「額」と形の一部が同じだが、「判額」「半客」「半頼」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "半額",
+				"reading": "はんがく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0054",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "五千円以上買うと、__そうりょう__が無料になる。",
+		"choices": [
+			"送科",
+			"逆料",
+			"送量",
+			"送料"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "送料 (そうりょう): the delivery charge, postage. 科 looks like 料, 逆 looks like 送, and 量 is also read りょう, but 送科, 逆料 and 送量 are not words.",
+			"ja": "「送料」は物を送るのにかかるお金である。「科」は「料」と、「逆」は「送」と形が似ており、「量」も「りょう」と読むが、「送科」「逆料」「送量」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "送料",
+				"reading": "そうりょう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0055",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "国民が払う__ぜいきん__は、学校や病院などに使われる。",
+		"choices": [
+			"税金",
+			"説金",
+			"脱金",
+			"税全"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "税金 (ぜいきん): tax. 説 and 脱 have the same right part as 税, and 全 looks like 金, but 説金, 脱金 and 税全 are not words.",
+			"ja": "「税金」は国や市などに納めるお金である。「説」「脱」は「税」と右側が同じで、「全」は「金」と形が似ているが、「説金」「脱金」「税全」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "税金",
+				"reading": "ぜいきん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0056",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅の__ばいてん__で、新聞と飲み物を買った。",
+		"choices": [
+			"買店",
+			"売点",
+			"売庄",
+			"売店"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "売店 (ばいてん): a stand, a kiosk. 買 is also read ばい and looks like 売, 点 is also read てん, and 庄 looks like 店, but 買店, 売点 and 売庄 are not words.",
+			"ja": "「売店」は駅や病院などにある小さな店である。「買」も「ばい」と読み、「点」も「てん」と読み、「庄」は「店」と形が似ているが、「買店」「売点」「売庄」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "売店",
+				"reading": "ばいてん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0057",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "食事のあと、家族みんなで__しょっき__を洗った。",
+		"choices": [
+			"食機",
+			"食器",
+			"飾器",
+			"植器"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "食器 (しょっき): dishes, tableware. 機 is also read き, and 飾 and 植 look like 食 or share its sound, but 食機, 飾器 and 植器 are not words.",
+			"ja": "「食器」は食事に使う皿やおわんなどである。「機」も「き」と読み、「飾」「植」は「食」と形や音が似ているが、「食機」「飾器」「植器」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "食器",
+				"reading": "しょっき"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0058",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい__ほうちょう__はよく切れるので、料理が楽しくなった。",
+		"choices": [
+			"抱丁",
+			"包町",
+			"包丁",
+			"包了"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "包丁 (ほうちょう): a kitchen knife. 抱 looks like 包, 町 is also read ちょう, and 了 looks like 丁, but 抱丁, 包町 and 包了 are not words.",
+			"ja": "「包丁」は料理で肉や野菜を切るための道具である。「抱」は「包」と形が似ており、「町」も「ちょう」と読み、「了」は「丁」と似ているが、「抱丁」「包町」「包了」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "包丁",
+				"reading": "ほうちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0059",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "朝起きたら、まず__せんめんじょ__で顔を洗う。",
+		"choices": [
+			"先面所",
+			"洗面所",
+			"洗画所",
+			"洗面折"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "洗面所 (せんめんじょ): the washroom, the place with the washbasin. 先 is also read せん, 画 looks like 面, and 折 looks like 所, but 先面所, 洗画所 and 洗面折 are not words.",
+			"ja": "「洗面所」は顔や手を洗う場所である。「先」も「せん」と読み、「画」は「面」と、「折」は「所」と形が似ているが、「先面所」「洗画所」「洗面折」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "洗面所",
+				"reading": "せんめんじょ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0060",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このマンションは、__よくしつ__に窓があって明るい。",
+		"choices": [
+			"浴屋",
+			"欲室",
+			"浴室",
+			"谷室"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "浴室 (よくしつ): the bathroom (the room with the bath). 欲 is also read よく, 谷 is part of 浴, and 屋 looks like 室, but 欲室, 谷室 and 浴屋 are not words.",
+			"ja": "「浴室」はふろ場である。「欲」も「よく」と読み、「谷」は「浴」の一部で、「屋」は「室」と形が似ているが、「欲室」「谷室」「浴屋」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "浴室",
+				"reading": "よくしつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0061",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "夕食のあと、家族は__いま__でテレビを見ている。",
+		"choices": [
+			"居問",
+			"屈間",
+			"居聞",
+			"居間"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "居間 (いま): the living room. 問 and 聞 look like 間, and 屈 looks like 居, but 居問, 居聞 and 屈間 are not words.",
+			"ja": "「居間」は家族がふだん過ごす部屋である。「問」「聞」は「間」と、「屈」は「居」と形が似ているが、「居問」「居聞」「屈間」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "居間",
+				"reading": "いま"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0062",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "雨の日は、子どもたちは__しつない__で遊ぶ。",
+		"choices": [
+			"室内",
+			"室肉",
+			"窒内",
+			"室丙"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "室内 (しつない): indoors, inside a room. 窒 looks like 室, and 肉 and 丙 look like 内, but 窒内, 室肉 and 室丙 are not words.",
+			"ja": "「室内」は部屋や建物の中である。「窒」は「室」と、「肉」「丙」は「内」と形が似ているが、「窒内」「室肉」「室丙」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "室内",
+				"reading": "しつない"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0063",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上の__こや__に泊まって、朝日を見た。",
+		"choices": [
+			"小屋",
+			"少屋",
+			"小屈",
+			"小星"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "小屋 (こや): a hut, a small cabin. 少 looks like 小, and 屈 and 星 look a little like 屋, but 少屋, 小屈 and 小星 are not words.",
+			"ja": "「小屋」は小さくて簡単な建物である。「少」は「小」と、「屈」「星」は「屋」と形が似ているが、「少屋」「小屈」「小星」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "小屋",
+				"reading": "こや"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0064",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この店の野菜は少し高いが、__ひんしつ__がいい。",
+		"choices": [
+			"品資",
+			"晶質",
+			"品賃",
+			"品質"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "品質 (ひんしつ): quality (of goods). 資 and 賃 share the bottom part 貝 with 質, and 晶 looks like 品, but 品資, 品賃 and 晶質 are not words.",
+			"ja": "「品質」は売っている物のよい悪いの程度である。「資」「賃」は「質」と下の部分が同じで、「晶」は「品」と形が似ているが、「品資」「品賃」「晶質」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "品質",
+				"reading": "ひんしつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0065",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "いつか__うちゅう__から地球を見てみたい。",
+		"choices": [
+			"字宙",
+			"宇宙",
+			"宇油",
+			"宇由"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "宇宙 (うちゅう): space, the universe. 字 looks like 宇, and 油 and 由 share the part 由 with 宙, but 字宙, 宇油 and 宇由 are not words.",
+			"ja": "「宇宙」は地球の外に広がる空間である。「字」は「宇」と形が似ており、「油」「由」は「宙」と一部が同じだが、「字宙」「宇油」「宇由」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "宇宙",
+				"reading": "うちゅう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0066",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "アフリカ__たいりく__には、たくさんの国がある。",
+		"choices": [
+			"太陸",
+			"大睦",
+			"大陵",
+			"大陸"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "大陸 (たいりく): a continent. 太 is also read たい and looks like 大, and 睦 and 陵 look like 陸, but 太陸, 大睦 and 大陵 are not words.",
+			"ja": "「大陸」は広い陸地である。「太」も「たい」と読み、「大」と形が似ており、「睦」「陵」は「陸」と形が似ているが、「太陸」「大睦」「大陵」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大陸",
+				"reading": "たいりく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0067",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この島には、今もけむりを出している__かざん__がある。",
+		"choices": [
+			"火山",
+			"化山",
+			"科山",
+			"火出"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "火山 (かざん): a volcano. 化 and 科 are also read か, and 出 looks like 山, but 化山, 科山 and 火出 are not words.",
+			"ja": "「火山」は地下から熱い物が出てきてできた山である。「化」「科」も「か」と読み、「出」は「山」と形が似ているが、「化山」「科山」「火出」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "火山",
+				"reading": "かざん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0068",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この花は、__にっこう__がよく当たる窓のそばに置いてください。",
+		"choices": [
+			"日先",
+			"目光",
+			"日光",
+			"日元"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "日光 (にっこう): sunlight. 目 looks like 日, and 先 and 元 look like 光, but 目光, 日先 and 日元 are not words.",
+			"ja": "「日光」は日の光である。「目」は「日」と、「先」「元」は「光」と形が似ているが、「目光」「日先」「日元」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "日光",
+				"reading": "にっこう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0069",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "高い山の上は、空気の中の__さんそ__が少ない。",
+		"choices": [
+			"酸索",
+			"酸素",
+			"散素",
+			"参素"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "酸素 (さんそ): oxygen. 散 and 参 are also read さん, and 索 looks like 素, but 散素, 参素 and 酸索 are not words.",
+			"ja": "「酸素」は人や動物が生きるために必要な、空気の中にある物である。「散」「参」も「さん」と読み、「索」は「素」と形が似ているが、「散素」「参素」「酸索」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "酸素",
+				"reading": "さんそ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0070",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "日本は、周りを海に囲まれた__しまぐに__だ。",
+		"choices": [
+			"鳥国",
+			"烏国",
+			"島困",
+			"島国"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "島国 (しまぐに): an island country. 鳥 and 烏 look like 島, and 困 looks like 国, but 鳥国, 烏国 and 島困 are not words.",
+			"ja": "「島国」は海に囲まれた島でできている国である。「鳥」「烏」は「島」と、「困」は「国」と形が似ているが、「鳥国」「烏国」「島困」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "島国",
+				"reading": "しまぐに"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0071",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "広い__そうげん__で、馬が自由に走っていた。",
+		"choices": [
+			"草源",
+			"草原",
+			"早原",
+			"草厚"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "草原 (そうげん): grassland, a meadow. 源 is also read げん, 早 is also read そう and is part of 草, and 厚 looks like 原, but 草源, 早原 and 草厚 are not words.",
+			"ja": "「草原」は草が広く生えている土地である。「源」も「げん」と読み、「早」も「そう」と読み、「厚」は「原」と形が似ているが、「草源」「早原」「草厚」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "草原",
+				"reading": "そうげん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0072",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上から見た__ほしぞら__は、言葉にできないほど美しかった。",
+		"choices": [
+			"早空",
+			"星究",
+			"星空",
+			"皇空"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "星空 (ほしぞら): a starry sky. 早 and 皇 look like 星, and 究 looks like 空, but 早空, 皇空 and 星究 are not words.",
+			"ja": "「星空」は星がたくさん見える夜の空である。「早」「皇」は「星」と、「究」は「空」と形が似ているが、「早空」「皇空」「星究」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "星空",
+				"reading": "ほしぞら"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0073",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "家の前は急な__さかみち__なので、自転車で上るのは大変だ。",
+		"choices": [
+			"板道",
+			"坂道",
+			"阪道",
+			"坂導"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "坂道 (さかみち): a sloping road, a hill. 板 and 阪 look like 坂, and 導 contains 道, but 板道, 阪道 and 坂導 are not words.",
+			"ja": "「坂道」はかたむいている道である。「板」「阪」は「坂」と形が似ており、「導」は「道」を含む字だが、「板道」「阪道」「坂導」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "坂道",
+				"reading": "さかみち"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0074",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅まで続く桜の__なみき__は、春になるととてもきれいだ。",
+		"choices": [
+			"並本",
+			"並木",
+			"普木",
+			"並未"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "並木 (なみき): a row of trees along a street. 本 and 未 look like 木, and 普 contains 並, but 並本, 並未 and 普木 are not words.",
+			"ja": "「並木」は道にそって並んで植えられた木である。「本」「未」は「木」と形が似ており、「普」は「並」を含む字だが、「並本」「並未」「普木」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "並木",
+				"reading": "なみき"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0075",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "夏の__すなはま__は熱くて、はだしでは歩けない。",
+		"choices": [
+			"砂兵",
+			"妙浜",
+			"砂浜",
+			"砂洪"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "砂浜 (すなはま): a sandy beach. 兵 and 洪 look like 浜, and 妙 looks like 砂, but 砂兵, 砂洪 and 妙浜 are not words.",
+			"ja": "「砂浜」は砂の多い海辺である。「兵」「洪」は「浜」と、「妙」は「砂」と形が似ているが、「砂兵」「砂洪」「妙浜」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "砂浜",
+				"reading": "すなはま"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0076",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "暑いので、木の下の__ひかげ__で少し休もう。",
+		"choices": [
+			"目陰",
+			"日隠",
+			"日陰",
+			"日陪"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "日陰 (ひかげ): shade, a place out of the sun. 目 looks like 日, and 隠 and 陪 look like 陰, but 目陰, 日隠 and 日陪 are not words.",
+			"ja": "「日陰」は日の当たらない場所である。「目」は「日」と、「隠」「陪」は「陰」と形が似ているが、「目陰」「日隠」「日陪」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "日陰",
+				"reading": "ひかげ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0077",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "秋になると、この山は__こうよう__を見に来る人でいっぱいになる。",
+		"choices": [
+			"紅菜",
+			"江葉",
+			"紅業",
+			"紅葉"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "紅葉 (こうよう): autumn leaves turning red and yellow. 江 is also read こう and looks like 紅, and 菜 and 業 look like 葉, but 江葉, 紅菜 and 紅業 are not words.",
+			"ja": "「紅葉」は秋に木の葉が赤や黄色に変わることである。「江」も「こう」と読み、「紅」と形が似ており、「菜」「業」は「葉」と形が似ているが、「江葉」「紅菜」「紅業」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "紅葉",
+				"reading": "こうよう"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0078",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "父が生まれたのは、海に近い小さな__みなとまち__だ。",
+		"choices": [
+			"巷町",
+			"港町",
+			"洪町",
+			"湖町"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "港町 (みなとまち): a port town. 巷, 洪 and 湖 look like 港, but 巷町, 洪町 and 湖町 are not words.",
+			"ja": "「港町」は港があって栄えている町である。「巷」「洪」「湖」は「港」と形が似ているが、「巷町」「洪町」「湖町」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "港町",
+				"reading": "みなとまち"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0079",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "病院で血の__けんさ__を受けた。",
+		"choices": [
+			"険査",
+			"験査",
+			"検査",
+			"剣査"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "検査 (けんさ): an examination, a test (for example at a hospital). 険, 験 and 剣 are also read けん and share the right part of 検, but 険査, 験査 and 剣査 are not words.",
+			"ja": "「検査」は悪いところがないか調べることである。「険」「験」「剣」も「けん」と読み、「検」と右側が同じだが、「険査」「験査」「剣査」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "検査",
+				"reading": "けんさ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0080",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この病院には、子どもの病気にくわしい__いし__がいる。",
+		"choices": [
+			"医師",
+			"医使",
+			"区師",
+			"医市"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "医師 (いし): a doctor. 使 and 市 are also read し, and 区 looks like 医, but 医使, 医市 and 区師 are not words.",
+			"ja": "「医師」は病気やけがを治す人、医者である。「使」「市」も「し」と読み、「区」は「医」と形が似ているが、「医使」「医市」「区師」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "医師",
+				"reading": "いし"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0081",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "道で人が倒れていたので、すぐに__きゅうきゅうしゃ__を呼んだ。",
+		"choices": [
+			"求急車",
+			"救急車",
+			"球急車",
+			"救急軍"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "救急車 (きゅうきゅうしゃ): an ambulance. 求 and 球 are also read きゅう and share a part with 救, and 軍 looks like 車, but 求急車, 球急車 and 救急軍 are not words.",
+			"ja": "「救急車」は急な病人やけが人を病院へ運ぶ車である。「求」「球」も「きゅう」と読み、「救」と形の一部が同じで、「軍」は「車」と形が似ているが、「求急車」「球急車」「救急軍」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "救急車",
+				"reading": "きゅうきゅうしゃ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0082",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "甘い物ばかり食べていたら、__むしば__ができてしまった。",
+		"choices": [
+			"虫歯",
+			"中歯",
+			"虫齢",
+			"虫止"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "虫歯 (むしば): a decayed tooth, a cavity. 中 looks like 虫, 齢 shares the left part of 歯, and 止 is part of 歯, but 中歯, 虫齢 and 虫止 are not words.",
+			"ja": "「虫歯」は悪くなって穴があいた歯である。「中」は「虫」と形が似ており、「齢」「止」は「歯」と一部が同じだが、「中歯」「虫齢」「虫止」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "虫歯",
+				"reading": "むしば"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0083",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "スキーをしていて、足を__こっせつ__してしまった。",
+		"choices": [
+			"骨析",
+			"骨祈",
+			"滑折",
+			"骨折"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "骨折 (こっせつ): breaking a bone. 析 and 祈 look like 折, and 滑 contains 骨, but 骨析, 骨祈 and 滑折 are not words.",
+			"ja": "「骨折」は骨が折れることである。「析」「祈」は「折」と形が似ており、「滑」は「骨」を含む字だが、「骨析」「骨祈」「滑折」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "骨折",
+				"reading": "こっせつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0084",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎日運動を続けたら、腕に__きんにく__がついてきた。",
+		"choices": [
+			"筋内",
+			"筋肉",
+			"節肉",
+			"近肉"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "筋肉 (きんにく): muscle. 内 looks like 肉, 節 looks like 筋, and 近 is also read きん, but 筋内, 節肉 and 近肉 are not words.",
+			"ja": "「筋肉」は体を動かすための、骨のまわりの肉である。「内」は「肉」と、「節」は「筋」と形が似ており、「近」も「きん」と読むが、「筋内」「節肉」「近肉」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "筋肉",
+				"reading": "きんにく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0085",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "暑い日が続いて、あまり__しょくよく__がない。",
+		"choices": [
+			"食浴",
+			"飾欲",
+			"食谷",
+			"食欲"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "食欲 (しょくよく): appetite. 浴 is also read よく and looks like 欲, 谷 is part of 欲, and 飾 looks like 食, but 食浴, 食谷 and 飾欲 are not words.",
+			"ja": "「食欲」は食べたいと思う気持ちである。「浴」も「よく」と読み、「谷」は「欲」の一部で、「飾」は「食」と形が似ているが、「食浴」「食谷」「飾欲」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "食欲",
+				"reading": "しょくよく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0086",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このレストランは、店の中はすべて__きんえん__です。",
+		"choices": [
+			"禁炎",
+			"禁煙",
+			"林煙",
+			"禁燃"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "禁煙 (きんえん): no smoking. 炎 is also read えん, 燃 has the same left part as 煙, and 林 is part of 禁, but 禁炎, 禁燃 and 林煙 are not words.",
+			"ja": "「禁煙」はたばこを吸ってはいけないことである。「炎」も「えん」と読み、「燃」は「煙」と左側が同じで、「林」は「禁」の一部だが、「禁炎」「禁燃」「林煙」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "禁煙",
+				"reading": "きんえん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0087",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "熱が三日も下がらないので、__ないか__でみてもらった。",
+		"choices": [
+			"内料",
+			"肉科",
+			"丙科",
+			"内科"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "内科 (ないか): internal medicine (the hospital department for illnesses treated without surgery). 料 looks like 科, and 肉 and 丙 look like 内, but 内料, 肉科 and 丙科 are not words.",
+			"ja": "「内科」は体を切らずに、薬などで体の中の病気を治す病院の科である。「料」は「科」と、「肉」「丙」は「内」と形が似ているが、「内料」「肉科」「丙科」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "内科",
+				"reading": "ないか"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0088",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "けがをしたところを、水で洗ってから__しょうどく__した。",
+		"choices": [
+			"消毎",
+			"硝毒",
+			"消独",
+			"消毒"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "消毒 (しょうどく): disinfecting. 毎 looks like 毒, 独 is also read どく, and 硝 looks like 消, but 消毎, 消独 and 硝毒 are not words.",
+			"ja": "「消毒」は薬などで悪い菌を殺すことである。「毎」は「毒」と形が似ており、「独」も「どく」と読み、「硝」は「消」と似ているが、「消毎」「消独」「硝毒」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "消毒",
+				"reading": "しょうどく"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0089",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__はつねつ__やせきがある人は、学校を休んでください。",
+		"choices": [
+			"発熱",
+			"発熟",
+			"登熱",
+			"発勢"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "発熱 (はつねつ): having a fever. 熟 and 勢 look like 熱, and 登 looks like 発, but 発熟, 発勢 and 登熱 are not words.",
+			"ja": "「発熱」は体の熱が高くなることである。「熟」「勢」は「熱」と、「登」は「発」と形が似ているが、「発熟」「発勢」「登熱」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "発熱",
+				"reading": "はつねつ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0090",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "道がわからなくなったので、近くの__こうばん__で聞いた。",
+		"choices": [
+			"交蕃",
+			"校番",
+			"交番",
+			"交審"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "交番 (こうばん): a police box. 蕃 and 審 look like 番, and 校 is also read こう and contains 交, but 交蕃, 交審 and 校番 are not words.",
+			"ja": "「交番」は町の中にある警察官のいる小さな建物である。「蕃」「審」は「番」と形が似ており、「校」も「こう」と読むが、「交蕃」「交審」「校番」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "交番",
+				"reading": "こうばん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0091",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅前の__しょうてんがい__には、古い店がたくさん残っている。",
+		"choices": [
+			"商点街",
+			"消店街",
+			"商店街",
+			"商店衛"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "商店街 (しょうてんがい): a shopping street. 点 is also read てん, 消 is also read しょう, and 衛 looks like 街, but 商点街, 消店街 and 商店衛 are not words.",
+			"ja": "「商店街」は店がたくさん並んでいる通りである。「点」も「てん」、「消」も「しょう」と読み、「衛」は「街」と形が似ているが、「商点街」「消店街」「商店衛」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "商店街",
+				"reading": "しょうてんがい"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0092",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "次の__こうさてん__を右に曲がると、銀行があります。",
+		"choices": [
+			"交差点",
+			"交左点",
+			"校差点",
+			"交差店"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "交差点 (こうさてん): an intersection, a crossing. 左 looks like 差, 校 is also read こう, and 店 is also read てん, but 交左点, 校差点 and 交差店 are not words.",
+			"ja": "「交差点」は道と道が交わるところである。「左」は「差」と形が似ており、「校」も「こう」、「店」も「てん」と読むが、「交左点」「校差点」「交差店」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "交差点",
+				"reading": "こうさてん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0093",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "バスの__ていりゅうじょ__で、三十分も待った。",
+		"choices": [
+			"亭留所",
+			"停流所",
+			"停留処",
+			"停留所"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "停留所 (ていりゅうじょ): a (bus) stop. 亭 is part of 停, 流 is also read りゅう, and 処 is also read しょ, but 亭留所, 停流所 and 停留処 are not words.",
+			"ja": "「停留所」はバスなどが止まって人が乗り降りする場所である。「亭」は「停」の一部で、「流」も「りゅう」と読み、「処」も「しょ」と読むが、「亭留所」「停流所」「停留処」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "停留所",
+				"reading": "ていりゅうじょ"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0094",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "朝早く__いちば__へ行って、とれたばかりの魚を買った。",
+		"choices": [
+			"市揚",
+			"姉場",
+			"市場",
+			"市湯"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "市場 (いちば): a market. 揚 and 湯 look like 場, and 姉 contains 市, but 市揚, 市湯 and 姉場 are not words.",
+			"ja": "「市場」は魚や野菜などを売る店が集まった所である。「揚」「湯」は「場」と形が似ており、「姉」は「市」を含む字だが、「市揚」「市湯」「姉場」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "市場",
+				"reading": "いちば"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0095",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__としん__の会社まで、電車で一時間かかる。",
+		"choices": [
+			"都心",
+			"部心",
+			"都必",
+			"都芯"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "都心 (としん): the city centre (of a large city such as Tokyo). 部 looks like 都, 必 looks like 心, and 芯 is also read しん and contains 心, but 部心, 都必 and 都芯 are not words.",
+			"ja": "「都心」は大きな町の中心の地区である。「部」は「都」と、「必」は「心」と形が似ており、「芯」も「しん」と読むが、「部心」「都必」「都芯」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "都心",
+				"reading": "としん"
+			}
+		}
+	},
+	{
+		"id": "n3-orthography-0096",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "物の値段が上がって、__かけい__が苦しくなった。",
+		"choices": [
+			"家計",
+			"家討",
+			"家針",
+			"嫁計"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "家計 (かけい): household finances. 討 and 針 look like 計, and 嫁 contains 家, but 家討, 家針 and 嫁計 are not words.",
+			"ja": "「家計」は家庭のお金の出入りである。「討」「針」は「計」と形が似ており、「嫁」は「家」を含む字だが、「家討」「家針」「嫁計」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "家計",
+				"reading": "かけい"
+			}
+		}
+	}
+]

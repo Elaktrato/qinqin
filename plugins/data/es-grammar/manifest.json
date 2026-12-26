@@ -1,0 +1,11 @@
+{
+  "id": "es-grammar",
+  "name": "Spanish grammar (Spain, ≈ A1–B1)",
+  "version": "1.0",
+  "type": "grammar",
+  "language": "es",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Spanish grammar lessons (the Spanish of Spain) explained in English, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md).",
+  "format": "json",
+  "notice": "Spanish grammar lessons with explanations in English, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe Spanish taught is the Spanish of Spain (Castilian, the Madrid standard: vosotros, the pretérito perfecto as Spain uses it, the distinción of c and z), in today's RAE spelling; Latin American forms are named as Latin American, never taught as the norm. An AI model (Claude, by Anthropic) wrote the explanations, example sentences, IPA readings, translations and exercise answers. They were reviewed by agents acting as native-speaker teachers of Spanish from Spain, not yet by a person, so an explanation, a transcription or an exercise answer can be wrong; corrections are welcome.\n\nThe CEFR describes what a learner can do, not which grammar to teach: the choice of grammar points per level and their order are qinqin's own, no Instituto Cervantes material (the Plan curricular or its inventories) is reproduced, and the levels (\"≈ A1\" to \"≈ B1\") are estimates, not official ones."
+}

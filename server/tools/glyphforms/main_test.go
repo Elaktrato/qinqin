@@ -320,3 +320,18 @@ func TestMetaTextDecodesEntities(t *testing.T) {
 		t.Fatalf("metaText = %q", got)
 	}
 }
+
+// Commons fills the Artist field of the project's files with a pointer to the file history that names nobody; the
+// credit is then the project, not that sentence.
+func TestAuthorSkipsCommonsPlaceholder(t *testing.T) {
+	placeholder := "Digital file creation, see the contributor names shown in the “ User ” column of the “ File history ” section below."
+	if got := author("", placeholder, "Public domain"); got != anonymous {
+		t.Errorf("public domain: %q, want %q", got, anonymous)
+	}
+	if got := author("", placeholder, "CC BY 4.0"); got != "" {
+		t.Errorf("CC BY with only the placeholder: %q, want none", got)
+	}
+	if got := author("", "Benlisquare", "Public domain"); got != "Benlisquare" {
+		t.Errorf("a named artist: %q", got)
+	}
+}

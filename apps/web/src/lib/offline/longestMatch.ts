@@ -14,6 +14,7 @@ import type { DictionaryRecord, EntryRecord, OfflineDB, SenseRecord } from './db
 import { glossLanguageOf, keptDictionaries, layerOverlay } from './entry';
 import { inScript, MAX_WORK, Work, type Hints, type LemmaTable } from './lemma';
 import { normalizeReading } from './searchPlain';
+import { folds, profileOf } from '#lib/languages/profiles.ts';
 
 /** The server's lookup bounds (lookup.MaxWindowRunes, MaxEntries, MaxWindowWork, MaxCompoundWork, MaxProbes). */
 export const MAX_WINDOW_RUNES = 12;
@@ -70,7 +71,7 @@ function wordStart(language: string, ch: string): boolean {
 }
 
 /** buildProbes: the probes of every prefix of the window, shortest first, within the window's budgets (lookup.go). */
-function buildProbes(rules: LemmaTable | null, window: string[]): Probe[] {
+function buildProbes(rules: LemmaTable | null, window: string[], elision = false): Probe[] {
 	const probes: Probe[] = [];
 	let work = 0;
 	const deinflectMax = MAX_WINDOW_WORK;
@@ -82,7 +83,9 @@ function buildProbes(rules: LemmaTable | null, window: string[]): Probe[] {
 		return true;
 	};
 	for (let n = 1; n <= window.length; n++) {
-		const prefix = window.slice(0, n).join('');
+		// With elision (Italian, French, English) a typographic apostrophe is looked up as the dictionaries write it (l’ as l', words.go).
+		const joined = window.slice(0, n).join('');
+		const prefix = elision ? joined.replaceAll('\u2019', "'") : joined;
 		if (!add({ term: prefix, form: prefix, length: n, reasons: null, class: '', compound: false })) break;
 		if (rules === null || work >= deinflectMax) continue;
 		const { candidates, work: spent } = rules.deinflectBudget(prefix, Math.min(MAX_WORK, deinflectMax - work));
@@ -267,15 +270,22 @@ export async function offlineLookup(db: OfflineDB, q: OfflineLookupQuery): Promi
 	const window = runes.slice(q.offset, q.offset + MAX_WINDOW_RUNES);
 	const rules = q.rules;
 	const hints = rules?.hints;
-	const probes = buildProbes(rules, window);
+	const probes = buildProbes(rules, window, profileOf(language).elision);
 	const dicts = await keptDictionaries(db);
 	const kinds = q.kinds ?? [];
+	const exactForms = folds(language, 'hangul');
 
 	const byForm = new Map<string, LoadedEntry[]>();
 	const byReading = new Map<string, LoadedEntry[]>();
 	const readingsWanted = kinds.length === 0 || kinds.includes('word');
 	for (const p of probes) {
-		if (!byForm.has(p.term)) byForm.set(p.term, await load(db, dicts, language, await db.entriesByForm(p.term)));
+		if (!byForm.has(p.term)) {
+			let hits = await db.entriesByForm(p.term);
+			// Korean forms are also indexed by their search keys (initials ㅅㄹ, romanization saram; chunks.ts): a
+			// lookup reads the text as written, as the server's does, so only a form spelled as the probe counts.
+			if (exactForms) hits = hits.filter((r) => r.forms.some((f) => f.text === p.term));
+			byForm.set(p.term, await load(db, dicts, language, hits));
+		}
 		const pl = readingPlain(language, hints, p.term);
 		// Reading hits are words only: a character entry is found by its character.
 		if (pl !== null && readingsWanted && !byReading.has(pl))

@@ -1,0 +1,418 @@
+[
+	{
+		"id": "hsk2-match-reply-0001",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{颜色|yánsè}{不错|búcuò}，{就|jiù}{是|shì}{有点儿|yǒudiǎnr}{贵|guì}。", "{我|wǒ}{身体|shēntǐ}{不|bù}{舒服|shūfu}。", "{半|bàn}{个|gè}{小时|xiǎoshí}{了|le}。", "{等|děng}{一会儿|yíhuìr}{吧|ba}，{我|wǒ}{还|hái}{没有|méiyǒu}{准备|zhǔnbèi}{好|hǎo}。", "{我|wǒ}{去|qù}{过|guo}{两|liǎng}{次|cì}。", "{我|wǒ}{坐|zuò}{地铁|dìtiě}{来|lái}{的|de}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0001-1", "stem": "{你|nǐ}{怎么|zěnme}{来|lái}{的|de}？", "answer": 5, "explanation": {"en": "我坐地铁来的。 answers 你怎么来的？"}},
+			{"id": "hsk2-match-reply-0001-2", "stem": "{你|nǐ}{等|děng}{了|le}{多|duō}{长|cháng}{时间|shíjiān}{了|le}？", "answer": 2, "explanation": {"en": "半个小时了。 answers 你等了多长时间了？"}},
+			{"id": "hsk2-match-reply-0001-3", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{怎么样|zěnmeyàng}？", "answer": 0, "explanation": {"en": "颜色不错，就是有点儿贵。 answers 这件衣服怎么样？"}},
+			{"id": "hsk2-match-reply-0001-4", "stem": "{你|nǐ}{为什么|wèi shénme}{不|bú}{去|qù}{踢|tī}{足球|zúqiú}？", "answer": 1, "explanation": {"en": "我身体不舒服。 answers 你为什么不去踢足球？"}},
+			{"id": "hsk2-match-reply-0001-5", "stem": "{我们|wǒmen}{什么|shénme}{时候|shíhou}{出门|chūmén}？", "answer": 3, "explanation": {"en": "等一会儿吧，我还没有准备好。 answers 我们什么时候出门？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0002",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{喜欢|xǐhuan}{游泳|yóuyǒng}。", "{十二|shí'èr}{月|yuè}{三|sān}{号|hào}。", "{认识|rènshi}，{她|tā}{是|shì}{我|wǒ}{妹妹|mèimei}{的|de}{同学|tóngxué}。", "{不|bú}{太|tài}{好|hǎo}，{有|yǒu}{很|hěn}{多|duō}{题|tí}{我|wǒ}{不|bú}{会|huì}。", "{在|zài}{前面|qiánmiàn}，{往|wǎng}{左|zuǒ}{走|zǒu}。", "{我们|wǒmen}{一起|yìqǐ}{去|qù}{吃|chī}{饭|fàn}{吧|ba}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0002-1", "stem": "{你|nǐ}{的|de}{生日|shēngrì}{是|shì}{几|jǐ}{月|yuè}{几|jǐ}{号|hào}？", "answer": 1, "explanation": {"en": "十二月三号。 answers 你的生日是几月几号？"}},
+			{"id": "hsk2-match-reply-0002-2", "stem": "{你|nǐ}{喜欢|xǐhuan}{什么|shénme}{运动|yùndòng}？", "answer": 0, "explanation": {"en": "我喜欢游泳。 answers 你喜欢什么运动？"}},
+			{"id": "hsk2-match-reply-0002-3", "stem": "{洗手间|xǐshǒujiān}{在|zài}{哪儿|nǎr}？", "answer": 4, "explanation": {"en": "在前面，往左走。 answers 洗手间在哪儿？"}},
+			{"id": "hsk2-match-reply-0002-4", "stem": "{你|nǐ}{认识|rènshi}{那个|nàge}{女孩儿|nǚháir}{吗|ma}？", "answer": 2, "explanation": {"en": "认识，她是我妹妹的同学。 answers 你认识那个女孩儿吗？"}},
+			{"id": "hsk2-match-reply-0002-5", "stem": "{你|nǐ}{考试|kǎoshì}{考|kǎo}{得|de}{怎么样|zěnmeyàng}？", "answer": 3, "explanation": {"en": "不太好，有很多题我不会。 answers 你考试考得怎么样？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0003",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{他|tā}{是|shì}{我|wǒ}{丈夫|zhàngfu}。", "{好|hǎo}{的|de}，{我们|wǒmen}{快|kuài}{走|zǒu}{吧|ba}。", "{会|huì}{一点儿|yìdiǎnr}，{说|shuō}{得|de}{不|bú}{太|tài}{好|hǎo}。", "{我|wǒ}{找|zhǎo}{到|dào}{工作|gōngzuò}{了|le}。", "{一|yì}{本|běn}{介绍|jièshào}{中国|Zhōngguó}{的|de}{书|shū}。", "{没有|méiyǒu}，{是|shì}{阴|yīn}{天|tiān}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0003-1", "stem": "{你|nǐ}{在|zài}{看|kàn}{什么|shénme}{书|shū}{呢|ne}？", "answer": 4, "explanation": {"en": "一本介绍中国的书。 answers 你在看什么书呢？"}},
+			{"id": "hsk2-match-reply-0003-2", "stem": "{你|nǐ}{今天|jīntiān}{怎么|zěnme}{这么|zhème}{高兴|gāoxìng}？", "answer": 3, "explanation": {"en": "我找到工作了。 answers 你今天怎么这么高兴？"}},
+			{"id": "hsk2-match-reply-0003-3", "stem": "{我们|wǒmen}{打车|dǎchē}{去|qù}{机场|jīchǎng}{吧|ba}。", "answer": 1, "explanation": {"en": "好的，我们快走吧。 answers 我们打车去机场吧。"}},
+			{"id": "hsk2-match-reply-0003-4", "stem": "{你|nǐ}{会|huì}{说|shuō}{汉语|Hànyǔ}{吗|ma}？", "answer": 2, "explanation": {"en": "会一点儿，说得不太好。 answers 你会说汉语吗？"}},
+			{"id": "hsk2-match-reply-0003-5", "stem": "{外面|wàimiàn}{下雨|xià yǔ}{了|le}{吗|ma}？", "answer": 5, "explanation": {"en": "没有，是阴天。 answers 外面下雨了吗？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0004",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bù}{远|yuǎn}，{走路|zǒulù}{十|shí}{分钟|fēnzhōng}{就|jiù}{到|dào}{了|le}。", "{是|shì}{我|wǒ}{丈夫|zhàngfu}{送|sòng}{给|gěi}{我|wǒ}{的|de}。", "{绿茶|lǜchá}{吧|ba}，{谢谢|xièxie}。", "{去|qù}{过|guo}，{去年|qùnián}{去|qù}{旅游|lǚyóu}{了|le}。", "{早上|zǎoshang}{七|qī}{点|diǎn}{半|bàn}。", "{我|wǒ}{已经|yǐjīng}{吃|chī}{完|wán}{了|le}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0004-1", "stem": "{你|nǐ}{家|jiā}{离|lí}{学校|xuéxiào}{远|yuǎn}{吗|ma}？", "answer": 0, "explanation": {"en": "不远，走路十分钟就到了。 answers 你家离学校远吗？"}},
+			{"id": "hsk2-match-reply-0004-2", "stem": "{你|nǐ}{的|de}{手表|shǒubiǎo}{真|zhēn}{好看|hǎokàn}，{在|zài}{哪儿|nǎr}{买|mǎi}{的|de}？", "answer": 1, "explanation": {"en": "是我丈夫送给我的。 answers 你的手表真好看，在哪儿买的？"}},
+			{"id": "hsk2-match-reply-0004-3", "stem": "{你|nǐ}{去|qù}{过|guo}{中国|Zhōngguó}{吗|ma}？", "answer": 3, "explanation": {"en": "去过，去年去旅游了。 answers 你去过中国吗？"}},
+			{"id": "hsk2-match-reply-0004-4", "stem": "{你|nǐ}{要|yào}{红茶|hóngchá}{还是|háishi}{绿茶|lǜchá}？", "answer": 2, "explanation": {"en": "绿茶吧，谢谢。 answers 你要红茶还是绿茶？"}},
+			{"id": "hsk2-match-reply-0004-5", "stem": "{我们|wǒmen}{几|jǐ}{点|diǎn}{在|zài}{车站|chēzhàn}{见|jiàn}？", "answer": 4, "explanation": {"en": "早上七点半。 answers 我们几点在车站见？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0005",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{你|nǐ}{别|bié}{笑|xiào}{了|le}。", "{对不起|duìbuqǐ}，{我|wǒ}{也|yě}{不|bù}{懂|dǒng}。", "{一|yì}{天|tiān}{三|sān}{次|cì}，{吃|chī}{完|wán}{饭|fàn}{吃|chī}。", "{我|wǒ}{头|tóu}{疼|téng}，{想|xiǎng}{休息|xiūxi}{一下|yíxià}。", "{很|hěn}{高|gāo}，{比|bǐ}{我|wǒ}{高|gāo}{很|hěn}{多|duō}。", "{我|wǒ}{想|xiǎng}{跟|gēn}{朋友|péngyou}{去|qù}{看|kàn}{电影|diànyǐng}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0005-1", "stem": "{你|nǐ}{怎么|zěnme}{了|le}？", "answer": 3, "explanation": {"en": "我头疼，想休息一下。 answers 你怎么了？"}},
+			{"id": "hsk2-match-reply-0005-2", "stem": "{这个|zhège}{字|zì}{是|shì}{什么|shénme}{意思|yìsi}？", "answer": 1, "explanation": {"en": "对不起，我也不懂。 answers 这个字是什么意思？"}},
+			{"id": "hsk2-match-reply-0005-3", "stem": "{你|nǐ}{哥哥|gēge}{个子|gèzi}{高|gāo}{吗|ma}？", "answer": 4, "explanation": {"en": "很高，比我高很多。 answers 你哥哥个子高吗？"}},
+			{"id": "hsk2-match-reply-0005-4", "stem": "{这些|zhèxiē}{药|yào}{一|yì}{天|tiān}{吃|chī}{几|jǐ}{次|cì}？", "answer": 2, "explanation": {"en": "一天三次，吃完饭吃。 answers 这些药一天吃几次？"}},
+			{"id": "hsk2-match-reply-0005-5", "stem": "{你|nǐ}{星期六|xīngqīliù}{准备|zhǔnbèi}{做|zuò}{什么|shénme}？", "answer": 5, "explanation": {"en": "我想跟朋友去看电影。 answers 你星期六准备做什么？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0006",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{请|qǐng}{进|jìn}，{门|mén}{开|kāi}{着|zhe}{呢|ne}。", "{黑色|hēisè}{的|de}。", "{她|tā}{在|zài}{一|yì}{家|jiā}{酒店|jiǔdiàn}{工作|gōngzuò}。", "{我们|wǒmen}{班|bān}{有|yǒu}{二十|èrshí}{个|gè}{学生|xuéshēng}。", "{你|nǐ}{可以|kěyǐ}{坐|zuò}{地铁|dìtiě}{去|qù}，{很|hěn}{快|kuài}。", "{六|liù}{点|diǎn}，{起床|qǐchuáng}{后|hòu}{我|wǒ}{去|qù}{跑步|pǎobù}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0006-1", "stem": "{你|nǐ}{的|de}{书包|shūbāo}{是|shì}{什么|shénme}{颜色|yánsè}{的|de}？", "answer": 1, "explanation": {"en": "黑色的。 answers 你的书包是什么颜色的？"}},
+			{"id": "hsk2-match-reply-0006-2", "stem": "{你|nǐ}{妻子|qīzi}{在|zài}{哪儿|nǎr}{工作|gōngzuò}？", "answer": 2, "explanation": {"en": "她在一家酒店工作。 answers 你妻子在哪儿工作？"}},
+			{"id": "hsk2-match-reply-0006-3", "stem": "{请问|qǐngwèn}，{去|qù}{机场|jīchǎng}{怎么|zěnme}{走|zǒu}？", "answer": 4, "explanation": {"en": "你可以坐地铁去，很快。 answers 请问，去机场怎么走？"}},
+			{"id": "hsk2-match-reply-0006-4", "stem": "{你|nǐ}{每|měi}{天|tiān}{几|jǐ}{点|diǎn}{起床|qǐchuáng}？", "answer": 5, "explanation": {"en": "六点，起床后我去跑步。 answers 你每天几点起床？"}},
+			{"id": "hsk2-match-reply-0006-5", "stem": "{我|wǒ}{能|néng}{进来|jìnlái}{吗|ma}？", "answer": 0, "explanation": {"en": "请进，门开着呢。 answers 我能进来吗？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0007",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bú}{是|shì}，{去年|qùnián}{开始|kāishǐ}{学|xué}{的|de}。", "{没意思|méi yìsi}，{我|wǒ}{看|kàn}{了|le}{一会儿|yíhuìr}{就|jiù}{睡|shuì}{了|le}。", "{他|tā}{生病|shēngbìng}{了|le}，{在|zài}{医院|yīyuàn}{呢|ne}。", "{我|wǒ}{在|zài}{车站|chēzhàn}{等|děng}{你|nǐ}。", "{有|yǒu}，{你|nǐ}{有|yǒu}{什么|shénme}{事情|shìqing}？", "{鱼|yú}{太|tài}{贵|guì}{了|le}，{我|wǒ}{没有|méiyǒu}{买|mǎi}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0007-1", "stem": "{你|nǐ}{知道|zhīdào}{小|Xiǎo}{王|Wáng}{为什么|wèi shénme}{没有|méiyǒu}{来|lái}{吗|ma}？", "answer": 2, "explanation": {"en": "他生病了，在医院呢。 answers 你知道小王为什么没有来吗？"}},
+			{"id": "hsk2-match-reply-0007-2", "stem": "{这个|zhège}{星期六|xīngqīliù}{你|nǐ}{有|yǒu}{时间|shíjiān}{吗|ma}？", "answer": 4, "explanation": {"en": "有，你有什么事情？ answers 这个星期六你有时间吗？"}},
+			{"id": "hsk2-match-reply-0007-3", "stem": "{你|nǐ}{觉得|juéde}{这个|zhège}{电影|diànyǐng}{有意思|yǒu yìsi}{吗|ma}？", "answer": 1, "explanation": {"en": "没意思，我看了一会儿就睡了。 answers 你觉得这个电影有意思吗？"}},
+			{"id": "hsk2-match-reply-0007-4", "stem": "{你|nǐ}{从小|cóngxiǎo}{就|jiù}{会|huì}{游泳|yóuyǒng}{吗|ma}？", "answer": 0, "explanation": {"en": "不是，去年开始学的。 answers 你从小就会游泳吗？"}},
+			{"id": "hsk2-match-reply-0007-5", "stem": "{你|nǐ}{买|mǎi}{的|de}{鱼|yú}{呢|ne}？", "answer": 5, "explanation": {"en": "鱼太贵了，我没有买。 answers 你买的鱼呢？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0008",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{两|liǎng}{年|nián}{前|qián}。", "{一|yì}{本|běn}{书|shū}{吧|ba}，{她|tā}{很|hěn}{喜欢|xǐhuan}{看|kàn}{书|shū}。", "{在|zài}{你|nǐ}{的|de}{本子|běnzi}{旁边|pángbiān}。", "{我们|wǒmen}{坐|zuò}{公交车|gōngjiāochē}{去|qù}{吧|ba}。", "{我|wǒ}{最|zuì}{喜欢|xǐhuan}{红色|hóngsè}。", "{二十|èrshí}{多|duō}{个|gè}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0008-1", "stem": "{你|nǐ}{看见|kànjiàn}{我|wǒ}{的|de}{笔|bǐ}{了|le}{吗|ma}？", "answer": 2, "explanation": {"en": "在你的本子旁边。 answers 你看见我的笔了吗？"}},
+			{"id": "hsk2-match-reply-0008-2", "stem": "{你们|nǐmen}{班|bān}{有|yǒu}{多少|duōshao}{学生|xuéshēng}？", "answer": 5, "explanation": {"en": "二十多个。 answers 你们班有多少学生？"}},
+			{"id": "hsk2-match-reply-0008-3", "stem": "{你|nǐ}{喜欢|xǐhuan}{什么|shénme}{颜色|yánsè}？", "answer": 4, "explanation": {"en": "我最喜欢红色。 answers 你喜欢什么颜色？"}},
+			{"id": "hsk2-match-reply-0008-4", "stem": "{你|nǐ}{准备|zhǔnbèi}{送|sòng}{朋友|péngyou}{什么|shénme}？", "answer": 1, "explanation": {"en": "一本书吧，她很喜欢看书。 answers 你准备送朋友什么？"}},
+			{"id": "hsk2-match-reply-0008-5", "stem": "{你|nǐ}{什么|shénme}{时候|shíhou}{开始|kāishǐ}{学|xué}{汉语|Hànyǔ}{的|de}？", "answer": 0, "explanation": {"en": "两年前。 answers 你什么时候开始学汉语的？"}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0009",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{十|shí}{块|kuài}。", "{我|wǒ}{自己|zìjǐ}{洗|xǐ}{的|de}。", "{我|wǒ}{想|xiǎng}{吃|chī}{饺子|jiǎozi}。", "{我|wǒ}{来|lái}{做|zuò}{吧|ba}，{你|nǐ}{休息|xiūxi}{一下|yíxià}。", "{他|tā}{比|bǐ}{我|wǒ}{大|dà}{两|liǎng}{岁|suì}。", "{她|tā}{去|qù}{超市|chāoshì}{买|mǎi}{东西|dōngxi}{了|le}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0009-1", "stem": "{你|nǐ}{晚饭|wǎnfàn}{想|xiǎng}{吃|chī}{什么|shénme}？", "answer": 2, "explanation": {"en": "\"吃什么\" asks what to eat; \"饺子\" names a food."}},
+			{"id": "hsk2-match-reply-0009-2", "stem": "{这些|zhèxiē}{苹果|píngguǒ}{多少|duōshao}{钱|qián}？", "answer": 0, "explanation": {"en": "\"多少钱\" asks the price; \"十块\" is a price."}},
+			{"id": "hsk2-match-reply-0009-3", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{是|shì}{谁|shéi}{洗|xǐ}{的|de}？", "answer": 1, "explanation": {"en": "\"谁洗的\" asks who washed it; \"我自己洗的\" says who."}},
+			{"id": "hsk2-match-reply-0009-4", "stem": "{妈妈|māma}{去|qù}{哪儿|nǎr}{了|le}？", "answer": 5, "explanation": {"en": "\"去哪儿了\" asks where Mum went; \"去超市买东西了\" answers it."}},
+			{"id": "hsk2-match-reply-0009-5", "stem": "{晚上|wǎnshang}{谁|shéi}{做饭|zuò fàn}？", "answer": 3, "explanation": {"en": "\"谁做饭\" asks who will cook; \"我来做吧\" offers to."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0010",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{明天|míngtiān}{早上|zǎoshang}，{今天|jīntiān}{太|tài}{晚|wǎn}{了|le}。", "{很|hěn}{近|jìn}，{在|zài}{超市|chāoshì}{旁边|pángbiān}。", "{三|sān}{天|tiān}，{下|xià}{星期|xīngqī}{就|jiù}{能|néng}{上班|shàngbān}{了|le}。", "{好|hǎo}{多|duō}{了|le}，{谢谢|xièxie}{你|nǐ}。", "{不|bú}{是|shì}，{一|yí}{个|gè}{星期|xīngqī}{跑|pǎo}{三|sān}{次|cì}。", "{我|wǒ}{已经|yǐjīng}{吃|chī}{过|guo}{饭|fàn}{了|le}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0010-1", "stem": "{你|nǐ}{今天|jīntiān}{身体|shēntǐ}{怎么样|zěnmeyàng}？", "answer": 3, "explanation": {"en": "\"身体怎么样\" asks how she feels; \"好多了\" answers it."}},
+			{"id": "hsk2-match-reply-0010-2", "stem": "{医生|yīshēng}{让|ràng}{你|nǐ}{休息|xiūxi}{几|jǐ}{天|tiān}？", "answer": 2, "explanation": {"en": "\"休息几天\" asks how many days; \"三天\" answers it."}},
+			{"id": "hsk2-match-reply-0010-3", "stem": "{药店|yàodiàn}{离|lí}{这儿|zhèr}{远|yuǎn}{吗|ma}？", "answer": 1, "explanation": {"en": "\"远吗\" asks the distance; \"很近，在超市旁边\" answers it."}},
+			{"id": "hsk2-match-reply-0010-4", "stem": "{你|nǐ}{每|měi}{天|tiān}{都|dōu}{跑步|pǎobù}{吗|ma}？", "answer": 4, "explanation": {"en": "\"每天都跑步吗\" asks how often; \"一个星期跑三次\" corrects it."}},
+			{"id": "hsk2-match-reply-0010-5", "stem": "{你|nǐ}{什么|shénme}{时候|shíhou}{去|qù}{医院|yīyuàn}？", "answer": 0, "explanation": {"en": "\"什么时候去\" asks when; \"明天早上\" gives the time."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0011",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bú}{会|huì}，{明天|míngtiān}{天气|tiānqì}{很|hěn}{好|hǎo}。", "{不|bù}{喜欢|xǐhuan}，{下雨|xià yǔ}{天|tiān}{不|bù}{能|néng}{出去|chūqù}{玩|wán}。", "{好|hǎo}{啊|a}，{我|wǒ}{在|zài}{门口|ménkǒu}{等|děng}{你|nǐ}。", "{他|tā}{是|shì}{我|wǒ}{的|de}{中文|Zhōngwén}{老师|lǎoshī}。", "{中午|zhōngwǔ}{十|shí}{二|èr}{点|diǎn}{多|duō}。", "{很|hěn}{冷|lěng}，{还|hái}{下|xià}{着|zhe}{雪|xuě}{呢|ne}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0011-1", "stem": "{明天|míngtiān}{会|huì}{下雨|xià yǔ}{吗|ma}？", "answer": 0, "explanation": {"en": "\"会下雨吗\" is answered by \"不会\" and the weather tomorrow."}},
+			{"id": "hsk2-match-reply-0011-2", "stem": "{外面|wàimiàn}{冷|lěng}{不|bù}{冷|lěng}？", "answer": 5, "explanation": {"en": "\"冷不冷\" asks if it is cold; \"很冷\" answers it."}},
+			{"id": "hsk2-match-reply-0011-3", "stem": "{你|nǐ}{喜欢|xǐhuan}{下雨|xià yǔ}{天|tiān}{吗|ma}？", "answer": 1, "explanation": {"en": "\"喜欢……吗\" is answered by \"不喜欢\" with a reason."}},
+			{"id": "hsk2-match-reply-0011-4", "stem": "{雨|yǔ}{是|shì}{什么|shénme}{时候|shíhou}{开始|kāishǐ}{下|xià}{的|de}？", "answer": 4, "explanation": {"en": "\"什么时候开始\" asks when; \"中午十二点多\" is a time."}},
+			{"id": "hsk2-match-reply-0011-5", "stem": "{我们|wǒmen}{下午|xiàwǔ}{去|qù}{打|dǎ}{篮球|lánqiú}，{怎么样|zěnmeyàng}？", "answer": 2, "explanation": {"en": "\"……怎么样？\" is a suggestion; \"好啊\" accepts it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0012",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{有|yǒu}，{你|nǐ}{等|děng}{一下|yíxià}，{我|wǒ}{去|qù}{拿|ná}。", "{早上|zǎoshang}{九|jiǔ}{点|diǎn}{半|bàn}。", "{我|wǒ}{昨天|zuótiān}{去|qù}{了|le}{医院|yīyuàn}。", "{楼|lóu}{下|xià}{那|nà}{家|jiā}，{很|hěn}{便宜|piányi}。", "{真|zhēn}{漂亮|piàoliang}，{花|huā}{了|le}{多少|duōshao}{钱|qián}？", "{两|liǎng}{个|gè}{面包|miànbāo}{和|hé}{一|yí}{个|gè}{苹果|píngguǒ}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0012-1", "stem": "{你|nǐ}{好|hǎo}，{有|yǒu}{面条儿|miàntiáor}{吗|ma}？", "answer": 0, "explanation": {"en": "\"有面条儿吗\" asks if the shop has noodles; \"有……我去拿\" answers it."}},
+			{"id": "hsk2-match-reply-0012-2", "stem": "{这些|zhèxiē}{水果|shuǐguǒ}{是|shì}{在|zài}{哪个|nǎge}{超市|chāoshì}{买|mǎi}{的|de}？", "answer": 3, "explanation": {"en": "\"哪个超市\" asks which shop; \"楼下那家\" names it."}},
+			{"id": "hsk2-match-reply-0012-3", "stem": "{商场|shāngchǎng}{几|jǐ}{点|diǎn}{开|kāi}{门|mén}？", "answer": 1, "explanation": {"en": "\"几点开门\" asks the time; \"早上九点半\" is a time."}},
+			{"id": "hsk2-match-reply-0012-4", "stem": "{你|nǐ}{买|mǎi}{了|le}{什么|shénme}？", "answer": 5, "explanation": {"en": "\"买了什么\" asks what was bought; \"两个面包和一个苹果\" lists it."}},
+			{"id": "hsk2-match-reply-0012-5", "stem": "{你|nǐ}{看|kàn}，{我|wǒ}{新|xīn}{买|mǎi}{的|de}{包|bāo}{怎么样|zěnmeyàng}？", "answer": 4, "explanation": {"en": "\"怎么样\" asks for an opinion; \"真漂亮\" gives it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0013",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bú}{是|shì}，{他|tā}{还|hái}{在|zài}{上|shàng}{高中|gāozhōng}。", "{四|sì}{口|kǒu}：{爸爸|bàba}、{妈妈|māma}、{哥哥|gēge}{和|hé}{我|wǒ}。", "{她|tā}{最|zuì}{喜欢|xǐhuan}{唱|chàng}{歌|gē}。", "{我|wǒ}{不|bú}{认识|rènshi}{他|tā}。", "{快要|kuàiyào}{八|bā}{十|shí}{岁|suì}{了|le}，{还|hái}{每|měi}{天|tiān}{开车|kāichē}{呢|ne}。", "{六|liù}{点|diǎn}，{有时|yǒushí}{七|qī}{点|diǎn}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0013-1", "stem": "{你|nǐ}{家|jiā}{有|yǒu}{几|jǐ}{口|kǒu}{人|rén}？", "answer": 1, "explanation": {"en": "\"几口人\" asks the family size; \"四口\" answers it."}},
+			{"id": "hsk2-match-reply-0013-2", "stem": "{你|nǐ}{爷爷|yéye}{今年|jīnnián}{多|duō}{大|dà}{了|le}？", "answer": 4, "explanation": {"en": "\"多大了\" asks age; \"快要八十岁了\" answers it."}},
+			{"id": "hsk2-match-reply-0013-3", "stem": "{你|nǐ}{弟弟|dìdi}{是|shì}{大学生|dàxuéshēng}{吗|ma}？", "answer": 0, "explanation": {"en": "\"是大学生吗\" is answered by \"不是……上高中\"."}},
+			{"id": "hsk2-match-reply-0013-4", "stem": "{你|nǐ}{爸爸|bàba}{每|měi}{天|tiān}{几|jǐ}{点|diǎn}{下班|xiàbān}？", "answer": 5, "explanation": {"en": "\"几点下班\" asks the time; \"六点\" is a time."}},
+			{"id": "hsk2-match-reply-0013-5", "stem": "{你|nǐ}{女儿|nǚ'ér}{喜欢|xǐhuan}{做|zuò}{什么|shénme}？", "answer": 2, "explanation": {"en": "\"喜欢做什么\" asks what she likes doing; \"唱歌\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0014",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{认识|rènshi}，{我们|wǒmen}{经常|jīngcháng}{一起|yìqǐ}{跑步|pǎobù}。", "{好|hǎo}{的|de}，{给|gěi}{我|wǒ}{吧|ba}。", "{我|wǒ}{现在|xiànzài}{不|bù}{想|xiǎng}{吃|chī}{东西|dōngxi}。", "{是|shì}{我|wǒ}{家|jiā}{旁边|pángbiān}{那|nà}{位|wèi}{奶奶|nǎinai}{的|de}。", "{快|kuài}{三|sān}{年|nián}{了|le}。", "{三|sān}{个|gè}，{都|dōu}{不|bú}{太|tài}{大|dà}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0014-1", "stem": "{你|nǐ}{认识|rènshi}{楼|lóu}{上|shàng}{的|de}{人|rén}{吗|ma}？", "answer": 0, "explanation": {"en": "\"认识……吗\" is answered by \"认识\" and what they do together."}},
+			{"id": "hsk2-match-reply-0014-2", "stem": "{你|nǐ}{在|zài}{这儿|zhèr}{住|zhù}{了|le}{多|duō}{长|cháng}{时间|shíjiān}{了|le}？", "answer": 4, "explanation": {"en": "\"住了多长时间\" asks how long; \"快三年了\" answers it."}},
+			{"id": "hsk2-match-reply-0014-3", "stem": "{你|nǐ}{家|jiā}{门口|ménkǒu}{的|de}{那|nà}{只|zhī}{狗|gǒu}{是|shì}{谁|shéi}{的|de}？", "answer": 3, "explanation": {"en": "\"是谁的\" asks the owner; \"那位奶奶的\" names her."}},
+			{"id": "hsk2-match-reply-0014-4", "stem": "{你|nǐ}{能|néng}{帮|bāng}{我|wǒ}{拿|ná}{一下|yíxià}{这些|zhèxiē}{东西|dōngxi}{吗|ma}？", "answer": 1, "explanation": {"en": "\"能帮我拿……吗\" is a request; \"好的，给我吧\" accepts it."}},
+			{"id": "hsk2-match-reply-0014-5", "stem": "{你|nǐ}{家|jiā}{有|yǒu}{几|jǐ}{个|gè}{房间|fángjiān}？", "answer": 5, "explanation": {"en": "\"几个房间\" asks how many rooms; \"三个\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0015",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{四|sì}{十|shí}{分钟|fēnzhōng}。", "{因为|yīnwèi}{跳舞|tiàowǔ}{很|hěn}{有意思|yǒu yìsi}。", "{这|zhè}{是|shì}{我|wǒ}{第|dì}{一|yī}{次|cì}{来|lái}{这儿|zhèr}。", "{不|bù}{经常|jīngcháng}{去|qù}，{一|yí}{个|gè}{月|yuè}{一|yì}{两|liǎng}{次|cì}。", "{还|hái}{不错|búcuò}，{我|wǒ}{打|dǎ}{了|le}{五|wǔ}{年|nián}{了|le}。", "{去|qù}，{我们|wǒmen}{几|jǐ}{点|diǎn}{出门|chūmén}？"],
+		"questions": [
+			{"id": "hsk2-match-reply-0015-1", "stem": "{你|nǐ}{经常|jīngcháng}{游泳|yóuyǒng}{吗|ma}？", "answer": 3, "explanation": {"en": "\"经常……吗\" asks how often; \"一个月一两次\" answers it."}},
+			{"id": "hsk2-match-reply-0015-2", "stem": "{你|nǐ}{跑步|pǎobù}{跑|pǎo}{了|le}{多|duō}{长|cháng}{时间|shíjiān}？", "answer": 0, "explanation": {"en": "\"多长时间\" asks how long; \"四十分钟\" is a length of time."}},
+			{"id": "hsk2-match-reply-0015-3", "stem": "{你|nǐ}{篮球|lánqiú}{打|dǎ}{得|de}{怎么样|zěnmeyàng}？", "answer": 4, "explanation": {"en": "\"打得怎么样\" asks how well; \"还不错\" answers it."}},
+			{"id": "hsk2-match-reply-0015-4", "stem": "{明天|míngtiān}{去|qù}{游泳|yóuyǒng}，{你|nǐ}{去|qù}{不|bú}{去|qù}？", "answer": 5, "explanation": {"en": "\"去不去\" asks yes or no; \"去\" accepts."}},
+			{"id": "hsk2-match-reply-0015-5", "stem": "{你|nǐ}{为什么|wèi shénme}{喜欢|xǐhuan}{跳舞|tiàowǔ}？", "answer": 1, "explanation": {"en": "\"为什么\" asks the reason; \"因为……\" gives it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0016",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{三|sān}{路|lù}，{在|zài}{那边|nàbiān}{坐|zuò}。", "{人|rén}{很|hěn}{多|duō}，{路|lù}{上|shàng}{车|chē}{也|yě}{多|duō}。", "{我|wǒ}{不|bù}{喜欢|xǐhuan}{喝|hē}{茶|chá}。", "{叫|jiào}{和平|Hépíng}{路|lù}。", "{很|hěn}{大|dà}，{东西|dōngxi}{也|yě}{不|bú}{贵|guì}。", "{有|yǒu}，{前面|qiánmiàn}{就|jiù}{有|yǒu}{一|yì}{家|jiā}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0016-1", "stem": "{请问|qǐngwèn}，{这儿|zhèr}{有|yǒu}{饭馆|fànguǎn}{吗|ma}？", "answer": 5, "explanation": {"en": "\"有饭馆吗\" is answered by \"有……一家\"."}},
+			{"id": "hsk2-match-reply-0016-2", "stem": "{去|qù}{电影院|diànyǐngyuàn}{要|yào}{坐|zuò}{几|jǐ}{路|lù}{公交车|gōngjiāochē}？", "answer": 0, "explanation": {"en": "\"几路公交车\" asks the bus number; \"三路\" answers it."}},
+			{"id": "hsk2-match-reply-0016-3", "stem": "{这|zhè}{条|tiáo}{路|lù}{叫|jiào}{什么|shénme}{名字|míngzi}？", "answer": 3, "explanation": {"en": "\"叫什么名字\" asks the road's name; \"叫和平路\" gives it."}},
+			{"id": "hsk2-match-reply-0016-4", "stem": "{那|nà}{个|gè}{新|xīn}{商场|shāngchǎng}{怎么样|zěnmeyàng}？", "answer": 4, "explanation": {"en": "\"怎么样\" asks for an opinion of the mall; \"很大，东西也不贵\" gives it."}},
+			{"id": "hsk2-match-reply-0016-5", "stem": "{晚上|wǎnshang}{这儿|zhèr}{人|rén}{多|duō}{吗|ma}？", "answer": 1, "explanation": {"en": "\"人多吗\" asks if it is crowded; \"人很多\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0017",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{中国|Zhōngguó}{电影|diànyǐng}，{我|wǒ}{看|kàn}{了|le}{很|hěn}{多|duō}。", "{我|wǒ}{在|zài}{听|tīng}{中文|Zhōngwén}{歌|gē}。", "{两|liǎng}{年|nián}{多|duō}{了|le}。", "{和|hé}{朋友|péngyou}{一起|yìqǐ}{踢|tī}{足球|zúqiú}。", "{他|tā}{今天|jīntiān}{没有|méiyǒu}{来|lái}{上课|shàngkè}。", "{是|shì}{我|wǒ}{家|jiā}{的|de}{小|xiǎo}{狗|gǒu}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0017-1", "stem": "{你|nǐ}{星期日|xīngqīrì}{经常|jīngcháng}{做|zuò}{什么|shénme}？", "answer": 3, "explanation": {"en": "\"经常做什么\" asks what he usually does; \"踢足球\" names an activity."}},
+			{"id": "hsk2-match-reply-0017-2", "stem": "{你|nǐ}{画|huà}{的|de}{这|zhè}{是|shì}{什么|shénme}？", "answer": 5, "explanation": {"en": "\"这是什么\" asks what the picture shows; \"我家的小狗\" answers it."}},
+			{"id": "hsk2-match-reply-0017-3", "stem": "{你|nǐ}{喜欢|xǐhuan}{看|kàn}{什么|shénme}{电影|diànyǐng}？", "answer": 0, "explanation": {"en": "\"什么电影\" asks which kind of film; \"中国电影\" answers it."}},
+			{"id": "hsk2-match-reply-0017-4", "stem": "{你|nǐ}{在|zài}{听|tīng}{什么|shénme}{呢|ne}？", "answer": 1, "explanation": {"en": "\"在听什么\" asks what they are listening to; \"中文歌\" answers it."}},
+			{"id": "hsk2-match-reply-0017-5", "stem": "{你|nǐ}{学|xué}{唱|chàng}{歌|gē}{学|xué}{了|le}{多|duō}{长|cháng}{时间|shíjiān}{了|le}？", "answer": 2, "explanation": {"en": "\"多长时间\" asks how long; \"两年多了\" answers it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0018",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{去|qù}{饭馆|fànguǎn}{吧|ba}，{我|wǒ}{今天|jīntiān}{不|bù}{想|xiǎng}{做饭|zuò fàn}。", "{咖啡|kāfēi}，{不|bú}{要|yào}{牛奶|niúnǎi}。", "{两|liǎng}{个|gè}{包子|bāozi}。", "{不|bú}{是|shì}，{她|tā}{是|shì}{我|wǒ}{姐姐|jiějie}。", "{很|hěn}{好吃|hǎochī}，{你|nǐ}{也|yě}{吃|chī}{一点儿|yìdiǎnr}{吧|ba}。", "{没有|méiyǒu}{了|le}，{我|wǒ}{再|zài}{去|qù}{做|zuò}{一点儿|yìdiǎnr}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0018-1", "stem": "{你|nǐ}{想|xiǎng}{喝|hē}{什么|shénme}？", "answer": 1, "explanation": {"en": "\"喝什么\" asks for a drink; \"咖啡\" names one."}},
+			{"id": "hsk2-match-reply-0018-2", "stem": "{这个|zhège}{菜|cài}{好吃|hǎochī}{吗|ma}？", "answer": 4, "explanation": {"en": "\"好吃吗\" asks about the taste; \"很好吃\" answers it."}},
+			{"id": "hsk2-match-reply-0018-3", "stem": "{我们|wǒmen}{在|zài}{家|jiā}{吃|chī}{还是|háishi}{去|qù}{外面|wàimiàn}{吃|chī}？", "answer": 0, "explanation": {"en": "\"还是\" offers eating at home or out; \"去饭馆吧\" picks eating out."}},
+			{"id": "hsk2-match-reply-0018-4", "stem": "{米饭|mǐfàn}{还|hái}{有|yǒu}{吗|ma}？", "answer": 5, "explanation": {"en": "\"还有吗\" asks if any is left; \"没有了\" answers it."}},
+			{"id": "hsk2-match-reply-0018-5", "stem": "{你|nǐ}{早饭|zǎofàn}{吃|chī}{的|de}{什么|shénme}？", "answer": 2, "explanation": {"en": "\"早饭吃的什么\" asks about breakfast; \"两个包子\" names it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0019",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{丈夫|zhàngfu}{开车|kāichē}{送|sòng}{我|wǒ}{去|qù}{的|de}。", "{他|tā}{说|shuō}{我|wǒ}{要|yào}{少|shǎo}{喝|hē}{咖啡|kāfēi}。", "{十|shí}{一|yì}{点|diǎn}。", "{我|wǒ}{生病|shēngbìng}{了|le}，{在|zài}{家|jiā}{休息|xiūxi}。", "{吃|chī}{了|le}，{早饭|zǎofàn}{后|hòu}{吃|chī}{的|de}。", "{我|wǒ}{也|yě}{想|xiǎng}{去|qù}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0019-1", "stem": "{你|nǐ}{生病|shēngbìng}{了|le}，{谁|shéi}{送|sòng}{你|nǐ}{去|qù}{的|de}{医院|yīyuàn}？", "answer": 0, "explanation": {"en": "\"谁送你去的\" asks who took her; \"我丈夫\" answers it."}},
+			{"id": "hsk2-match-reply-0019-2", "stem": "{你|nǐ}{今天|jīntiān}{怎么|zěnme}{没有|méiyǒu}{去|qù}{上班|shàngbān}？", "answer": 3, "explanation": {"en": "\"怎么没去上班\" asks why; \"我生病了\" gives the reason."}},
+			{"id": "hsk2-match-reply-0019-3", "stem": "{药|yào}{吃|chī}{了|le}{吗|ma}？", "answer": 4, "explanation": {"en": "\"药吃了吗\" is answered by \"吃了\" and when."}},
+			{"id": "hsk2-match-reply-0019-4", "stem": "{你|nǐ}{晚上|wǎnshang}{几|jǐ}{点|diǎn}{睡觉|shuìjiào}？", "answer": 2, "explanation": {"en": "\"几点睡觉\" asks the time; \"十一点\" is a time."}},
+			{"id": "hsk2-match-reply-0019-5", "stem": "{医生|yīshēng}{怎么|zěnme}{说|shuō}？", "answer": 1, "explanation": {"en": "\"医生怎么说\" asks what the doctor said; \"他说……\" reports it."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0020",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{那|nà}{件|jiàn}{衣服|yīfu}{太|tài}{贵|guì}{了|le}。", "{去|qù}{商场|shāngchǎng}{看|kàn}{看|kàn}。", "{想|xiǎng}，{但是|dànshì}{我|wǒ}{没有|méiyǒu}{时间|shíjiān}。", "{是|shì}{啊|a}，{我|wǒ}{只|zhǐ}{做|zuò}{完|wán}{了|le}{一|yí}{半|bàn}。", "{我|wǒ}{一|yí}{个|gè}{人|rén}{去|qù}{的|de}。", "{在|zài}{地铁|dìtiě}{站|zhàn}{旁边|pángbiān}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0020-1", "stem": "{这|zhè}{个|gè}{星期天|xīngqītiān}{你|nǐ}{想|xiǎng}{去|qù}{哪儿|nǎr}{玩|wán}？", "answer": 1, "explanation": {"en": "\"去哪儿玩\" asks where to go; \"去商场\" names a place."}},
+			{"id": "hsk2-match-reply-0020-2", "stem": "{这|zhè}{次|cì}{考试|kǎoshì}{的|de}{题|tí}{真|zhēn}{多|duō}！", "answer": 3, "explanation": {"en": "\"题真多\" is a remark on the exam; \"是啊，只做完了一半\" agrees."}},
+			{"id": "hsk2-match-reply-0020-3", "stem": "{那|nà}{个|gè}{新|xīn}{书店|shūdiàn}{在|zài}{哪儿|nǎr}？", "answer": 5, "explanation": {"en": "\"在哪儿\" asks where the bookshop is; \"在地铁站旁边\" answers it."}},
+			{"id": "hsk2-match-reply-0020-4", "stem": "{你|nǐ}{跟|gēn}{谁|shéi}{一起|yìqǐ}{去|qù}{看|kàn}{的|de}{电影|diànyǐng}？", "answer": 4, "explanation": {"en": "\"跟谁一起\" asks who with; \"一个人去的\" says alone."}},
+			{"id": "hsk2-match-reply-0020-5", "stem": "{你|nǐ}{想|xiǎng}{学|xué}{游泳|yóuyǒng}{吗|ma}？", "answer": 2, "explanation": {"en": "\"想学……吗\" is answered by \"想，但是……\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0021",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{九|jiǔ}{月|yuè}{一|yī}{号|hào}，{下|xià}{个|gè}{星期|xīngqī}{一|yī}。", "{人|rén}{太|tài}{多|duō}{了|le}，{我|wǒ}{去|qù}{开|kāi}{门|mén}。", "{我|wǒ}{坐|zuò}{公交车|gōngjiāochē}{去|qù}。", "{没有|méiyǒu}，{下午|xiàwǔ}{我|wǒ}{在|zài}{家|jiā}{休息|xiūxi}。", "{她|tā}{是|shì}{中国|Zhōngguó}{人|rén}，{姓|xìng}{张|Zhāng}。", "{没有|méiyǒu}，{你|nǐ}{写|xiě}{得|de}{很|hěn}{好|hǎo}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0021-1", "stem": "{你们|nǐmen}{几|jǐ}{号|hào}{开学|kāixué}？", "answer": 0, "explanation": {"en": "Asked which date school starts, the reply gives a date: \"九月一号\"."}},
+			{"id": "hsk2-match-reply-0021-2", "stem": "{你|nǐ}{的|de}{汉语|Hànyǔ}{老师|lǎoshī}{是|shì}{哪|nǎ}{国|guó}{人|rén}？", "answer": 4, "explanation": {"en": "Asked the teacher's nationality, the reply says \"她是中国人\"."}},
+			{"id": "hsk2-match-reply-0021-3", "stem": "{教室|jiàoshì}{里|lǐ}{怎么|zěnme}{这么|zhème}{热|rè}？", "answer": 1, "explanation": {"en": "The classroom is hot because \"人太多了\", so the speaker opens the door."}},
+			{"id": "hsk2-match-reply-0021-4", "stem": "{你|nǐ}{今天|jīntiān}{下午|xiàwǔ}{有|yǒu}{课|kè}{吗|ma}？", "answer": 3, "explanation": {"en": "Asked about afternoon classes, the reply says \"没有\"."}},
+			{"id": "hsk2-match-reply-0021-5", "stem": "{这|zhè}{个|gè}{词|cí}{我|wǒ}{写|xiě}{错|cuò}{了|le}{吗|ma}？", "answer": 5, "explanation": {"en": "Asked whether the word is wrong, the reply says \"没有，你写得很好\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0022",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{下|xià}{个|gè}{月|yuè}{出国|chūguó}{旅游|lǚyóu}。", "{好|hǎo}{的|de}，{我|wǒ}{现在|xiànzài}{就|jiù}{过去|guòqù}。", "{在|zài}{一|yì}{家|jiā}{外国|wàiguó}{公司|gōngsī}，{离|lí}{我|wǒ}{家|jiā}{很|hěn}{近|jìn}。", "{他|tā}{出去|chūqù}{了|le}，{下午|xiàwǔ}{回来|huílái}。", "{她|tā}{姓|xìng}{刘|Liú}，{是|shì}{昨天|zuótiān}{开始|kāishǐ}{上班|shàngbān}{的|de}。", "{事情|shìqing}{还|hái}{没有|méiyǒu}{做|zuò}{完|wán}，{我|wǒ}{再|zài}{工作|gōngzuò}{一会儿|yíhuìr}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0022-1", "stem": "{你|nǐ}{在|zài}{哪|nǎ}{家|jiā}{公司|gōngsī}{工作|gōngzuò}？", "answer": 2, "explanation": {"en": "Asked which company they work for, the reply names one: \"一家外国公司\"."}},
+			{"id": "hsk2-match-reply-0022-2", "stem": "{喂|wèi}，{请问|qǐngwèn}{钱|Qián}{先生|xiānsheng}{在|zài}{吗|ma}？", "answer": 3, "explanation": {"en": "On the phone asking for Mr Qian, the reply says \"他出去了\"."}},
+			{"id": "hsk2-match-reply-0022-3", "stem": "{这么|zhème}{晚|wǎn}{了|le}，{你|nǐ}{怎么|zěnme}{还|hái}{不|bú}{下班|xiàbān}？", "answer": 5, "explanation": {"en": "Still at work because \"事情还没有做完\"."}},
+			{"id": "hsk2-match-reply-0022-4", "stem": "{新|xīn}{来|lái}{的|de}{那|nà}{位|wèi}{女士|nǚshì}{是|shì}{谁|shéi}？", "answer": 4, "explanation": {"en": "Asked who the new lady is, the reply gives her name: \"她姓刘\"."}},
+			{"id": "hsk2-match-reply-0022-5", "stem": "{我|wǒ}{的|de}{电脑|diànnǎo}{坏|huài}{了|le}，{你|nǐ}{能|néng}{帮|bāng}{我|wǒ}{看|kàn}{一下|yíxià}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked for help with the computer, the reply agrees: \"我现在就过去\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0023",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{下|xià}{个|gè}{星期|xīngqī}{三|sān}{晚上|wǎnshang}。", "{不|bù}{冷|lěng}{也|yě}{不|bú}{热|rè}，{很|hěn}{舒服|shūfu}。", "{我|wǒ}{在|zài}{那儿|nàr}{工作|gōngzuò}{过|guo}{两|liǎng}{年|nián}。", "{坐|zuò}{火车|huǒchē}，{四|sì}{个|gè}{多|duō}{小时|xiǎoshí}{就|jiù}{到|dào}{了|le}。", "{去|qù}{杭州|Hángzhōu}，{我们|wǒmen}{都|dōu}{没有|méiyǒu}{去|qù}{过|guo}。", "{五|wǔ}{天|tiān}，{住|zhù}{在|zài}{一|yí}{个|gè}{朋友|péngyou}{家|jiā}{里|lǐ}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0023-1", "stem": "{你们|nǐmen}{准备|zhǔnbèi}{去|qù}{哪儿|nǎr}{旅游|lǚyóu}？", "answer": 4, "explanation": {"en": "Asked where they will travel, the reply names a place: \"去杭州\"."}},
+			{"id": "hsk2-match-reply-0023-2", "stem": "{你们|nǐmen}{怎么|zěnme}{去|qù}？", "answer": 3, "explanation": {"en": "Asked how they will go, the reply says \"坐火车\"."}},
+			{"id": "hsk2-match-reply-0023-3", "stem": "{你们|nǐmen}{在|zài}{那儿|nàr}{住|zhù}{几|jǐ}{天|tiān}？", "answer": 5, "explanation": {"en": "Asked how many days they stay, the reply says \"五天\"."}},
+			{"id": "hsk2-match-reply-0023-4", "stem": "{那儿|nàr}{现在|xiànzài}{天气|tiānqì}{怎么样|zěnmeyàng}？", "answer": 1, "explanation": {"en": "Asked about the weather there, the reply says \"不冷也不热\"."}},
+			{"id": "hsk2-match-reply-0023-5", "stem": "{你们|nǐmen}{什么|shénme}{时候|shíhou}{回来|huílái}？", "answer": 0, "explanation": {"en": "Asked when they come back, the reply gives a time: \"下个星期三晚上\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0024",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{早上|zǎoshang}{八|bā}{点|diǎn}，{大家|dàjiā}{都|dōu}{要|yào}{去|qù}{上班|shàngbān}。", "{二|èr}{十|shí}{多|duō}{分钟|fēnzhōng}，{很|hěn}{快|kuài}。", "{车|chē}{坏|huài}{了|le}，{我|wǒ}{是|shì}{坐|zuò}{公交车|gōngjiāochē}{来|lái}{的|de}。", "{是|shì}{机场|jīchǎng}，{我们|wǒmen}{准备|zhǔnbèi}{下|xià}{车|chē}{吧|ba}。", "{我|wǒ}{坐|zuò}{过|guo}{两|liǎng}{次|cì}{飞机|fēijī}。", "{不|bú}{到|dào}，{去|qù}{医院|yīyuàn}{要|yào}{坐|zuò}{八|bā}{路|lù}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0024-1", "stem": "{请问|qǐngwèn}，{这|zhè}{路|lù}{车|chē}{到|dào}{医院|yīyuàn}{吗|ma}？", "answer": 5, "explanation": {"en": "Asked if this bus goes to the hospital, the reply says \"不到\"."}},
+			{"id": "hsk2-match-reply-0024-2", "stem": "{坐|zuò}{地铁|dìtiě}{去|qù}{火车|huǒchē}{站|zhàn}{要|yào}{多|duō}{长|cháng}{时间|shíjiān}？", "answer": 1, "explanation": {"en": "Asked how long the metro takes, the reply says \"二十多分钟\"."}},
+			{"id": "hsk2-match-reply-0024-3", "stem": "{你|nǐ}{今天|jīntiān}{怎么|zěnme}{没有|méiyǒu}{开车|kāichē}？", "answer": 2, "explanation": {"en": "Not driving today because \"车坏了\"."}},
+			{"id": "hsk2-match-reply-0024-4", "stem": "{下|xià}{一|yí}{站|zhàn}{是|shì}{哪儿|nǎr}？", "answer": 3, "explanation": {"en": "Asked the next stop, the reply names it: \"是机场\"."}},
+			{"id": "hsk2-match-reply-0024-5", "stem": "{路上|lùshang}{人|rén}{怎么|zěnme}{这么|zhème}{多|duō}？", "answer": 0, "explanation": {"en": "So many people because \"大家都要去上班\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0025",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{她|tā}{在|zài}{打电话|dǎ diànhuà}{呢|ne}。", "{会|huì}，{但是|dànshì}{打|dǎ}{得|de}{不|bú}{快|kuài}。", "{是|shì}{我|wǒ}{哥哥|gēge}{的|de}，{他|tā}{去年|qùnián}{买|mǎi}{的|de}。", "{对不起|duìbuqǐ}，{我|wǒ}{的|de}{手机|shǒujī}{在|zài}{书包|shūbāo}{里|lǐ}。", "{经常|jīngcháng}{买|mǎi}，{网上|wǎngshang}{的|de}{东西|dōngxi}{便宜|piányi}{一些|yìxiē}。", "{是|shì}13908625741。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0025-1", "stem": "{你|nǐ}{的|de}{手机|shǒujī}{号|hào}{是|shì}{多少|duōshao}？", "answer": 5, "explanation": {"en": "Asked for the phone number, the reply gives a number."}},
+			{"id": "hsk2-match-reply-0025-2", "stem": "{昨天|zuótiān}{晚上|wǎnshang}{我|wǒ}{给|gěi}{你|nǐ}{打|dǎ}{了|le}{两|liǎng}{次|cì}{电话|diànhuà}，{你|nǐ}{怎么|zěnme}{没有|méiyǒu}{听见|tīngjiàn}？", "answer": 3, "explanation": {"en": "The calls were missed because \"手机在书包里\"."}},
+			{"id": "hsk2-match-reply-0025-3", "stem": "{你|nǐ}{在|zài}{网上|wǎngshang}{买|mǎi}{过|guo}{东西|dōngxi}{吗|ma}？", "answer": 4, "explanation": {"en": "Asked about buying online, the reply says \"经常买\"."}},
+			{"id": "hsk2-match-reply-0025-4", "stem": "{这|zhè}{个|gè}{电脑|diànnǎo}{是|shì}{谁|shéi}{的|de}？", "answer": 2, "explanation": {"en": "Asked whose computer it is, the reply says \"是我哥哥的\"."}},
+			{"id": "hsk2-match-reply-0025-5", "stem": "{你|nǐ}{会|huì}{在|zài}{电脑|diànnǎo}{上|shàng}{打|dǎ}{汉字|Hànzì}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked if they can type Chinese characters, the reply says \"会，但是打得不快\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0026",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{不|bù}{能|néng}，{我|wǒ}{包|bāo}{里|lǐ}{有|yǒu}{水|shuǐ}，{给|gěi}{你|nǐ}。", "{开|kāi}{了|le}，{门口|ménkǒu}{那些|nàxiē}{花|huā}{最|zuì}{漂亮|piàoliang}。", "{它|tā}{看见|kànjiàn}{一|yì}{只|zhī}{猫|māo}{了|le}。", "{白色|báisè}{的|de}，{头|tóu}{是|shì}{黑色|hēisè}{的|de}。", "{很|hěn}{少|shǎo}，{一|yì}{年|nián}{只|zhǐ}{下|xià}{一|yì}{两|liǎng}{次|cì}。", "{我|wǒ}{觉得|juéde}{绿色|lǜsè}{最|zuì}{好看|hǎokàn}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0026-1", "stem": "{外面|wàimiàn}{的|de}{花|huā}{开|kāi}{了|le}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked if the flowers are out, the reply says \"开了\"."}},
+			{"id": "hsk2-match-reply-0026-2", "stem": "{那|nà}{只|zhī}{鸟|niǎo}{是|shì}{什么|shénme}{颜色|yánsè}{的|de}？", "answer": 3, "explanation": {"en": "Asked the bird's colour, the reply says \"白色的\"."}},
+			{"id": "hsk2-match-reply-0026-3", "stem": "{你们|nǐmen}{那儿|nàr}{经常|jīngcháng}{下|xià}{雪|xuě}{吗|ma}？", "answer": 4, "explanation": {"en": "Asked how often it snows, the reply says \"一年只下一两次\"."}},
+			{"id": "hsk2-match-reply-0026-4", "stem": "{这儿|zhèr}{的|de}{水|shuǐ}{能|néng}{喝|hē}{吗|ma}？", "answer": 0, "explanation": {"en": "Asked if the water is safe to drink, the reply says \"不能\" and offers their own."}},
+			{"id": "hsk2-match-reply-0026-5", "stem": "{那|nà}{只|zhī}{狗|gǒu}{在|zài}{叫|jiào}{什么|shénme}{呢|ne}？", "answer": 2, "explanation": {"en": "The dog is barking because \"它看见一只猫了\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0027",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{想|xiǎng}{要|yào}{一|yí}{个|gè}{新|xīn}{书包|shūbāo}。", "{晚上|wǎnshang}{大家|dàjiā}{一起|yìqǐ}{唱|chàng}{歌|gē}、{跳舞|tiàowǔ}。", "{谢谢|xièxie}，{你|nǐ}{也|yě}{新|xīn}{年|nián}{快乐|kuàilè}！", "{谢谢|xièxie}！{我|wǒ}{能|néng}{打开|dǎkāi}{看|kàn}{一下|yíxià}{吗|ma}？", "{很|hěn}{多|duō}，{家人|jiārén}{都|dōu}{来|lái}{了|le}，{有|yǒu}{十|shí}{几|jǐ}{个|gè}{人|rén}。", "{没关系|méi guānxi}，{下|xià}{次|cì}{再|zài}{来|lái}{吧|ba}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0027-1", "stem": "{新|xīn}{年|nián}{快乐|kuàilè}！", "answer": 2, "explanation": {"en": "A New Year greeting is returned: \"你也新年快乐\"."}},
+			{"id": "hsk2-match-reply-0027-2", "stem": "{你们|nǐmen}{那儿|nàr}{过年|guònián}{的|de}{时候|shíhou}{有|yǒu}{什么|shénme}{好玩儿|hǎowánr}{的|de}？", "answer": 1, "explanation": {"en": "Asked what is fun at New Year, the reply says \"唱歌、跳舞\"."}},
+			{"id": "hsk2-match-reply-0027-3", "stem": "{明天|míngtiān}{是|shì}{你|nǐ}{的|de}{生日|shēngrì}，{你|nǐ}{想|xiǎng}{要|yào}{什么|shénme}？", "answer": 0, "explanation": {"en": "Asked what birthday present they want, the reply says \"新书包\"."}},
+			{"id": "hsk2-match-reply-0027-4", "stem": "{生日|shēngrì}{快乐|kuàilè}！{这|zhè}{是|shì}{送|sòng}{给|gěi}{你|nǐ}{的|de}。", "answer": 3, "explanation": {"en": "Given a present, the reply asks \"我能打开看一下吗\"."}},
+			{"id": "hsk2-match-reply-0027-5", "stem": "{你们|nǐmen}{家|jiā}{过年|guònián}{人|rén}{多|duō}{吗|ma}？", "answer": 4, "explanation": {"en": "Asked if many people come, the reply says \"很多\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0028",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{还|hái}{没有|méiyǒu}，{他|tā}{明年|míngnián}{上|shàng}{小学|xiǎoxué}。", "{在|zài}{三|sān}{楼|lóu}，{就|jiù}{在|zài}{洗手间|xǐshǒujiān}{旁边|pángbiān}。", "{今天|jīntiān}{不|bú}{去|qù}{了|le}，{我|wǒ}{有点儿|yǒudiǎnr}{累|lèi}。", "{会|huì}，{我|wǒ}{来|lái}{教|jiāo}{你|nǐ}。", "{你|nǐ}{说|shuō}{得|de}{很|hěn}{对|duì}。", "{忘|wàng}{在|zài}{家|jiā}{里|lǐ}{了|le}，{我|wǒ}{跟|gēn}{你|nǐ}{一起|yìqǐ}{看|kàn}，{可以|kěyǐ}{吗|ma}？"],
+		"questions": [
+			{"id": "hsk2-match-reply-0028-1", "stem": "{你|nǐ}{的|de}{汉语|Hànyǔ}{书|shū}{呢|ne}？", "answer": 5, "explanation": {"en": "Asked where the book is, the reply says \"忘在家里了\"."}},
+			{"id": "hsk2-match-reply-0028-2", "stem": "{这|zhè}{个|gè}{题|tí}{你|nǐ}{会|huì}{做|zuò}{吗|ma}？", "answer": 3, "explanation": {"en": "Asked if they can do the question, the reply says \"会\"."}},
+			{"id": "hsk2-match-reply-0028-3", "stem": "{你们|nǐmen}{的|de}{教室|jiàoshì}{在|zài}{几|jǐ}{楼|lóu}？", "answer": 1, "explanation": {"en": "Asked which floor, the reply says \"在三楼\"."}},
+			{"id": "hsk2-match-reply-0028-4", "stem": "{下课|xiàkè}{了|le}，{我们|wǒmen}{去|qù}{打|dǎ}{篮球|lánqiú}{吧|ba}。", "answer": 2, "explanation": {"en": "Invited to play basketball, the reply declines: \"我有点儿累\"."}},
+			{"id": "hsk2-match-reply-0028-5", "stem": "{你|nǐ}{弟弟|dìdi}{上|shàng}{小学|xiǎoxué}{了|le}{吗|ma}？", "answer": 0, "explanation": {"en": "Asked if the brother is in primary school, the reply says \"还没有\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0029",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{想|xiǎng}{在|zài}{医院|yīyuàn}{工作|gōngzuò}，{做|zuò}{医生|yīshēng}。", "{公司|gōngsī}{离|lí}{我|wǒ}{家|jiā}{不|bù}{远|yuǎn}。", "{八|bā}{点|diǎn}，{但是|dànshì}{我|wǒ}{七|qī}{点|diǎn}{就|jiù}{要|yào}{出门|chūmén}。", "{还|hái}{可以|kěyǐ}，{星期|xīngqī}{六|liù}{和|hé}{星期天|xīngqītiān}{不|bú}{上班|shàngbān}。", "{昨天|zuótiān}{工作|gōngzuò}{到|dào}{很|hěn}{晚|wǎn}，{只|zhǐ}{睡|shuì}{了|le}{四|sì}{个|gè}{小时|xiǎoshí}。", "{他|tā}{是|shì}{开|kāi}{出租车|chūzūchē}{的|de}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0029-1", "stem": "{你|nǐ}{明天|míngtiān}{几|jǐ}{点|diǎn}{上班|shàngbān}？", "answer": 2, "explanation": {"en": "Asked when work starts, the reply gives a time: \"八点\"."}},
+			{"id": "hsk2-match-reply-0029-2", "stem": "{你|nǐ}{的|de}{工作|gōngzuò}{忙|máng}{不|bù}{忙|máng}？", "answer": 3, "explanation": {"en": "Asked if the job is busy, the reply says \"还可以\"."}},
+			{"id": "hsk2-match-reply-0029-3", "stem": "{你|nǐ}{想|xiǎng}{做|zuò}{什么|shénme}{工作|gōngzuò}？", "answer": 0, "explanation": {"en": "Asked what job they want, the reply says \"做医生\"."}},
+			{"id": "hsk2-match-reply-0029-4", "stem": "{你|nǐ}{爸爸|bàba}{是|shì}{做|zuò}{什么|shénme}{工作|gōngzuò}{的|de}？", "answer": 5, "explanation": {"en": "Asked about the father's job, the reply uses \"他\": \"开出租车的\"."}},
+			{"id": "hsk2-match-reply-0029-5", "stem": "{你|nǐ}{怎么|zěnme}{这么|zhème}{累|lèi}？", "answer": 4, "explanation": {"en": "Tiredness is explained by \"只睡了四个小时\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0030",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{一|yí}{个|gè}{中国|Zhōngguó}{电影|diànyǐng}，{很|hěn}{有意思|yǒu yìsi}。", "{不|bù}{能|néng}，{我|wǒ}{也|yě}{想|xiǎng}{上网|shàngwǎng}{呢|ne}。", "{我|wǒ}{不|bù}{喜欢|xǐhuan}{看|kàn}{电视|diànshì}。", "{不|bù}{喜欢|xǐhuan}，{手机|shǒujī}{上|shàng}{的|de}{字|zì}{太|tài}{小|xiǎo}{了|le}。", "{在|zài}{桌子|zhuōzi}{上|shàng}，{我|wǒ}{去|qù}{给|gěi}{你|nǐ}{拿|ná}。", "{我|wǒ}{是|shì}{在|zài}{网上|wǎngshang}{买|mǎi}{的|de}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0030-1", "stem": "{你|nǐ}{在|zài}{电脑|diànnǎo}{上|shàng}{看|kàn}{什么|shénme}{呢|ne}？", "answer": 0, "explanation": {"en": "Asked what they are watching, the reply says \"一个中国电影\"."}},
+			{"id": "hsk2-match-reply-0030-2", "stem": "{你|nǐ}{的|de}{手机|shǒujī}{呢|ne}？", "answer": 4, "explanation": {"en": "Asked where the phone is, the reply says \"在桌子上\"."}},
+			{"id": "hsk2-match-reply-0030-3", "stem": "{你|nǐ}{喜欢|xǐhuan}{在|zài}{手机|shǒujī}{上|shàng}{看|kàn}{书|shū}{吗|ma}？", "answer": 3, "explanation": {"en": "Asked about reading on the phone, the reply says \"字太小了\"."}},
+			{"id": "hsk2-match-reply-0030-4", "stem": "{这儿|zhèr}{能|néng}{上网|shàngwǎng}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked if there is internet here, the reply says \"不能\" and that they want to go online too."}},
+			{"id": "hsk2-match-reply-0030-5", "stem": "{你|nǐ}{的|de}{火车|huǒchē}{票|piào}{是|shì}{在|zài}{哪儿|nǎr}{买|mǎi}{的|de}？", "answer": 5, "explanation": {"en": "Asked where the ticket was bought, the reply says \"在网上买的\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0031",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{能|néng}，{但是|dànshì}{要|yào}{考试|kǎoshì}。", "{很|hěn}{多|duō}，{有|yǒu}{两|liǎng}{千|qiān}{多|duō}{个|gè}。", "{不|bú}{太|tài}{喜欢|xǐhuan}，{大家|dàjiā}{都|dōu}{喝|hē}{咖啡|kāfēi}。", "{很|hěn}{多|duō}{都|dōu}{有|yǒu}，{我|wǒ}{儿子|érzi}{八|bā}{岁|suì}{就|jiù}{有|yǒu}{了|le}。", "{我|wǒ}{是|shì}{去年|qùnián}{来|lái}{中国|Zhōngguó}{的|de}。", "{很|hěn}{晚|wǎn}，{大家|dàjiā}{都|dōu}{是|shì}{八|bā}{点|diǎn}{后|hòu}{吃|chī}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0031-1", "stem": "{你们|nǐmen}{那儿|nàr}{的|de}{人|rén}{几|jǐ}{点|diǎn}{吃|chī}{晚饭|wǎnfàn}？", "answer": 5, "explanation": {"en": "Asked when people eat dinner, the reply says \"八点后\"."}},
+			{"id": "hsk2-match-reply-0031-2", "stem": "{你们|nǐmen}{那儿|nàr}{的|de}{人|rén}{喜欢|xǐhuan}{喝|hē}{茶|chá}{吗|ma}？", "answer": 2, "explanation": {"en": "Asked about drinking tea, the reply says \"不太喜欢\"."}},
+			{"id": "hsk2-match-reply-0031-3", "stem": "{外国|wàiguó}{人|rén}{能|néng}{在|zài}{中国|Zhōngguó}{开车|kāichē}{吗|ma}？", "answer": 0, "explanation": {"en": "Asked if foreigners may drive, the reply says \"能，但是要考试\"."}},
+			{"id": "hsk2-match-reply-0031-4", "stem": "{现在|xiànzài}{的|de}{孩子|háizi}{是|shì}{不|bú}{是|shì}{都|dōu}{有|yǒu}{手机|shǒujī}？", "answer": 3, "explanation": {"en": "Asked if children have phones, the reply says \"很多都有\"."}},
+			{"id": "hsk2-match-reply-0031-5", "stem": "{你们|nǐmen}{学校|xuéxiào}{的|de}{外国|wàiguó}{学生|xuéshēng}{多|duō}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked about foreign students, the reply says \"有两千多个\"."}}
+		]
+	},
+	{
+		"id": "hsk2-match-reply-0032",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["{我|wǒ}{在|zài}{门口|ménkǒu}{等|děng}{你|nǐ}。", "{没有|méiyǒu}，{我|wǒ}{还|hái}{没有|méiyǒu}{出|chū}{过|guo}{国|guó}。", "{都|dōu}{是|shì}{给|gěi}{家人|jiārén}{买|mǎi}{的|de}。", "{下午|xiàwǔ}{三|sān}{点|diǎn}{十|shí}{分|fēn}{的|de}，{现在|xiànzài}{去|qù}{机场|jīchǎng}{还|hái}{早|zǎo}。", "{在|zài}{我|wǒ}{手机|shǒujī}{里|lǐ}，{你|nǐ}{看|kàn}。", "{对不起|duìbuqǐ}，{这儿|zhèr}{有|yǒu}{人|rén}{了|le}。"],
+		"questions": [
+			{"id": "hsk2-match-reply-0032-1", "stem": "{你们|nǐmen}{坐|zuò}{几|jǐ}{点|diǎn}{的|de}{飞机|fēijī}？", "answer": 3, "explanation": {"en": "Asked the flight time, the reply says \"下午三点十分的\"."}},
+			{"id": "hsk2-match-reply-0032-2", "stem": "{你|nǐ}{的|de}{票|piào}{呢|ne}？", "answer": 4, "explanation": {"en": "Asked where the ticket is, the reply says \"在我手机里\"."}},
+			{"id": "hsk2-match-reply-0032-3", "stem": "{请问|qǐngwèn}，{这儿|zhèr}{可以|kěyǐ}{坐|zuò}{吗|ma}？", "answer": 5, "explanation": {"en": "Asked if the seat is free, the reply says \"这儿有人了\"."}},
+			{"id": "hsk2-match-reply-0032-4", "stem": "{你|nǐ}{怎么|zěnme}{拿|ná}{了|le}{这么|zhème}{多|duō}{东西|dōngxi}？", "answer": 2, "explanation": {"en": "Asked why they carry so much, the reply says \"都是给家人买的\"."}},
+			{"id": "hsk2-match-reply-0032-5", "stem": "{你|nǐ}{出国|chūguó}{旅游|lǚyóu}{过|guo}{吗|ma}？", "answer": 1, "explanation": {"en": "Asked if they have travelled abroad, the reply says \"还没有出过国\"."}}
+		]
+	}
+]

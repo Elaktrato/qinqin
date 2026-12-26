@@ -3,8 +3,8 @@ name = "qinqin-speech"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
-license = "MIT"
-description = "qinqin's speech sidecar: jpreprocess NJD and Kokoro synthesis through ONNX Runtime, over stdin/stdout"
+license = "AGPL-3.0-or-later"
+description = "qinqin's speech sidecar: jpreprocess NJD, espeak-ng phonemes, and Kokoro and Piper synthesis through ONNX Runtime, over stdin/stdout"
 publish = false
 
 [[bin]]

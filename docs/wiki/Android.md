@@ -40,7 +40,7 @@ A new phone: Android's backup and device-to-device transfer do not copy the app'
 
 ## Server address
 
-The first screen ("Welcome to qinqin") asks for your server's address; it speaks English, German, Spanish, Croatian, Japanese or Simplified Chinese, following the phone's language. Type the address the way you would in a browser:
+The first screen ("Welcome to qinqin") asks for your server's address; it speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay or Simplified Chinese, following the phone's language. Type the address the way you would in a browser:
 
 - `qinqin.example.org` becomes `https://qinqin.example.org`. A pasted page address (`https://qinqin.example.org/study`) keeps only the server part: qinqin lives at the root of its address.
 - **https is required.** Plain `http://` is accepted only for addresses on your own network (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`, `localhost`, `*.local`, a bare name such as `nas`, IPv6 `fd..`/`fe80..`/`::1`), with a visible warning: anyone on that network can read what you send. On the Android emulator, the host computer is `http://10.0.2.2:PORT`.
@@ -71,6 +71,7 @@ Everything below is the same web app; the app only lends it the phone's parts. I
 - **Photos for the journal and the photo lookup.** **Take a photo** opens your camera app; **Choose a photo** opens the system picker (the journal's photo to entry and Search's [look up from a photo](Searching-and-entries#look-up-from-a-photo), #467). The app has no camera permission of its own: the camera app takes the picture. The web app still shrinks big photos before uploading.
 - **Saving backups.** **Download** in Settings → Account → Your data (and the server backup, and the recovery codes) opens Android's save screen: pick the folder (Downloads is the usual one) and confirm. Cancel there and nothing is saved. A very large backup is held in memory while it is saved; on a phone with little memory prefer downloading it on a computer.
 - **Share.** Entry pages and example sentences have a **Share** button (the system share sheet; a browser uses its own share or copies the text). An entry shares its word and first reading only, no dictionary text. Going the other way: **Share** from another app to qinqin, or select a text anywhere and choose **Look up in qinqin**: the lookup opens with that text (up to 200 characters, plain text). If you are not signed in yet it waits until you are.
+- **Printing and PDFs.** **Print or save as PDF** (the [printable sheets](Flashcards-decks-limits-vacation#printable-sheets) and the practice exam report) opens Android's print screen: pick a printer, or **Save as PDF** and a folder. This needs the app version that has it: an older app cannot print, since Android's web view ignores the browser's print button, and Print says so.
 - **Screen stays on** while a study session runs, and may sleep again at the end of the session or when you leave it.
 - **Vibration on grading** (Settings → Study → More study options → Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
 

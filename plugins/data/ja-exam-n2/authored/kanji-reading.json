@@ -1,0 +1,1842 @@
+[
+	{
+		"id": "n2-kanji-reading-0001",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会議では、遠慮せずに__率直__な意見を言ってください。",
+		"choices": [
+			"そちょく",
+			"そっちょく",
+			"そうちょく",
+			"りっちょく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "率直 is read そっちょく: frank, straightforward. 率 is そつ (with the small っ here) in this word; りつ is its reading in words such as 確率 (かくりつ), not in 率直. そうちょく and そちょく drop the っ or add a long vowel and are not readings of the word.",
+			"ja": "「率直」は「そっちょく」と読み、思っていることを飾らずにそのまま表すことである。「率」は「確率（かくりつ）」では「りつ」と読むが、この語では「そっ」となる。「そうちょく」「そちょく」は音をのばしたり「っ」を落としたりしたもので、正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "率直",
+				"reading": "そっちょく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0002",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "駅前の再開発に合わせて、商店街は営業時間を__拡大__することにした。",
+		"choices": [
+			"かいだい",
+			"こうだい",
+			"かくたい",
+			"かくだい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "拡大 is read かくだい: to expand, enlarge. 大 is voiced だい here, so かくたい is wrong. こうだい is 広大 (vast), a different word; 拡 is never read こう or かい.",
+			"ja": "「拡大」は「かくだい」と読み、規模や範囲を広げることを表す。「大」はこの語では濁って「だい」となるので、「かくたい」は誤り。「こうだい」は「広大」と書く別の語で、「拡」を「こう」「かい」と読むことはない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拡大",
+				"reading": "かくだい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0003",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この本屋では、新刊だけでなく古い雑誌も__扱って__いる。",
+		"choices": [
+			"あつかって",
+			"あきなって",
+			"あらそって",
+			"あやつって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "扱う is read あつかう: here, to deal in or stock goods. あやつる is 操る (to operate, manipulate), あきなう is 商う (to trade) and あらそう is 争う (to compete); 商う is close in meaning, but none of them is a reading of 扱.",
+			"ja": "「扱う」は「あつかう」と読み、ここでは商品として売っていることを表す。「あやつる」は「操る」、「あきなう」は「商う」、「あらそう」は「争う」と書く。「商う」は意味が近いが、「扱」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "扱う",
+				"reading": "あつかう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0004",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "日本は多くの国と__貿易__を行い、原料を輸入している。",
+		"choices": [
+			"ぼうえき",
+			"ぼえき",
+			"ぼうい",
+			"ぼうやく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "貿易 is read ぼうえき: foreign trade. 貿 has a long vowel (ぼう), so ぼえき is wrong. 易 is read い in words like 容易 (ようい) and やく is 訳 or 役; in 貿易 it is only えき.",
+			"ja": "「貿易」は「ぼうえき」と読み、外国と品物を売り買いすることである。「貿」は「ぼう」とのばすので、「ぼえき」は誤り。「易」は「容易（ようい）」では「い」と読むが、「貿易」では「えき」である。「やく」は「訳」や「役」の読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "貿易",
+				"reading": "ぼうえき"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0005",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "三時間歩き続けて、やっと山の__頂上__に着いた。",
+		"choices": [
+			"ちょうしょう",
+			"ちょじょう",
+			"ちょうじょう",
+			"ちょうじょ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "頂上 is read ちょうじょう: the summit. Both parts have a long vowel (ちょう and じょう) and 上 is voiced here. The other choices shorten a vowel or drop the voicing and are not readings of the word.",
+			"ja": "「頂上」は「ちょうじょう」と読み、山などのいちばん高いところを表す。「頂」も「上」も「ょう」とのばし、「上」はここでは濁って「じょう」となる。ほかの選択肢は音を短くしたり濁点を落としたりしたもので、正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頂上",
+				"reading": "ちょうじょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0006",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜遅くに大きな音で音楽を流すと、近所の人に__迷惑__がかかる。",
+		"choices": [
+			"まいわく",
+			"めいこく",
+			"めわく",
+			"めいわく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "迷惑 is read めいわく: trouble or annoyance caused to others. 迷 is めい here; まい is its reading only in a few words such as 迷子 (まいご), and めわく drops the い. 惑 is わく, never こく.",
+			"ja": "「迷惑」は「めいわく」と読み、他人にいやな思いをさせることを表す。「迷」を「まい」と読むのは「迷子（まいご）」などに限られ、「めわく」は「い」が抜けている。「惑」は「わく」と読み、「こく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "迷惑",
+				"reading": "めいわく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0007",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "道で財布を拾ったので、すぐに交番に__届けた__。",
+		"choices": [
+			"とどめた",
+			"とどけた",
+			"とがめた",
+			"とだえた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "届ける is read とどける: to hand something in, to deliver. とどめる is 留める or 止める (to keep, stop), とがめる is 咎める (to blame) and とだえる is 途絶える (to break off); they sound alike but are other verbs.",
+			"ja": "「届ける」は「とどける」と読み、物を相手のところへ持っていって渡すことである。「とどめる」は「留める・止める」、「とがめる」は「咎める」、「とだえる」は「途絶える」と書く別の動詞で、「届」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "届ける",
+				"reading": "とどける"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0008",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この先は道が__険しい__ので、歩きやすい靴で来てください。",
+		"choices": [
+			"きびしい",
+			"けわしい",
+			"けばしい",
+			"せわしい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "険しい is read けわしい: steep and hard to climb. きびしい is 厳しい (strict, severe) and せわしい is 忙しい (busy); けばしい is not a word. None of them is a reading of 険.",
+			"ja": "「険しい」は「けわしい」と読み、山や道が急で進みにくいようすを表す。「きびしい」は「厳しい」、「せわしい」は「忙しい」と書く別の語で、「けばしい」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "険しい",
+				"reading": "けわしい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0009",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "子どものころに見た映画の__恐怖__を、今でも覚えている。",
+		"choices": [
+			"きょうふ",
+			"きょふ",
+			"きょうぶ",
+			"こうふ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "恐怖 is read きょうふ: fear, terror. 恐 is きょう with a long vowel, so きょふ is wrong, and 怖 is ふ, not voiced ぶ. こうふ is not a reading of 恐; it sounds like 公布 (promulgation) or 交付 (issue).",
+			"ja": "「恐怖」は「きょうふ」と読み、ひどくこわいと感じる気持ちである。「恐」は「きょう」とのばすので「きょふ」は誤り。「怖」は「ふ」で、濁って「ぶ」とはならない。「こうふ」は「公布」や「交付」と同じ音で、「恐怖」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "恐怖",
+				"reading": "きょうふ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0010",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜あまり眠れなかったので、昼休みの昼寝で睡眠不足を__補う__。",
+		"choices": [
+			"うしなう",
+			"つぐなう",
+			"おぎなう",
+			"おこなう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "補う is read おぎなう: to make up for what is lacking. おこなう is 行う (to carry out), うしなう is 失う (to lose) and つぐなう is 償う (to make amends); all end in -なう like 補う, but none is its reading.",
+			"ja": "「補う」は「おぎなう」と読み、足りないところを満たすことである。「おこなう」は「行う」、「うしなう」は「失う」、「つぐなう」は「償う」と書く。どれも「〜なう」で終わる似た形だが、「補」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "補う",
+				"reading": "おぎなう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0011",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "旅行中は、駅に近いホテルに三日間__宿泊__する予定だ。",
+		"choices": [
+			"しゅくはく",
+			"しゅっぱく",
+			"すくはく",
+			"しゅくばく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "宿泊 is read しゅくはく: to stay the night at a hotel or inn. 泊 keeps its unvoiced はく here, and 宿 is しゅく, not shortened to しゅっ or read すく. Compare 一泊 (いっぱく), where 泊 does change.",
+			"ja": "「宿泊」は「しゅくはく」と読み、ホテルや旅館に泊まることである。この語では「泊」は「はく」のままで、「ばく」や「ぱく」にはならない。「一泊（いっぱく）」とは違うので注意する。「宿」は「しゅく」で、「すく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "宿泊",
+				"reading": "しゅくはく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0012",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "売り上げが落ちたため、来年度は広告の予算を__削る__ことになった。",
+		"choices": [
+			"こする",
+			"はぶく",
+			"けずる",
+			"へらす"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "削る is read けずる: to cut down (a budget), literally to shave off. へらす is 減らす (to reduce) and はぶく is 省く (to leave out); both are close in meaning but are written with other kanji. こする is 擦る (to rub).",
+			"ja": "「削る」は「けずる」と読み、ここでは予算などを減らすことを表す。「へらす」は「減らす」、「はぶく」は「省く」と書き、意味は近いが「削」の読み方ではない。「こする」は「擦る」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "削る",
+				"reading": "けずる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0013",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "その病院は、遠くの町から来る__患者__も多い。",
+		"choices": [
+			"かんじゃ",
+			"けんじゃ",
+			"かんしゃ",
+			"かんじゅ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "患者 is read かんじゃ: a patient. 者 is voiced じゃ in this word; かんしゃ is 感謝 (thanks), a different word. 患 is かん, never けん (けんじゃ is 賢者, a wise man).",
+			"ja": "「患者」は「かんじゃ」と読み、病気やけがで治療を受ける人である。この語では「者」は濁って「じゃ」となる。「かんしゃ」は「感謝」、「けんじゃ」は「賢者」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "患者",
+				"reading": "かんじゃ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0014",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "年を取ったせいか、急に話しかけられても反応が__鈍く__なった。",
+		"choices": [
+			"にぶく",
+			"にがく",
+			"しぶく",
+			"もろく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "鈍い is read にぶい: slow to react, dull. しぶい is 渋い (astringent, sober), にがい is 苦い (bitter) and もろい is 脆い (fragile). They are adjectives of the same shape, but none is a reading of 鈍.",
+			"ja": "「鈍い」は「にぶい」と読み、動きや反応がおそいようすを表す。「しぶい」は「渋い」、「にがい」は「苦い」、「もろい」は「脆い」と書く。形の似た形容詞だが、「鈍」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "鈍い",
+				"reading": "にぶい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0015",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "今回の試験の__範囲__は、教科書の三章から五章までです。",
+		"choices": [
+			"はんえい",
+			"はんい",
+			"ばんい",
+			"はんいん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "範囲 is read はんい: range, scope. 範 is unvoiced はん, so ばんい is wrong. はんえい is 反映 (reflection) and はんいん adds a sound that is not there; neither is a reading of 範囲.",
+			"ja": "「範囲」は「はんい」と読み、ある決まった広さや区切りを表す。「範」は濁らず「はん」と読むので、「ばんい」は誤り。「はんえい」は「反映」と書く別の語で、「はんいん」は余分な音が入っている。"
+		},
+		"tests": {
+			"word": {
+				"form": "範囲",
+				"reading": "はんい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0016",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "説明会の日時は、一階の__掲示__板でお知らせします。",
+		"choices": [
+			"けじ",
+			"けいじ",
+			"けいし",
+			"かいじ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "掲示 is read けいじ: a posted notice (掲示板, notice board). 示 is voiced じ here, so けいし is wrong; 掲 is けい with a long vowel, so けじ is wrong, and it is never かい.",
+			"ja": "「掲示」は「けいじ」と読み、人に知らせるために紙などをはり出すことである。「示」はここでは「じ」と濁るので「けいし」は誤り。「掲」は「けい」とのばすので「けじ」は誤りで、「かい」とも読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "掲示",
+				"reading": "けいじ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0017",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "パソコンを長時間使うときは、__姿勢__に気をつけたほうがいい。",
+		"choices": [
+			"しせい",
+			"しせつ",
+			"しぜい",
+			"しんせい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "姿勢 is read しせい: posture. 勢 is unvoiced せい here; ぜい appears in words like 大勢 (おおぜい), not in 姿勢. しせつ is 施設 (facility) and しんせい is 申請 (application); they sound similar but are different words.",
+			"ja": "「姿勢」は「しせい」と読み、体の構えや形を表す。「勢」は「大勢（おおぜい）」では「ぜい」と濁るが、「姿勢」では濁らない。「しせつ」は「施設」、「しんせい」は「申請」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "姿勢",
+				"reading": "しせい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0018",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "昨日干した洗濯物が、まだ少し__湿って__いる。",
+		"choices": [
+			"しぼって",
+			"ぬめって",
+			"しまって",
+			"しめって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "湿る is read しめる: to become damp. しぼる is 絞る (to wring), しまる is 閉まる or 締まる (to close, tighten) and ぬめる is to be slimy; none of them is a reading of 湿.",
+			"ja": "「湿る」は「しめる」と読み、水気を含んで少しぬれた状態になることである。「しぼる」は「絞る」、「しまる」は「閉まる・締まる」と書き、「ぬめる」はぬるぬるすることで、いずれも「湿」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "湿る",
+				"reading": "しめる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0019",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会社までは、__往復__で二時間ぐらいかかる。",
+		"choices": [
+			"おふく",
+			"おうふく",
+			"おうぶく",
+			"ようふく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "往復 is read おうふく: there and back, a round trip. 往 has a long vowel (おう), so おふく is wrong, and 復 stays unvoiced ふく. ようふく is 洋服 (clothes), a different word.",
+			"ja": "「往復」は「おうふく」と読み、行って帰ってくることを表す。「往」は「おう」とのばすので「おふく」は誤りで、「復」は濁らず「ふく」である。「ようふく」は「洋服」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "往復",
+				"reading": "おうふく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0020",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "一人暮らしを始めてから、食事の栄養が__偏らない__ように気をつけている。",
+		"choices": [
+			"かさならない",
+			"かたむかない",
+			"かたまらない",
+			"かたよらない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "偏る is read かたよる: to be one-sided, unbalanced. かたむく is 傾く (to lean), かさなる is 重なる (to overlap) and かたまる is 固まる (to harden). 傾く is close in meaning, but it is not a reading of 偏.",
+			"ja": "「偏る」は「かたよる」と読み、一方にばかり寄ってつり合いがとれないことを表す。「かたむく」は「傾く」、「かさなる」は「重なる」、「かたまる」は「固まる」と書く。「傾く」は意味が近いが、「偏」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "偏る",
+				"reading": "かたよる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0021",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "予定が変わっても、彼女はいつも__柔軟__に対応してくれる。",
+		"choices": [
+			"にゅうなん",
+			"じゅうれん",
+			"じゅうなん",
+			"じゅなん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "柔軟 is read じゅうなん: flexible. 柔 is じゅう with a long vowel; じゅなん is 受難 (suffering), a different word. 柔 is read にゅう only in a few words such as 柔和 (にゅうわ), not in 柔軟, and 軟 is なん, never れん.",
+			"ja": "「柔軟」は「じゅうなん」と読み、その場に合わせて考えややり方を変えられるようすを表す。「柔」は「じゅう」とのばし、「じゅなん」は「受難」と書く別の語である。「柔」を「にゅう」と読むのは「柔和（にゅうわ）」など一部の語だけで、「軟」を「れん」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "柔軟",
+				"reading": "じゅうなん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0022",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この川が、昔から二つの村の__境__になっている。",
+		"choices": [
+			"さかき",
+			"さかえ",
+			"さかい",
+			"はざま"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "境 is read さかい on its own: a border, a dividing line. さかえ is 栄え (prosperity), さかき is 榊 (a sacred tree) and はざま is 狭間 (a narrow gap); none of them is a reading of 境.",
+			"ja": "「境」は一字で「さかい」と読み、土地と土地の区切りを表す。「さかえ」は「栄え」、「さかき」は「榊」、「はざま」は「狭間」と書き、いずれも「境」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "境",
+				"reading": "さかい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0023",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "今年の祭りは、去年よりずっと__規模__が大きい。",
+		"choices": [
+			"きぼう",
+			"きぼく",
+			"きも",
+			"きぼ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "規模 is read きぼ: scale, size. 模 is a short ぼ here; きぼう is 希望 (hope), a different word. 模 is read も in 模様 (もよう), but not in 規模, and きぼく is not a word.",
+			"ja": "「規模」は「きぼ」と読み、物事の大きさや広がりを表す。「模」はここでは「ぼ」と短く読み、「きぼう」は「希望」と書く別の語である。「模様（もよう）」では「も」と読むが、「規模」では「も」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "規模",
+				"reading": "きぼ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0024",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "時間がないので、細かい説明は__省略__させていただきます。",
+		"choices": [
+			"せいりゃく",
+			"しょうりゃく",
+			"しょりゃく",
+			"しょうらく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "省略 is read しょうりゃく: to omit, leave out. 省 is せい in 反省 (はんせい), but in 省略 it is しょう with a long vowel, so せいりゃく and しょりゃく are wrong. 略 is りゃく, not らく.",
+			"ja": "「省略」は「しょうりゃく」と読み、一部を省くことである。「省」は「反省（はんせい）」では「せい」と読むが、この語では「しょう」とのばすので、「せいりゃく」「しょりゃく」は誤り。「略」は「りゃく」で、「らく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "省略",
+				"reading": "しょうりゃく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0025",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "家族みんなで、祖母の八十歳の誕生日を__祝った__。",
+		"choices": [
+			"いわった",
+			"いたった",
+			"いかった",
+			"いのった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "祝う is read いわう: to celebrate. いのる is 祈る (to pray), いかる is 怒る (to get angry) and いたる is 至る (to reach); 祈る looks similar in the kanji (示 radical) but is a different verb.",
+			"ja": "「祝う」は「いわう」と読み、めでたいことを喜ぶことである。「いのる」は「祈る」、「いかる」は「怒る」、「いたる」は「至る」と書く。「祈」は「祝」と形が似ているが、別の動詞である。"
+		},
+		"tests": {
+			"word": {
+				"form": "祝う",
+				"reading": "いわう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0026",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "このジュースは味が濃いので、水で__薄めて__から飲んでください。",
+		"choices": [
+			"すすめて",
+			"ゆるめて",
+			"うすめて",
+			"うめて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "薄める is read うすめる: to dilute, make weaker. うめる is 埋める (to bury, fill in), ゆるめる is 緩める (to loosen) and すすめる is 進める or 勧める (to advance, recommend); none is a reading of 薄.",
+			"ja": "「薄める」は「うすめる」と読み、水などを加えて味や濃さを弱くすることである。「うめる」は「埋める」、「ゆるめる」は「緩める」、「すすめる」は「進める・勧める」と書き、いずれも「薄」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "薄める",
+				"reading": "うすめる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0027",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "借りた本は、二週間以内に図書館に__返却__してください。",
+		"choices": [
+			"へんきゃく",
+			"へんかく",
+			"へんぎゃく",
+			"へんきょく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "返却 is read へんきゃく: returning something borrowed. 却 is きゃく, unvoiced. へんかく is 変革 (reform), and へんぎゃく and へんきょく change the sound of 却; they are not readings of the word.",
+			"ja": "「返却」は「へんきゃく」と読み、借りた物を返すことである。「却」は濁らない「きゃく」である。「へんかく」は「変革」と書く別の語で、「へんぎゃく」「へんきょく」は「却」の音を変えたもので正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "返却",
+				"reading": "へんきゃく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0028",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "スマートフォンの__普及__によって、人々の生活は大きく変わった。",
+		"choices": [
+			"ふきゅう",
+			"ふぎゅう",
+			"ふっきゅう",
+			"ふうきゅう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "普及 is read ふきゅう: spreading into general use. 普 is a short ふ, with no long vowel and no small っ, and 及 is unvoiced きゅう. ふっきゅう sounds like 復旧 (restoration), a different word.",
+			"ja": "「普及」は「ふきゅう」と読み、広く世の中に行き渡ることである。「普」は「ふ」と短く読み、のばしたり「っ」を入れたりしない。「及」は濁らず「きゅう」である。「ふっきゅう」は「復旧」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "普及",
+				"reading": "ふきゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0029",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "私の不注意で、友達に__余計__な心配をかけてしまった。",
+		"choices": [
+			"よげい",
+			"よかい",
+			"よけ",
+			"よけい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "余計 is read よけい: unnecessary, more than needed. 計 is けい with a long vowel and unvoiced, so よけ and よげい are wrong; it is never read かい (that is 会 or 界).",
+			"ja": "「余計」は「よけい」と読み、必要以上で、なくてもよいようすを表す。「計」は「けい」とのばし、濁らないので、「よけ」「よげい」は誤り。「かい」は「会」や「界」の読み方で、「計」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "余計",
+				"reading": "よけい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0030",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "連休の初日は、高速道路で長い__渋滞__が起きた。",
+		"choices": [
+			"じゅうてい",
+			"じゅたい",
+			"じゅうたい",
+			"しゅうたい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "渋滞 is read じゅうたい: a traffic jam. 渋 is じゅう: voiced and long, so じゅたい and しゅうたい are wrong. 滞 is たい, never てい. じゅたい also sounds like 受胎 (conception), a different word.",
+			"ja": "「渋滞」は「じゅうたい」と読み、道路が車で混んで進まないことである。「渋」は濁って「じゅう」とのばすので、「じゅたい」「しゅうたい」は誤り。「滞」は「たい」と読み、「てい」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "渋滞",
+				"reading": "じゅうたい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0031",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "二つの色は似ているが、よく見ると__微妙__に違う。",
+		"choices": [
+			"びしょう",
+			"みみょう",
+			"びみょ",
+			"びみょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "微妙 is read びみょう: subtle, slight. 微 is び, not み, and 妙 is みょう with a long vowel, so びみょ is wrong. びしょう is 微笑 (a faint smile), which shares the first kanji but is another word.",
+			"ja": "「微妙」は「びみょう」と読み、はっきり言い表せないほどわずかなようすを表す。「微」は「び」で「み」ではなく、「妙」は「みょう」とのばすので「びみょ」は誤り。「びしょう」は「微笑」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "微妙",
+				"reading": "びみょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0032",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "最近の若者は、新聞よりネットでニュースを読む__傾向__がある。",
+		"choices": [
+			"けこう",
+			"かいこう",
+			"けいこう",
+			"けいきょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "傾向 is read けいこう: a tendency. 向 is こう; きょう is not one of its readings (けいきょう sounds like 景況, business conditions). 傾 is けい with a long vowel, so けこう is wrong, and it is never かい.",
+			"ja": "「傾向」は「けいこう」と読み、物事がある方向に向かいやすいことを表す。「向」は「こう」と読み、「きょう」とは読まない。「傾」は「けい」とのばすので「けこう」は誤りで、「かい」とも読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "傾向",
+				"reading": "けいこう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0033",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ホテルに着いたが、チェックインまで時間があったので、荷物をフロントに__預けた__。",
+		"choices": [
+			"あびせた",
+			"たすけた",
+			"あずけた",
+			"さずけた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "預ける is read あずける: to leave something in someone's care. さずける is 授ける (to grant), たすける is 助ける (to help) and あびせる is 浴びせる (to pour on); they rhyme with or resemble あずける but are other verbs.",
+			"ja": "「預ける」は「あずける」と読み、物を人に渡して保管してもらうことである。「さずける」は「授ける」、「たすける」は「助ける」、「あびせる」は「浴びせる」と書く。音は似ているが、「預」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "預ける",
+				"reading": "あずける"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0034",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "このかばんは__頑丈__に作られているので、重い物を入れても大丈夫だ。",
+		"choices": [
+			"がんしょう",
+			"かんじょう",
+			"がんじょ",
+			"がんじょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "頑丈 is read がんじょう: sturdy, strongly built. 頑 is voiced がん and 丈 is じょう, voiced and long. かんじょう is 感情 or 勘定, different words, and がんしょう and がんじょ change the sound of 丈.",
+			"ja": "「頑丈」は「がんじょう」と読み、しっかりしていてこわれにくいようすを表す。「頑」は濁って「がん」、「丈」は濁ってのばす「じょう」である。「かんじょう」は「感情」や「勘定」と書く別の語で、「がんしょう」「がんじょ」は「丈」の音を変えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "頑丈",
+				"reading": "がんじょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0035",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "事故が起きたときこそ、__冷静__に行動することが大切だ。",
+		"choices": [
+			"れいぜい",
+			"れいせい",
+			"りょうせい",
+			"れいじょう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "冷静 is read れいせい: calm, composed. 静 is じょう only in a few words such as 静脈 (じょうみゃく), and it is not voiced to ぜい here. 冷 is れい; りょう is the reading of the look-alike 涼, not of 冷.",
+			"ja": "「冷静」は「れいせい」と読み、落ち着いていて感情に左右されないようすを表す。「静」を「じょう」と読むのは「静脈（じょうみゃく）」など一部の語だけで、ここでは「ぜい」と濁ることもない。「冷」は「れい」で、「りょう」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷静",
+				"reading": "れいせい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0036",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "お湯で洗ったら、お気に入りのセーターが__縮んで__しまった。",
+		"choices": [
+			"からんで",
+			"ちじんで",
+			"しぼんで",
+			"ちぢんで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "縮む is read ちぢむ and written in kana with ぢ, not じ, because the second sound is a voiced ち. しぼむ is 萎む (to wither, deflate) and からむ is 絡む (to get tangled); both are other verbs.",
+			"ja": "「縮む」は「ちぢむ」と読み、かなでは「じ」ではなく「ぢ」と書く。「しぼむ」は「萎む」、「からむ」は「絡む」と書く別の動詞で、「縮」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "縮む",
+				"reading": "ちぢむ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0037",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "お客様のご予約内容を__拝見__してもよろしいでしょうか。",
+		"choices": [
+			"ばいけん",
+			"はいけん",
+			"はいみ",
+			"はいげん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "拝見 is read はいけん: (humble) to look at. 拝 is unvoiced はい and 見 is unvoiced けん here, so ばいけん and はいげん are wrong. 見 is read み as a verb (見る), but not in this compound.",
+			"ja": "「拝見」は「はいけん」と読み、「見る」のへりくだった言い方である。「拝」も「見」も濁らないので、「ばいけん」「はいげん」は誤り。「見」は「見る」では「み」と読むが、この熟語では「けん」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "拝見",
+				"reading": "はいけん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0038",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "イベントの__詳細__は、後日メールでお知らせします。",
+		"choices": [
+			"しょさい",
+			"しょうさい",
+			"ようさい",
+			"しょうざい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "詳細 is read しょうさい: details. 詳 is しょう with a long vowel; しょさい is 書斎 (a study), a different word. 細 is unvoiced さい, and よう is the reading of the look-alike 洋 or 様, not of 詳.",
+			"ja": "「詳細」は「しょうさい」と読み、細かいところまでくわしいことを表す。「詳」は「しょう」とのばし、「しょさい」は「書斎」と書く別の語である。「細」は濁らず「さい」で、「よう」は「詳」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "詳細",
+				"reading": "しょうさい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0039",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "残ったカレーは、ふたの付いた__容器__に入れて冷蔵庫で保存する。",
+		"choices": [
+			"ようけ",
+			"ようぎ",
+			"よき",
+			"ようき"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "容器 is read ようき: a container. 器 is unvoiced き, so ようぎ is wrong; 容 is よう with a long vowel, so よき is wrong. 器 is never read け.",
+			"ja": "「容器」は「ようき」と読み、物を入れておく入れ物である。「器」は濁らず「き」なので「ようぎ」は誤り、「容」は「よう」とのばすので「よき」も誤りである。「器」を「け」と読むことはない。"
+		},
+		"tests": {
+			"word": {
+				"form": "容器",
+				"reading": "ようき"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0040",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電話をしている間に、焼いていた魚が__焦げて__しまった。",
+		"choices": [
+			"にげて",
+			"とげて",
+			"こげて",
+			"ぬげて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "焦げる is read こげる: to get burnt. にげる is 逃げる (to run away), とげる is 遂げる (to achieve) and ぬげる is 脱げる (to come off); they share the -げる ending but are other verbs. 焦 is also read あせ in 焦る (あせる), a different verb.",
+			"ja": "「焦げる」は「こげる」と読み、焼きすぎて黒くなることである。「にげる」は「逃げる」、「とげる」は「遂げる」、「ぬげる」は「脱げる」と書く別の動詞である。「焦」は「焦る（あせる）」とも読むが、「焦げる」は「こげる」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "焦げる",
+				"reading": "こげる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0041",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この交差点では、事故が__頻繁__に起きている。",
+		"choices": [
+			"ひんばん",
+			"ひんぱん",
+			"びんぱん",
+			"ひんはん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "頻繁 is read ひんぱん: frequent, happening again and again. 繁 becomes ぱん after the ん, not ばん or はん, and 頻 is not voiced to びん.",
+			"ja": "「頻繁」は「ひんぱん」と読み、何度も繰り返し起こることを表す。「繁」は「ん」のあとで「ぱん」となり、「ばん」「はん」とは読まない。「頻」を濁って「びん」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頻繁",
+				"reading": "ひんぱん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0042",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "姉は仕事でいくつも問題を__抱えて__いて、毎日忙しそうだ。",
+		"choices": [
+			"かかえて",
+			"かかげて",
+			"かさねて",
+			"かかわって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "抱える is read かかえる: to hold in one's arms, and here to have problems on one's hands. かかげる (掲げる, to raise), かさねる (重ねる, to pile up) and かかわる (関わる, to be involved) are other verbs, not readings of 抱.",
+			"ja": "「抱える」は「かかえる」と読み、ここでは解決しなければならない問題を持っているという意味である。「かかげる」は「掲げる」、「かさねる」は「重ねる」、「かかわる」は「関わる」と書く別の動詞で、「抱」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "抱える",
+				"reading": "かかえる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0043",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "毎日少しずつでも、勉強を__継続__することが大切だ。",
+		"choices": [
+			"けいそく",
+			"けいぞく",
+			"けいしょく",
+			"せいぞく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "継続 is read けいぞく: to continue, keep up. 続 is voiced ぞく here, so けいそく is wrong; けいしょく and せいぞく change the sound of one kanji and are not words.",
+			"ja": "「継続」は「けいぞく」と読み、物事を続けることである。「続」はこの語では濁って「ぞく」となるので「けいそく」は誤り。「けいしょく」「せいぞく」はどちらかの字の音を変えたもので、この語の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "継続",
+				"reading": "けいぞく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0044",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祖父は退職してから、庭で野菜を__栽培__している。",
+		"choices": [
+			"さいぼい",
+			"さいばい",
+			"せいばい",
+			"さいはい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "栽培 is read さいばい: to grow plants or crops. 培 is ばい, voiced in this word, so さいはい is wrong; 栽 is さい, not せい, and ぼい is not a reading of 培.",
+			"ja": "「栽培」は「さいばい」と読み、植物や作物を育てることである。「培」はこの語では「ばい」と濁るので「さいはい」は誤り。「栽」は「さい」で「せい」とは読まず、「ぼい」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "栽培",
+				"reading": "さいばい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0045",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "疲れがとれないのは、__睡眠__が足りないからかもしれない。",
+		"choices": [
+			"すいみん",
+			"すいめん",
+			"ずいみん",
+			"すいみ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "睡眠 is read すいみん: sleep. 眠 is みん in Sino-Japanese words (its kun reading is ねむる); すいめん (水面, water surface) is another word, and 睡 is not voiced to ずい.",
+			"ja": "「睡眠」は「すいみん」と読み、眠ることである。「眠」の音読みは「みん」。「すいめん」は「水面」と書く別の語で、「睡」を濁って「ずい」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "睡眠",
+				"reading": "すいみん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0046",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電車が急に止まったので、つり革を強く__握った__。",
+		"choices": [
+			"にごった",
+			"にぶった",
+			"ねじった",
+			"にぎった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "握る is read にぎる: to grip, grasp. にごる (濁る, to become cloudy), にぶる (鈍る, to become dull) and ねじる (to twist) are other verbs; only にぎった fits 握.",
+			"ja": "「握る」は「にぎる」と読み、手の指を曲げて物をしっかり持つことである。「にごる」は「濁る」、「にぶる」は「鈍る」と書く別の動詞で、「ねじる」もつり革を持つ動作ではなく、「握」の読み方でもない。"
+		},
+		"tests": {
+			"word": {
+				"form": "握る",
+				"reading": "にぎる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0047",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "将来に備えて、収入の一部を__貯蓄__に回している。",
+		"choices": [
+			"ちょうちく",
+			"ちょぞく",
+			"ちょきく",
+			"ちょちく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "貯蓄 is read ちょちく: savings, saving money. 貯 has a short vowel (ちょ, not ちょう), and 蓄 is ちく, never ぞく or きく.",
+			"ja": "「貯蓄」は「ちょちく」と読み、お金などをためておくことである。「貯」は「ちょ」と短く読み、「ちょう」とはのばさない。「蓄」は「ちく」で、「ぞく」「きく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "貯蓄",
+				"reading": "ちょちく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0048",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "新しい候補者は、__圧倒的__な支持を得て当選した。",
+		"choices": [
+			"あつとうてき",
+			"あっどうてき",
+			"あっとうてき",
+			"あくとうてき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "圧倒的 is read あっとうてき: overwhelming. 圧 (あつ) becomes あっ before と, and 倒 stays unvoiced とう; あつとう, あっどう and あくとう are not readings of the word.",
+			"ja": "「圧倒的」は「あっとうてき」と読み、ほかを大きく引き離していることを表す。「圧」は「あつ」だが、この語では「あっ」と詰まる。「倒」は濁らずに「とう」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "圧倒的",
+				"reading": "あっとうてき"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0049",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この公園は市立図書館に__隣接__していて、休日は家族連れが多い。",
+		"choices": [
+			"りんぜつ",
+			"りんしょう",
+			"じんせつ",
+			"りんせつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "隣接 is read りんせつ: to be adjacent, next to. 接 is せつ and is not voiced here, so りんぜつ is wrong; 接 is never しょう, and 隣 is りん, not じん.",
+			"ja": "「隣接」は「りんせつ」と読み、すぐ隣に接していることである。「接」は濁らずに「せつ」と読むので「りんぜつ」は誤り。「接」を「しょう」と読むことはなく、「隣」も「じん」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "隣接",
+				"reading": "りんせつ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0050",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "台風による農作物の__損害__は、予想よりも大きかった。",
+		"choices": [
+			"そんかい",
+			"そんがい",
+			"そうがい",
+			"しょんがい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "損害 is read そんがい: damage, loss. 害 is がい (as in 公害), not かい; 損 is そん, so そうがい and しょんがい are not the reading.",
+			"ja": "「損害」は「そんがい」と読み、事故や災害などで受けた損のことである。「害」は「がい」と読み、「かい」とは読まない。「損」は「そん」で、「そう」「しょん」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "損害",
+				"reading": "そんがい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0051",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "工場の排水による川の__汚染__が問題になっている。",
+		"choices": [
+			"おぜん",
+			"おせん",
+			"おそん",
+			"うせん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "汚染 is read おせん: pollution, contamination. 染 is せん and is not voiced here; おそん and うせん change the sounds of the kanji and are not words.",
+			"ja": "「汚染」は「おせん」と読み、空気や水などが汚れることである。「染」はこの語では濁らずに「せん」と読むので「おぜん」は誤り。「おそん」「うせん」も正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "汚染",
+				"reading": "おせん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0052",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この映画は、すべて北海道で__撮影__されたそうだ。",
+		"choices": [
+			"さいえい",
+			"さつよう",
+			"さつえい",
+			"しゅえい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "撮影 is read さつえい: filming, taking photographs. 撮 is さつ in Sino-Japanese words (と is its kun reading, in 撮る) and 影 is えい; さいえい, さつよう and しゅえい are not readings of the word.",
+			"ja": "「撮影」は「さつえい」と読み、写真や映像をとることである。「撮」の音読みは「さつ」、「影」は「えい」。「さいえい」「さつよう」「しゅえい」はどれもこの語の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "撮影",
+				"reading": "さつえい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0053",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "先生の助言が、チームを優勝へと__導いた__。",
+		"choices": [
+			"みちびいた",
+			"みちひいた",
+			"みちぶいた",
+			"みつびいた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "導く is read みちびく: to guide, lead. The び is voiced, so みちひく is wrong, and みちぶく and みつびく change a vowel of the verb.",
+			"ja": "「導く」は「みちびく」と読み、ある方向や結果へ連れて行くことである。「び」は濁るので「みちひく」は誤り。「みちぶく」「みつびく」は音の一部を変えたもので、正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "導く",
+				"reading": "みちびく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0054",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この町は、三百年の歴史を__誇る__祭りで知られている。",
+		"choices": [
+			"ほごる",
+			"ほこる",
+			"おごる",
+			"ほうる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "誇る is read ほこる: to boast of, be proud of. ほこる is not voiced, so ほごる is wrong; おごる (奢る, to treat someone, or 驕る, to be arrogant) and ほうる (放る, to throw) are other verbs, not readings of 誇.",
+			"ja": "「誇る」は「ほこる」と読み、すぐれていることを自慢に思うことである。濁って「ほごる」とは読まない。「おごる」は「奢る」「驕る」、「ほうる」は「放る」と書く別の動詞で、「誇」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誇る",
+				"reading": "ほこる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0055",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "集まったお金は、全額地震の被災地に__寄付__された。",
+		"choices": [
+			"きぶ",
+			"きふ",
+			"よふ",
+			"きっぷ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "寄付 is read きふ: a donation. 付 is ふ here and not voiced, so きぶ is wrong; 寄 is き in this word (よ is its kun reading in 寄る), and きっぷ is 切符, a ticket.",
+			"ja": "「寄付」は「きふ」と読み、お金や物を差し出して役立ててもらうことである。「付」は濁らずに「ふ」と読む。「寄」は「寄る」では「よ」だが、この語では「き」。「きっぷ」は「切符」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "寄付",
+				"reading": "きふ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0056",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "白いハトは平和の__象徴__だと言われている。",
+		"choices": [
+			"ぞうちょう",
+			"しょうちょく",
+			"そうちょう",
+			"しょうちょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "象徴 is read しょうちょう: a symbol. 象 is しょう in this word (ぞう in 象, the animal, and 印象); 徴 is ちょう, so しょうちょく is wrong.",
+			"ja": "「象徴」は「しょうちょう」と読み、目に見えない考えなどを具体的な物で表したものである。「象」は動物の「象（ぞう）」では「ぞう」だが、この語では「しょう」。「徴」は「ちょう」で、「ちょく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "象徴",
+				"reading": "しょうちょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0057",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "彼女は__優秀__な研究者として、海外でも知られている。",
+		"choices": [
+			"ゆうしゅ",
+			"ゆしゅう",
+			"ゆうしゅう",
+			"ゆうすう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "優秀 is read ゆうしゅう: excellent, outstanding. Both kanji have a long vowel (ゆう, しゅう); ゆうしゅ and ゆしゅう drop one, and ゆうすう is not a reading of 秀.",
+			"ja": "「優秀」は「ゆうしゅう」と読み、ほかより特にすぐれていることである。「優」も「秀」ものばして読むので、「ゆうしゅ」「ゆしゅう」は誤り。「ゆうすう」も「秀」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "優秀",
+				"reading": "ゆうしゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0058",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "けがの__治療__のため、しばらく試合を休むことになった。",
+		"choices": [
+			"じりょう",
+			"ちりょ",
+			"ちりょう",
+			"ちろう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "治療 is read ちりょう: medical treatment. 治 is ち in this word (じ in 政治), and 療 is りょう with a long vowel, so ちりょ and ちろう are wrong.",
+			"ja": "「治療」は「ちりょう」と読み、病気やけがを治すことである。「治」は「政治」では「じ」と読むが、この語では「ち」。「療」は「りょう」とのばすので、「ちりょ」「ちろう」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "治療",
+				"reading": "ちりょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0059",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "アパートを借りる__契約__は、来月で切れる。",
+		"choices": [
+			"かいやく",
+			"けやく",
+			"けいよく",
+			"けいやく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "契約 is read けいやく: a contract. 契 is けい, so けやく is wrong; かいやく is 解約 (cancelling a contract), a different word, and 約 is やく, not よく.",
+			"ja": "「契約」は「けいやく」と読み、約束を取り交わすことである。「かいやく」は「解約」と書く別の語で、「契」は「けい」と読むので「けやく」は誤り。「約」は「やく」で、「よく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "契約",
+				"reading": "けいやく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0060",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この建物は地震に強い__構造__になっている。",
+		"choices": [
+			"こうそう",
+			"こうぞう",
+			"ごうぞう",
+			"こうぞ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "構造 is read こうぞう: structure. 造 is voiced ぞう here; こうそう is 構想 (a plan or idea), a different word, and 構 is not voiced to ごう. こうぞ is too short.",
+			"ja": "「構造」は「こうぞう」と読み、物の組み立てやしくみのことである。「造」は濁って「ぞう」と読む。「こうそう」は「構想」と書く別の語で、「構」を「ごう」と読むこともない。「こうぞ」は音が短すぎる。"
+		},
+		"tests": {
+			"word": {
+				"form": "構造",
+				"reading": "こうぞう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0061",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "取引先から、新しい商品のデザインを__依頼__された。",
+		"choices": [
+			"いらい",
+			"いれい",
+			"えらい",
+			"いらく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "依頼 is read いらい: a request, to ask someone to do a job. 頼 is らい, so いれい and いらく are wrong; えらい is 偉い, great.",
+			"ja": "「依頼」は「いらい」と読み、人に用事を頼むことである。「頼」の音読みは「らい」なので、「いれい」「いらく」は誤り。「えらい」は「偉い」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "依頼",
+				"reading": "いらい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0062",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "赤ちゃんは母親の顔を見て、にっこり__微笑んだ__。",
+		"choices": [
+			"ほくそえんだ",
+			"びしょうんだ",
+			"ほえんだ",
+			"ほほえんだ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "微笑む is read ほほえむ: to smile. It is a special reading of the whole word; ほくそえむ is a different verb (to smile slyly to oneself, not written 微笑む), ほえむ drops a syllable, and びしょう is the reading of the noun 微笑, not of this verb.",
+			"ja": "「微笑む」は「ほほえむ」と読み、声を出さずににっこり笑うことである。字ごとの読みではなく、語全体での特別な読み方である。「ほくそえむ」はひそかに一人で笑うという別の動詞で「微笑む」とは書かない。「ほえむ」は音が足りず、「びしょう」は名詞「微笑」の読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "微笑む",
+				"reading": "ほほえむ"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0063",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "今日は風が強く、波が__荒い__ので泳がないでください。",
+		"choices": [
+			"あれい",
+			"あわい",
+			"こうい",
+			"あらい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "荒い is read あらい: rough, violent (of waves, wind or manners). あわい is 淡い (pale), another adjective, and こう is the on reading of 荒 (as in 荒野, こうや), not used with い.",
+			"ja": "「荒い」は「あらい」と読み、波や風などの勢いが激しいことを表す。「あわい」は「淡い」と書く別の形容詞である。「こう」は「荒野（こうや）」のような「荒」の音読みで、「い」をつけて読むことはない。「あれい」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "荒い",
+				"reading": "あらい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0064",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この包丁は刃が__鋭い__ので、子どもに触らせないでください。",
+		"choices": [
+			"するとい",
+			"すろどい",
+			"するどい",
+			"するどおい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "鋭い is read するどい: sharp. The ど is voiced, so するとい is wrong, and すろどい and するどおい change or lengthen a vowel.",
+			"ja": "「鋭い」は「するどい」と読み、刃物の先などがよく切れそうにとがっていることである。「ど」は濁るので「するとい」は誤り。「すろどい」「するどおい」も正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "鋭い",
+				"reading": "するどい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0065",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会議では、少数の意見も__尊重__するべきだ。",
+		"choices": [
+			"そんちょう",
+			"そうじゅう",
+			"そうちょう",
+			"そんじょう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "尊重 is read そんちょう: to respect, value. 重 is ちょう in this word (as in 貴重), not じょう; 尊 is そん, so そうちょう is wrong, and そうじゅう is 操縦 (to pilot, operate), a different word.",
+			"ja": "「尊重」は「そんちょう」と読み、価値あるものとして大切に扱うことである。「重」は「貴重」と同じく「ちょう」と読み、「じょう」ではない。「尊」は「そん」なので「そうちょう」は誤り。「そうじゅう」は「操縦」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "尊重",
+				"reading": "そんちょう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0066",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "彼は__貧しい__家庭に育ったが、努力して医者になった。",
+		"choices": [
+			"まずしい",
+			"まぶしい",
+			"まつしい",
+			"まばしい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "貧しい is read まずしい: poor. まぶしい (眩しい) means dazzling, a different adjective, and まつしい and まばしい are not words.",
+			"ja": "「貧しい」は「まずしい」と読み、お金や物が少なく生活が苦しいことである。「まぶしい」は光が強くて目を開けにくいという別の形容詞である。「まつしい」「まばしい」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "貧しい",
+				"reading": "まずしい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0067",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会社は、来年度の経費を一割__削減__することに決めた。",
+		"choices": [
+			"さっげん",
+			"さくげん",
+			"しょうげん",
+			"さくけん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "削減 is read さくげん: a cut, reduction. 減 is voiced げん, so さくけん is wrong; さく does not shorten to さっ before げ, and しょうげん is 証言 (testimony).",
+			"ja": "「削減」は「さくげん」と読み、量や金額を減らすことである。「減」は「げん」と濁るので「さくけん」は誤り。「さっげん」という読み方はなく、「しょうげん」は「証言」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "削減",
+				"reading": "さくげん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0068",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "寒くなると、暖房器具の__需要__が高まる。",
+		"choices": [
+			"じゅよう",
+			"じゅうよう",
+			"しゅよう",
+			"じゅよ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "需要 is read じゅよう: demand (for goods). 需 is じゅ with a short vowel; じゅうよう is 重要 (important) and しゅよう is 主要 (main), both other words.",
+			"ja": "「需要」は「じゅよう」と読み、商品などを求めることである。「需」は「じゅ」と短く読む。「じゅうよう」は「重要」、「しゅよう」は「主要」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "需要",
+				"reading": "じゅよう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0069",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この詩は、読む人によっていろいろな__解釈__ができる。",
+		"choices": [
+			"かいしゃく",
+			"かいせき",
+			"げしゃく",
+			"かいたく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "解釈 is read かいしゃく: interpretation. 釈 is しゃく; かいせき is 解析 (analysis), a different word, and 解 is かい here, not げ.",
+			"ja": "「解釈」は「かいしゃく」と読み、意味を考えて理解することである。「釈」は「しゃく」と読む。「かいせき」は「解析」と書く別の語で、「解」はこの語では「げ」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "解釈",
+				"reading": "かいしゃく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0070",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "これは、梅雨の時期の__典型的__な天気図だ。",
+		"choices": [
+			"でんけいてき",
+			"てんきょうてき",
+			"てんけいてき",
+			"てんかたてき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "典型的 is read てんけいてき: typical. 典 is てん, not voiced, and 型 is けい in this word (かた only on its own, as in 型); きょう is not a reading of 型.",
+			"ja": "「典型的」は「てんけいてき」と読み、そのものの特徴をよく表していることである。「典」は濁らずに「てん」。「型」は単独では「かた」だが、この語では「けい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "典型的",
+				"reading": "てんけいてき"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0071",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "戦争では、多くの市民が__犠牲__になった。",
+		"choices": [
+			"きせい",
+			"ぎしょう",
+			"ぎせい",
+			"ぎさい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "犠牲 is read ぎせい: a victim, a sacrifice. 犠 is voiced ぎ, so きせい is wrong; 牲 is せい, not しょう or さい.",
+			"ja": "「犠牲」は「ぎせい」と読み、戦争や事故などで命を失ったり傷ついたりすることである。「犠」は濁って「ぎ」と読むので「きせい」は誤り。「牲」は「せい」で、「しょう」「さい」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "犠牲",
+				"reading": "ぎせい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0072",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜空には、たくさんの星が__輝いて__いた。",
+		"choices": [
+			"かかやいて",
+			"かがよいて",
+			"かぎやいて",
+			"かがやいて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "輝く is read かがやく: to shine, sparkle. The second syllable is voiced が, so かかやく is wrong; かがよく and かぎやく change a vowel.",
+			"ja": "「輝く」は「かがやく」と読み、きらきらと光を放つことである。二つ目の音は濁って「が」となるので「かかやく」は誤り。「かがよく」「かぎやく」も正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "輝く",
+				"reading": "かがやく"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0073",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "彼は__粘り強く__交渉を続け、ついに相手の同意を得た。",
+		"choices": [
+			"ねばりずよく",
+			"ねんりづよく",
+			"ねばりづよく",
+			"ねばりきょうく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "粘り強い is read ねばりづよい: persistent, tenacious. 強い becomes づよい after another word, written with づ, not ず; 粘 is ねば here (ねん is its on reading), and きょう is not used with 強い.",
+			"ja": "「粘り強い」は「ねばりづよい」と読み、あきらめずに続けることを表す。「強い」はほかの語のあとで「づよい」となり、「ず」とは書かない。「粘」はこの語では「ねば」で、「ねん」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "粘り強い",
+				"reading": "ねばりづよい"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0074",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "試合に負けて落ち込んでいる後輩を__慰めた__。",
+		"choices": [
+			"なごさめた",
+			"なぐさめた",
+			"なくさめた",
+			"なぐさけた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "慰める is read なぐさめる: to comfort, console. The ぐ is voiced, so なくさめる is wrong, and なごさめる and なぐさける change a sound.",
+			"ja": "「慰める」は「なぐさめる」と読み、悲しんでいる人の気持ちを和らげることである。「ぐ」は濁るので「なくさめる」は誤り。「なごさめる」「なぐさける」も正しい読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "慰める",
+				"reading": "なぐさめる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0075",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "コンサートのチケットは、__抽選__で販売される。",
+		"choices": [
+			"ちゅうせん",
+			"ちゅうぜん",
+			"ちょうせん",
+			"ゆうせん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "抽選 is read ちゅうせん: a lottery, drawing lots. 選 is せん and not voiced; ちょうせん is 挑戦 (a challenge) and ゆうせん is 優先 (priority), both other words.",
+			"ja": "「抽選」は「ちゅうせん」と読み、くじを引いて選ぶことである。「選」は濁らずに「せん」と読む。「ちょうせん」は「挑戦」、「ゆうせん」は「優先」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "抽選",
+				"reading": "ちゅうせん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0076",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この仕事には、ある程度の危険が__伴う__。",
+		"choices": [
+			"ともかう",
+			"そこなう",
+			"ともなう",
+			"ともらう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "伴う is read ともなう: to come with, involve. そこなう (損なう, to damage) is another verb, and ともかう and ともらう are not words.",
+			"ja": "「伴う」は「ともなう」と読み、ある物事に別の物事がついてくることである。「そこなう」は「損なう」と書く別の動詞で、「ともかう」「ともらう」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "伴う",
+				"reading": "ともなう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0077",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "決勝戦は延長まで続き、会場は大いに__盛り上がった__。",
+		"choices": [
+			"もえあがった",
+			"さかりあがった",
+			"せいりあがった",
+			"もりあがった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "盛り上がる is read もりあがる: to get lively, become exciting. 盛 is もり in this verb; さかり is the reading in 盛り (peak) and 花盛り, and もえあがる is 燃え上がる (to blaze up).",
+			"ja": "「盛り上がる」は「もりあがる」と読み、雰囲気が熱気を帯びて活気づくことである。「盛」はこの語では「もり」と読む。「もえあがる」は「燃え上がる」と書く別の動詞で、「さかり」「せいり」はこの語の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "盛り上がる",
+				"reading": "もりあがる"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0078",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "来週、営業部の担当者がお客様の会社を__訪問__する予定だ。",
+		"choices": [
+			"ほうぶん",
+			"ぼうもん",
+			"ほもん",
+			"ほうもん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "訪問 is read ほうもん: a visit. 問 is もん (as in 質問), not ぶん; 訪 is ほう, unvoiced and long, so ぼうもん and ほもん are wrong.",
+			"ja": "「訪問」は「ほうもん」と読み、人の家や会社などを訪ねることである。「問」は「質問」と同じく「もん」と読む。「訪」は濁らず、のばして「ほう」と読むので、「ぼうもん」「ほもん」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "訪問",
+				"reading": "ほうもん"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0079",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "このタオルは水をよく__吸収__するので、すぐに体がふける。",
+		"choices": [
+			"きゅうしゅう",
+			"きゅうしゅ",
+			"きゅしゅう",
+			"きゅうじゅう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "吸収 is read きゅうしゅう: to absorb. Both kanji are long (きゅう, しゅう); きゅうしゅ and きゅしゅう drop one, and しゅう is not voiced here.",
+			"ja": "「吸収」は「きゅうしゅう」と読み、外のものを取り込むことである。「吸」も「収」ものばして読むので、「きゅうしゅ」「きゅしゅう」は誤り。「収」は濁らないので「きゅうじゅう」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "吸収",
+				"reading": "きゅうしゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-kanji-reading-0080",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "レポートの締め切りに間に合わせるため、昨日は__徹夜__した。",
+		"choices": [
+			"てっや",
+			"せつや",
+			"てつや",
+			"てつよ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "徹夜 is read てつや: staying up all night. 徹 is てつ, and the つ is not shortened before や; 夜 is や here, not よ, and 徹 is never せつ.",
+			"ja": "「徹夜」は「てつや」と読み、一晩中寝ないで起きていることである。「徹」は「てつ」で、「や」の前でも詰まらない。「夜」はこの語では「や」と読み、「よ」ではない。「せつ」も「徹」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "徹夜",
+				"reading": "てつや"
+			}
+		}
+	}
+]

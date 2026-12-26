@@ -12,12 +12,12 @@
    {
     "key": "graded:ja-n4-letter", "kind": "graded", "language": "ja", "title": "おばあちゃんへの手紙",
     "tokens": 88, "known": 85, "percent": 96, "newWords": 2, "sampled": false,
-    "graded": {"id": "ja-n4-letter", "level": 1, "levelName": "≈ N4", "bookId": 31}
+    "graded": {"id": "ja-n4-letter", "level": 1, "levelName": "≈ N4", "bookId": 31, "chapter": 0}
    },
    {
     "key": "graded:ja-n5-hello", "kind": "graded", "language": "ja", "title": "はじめまして",
     "tokens": 60, "known": 60, "percent": 100, "newWords": 0, "sampled": false,
-    "graded": {"id": "ja-n5-hello", "level": 0, "levelName": "≈ N5", "bookId": null}
+    "graded": {"id": "ja-n5-hello", "level": 0, "levelName": "≈ N5", "bookId": null, "chapter": 0}
    },
    {
     "key": "course:ja-course:u-market", "kind": "course", "language": "ja", "title": "市場で",
@@ -39,9 +39,9 @@
   {"name": "a negative pending count", "answer": {"candidates": [], "pending": -1, "retryAfter": 0}},
   {"name": "an unknown kind", "answer": {"candidates": [{"key": "x:1", "kind": "film", "language": "ja", "title": "t", "tokens": 1, "known": 1, "percent": 100, "newWords": 0, "sampled": false}], "pending": 0, "retryAfter": 0}},
   {"name": "a book candidate without its book", "answer": {"candidates": [{"key": "book:1:0", "kind": "book", "language": "ja", "title": "t", "tokens": 1, "known": 1, "percent": 100, "newWords": 0, "sampled": false}], "pending": 0, "retryAfter": 0}},
-  {"name": "more known than tokens", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 1, "known": 2, "percent": 100, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}},
-  {"name": "no tokens (an uncounted text is pending, never a candidate)", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 0, "known": 0, "percent": null, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}},
-  {"name": "a percent that does not follow from the counts", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 10, "known": 9, "percent": 95, "newWords": 1, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}}
+  {"name": "more known than tokens", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 1, "known": 2, "percent": 100, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null, "chapter": 0}}], "pending": 0, "retryAfter": 0}},
+  {"name": "no tokens (an uncounted text is pending, never a candidate)", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 0, "known": 0, "percent": null, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null, "chapter": 0}}], "pending": 0, "retryAfter": 0}},
+  {"name": "a percent that does not follow from the counts", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 10, "known": 9, "percent": 95, "newWords": 1, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null, "chapter": 0}}], "pending": 0, "retryAfter": 0}}
  ],
  "cases": [
   {

@@ -108,35 +108,29 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await picker.click();
 	await page.getByRole('menuitemradio', { name: 'Russian' }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Russian' })).toBeVisible();
+	// The overview lists the workspace language's courses: open the course's roadmap from its card.
+	await page.locator(`[data-testid="course-card"][href="/courses/${COURSE}"]`).click();
+	await expect(page).toHaveURL(new RegExp(`/courses/${COURSE}$`));
 
 	// 2. The course starts before the words, with a note on the alphabet and its checks.
 	await page.getByRole('link', { name: 'Continue: The Cyrillic alphabet' }).click();
 	await playLesson(page);
 	await page.getByRole('link', { name: msg('courses.player.backToCourse') }).click();
 
-	// 3. The first letters unit opens with a script lesson that sends the learner to the Cyrillic trainer.
-	await page.getByRole('link', { name: 'Continue: Script' }).click();
-	await page.getByRole('button', { name: msg('courses.start.begin') }).click();
-	await expect(page.getByText(msg('courses.player.scripts'))).toBeVisible();
-	await page.getByRole('link', { name: 'Cyrillic', exact: true }).click();
-	await expect(page.getByRole('heading', { name: 'Reading rules' })).toBeVisible();
-	await page.getByRole('link', { name: /^Recognise/ }).click();
-	await expect(page).toHaveURL(/\/scripts\/cyrillic\/practice\/recognise$/);
-	const shown = ((await page.locator('.shown').textContent()) ?? '').trim();
-	const sound = SOUNDS.get(shown);
-	expect(sound, `the sound of ${shown}`).toBeDefined();
-	await page.getByRole('button', { name: sound, exact: true }).click();
-	await expect(page.getByText(msg('scripts.run.right'))).toBeVisible();
+	// 3. The first letters unit opens with a script lesson: a round of the Cyrillic trainer inside the lesson
+	// (playLesson answers it), whose answers count in the trainer too. The trainer stays one link away.
+	await page.getByRole('link', { name: /^Continue: .+ · Script$/ }).click();
+	await playLesson(page, () =>
+		expect(page.getByRole('link', { name: 'Cyrillic', exact: true })).toHaveAttribute('href', /\/scripts\/cyrillic/)
+	);
 	await expect
-		.poll(async () =>
-			(await learner.api.events(ws))
+		.poll(async () => {
+			const answers = (await learner.api.events(ws))
 				.filter((e) => e.type === 'script')
-				.map((e) => (e.payload as { item: string; ok: boolean }).ok)
-		)
-		.toEqual([true]);
-	// Back in the course, the script lesson is done.
-	await page.goto(`/courses/play/${COURSE}/ru-start-letters-1/script`);
-	await playLesson(page);
+				.map((e) => (e.payload as { item: string; ok: boolean }).ok);
+			return answers.length > 0 && answers.every(Boolean);
+		})
+		.toBe(true);
 	await expect(page.getByRole('link', { name: 'Continue: Five familiar letters' })).toBeVisible();
 
 	// 4. The rest of the start section is more of the same: the learner is placed into ≈ A1, as the placement exam
@@ -153,7 +147,7 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 			}
 		]
 	});
-	await page.goto('/courses');
+	await page.goto(`/courses/${COURSE}`);
 	await page.getByRole('link', { name: 'Continue: New words 1' }).click();
 	await expect(page).toHaveURL(new RegExp(`/courses/play/${COURSE}/a1-hello/words-1$`));
 	await playLesson(page);
@@ -174,7 +168,10 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await expect(popup).toContainText('instrumental plural');
 	// The lemma is drawn with its stress over the vowel (кни́га).
 	await expect(popup.locator('.stress-mark').first()).toHaveText('и');
-	await popup.getByRole('button', { name: msg('reader.study.addNamed', { term: 'книга' }) }).click();
+	// Once the workspace's decks are read, the Deck action is a menu of them (before, it would add to the general deck).
+	const add = popup.getByRole('button', { name: msg('reader.study.addNamed', { term: 'книга' }) });
+	await expect(add).toHaveAttribute('aria-haspopup', 'menu');
+	await add.click();
 	await popup.getByRole('menu').getByRole('menuitem', { name: 'Russian from the alphabet to ≈ B1' }).click();
 	await expect(
 		popup.getByRole('button', { name: msg('reader.study.inStudyNamed', { term: 'книга' }) })
@@ -214,15 +211,32 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 });
 
 /** Plays the lesson open on its start page to its end, answering each check right. */
-async function playLesson(page: Page): Promise<void> {
+async function playLesson(page: Page, inRound?: () => Promise<void>): Promise<void> {
 	await page.getByRole('button', { name: msg('courses.start.begin') }).click();
 	const done = page.getByRole('heading', { level: 1, name: msg('courses.summary.done') });
 	const question = page.locator('.question');
 	const next = page.getByRole('button', { name: msg('courses.player.continue'), disabled: false });
-	for (let i = 0; i < 30; i++) {
+	// A script lesson's trainer round: its letter, answered by its sound, then Next (Finish on the last).
+	const round = page.locator('.scripts-step');
+	const letter = round.locator('.shown');
+	for (let i = 0; i < 50; i++) {
 		// The step on screen: the summary, a question (its Continue waits for an answer) or a page to go on from.
-		await expect(done.or(question).or(next).first()).toBeVisible();
+		await expect(done.or(question).or(letter).or(next).first()).toBeVisible();
 		if (await done.isVisible()) break;
+		if ((await letter.count()) > 0 && !(await next.isVisible())) {
+			if (inRound !== undefined) await inRound();
+			const shown = ((await letter.textContent()) ?? '').trim();
+			const sound = SOUNDS.get(shown);
+			expect(sound, `the sound of ${shown}`).toBeDefined();
+			await round.getByRole('button', { name: sound, exact: true }).click();
+			await expect(round.getByText(msg('scripts.run.right'))).toBeVisible();
+			await round
+				.getByRole('button', {
+					name: new RegExp(`^(${msg('scripts.run.next')}|${msg('scripts.run.finish')})$`)
+				})
+				.click();
+			continue;
+		}
 		const asked = (await question.count()) > 0 ? await question.getAttribute('aria-labelledby') : null;
 		if (asked !== null) {
 			const choices = question.locator('.choice');

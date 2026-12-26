@@ -1,7 +1,7 @@
 // The Practice area end to end in the DOM, with the sample drill behind the developer flag: the list, a round whose
 // answers go through the session's outbox as drill.sample events, the result, and the weakest round from the
 // answers in the history (docs/contracts/drills/).
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,7 +10,16 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	loadStudyHistory: vi.fn()
 }));
 
+vi.mock('./translation/api', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./translation/api')>()),
+	listExercises: vi.fn(async () => []),
+	listPrompts: vi.fn(async () => []),
+	listDrafts: vi.fn(async () => [])
+}));
+
 import type { StudyEventBody } from '#lib/api/types.ts';
+import { listExercises } from './translation/api';
+import type { Exercise } from './translation/exercise';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { drillAnswersOf } from '#lib/studycore/drills.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
@@ -53,8 +62,9 @@ beforeEach(() => {
 	ctx = testContext();
 	recorded = [];
 	localStorage.setItem(DEV_DRILLS_KEY, 'sample');
-	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
+	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'nl', name: 'nl' } as never });
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
+	vi.mocked(listExercises).mockReset().mockResolvedValue([]);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
 		return event;
@@ -82,6 +92,62 @@ describe('the Practice list', () => {
 		expect(screen.queryByText('Translation')).toBeNull();
 	});
 
+	const pastExercise: Exercise = {
+		id: '01KB0000000000000000000001',
+		promptKey: 'tatoeba:1',
+		prompt: { source: 'tatoeba', text: 'I like tea.', language: 'en' },
+		answer: '我喜欢茶。',
+		annotations: [],
+		summary: '',
+		translations: ['我喜欢茶。'],
+		model: 'm',
+		provider: 'p',
+		createdAt: '2026-11-20T10:00:00Z'
+	};
+
+	function noKey(): void {
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: true }], status: 'ready' });
+		setAi(ctx.session, false);
+	}
+
+	it('without an AI key offers the translation exercises made before as a plain row, not the drill', async () => {
+		vi.mocked(listExercises).mockResolvedValue([pastExercise]);
+		noKey();
+		show('');
+		const row = await screen.findByRole('link', { name: /^Translation/ });
+		expect(row.getAttribute('href')).toBe('/practice/translation/new');
+		expect(row.textContent).toContain('Your exercises');
+		expect(listExercises).toHaveBeenCalledWith(1);
+	});
+
+	it('without an AI key and no exercises made before there is no translation row', async () => {
+		noKey();
+		show('');
+		await waitFor(() => expect(listExercises).toHaveBeenCalled());
+		await waitFor(() => expect(document.querySelector('ul')).toBeTruthy());
+		expect(screen.queryByRole('link', { name: /^Translation/ })).toBeNull();
+	});
+
+	it('without an AI key the translation page shows the exercises made before with no start controls', async () => {
+		vi.mocked(listExercises).mockResolvedValue([pastExercise]);
+		noKey();
+		show('translation/new');
+		const past = await screen.findByRole('link', { name: /I like tea/ });
+		expect(past.getAttribute('href')).toBe('/practice/translation/01KB0000000000000000000001');
+		expect(screen.queryByRole('button', { name: 'Check my translation' })).toBeNull();
+		expect(screen.queryByRole('radiogroup')).toBeNull();
+		expect(screen.queryByRole('link', { name: /Sentences to try again/ })).toBeNull();
+	});
+
+	it("without an AI key the translation drill's round is not there: its address lands on the list", async () => {
+		vi.mocked(listExercises).mockResolvedValue([pastExercise]);
+		noKey();
+		show('translation');
+		expect(await screen.findByRole('link', { name: /^Translation/ })).toBeTruthy();
+		expect(screen.queryByRole('heading', { level: 1, name: 'Translation' })).toBeNull();
+	});
+
 	it('lists the sample drill with its counts; nothing is weak before an answer', async () => {
 		show('');
 		const row = await screen.findByRole('link', { name: /^Sample drill/ });
@@ -93,7 +159,7 @@ describe('the Practice list', () => {
 
 	it('says so when no drill applies (no developer flag, no registered drill of the language)', async () => {
 		localStorage.removeItem(DEV_DRILLS_KEY);
-		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'nl', name: 'nl' } as never });
 		show('');
 		expect(await screen.findByText('No drills for this language yet.')).toBeTruthy();
 	});
@@ -107,6 +173,27 @@ describe('the Practice list', () => {
 		expect(weakest.getAttribute('href')).toBe('/practice/weakest');
 		expect(weakest.classList.contains('primary')).toBe(true);
 		expect(screen.getByRole('link', { name: /^Sample drill/ }).textContent).toMatch(/\d+ (due|new)/);
+	});
+
+	it('with the AI switch on waits for the AI status, then loads once (no second load when the key shows)', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(() => new Promise<Response>(() => {}))
+		);
+		try {
+			ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
+			ctx.session.features.set({ list: [{ id: 'ai', enabled: true }], status: 'ready' });
+			show('');
+			await Promise.resolve();
+			expect(ctx.session.ai.settled).toBe(false);
+			expect(loadStudyHistory).not.toHaveBeenCalled();
+			setAi(ctx.session, true);
+			await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+			await new Promise((resolve) => setTimeout(resolve, 0));
+			expect(loadStudyHistory).toHaveBeenCalledTimes(1);
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 
 	it('shows the load error', async () => {

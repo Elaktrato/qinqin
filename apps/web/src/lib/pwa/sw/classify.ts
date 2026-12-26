@@ -101,7 +101,13 @@ const API_PATTERNS: RegExp[] = [
 	// Your themes (#311): kept so a personal theme the appearance row names still paints offline.
 	/^\/api\/themes\/own$/,
 	// The installed font faces (#97): kept so the pack faces stay registered offline.
-	/^\/api\/fonts$/
+	/^\/api\/fonts$/,
+	// The practice exam packs (#659): the list and each pack, kept so an exam starts without a connection.
+	/^\/api\/exam-packs$/,
+	new RegExp(`^/api/exam-packs/${SEGMENT}$`),
+	// The phrasebook of a language (courses/phrasebook): the list and the whole book, so one opened online opens offline.
+	/^\/api\/phrasebooks$/,
+	new RegExp(`^/api/phrasebooks/${SEGMENT}$`)
 ];
 
 const ROWS = '/api/rows';

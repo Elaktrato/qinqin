@@ -1,6 +1,6 @@
 # qinqin wiki
 
-qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages, Chinese and Japanese in the most depth, German, Russian and European Portuguese too ([what each language has](Workspaces-and-languages#what-each-language-has)): dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, a Journal with optional AI review, courses, statistics, friends and groups on the same server, and themes of your choice. The interface speaks English, German, Spanish, Croatian, Japanese and Simplified Chinese. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
+qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages, Chinese and Japanese in the most depth, German, Russian and European Portuguese too ([what each language has](Workspaces-and-languages#what-each-language-has)): dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, a Journal with optional AI review, courses, statistics, friends and groups on the same server, and themes of your choice. The interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
 
 This wiki has five parts. Pick the one that matches why you are here.
 

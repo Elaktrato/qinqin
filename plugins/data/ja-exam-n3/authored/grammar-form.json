@@ -1,0 +1,3862 @@
+[
+	{
+		"id": "n3-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "健康のために、なるべく階段を使う（　　）。",
+		"choices": [
+			"ようにみえる",
+			"ためにしている",
+			"そうにしている",
+			"ようにしている"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vようにする: make a point of doing V, make it a habit; なるべく (as much as possible) goes with such an effort. ように見える (looks like) describes how something seems from outside, not one's own habit. ためにする and そうにする are not forms that follow a dictionary-form verb like this.",
+			"ja": "「Vようにする」は、そうなるように努力したり習慣にしたりすることを表し、「なるべく」とよく合う。「ように見える」は外から見た様子を言う表現で、自分の習慣には使わない。「ためにする」「そうにする」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-suru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "会社の命令で、来月から大阪の支社で働く（　　）。",
+		"choices": [
+			"ことにした",
+			"ことがあった",
+			"ことになった",
+			"ようにした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vことになる: it has been decided (by others or by circumstances) that V. 会社の命令で (by order of the company) shows that the speaker did not decide it. ことにした would mean the speaker decided it, ことがあった means it happened once, and ようにした means made an effort.",
+			"ja": "「Vことになる」は、自分以外の人や事情によって決まったことを表す。「会社の命令で」とあるので、自分で決めた「ことにした」は合わない。「ことがあった」は経験、「ようにした」は努力を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-koto-ni-suru-naru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は野菜を食べないで、肉（　　）食べている。",
+		"choices": [
+			"しか",
+			"ばかり",
+			"ほど",
+			"ずつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nばかり: nothing but N; he eats only meat and no vegetables. しか also means only, but it needs a negative verb (肉しか食べない). ほど (to the extent) and ずつ (each, a little at a time) do not fit after 肉 here.",
+			"ja": "「Nばかり」は、そればかりで他のものがないことを表す。「しか」も同じような意味だが、後ろに否定の形が必要なので「食べている」とは合わない。「ほど」は程度、「ずつ」は同じ数や量を分けることを表し、意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-bakari"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "窓を開けた（　　）、強い風で机の上の紙が飛んでいった。",
+		"choices": [
+			"とたん",
+			"うちに",
+			"たびに",
+			"最中に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたとたん(に): the very moment V happened, something unexpected followed. うちに needs a continuing state (開けているうちに), たびに follows a dictionary-form verb (開けるたびに), and 最中に follows Nの or ている; none follows 開けた.",
+			"ja": "「Vたとたん」は、Vした瞬間に予想しないことが起きたことを表す。「うちに」は続いている状態、「たびに」は辞書形、「最中に」は「名詞＋の」や「ている」の後に来るので、「開けた」には続かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-totan-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "若い（　　）、いろいろな国へ旅行しておきたい。",
+		"choices": [
+			"までに",
+			"うちに",
+			"とたんに",
+			"たびに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aうちに: while A still lasts, before it changes; one should travel while one is young. までに marks a deadline after a point in time or a verb, とたんに follows a past-tense verb, and たびに (every time) follows a verb or Nの; none follows an adjective like 若い.",
+			"ja": "「Aうちに」は、Aの状態が変わる前に何かをすることを表す。若い時期はいつか終わるので「うちに」が合う。「までに」は期限、「とたんに」は「た形」の後、「たびに」は動詞や「名詞＋の」の後に来るので、形容詞には続かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-uchi-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "国（　　）、あいさつのしかたが違う。",
+		"choices": [
+			"にとって",
+			"について",
+			"によって",
+			"に対して"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nによって: depending on N, things differ; the way people greet differs from country to country. にとって gives a point of view (for N), について gives a topic (about N) and に対して a target (toward N); none goes with 違う like this.",
+			"ja": "「Nによって違う」は、Nが変わると内容も変わることを表す。「にとって」は立場、「について」は話題、「に対して」は相手や対象を表すので、「違う」とは合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-yotte"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、10年もアメリカに住んでいたんだって。\nB：だから英語が上手な（　　）。",
+		"choices": [
+			"わけではない",
+			"わけだ",
+			"わけがない",
+			"ものか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "わけだ: that explains it; B now understands why Tanaka speaks English well, and だから points to this. わけではない (it is not that) and わけがない (there is no way) deny that he is good, and ものか means no way, as if; all go against だから.",
+			"ja": "「わけだ」は、理由を聞いて結果に納得したときに使い、「だから」とよく合う。「わけではない」「わけがない」「ものか」はどれも英語が上手だということを否定する表現なので、「だから」の後には来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-da"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あんなにまじめな山田さんが、約束を忘れる（　　）。きっと何かあったのだろう。",
+		"choices": [
+			"はずだ",
+			"わけだ",
+			"ところだ",
+			"はずがない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vはずがない: there is no way V; such a serious person would never forget a promise, so something must have happened. はずだ (should, is expected to) and わけだ (that explains it) say the opposite, and ところだ (is about to) does not fit.",
+			"ja": "「Vはずがない」は、理由があってVの可能性はまったくないと強く思うことを表す。「はずだ」「わけだ」は忘れるのが当然だという意味になり、後の文と合わない。「ところだ」は、ちょうど何かをする時を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-ga-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この服は白（　　）色なので、汚れが目立ちやすい。",
+		"choices": [
+			"っぽく",
+			"っぽさ",
+			"っぽい",
+			"そうな"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nっぽい: N-ish, close to N; 白っぽい色 is a whitish colour, and an い-adjective form is needed before 色. っぽく is the adverb form and っぽさ a noun, so neither goes before 色, and そうだ (looks like) does not follow a noun such as 白.",
+			"ja": "「Nっぽい」は、Nに近い感じがすることを表し、「白っぽい色」で「白に近い色」という意味になる。名詞「色」の前なので形容詞の形が必要で、「っぽく」「っぽさ」は合わない。様子の「そうだ」は名詞には付かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ppoi-rashii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先生に教えてもらった（　　）やってみたら、うまくできた。",
+		"choices": [
+			"とおりに",
+			"うちに",
+			"までに",
+			"あいだに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたとおりに: in the same way as V; the speaker did it just as the teacher showed. うちに and あいだに mark a time during which something happens, and までに a deadline; none says how the speaker did it.",
+			"ja": "「Vたとおりに」は、Vしたのと同じやり方ですることを表す。「うちに」「あいだに」は何かが起きる時間、「までに」は期限を表し、やり方を表さないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-toori-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "留学する（　　）、アルバイトをしてお金をためている。",
+		"choices": [
+			"ように",
+			"ために",
+			"とおりに",
+			"ながら"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vために: in order to V, with a verb the speaker chooses to do; 留学する is the speaker's own aim. ように also gives a purpose but follows verbs one cannot control or potential forms (留学できるように). とおりに (just as) gives a way, and ながら follows the ます-stem (しながら).",
+			"ja": "「Vために」は目的を表し、自分の意志でする動詞に付く。「ように」も目的を表すが、可能形や意志のない動詞に付くので、「留学するように」とは言わない。「とおりに」はやり方を表し、「ながら」は「ます形」に付く。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tame-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "兄は自分では何もしない（　　）、私のやり方にいつも文句を言う。",
+		"choices": [
+			"おかげで",
+			"ために",
+			"とおりに",
+			"くせに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Aくせに: even though A, with criticism of the person; he does nothing himself yet always complains. おかげで (thanks to) and ために (because of, in order to) give a reason, which does not fit, and とおりに (just as) gives a way.",
+			"ja": "「Aくせに」は、Aなのにと相手を非難する気持ちを表す。自分は何もしないのに文句を言う兄への不満なので「くせに」が合う。「おかげで」「ために」は理由、「とおりに」はやり方を表し、意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kuse-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この薬（　　）飲めば、すぐに熱は下がりますよ。",
+		"choices": [
+			"しか",
+			"こそ",
+			"ほど",
+			"さえ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nさえ〜ば: as long as N, nothing else is needed; this one medicine is enough to bring the fever down. しか needs a negative verb, こそ (this very one) does not go with a ば condition, and ほど (to the extent) does not follow 薬 like this.",
+			"ja": "「Nさえ〜ば」は、それだけで十分だという条件を表す。「しか」は後ろに否定の形が必要で、「こそ」は「〜ば」の条件とは使わない。「ほど」は程度を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sae"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "友だちが手伝ってくれた（　　）、引っ越しが一日で終わった。",
+		"choices": [
+			"せいで",
+			"くせに",
+			"おかげで",
+			"わりに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aおかげで: thanks to A, a good result; the friend's help let the move finish in a day. せいで gives the cause of a bad result, くせに criticises someone, and わりに (considering) compares with an expectation; none fits thanks for help.",
+			"ja": "「Aおかげで」は、Aが原因でよい結果になったことを表し、感謝の気持ちがある。「せいで」は悪い結果の原因、「くせに」は非難、「わりに」は予想との違いを表すので、合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-okage-de"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "夜遅くまでゲームをしていた（　　）、今朝は寝坊してしまった。",
+		"choices": [
+			"くせに",
+			"とおりに",
+			"わりに",
+			"せいで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Aせいで: because of A, a bad result; playing games late caused oversleeping. くせに criticises someone else, とおりに (just as) gives a way, and わりに (considering) compares with an expectation; none gives the cause of a bad result.",
+			"ja": "「Aせいで」は、Aが原因で悪い結果になったことを表す。「くせに」は人を非難するとき、「とおりに」はやり方、「わりに」は予想との違いを表すので、寝坊の原因を言う文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-okage-de"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "医者に、しばらくお酒を飲まない（　　）言われた。",
+		"choices": [
+			"ように",
+			"ために",
+			"そうに",
+			"とおりに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vように言う: report an instruction or request (to V); the doctor told the speaker not to drink for a while, and 言われた is the passive. ために gives a purpose, とおりに (just as) a way, and そうに does not follow a dictionary-form verb; none reports an instruction.",
+			"ja": "「Vように言う」は、人から受けた指示や頼みを伝える表現で、ここでは「言われた」と受身になっている。「ために」は目的、「とおりに」はやり方を表し、「そうに」は辞書形に付かないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-you-ni-iu"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "両親には、いつまでも元気でいて（　　）と思っている。",
+		"choices": [
+			"あげたい",
+			"くれたい",
+			"みたい",
+			"ほしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "(人に)Vてほしい: want someone else to V; the speaker wants the parents to stay well, and 両親には marks who should do it. てあげたい would mean the speaker does something for someone, くれたい is not used (くれる does not take たい), and てみたい means want to try.",
+			"ja": "「（人に）Vてほしい」は、ほかの人にVしてもらいたいという気持ちを表す。「てあげたい」は自分が人のために何かをすること、「てみたい」は試したいことを表す。「くれたい」という言い方はしない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（店で）\n客：すみません、少し疲れたので、このいすに座って（　　）か。\n店員：ええ、どうぞ。",
+		"choices": [
+			"はかまいません",
+			"もかまいます",
+			"もかまいません",
+			"もいけません"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vてもかまいませんか: may I V?, a polite way to ask permission; the clerk grants it with ええ、どうぞ. かまう is used in the negative in this pattern, so もかまいますか is not said, てはかまいません is not a correct form, and てもいけませんか mixes in the prohibition てはいけない and does not ask permission.",
+			"ja": "「Vてもかまいませんか」は、Vしてもいいかと丁寧に許可を求める言い方で、店員の「ええ、どうぞ」と合う。この形の「かまう」は否定の形で使うので「てもかまいますか」とは言わない。「てはかまいません」という形はなく、「てもいけませんか」は禁止の「てはいけない」と混ざった形で、許可を求める言い方にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この写真は、私（　　）何よりも大切な宝物です。",
+		"choices": [
+			"によって",
+			"について",
+			"に対して",
+			"にとって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nにとって: for N, from N's point of view; the photo is a treasure for the speaker. によって gives a cause or a means, について a topic, and に対して a target or a contrast; none gives the point of view a judgment like 大切 needs.",
+			"ja": "「Nにとって」は、Nの立場から見るとという意味で、「大切だ」などの評価とよく使う。「によって」は原因や手段、「について」は話題、「に対して」は相手を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-totte"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日の授業では、日本の食文化（　　）みんなで話し合った。",
+		"choices": [
+			"にとって",
+			"について",
+			"によって",
+			"として"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nについて: about N, the topic of talking or thinking; the class discussed Japanese food culture. にとって gives a point of view, によって a cause or a means, and として a role; none gives the topic of 話し合う.",
+			"ja": "「Nについて」は、話したり考えたりする内容を表し、「話し合う」とよく合う。「にとって」は立場、「によって」は原因や手段、「として」は資格や立場を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-tsuite"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅まで歩いている途中で、急に雨に（　　）、服がぬれてしまった。",
+		"choices": [
+			"降らせて",
+			"降られて",
+			"降らされて",
+			"降って"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "雨に降られる: the passive of trouble, being caught in the rain to one's cost; 雨に marks what caused it. 降らせて is the causative and 降らされて the causative-passive, neither of which fits rain, and 降って does not take 雨に.",
+			"ja": "「雨に降られる」は、雨のせいで困ったことを表す受身で、「雨に」の「に」は受身の相手を表す。「降らせる」は使役、「降らされる」は使役受身なので合わない。「降る」は「雨が降る」と言い、「雨に」とは使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-passive"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "母は、野菜が嫌いな弟に毎日ピーマンを（　　）。",
+		"choices": [
+			"食べさせられている",
+			"食べられている",
+			"食べさせている",
+			"食べている"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "AはBにVさせる: A makes B do V; the mother makes the brother, who dislikes vegetables, eat green peppers. 食べさせられている would say the mother is made to eat them, 食べられている that the brother eats them to her cost, and 食べている cannot take 弟に.",
+			"ja": "「AはBにVさせる」は使役で、母が弟にピーマンを食べるようにさせていることを表す。「食べさせられている」は母が食べさせられること、「食べられている」は母が迷惑を受けることになり、意味が合わない。「食べている」は「弟に」と一緒に使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-causative"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "友だちに駅で1時間も（　　）、本当に腹が立った。",
+		"choices": [
+			"待たせて",
+			"待たれて",
+			"待って",
+			"待たされて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vさせられる: the causative-passive, being made to do something against one's will; the friend made the speaker wait an hour, so the speaker got angry. 待たせて would mean the speaker made someone wait, 待たれて is the plain passive and does not say the speaker waited, and 待って cannot take 友だちに.",
+			"ja": "「待たされる」は使役受身で、相手のせいでいやなことをさせられたことを表す。友だちのせいで自分が1時間待ったので腹が立ったという意味になる。「待たせる」は自分が人を待たせること、「待たれる」は受身で自分が待ったことにならず、「待つ」は「友だちに」と使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-saserareru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（会社で）\n「社長は何時ごろこちらに（　　）か。」",
+		"choices": [
+			"まいります",
+			"いらっしゃいます",
+			"おります",
+			"うかがいます"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "いらっしゃる is the respectful verb for 来る, used for a person above the speaker such as the company president. まいる and うかがう are humble verbs for the speaker's own coming, and おる is the humble form of いる; none can be used to raise the president.",
+			"ja": "「いらっしゃる」は「来る」の尊敬語で、社長のような目上の人の行動に使う。「まいる」「うかがう」は自分が行く・来ることを低くして言う謙譲語、「おる」は「いる」の謙譲語なので、社長の行動には使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sonkeigo"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（電話で）\n「では、明日の午後3時にそちらへ（　　）。よろしくお願いいたします。」",
+		"choices": [
+			"いらっしゃいます",
+			"おっしゃいます",
+			"うかがいます",
+			"なさいます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うかがう is the humble verb for 行く (to visit), used for the speaker's own action toward the listener. いらっしゃる is the respectful verb for another person's coming or going, おっしゃる means say, and なさる means do; the speaker cannot use respectful verbs for himself.",
+			"ja": "「うかがう」は「行く・訪ねる」の謙譲語で、自分が相手のところへ行くときに使う。「いらっしゃる」は相手が行く・来ることの尊敬語、「おっしゃる」は「言う」、「なさる」は「する」の尊敬語で、自分の行動には使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kenjougo"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先生、この本をもう（　　）か。よろしければお貸しします。",
+		"choices": [
+			"お読みしました",
+			"お読みいたしました",
+			"読ませました",
+			"お読みになりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "お＋ます-stem＋になる is the respectful form for the action of a person above the speaker; the student asks whether the teacher has read the book. お読みする and お読みいたす are humble forms for the speaker's own action, and 読ませる is the causative (make someone read).",
+			"ja": "「お〜になる」は目上の人の行動を高める尊敬の形で、先生が読んだかどうかを聞いている。「お〜する」「お〜いたす」は自分の行動を低くする謙譲の形なので、先生には使えない。「読ませる」は使役で、意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-o-ninaru-o-suru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "分からないことが（　　）、いつでも聞いてください。",
+		"choices": [
+			"あれば",
+			"あるまで",
+			"あっても",
+			"あるのに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Aば: if A, then B; here B is a request. まで (until) gives a time limit, which makes no sense here, and ても (even if) and のに (although) give a contrast, which does not fit either.",
+			"ja": "「Aば」は条件を表し、後に「聞いてください」のような依頼が来てもよい。「まで」は終わりの時を表すので意味が通らない。「ても」「のに」は逆の関係を表すので、意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ba-conditional"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この道をまっすぐ行く（　　）、右側に駅が見えます。",
+		"choices": [
+			"ので",
+			"のに",
+			"し",
+			"と"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Aと: whenever A, B naturally follows; it is common for directions. ので gives a reason, のに a contrast with complaint, and し lists reasons; going straight is not the reason the station appears, so none fits.",
+			"ja": "「Aと」は、Aすると必ずBになることを表し、道を教えるときによく使う。「ので」は理由、「のに」は不満の気持ちがある逆の関係、「し」は理由を並べるときに使うので、合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-conditional"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅に（　　）、電話をください。迎えに行きますから。",
+		"choices": [
+			"着いたら",
+			"着くうちに",
+			"着いても",
+			"着くのに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Aたら: when A has happened, do B; a request can follow. うちに needs a state that lasts for a while and cannot follow a one-moment verb like 着く, ても (even if) gives a contrast, and のに (although) does not fit a request.",
+			"ja": "「Aたら」は、Aが終わってからBすることを表し、後に「ください」のような依頼が来てもよい。「うちに」は続く状態に付き、「着く」のようにすぐ終わる動作には付かない。「ても」は逆の条件、「のに」は不満を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tara"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：週末、京都へ行こうと思っているんです。\nB：京都へ行く（　　）、古いお寺がたくさんある東山がおすすめですよ。",
+		"choices": [
+			"ために",
+			"なら",
+			"のに",
+			"ので"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aなら: if that is the case, taking up what the other person said and giving advice on it. ために gives a purpose and needs an action after it, のに (although) gives a contrast, and ので (because) gives a reason; none fits.",
+			"ja": "「Aなら」は、相手の話を受けて、そのことについて助言するときに使う。「ために」は目的を表し、後にそのためにする動作が必要である。「のに」は逆の関係、「ので」は理由を表すので、意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nara"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "道に迷っていたら、知らない人が駅まで連れて行って（　　）。",
+		"choices": [
+			"あげた",
+			"くれた",
+			"もらった",
+			"やった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてくれる: someone does V for the speaker; a stranger took the speaker to the station. てあげる and てやる are used when the speaker or another person does something for someone else, and てもらう needs the doer marked with に, not が.",
+			"ja": "「Vてくれる」は、ほかの人が自分のためにVすることを表す。「てあげる」「てやる」は自分などがほかの人のためにすることなので合わない。「てもらう」は「知らない人に」と言うので、「が」とは使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-ageru-kureru-morau"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "パソコンが動かなくなったので、詳しい友だちに直して（　　）。",
+		"choices": [
+			"くれた",
+			"あげた",
+			"もらった",
+			"さしあげた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "(人に)Vてもらう: have someone do V for the speaker; 友だちに marks the friend who did it. てくれる needs the doer marked with が, and てあげる and てさしあげる are for doing something for someone else.",
+			"ja": "「（人に）Vてもらう」は、ほかの人にVしてもらって自分が助かることを表し、「友だちに」と合う。「てくれる」は「友だちが」と言う。「てあげる」「てさしあげる」は自分が人のためにすることなので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-ageru-kureru-morau"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この寮の規則では、夜11時までに帰る（　　）。",
+		"choices": [
+			"ことにしている",
+			"ことがある",
+			"ばかりだ",
+			"ことになっている"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vことになっている: V is a rule or an arrangement made by others; 規則では (by the dormitory rules) shows this. ことにしている is a rule a person sets for himself, ことがある means it sometimes happens, and ばかりだ (keeps getting worse) does not fit a rule.",
+			"ja": "「Vことになっている」は、規則や決まりでそうなっていることを表し、「規則では」とよく合う。「ことにしている」は自分で決めた習慣、「ことがある」は時々あること、「ばかりだ」は悪い方へ変わり続けることを表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koto-ni-natteiru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "肉が嫌いな（　　）が、今日はあまり食べたくない。",
+		"choices": [
+			"わけだ",
+			"はずだ",
+			"わけではない",
+			"ものだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aわけではない: it is not that A; the speaker does not dislike meat but does not want much today. わけだ (that explains it), はずだ (should be) and ものだ (that is how it is) all say the speaker dislikes meat, which does not fit the contrast with が.",
+			"ja": "「Aわけではない」は、Aだと全部言えるのではないと、一部を否定する表現である。肉が嫌いではないが、今日は食べたくないという意味になる。「わけだ」「はずだ」「ものだ」は嫌いだと言うことになり、後の「が」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wake-dewa-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（会社で）\n「部長、その仕事はぜひ私に（　　）。」",
+		"choices": [
+			"やってください",
+			"やらせられてください",
+			"やらせてください",
+			"やられてください"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vさせてください: please let me V, asking to be allowed; 私に marks the speaker who wants to do the job. やってください asks the manager to do it, やらせられてください (be made to do) and やられてください (passive) are not requests that make sense here.",
+			"ja": "「Vさせてください」は、自分がVすることを許してほしいと頼む表現で、「私に」とよく合う。「やってください」は部長にしてもらう依頼になる。「やらせられてください」「やられてください」は意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sasete-kudasai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "彼は、医者（　　）アフリカの小さな村で働いている。",
+		"choices": [
+			"として",
+			"にとって",
+			"について",
+			"によって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nとして: as N, in the role of N; he works in a village as a doctor. にとって gives a point of view, について a topic, and によって a cause or a means; none gives his role.",
+			"ja": "「Nとして」は、Nという立場や資格で何かをすることを表す。「にとって」は立場から見た評価、「について」は話題、「によって」は原因や手段を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-toshite"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "店員は、どんな客（　　）もていねいな言葉で話す。",
+		"choices": [
+			"にとって",
+			"に対して",
+			"について",
+			"として"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nに対して: toward N, the person an action or attitude is aimed at; the clerk speaks politely to every customer. にとって gives a point of view, について a topic, and として a role; none marks the person spoken to.",
+			"ja": "「Nに対して」は、行動や態度が向けられる相手を表す。どんな客にもていねいに話すという意味なので「に対して」が合う。「にとって」は立場、「について」は話題、「として」は資格を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-taishite"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "天気予報（　　）、明日は午後から雪が降るそうだ。",
+		"choices": [
+			"によって",
+			"によると",
+			"にとって",
+			"に対して"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nによると: according to N, giving the source of what one heard; it goes with そうだ at the end. によって gives a cause, a means or a difference, にとって a point of view, and に対して a target; none gives a source.",
+			"ja": "「Nによると」は、話や情報の出どころを表し、文の最後の「そうだ」とよく合う。「によって」は原因や手段、「にとって」は立場、「に対して」は相手を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-yoru-to"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この歌を聞く（　　）、高校時代のことを思い出す。",
+		"choices": [
+			"とたんに",
+			"ところに",
+			"までに",
+			"たびに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたびに: every time V; each time the speaker hears the song, high-school memories come back. とたんに follows a past-tense verb, ところに is used when someone arrives just then, and までに marks a deadline.",
+			"ja": "「Vたびに」は、Vするときはいつも同じことが起こることを表す。「とたんに」は「た形」に付き、「ところに」はちょうどその時に何かが来ること、「までに」は期限を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tabi-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大事な会議の（　　）、携帯電話が鳴ってしまった。",
+		"choices": [
+			"最中に",
+			"とたんに",
+			"くせに",
+			"とおりに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nの最中に: right in the middle of N, when something interrupts it; the phone rang during an important meeting. とたんに follows a past-tense verb, くせに criticises someone, and とおりに (just as) gives a way; none gives a time.",
+			"ja": "「Nの最中に」は、何かをしているちょうどその時に、じゃまになることが起きたことを表す。「とたんに」は「た形」に付き、「くせに」は非難、「とおりに」はやり方を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-saichuu-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "急に子どもが道に飛び出してきて、もう少しで車にぶつかる（　　）。",
+		"choices": [
+			"ことだった",
+			"ところだった",
+			"はずだった",
+			"わけだった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vところだった: nearly V, but it did not happen; もう少しで (a little more and) goes with it. ことだった, はずだった (was supposed to) and わけだった do not say that something almost happened.",
+			"ja": "「Vところだった」は、もう少しでVしそうだったが、実際にはしなかったことを表し、「もう少しで」とよく合う。「ことだった」「はずだった」「わけだった」は、そうなりそうだったという意味を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tokoro-datta"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大雪の（　　）、今日の午前の授業は中止になります。",
+		"choices": [
+			"くせに",
+			"わりに",
+			"ため",
+			"とおり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nのため(に): because of N, a formal way to give a cause in notices; heavy snow is why classes are cancelled. くせに criticises someone, わりに (considering) compares with an expectation, and とおり (just as) gives a way; none gives a cause.",
+			"ja": "「Nのため」は原因や理由を表し、お知らせなどのかたい文によく使う。「くせに」は非難、「わりに」は予想との違い、「とおり」はやり方を表すので、授業が中止になる理由を言う文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tame-ni-cause"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この書類は、どこに（　　）んですか。\nB：2階の受付に出してください。",
+		"choices": [
+			"出さなければいい",
+			"出してはいけない",
+			"出してしまう",
+			"出せばいい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vばいい: asking what one should do (where should I hand it in?); B answers with the place. 出さなければいい would ask where one need not hand it in and てはいけない where it is forbidden, neither of which fits B's answer, and てしまう (end up doing) does not make a question here.",
+			"ja": "「Vばいい」は、どうしたらいいか、どこですればいいかを聞くときに使う。Bは出す場所を教えているので「出せばいい」が合う。「出さなければいい」は出さなくていい場所、「出してはいけない」は出すのが禁止の場所を聞くことになり、Bの答えと合わない。「てしまう」も意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ba-ii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "何度（　　）、この漢字の読み方が覚えられない。",
+		"choices": [
+			"練習しても",
+			"練習すれば",
+			"練習したら",
+			"練習するので"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Question word＋ても: no matter how many times; however often the speaker practises, the reading will not stick. ば and たら give a condition that leads to a result, and ので gives a reason; none fits the contrast with 覚えられない.",
+			"ja": "「何度〜ても」は、何回してもいつも同じ結果になることを表す。何回練習しても覚えられないという意味なので「ても」が合う。「ば」「たら」は条件、「ので」は理由を表し、逆の関係にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-question-temo"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日本語は、勉強すれば（　　）おもしろくなる。",
+		"choices": [
+			"勉強しても",
+			"勉強するのに",
+			"勉強するまで",
+			"勉強するほど"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vば Vほど: the more one does V, the more something changes; the more one studies, the more interesting Japanese gets. ても (even if) and のに (although) give a contrast, and まで (until) a limit; none completes the ば〜ほど pattern.",
+			"ja": "「Vば Vほど」は、Vすればするほど、ますますそうなるという変化を表す。「ても」「のに」は逆の関係、「まで」は終わりの時を表すので、「勉強すれば」の後には続かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ba-hodo"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "昨日の試合は、言葉で説明できない（　　）すばらしかった。",
+		"choices": [
+			"ばかり",
+			"ほど",
+			"さえ",
+			"しか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aほど: so much that A, showing the degree; the game was too wonderful to describe in words. ばかり (nothing but), さえ (even) and しか (only, with a negative) do not show a degree after a verb like this.",
+			"ja": "「Aほど」は、Aと言えるくらい程度が高いことを表す。言葉で説明できないくらいすばらしかったという意味になる。「ばかり」「さえ」「しか」は程度を表さないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-hodo-kurai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：いつもありがとうございます。\nB：いえ、こちら（　　）お世話になっています。",
+		"choices": [
+			"さえ",
+			"ばかり",
+			"なんか",
+			"こそ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nこそ: this very one, stressing N; こちらこそ means it is I who should thank you, a set reply. さえ (even) and ばかり (nothing but) do not fit, and なんか looks down on what it follows, which is rude here.",
+			"ja": "「こちらこそ」は、相手のお礼に対して、自分のほうこそと強めて返すあいさつである。「さえ」は「〜でも」、「ばかり」は「それだけ」、「なんか」は軽く見る気持ちを表すので、あいさつには合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koso"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あの静かな山田さんが、みんなの前で歌う（　　）、信じられない。",
+		"choices": [
+			"なんて",
+			"なんか",
+			"こそ",
+			"しか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vなんて: something like V, showing surprise; the speaker cannot believe the quiet Yamada would sing. なんか follows nouns rather than a plain verb at the end of a clause, こそ stresses, and しか needs a negative verb.",
+			"ja": "「Vなんて」は、意外なことに驚く気持ちを表し、「信じられない」とよく合う。「なんか」は主に名詞に付き、「こそ」は強める表現、「しか」は後に否定が必要なので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-nanka-nante"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は、テストが近いのに、毎日ゲームをして（　　）。",
+		"choices": [
+			"ばかりある",
+			"ばかりいる",
+			"ばかりする",
+			"しかいる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてばかりいる: doing nothing but V, often with criticism; the brother only plays games though a test is near. The pattern takes いる, so ばかりある and ばかりする are not used, and しか needs a negative verb.",
+			"ja": "「Vてばかりいる」は、Vばかりして他のことをしないことを表し、不満の気持ちがある。この形では「いる」を使うので、「ばかりある」「ばかりする」とは言わない。「しか」は後に否定が必要である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-te-bakari-iru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "昨日は疲れていて、テレビをつけた（　　）寝てしまった。",
+		"choices": [
+			"まま",
+			"ながら",
+			"うちに",
+			"ばかり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたまま: with V still so, leaving a state unchanged; the speaker fell asleep with the TV on. ながら follows the ます-stem, うちに needs a continuing state, and たばかり (just did) cannot be followed directly by a verb like 寝てしまった.",
+			"ja": "「Vたまま」は、ある状態が変わらずに続いている中で何かをすることを表す。テレビをつけた状態で寝てしまったという意味になる。「ながら」は「ます形」に付き、「うちに」は続く状態、「たばかり」は直後に動詞が来ないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-mama"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "朝ご飯を食べ（　　）学校へ行ったので、昼までおなかがすいて大変だった。",
+		"choices": [
+			"ても",
+			"たら",
+			"ないと",
+			"ずに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vずに: without doing V; the speaker went to school without eating breakfast and got hungry. 食べても (even if), 食べたら (if, when) and 食べないと (unless) all set up a condition; none says how the speaker went to school, so none fits the hunger that follows.",
+			"ja": "「Vずに」は「Vないで」と同じで、Vしないで次のことをすることを表す。朝ご飯を食べないで学校へ行ったので、おなかがすいたという意味になる。「ても」「たら」「ないと」はどれも条件を表し、学校へ行ったときの様子を表さないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-zuni-naide"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日は部長が出張中なので、課長が部長の（　　）会議に出る。",
+		"choices": [
+			"代わりに",
+			"とおりに",
+			"ついでに",
+			"おかげで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nの代わりに: instead of N, in N's place; the section chief attends because the manager is away. とおりに (just as) gives a way, ついでに (while at it) adds an extra action, and おかげで (thanks to) gives a reason; none means in someone's place.",
+			"ja": "「Nの代わりに」は、Nがするはずのことを別の人がすることを表す。部長が出張でいないので課長が出るという意味になる。「とおりに」はやり方、「ついでに」は別のことも一緒にすること、「おかげで」はよい結果の理由を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kawari-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "郵便局へ行く（　　）、スーパーで牛乳を買ってきてくれない？",
+		"choices": [
+			"とたんに",
+			"くせに",
+			"ついでに",
+			"わりに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vついでに: while doing V, also do something else; the speaker asks for milk while the other person is out to the post office. とたんに follows a past-tense verb, くせに criticises, and わりに (considering) compares with an expectation.",
+			"ja": "「Vついでに」は、Vする機会を使って、別のことも一緒にすることを表す。「とたんに」は「た形」に付き、「くせに」は非難、「わりに」は予想との違いを表すので、頼みごとの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tsuideni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あれ、次の会議って何時からだった（　　）。\nB：3時からですよ。",
+		"choices": [
+			"のに",
+			"ので",
+			"ほど",
+			"っけ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜っけ: asking about something one knew but has forgotten; A wants to check the meeting time. のに (although) and ので (because) are not used to end a question like this, and ほど (to the extent) does not fit.",
+			"ja": "「〜っけ」は、知っていたが忘れたことを相手に確かめるときに使う。会議の時間を思い出せないAの質問なので合う。「のに」「ので」「ほど」は、このように質問の終わりには使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kke"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、来月結婚する（　　）。\nB：えっ、本当？知らなかった。",
+		"choices": [
+			"んだって",
+			"ように",
+			"そうに",
+			"ことに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜んだって: casual hearsay, I hear that; A passes on news, and B is surprised. ように and そうに cannot end a sentence after a dictionary-form verb like this, and ことに does not make a complete statement.",
+			"ja": "「〜んだって」は、人から聞いたことを伝えるくだけた言い方で、Bの「えっ、本当？」と合う。「ように」「そうに」はこの形で文を終えられず、「ことに」も文が完成しない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-tte"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、今日休みだって。\nB：うん、かぜをひいた（　　）言ってたよ。",
+		"choices": [
+			"っけ",
+			"ほど",
+			"とか",
+			"こそ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜とか言う: said something like, quoting loosely what one heard; Tanaka said something about a cold. っけ asks about something forgotten, and ほど (to the extent) and こそ (this very one) cannot quote what someone said.",
+			"ja": "「〜とか言う」は、人が言ったことをはっきりではなく、だいたい伝えるときに使う。「っけ」は忘れたことを確かめるとき、「ほど」は程度、「こそ」は強めるときに使うので、言ったことを伝えられない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-toka"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このレストランは、値段が安い（　　）料理がおいしい。",
+		"choices": [
+			"わりに",
+			"くせに",
+			"ために",
+			"うちに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Aわりに: considering A, the result differs from what one expects; the food is good for such a low price. くせに criticises someone, ために gives a reason or a purpose, and うちに gives a time; none shows the gap with an expectation.",
+			"ja": "「Aわりに」は、Aから考えると予想と違う結果であることを表す。安いのに料理がおいしいという意外さを言っている。「くせに」は非難、「ために」は理由や目的、「うちに」は時間を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-wari-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この町に住む人は、年々減る（　　）。",
+		"choices": [
+			"ところだ",
+			"ことだ",
+			"一方だ",
+			"ままだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "V一方だ: keeps getting more and more V, a change in one direction; 年々 (year by year) goes with it. ところだ (is about to), ことだ (advice) and ままだ (stays as it is) do not show a continuing change.",
+			"ja": "「V一方だ」は、ある方向への変化がどんどん続くことを表し、「年々」とよく合う。「ところだ」はちょうどその時、「ことだ」は助言、「ままだ」は変わらない状態を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ippou-da"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "試験まではまだ時間があるから、そんなに心配する（　　）よ。",
+		"choices": [
+			"わけだ",
+			"ことはない",
+			"べきだ",
+			"はずだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vことはない: there is no need to V, said to calm someone; there is still time, so no need to worry. わけだ (that explains it), べきだ (should) and はずだ (should be) would say the person ought to worry, which goes against the reason given.",
+			"ja": "「Vことはない」は、Vする必要はないと相手を安心させるときに使う。まだ時間があるので心配しなくていいという意味になる。「わけだ」「べきだ」「はずだ」は心配するのが当然だという意味になり、前の理由と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koto-wa-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "終電に乗り遅れてしまったので、タクシーで帰る（　　）。",
+		"choices": [
+			"ことはない",
+			"わけがない",
+			"しかない",
+			"ばかりだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vしかない: there is no choice but to V; having missed the last train, the speaker must take a taxi. ことはない (no need to) and わけがない (no way) deny it, and ばかりだ (keeps getting worse) does not fit.",
+			"ja": "「Vしかない」は、ほかに方法がなく、Vするほかはないことを表す。終電がないのでタクシーで帰るしかないという意味になる。「ことはない」は必要がないこと、「わけがない」は可能性がないこと、「ばかりだ」は悪い変化を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-shika-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "人との約束は、きちんと守る（　　）。",
+		"choices": [
+			"わけだ",
+			"べきだ",
+			"ところだ",
+			"ばかりだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vべきだ: one should V, as a duty or what is right; one should keep promises. わけだ (that explains it), ところだ (is about to) and ばかりだ (keeps getting worse) do not say what is right to do.",
+			"ja": "「Vべきだ」は、そうするのが正しい、当然だという意見を表す。約束は守るのが当然だという意味になる。「わけだ」は納得、「ところだ」はちょうどその時、「ばかりだ」は悪い変化を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-beki-da"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "家を（　　）とき、電話がかかってきた。",
+		"choices": [
+			"出るようにした",
+			"出たがった",
+			"出ようとした",
+			"出そうだった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vようとする: be about to V, just going to V; the phone rang just as the speaker was leaving. ようにした means made an effort to, たがる describes another person's wish, and 出そうだった (looked likely to leave) does not describe one's own action.",
+			"ja": "「Vようとする」は、ちょうどVしようとする時を表す。家を出る直前に電話が来たという意味になる。「ようにした」は努力、「たがる」はほかの人の気持ち、「出そうだった」は様子を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-you-to-suru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "テーブルの上に、だれかの飲み（　　）のコーヒーが置いてある。",
+		"choices": [
+			"かけ",
+			"きり",
+			"だし",
+			"すぎ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ます-stem＋かけのN: N that someone started but did not finish; a half-drunk cup of coffee. 飲みきり, 飲みだし and 飲みすぎ are not used before のコーヒー to mean half-finished.",
+			"ja": "「ます形＋かけのN」は、途中までしてやめた状態のものを表す。だれかが途中まで飲んだコーヒーという意味になる。「飲みきり」「飲みだし」「飲みすぎのコーヒー」という言い方はしない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kakeru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "料理を作りすぎて、二人では食べ（　　）。",
+		"choices": [
+			"かけない",
+			"きれない",
+			"だせない",
+			"すぎない"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ます-stem＋きれない: cannot do completely, too much to finish; there is too much food for two. かけない and だせない are not used here, and すぎない means not do too much, which does not fit 作りすぎて.",
+			"ja": "「ます形＋きれない」は、量が多くて最後までできないことを表す。料理が多すぎて二人では全部食べられないという意味になる。「かけない」「だせない」はこの意味にならず、「すぎない」は量が多すぎないことなので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kiru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "雨は、三日間ずっと降り（　　）。",
+		"choices": [
+			"出した",
+			"始めた",
+			"続けた",
+			"かけた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ます-stem＋続ける: keep on doing; 三日間ずっと (for three whole days) goes with an action that continues. 降り出した and 降り始めた say when the rain started, which does not fit ずっと, and 降りかけた (was about to) does not fit either.",
+			"ja": "「ます形＋続ける」は、ある動作がずっと続くことを表し、「三日間ずっと」と合う。「出す」「始める」は始まりを表すので「ずっと」と合わない。「かける」は途中までしたことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-phase-verbs"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この薬は、ご飯を食べて（　　）飲んではいけません。",
+		"choices": [
+			"からなら",
+			"ばかりで",
+			"からでないと",
+			"みても"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vてからでないと〜ない: not until V, only after V; the medicine must be taken after a meal. からなら would allow it after a meal, which goes against 飲んではいけません, and ばかりで and みても do not make sense here.",
+			"ja": "「Vてからでないと」は、Vした後でなければ次のことはできないという意味で、後に否定や禁止が来る。「からなら」はその後なら飲んでもいいという意味になり、「いけません」と合わない。「ばかりで」「みても」は意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-te-kara-de-nai-to"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "部屋の電気がついているから、兄はもう帰っている（　　）。",
+		"choices": [
+			"わけがない",
+			"に違いない",
+			"ことはない",
+			"ものか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aに違いない: A must be so, a strong guess from a reason; the light is on, so the brother must be home. わけがない (no way), ことはない (no need to) and ものか (as if) all deny it, which goes against the reason given with から.",
+			"ja": "「Aに違いない」は、理由から考えてきっとそうだと強く思うことを表す。電気がついているので兄は帰っていると考えている。「わけがない」「ことはない」「ものか」は否定の意味で、前の理由と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ni-chigai-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この店、高いからきっとおいしいよ。\nB：そうかな。高い店がおいしい（　　）よ。",
+		"choices": [
+			"に違いない",
+			"はずだ",
+			"わけだ",
+			"とは限らない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Aとは限らない: A is not always so; B doubts that an expensive shop is always good, as そうかな shows. に違いない (must be), はずだ (should be) and わけだ (that explains it) all agree with A, which goes against そうかな.",
+			"ja": "「Aとは限らない」は、いつもAだとは言えないことを表す。Bは「そうかな」と疑っているので、高い店がいつもおいしいわけではないという意味になる。「に違いない」「はずだ」「わけだ」はAに賛成する表現で合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-towa-kagiranai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今年の夏は、去年（　　）暑くない。",
+		"choices": [
+			"ほど",
+			"しか",
+			"さえ",
+			"こそ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "AはBほど〜ない: A is not as ... as B; this summer is not as hot as last year. しか needs a negative but means only, which makes no sense here, and さえ (even) and こそ (this very one) do not compare two things.",
+			"ja": "「AはBほど〜ない」は、AとBを比べて、AのほうがBより程度が低いことを表す。「しか」は「それだけ」、「さえ」は「〜でも」、「こそ」は強める意味で、二つを比べる表現にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-hodo-nai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この人、どこかで会ったことがある（　　）けど、名前が思い出せない。",
+		"choices": [
+			"気にする",
+			"気がする",
+			"気をつける",
+			"気がつく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aような気がする or A気がする: I feel that A, a vague impression; the speaker feels they have met. 気にする (worry about) and 気をつける (be careful) take an object with を, and 気がつく (notice) needs ことに before it (会ったことがあることに気がつく).",
+			"ja": "「〜気がする」は、はっきりしないが、そう感じることを表す。会ったことがあるように感じるという意味になる。「気にする」は心配すること、「気をつける」は注意すること、「気がつく」は「〜ことに気がつく」と言うので、この形では使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ki-ga-suru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日は暖かくて、まるで春が来た（　　）。",
+		"choices": [
+			"そうだ",
+			"らしい",
+			"ようだ",
+			"はずだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "まるで〜ようだ: just as if, comparing with something that is not really so; it feels as if spring had come. まるで does not go with hearsay そうだ or らしい (apparently), and はずだ (should be) gives an expectation, not a comparison.",
+			"ja": "「まるで〜ようだ」は、本当はそうではないが、とても似ていることをたとえる表現である。「まるで」は伝聞の「そうだ」や推量の「らしい」とは使わず、「はずだ」は当然の予想を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-marude-you-da"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どもが無事に見つかったと聞いて、どんなに安心した（　　）。",
+		"choices": [
+			"ことか",
+			"ものか",
+			"わけか",
+			"はずか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "どんなに〜ことか: how very much, a strong feeling; the speaker was so relieved. ものか means no way, as if, which turns it into a denial, and わけか and はずか do not express a strong feeling with どんなに.",
+			"ja": "「どんなに〜ことか」は、気持ちがとても強いことを表す。子どもが見つかって本当に安心したという意味になる。「ものか」は強い否定になり、「わけか」「はずか」は気持ちの強さを表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-koto-ka"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あんなにひどいことを言われたんだから、もう二度と彼に会う（　　）。",
+		"choices": [
+			"ことか",
+			"ものか",
+			"ことだ",
+			"はずだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vものか: I will never V, a strong refusal in speech; もう二度と (never again) goes with it. ことか (how very much) shows a strong feeling, ことだ gives advice, and はずだ gives an expectation; none is a refusal.",
+			"ja": "「Vものか」は、絶対にVしないという強い否定の気持ちを表し、「もう二度と」とよく合う。「ことか」は気持ちの強さ、「ことだ」は助言、「はずだ」は当然の予想を表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-mono-ka"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日はよく晴れて風もなく、本当に秋（　　）一日だった。",
+		"choices": [
+			"らしい",
+			"そうな",
+			"ような",
+			"はずの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nらしい: typical of N, having the qualities N should have; a day that was truly autumn-like. そうだ (looks like) does not follow a noun, ようだ needs の after a noun (秋のような), and はず does not follow a noun with の directly here.",
+			"ja": "「Nらしい」は、Nの特徴がよく出ていることを表し、秋の特徴がある一日という意味になる。様子の「そうだ」は名詞に付かず、「ようだ」は「秋のような」と「の」が必要である。「秋はずの」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-ppoi-rashii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "毎日練習したので、難しい曲も弾ける（　　）。",
+		"choices": [
+			"ことになった",
+			"ことにした",
+			"ところだった",
+			"ようになった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vようになる: come to be able to V, a change in ability; after daily practice the speaker can play hard pieces. ことになった and ことにした are about decisions, not abilities, and ところだった (nearly) does not fit.",
+			"ja": "「Vようになる」は、できなかったことができるようになる変化を表し、可能形とよく使う。「ことになった」「ことにした」は決定を表し、能力の変化には使わない。「ところだった」は、もう少しでそうなりそうだったことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-naru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "後ろの席の人にもよく聞こえる（　　）、大きな声で話してください。",
+		"choices": [
+			"ために",
+			"とおりに",
+			"までに",
+			"ように"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Aように: so that A happens, with a verb the speaker cannot control such as 聞こえる. ために is used with verbs one chooses to do, so 聞こえるために is wrong. とおりに (just as) gives a way, and までに a deadline.",
+			"ja": "「Aように」は目的を表し、「聞こえる」のような自分の意志でできない動詞に付く。「ために」は意志のある動詞に付くので「聞こえるために」とは言わない。「とおりに」はやり方、「までに」は期限を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-purpose"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "来週の会議で使うので、この資料を10部コピーして（　　）ください。",
+		"choices": [
+			"おいて",
+			"あって",
+			"くれて",
+			"いて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vておく: do V in advance for later; the copies are needed for next week's meeting. てある describes a resulting state and is not used with ください, てくれて cannot be followed by ください, and ていてください does not fit a one-time action like making copies.",
+			"ja": "「Vておく」は、後のために前もって何かをすることを表す。来週の会議のために先に準備しておくという意味になる。「てある」は状態を表し「ください」とは使わない。「てくれてください」という形はなく、「ていてください」はこの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-oku"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大切にしていたカップを、うっかり割って（　　）。",
+		"choices": [
+			"おいた",
+			"しまった",
+			"あった",
+			"みた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてしまう: something regrettable happened; うっかり (carelessly) goes with it. ておく means doing something on purpose in advance, てみる means trying, and てある describes a state someone left on purpose; none fits a careless accident.",
+			"ja": "「Vてしまう」は、残念なことが起きたことを表し、「うっかり」とよく合う。「ておく」は目的があって前もってすること、「てみる」は試すこと、「てある」はだれかが目的があってした結果の状態を表すので、「うっかり」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-shimau"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（ホテルで）\n部屋に入ると、テーブルの上に花が飾って（　　）。",
+		"choices": [
+			"いた",
+			"おいた",
+			"しまった",
+			"あった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nが他動詞てある: someone did it on purpose and the result remains; someone has put flowers out. 飾る is transitive, so 花が飾っていた is wrong, and ておいた and てしまった need the doer as subject, not 花が.",
+			"ja": "「Nが他動詞＋てある」は、だれかが目的があってした結果が残っていることを表す。「飾る」は他動詞なので「花が飾っていた」とは言わない。「ておいた」「てしまった」は「花を」と言う形なので、「花が」とは合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-aru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この店は、50年間ずっと同じ味を守って（　　）。",
+		"choices": [
+			"いった",
+			"きた",
+			"おいた",
+			"あった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてくる: something has continued from the past up to now; the shop has kept its taste for fifty years. ていく looks from now toward the future, ておいた means did in advance, and てあった describes a state someone left on purpose; none shows something going on for fifty years.",
+			"ja": "「Vてくる」は、過去から今まで続いてきたことを表し、「50年間ずっと」とよく合う。「ていく」は今からこれから先へ続くこと、「ておく」は前もってすること、「てある」はだれかがした結果の状態を表すので、50年間続いてきたことは表せない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-iku-kuru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "アルバイトを（　　）、大学に通っている学生も多い。",
+		"choices": [
+			"したまま",
+			"するうちに",
+			"したとたん",
+			"しながら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ます-stem＋ながら: doing two things at the same time; many students work part-time while going to university. たまま describes a state left as it is, うちに needs a continuing state, and たとたん (the moment) is for a sudden event; none fits two ongoing activities.",
+			"ja": "「ます形＋ながら」は、二つのことを同時にすることを表す。アルバイトと大学を同じ時期にしているという意味になる。「たまま」は状態が変わらないこと、「うちに」は続く状態、「たとたん」は急に起きたことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nagara"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "せっかく早く起きた（　　）、電車が止まっていて遅刻してしまった。",
+		"choices": [
+			"ので",
+			"うちに",
+			"のに",
+			"ように"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aのに: although A, with regret; せっかく (having gone to the trouble) goes with it. ので gives a reason, but getting up early is not why the speaker was late, うちに gives a time, and ように a purpose.",
+			"ja": "「Aのに」は、予想と違う結果になった残念な気持ちを表し、「せっかく」とよく合う。「ので」は理由を表すが、早く起きたことは遅刻の理由ではない。「うちに」は時間、「ように」は目的を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-noni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "空が暗くなってきた。今にも雨が（　　）。",
+		"choices": [
+			"降りそうだ",
+			"降るそうだ",
+			"降るらしい",
+			"降ったそうだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ます-stem＋そうだ: looks about to; 今にも (at any moment) goes with what one sees. 降るそうだ and 降ったそうだ are hearsay (I hear), and らしい (apparently) is a guess from information; neither fits 今にも and the dark sky the speaker sees.",
+			"ja": "「ます形＋そうだ」は、見た様子から、今にも起きそうなことを表し、「今にも」とよく合う。「辞書形＋そうだ」「た形＋そうだ」は人から聞いたことを伝える表現で、「らしい」も情報からの推量なので、「今にも」とは合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-appearance"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "田中さんの話では、明日の試験は中止だ（　　）。",
+		"choices": [
+			"そうだ",
+			"ようだ",
+			"みたいだ",
+			"はずだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Plain form＋そうだ: I hear that, passing on information; 田中さんの話では gives the source. After a noun with だ only hearsay そうだ fits: ようだ and はずだ need の (中止のようだ, 中止のはずだ), and みたいだ follows the noun without だ (中止みたいだ); はずだ also gives an expectation, not what one heard.",
+			"ja": "「普通形＋そうだ」は、人から聞いたことを伝える表現で、「田中さんの話では」と合う。「中止だ」の後に付くのは伝聞の「そうだ」だけで、「ようだ」「はずだ」は「中止のようだ」「中止のはずだ」、「みたいだ」は「中止みたいだ」と言う。「はずだ」は当然の予想を表し、聞いたことを伝える意味もない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-hearsay"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あの雲、ソフトクリーム（　　）形をしているね。",
+		"choices": [
+			"ような",
+			"みたいな",
+			"ように",
+			"そうな"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nみたいな: like N, a casual comparison that follows a noun directly; a cloud shaped like soft-serve ice cream. ようだ needs の after a noun (ソフトクリームのような), and ように also cannot go before a noun such as 形; そうだ (looks like) does not follow a noun.",
+			"ja": "「Nみたいな」は、Nに似ていることを表すくだけた言い方で、名詞に直接付く。「ような」「ように」は名詞の後では「の」が必要で、「ように」は名詞「形」の前にも来ない。様子の「そうだ」は名詞に付かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-mitai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、まだ来ないね。\nB：さっき駅に着いたと電話があったから、もうすぐ来る（　　）よ。",
+		"choices": [
+			"はずがない",
+			"はずだ",
+			"わけがない",
+			"ものか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vはずだ: should, is expected to, from a clear reason; he phoned from the station, so he should arrive soon. はずがない and わけがない (no way) and ものか (as if) all deny it, which goes against the reason B gives.",
+			"ja": "「Vはずだ」は、理由があって当然そうなると考えることを表す。駅に着いたと電話があったので、もうすぐ来ると考えている。「はずがない」「わけがない」「ものか」は否定の意味なので、前の理由と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-hazu"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "明日の会は自由参加なので、行きたくない人は行か（　　）。",
+		"choices": [
+			"なければならない",
+			"なくてはいけない",
+			"なくてもいい",
+			"なかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vなくてもいい: you do not have to V; attendance is free, so those who do not want to go need not. なければならない and なくてはいけない (must) go against 自由参加, and なかった is past, which does not fit 明日.",
+			"ja": "「Vなくてもいい」は、Vする必要がないことを表す。自由参加なので、行きたくない人は行かなくていいという意味になる。「なければならない」「なくてはいけない」は義務を表し、「なかった」は過去なので「明日」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nakutemoii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "熱があるなら、今日は無理をしないで早く寝た（　　）よ。",
+		"choices": [
+			"ばかりだ",
+			"ところだ",
+			"ことがある",
+			"ほうがいい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたほうがいい: you had better V, advice; with a fever, going to bed early is wise. ばかりだ (have just done), ところだ (have just done) and ことがある (have done before) describe the speaker's past, not advice.",
+			"ja": "「Vたほうがいい」は、相手に助言するときに使う。熱があるので早く寝るのがいいという意味になる。「たばかりだ」「たところだ」は直後のこと、「たことがある」は経験を表し、助言にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-hougaii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このペンは、持つところが太くて、手が疲れないので書き（　　）。",
+		"choices": [
+			"にくい",
+			"すぎる",
+			"かける",
+			"やすい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ます-stem＋やすい: easy to do; a thick grip that does not tire the hand makes the pen easy to write with. にくい (hard to do) goes against the reason, すぎる (too much) and かける (half done) do not describe how a pen is to use.",
+			"ja": "「ます形＋やすい」は、簡単にできることを表す。手が疲れないので書くのが楽だという意味になる。「にくい」は反対の意味で、「すぎる」は多すぎること、「かける」は途中までしたことを表すので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-yasui-nikui"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "明日のパーティーに行ける（　　）、まだ分からない。",
+		"choices": [
+			"かどうか",
+			"ように",
+			"ことか",
+			"はずか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Aかどうか: whether or not A, an embedded yes-no question; the speaker does not yet know whether they can go. ように gives a purpose, ことか a strong feeling, and はずか is not a form; none fits 分からない.",
+			"ja": "「Aかどうか」は、Aなのかそうではないのか、という意味で、「分からない」とよく使う。「ように」は目的、「ことか」は気持ちの強さを表し、「はずか」という形はないので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ka-douka"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このレポートは、金曜日（　　）出してください。",
+		"choices": [
+			"まで",
+			"ほど",
+			"までに",
+			"ばかり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nまでに: by N, a deadline for a one-time action such as handing in a report. まで (until) is for an action that continues up to that time, so it does not fit 出す. ほど (about) and ばかり (nothing but) do not give a deadline.",
+			"ja": "「Nまでに」は、その時より前に一回することの期限を表す。「まで」はその時まで続くことに使うので、「出す」とは合わない。「ほど」は程度、「ばかり」は「それだけ」の意味で、期限を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-madeni-made"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "母が買い物に行っている（　　）、部屋をきれいに片付けておいた。",
+		"choices": [
+			"間で",
+			"間に",
+			"とたんに",
+			"ついでに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aている間に: at some point during A, an action done within that time; the speaker tidied the room while the mother was out. 間で is not used for time, とたんに follows a past-tense verb, and ついでに needs the speaker's own action (行くついでに).",
+			"ja": "「Aている間に」は、Aが続いている時間の中で何かをするときに使う。時間を表すときは「間で」とは言わない。「とたんに」は「た形」に付き、「ついでに」は自分の行動に付くので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-aida-ni"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：もしもし、今どこ？\nB：ちょうど今から家を出る（　　）。",
+		"choices": [
+			"ばかりだよ",
+			"ことだよ",
+			"ところだよ",
+			"ものだよ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるところだ: be just about to V; ちょうど今から (right now) goes with it. ばかり does not follow a dictionary-form verb to mean about to, ことだ gives advice, and ものだ states how things generally are.",
+			"ja": "「辞書形＋ところだ」は、ちょうどこれからVする時であることを表し、「ちょうど今から」とよく合う。「ばかりだ」は辞書形に付いてこの意味にならず、「ことだ」は助言、「ものだ」は一般的なことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tokoro-da"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この料理は作った（　　）なので、まだ温かいですよ。",
+		"choices": [
+			"ばかり",
+			"うち",
+			"ほど",
+			"とたん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたばかり: have just done V; the dish was just made, so it is still warm. うち needs a continuing state, ほど does not follow 作った like this, and とたん is for a sudden event and is not followed by なので.",
+			"ja": "「Vたばかり」は、Vしてからあまり時間がたっていないことを表す。作ってすぐなので、まだ温かいという意味になる。「うち」は続く状態、「ほど」は程度を表し、「とたん」は急に起きたことで「なので」とは使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ta-bakari"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "かぎをかけた（　　）だったが、帰ってきたらドアが開いていた。",
+		"choices": [
+			"わけ",
+			"こと",
+			"もの",
+			"つもり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたつもりだ: the speaker believed V was done, but in fact it may not have been; the door was open after all. わけだった, ことだった and ものだった do not express such a mistaken belief and are not used in this way.",
+			"ja": "「Vたつもりだ」は、自分ではVしたと思っているが、実際はそうではなかったかもしれないことを表す。かぎをかけたと思っていたのにドアが開いていたという意味になる。「わけ」「こと」「もの」は、この意味では使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tsumori-yotei"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "来年は、一人で北海道を旅行し（　　）思っている。",
+		"choices": [
+			"ように",
+			"そうと",
+			"ようと",
+			"たと"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Volitional＋と思う: intend to, be thinking of doing; 旅行しようと思っている is a plan for next year. ように and そうと do not attach to the ます-stem し in this way, and 旅行したと思っている would mean thinking one has travelled, which goes against 来年.",
+			"ja": "「意向形＋と思う」は、これからしようと考えていることを表し、「来年」とよく合う。「旅行しように」「旅行しそうと」という形はない。「旅行したと思っている」は過去のことになり、「来年」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-volitional"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0097",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "昨日の夜はお酒を（　　）、今朝は頭が痛い。",
+		"choices": [
+			"飲みかけて",
+			"飲みすぎて",
+			"飲みだして",
+			"飲みやすくて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ます-stem＋すぎる: do too much; drinking too much explains the headache this morning. 飲みかけて (started but did not finish) and 飲みだして (started drinking) do not give the reason, and 飲みやすくて cannot take お酒を.",
+			"ja": "「ます形＋すぎる」は、ちょうどいい程度をこえることを表す。お酒を飲みすぎたので頭が痛いという意味になる。「飲みかける」は途中までしたこと、「飲みだす」は始めたことで、理由にならない。「飲みやすい」は「お酒を」と使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sugiru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0098",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "たとえ両親に反対（　　）、私はこの仕事を続けたい。",
+		"choices": [
+			"されても",
+			"されれば",
+			"されたら",
+			"されるので"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "たとえ〜ても: even if; the speaker will keep the job even if the parents object. ば and たら give a condition leading to a result, which goes against たとえ, and ので gives a reason.",
+			"ja": "「たとえ〜ても」は、もしそうなっても結果は変わらないことを表す。両親に反対されても仕事を続けたいという意味になる。「ば」「たら」は普通の条件、「ので」は理由を表し、「たとえ」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-temo"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0099",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "こんなに混むなら、もっと早く（　　）。",
+		"choices": [
+			"来るところだった",
+			"来たばかりだ",
+			"来ればよかった",
+			"来たはずだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vばよかった: I wish I had V, regret about what one did not do; the place is crowded, so the speaker should have come earlier. 来るところだった means nearly came, 来たばかりだ means has just come, and 来たはずだ means should have come as expected; none expresses regret.",
+			"ja": "「Vばよかった」は、そうしなかったことを後悔する気持ちを表す。こんなに混むと分かっていれば早く来たのに、という意味になる。「来るところだった」はもう少しで来そうだったこと、「来たばかりだ」は来た直後、「来たはずだ」は当然の予想を表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0100",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "いろいろ考えたが、今年は国へ帰らない（　　）。",
+		"choices": [
+			"ことにした",
+			"ところだった",
+			"ことがあった",
+			"ばかりだった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vことにする: decide to V by oneself; いろいろ考えた (after much thought) shows the speaker's own decision. ところだった means nearly, ことがあった that it happened once, and ばかりだった does not follow a negative verb like this.",
+			"ja": "「Vことにする」は、自分の意志で決めることを表し、「いろいろ考えたが」とよく合う。「ところだった」はもう少しでそうなりそうだったこと、「ことがあった」は経験を表す。「ないばかりだった」という形では使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-koto-ni-suru-naru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0101",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "明日は大事な試験があるので、かぜをひいても休む（　　）。",
+		"choices": [
+			"わけにはいかない",
+			"しかない",
+			"ことだ",
+			"ばかりだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vわけにはいかない: cannot V for a good reason (here an important exam), even if one wants to. しかない (have no choice but to) would mean the speaker must rest, which goes against かぜをひいても; ことだ is advice to others, and ばかりだ (keeps getting worse) does not fit.",
+			"ja": "「Vわけにはいかない」は、理由があってVすることができないことを表す。大事な試験があるので休めないという意味になる。「しかない」は休むほかないという意味になり「かぜをひいても」と合わない。「ことだ」は助言、「ばかりだ」は悪い変化を表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0102",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（神社で）\n「どうか、試験に合格できます（　　）。」",
+		"choices": [
+			"ために",
+			"ほど",
+			"ように",
+			"ばかり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜ますように: a wish or prayer, used at a shrine; どうか (please) goes with it. ために, ほど and ばかり do not follow ます to end a sentence, and they do not express a wish.",
+			"ja": "「〜ますように」は、願いや祈りを表す言い方で、「どうか」とよく合う。「ために」「ほど」「ばかり」は「ます」の後に付いて文を終えることはなく、願いも表さない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0103",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日は朝から何も食べていないので、おなかがすいて（　　）。",
+		"choices": [
+			"かまわない",
+			"おかない",
+			"ほしい",
+			"たまらない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vてたまらない: so much that one cannot stand it, a strong feeling or need; the speaker is terribly hungry. てかまわない (it is all right to) gives permission, ておく (do in advance) does not go with すく, and てほしい asks someone else to do something; none shows a strong feeling.",
+			"ja": "「Vてたまらない」は、気持ちや体の感じがとても強くてがまんできないことを表す。何も食べていないので、とてもおなかがすいているという意味になる。「てかまわない」は許可、「てほしい」は人への希望を表し、「ておく」は前もってすることで「すく」とは使わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0104",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "東京は、大阪（　　）人口が多い。",
+		"choices": [
+			"に比べて",
+			"によって",
+			"にとって",
+			"について"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nに比べて: compared with N; Tokyo has more people than Osaka. によって gives a cause or a difference, にとって a point of view, and について a topic; none sets Osaka as the standard for comparing.",
+			"ja": "「Nに比べて」は、Nを基準にして比べることを表し、「多い」とよく合う。「によって」は原因や違い、「にとって」は立場、「について」は話題を表すので、大阪と比べる意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0105",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "新しい言葉は、一度にたくさん覚えようとしないで、毎日少し（　　）覚えるといい。",
+		"choices": [
+			"しか",
+			"ずつ",
+			"ほど",
+			"だけに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nずつ: a set amount at a time; learning a few words every day, little by little. しか needs a negative verb, ほど gives an extent and does not fit after 少し here, and だけに (precisely because) gives a reason, not a pace.",
+			"ja": "「少しずつ」は、同じくらいの量を何回にも分けてすることを表し、「一度にたくさん」と反対の意味になる。「しか」は後ろに否定の形が必要である。「ほど」は程度、「だけに」は理由を表すので、ここでは合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0106",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "昨日の夜はあまり寝ていないので、今日は一日中眠くて（　　）。",
+		"choices": [
+			"かまわない",
+			"ほかない",
+			"しょうがない",
+			"はずがない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aくてしょうがない: so A that one cannot stand it; the speaker is terribly sleepy after a short night. 眠くてかまわない (it is fine to be sleepy) and 眠くてほかない are not natural, and はずがない (there is no way) would follow 眠い directly, not the て form.",
+			"ja": "「Aくてしょうがない」は、気持ちや体の感じがとても強くて、がまんできないことを表す。「眠くてかまわない」は意味が通らない。「ほかない」は辞書形の後に、「はずがない」は「眠いはずがない」のように普通形の後に来るので、て形には続かない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0107",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この公園は、週末（　　）、平日も多くの家族連れでにぎわっている。",
+		"choices": [
+			"のかわりに",
+			"によって",
+			"に対して",
+			"はもちろん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nはもちろん: N goes without saying, and the second thing too; the park is busy on weekends and also on weekdays. によって (depending on), のかわりに (instead of) and に対して (in contrast to) do not go with 平日も to add the second case.",
+			"ja": "「Nはもちろん、〜も」は、Nは当然で、それに加えてほかのものもそうだということを表す。後ろの「平日も」とよく合う。「によって」は違いの原因、「のかわりに」は代わり、「に対して」は対比を表し、「〜も」で付け加える形に合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0108",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この店は、料理がおいしい（　　）、店員の態度もとてもいい。",
+		"choices": [
+			"くせに",
+			"だけでなく",
+			"かわりに",
+			"わりに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aだけでなく、Bも: not only A but also B; the food is good and the staff are good too. かわりに (instead) and わりに (considering) would set the two good points against each other, and くせに criticises a person, so none fits two good points joined by も.",
+			"ja": "「Aだけでなく、Bも」は、Aに加えてBもあることを表し、よい点を二つ並べるのに合う。「かわりに」は代わりや交換、「わりに」は予想と違うこと、「くせに」は人を非難する気持ちを表すので、よい点を「も」で加える文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0109",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今度の祭りは、駅前の広い通り（　　）行われる予定だ。",
+		"choices": [
+			"に比べて",
+			"をもとに",
+			"にとって",
+			"を中心に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nを中心に: with N as the centre; the festival will be held mainly on the wide street in front of the station. をもとに means based on (a source), に比べて compares, and にとって gives a point of view; none says where an event mainly takes place.",
+			"ja": "「Nを中心に」は、Nがいちばん大事な場所や部分であることを表す。祭りが駅前の通りを中心にして行われるという意味になる。「をもとに」は材料や根拠、「に比べて」は比較、「にとって」は立場を表すので、場所の中心を言う文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0110",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この映画は、実際にあった事件（　　）作られたそうだ。",
+		"choices": [
+			"をもとに",
+			"として",
+			"によると",
+			"を中心に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nをもとに: using N as the basis or source; the film was made based on a real incident. を中心に names the centre of an activity, として gives a role, and によると names the source of information one has heard, which does not go with 作られた.",
+			"ja": "「Nをもとに」は、Nを材料や基礎にして何かを作ることを表し、「作られた」とよく合う。「を中心に」はいちばん大事な部分、「として」は役割や立場を表す。「によると」は情報の出どころを表し、「作られた」とはつながらない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0111",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この本は字が大きくて説明もやさしいので、初めて料理をする人（　　）だ。",
+		"choices": [
+			"向き",
+			"らしい",
+			"っぽい",
+			"がち"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "N向き: suited to N; the book with big print and easy explanations suits first-time cooks. N らしい means typical of N, がち means tending to, and っぽい means seeming like N; none says who the book is suitable for.",
+			"ja": "「N向き」は、Nに合っている、Nにちょうどいいという意味を表す。字が大きく説明がやさしい本は、初めて料理をする人に合っている。「らしい」は「いかにもNの様子だ」、「がち」は「よくそうなる」、「っぽい」は「Nのように見える」という意味で合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0112",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "友だちが車で駅まで送ってくれたので、タクシーに乗らず（　　）。",
+		"choices": [
+			"になった",
+			"にはいけない",
+			"に済んだ",
+			"にいた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vずに済む: get by without having to V; thanks to the lift, the speaker did not need to take a taxi. ずにいた (stayed without doing) misses the sense of being spared, ずにはいけない is not a form, and ずになった is not a form either.",
+			"ja": "「Vずに済む」は、しなければならないと思っていたことを、しないでよくなったことを表す。友だちが送ってくれたので、タクシーに乗らないでよかったという意味になる。「ずにいた」は「しない状態が続いた」で、助かった気持ちを表さない。「ずにはいけない」「ずになった」という形はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0113",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（学校の規則）\n教室を出るときは、必ず電気を消す（　　）。",
+		"choices": [
+			"ところ",
+			"もの",
+			"はず",
+			"こと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vこと (at the end of a rule): you must V; a written rule tells students to turn off the lights. もの at the end gives a general truth or a mild lecture, ところ (just about to) and はず (should be) do not make an instruction.",
+			"ja": "文の終わりの「Vこと」は、規則や注意書きで「〜しなさい」という指示を表す。学校の規則なので合う。「もの」は一般的にそうだという意味、「ところ」は時、「はず」は予想を表し、規則の指示にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0114",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（日曜日の朝）\n「明日は月曜日か…。早く週末にならない（　　）なあ。」",
+		"choices": [
+			"とか",
+			"っけ",
+			"かな",
+			"って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜ないかな(あ): I wish it would ~; the speaker wishes the weekend would come soon. っけ asks for something one has forgotten, とか softens or lists, and って reports speech; none expresses a wish.",
+			"ja": "「〜ないかなあ」は、そうなってほしいという希望を表す話し言葉である。月曜日がいやで、早く週末になってほしいという気持ちに合う。「っけ」は忘れたことを確かめるとき、「とか」は例を挙げるとき、「って」は人の話を伝えるときに使う。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0115",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：最近、夜よく眠れないんです。\nB：寝る前に、温かい牛乳を飲んで（　　）。",
+		"choices": [
+			"みたことがあります",
+			"みるところです",
+			"みたらどうですか",
+			"みるはずです"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜たらどうですか: why don't you ~; B suggests trying warm milk. はずです (should be) is a guess, たことがあります reports one's experience, and ところです says one is about to do it; none gives advice.",
+			"ja": "「〜たらどうですか」は、相手に何かをすすめるときの言い方である。眠れないと言う人に、牛乳を飲むことをすすめている。「はずです」は予想、「たことがあります」は経験、「ところです」は今から何かをする時を表し、アドバイスにならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0116",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このマンションの窓からは、晴れた日には遠くの山がよく（　　）。",
+		"choices": [
+			"見える",
+			"見ている",
+			"見つける",
+			"見せる"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見える: can be seen, comes into view on its own, with the thing seen marked by が; the mountain is visible from the window. 見ている, 見せる and 見つける need a person who looks, shows or finds and take the thing with を, so they do not fit 山が.",
+			"ja": "「見える」は、見ようとしなくても自然に目に入ることを表し、「山が見える」のように「が」と使う。「見ている」「見せる」「見つける」は、見る人、見せる人、さがす人が必要で、ものには「を」を使うので、「山が」と合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0117",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "遅くなるなら、電話（　　）してよ。心配したじゃない。",
+		"choices": [
+			"ばかり",
+			"まで",
+			"ほど",
+			"くらい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nくらい: at least N, a small thing that should be easy; you could at least have phoned. ほど marks an extent, まで (even) makes it sound like something hard, and ばかり means nothing but; none gives the sense of a minimum.",
+			"ja": "「Nくらい（ぐらい）」は、「簡単なことなのだから、せめてそれは」という最低限の意味を表す。電話するのは簡単なのに、しなかったことを責めている。「ほど」は程度、「まで」は「そんなことまで」と強調し、「ばかり」は「それだけ」という意味になる。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0118",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "仕事が終わったら、どこかでお茶（　　）飲みませんか。",
+		"choices": [
+			"さえ",
+			"こそ",
+			"でも",
+			"しか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nでも: N or something like it, a light example when inviting; how about tea or something. しか needs a negative, さえ (even) and こそ (precisely) add strong emphasis that does not fit a casual invitation.",
+			"ja": "「Nでも」は、ほかのものでもいいが、例えばNを、と軽く例を挙げるときに使い、さそう文によく合う。「しか」は後ろに否定が必要である。「さえ」は「〜でも」の強い意味、「こそ」は「ほかでもないN」の意味で、気軽なさそいには合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0119",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "雨の（　　）は、運動会は来週の土曜日に行います。",
+		"choices": [
+			"とたん",
+			"場合",
+			"最中",
+			"うち"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nの場合は: in case of N, if N happens; if it rains, sports day moves to next Saturday. うちは means while (a state lasts), 最中 means right in the middle of, and とたん cannot follow Nの; none sets a condition for a plan.",
+			"ja": "「Nの場合は」は、もしNになったらということを表し、予定や規則の説明によく使う。雨になったら運動会を延ばすという意味になる。「うちは」は状態が続いている間、「最中」はしている途中を表す。「とたん」は「の」の後には来ない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0120",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅の近くに、「さくら」（　　）名前の小さな喫茶店がある。",
+		"choices": [
+			"という",
+			"とした",
+			"として",
+			"といって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "N という + noun: a noun called N; a café named Sakura. として (as N) gives a role, and とした and といって do not join a name to the noun 名前; only という introduces the name.",
+			"ja": "「NというN」は、名前を紹介するときに使い、「『さくら』という名前」で喫茶店の名前を表す。「として」は立場や役割を表し、「とした」「といって」は「名前」という名詞に名前をつなぐ形にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-iu"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0121",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "すみません、今日は熱がある（　　）、早めに帰らせていただけませんか。",
+		"choices": [
+			"ても",
+			"なら",
+			"のに",
+			"ので"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜ので: because, a soft polite reason before a request; the speaker has a fever and asks to leave early. のに (although) and ても (even if) set up a contrast, and なら (if that is the case) is used when taking up what someone else said.",
+			"ja": "「〜ので」は理由を表し、ていねいにお願いするときによく使う。熱があることが早く帰りたい理由になっている。「のに」「ても」は前と後が反対の関係になる。「なら」は相手の話を受けて条件を言うときに使うので、自分の事情を述べる文に合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-node"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0122",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "最近、駅前の店に人が多いのは、新しいスーパーができた（　　）。",
+		"choices": [
+			"からだ",
+			"ところだ",
+			"ばかりだ",
+			"はずだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜のは…からだ: the reason why ~ is that …; the shops are busy because a new supermarket opened. はずだ (should be) makes a guess, and ところだ and ばかりだ describe timing; none can follow 〜のは to give the reason.",
+			"ja": "「〜のは…からだ」は、前に言ったことの理由を後で説明する形である。最近人が多い理由が新しいスーパーだという意味になる。「はずだ」は予想を表し、「ところだ」「ばかりだ」は時を表すので、「〜のは」の後で理由を言う形にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0123",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：どうして宿題をしてこなかったの？\nB：だって、昨日は熱があったんだ（　　）。",
+		"choices": [
+			"とか",
+			"もん",
+			"かな",
+			"っけ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜もん (もの): because, a casual and somewhat childish excuse, often after だって; B explains why the homework was not done. っけ asks about something one has forgotten, とか softens or lists, and かな wonders aloud; none gives an excuse.",
+			"ja": "文の終わりの「もん（もの）」は、話し言葉で自分の理由を言い訳のように述べるときに使い、「だって」とよく合う。「っけ」は忘れたことを確かめるとき、「とか」は例を挙げたりはっきり言わないとき、「かな」は自分に問いかけるときに使う。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0124",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "もう9時だ。急いで駅に行か（　　）、電車に間に合わないよ。",
+		"choices": [
+			"なくても",
+			"なきゃ",
+			"ずに",
+			"ないで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜なきゃ: short for なければ, must; if we don't hurry we will miss the train. なくても (even without) and ないで / ずに (without doing) do not make the condition that leads to 間に合わない.",
+			"ja": "「〜なきゃ」は「〜なければ」の話し言葉で、ここでは「急いで行かなければ間に合わない」という条件を表す。「なくても」は「しなくてもいい」の意味になり、「ないで」「ずに」は「しないで〜する」という意味なので、後ろの「間に合わない」とつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nakereba-naranai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0125",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あれだけ練習したのだから、今度の試合はきっと勝てる（　　）。",
+		"choices": [
+			"ことにする",
+			"ところだ",
+			"べきだ",
+			"だろう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜だろう: probably, a guess; with きっと, the speaker expects the team to win after so much practice. べきだ (should) and ことにする (decide) express duty or will and do not follow a potential form like 勝てる, and ところだ (is about to) describes timing, not a guess.",
+			"ja": "「〜だろう」は話し手の推量を表し、「きっと」とよく合う。たくさん練習したので勝てると思っているという意味になる。「べきだ」は義務、「ことにする」は決定を表し、「勝てる」という可能の形には付かない。「ところだ」は時を表し、推量にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-deshou-darou"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0126",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "空が少し暗くなってきた。午後は雨が降る（　　）から、かさを持って行こう。",
+		"choices": [
+			"かもしれない",
+			"わけにいかない",
+			"ことになっている",
+			"ことにする"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜かもしれない: might, may; it may rain in the afternoon, so take an umbrella. ことにする (decide) does not fit the weather, わけにいかない (cannot very well) needs a person's choice, and ことになっている states a fixed rule, which the weather is not.",
+			"ja": "「〜かもしれない」は、そうなる可能性があることを表し、空の様子から雨を心配する文に合う。「ことにする」は人が決めること、「わけにいかない」は人がしてはいけない事情を表す。「ことになっている」は規則や予定を表し、天気には使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-kamoshirenai"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0127",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ニュースで聞いたが、来月から電車の運賃が上がる（　　）。",
+		"choices": [
+			"ようにする",
+			"ことか",
+			"べきだ",
+			"らしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜らしい: apparently, I hear; the speaker heard on the news that fares will rise. ようにする (make an effort) and べきだ (should) express will or duty, and ことか (how very) shows strong feeling; none reports what one has heard.",
+			"ja": "「〜らしい」は、聞いたことや見たことから判断して「〜ようだ」と伝える言い方である。ニュースで聞いた内容なので合う。「ようにする」は努力、「べきだ」は義務、「ことか」は強い感情を表し、聞いたことを伝える文にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-rashii"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0128",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（母が独り言で）\n「あら、雨だわ。あの子、かさを持って行った（　　）。」",
+		"choices": [
+			"かしら",
+			"ものか",
+			"ことか",
+			"べきだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜かしら: I wonder, mostly used by women when talking to oneself; the mother wonders whether her child took an umbrella. べきだ (should) does not follow a past form like 持って行った, ことか (how very) shows strong feeling, and ものか means no way.",
+			"ja": "「〜かしら」は「〜かな」と同じように、分からないことを自分に問いかけるときに使い、主に女性が使う。子どもがかさを持って行ったかどうか分からず心配している。「べきだ」は「た形」の後には来ない。「ことか」は強い感情、「ものか」は強い否定を表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0129",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あ、財布を家に忘れてきちゃった。\nB：だから、出かける前によく確認してって言った（　　）。",
+		"choices": [
+			"かしら",
+			"じゃない",
+			"だろうか",
+			"っけ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜じゃない (falling tone): I told you so, reminding someone of something they should know; B points out that he had warned A. だろうか and かしら wonder whether something is true, and っけ asks about something one has forgotten; none blames A.",
+			"ja": "「〜じゃない（か）」は、相手も知っているはずのことを強く言って、軽く責めるときに使う。前に注意したのに、という気持ちを表す。「だろうか」「かしら」は分からないことを自分に問う言い方、「っけ」は忘れたことを確かめる言い方で、責める気持ちにならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0130",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "妹は小さいころから犬をこわ（　　）、近くに行かない。",
+		"choices": [
+			"らしくて",
+			"がって",
+			"そうで",
+			"くて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aがる: shows signs of feeling A, used for another person's feelings, and it takes its object with を; the younger sister is afraid of dogs. こわくて, こわそうで and こわらしくて keep the adjective, which cannot take 犬を, and こわらしい is not a word.",
+			"ja": "「Aがる」は、ほかの人の気持ちが行動や様子に表れていることを言い、「犬をこわがる」のように「を」を使う。「こわくて」「こわそうで」は形容詞のままなので「犬を」と合わない。「こわらしい」という言葉はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0131",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "初めて見る果物だ。どんな味がするのか分からないけど、一つ食べて（　　）。",
+		"choices": [
+			"みよう",
+			"あげよう",
+			"しまおう",
+			"おこう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてみる: try V and see how it is; the speaker does not know how the new fruit tastes and decides to try one. ておこう means to do it in advance for later, てしまおう means to get it done completely, and てあげよう means to do it for someone else, none of which matches trying something new.",
+			"ja": "「Vてみる」は、どうなるか知るために試しにすることを表し、味が分からない「初めて見る」果物に合う。「ておこう」は前もって準備すること、「てしまおう」は全部終わらせること、「てあげよう」はほかの人のためにすることを表すので、試す意味にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-miru"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0132",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "作文に間違いがたくさんあったので、先生に言われて最初から書き（　　）。",
+		"choices": [
+			"きれた",
+			"出した",
+			"直した",
+			"かけた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "V直す: do V again to fix it; the speaker rewrote the essay from the beginning. 書き出した means started writing, 書きかけた means began but did not finish, and 書ききれた means was able to write it all; none means writing it again because of mistakes.",
+			"ja": "「V直す」は、よくなかったところを直すために、もう一度Vすることを表す。間違いが多かったので、もう一度最初から書いたという意味になる。「書き出した」は書き始めること、「書きかけた」は途中まで書くこと、「書ききれた」は全部書くことができたことを表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0133",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "夏休みの旅行の計画について、家族みんなで話し（　　）。",
+		"choices": [
+			"かけた",
+			"きった",
+			"上げた",
+			"合った"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V合う: do V with each other; the whole family discussed the plan together. 話しかけた means spoke to someone first and needs a person with に, 話しきった means talked it all out to the end, and 話し上げた is not a word; only 合う shows several people doing it together.",
+			"ja": "「V合う」は、何人かがおたがいにVすることを表し、「家族みんなで」とよく合う。「話しかけた」はほかの人に声をかけること、「話しきった」は全部話し終えることを表し、「話し上げた」という言い方はない。みんなでするという意味があるのは「合う」だけである。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0134",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "しまった。メールに大事な資料を付け（　　）。もう一度送らなくちゃ。",
+		"choices": [
+			"かけた",
+			"忘れた",
+			"合った",
+			"直した"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V忘れる: forget to V; the speaker forgot to attach the document, so must send the mail again. 付け直した (re-attached) and 付けかけた (started to attach) do not explain sending again, and 付け合った (attached to each other) makes no sense here.",
+			"ja": "「V忘れる」は、Vするのを忘れることを表す。資料を付けるのを忘れたので、もう一度送らなければならない。「付け直した」はもう一度付けること、「付けかけた」は途中までしたことを表す。「付け合った」はおたがいにすることで、意味が通らない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0135",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この美術館へ行く（　　）、駅から出ている無料のバスが便利です。",
+		"choices": [
+			"ので",
+			"ても",
+			"ほど",
+			"には"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vには: in order to V, for V-ing (with a judgement such as 便利); to get to the museum, the free bus is handy. ので would make going to the museum the cause of the bus being handy, ても (even if) sets up a contrast the sentence does not have, and ほど (to the extent that) does not express a purpose.",
+			"ja": "「Vには」は、「Vするためには」という目的を表し、後ろに「便利だ」「必要だ」などが来る。美術館へ行くためには無料のバスが便利だという意味になる。「ので」では美術館へ行くことがバスが便利な原因になってしまう。「ても」は前と後が反対の関係になり、「ほど」は程度を表すので、目的の意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0136",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（病院の受付で）\n「お名前を呼びますので、こちらで少々お待ち（　　）。」",
+		"choices": [
+			"ください",
+			"します",
+			"になります",
+			"いたします"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "お V ください: a polite request; please wait here a moment. おVします and おVいたします are humble forms for one's own actions, and おVになります is a respectful statement, not a request; the receptionist is asking the patient to wait.",
+			"ja": "「おVください」は、ていねいにお願いするときの言い方で、「お待ちください」は「待ってください」のていねいな形である。「おVします」「おVいたします」は自分の行動をへりくだって言う形、「おVになります」は相手の行動を高める形で、お願いの意味がない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0137",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（デパートで）\n客：すみません、トイレはどこですか。\n店員：トイレは、3階のエレベーターの横で（　　）。",
+		"choices": [
+			"まいります",
+			"おります",
+			"ございます",
+			"いらっしゃいます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "でございます: a very polite form of です, used by shop staff; the toilet is next to the lift on the third floor. いらっしゃいます honours a person, and おります and まいります are humble verbs for the speaker's own being or coming, none of which fits a place.",
+			"ja": "「でございます」は「です」のとてもていねいな言い方で、店員が客に話すときによく使う。「いらっしゃいます」は人の行動を高める言い方、「おります」「まいります」は自分の行動をへりくだる言い方なので、トイレの場所を言う文には合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0138",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は、母に呼ばれても、聞こえない（　　）をしてゲームを続けていた。",
+		"choices": [
+			"はず",
+			"ふり",
+			"よう",
+			"こと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vふりをする: pretend to V; the brother acted as if he could not hear his mother and went on playing. よう, こと and はず cannot take をする after them like this, so 聞こえないようをして, 聞こえないことをして and 聞こえないはずをして are not Japanese.",
+			"ja": "「Vふりをする」は、本当はそうではないのに、そのように見せることを表す。弟は本当は聞こえているのに、聞こえないように見せていたという意味になる。「よう」「こと」「はず」は「をする」と組み合わせて使えないので、文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0139",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟が宿題の分からない問題を聞きに来たので、ていねいに教えて（　　）。",
+		"choices": [
+			"いただいた",
+			"もらった",
+			"くれた",
+			"やった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vてやる: do V for someone younger or lower, from the speaker's side; the speaker taught the younger brother. てくれた would mean the brother taught the speaker, and てもらった and ていただいた mean the speaker received the teaching, which goes against 聞きに来た.",
+			"ja": "「Vてやる」は、自分より年下の人などのために何かをすることを表し、「てあげる」のくだけた言い方である。弟が聞きに来て、自分が教えたので合う。「てくれた」は相手が自分のためにしたこと、「てもらった」「ていただいた」は自分が相手にしてもらったことを表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0140",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "祖父の病気は、薬を飲んでも良くならず、悪くなる（　　）だ。",
+		"choices": [
+			"まま",
+			"ばかり",
+			"はず",
+			"ところ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vるばかりだ: keeps going in one (usually bad) direction; the grandfather's illness only gets worse. ところだ (is about to) and はずだ (should) do not show a continuing change, and ままだ needs a past or stative form (悪いままだ).",
+			"ja": "「Vるばかりだ」は、悪い方向へどんどん変わっていくことを表す。薬を飲んでも良くならないという前の部分と合う。「ところだ」は時、「はずだ」は予想を表し、変化が続く意味がない。「まま」は「悪いままだ」のように状態の後に来る。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0141",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "のどがかわいたね。コンビニでジュース（　　）買っていこうか。",
+		"choices": [
+			"さえ",
+			"か何か",
+			"しか",
+			"だけしか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nか何か: N or something like that; the speaker suggests buying juice or another drink. しか and だけしか need a negative verb, and さえ (even) gives a strong emphasis that does not fit a light suggestion.",
+			"ja": "「Nか何か」は、「Nか、それに似たもの」という意味で、はっきり決めないで言うときに使う。のどがかわいたので、ジュースのような飲み物を買おうとさそっている。「しか」「だけしか」は後ろに否定が必要で、「さえ」は強い意味になり合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0142",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このトイレは、人が出ると自動で電気が消える（　　）。",
+		"choices": [
+			"ことにしている",
+			"ようにしている",
+			"ようになっている",
+			"ことになった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vようになっている: is made or set up so that V happens; the toilet is built so the light goes off by itself. ことにしている and ようにしている describe a person's own rule or effort, and ことになった says something was decided, none of which fits how a machine works.",
+			"ja": "「Vようになっている」は、機械や場所などが、そうなる仕組みであることを表す。自動で電気が消えるという仕組みの説明に合う。「ことにしている」「ようにしている」は人が自分で決めた習慣や努力、「ことになった」は決定を表すので、機械の仕組みには使わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0143",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（父が子どもに）\n「この望遠鏡で、あの星をのぞいて（　　）。とてもきれいだよ。」",
+		"choices": [
+			"ごらん",
+			"おく",
+			"まいる",
+			"いらっしゃる"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてごらん: go ahead and try V, said kindly to a child or someone younger; the father invites the child to look at the star. ておく means doing something in advance, and いらっしゃる and まいる are respectful and humble verbs that do not fit a father speaking to his child.",
+			"ja": "「Vてごらん」は「Vてみなさい」のやさしい言い方で、親が子どもなどに何かを試すようにすすめるときに使う。「ておく」は前もってすること、「いらっしゃる」「まいる」は尊敬語と謙譲語で、父親が子どもに言う言葉として合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0144",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "そんな簡単なこと、小さい子ども（　　）知っているよ。",
+		"choices": [
+			"こそ",
+			"だって",
+			"なんか",
+			"ばかり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nだって: even N, a casual でも; even little children know something so easy. なんか looks down on N and does not mean even, こそ (precisely N) and ばかり (only N) do not express that it is easy enough for anyone.",
+			"ja": "「Nだって」は話し言葉で「Nでも」と同じ意味を表す。簡単なことなので、小さい子どもでも知っているという意味になる。「なんか」は軽く見る気持ち、「こそ」は「ほかではなくN」、「ばかり」は「Nだけ」の意味で、合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0145",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今の部屋は、駅から近い（　　）、部屋代も安いので、とても気に入っている。",
+		"choices": [
+			"けど",
+			"のに",
+			"し",
+			"ても"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aし、Bし: lists reasons; the flat is close to the station and cheap too, so the speaker likes it. のに, ても and けど set up a contrast, but both points here are good and lead to 気に入っている.",
+			"ja": "「〜し」は理由をいくつか並べるときに使い、後ろの「〜も」とよく合う。駅から近いことと部屋代が安いことの二つが、気に入っている理由になる。「のに」「ても」「けど」は前と後が反対の関係になるので、よい点を並べる文に合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-shi"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0146",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日は、本を読ん（　　）、音楽を聞いたりして、家でゆっくり過ごした。",
+		"choices": [
+			"でも",
+			"では",
+			"だり",
+			"だら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vたり、Vたりする: doing things such as V and V; the speaker spent Sunday reading and listening to music. The second part 聞いたり needs a matching たり form; では, でも and だら do not pair with it.",
+			"ja": "「Vたり、Vたりする」は、いくつかの行動から例を挙げるときに使う。後ろに「聞いたりして」があるので、前も「読んだり」になる。「読んでは」「読んでも」「読んだら」は「聞いたり」と組み合わせて使う形ではない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0147",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日はぼくがおごるから、好きな（　　）食べていいよ。",
+		"choices": [
+			"ほど",
+			"だけ",
+			"しか",
+			"ばかり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "好きなだけ: as much as you like; the speaker is paying, so the friend can eat as much as they want. しか needs a negative verb, and 好きなほど and 好きなばかり are not used to mean as much as one likes.",
+			"ja": "「好きなだけ」は「好きな量を、好きなだけ」という意味で、限りなくしていいことを表す。自分がお金を払うので、たくさん食べていいと言っている。「しか」は後ろに否定が必要である。「好きなほど」「好きなばかり」という言い方はしない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0148",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この地方は、一年（　　）暖かいので、冬でもコートがいらない。",
+		"choices": [
+			"じゅう",
+			"おき",
+			"ぶり",
+			"ごと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "N中 (じゅう): throughout N; it is warm all year round in this region. 一年ごと and 一年おき describe something repeated at intervals, and 一年ぶり means for the first time in a year.",
+			"ja": "「N中（じゅう）」は、その期間の初めから終わりまでずっとという意味を表す。一年の間ずっと暖かいので、冬でもコートがいらない。「ごと」「おき」はくり返すこと、「ぶり」は長い間をおいてまた起こることを表し、合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0149",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この川は、深（　　）が二メートル以上もあるので、泳いではいけない。",
+		"choices": [
+			"み",
+			"げ",
+			"さ",
+			"め"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aさ: turns an adjective into a measurable noun; 深さ is the depth, given in metres. 深み is a deep part or depth of feeling, 深め means rather deep, and 深げ is not used; only 深さ goes with a measurement.",
+			"ja": "形容詞に「さ」を付けると、長さや高さのように、はかることができる程度を表す名詞になる。「二メートル以上」という数字と合うのは「深さ」である。「深み」は深いところや味わい、「深め」は少し深いことを表し、数字ではかる意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0150",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この仕事は、今日中には終わり（　　）。明日も続けよう。",
+		"choices": [
+			"そうだった",
+			"そうもあった",
+			"そうにしない",
+			"そうにない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vそうにない: not likely to V; the work will probably not be finished today, so it will continue tomorrow. 終わりそうだった says it looked like ending, which goes against continuing tomorrow, and そうもあった and そうにしない are not forms.",
+			"ja": "「Vそうにない」は、Vする様子がない、Vしないだろうという意味を表す。今日は終わらないので明日も続けるという後ろの文と合う。「終わりそうだった」は終わる様子があったという意味で合わない。「そうもあった」「そうにしない」という形はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0151",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "説明が早すぎて、よく分から（　　）、もう一度聞いた。",
+		"choices": [
+			"なくて",
+			"ないと",
+			"ないなら",
+			"ないように"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜なくて: because not ~, giving a cause; the speaker did not understand, so asked again. ないなら (if not) and ないと (if not) set a condition that does not lead to a past action like もう一度聞いた, and ないように (so as not to) gives a purpose.",
+			"ja": "「〜なくて」は理由を表し、分からなかったのでもう一度聞いたという意味になる。「ないなら」「ないと」は条件を表し、「もう一度聞いた」という過去のことにつながらない。「ないように」は目的を表すので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0152",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どもたちは、ゴール（　　）一生懸命走った。",
+		"choices": [
+			"について",
+			"に向かって",
+			"にとって",
+			"によって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nに向かって: toward N; the children ran hard toward the finish line. にとって (for), によって (by, depending on) and について (about) do not show a direction of movement.",
+			"ja": "「Nに向かって」は、Nの方向へ進むことを表し、「走った」とよく合う。「にとって」は立場、「によって」は原因や方法、「について」は話題を表すので、どちらへ走ったかを言う文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0153",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このホテルには、プール（　　）、テニスコートや小さな映画館もある。",
+		"choices": [
+			"のほかに",
+			"のかわりに",
+			"のせいで",
+			"のくせに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nのほかに: besides N, in addition to N; besides a pool, the hotel has tennis courts and a small cinema. のかわりに (instead of) would mean there is no pool, and のせいで (because of) and のくせに (even though) do not fit a list of facilities.",
+			"ja": "「Nのほかに」は、Nに加えてほかにもあることを表し、「〜も」とよく合う。プールに加えて、テニスコートなどもあるという意味になる。「のかわりに」はプールがないことになり、「のせいで」は悪い結果の原因、「のくせに」は非難の気持ちを表すので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0154",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先ほど説明した（　　）、この機械は、ボタンを二回押すと止まります。",
+		"choices": [
+			"うちに",
+			"ために",
+			"ところに",
+			"ように"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜ように: as (I said, as you know); as explained earlier, the machine stops when the button is pressed twice. ために gives a purpose or cause, ところに means just when, and うちに means while (a state lasts); none refers back to the earlier explanation.",
+			"ja": "「〜ように」は「〜とおり」と同じで、前に言ったことや知られていることを指して「そのように」という意味を表す。先に説明したことを、もう一度確かめている。「ために」は目的や原因、「ところに」はちょうどその時、「うちに」はその間を表すので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0155",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（お知らせ）\n明日の説明会は、午前10時（　　）2階の会議室で行います。",
+		"choices": [
+			"しか",
+			"ほど",
+			"だけ",
+			"より"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nより (formal): from N, the starting time in a notice; the meeting starts at 10 a.m. ほど (about) is not used with an exact clock time like this, だけ (only) makes no sense, and しか needs a negative verb.",
+			"ja": "「Nより」は、お知らせなどのかたい言い方で「Nから」と同じ意味を表す。説明会を午前10時から行うという意味になる。「ほど」は時刻には使わず、「だけ」は意味が通らない。「しか」は後ろに否定の形が必要である。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0156",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "財布を見たら、千円（　　）入っていなかった。これでは昼ご飯も食べられない。",
+		"choices": [
+			"ほど",
+			"しか",
+			"ばかり",
+			"だけ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nしか〜ない: only N (and it is too little); there was only 1,000 yen, not enough for lunch. だけ also means only but takes a positive verb (千円だけ入っていた), ばかり would need 入っていた, and ほど with a negative would mean not as much as 1,000 yen.",
+			"ja": "「Nしか〜ない」は、Nだけで少ないという気持ちを表し、後ろに否定の形が必要である。「入っていなかった」と合う。「だけ」「ばかり」は「千円だけ入っていた」のように肯定の形と使う。「ほど」は「千円ほど入っていなかった」で、千円もないという意味になり合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0157",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どものころ、母によく「道で遊ぶ（　　）」と言われた。",
+		"choices": [
+			"ぞ",
+			"ね",
+			"さ",
+			"な"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるな: don't V, a blunt prohibition, often in reported speech; the mother told the child not to play in the street. ぞ, ね and さ are sentence-ending particles that add emphasis or seek agreement and do not make a command.",
+			"ja": "辞書形に「な」を付けると「〜してはいけない」という強い禁止の言い方になる。母が子どもに、道で遊んではいけないと言ったという意味になる。「ぞ」「ね」「さ」は文の終わりに付いて気持ちを加えるが、禁止の意味はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0158",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "火事に気づいた男の人は、「早く（　　）！」と大きな声でさけんだ。",
+		"choices": [
+			"逃げた",
+			"逃げるな",
+			"逃げそう",
+			"逃げろ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "命令形: the plain imperative, used when shouting in an emergency; the man shouted 'Run!' 逃げた (ran) is past, 逃げそう (looks about to run) describes how something seems and cannot be shouted as an order, and 逃げるな (don't run) is the opposite of what a fire calls for.",
+			"ja": "動詞の命令形は「〜しなさい」の強い言い方で、急いでいるときや危ないときによく使う。火事に気づいて、ほかの人に早く逃げるように言っている。「逃げた」は過去の形、「逃げそう」は様子を表す形で、人に言う命令にならない。「逃げるな」は禁止で、火事のときに言う内容として合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0159",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この橋は、今から百年以上前に（　　）。",
+		"choices": [
+			"造らされた",
+			"造らせた",
+			"造られた",
+			"造っていた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "受身 (passive) for facts: the bridge was built over a hundred years ago, with no doer named. 造らせた (had someone build) and 造らされた (was made to build) need a person as the subject, and 造っていた (was building) also needs a person who builds.",
+			"ja": "受身は、だれがしたかより、ものに起きたことを言いたいときにも使う。橋が百年以上前に造られたという事実を表している。「造らせた」「造らされた」「造っていた」はどれも、人が主語になる形なので、「この橋は」に合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0160",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "夜、家に帰ると、玄関のかぎが（　　）。だれかが中にいるのだろうか。",
+		"choices": [
+			"開けていた",
+			"開いていた",
+			"開けさせた",
+			"開けておいた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "自動詞+ている: the result of a change, with no doer named; the front door was unlocked when the speaker came home. 開けていた, 開けておいた and 開けさせた use the transitive verb and need a person who opened it, so they do not fit かぎが as the subject.",
+			"ja": "自動詞の「ている」は、変化の後の状態を表し、だれがしたかは言わない。かぎが開いている状態だったので、だれかいるのかと思っている。「開けていた」「開けておいた」「開けさせた」は他動詞で、開けた人が主語になるので、「かぎが」と合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0161",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大学のとき、先生に何度も論文の書き方を教えて（　　）。",
+		"choices": [
+			"やった",
+			"いただいた",
+			"くださった",
+			"さしあげた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vていただく: receive V from someone higher (humble from the receiver's side), with the giver marked by に; the speaker was taught by the professor. てくださった would need 先生が as the subject, and てさしあげた and てやった mean the speaker did it for someone else.",
+			"ja": "「Vていただく」は「Vてもらう」のていねいな言い方で、目上の人から何かをしてもらったことを表す。「先生に」とあるので、自分が教えてもらったという意味になる。「てくださった」は「先生が教えてくださった」の形になる。「てさしあげた」「てやった」は自分が相手のためにすることを表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0162",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このことは、ほかの人には決して（　　）。二人だけの秘密だよ。",
+		"choices": [
+			"話したほうがいいよ",
+			"話してもいいよ",
+			"話さないでね",
+			"話してね"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "決して〜ない: never, under any circumstances, and it needs a negative; never tell anyone, it is our secret. 話してね, 話したほうがいいよ and 話してもいいよ are positive and also go against 秘密.",
+			"ja": "「決して〜ない」は「絶対に〜ない」という強い否定を表し、後ろに否定の形が必要である。二人だけの秘密なので、ほかの人に話さないでほしいという意味になる。「話してね」「話したほうがいいよ」「話してもいいよ」は肯定の形で、秘密という言葉とも合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0163",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "しまった。出かけるとき、窓を閉める（　　）忘れてしまった。",
+		"choices": [
+			"ことに",
+			"のを",
+			"ように",
+			"ために"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vのを忘れる: forget to V, with の turning the verb into a noun object; the speaker forgot to close the window. ことに and ために do not take 忘れる as their verb this way, and ように (so that) gives a purpose.",
+			"ja": "「Vのを」は動詞を名詞のようにして、「忘れる」の目的語にする形である。窓を閉めることを忘れたという意味になる。「ことに」「ために」は「忘れる」とこの形でつながらない。「ように」は目的を表し、忘れたものを言う形にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-no-koto"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0164",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "兄は、来年アメリカの大学に留学したいと（　　）。",
+		"choices": [
+			"思われる",
+			"思う",
+			"思おう",
+			"思っている"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜と思っている: is thinking that, used for another person's thoughts; the elder brother wants to study in America. Plain 思う states only the speaker's own thought and does not fit 兄は, 思おう (let me think) is a volitional form, and 思われる (it seems) does not report the brother's wish.",
+			"ja": "ほかの人が考えていることを言うときは「〜と思っている」を使う。「兄は」とあるので、兄の考えを表す「思っている」が合う。「思う」は話し手自身の考えに使い、「思おう」は意向形、「思われる」は「〜と考えられる」という意味で合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-omou"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0165",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この時計は、高校に合格したとき、祖父が（　　）ものだ。",
+		"choices": [
+			"くれた",
+			"あげた",
+			"もらった",
+			"いただいた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nがくれた: N gave (to me); the grandfather gave the speaker this watch. もらった and いただいた would need 祖父に (received from grandfather), and あげた would mean the grandfather gave it to someone else, not to the speaker.",
+			"ja": "「Nがくれる」は、ほかの人が自分にものをくれることを表す。「祖父が」とあるので、祖父が自分に時計をくれたという意味になる。「もらった」「いただいた」は「祖父に」の形になる。「あげた」は自分以外の人にあげることになり合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ageru-kureru-morau"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0166",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この店、毎週火曜日が休みなんだって。\nB：じゃあ、明日は火曜日だから、店は開いていない（　　）ね。",
+		"choices": [
+			"ばかりだ",
+			"ようにする",
+			"ことにする",
+			"ということだ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜ということだ: that means, so (a conclusion drawn from what was said); since the shop closes on Tuesdays, it will be closed tomorrow. ことにする and ようにする express one's own decision or effort, and ばかりだ describes something getting steadily worse.",
+			"ja": "「〜ということだ」は、聞いたことから「つまりそういう意味だ」と結論を言うときに使う。毎週火曜日が休みなので、明日は開いていないという結論になる。「ことにする」「ようにする」は自分の決定や努力、「ばかりだ」は悪い方へ変わり続けることを表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0167",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（美術館で）\n母：ここの絵にさわっ（　　）よ。見るだけにしてね。",
+		"choices": [
+			"とく",
+			"たらいい",
+			"ちゃった",
+			"ちゃだめだ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vちゃだめ: short for てはだめ, you must not V; the mother tells the child not to touch the paintings. ちゃった (short for てしまった) reports something done, とく (short for ておく) means doing it in advance, and たらいい gives advice to do it.",
+			"ja": "「Vちゃだめ」は「Vてはだめ」の話し言葉で、してはいけないことを表す。「見るだけにしてね」とあるので、さわってはいけないという意味になる。「ちゃった」は「てしまった」、「とく」は「ておく」の話し言葉で、「たらいい」はすすめる言い方なので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0168",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（母が子どもに）\n「もう10時よ。明日も学校があるんだから、早く寝（　　）。」",
+		"choices": [
+			"ている",
+			"たがる",
+			"なさい",
+			"ようとする"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vなさい: a command from a parent or teacher; the mother tells the child to go to bed. ている describes an ongoing state, たがる describes someone else's wish, and ようとする means trying or being about to; none tells the child what to do.",
+			"ja": "「Vなさい」は、親や先生などが子どもや目下の人に命令するときの言い方である。母が子どもに早く寝るように言っている。「ている」は状態、「たがる」はほかの人の希望、「ようとする」は何かをしようとすることを表し、命令にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0169",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、顔色が悪いですね。どうした（　　）か。\nB：ちょっと頭が痛くて……。",
+		"choices": [
+			"んです",
+			"ことです",
+			"はずです",
+			"ものです"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜んですか: asking for an explanation of what one sees; A notices Tanaka looks pale and asks what is wrong. ことですか and ものですか are not used to ask about a situation in front of you, and はずですか asks whether something is expected, not what happened.",
+			"ja": "「〜んですか」は、見たことや聞いたことについて、その理由や事情を聞くときに使う。顔色が悪いのを見て、何があったのかを聞いている。「ことですか」「ものですか」はこの場面で使わない。「はずですか」は予定や予想を確かめる言い方で合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0170",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "前はよく行っていたが、引っ越してからは、その店には（　　）行かなくなった。",
+		"choices": [
+			"まだ",
+			"もうすぐ",
+			"もう",
+			"これから"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もう〜ない(なくなった): not any more; the speaker used to go to the shop often but stopped after moving. まだ (still, not yet) cannot go with なくなった, which reports a change that has already happened, and もうすぐ (soon) and これから (from now on) refer to the future and clash with the past なくなった.",
+			"ja": "「もう〜なくなった」は、前はしていたが今はしないという変化を表す。前はよく行っていたが、引っ越してからは行かなくなったという意味になる。「まだ」は「まだ行っていない」のように使い、変化を表す「なくなった」とは合わない。「もうすぐ」「これから」は未来を表し、過去の形と合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0171",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "レポートの締め切りは明日なのに、（　　）半分しか書いていない。",
+		"choices": [
+			"すでに",
+			"さっき",
+			"まだ",
+			"もう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "まだ: still, not yet as far as expected; the essay is due tomorrow but only half is written. もう and すでに (already) would stress how much is done, which clashes with のに and しか, and さっき (a little while ago) does not fit a continuing state.",
+			"ja": "「まだ」は、予定まで進んでいない様子を表す。締め切りが明日なのに、半分しか書いていないという意味になる。「もう」「すでに」は「もう終わった」のように進んでいることを表すので、「のに」「しか」と合わない。「さっき」は少し前の時を表し、合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0172",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "姉は、私（　　）、小さいころから歌がとても上手だった。",
+		"choices": [
+			"と違って",
+			"のために",
+			"について",
+			"にとって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nと違って: unlike N; unlike the speaker, the elder sister has always sung well. について (about), のために (for, because of) and にとって (from the point of view of) do not compare the two sisters.",
+			"ja": "「Nと違って」は、Nとは反対に、Nとは別にという意味で、二つを比べて違いを言うときに使う。私とは違って、姉は歌が上手だったという意味になる。「について」は話題、「のために」は目的や原因、「にとって」は立場を表すので、比べる文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0173",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（レストランで）\n店員：お飲み物は何になさいますか。\n客：じゃあ、私はアイスコーヒー（　　）。",
+		"choices": [
+			"がします",
+			"にします",
+			"でします",
+			"をします"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nにする: choose N, decide on N; the customer orders iced coffee. がする describes a sense (a smell, a sound), and をする and でする do not express choosing from a menu.",
+			"ja": "「Nにする」は、いくつかの中からNを選ぶことを表し、店で注文するときによく使う。店員の「何になさいますか」に答えている。「がする」は「においがする」のように感じることを表し、「をする」「でする」は選ぶ意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0174",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "テレビの音がうるさいので、もう少し小さ（　　）くれない？",
+		"choices": [
+			"そうで",
+			"くして",
+			"さで",
+			"くなって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Aくする: make something A; please turn the TV down a little. 小さくなって (become smaller) is a change with no one doing it and does not fit a request to the listener, and そうで and さで do not join to くれる.",
+			"ja": "「Aくする」は、人が何かをAの状態に変えることを表す。テレビの音を小さく変えてほしいとたのんでいる。「小さくなって」は自然に変わることで、相手にたのむ文に合わない。「小さそうで」「小ささで」は「くれない」とつながらない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0175",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大雨（　　）、電車が一時間も遅れた。",
+		"choices": [
+			"で",
+			"に",
+			"を",
+			"と"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nで (cause): because of N; the train was an hour late because of heavy rain. を, に and と do not mark a cause here: 大雨を and 大雨と make no sense with 遅れた, and 大雨に would be heard as caught in the rain.",
+			"ja": "「Nで」は、事故や病気、天気などの原因を表す。大雨のために電車が遅れたという意味になる。「大雨を」「大雨と」は「遅れた」とつながらない。「大雨に」は「大雨にあう」のような形で使い、原因を言う文にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0176",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この薬は、一日（　　）三回、食事の後に飲んでください。",
+		"choices": [
+			"で",
+			"を",
+			"に",
+			"が"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nに〜回: so many times per N; take the medicine three times a day. で, を and が do not give a rate: 一日で三回 would mean finishing three in one day, and 一日を and 一日が do not join to 三回.",
+			"ja": "「Nに〜回」は、ある期間の中で何回するかという割合を表す。一日の中で三回飲むという意味になる。「一日で三回」は一日の間に三回を終えるという意味になり、薬の飲み方の説明に合わない。「を」「が」は「三回」とつながらない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0177",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "父は毎朝7時に家（　　）出て、会社へ行く。",
+		"choices": [
+			"へ",
+			"まで",
+			"に",
+			"を"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nを出る: leave N, with を marking the place left; father leaves home at seven. に and へ mark a destination, which would mean going out into the house, and まで (as far as) gives a limit; none marks the starting point.",
+			"ja": "「Nを出る」の「を」は、出発する場所を表す。父が毎朝家から出るという意味になる。「に」「へ」は行き先を表すので、「家に出る」「家へ出る」は意味が通らない。「まで」は終わりの場所を表し、出発する場所にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0178",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ちょっと銀行へ行って（　　）ね。すぐ戻るから。",
+		"choices": [
+			"いく",
+			"くる",
+			"ある",
+			"しまう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてくる: go and do V and come back; the speaker is popping out and will be right back. ていく would mean going off and not returning, てしまう means going off for good, which clashes with すぐ戻る, and てある describes a state left by someone.",
+			"ja": "「Vてくる」は、どこかへ行ってVして、また戻ってくることを表す。「すぐ戻るから」とよく合う。「ていく」は行ってそのまま離れていくこと、「てしまう」は行ったきりになるような意味で「すぐ戻る」と合わず、「てある」は人がした後の状態を表すので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0179",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このかばんには、財布や携帯電話（　　）、小さい物を入れるポケットがたくさんある。",
+		"choices": [
+			"など",
+			"さえ",
+			"こそ",
+			"しか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nなど: N and so on, giving examples; there are many pockets for small things such as a wallet or phone. しか needs a negative, and さえ (even) and こそ (precisely) add emphasis instead of giving examples.",
+			"ja": "「Nなど」は、いくつか例を挙げて「ほかにもある」ことを表す。財布や携帯電話のような小さい物という意味になる。「しか」は後ろに否定が必要である。「さえ」は「〜でも」、「こそ」は「ほかでもない」という強い意味で、例を挙げる文に合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0180",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このパンとジュースで、全部（　　）いくらですか。",
+		"choices": [
+			"に",
+			"と",
+			"で",
+			"を"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "全部で: in total, with で marking the whole amount; how much is it all together? に, を and と do not mark a total: 全部に and 全部と do not go with いくら, and 全部を needs a verb.",
+			"ja": "「全部で」の「で」は、合わせた数や量の範囲を表し、「いくらですか」とよく使う。パンとジュースを合わせた値段を聞いている。「全部に」「全部と」は「いくら」とつながらず、「全部を」は後ろに動詞が必要なので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0181",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この映画は、話題になっていたが、私には（　　）おもしろくなかった。",
+		"choices": [
+			"あまり",
+			"ぜひ",
+			"きっと",
+			"どうか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "あまり〜ない: not very; the film was much talked about, but the speaker did not find it very interesting. ぜひ and どうか go with requests and wishes, and きっと (surely) makes a guess, which does not fit the speaker's own experience in 私には〜なかった.",
+			"ja": "「あまり〜ない」は、程度が高くないことを表し、後ろに否定が必要である。話題になっていたが、自分はそれほどおもしろいと思わなかったという意味になる。「ぜひ」「どうか」は頼むときや願うときに使い、「きっと」は推量を表すので、自分が見た感想を言う文に合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0182",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "祖母は、生まれてから（　　）海外へ行ったことがないそうだ。",
+		"choices": [
+			"一度だけ",
+			"一度に",
+			"一度も",
+			"一度で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "一度も〜ない: not even once, never; the grandmother has never been abroad. 一度に (at one time) and 一度で (in a single try) do not go with たことがない, and 一度だけ (only once) would need 行ったことがある.",
+			"ja": "「一度も〜ない」は、一回もないことを強く表し、「たことがない」とよく使う。祖母は今まで海外へ行った経験がないという意味になる。「一度に」は同時に、「一度で」は一回で終わることを表す。「一度だけ」は「行ったことがある」の形と使う。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0183",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日本に来てから、もうすぐ三年（　　）。",
+		"choices": [
+			"にする",
+			"になる",
+			"がある",
+			"をする"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてから〜になる: it will be N since V; it will soon be three years since the speaker came to Japan. にする (decide on) needs a person choosing, and がある and をする do not express time passing.",
+			"ja": "「Vてから〜になる」は、何かをしてから時間がどのくらいたったかを表す。日本に来てから三年たつという意味になる。「にする」は人が選んで決めること、「がある」「をする」は時間がたつことを表さないので合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0184",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "友だちと別れたあと、妹は悲し（　　）な顔で窓の外を見ていた。",
+		"choices": [
+			"め",
+			"さ",
+			"げ",
+			"み"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aげ: looking A, showing A in one's face or manner; the younger sister looked sad. 悲しめ and 悲しさ cannot be used with な before a noun, and 悲しみな is not used; only げな describes how someone looks.",
+			"ja": "形容詞に「げ」を付けると、気持ちが顔や様子に表れていることを表し、「悲しげな顔」は悲しそうな顔という意味になる。「悲しみ」「悲しさ」は名詞で、「な」を付けて名詞を説明することはできない。「悲しめ」という言い方もしない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0185",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "さっき雨がやんだ（　　）、また急に強く降り出した。",
+		"choices": [
+			"ことにしたら",
+			"ばかりなら",
+			"かと思ったら",
+			"ようにしたら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vたかと思ったら: no sooner had V happened than something else (unexpected) followed; the rain stopped and then suddenly poured again. ことにしたら and ようにしたら involve a person's decision or effort, which rain cannot make, and ばかりなら (if it has only just) sets a condition that does not lead to 降り出した.",
+			"ja": "「Vたかと思ったら」は、Vしたと思ったすぐ後に、予想しないことが起きたことを表す。雨がやんだと思ったら、すぐにまた降り出したという意味になる。「ことにしたら」「ようにしたら」は人が決めたり努力したりすることで、雨には使わない。「ばかりなら」は条件を表し、「降り出した」とつながらない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0186",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "新しいスマートフォンを買ったが、使い（　　）がよく分からないので、店の人に聞いた。",
+		"choices": [
+			"方",
+			"こと",
+			"ところ",
+			"もの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V方: the way of V-ing; the speaker did not know how to use the new phone. 使いこと, 使いもの and 使いところ are not words; こと, もの and ところ follow the dictionary form, not the stem 使い.",
+			"ja": "動詞の「ます形」に「方」を付けると、そのしかたや方法を表す。「使い方」は使う方法という意味になる。「こと」「もの」「ところ」は「使うこと」のように辞書形の後に来るので、「使い」には付かない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0187",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅からホテルまでは、歩いて15分（　　）かかります。",
+		"choices": [
+			"こそ",
+			"しか",
+			"ほど",
+			"さえ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nほど: about N, giving a rough amount; it takes about fifteen minutes on foot. しか needs a negative verb, and さえ (even) and こそ (precisely) add emphasis instead of giving an amount.",
+			"ja": "数や時間の後の「ほど」は「だいたい」「ぐらい」という意味を表す。歩いて15分ぐらいかかるという意味になる。「しか」は後ろに否定の形が必要である。「さえ」「こそ」は強く言うときに使い、だいたいの時間を表さない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0188",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "雨が降らない（　　）、洗濯物を取り込んでおこう。",
+		"choices": [
+			"うちに",
+			"とたん",
+			"までに",
+			"あいだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vないうちに: before something (unwanted) happens, while it still has not; take the washing in before it starts to rain. あいだ (during the whole time) and とたん (the moment) do not fit with ておこう, and までに needs a point in time or a positive verb (降るまでに).",
+			"ja": "「Vないうちに」は、よくないことが起こる前に何かをすることを表す。雨が降り出す前に洗濯物を取り込もうという意味になる。「あいだ」は「その時間ずっと」、「とたん」は「た形」の後で「その瞬間」を表す。「までに」は「降るまでに」のように肯定の形の後に来る。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0189",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（図書館で）\n係の人：ここでは、大きな声で話さ（　　）。",
+		"choices": [
+			"ずにください",
+			"なくてください",
+			"ないでいます",
+			"ないでください"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vないでください: please do not V; the librarian asks people not to talk loudly. なくてください and ずにください are not forms, and ないでいます (am not doing) does not ask anything of the listener.",
+			"ja": "「Vないでください」は、相手に何かをしないようにお願いする言い方である。図書館の係の人が、大きな声で話さないように言っている。「なくてください」「ずにください」という形はない。「ないでいます」は自分の様子を言う形で、お願いにならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0190",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：すみません、この雑誌、少し読んで（　　）か。\nB：ええ、どうぞ。",
+		"choices": [
+			"はいけません",
+			"しまいます",
+			"おきます",
+			"もいいです"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vてもいいですか: may I V?, asking permission; B answers ええ、どうぞ. てはいけませんか would ask whether it is forbidden, and てしまいますか and ておきますか do not ask for permission.",
+			"ja": "「Vてもいいですか」は、相手に許可を求める言い方で、「ええ、どうぞ」という答えと合う。「てはいけませんか」では、だめかどうかを聞くことになる。「てしまいますか」「ておきますか」は許可を求める意味がない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0191",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "台所から、カレーのいいにおい（　　）する。",
+		"choices": [
+			"で",
+			"が",
+			"を",
+			"に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nがする: to sense N (a smell, a sound, a taste); a nice smell of curry is coming from the kitchen. においをする, においにする and においでする are not used to mean that a smell can be noticed.",
+			"ja": "「においがする」「音がする」「味がする」のように、感じることを言うときは「Nがする」の形を使う。「においをする」「においにする」「においでする」とは言わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0192",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅のトイレの前にあるこのマークは、「ここでたばこを吸ってはいけない」（　　）。",
+		"choices": [
+			"というためだ",
+			"というくらいだ",
+			"という意味だ",
+			"というほどだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜という意味だ: means that ~, explaining a sign or a word; the mark means smoking is not allowed here. というほどだ and というくらいだ (so much that) give an extent, and というためだ (it is in order to say) does not explain what a sign means.",
+			"ja": "「〜という意味だ」は、記号や言葉が何を表しているかを説明するときに使う。マークが禁煙を表していると説明している。「というほどだ」「というくらいだ」は程度を言うときに使い、「というためだ」はマークの意味を説明する言い方にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0193",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このいすは、古い木（　　）作られているので、とても丈夫だ。",
+		"choices": [
+			"が",
+			"で",
+			"に",
+			"を"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nで (material): made of N; the chair is made of old wood. が and を cannot mark the material with the passive 作られている, and に would mark a place or a goal.",
+			"ja": "「Nで作る」の「で」は、何を使って作るか、材料を表す。古い木を使って作られたいすという意味になる。「木が」「木を」は「作られている」と合わず、「木に」は場所や相手を表すので、材料を言う形にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0194",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日は、友だちと映画を見（　　）行く約束をしている。",
+		"choices": [
+			"へ",
+			"に",
+			"を",
+			"で"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vに行く: go to V, with に after the verb stem giving the purpose; the speaker will go to see a film. で, を and へ cannot follow the stem 見 to show the purpose of going.",
+			"ja": "動詞の「ます形」に「に」を付けて「Vに行く」とすると、行く目的を表す。映画を見るために行くという意味になる。「で」「を」「へ」は「見」の後に付けて目的を表すことができない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0195",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（店で）\n客：すみません、この靴、もう少し大きいサイズがほしいんです（　　）……。\n店員：はい、お待ちください。",
+		"choices": [
+			"けど",
+			"ても",
+			"のに",
+			"たら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜んですけど: a soft opener that states a wish and leaves the request unsaid; the customer wants a bigger size. のに would sound like a complaint that something went wrong, and ても and たら cannot follow んです.",
+			"ja": "文の終わりの「〜んですけど」は、はっきりお願いを言わないで、やわらかく伝えるときに使う。大きいサイズを出してほしいという気持ちを表している。「のに」は不満の気持ちになり、「ても」「たら」は「んです」の後に付かないので、この場面に合わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0196",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟はまだ三歳なので、何でも母と同じことをし（　　）。",
+		"choices": [
+			"たい",
+			"たくない",
+			"たかった",
+			"たがる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたがる: wants to V, used for another person's wishes shown in action; the little brother always wants to do what his mother does. Plain たい and its past たかった state the speaker's own wish and do not fit 弟は at the end of a sentence, and たくない says the opposite.",
+			"ja": "「Vたがる」は、ほかの人が何かをしたいと思っている様子を表す。「弟は」とあり、いつもの様子を言っているので「したがる」が合う。「したい」「したかった」は話し手自身の希望に使う形で、「弟は」の文の終わりには使えない。「したくない」は反対の意味になる。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0197",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（電話で）\n「申し訳ありません。山田はただいま会議（　　）です。」",
+		"choices": [
+			"間",
+			"内",
+			"中",
+			"時"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "N中 (ちゅう): in the middle of N; Yamada is in a meeting right now. 会議間, 会議内 and 会議時 are not used to say someone is busy in a meeting.",
+			"ja": "「N中（ちゅう）」は、今それをしている途中であることを表し、「会議中」「電話中」のように使う。「会議間」「会議内」「会議時」は、今会議をしているという意味では使わない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0198",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この方法なら、短い時間で（　　）に部屋をきれいにできる。",
+		"choices": [
+			"効果性",
+			"効果風",
+			"効果的",
+			"効果化"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "N的: in a manner that has the quality of N; 効果的に means effectively. 効果性 and 効果化 are nouns that do not take に here, and 効果風 is not a word.",
+			"ja": "名詞に「的」を付けると「〜のような性質がある」という意味のな形容詞になり、「効果的に」で「よく効くように」という意味になる。「効果性」「効果化」は「に」を付けてこのように使わず、「効果風」という言葉はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0199",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "夜、寝る（　　）、歯をみがくのを忘れないでね。",
+		"choices": [
+			"後で",
+			"うちに",
+			"とたん",
+			"前に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vる前に: before V; brush your teeth before going to bed. 後で would need the past form (寝た後で), うちに means while (a state lasts), and とたん follows a past form and describes a sudden event.",
+			"ja": "「Vる前に」は、Vする時より前を表し、辞書形の後に来る。寝る前に歯をみがくという意味になる。「後で」は「寝た後で」のように「た形」の後に来る。「うちに」は状態が続く間、「とたん」は「た形」の後で、その瞬間を表す。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0200",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あれ、かぎがない。どこに置いたの（　　）。さっきまでここにあったのに。",
+		"choices": [
+			"もの",
+			"っけ",
+			"とか",
+			"かな"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜のかな: I wonder, asking oneself something one does not know; the speaker wonders where she put the key. っけ checks something one once knew and follows a past form directly (置いたっけ), とか softens or lists, and もの gives an excuse.",
+			"ja": "「〜かな」は、分からないことを自分に問いかけるときに使う。かぎをどこに置いたのか分からず、自分に聞いている。「っけ」は「置いたっけ」のように、知っていたことを思い出そうとするときに使い、「の」の後には付かない。「とか」は例を挙げるとき、「もの」は言い訳を言うときに使う。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0201",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：明日の試験、9時からでしたよね。\nB：ええ。でも、8時半までに教室に入るように言われた（　　）？",
+		"choices": [
+			"ことか",
+			"でしょう",
+			"ものか",
+			"べきだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜でしょう (rising): you remember, right? asking the listener to agree; B reminds A of what they were both told. ものか (no way) and ことか (how very) express strong feelings, and べきだ (should) does not follow a past form like 言われた; none asks A to agree.",
+			"ja": "上がる調子の「〜でしょう」は、相手も知っていることを確かめるときに使う。二人とも言われたことを思い出させている。「ものか」は強い否定、「ことか」は強い感情を表し、「べきだ」は「た形」の後には来ないので、相手に確かめる意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0202",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ごめん、ちょっと手が離せないんだ。玄関に出て（　　）？",
+		"choices": [
+			"くれない",
+			"あげない",
+			"おかない",
+			"しまわない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてくれない？: could you V for me?, a casual request; the speaker is busy and asks someone to answer the door. てあげない would offer to do it for another, and てしまわない and ておかない do not make a request for oneself.",
+			"ja": "「Vてくれない？」は、親しい人に何かをお願いするときの言い方である。自分が忙しいので、玄関に出てほしいとたのんでいる。「てあげない」は相手のためにする意味、「てしまわない」「ておかない」は自分のためにお願いする意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0203",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（駅の階段で）\n「大きな荷物ですね。お持ち（　　）。」",
+		"choices": [
+			"になりましょうか",
+			"なさいましょうか",
+			"くださいましょうか",
+			"しましょうか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おVしましょうか: shall I V for you?, a humble offer; the speaker offers to carry the heavy bag. おVになりましょうか and おVなさいましょうか would honour the speaker's own action, which is wrong, and くださいましょうか is not a form.",
+			"ja": "「おVしましょうか」は、相手のために何かをしようと申し出る、へりくだった言い方である。大きな荷物を持ってあげようとしている。「おVになる」「なさる」は相手の行動を高める形なので、自分の行動には使わない。「くださいましょうか」という形はない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0204",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "電車で行くより、自転車で行く（　　）が早いですよ。",
+		"choices": [
+			"ところ",
+			"ころ",
+			"もの",
+			"ほう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "AよりBほうが: B is more ~ than A; going by bike is faster than by train. ところ, もの and ころ do not make a comparison with より.",
+			"ja": "「AよりBのほうが〜」は、二つを比べてBのほうが上だと言うときの形である。電車より自転車のほうが早いという意味になる。「ところ」「もの」「ころ」は「より」と組み合わせて比べる意味にならない。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0205",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "外から帰ったら、手を洗って（　　）おやつを食べなさい。",
+		"choices": [
+			"から",
+			"まで",
+			"ので",
+			"のに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてから: after V, first V then; wash your hands and then eat your snack. てまで means going as far as V (to get something), and ので and のに follow plain forms, not the て form.",
+			"ja": "「Vてから」は、Vした後で次のことをする順番を表す。手を洗った後でおやつを食べなさいという意味になる。「てまで」は「そこまでして」という意味で合わない。「ので」「のに」は「洗うので」「洗うのに」のように普通形の後に来る。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0206",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "国へ（　　）とき、東京の空港で家族へのお土産を買った。",
+		"choices": [
+			"帰った",
+			"帰らない",
+			"帰る",
+			"帰ろう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるとき: when about to V, before V is finished; the speaker bought presents at the Tokyo airport before flying home. 帰ったとき would mean after arriving home, which cannot happen at a Tokyo airport, 帰ろう is volitional and does not take とき, and 帰らない says the opposite.",
+			"ja": "「Vるとき」は、Vする前、またはVしている途中のことを表す。国へ帰る前に、東京の空港でお土産を買ったという意味になる。「帰ったとき」は国に着いた後のことになり、東京の空港で買うことと合わない。「帰ろう」は「とき」に続かず、「帰らない」は反対の意味になる。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0207",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あんなに疲れているなら、少し休め（　　）のに。",
+		"choices": [
+			"ばいい",
+			"ば",
+			"ないで",
+			"たら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vばいいのに: one ought to V, said when someone does not do something that would help; he should just rest a little. 休めばのに, 休めないでのに and 休めたらのに are not forms; のに here needs いい before it.",
+			"ja": "「Vばいいのに」は、そうしたらいいのに、しないので残念だという気持ちを表す。疲れているのに休まない人について言っている。「休めばのに」「休めないでのに」「休めたらのに」という形はなく、この「のに」の前には「いい」が必要である。"
+		}
+	},
+	{
+		"id": "n3-grammar-form-0208",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は、子どものころ一度だけ、雪を見た（　　）。",
+		"choices": [
+			"ことがある",
+			"ことにする",
+			"ことになる",
+			"ことはない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたことがある: have done V before, an experience; the speaker saw snow once as a child. ことにする and ことになる describe a decision and do not fit 一度だけ in the past, and ことはない would deny the experience that 一度だけ states.",
+			"ja": "「Vたことがある」は経験を表し、「一度だけ」とよく合う。子どものころ雪を見た経験が一回あるという意味になる。「ことにする」「ことになる」は決定を表し、過去の経験を言う文に合わない。「ことはない」では経験がないことになり、「一度だけ」と反対になる。"
+		}
+	}
+]

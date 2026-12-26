@@ -1,0 +1,25 @@
+{
+ "language": "it",
+ "batch": 19,
+ "reviewers": {
+  "suggest": "it-labeller",
+  "a": "it-teacher-1",
+  "b": "it-teacher-2",
+  "c": "it-adjudicator"
+ },
+ "items": [
+  {"i":2663,"key":"casino|noun","form":"casino"}
+ ],
+ "suggest": [
+  {"i":2663,"t":["qualities","numbers"]}
+ ],
+ "a": [
+  {"i":2663,"v":"change","t":["qualities"],"n":"colloquial noun for mess/chaos (a state); \"un casino di\" as a quantity is a figurative intensifier, not a numbers-unit word"}
+ ],
+ "b": [
+  {"i":2663,"v":"ok"}
+ ],
+ "c": [
+  {"i":2663,"t":["qualities"],"n":"core sense is mess/chaos/noise, a state; the quantity use \"un casino di\" is a colloquial intensifier taught as an idiom, not in a numbers unit"}
+ ]
+}

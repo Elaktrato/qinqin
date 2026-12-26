@@ -1,7 +1,7 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
-	import { hasInWordReadings, isInWordReading, profileOf } from '#lib/languages/profiles.ts';
+	import { hasInWordReadings, isInWordReading, profileOf, soundsAsWritten } from '#lib/languages/profiles.ts';
 	import { stressedSpellings } from '#lib/languages/stress.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
@@ -46,7 +46,7 @@
 	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 	import { entryRing, NOT_STUDIED, type RingValue } from './entryMastery';
 	import { partsTreeOf } from './partsTreeOf';
-	import { relatedWords, wordsStartingWith } from './related';
+	import { relatedWords, wordsStartingWith, wordsWithHanja } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { entryDeckState } from './decks';
 	import { getEntryRanks } from '#lib/api/frequency.ts';
@@ -68,8 +68,15 @@
 	import EntryInflection from './EntryInflection.svelte';
 	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
+	import EntryFamilies from './EntryFamilies.svelte';
+	import EntrySimilar from './EntrySimilar.svelte';
+	import { sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
+	import EntrySayings from './EntrySayings.svelte';
+	import EntryCollocations from './EntryCollocations.svelte';
+	import KoreanFacts from './KoreanFacts.svelte';
+	import KoreanSections from './KoreanSections.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
-	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
+	import { GRAMMAR_ID, PRACTICE_ID, featureEnabled } from '#lib/features/index.ts';
 	import EntryStrokes from './EntryStrokes.svelte';
 	import WordCharacters from './WordCharacters.svelte';
 
@@ -114,7 +121,12 @@
 	const stressSpellings = $derived(
 		entry && hasInWordReadings(entry.language) ? stressedSpellings(entry.written, entry.readings) : []
 	);
-	const rowReadings = $derived(entry ? entry.readings.filter((r) => !isInWordReading(r.type)) : []);
+	// A Korean pronunciation is a row only where the sound differs from the spelling (학교 [학꾜], not 나무; K7).
+	// A Korean word's origin, level, forms and related words (plan K8; ko-words attrs).
+	const korean = $derived(entry !== null && profileOf(entry.language).code === 'ko');
+	const rowReadings = $derived(
+		entry ? entry.readings.filter((r) => !isInWordReading(r.type) && !soundsAsWritten(r, entry.written)) : []
+	);
 	// The other written forms (事 on the entry shown as こと); search-only ones never.
 	const alsoWritten = $derived(entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []);
 	let rank = $state<number | null>(null);
@@ -198,6 +210,9 @@
 	// The Grammar section (the lessons naming the word) follows the Grammar feature switch.
 	const grammarOn = $derived(
 		session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list)
+	);
+	const practiceOn = $derived(
+		session.features.status === 'ready' && featureEnabled(PRACTICE_ID, session.features.list)
 	);
 	// Look-alike characters (#228): the bundled sets, in the workspace's script when it reads the entry's language.
 	let confusions = $state<Confusion[]>([]);
@@ -301,7 +316,8 @@
 		void knownMark.toggle(ws, current.id);
 	}
 
-	// A character: the parts tree (two levels) and the words that start with it.
+	// A character: the parts tree (two levels) and the words that start with it; a Hanja of a language that keeps them
+	// in the word's origin (profile hanja, Korean): the words written with it.
 	$effect(() => {
 		const current = entry;
 		tree = [];
@@ -319,7 +335,10 @@
 		);
 		void search(current.language, current.written, { kind: 'word' }).then(
 			(hits) => {
-				if (live) wordsWith = wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
+				if (!live) return;
+				wordsWith = profileOf(current.language).hanja
+					? wordsWithHanja(hits, WORDS_WITH_MAX)
+					: wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
 			},
 			() => {}
 		);
@@ -370,6 +389,7 @@
 					<MasteryRing
 						value={ring.value}
 						stage={ring.stage}
+						caption={ring.stage === 'none' && knownMark.known ? t('entry.known.ring') : undefined}
 						href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined}
 					/>
 				</div>
@@ -420,6 +440,7 @@
 					attrs={entry.attrs}
 					word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
 				/>
+				{#if korean}<KoreanFacts language={entry.language} attrs={entry.attrs} />{/if}
 				<div class="reads">
 					<Readings
 						readings={rowReadings}
@@ -499,6 +520,11 @@
 						language={entry.language}
 						word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
 					/>
+					{#if korean}<KoreanSections
+							language={entry.language}
+							attrs={entry.attrs}
+							word={entry.written}
+						/>{/if}
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
 					{#key entry.id}<EntryCorrections {entry} />{/key}
 					{#key entry.id}<CharacterOrigin
@@ -513,6 +539,15 @@
 							hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
 						/>{/key}
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
+					{#key entry.id}<EntryFamilies entryId={entry.id} language={entry.language} />{/key}
+					<EntrySimilar
+						written={entry.written}
+						language={confusionLanguage(entry.language, session.workspaces.current?.language)}
+						practice={practiceOn &&
+							sameLanguage(entry.language, session.workspaces.current?.language ?? '')}
+					/>
+					{#key entry.id}<EntrySayings entryId={entry.id} language={entry.language} />{/key}
+					{#key entry.id}<EntryCollocations entryId={entry.id} language={entry.language} />{/key}
 					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
 							lessons={entry.grammar}
 							language={entry.language}

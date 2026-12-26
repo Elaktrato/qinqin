@@ -44,8 +44,14 @@ export const COMMITTED_TEXTS = {
 // (speech-engine/licences/alpine/README.md; abseil-cpp's Apache-2.0 text is copied at build time). Alpine's packages
 // install none, so they are committed; --check fails while one is missing.
 export const ALPINE_TEXTS = [
+	'speech-engine/licences/alpine/alsa-lib-COPYING.txt',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.APACHE.txt',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.BSD2.txt',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.UCD.txt',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.txt',
 	'speech-engine/licences/alpine/onnxruntime-LICENSE.txt',
 	'speech-engine/licences/alpine/protobuf-LICENSE.txt',
+	'speech-engine/licences/alpine/pcaudiolib-COPYING.txt',
 	'speech-engine/licences/alpine/re2-LICENSE.txt',
 	'speech-engine/licences/alpine/utf8_range-LICENSE.txt'
 ];
@@ -120,7 +126,7 @@ export function renderThirdParty(meta, readFiles = crateLicenceFiles) {
 		'licence files in each crate\'s published package. Do not edit it by hand: the `speech-engine` workflow runs',
 		'`--check` and fails when it is stale.',
 		'',
-		'qinqin-speech itself is MIT (`LICENSE`). Every crate the lockfile resolves is listed, for every platform, including',
+		'qinqin-speech itself is AGPL-3.0-or-later (`LICENSE`). Every crate the lockfile resolves is listed, for every platform, including',
 		'the ones used only at build time (proc macros, build scripts). Their licences are checked against',
 		'`LICENSING.md` ("Dependencies") by `node scripts/check-licences.mjs cargo`. ONNX Runtime is not a crate: it is',
 		'Alpine\'s `onnxruntime` package, loaded at run time (see `LICENSING.md`).',

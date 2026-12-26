@@ -1,13 +1,16 @@
 package lexicon
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/internal/lang"
@@ -20,6 +23,15 @@ const defaultSearchLimit = 50
 // maxSearchLimit caps any requested Limit: search is a public route, and
 // every hit loads its entry.
 const maxSearchLimit = 200
+
+// SearchLimit is the number of hits a search with Limit asks for returns
+// at most: defaultSearchLimit for 0 or less, never over maxSearchLimit.
+func SearchLimit(asked int) int {
+	if asked <= 0 {
+		return defaultSearchLimit
+	}
+	return min(asked, maxSearchLimit)
+}
 
 // ErrInvalidQuery reports a search query that cannot be run: no language,
 // or a level name without a scheme.
@@ -43,8 +55,10 @@ type SearchQuery struct {
 }
 
 // SearchHit is one search result: the matching entry, fully loaded, and
-// why it matched. Source is "written" (a form matched), "gloss", or the
-// type of the matching reading ("pinyin", "bopomofo", "kana", ...).
+// why it matched. Source is "written" (a form matched), "gloss",
+// "origin" (Korean: the Hanja of the word's origin attr hold the query,
+// originTier), or the type of the matching reading ("pinyin", "bopomofo",
+// "kana", ...).
 type SearchHit struct {
 	Entry  Entry
 	Source string
@@ -79,11 +93,11 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 // accepts romaji or kana; the bopomofo tier matches the lowercased query
 // as typed, since bopomofo plain forms are the reading itself. In a
 // language with a live form index, a query written as an entry that only
-// points at another word (VariantOnly) and as an inflected form of a word
-// finds that word first (lemmasFirst, #835).
+// points at another word (VariantOnly) and as an inflected form of a word,
+// or written as no entry at all, finds that word first (lemmasFirst, #835).
 func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	hits, err := s.search(ctx, q)
-	if err != nil || len(hits) == 0 {
+	if err != nil {
 		return hits, err
 	}
 	return s.lemmasFirst(ctx, q, hits)
@@ -93,6 +107,10 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	text := strings.TrimSpace(q.Text)
 	q.Lang = strings.ToLower(q.Lang)
+	if lang.ProfileOf(q.Lang).Folds(lang.FoldHangul) {
+		// Korean typed or pasted as conjoining jamo is the syllable blocks the forms store (#209).
+		text = lang.NormalizeHangul(text)
+	}
 	if q.Lang == "" {
 		return nil, fmt.Errorf("%w: language required", ErrInvalidQuery)
 	}
@@ -102,11 +120,7 @@ func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	if text == "" {
 		return []SearchHit{}, nil
 	}
-	limit := q.Limit
-	if limit <= 0 {
-		limit = defaultSearchLimit
-	}
-	limit = min(limit, maxSearchLimit)
+	limit := SearchLimit(q.Limit)
 
 	var (
 		order  []int64
@@ -239,6 +253,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 	type match struct {
 		plain bool
 		rude  string
+		fit   int
 	}
 	var ids []int64
 	seen := map[int64]*match{}
@@ -260,7 +275,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 		}
 		m := seen[id]
 		if m == nil {
-			m = &match{}
+			m = &match{fit: fitPartial}
 			seen[id] = m
 			ids = append(ids, id)
 		}
@@ -272,6 +287,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 				m.rude = stronger(m.rude, r)
 			} else {
 				m.plain = true
+				m.fit = min(m.fit, glossFit(g, want))
 			}
 		}
 		return nil
@@ -290,6 +306,12 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 			rude = append(rude, meaningHit{id: id, mark: m.rude})
 		}
 	}
+	// A whole meaning before a labelled one before whole words before a mere
+	// substring (hola, "hello, hi, hey", before ese, "(Mexico, informal)
+	// hello", before sí, "hello? (used when answering a phone call)", before
+	// a word whose gloss only holds the letters, "othello"; for "eat", 먹다
+	// before 외식하다, "eat out", before 가열하다, "heat"); rank order within each.
+	slices.SortStableFunc(out, func(a, b meaningHit) int { return cmp.Compare(seen[a.id].fit, seen[b.id].fit) })
 	return append(out, rude...), nil
 }
 
@@ -354,8 +376,18 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	// finds café, acao ação: lang.FormFold), after the spellings; then, only
 	// when nothing was found, the current spellings of a spelling from before
 	// the 1990 agreement (acção finds ação: lang.CurrentSpellings).
-	if fold := lang.FormFold(q.Lang, text); fold != "" {
+	if fold := lang.QueryFold(q.Lang, text); fold != "" {
 		tiers = append(tiers, writtenTier(`f.fold = ? AND f.fold != ''`, filter, with(fold)))
+	}
+	// Korean (#209): a query of initial consonants finds the forms that
+	// begin with syllables of them (ㅅㄹ finds 사랑, lang.HangulInitialQuery).
+	if t := initialTier(q.Lang, text, filter, with); t != nil {
+		tiers = append(tiers, *t)
+	}
+	// Korean (#209, K9): a query of Han characters finds the words whose
+	// Hanja (the origin attr) hold it (學 finds 학교 and 학생).
+	if t := originTier(q.Lang, text, filter, with); t != nil {
+		tiers = append(tiers, *t)
 	}
 	if current := lang.CurrentSpellings(q.Lang, text); len(current) > 0 {
 		var folds []string
@@ -444,8 +476,16 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 // (IndexGlosses), so the tier reads only senses holding the text instead
 // of every entry of the language. The index finds the senses holding every
 // trigram of the JSON-escaped text (trigramQuery), more than hold the text
-// itself, and the two checks above still decide each match. A shorter text
-// has no trigram to look up and scans as before.
+// itself, and the two checks above still decide each match.
+//
+// A shorter text has no trigram to look up. When it is all caseless letters
+// (Han, kana, Hangul: 好, 中国, 사람), every place it occurs in the stored
+// array begins a trigram, since the closing `"]` always follows, and the
+// index folds none of its letters: the candidates are the senses holding any
+// trigram of the index's vocabulary (sense_glosses_vocab) that begins with
+// it, a few hundred at most. Any other short text (a, de, 1) scans the
+// language's entries best ranked first (idx_entries_rank lets the scan stop
+// at glossScan senses instead of sorting every match).
 func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
 	column := string(encoded[1 : len(encoded)-1])
@@ -454,6 +494,22 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	const match = `
 			WHERE s.glosses LIKE ? ESCAPE '\'
 			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')`
+	if utf8.RuneCountInString(column) < trigram && caselessLetters(column) {
+		lo, hi := prefixRange(column)
+		return searchTier{
+			query: `SELECT e.id, s.tags, s.glosses FROM (
+				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH (
+					SELECT coalesce(group_concat('"' || replace(term, '"', '""') || '"', ' OR '), '""')
+					FROM sense_glosses_vocab WHERE term >= ? AND term < ?)
+				UNION ALL SELECT id FROM sense_glosses_pending) x
+			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
+			JOIN entries e ON e.id = s.entry_id
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter +
+				rankOrder + `, s.id`,
+			args:    with(lo, hi, inColumn, inGloss),
+			meaning: text,
+		}
+	}
 	if utf8.RuneCountInString(column) < trigram {
 		return searchTier{
 			query: `SELECT e.id, s.tags, s.glosses FROM entries e
@@ -476,6 +532,19 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 		args:    with(trigramQuery(column), inColumn, inGloss),
 		meaning: text,
 	}
+}
+
+// caselessLetters reports whether s is all letters that have no other case
+// (Han, kana, Hangul), the short texts glossTier finds through the index's
+// vocabulary: the index folds case, so a cased letter's trigrams may be
+// stored in another case than the query's.
+func caselessLetters(s string) bool {
+	for _, r := range s {
+		if !unicode.IsLetter(r) || unicode.SimpleFold(r) != r {
+			return false
+		}
+	}
+	return s != ""
 }
 
 // trigramQuery is the FTS5 query that finds the glosses holding a set of
@@ -559,8 +628,9 @@ func writtenPrefixTier(language, text, filter string, with func(...any) []any) *
 		conds = append(conds, `(f.text >= ? AND f.text < ?)`)
 		args = append(args, lo, hi)
 	}
-	// Portuguese (#735): the forms whose search key the query's begins (caf finds café).
-	if fold := lang.FormFold(language, text); fold != "" {
+	// Portuguese (#735): the forms whose search key the query's begins (caf
+	// finds café); Korean (#209): whose romanization it begins (sar finds 사랑).
+	if fold := lang.QueryFold(language, text); fold != "" {
 		lo, hi := prefixRange(fold)
 		conds = append(conds, `(f.fold >= ? AND f.fold < ? AND f.fold != '')`)
 		args = append(args, lo, hi)
@@ -572,6 +642,65 @@ func writtenPrefixTier(language, text, filter string, with func(...any) []any) *
 			GROUP BY e.id ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
 		args: with(args...),
 	}
+}
+
+// initialTier finds the written forms a Korean initial-consonant query
+// stands for (lang.HangulInitialQuery: ㅅㄹ finds 사랑 and 사람, 사ㄹ 사랑): the
+// first syllable's range seeks the forms index, each further one is checked
+// on its own character. The forms as long as the query first, then by rank,
+// then the shortest. Nil for any other query or language.
+func initialTier(language, text, filter string, with func(...any) []any) *searchTier {
+	if !lang.ProfileOf(language).Folds(lang.FoldHangul) {
+		return nil
+	}
+	ranges := lang.HangulInitialQuery(text)
+	if ranges == nil {
+		return nil
+	}
+	conds := []string{`f.text >= ? AND f.text < ?`, `length(f.text) >= ?`}
+	args := []any{string(ranges[0].From), string(ranges[0].To + 1), len(ranges)}
+	for i, r := range ranges[1:] {
+		conds = append(conds, `substr(f.text, `+strconv.Itoa(i+2)+`, 1) BETWEEN ? AND ?`)
+		args = append(args, string(r.From), string(r.To))
+	}
+	return &searchTier{
+		query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE ` + strings.Join(conds, " AND ") + ` AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id ORDER BY MIN(length(f.text)) > ? , (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
+		args: append(with(args...), len(ranges)),
+	}
+}
+
+// originTier finds the words of a language that keeps the Hanja of its
+// words in their origin attr (lang.Profile.Hanja: Korean's 學校 on 학교)
+// whose origin holds a query of Han characters only: the origins that
+// begin with the query first, then by rank, then the shortest origin. Nil
+// for any other query or language.
+func originTier(language, text, filter string, with func(...any) []any) *searchTier {
+	if !lang.ProfileOf(language).Hanja || !allHan(text) {
+		return nil
+	}
+	const origin = `json_extract(e.attrs, '$.origin')`
+	return &searchTier{
+		query: `SELECT e.id, 'origin' FROM entries e
+			WHERE instr(` + origin + `, ?) > 0` + filter + `
+			ORDER BY instr(` + origin + `, ?) != 1, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, length(` + origin + `), e.id`,
+		args: append(with(text), text),
+	}
+}
+
+// allHan reports whether text is one or more Han characters and nothing else.
+func allHan(text string) bool {
+	if text == "" {
+		return false
+	}
+	for _, r := range text {
+		if !unicode.Is(unicode.Han, r) {
+			return false
+		}
+	}
+	return true
 }
 
 // writtenTier is a tier of the written forms matching cond (over alias f),

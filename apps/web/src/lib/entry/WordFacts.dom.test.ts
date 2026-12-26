@@ -162,4 +162,42 @@ describe('WordFacts for Portuguese (#745)', () => {
 		await waitFor(() => expect(line()).toBe('Brazilian spelling · in Portugal: contacto'));
 		expect(screen.queryByRole('link')).toBeNull();
 	});
+
+	it('labels an English American spelling, links its British headword and shows the American IPA last', async () => {
+		open(
+			'en',
+			{ variety: 'US', spelling: 'colour', ipaUS: '/ˈkʌlɚ/' },
+			{ hits: { colour: [{ id: 9, written: 'colour' }] } }
+		);
+		await waitFor(() =>
+			expect(line()).toBe('American spelling · in Britain: colour · American pronunciation: /ˈkʌlɚ/')
+		);
+		expect(screen.getByRole('link', { name: 'colour' }).getAttribute('href')).toBe('/entry/9');
+		cleanup();
+		open('en', { variety: 'US' });
+		expect(line()).toBe('North America');
+		cleanup();
+		open('en', { ipaUS: '/ˈwɔːtɚ/' });
+		expect(line()).toBe('American pronunciation: /ˈwɔːtɚ/');
+	});
+});
+
+describe('WordFacts for French', () => {
+	it('labels a regional word, and a regional form with the word it stands for linked', async () => {
+		open('fr', { variety: 'regional', spelling: 'il' }, { hits: { il: [{ id: 4, written: 'il' }] } });
+		await waitFor(() => expect(line()).toBe('regional form · for il'));
+		expect(screen.getByRole('link', { name: 'il' }).getAttribute('href')).toBe('/entry/4');
+		cleanup();
+		open('fr', { variety: 'regional' });
+		expect(line()).toBe('regional');
+		cleanup();
+		// tabarnac stands for tabarnak, itself a regional word with a page of its own: still linked.
+		open(
+			'fr',
+			{ variety: 'regional', spelling: 'tabarnak' },
+			{ hits: { tabarnak: [{ id: 7, written: 'tabarnak', attrs: { variety: 'regional' } }] } }
+		);
+		await screen.findByRole('link', { name: 'tabarnak' });
+		expect(line()).toBe('regional form · for tabarnak');
+	});
 });

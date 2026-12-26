@@ -7,6 +7,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/i18n"
+	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/mail"
 )
@@ -47,7 +48,7 @@ func headerInterfaceLanguage(r *http.Request) string {
 		return ""
 	}
 	got := i18n.Negotiate([]string{h}, mail.Languages())
-	if got == i18n.DefaultLanguage && primarySubtag(h) != primarySubtag(got) {
+	if got == i18n.DefaultLanguage && lang.Primary(h) != lang.Primary(got) {
 		return ""
 	}
 	return got
@@ -90,18 +91,18 @@ func varyGlossPreference(w http.ResponseWriter) {
 // or uninstall counts at once. A failed read keeps the language: the
 // preference only orders glosses.
 func (s *server) sharedGlossPreference(r *http.Request, userID int64, includeLocal bool) string {
-	lang := s.glossPreferenceOf(r, userID)
-	primary := primarySubtag(lang)
+	preference := s.glossPreferenceOf(r, userID)
+	primary := lang.Primary(preference)
 	if primary == "" || primary == "en" {
-		return lang
+		return preference
 	}
 	has, err := lexicon.Store{DB: s.db}.HasGlossLanguage(r.Context(), primary, includeLocal)
 	if err != nil {
 		log.Printf("gloss languages: %v", err)
-		return lang
+		return preference
 	}
 	if !has {
 		return i18n.DefaultLanguage
 	}
-	return lang
+	return preference
 }

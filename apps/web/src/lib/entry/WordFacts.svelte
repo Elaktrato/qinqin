@@ -5,14 +5,17 @@
 	// verb's aspect and its aspect partner, a link to the partner's entry, shown only when the pairing is mutual
 	// (aspectPartners.ts, R8.2). A Portuguese word (#745) adds its plural and feminine forms (an adjective with one form
 	// for both genders says so), and leads with its variety: a word or spelling of Brazil, or a spelling from before 1990,
-	// with the headword of Portugal it names linked to its entry (variety.ts). A language whose gender aid is not
+	// with the headword of Portugal it names linked to its entry (variety.ts). A Spanish word (#207) does the same with
+	// es-words' forms and a word or spelling of Latin America or an old spelling, an English word with a word or spelling
+	// of North America and, last, its American IPA where it differs from the British one (en-words' attr ipaUS), and a
+	// French word with a regional label, a regional form naming the word it stands for. A language whose gender aid is not
 	// `grammar` (German: its article line) or a word without grammar or variety draws nothing.
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import { search } from '#lib/api/search.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { pairPartner, type PartnerHit, type PartnerLink } from './aspectPartners';
@@ -49,8 +52,17 @@
 		brazil: () => t('entry.word.variety.brazil'),
 		brazilianSpelling: () => t('entry.word.variety.brazilianSpelling'),
 		pre1990: () => t('entry.word.variety.pre1990'),
-		otherSpelling: () => t('entry.word.variety.otherSpelling')
+		latinAmerica: () => t('entry.word.variety.latinAmerica'),
+		latinAmericanSpelling: () => t('entry.word.variety.latinAmericanSpelling'),
+		oldSpelling: () => t('entry.word.variety.oldSpelling'),
+		otherSpelling: () => t('entry.word.variety.otherSpelling'),
+		northAmerica: () => t('entry.word.variety.northAmerica'),
+		americanSpelling: () => t('entry.word.variety.americanSpelling'),
+		regional: () => t('entry.word.variety.regional'),
+		regionalSpelling: () => t('entry.word.variety.regionalSpelling')
 	};
+	/** The American IPA of an English word, where it differs from the British reading. */
+	const ipaUS = $derived(attrs?.ipaUS?.trim() || null);
 
 	/** One fact of the line: plain text, or a message whose <word> is study text. */
 	type Fact =
@@ -126,15 +138,22 @@
 		};
 	});
 
-	// The headword of Portugal an entry spells another way: named at once, linked once its entry is found (#745).
+	// The headword of Portugal (or Spain, #207) an entry spells another way: named at once, linked once its entry is
+	// found (#745).
 	const spellingKey = $derived(
 		variety.spelling === null
 			? null
-			: variety.label === 'pre1990'
+			: variety.label === 'pre1990' || variety.label === 'oldSpelling'
 				? 'entry.word.spelling.today'
 				: variety.label === 'otherSpelling'
 					? 'entry.word.spelling.usual'
-					: 'entry.word.spelling.inPortugal'
+					: variety.label === 'latinAmericanSpelling'
+						? 'entry.word.spelling.inSpain'
+						: variety.label === 'americanSpelling'
+							? 'entry.word.spelling.inBritain'
+							: variety.label === 'regionalSpelling'
+								? 'entry.word.spelling.for'
+								: 'entry.word.spelling.inPortugal'
 	);
 	let spellingLink = $state<string | null>(null);
 	$effect(() => {
@@ -152,15 +171,17 @@
 	const genderColor = $derived(
 		slot !== null && view.aids.genderColors ? (view.genderColors?.[slot] ?? undefined) : undefined
 	);
-	const shown = $derived(
+	const grammarShown = $derived(
 		before.length > 0 || spellingKey !== null || gender !== null || after.length > 0 || aspect !== null
 	);
+	const shown = $derived(grammarShown || ipaUS !== null);
 </script>
 
 {#snippet studied(text: string)}<span {lang}>{text}</span>{/snippet}
 {#snippet linked(text: string)}{#if spellingLink !== null}<a href={spellingLink} {lang}>{text}</a>{:else}<span {lang}>
 			{text}
 		</span>{/if}{/snippet}
+{#snippet ipa(text: string)}<span lang={readingLang('ipa', language)}>{text}</span>{/snippet}
 {#snippet sep()}<span class="sep" aria-hidden="true">{' · '}</span>{/snippet}
 {#snippet fact(f: Fact)}<span class="fact">
 		{#if f.kind === 'text'}{f.text}{:else}<Msg key={f.key} args={{ forms: f.forms }} word={studied} />{/if}
@@ -190,7 +211,9 @@
 					<a href={partner.href} {lang}>
 						<StressedText text={partner.text} stressed={partner.stressed} />
 					</a>
-				</span>{/if}{/if}
+				</span>{/if}{/if}{#if ipaUS !== null}{#if grammarShown}{@render sep()}{/if}<span class="fact">
+				<Msg key="entry.word.ipaUS" args={{ ipa: ipaUS }} word={ipa} />
+			</span>{/if}
 	</p>
 {/if}
 

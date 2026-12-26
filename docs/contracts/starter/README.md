@@ -38,11 +38,17 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 | `zh` | 0, 1, 2, 4, 6 | 5 |
 | `ru` | 0, 2, 4 | 3 |
 | `pt` | 0, 2, 4 | 3 |
+| `ms` | 0, 2, 4 | 3 |
+| `ko` | 0, 2, 4 | 3 |
+| `es` | 0, 2, 4 | 3 |
+| `lt` | 0, 2, 4 | 3 |
+| `de` | 0, 2, 4 | 3 |
+| `en` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja`, `zh`, `ru` or `pt` (a language tag's first subtag); a language without one has no Starter
+The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko`, `es`, `lt`, `de` or `en` (a language tag's first subtag); a language without one has no Starter
 mode until its language profile (#199) defines stages.
 
 ## What the front shows
@@ -62,7 +68,31 @@ romanisation on cards, the Russian plan's owner answer 9.2). The picture stays o
 256) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (o gato, a
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
-P8.5).
+P8.5). Malay (#210) has Russian's stages too; its reading is the word as written (Malay has no readings or
+articles), so the stages only let go of the picture. Spanish (#207, contract 289), the Spanish of Spain, has
+Portugal's stages and its rule with el, la, los and las (el gato, la casa, las gafas, los prismáticos; `esArticles` in
+`stages.json`), and a feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha; la
+abuela keeps la): the entry's IPA reading begins with ˈa (the h is silent), or, without IPA, its letters begin with á
+or há. A plural-only noun always takes los or las. A noun of common gender (médico) or with no gender and every other
+word stay bare, and IPA is never on a front. Korean (#209, contract 273) has Russian's thresholds: 1 picture + the written word, 2 the written word
+(picture a hint), 3 the normal card. Hangul is the only script, so the stages let go of the picture; below the word
+stands its standard pronunciation (the entry's `pron` reading) in brackets where the sound differs from the spelling
+(학교 [학꾜]; `koFronts` in `stages.json`), never as ruby over it, and a word that sounds as written (나무) or has no
+pronunciation (a loanword such as 버스) shows alone. There is no romanisation (the Korean plan's ruling 8.4).
+Lithuanian (#206) has Russian's stages, its reading the word with its accent marks (the entry's `stress` reading:
+vaĩkas, rankà), falling back to the written word where the dictionary has none. German has Russian's stages too; its reading is a noun
+with the first article of its first `article` reading (die Katze; der/das Tee gives der Tee, the line's first
+gender being the standard one; `deArticles` in `stages.json`), every other word as written. English has Russian's stages
+too; its reading is the word as it is written, as Malay's (an English front never shows IPA, and English has no
+gendered article to learn with a noun). Italian has Russian's stages too; its reading is a noun with its definite article by
+its first sound, from the entry's `grammar` attr (il gatto, lo zaino, l'acqua joined, la casa; i, gli, le for a
+plural-only noun: gli occhiali; `itArticles` in `stages.json`); a noun of common gender or with no gender and every
+other word stay bare, and IPA is never on a front. French has Russian's stages too; its reading is a noun with its definite
+article from the entry's `grammar` attr (le chat, la maison); where the article is elided before a vowel or a mute h
+the gender follows, since l' hides it (l'eau (f.), l'arbre (m.), l'hôtel (m.)); an aspirated h of the project's list
+keeps le or la (le hibou, la hache), y keeps le (le yaourt); a plural-only noun takes les and its gender (les lunettes
+(f.)); `frArticles` in `stages.json`. A noun of common gender or with no gender and every other word stay bare, and IPA
+is never on a front.
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.
@@ -82,19 +112,19 @@ workspace. See `settings/workspace-settings.json`.
 ## The Starter set
 
 A shipped file per language (`set.json` is the format): `{version: 1, id, language, name, license, attribution,
-humanReviewed, words: [{form, reading?, key?, gloss, glossDe?, picture: {pack, concept, target?}}]}` in learning order, at
-most 300 words. `gloss` (English) and `glossDe` (German, contract 243) are review notes, never shown or stored. A word
+humanReviewed, words: [{form, reading?, key?, gloss, glossDe?, glossHr?, picture: {pack, concept, target?}}]}` in learning order, at
+most 300 words. `gloss` (English) and `glossDe` (German, contract 243) and `glossHr` (Croatian, contract 298) are review notes, never shown or stored. A word
 names an entry the way a level or frequency list does (a written form and an optional reading), and may also name it by
 its dictionary key (`key`, contract 243: a ru-words key such as `ко́шка|noun`, which tells the noun and the verb стать
 apart): the server takes the live word entry with that key first; without a key, or when no installed dictionary has
 it, it resolves the form and reading with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
 **character entry** of a single hanzi (CC-CEDICT's one-character lines are character entries), leaves out a word no
 installed dictionary has and an entry an earlier word already took. `picture` is the picture the word is expected to
-have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words or pt-words key); a Go
+have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words, enwiktionary-ms-en, ko-words, lt-words, lt-words-ai or en-words key, such as `krdict:18779`, `katė|noun` or `cat|noun`); a Go
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the
-client shows the word count and that review state next to "Add the Starter words". The word choice is released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0").
+client shows the word count and that review state next to "Add the Starter words". The word choice is released under CC BY-SA 4.0 (credit "qinqin contributors, CC BY-SA 4.0").
 
 - `GET /api/starter-sets` (public, not access tokens): `[{id, language, name, license, attribution, wordCount,
   humanReviewed}]`.

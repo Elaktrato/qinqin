@@ -594,7 +594,7 @@ func (c *fakeCache) Clear(context.Context) error          { c.cleared++; c.bytes
 // ja installed, and a build without the engine. PUT sets the switch.
 func TestSpeechAdmin(t *testing.T) {
 	c := readFetchContract(t)
-	eng := fakeEngine{st: engine.Status{Available: true, Protocol: 1, ORTVersion: "1.30.0", JPreprocess: "0.17.0"}, running: map[string]bool{"ja": true}}
+	eng := fakeEngine{st: engine.Status{Available: true, Protocol: 2, ORTVersion: "1.30.0", JPreprocess: "0.17.0", Espeak: "1.52.0"}, running: map[string]bool{"ja": true}}
 	cache := &fakeCache{bytes: 7340032}
 	s, h, a, _ := fetchServer(t, newStepFetcher(), WithSpeechEngine(eng), WithSpeechCache(cache), WithSecrets(secretbox.NewSealer(make([]byte, 32)), nil))
 	if _, err := s.db.Exec(`INSERT INTO speech_packs (pack_id, language, name, version, license, attribution, created_at, updated_at)
@@ -667,7 +667,7 @@ func TestSpeechAdmin(t *testing.T) {
 	if json.Unmarshal(b, &got) != nil || got.Secret != "missing" {
 		t.Errorf("without QINQIN_SECRET: %s, want secret missing", b)
 	}
-	_, h4, a4, _ := fetchServer(t, newStepFetcher(), WithSpeechEngine(fakeEngine{st: engine.Status{Code: engine.ReasonProtocol, Protocol: 2}}))
+	_, h4, a4, _ := fetchServer(t, newStepFetcher(), WithSpeechEngine(fakeEngine{st: engine.Status{Code: engine.ReasonProtocol, Protocol: 1}}))
 	_, b = call(t, h4, http.MethodGet, "/api/admin/speech", a4.admin, "")
 	if json.Unmarshal(b, &got) != nil || got.Engine.Available || got.Engine.Reason != "protocol" || got.Languages[0].Engine || got.Languages[0].Process != "idle" {
 		t.Errorf("an engine of another protocol: %s", b)

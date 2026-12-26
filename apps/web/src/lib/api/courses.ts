@@ -17,6 +17,12 @@ export interface CourseInfo {
 	attribution: string;
 	notice: string;
 	title: CourseTitle;
+	/** 'base': the language's course along its levels; 'special': a specialised course for one scenario beside it. */
+	kind: 'base' | 'special';
+	/** One line on what the course is for, for its card; {} when it has none. */
+	about: CourseTitle;
+	/** A short word in the course's language its card shows while it has no picture; '' when it has none. */
+	mark: string;
 }
 
 /**
@@ -33,6 +39,12 @@ export interface CourseWord {
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
+	/** The reading the course names for its word ("Gehalt|das Gehalt, die Gehälter"), which its card is pinned to
+	 * (that reading's meanings; a German noun's article and plural from that line); absent when it names none. */
+	pin?: string;
+	/** The meaning a specialised course names for its word, shown in place of the dictionary's first sense; absent
+	 * when it names none. */
+	meaning?: CourseTitle;
 }
 
 /**
@@ -93,6 +105,8 @@ export type CourseLesson =
 			available: boolean;
 			/** The same lesson in other explanation languages (the course's grammarLanguages), by language code. */
 			in?: Record<string, { point: string; available: boolean }>;
+			/** The language the named lesson is explained in, when it is installed and its pack is not explained in English. */
+			explained?: string;
 	  }
 	| { id: string; kind: 'practice' | 'listening' | 'speaking' | 'reading' };
 
@@ -150,7 +164,7 @@ export interface Course {
 	fill: string;
 	language: string;
 	title: CourseTitle;
-	source: { kind: 'levels' | 'frequency' | 'none'; pack: string | null };
+	source: { kind: 'levels' | 'frequency' | 'listed' | 'none'; pack: string | null };
 	checkpoints: {
 		lesson: Checkpoint;
 		unit: Checkpoint & { passPercent: number };
@@ -169,6 +183,12 @@ const isOptStr = (v: unknown): v is string | undefined => v === undefined || typ
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
+// A translation of a line or a text in the course's language: a title, but an English course's has no English (contract
+// 322), only other languages: at least one.
+const isTranslation = (v: unknown): v is CourseTitle =>
+	isObj(v) && Object.keys(v).length > 0 && Object.values(v).every(isStr);
+// A word's own meaning (contract 295): a title whose texts are never empty, as the server checks them.
+const isMeaning = (v: unknown): v is CourseTitle => isTitle(v) && Object.values(v).every((t) => t !== '');
 
 class Malformed extends Error {}
 function need(ok: boolean): asserts ok {
@@ -185,7 +205,9 @@ function decodeWord(v: unknown): CourseWord {
 			isOptStr(v.bopomofo) &&
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
-			isStrs(v.topics)
+			isStrs(v.topics) &&
+			(v.meaning === undefined || isMeaning(v.meaning)) &&
+			(v.pin === undefined || (isStr(v.pin) && v.pin !== ''))
 	);
 	return {
 		key: v.key,
@@ -195,7 +217,9 @@ function decodeWord(v: unknown): CourseWord {
 		bopomofo: v.bopomofo ?? '',
 		entryId: v.entryId,
 		rank: v.rank as number | null,
-		topics: [...v.topics]
+		topics: [...v.topics],
+		...(v.pin === undefined ? {} : { pin: v.pin as string }),
+		...(v.meaning === undefined ? {} : { meaning: { ...v.meaning } })
 	};
 }
 
@@ -210,7 +234,12 @@ function decodeLesson(v: unknown): CourseLesson | null {
 			need(isStrs(v.characters) && isStrs(v.scripts));
 			return { id: v.id, kind: 'script', characters: [...v.characters], scripts: [...v.scripts] };
 		case 'grammar': {
-			need(isStr(v.point) && typeof v.available === 'boolean' && (v.in === undefined || isObj(v.in)));
+			need(
+				isStr(v.point) &&
+					typeof v.available === 'boolean' &&
+					(v.in === undefined || isObj(v.in)) &&
+					(v.explained === undefined || isStr(v.explained))
+			);
 			const lesson: Extract<CourseLesson, { kind: 'grammar' }> = {
 				id: v.id,
 				kind: 'grammar',
@@ -225,6 +254,7 @@ function decodeLesson(v: unknown): CourseLesson | null {
 				}
 				lesson.in = by;
 			}
+			if (v.explained !== undefined) lesson.explained = v.explained;
 			return lesson;
 		}
 		case 'note': {
@@ -260,7 +290,7 @@ function decodeExample(v: unknown): CourseExample {
 			isStr(v.reading) &&
 			isOptStr(v.taiwan) &&
 			isStr(v.bopomofo) &&
-			isTitle(v.translation)
+			isTranslation(v.translation)
 	);
 	return {
 		text: v.text,
@@ -295,7 +325,7 @@ function decodeBuild(v: unknown): CourseBuildItem {
 			isStr(v.reading) &&
 			isOptStr(v.taiwan) &&
 			isStr(v.bopomofo) &&
-			isTitle(v.translation)
+			isTranslation(v.translation)
 	);
 	return {
 		tiles: [...v.tiles],
@@ -312,7 +342,7 @@ function decodeText(v: unknown): CourseText | null {
 		isObj(v) &&
 			isStr(v.title) &&
 			isStr(v.body) &&
-			(v.translation === undefined || isTitle(v.translation)) &&
+			(v.translation === undefined || isTranslation(v.translation)) &&
 			(v.reading === undefined || isStr(v.reading)) &&
 			(v.titleReading === undefined || isStr(v.titleReading))
 	);
@@ -398,7 +428,7 @@ export function decodeCourse(body: unknown): Course | null {
 		);
 		const src = b.source;
 		need(
-			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') &&
+			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'listed' || src.kind === 'none') &&
 				(src.pack === null || isStr(src.pack))
 		);
 		const cp = b.checkpoints;
@@ -447,7 +477,23 @@ export function decodeCourseList(body: unknown): CourseInfo[] {
 		if (!isObj(c) || !isTitle(c.title)) continue;
 		const { id, name, version, language, license, attribution, notice } = c;
 		if (![id, name, version, language, license, attribution, notice].every(isStr)) continue;
-		out.push({ id, name, version, language, license, attribution, notice, title: { ...c.title } } as CourseInfo);
+		// A kind this client does not know (a later server's) is shown as a specialised course.
+		const kind = c.kind === 'base' || c.kind === undefined ? 'base' : 'special';
+		const about = isTitle(c.about) ? { ...c.about } : {};
+		const mark = isStr(c.mark) ? c.mark : '';
+		out.push({
+			id,
+			name,
+			version,
+			language,
+			license,
+			attribution,
+			notice,
+			title: { ...c.title },
+			kind,
+			about,
+			mark
+		} as CourseInfo);
 	}
 	return out;
 }

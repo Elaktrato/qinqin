@@ -1,5 +1,5 @@
 // The flower stage of a goal day (design §9 "Home"): derived, never stored.
-// Until the drawings exist (#107) clients show it as text only. Pure.
+// Drawn as the owner's lotus (#107, ui/LotusMark.svelte) and named in words. Pure.
 // Rule and fixture: docs/contracts/goals/README.md, flower-stages.json.
 
 import type { GoalDay } from './progress';
@@ -17,9 +17,22 @@ export function flowerStage(day: GoalDay): FlowerStage | null {
 	if (day.status === 'none' || day.unavailable) return null;
 	if (day.status === 'vacation') return 'resting';
 	if (day.status === 'met') return 'bloom';
-	const fraction = day.fraction;
+	return openStage(day.fraction);
+}
+
+/** openStage: the stage of a goal not reached yet, by how much of it is done. */
+function openStage(fraction: number): FlowerStage {
 	if (!(fraction > 0)) return 'soil';
 	if (fraction >= 2 / 3) return 'opening';
 	if (fraction >= 1 / 3) return 'bud';
 	return 'sprout';
+}
+
+/**
+ * strengthStage: today's lotus without a goal, by how full the day looks (0–1, the strength its ripples would have);
+ * a full day is in bloom. Only for drawing: a day without a goal has no stage in words.
+ */
+export function strengthStage(strength: number, vacation: boolean): FlowerStage {
+	if (vacation) return 'resting';
+	return strength >= 1 ? 'bloom' : openStage(strength);
 }

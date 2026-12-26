@@ -1,0 +1,11 @@
+{
+  "id": "ms-levels",
+  "name": "Malay levels, estimated (not an official list)",
+  "version": "2026-12-24",
+  "type": "levels",
+  "language": "ms",
+  "license": "CC BY-SA 4.0",
+  "attribution": "qinqin contributors (the level placements, https://github.com/Elaktrato/qinqin); the order within each level from the ms-frequency pack (FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); forms grouped by the ms-forms index)",
+  "notice": "Estimated A1–B2 word levels for Malay, not an official list: no official CEFR word list for Malay exists, so these are qinqin's own estimate. Every word was placed by hand, from a list of the words of the Malay dictionaries ranked by how often they occur in film and TV subtitles ([FrequencyWords](https://github.com/hermitdave/FrequencyWords), OpenSubtitles 2018, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the ms-frequency pack), and each level lists its words in that order. The pack holds 5839 words of Standard Malay as used in Malaysia; Indonesian-only words, names, plain affixed forms and swear words have no level. A word can be a level off. The placements were made and reviewed by agents acting as teachers of Malay, not yet by a person.",
+  "format": "json"
+}

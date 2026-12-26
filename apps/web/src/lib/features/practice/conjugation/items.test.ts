@@ -2,7 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
-import { conjugationItems, itemKey, parseItemKey, questionOf, studiedEntryIds } from './items';
+import {
+	conjugationItems,
+	drillEntryIds,
+	itemKey,
+	KNOWN_CAP,
+	parseItemKey,
+	questionOf,
+	studiedEntryIds
+} from './items';
 import type { ConjugationWord } from './words';
 
 const ans = (written: string, reading: string) => [{ written, reading, romaji: '' }];
@@ -75,6 +83,12 @@ describe('the conjugation items', () => {
 
 	it('takes the words with a review, first reviewed first; never a character entry or an unreviewed card', () => {
 		expect(studiedEntryIds(history)).toEqual([9, 7]);
+	});
+
+	it('then the words marked known, once each and at most KNOWN_CAP of them', () => {
+		expect(drillEntryIds({ ...history, known: [7, 30, 31, 30] })).toEqual([9, 7, 30, 31]);
+		const many = Array.from({ length: KNOWN_CAP + 5 }, (_, i) => 1000 + i);
+		expect(drillEntryIds({ ...history, known: many })).toHaveLength(2 + KNOWN_CAP);
 	});
 
 	it('pairs each word with the families switched on that it has, in family order', () => {

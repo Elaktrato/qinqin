@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "rule": "collocations/pack",
+ "note": "Reading a collocations-tsv file (README, The pack): lines are joined with \\n; rows are [word, phrase, partner, reading, meaning] in file order, a repeated word and phrase kept once (the first line); error names what refuses the file (a substring of the message).",
+ "cases": [
+  {
+   "name": "rows in file order, comments and blank lines skipped, reading and meaning may be empty",
+   "lines": ["# word\tphrase\tpartner\treading\tmeaning", "Entscheidung\teine Entscheidung treffen\ttreffen\t\t", "", "电话\t打电话\t打\tdǎ diànhuà\tto make a phone call"],
+   "rows": [["Entscheidung", "eine Entscheidung treffen", "treffen", "", ""], ["电话", "打电话", "打", "dǎ diànhuà", "to make a phone call"]]
+  },
+  {
+   "name": "a repeated word and phrase counts once, the first line kept",
+   "lines": ["Hund\tbissiger Hund\tbissiger\t\t", "Hund\tbissiger Hund\tbissiger\t\tbiting dog", "bissig\tbissiger Hund\tHund\t\t"],
+   "rows": [["Hund", "bissiger Hund", "bissiger", "", ""], ["bissig", "bissiger Hund", "Hund", "", ""]]
+  },
+  {
+   "name": "a byte order mark and CRLF line ends are read",
+   "lines": ["\ufeff電話\t電話を切る\t切る\tでんわをきる\tto hang up\r"],
+   "rows": [["電話", "電話を切る", "切る", "でんわをきる", "to hang up"]]
+  },
+  {
+   "name": "a line without five columns refuses the file",
+   "lines": ["Hund\tbissiger Hund\tbissiger\t\t", "Hund\ttreuer Hund\ttreuer"],
+   "error": "line 2: want 5 tab-separated columns"
+  },
+  {
+   "name": "a partner the phrase does not hold refuses the file",
+   "lines": ["Hund\tbissiger Hund\ttreuer\t\t"],
+   "error": "does not contain its partner"
+  },
+  {
+   "name": "a phrase that is only its word refuses the file",
+   "lines": ["Hund\tHund\tHund\t\t"],
+   "error": "no word with a partner"
+  },
+  {
+   "name": "an empty phrase refuses the file",
+   "lines": ["Hund\t\tbissiger\t\t"],
+   "error": "line 1: bad phrase"
+  },
+  {
+   "name": "a word with surrounding space refuses the file",
+   "lines": ["Hund \tbissiger Hund\tbissiger\t\t"],
+   "error": "line 1: bad word"
+  },
+  {
+   "name": "a file without rows refuses the pack",
+   "lines": ["# only a comment"],
+   "error": "no rows"
+  }
+ ]
+}

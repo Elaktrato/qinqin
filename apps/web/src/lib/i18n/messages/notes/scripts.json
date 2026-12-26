@@ -1,4 +1,6 @@
 {
+	"scripts.build.said": "Under the syllable block on the Build a syllable page (Korean plan K10), shown only when the block's final consonant is said as another one (값 is said [갑], 꽃 [꼳]). {sound} is that pronunciation in Hangul, in square brackets.",
+	"scripts.group.cluster": "A group of the Hangul chart (Korean plan K10): the eleven double final consonants (겹받침: ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ), written at the bottom of a syllable block, of which only one consonant is said at the end of a word.",
 	"scripts.keyboard.cyrillicPhonetic": "Hint under the answer field of the Type mode when the learner chose the phonetic Russian keyboard layout (ЯВЕРТЫ, called 'Russian – Phonetic' on many systems). Use the name the operating systems use in your language.",
 	"scripts.letter.about": "Heading in a letter's sheet above notes on its sound.",
 	"scripts.letter.italic": "Heading in a letter's sheet above the letter drawn in italics and a note on how it looks.",

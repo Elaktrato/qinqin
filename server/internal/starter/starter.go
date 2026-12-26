@@ -1,6 +1,6 @@
 // Package starter holds the Starter sets (#214): a short list of common,
 // picturable words per language, written for this project and released under
-// CC BY 4.0 (LICENSING.md; the word choice is ours; the dictionary data it points
+// CC BY-SA 4.0 (LICENSING.md; the word choice is ours; the dictionary data it points
 // at stays in the dictionaries). A set says through humanReviewed whether a
 // person has read every word against the dictionary; the shipped sets say
 // false and were reviewed by agents acting as native-speaker teachers (#275,
@@ -70,7 +70,10 @@ type Word struct {
 	Gloss string `json:"gloss"`
 	// GlossDe is the same note in German (#724), for the review of a set learners also study with German
 	// meanings; optional, not shown or stored.
-	GlossDe string  `json:"glossDe,omitempty"`
+	GlossDe string `json:"glossDe,omitempty"`
+	// GlossHr is the same note in Croatian, for the review of a set learners also study with Croatian meanings (the
+	// German set); optional, not shown or stored.
+	GlossHr string  `json:"glossHr,omitempty"`
 	Picture Picture `json:"picture"`
 }
 
@@ -121,7 +124,7 @@ func Parse(raw []byte) (Set, error) {
 		if w.Form == "" || len(w.Form) > maxFormBytes || len(w.Reading) > maxFormBytes || len(w.Key) > maxFormBytes {
 			return Set{}, fmt.Errorf("starter set %s: word %d: form, reading and key must be at most %d bytes, form not empty", s.ID, i+1, maxFormBytes)
 		}
-		if len(w.Gloss) > maxFormBytes || len(w.GlossDe) > maxFormBytes {
+		if len(w.Gloss) > maxFormBytes || len(w.GlossDe) > maxFormBytes || len(w.GlossHr) > maxFormBytes {
 			return Set{}, fmt.Errorf("starter set %s: word %d (%s): a gloss must be at most %d bytes", s.ID, i+1, w.Form, maxFormBytes)
 		}
 		if k := w.Form + "\x00" + w.Reading; seen[k] || (w.Key != "" && keys[w.Key]) {

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "courses/pack",
- "note": "The course pack's data file course.json (format course-json, #221): which files a server accepts (`error` null) and, for a refused one, a substring of the message. The pack holds only the project's own content; no level-list words (an unknown member such as `words` is refused). Go: server/internal/courses/pack_contract_test.go.",
+ "note": "The course pack's data file course.json (format course-json, #221): which files a server accepts (`error` null) and, for a refused one, a substring of the message. The pack holds only the project's own content; no level-list words: a unit's `words` (words the course chose itself, as a written form or `form|reading`, at most 40, or an object `{word, key, meaning}` naming the dictionary entry key that picks the entry and the meaning to show by explanation language) are only for a section without a level. `kind` is `base` (the default) or `special`, a specialised course beside the base course, which has no `levels` and no levelled section; `about` is its one line, a title in the interface languages; `mark` a short word in the course's language (at most 24 bytes) its card shows while it has no picture. Go: server/internal/courses/pack_contract_test.go. An English course (language `en`, contract 322) translates its texts, examples and sentences to build into other languages only: such a translation has no `en` and at least one other language.",
  "cases": [
   {
    "name": "a valid course",
@@ -1724,7 +1724,7 @@
    "error": "the text's translation is longer than 8000 bytes"
   },
   {
-   "name": "an unknown member is refused",
+   "name": "level-list words in a levelled section are refused",
    "course": {
     "version": 1,
     "language": "zh",
@@ -1817,7 +1817,1040 @@
      }
     ]
    },
-   "error": "unknown field \"words\""
+   "error": "listed words are for a section without a level"
+  },
+  {
+   "name": "an unknown member is refused",
+   "course": {
+    "version": 1,
+    "language": "zh",
+    "title": {
+     "en": "Chinese"
+    },
+    "levels": {
+     "scheme": "hsk-mini",
+     "estimate": [
+      3,
+      6
+     ]
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 20,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 40,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "sounds",
+        "title": {
+         "en": "Sounds"
+        },
+        "focus": "listening",
+        "test": false
+       }
+      ]
+     },
+     {
+      "id": "one",
+      "level": 1,
+      "title": {
+       "en": "Level 1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "zh-grammar:shi-sentences"
+        ],
+        "characters": [
+         "你",
+         "好"
+        ],
+        "text": {
+         "title": "你好",
+         "body": "你好！谢谢！",
+         "translation": {
+          "en": "Hello! Thanks!"
+         }
+        },
+        "vocabulary": [
+         "你好"
+        ]
+       },
+       {
+        "id": "family",
+        "title": {
+         "en": "Family",
+         "de": "Familie"
+        },
+        "topics": [
+         "family",
+         "people"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "unknown field \"vocabulary\""
+  },
+  {
+   "name": "a specialised course lists its own words",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Korean for travel"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Words for a trip to Korea."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "敬語"
+   },
+   "error": null
+  },
+  {
+   "name": "a listed word may name its dictionary entry and the meaning to show",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Korean for travel"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Words for a trip to Korea."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [],
+        "words": [
+         "공항",
+         {
+          "word": "약",
+          "key": "krdict:72379",
+          "meaning": {
+           "en": "medicine",
+           "de": "Medizin"
+          }
+         },
+         {
+          "word": "사과",
+          "key": "krdict:15830"
+         },
+         {
+          "word": "화장지",
+          "meaning": {
+           "en": "toilet paper"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "여행"
+   },
+   "error": null
+  },
+  {
+   "name": "a listed word object names a key or a meaning",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Korean for travel"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Words for a trip to Korea."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [],
+        "words": [
+         {
+          "word": "약"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "여행"
+   },
+   "error": "names no key and no meaning"
+  },
+  {
+   "name": "a listed word object has no other members",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Korean for travel"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Words for a trip to Korea."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [],
+        "words": [
+         {
+          "word": "약",
+          "key": "krdict:72379",
+          "sense": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "여행"
+   },
+   "error": "unknown field"
+  },
+  {
+   "name": "a listed word's meaning has an English line",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Korean for travel"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Words for a trip to Korea."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [],
+        "words": [
+         {
+          "word": "약",
+          "meaning": {
+           "de": "Medizin"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "여행"
+   },
+   "error": "meaning"
+  },
+  {
+   "name": "a listed word's key is not padded",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [],
+        "words": [
+         {
+          "word": "약",
+          "key": " krdict:72379"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "여행"
+   },
+   "error": "is not an entry key"
+  },
+  {
+   "name": "a mark is a short word",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "敬語敬語敬語敬語敬語"
+   },
+   "error": "a short word of at most 24 bytes"
+  },
+  {
+   "name": "a mark has no control characters",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "敬\n語"
+   },
+   "error": "a short word of at most 24 bytes"
+  },
+  {
+   "name": "a specialised course has no levelled section",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": 1,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "a specialised course has no levelled sections"
+  },
+  {
+   "name": "a specialised course has no levels",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ],
+    "levels": {
+     "scheme": "jlpt-words"
+    }
+   },
+   "error": "a specialised course has no levels"
+  },
+  {
+   "name": "an unknown kind is refused",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "advanced",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "kind \"advanced\", want base or special"
+  },
+  {
+   "name": "the about line needs English",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "de": "Höflich"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "about: no English title"
+  },
+  {
+   "name": "a word listed twice in the course is refused",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       },
+       {
+        "id": "again",
+        "title": {
+         "en": "Again"
+        },
+        "words": [
+         "召し上がる"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "the word \"召し上がる\" twice in the course (also in unit special-verbs)"
+  },
+  {
+   "name": "a listed word with an empty reading is refused",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた",
+         "方|"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is not a form or form|reading"
+  },
+  {
+   "name": "a listed word with a padded word is refused",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた",
+         " 方"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is not a form or form|reading"
+  },
+  {
+   "name": "a listed word with two separators is refused",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた",
+         "方|かた|ほう"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is not a form or form|reading"
+  },
+  {
+   "name": "at most 40 words a unit",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "語0",
+         "語1",
+         "語2",
+         "語3",
+         "語4",
+         "語5",
+         "語6",
+         "語7",
+         "語8",
+         "語9",
+         "語10",
+         "語11",
+         "語12",
+         "語13",
+         "語14",
+         "語15",
+         "語16",
+         "語17",
+         "語18",
+         "語19",
+         "語20",
+         "語21",
+         "語22",
+         "語23",
+         "語24",
+         "語25",
+         "語26",
+         "語27",
+         "語28",
+         "語29",
+         "語30",
+         "語31",
+         "語32",
+         "語33",
+         "語34",
+         "語35",
+         "語36",
+         "語37",
+         "語38",
+         "語39",
+         "語40"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "41 words, at most 40"
+  },
+  {
+   "name": "a base course may list words in a section without a level",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "base",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
   },
   {
    "name": "notes, a choice, checks and sentences to build are accepted",
@@ -4328,6 +5361,378 @@
     ]
    },
    "error": "grammarLanguages"
+  },
+  {
+   "name": "an English course translates its texts, examples and sentences into other languages, not into English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?",
+          "hr": "Bok! Kako si?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "name": "an English course's text translation has no English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "en": "Hello! How are you?",
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's text translation has no regional English either (en-GB)",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?",
+          "en-GB": "Hello! How are you?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's example translation has no English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "en": "Hello!",
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's sentence to build needs a translation",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {}
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "no translation"
   }
  ]
 }

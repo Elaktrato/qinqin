@@ -349,7 +349,8 @@
             "focus": "Würdest",
             "distractors": ["Würde", "Würden", "Wurdest"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "a2-wuerde-polite-4",

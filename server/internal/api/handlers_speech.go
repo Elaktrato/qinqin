@@ -11,8 +11,8 @@ import (
 
 	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
-	"qinqin/internal/pack"
 	"qinqin/internal/speech"
+	"qinqin/internal/speechpack"
 )
 
 // maxNaturalVoiceBody caps the POST /api/speech body (api.json limits.maxBodyBytes).
@@ -21,9 +21,6 @@ const maxNaturalVoiceBody = 4 << 10
 // speechClipFile is the clip route's file name (api.json clip.keyPattern
 // with the extension); only the key it captures ever names a file.
 var speechClipFile = regexp.MustCompile(`^([0-9a-f]{64})\.wav$`)
-
-// speechVoices are the voices of every language (api.json status: voices).
-var speechVoices = []string{pack.VoiceFemale, pack.VoiceMale}
 
 // initSpeech builds the speech service once the options are applied: the
 // engine of WithSpeechEngine (*engine.Manager is a speech.Engine too),
@@ -76,9 +73,10 @@ type speechPackBody struct {
 
 // speechStatusLanguage is one language the natural voice speaks.
 type speechStatusLanguage struct {
-	Lang   string         `json:"lang"`
-	Voices []string       `json:"voices"`
-	Pack   speechPackBody `json:"pack"`
+	Lang   string                    `json:"lang"`
+	Voices []string                  `json:"voices"`
+	Pack   speechPackBody            `json:"pack"`
+	Packs  map[string]speechPackBody `json:"packs"`
 }
 
 // speechStatusBody is GET /api/speech (api.json status.keys).
@@ -99,9 +97,16 @@ func (s *speechAPI) handleSpeechStatus(w http.ResponseWriter, r *http.Request) {
 	}
 	out := speechStatusBody{Enabled: st.Enabled, Languages: []speechStatusLanguage{}, MaxTextRunes: speech.MaxTextRunes}
 	if st.Enabled {
-		for _, p := range st.Languages {
-			out.Languages = append(out.Languages, speechStatusLanguage{Lang: p.Language, Voices: speechVoices,
-				Pack: speechPackBody{ID: p.PackID, Version: p.Version, Licence: p.License, Attribution: p.Attribution}})
+		body := func(p speechpack.Ready) speechPackBody {
+			return speechPackBody{ID: p.PackID, Version: p.Version, Licence: p.License, Attribution: p.Attribution}
+		}
+		for _, l := range st.Languages {
+			packs := map[string]speechPackBody{}
+			for _, v := range l.Voices {
+				packs[v] = body(l.Packs[v])
+			}
+			out.Languages = append(out.Languages, speechStatusLanguage{Lang: l.Lang, Voices: l.Voices,
+				Pack: body(l.Pack), Packs: packs})
 		}
 	}
 	writeJSON(w, http.StatusOK, out)

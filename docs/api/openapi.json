@@ -2977,6 +2977,163 @@
 				],
 				"type": "object"
 			},
+			"CollocationBody": {
+				"properties": {
+					"phrase": {
+						"type": "string"
+					},
+					"partner": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"phrase",
+					"partner",
+					"reading",
+					"meaning"
+				],
+				"type": "object"
+			},
+			"CollocationDrillAnswer": {
+				"properties": {
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationDrillWord"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"words"
+				],
+				"type": "object"
+			},
+			"CollocationDrillPhrase": {
+				"properties": {
+					"phrase": {
+						"type": "string"
+					},
+					"partner": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"phrase",
+					"partner",
+					"reading",
+					"meaning",
+					"choices"
+				],
+				"type": "object"
+			},
+			"CollocationDrillWord": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"word": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"collocations": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationDrillPhrase"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"word",
+					"language",
+					"collocations"
+				],
+				"type": "object"
+			},
+			"CollocationPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"CollocationsAnswer": {
+				"properties": {
+					"collocations": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationBody"
+						},
+						"type": "array"
+					},
+					"total": {
+						"type": "number"
+					},
+					"source": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PackCredit"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"collocations",
+					"total",
+					"source"
+				],
+				"type": "object"
+			},
 			"Colors": {
 				"properties": {
 					"chrome": {
@@ -3176,7 +3333,7 @@
 					},
 					"questions": {
 						"items": {
-							"$ref": "#/components/schemas/Question"
+							"$ref": "#/components/schemas/ComprehensionQuestion"
 						},
 						"type": "array"
 					}
@@ -3185,6 +3342,47 @@
 					"provider",
 					"model",
 					"questions"
+				],
+				"type": "object"
+			},
+			"ComprehensionQuestion": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"question": {
+						"type": "string"
+					},
+					"translation": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"correct": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"answer": {
+						"type": "string"
+					},
+					"quote": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"question",
+					"translation",
+					"options",
+					"correct",
+					"answer",
+					"quote"
 				],
 				"type": "object"
 			},
@@ -3641,6 +3839,18 @@
 							"type": "string"
 						},
 						"type": "object"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"about": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"mark": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -3651,7 +3861,10 @@
 					"license",
 					"attribution",
 					"notice",
-					"title"
+					"title",
+					"kind",
+					"about",
+					"mark"
 				],
 				"type": "object"
 			},
@@ -3796,6 +4009,9 @@
 					"health": {
 						"$ref": "#/components/schemas/Summary"
 					},
+					"healthRecent": {
+						"type": "boolean"
+					},
 					"jobs": {
 						"$ref": "#/components/schemas/DashboardJobs"
 					},
@@ -3819,6 +4035,7 @@
 					"usage",
 					"storage",
 					"health",
+					"healthRecent",
 					"jobs",
 					"sinceStart",
 					"queues",
@@ -5232,6 +5449,20 @@
 				],
 				"type": "object"
 			},
+			"EntrySayingsAnswer": {
+				"properties": {
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"sayings"
+				],
+				"type": "object"
+			},
 			"Error": {
 				"description": "Every error answer: a code from the catalogue (docs/contracts/auth/errors.json, the wiki's API errors page) and an English sentence; some codes add members.",
 				"properties": {
@@ -5279,6 +5510,352 @@
 					"events",
 					"more",
 					"next"
+				],
+				"type": "object"
+			},
+			"ExamPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"minutes": {
+						"type": "number"
+					},
+					"shortMinutes": {
+						"type": "number"
+					},
+					"scoring": {
+						"type": "string"
+					},
+					"types": {
+						"items": {
+							"$ref": "#/components/schemas/ExamPaperTypeBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"level",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"minutes",
+					"shortMinutes",
+					"scoring",
+					"types"
+				],
+				"type": "object"
+			},
+			"ExamPackItemsBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"minutes": {
+						"type": "number"
+					},
+					"shortMinutes": {
+						"type": "number"
+					},
+					"scoring": {
+						"type": "string"
+					},
+					"types": {
+						"items": {
+							"$ref": "#/components/schemas/ExamPaperTypeBody"
+						},
+						"type": "array"
+					},
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksItem"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"level",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"minutes",
+					"shortMinutes",
+					"scoring",
+					"types",
+					"items"
+				],
+				"type": "object"
+			},
+			"ExamPaperTypeBody": {
+				"properties": {
+					"type": {
+						"type": "string"
+					},
+					"section": {
+						"type": "string"
+					},
+					"items": {
+						"type": "number"
+					},
+					"short": {
+						"type": "number"
+					},
+					"instruction": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"available": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"type",
+					"section",
+					"items",
+					"short",
+					"instruction",
+					"available"
+				],
+				"type": "object"
+			},
+			"ExamTutorAnswer": {
+				"properties": {
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"provider",
+					"model",
+					"text"
+				],
+				"type": "object"
+			},
+			"ExamWordsBody": {
+				"properties": {
+					"entries": {
+						"items": {
+							"anyOf": [
+								{
+									"$ref": "#/components/schemas/DeckEntryBody"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"entries"
+				],
+				"type": "object"
+			},
+			"ExampacksItem": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"section": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					},
+					"stem": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": "number"
+					},
+					"order": {
+						"items": {
+							"type": "number"
+						},
+						"type": "array"
+					},
+					"accept": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"explanation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"tests": {
+						"$ref": "#/components/schemas/Tests"
+					},
+					"passage": {
+						"$ref": "#/components/schemas/Passage"
+					},
+					"bank": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"questions": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksQuestion"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"section",
+					"type"
+				],
+				"type": "object"
+			},
+			"ExampacksQuestion": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"stem": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": "number"
+					},
+					"order": {
+						"items": {
+							"type": "number"
+						},
+						"type": "array"
+					},
+					"accept": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"explanation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"tests": {
+						"$ref": "#/components/schemas/Tests"
+					}
+				},
+				"required": [
+					"id",
+					"stem",
+					"explanation"
+				],
+				"type": "object"
+			},
+			"ExampacksText": {
+				"properties": {
+					"label": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"type": "object"
+			},
+			"ExampacksWord": {
+				"properties": {
+					"form": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"form"
 				],
 				"type": "object"
 			},
@@ -5451,6 +6028,70 @@
 				],
 				"type": "object"
 			},
+			"ExplainAnswer": {
+				"properties": {
+					"translation": {
+						"type": "string"
+					},
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/ExplainWord"
+						},
+						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/GrammarPoint"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"saved": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"translation",
+					"words",
+					"grammar",
+					"provider",
+					"model",
+					"createdAt",
+					"saved"
+				],
+				"type": "object"
+			},
+			"ExplainWord": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"role": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"reading",
+					"meaning",
+					"role"
+				],
+				"type": "object"
+			},
 			"ExportDictionary": {
 				"properties": {
 					"packId": {
@@ -5573,6 +6214,126 @@
 						"type": "array"
 					}
 				},
+				"type": "object"
+			},
+			"FamiliesAnswer": {
+				"properties": {
+					"families": {
+						"items": {
+							"$ref": "#/components/schemas/FamilyBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"families"
+				],
+				"type": "object"
+			},
+			"FamilyBody": {
+				"properties": {
+					"root": {
+						"$ref": "#/components/schemas/FamilyWord"
+					},
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/FamilyWord"
+						},
+						"type": "array"
+					},
+					"total": {
+						"type": "number"
+					},
+					"source": {
+						"$ref": "#/components/schemas/FamilySource"
+					}
+				},
+				"required": [
+					"root",
+					"words",
+					"total",
+					"source"
+				],
+				"type": "object"
+			},
+			"FamilyPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"FamilySource": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
+			"FamilyWord": {
+				"properties": {
+					"word": {
+						"type": "string"
+					},
+					"from": {
+						"type": "string"
+					},
+					"entry": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/CompoundWord"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"word",
+					"from",
+					"entry"
+				],
 				"type": "object"
 			},
 			"FeedAnswer": {
@@ -6494,6 +7255,9 @@
 					"length": {
 						"type": "number"
 					},
+					"chapters": {
+						"type": "number"
+					},
 					"names": {
 						"items": {
 							"type": "string"
@@ -6503,6 +7267,15 @@
 					"glosses": {
 						"items": {
 							"$ref": "#/components/schemas/Gloss"
+						},
+						"type": "array"
+					},
+					"questions": {
+						"items": {
+							"items": {
+								"$ref": "#/components/schemas/GradedQuestion"
+							},
+							"type": "array"
 						},
 						"type": "array"
 					},
@@ -6520,9 +7293,37 @@
 					"kind",
 					"title",
 					"length",
+					"chapters",
 					"names",
 					"glosses",
+					"questions",
 					"humanReviewed"
+				],
+				"type": "object"
+			},
+			"GradedQuestion": {
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"$ref": "#/components/schemas/Option"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"question",
+					"meaning",
+					"options",
+					"answer"
 				],
 				"type": "object"
 			},
@@ -6542,13 +7343,17 @@
 							"number",
 							"null"
 						]
+					},
+					"chapter": {
+						"type": "number"
 					}
 				},
 				"required": [
 					"id",
 					"level",
 					"levelName",
-					"bookId"
+					"bookId",
+					"chapter"
 				],
 				"type": "object"
 			},
@@ -6645,6 +7450,33 @@
 					"annotationId",
 					"quote",
 					"correction"
+				],
+				"type": "object"
+			},
+			"GrammarPoint": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"note",
+					"pack",
+					"lesson",
+					"title"
 				],
 				"type": "object"
 			},
@@ -9818,6 +10650,21 @@
 				],
 				"type": "object"
 			},
+			"Option": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"meaning"
+				],
+				"type": "object"
+			},
 			"OriginAnswer": {
 				"properties": {
 					"origin": {
@@ -10322,6 +11169,25 @@
 				],
 				"type": "object"
 			},
+			"PackCredit": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
 			"PackInfo": {
 				"properties": {
 					"packId": {
@@ -10403,6 +11269,20 @@
 					"translations",
 					"updatedAt",
 					"version"
+				],
+				"type": "object"
+			},
+			"Passage": {
+				"properties": {
+					"texts": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksText"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"texts"
 				],
 				"type": "object"
 			},
@@ -10573,6 +11453,152 @@
 					"name",
 					"spent",
 					"limits"
+				],
+				"type": "object"
+			},
+			"Phrase": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"translation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"hear": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"text",
+					"reading",
+					"translation"
+				],
+				"type": "object"
+			},
+			"PhrasebookBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"mark": {
+						"type": "string"
+					},
+					"translations": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"phrases": {
+						"type": "number"
+					},
+					"situations": {
+						"items": {
+							"$ref": "#/components/schemas/Situation"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"mark",
+					"translations",
+					"phrases",
+					"situations"
+				],
+				"type": "object"
+			},
+			"PhrasebookPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"mark": {
+						"type": "string"
+					},
+					"translations": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"phrases": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"mark",
+					"translations",
+					"phrases"
 				],
 				"type": "object"
 			},
@@ -11674,47 +12700,6 @@
 				],
 				"type": "object"
 			},
-			"Question": {
-				"properties": {
-					"kind": {
-						"type": "string"
-					},
-					"question": {
-						"type": "string"
-					},
-					"translation": {
-						"type": "string"
-					},
-					"options": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"correct": {
-						"type": [
-							"number",
-							"null"
-						]
-					},
-					"answer": {
-						"type": "string"
-					},
-					"quote": {
-						"type": "string"
-					}
-				},
-				"required": [
-					"kind",
-					"question",
-					"translation",
-					"options",
-					"correct",
-					"answer",
-					"quote"
-				],
-				"type": "object"
-			},
 			"Queues": {
 				"properties": {
 					"openReports": {
@@ -12494,6 +13479,210 @@
 				"required": [
 					"kind",
 					"id"
+				],
+				"type": "object"
+			},
+			"SayingBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					},
+					"variants": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"literal": {
+						"type": "string"
+					},
+					"meanings": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"examples": {
+						"items": {
+							"$ref": "#/components/schemas/SayingsExample"
+						},
+						"type": "array"
+					},
+					"origin": {
+						"type": "string"
+					},
+					"rude": {
+						"type": "boolean"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"characters": {
+						"items": {
+							"$ref": "#/components/schemas/SayingChar"
+						},
+						"type": "array"
+					},
+					"source": {
+						"$ref": "#/components/schemas/SayingSource"
+					}
+				},
+				"required": [
+					"id",
+					"text",
+					"variants",
+					"reading",
+					"kind",
+					"literal",
+					"meanings",
+					"examples",
+					"origin",
+					"rude",
+					"entryId",
+					"characters",
+					"source"
+				],
+				"type": "object"
+			},
+			"SayingChar": {
+				"properties": {
+					"char": {
+						"type": "string"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"gloss": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"char",
+					"entryId",
+					"gloss"
+				],
+				"type": "object"
+			},
+			"SayingKind": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"kind",
+					"count"
+				],
+				"type": "object"
+			},
+			"SayingPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"SayingSource": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
+			"SayingsExample": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"translation": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"type": "object"
+			},
+			"SayingsPage": {
+				"properties": {
+					"total": {
+						"type": "number"
+					},
+					"kinds": {
+						"items": {
+							"$ref": "#/components/schemas/SayingKind"
+						},
+						"type": "array"
+					},
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"total",
+					"kinds",
+					"sayings"
 				],
 				"type": "object"
 			},
@@ -13986,6 +15175,30 @@
 				],
 				"type": "object"
 			},
+			"Situation": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tip": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"phrases": {
+						"items": {
+							"$ref": "#/components/schemas/Phrase"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"phrases"
+				],
+				"type": "object"
+			},
 			"SkippedRow": {
 				"properties": {
 					"collection": {
@@ -14351,6 +15564,9 @@
 					},
 					"jpreprocess": {
 						"type": "string"
+					},
+					"espeak": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -14358,7 +15574,8 @@
 					"reason",
 					"protocol",
 					"ortVersion",
-					"jpreprocess"
+					"jpreprocess",
+					"espeak"
 				],
 				"type": "object"
 			},
@@ -14472,12 +15689,19 @@
 					},
 					"pack": {
 						"$ref": "#/components/schemas/SpeechPackBody"
+					},
+					"packs": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/SpeechPackBody"
+						},
+						"type": "object"
 					}
 				},
 				"required": [
 					"lang",
 					"voices",
-					"pack"
+					"pack",
+					"packs"
 				],
 				"type": "object"
 			},
@@ -15727,6 +16951,17 @@
 				],
 				"type": "object"
 			},
+			"Tests": {
+				"properties": {
+					"word": {
+						"$ref": "#/components/schemas/ExampacksWord"
+					},
+					"grammar": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
 			"ThemeBody": {
 				"properties": {
 					"id": {
@@ -16642,8 +17877,8 @@
 	"info": {
 		"description": "GENERATED by server/tools/apitypes from the Go route table. Do not edit by hand. GET /api/version answers the running server's contract version.",
 		"license": {
-			"identifier": "MIT",
-			"name": "MIT"
+			"identifier": "AGPL-3.0-or-later",
+			"name": "AGPL-3.0-or-later"
 		},
 		"title": "qinqin API",
 		"version": "develop"
@@ -21763,8 +22998,17 @@
 		},
 		"/api/admin/health": {
 			"get": {
-				"description": "Serves GET /api/admin/health: the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running. Administrators only (anonymous 401, others 403), no tokens.",
+				"description": "Serves GET /api/admin/health (and ?fast=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.",
 				"operationId": "get_api_admin_health",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "fast",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -21779,11 +23023,18 @@
 												"type": "string"
 											},
 											"type": "array"
+										},
+										"pending": {
+											"items": {
+												"type": "string"
+											},
+											"type": "array"
 										}
 									},
 									"required": [
 										"report",
-										"repairing"
+										"repairing",
+										"pending"
 									],
 									"type": "object"
 								}
@@ -31138,6 +32389,40 @@
 				"x-qinqin-owner": "self"
 			}
 		},
+		"/api/collocation-packs": {
+			"get": {
+				"description": "Serves GET /api/collocation-packs with every installed collocation pack's credits, by pack id.",
+				"operationId": "get_api_collocation_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/CollocationPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed collocation pack's credits, by pack id",
+				"tags": [
+					"collocation-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/component-packs": {
 			"get": {
 				"description": "Serves GET /api/component-packs with every installed components pack's credits, by pack id.",
@@ -31647,6 +32932,58 @@
 				"x-qinqin-owner": "server"
 			}
 		},
+		"/api/drills/collocations/words": {
+			"post": {
+				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.",
+				"operationId": "post_api_drills_collocations_words",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"ids": {
+										"items": {
+											"type": "number"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollocationDrillAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation…",
+				"tags": [
+					"drills"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/drills/conjugation/words": {
 			"post": {
 				"description": "Serves POST /api/drills/conjugation/words {\"ids\":[...]}: the conjugation trainer's words among 1 to 500 entries (docs/contracts/conjugation/): each drilled Japanese verb or adjective with its class, families and forms, in first-occurrence order; other entries are absent. The caller's own entry patch applies, nobody else's.",
@@ -32126,6 +33463,51 @@
 				}
 			}
 		},
+		"/api/entries/{id}/collocations": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/collocations: the words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40 phrases from the first installed collocation pack of its language that lists the headword (by spelling, else lower case except in German), in the pack's order, with the total and the pack's credit. Signed-in only, like the word families. None is {\"collocations\":[],\"total\":0,\"source\":null}.",
+				"operationId": "get_api_entries_id_collocations",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollocationsAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/entries/{id}/compounds": {
 			"get": {
 				"description": "Serves GET /api/entries/{id}/compounds (#276, the word map; docs/contracts/aids/word-map.json): for each Han character of the entry's written form, the words of its language that contain it, ranked (lexicon.RankCompounds: a level list's words first). A word with no Han character answers no groups. Signed-in only, like the entry's picture; of the caller only the interface language is read (the glosses prefer it, glossPreference).",
@@ -32445,6 +33827,51 @@
 				"x-qinqin-owner": "object"
 			}
 		},
+		"/api/entries/{id}/families": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/families: the word families of the entry's headword from the installed family packs of its language (families.Lookup: up the links to the words it comes from, then down to every word made from them). Each family shows its root and up to 24 of its other words that a dictionary has, the most frequent first (by the installed frequency packs, then nearest the root), the entry itself and words whose only meanings are rude left out, with the total count of its words. Signed-in only, like the word map; of the caller only the interface language is read (the glosses prefer it). No family is {\"families\":[]}.",
+				"operationId": "get_api_entries_id_families",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FamiliesAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The word families of the entry's headword from the installed family packs of its language…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/entries/{id}/glyph-forms": {
 			"get": {
 				"description": "Serves GET /api/entries/{id}/glyph-forms (#312): for an entry whose headword is one Han character of a Han-script language, the forms of the first of the headword, its other written forms and its variants' headwords that an installed glyph-forms pack has.",
@@ -32700,6 +34127,51 @@
 					"scope": "read",
 					"workspace": "any"
 				}
+			}
+		},
+		"/api/entries/{id}/sayings": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, a Japanese word only with a kanji; in Korean a saying with a word that starts with it; elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {\"sayings\":[]}.",
+				"operationId": "get_api_entries_id_sayings",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EntrySayingsAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Up to 12 sayings of the entry's language that use its word…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
 			}
 		},
 		"/api/entries/{id}/sentences": {
@@ -33243,6 +34715,226 @@
 				"x-qinqin-owner": "workspace"
 			}
 		},
+		"/api/exam-packs": {
+			"get": {
+				"description": "Serves GET /api/exam-packs?language=: the installed exam packs (#659) of the language, or of every language without one, by pack id, each with its credits, level, minutes and paper (question types with their counts). Public, like the other pack lists: the Sources page credits them.",
+				"operationId": "get_api_exam_packs",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/ExamPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed exam packs (#659) of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exam-packs/words": {
+			"post": {
+				"description": "Serves POST /api/exam-packs/words {language, words: [{form, reading?}]}: the dictionary entry each word of a practice exam's report resolves to (the words the missed questions tested, docs/contracts/exam-packs/README.md, Reports), in order, null for a word no installed dictionary has; resolved as a deck pack's word without a key (deckpacks.Resolve). Signed in.",
+				"operationId": "post_api_exam_packs_words",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"properties": {
+												"form": {
+													"type": "string"
+												},
+												"reading": {
+													"type": "string"
+												}
+											},
+											"type": "object"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamWordsBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The dictionary entry each word of a practice exam's report resolves to…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exam-packs/{id}": {
+			"get": {
+				"description": "Serves GET /api/exam-packs/{id}: the exam pack with the manifest id `id` and all its items, with answers and explanations: a practice exam is drawn, timed and graded on the device, and its result is an `exam` event (docs/contracts/exam-packs/README.md, Exams). Signed in. A pack whose stored file this server cannot read answers with no items.",
+				"operationId": "get_api_exam_packs_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamPackItemsBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The exam pack with the manifest id `id` and all its items, with answers and explanations: a…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exams/tutor": {
+			"post": {
+				"description": "Serves POST /api/exams/tutor {language, level, facts, explanationLanguage?}: a practice exam's facts (its scores, then each missed question) written up by the AI as a short note on what to work on next, in the explanation language (English without one), with the provider and model that wrote it. 422 empty without facts; 413 too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.",
+				"operationId": "post_api_exams_tutor",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"level": {
+										"type": "string"
+									},
+									"facts": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamTutorAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A practice exam's facts (its scores, then each missed question) written up by the AI as a short…",
+				"tags": [
+					"exams"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
 		"/api/export/cards": {
 			"post": {
 				"description": "Serves POST /api/export/cards (docs/contracts/export/README.md): it checks the request and that some of its cards are the caller's live cards in the caller's workspace, and issues a 60 s single-use download ticket that carries the request.",
@@ -33330,6 +35022,40 @@
 				],
 				"x-qinqin-access": "public",
 				"x-qinqin-owner": "ticket"
+			}
+		},
+		"/api/family-packs": {
+			"get": {
+				"description": "Serves GET /api/family-packs with every installed word family pack's credits, by pack id.",
+				"operationId": "get_api_family_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/FamilyPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed word family pack's credits, by pack id",
+				"tags": [
+					"family-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
 			}
 		},
 		"/api/features": {
@@ -42849,6 +44575,102 @@
 				"x-qinqin-owner": "shared"
 			}
 		},
+		"/api/phrasebooks": {
+			"get": {
+				"description": "Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: a pack's credits are public.",
+				"operationId": "get_api_phrasebooks",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/PhrasebookPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed phrasebook packs of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"phrasebooks"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/phrasebooks/{id}": {
+			"get": {
+				"description": "Serves GET /api/phrasebooks/{id}: the phrasebook pack with the manifest id `id` and all its situations and phrases, read whole so the app keeps it for offline use. Signed in. A pack whose stored file this server cannot read answers with no situations.",
+				"operationId": "get_api_phrasebooks_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PhrasebookBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The phrasebook pack with the manifest id `id` and all its situations and phrases, read whole so the…",
+				"tags": [
+					"phrasebooks"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/pitch-packs": {
 			"get": {
 				"description": "Serves GET /api/pitch-packs with every installed pitch pack's credits, by pack id.",
@@ -43665,6 +45487,64 @@
 					}
 				],
 				"summary": "Whether the short answer answers the question, with a short, kind explanation and the passage's…",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/explain": {
+			"post": {
+				"description": "Serves POST /api/reader/explain {language, sentence, explanationLanguage?, again?}: how the sentence is built, word by word, with its translation and grammar points (each linked to the installed lesson that teaches it, when one does), in the explanation language (English without one). An answer saved for the same sentence is sent without a provider call (saved: true) unless again is true, which asks the provider anew and replaces it. 422 empty and 413 too_long for the sentence; an answer without a translation or words is bad_reply.",
+				"operationId": "post_api_reader_explain",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"sentence": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									},
+									"again": {
+										"type": "boolean"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExplainAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "How the sentence is built, word by word, with its translation and grammar points…",
 				"tags": [
 					"reader"
 				],
@@ -44508,6 +46388,112 @@
 				"x-qinqin-owner": "object"
 			}
 		},
+		"/api/saying-packs": {
+			"get": {
+				"description": "Serves GET /api/saying-packs with every installed saying pack's credits, by pack id.",
+				"operationId": "get_api_saying_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/SayingPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed saying pack's credits, by pack id",
+				"tags": [
+					"saying-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/sayings": {
+			"get": {
+				"description": "Serves GET /api/sayings?language=&kind=&q=&offset=&limit=: a page of the sayings and idioms of a study language from its installed saying packs (chengyu, yojijukugo, proverbs, idioms), the not rude first and then the most notable, each with its dictionary entry and, for a chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q keeps those whose spelling, reading, literal meaning or meanings contain it (folded for case, accents and tone marks; a reading also matches it without its spaces). limit is 1 to 100 (default 30). language is required; an unknown kind, a bad number or a q over 100 characters is a 400. Signed-in only; of the caller only the interface language is read (the characters' meanings prefer it).",
+				"operationId": "get_api_sayings",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "kind",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "q",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SayingsPage"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A page of the sayings and idioms of a study language from its installed saying packs…",
+				"tags": [
+					"sayings"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/schemes": {
 			"get": {
 				"description": "Serves GET /api/schemes with every installed scheme, in install order, each with its ordered levels.",
@@ -44651,7 +46637,7 @@
 		},
 		"/api/search": {
 			"get": {
-				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.",
+				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme. A query the lookup reads, whole, as an inflected form also finds the words it is a form of, right after the entries written as typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).",
 				"operationId": "get_api_search",
 				"parameters": [
 					{
@@ -47673,13 +49659,20 @@
 		},
 		"/api/workspaces/{id}": {
 			"delete": {
-				"description": "Serves DELETE /api/workspaces/{id}: it deletes one of the caller's workspaces and everything scoped to it in one transaction (workspaces.Delete, one rule per table), then removes the books' content files and the journal photos (a failure there is logged, not fatal: the rows are already gone). 204 on success; unknown and foreign ids are 404; the caller's last workspace is a 409, since a user without any would get every installed language back as defaults on the next list.",
+				"description": "Serves DELETE /api/workspaces/{id}: it deletes one of the caller's workspaces and everything scoped to it in one transaction (workspaces.Delete, one rule per table), then removes the books' content files and the journal photos (a failure there is logged, not fatal: the rows are already gone). 204 on success; unknown and foreign ids are 404; the caller's last workspace is a 409, since a user without any would get every installed language back as defaults on the next list. With ?ifEmpty=1 it deletes only a workspace that holds nothing (workspaces.DeleteIfEmpty; the app's session event alone is nothing) and answers 409 not_empty otherwise: Setup drops the untouched default workspaces of languages not picked.",
 				"operationId": "delete_api_workspaces_id",
 				"parameters": [
 					{
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "ifEmpty",
 						"schema": {
 							"type": "string"
 						}
@@ -47920,6 +49913,9 @@
 			"name": "client-errors"
 		},
 		{
+			"name": "collocation-packs"
+		},
+		{
 			"name": "component-packs"
 		},
 		{
@@ -47953,7 +49949,16 @@
 			"name": "events"
 		},
 		{
+			"name": "exam-packs"
+		},
+		{
+			"name": "exams"
+		},
+		{
 			"name": "export"
+		},
+		{
+			"name": "family-packs"
 		},
 		{
 			"name": "features"
@@ -48037,6 +50042,9 @@
 			"name": "people"
 		},
 		{
+			"name": "phrasebooks"
+		},
+		{
 			"name": "pitch-packs"
 		},
 		{
@@ -48062,6 +50070,12 @@
 		},
 		{
 			"name": "safety"
+		},
+		{
+			"name": "saying-packs"
+		},
+		{
+			"name": "sayings"
 		},
 		{
 			"name": "schemes"

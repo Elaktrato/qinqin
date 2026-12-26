@@ -205,14 +205,6 @@ func TestPinAndLicenceChecks(t *testing.T) {
 	}
 }
 
-func TestTemplateMatchesGermanpacks(t *testing.T) {
-	a, _ := os.ReadFile("templates/CC-BY-SA-4.0.txt")
-	b, _ := os.ReadFile("../germanpacks/templates/CC-BY-SA-4.0.txt")
-	if len(a) == 0 || !bytes.Equal(a, b) {
-		t.Error("templates/CC-BY-SA-4.0.txt differs from germanpacks' copy")
-	}
-}
-
 // compareGolden compares the build in out with the golden directory, file
 // for file but the LICENSE files (-update rewrites it).
 func compareGolden(t *testing.T, out, golden string) {

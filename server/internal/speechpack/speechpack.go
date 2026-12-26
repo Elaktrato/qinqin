@@ -1,7 +1,7 @@
 // Package speechpack installs and removes speech packs (the pack type
 // speech, docs/contracts/speech/): the Kokoro model, voices, tokenizer and,
-// for Japanese, the naist-jdic dictionary that the server's speech engine
-// loads. Unlike the other pack types its data stays in files: Import checks
+// for Japanese, the naist-jdic dictionary, or a Piper voice's model and
+// config, that the server's speech engine loads. Unlike the other pack types its data stays in files: Import checks
 // every file of the manifest against its size and SHA-256 and keeps a copy
 // under <store>/<pack id>/<version>/ (<store> is <data>/packs/speech), and
 // the registry row speech_packs records the file list.
@@ -63,8 +63,8 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, store string) (Res
 	if err := m.Validate(); err != nil {
 		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
 	}
-	if m.Type != pack.TypeSpeech || m.Format != pack.FormatKokoroONNX {
-		return Result{}, fmt.Errorf("%w: %q is not a %s speech pack", pack.ErrInvalidPack, m.ID, pack.FormatKokoroONNX)
+	if m.Type != pack.TypeSpeech || (m.Format != pack.FormatKokoroONNX && m.Format != pack.FormatPiperONNX) {
+		return Result{}, fmt.Errorf("%w: %q is not a %s or %s speech pack", pack.ErrInvalidPack, m.ID, pack.FormatKokoroONNX, pack.FormatPiperONNX)
 	}
 	dest, err := Dir(store, m.ID, m.Version)
 	if err != nil {

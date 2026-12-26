@@ -69,20 +69,37 @@ var errorCode = regexp.MustCompile(`^[a-z_]{1,32}$`)
 var language = regexp.MustCompile(`^[a-z]{2,3}$`)
 
 // Pack is what a sidecar loads: the pack's directory (absolute) and its
-// files' names relative to it ('/'-separated, from the manifest). Dict is
-// the dictionary's folder, for Japanese only.
+// files' names relative to it ('/'-separated, from the manifest). A Kokoro
+// pack has Model, Female and Male, and Dict (the dictionary's folder) for
+// Japanese only; a Piper pack has Vits alone (its model; the server reads
+// its config itself).
 type Pack struct {
 	Dir    string
 	Model  string
 	Female string
 	Male   string
 	Dict   string
+	Vits   string
+	// ID is the pack's id: a Piper voice's sidecar slot, so a new version
+	// of the pack replaces the old one's process.
+	ID string
 }
 
 // PackFromManifest is the Pack of an installed speech pack whose files are
 // in dir: its model, its two voices and, when it has g2p-dict files, the
 // dictionary folder.
 func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
+	if m.Format == pack.FormatPiperONNX {
+		model, ok := m.SpeechFile(pack.RoleModel, "")
+		if !ok {
+			return Pack{}, fmt.Errorf("%w: the speech pack %q lacks its model", ErrBadRequest, m.ID)
+		}
+		pk := Pack{Dir: dir, Vits: model.Name, ID: m.ID}
+		if _, err := pk.load(DefaultThreads); err != nil {
+			return Pack{}, err
+		}
+		return pk, nil
+	}
 	model, ok1 := m.SpeechFile(pack.RoleModel, "")
 	female, ok2 := m.SpeechFile(pack.RoleVoice, pack.VoiceFemale)
 	male, ok3 := m.SpeechFile(pack.RoleVoice, pack.VoiceMale)
@@ -118,6 +135,13 @@ func (pk Pack) load(threads int) (loadRequest, error) {
 			}
 		}
 		return dir + "/" + name, nil
+	}
+	if pk.Vits != "" {
+		model, err := join(pk.Vits)
+		if err != nil {
+			return loadRequest{}, err
+		}
+		return loadRequest{Type: "load", Vits: model, Threads: threads}, nil
 	}
 	req := loadRequest{Type: "load", Voices: &loadVoices{}, Threads: threads}
 	var err error
@@ -157,6 +181,26 @@ func (pk Pack) dictLoad() (loadRequest, error) {
 type loads struct {
 	full loadRequest
 	dict *loadRequest
+	// bare: the request needs nothing loaded (Piper's phonemize). The running
+	// sidecar answers it whatever it has loaded; one is started without a
+	// load, so a Piper cache hit never brings the model back.
+	bare bool
+	// voice is a Piper pack's id (else its model's path).
+	voice string
+}
+
+// slotKey is the slot a load runs in: one per language, and one per Piper
+// voice (each its own pack, by id: a new version of it reloads the same
+// slot), so two voices of a language do not take turns replacing each
+// other's model in one process.
+func (ls loads) slotKey(lang string) string {
+	if ls.full.Vits != "" {
+		if ls.voice != "" {
+			return lang + "\x00" + ls.voice
+		}
+		return lang + "\x00" + ls.full.Vits
+	}
+	return lang
 }
 
 // Options are the manager's settings (internal/config's Speech).
@@ -177,8 +221,9 @@ type Options struct {
 	Logf func(format string, a ...any)
 }
 
-// Manager runs the sidecars, one per language. Its methods are safe for
-// concurrent use; requests to one language are serialized.
+// Manager runs the sidecars, one per language (one per voice for Piper
+// packs). Its methods are safe for concurrent use; requests to one sidecar
+// are serialized.
 type Manager struct {
 	st  Status
 	opt Options
@@ -190,7 +235,7 @@ type Manager struct {
 	wg      sync.WaitGroup // request and idle goroutines
 }
 
-// slot is one language's sidecar.
+// slot is one language's sidecar (one Piper voice's).
 type slot struct {
 	lang string
 	// sem serializes the use of the sidecar: requests, the start and the
@@ -237,8 +282,12 @@ func (m *Manager) Available() bool { return m != nil && m.st.Available }
 func (m *Manager) Running(lang string) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	s := m.slots[lang]
-	return s != nil && s.p != nil && !s.p.exited()
+	for _, s := range m.slots {
+		if s.lang == lang && s.p != nil && !s.p.exited() {
+			return true
+		}
+	}
+	return false
 }
 
 // Samples is a synthesis: the float32 samples and how many are not finite.
@@ -252,6 +301,9 @@ type Samples struct {
 func (m *Manager) Synth(ctx context.Context, lang string, pk Pack, voice string, ids []int, speed float64) (Samples, error) {
 	if voice != pack.VoiceFemale && voice != pack.VoiceMale {
 		return Samples{}, fmt.Errorf("%w: voice is female or male", ErrBadRequest)
+	}
+	if pk.Vits != "" {
+		return Samples{}, fmt.Errorf("%w: a Piper pack takes SynthVITS", ErrBadRequest)
 	}
 	if len(ids) < 2 || len(ids) > 512 {
 		return Samples{}, fmt.Errorf("%w: 2 to 512 ids", ErrBadRequest)
@@ -331,10 +383,11 @@ func (m *Manager) call(ctx context.Context, lang string, load loads, req any, wa
 		m.mu.Unlock()
 		return answer{}, nil, ErrClosed
 	}
-	s := m.slots[lang]
+	key := load.slotKey(lang)
+	s := m.slots[key]
 	if s == nil {
 		s = &slot{lang: lang, sem: make(chan struct{}, 1)}
-		m.slots[lang] = s
+		m.slots[key] = s
 	}
 	m.wg.Add(1)
 	m.mu.Unlock()
@@ -401,6 +454,9 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 		m.drop(s, p, errCrashed)
 		p = nil
 	}
+	if ls.bare && p != nil {
+		return p, nil
+	}
 	if p != nil && p.pack != ls.full.files() {
 		// It holds another pack's files: a sidecar with this pack's
 		// replaces it.
@@ -421,6 +477,9 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 		if p, err = m.start(s, ls.full); err != nil {
 			return nil, err
 		}
+	}
+	if ls.bare {
+		return p, nil
 	}
 	sent, err := p.local(load)
 	if err != nil {

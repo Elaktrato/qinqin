@@ -1,15 +1,58 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
-each. The course of your workspace's language is the one the server has installed; a server with more than one
-course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
-for your language says so.
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, beginner and intermediate for Korean,
+plus a start section), units with a theme, and small lessons of a few minutes
+each. A server without a course for your language says so.
+
+## The overview
+
+**Courses** opens an overview of the courses for your workspace's language, one card each:
+
+- **Base course** first: the language's course along its levels (the courses below).
+- **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
+  dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
+  section exams and no placement. Every unit is open from the start, so you can go straight to the one you need
+  (the pharmacy unit of a travel course before a trip); inside a unit the lessons still come in order. Each says on
+  its card what it is for and when to start it.
+
+A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
+Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
+band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
+(`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
+this device, so **Continue course** on Home follows the course you opened last; before you open one, it is the base
+course, never a specialised one. Each course keeps its own progress, and
+a word you already have a card for gets no second one.
+
+- **Phrasebook** last, when the language has one installed (see [The phrasebook](#the-phrasebook)).
+
+## The phrasebook
+
+The **Phrasebook** card opens useful sentences for travel in your workspace's language, grouped by situation:
+essentials, getting around, asking the way, hotel, eating out, allergies and diet, shopping, sightseeing, small talk,
+pharmacy, doctor, emergency, phone and internet, and when something goes wrong. The search field above the list finds
+a phrase in any situation by its text, its reading or its meaning.
+
+A situation shows a short local tip, the phrases **You say** and the phrases **You may hear** (the waiter's question,
+the pharmacist's answer). Each phrase has its reading (as your reading setting shows it), its meaning in your interface
+language (English where there is none), a play button and a **Show this** button. Show this fills the screen with the
+phrase in large type for the person you talk to, keeps the screen awake, and steps through the situation with the
+arrows.
+
+The whole phrasebook is one download, which the device keeps: a phrasebook you opened once opens offline. Phrases
+play with the read-aloud voices (the natural voice where the server offers it for the language, see
+[What each language has](Workspaces-and-languages#what-each-language-has)); offline, a phrase plays with the device's voice. **Keep audio offline** in a situation saves the server voice's
+audio of its phrases on the device, so they play in that voice offline too; **Remove audio** deletes it again. The
+audio stays on the device when you sign out.
+
+There is one phrasebook per study language (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
+travel courses' phrases and reviewed by agents acting as native-speaker teachers. Its format is in
+[Data pack format](Data-pack-format) and `docs/contracts/phrasebooks/`.
 
 ## The bundled courses
 
-qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`):
+qinqin ships twelve courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`, `it-course`, `fr-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -30,13 +73,14 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   explanations and translations are in English and in German (your interface language), and a German interface opens
   the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
   stressed vowel; ordinary Russian text does not.
-- **German (≈ A1–B2), for Croatian speakers:** a start section "Before the words" (Prije riječi): the alphabet and
+- **German (≈ A1–B2), for Croatian and English speakers:** a start section "Before the words" (Prije riječi): the alphabet and
   spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
   stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
   clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
-  with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
-  not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
-  English interface).
+  with every German grammar lesson, explained in Croatian (`de-grammar-hr`) or in English (`de-grammar-en`) by the
+  workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
+  levels). Titles, explanations and translations are in Croatian for a Croatian interface and in English, written for
+  English speakers, otherwise.
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
   written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
   pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
@@ -45,12 +89,80 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
   Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
   lessons (`pt-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set in Portugal.
+- **Spanish (Spain, ≈ A1–B1):** the Spanish of Spain (*vosotros*, Spain's words, Madrid's /θ/ and jota); Latin
+  American forms are mentioned, not taught. A start section "Sounds and spelling": the five vowels, stress and the
+  written accent, b, v, d and the two r sounds, c, z, s and the jota, ll, y, ch, ñ, h and x, diphthongs, linking and
+  intonation (the pronunciation lessons of the Spanish grammar, each sound written in IPA), then first phrases
+  (greetings, *tú*, *vosotros* and *usted*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16)
+  and ≈ B1 (15). The words come from `es-levels` (estimated levels, not the official Instituto Cervantes levels) once
+  your server has it; the course leaves out about 130 words (forms of *un* and the vulgar and genre words of a
+  frequency band). Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`es-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set
+  in Spain. It was reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person.
+- **Italian (≈ A1–B1):** standard Italian as taught in Italy (*tu*, *Lei* and *voi*); regional words and forms are
+  mentioned, not taught. A start section "Sounds and spelling": a welcome note on standard Italian, stress and the
+  written accent, double consonants and the rolled r, c and g, ch and gh, h and qu, gli, gn, sc, s and z, linking and
+  melody (the pronunciation lessons of the Italian grammar, each sound written in IPA), then first phrases
+  (greetings, *tu*, *Lei* and *voi*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16) and
+  ≈ B1 (15). The words come from `it-levels` (estimated levels, not the official CILS, CELI or PLIDA levels) once
+  your server has it; the course leaves out 27 words (offensive words, names and subtitle noise of a frequency band,
+  and forms whose dictionary entry is another word, such as *roma*). Titles, explanations and translations are in
+  English and in German, and a German interface opens the German grammar lessons (`it-grammar-de`) when they are
+  installed. Every unit of ≈ A1–B1 has a reading text, set in Italy. It was reviewed by agents acting as
+  native-speaker teachers of Italian, not yet by a person.
+- **French (≈ A1–B1):** the standard French of France (*tu* and *vous*); Belgian, Swiss and Quebec words are
+  mentioned, not taught. A start section "Sounds and spelling": a welcome note on the French of France, then the
+  vowels, the nasal vowels, silent letters and accents, r, c and g, liaison and elision, rhythm and intonation (the
+  pronunciation lessons of the French grammar, each sound in IPA), first phrases (greetings, *tu* and *vous*, please
+  and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (15) and ≈ B1 (14), each with its themes and the
+  French grammar lessons (`fr-grammar-de` in a German interface). The words come from `fr-levels` (estimated levels,
+  not the official DELF or DALF levels). Every unit of ≈ A1–B1 has a reading text set in France, in English and
+  German. It was reviewed by agents acting as native-speaker teachers of French, not yet by a person.
+- **Malay (≈ A1–B1):** the Malay of Malaysia (Bahasa Melayu, Rumi spelling), not Indonesian. A start section
+  "Sounds and spelling": what Malay is and where it is spoken, the letters, the two e sounds and stress, ng and ny,
+  the final k and spelling (the sounds lessons of the Malay grammar, in IPA), then greetings, please and thank you,
+  saying "you", and numbers to 20; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come from `ms-levels`
+  (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
+  alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
+  are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
+- **Lithuanian (≈ A1–B1):** Standard Lithuanian, set in Lithuania. A start section "Sounds and spelling": the
+  letters and their sounds, stress and the accent marks (the two sounds-and-spelling lessons of the Lithuanian grammar),
+  then greetings, please and thank you, and numbers; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come
+  from `lt-levels` (estimated levels, not an official list) once your server has it; the course leaves out 8 words
+  (slang and loan words, a wrong spelling and a word with a misleading dictionary entry). The texts are written
+  without accent marks, as Lithuanian is; the reading shows each word's stress from the dictionary. Titles,
+  explanations and translations are in English. Every unit of ≈ A1–B1 has a reading text. It was reviewed by agents
+  acting as native-speaker teachers of Lithuanian, not yet by a person.
+- **British English (≈ A1–B1), for German and Croatian speakers:** the pronunciation and spelling of Britain;
+  American forms are shown and labelled. A start section "Sounds and spelling": English and its alphabet, spelling
+  that is not phonetic, British and American English, the two th sounds, w, v and r, short and long vowels, word
+  endings, stress and weak forms (the sounds lessons of the English grammar, each sound written in IPA), then first
+  words (greetings, please and thank you) and numbers and the clock (half past three is 3:30, not halb vier or pola
+  četiri); then ≈ A1 (13 units), ≈ A2 (14) and ≈ B1 (12), placing every ≈ A1–B1 lesson of the English grammar. The
+  words come from `en-levels` (estimated levels, not an official CEFR list). Titles and explanations are in English,
+  German and Croatian; the reading text of every unit is translated into German and Croatian only (an English
+  interface shows the English alone), and a Croatian interface opens the Croatian grammar lessons (`en-grammar-hr`).
+  It was reviewed by agents acting as teachers of British English, not yet by a person.
+- **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization); where a
+  word is said differently from how it is spelled, its standard pronunciation shows under it in Hangul (한국어 [한구거]).
+  A start section "Before the words": a note on Hangul, then the letters in groups (the basic vowels, the basic
+  consonants, the aspirated and tense consonants, the compound vowels), each with a Script lesson (a round of the
+  Hangul trainer inside the lesson, whose answers count in [Scripts](Scripts-trainer) too), then syllable blocks, final
+  consonants, the main sound changes (linking, nasal sounds, tense sounds, ㅎ) and first phrases (안녕하세요,
+  감사합니다, 주세요) with a note on the polite 해요체; then beginner (20 units) and intermediate (30). The texts start in
+  해요체, add 합니다체 at work and 반말 among friends. The words come from `ko-levels` (the Basic Korean Dictionary's own
+  learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
+  about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
+  The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
+  a similar age; a note in the start section explains it. Written by an AI model and reviewed by agents acting as
+  native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Italian, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
-levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
+levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY-SA 4.0) and
 were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
 characters.
@@ -76,7 +188,7 @@ time.
 - **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
   the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
-- **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
+- **Script:** the unit's hanzi or kanji; for a writing system (kana, Cyrillic, zhuyin) one round of the [Scripts trainer](Scripts-trainer) inside the lesson (ten questions, its answers count in the trainer too) before **Continue**, with a link to the trainer for more.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
 - **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
@@ -105,7 +217,8 @@ Every lesson ends with a summary: how many you got right the first time and the 
 A finished word lesson adds a card for each new word to a deck named after the course, and its first review is the
 lesson's check (Good when you got the word right every time, Hard otherwise). So course words never wait behind the
 daily limit for new cards, and from then on they come up in your normal reviews. A word that already had a card
-keeps it. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
+keeps it; when that card was never reviewed (a word **Listen hands-free** introduced, a Starter word not studied
+yet), the lesson's check is its first review too. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
 course page (**Add these as cards** under the word count).
 
 ## Unit tests and section exams
@@ -155,7 +268,9 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
-  mode its × does the same, and the list of hidden widgets brings it back).
+  mode its × does the same, and the list of hidden widgets brings it back). A workspace where
+  [Setup](Getting-started) already acted on where you start (new to the language, or a level marked as known) is
+  offered only the first two.
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).

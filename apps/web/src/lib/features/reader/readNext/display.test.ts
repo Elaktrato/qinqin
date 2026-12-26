@@ -19,6 +19,8 @@ describe('read next rows', () => {
 	it('where each opens', () => {
 		expect(candidateHref(book)).toBe('/reader/book/12/3');
 		expect(candidateHref(gradedIn)).toBe('/reader/book/31/0');
+		if (gradedIn.kind !== 'graded') throw new Error('fixture order');
+		expect(candidateHref({ ...gradedIn, graded: { ...gradedIn.graded, chapter: 3 } })).toBe('/reader/book/31/3');
 		expect(candidateHref(gradedOut)).toBeNull();
 		expect(candidateHref(course)).toBe('/courses/play/ja-course/u-market/reading');
 	});

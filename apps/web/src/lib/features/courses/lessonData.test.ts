@@ -3,7 +3,15 @@ import { ApiError } from '#lib/api/client.ts';
 import type { Entry, SearchHit } from '#lib/api/types.ts';
 import type { DisplayLesson } from '#lib/features/grammar/lessonData.ts';
 import { CourseCache } from '#lib/context/caches.ts';
-import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+import {
+	courseGlosses,
+	courseKnownIndex,
+	loadCharacterInfo,
+	loadGrammarItems,
+	fileUnderNamed,
+	testGrammarPoints,
+	loadWordInfo
+} from './lessonData';
 import { history } from '#lib/testing/study.ts';
 import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { word } from './testing/course';
@@ -23,6 +31,33 @@ describe('lesson data (#222)', () => {
 			{ key: 'c', form: 'c', reading: '', taiwan: '', bopomofo: '', entryId: 3, gloss: null }
 		]);
 		expect(fetchEntry).toHaveBeenCalledTimes(3);
+	});
+
+	it('loadWordInfo: a word the course names a meaning for shows it, in the interface language or English, and its entry is not read', async () => {
+		const fetchEntry = vi.fn(async (id: number) => entry(id, 'anger; fury'));
+		const yak = { ...word('yak', 8), meaning: { en: 'medicine', de: 'Medizin' } };
+		const de = await loadWordInfo([yak, word('b', 2)], fetchEntry, undefined, undefined, [], 'de');
+		expect(de.get('yak')?.gloss).toBe('Medizin');
+		expect(de.get('b')?.gloss).toBe('anger');
+		expect(fetchEntry).toHaveBeenCalledTimes(1);
+		const ja = await loadWordInfo([yak], fetchEntry, undefined, undefined, [], 'ja');
+		expect(ja.get('yak')?.gloss).toBe('medicine');
+	});
+
+	it("loadWordInfo: a word pinned to a reading glosses with that reading's first meaning (Gehalt: salary)", async () => {
+		const gehalt = {
+			id: 9,
+			senses: [{ gloss: 'content' }, { gloss: 'salary' }],
+			senseGroups: [
+				{ dictionaryId: 1, glosses: ['content'], tags: ['reading:der Gehalt, die Gehalte'] },
+				{ dictionaryId: 1, glosses: ['salary'], tags: ['reading:das Gehalt, die Gehälter'] }
+			]
+		} as unknown as Entry;
+		const pinned = { ...word('Gehalt', 9), pin: 'das Gehalt, die Gehälter' };
+		const info = await loadWordInfo([pinned], async () => gehalt);
+		expect(info.get('Gehalt')?.gloss).toBe('salary');
+		const plain = await loadWordInfo([word('Gehalt', 9)], async () => gehalt);
+		expect(plain.get('Gehalt')?.gloss).toBe('content');
 	});
 
 	it('loadWordInfo reports a failed load (offline, server error), but not an entry that is gone (404)', async () => {
@@ -170,6 +205,56 @@ describe('lesson data (#222)', () => {
 		expect(report.failed).toBe(false);
 		await loadGrammarItems(['g:boom'], load, report);
 		expect(report.failed).toBe(true);
+	});
+
+	it('testGrammarPoints + fileUnderNamed: items of the lesson in the explanation language, filed under the named point (#766)', async () => {
+		const lesson = (translation: string) => ({
+			id: 'a1-sein',
+			examples: [
+				{
+					id: 'e1',
+					text: 'Ich bin müde.',
+					reading: '',
+					translation,
+					focus: 'bin',
+					distractors: ['bist', 'ist']
+				}
+			]
+		});
+		const load = vi.fn(
+			async (pack: string) =>
+				({
+					lesson: lesson(pack === 'de-grammar-en' ? "I'm tired." : 'Umorna sam.'),
+					view: { pack: { language: 'de' } },
+					textLang: 'de'
+				}) as unknown as DisplayLesson
+		);
+		const units = [
+			{
+				lessons: [
+					{
+						id: 'grammar-a1-sein',
+						kind: 'grammar' as const,
+						point: 'de-grammar-hr:a1-sein',
+						available: true,
+						explained: 'hr',
+						in: { en: { point: 'de-grammar-en:a1-sein', available: true } }
+					}
+				]
+			}
+		];
+		const pick = async (languages: string[]) => {
+			const shownOf = testGrammarPoints(units, languages);
+			return fileUnderNamed(shownOf, await loadGrammarItems([...shownOf.values()], load));
+		};
+		const en = await pick(['en']);
+		expect(en.get('de-grammar-hr:a1-sein')?.[0]).toMatchObject({
+			translation: "I'm tired.",
+			from: 'de-grammar-en:a1-sein'
+		});
+		const hr = await pick(['hr', 'en']);
+		expect(hr.get('de-grammar-hr:a1-sein')?.[0]).toMatchObject({ translation: 'Umorna sam.' });
+		expect(hr.get('de-grammar-hr:a1-sein')?.[0]?.from).toBeUndefined();
 	});
 
 	it('courseKnownIndex: the shared predicate index over the history (marks, carded words)', () => {

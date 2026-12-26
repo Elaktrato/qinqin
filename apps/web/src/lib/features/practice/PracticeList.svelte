@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The Practice list (v0.11.0 Practice board, #360): "Practise my weakest · n" across the drills as the one primary,
 	// then each drill as a row (its icon, name and description, what is due or new) to its round, then the drills'
-	// own overviews (the tone-pair grid).
+	// own overviews (the tone-pair grid). Without an AI key a row to the translation exercises made before, if any.
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Icon, PageHead, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
@@ -16,7 +16,9 @@
 		allHidden = false,
 		weakestCount,
 		states,
-		now
+		now,
+		exams = [],
+		pastExercises = 0
 	}: {
 		summaries: readonly {
 			drill: DrillDef;
@@ -31,6 +33,13 @@
 		weakestCount: number;
 		states: DrillStates;
 		now: number;
+		/** The levels of the language's practice exams (#659), "N1"; none hides the row. */
+		exams?: readonly string[];
+		/**
+		 * The translation exercises made before, offered while the translation drill is left out (no AI key): a row to
+		 * the translation page, where they stay readable. 0 hides the row.
+		 */
+		pastExercises?: number;
 	} = $props();
 
 	function countOf(summary: DrillSummary): { text: string; tone: 'accent' | 'muted' } | null {
@@ -41,12 +50,29 @@
 	}
 </script>
 
+{#snippet pastRow()}
+	<li>
+		<Row
+			href={practiceHref({ view: 'translate' })}
+			label={t('practice.translation.title')}
+			sub={t('practice.translation.history')}
+			value={formatNumber(pastExercises)}
+			tone="muted"
+		>
+			{#snippet lead()}<span class="icon"><Icon name="sentence" size={22} /></span>{/snippet}
+		</Row>
+	</li>
+{/snippet}
+
 <PageHead title={t('practice.title')} back="/study" />
 {#if summaries.length === 0 && allHidden}
 	<StateNote kind="empty" title={t('practice.allHiddenTitle')} text={t('practice.allHidden')} />
 {:else if summaries.length === 0}
 	<StateNote kind="empty" title={t('practice.noneTitle')} text={t('practice.none')} />
-{:else}
+{/if}
+{#if summaries.length === 0 && pastExercises > 0}
+	<ul class="drills">{@render pastRow()}</ul>
+{:else if summaries.length > 0}
 	<div class="weakest">
 		{#if weakestCount > 0}
 			<Button variant="primary" wide href={practiceHref({ view: 'weakest' })}>
@@ -79,8 +105,26 @@
 					</Row>
 				</li>
 			{/each}
+			{#if pastExercises > 0}{@render pastRow()}{/if}
 		</ul>
 	</section>
+
+	{#if exams.length > 0}
+		<section aria-labelledby="practice-exams">
+			<SectionHeading id="practice-exams" text={t('practice.exam.title')} />
+			<ul class="drills">
+				<li>
+					<Row
+						href={practiceHref({ view: 'exam' })}
+						label={t('practice.exam.listLabel')}
+						sub={t('practice.exam.listSub', { levels: exams.join(', ') })}
+					>
+						{#snippet lead()}<span class="icon"><Icon name="test" size={22} /></span>{/snippet}
+					</Row>
+				</li>
+			</ul>
+		</section>
+	{/if}
 
 	{#each summaries as { drill, items, answers } (drill.id)}
 		{#if drill.overview !== undefined}

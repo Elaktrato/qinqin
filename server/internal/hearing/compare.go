@@ -5,6 +5,8 @@ import (
 	"unicode"
 
 	"golang.org/x/text/unicode/norm"
+
+	"qinqin/internal/lang"
 )
 
 // Status is how one unit of the target fared (docs/contracts/hearing/
@@ -87,7 +89,7 @@ type unit struct {
 // Compare compares what was heard with the target in language (a client
 // tag: "zh", "zh-TW", "ja", ...).
 func Compare(language string, target, heard Text) Result {
-	lang := baseLanguage(language)
+	base := lang.Primary(language)
 	tw, hw := units(target.Written), units(heard.Written)
 	if len(hw) == 0 {
 		res := Result{Units: make([]Unit, 0, len(tw)), Understood: UnderstoodNothing}
@@ -100,7 +102,7 @@ func Compare(language string, target, heard Text) Result {
 	var cost func(t, h unit) float64
 	var hints func(t, h *unit, prev *unit) (Status, []Hint)
 	byReading := false
-	switch lang {
+	switch base {
 	case "zh":
 		if t, ok := zhUnits(tw, target.Reading); ok {
 			if h, ok := zhUnits(hw, heard.Reading); ok {

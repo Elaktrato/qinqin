@@ -1,0 +1,11 @@
+{
+  "id": "ko-exam-topik1",
+  "name": "Korean practice exam (≈ TOPIK I)",
+  "version": "1.0",
+  "type": "exam",
+  "language": "ko",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Korean practice-exam questions written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Modelled on the kinds of questions of the TOPIK I reading paper; no question, text or instruction is taken from a TOPIK paper, a preparation book or other published material. Not an official TOPIK exam; scores are estimates. Not reviewed by a native speaker.",
+  "format": "exam-json",
+  "notice": "Korean practice-exam questions written for qinqin, released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe exam follows the kinds of questions and the rough layout of the reading part of TOPIK I (levels 1 and 2; no listening). Every question, text and instruction is written for qinqin; none is taken from a TOPIK paper, a preparation book or other published material. TOPIK is a test run by the National Institute for International Education (NIIED); this pack is not connected with it, and its scores are estimates, not TOPIK results. Version 1.0 holds 640 questions, about sixteen full exams with no question repeated. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers. It has not been reviewed by a native speaker."
+}

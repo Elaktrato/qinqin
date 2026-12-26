@@ -9,6 +9,7 @@
 	import { stripStress } from '#lib/languages/stress.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
 	import type { FrameCase } from '../grammarData/drillData';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type CaseItemData } from './items';
 
@@ -16,16 +17,10 @@
 
 	const data = $derived(item.data as CaseItemData);
 	const lang = studyLang('ru');
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	// The table's case names; the Russian genitive has its own (ja 生格, entry.inflection.case.genitiveRu).
 	const CASE_NAME: Record<FrameCase, MessageKey> = {
 		genitive: 'entry.inflection.case.genitiveRu',
@@ -45,10 +40,9 @@
 	{#if data.gloss}<p class="gloss">{data.gloss}</p>{/if}
 	<p class="case">{t(CASE_NAME[data.case])}</p>
 	<p class="frame" {lang} data-testid="case-frame">
-		{@render stressed(data.frame.before)}{#if done}<strong>{@render stressed(data.answer)}</strong>{:else}<span
-				class="gap"
-				aria-label={t('practice.caseEndings.gap')}
-			>
+		{@render stressed(data.frame.before)}{#if answer.done}<strong>
+				{@render stressed(data.answer)}
+			</strong>{:else}<span class="gap" aria-label={t('practice.caseEndings.gap')}>
 				___
 			</span>{/if}{@render stressed(data.frame.after)}
 	</p>
@@ -56,12 +50,12 @@
 <ChoiceGrid
 	label={t('practice.caseEndings.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	{right}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 >
 	{#snippet text(choice)}{@render stressed(choice.value)}{/snippet}
 </ChoiceGrid>

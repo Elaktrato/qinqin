@@ -626,6 +626,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/collocation-packs",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/component-packs",
 			"class": "read"
 		},
@@ -678,11 +682,19 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/collocations",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/compounds",
 			"class": "read"
 		},
 		{
 			"pattern": "GET /api/entries/{id}/examples",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/families",
 			"class": "read"
 		},
 		{
@@ -702,6 +714,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/sayings",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"class": "read"
 		},
@@ -710,7 +726,19 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/exam-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/exam-packs/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/export/cards/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/family-packs",
 			"class": "read"
 		},
 		{
@@ -1030,6 +1058,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/phrasebooks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/phrasebooks/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/pitch-packs",
 			"class": "read"
 		},
@@ -1083,6 +1119,14 @@
 		},
 		{
 			"pattern": "GET /api/safety/warnings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/saying-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/sayings",
 			"class": "read"
 		},
 		{
@@ -1646,6 +1690,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/drills/collocations/words",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/drills/conjugation/words",
 			"class": "read"
 		},
@@ -1691,6 +1739,14 @@
 		},
 		{
 			"pattern": "POST /api/events/batch",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/exam-packs/words",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/exams/tutor",
 			"class": "write"
 		},
 		{
@@ -1895,6 +1951,10 @@
 		},
 		{
 			"pattern": "POST /api/reader/comprehension/judge",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/explain",
 			"class": "write"
 		},
 		{

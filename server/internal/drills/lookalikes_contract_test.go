@@ -101,7 +101,7 @@ func TestLookAlikeCommittedSets(t *testing.T) {
 		if err := json.Unmarshal(raw, &file); err != nil {
 			t.Fatalf("%s: %v", name, err)
 		}
-		if file.License != "CC-BY-4.0" || len(file.Sets) == 0 {
+		if file.License != "CC-BY-SA-4.0" || len(file.Sets) == 0 {
 			t.Fatalf("%s: licence %q, %d sets", name, file.License, len(file.Sets))
 		}
 		seen := map[string]bool{}

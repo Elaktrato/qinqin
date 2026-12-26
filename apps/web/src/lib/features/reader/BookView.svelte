@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	// The book reader (#418): the state, data and effects live in BookReader (bookReader.svelte.ts) and its parts;
 	// this view keeps the context reads, the route's props, `$props.id()` and the markup.
 	import { t } from '#lib/i18n/index.ts';
@@ -12,6 +13,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import ReadAloudBar from './ReadAloudBar.svelte';
 	import { BookReader } from './bookReader.svelte';
+	import { SentenceExplainer } from './sentenceExplainer.svelte';
 	import BookTopRow from './BookTopRow.svelte';
 	import BookChapter from './BookChapter.svelte';
 	import BookCredits from './BookCredits.svelte';
@@ -31,6 +33,17 @@
 		id: () => id,
 		chapter: () => chapter,
 		at: () => at
+	});
+	// Explain this sentence: the book's language, explained in its workspace's journal explanation language.
+	const explainer = new SentenceExplainer({
+		language: () => reader.book?.language ?? '',
+		textLang: () => reader.textLang,
+		workspaceId: () => reader.studyWorkspaceId
+	});
+	// Another book closes an open explanation: it belongs to the book it was asked in.
+	$effect(() => {
+		void id;
+		untrack(() => explainer.close());
 	});
 </script>
 
@@ -81,6 +94,8 @@
 					language={reader.aloud.bookLanguage}
 					onrate={(rate) => void reader.aloud.change({ rate })}
 					onshadowing={(shadowing) => void reader.aloud.change({ shadowing })}
+					hideText={reader.aloud.hideText}
+					onhidetext={(on) => reader.aloud.setHideText(on)}
 					bind:pauseButton={reader.aloud.pause}
 					bind:element={reader.aloud.bar}
 				/>
@@ -93,6 +108,7 @@
 				studyWorkspaceId={reader.studyWorkspaceId}
 				highlighter={reader.marks.highlighter}
 				stateLine={reader.words.wordStateLine}
+				explainer={reader.book?.language ? explainer : null}
 			/>
 			<!-- An each over at most one item: a new key is a fresh editor, and
 			     the closing one keeps its own values while it is torn down. -->

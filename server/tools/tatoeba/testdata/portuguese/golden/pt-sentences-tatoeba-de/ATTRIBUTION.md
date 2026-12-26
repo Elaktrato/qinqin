@@ -18,14 +18,14 @@ written by its contributors.
   through the form index pt-forms fixture (English and German Wiktionary via
   kaikki.org, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/),
   by each entry's key; words joined to pronouns by a hyphen (chama-se) are led
-  to their verb by qinqin's pt-lemma rules (CC BY 4.0).
+  to their verb by qinqin's pt-lemma rules (CC BY-SA 4.0).
 - Source: Tatoeba's files downloaded on 2026-12-22 by the
   portuguese-packs workflow (their URLs, sizes and SHA-256 are in that run's
   summary).
 - Licence check: Tatoeba's downloads page as read on 2026-12-22:
   These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 82904840d47d332728941be6da11dd8b98d18d9d84f08fbd89d405065e8d6da7): only sentences with a German
+  rules.json (SHA-256 3816297de4501a60de72d39f1e5aaf746052e43fe5c45139ac21840129f8d859): only sentences with a German
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over 200 characters)
   sentences dropped, and those with a word the form index does not know.

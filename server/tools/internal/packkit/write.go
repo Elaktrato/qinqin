@@ -13,8 +13,8 @@ import (
 	"qinqin/internal/pack"
 )
 
-// CCBySA4 is the CC BY-SA 4.0 legal code, the same file the other CC BY-SA packs ship as LICENSE (a test compares it
-// with germanpacks' copy).
+// CCBySA4 is the CC BY-SA 4.0 legal code, the same file the other CC BY-SA packs ship as LICENSE (glosspacks' test
+// compares it with the wiktionary tool's copy and plugins/data/jmdict/LICENSE).
 //
 //go:embed templates/CC-BY-SA-4.0.txt
 var CCBySA4 string

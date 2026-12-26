@@ -22,7 +22,8 @@
 		lookup,
 		studyWorkspaceId,
 		highlighter = null,
-		stateLine = null
+		stateLine = null,
+		explain = null
 	}: {
 		frame: PopupFrame;
 		info: StackInfo;
@@ -30,6 +31,7 @@
 		studyWorkspaceId: number | null;
 		highlighter?: HighlightActions | null;
 		stateLine?: ((entryId: number) => string) | null;
+		explain?: ((sentence: string) => void) | null;
 	} = $props();
 
 	$effect(() => {
@@ -77,7 +79,7 @@
 	height={LOOKUP_SHEET_HEIGHT}
 >
 	<div class="lookup-sheet" bind:this={content}>
-		<PopupFrameView {frame} {info} {lookup} {studyWorkspaceId} {highlighter} {stateLine} sheet />
+		<PopupFrameView {frame} {info} {lookup} {studyWorkspaceId} {highlighter} {stateLine} {explain} sheet />
 	</div>
 </Sheet>
 

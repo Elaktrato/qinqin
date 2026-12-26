@@ -8,7 +8,7 @@ import { aiErrorView } from '../aiErrors';
 import { anchorAnnotations, type Placed } from '../anchor';
 import type { Correction, CorrectionState } from '../corrections';
 import { annotationKind } from '../review';
-import { entryTitle, plainText, type AiGate } from '../editorLogic';
+import { AI_OFF, entryTitle, plainText, type AiGate } from '../editorLogic';
 import type { Annotation, JournalEntry } from '../types';
 import { formatNumber } from '#lib/i18n/format.ts';
 import { pollUntil, sendRetryingInFlight, type PollOptions } from '../reviewPoll';
@@ -75,30 +75,28 @@ export function isFull(messages: readonly Message[]): boolean {
 
 /**
  * turnGate: whether Send may be pressed, and why not. `available` is null while
- * the capabilities load; a conversation without messages lets the partner open
+ * the capabilities load, false (no AI key) hides the form (AI_OFF); a conversation without messages lets the partner open
  * without text.
  */
 export function turnGate(input: {
 	available: boolean | null;
-	banner: string | null;
 	opened: boolean;
 	full: boolean;
 	busy: boolean;
 	text: string;
 }): AiGate {
-	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
-	if (!input.available) return { enabled: false, hint: input.banner ?? t('journal.gate.noKey'), settingsLink: true };
-	if (input.full) return { enabled: false, hint: t('journal.talk.full'), settingsLink: false };
+	if (input.available === null) return { enabled: false, hint: null };
+	if (!input.available) return AI_OFF;
+	if (input.full) return { enabled: false, hint: t('journal.talk.full') };
 	const text = sendableText(input.text);
 	if ([...text].length > LIMITS.messageRunes) {
 		return {
 			enabled: false,
-			hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) }),
-			settingsLink: false
+			hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) })
 		};
 	}
-	if (input.busy || (input.opened && text === '')) return { enabled: false, hint: null, settingsLink: false };
-	return { enabled: true, hint: null, settingsLink: false };
+	if (input.busy || (input.opened && text === '')) return { enabled: false, hint: null };
+	return { enabled: true, hint: null };
 }
 
 /** levelLabel: the catalogue name of a level. */

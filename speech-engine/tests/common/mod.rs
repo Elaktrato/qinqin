@@ -49,15 +49,18 @@ pub struct Sidecar {
 
 impl Sidecar {
     /// Starts the sidecar with an empty environment (as the server does), keeping only ORT_DYLIB_PATH when the
-    /// test run sets it.
+    /// test run sets it, and LD_LIBRARY_PATH, which lets a developer's run find an espeak-ng built into a folder of
+    /// its own (the server never sets it).
     pub fn start() -> Self {
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_qinqin-speech"));
         cmd.env_clear()
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit());
-        if let Some(p) = std::env::var_os("ORT_DYLIB_PATH") {
-            cmd.env("ORT_DYLIB_PATH", p);
+        for name in ["ORT_DYLIB_PATH", "LD_LIBRARY_PATH"] {
+            if let Some(p) = std::env::var_os(name) {
+                cmd.env(name, p);
+            }
         }
         let mut child = cmd.spawn().expect("start qinqin-speech");
         let stdin = child.stdin.take();

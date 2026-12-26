@@ -127,3 +127,47 @@ export function romanSyllable(text: string): string | null {
 		(p.final === null ? '' : finalRoman(p.final))
 	);
 }
+
+/** The consonant each final is said as at the end of a syllable (the seven final sounds; a cluster by the one said). */
+const FINAL_SOUND: Readonly<Record<string, string>> = {
+	ㄱ: 'ㄱ',
+	ㄲ: 'ㄱ',
+	ㄳ: 'ㄱ',
+	ㅋ: 'ㄱ',
+	ㄺ: 'ㄱ',
+	ㄴ: 'ㄴ',
+	ㄵ: 'ㄴ',
+	ㄶ: 'ㄴ',
+	ㄷ: 'ㄷ',
+	ㅅ: 'ㄷ',
+	ㅆ: 'ㄷ',
+	ㅈ: 'ㄷ',
+	ㅊ: 'ㄷ',
+	ㅌ: 'ㄷ',
+	ㅎ: 'ㄷ',
+	ㄹ: 'ㄹ',
+	ㄼ: 'ㄹ',
+	ㄽ: 'ㄹ',
+	ㄾ: 'ㄹ',
+	ㅀ: 'ㄹ',
+	ㅁ: 'ㅁ',
+	ㄻ: 'ㅁ',
+	ㅂ: 'ㅂ',
+	ㅍ: 'ㅂ',
+	ㅄ: 'ㅂ',
+	ㄿ: 'ㅂ',
+	ㅇ: 'ㅇ'
+};
+
+/**
+ * blockSound: how one block is said on its own (the final as one of the seven final sounds: 값 → 갑, 꽃 → 꼳), or null
+ * when it is said as written. The Build view shows it in brackets.
+ */
+export function blockSound(text: string): string | null {
+	const p = decompose(text);
+	if (p === null || p.final === null) return null;
+	// 밟- is said with its ㅂ, not its ㄹ (Standard Pronunciation, article 10: 밟다 [밥따], 밟고 [밥꼬]).
+	if (text === '밟') return '밥';
+	const said = FINAL_SOUND[p.final];
+	return said === p.final ? null : composeSyllable(p.initial, p.medial, said);
+}

@@ -54,8 +54,9 @@ func TestSearchRanksRudeMeaningsLast(t *testing.T) {
 		{"russian", []rudeView{{russkij, "gloss", ""}, {moskal, "gloss", "slur"}}},
 		// A plain meaning found too: not marked, ranked as before.
 		{"end", []rudeView{{konchatID, "gloss", ""}}},
-		// Slang is a normal meaning (owner, 2026-12-21).
-		{"money", []rudeView{{babki, "gloss", ""}, {dengi, "gloss", ""}}},
+		// Slang is a normal meaning (owner, 2026-12-21), not marked; the
+		// whole meaning "money" comes before the labelled one (glossFit).
+		{"money", []rudeView{{dengi, "gloss", ""}, {babki, "gloss", ""}}},
 		// A JMdict-style tag marks its sense's glosses.
 		{"scum", []rudeView{{skum, "gloss", ""}, {tagged, "gloss", "derog"}}},
 		// A text shorter than a trigram scans; the same order.
@@ -71,6 +72,35 @@ func TestSearchRanksRudeMeaningsLast(t *testing.T) {
 		}
 		if !reflect.DeepEqual(got, c.want) {
 			t.Errorf("%q = %+v, want %+v", c.q, got, c.want)
+		}
+	}
+}
+
+// TestGlossFit checks how a gloss fits a meaning search (#207, new-learner
+// test: hola before ese and sí for "hello").
+func TestGlossFit(t *testing.T) {
+	for _, c := range []struct {
+		gloss, text string
+		want        int
+	}{
+		{"hello, hi, hey", "hello", 0},
+		{"Hello", "hello", 0},
+		{"(Mexico, informal) hello", "hello", 1},
+		{"hello? (used when answering a phone call)", "hello", 2},
+		{"(Latin America) hello (commonly used when answering the telephone)", "hello", 2},
+		{"to come, to arrive", "to come", 0},
+		// Whole words before a mere substring (Korean new-learner test: 먹다
+		// "eat" first, then 외식하다 "eat out", then 가열하다 "heat").
+		{"eat out", "eat", 2},
+		{"eat-in", "eat", 2},
+		{"heat", "eat", 3},
+		{"great eater", "eat", 3},
+		{"seat, eat", "eat", 0},
+		{"Größe", "größe", 0},
+		{"übergröße", "größe", 3},
+	} {
+		if got := lexicon.GlossFit(c.gloss, c.text); got != c.want {
+			t.Errorf("glossFit(%q, %q) = %d, want %d", c.gloss, c.text, got, c.want)
 		}
 	}
 }

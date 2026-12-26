@@ -18,3 +18,17 @@ export function uiText(title: CourseTitle, ui: string, convert: (text: string) =
 export function readingTag(reading: string, language: string): string | undefined {
 	return readingLang(readingTypeOfText(reading, language) ?? (language === 'ja' ? 'kana' : ''), language);
 }
+
+/**
+ * translationText: a translation of a line or a text in the interface language, else in English; null when it has
+ * neither (an English course translates only into other languages, contract 322: an English interface, or one the
+ * course is not translated into, shows the English alone).
+ */
+export function translationText(translation: CourseTitle, ui: string): string | null {
+	return translation[ui] ?? translation.en ?? null;
+}
+
+/** uiTranslation: translationText shown as uiText shows a title (converted unless it is Japanese text); null for none. */
+export function uiTranslation(translation: CourseTitle, ui: string, convert: (text: string) => string): string | null {
+	return translationText(translation, ui) === null ? null : uiText(translation, ui, convert);
+}

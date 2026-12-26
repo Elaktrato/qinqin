@@ -25,13 +25,19 @@ beforeEach(() => {
 	ctx = testContext();
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ja', name: 'ja' } as never });
 	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
+	// The day the tests stamp their reviews with is the day the component counts as today, even when a run
+	// crosses midnight: the clock starts at noon of the day the file loaded.
+	vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true });
+	vi.setSystemTime(now);
 });
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
+	vi.useRealTimers();
 });
 
 const now = new Date();
+now.setHours(12, 0, 0, 0);
 const iso = (daysAgo: number): string => new Date(now.getTime() - daysAgo * 86_400_000).toISOString();
 
 describe('HomeHead', () => {
@@ -162,6 +168,28 @@ describe('HomeHead', () => {
 		await screen.findByRole('radiogroup');
 		expect(document.querySelector('.date')?.textContent).toContain('0 min today');
 		localStorage.clear();
+	});
+
+	it("today's lotus follows the daily goal, without one how full the day is (#107)", async () => {
+		const cards = [build.card({ id: 'c1', entryId: 1, createdAt: iso(3) })];
+		const reviews = [build.review({ cardId: 'c1', ts: iso(0), grade: 3, meta: { durationMs: 60_000 } })];
+		const stage = () => document.querySelector<HTMLElement>('.days .lotus-mark')?.dataset.stage;
+		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ cards, reviews }));
+		render(HomeHead, { context: ctx.context });
+		// One of the 20 items of a full day.
+		await waitFor(() => expect(stage()).toBe('sprout'));
+		cleanup();
+		ctx.session.caches.held.values.clear();
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			...build.history({ cards, reviews }),
+			goals: {
+				version: 1,
+				showStreak: false,
+				history: [{ from: '2020-01-01', metric: 'flashcards:studyTime', target: 1 }]
+			}
+		});
+		render(HomeHead, { context: ctx.context });
+		await waitFor(() => expect(stage()).toBe('bloom'));
 	});
 
 	it('Study all opens the study sheet; the koi swim in its fill and the setting hides them', async () => {

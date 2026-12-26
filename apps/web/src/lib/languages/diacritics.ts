@@ -5,14 +5,36 @@
 // keep the marks that tell two words apart (avô/avó). The Go side is server/internal/lang/diacritics.go; both read the
 // fixture.
 
+import { hangulQueryKey, hangulSearchKey } from './hangul';
 import { folds } from './profiles';
 
 /** The current spellings of one query at most (the Go side's maxCurrentSpellings). */
 const MAX_CURRENT_SPELLINGS = 8;
-/** The marks stripDiacritics removes from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla. */
-const STRIPPED = new Set(['\u0301', '\u0300', '\u0302', '\u0303', '\u0308', '\u0327']);
+/**
+ * The marks stripDiacritics removes from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla, and
+ * Lithuanian's ogonek, caron, dot above and macron (ą č ė ū, #206: zmogus finds žmogus).
+ */
+const STRIPPED = new Set([
+	'\u0301',
+	'\u0300',
+	'\u0302',
+	'\u0303',
+	'\u0308',
+	'\u0327',
+	'\u0328',
+	'\u030C',
+	'\u0307',
+	'\u0304'
+]);
 const MARK = /^\p{Mn}$/u;
 const LATIN = /^\p{Script=Latin}$/u;
+/** The Latin ligatures stripDiacritics writes as two letters (diacritics.go ligatures). */
+const LIGATURES: ReadonlyMap<string, string> = new Map([
+	['œ', 'oe'],
+	['Œ', 'Oe'],
+	['æ', 'ae'],
+	['Æ', 'Ae']
+]);
 
 /**
  * goLower: lower case one code point at a time, as Go's strings.ToLower: İ is i (JavaScript writes i̇), a final Σ is
@@ -25,8 +47,10 @@ export function goLower(s: string): string {
 }
 
 /**
- * stripDiacritics: the acute, grave, circumflex, tilde, diaeresis and cedilla of every Latin letter removed, composed
- * or written after it (café, cafe + U+0301 and ç lose them); case kept, marks on other scripts stay (ё, й). NFC.
+ * stripDiacritics: the acute, grave, circumflex, tilde, diaeresis, cedilla, ogonek, caron, dot above and macron of
+ * every Latin letter removed, composed
+ * or written after it (café, cafe + U+0301 and ç lose them), the ligatures œ and æ written as two letters (cœur is
+ * coeur); case kept, marks on other scripts stay (ё, й). NFC.
  */
 export function stripDiacritics(s: string): string {
 	let out = '';
@@ -36,6 +60,11 @@ export function stripDiacritics(s: string): string {
 			if (latin && STRIPPED.has(ch)) continue;
 		} else {
 			latin = LATIN.test(ch);
+			const two = LIGATURES.get(ch);
+			if (two !== undefined) {
+				out += two;
+				continue;
+			}
 		}
 		out += ch;
 	}
@@ -43,12 +72,32 @@ export function stripDiacritics(s: string): string {
 }
 
 /**
- * formFold: the key a written form is searched by in a language whose profile folds diacritics (Portuguese): lower
+ * formFold: the key a written form is searched by in a language whose profile folds diacritics (Portuguese, Lithuanian): lower
  * case without marks (Café is cafe). Empty in any other language: its forms have no key.
  */
 export function formFold(language: string | null | undefined, text: string): string {
 	if (!folds(language, 'diacritics')) return '';
 	return stripDiacritics(goLower(text));
+}
+
+/**
+ * formKey: the search key a written form is stored with (the device's form index, the server's forms.fold): formFold,
+ * and in Korean (`hangul`, #209) the form's Revised Romanization (hangulSearchKey: 사람 is saram), which only search
+ * reads. The other readers of formFold (typed-answer partners) mean the folding of marks, which Korean has none of.
+ */
+export function formKey(language: string | null | undefined, text: string): string {
+	if (folds(language, 'hangul')) return hangulSearchKey(text);
+	return formFold(language, text);
+}
+
+/**
+ * queryFold: the key search looks a query up by among the forms' keys (formKey): the query's formFold, except in
+ * Korean, where only a query typed in Latin letters is looked up by its romanization (hangulQueryKey: saram finds 사람);
+ * a Hangul query is matched as written.
+ */
+export function queryFold(language: string | null | undefined, query: string): string {
+	if (folds(language, 'hangul')) return hangulQueryKey(query);
+	return formFold(language, query);
 }
 
 /** silentConsonant: cur, between prev and next, is a c or p the 1990 agreement no longer writes. */

@@ -1,0 +1,11 @@
+{
+  "id": "zh-exam-hsk1",
+  "name": "Chinese practice exam (≈ HSK 1)",
+  "version": "1.0",
+  "type": "exam",
+  "language": "zh",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Chinese practice-exam questions written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Modelled on the kinds of questions of the new HSK level 1 paper (HSK 3.0); no question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an official HSK exam; scores are estimates. Not reviewed by a native speaker.",
+  "format": "exam-json",
+  "notice": "Chinese practice-exam questions written for qinqin, released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe exam follows the kinds of questions and the rough layout of the new HSK level 1 paper (reading, with pinyin over every word as on the paper; no listening and no picture parts). Every question, text and instruction is written for qinqin; none is taken from an HSK paper, a preparation book or other published material. HSK is a test run by Chinese Testing International (CTI); this pack is not connected with it, and its scores are estimates, not HSK results. Version 1.0 holds 240 questions, about 16 full exams with no question repeated. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers. It has not been reviewed by a native speaker."
+}

@@ -6,16 +6,25 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de|fr|fr-de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
-// in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
+// in Croatian; de-en: plugins/data/de-grammar-en, the same lessons explained
+// in English, built after de-grammar-hr; ru: plugins/data/ru-grammar, Russian explained in English;
 // ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
 // lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
-// lessons explained in German, built after pt-grammar). Defaults: --authored <pack dir>/authored and
+// lessons explained in German, built after pt-grammar; ko: plugins/data/ko-grammar, Korean explained in English;
+// ko-de: plugins/data/ko-grammar-de, the same lessons explained in German, built after ko-grammar; ms:
+// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English; en-de:
+// plugins/data/en-grammar-de, British English explained in German, with a sounds level and
+// the British IPA; en-hr: plugins/data/en-grammar-hr, the same lessons explained in
+// Croatian, built after en-grammar-de; it: plugins/data/it-grammar, Italian explained in English; it-de:
+// plugins/data/it-grammar-de, the same lessons explained in German, built after it-grammar; fr:
+// plugins/data/fr-grammar, French explained in English; fr-de: plugins/data/fr-grammar-de, the same lessons explained
+// in German, built after fr-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -68,6 +77,14 @@ export const DE_LEVELS = [
 	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 26 },
 	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
 ];
+// The same levels for the German pack explained in English (de-grammar-en), which teaches the lessons of
+// de-grammar-hr under the same ids.
+export const DE_EN_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Level A2 · Everyday German', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 26 },
+	{ id: 'b2', name: 'Level B2 · Nuance and style', schemeLevel: 'B2', rows: 21 }
+];
 
 // The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
 // lessons. Like the German CEFR levels they are estimates, and no
@@ -99,6 +116,79 @@ export const PT_DE_LEVELS = [
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
 
+// The Korean packs' levels (#209, Korean plan K14): the same ids in both explanation languages. qinqin's own
+// selection, beginner to intermediate; no badge (TOPIK publishes no open grammar list, and the krdict levels are
+// word levels).
+export const KO_LEVELS = [
+	{ id: 'level-1', name: 'Level 1 · First sentences', schemeLevel: '', rows: 25 },
+	{ id: 'level-2', name: 'Level 2 · Everyday Korean', schemeLevel: '', rows: 25 },
+	{ id: 'level-3', name: 'Level 3 · Connected speech', schemeLevel: '', rows: 25 },
+	{ id: 'level-4', name: 'Level 4 · Nuance and reported speech', schemeLevel: '', rows: 25 }
+];
+export const KO_DE_LEVELS = [
+	{ id: 'level-1', name: 'Stufe 1 · Erste Sätze', schemeLevel: '', rows: 25 },
+	{ id: 'level-2', name: 'Stufe 2 · Koreanisch im Alltag', schemeLevel: '', rows: 25 },
+	{ id: 'level-3', name: 'Stufe 3 · Zusammenhängend sprechen', schemeLevel: '', rows: 25 },
+	{ id: 'level-4', name: 'Stufe 4 · Nuancen und indirekte Rede', schemeLevel: '', rows: 25 }
+];
+// The Spanish packs' levels (#207, Spanish plan S5): the same ids in both explanation languages; estimates, without a
+// badge (es-levels names words, not grammar). The first, sounds, holds the sounds-and-spelling lessons of Spain's
+// Spanish.
+export const ES_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 11 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday Spanish', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const IT_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 9 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday Italian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const IT_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 9 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Italienisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
+export const FR_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 10 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday French', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const FR_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 10 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Französisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
+export const ES_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 11 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Spanisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
+
+// The English packs' levels (E5): estimates, without a badge. The first,
+// sounds, holds the pronunciation lessons. en-grammar-de explains them in German, en-grammar-hr in Croatian, under the
+// same lesson ids and with the same English examples.
+export const EN_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Aussprache', schemeLevel: '', rows: 7 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Stufe A2 · Englisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 27 },
+	{ id: 'b2', name: 'Stufe B2 · Feinheiten', schemeLevel: 'B2', rows: 18 }
+];
+export const EN_HR_LEVELS = [
+	{ id: 'sounds', name: 'Glasovi i izgovor', schemeLevel: '', rows: 7 },
+	{ id: 'a1', name: 'Razina A1 · Prve rečenice', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Razina A2 · Engleski u svakodnevici', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 27 },
+	{ id: 'b2', name: 'Razina B2 · Nijanse', schemeLevel: 'B2', rows: 18 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -118,6 +208,13 @@ const DE_SOURCE =
 	'translations and exercises were written by an AI model (Claude, Anthropic) and checked by AI reviewers;\n' +
 	'no native speaker or teacher has reviewed them yet.';
 
+const DE_EN_SOURCE =
+	'German grammar explained in English, for English speakers: the lessons of de-grammar-hr under the same ids.\n' +
+	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
+	'teach: the selection and order of grammar points per level are qinqin\u2019s own, and the levels are\n' +
+	'estimates. Explanations, examples, translations and exercises were written by an AI model (Claude,\n' +
+	'Anthropic) and reviewed by agents acting as teachers of German; no person has reviewed them yet.';
+
 const RU_SOURCE_TAIL =
 	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
 	'teach, and no ТРКИ (TORFL) text is reproduced: the selection and order of grammar points per level are\n' +
@@ -127,6 +224,39 @@ const RU_SOURCE_TAIL =
 const RU_SOURCE = 'Russian grammar explained in English. ' + RU_SOURCE_TAIL;
 const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. ' + RU_SOURCE_TAIL;
 
+// The Malay pack's levels (#210): estimates, without a badge (ms-levels names A1–B2 words, not grammar). The first,
+// sounds, holds the sounds-and-spelling lessons that open the course.
+export const MS_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 6 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 28 },
+	{ id: 'a2', name: 'Level A2 · Everyday Malay', schemeLevel: 'A2', rows: 26 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
+];
+
+// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar). The
+// first, sounds, holds the letters and stress lessons that open the course.
+export const LT_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 2 },
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 29 },
+	{ id: 'a2', name: 'Level A2 · Everyday Lithuanian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 27 }
+];
+
+const LT_SOURCE =
+	'Lithuanian grammar explained in English. The language taught is Standard Lithuanian (bendrinė kalba). The CEFR\n' +
+	'describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level\n' +
+	'are qinqin\u2019s own, and the levels are estimates. Explanations, examples, translations and exercises were\n' +
+	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
+	'person (REVIEW.md).';
+
+const MS_SOURCE =
+	'Malay grammar explained in English. The variety taught is Standard Malay of Malaysia (bahasa Melayu) in Rumi\n' +
+	'(Latin) script; Indonesian forms are named as Indonesian, never taught as the norm. The CEFR describes what a\n' +
+	'learner can do, not which grammar to teach, and no Dewan Bahasa dan Pustaka text is reproduced: the selection\n' +
+	'and order of grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples,\n' +
+	'IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\n' +
+	'native-speaker teachers, not yet by a person (REVIEW.md).';
+
 const PT_SOURCE_TAIL =
 	'The variety taught is European Portuguese (Portugal), in the spelling of the 1990 agreement as Portugal applies\n' +
 	'it; Brazilian forms are named as Brazilian, never taught as the norm. The CEFR describes what a learner can do,\n' +
@@ -135,7 +265,53 @@ const PT_SOURCE_TAIL =
 	'and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker\n' +
 	'teachers, not yet by a person (REVIEW.md).';
 const PT_SOURCE = 'European Portuguese grammar explained in English. ' + PT_SOURCE_TAIL;
+const ES_SOURCE_TAIL =
+	'The variety taught is the Spanish of Spain (Castilian: vosotros, the pretérito perfecto as Spain uses it, the\n' +
+	'distinción of c/z and s); Latin American forms are named as Latin American, never taught as the norm. The CEFR\n' +
+	'describes what a learner can do, not which grammar to teach, and no Instituto Cervantes text is reproduced: the\n' +
+	'selection and order of grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations,\n' +
+	'examples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents\n' +
+	'acting as native-speaker teachers, not yet by a person (REVIEW.md).';
+const ES_SOURCE = 'Spanish grammar (Spain) explained in English. ' + ES_SOURCE_TAIL;
+const ES_DE_SOURCE = 'Spanish grammar (Spain) explained in German, for German speakers. ' + ES_SOURCE_TAIL;
+const IT_SOURCE_TAIL =
+	'The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\n' +
+	'closed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\n' +
+	'can do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\n' +
+	'grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA,\n' +
+	'translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\n' +
+	'native-speaker teachers, not yet by a person (REVIEW.md).';
+const IT_SOURCE = 'Italian grammar explained in English. ' + IT_SOURCE_TAIL;
+const IT_DE_SOURCE = 'Italian grammar explained in German, for German speakers. ' + IT_SOURCE_TAIL;
+const FR_SOURCE_TAIL =
+	'The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n' +
+	'1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\n' +
+	'regional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\n' +
+	'France Education International text is reproduced: the selection and order of grammar points per level are\n' +
+	'qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\n' +
+	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
+	'person (REVIEW.md).';
+const FR_SOURCE = 'French grammar explained in English. ' + FR_SOURCE_TAIL;
+const FR_DE_SOURCE = 'French grammar explained in German, for German speakers. ' + FR_SOURCE_TAIL;
 const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
+
+const KO_SOURCE_TAIL =
+	'The Korean taught is the standard language of South Korea (표준어), examples in the polite 해요체 unless a lesson\n' +
+	'teaches another speech level. No TOPIK material or published grammar list is reproduced: the selection and order of\n' +
+	'grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples, pronunciations,\n' +
+	'translations and exercises were written by an AI model (Claude, Anthropic); see REVIEW.md for the review state.';
+const KO_SOURCE = 'Korean grammar explained in English. ' + KO_SOURCE_TAIL;
+const KO_DE_SOURCE = 'Korean grammar explained in German, for German speakers. ' + KO_SOURCE_TAIL;
+
+const EN_SOURCE_TAIL =
+	'The English taught is British English (Standard Southern British pronunciation as the dictionary writes it in IPA,\n' +
+	'British spelling and usage); American forms are named as American, never taught as the norm. The CEFR describes\n' +
+	'what a learner can do, not which grammar to teach, and no Cambridge or British Council material is reproduced:\n' +
+	'the selection and order of grammar points per level are qinqin\u2019s own, and the levels are estimates.\n' +
+	'Explanations, examples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and\n' +
+	'reviewed by agents acting as teachers of English, not yet by a person (REVIEW.md).';
+const EN_DE_SOURCE = 'English grammar explained in German, for German speakers. ' + EN_SOURCE_TAIL;
+const EN_HR_SOURCE = 'English grammar explained in Croatian, for Croatian speakers: the lessons of en-grammar-de under the same ids. ' + EN_SOURCE_TAIL;
 
 // PACKS describes each grammar pack the script builds: its directory, its
 // levels, the level scheme its badges use (null: no badge), its COVERAGE.md
@@ -155,8 +331,15 @@ const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for Germa
 // noOrder, true when the sentence has a second correct word order, so the
 // review decides each word-order exercise) and soundsLevel (#738: the level
 // of the pronunciation lessons; each is tagged pronunciation and every example
-// has its IPA, and no lesson of another level carries that tag). Any pack's
-// lesson may carry topic tags (the contract's lowercase ids). The twins do not name each other
+// has its IPA, and no lesson of another level carries that tag). The Malay pack
+// takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). The Lithuanian pack takes statedOrder and
+// soundsLevel (its two sounds lessons have no IPA, as the pack has no readings) and adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
+// since Lithuanian is written without them; it has no readings). The English packs (E5) take the Malay members with
+// ipaCheck checkEnIpa (the British IPA of the en-words dictionary) and latin; en-hr adds twin and sameExamples (its
+// lessons keep en-grammar-de's level, tags, key words and examples, all but the translation and the review metadata). Any pack's
+// lesson may carry topic tags (the contract's lowercase ids). The Korean packs add pron (a reading is optional and,
+// when given, is the sentence's standard pronunciation in Hangul where it differs from the spelling, checked by
+// checkPron) and use freeOrder (Korean word order before the verb is free). The twins do not name each other
 // as sameAs: the Grammar page shows a lesson whose sameAs names a row of
 // the same level only inside that row, which would hide the German pack.
 export const PACKS = {
@@ -195,6 +378,19 @@ export const PACKS = {
 		maxLessons: 200,
 		readings: false,
 		latin: true
+	},
+	'de-en': {
+		dir: 'de-grammar-en',
+		levels: DE_EN_LEVELS,
+		scheme: null,
+		heading: '# German grammar explained in English — coverage',
+		source: DE_EN_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 200,
+		readings: false,
+		latin: true,
+		twin: 'de-grammar-hr'
 	},
 	ru: {
 		dir: 'ru-grammar',
@@ -255,8 +451,214 @@ export const PACKS = {
 		statedOrder: true,
 		soundsLevel: 'sounds',
 		twin: 'pt-grammar'
+	},
+	ko: {
+		dir: 'ko-grammar',
+		levels: KO_LEVELS,
+		scheme: null,
+		heading: '# Korean grammar — coverage',
+		source: KO_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 90,
+		maxLessons: 130,
+		readings: false,
+		pron: true,
+		latin: true,
+		freeOrder: true
+	},
+	'ko-de': {
+		dir: 'ko-grammar-de',
+		levels: KO_DE_LEVELS,
+		scheme: null,
+		heading: '# Korean grammar explained in German — coverage',
+		source: KO_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 90,
+		maxLessons: 130,
+		readings: false,
+		pron: true,
+		latin: true,
+		freeOrder: true,
+		twin: 'ko-grammar'
+	},
+	es: {
+		dir: 'es-grammar',
+		levels: ES_LEVELS,
+		scheme: null,
+		heading: '# Spanish grammar (Spain) — coverage',
+		source: ES_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: 'es',
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'es-de': {
+		dir: 'es-grammar-de',
+		levels: ES_DE_LEVELS,
+		scheme: null,
+		heading: '# Spanish grammar (Spain) explained in German — coverage',
+		source: ES_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: 'es',
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'es-grammar'
+	},
+	it: {
+		dir: 'it-grammar',
+		levels: IT_LEVELS,
+		scheme: null,
+		heading: '# Italian grammar — coverage',
+		source: IT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkItIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'it-de': {
+		dir: 'it-grammar-de',
+		levels: IT_DE_LEVELS,
+		scheme: null,
+		heading: '# Italian grammar explained in German — coverage',
+		source: IT_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkItIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'it-grammar'
+	},
+	fr: {
+		dir: 'fr-grammar',
+		levels: FR_LEVELS,
+		scheme: null,
+		heading: '# French grammar — coverage',
+		source: FR_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkFrIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'fr-de': {
+		dir: 'fr-grammar-de',
+		levels: FR_DE_LEVELS,
+		scheme: null,
+		heading: '# French grammar explained in German — coverage',
+		source: FR_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkFrIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'fr-grammar'
+	},
+	ms: {
+		dir: 'ms-grammar',
+		levels: MS_LEVELS,
+		scheme: null,
+		heading: '# Malay grammar — coverage',
+		source: MS_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 70,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkMsIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'en-de': {
+		dir: 'en-grammar-de',
+		levels: EN_DE_LEVELS,
+		scheme: null,
+		heading: '# English grammar explained in German — coverage',
+		source: EN_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkEnIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'en-hr': {
+		dir: 'en-grammar-hr',
+		levels: EN_HR_LEVELS,
+		scheme: null,
+		heading: '# English grammar explained in Croatian — coverage',
+		source: EN_HR_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkEnIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'en-grammar-de',
+		sameExamples: true
+	},
+	lt: {
+		dir: 'lt-grammar',
+		levels: LT_LEVELS,
+		scheme: null,
+		heading: '# Lithuanian grammar — coverage',
+		source: LT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		latin: true,
+		accents: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
 	}
 };
+
+// The pronunciation reading of the Korean packs (#209): the example sentence as it is said in the standard
+// pronunciation, in Hangul syllables, spaces and the text's punctuation, given only where it differs from the
+// spelling (liaison 먹어요 [머거요], tensing 학교 [학꾜], nasalisation 합니다 [함니다]).
+const HANGUL_SYLLABLE = /[\uAC00-\uD7A3]/u;
+export function checkPron(text, reading) {
+	if (reading === text) return 'is the text itself (leave the member out where the pronunciation is the spelling)';
+	for (const ch of reading) {
+		if (HANGUL_SYLLABLE.test(ch) || /[\s.,!?…~'"’“”-]/u.test(ch)) continue;
+		return `${JSON.stringify(ch)} is not a Hangul syllable or punctuation`;
+	}
+	const punct = (s) => s.replace(/[^.,!?…]/gu, '');
+	if (punct(reading) !== punct(text)) return 'its punctuation is not the text\'s';
+	return '';
+}
 
 // The IPA of the Portuguese packs (#740): a broad transcription of European Portuguese (Lisbon), as the
 // dictionary's phonemic line writes it, between slashes. Its symbols are the letters below, the combining tilde
@@ -265,8 +667,54 @@ export const PACKS = {
 // and ã (European Portuguese writes the nasal a ɐ̃) are refused.
 const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ\u0303ˈˌ‿ː. ']);
 
-// checkIpa returns '' when reading is a Portuguese IPA transcription by the rule above, else the first problem.
-export function checkIpa(reading) {
+// The IPA of the Spanish packs (#207): a broad transcription of the Spanish of Spain (Madrid: distinción θ, yeísmo
+// ʝ), as es-words' phonemic line writes it, between slashes: the letters below, the tie bar of t͡ʃ (U+0361), the
+// stress marks, the linking mark, the syllable dot and spaces; β ð ɣ for the sounds lessons' softened b, d, g, and ʎ
+// for the lleísmo they mention. A letter of the spelling (c, z, v, y, ñ, h) is refused.
+const ES_IPA = new Set([...'aeiouojwbdfɡklʎmnɲpɾrsθxʝʃtβðɣ\u0361ˈˌ‿. ']);
+
+// The IPA of the Italian packs: a broad transcription of standard Italian between slashes: the letters below (open
+// ɛ and ɔ, ʎ, ɲ, the long consonants written double, ŋ and ɱ before velars and labiodentals), the tie bar of t͡s, d͡z,
+// t͡ʃ, d͡ʒ (U+0361), the length mark ː (accepted, though it-grammar writes no vowel length), the stress marks, the
+// linking mark, the syllable dot and spaces. A letter of the spelling (c, h, q, x, y) is refused.
+const IT_IPA = new Set([...'aeɛioɔujwbdfɡklʎmnɲŋɱprsʃtvzʒ\u0361ːˈˌ‿. ']);
+export function checkItIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈparlo itaˈljano/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!IT_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Italian IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The IPA of the French packs: a broad transcription of the standard French of France between slashes, as fr-words'
+// IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə, and a beside the back ɑ that the dictionaries keep in pâte), the nasal vowels written with the
+// combining tilde (U+0303: ɑ̃ ɛ̃ ɔ̃ œ̃), the glides j, w and ɥ, the uvular ʁ, the linking mark ‿ of a liaison, the
+// syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
+// too. A letter of the spelling (c, g, h, q, r, x) is refused; y is the vowel of tu.
+const FR_IPA = new Set([...'aɑeɛiouyøœəɔjwɥbdfɡklmnɲŋpʁstvzʃʒ\u0303‿. ']);
+const FR_NASAL_BASES = new Set([...'ɑɛɔœ']);
+export function checkFrIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ʒə paʁl fʁɑ̃sɛ/';
+	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
+	if (!chars.some((ch) => !' .\u203f'.includes(ch))) return 'want a transcription, not only spaces, dots and linking marks';
+	for (const [i, ch] of chars.entries()) {
+		if (!FR_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the French IPA (spelling letters, stress and length marks, capitals and punctuation are refused)`;
+		// Only the four nasal vowels take the tilde: ã or ñ is the spelling, not the IPA.
+		if (ch === '\u0303' && !FR_NASAL_BASES.has(chars[i - 1])) return `${JSON.stringify((chars[i - 1] ?? '') + ch)} is not a nasal vowel of the French IPA (ɑ̃ ɛ̃ ɔ̃ œ̃)`;
+	}
+	return '';
+}
+
+// checkIpa returns '' when reading is an IPA transcription of the language (pt by default; es) by the rules above,
+// else the first problem.
+export function checkIpa(reading, lang = 'pt') {
+	if (lang === 'es') {
+		if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈaβlo espaˈɲol/';
+		for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+			if (!ES_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Spanish IPA (spelling letters, capitals and punctuation are refused)`;
+		}
+		return '';
+	}
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈʃɐmu mɨ ˈɐnɐ/';
 	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
 	for (const [i, ch] of chars.entries()) {
@@ -314,6 +762,41 @@ export function checkStress(text, reading) {
 	}
 	return '';
 }
+// The IPA of the Malay pack (#210): a broad transcription of Standard Malay of Malaysia, as English Wiktionary's
+// Malay entries write it, between slashes: the letters below, the tie bar (U+0361) of t͡ʃ and d͡ʒ, the stress marks ˈ
+// and ˌ, the syllable dot and spaces between words. Spelling letters that are not IPA (c, y, q) are refused.
+const MS_IPA = new Set([...'aeiouəɛɔbdfɡhjklmnŋɲprstvwxzʃʒɣʔ\u0361ˈˌ. ']);
+
+// checkMsIpa returns '' when reading is a Malay IPA transcription by the rule above, else the first problem.
+export function checkMsIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /saja ˈmakan nasi/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!MS_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Malay IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The IPA of the English packs (E5): British English (Standard Southern British) as the en-words dictionary writes it
+// from Wiktionary, between slashes: the vowel letters below with the length mark ː, ɹ for r, the tie bar (U+0361), the
+// syllabic mark (U+0329, bottle /ˈbɒt.l̩/), the stress marks, the syllable dot and spaces. Spelling letters that are
+// not IPA here (c, q, x, y, r, o) and American symbols (ɚ, ɝ, ɾ) are refused.
+const EN_IPA = new Set([...'aeiuæɑɒɔəɛɜɪʊʌːbdfɡhjklmnŋpstvwzθðʃʒɹʔ\u0361\u0329ˈˌ. ']);
+
+// checkEnIpa returns '' when reading is a British English IPA transcription by the rule above, else the first problem.
+export function checkEnIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ðə ˈkæt sæt/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!EN_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the British English IPA (spelling letters, capitals, American symbols and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The accent marks of the Lithuanian pack (#206): acute, grave and tilde, written after the letter they mark (NFD).
+const LT_ACCENTS = /[\u0300\u0301\u0303]/u;
+
+// hasLtAccent reports whether s carries a Lithuanian accent mark (a gap is filled with plain text).
+const hasLtAccent = (s) => LT_ACCENTS.test(s.normalize('NFD'));
+
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
 const TAG = /^[a-z]+(-[a-z]+)*$/;
@@ -407,9 +890,14 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
 		else if (pack.ipa && (ex.reading !== undefined || sounds)) {
 			checkText(`${ep}.reading`, ex.reading, true, 500);
-			const problem = checkIpa(ex.reading);
+			const problem = pack.ipaCheck ? pack.ipaCheck(ex.reading) : checkIpa(ex.reading, pack.ipa === 'es' ? 'es' : 'pt');
+			if (problem) fail(`${ep}.reading: ${problem}`);
+		} else if (pack.pron && ex.reading !== undefined) {
+			checkText(`${ep}.reading`, ex.reading, true, 500);
+			const problem = checkPron(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
 		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		if (pack.accents && typeof ex.text === 'string' && hasLtAccent(ex.text)) fail(`${ep}.text: no accent marks (Lithuanian is written without them)`);
 		if (pack.stress && typeof ex.text === 'string') {
 			const problem = checkStress(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
@@ -434,12 +922,13 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			if (d === ex.focus) fail(`${dp}: ${JSON.stringify(d)} equals focus`);
 			if (seen.has(d)) fail(`${dp}: ${JSON.stringify(d)} is listed twice`);
 			if (pack.stress && d.includes(STRESS)) fail(`${dp}: no stress marks (the gap is filled with plain text)`);
+			if (pack.accents && typeof d === 'string' && hasLtAccent(d)) fail(`${dp}: no accent marks (the gap is filled with plain text)`);
 			seen.add(d);
 		});
 		if (typeof ex.contrast !== 'boolean') fail(`${ep}.contrast: must be a boolean`);
 		if (ex.contrast) contrasts++;
 		if (ex.noOrder !== undefined && typeof ex.noOrder !== 'boolean') fail(`${ep}.noOrder: must be a boolean`);
-		if (pack.freeOrder && ex.noOrder !== true) fail(`${ep}.noOrder: Russian word order is free, want true`);
+		if (pack.freeOrder && ex.noOrder !== true) fail(`${ep}.noOrder: the word order of this language is free, want true`);
 		if (pack.statedOrder && typeof ex.noOrder !== 'boolean') {
 			fail(`${ep}.noOrder: say whether the sentence has a second correct word order (true) or not (false)`);
 		}
@@ -460,6 +949,14 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		}
 	}
 	if (lesson.words !== undefined) validateWords(`${path}.lesson.words`, lesson.words);
+	if (pack.accents) {
+		(Array.isArray(lesson.words) ? lesson.words : []).forEach((w, j) => {
+			if (typeof w === 'string' && hasLtAccent(w)) fail(`${path}.lesson.words[${j}]: no accent marks (a key word is written as the dictionary writes it)`);
+		});
+		(Array.isArray(lesson.pattern) ? lesson.pattern : []).forEach((line, j) => {
+			if (typeof line === 'string' && hasLtAccent(line)) fail(`${path}.lesson.pattern[${j}]: no accent marks`);
+		});
+	}
 	if (pack.stress && Array.isArray(lesson.words)) {
 		lesson.words.forEach((w, j) => {
 			if (w.includes(STRESS)) fail(`${path}.lesson.words[${j}]: no stress marks (a key word is written as the dictionary writes it)`);
@@ -635,13 +1132,34 @@ function json(value) {
 	return `${JSON.stringify(value, null, 2)}\n`;
 }
 
+// The example fields a sameExamples pack shares with its twin, as lessons.json keeps them: everything but the
+// translation and the review metadata (contrast, kinds), which lessons.json does not keep.
+const SHARED_EXAMPLE_FIELDS = ['id', 'text', 'focus', 'distractors', 'reading', 'noOrder'];
+
+// sameAsTwin fails unless lesson keeps twin's level, tags, key words and examples (SHARED_EXAMPLE_FIELDS).
+function sameAsTwin(lesson, twin, twinName) {
+	if (!twin?.examples) fail(`${lesson.id}: the lessons of ${twinName} are needed with their examples`);
+	const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+	for (const field of ['level', 'tags', 'words']) {
+		if (!same(lesson[field], twin[field])) fail(`${lesson.id}.${field}: differs from ${twinName}`);
+	}
+	if (lesson.examples.length !== twin.examples.length) fail(`${lesson.id}: ${lesson.examples.length} examples, ${twinName} has ${twin.examples.length}`);
+	lesson.examples.forEach((e, i) => {
+		for (const field of SHARED_EXAMPLE_FIELDS) {
+			if (!same(e[field], twin.examples[i][field])) fail(`${lesson.id}.examples[${i}].${field}: differs from ${twinName}`);
+		}
+	});
+}
+
 // buildGrammarPack reads the authored fragments in LEVELS order, validates
 // them against the schema and the pack's content rules, and — unless
 // check — writes lessons.json and COVERAGE.md. It returns the covered row
 // count and the lesson count.
 //
-// For a pack with a twin, twinLessons is the set of lesson ids of the twin (main reads them from its
-// lessons.json): every lesson must be one of them.
+// For a pack with a twin, twinLessons holds the lesson ids of the twin (a Set, or a Map from id to lesson; main
+// reads them from its lessons.json): every lesson must be one of them. A pack with sameExamples (en-hr) needs the
+// Map: each of its lessons must keep the twin's level, tags, key words and examples (SHARED_EXAMPLE_FIELDS), so a
+// fix to the English of one pack cannot miss the other.
 export async function buildGrammarPack({
 	authoredDir,
 	outDir,
@@ -695,6 +1213,7 @@ export async function buildGrammarPack({
 	if (pack.twin) {
 		for (const { lesson } of lessons) {
 			if (!twinLessons.has(lesson.id)) fail(`${lesson.id}: ${pack.twin} has no lesson ${JSON.stringify(lesson.id)}`);
+			if (pack.sameExamples) sameAsTwin(lesson, twinLessons.get(lesson.id), pack.twin);
 		}
 	}
 	applyDiagrams(await readDiagrams(authoredDir), lessons);
@@ -739,7 +1258,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de|fr|fr-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
@@ -748,7 +1267,7 @@ async function main(argv) {
 	let twinLessons;
 	if (pack.twin) {
 		const twin = JSON.parse(await readFile(join(root, 'plugins', 'data', pack.twin, 'lessons.json'), 'utf8'));
-		twinLessons = new Set(twin.lessons.map((l) => l.id));
+		twinLessons = new Map(twin.lessons.map((l) => [l.id, l]));
 	}
 	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete, twinLessons });
 	console.log(`${result.rows} rows, ${result.lessons} lessons`);

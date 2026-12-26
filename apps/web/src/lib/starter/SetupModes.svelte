@@ -4,11 +4,13 @@
 	// goals say. The AI switch sits under the goals, on until switched off. The state is the caller's (bindable), so
 	// going back to this step within the same mount keeps it.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatList } from '#lib/i18n/format.ts';
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
 	import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 	import { coreFeatures } from '#lib/features/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { Button, CheckRow, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
-	import { AI_MODE, GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
+	import { AI_MODE, GOAL_MODES, GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
 
 	let {
 		modes,
@@ -23,6 +25,11 @@
 		own: Record<string, boolean>;
 		open?: boolean;
 	} = $props();
+
+	const session = useSession();
+	// The AI drills are offered only with AI switched on here and an AI key that works now (GET /api/ai/status); the
+	// stored AI switch is not asked, since this step sets it.
+	const aiDrills = $derived(own[AI_MODE] !== false && session.ai.available);
 
 	const GOAL_TEXT: Record<Goal, [MessageKey, MessageKey]> = {
 		words: ['app.setup.modes.goal.words', 'app.setup.modes.goal.wordsSub'],
@@ -63,6 +70,16 @@
 		return undefined;
 	}
 
+	// What a goal turns on for the languages Setup made, by name (German lists articles and genders, Chinese measure
+	// words and tone pairs); the general sentence only when none of its modes applies.
+	function goalSub(goal: Goal): string {
+		const names = GOAL_MODES[goal]
+			.map((key) => modes.find((m) => m.key === key))
+			.filter((m) => m !== undefined)
+			.map(label);
+		return names.length === 0 ? t(GOAL_TEXT[goal][1]) : formatList([...new Set(names)]);
+	}
+
 	function pick(goal: Goal, on: boolean): void {
 		goals = on ? GOALS.filter((g) => g === goal || goals.includes(g)) : goals.filter((g) => g !== goal);
 	}
@@ -72,7 +89,7 @@
 	{#each GOALS as goal (goal)}
 		<CheckRow
 			label={t(GOAL_TEXT[goal][0])}
-			sub={t(GOAL_TEXT[goal][1])}
+			sub={goalSub(goal)}
 			checked={goals.includes(goal)}
 			onchange={(on) => pick(goal, on)}
 		/>
@@ -102,7 +119,7 @@
 	{#if open}
 		{#each GROUPS as group (group)}
 			{@const list = modes.filter(
-				(m) => m.group === group && !(m.group === 'drill' && own[AI_MODE] === false && AI_DRILLS.includes(m.id))
+				(m) => m.group === group && !(m.group === 'drill' && !aiDrills && AI_DRILLS.includes(m.id))
 			)}
 			{#if list.length > 0}
 				<section class="group" aria-labelledby="setup-modes-{group}">

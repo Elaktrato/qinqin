@@ -11,6 +11,9 @@ package main
 // reported. A Portuguese workspace then has level decks under Ready-made
 // decks (the server's level import, unchanged), and the course (P15) can
 // fill from them. The levels name no reading: a written form is one card.
+// A form shared by several words (sumo the adjective "highest" and sumo the
+// juice) names the one the list means by its entry key (level-keys.tsv): the
+// server would otherwise take the dictionary's first.
 
 import (
 	"bufio"
@@ -29,11 +32,11 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
-	idLevels   = "pt-levels"
-	levelsName = "Portuguese levels, estimated (not official Camões levels)"
 	// removeLevel in levels-placements.tsv keeps a word out of every level.
 	removeLevel = "-"
 	// maxPlacementField bounds a field of levels-placements.tsv; maxFreqRows
@@ -56,31 +59,41 @@ var (
 )
 
 type levelsConfig struct {
-	words, frequency, glosses, placements, brazilian, version, out string
-	b1, b2                                                         int
+	words, frequency, glosses, placements, brazilian, keys, version, out, language string
+	b1, b2                                                                         int
 }
 
 const levelsUsage = `usage (from server/):
-  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency levels [--language pt|es|it] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c levelsConfig
-	fs.StringVar(&c.words, "words", "", "the pt-words pack (a directory with dictionary.json), as portuguesepacks build writes it")
-	fs.StringVar(&c.frequency, "frequency", "", "the pt-frequency pack (a directory with manifest.json and freq.csv), as this tool writes it")
-	fs.StringVar(&c.glosses, "glosses", "", "the enwiktionary-pt-en pack (a directory with glosses.json): the fill passes over rude words; optional")
-	fs.StringVar(&c.placements, "placements", "tools/ptfrequency/levels-placements.tsv", "the teachers' level placements (REVIEW.md)")
-	fs.StringVar(&c.brazilian, "brazilian", "tools/ptfrequency/brazilian.tsv", "Brazilian-only words, never given a level (REVIEW.md)")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207), it (standard Italian) or fr (the French of France)")
+	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json)")
+	fs.StringVar(&c.frequency, "frequency", "", "the frequency pack (pt-frequency, es-frequency: a directory with manifest.json and freq.csv), as this tool writes it")
+	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (a directory with glosses.json): the fill passes over rude words; optional")
+	fs.StringVar(&c.placements, "placements", "", "the teachers' level placements (REVIEW.md; default tools/ptfrequency/levels-placements.tsv, es/levels-placements.tsv)")
+	fs.StringVar(&c.brazilian, "brazilian", "", "the other variety's words, never given a level (REVIEW.md; default tools/ptfrequency/brazilian.tsv, es/latam.tsv)")
+	fs.StringVar(&c.brazilian, "other-words", "", "the same as --brazilian")
+	fs.StringVar(&c.keys, "keys", "", "the entry a shared written form means (REVIEW.md; default tools/ptfrequency/level-keys.tsv, es/level-keys.tsv)")
 	fs.IntVar(&c.b1, "b1", defaultB1, "the words B1 holds")
 	fs.IntVar(&c.b2, "b2", defaultB2, "the words B2 holds")
 	fs.StringVar(&c.version, "version", "", "the pack's version")
-	fs.StringVar(&c.out, "out", "", "the directory to write pt-levels and REPORT-levels.md into")
+	fs.StringVar(&c.out, "out", "", "the directory to write the levels pack and REPORT-levels.md into")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() > 0 {
 		return fmt.Errorf("levels takes no arguments, only flags\n%s", levelsUsage)
+	}
+	if err := pickLanguage(fs, c.language, []pathFlag{
+		{[]string{"placements"}, &c.placements, func(l language) string { return l.placements }},
+		{[]string{"brazilian", "other-words"}, &c.brazilian, func(l language) string { return l.otherList }},
+		{[]string{"keys"}, &c.keys, func(l language) string { return l.levelKeys }},
+	}); err != nil {
+		return err
 	}
 	if c.words == "" || c.frequency == "" || c.placements == "" || c.version == "" || c.out == "" {
 		return fmt.Errorf("levels needs --words, --frequency, --placements, --version and --out\n%s", levelsUsage)
@@ -139,6 +152,53 @@ func readPlacements(path string) ([]placement, error) {
 	return out, sc.Err()
 }
 
+// readLevelKeys reads level-keys.tsv: tab-separated written form, the
+// entry key of the word the levels mean by it, and the reason; # starts a
+// comment; each form once. A key must be a word of the words pack written
+// as the form: a key the pack has lost is an error, not a silent fallback.
+func readLevelKeys(path string, ix *index) (map[string]string, error) {
+	out := map[string]string{}
+	if path == "" {
+		return out, nil
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	n := 0
+	for sc.Scan() {
+		n++
+		line := strings.TrimRight(sc.Text(), "\r")
+		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		cols := strings.Split(line, "\t")
+		if len(cols) != 3 || slices.ContainsFunc(cols, func(s string) bool { return strings.TrimSpace(s) == "" }) {
+			return nil, fmt.Errorf("%s:%d: want the form, the entry key and the reason, tab-separated", path, n)
+		}
+		for _, c := range cols {
+			if len(c) > maxPlacementField || !utf8.ValidString(c) {
+				return nil, fmt.Errorf("%s:%d: a field over %d bytes or not UTF-8", path, n, maxPlacementField)
+			}
+		}
+		form, key := strings.TrimSpace(cols[0]), strings.TrimSpace(cols[1])
+		i, ok := ix.byKey[key]
+		if !ok {
+			return nil, fmt.Errorf("%s:%d: %s: %s is no word of %s", path, n, form, key, lg.wordsPack)
+		}
+		if ix.words[i].written != form {
+			return nil, fmt.Errorf("%s:%d: %s is written %s, not %s", path, n, key, ix.words[i].written, form)
+		}
+		if _, dup := out[form]; dup {
+			return nil, fmt.Errorf("%s:%d: %s is named twice", path, n, form)
+		}
+		out[form] = key
+	}
+	return out, sc.Err()
+}
+
 // freqEntry is a row of pt-frequency's freq.csv.
 type freqEntry struct {
 	term string
@@ -192,8 +252,8 @@ func readFrequencyRows(r io.Reader) ([]freqEntry, error) {
 }
 
 // readFrequencyPack checks that dir is a pt-frequency pack and reads its rows.
-func readFrequencyPack(dir string) (manifest, []freqEntry, error) {
-	var m manifest
+func readFrequencyPack(dir string) (packkit.Manifest, []freqEntry, error) {
+	var m packkit.Manifest
 	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		return m, nil, err
@@ -201,8 +261,8 @@ func readFrequencyPack(dir string) (manifest, []freqEntry, error) {
 	if err := json.Unmarshal(b, &m); err != nil {
 		return m, nil, fmt.Errorf("%s: %w", dir, err)
 	}
-	if m.ID != idFrequency || m.Type != "frequency" || m.Language != "pt" {
-		return m, nil, fmt.Errorf("%s: %s (%s, %s) is not a pt-frequency pack", dir, m.ID, m.Type, m.Language)
+	if m.ID != lg.freqPack || m.Type != "frequency" || m.Language != lg.code {
+		return m, nil, fmt.Errorf("%s: %s (%s, %s) is not a %s pack", dir, m.ID, m.Type, m.Language, lg.freqPack)
 	}
 	f, err := os.Open(filepath.Join(dir, "freq.csv"))
 	if err != nil {
@@ -240,6 +300,8 @@ type leveled struct {
 }
 
 type levelsStats struct {
+	keyed             int      // entries naming their word's key (level-keys.tsv)
+	unusedKeys        []string // level-keys.tsv forms that got no level
 	byHand            [4]int
 	kept              []string // "-" lines
 	refusedVariety    []string // placements of a BR or pre1990 word
@@ -363,11 +425,18 @@ func placeWords(ix *index, rows []freqEntry, ps []placement, br brazilian, c lev
 type levelsEntry struct {
 	Form    string `json:"form"`
 	Reading string `json:"reading"`
+	Key     string `json:"key,omitempty"`
 }
 
 // levelsJSON writes levels.json: the four levels in order, each by rank
 // (unranked words last), then written form; one entry per line.
-func levelsJSON(words map[string]leveled, st *levelsStats) ([]byte, error) {
+func levelsJSON(words map[string]leveled, keys map[string]string, st *levelsStats) ([]byte, error) {
+	for form := range keys {
+		if _, ok := words[form]; !ok {
+			st.unusedKeys = append(st.unusedKeys, form)
+		}
+	}
+	slices.Sort(st.unusedKeys)
 	byLevel := make([][]string, len(levelCodes))
 	for w, l := range words {
 		byLevel[l.level] = append(byLevel[l.level], w)
@@ -380,7 +449,10 @@ func levelsJSON(words map[string]leveled, st *levelsStats) ([]byte, error) {
 		st.final[i] = len(ws)
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
 		for j, w := range ws {
-			e, err := json.Marshal(levelsEntry{Form: w})
+			if keys[w] != "" {
+				st.keyed++
+			}
+			e, err := json.Marshal(levelsEntry{Form: w, Key: keys[w]})
 			if err != nil {
 				return nil, err
 			}
@@ -401,20 +473,13 @@ func levelsJSON(words map[string]leveled, st *levelsStats) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-func levelsManifest(version string, freq manifest, words, byHand int) manifest {
-	return manifest{
-		ID: idLevels, Name: levelsName, Version: version, Type: "levels",
-		Language: "pt", License: "CC BY-SA 4.0", Format: "json",
-		Attribution: "qinqin contributors (the level placements, " + projectRepo + "); the frequency ranks of the pt-frequency pack (" +
+func levelsManifest(version string, freq packkit.Manifest, words, byHand int) packkit.Manifest {
+	return packkit.Manifest{
+		ID: lg.levelsPack, Name: lg.levelsName, Version: version, Type: "levels",
+		Language: lg.code, License: "CC BY-SA 4.0", Format: "json",
+		Attribution: "qinqin contributors (the level placements, " + projectRepo + "); the frequency ranks of the " + lg.freqPack + " pack (" +
 			freq.Attribution + ")",
-		Notice: "Estimated A1–B2 word levels for European Portuguese, not the official Camões / CAPLE levels: qinqin's own estimate, " +
-			"made without the Camões or QuaREPE lists. The A1 and A2 words, and some B1 and B2 words, were placed by hand, theme by theme " +
-			"(numbers, family, food and so on), from a list of words ranked by how often they occur in film and TV subtitles " +
-			"([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "), the pt-frequency pack); the other " +
-			"B1 and B2 words are the next most frequent words of that list. Only European Portuguese words in the spelling Portugal uses " +
-			"since the 1990 agreement get a level: Brazilian words and older spellings never do. The pack holds " + strconv.Itoa(words) +
-			" words, " + strconv.Itoa(byHand) + " of them placed by hand. A word can be a level off. The placements were made and " +
-			"reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person.",
+		Notice: fmt.Sprintf(lg.levelsNotice, words, byHand),
 	}
 }
 
@@ -443,12 +508,16 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	keys, err := readLevelKeys(c.keys, ix)
+	if err != nil {
+		return err
+	}
 	st := levelsStats{frequencyVersion: freq.Version, freqRows: len(rows), wordsIn: len(ix.words)}
 	words := placeWords(ix, rows, ps, br, c, &st)
 	if len(words) == 0 {
 		return errors.New("no word got a level")
 	}
-	data, err := levelsJSON(words, &st)
+	data, err := levelsJSON(words, keys, &st)
 	if err != nil {
 		return err
 	}
@@ -462,12 +531,12 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, lg.levelsPack), m, map[string][]byte{
 		"levels.json": data,
-		"LICENSE": []byte(bySALicence("the word levels in this directory (levels.json): qinqin's placements (server/tools/ptfrequency/" +
-			"levels-placements.tsv) and the ranks of the pt-frequency pack, from Hermit Dave's FrequencyWords (" + freqURL + ").")),
+		"LICENSE": []byte(packkit.BySALicence("the word levels in this directory (levels.json): qinqin's placements (server/" + lg.placements +
+			") and the ranks of the " + lg.freqPack + " pack, from Hermit Dave's FrequencyWords (" + freqURL + ").")),
 		"ATTRIBUTION.md": []byte(attribution(m,
-			fmt.Sprintf("Input: pt-frequency %s (%d rows), pt-words, server/tools/ptfrequency/levels-placements.tsv (%d lines) and brazilian.tsv", freq.Version, len(rows), len(ps)),
+			fmt.Sprintf("Input: %s %s (%d rows), %s, server/%s (%d lines) and %s", lg.freqPack, freq.Version, len(rows), lg.wordsPack, lg.placements, len(ps), filepath.Base(lg.otherList)),
 			fmt.Sprintf("%d words in four levels (≈ A1 %d, ≈ A2 %d, ≈ B1 %d, ≈ B2 %d); placed by hand: %d", len(words), st.final[0], st.final[1], st.final[2], st.final[3], byHand))),
 	}); err != nil {
 		return err
@@ -492,15 +561,18 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 		}
 		return fmt.Sprintf("%d (%s)", len(xs), strings.Join(xs, ", "))
 	}
-	fmt.Fprintf(&b, "# pt-levels %s\n\n", c.version)
-	fmt.Fprintf(&b, "pt-frequency %s: %d rows; %d pt-words entries; %d placement lines. B1 holds %d words, B2 %d.\n\n",
-		st.frequencyVersion, st.freqRows, st.wordsIn, len(ps), c.b1, c.b2)
+	fmt.Fprintf(&b, "# %s %s\n\n", lg.levelsPack, c.version)
+	fmt.Fprintf(&b, "%s %s: %d rows; %d %s entries; %d placement lines. B1 holds %d words, B2 %d.\n\n",
+		lg.freqPack, st.frequencyVersion, st.freqRows, st.wordsIn, lg.wordsPack, len(ps), c.b1, c.b2)
 	b.WriteString("## Placements (levels-placements.tsv)\n\n")
 	fmt.Fprintf(&b, "- placed by hand: %d (A1 %d, A2 %d, B1 %d, B2 %d); kept out of every level: %s\n",
 		st.byHand[0]+st.byHand[1]+st.byHand[2]+st.byHand[3], st.byHand[0], st.byHand[1], st.byHand[2], st.byHand[3], list(st.kept))
-	fmt.Fprintf(&b, "- refused, a Brazilian word or a spelling from before 1990 in pt-words: %s\n", all(st.refusedVariety))
-	fmt.Fprintf(&b, "- refused, a Brazilian word of brazilian.tsv: %s\n", all(st.refusedBrazilian))
-	fmt.Fprintf(&b, "- no word of pt-words: %s\n", all(st.unknown))
+	fmt.Fprintf(&b, "- refused, %s in %s: %s\n", lg.untaughtWord, lg.wordsPack, all(st.refusedVariety))
+	if c.brazilian != "" { // Italian names no list of the other variety's words
+		fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
+	}
+	fmt.Fprintf(&b, "- no word of %s: %s\n", lg.wordsPack, all(st.unknown))
+	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d; its forms with no level: %s\n", filepath.Base(c.keys), st.keyed, all(st.unusedKeys))
 	b.WriteString("\n## Sets (the levels of each set's placed words)\n\n")
 	for _, s := range st.setOrder {
 		var parts []string
@@ -519,13 +591,13 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 		}
 		fmt.Fprintf(&b, "- %s: %d by frequency (ranks %d–%d)\n", levelCodes[i], st.filled[i], st.firstRank[i], st.lastRank[i])
 	}
-	fmt.Fprintf(&b, "- not taught (Brazilian or pre-1990 in pt-words), passed over: %s\n", all(st.passedOver))
+	fmt.Fprintf(&b, "- not taught (%s in %s), passed over: %s\n", lg.notTaught, lg.wordsPack, all(st.passedOver))
 	fmt.Fprintf(&b, "- rude (the card leads with a sense labelled vulgar, offensive or a slur, or every entry's first sense is; only a placement line gives one a level), passed over: %s\n", all(st.rude))
 	for i := 2; i < len(levelCodes); i++ {
 		fmt.Fprintf(&b, "\nThe first %d %s words by frequency, for the teachers' B1/B2 sample (REVIEW.md):\n\n%s\n",
 			len(st.firstFilled[i]), levelCodes[i], strings.Join(st.firstFilled[i], ", "))
 	}
-	b.WriteString("\n## pt-levels\n\n")
+	b.WriteString("\n## " + lg.levelsPack + "\n\n")
 	for i, name := range levelDeckNames {
 		fmt.Fprintf(&b, "- %s: %d\n", name, st.final[i])
 	}

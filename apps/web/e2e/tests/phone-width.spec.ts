@@ -95,7 +95,7 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	// The chromium-de/-es/-hr/-ja/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// The chromium-de/-es/-hr/-ja/-ko/-lt/-ms/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
 	// that language, so a check of an English page cannot pass for it.
 	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
@@ -154,6 +154,8 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/flashcards/shared',
 			// The Anki import (#60).
 			'/flashcards/anki',
+			// Listen hands-free.
+			'/flashcards/listen',
 			'/study',
 			'/study/scheduling',
 			'/study/advanced'
@@ -402,7 +404,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 			}
 		]
 	});
-	await check(page, '/courses');
+	await check(page, '/courses/e2e-zh-course');
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
@@ -820,7 +822,8 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 	await page
 		.getByLabel(msg('journal.photo.choose'))
 		.setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
-	await page.getByRole('radio', { name: msg('journal.photo.engineOffline') }).click();
+	// The learner has no AI key, so offline reading is the only engine: no engine choice is shown.
+	await expect(page.getByRole('radio', { name: msg('journal.photo.engineOffline') })).toHaveCount(0);
 	await expect(page.getByRole('switch', { name: msg('journal.photo.vertical') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
 	// Leave nothing behind for the next test: discard the uploaded draft.

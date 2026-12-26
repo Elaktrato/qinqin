@@ -1,0 +1,2682 @@
+{
+ "version": 1,
+ "language": "lt",
+ "scheme": "lt-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "lt-a1-hello",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Susipažinkime",
+   "paragraphs": [
+    "— Labas! Aš esu Tomas. O kaip tavo vardas?",
+    "— Labas, Tomai! Mano vardas Rūta.",
+    "— Malonu susipažinti. Iš kur tu?",
+    "— Aš iš Kauno. O tu?",
+    "— Aš iš Vilniaus. Ar tu studentė?",
+    "— Taip, aš studijuoju universitete. O tu dirbi?",
+    "— Taip, aš dirbu banke.",
+    "— Labai įdomu! Gal einame išgerti kavos?",
+    "— Gerai, einame!"
+   ],
+   "names": [
+    "Tomas",
+    "Tomai",
+    "Rūta",
+    "Kauno",
+    "Vilniaus"
+   ],
+   "glosses": [
+    {
+     "word": "išgerti",
+     "reading": "",
+     "meaning": "to have (a drink)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Iš kur yra Rūta?",
+     "meaning": "Where is Rūta from?",
+     "options": [
+      {
+       "text": "Iš Kauno.",
+       "meaning": "From Kaunas."
+      },
+      {
+       "text": "Iš Vilniaus.",
+       "meaning": "From Vilnius."
+      },
+      {
+       "text": "Iš Klaipėdos.",
+       "meaning": "From Klaipėda."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kur dirba Tomas?",
+     "meaning": "Where does Tomas work?",
+     "options": [
+      {
+       "text": "Mokykloje.",
+       "meaning": "At a school."
+      },
+      {
+       "text": "Banke.",
+       "meaning": "At a bank."
+      },
+      {
+       "text": "Kavinėje.",
+       "meaning": "At a café."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką jie nori daryti?",
+     "meaning": "What do they want to do?",
+     "options": [
+      {
+       "text": "Eiti į kiną.",
+       "meaning": "Go to the cinema."
+      },
+      {
+       "text": "Valgyti picą.",
+       "meaning": "Eat pizza."
+      },
+      {
+       "text": "Išgerti kavos.",
+       "meaning": "Have a coffee."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-my-day",
+   "level": 0,
+   "kind": "story",
+   "title": "Mano diena",
+   "paragraphs": [
+    "Mano vardas Jonas. Aš gyvenu Klaipėdoje su žmona ir dviem vaikais.",
+    "Kiekvieną rytą aš keliuosi septintą valandą. Aš geriu kavą ir valgau duoną su sūriu. Paskui einu į darbą.",
+    "Aš dirbu mokykloje. Aš esu mokytojas. Darbas prasideda aštuntą valandą.",
+    "Vakare mes visi valgome kartu. Paskui vaikai žaidžia, o aš skaitau knygą. Dešimtą valandą aš einu miegoti."
+   ],
+   "names": [
+    "Jonas",
+    "Klaipėdoje"
+   ],
+   "glosses": [
+    {
+     "word": "keliuosi",
+     "reading": "",
+     "meaning": "I get up"
+    },
+    {
+     "word": "prasideda",
+     "reading": "",
+     "meaning": "begins"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kur gyvena Jonas?",
+     "meaning": "Where does Jonas live?",
+     "options": [
+      {
+       "text": "Klaipėdoje.",
+       "meaning": "In Klaipėda."
+      },
+      {
+       "text": "Vilniuje.",
+       "meaning": "In Vilnius."
+      },
+      {
+       "text": "Kaune.",
+       "meaning": "In Kaunas."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką Jonas valgo rytą?",
+     "meaning": "What does Jonas eat in the morning?",
+     "options": [
+      {
+       "text": "Košę su pienu.",
+       "meaning": "Porridge with milk."
+      },
+      {
+       "text": "Duoną su sūriu.",
+       "meaning": "Bread with cheese."
+      },
+      {
+       "text": "Kiaušinius su duona.",
+       "meaning": "Eggs with bread."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką Jonas daro vakare, kai vaikai žaidžia?",
+     "meaning": "What does Jonas do in the evening while the children play?",
+     "options": [
+      {
+       "text": "Žiūri televizorių.",
+       "meaning": "Watches TV."
+      },
+      {
+       "text": "Gamina vakarienę.",
+       "meaning": "Cooks dinner."
+      },
+      {
+       "text": "Skaito knygą.",
+       "meaning": "Reads a book."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-cafe",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Kavinėje",
+   "paragraphs": [
+    "— Laba diena. Ko norėsite?",
+    "— Laba diena. Vieną kavą su pienu, prašau.",
+    "— Gal norite ir pyrago? Šiandien turime obuolių pyragą.",
+    "— Taip, ačiū. Vieną.",
+    "— Ar valgysite čia?",
+    "— Taip, čia.",
+    "— Prašom. Iš viso penki eurai.",
+    "— Ar galiu mokėti telefonu?",
+    "— Žinoma.",
+    "— Ačiū!"
+   ],
+   "names": [],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Kokios kavos nori žmogus?",
+     "meaning": "What kind of coffee does the person want?",
+     "options": [
+      {
+       "text": "Su pienu.",
+       "meaning": "With milk."
+      },
+      {
+       "text": "Be pieno.",
+       "meaning": "Without milk."
+      },
+      {
+       "text": "Su cukrumi.",
+       "meaning": "With sugar."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Koks pyragas yra šiandien?",
+     "meaning": "What cake is there today?",
+     "options": [
+      {
+       "text": "Šokoladinis.",
+       "meaning": "Chocolate."
+      },
+      {
+       "text": "Obuolių.",
+       "meaning": "Apple."
+      },
+      {
+       "text": "Sūrio.",
+       "meaning": "Cheesecake."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kaip žmogus nori mokėti?",
+     "meaning": "How does the person want to pay?",
+     "options": [
+      {
+       "text": "Grynaisiais.",
+       "meaning": "In cash."
+      },
+      {
+       "text": "Kortele.",
+       "meaning": "By card."
+      },
+      {
+       "text": "Telefonu.",
+       "meaning": "By phone."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-vilnius",
+   "level": 0,
+   "kind": "info",
+   "title": "Vilnius",
+   "paragraphs": [
+    "Vilnius yra Lietuvos sostinė. Tai didžiausias Lietuvos miestas. Čia gyvena apie šešis šimtus tūkstančių žmonių.",
+    "Vilniaus centre yra senasis miestas. Jis labai gražus. Ten yra daug kavinių, restoranų ir mažų parduotuvių.",
+    "Vilniuje yra upė Neris. Vasarą žmonės mėgsta vaikščioti prie upės.",
+    "Vilniuje yra daug universitetų, todėl čia gyvena daug studentų iš viso pasaulio."
+   ],
+   "names": [
+    "Vilnius",
+    "Lietuvos",
+    "Vilniaus",
+    "Vilniuje",
+    "Neris"
+   ],
+   "glosses": [
+    {
+     "word": "sostinė",
+     "reading": "",
+     "meaning": "capital city"
+    },
+    {
+     "word": "pasaulio",
+     "reading": "",
+     "meaning": "of the world"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kas yra Vilnius?",
+     "meaning": "What is Vilnius?",
+     "options": [
+      {
+       "text": "Lietuvos sostinė.",
+       "meaning": "The capital of Lithuania."
+      },
+      {
+       "text": "Mažas miestas prie jūros.",
+       "meaning": "A small town by the sea."
+      },
+      {
+       "text": "Upė Lietuvoje.",
+       "meaning": "A river in Lithuania."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kokia upė yra Vilniuje?",
+     "meaning": "Which river is in Vilnius?",
+     "options": [
+      {
+       "text": "Nemunas.",
+       "meaning": "The Nemunas."
+      },
+      {
+       "text": "Neris.",
+       "meaning": "The Neris."
+      },
+      {
+       "text": "Dunojus.",
+       "meaning": "The Danube."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kodėl Vilniuje gyvena daug studentų?",
+     "meaning": "Why do many students live in Vilnius?",
+     "options": [
+      {
+       "text": "Ten pigu gyventi.",
+       "meaning": "It is cheap to live there."
+      },
+      {
+       "text": "Ten daug kavinių.",
+       "meaning": "There are many cafés there."
+      },
+      {
+       "text": "Ten daug universitetų.",
+       "meaning": "There are many universities there."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-cat",
+   "level": 0,
+   "kind": "story",
+   "title": "Mūsų katė",
+   "paragraphs": [
+    "Mūsų šeimoje yra katė. Jos vardas Murka. Ji yra didelė ir pilka.",
+    "Murka labai mėgsta miegoti. Ji miega ant sofos, ant lovos ir net ant mano knygų!",
+    "Rytais Murka nori valgyti. Ji ateina į virtuvę ir laukia. Mama jai duoda pieno ir mėsos.",
+    "Vakare Murka žaidžia su mano mažu broliu. Mes visi labai mylime Murką."
+   ],
+   "names": [
+    "Murka",
+    "Murką"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Kokia yra Murka?",
+     "meaning": "What is Murka like?",
+     "options": [
+      {
+       "text": "Didelė ir pilka.",
+       "meaning": "Big and grey."
+      },
+      {
+       "text": "Maža ir juoda.",
+       "meaning": "Small and black."
+      },
+      {
+       "text": "Didelė ir balta.",
+       "meaning": "Big and white."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką Murka labai mėgsta?",
+     "meaning": "What does Murka love?",
+     "options": [
+      {
+       "text": "Žaisti lauke.",
+       "meaning": "Playing outside."
+      },
+      {
+       "text": "Miegoti.",
+       "meaning": "Sleeping."
+      },
+      {
+       "text": "Valgyti žuvį.",
+       "meaning": "Eating fish."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Su kuo Murka žaidžia vakare?",
+     "meaning": "Who does Murka play with in the evening?",
+     "options": [
+      {
+       "text": "Su mama.",
+       "meaning": "With mum."
+      },
+      {
+       "text": "Su kitu katinu.",
+       "meaning": "With another cat."
+      },
+      {
+       "text": "Su mažu broliu.",
+       "meaning": "With the little brother."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-sea",
+   "level": 1,
+   "kind": "story",
+   "title": "Savaitgalis prie jūros",
+   "paragraphs": [
+    "Šeštadienį Ieva su draugais važiavo į Palangą. Jie išvažiavo iš Vilniaus anksti ryte traukiniu iki Klaipėdos, o paskui autobusu nuvažiavo į Palangą.",
+    "Oras buvo šiltas ir saulėtas. Visą dieną jie gulėjo paplūdimyje, ėjo maudytis į jūrą ir žaidė su kamuoliu. Vanduo buvo šaltas, bet labai švarus.",
+    "Vakare jie ėjo ilgu tiltu į jūrą ir žiūrėjo į saulėlydį. Ten buvo labai daug žmonių.",
+    "Sekmadienį jie dar aplankė Gintaro muziejų. Ieva nusipirko mamai gražią gintaro apyrankę. Namo jie grįžo pavargę, bet laimingi."
+   ],
+   "names": [
+    "Ieva",
+    "Palangą",
+    "Vilniaus",
+    "Klaipėdos",
+    "Gintaro muziejų"
+   ],
+   "glosses": [
+    {
+     "word": "saulėlydį",
+     "reading": "",
+     "meaning": "sunset"
+    },
+    {
+     "word": "gintaro",
+     "reading": "",
+     "meaning": "amber"
+    },
+    {
+     "word": "apyrankę",
+     "reading": "",
+     "meaning": "bracelet"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kaip jie važiavo iki Klaipėdos?",
+     "meaning": "How did they travel to Klaipėda?",
+     "options": [
+      {
+       "text": "Traukiniu.",
+       "meaning": "By train."
+      },
+      {
+       "text": "Autobusu.",
+       "meaning": "By bus."
+      },
+      {
+       "text": "Automobiliu.",
+       "meaning": "By car."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Koks buvo vanduo jūroje?",
+     "meaning": "What was the sea water like?",
+     "options": [
+      {
+       "text": "Šiltas, bet purvinas.",
+       "meaning": "Warm but dirty."
+      },
+      {
+       "text": "Šaltas, bet švarus.",
+       "meaning": "Cold but clean."
+      },
+      {
+       "text": "Šaltas ir purvinas.",
+       "meaning": "Cold and dirty."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką Ieva nusipirko mamai?",
+     "meaning": "What did Ieva buy for her mum?",
+     "options": [
+      {
+       "text": "Gintaro auskarus.",
+       "meaning": "Amber earrings."
+      },
+      {
+       "text": "Gintaro žiedą.",
+       "meaning": "An amber ring."
+      },
+      {
+       "text": "Gintaro apyrankę.",
+       "meaning": "An amber bracelet."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-jonines",
+   "level": 1,
+   "kind": "info",
+   "title": "Joninės",
+   "paragraphs": [
+    "Birželio dvidešimt trečios dienos vakarą lietuviai švenčia Jonines. Tai vasaros šventė, kai naktis labai trumpa.",
+    "Žmonės važiuoja į kaimą arba prie ežero. Merginos daro vainikus iš gėlių, o vakare visi kartu sėdi prie didelės ugnies.",
+    "Sakoma, kad šią naktį reikia ieškoti paparčio žiedo. Kas jį ras, bus laimingas ir turtingas. Bet tai tik pasaka!",
+    "Jaunimas šoka ir dainuoja dainas iki ryto. Lietuviai labai mėgsta šią šventę."
+   ],
+   "names": [
+    "Jonines"
+   ],
+   "glosses": [
+    {
+     "word": "vainikus",
+     "reading": "",
+     "meaning": "wreaths"
+    },
+    {
+     "word": "paparčio",
+     "reading": "",
+     "meaning": "fern"
+    },
+    {
+     "word": "žiedo",
+     "reading": "",
+     "meaning": "flower, blossom"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kada lietuviai švenčia Jonines?",
+     "meaning": "When do Lithuanians celebrate Joninės?",
+     "options": [
+      {
+       "text": "Birželio dvidešimt trečios dienos vakarą.",
+       "meaning": "On the evening of the twenty-third of June."
+      },
+      {
+       "text": "Liepos dvidešimt trečios dienos vakarą.",
+       "meaning": "On the evening of the twenty-third of July."
+      },
+      {
+       "text": "Gegužės dvidešimt trečios dienos vakarą.",
+       "meaning": "On the evening of the twenty-third of May."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką daro merginos?",
+     "meaning": "What do the girls do?",
+     "options": [
+      {
+       "text": "Kepa pyragus.",
+       "meaning": "They bake cakes."
+      },
+      {
+       "text": "Daro vainikus iš gėlių.",
+       "meaning": "They make flower wreaths."
+      },
+      {
+       "text": "Plaukia per ežerą.",
+       "meaning": "They swim across the lake."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kas bus laimingas ir turtingas?",
+     "meaning": "Who will be happy and rich?",
+     "options": [
+      {
+       "text": "Kas ilgiausiai šoks.",
+       "meaning": "Whoever dances the longest."
+      },
+      {
+       "text": "Kas pirmas išsimaudys ežere.",
+       "meaning": "Whoever swims in the lake first."
+      },
+      {
+       "text": "Kas ras paparčio žiedą.",
+       "meaning": "Whoever finds the fern flower."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-jacket",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Drabužių parduotuvėje",
+   "paragraphs": [
+    "— Laba diena. Ar galiu jums padėti?",
+    "— Laba diena. Noriu nusipirkti šiltą striukę žiemai.",
+    "— Koks jūsų dydis?",
+    "— Mano dydis keturiasdešimt.",
+    "— Štai ši striukė labai šilta. Kokios spalvos norėtumėte?",
+    "— Gal mėlynos arba juodos.",
+    "— Štai mėlyna.",
+    "— Ačiū. Truputį per didelė. Ar turite mažesnę?",
+    "— Taip, štai mažesnė.",
+    "— Ši tinka. Kiek ji kainuoja?",
+    "— Aštuoniasdešimt eurų, bet šią savaitę yra nuolaida.",
+    "— Puiku! Imsiu."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "nuolaida",
+     "reading": "",
+     "meaning": "discount, sale"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Ko nori žmogus?",
+     "meaning": "What does the customer want?",
+     "options": [
+      {
+       "text": "Šiltos striukės žiemai.",
+       "meaning": "A warm winter jacket."
+      },
+      {
+       "text": "Lengvos striukės vasarai.",
+       "meaning": "A light summer jacket."
+      },
+      {
+       "text": "Šiltų batų žiemai.",
+       "meaning": "Warm winter boots."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kokios spalvos striukę pasimatuoja žmogus?",
+     "meaning": "What colour jacket does the customer try on?",
+     "options": [
+      {
+       "text": "Juodą.",
+       "meaning": "Black."
+      },
+      {
+       "text": "Mėlyną.",
+       "meaning": "Blue."
+      },
+      {
+       "text": "Pilką.",
+       "meaning": "Grey."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kas negerai su pirmąja striuke?",
+     "meaning": "What is wrong with the first jacket?",
+     "options": [
+      {
+       "text": "Ji per maža.",
+       "meaning": "It is too small."
+      },
+      {
+       "text": "Ji per brangi.",
+       "meaning": "It is too expensive."
+      },
+      {
+       "text": "Ji per didelė.",
+       "meaning": "It is too big."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-grandma",
+   "level": 1,
+   "kind": "story",
+   "title": "Pas močiutę",
+   "paragraphs": [
+    "Kai Lukas buvo mažas, kiekvieną vasarą jis gyvendavo pas močiutę kaime. Močiutės namas stovėjo prie miško, netoli mažo ežero.",
+    "Rytais Lukas padėdavo močiutei: nešdavo vandenį ir dirbdavo sode. Po pietų jis su kaimo vaikais eidavo maudytis į ežerą.",
+    "Močiutė gamino labai skanius cepelinus ir šaltibarščius. Vakarais ji pasakojo senas pasakas, o Lukas greitai užmigdavo.",
+    "Dabar Lukui trisdešimt metų, ir jis gyvena mieste. Bet kiekvieną vasarą jis su savo vaikais vis tiek važiuoja į tą kaimą."
+   ],
+   "names": [
+    "Lukas",
+    "Lukui"
+   ],
+   "glosses": [
+    {
+     "word": "cepelinus",
+     "reading": "",
+     "meaning": "cepelinai: big potato dumplings with meat"
+    },
+    {
+     "word": "šaltibarščius",
+     "reading": "",
+     "meaning": "cold pink beetroot soup"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kur stovėjo močiutės namas?",
+     "meaning": "Where did grandma's house stand?",
+     "options": [
+      {
+       "text": "Prie miško.",
+       "meaning": "By a forest."
+      },
+      {
+       "text": "Prie jūros.",
+       "meaning": "By the sea."
+      },
+      {
+       "text": "Miesto centre.",
+       "meaning": "In the town centre."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką Lukas veikdavo po pietų?",
+     "meaning": "What did Lukas do in the afternoons?",
+     "options": [
+      {
+       "text": "Dirbdavo sode.",
+       "meaning": "Worked in the garden."
+      },
+      {
+       "text": "Maudydavosi ežere.",
+       "meaning": "Swam in the lake."
+      },
+      {
+       "text": "Skaitydavo knygas.",
+       "meaning": "Read books."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką Lukas daro dabar kiekvieną vasarą?",
+     "meaning": "What does Lukas do every summer now?",
+     "options": [
+      {
+       "text": "Važiuoja prie jūros.",
+       "meaning": "Goes to the seaside."
+      },
+      {
+       "text": "Lieka mieste.",
+       "meaning": "Stays in the city."
+      },
+      {
+       "text": "Važiuoja į kaimą su vaikais.",
+       "meaning": "Goes to the village with his children."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-library",
+   "level": 1,
+   "kind": "story",
+   "title": "Nauja biblioteka",
+   "paragraphs": [
+    "Mūsų mieste neseniai atidarė naują biblioteką. Anksčiau biblioteka buvo mažame sename name, o dabar ji yra dideliame šviesiame pastate prie parko.",
+    "Šeštadienį mes su broliu ėjome jos pažiūrėti. Pirmame aukšte yra kavinė ir didelė salė vaikams. Ten vaikai gali skaityti, piešti ir žaisti.",
+    "Antrame aukšte yra daug knygų ir patogių kėdžių. Pro langus matyti visas parkas.",
+    "Aš pasiėmiau dvi knygas, o brolis – tris. Moteris bibliotekoje pasakė, kad knygas reikia atnešti atgal per mėnesį. Kitą savaitę vėl ten eisime."
+   ],
+   "names": [],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Kur dabar yra biblioteka?",
+     "meaning": "Where is the library now?",
+     "options": [
+      {
+       "text": "Prie parko.",
+       "meaning": "By the park."
+      },
+      {
+       "text": "Prie upės.",
+       "meaning": "By the river."
+      },
+      {
+       "text": "Prie mokyklos.",
+       "meaning": "By the school."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kas yra pirmame aukšte?",
+     "meaning": "What is on the ground floor?",
+     "options": [
+      {
+       "text": "Knygos ir kėdės.",
+       "meaning": "Books and chairs."
+      },
+      {
+       "text": "Kavinė ir salė vaikams.",
+       "meaning": "A café and a children's room."
+      },
+      {
+       "text": "Kompiuteriai ir stalai.",
+       "meaning": "Computers and tables."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Per kiek laiko reikia atnešti knygas?",
+     "meaning": "Within how long must the books be returned?",
+     "options": [
+      {
+       "text": "Per savaitę.",
+       "meaning": "Within a week."
+      },
+      {
+       "text": "Per dvi savaites.",
+       "meaning": "Within two weeks."
+      },
+      {
+       "text": "Per mėnesį.",
+       "meaning": "Within a month."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-trakai",
+   "level": 1,
+   "kind": "story",
+   "title": "Diena Trakuose",
+   "chapters": [
+    {
+     "title": "Kelionė traukiniu",
+     "paragraphs": [
+      "Marta ir Emilis gyvena Vilniuje. Jie studijuoja universitete. Vieną šeštadienį jie nusprendė važiuoti į Trakus.",
+      "Trakai yra mažas miestas netoli Vilniaus. Traukiniu ten važiuoti tik pusvalandį. Bilietas pigus.",
+      "Ryte oras buvo gražus ir šiltas. Traukinyje buvo daug žmonių: šeimos su vaikais ir studentai.",
+      "— Ar tu jau buvai Trakuose? — paklausė Emilis.",
+      "— Taip, bet seniai, kai buvau maža, — atsakė Marta. — Prisimenu tik pilį ir ežerą."
+     ],
+     "glosses": [
+      {
+       "word": "pilį",
+       "reading": "pilis",
+       "meaning": "castle"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kaip Marta ir Emilis važiavo į Trakus?",
+       "meaning": "How did Marta and Emilis travel to Trakai?",
+       "options": [
+        {
+         "text": "Traukiniu.",
+         "meaning": "By train."
+        },
+        {
+         "text": "Autobusu.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "Dviračiais.",
+         "meaning": "By bike."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kiek laiko važiuoti traukiniu į Trakus?",
+       "meaning": "How long does the train ride to Trakai take?",
+       "options": [
+        {
+         "text": "Valandą.",
+         "meaning": "An hour."
+        },
+        {
+         "text": "Pusvalandį.",
+         "meaning": "Half an hour."
+        },
+        {
+         "text": "Dvi valandas.",
+         "meaning": "Two hours."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką Marta prisimena apie Trakus?",
+       "meaning": "What does Marta remember about Trakai?",
+       "options": [
+        {
+         "text": "Kavinę ir parką.",
+         "meaning": "A café and a park."
+        },
+        {
+         "text": "Muziejų ir bažnyčią.",
+         "meaning": "A museum and a church."
+        },
+        {
+         "text": "Pilį ir ežerą.",
+         "meaning": "The castle and the lake."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Pilis ant salos",
+     "paragraphs": [
+      "Iš stoties jie ėjo pėsčiomis apie pusvalandį. Gatvės buvo ramios, o prie jų stovėjo maži mediniai namai.",
+      "Pagaliau jie pamatė ežerą. Jis buvo didelis ir mėlynas. Saloje ežero viduryje stovėjo raudona pilis.",
+      "— Kokia graži! — pasakė Marta.",
+      "Į salą jie ėjo ilgu mediniu tiltu. Pilyje yra muziejus. Ten jie pamatė senus ginklus, pinigus ir drabužius. Emilis skaitė apie didįjį kunigaikštį Vytautą, kuris čia gyveno prieš šešis šimtus metų."
+     ],
+     "glosses": [
+      {
+       "word": "pilis",
+       "reading": "pilis",
+       "meaning": "castle"
+      },
+      {
+       "word": "tiltu",
+       "reading": "tiltas",
+       "meaning": "bridge"
+      },
+      {
+       "word": "ginklus",
+       "reading": "ginklas",
+       "meaning": "weapon"
+      },
+      {
+       "word": "kunigaikštį",
+       "reading": "kunigaikštis",
+       "meaning": "duke, ruler (didysis kunigaikštis: grand duke)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kokia buvo pilis?",
+       "meaning": "What was the castle like?",
+       "options": [
+        {
+         "text": "Raudona.",
+         "meaning": "Red."
+        },
+        {
+         "text": "Balta.",
+         "meaning": "White."
+        },
+        {
+         "text": "Pilka.",
+         "meaning": "Grey."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kaip jie keliavo į salą?",
+       "meaning": "How did they get to the island?",
+       "options": [
+        {
+         "text": "Plaukė valtimi.",
+         "meaning": "They went by boat."
+        },
+        {
+         "text": "Ėjo tiltu.",
+         "meaning": "They walked over a bridge."
+        },
+        {
+         "text": "Važiavo autobusu.",
+         "meaning": "They went by bus."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kas gyveno pilyje?",
+       "meaning": "Who lived in the castle?",
+       "options": [
+        {
+         "text": "Karaimai.",
+         "meaning": "The Karaim people."
+        },
+        {
+         "text": "Studentai.",
+         "meaning": "Students."
+        },
+        {
+         "text": "Kunigaikštis Vytautas.",
+         "meaning": "Grand Duke Vytautas."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Kibinai",
+     "paragraphs": [
+      "Po muziejaus jie buvo labai alkani. Marta žinojo gerą vietą.",
+      "— Trakuose būtina paragauti kibinų, — pasakė ji.",
+      "Kibinai yra maži pyragėliai su mėsa. Tai karaimų maistas. Karaimai yra maža tauta, kuri Trakuose gyvena jau daugiau kaip šešis šimtus metų.",
+      "Kavinėje jiems atnešė keturis kibinus ir arbatos. Kibinai buvo karšti ir labai skanūs.",
+      "— Aš galiu suvalgyti dar du, — pasakė Emilis.",
+      "— Ir aš, — pasakė Marta ir pradėjo juoktis."
+     ],
+     "glosses": [
+      {
+       "word": "pyragėliai",
+       "reading": "pyragėlis",
+       "meaning": "small pie"
+      },
+      {
+       "word": "tauta",
+       "reading": "tauta",
+       "meaning": "people, nation"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kas yra kibinai?",
+       "meaning": "What are kibinai?",
+       "options": [
+        {
+         "text": "Maži pyragėliai su mėsa.",
+         "meaning": "Small pastries with meat."
+        },
+        {
+         "text": "Maži sausainiai su medumi.",
+         "meaning": "Small biscuits with honey."
+        },
+        {
+         "text": "Maži blynai su uogomis.",
+         "meaning": "Small pancakes with berries."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Ką jie gėrė su kibinais?",
+       "meaning": "What did they drink with the kibinai?",
+       "options": [
+        {
+         "text": "Kavą.",
+         "meaning": "Coffee."
+        },
+        {
+         "text": "Arbatą.",
+         "meaning": "Tea."
+        },
+        {
+         "text": "Sultis.",
+         "meaning": "Juice."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kiek kibinų jiems atnešė?",
+       "meaning": "How many kibinai were they brought?",
+       "options": [
+        {
+         "text": "Du.",
+         "meaning": "Two."
+        },
+        {
+         "text": "Šešis.",
+         "meaning": "Six."
+        },
+        {
+         "text": "Keturis.",
+         "meaning": "Four."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Valtis",
+     "paragraphs": [
+      "Po pietų jie sėdo į valtį. Emilis irklavo, o Marta sėdėjo ir žiūrėjo į vandenį.",
+      "Ežeras buvo ramus. Aplink buvo žali miškai ir maži namai. Iš valties pilis atrodė dar gražesnė.",
+      "Staiga pradėjo pūsti vėjas ir ežere buvo bangų. Emilis norėjo plaukti greičiau, bet valtis plaukė į kitą pusę.",
+      "— Gal aš pabandysiu? — paklausė Marta.",
+      "Marta irklavo lėtai ir ramiai. Po dešimties minučių jie buvo prie kranto.",
+      "— Kur tu išmokai? — paklausė Emilis.",
+      "— Mano tėtis turi valtį, — atsakė Marta."
+     ],
+     "glosses": [
+      {
+       "word": "irklavo",
+       "reading": "irkluoti",
+       "meaning": "to row"
+      },
+      {
+       "word": "bangų",
+       "reading": "banga",
+       "meaning": "wave"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kas atsitiko ežere?",
+       "meaning": "What happened on the lake?",
+       "options": [
+        {
+         "text": "Pradėjo pūsti vėjas.",
+         "meaning": "The wind started to blow."
+        },
+        {
+         "text": "Pradėjo lyti.",
+         "meaning": "It started to rain."
+        },
+        {
+         "text": "Valtis sulūžo.",
+         "meaning": "The boat broke."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kas irklavo iki kranto?",
+       "meaning": "Who rowed to the shore?",
+       "options": [
+        {
+         "text": "Emilis.",
+         "meaning": "Emilis."
+        },
+        {
+         "text": "Marta.",
+         "meaning": "Marta."
+        },
+        {
+         "text": "Kitas žmogus.",
+         "meaning": "Someone else."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kodėl Marta moka irkluoti?",
+       "meaning": "Why can Marta row?",
+       "options": [
+        {
+         "text": "Ji mokėsi mokykloje.",
+         "meaning": "She learned at school."
+        },
+        {
+         "text": "Ji mokėsi universitete.",
+         "meaning": "She learned at university."
+        },
+        {
+         "text": "Jos tėtis turi valtį.",
+         "meaning": "Her dad has a boat."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Grįžimas namo",
+     "paragraphs": [
+      "Prieš traukinį jie dar kartą nuėjo prie pilies. Buvo vakaras ir ežeras buvo oranžinis.",
+      "Jie sėdo ant suolo ir ilgai žiūrėjo į vandenį. Buvo tylu ir gera.",
+      "Traukinyje į Vilnių Marta miegojo, o Emilis žiūrėjo pro langą.",
+      "— Kitą savaitgalį vėl kur nors važiuojam? — paklausė jis, kai Marta pabudo.",
+      "— Būtinai, — atsakė ji. — Bet aš irkluosiu."
+     ],
+     "glosses": [
+      {
+       "word": "pilies",
+       "reading": "pilis",
+       "meaning": "castle"
+      },
+      {
+       "word": "suolo",
+       "reading": "suolas",
+       "meaning": "bench"
+      },
+      {
+       "word": "irkluosiu",
+       "reading": "irkluoti",
+       "meaning": "to row"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Koks buvo ežeras vakare?",
+       "meaning": "What was the lake like in the evening?",
+       "options": [
+        {
+         "text": "Oranžinis.",
+         "meaning": "Orange."
+        },
+        {
+         "text": "Juodas.",
+         "meaning": "Black."
+        },
+        {
+         "text": "Žalias.",
+         "meaning": "Green."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Ką Marta darė traukinyje į Vilnių?",
+       "meaning": "What did Marta do on the train back to Vilnius?",
+       "options": [
+        {
+         "text": "Skaitė knygą.",
+         "meaning": "Read a book."
+        },
+        {
+         "text": "Miegojo.",
+         "meaning": "Slept."
+        },
+        {
+         "text": "Žiūrėjo pro langą.",
+         "meaning": "Looked out of the window."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką Marta nori daryti kitą kartą?",
+       "meaning": "What does Marta want to do next time?",
+       "options": [
+        {
+         "text": "Važiuoti autobusu.",
+         "meaning": "Go by bus."
+        },
+        {
+         "text": "Likti namie.",
+         "meaning": "Stay at home."
+        },
+        {
+         "text": "Pati irkluoti.",
+         "meaning": "Row herself."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Karaimai",
+    "Trakuose",
+    "Vilniaus",
+    "Vilniuje",
+    "Kibinai",
+    "Vytautą",
+    "karaimų",
+    "kibinus",
+    "Emilis",
+    "Trakai",
+    "Trakus",
+    "Vilnių",
+    "kibinų",
+    "Marta"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "lt-b1-basketball",
+   "level": 2,
+   "kind": "info",
+   "title": "Krepšinis",
+   "paragraphs": [
+    "Sakoma, kad krepšinis Lietuvoje yra antroji religija. Šalyje gyvena mažiau nei trys milijonai žmonių, tačiau Lietuvos komanda laimėjo ne vieną medalį svarbiose pasaulio varžybose.",
+    "Meilė krepšiniui prasidėjo dar prieš karą, kai Lietuvos komanda du kartus iš eilės tapo geriausia Europoje. Vėliau, kai Lietuvą valdė Sovietų Sąjunga, Kauno komandos pergalės prieš Maskvos komandas buvo daugiau nei sportas: jos žmonėms davė vilties.",
+    "Šiandien beveik kiekviename kieme galima pamatyti krepšinio lanką. Kai vyksta svarbios rungtynės, gatvės būna tuščios, o žmonės susirenka prie televizorių namuose ir baruose.",
+    "Daug lietuvių žaidžia geriausiose pasaulio komandose, ir ne vienas vaikas svajoja tapti garsiu krepšininku."
+   ],
+   "names": [
+    "Lietuvoje",
+    "Lietuvos",
+    "Europoje",
+    "Lietuvą",
+    "Sovietų Sąjunga",
+    "Kauno",
+    "Maskvos"
+   ],
+   "glosses": [
+    {
+     "word": "lanką",
+     "reading": "",
+     "meaning": "hoop"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kaip kartais vadinamas krepšinis Lietuvoje?",
+     "meaning": "What is basketball sometimes called in Lithuania?",
+     "options": [
+      {
+       "text": "Antroji religija.",
+       "meaning": "The second religion."
+      },
+      {
+       "text": "Nacionalinė šventė.",
+       "meaning": "A national holiday."
+      },
+      {
+       "text": "Vaikų žaidimas.",
+       "meaning": "A children's game."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką davė Kauno komandos pergalės prieš Maskvą?",
+     "meaning": "What did the Kaunas team's wins over Moscow give people?",
+     "options": [
+      {
+       "text": "Daug pinigų.",
+       "meaning": "A lot of money."
+      },
+      {
+       "text": "Vilties.",
+       "meaning": "Hope."
+      },
+      {
+       "text": "Naujų stadionų.",
+       "meaning": "New stadiums."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kas vyksta per svarbias rungtynes?",
+     "meaning": "What happens during important matches?",
+     "options": [
+      {
+       "text": "Parduotuvės būna pilnos.",
+       "meaning": "The shops are full."
+      },
+      {
+       "text": "Žmonės eina į stadioną.",
+       "meaning": "People go to the stadium."
+      },
+      {
+       "text": "Gatvės būna tuščios.",
+       "meaning": "The streets are empty."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-new-job",
+   "level": 2,
+   "kind": "story",
+   "title": "Pirmoji savaitė naujame darbe",
+   "paragraphs": [
+    "Agnė visada svajojo dirbti su gyvūnais. Kai ji baigė universitetą Kaune, ji ilgai ieškojo darbo, kol pagaliau gavo pasiūlymą iš mažos gyvūnų ligoninės Šiauliuose.",
+    "Pirmoji savaitė buvo sunkesnė, nei ji tikėjosi. Pirmą dieną atvežė šunį, kuriam automobilis sulaužė koją, ir Agnei teko padėti kitai gydytojai per operaciją. Ji labai bijojo, bet stengėsi būti rami.",
+    "Kitomis dienomis buvo ramiau. Agnė suprato, kad kalbėtis su gyvūnų šeimininkais yra ne mažiau svarbu nei gydyti gyvūnus.",
+    "Penktadienį šuo jau galėjo vaikščioti. Jo šeimininkė atnešė didelį tortą visai ligoninei. Tą vakarą Agnė grįžo namo pavargusi, bet ji žinojo, kad pasirinko tinkamą profesiją."
+   ],
+   "names": [
+    "Agnė",
+    "Agnei",
+    "Kaune",
+    "Šiauliuose"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Kur Agnė gavo darbą?",
+     "meaning": "Where did Agnė get a job?",
+     "options": [
+      {
+       "text": "Gyvūnų ligoninėje Šiauliuose.",
+       "meaning": "At an animal hospital in Šiauliai."
+      },
+      {
+       "text": "Gyvūnų ligoninėje Kaune.",
+       "meaning": "At an animal hospital in Kaunas."
+      },
+      {
+       "text": "Zoologijos sode Vilniuje.",
+       "meaning": "At the zoo in Vilnius."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ką atvežė pirmą dieną?",
+     "meaning": "What was brought in on the first day?",
+     "options": [
+      {
+       "text": "Sergančią katę.",
+       "meaning": "A sick cat."
+      },
+      {
+       "text": "Šunį su sulaužyta koja.",
+       "meaning": "A dog with a broken leg."
+      },
+      {
+       "text": "Mažą paukštį.",
+       "meaning": "A small bird."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką atnešė šuns šeimininkė penktadienį?",
+     "meaning": "What did the dog's owner bring on Friday?",
+     "options": [
+      {
+       "text": "Gėlių puokštę.",
+       "meaning": "A bunch of flowers."
+      },
+      {
+       "text": "Butelį šampano.",
+       "meaning": "A bottle of champagne."
+      },
+      {
+       "text": "Didelį tortą.",
+       "meaning": "A big cake."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-kaziukas",
+   "level": 2,
+   "kind": "info",
+   "title": "Kaziuko mugė",
+   "paragraphs": [
+    "Kiekvienais metais kovo pradžioje Vilniuje vyksta Kaziuko mugė, viena seniausių ir didžiausių Lietuvos mugių. Ji turi daugiau nei keturių šimtų metų istoriją.",
+    "Į mugę atvažiuoja žmonės iš visos Lietuvos ir kitų šalių. Jie parduoda medinius šaukštus, indus, krepšius, drabužius ir daug kitų rankų darbo daiktų.",
+    "Svarbiausias mugės simbolis yra verba. Tai iš sausų gėlių ir žolių padaryta puokštė, kurią žmonės perka ir laiko namuose visus metus. Taip pat būtina paragauti riestainių ir medaus.",
+    "Mugė vyksta kelias dienas. Kol ji vyksta, senamiesčio gatvės būna pilnos žmonių nuo ryto iki vakaro."
+   ],
+   "names": [
+    "Vilniuje",
+    "Kaziuko",
+    "Lietuvos"
+   ],
+   "glosses": [
+    {
+     "word": "verba",
+     "reading": "",
+     "meaning": "Easter palm (dried-flower bouquet)"
+    },
+    {
+     "word": "puokštė",
+     "reading": "",
+     "meaning": "bouquet"
+    },
+    {
+     "word": "riestainių",
+     "reading": "",
+     "meaning": "ring-shaped rolls"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kada vyksta Kaziuko mugė?",
+     "meaning": "When is the Kaziukas fair?",
+     "options": [
+      {
+       "text": "Kovo pradžioje.",
+       "meaning": "In early March."
+      },
+      {
+       "text": "Gruodžio pradžioje.",
+       "meaning": "In early December."
+      },
+      {
+       "text": "Birželio pabaigoje.",
+       "meaning": "In late June."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kas yra verba?",
+     "meaning": "What is a verba?",
+     "options": [
+      {
+       "text": "Medinis šaukštas.",
+       "meaning": "A wooden spoon."
+      },
+      {
+       "text": "Puokštė iš sausų gėlių ir žolių.",
+       "meaning": "A bouquet of dried flowers and grasses."
+      },
+      {
+       "text": "Riestainis su medumi.",
+       "meaning": "A bread ring with honey."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kiek laiko žmonės laiko verbą namuose?",
+     "meaning": "How long do people keep a verba at home?",
+     "options": [
+      {
+       "text": "Vieną savaitę.",
+       "meaning": "One week."
+      },
+      {
+       "text": "Vieną mėnesį.",
+       "meaning": "One month."
+      },
+      {
+       "text": "Visus metus.",
+       "meaning": "The whole year."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-doctor",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Pas gydytoją",
+   "paragraphs": [
+    "— Laba diena, prašom sėstis. Kas jums negerai?",
+    "— Laba diena, daktare. Jau kelias savaites blogai miegu ir dažnai skauda galvą.",
+    "— Ar pastaruoju metu turėjote daug streso?",
+    "— Taip, darbe daug naujų dalykų. Dažnai dirbu iki vėlaus vakaro ir valgau prie kompiuterio.",
+    "— Suprantu. O ar daug judate?",
+    "— Anksčiau bėgdavau, bet dabar man trūksta laiko.",
+    "— Pirmiausia patikrinsiu jūsų kraujo spaudimą. Jis truputį per aukštas. Patarčiau kasdien bent pusvalandį pasivaikščioti ir vakare mažiau žiūrėti į ekraną.",
+    "— O vaistų reikės?",
+    "— Kol kas ne. Bet jei po mėnesio vis dar bus blogai, padarysime kraujo tyrimus.",
+    "— Gerai, pabandysiu. Ačiū, daktare."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "pastaruoju metu",
+     "reading": "",
+     "meaning": "lately"
+    },
+    {
+     "word": "spaudimą",
+     "reading": "",
+     "meaning": "pressure (kraujo spaudimas: blood pressure)"
+    },
+    {
+     "word": "tyrimus",
+     "reading": "",
+     "meaning": "tests"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kuo skundžiasi žmogus?",
+     "meaning": "What is the patient's complaint?",
+     "options": [
+      {
+       "text": "Blogai miega ir skauda galvą.",
+       "meaning": "Sleeping badly and headaches."
+      },
+      {
+       "text": "Skauda pilvą ir nėra apetito.",
+       "meaning": "Stomach ache and no appetite."
+      },
+      {
+       "text": "Skauda nugarą ir kojas.",
+       "meaning": "Back and leg pain."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kas buvo patikrinta?",
+     "meaning": "What was checked?",
+     "options": [
+      {
+       "text": "Širdis.",
+       "meaning": "The heart."
+      },
+      {
+       "text": "Kraujo spaudimas.",
+       "meaning": "The blood pressure."
+      },
+      {
+       "text": "Akys.",
+       "meaning": "The eyes."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ką patarta daryti?",
+     "meaning": "What was the advice?",
+     "options": [
+      {
+       "text": "Gerti vaistus ir daugiau miegoti dieną.",
+       "meaning": "Take medicine and sleep more during the day."
+      },
+      {
+       "text": "Daugiau dirbti iš namų ir mažiau sportuoti.",
+       "meaning": "Work from home more and exercise less."
+      },
+      {
+       "text": "Kasdien pasivaikščioti ir mažiau žiūrėti į ekraną.",
+       "meaning": "Walk every day and look at screens less."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-spit",
+   "level": 2,
+   "kind": "info",
+   "title": "Kuršių nerija",
+   "paragraphs": [
+    "Kuršių nerija yra siaura žemės juosta tarp Baltijos jūros ir Kuršių marių. Jos ilgis beveik šimtas kilometrų, o jos pietų dalis priklauso Rusijai.",
+    "Čia yra labai aukštos kopos, kurios juda. Prieš kelis šimtus metų žmonės naudojo daug medžių, ir miškai beveik dingo. Tada vėjas pradėjo nešti smėlį, ir po smėliu dingo net keli kaimai. Tik devynioliktame amžiuje žmonės pradėjo sodinti medžius, kad smėlis liktų vietoje.",
+    "Šiandien Kuršių nerija yra nacionalinis parkas ir pasaulio paveldo dalis. Vasarą čia atvažiuoja tūkstančiai žmonių, kurie mėgsta ramius paplūdimius, miškus ir mažus medinius namus Nidoje.",
+    "Lankytojai turi laikytis taisyklių: vaikščioti galima tik takais, nes augalai, kurie laiko smėlį, labai silpni."
+   ],
+   "names": [
+    "Kuršių nerija",
+    "Kuršių marių",
+    "Baltijos",
+    "Rusijai",
+    "Nidoje"
+   ],
+   "glosses": [
+    {
+     "word": "juosta",
+     "reading": "",
+     "meaning": "strip"
+    },
+    {
+     "word": "kopos",
+     "reading": "",
+     "meaning": "dunes"
+    },
+    {
+     "word": "paveldo",
+     "reading": "",
+     "meaning": "heritage"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kur yra Kuršių nerija?",
+     "meaning": "Where is the Curonian Spit?",
+     "options": [
+      {
+       "text": "Tarp Baltijos jūros ir Kuršių marių.",
+       "meaning": "Between the Baltic Sea and the Curonian Lagoon."
+      },
+      {
+       "text": "Tarp Vilniaus ir Kauno.",
+       "meaning": "Between Vilnius and Kaunas."
+      },
+      {
+       "text": "Tarp Nemuno ir Neries.",
+       "meaning": "Between the Nemunas and the Neris."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kodėl dingo keli kaimai?",
+     "meaning": "Why did several villages disappear?",
+     "options": [
+      {
+       "text": "Juos užliejo jūra.",
+       "meaning": "The sea flooded them."
+      },
+      {
+       "text": "Juos uždengė smėlis.",
+       "meaning": "Sand covered them."
+      },
+      {
+       "text": "Žmonės išvažiavo į miestą.",
+       "meaning": "People left for the city."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kodėl galima vaikščioti tik takais?",
+     "meaning": "Why may you walk only on the paths?",
+     "options": [
+      {
+       "text": "Miške gyvena laukiniai gyvūnai.",
+       "meaning": "Wild animals live in the forest."
+      },
+      {
+       "text": "Kopos yra privačios.",
+       "meaning": "The dunes are private."
+      },
+      {
+       "text": "Augalai ten labai silpni.",
+       "meaning": "The plants there are very fragile."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-kucios",
+   "level": 2,
+   "kind": "story",
+   "title": "Kūčių vakaras",
+   "chapters": [
+    {
+     "title": "Kvietimas",
+     "paragraphs": [
+      "Sofi yra prancūzė. Jau dvejus metus ji dirba Kaune ir mokosi lietuvių kalbos. Jos draugas Jonas yra lietuvis.",
+      "Gruodžio pradžioje Jonas jai pasakė: „Mano tėvai kviečia tave pas mus į kaimą per Kūčias.“",
+      "— Kas yra Kūčios? — paklausė Sofi.",
+      "— Tai vakaras prieš Kalėdas, gruodžio dvidešimt ketvirtąją, — paaiškino Jonas. — Lietuvoje tai ypatingas vakaras, svarbiausias metų vakaras. Tą vakarą kartu būna visi artimi žmonės. Bet yra viena taisyklė: tą vakarą valgome tik žuvį, grybus ir daržoves, be mėsos ir be pieno.",
+      "— Be mėsos? O Prancūzijoje per Kalėdas valgome ypač daug mėsos, — pasakė Sofi.",
+      "— Netrukus pamatysi, — šypsojosi Jonas. — Būsi soti."
+     ],
+     "glosses": [
+      {
+       "word": "taisyklė",
+       "reading": "taisyklė",
+       "meaning": "rule"
+      },
+      {
+       "word": "soti",
+       "reading": "sotus",
+       "meaning": "full (after eating)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Iš kur yra Sofi?",
+       "meaning": "Where is Sofi from?",
+       "options": [
+        {
+         "text": "Iš Prancūzijos.",
+         "meaning": "From France."
+        },
+        {
+         "text": "Iš Ispanijos.",
+         "meaning": "From Spain."
+        },
+        {
+         "text": "Iš Italijos.",
+         "meaning": "From Italy."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kas yra Kūčios?",
+       "meaning": "What is Kūčios?",
+       "options": [
+        {
+         "text": "Kalėdų rytas.",
+         "meaning": "Christmas morning."
+        },
+        {
+         "text": "Vakaras prieš Kalėdas.",
+         "meaning": "The evening before Christmas."
+        },
+        {
+         "text": "Naujųjų metų naktis.",
+         "meaning": "New Year's Eve."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ko nevalgo per Kūčias?",
+       "meaning": "What is not eaten at Kūčios?",
+       "options": [
+        {
+         "text": "Žuvies ir grybų.",
+         "meaning": "Fish and mushrooms."
+        },
+        {
+         "text": "Daržovių ir duonos.",
+         "meaning": "Vegetables and bread."
+        },
+        {
+         "text": "Mėsos ir pieno.",
+         "meaning": "Meat and milk."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Dvylika patiekalų",
+     "paragraphs": [
+      "Jono tėvai gyvena mažame kaime netoli Kauno. Kai Sofi ir Jonas atvažiavo, Jono mama jau nuo ryto dirbo virtuvėje.",
+      "— Ant stalo turi būti dvylika patiekalų, — paaiškino ji. — Tiek, kiek mėnesių metuose.",
+      "Sofi padėjo Jono mamai. Jos kartu pjaustė daržoves, virė grybus ir kepė mažus sausainius. Juos valgo su aguonų pienu.",
+      "Tuo metu Jonas su tėčiu kūreno pirtį. Prieš Kūčias visi turi būti švarūs ir apsirengti švariais drabužiais.",
+      "— Kūčių vakarą reikia būti švariam ir kūnu, ir mintimis, — juokėsi tėtis."
+     ],
+     "glosses": [
+      {
+       "word": "patiekalų",
+       "reading": "patiekalas",
+       "meaning": "dish"
+      },
+      {
+       "word": "aguonų",
+       "reading": "aguona",
+       "meaning": "poppy"
+      },
+      {
+       "word": "kūreno",
+       "reading": "kūrenti",
+       "meaning": "to heat (a stove or sauna)"
+      },
+      {
+       "word": "mintimis",
+       "reading": "mintis",
+       "meaning": "thought"
+      },
+      {
+       "word": "pirtį",
+       "reading": "pirtis",
+       "meaning": "sauna"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kiek patiekalų turi būti ant stalo?",
+       "meaning": "How many dishes must be on the table?",
+       "options": [
+        {
+         "text": "Dvylika.",
+         "meaning": "Twelve."
+        },
+        {
+         "text": "Septyni.",
+         "meaning": "Seven."
+        },
+        {
+         "text": "Dešimt.",
+         "meaning": "Ten."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Ką Sofi darė su Jono mama?",
+       "meaning": "What did Sofi do with Jonas's mother?",
+       "options": [
+        {
+         "text": "Puošė eglutę.",
+         "meaning": "Decorated the tree."
+        },
+        {
+         "text": "Gamino maistą.",
+         "meaning": "Cooked food."
+        },
+        {
+         "text": "Pirko dovanas.",
+         "meaning": "Bought presents."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką darė Jonas su tėčiu?",
+       "meaning": "What did Jonas do with his father?",
+       "options": [
+        {
+         "text": "Pjaustė daržoves.",
+         "meaning": "Chopped vegetables."
+        },
+        {
+         "text": "Važiavo į parduotuvę.",
+         "meaning": "Drove to the shop."
+        },
+        {
+         "text": "Kūreno pirtį.",
+         "meaning": "Heated the sauna."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Prie stalo",
+     "paragraphs": [
+      "Kai danguje pasirodė pirmoji žvaigždė, visa šeima – tėvai, močiutė ir Jono sesuo – sėdo prie stalo. Sofi pamatė, kad po balta staltiese kažkas yra.",
+      "— Jėzus gimė tarp gyvulių, — paaiškino Jono mama. — Todėl Kūčių vakarą po staltiese dedame šiaudų.",
+      "Prie stalo buvo viena tuščia vieta su lėkšte. Mama pasakė, kad ši vieta skirta Jono seneliui, kuris mirė pavasarį. Visi kurį laiką tylėjo.",
+      "Paskui tėtis paėmė ploną baltą kalėdaitį ir davė kiekvienam po gabalėlį. Visi linkėjo vieni kitiems sveikatos ir laimės.",
+      "Tada visi pagaliau pradėjo valgyti. Žuvis, grybai, saldūs sausainiai… Sofi norėjo paragauti visko."
+     ],
+     "glosses": [
+      {
+       "word": "staltiese",
+       "reading": "staltiesė",
+       "meaning": "tablecloth"
+      },
+      {
+       "word": "šiaudų",
+       "reading": "šiaudas",
+       "meaning": "straw"
+      },
+      {
+       "word": "kalėdaitį",
+       "reading": "kalėdaitis",
+       "meaning": "Christmas wafer"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kada šeima sėdo prie stalo?",
+       "meaning": "When did the family sit down at the table?",
+       "options": [
+        {
+         "text": "Kai pasirodė pirmoji žvaigždė.",
+         "meaning": "When the first star appeared."
+        },
+        {
+         "text": "Kai laikrodis rodė vidurnaktį.",
+         "meaning": "When the clock showed midnight."
+        },
+        {
+         "text": "Kai grįžo iš bažnyčios.",
+         "meaning": "When they came back from church."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kas buvo po staltiese?",
+       "meaning": "What was under the tablecloth?",
+       "options": [
+        {
+         "text": "Dovanos.",
+         "meaning": "Presents."
+        },
+        {
+         "text": "Šiaudai.",
+         "meaning": "Straw."
+        },
+        {
+         "text": "Gėlės.",
+         "meaning": "Flowers."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kam buvo skirta tuščia vieta?",
+       "meaning": "Who was the empty place for?",
+       "options": [
+        {
+         "text": "Svečiui iš kaimo.",
+         "meaning": "For a guest from the village."
+        },
+        {
+         "text": "Jono sesers draugui.",
+         "meaning": "For Jonas's sister's friend."
+        },
+        {
+         "text": "Jono seneliui.",
+         "meaning": "For Jonas's grandfather."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Šiaudas",
+     "paragraphs": [
+      "Po vakarienės prasidėjo linksmiausia dalis. Pasak senų žmonių, Kūčių vakarą galima sužinoti ateitį.",
+      "— Paimk vieną šiaudą iš po staltiesės, — pasakė Jono sesuo. — Jei jis ilgas, gyvensi ilgai.",
+      "Sofi paėmė labai ilgą. Visi šypsojosi.",
+      "Jonas paėmė trumpą.",
+      "— Na, tai tik žaidimas, — greitai pasakė jis ir visi juokėsi.",
+      "Vėliau močiutė papasakojo, kad seniau merginos Kūčių naktį eidavo į kiemą ir klausydavo, iš kurios pusės loja šuo. Iš ten turėjo atvažiuoti būsimas vyras. Sofi tik šypsojosi ir pažiūrėjo į Joną."
+     ],
+     "glosses": [
+      {
+       "word": "šiaudą",
+       "reading": "šiaudas",
+       "meaning": "straw"
+      },
+      {
+       "word": "staltiesės",
+       "reading": "staltiesė",
+       "meaning": "tablecloth"
+      },
+      {
+       "word": "loja",
+       "reading": "loti",
+       "meaning": "to bark"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Ką reiškia ilgas šiaudas?",
+       "meaning": "What does a long straw mean?",
+       "options": [
+        {
+         "text": "Ilgą gyvenimą.",
+         "meaning": "A long life."
+        },
+        {
+         "text": "Daug pinigų.",
+         "meaning": "Lots of money."
+        },
+        {
+         "text": "Gerą derlių.",
+         "meaning": "A good harvest."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kokį šiaudą paėmė Jonas?",
+       "meaning": "What kind of straw did Jonas take?",
+       "options": [
+        {
+         "text": "Ilgą.",
+         "meaning": "A long one."
+        },
+        {
+         "text": "Trumpą.",
+         "meaning": "A short one."
+        },
+        {
+         "text": "Sulaužytą.",
+         "meaning": "A broken one."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ko klausydavo merginos seniau?",
+       "meaning": "What did girls listen for in the old days?",
+       "options": [
+        {
+         "text": "Kaip gieda gaidys.",
+         "meaning": "A rooster crowing."
+        },
+        {
+         "text": "Kaip skamba varpai.",
+         "meaning": "Bells ringing."
+        },
+        {
+         "text": "Kaip loja šuo.",
+         "meaning": "A dog barking."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Kalėdų rytas",
+     "paragraphs": [
+      "Ryte po eglute Sofi rado dovaną: šiltas pirštines, kurias numezgė Jono močiutė.",
+      "Per Kalėdų pietus ant stalo jau buvo ir mėsos, ir pyragų. Bet Sofi labiausiai norėjo dar tų mažų sausainių su aguonų pienu.",
+      "Kai jie važiavo atgal į Kauną, Jonas paklausė:",
+      "— Na, kaip tau lietuviškos Kalėdos?",
+      "— Paryžiuje Kalėdos yra gražios, bet jūsų Kūčios yra kažkas ypatingo, — atsakė Sofi. — Tylu, šilta, visa šeima kartu. Kitais metais aš pati kepsiu tuos sausainius."
+     ],
+     "glosses": [
+      {
+       "word": "eglute",
+       "reading": "eglutė",
+       "meaning": "Christmas tree"
+      },
+      {
+       "word": "pirštines",
+       "reading": "pirštinė",
+       "meaning": "mitten, glove"
+      },
+      {
+       "word": "numezgė",
+       "reading": "numegzti",
+       "meaning": "to knit"
+      },
+      {
+       "word": "aguonų",
+       "reading": "aguona",
+       "meaning": "poppy"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Ką Sofi rado po eglute?",
+       "meaning": "What did Sofi find under the tree?",
+       "options": [
+        {
+         "text": "Šiltas pirštines.",
+         "meaning": "Warm gloves."
+        },
+        {
+         "text": "Šiltą kepurę.",
+         "meaning": "A warm hat."
+        },
+        {
+         "text": "Šiltas kojines.",
+         "meaning": "Warm socks."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Ko Sofi labiausiai norėjo per Kalėdų pietus?",
+       "meaning": "What did Sofi want most at Christmas lunch?",
+       "options": [
+        {
+         "text": "Pyrago su uogomis.",
+         "meaning": "Cake with berries."
+        },
+        {
+         "text": "Sausainių su aguonų pienu.",
+         "meaning": "Biscuits with poppy-seed milk."
+        },
+        {
+         "text": "Mėsos su bulvėmis.",
+         "meaning": "Meat with potatoes."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką Sofi nori daryti kitais metais?",
+       "meaning": "What does Sofi want to do next year?",
+       "options": [
+        {
+         "text": "Švęsti Kalėdas Paryžiuje.",
+         "meaning": "Celebrate Christmas in Paris."
+        },
+        {
+         "text": "Pakviesti Joną į Prancūziją.",
+         "meaning": "Invite Jonas to France."
+        },
+        {
+         "text": "Pati kepti sausainius.",
+         "meaning": "Bake the biscuits herself."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Prancūzijoje",
+    "Lietuvoje",
+    "Paryžiuje",
+    "Kalėdas",
+    "Kalėdos",
+    "Kalėdų",
+    "Kūčias",
+    "Kūčios",
+    "Jonas",
+    "Jėzus",
+    "Kaune",
+    "Kauno",
+    "Kauną",
+    "Kūčių",
+    "Jono",
+    "Joną",
+    "Sofi"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "lt-b1-back-to-vilnius",
+   "level": 2,
+   "kind": "story",
+   "title": "Grįžimas į Vilnių",
+   "chapters": [
+    {
+     "title": "Sprendimas",
+     "paragraphs": [
+      "Tomas jau devynerius metus gyveno Airijoje. Po universiteto jis išvažiavo į Dubliną, nes ten buvo daugiau darbo ir didesni atlyginimai. Ten jis dirbo su kompiuteriais didelėje įmonėje.",
+      "Gyvenimas Dubline buvo geras, bet Tomas vis dažniau galvojo apie namus. Jo artimi žmonės gyveno Lietuvoje. Mama sirgo, o močiutei jau buvo devyniasdešimt metų.",
+      "Vieną vakarą jam paskambino senas draugas Mindaugas.",
+      "— Mūsų įmonė Vilniuje ieško tokio žmogaus kaip tu. Atlyginimas tik truputį mažesnis nei tavo. Gal nori grįžti?",
+      "Tai buvo sunkus sprendimas. Tomas galvojo visą savaitę. Galiausiai jis nusipirko bilietą į vieną pusę."
+     ],
+     "glosses": [
+      {
+       "word": "devynerius",
+       "reading": "devyneri",
+       "meaning": "nine (with plural nouns)"
+      },
+      {
+       "word": "atlyginimai",
+       "reading": "atlyginimas",
+       "meaning": "salary"
+      },
+      {
+       "word": "Atlyginimas",
+       "reading": "atlyginimas",
+       "meaning": "salary"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kiek metų Tomas gyveno Airijoje?",
+       "meaning": "How many years had Tomas lived in Ireland?",
+       "options": [
+        {
+         "text": "Devynerius.",
+         "meaning": "Nine."
+        },
+        {
+         "text": "Penkerius.",
+         "meaning": "Five."
+        },
+        {
+         "text": "Dvylika.",
+         "meaning": "Twelve."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kodėl Tomas vis dažniau galvojo apie namus?",
+       "meaning": "Why did Tomas think about home more and more?",
+       "options": [
+        {
+         "text": "Jis prarado darbą.",
+         "meaning": "He lost his job."
+        },
+        {
+         "text": "Jo artimi žmonės gyveno Lietuvoje.",
+         "meaning": "His loved ones lived in Lithuania."
+        },
+        {
+         "text": "Jam nepatiko Airijos oras.",
+         "meaning": "He didn't like the Irish weather."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kokį bilietą nusipirko Tomas?",
+       "meaning": "What ticket did Tomas buy?",
+       "options": [
+        {
+         "text": "Į abi puses.",
+         "meaning": "A return ticket."
+        },
+        {
+         "text": "Į Londoną.",
+         "meaning": "To London."
+        },
+        {
+         "text": "Į vieną pusę.",
+         "meaning": "A one-way ticket."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Naujas senas miestas",
+     "paragraphs": [
+      "Kai Tomas išėjo iš oro uosto, jis vos pažino miestą. Vilnius per tuos metus labai pasikeitė.",
+      "Atsirado naujų stiklinių pastatų, dviračių takų ir daug kavinių. Senamiestyje gatvės buvo pilnos žmonių iš viso pasaulio.",
+      "Tačiau kai kurie dalykai liko tokie patys: Gedimino kalnas, bažnyčių bokštai, siauros senos gatvės ir močiutės butas su senu laikrodžiu ant sienos.",
+      "— Tomuk, tu sulysai! — pasakė močiutė, kai jį pamatė, ir iškart padėjo ant stalo didelę lėkštę cepelinų."
+     ],
+     "glosses": [
+      {
+       "word": "stiklinių",
+       "reading": "stiklinis",
+       "meaning": "glass (adj.)"
+      },
+      {
+       "word": "bokštai",
+       "reading": "bokštas",
+       "meaning": "tower"
+      },
+      {
+       "word": "sulysai",
+       "reading": "sulysti",
+       "meaning": "to get thin, lose weight"
+      },
+      {
+       "word": "cepelinų",
+       "reading": "cepelinai",
+       "meaning": "cepelinai (potato dumplings)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kaip pasikeitė Vilnius?",
+       "meaning": "How had Vilnius changed?",
+       "options": [
+        {
+         "text": "Atsirado naujų pastatų ir kavinių.",
+         "meaning": "There were new buildings and cafés."
+        },
+        {
+         "text": "Gatvės tapo tuščios.",
+         "meaning": "The streets had become empty."
+        },
+        {
+         "text": "Senamiestis buvo uždarytas.",
+         "meaning": "The old town was closed."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kas liko toks pats?",
+       "meaning": "What stayed the same?",
+       "options": [
+        {
+         "text": "Oro uostas.",
+         "meaning": "The airport."
+        },
+        {
+         "text": "Močiutės butas.",
+         "meaning": "Grandma's flat."
+        },
+        {
+         "text": "Dviračių takai.",
+         "meaning": "The bike paths."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką pasakė močiutė, kai pamatė Tomą?",
+       "meaning": "What did grandma say when she saw Tomas?",
+       "options": [
+        {
+         "text": "Kad jis pastorėjo.",
+         "meaning": "That he had put on weight."
+        },
+        {
+         "text": "Kad jis pavargęs.",
+         "meaning": "That he was tired."
+        },
+        {
+         "text": "Kad jis sulyso.",
+         "meaning": "That he had got thin."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Pirmoji diena darbe",
+     "paragraphs": [
+      "Tomo naujoji įmonė buvo jauna ir draugiška. Biure dirbo apie trisdešimt žmonių. Daugelis jų buvo jaunesni už Tomą.",
+      "Pirmą dieną Tomas suprato, kad jo lietuvių kalba pasidarė keista. Per tuos metus jis pamiršo daug žodžių ir dažnai maišė lietuviškus ir angliškus žodžius.",
+      "— Tai po pietų turime „meetingą“? — paklausė jis. Kolegos juokėsi.",
+      "— Nieko, mes visi taip kalbame, — juokėsi ir Mindaugas. — Bet tavo močiutė pasakytų, kad tai ne lietuvių kalba.",
+      "Tą vakarą Tomas nusprendė: namuose kalbės tik lietuviškai ir kiekvieną dieną skaitys lietuvišką knygą."
+     ],
+     "glosses": [
+      {
+       "word": "meetingą",
+       "reading": "",
+       "meaning": "meeting (English word)"
+      },
+      {
+       "word": "Kolegos",
+       "reading": "kolega",
+       "meaning": "colleague"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kokia problema iškilo Tomui pirmą dieną?",
+       "meaning": "What problem did Tomas have on the first day?",
+       "options": [
+        {
+         "text": "Jis maišė lietuviškus ir angliškus žodžius.",
+         "meaning": "He mixed Lithuanian and English words."
+        },
+        {
+         "text": "Jis nesuprato, ką turi daryti darbe.",
+         "meaning": "He didn't understand what he had to do at work."
+        },
+        {
+         "text": "Jis pavėlavo į susitikimą su vadovu.",
+         "meaning": "He was late for a meeting with his boss."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kiek žmonių dirbo biure?",
+       "meaning": "How many people worked in the office?",
+       "options": [
+        {
+         "text": "Apie dešimt.",
+         "meaning": "About ten."
+        },
+        {
+         "text": "Apie trisdešimt.",
+         "meaning": "About thirty."
+        },
+        {
+         "text": "Apie šimtą.",
+         "meaning": "About a hundred."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką Tomas nusprendė tą vakarą?",
+       "meaning": "What did Tomas decide that evening?",
+       "options": [
+        {
+         "text": "Grįžti į Airiją.",
+         "meaning": "To go back to Ireland."
+        },
+        {
+         "text": "Lankyti kalbos kursus.",
+         "meaning": "To take language classes."
+        },
+        {
+         "text": "Namuose kalbėti tik lietuviškai.",
+         "meaning": "To speak only Lithuanian at home."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Užupio respublika",
+     "paragraphs": [
+      "Šeštadienį Mindaugas parodė Tomui Užupį. Tai mažas rajonas už upės, kur gyvena daug menininkų.",
+      "— Žinai, kad Užupis turi savo konstituciją? — paklausė Mindaugas.",
+      "Ant sienos buvo lentos su konstitucija įvairiomis kalbomis. Tomas skaitė: „Žmogus turi teisę būti laimingas.“ „Žmogus turi teisę būti nelaimingas.“ „Šuo turi teisę būti šunimi.“",
+      "Tomas juokėsi. Tada jis rado ir lentą anglų kalba. Jam pasidarė šilta ant širdies: abi jo šalys buvo vienoje vietoje.",
+      "Vakare draugai sėdėjo kavinėje prie upės ir kalbėjosi iki vidurnakčio, kaip studentų laikais."
+     ],
+     "glosses": [
+      {
+       "word": "menininkų",
+       "reading": "menininkas",
+       "meaning": "artist"
+      },
+      {
+       "word": "konstituciją",
+       "reading": "konstitucija",
+       "meaning": "constitution"
+      },
+      {
+       "word": "konstitucija",
+       "reading": "konstitucija",
+       "meaning": "constitution"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Kas gyvena Užupyje?",
+       "meaning": "Who lives in Užupis?",
+       "options": [
+        {
+         "text": "Daug menininkų.",
+         "meaning": "Many artists."
+        },
+        {
+         "text": "Daug studentų.",
+         "meaning": "Many students."
+        },
+        {
+         "text": "Daug turistų.",
+         "meaning": "Many tourists."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Ką turi Užupis?",
+       "meaning": "What does Užupis have?",
+       "options": [
+        {
+         "text": "Savo mokyklą.",
+         "meaning": "Its own school."
+        },
+        {
+         "text": "Savo konstituciją.",
+         "meaning": "Its own constitution."
+        },
+        {
+         "text": "Savo stadioną.",
+         "meaning": "Its own stadium."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kodėl Tomui pasidarė šilta ant širdies?",
+       "meaning": "Why did Tomas feel warm at heart?",
+       "options": [
+        {
+         "text": "Jis išgirdo lietuvišką dainą.",
+         "meaning": "He heard a Lithuanian song."
+        },
+        {
+         "text": "Jis rado darbą.",
+         "meaning": "He found a job."
+        },
+        {
+         "text": "Jis rado lentą anglų kalba.",
+         "meaning": "He found a sign in English."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Namai",
+     "paragraphs": [
+      "Praėjo pusė metų. Tomo mamai buvo geriau, ir kiekvieną sekmadienį visa šeima valgydavo pietus pas močiutę.",
+      "Kartais Tomas pasiilgdavo Dublino: draugų, jūros, mažų barų su gyva muzika. Tai buvo geri prisiminimai. Su draugais iš Airijos jis kalbėdavosi internetu.",
+      "Bet kai vakare jis eidavo per senamiestį ir girdėdavo bažnyčių varpus, jo širdyje būdavo ramu. Jis žinojo, kad jo pasirinkimas buvo teisingas.",
+      "— Ar dar važiuosi gyventi į kitą šalį? — vieną dieną paklausė močiutė.",
+      "— Tik atostogų, — atsakė Tomas. — Mano namai čia."
+     ],
+     "glosses": [
+      {
+       "word": "pasiilgdavo",
+       "reading": "pasiilgti",
+       "meaning": "to miss (someone or something)"
+      },
+      {
+       "word": "varpus",
+       "reading": "varpas",
+       "meaning": "bell"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Ką šeima daro kiekvieną sekmadienį?",
+       "meaning": "What does the family do every Sunday?",
+       "options": [
+        {
+         "text": "Valgo pietus pas močiutę.",
+         "meaning": "They have lunch at grandma's."
+        },
+        {
+         "text": "Eina į bažnyčią.",
+         "meaning": "They go to church."
+        },
+        {
+         "text": "Važiuoja į kaimą.",
+         "meaning": "They drive to the village."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kaip Tomas kalbasi su draugais iš Airijos?",
+       "meaning": "How does Tomas talk with his friends from Ireland?",
+       "options": [
+        {
+         "text": "Paštu.",
+         "meaning": "By post."
+        },
+        {
+         "text": "Internetu.",
+         "meaning": "Online."
+        },
+        {
+         "text": "Per kitus draugus.",
+         "meaning": "Through other friends."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Ką atsakė Tomas močiutei?",
+       "meaning": "What did Tomas answer grandma?",
+       "options": [
+        {
+         "text": "Kad grįš į Dubliną.",
+         "meaning": "That he would go back to Dublin."
+        },
+        {
+         "text": "Kad dar nežino.",
+         "meaning": "That he didn't know yet."
+        },
+        {
+         "text": "Kad jo namai čia.",
+         "meaning": "That his home was here."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Lietuvoje",
+    "Mindaugas",
+    "Airijoje",
+    "Gedimino",
+    "Vilniuje",
+    "Airijos",
+    "Dubline",
+    "Dublino",
+    "Dubliną",
+    "Vilnius",
+    "Užupis",
+    "Tomas",
+    "Tomui",
+    "Tomuk",
+    "Užupį",
+    "Tomo",
+    "Tomą"
+   ],
+   "glosses": []
+  }
+ ]
+}

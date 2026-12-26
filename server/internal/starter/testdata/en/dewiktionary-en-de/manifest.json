@@ -1,0 +1,12 @@
+{
+  "id": "dewiktionary-en-de",
+  "name": "Wiktionary English–German",
+  "version": "kaikki-2026-12-25+qinqin@e546fce8c",
+  "type": "dictionary",
+  "language": "en",
+  "glossLanguage": "de",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "German meanings of English words: from the German lines of the translation tables of [English Wiktionary](https://en.wiktionary.org), one meaning per table with the English sense it translates in brackets, and for a word with no German line from [German Wiktionary](https://de.wiktionary.org)'s English entries, both via [kaikki.org](https://kaikki.org) and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). qinqin put the article in front of German nouns from the lines' gender. They attach to the words of en-words (install it first); the words' IPA and labels come from there. A US spelling gets one line naming its British headword, written by qinqin.",
+  "format": "glosses-json"
+}

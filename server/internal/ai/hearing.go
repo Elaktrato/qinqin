@@ -13,6 +13,8 @@ import (
 	"net/http"
 	"net/textproto"
 	"strings"
+
+	"qinqin/internal/lang"
 )
 
 // Hearing (#430 stage 3, docs/contracts/hearing/): a provider that can
@@ -72,12 +74,6 @@ type Hearer interface {
 	Hear(ctx context.Context, c Credentials, r HearRequest) (HearReply, error)
 }
 
-// baseLanguage is the ISO 639-1 part of a tag ("zh-TW" → "zh").
-func baseLanguage(tag string) string {
-	base, _, _ := strings.Cut(tag, "-")
-	return strings.ToLower(base)
-}
-
 // Hear of OpenAI's transcription endpoint (POST {base}/audio/transcriptions,
 // multipart: file, model, language, response_format json), which
 // OpenAI-compatible Whisper servers also offer. No prompt is sent.
@@ -91,7 +87,7 @@ func (o *OpenAICompat) Hear(ctx context.Context, cr Credentials, r HearRequest) 
 	}
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
-	for _, f := range [][2]string{{"model", cr.Model}, {"language", baseLanguage(r.Language)}, {"response_format", "json"}} {
+	for _, f := range [][2]string{{"model", cr.Model}, {"language", lang.Primary(r.Language)}, {"response_format", "json"}} {
 		if f[1] == "" {
 			continue
 		}
@@ -157,7 +153,7 @@ func audioTokens(seconds float64) int64 {
 // hearInstruction asks a chat model that hears audio for a verbatim
 // transcription. It names the language, never the intended text.
 func hearInstruction(language string) string {
-	return "Transcribe exactly what is spoken in this recording. The speaker is practising " + LanguageName(baseLanguage(language)) +
+	return "Transcribe exactly what is spoken in this recording. The speaker is practising " + LanguageName(lang.Primary(language)) +
 		". Write it as a native writer would, in that language's usual script. Write only the words you hear, as you hear them: " +
 		"do not correct mistakes, guess what was meant, translate or comment. If no words can be made out, answer with nothing."
 }
@@ -166,7 +162,7 @@ func hearInstruction(language string) string {
 // piece of an audio or video file, punctuated, so they can be split into
 // subtitle lines.
 func mediaInstruction(language string) string {
-	return "Transcribe what is spoken in this piece of audio, which is in " + LanguageName(baseLanguage(language)) +
+	return "Transcribe what is spoken in this piece of audio, which is in " + LanguageName(lang.Primary(language)) +
 		". Write it as a native writer would, in that language's usual script, with its usual punctuation at the end of each sentence. " +
 		"Write only the spoken words: no timestamps, speaker names, translations, notes or descriptions of music and sounds. " +
 		"If no words can be made out, answer with nothing."
@@ -256,7 +252,7 @@ func (Fake) Hear(_ context.Context, c Credentials, r HearRequest) (HearReply, er
 		return HearReply{Model: c.Model}, nil
 	}
 	text := "hello"
-	switch baseLanguage(r.Language) {
+	switch lang.Primary(r.Language) {
 	case "zh":
 		text = "你好"
 	case "ja":

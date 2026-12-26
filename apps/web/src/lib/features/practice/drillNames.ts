@@ -16,10 +16,22 @@ export const DRILL_NAMES: Readonly<Record<string, MessageKey>> = Object.freeze({
 	'sentence-dictation': 'practice.dictation.title',
 	'hear-tones': 'practice.hearTones.title',
 	'hear-pitch': 'practice.hearPitch.title',
+	'sound-pairs': 'practice.soundPairs.title',
+	'similar-words': 'practice.similarWords.title',
 	articles: 'practice.articles.title',
 	genders: 'practice.genders.title',
 	'aspect-pairs': 'practice.aspectPairs.title',
 	'case-endings': 'practice.caseEndings.title',
 	plurals: 'practice.plurals.title',
-	'verb-forms': 'practice.verbForms.title'
+	'verb-forms': 'practice.verbForms.title',
+	affixes: 'practice.affixes.title',
+	classifiers: 'practice.classifiers.title',
+	particles: 'practice.particles.title',
+	'polite-forms': 'practice.politeForms.title',
+	'number-readings': 'practice.numberReadings.title',
+	cases: 'practice.cases.title',
+	'adjective-endings': 'practice.adjectiveEndings.title',
+	'separable-verbs': 'practice.separableVerbs.title',
+	'word-order': 'practice.wordOrder.title',
+	collocations: 'practice.collocations.title'
 });

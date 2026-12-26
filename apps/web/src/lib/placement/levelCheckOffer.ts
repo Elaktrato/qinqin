@@ -7,6 +7,7 @@
 export const LEVEL_CHECK_MIN_CARDS = 20;
 
 export interface LevelCheckOfferFacts {
+	/** Cards reviewed at least once (reviewedCards): a Starter set of new cards is not a start yet. */
 	cards: number;
 	/** Live `known:` rows, declared or by hand. */
 	marks: number;
@@ -21,6 +22,15 @@ export interface LevelCheckOfferFacts {
  */
 export function shouldOfferLevelCheck(facts: LevelCheckOfferFacts): boolean {
 	return (facts.cards >= LEVEL_CHECK_MIN_CARDS || facts.marks > 0) && facts.schemes > 0 && !facts.dismissed;
+}
+
+/** reviewedCards: how many of the workspace's live cards have at least one review. */
+export function reviewedCards(history: {
+	cards: readonly { id: string }[];
+	reviews: readonly { payload: { cardId: string } }[];
+}): number {
+	const reviewed = new Set(history.reviews.map((r) => r.payload.cardId));
+	return history.cards.filter((c) => reviewed.has(c.id)).length;
 }
 
 /** The old "Not now" (this device only, per workspace); the synced snooze (lib/home/homePrompts.ts) replaces it. */

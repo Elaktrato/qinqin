@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 
 	. "qinqin/internal/lang"
@@ -101,5 +102,125 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 	}
 	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
+	}
+}
+
+// The Spanish word page, cards and drills (#207, Spanish plan S6): as
+// Portuguese, the gender from es-words' grammar attr, IPA readings that
+// follow the Show IPA on cards setting and the three grammar drills; the
+// Reader reads whole words through es-forms and the pronouns joined to a
+// verb (S8).
+func TestSpanishWordPageProfile(t *testing.T) {
+	es := ProfileOf("es-ES")
+	if es.GenderAid != GenderGrammar || !es.IPA || !es.WordCounts || !es.Translation || es.Clitics["lo"] != "pronoun" {
+		t.Errorf("es profile: %+v", es)
+	}
+	if !slices.Equal(es.GrammarDrills, []string{"genders", "plurals", "verb-forms"}) {
+		t.Errorf("es grammar drills = %v", es.GrammarDrills)
+	}
+}
+
+// The Korean drills (#209, Korean plan K19): particles, polite forms and
+// number readings, from the project's own drill data, no gender aid.
+func TestKoreanDrillsProfile(t *testing.T) {
+	ko := ProfileOf("ko-KR")
+	if !slices.Equal(ko.GrammarDrills, []string{"particles", "polite-forms", "number-readings"}) || ko.GenderAid != "" {
+		t.Errorf("ko grammar drills = %v, gender aid %q", ko.GrammarDrills, ko.GenderAid)
+	}
+}
+
+// The Malay profile (#210): Latin script read word by word, translation
+// exercises, no compounds (a glued word is an affix form, not two words), and
+// Indonesian stays a separate language with the fallback profile.
+func TestMalayProfile(t *testing.T) {
+	ms := ProfileOf("ms-MY")
+	if ms.Code != "ms" || ms.Script != ScriptLatin || !ms.WordCounts || !ms.Translation || ms.Compounds || ms.GenderAid != "" || ms.IPA {
+		t.Errorf("ms %+v", ms)
+	}
+	if ProfileOf("id").Code != "*" {
+		t.Errorf("Indonesian resolves to %s, want the fallback", ProfileOf("id").Code)
+	}
+	if !LatinLanguage("ms") || !FitsScript("ms", "Saya suka makan nasi lemak.") {
+		t.Error("Malay is a Latin-script language")
+	}
+}
+
+// The English profile: Latin script read word by word, IPA readings that
+// follow the Show IPA on cards setting, accents folded (cafe finds café), no
+// compounds (English writes most compounds apart, and a glued word that no
+// entry matches is rarely two dictionary words), no gender. No translation
+// exercises yet: their prompts are written in the explanation language, which
+// is English by default, and the Tatoeba prompts are English sentences.
+func TestEnglishProfile(t *testing.T) {
+	for _, code := range []string{"en", "en-GB", "EN_us"} {
+		en := ProfileOf(code)
+		if en.Code != "en" || en.Script != ScriptLatin || !en.WordCounts || en.Translation || en.Compounds || en.GenderAid != "" || !en.IPA {
+			t.Errorf("%s: %+v", code, en)
+		}
+		if !slices.Equal(en.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, en.Folding)
+		}
+	}
+}
+
+// The Italian profile: Latin script read word by word, accents folded
+// (perche finds perché), gender from the grammar attr, IPA, no compounds,
+// and elision (l'uomo is read as l' and uomo). Elision is Italian's and
+// French's alone.
+func TestItalianProfile(t *testing.T) {
+	for _, code := range []string{"it", "it-CH", "IT_it"} {
+		it := ProfileOf(code)
+		if it.Code != "it" || it.Script != ScriptLatin || !it.WordCounts || !it.Translation || it.Compounds || it.GenderAid != GenderGrammar || !it.IPA || !it.Elision {
+			t.Errorf("%s: %+v", code, it)
+		}
+		if !slices.Equal(it.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, it.Folding)
+		}
+	}
+	// English cuts its contractions the other way (it + 's), but on the same switch (lookup.pieceBounds).
+	for _, code := range []string{"fr", "en"} {
+		if !ProfileOf(code).Elision {
+			t.Errorf("%s: Elision = false", code)
+		}
+	}
+	for _, code := range []string{"zh", "ja", "es", "de", "ko", "ru", "pt", "lt", "ms", "xx"} {
+		if ProfileOf(code).Elision {
+			t.Errorf("%s: Elision = true", code)
+		}
+	}
+}
+
+// The French profile (the French of France): Latin script read word by
+// word, accents folded (ecole finds école), gender from the grammar attr,
+// IPA, no compounds, and elision (l'homme is read as l' and homme).
+func TestFrenchProfile(t *testing.T) {
+	for _, code := range []string{"fr", "fr-CA", "FR_fr"} {
+		fr := ProfileOf(code)
+		if fr.Code != "fr" || fr.Script != ScriptLatin || !fr.WordCounts || !fr.Translation || fr.Compounds || fr.GenderAid != GenderGrammar || !fr.IPA || !fr.Elision {
+			t.Errorf("%s: %+v", code, fr)
+		}
+		if !slices.Equal(fr.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, fr.Folding)
+		}
+	}
+}
+
+// Korean alone keeps the Hanja of its words in their origin attr (#209, K9).
+func TestHanjaProfile(t *testing.T) {
+	for _, code := range []string{"zh", "ja", "es", "de", "ru", "pt", "ms", "xx"} {
+		if ProfileOf(code).Hanja {
+			t.Errorf("%s: Hanja = true", code)
+		}
+	}
+	if !ProfileOf("ko").Hanja {
+		t.Error("ko: Hanja = false")
+	}
+}
+
+func TestPrimary(t *testing.T) {
+	for in, want := range map[string]string{"zh-TW": "zh", "pt_PT": "pt", " KO ": "ko", "ja": "ja", "": "", "-x": ""} {
+		if got := Primary(in); got != want {
+			t.Errorf("Primary(%q) = %q, want %q", in, got, want)
+		}
 	}
 }

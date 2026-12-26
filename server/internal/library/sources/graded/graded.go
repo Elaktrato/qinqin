@@ -1,8 +1,10 @@
 // Package graded holds the graded readers (#231): short stories, dialogues and informational texts written for
-// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3), five a level, CC BY 4.0, reviewed by agents acting
+// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese, Malay,
+// Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY-SA 4.0, reviewed by agents acting
 // as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
-// library source "graded": a text is added to a workspace's library as a one-chapter book. The level rule
-// (rule.go) is what the level check (level_test.go) holds every text to.
+// library source "graded": a text is added to a workspace's library as a book (a short text as one chapter, a story
+// in chapters chapter by chapter). The level rule (rule.go)
+// is what the level check (level_test.go) holds every text to.
 package graded
 
 import (
@@ -18,13 +20,15 @@ import (
 	"sync"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/lang"
 )
 
 // FormatVersion is the text file format of docs/contracts/graded/README.md.
 const FormatVersion = 1
 
-// License is the licence every text file carries: the project's own text (CC BY 4.0).
-const License = "CC-BY-4.0"
+// License is the licence every text file carries: the project's own text (CC BY-SA 4.0).
+const License = "CC-BY-SA-4.0"
 
 // The kinds of text.
 const (
@@ -39,6 +43,9 @@ const (
 	maxParagraphs     = 80
 	maxParagraphRunes = 600
 	maxNames          = 10
+	maxStoryNames     = 20
+	minChapters       = 2
+	maxChapters       = 12
 	maxNameRunes      = 20
 	maxGlosses        = 8
 	maxWordRunes      = 20
@@ -60,15 +67,63 @@ type File struct {
 	Texts         []Text   `json:"texts"`
 }
 
-// Text is one graded text.
+// Text is one graded text: a short text (paragraphs and glosses) or a longer story in chapters (chapters, each
+// with its own paragraphs and glosses; the text's own paragraphs and glosses are then empty).
 type Text struct {
-	ID         string   `json:"id"`
-	Level      int      `json:"level"`
-	Kind       string   `json:"kind"`
-	Title      string   `json:"title"`
-	Paragraphs []string `json:"paragraphs"`
-	Names      []string `json:"names"`
-	Glosses    []Gloss  `json:"glosses"`
+	ID         string    `json:"id"`
+	Level      int       `json:"level"`
+	Kind       string    `json:"kind"`
+	Title      string    `json:"title"`
+	Paragraphs []string  `json:"paragraphs,omitempty"`
+	Chapters   []Chapter `json:"chapters,omitempty"`
+	Names      []string  `json:"names"`
+	Glosses    []Gloss   `json:"glosses"`
+	// Questions about a short text (questions.go); a story keeps them in its chapters.
+	Questions []Question `json:"questions,omitempty"`
+}
+
+// Chapter is one chapter of a story: read in one sitting, held to the story's level on its own with its own
+// glosses.
+type Chapter struct {
+	Title      string     `json:"title"`
+	Paragraphs []string   `json:"paragraphs"`
+	Glosses    []Gloss    `json:"glosses"`
+	Questions  []Question `json:"questions,omitempty"`
+}
+
+// Story reports whether a text is a story in chapters.
+func (t Text) Story() bool { return len(t.Chapters) > 0 }
+
+// Parts are the parts a text is read and checked in: its chapters, or the short text itself as one part.
+func (t Text) Parts() []Chapter {
+	if t.Story() {
+		return t.Chapters
+	}
+	return []Chapter{{Title: t.Title, Paragraphs: t.Paragraphs, Glosses: t.Glosses, Questions: t.Questions}}
+}
+
+// AllParagraphs are a text's paragraphs, chapter after chapter.
+func (t Text) AllParagraphs() []string {
+	var out []string
+	for _, c := range t.Parts() {
+		out = append(out, c.Paragraphs...)
+	}
+	return out
+}
+
+// AllGlosses are the glosses of every part, each word once (Parse holds a word to one gloss in a story).
+func (t Text) AllGlosses() []Gloss {
+	out := []Gloss{}
+	seen := map[string]bool{}
+	for _, c := range t.Parts() {
+		for _, g := range c.Glosses {
+			if !seen[g.Word] {
+				seen[g.Word] = true
+				out = append(out, g)
+			}
+		}
+	}
+	return out
 }
 
 // Gloss is a word above the text's level, with its reading and a short English meaning.
@@ -159,46 +214,110 @@ func (f *File) checkText(t *Text) error {
 	if !plain(t.Title, maxTitleRunes) {
 		return fmt.Errorf("title must be 1 to %d characters without control characters", maxTitleRunes)
 	}
-	if len(t.Paragraphs) == 0 || len(t.Paragraphs) > maxParagraphs {
-		return fmt.Errorf("paragraphs: %d, want 1 to %d", len(t.Paragraphs), maxParagraphs)
-	}
-	for _, p := range t.Paragraphs {
-		if strings.TrimSpace(p) != p || p == "" || utf8.RuneCountInString(p) > maxParagraphRunes {
-			return fmt.Errorf("paragraph %q is empty, padded or longer than %d characters", short(p), maxParagraphRunes)
+	if t.Story() {
+		if t.Kind != KindStory {
+			return fmt.Errorf("kind %q: only a story has chapters", t.Kind)
 		}
-		for _, r := range p {
-			if unicode.IsControl(r) {
-				return fmt.Errorf("paragraph %q has a control character", short(p))
-			}
-			if r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)) {
-				return fmt.Errorf("paragraph %q has Latin letters or digits", short(p))
-			}
+		if len(t.Paragraphs) > 0 || len(t.Glosses) > 0 || len(t.Questions) > 0 {
+			return errors.New("a story keeps its paragraphs, glosses and questions in its chapters")
+		}
+		if len(t.Chapters) < minChapters || len(t.Chapters) > maxChapters {
+			return fmt.Errorf("chapters: %d, want %d to %d", len(t.Chapters), minChapters, maxChapters)
 		}
 	}
-	body := Body(t.Paragraphs)
-	if len(t.Names) > maxNames {
-		return fmt.Errorf("names: %d, at most %d", len(t.Names), maxNames)
+	for i := range t.Chapters {
+		c := &t.Chapters[i]
+		if c.Glosses == nil {
+			c.Glosses = []Gloss{}
+		}
+		if !plain(c.Title, maxTitleRunes) || slices.ContainsFunc(t.Chapters[:i], func(o Chapter) bool { return o.Title == c.Title }) {
+			return fmt.Errorf("chapter %d: title must be 1 to %d characters without control characters, not repeated", i+1, maxTitleRunes)
+		}
+	}
+	for i, c := range t.Parts() {
+		if err := f.checkPart(c); err != nil {
+			if t.Story() {
+				return fmt.Errorf("chapter %d: %w", i+1, err)
+			}
+			return err
+		}
+	}
+	// The catalogue lists a story's glosses once per word, so a word is glossed the same way in every chapter.
+	first := map[string]Gloss{}
+	for i, c := range t.Parts() {
+		for _, g := range c.Glosses {
+			if o, ok := first[g.Word]; ok && o != g {
+				return fmt.Errorf("chapter %d: gloss %q differs from an earlier chapter's", i+1, g.Word)
+			}
+			first[g.Word] = g
+		}
+	}
+	body := Body(t.AllParagraphs())
+	limit := maxNames
+	if t.Story() {
+		limit = maxStoryNames
+	}
+	if len(t.Names) > limit {
+		return fmt.Errorf("names: %d, at most %d", len(t.Names), limit)
 	}
 	for _, n := range t.Names {
 		if !plain(n, maxNameRunes) || !strings.Contains(body, n) {
 			return fmt.Errorf("name %q is empty, too long or not in the text", n)
 		}
 	}
-	if len(t.Glosses) > maxGlosses {
-		return fmt.Errorf("gloss: %d glosses, at most %d", len(t.Glosses), maxGlosses)
+	return nil
+}
+
+// checkPart checks the paragraphs and glosses of a short text or of one chapter.
+func (f *File) checkPart(c Chapter) error {
+	words := WordLanguage(f.Language)
+	if len(c.Paragraphs) == 0 || len(c.Paragraphs) > maxParagraphs {
+		return fmt.Errorf("paragraphs: %d, want 1 to %d", len(c.Paragraphs), maxParagraphs)
 	}
-	words := map[string]bool{}
-	for _, g := range t.Glosses {
-		if !plain(g.Word, maxWordRunes) || !plain(g.Reading, maxReadingRunes) || !plain(g.Meaning, maxMeaningRunes) {
+	for _, p := range c.Paragraphs {
+		if strings.TrimSpace(p) != p || p == "" || utf8.RuneCountInString(p) > maxParagraphRunes {
+			return fmt.Errorf("paragraph %q is empty, padded or longer than %d characters", short(p), maxParagraphRunes)
+		}
+		if problem := f.scriptProblem(p); problem != "" {
+			return fmt.Errorf("paragraph %q has %s", short(p), problem)
+		}
+	}
+	if len(c.Glosses) > maxGlosses {
+		return fmt.Errorf("gloss: %d glosses, at most %d", len(c.Glosses), maxGlosses)
+	}
+	glossed := map[string]bool{}
+	for _, g := range c.Glosses {
+		reading := plain(g.Reading, maxReadingRunes) || (words && g.Reading == "")
+		if !plain(g.Word, maxWordRunes) || !reading || !plain(g.Meaning, maxMeaningRunes) {
 			return fmt.Errorf("gloss %q needs a word, a reading and a meaning (at most %d, %d and %d characters)",
 				g.Word, maxWordRunes, maxReadingRunes, maxMeaningRunes)
 		}
-		if words[g.Word] {
+		if glossed[g.Word] {
 			return fmt.Errorf("gloss %q repeated", g.Word)
 		}
-		words[g.Word] = true
+		glossed[g.Word] = true
 	}
-	return nil
+	return f.checkQuestions(c.Questions)
+}
+
+// scriptProblem says what a paragraph, question or option has that the language's text may not ("" when nothing):
+// a control character; in Chinese and Japanese ASCII letters or digits; in a word language digits or a letter outside
+// its script.
+func (f *File) scriptProblem(s string) string {
+	words := WordLanguage(f.Language)
+	for _, r := range s {
+		switch {
+		case unicode.IsControl(r):
+			return "a control character"
+		case !words && r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)):
+			return "Latin letters or digits"
+		case words && unicode.IsDigit(r):
+			return "digits"
+		case words && unicode.IsLetter(r) && !lang.FitsScript(f.Language, string(r)):
+			return "a letter outside the language's script"
+		}
+	}
+	return ""
 }
 
 // plain: not empty, not padded, at most n runes, no control characters.
@@ -217,14 +336,33 @@ func short(s string) string {
 	return s
 }
 
-// Length is the number of letters of a text's paragraphs (Han, kana; punctuation and spaces not counted).
-func Length(t Text) int {
+// WordLanguage reports whether a language is written in words with spaces between them (German, Russian,
+// Portuguese...): its paragraphs are written in the language's own script (no digits), a gloss's reading may be
+// empty and its texts' length counts words. The Han languages (zh, ja) are written without spaces: no ASCII letters
+// or digits, a reading on every gloss, length in letters.
+func WordLanguage(language string) bool { return lang.ProfileOf(language).Segmentation == "spaces" }
+
+// Length is a text's length: for a word language the number of words of its paragraphs (runs of letters, joined by
+// an apostrophe or a hyphen), else the number of letters (Han, kana; punctuation and spaces not counted).
+func Length(language string, t Text) int {
+	words := WordLanguage(language)
 	n := 0
-	for _, p := range t.Paragraphs {
-		for _, r := range p {
-			if unicode.IsLetter(r) {
+	for _, p := range t.AllParagraphs() {
+		in := false
+		rs := []rune(p)
+		for i, r := range rs {
+			letter := unicode.IsLetter(r) || unicode.Is(unicode.Mn, r)
+			if !words {
+				if unicode.IsLetter(r) {
+					n++
+				}
+				continue
+			}
+			joiner := (r == '-' || r == '\'' || r == '’') && in && i+1 < len(rs) && unicode.IsLetter(rs[i+1])
+			if letter && !in {
 				n++
 			}
+			in = letter || joiner
 		}
 	}
 	return n
@@ -239,7 +377,7 @@ var (
 	loadErr  error
 )
 
-// Files returns the embedded text files, in language order (ja, zh). A file that does not parse is a build bug;
+// Files returns the embedded text files, in language code order (de, es, ja, ko, lt, ms, pt, ru, zh). A file that does not parse is a build bug;
 // the tests parse every one.
 func Files() ([]File, error) {
 	loadOnce.Do(func() {

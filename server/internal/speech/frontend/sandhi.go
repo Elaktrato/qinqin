@@ -3,7 +3,7 @@ package frontend
 // The spoken tones of a Mandarin reading (docs/contracts/tones/README.md,
 // tones/sandhi.json): a Go port of the web's spokenTones
 // (apps/web/src/lib/exercises/toneSandhi.ts), so the natural voice speaks
-// the tones the tone card grades. qinqin's own code (MIT), not part of the
+// the tones the tone card grades. qinqin's own code (AGPL-3.0-or-later), not part of the
 // misaki port.
 
 // SandhiSyllable is one syllable as the rules see it.

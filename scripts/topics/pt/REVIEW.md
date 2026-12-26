@@ -171,3 +171,10 @@ its `pt-words` entry (`pt-levels` is not in git, so the per-level floor runs onl
 - A Portuguese picture mapping for the images packs would let the build add picture-basis labels for words outside the
   levels; nothing here depends on it.
 - The owner's check (plan §6): the course units the labels fill.
+
+## Batch 21: the entries the level keys name (2026-12-24)
+
+`batch-21.json` labels the 78 entries that `server/tools/ptfrequency/level-keys.tsv` names for a
+shared written form of the level list (the right word where the dictionary's first entry was a rare sense; the
+ptfrequency REVIEW.md, "Level keys"). Suggested by a labeller agent from each entry's English meanings, review
+"suggested": no teacher stage yet. The labels of the first entries of those forms stay as they were.

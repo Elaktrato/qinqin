@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"qinqin/tools/internal/packkit"
+	"qinqin/tools/internal/wiktfill"
 )
 
 type buildConfig struct {
@@ -86,13 +87,14 @@ func build(c buildConfig, out io.Writer) error {
 	lx.assignKeys()
 	grammarMissed := lx.applyGrammarOverrides(grammarOvs)
 	enSrc.url, deSrc.url = c.enURL, c.deURL
-	fills := map[string]*filler{}
-	var checks []fillCheck
+	fills := map[string]*wiktfill.Filler{}
+	var checks []wiktfill.Check
 	if c.dewiktDE != "" || c.enwiktEN != "" {
-		if checks, err = readFillChecks(c.fillChecks); err != nil {
+		if checks, err = ptFill.ReadChecks(c.fillChecks); err != nil {
 			return err
 		}
 	}
+	fillSet, fillBackTo, guesses := fillEntries(lx)
 	fillInputs := map[string]string{}
 	var fillText string
 	for _, x := range []struct{ path, lang, url, id, what string }{
@@ -102,22 +104,23 @@ func build(c buildConfig, out io.Writer) error {
 		if x.path == "" {
 			continue
 		}
-		src, f, err := fillFrom(lx, x.path, x.lang, checks)
+		fsrc, f, err := wiktfill.Fill(fillSet, guesses, ptFill, x.path, x.lang, checks)
 		if err != nil {
 			return err
 		}
-		src.url = x.url
+		src := source{url: x.url, size: fsrc.Size, sha256: fsrc.SHA256}
 		fills[x.lang] = f
 		fillInputs[x.lang] = src.line(map[string]string{"en": "English Wiktionary extract of English entries (their translation tables)",
 			"de": "German Wiktionary extract of German entries (their translation tables)"}[x.lang])
-		fillText += fillReport(x.id, x.what, f)
+		fillText += f.Report(x.id, x.what)
 	}
+	fillBack(fillBackTo)
 
 	lines := dictionary(lx)
 	var en, de meaningStats
 	enLines := meanings(lx, "en", &en)
 	deLines := meanings(lx, "de", &de)
-	govs, err := readGlossOverrides(c.glossOverrides)
+	govs, err := packkit.ReadGlossOverrides(c.glossOverrides)
 	if err != nil {
 		return err
 	}
@@ -126,10 +129,10 @@ func build(c buildConfig, out io.Writer) error {
 	for _, l := range lines {
 		keys[l.Key] = l.Written
 	}
-	enLines, enApplied, enMissed := applyGlossOverrides(enLines, "en", govs, keys)
-	deLines, deApplied, deMissed := applyGlossOverrides(deLines, "de", govs, keys)
+	enLines, enApplied, enMissed := packkit.ApplyGlossOverrides(enLines, "en", govs, keys)
+	deLines, deApplied, deMissed := packkit.ApplyGlossOverrides(deLines, "de", govs, keys)
 	applied["en"], applied["de"] = enApplied, deApplied
-	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + glossOverridesReport(applied, append(enMissed, deMissed...)) +
+	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + packkit.GlossOverridesReport("#799", applied, append(enMissed, deMissed...)) +
 		ipaOverridesReport(ipaOvs, ipaMissed) + grammarOverridesReport(grammarOvs, grammarMissed)
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
@@ -180,8 +183,9 @@ func build(c buildConfig, out io.Writer) error {
 		}
 		extra = append(extra, fmt.Sprintf("%d words with %d senses, and %d other spellings with the line naming their headword", p.st.words, p.st.senses, p.st.spellings))
 		if f != nil {
+			fw, fs := f.Counts()
 			extra = append(extra, fmt.Sprintf("of these words, %d with %d senses from the %s word's translations (%s Wiktionary's translation tables of %s words, "+
-				"read the other way round), for words with no meaning of their own", f.st.words, f.st.senses, p.language, p.language, p.language))
+				"read the other way round), for words with no meaning of their own", fw, fs, p.language, p.language, p.language))
 		}
 		data, err := packkit.EntriesFile(p.lines)
 		if err != nil {
@@ -196,7 +200,7 @@ func build(c buildConfig, out io.Writer) error {
 		}
 	}
 	if len(fills) > 0 {
-		if err := os.WriteFile(filepath.Join(c.out, "filled.tsv"), []byte(filledTSV(fills)), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(c.out, "filled.tsv"), []byte(wiktfill.FilledTSV(fills, map[string]string{"en": idMeaningEN, "de": idMeaningDE})), 0o644); err != nil {
 			return err
 		}
 	}
@@ -265,7 +269,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 	}{{"English", enSt}, {"German", deSt}} {
 		fmt.Fprintf(&b, "- %s extract: %d lines (%d unreadable), %d of other languages, %d letters, affixes or symbols, %d Portuguese entries read\n",
 			r.name, r.st.lines, r.st.bad, r.st.otherLang, r.st.skippedPos, r.st.entries)
-		b.WriteString(badLinesLine("the "+r.name+" extract", r.st.badLines))
+		b.WriteString(packkit.BadLinesLine("the "+r.name+" extract", r.st.badLines))
 	}
 	fmt.Fprintf(&b, "- form pages (the form index's; no entry unless a word of its own, below): %d; English pages with meanings: %d\n", st.formPages, st.lemmas)
 	fmt.Fprintf(&b, "- other-spelling pages: %d (%s)\n", st.altPages, mapLine(st.alt))

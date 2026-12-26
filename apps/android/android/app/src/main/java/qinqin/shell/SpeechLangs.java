@@ -18,7 +18,12 @@ final class SpeechLangs {
      * The BCP 47 tags to try, best first. "zh" tries mainland, Taiwan, Hong Kong; a region the caller named
      * comes first. "ja" is ja-JP. "pt" tries Portugal, then Brazil, then any Portuguese voice (#735: European
      * Portuguese is taught; a Brazilian voice speaks only when there is no voice of Portugal, and the web app says
-     * so from the tag the check answers). Anything that is not a language tag has no candidates.
+     * so from the tag the check answers). "es" tries Spain, then the United States and Mexico, then any Spanish voice
+     * (#207: the Spanish of Spain is taught, the same way); "ms" tries Malaysia, then any Malay voice (#210); "en" tries the United Kingdom, then the United States, then any
+     * English voice (British English is taught; an American voice is fine where there is no British one); "it" tries
+     * Italy, then any Italian voice (Standard Italian is taught; a Swiss Italian voice speaks it too); "fr" tries
+     * France, then any French voice (the French of France is taught; a Canadian voice is fine where there is none). Anything
+     * that is not a language tag has no candidates.
      */
     static String[] candidates(String lang) {
         if (lang == null) return new String[0];
@@ -42,12 +47,36 @@ final class SpeechLangs {
             }
         } else if (code.equals("ja")) {
             out.add("ja-JP");
+        } else if (code.equals("en")) {
+            if (region != null) out.add("en-" + region);
+            for (String r : new String[] {"GB", "US"}) {
+                if (!out.contains("en-" + r)) out.add("en-" + r);
+            }
+            out.add("en");
+        } else if (code.equals("it")) {
+            if (region != null) out.add("it-" + region);
+            if (!out.contains("it-IT")) out.add("it-IT");
+            out.add("it");
+        } else if (code.equals("fr")) {
+            if (region != null) out.add("fr-" + region);
+            if (!out.contains("fr-FR")) out.add("fr-FR");
+            out.add("fr");
+        } else if (code.equals("ms")) {
+            if (region != null) out.add("ms-" + region);
+            if (!out.contains("ms-MY")) out.add("ms-MY");
+            out.add("ms");
         } else if (code.equals("pt")) {
             if (region != null) out.add("pt-" + region);
             for (String r : new String[] {"PT", "BR"}) {
                 if (!out.contains("pt-" + r)) out.add("pt-" + r);
             }
             out.add("pt");
+        } else if (code.equals("es")) {
+            if (region != null) out.add("es-" + region);
+            for (String r : new String[] {"ES", "US", "MX"}) {
+                if (!out.contains("es-" + r)) out.add("es-" + r);
+            }
+            out.add("es");
         } else {
             out.add(region != null ? code + "-" + region : code);
         }
@@ -56,10 +85,11 @@ final class SpeechLangs {
 
     /**
      * Whether a candidate tag counts only with a voice of its own country (#735): an engine answers LANG_AVAILABLE for
-     * pt-PT when it has only a Brazilian voice, which would then speak as if it were Portugal's.
+     * pt-PT when it has only a Brazilian voice, which would then speak as if it were Portugal's; the same for es-ES
+     * with only a Latin American voice (#207).
      */
     static boolean needsCountry(String tag) {
-        return "pt-PT".equals(tag);
+        return "pt-PT".equals(tag) || "es-ES".equals(tag);
     }
 
     /** The speech rate: 1.0 when absent, otherwise kept within 0.5 to 2.0. */

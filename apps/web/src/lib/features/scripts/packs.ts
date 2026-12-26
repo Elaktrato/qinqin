@@ -1,4 +1,4 @@
-// The script data (CC BY 4.0, project-written; ./data/ATTRIBUTION.md) as ScriptSystems. The JSON files are part of the
+// The script data (CC BY-SA 4.0, project-written; ./data/ATTRIBUTION.md) as ScriptSystems. The JSON files are part of the
 // web build, so the trainer works offline in the PWA and the Android shell (spec 2026-11-26, Ruling).
 
 import kana from './data/kana.json';
@@ -35,6 +35,9 @@ interface RawWord {
 	gloss: RawText;
 	note?: RawText;
 	sound?: string;
+	pron?: string;
+	rule?: string;
+	misread?: string[];
 }
 
 interface RawSystem {
@@ -79,7 +82,10 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 			roman: w.roman,
 			gloss: localise(w.gloss, w.text),
 			...(w.note === undefined ? {} : { note: localise(w.note, w.text) }),
-			sound: w.sound ?? w.text
+			sound: w.sound ?? w.text,
+			...(w.pron === undefined ? {} : { pron: w.pron }),
+			...(w.rule === undefined ? {} : { rule: w.rule }),
+			...(w.misread === undefined ? {} : { misread: w.misread })
 		};
 	});
 	const syllables = (raw.syllables ?? []).map((y) => ({
@@ -87,6 +93,9 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 		roman: y.roman,
 		...(y.pair === undefined ? {} : { pair: y.pair })
 	}));
+	for (const w of words)
+		if (w.rule !== undefined && !(raw.rules ?? []).some((r) => r.id === w.rule))
+			throw new Error(`script data: ${w.text} names the unknown rule ${w.rule}`);
 	const rules = (raw.rules ?? []).map((r) => ({
 		id: r.id,
 		title: localise(r.title, r.id),

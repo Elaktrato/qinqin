@@ -93,15 +93,14 @@ type Service struct {
 func (s Service) MatchAt(ctx context.Context, language, text string, offset int) (*Match, error) {
 	runes := []rune(text)
 	if lookup.WordMode(language, runes, offset) {
-		start, end := lookup.WordSpan(runes, offset)
+		start, end := lookup.WordSpan(language, runes, offset)
+		offset = lookup.PieceOffset(language, runes, offset)
 		parts, err := s.Lookup.Parts(ctx, lookup.LangOf(language), runes, start, end, nil)
 		if err != nil {
 			return nil, fmt.Errorf("segment: %w", err)
 		}
-		for _, p := range parts {
-			if offset >= p.Start && offset < p.End {
-				return s.matchOf(language, p.Results, p.Results[0].Matched, 0), nil
-			}
+		if p, ok := lookup.PartAt(parts, offset); ok {
+			return s.matchOf(language, p.Results, p.Results[0].Matched, 0), nil
 		}
 		return nil, nil
 	}
@@ -144,7 +143,7 @@ func (s Service) greedy(ctx context.Context, l lookup.Lang, runes []rune) ([]Mat
 	for i := 0; i < len(runes); {
 		if lookup.WordMode(l.Code, runes, i) {
 			// A whole word, or the parts of a compound (lookup word mode).
-			_, end := lookup.WordSpan(runes, i)
+			_, end := lookup.WordSpan(l.Code, runes, i)
 			parts, err := s.Lookup.Parts(ctx, l, runes, i, end, nil)
 			if err != nil {
 				return nil, fmt.Errorf("segment: %w", err)
@@ -291,7 +290,7 @@ func (s Service) matchOf(language string, results []lookup.Result, surface strin
 	switch {
 	case !s.WithReadings:
 	case lang.ProfileOf(language).StressReading():
-		m.Reading = stressReading(results, surface)
+		m.Reading = stressReading(language, results, surface)
 	default:
 		m.Reading = readingOf(best)
 	}
@@ -305,7 +304,7 @@ func (s Service) matchOf(language string, results []lookup.Result, surface strin
 // inflected form the index has no stress for) is not counted. Exactly one
 // spelling, with a mark, is the reading; none, or several (ру́ки and руки́,
 // за́мок and замо́к), give nil: a wrong mark would teach a wrong word.
-func stressReading(results []lookup.Result, surface string) *Reading {
+func stressReading(language string, results []lookup.Result, surface string) *Reading {
 	var found []string
 	add := func(text string) {
 		if !slices.Contains(found, text) {
@@ -331,7 +330,7 @@ func stressReading(results []lookup.Result, surface string) *Reading {
 			}
 		}
 	}
-	if len(found) != 1 || lang.StripStress(found[0]) == found[0] {
+	if len(found) != 1 || lang.StripReading(language, found[0]) == found[0] {
 		return nil
 	}
 	return &Reading{Type: lang.ReadingStress, Value: found[0]}

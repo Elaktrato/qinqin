@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/stages",
- "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
+ "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation. Spanish (`es`, #207) has Portuguese's stages; its reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el, la, los, las for a plural-only noun; a feminine noun that begins with a stressed a, its IPA beginning with ˈa or, without IPA, its letters with á or há, takes el in the singular: el agua; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Lithuanian (`lt`, #206) has Russian's stages; its reading is the word with its accent marks (its `stress` reading: vaĩkas, rankà), or the written word where the dictionary has none. German (`de`) has Russian's stages; its reading is a noun with the first article of its first `article` reading (`deArticles`: die Katze; der/das Tee gives der Tee, the line's first gender being the standard one), every other word as written. English (`en`) has Russian's stages; its reading is the word as it is written, as Malay's (an English front never shows IPA). Italian (`it`) has Russian's stages; its reading is a noun with its definite article by its first sound from the entry's `grammar` attr (`itArticles`: il, lo, l' joined, la; i, gli, le for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. French (`fr`) has Russian's stages; its reading is a noun with its definite article from the entry's `grammar` attr (`frArticles`: le, la; l' joined before a vowel or a mute h, then the gender, which l' hides, as (m.) or (f.); an aspirated h of the project's list keeps le or la; les and the gender for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
  "minGapMinutes": 720,
  "successGrades": [3, 4],
  "pauseGrades": [2],
@@ -18,13 +18,29 @@
   "ja": [0, 1, 2, 3, 5, 7],
   "zh": [0, 1, 2, 4, 6],
   "ru": [0, 2, 4],
-  "pt": [0, 2, 4]
+  "pt": [0, 2, 4],
+  "ms": [0, 2, 4],
+  "ko": [0, 2, 4],
+  "es": [0, 2, 4],
+  "lt": [0, 2, 4],
+  "de": [0, 2, 4],
+  "en": [0, 2, 4],
+  "it": [0, 2, 4],
+  "fr": [0, 2, 4]
  },
  "finalStage": {
   "ja": { "normal": 6, "usuallyKana": 4 },
   "zh": { "normal": 5 },
   "ru": { "normal": 3 },
-  "pt": { "normal": 3 }
+  "pt": { "normal": 3 },
+  "ms": { "normal": 3 },
+  "ko": { "normal": 3 },
+  "es": { "normal": 3 },
+  "lt": { "normal": 3 },
+  "de": { "normal": 3 },
+  "en": { "normal": 3 },
+  "it": { "normal": 3 },
+  "fr": { "normal": 3 }
  },
  "stages": {
   "ja": [
@@ -51,8 +67,53 @@
    { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
    { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "ms": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "ko": [
+   { "stage": 1, "picture": "shown", "main": "written", "annotation": "reading", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "written", "annotation": "reading", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "es": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "lt": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "de": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "en": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "it": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "fr": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
   ]
  },
+ "deArticles": [
+  { "name": "a noun with one article", "written": "Katze", "article": "die Katze, die Katzen", "reading": "die Katze" },
+  { "name": "a noun whose line names two genders takes the first, the standard one", "written": "Teller", "article": "der/das Teller", "reading": "der Teller" },
+  { "name": "a word without an article line stays bare", "written": "essen", "reading": "essen" }
+ ],
  "ptArticles": [
   { "name": "a masculine noun", "written": "gato", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "o gato" },
   { "name": "a feminine noun", "written": "casa", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "a casa" },
@@ -62,6 +123,48 @@
   { "name": "a noun whose gender changes with its meaning stays bare", "written": "capital", "grammar": "{\"pos\":\"noun\"}", "reading": "capital" },
   { "name": "a verb stays bare", "written": "beber", "grammar": "{\"pos\":\"verb\"}", "reading": "beber" },
   { "name": "a word without grammar stays bare", "written": "dois", "reading": "dois" }
+ ],
+ "esArticles": [
+  { "name": "a masculine noun", "written": "gato", "ipa": "/ˈɡato/", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "el gato" },
+  { "name": "a feminine noun", "written": "casa", "ipa": "/ˈkasa/", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "la casa" },
+  { "name": "a feminine noun with a stressed initial a takes el", "written": "agua", "ipa": "/ˈaɡwa/", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "el agua" },
+  { "name": "a silent h before the stressed a takes el too", "written": "hacha", "ipa": "/ˈat͡ʃa/", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "el hacha" },
+  { "name": "without IPA, a written á gives the stress", "written": "águila", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "el águila" },
+  { "name": "an unstressed initial a keeps la", "written": "abuela", "ipa": "/aˈbwela/", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "la abuela" },
+  { "name": "a feminine plural-only noun", "written": "gafas", "ipa": "/ˈɡafas/", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}", "reading": "las gafas" },
+  { "name": "a masculine plural-only noun", "written": "prismáticos", "ipa": "/pɾisˈmatikos/", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"number\":\"plural-only\"}", "reading": "los prismáticos" },
+  { "name": "a noun of common gender stays bare", "written": "médico", "ipa": "/ˈmediko/", "grammar": "{\"pos\":\"noun\",\"gender\":\"common\"}", "reading": "médico" },
+  { "name": "a noun whose gender changes with its meaning stays bare", "written": "capital", "grammar": "{\"pos\":\"noun\"}", "reading": "capital" },
+  { "name": "a verb stays bare", "written": "comer", "ipa": "/koˈmeɾ/", "grammar": "{\"pos\":\"verb\"}", "reading": "comer" },
+  { "name": "a word without grammar stays bare", "written": "dos", "reading": "dos" }
+ ],
+ "itArticles": [
+  { "name": "a masculine noun takes il", "written": "gatto", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "il gatto" },
+  { "name": "s + consonant takes lo", "written": "zaino", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "lo zaino" },
+  { "name": "a vowel takes l', joined", "written": "acqua", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "l'acqua" },
+  { "name": "a feminine noun takes la", "written": "casa", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "la casa" },
+  { "name": "a masculine plural-only noun before a vowel takes gli", "written": "occhiali", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"number\":\"plural-only\"}", "reading": "gli occhiali" },
+  { "name": "a feminine plural-only noun takes le", "written": "forbici", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}", "reading": "le forbici" },
+  { "name": "a noun of common gender stays bare", "written": "insegnante", "grammar": "{\"pos\":\"noun\",\"gender\":\"common\"}", "reading": "insegnante" },
+  { "name": "a verb stays bare", "written": "mangiare", "grammar": "{\"pos\":\"verb\"}", "reading": "mangiare" }
+ ],
+ "frArticles": [
+  { "name": "a masculine noun takes le", "written": "chat", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le chat" },
+  { "name": "a feminine noun takes la", "written": "maison", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "la maison" },
+  { "name": "a vowel takes l', joined, with the gender after it", "written": "eau", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "l'eau (f.)" },
+  { "name": "a masculine noun before a vowel", "written": "arbre", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "l'arbre (m.)" },
+  { "name": "a mute h elides", "written": "hôtel", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "l'hôtel (m.)" },
+  { "name": "an aspirated h keeps le", "written": "hibou", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le hibou" },
+  { "name": "a y keeps le", "written": "yaourt", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le yaourt" },
+  { "name": "a plural-only noun takes les and its gender", "written": "lunettes", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}", "reading": "les lunettes (f.)" },
+  { "name": "a noun of common gender stays bare", "written": "enfant", "grammar": "{\"pos\":\"noun\",\"gender\":\"common\"}", "reading": "enfant" },
+  { "name": "a verb stays bare", "written": "manger", "grammar": "{\"pos\":\"verb\"}", "reading": "manger" }
+ ],
+ "koFronts": [
+  { "name": "a word whose sound differs from its spelling", "written": "학교", "pron": "학꾜", "main": "학교", "annotation": "[학꾜]", "placement": "below" },
+  { "name": "a word with a linked consonant", "written": "음악", "pron": "으막", "main": "음악", "annotation": "[으막]", "placement": "below" },
+  { "name": "a word that sounds as written shows alone", "written": "나무", "pron": "나무", "main": "나무", "annotation": null, "placement": null },
+  { "name": "a loanword without a pronunciation shows alone", "written": "버스", "main": "버스", "annotation": null, "placement": null }
  ],
  "usuallyKanaLastStage": { "stage": 4, "picture": "normal", "main": "reading", "annotation": "none", "forced": {} },
  "histories": [
@@ -263,6 +366,56 @@
    "expect": { "stage": 3, "points": 4, "justAdvanced": true }
   },
   { "name": "pt: no reviews", "profile": "pt", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  { "name": "ms: no reviews", "profile": "ms", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "ms: four spaced Goods reach the normal card",
+   "profile": "ms",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "de: no reviews", "profile": "de", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "de: four spaced Goods reach the normal card",
+   "profile": "de",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "en: no reviews", "profile": "en", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  { "name": "it: no reviews", "profile": "it", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  { "name": "fr: no reviews", "profile": "fr", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "en: four spaced Goods reach the normal card",
+   "profile": "en",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "lt: no reviews", "profile": "lt", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "lt: four spaced Goods reach the normal card",
+   "profile": "lt",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
   {
    "name": "pt: two spaced Goods make the picture a hint",
    "profile": "pt",
@@ -275,6 +428,48 @@
   {
    "name": "pt: four spaced Goods reach the normal card",
    "profile": "pt",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "ko: no reviews", "profile": "ko", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "ko: two spaced Goods make the picture a hint",
+   "profile": "ko",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 2, "points": 2, "justAdvanced": true }
+  },
+  {
+   "name": "ko: four spaced Goods reach the normal card",
+   "profile": "ko",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "es: no reviews", "profile": "es", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "es: two spaced Goods make the picture a hint",
+   "profile": "es",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 2, "points": 2, "justAdvanced": true }
+  },
+  {
+   "name": "es: four spaced Goods reach the normal card",
+   "profile": "es",
    "reviews": [
     { "at": "2026-03-01T09:00:00Z", "grade": 3 },
     { "at": "2026-03-02T09:00:00Z", "grade": 3 },

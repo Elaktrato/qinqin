@@ -1,0 +1,1820 @@
+{
+  "version": 1,
+  "language": "fr",
+  "title": {
+    "en": "The French of France from the first sounds to ≈ B1",
+    "de": "Französisch Frankreichs von den ersten Lauten bis ≈ B1"
+  },
+  "levels": {
+    "scheme": "fr-levels"
+  },
+  "checkpoints": {
+    "lesson": {
+      "questions": 5
+    },
+    "unit": {
+      "questions": 12,
+      "passPercent": 80
+    },
+    "section": {
+      "questions": 30,
+      "passPercent": 75
+    }
+  },
+  "sections": [
+    {
+      "id": "fr-start",
+      "level": null,
+      "title": {
+        "en": "Sounds and spelling",
+        "de": "Aussprache und Schreibung"
+      },
+      "units": [
+        {
+          "id": "fr-start-welcome",
+          "title": {
+            "en": "Welcome to the French of France",
+            "de": "Willkommen beim Französisch Frankreichs"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-vowels"
+          ],
+          "notes": [
+            {
+              "id": "france",
+              "title": {
+                "en": "The French of France",
+                "de": "Das Französisch Frankreichs"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "This course teaches the standard French of France: the French of school, the news, books and most films, spoken from Lille to Marseille with only small differences of accent. French is also spoken in Belgium, Switzerland, Quebec and much of Africa; where their words differ (septante for 70 in Belgium and Switzerland, déjeuner for breakfast in Quebec), the dictionary labels them, and the course teaches the word of France and mentions the other.\n\nFrench is written in the Latin alphabet with 26 letters and five marks: the acute accent (é), the grave accent (è, à, ù), the circumflex (ê, â, î, ô, û), the diaeresis (ë, ï, rarely ü) and the cedilla (ç). An apostrophe replaces a vowel dropped before another vowel: l'eau, j'aime, c'est.",
+                    "de": "Dieser Kurs lehrt das Standardfranzösisch Frankreichs: das Französisch der Schule, der Nachrichten, der Bücher und der meisten Filme, das von Lille bis Marseille mit nur kleinen Unterschieden im Akzent gesprochen wird. Französisch spricht man auch in Belgien, der Schweiz, Quebec und weiten Teilen Afrikas; wo deren Wörter abweichen (septante für 70 in Belgien und der Schweiz, déjeuner für das Frühstück in Quebec), kennzeichnet sie das Wörterbuch, und der Kurs lehrt das Wort Frankreichs und nennt das andere.\n\nFranzösisch wird mit dem lateinischen Alphabet geschrieben, mit 26 Buchstaben und fünf Zeichen: dem Akut (é), dem Gravis (è, à, ù), dem Zirkumflex (ê, â, î, ô, û), dem Trema (ë, ï, selten ü) und der Cedille (ç). Ein Apostroph ersetzt einen Vokal, der vor einem anderen Vokal wegfällt: l'eau, j'aime, c'est."
+                  },
+                  "examples": [
+                    {
+                      "text": "Bonjour !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hello! / Good morning!",
+                        "de": "Guten Tag! / Hallo!"
+                      }
+                    },
+                    {
+                      "text": "la France",
+                      "reading": "",
+                      "translation": {
+                        "en": "France",
+                        "de": "Frankreich"
+                      }
+                    },
+                    {
+                      "text": "Paris et Lyon",
+                      "reading": "",
+                      "translation": {
+                        "en": "Paris and Lyon",
+                        "de": "Paris und Lyon"
+                      }
+                    },
+                    {
+                      "text": "l'eau",
+                      "reading": "",
+                      "translation": {
+                        "en": "the water",
+                        "de": "das Wasser"
+                      }
+                    },
+                    {
+                      "text": "le café",
+                      "reading": "",
+                      "translation": {
+                        "en": "the coffee",
+                        "de": "der Kaffee"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "body": {
+                    "en": "French is not read letter by letter: many final letters are silent (petit, ils parlent), several letters can make one sound (eau is /o/), and there are four nasal vowels (an, in, on, un, though most speakers in France now say un like in). A word that ends in a silent consonant often links to the next word when that begins with a vowel (les amis /le.z‿a.mi/). The start lessons go through these rules one by one; after them, most French words can be read aloud correctly.\n\nThe lessons write sounds in the International Phonetic Alphabet (IPA), between slashes. Tap the speaker button to hear a word; for the clearest sounds, install a French (France) voice on your device.",
+                    "de": "Französisch liest man nicht Buchstabe für Buchstabe: Viele Endbuchstaben sind stumm (petit, ils parlent), mehrere Buchstaben können einen Laut bilden (eau ist /o/), und es gibt vier Nasalvokale (an, in, on, un, wobei die meisten Sprecher in Frankreich un heute wie in aussprechen). Ein Wort, das auf einen stummen Konsonanten endet, wird oft mit dem nächsten verbunden, wenn dieses mit einem Vokal beginnt (les amis /le.z‿a.mi/). Die Startlektionen gehen diese Regeln eine nach der anderen durch; danach kannst du die meisten französischen Wörter richtig vorlesen.\n\nDie Lektionen geben die Laute im Internationalen Phonetischen Alphabet (IPA) wieder, zwischen Schrägstrichen. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es mit einer Stimme für Französisch (Frankreich) auf deinem Gerät."
+                  },
+                  "examples": [
+                    {
+                      "text": "petit",
+                      "reading": "",
+                      "translation": {
+                        "en": "small",
+                        "de": "klein"
+                      }
+                    },
+                    {
+                      "text": "l'eau",
+                      "reading": "",
+                      "translation": {
+                        "en": "the water",
+                        "de": "das Wasser"
+                      }
+                    },
+                    {
+                      "text": "le pain",
+                      "reading": "",
+                      "translation": {
+                        "en": "the bread",
+                        "de": "das Brot"
+                      }
+                    },
+                    {
+                      "text": "les amis",
+                      "reading": "",
+                      "translation": {
+                        "en": "the friends",
+                        "de": "die Freunde"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "Which French does this course teach?",
+                    "de": "Welches Französisch lehrt dieser Kurs?"
+                  },
+                  "answer": {
+                    "en": "The standard French of France",
+                    "de": "Das Standardfranzösisch Frankreichs"
+                  },
+                  "wrong": [
+                    {
+                      "en": "The French of Quebec",
+                      "de": "Das Französisch Quebecs"
+                    },
+                    {
+                      "en": "A mix of all French-speaking countries",
+                      "de": "Eine Mischung aller französischsprachigen Länder"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What does the apostrophe in l'eau show?",
+                    "de": "Was zeigt der Apostroph in l'eau?"
+                  },
+                  "answer": {
+                    "en": "A vowel dropped before another vowel (le eau → l'eau)",
+                    "de": "Einen Vokal, der vor einem anderen Vokal wegfällt (le eau → l'eau)"
+                  },
+                  "wrong": [
+                    {
+                      "en": "That the word is plural",
+                      "de": "Dass das Wort im Plural steht"
+                    },
+                    {
+                      "en": "That the word is stressed",
+                      "de": "Dass das Wort betont ist"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fr-start-nasals",
+          "title": {
+            "en": "The nasal vowels",
+            "de": "Die Nasalvokale"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-nasal-vowels"
+          ]
+        },
+        {
+          "id": "fr-start-silent",
+          "title": {
+            "en": "Silent letters and accents",
+            "de": "Stumme Buchstaben und Akzente"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-silent-letters",
+            "fr-grammar:sounds-accents"
+          ]
+        },
+        {
+          "id": "fr-start-consonants",
+          "title": {
+            "en": "The French r, c and g",
+            "de": "Das französische r, c und g"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-consonants",
+            "fr-grammar:sounds-c-g"
+          ]
+        },
+        {
+          "id": "fr-start-linking",
+          "title": {
+            "en": "Liaison and elision",
+            "de": "Liaison und Elision"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-liaison",
+            "fr-grammar:sounds-elision"
+          ]
+        },
+        {
+          "id": "fr-start-melody",
+          "title": {
+            "en": "Rhythm and melody",
+            "de": "Rhythmus und Melodie"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-rhythm",
+            "fr-grammar:sounds-intonation"
+          ]
+        },
+        {
+          "id": "fr-start-greetings",
+          "title": {
+            "en": "First phrases",
+            "de": "Erste Wendungen"
+          },
+          "test": false,
+          "notes": [
+            {
+              "id": "hello",
+              "title": {
+                "en": "Hello and goodbye",
+                "de": "Hallo und auf Wiedersehen"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "Bonjour (hello, good morning, good day) is the polite greeting until the late afternoon; then bonsoir (good evening). In France you say bonjour when you walk into a shop, a café, a bakery or a waiting room, and to the bus driver; leaving it out sounds rude. Add monsieur or madame to be more polite: Bonjour, madame. Salut is hi, and also bye, between friends, family and young people. Bonne nuit (good night) is only for going to bed.\n\nTo say goodbye: au revoir (goodbye), à bientôt (see you soon), à demain (see you tomorrow), à tout à l'heure (see you later, the same day), bonne journée (have a nice day) and bonne soirée (have a nice evening).",
+                    "de": "Bonjour (guten Tag, guten Morgen, hallo) ist der höfliche Gruß bis zum späten Nachmittag; danach bonsoir (guten Abend). In Frankreich sagt man bonjour, wenn man ein Geschäft, ein Café, eine Bäckerei oder ein Wartezimmer betritt, und zum Busfahrer; wer es weglässt, wirkt unhöflich. Mit monsieur oder madame ist es noch höflicher: Bonjour, madame. Salut heißt hallo und auch tschüss, unter Freunden, in der Familie und unter jungen Leuten. Bonne nuit (gute Nacht) sagt man nur vor dem Schlafengehen.\n\nZum Abschied: au revoir (auf Wiedersehen), à bientôt (bis bald), à demain (bis morgen), à tout à l'heure (bis später, am selben Tag), bonne journée (einen schönen Tag) und bonne soirée (einen schönen Abend)."
+                  },
+                  "examples": [
+                    {
+                      "text": "Bonjour, madame !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hello! (to a woman)",
+                        "de": "Guten Tag! (zu einer Frau)"
+                      }
+                    },
+                    {
+                      "text": "Bonsoir, monsieur !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Good evening! (to a man)",
+                        "de": "Guten Abend! (zu einem Mann)"
+                      }
+                    },
+                    {
+                      "text": "Salut !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hi! / Bye!",
+                        "de": "Hallo! / Tschüss!"
+                      }
+                    },
+                    {
+                      "text": "Bonne nuit !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Good night!",
+                        "de": "Gute Nacht!"
+                      }
+                    },
+                    {
+                      "text": "Au revoir !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Goodbye!",
+                        "de": "Auf Wiedersehen!"
+                      }
+                    },
+                    {
+                      "text": "À bientôt !",
+                      "reading": "",
+                      "translation": {
+                        "en": "See you soon!",
+                        "de": "Bis bald!"
+                      }
+                    },
+                    {
+                      "text": "À demain !",
+                      "reading": "",
+                      "translation": {
+                        "en": "See you tomorrow!",
+                        "de": "Bis morgen!"
+                      }
+                    },
+                    {
+                      "text": "Bonne journée !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Have a nice day!",
+                        "de": "Einen schönen Tag!"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "You walk into a bakery at 9 in the morning. What do you say?",
+                    "de": "Du betrittst um 9 Uhr morgens eine Bäckerei. Was sagst du?"
+                  },
+                  "answer": {
+                    "en": "Bonjour !",
+                    "de": "Bonjour !"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Bonsoir !",
+                      "de": "Bonsoir !"
+                    },
+                    {
+                      "en": "Bonne nuit !",
+                      "de": "Bonne nuit !"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "Who do you say salut to?",
+                    "de": "Zu wem sagst du salut?"
+                  },
+                  "answer": {
+                    "en": "Friends, family and young people",
+                    "de": "Zu Freunden, der Familie und jungen Leuten"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Your bank manager",
+                      "de": "Zu deiner Bankberaterin"
+                    },
+                    {
+                      "en": "Only to children",
+                      "de": "Nur zu Kindern"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "When do you say bonne nuit?",
+                    "de": "Wann sagst du bonne nuit?"
+                  },
+                  "answer": {
+                    "en": "When someone goes to bed",
+                    "de": "Wenn jemand schlafen geht"
+                  },
+                  "wrong": [
+                    {
+                      "en": "When you walk into a restaurant at eight",
+                      "de": "Wenn du um acht ein Restaurant betrittst"
+                    },
+                    {
+                      "en": "In the morning",
+                      "de": "Am Morgen"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tu-vous",
+              "title": {
+                "en": "Tu and vous",
+                "de": "Tu und vous"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "French has two ways to say you to one person. Tu is for family, friends, children, young people among themselves and many colleagues: Comment vas-tu ? or, more casually, Ça va ? Vous is the polite you, for a stranger, an older person, a doctor, a shop assistant or a customer: Comment allez-vous ? Vous is also the only word for you to several people, polite or not.\n\nWhen you are not sure, say vous; the other person may suggest tu: On peut se tutoyer ? (Shall we say tu?) Saying tu is tutoyer, saying vous is vouvoyer.",
+                    "de": "Im Französischen gibt es zwei Arten, eine einzelne Person anzusprechen. Tu ist für Familie, Freunde, Kinder, junge Leute untereinander und viele Kollegen: Comment vas-tu ? oder lockerer Ça va ? Vous ist das höfliche Sie, für Fremde, ältere Menschen, die Ärztin, den Verkäufer oder Kunden: Comment allez-vous ? Vous ist auch das einzige Wort für ihr, für mehrere Personen, ob höflich oder nicht.\n\nWenn du unsicher bist, sag vous; dein Gegenüber schlägt vielleicht tu vor: On peut se tutoyer ? (Wollen wir uns duzen?) Duzen heißt tutoyer, siezen vouvoyer."
+                  },
+                  "examples": [
+                    {
+                      "text": "Ça va ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (casual)",
+                        "de": "Wie geht's?"
+                      }
+                    },
+                    {
+                      "text": "Comment vas-tu ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (to a friend)",
+                        "de": "Wie geht es dir?"
+                      }
+                    },
+                    {
+                      "text": "Comment allez-vous ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (polite, or to several people)",
+                        "de": "Wie geht es Ihnen? / Wie geht es euch?"
+                      }
+                    },
+                    {
+                      "text": "On peut se tutoyer ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "Shall we say tu?",
+                        "de": "Wollen wir uns duzen?"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "You ask a shop assistant how she is. What do you say?",
+                    "de": "Du fragst eine Verkäuferin, wie es ihr geht. Was sagst du?"
+                  },
+                  "answer": {
+                    "en": "Comment allez-vous ?",
+                    "de": "Comment allez-vous ?"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Comment vas-tu ?",
+                      "de": "Comment vas-tu ?"
+                    },
+                    {
+                      "en": "Salut, ça va ?",
+                      "de": "Salut, ça va ?"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "You speak to three friends at once. Which word for you?",
+                    "de": "Du sprichst mit drei Freunden zugleich. Welches Wort für „ihr“?"
+                  },
+                  "answer": {
+                    "en": "vous",
+                    "de": "vous"
+                  },
+                  "wrong": [
+                    {
+                      "en": "tu",
+                      "de": "tu"
+                    },
+                    {
+                      "en": "on",
+                      "de": "on"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "please-thanks",
+              "title": {
+                "en": "Please, thank you and sorry",
+                "de": "Bitte, danke und Entschuldigung"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "S'il vous plaît is please to someone you say vous to, s'il te plaît to someone you say tu to. Merci is thank you, merci beaucoup thank you very much; the answer is de rien (you're welcome) or, more formally, je vous en prie. Pardon and excusez-moi say excuse me, to get past or to get attention; désolé (désolée, if you are a woman) says sorry.",
+                    "de": "S'il vous plaît heißt bitte zu jemandem, den du siezt, s'il te plaît zu jemandem, den du duzt. Merci heißt danke, merci beaucoup vielen Dank; die Antwort ist de rien (gern geschehen) oder förmlicher je vous en prie. Pardon und excusez-moi heißen Entschuldigung, um vorbeizukommen oder jemanden anzusprechen; désolé (désolée, wenn du eine Frau bist) heißt es tut mir leid."
+                  },
+                  "examples": [
+                    {
+                      "text": "Un café, s'il vous plaît.",
+                      "reading": "",
+                      "translation": {
+                        "en": "A coffee, please.",
+                        "de": "Einen Kaffee, bitte."
+                      }
+                    },
+                    {
+                      "text": "Merci beaucoup !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Thank you very much!",
+                        "de": "Vielen Dank!"
+                      }
+                    },
+                    {
+                      "text": "De rien.",
+                      "reading": "",
+                      "translation": {
+                        "en": "You're welcome.",
+                        "de": "Gern geschehen."
+                      }
+                    },
+                    {
+                      "text": "Pardon, madame.",
+                      "reading": "",
+                      "translation": {
+                        "en": "Excuse me (to a woman).",
+                        "de": "Entschuldigung (zu einer Frau)."
+                      }
+                    },
+                    {
+                      "text": "Je suis désolé.",
+                      "reading": "",
+                      "translation": {
+                        "en": "I'm sorry.",
+                        "de": "Es tut mir leid."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "Someone says merci to you. What do you answer?",
+                    "de": "Jemand sagt merci zu dir. Was antwortest du?"
+                  },
+                  "answer": {
+                    "en": "De rien.",
+                    "de": "De rien."
+                  },
+                  "wrong": [
+                    {
+                      "en": "Pardon.",
+                      "de": "Pardon."
+                    },
+                    {
+                      "en": "S'il vous plaît.",
+                      "de": "S'il vous plaît."
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "How do you say please to a friend?",
+                    "de": "Wie sagst du bitte zu einem Freund?"
+                  },
+                  "answer": {
+                    "en": "S'il te plaît",
+                    "de": "S'il te plaît"
+                  },
+                  "wrong": [
+                    {
+                      "en": "S'il vous plaît",
+                      "de": "S'il vous plaît"
+                    },
+                    {
+                      "en": "Merci",
+                      "de": "Merci"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fr-start-numbers",
+          "title": {
+            "en": "Numbers from 0 to 20",
+            "de": "Zahlen von 0 bis 20"
+          },
+          "test": false,
+          "notes": [
+            {
+              "id": "to-ten",
+              "title": {
+                "en": "From 0 to 10",
+                "de": "Von 0 bis 10"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "Un changes with the gender of the noun: un café (masculine), une baguette (feminine). The other numbers do not change: deux cafés, deux baguettes.\n\nThe final consonant of six and dix is said on its own (/sis/, /dis/), dropped before a consonant (six croissants /si/) and linked as /z/ before a vowel (six amis /si.z‿a.mi/). Deux and trois link with /z/ too: deux euros /dø.z‿ø.ʁo/. The f of neuf becomes /v/ in neuf ans and neuf heures.",
+                    "de": "Un richtet sich nach dem Geschlecht des Substantivs: un café (männlich), une baguette (weiblich). Die anderen Zahlen ändern sich nicht: deux cafés, deux baguettes.\n\nDer Endkonsonant von six und dix wird allein ausgesprochen (/sis/, /dis/), vor einem Konsonanten weggelassen (six croissants /si/) und vor einem Vokal als /z/ gebunden (six amis /si.z‿a.mi/). Auch deux und trois binden mit /z/: deux euros /dø.z‿ø.ʁo/. Das f von neuf wird in neuf ans und neuf heures zu /v/."
+                  },
+                  "examples": [
+                    {
+                      "text": "zéro",
+                      "reading": "",
+                      "translation": {
+                        "en": "zero",
+                        "de": "null"
+                      }
+                    },
+                    {
+                      "text": "un, une",
+                      "reading": "",
+                      "translation": {
+                        "en": "one",
+                        "de": "eins, ein, eine"
+                      }
+                    },
+                    {
+                      "text": "deux, trois, quatre",
+                      "reading": "",
+                      "translation": {
+                        "en": "two, three, four",
+                        "de": "zwei, drei, vier"
+                      }
+                    },
+                    {
+                      "text": "cinq, six, sept",
+                      "reading": "",
+                      "translation": {
+                        "en": "five, six, seven",
+                        "de": "fünf, sechs, sieben"
+                      }
+                    },
+                    {
+                      "text": "huit, neuf, dix",
+                      "reading": "",
+                      "translation": {
+                        "en": "eight, nine, ten",
+                        "de": "acht, neun, zehn"
+                      }
+                    },
+                    {
+                      "text": "Un café et deux croissants, s'il vous plaît.",
+                      "reading": "",
+                      "translation": {
+                        "en": "One coffee and two croissants, please.",
+                        "de": "Einen Kaffee und zwei Croissants, bitte."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "How do you say \"one baguette\" (la baguette)?",
+                    "de": "Wie sagt man „ein Baguette“ (la baguette)?"
+                  },
+                  "answer": {
+                    "en": "une baguette",
+                    "de": "une baguette"
+                  },
+                  "wrong": [
+                    {
+                      "en": "un baguette",
+                      "de": "un baguette"
+                    },
+                    {
+                      "en": "uno baguette",
+                      "de": "uno baguette"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What is huit?",
+                    "de": "Was ist huit?"
+                  },
+                  "answer": {
+                    "en": "8",
+                    "de": "8"
+                  },
+                  "wrong": [
+                    {
+                      "en": "6",
+                      "de": "6"
+                    },
+                    {
+                      "en": "80",
+                      "de": "80"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "to-twenty",
+              "title": {
+                "en": "From 11 to 20",
+                "de": "Von 11 bis 20"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "From 11 to 16 the numbers are single words: onze, douze, treize, quatorze, quinze, seize. From 17 to 19 French adds ten and the unit with a hyphen: dix-sept, dix-huit, dix-neuf (ten-seven, ten-eight, ten-nine). Then vingt, whose t is silent on its own (/vɛ̃/).",
+                    "de": "Von 11 bis 16 sind die Zahlen einzelne Wörter: onze, douze, treize, quatorze, quinze, seize. Von 17 bis 19 setzt das Französische Zehn und Einer mit Bindestrich zusammen: dix-sept, dix-huit, dix-neuf (zehn-sieben, zehn-acht, zehn-neun), anders als im Deutschen. Dann vingt, dessen t allein stumm ist (/vɛ̃/)."
+                  },
+                  "examples": [
+                    {
+                      "text": "onze, douze, treize",
+                      "reading": "",
+                      "translation": {
+                        "en": "eleven, twelve, thirteen",
+                        "de": "elf, zwölf, dreizehn"
+                      }
+                    },
+                    {
+                      "text": "quatorze, quinze, seize",
+                      "reading": "",
+                      "translation": {
+                        "en": "fourteen, fifteen, sixteen",
+                        "de": "vierzehn, fünfzehn, sechzehn"
+                      }
+                    },
+                    {
+                      "text": "dix-sept, dix-huit",
+                      "reading": "",
+                      "translation": {
+                        "en": "seventeen, eighteen",
+                        "de": "siebzehn, achtzehn"
+                      }
+                    },
+                    {
+                      "text": "dix-neuf, vingt",
+                      "reading": "",
+                      "translation": {
+                        "en": "nineteen, twenty",
+                        "de": "neunzehn, zwanzig"
+                      }
+                    },
+                    {
+                      "text": "J'ai dix-neuf ans.",
+                      "reading": "",
+                      "translation": {
+                        "en": "I'm nineteen.",
+                        "de": "Ich bin neunzehn."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "How do you write 17 in French?",
+                    "de": "Wie schreibt man 17 auf Französisch?"
+                  },
+                  "answer": {
+                    "en": "dix-sept",
+                    "de": "dix-sept"
+                  },
+                  "wrong": [
+                    {
+                      "en": "sept-dix",
+                      "de": "sept-dix"
+                    },
+                    {
+                      "en": "dix et sept",
+                      "de": "dix et sept"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What is quinze?",
+                    "de": "Was ist quinze?"
+                  },
+                  "answer": {
+                    "en": "15",
+                    "de": "15"
+                  },
+                  "wrong": [
+                    {
+                      "en": "50",
+                      "de": "50"
+                    },
+                    {
+                      "en": "14",
+                      "de": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "level": 1,
+      "title": {
+        "en": "≈ A1",
+        "de": "≈ A1"
+      },
+      "units": [
+        {
+          "id": "a1-hello",
+          "title": {
+            "en": "Hello!",
+            "de": "Hallo!"
+          },
+          "topics": [
+            "greetings"
+          ],
+          "grammar": [
+            "fr-grammar:a1-subject-pronouns",
+            "fr-grammar:a1-etre",
+            "fr-grammar:a1-questions"
+          ],
+          "text": {
+            "title": "Premier jour à Lyon",
+            "body": "— Bonjour ! Je m'appelle Léa. Et toi ?\n— Salut, Léa ! Moi, c'est Tom. Enchanté !\n— Enchantée, Tom ! Ça va ?\n— Ça va, merci. Et toi, ça va ?\n— Ça va ! Tu es de Lyon ?\n— Moi ? Je ne suis pas de Lyon. Et toi ?\n— Moi, je suis de Lyon. Bienvenue, Tom !\n— Merci beaucoup, Léa ! À bientôt !\n— À demain, Tom ! Bonne journée !",
+            "translation": {
+              "en": "“Hello! My name is Léa. And you?”\n“Hi, Léa! I'm Tom. Nice to meet you!”\n“Nice to meet you, Tom! How are you?”\n“Fine, thanks. And you, how are you?”\n“Fine! Are you from Lyon?”\n“Me? I'm not from Lyon. And you?”\n“I'm from Lyon. Welcome, Tom!”\n“Thanks a lot, Léa! See you soon!”\n“See you tomorrow, Tom! Have a nice day!”",
+              "de": "„Hallo! Ich heiße Léa. Und du?“\n„Hallo, Léa! Ich bin Tom. Freut mich!“\n„Freut mich, Tom! Wie geht's?“\n„Gut, danke. Und dir, wie geht's dir?“\n„Gut! Bist du aus Lyon?“\n„Ich? Ich bin nicht aus Lyon. Und du?“\n„Ich bin aus Lyon. Willkommen, Tom!“\n„Vielen Dank, Léa! Bis bald!“\n„Bis morgen, Tom! Schönen Tag noch!“"
+            }
+          }
+        },
+        {
+          "id": "a1-who",
+          "title": {
+            "en": "Who is it?",
+            "de": "Wer ist das?"
+          },
+          "topics": [
+            "people",
+            "geography",
+            "language"
+          ],
+          "grammar": [
+            "fr-grammar:a1-gender-nouns",
+            "fr-grammar:a1-indefinite-articles",
+            "fr-grammar:a1-present-er",
+            "fr-grammar:a1-negation"
+          ],
+          "text": {
+            "title": "Hanna et Marco",
+            "body": "Bonjour ! Je m'appelle Hanna et je suis allemande. Je parle allemand, anglais et français. Marco est un jeune Italien. Il parle italien, espagnol et anglais, mais il ne parle pas allemand ! Avec moi et avec les gens de Bordeaux, Marco parle français. Il lit et il écrit des mots et des phrases. Qui parle italien avec Marco ? Personne ! Et qui parle allemand avec moi ? Personne !",
+            "translation": {
+              "en": "Hello! My name is Hanna and I'm German. I speak German, English and French. Marco is a young Italian. He speaks Italian, Spanish and English, but he doesn't speak German! With me and with the people of Bordeaux, Marco speaks French. He reads and writes words and sentences. Who speaks Italian with Marco? Nobody! And who speaks German with me? Nobody!",
+              "de": "Hallo! Ich heiße Hanna und bin Deutsche. Ich spreche Deutsch, Englisch und Französisch. Marco ist ein junger Italiener. Er spricht Italienisch, Spanisch und Englisch, aber er spricht kein Deutsch! Mit mir und mit den Leuten aus Bordeaux spricht Marco Französisch. Er liest und schreibt Wörter und Sätze. Wer spricht Italienisch mit Marco? Niemand! Und wer spricht Deutsch mit mir? Niemand!"
+            }
+          }
+        },
+        {
+          "id": "a1-home",
+          "title": {
+            "en": "At home",
+            "de": "Zu Hause"
+          },
+          "topics": [
+            "home",
+            "position"
+          ],
+          "grammar": [
+            "fr-grammar:a1-definite-articles",
+            "fr-grammar:a1-plural-nouns",
+            "fr-grammar:a1-il-y-a",
+            "fr-grammar:a1-demonstratives"
+          ],
+          "text": {
+            "title": "Au cinquième",
+            "body": "J'habite à Paris, au cinquième. Dans mon appartement, il y a une chambre, un salon et une salle de bain. Dans la chambre, il y a un lit et une armoire. Le lit est sous la fenêtre. Dans le salon, il y a un canapé, une table et des chaises. Et le réfrigérateur ? Il est dans le salon, à côté du canapé ! Les toilettes sont en face de la chambre. Et ce jardin, en bas ? Ce n'est pas mon jardin. Mais devant les fenêtres, c'est Paris !",
+            "translation": {
+              "en": "I live in Paris, on the fifth floor. In my flat there's a bedroom, a living room and a bathroom. In the bedroom there's a bed and a wardrobe. The bed is under the window. In the living room there's a sofa, a table and some chairs. And the fridge? It's in the living room, next to the sofa! The toilet is opposite the bedroom. And that garden, down below? It isn't my garden. But outside the windows, it's Paris!",
+              "de": "Ich wohne in Paris, im fünften Stock. In meiner Wohnung gibt es ein Schlafzimmer, ein Wohnzimmer und ein Bad. Im Schlafzimmer stehen ein Bett und ein Schrank. Das Bett steht unter dem Fenster. Im Wohnzimmer stehen ein Sofa, ein Tisch und Stühle. Und der Kühlschrank? Der steht im Wohnzimmer, neben dem Sofa! Die Toilette ist gegenüber dem Schlafzimmer. Und dieser Garten da unten? Das ist nicht mein Garten. Aber vor den Fenstern liegt Paris!"
+            }
+          }
+        },
+        {
+          "id": "a1-how",
+          "title": {
+            "en": "What are they like?",
+            "de": "Wie sind sie?"
+          },
+          "topics": [
+            "feelings",
+            "body",
+            "qualities"
+          ],
+          "grammar": [
+            "fr-grammar:a1-adjective-agreement",
+            "fr-grammar:a1-adjective-position",
+            "fr-grammar:a1-avoir"
+          ],
+          "text": {
+            "title": "Chloé et moi",
+            "body": "Chloé et moi, nous sommes de Lille. Chloé est grande. Elle a les cheveux longs et de grands yeux. Elle est jeune, comme moi, et très jolie. Moi, je suis petite et j'ai les cheveux courts. Chloé est super : elle est intéressante et elle écoute bien. Elle dit : « Toi, tu es petite, mais tu es rapide ! » Le soir, nous rentrons à la maison. Nous sommes très fatiguées et nous avons faim et soif. Mais moi, je n'ai pas sommeil !",
+            "translation": {
+              "en": "Chloé and I are from Lille. Chloé is tall. She has long hair and big eyes. She's young, like me, and very pretty. I'm short and I have short hair. Chloé is great: she's interesting and she's a good listener. She says: “You're short, but you're quick!” In the evening we go home. We're very tired and we're hungry and thirsty. But I'm not sleepy!",
+              "de": "Chloé und ich sind aus Lille. Chloé ist groß. Sie hat lange Haare und große Augen. Sie ist jung, wie ich, und sehr hübsch. Ich bin klein und habe kurze Haare. Chloé ist super: Sie ist interessant und hört gut zu. Sie sagt: „Du bist klein, aber du bist schnell!“ Am Abend gehen wir nach Hause. Wir sind sehr müde und haben Hunger und Durst. Aber schläfrig bin ich nicht!"
+            }
+          }
+        },
+        {
+          "id": "a1-numbers",
+          "title": {
+            "en": "How much is it?",
+            "de": "Was kostet das?"
+          },
+          "topics": [
+            "numbers",
+            "money",
+            "shopping"
+          ],
+          "grammar": [
+            "fr-grammar:a1-numbers",
+            "fr-grammar:a1-question-words"
+          ],
+          "text": {
+            "title": "Au marché d'Aix",
+            "body": "— Bonjour, monsieur ! Combien coûtent les tomates ?\n— Trois euros le kilo, madame.\n— Deux kilos, s'il vous plaît.\n— Six euros, s'il vous plaît. Et avec ça ?\n— Les pommes, c'est combien ?\n— Quatre euros cinquante le kilo. Elles ne sont pas chères !\n— Un kilo de pommes, s'il vous plaît. C'est combien en tout ?\n— Dix euros cinquante.\n— Je peux payer avec vingt euros ?\n— Oui, très bien ! Et neuf euros cinquante pour vous. Bonne journée, madame !\n— Merci, au revoir !",
+            "translation": {
+              "en": "“Hello! How much are the tomatoes?”\n“Three euros a kilo, madam.”\n“Two kilos, please.”\n“Six euros, please. Anything else?”\n“How much are the apples?”\n“Four euros fifty a kilo. They're not expensive!”\n“A kilo of apples, please. How much is that altogether?”\n“Ten euros fifty.”\n“Can I pay with twenty euros?”\n“Yes, that's fine! And here's nine euros fifty change. Have a nice day, madam!”\n“Thank you, goodbye!”",
+              "de": "„Guten Tag! Was kosten die Tomaten?“\n„Drei Euro das Kilo.“\n„Zwei Kilo, bitte.“\n„Sechs Euro, bitte. Darf es noch etwas sein?“\n„Was kosten die Äpfel?“\n„Vier Euro fünfzig das Kilo. Die sind nicht teuer!“\n„Dann ein Kilo Äpfel, bitte. Was macht das zusammen?“\n„Zehn Euro fünfzig.“\n„Kann ich mit zwanzig Euro bezahlen?“\n„Ja, gern! Und neun Euro fünfzig zurück. Einen schönen Tag noch!“\n„Danke, auf Wiedersehen!“"
+            }
+          }
+        },
+        {
+          "id": "a1-cafe",
+          "title": {
+            "en": "At the café",
+            "de": "Im Café"
+          },
+          "topics": [
+            "drink",
+            "food"
+          ],
+          "grammar": [
+            "fr-grammar:a1-partitive",
+            "fr-grammar:a1-modal-verbs"
+          ],
+          "text": {
+            "title": "En terrasse",
+            "body": "Sur la terrasse d'un café, à Montpellier.\n— Bonjour ! Vous désirez ?\n— Un café, s'il vous plaît. Et toi ?\n— Moi, je voudrais un crème et un croissant.\n— Désolé, il n'y a plus de croissants. Vous voulez un pain au chocolat ?\n— Oui, très bien. Et je peux avoir de l'eau, s'il vous plaît ?\n— Très bien. Et pour vous, monsieur ? Vous voulez manger ?\n— Non, merci. Mais je voudrais du sucre pour mon café.\n— L'addition, s'il vous plaît !\n— Oui, monsieur. Merci et bonne journée !",
+            "translation": {
+              "en": "On the terrace of a café in Montpellier.\n“Hello! What can I get you?”\n“A coffee, please. And you?”\n“I'd like a white coffee and a croissant.”\n“Sorry, there are no croissants left. Would you like a pain au chocolat?”\n“Yes, that's fine. And can I have some water, please?”\n“Very good. And for you, sir? Would you like something to eat?”\n“No, thanks. But I'd like some sugar for my coffee.”\n“The bill, please!”\n“Yes, sir. Thank you, and have a nice day!”",
+              "de": "Auf der Terrasse eines Cafés in Montpellier.\n„Guten Tag! Was darf es sein?“\n„Einen Kaffee, bitte. Und du?“\n„Ich hätte gern einen Milchkaffee und ein Croissant.“\n„Tut mir leid, es gibt keine Croissants mehr. Möchten Sie ein Schokoladencroissant?“\n„Ja, gut. Und kann ich etwas Wasser haben, bitte?“\n„Sehr gern. Und für Sie? Möchten Sie etwas essen?“\n„Nein, danke. Aber ich hätte gern Zucker für meinen Kaffee.“\n„Die Rechnung, bitte!“\n„Gern. Danke und einen schönen Tag noch!“"
+            }
+          }
+        },
+        {
+          "id": "a1-family",
+          "title": {
+            "en": "My family",
+            "de": "Meine Familie"
+          },
+          "topics": [
+            "family",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:a1-possessives",
+            "fr-grammar:a1-stressed-pronouns"
+          ],
+          "text": {
+            "title": "La photo de famille",
+            "body": "Regarde, c'est une photo de ma famille, à Rennes. Là, ce sont mon père et ma mère. À côté, c'est mon frère avec sa femme. Ils sont mariés, mais ils n'ont pas d'enfants. La fille devant moi, c'est ma sœur. Elle n'est pas mariée, mais elle a un petit ami. Lui, il n'est pas sur la photo ! Et moi ? Je suis là, derrière ma grand-mère. Elle, elle est très vieille, mais elle est super ! Mon oncle et ma tante ne sont pas sur la photo.",
+            "translation": {
+              "en": "Look, this is a photo of my family, in Rennes. Those are my father and my mother. Next to them is my brother with his wife. They're married, but they don't have any children. The girl in front of me is my sister. She isn't married, but she has a boyfriend. He isn't in the photo! And me? I'm there, behind my grandmother. She's very old, but she's great! My uncle and my aunt aren't in the photo.",
+              "de": "Schau mal, das ist ein Foto von meiner Familie, in Rennes. Da sind mein Vater und meine Mutter. Daneben ist mein Bruder mit seiner Frau. Sie sind verheiratet, aber sie haben keine Kinder. Das Mädchen vor mir ist meine Schwester. Sie ist nicht verheiratet, aber sie hat einen Freund. Der ist nicht auf dem Foto! Und ich? Ich bin da, hinter meiner Großmutter. Sie ist sehr alt, aber sie ist super! Mein Onkel und meine Tante sind nicht auf dem Foto."
+            }
+          }
+        },
+        {
+          "id": "a1-town",
+          "title": {
+            "en": "In town",
+            "de": "In der Stadt"
+          },
+          "topics": [
+            "city",
+            "transport",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:a1-aller-futur-proche",
+            "fr-grammar:a1-contractions",
+            "fr-grammar:a1-prepositions-place"
+          ],
+          "text": {
+            "title": "Un week-end à Strasbourg",
+            "body": "Mon père et ma mère arrivent ! Nous allons visiter la ville. Nous allons à la cathédrale à pied, parce que c'est près de chez moi. Il y a un marché sur la place, devant la cathédrale : ma mère va acheter des gâteaux. Nous allons aussi au musée. Mais mon père veut aller en Allemagne. Nous allons en bus jusqu'au pont. Nous traversons le pont à pied et voilà, nous sommes en Allemagne ! Nous allons rentrer en bus.",
+            "translation": {
+              "en": "My father and my mother are coming! We're going to visit the city. We're walking to the cathedral, because it's near my place. There's a market on the square in front of the cathedral: my mother is going to buy some cakes. We're going to the museum too. But my father wants to go to Germany. We're taking the bus to the bridge. We walk across the bridge and there we are, in Germany! We're going to come back by bus.",
+              "de": "Mein Vater und meine Mutter kommen! Wir werden die Stadt besichtigen. Wir gehen zu Fuß zum Münster, denn es ist ganz in der Nähe meiner Wohnung. Auf dem Platz vor dem Münster gibt es einen Markt: Meine Mutter wird Kuchen kaufen. Wir gehen auch ins Museum. Aber mein Vater will nach Deutschland. Wir fahren mit dem Bus bis zur Brücke. Wir gehen zu Fuß über die Brücke, und schon sind wir in Deutschland! Zurück fahren wir mit dem Bus."
+            }
+          }
+        },
+        {
+          "id": "a1-likes",
+          "title": {
+            "en": "What do you like?",
+            "de": "Was magst du?"
+          },
+          "topics": [
+            "hobbies",
+            "sports",
+            "feelings"
+          ],
+          "grammar": [
+            "fr-grammar:a1-likes",
+            "fr-grammar:a1-faire",
+            "fr-grammar:a1-connectors-basic"
+          ],
+          "text": {
+            "title": "Le rugby ou le cinéma ?",
+            "body": "J'habite à Toulouse avec un ami. Lui, il adore le sport : il fait du rugby le mercredi et il regarde le rugby à la télé. Moi, je n'aime pas le rugby, parce que c'est un sport difficile. Je préfère le cinéma et la musique. J'aime aussi cuisiner, mais mon ami déteste ça ! Il aime manger, donc il est très content : je cuisine et il mange. Moi, j'aime nager, donc nous allons à la piscine, lui et moi. Mais lui, il préfère le rugby !",
+            "translation": {
+              "en": "I live in Toulouse with a friend. He loves sport: he plays rugby on Wednesdays and he watches rugby on TV. I don't like rugby, because it's a hard sport. I prefer the cinema and music. I like cooking too, but my friend hates it! He likes eating, so he's very happy: I cook and he eats. I like swimming, so we go to the swimming pool, him and me. But he prefers rugby!",
+              "de": "Ich wohne mit einem Freund in Toulouse. Er liebt Sport: Mittwochs spielt er Rugby, und er sieht Rugby im Fernsehen. Ich mag Rugby nicht, weil es ein schwerer Sport ist. Ich mag lieber Kino und Musik. Ich koche auch gern, aber mein Freund hasst das! Er isst gern, also ist er sehr zufrieden: Ich koche, und er isst. Ich schwimme gern, also gehen wir ins Schwimmbad, er und ich. Aber er mag lieber Rugby!"
+            }
+          }
+        },
+        {
+          "id": "a1-time",
+          "title": {
+            "en": "Days and times",
+            "de": "Tage und Uhrzeiten"
+          },
+          "topics": [
+            "time",
+            "calendar",
+            "weather"
+          ],
+          "grammar": [
+            "fr-grammar:a1-time",
+            "fr-grammar:a1-days-dates",
+            "fr-grammar:a1-present-irregular"
+          ],
+          "text": {
+            "title": "Une semaine à Nice",
+            "body": "Je suis à Nice pour une semaine de cours de français. Aujourd'hui, c'est lundi, le trois mai. Le cours commence à neuf heures. Je pars de l'hôtel à huit heures et demie et je prends le bus. Mardi et jeudi, je vais à la plage l'après-midi. Mercredi, mon amie vient à Nice, et elle part samedi matin. Aujourd'hui, il fait beau et chaud, il y a du soleil. Mais demain, il va pleuvoir !",
+            "translation": {
+              "en": "I'm in Nice for a week of French classes. Today is Monday, the third of May. The class starts at nine o'clock. I leave the hotel at half past eight and I take the bus. On Tuesday and Thursday I'm going to the beach in the afternoon. On Wednesday my friend is coming to Nice, and she's leaving on Saturday morning. Today the weather is fine and warm, and the sun is shining. But tomorrow it's going to rain!",
+              "de": "Ich bin für eine Woche Französischkurs in Nizza. Heute ist Montag, der dritte Mai. Der Kurs beginnt um neun Uhr. Ich gehe um halb neun aus dem Hotel und nehme den Bus. Am Dienstag und am Donnerstag gehe ich nachmittags an den Strand. Am Mittwoch kommt meine Freundin nach Nizza, und am Samstagmorgen fährt sie wieder. Heute ist es schön und warm, die Sonne scheint. Aber morgen wird es regnen!"
+            }
+          }
+        },
+        {
+          "id": "a1-day",
+          "title": {
+            "en": "My day",
+            "de": "Mein Tag"
+          },
+          "topics": [
+            "routine",
+            "actions",
+            "work"
+          ],
+          "grammar": [
+            "fr-grammar:a1-reflexive-verbs",
+            "fr-grammar:a1-present-ir",
+            "fr-grammar:a1-imperative",
+            "fr-grammar:a1-passe-compose-avoir"
+          ],
+          "text": {
+            "title": "Une journée à Nantes",
+            "body": "Je travaille dans un bureau à Nantes. Le matin, je me lève à sept heures, je prends une douche et je m'habille. Je pars au bureau en bus. Je finis à six heures et je rentre à la maison. Ce matin, j'ai écrit un mot pour mon colocataire :\n« Salut, Hugo ! Ferme la fenêtre, s'il te plaît, et donne à manger au chat. Achète aussi du pain. Merci ! »\nHier, j'ai travaillé jusqu'à huit heures. J'ai mangé un sandwich au bureau. Le soir, j'ai regardé un film et j'ai dormi !",
+            "translation": {
+              "en": "I work in an office in Nantes. In the morning I get up at seven, I have a shower and I get dressed. I go to the office by bus. I finish at six and I go home. This morning I wrote a note for my flatmate:\n“Hi Hugo! Close the window, please, and feed the cat. Buy some bread too. Thanks!”\nYesterday I worked until eight. I ate a sandwich at the office. In the evening I watched a film and I slept!",
+              "de": "Ich arbeite in einem Büro in Nantes. Morgens stehe ich um sieben auf, dusche und ziehe mich an. Ich fahre mit dem Bus ins Büro. Ich höre um sechs auf und gehe nach Hause. Heute Morgen habe ich meinem Mitbewohner einen Zettel geschrieben:\n„Hallo Hugo! Mach bitte das Fenster zu und gib der Katze zu fressen. Kauf auch Brot. Danke!“\nGestern habe ich bis acht gearbeitet. Ich habe im Büro ein Sandwich gegessen. Am Abend habe ich einen Film gesehen und geschlafen!"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "level": 2,
+      "title": {
+        "en": "≈ A2",
+        "de": "≈ A2"
+      },
+      "units": [
+        {
+          "id": "a2-weekend",
+          "title": {
+            "en": "Last weekend",
+            "de": "Letztes Wochenende"
+          },
+          "topics": [
+            "routine",
+            "time",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:a2-passe-compose-irregular",
+            "fr-grammar:a2-passe-compose-etre"
+          ],
+          "text": {
+            "title": "Un week-end à Annecy",
+            "body": "Le week-end dernier, nous sommes partis à Annecy avec des amis. Nous avons pris le train très tôt, à six heures, et nous sommes arrivés à neuf heures. Nous avons bu un café près de la gare, puis nous sommes allés au lac. Il a fait très beau et nous avons fait du bateau pendant une heure. À midi, nous avons mangé du poisson au restaurant. L'après-midi, nous avons visité la vieille ville et j'ai acheté une carte postale. Le soir, nous sommes allés au cinéma. Dimanche, il a plu, alors nous sommes restés à l'hôtel. Nous avons lu et nous avons dormi. Nous sommes rentrés dimanche soir, fatigués mais contents. Quel beau week-end !",
+            "translation": {
+              "en": "Last weekend we went to Annecy with some friends. We took the train very early, at six o'clock, and arrived at nine. We had a coffee near the station, then went to the lake. The weather was lovely and we went boating for an hour. At lunchtime we ate fish in a restaurant. In the afternoon we visited the old town and I bought a postcard. In the evening we went to the cinema. On Sunday it rained, so we stayed at the hotel. We read and slept. We came back on Sunday evening, tired but happy. What a lovely weekend!",
+              "de": "Letztes Wochenende sind wir mit Freunden nach Annecy gefahren. Wir haben sehr früh den Zug genommen, um sechs Uhr, und sind um neun Uhr angekommen. Wir haben in der Nähe des Bahnhofs einen Kaffee getrunken und sind dann zum See gegangen. Das Wetter war sehr schön, und wir sind eine Stunde Boot gefahren. Mittags haben wir im Restaurant Fisch gegessen. Am Nachmittag haben wir die Altstadt besichtigt, und ich habe eine Postkarte gekauft. Am Abend sind wir ins Kino gegangen. Am Sonntag hat es geregnet, deshalb sind wir im Hotel geblieben. Wir haben gelesen und geschlafen. Am Sonntagabend sind wir zurückgefahren, müde, aber zufrieden. Was für ein schönes Wochenende!"
+            }
+          }
+        },
+        {
+          "id": "a2-childhood",
+          "title": {
+            "en": "When I was little",
+            "de": "Als ich klein war"
+          },
+          "topics": [
+            "family",
+            "school",
+            "character"
+          ],
+          "grammar": [
+            "fr-grammar:a2-imparfait",
+            "fr-grammar:a2-pc-or-imparfait"
+          ],
+          "text": {
+            "title": "Les vacances en Normandie",
+            "body": "Quand j'étais petite, je partais en vacances chez mon grand-père et ma grand-mère, dans un petit village de Normandie. Leur maison était vieille et elle avait un grand jardin. Mon grand-père se levait tôt et il travaillait dans le jardin. Ma grand-mère faisait des gâteaux aux pommes. Avec mon cousin et ma cousine, nous jouions dans le jardin ou nous allions à la plage à vélo. Le soir, nous étions fatigués et nous dormions bien. Un jour, nous avons trouvé un petit chat derrière la maison. Il avait faim et il était très mignon. Ma grand-mère n'était pas contente, mais finalement elle a dit oui. Le chat est resté avec nous tout l'été. Nous l'avons appelé Pomme.",
+            "translation": {
+              "en": "When I was little, I used to spend my holidays with my grandfather and grandmother, in a small village in Normandy. Their house was old and it had a big garden. My grandfather got up early and worked in the garden. My grandmother made apple cakes. With my cousins, a boy and a girl, we played in the garden or cycled to the beach. In the evening we were tired and slept well. One day we found a little cat behind the house. It was hungry and very cute. My grandmother wasn't pleased, but in the end she said yes. The cat stayed with us all summer. We called it Pomme.",
+              "de": "Als ich klein war, bin ich in den Ferien immer zu meinem Großvater und meiner Großmutter gefahren, in ein kleines Dorf in der Normandie. Ihr Haus war alt und hatte einen großen Garten. Mein Großvater stand früh auf und arbeitete im Garten. Meine Großmutter backte Apfelkuchen. Mit meinem Cousin und meiner Cousine spielten wir im Garten oder fuhren mit dem Fahrrad an den Strand. Abends waren wir müde und schliefen gut. Eines Tages haben wir hinter dem Haus eine kleine Katze gefunden. Sie hatte Hunger und war sehr süß. Meine Großmutter war nicht begeistert, aber schließlich hat sie Ja gesagt. Die Katze ist den ganzen Sommer bei uns geblieben. Wir haben sie Pomme genannt."
+            }
+          }
+        },
+        {
+          "id": "a2-lately",
+          "title": {
+            "en": "New in town",
+            "de": "Neu in der Stadt"
+          },
+          "topics": [
+            "work",
+            "routine",
+            "city"
+          ],
+          "grammar": [
+            "fr-grammar:a2-time-expressions",
+            "fr-grammar:a2-venir-de"
+          ],
+          "text": {
+            "title": "Nouvelle vie à Montpellier",
+            "body": "J'habite à Montpellier depuis six mois. Je suis arrivé ici en septembre pour un nouveau travail dans le centre-ville. Les premières semaines ont été difficiles : je ne connaissais personne et je cherchais un appartement. Pendant cinq mois, j'ai habité chez un ami. Mais je viens enfin de trouver un joli appartement dans un quartier calme, près d'une grande place. Les voisins sont très sympas : il y a trois jours, je suis allé au marché avec eux. En ce moment, je cherche un club de sport. J'aime nager et courir, et je veux me faire des amis. Je viens de visiter une piscine à côté de chez moi. Dans une semaine, je commence !",
+            "translation": {
+              "en": "I've been living in Montpellier for six months. I arrived here in September for a new job in the city centre. The first weeks were hard: I didn't know anyone and I was looking for a flat. For five months I stayed with a friend. But I've finally just found a nice flat in a quiet neighbourhood, near a big square. The neighbours are really nice: three days ago I went to the market with them. At the moment I'm looking for a sports club. I like swimming and running, and I want to make friends. I've just been to see a swimming pool near my place. I start in a week!",
+              "de": "Ich wohne seit sechs Monaten in Montpellier. Ich bin im September hierhergekommen, wegen einer neuen Arbeit im Stadtzentrum. Die ersten Wochen waren schwierig: Ich kannte niemanden und suchte eine Wohnung. Fünf Monate lang habe ich bei einem Freund gewohnt. Aber jetzt habe ich endlich eine schöne Wohnung in einem ruhigen Viertel gefunden, in der Nähe eines großen Platzes. Die Nachbarn sind sehr nett: Vor drei Tagen bin ich mit ihnen auf den Markt gegangen. Im Moment suche ich einen Sportverein. Ich schwimme und laufe gern, und ich möchte Freunde finden. Ich habe mir gerade ein Schwimmbad bei mir in der Nähe angesehen. In einer Woche fange ich an!"
+            }
+          }
+        },
+        {
+          "id": "a2-family",
+          "title": {
+            "en": "Sunday lunch",
+            "de": "Sonntagsessen"
+          },
+          "topics": [
+            "family",
+            "relationships",
+            "food"
+          ],
+          "grammar": [
+            "fr-grammar:a2-direct-object-pronouns",
+            "fr-grammar:a2-indirect-object-pronouns"
+          ],
+          "text": {
+            "title": "Le déjeuner du dimanche",
+            "body": "Le dimanche, nous déjeunons chez mes parents, à Dijon. Toute la famille vient : mon frère, ma sœur, leurs enfants, mon grand-père et ma grand-mère. Tout le monde apporte quelque chose. Mon frère apporte le vin et ma sœur fait une tarte. Le samedi, j'appelle ma mère et je lui demande ce qu'elle cuisine. Cette semaine, elle fait un bœuf bourguignon. Je ne connais pas bien la recette, alors elle me lit la recette au téléphone et je l'écris dans mon cahier. Mon grand-père et ma grand-mère sont toujours là avant moi. Je les embrasse et je leur parle de mon travail. Mon neveu adore les bonbons : ma mère lui donne toujours un bonbon après le dessert. Nous nous voyons chaque semaine, mais c'est toujours une fête !",
+            "translation": {
+              "en": "On Sundays we have lunch at my parents' in Dijon. The whole family comes: my brother, my sister, their children, my grandfather and my grandmother. Everyone brings something. My brother brings the wine and my sister makes a tart. On Saturday I call my mother and ask her what she's cooking. This week she's making boeuf bourguignon. I don't really know the recipe, so she reads it out to me over the phone and I write it down in my notebook. My grandfather and grandmother always get there before me. I give them a kiss and tell them about my work. My nephew loves sweets: my mother always gives him one after dessert. We see each other every week, but it's always a celebration!",
+              "de": "Sonntags essen wir bei meinen Eltern in Dijon zu Mittag. Die ganze Familie kommt: mein Bruder, meine Schwester, ihre Kinder, mein Großvater und meine Großmutter. Jeder bringt etwas mit. Mein Bruder bringt den Wein mit, und meine Schwester macht einen Kuchen. Am Samstag rufe ich meine Mutter an und frage sie, was sie kocht. Diese Woche macht sie Bœuf bourguignon. Ich kenne das Rezept nicht gut, also liest sie es mir am Telefon vor, und ich schreibe es in mein Heft. Mein Großvater und meine Großmutter sind immer vor mir da. Ich gebe ihnen einen Kuss und erzähle ihnen von meiner Arbeit. Mein Neffe liebt Bonbons: Meine Mutter gibt ihm nach dem Nachtisch immer eins. Wir sehen uns jede Woche, aber es ist immer ein Fest!"
+            }
+          }
+        },
+        {
+          "id": "a2-gifts",
+          "title": {
+            "en": "Presents",
+            "de": "Geschenke"
+          },
+          "topics": [
+            "festivals",
+            "shopping",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:a2-pronoun-order",
+            "fr-grammar:a2-possessive-pronouns"
+          ],
+          "text": {
+            "title": "Les cadeaux de Noël",
+            "body": "À Noël, toute la famille se retrouve chez ma sœur, à Lyon. Cette année, j'ai acheté les cadeaux dans un grand magasin. Mon père aime les bateaux, alors je lui ai trouvé un beau livre sur les bateaux. Je le lui ai offert le soir du 24 décembre et il était ravi. Ma mère voulait un parfum : mon frère le lui a acheté. Le matin du 25, les enfants ont ouvert leurs paquets. Mais ma fille et son cousin avaient deux cadeaux pareils ! « C'est le tien ou le mien ? » a demandé ma fille. Son cousin a répondu : « Le mien est rouge, le tien est bleu. » Ils ont ri et ils ont joué ensemble. C'était un très beau Noël !",
+            "translation": {
+              "en": "At Christmas the whole family gets together at my sister's in Lyon. This year I bought the presents in a department store. My father likes boats, so I found him a beautiful book about boats. I gave it to him on the evening of the 24th of December and he was delighted. My mother wanted a perfume: my brother bought it for her. On the morning of the 25th the children opened their parcels. But my daughter and her cousin had got the same present! “Is it yours or mine?” my daughter asked. Her cousin answered: “Mine is red, yours is blue.” They laughed and played together. It was a really lovely Christmas!",
+              "de": "An Weihnachten trifft sich die ganze Familie bei meiner Schwester in Lyon. Dieses Jahr habe ich die Geschenke in einem Kaufhaus gekauft. Mein Vater mag Schiffe, also habe ich ihm ein schönes Buch über Schiffe gefunden. Ich habe es ihm am Abend des 24. Dezember geschenkt, und er hat sich sehr gefreut. Meine Mutter wollte ein Parfüm: Mein Bruder hat es ihr gekauft. Am Morgen des 25. haben die Kinder ihre Päckchen geöffnet. Aber meine Tochter und ihr Cousin hatten das gleiche Geschenk bekommen! „Ist das deins oder meins?“, hat meine Tochter gefragt. Ihr Cousin hat geantwortet: „Meins ist rot, deins ist blau.“ Sie haben gelacht und zusammen gespielt. Es war ein sehr schönes Weihnachtsfest!"
+            }
+          }
+        },
+        {
+          "id": "a2-holidays",
+          "title": {
+            "en": "On holiday",
+            "de": "Im Urlaub"
+          },
+          "topics": [
+            "travel",
+            "geography",
+            "nature"
+          ],
+          "grammar": [
+            "fr-grammar:a2-pronoun-y",
+            "fr-grammar:a2-pronoun-en"
+          ],
+          "text": {
+            "title": "Une carte postale de Corse",
+            "body": "Chère maman,\nNous sommes en Corse pour deux semaines. Tu sais, nous y venons chaque année et nous adorons cette île ! Il y a des plages magnifiques et la mer est très chaude : nous y nageons chaque jour. Hier, nous avons fait une excursion dans la montagne. La nature est merveilleuse, il y a des forêts et des rivières. Ici, on mange beaucoup de fromage. Il est excellent et nous en avons mangé beaucoup. J'en ai acheté deux pour toi et pour papa. Le ciel est toujours bleu et il fait très chaud. Nous rentrons le 25 août.\nBisous à toi et à papa !\nLéa",
+            "translation": {
+              "en": "Dear Mum,\nWe're in Corsica for two weeks. You know, we come here every year and we love this island! There are wonderful beaches and the sea is very warm: we swim in it every day. Yesterday we went on an outing in the mountains. The countryside is marvellous, with forests and rivers. People eat a lot of cheese here. It's excellent and we've eaten a lot of it. I bought two for you and Dad. The sky is always blue and it's very hot. We're coming home on the 25th of August.\nLove to you and Dad!\nLéa",
+              "de": "Liebe Mama,\nwir sind für zwei Wochen auf Korsika. Du weißt ja, wir kommen jedes Jahr hierher und lieben diese Insel! Es gibt herrliche Strände, und das Meer ist sehr warm: Wir schwimmen jeden Tag darin. Gestern haben wir einen Ausflug in die Berge gemacht. Die Natur ist wunderbar, es gibt Wälder und Flüsse. Hier isst man viel Käse. Er ist ausgezeichnet, und wir haben viel davon gegessen. Ich habe zwei für dich und Papa gekauft. Der Himmel ist immer blau, und es ist sehr heiß. Wir kommen am 25. August zurück.\nKüsschen an dich und Papa!\nLéa"
+            }
+          }
+        },
+        {
+          "id": "a2-clothes",
+          "title": {
+            "en": "Clothes and the sales",
+            "de": "Kleidung und Schlussverkauf"
+          },
+          "topics": [
+            "clothing",
+            "colours",
+            "shopping"
+          ],
+          "grammar": [
+            "fr-grammar:a2-comparatives",
+            "fr-grammar:a2-superlatives"
+          ],
+          "text": {
+            "title": "Les soldes de janvier",
+            "body": "Samedi, je suis allée faire les soldes à Paris avec ma sœur. Il y avait beaucoup de monde ! J'ai essayé deux vestes. La noire était plus jolie que la grise, mais elle était aussi plus chère. Finalement, j'ai pris la grise : elle était moins chère et aussi chaude que l'autre. Ma sœur cherchait une robe pour un mariage. Dans la boutique la plus chère du quartier, elle a trouvé la plus jolie robe de sa vie, mais elle coûtait trois cents euros ! Dans une autre boutique, nous avons trouvé une robe moins belle, mais beaucoup moins chère. Pour moi, la meilleure boutique, c'est la petite boutique de notre rue : les prix sont les plus bas du quartier et la vendeuse est la plus gentille de Paris.",
+            "translation": {
+              "en": "On Saturday I went to the sales in Paris with my sister. There were lots of people! I tried on two jackets. The black one was prettier than the grey one, but it was also more expensive. In the end I took the grey one: it was cheaper and just as warm as the other one. My sister was looking for a dress for a wedding. In the most expensive shop in the area she found the prettiest dress of her life, but it cost three hundred euros! In another shop we found a dress that was less beautiful, but much cheaper. For me, the best shop is the little shop in our street: the prices are the lowest in the area and the shop assistant is the nicest in Paris.",
+              "de": "Am Samstag war ich mit meiner Schwester in Paris beim Schlussverkauf. Es war sehr viel los! Ich habe zwei Jacken anprobiert. Die schwarze war hübscher als die graue, aber sie war auch teurer. Schließlich habe ich die graue genommen: Sie war billiger und genauso warm wie die andere. Meine Schwester suchte ein Kleid für eine Hochzeit. In der teuersten Boutique des Viertels hat sie das hübscheste Kleid ihres Lebens gefunden, aber es kostete dreihundert Euro! In einer anderen Boutique haben wir ein Kleid gefunden, das weniger schön, aber viel billiger war. Für mich ist die beste Boutique die kleine Boutique in unserer Straße: Die Preise sind die niedrigsten im Viertel, und die Verkäuferin ist die netteste von ganz Paris."
+            }
+          }
+        },
+        {
+          "id": "a2-food",
+          "title": {
+            "en": "At the market",
+            "de": "Auf dem Markt"
+          },
+          "topics": [
+            "food",
+            "shopping",
+            "measures"
+          ],
+          "grammar": [
+            "fr-grammar:a2-indefinites",
+            "fr-grammar:a2-ne-que"
+          ],
+          "text": {
+            "title": "Au marché de la Croix-Rousse",
+            "body": "Le samedi matin, je vais au marché de la Croix-Rousse, à Lyon. J'y vais toujours à pied. Il y a des stands de fruits, de légumes, de fromage et de pain. Je commence par les fruits : j'achète un kilo de pommes et des fraises. Le vendeur me donne toujours quelque chose à goûter. Ensuite, je choisis un bon morceau de fromage. Tout est frais et délicieux ! Enfin, je vais chez le boulanger. Ce matin, il ne restait que deux baguettes. J'en ai pris une. Certains vendeurs me connaissent bien, et chacun a un mot gentil pour moi. Et pour tout ça, je ne paie que vingt euros !",
+            "translation": {
+              "en": "On Saturday mornings I go to the Croix-Rousse market in Lyon. I always walk there. There are stalls selling fruit, vegetables, cheese and bread. I start with the fruit: I buy a kilo of apples and some strawberries. The stallholder always gives me something to taste. Then I choose a nice piece of cheese. Everything is fresh and delicious! Finally I go to the baker's. This morning there were only two baguettes left. I took one. Some of the stallholders know me well, and each of them has a kind word for me. And for all that, I only pay twenty euros!",
+              "de": "Samstagmorgens gehe ich auf den Markt der Croix-Rousse in Lyon. Ich gehe immer zu Fuß hin. Es gibt Stände mit Obst, Gemüse, Käse und Brot. Ich fange mit dem Obst an: Ich kaufe ein Kilo Äpfel und Erdbeeren. Der Verkäufer gibt mir immer etwas zum Probieren. Dann suche ich mir ein schönes Stück Käse aus. Alles ist frisch und lecker! Zum Schluss gehe ich zum Bäcker. Heute Morgen waren nur noch zwei Baguettes übrig. Ich habe eins genommen. Manche Verkäufer kennen mich gut, und jeder hat ein nettes Wort für mich. Und für das alles zahle ich nur zwanzig Euro!"
+            }
+          }
+        },
+        {
+          "id": "a2-restaurant",
+          "title": {
+            "en": "At the restaurant",
+            "de": "Im Restaurant"
+          },
+          "topics": [
+            "food",
+            "drink",
+            "money"
+          ],
+          "grammar": [
+            "fr-grammar:a2-conditionnel-politeness",
+            "fr-grammar:a2-quel-lequel"
+          ],
+          "text": {
+            "title": "Un dîner dans un bouchon",
+            "body": "Samedi soir, mon mari et moi avons dîné dans un bouchon, à Lyon. Le serveur nous a donné la carte. « Je voudrais le menu à vingt euros, s'il vous plaît. — Très bien. Pour l'entrée, nous avons une salade verte ou une soupe à l'oignon. — Laquelle est la meilleure ? — La soupe, madame ! » Mon mari a pris la saucisse avec des pommes de terre, et moi le poisson. « Est-ce que vous pourriez nous apporter une bouteille d'eau minérale ? Et quel vin est bon avec le poisson ? » Tout était délicieux. Après le dessert, j'ai demandé : « Est-ce que nous pourrions avoir l'addition, s'il vous plaît ? » Nous avons payé par carte bancaire et nous avons laissé un pourboire au serveur, qui était très sympathique.",
+            "translation": {
+              "en": "On Saturday evening my husband and I had dinner in a bouchon, in Lyon. The waiter gave us the menu. “I'd like the twenty-euro set menu, please.” “Very good. For the starter, we have a green salad or onion soup.” “Which one is better?” “The soup, madam!” My husband had the sausage with potatoes, and I had the fish. “Could you bring us a bottle of mineral water? And which wine goes well with the fish?” Everything was delicious. After dessert I asked: “Could we have the bill, please?” We paid by card and left a tip for the waiter, who was very friendly.",
+              "de": "Am Samstagabend haben mein Mann und ich in einem Bouchon in Lyon zu Abend gegessen. Der Kellner hat uns die Speisekarte gegeben. „Ich hätte gern das Menü zu zwanzig Euro, bitte.“ – „Sehr gern. Als Vorspeise haben wir einen grünen Salat oder eine Zwiebelsuppe.“ – „Welche ist besser?“ – „Die Suppe, Madame!“ Mein Mann hat die Wurst mit Kartoffeln genommen und ich den Fisch. „Könnten Sie uns eine Flasche Mineralwasser bringen? Und welcher Wein passt zum Fisch?“ Alles war köstlich. Nach dem Dessert habe ich gefragt: „Könnten wir bitte die Rechnung haben?“ Wir haben mit Karte bezahlt und dem Kellner, der sehr freundlich war, ein Trinkgeld gegeben."
+            }
+          }
+        },
+        {
+          "id": "a2-plans",
+          "title": {
+            "en": "Plans for the summer",
+            "de": "Pläne für den Sommer"
+          },
+          "topics": [
+            "travel",
+            "calendar",
+            "time"
+          ],
+          "grammar": [
+            "fr-grammar:a2-futur-simple",
+            "fr-grammar:a2-si-present"
+          ],
+          "text": {
+            "title": "L'été à La Rochelle",
+            "body": "L'été prochain, nous partirons en vacances à La Rochelle, sur la côte atlantique. Nous louerons une petite maison près de la plage pour deux semaines. Mon frère et ma belle-sœur viendront avec leurs enfants. S'il fait beau, nous irons à la plage chaque jour et les enfants nageront dans la mer. S'il pleut, nous visiterons le vieux port et nous ferons les magasins. Le soir, nous mangerons du poisson au restaurant. Un jour, nous irons sur l'île de Ré : si nous avons le temps, nous y louerons des vélos. Je pense que ce sera un séjour merveilleux. Nous rentrerons à la maison à la fin du mois d'août.",
+            "translation": {
+              "en": "Next summer we'll go on holiday to La Rochelle, on the Atlantic coast. We'll rent a little house near the beach for two weeks. My brother and my sister-in-law will come with their children. If the weather is nice, we'll go to the beach every day and the children will swim in the sea. If it rains, we'll visit the old harbour and go shopping. In the evening we'll eat fish at a restaurant. One day we'll go over to the Île de Ré: if we have time, we'll rent bikes there. I think it will be a wonderful stay. We'll go back home at the end of August.",
+              "de": "Nächsten Sommer fahren wir in den Urlaub nach La Rochelle an der Atlantikküste. Wir werden für zwei Wochen ein kleines Haus in der Nähe des Strands mieten. Mein Bruder und meine Schwägerin werden mit ihren Kindern kommen. Wenn das Wetter schön ist, gehen wir jeden Tag an den Strand, und die Kinder werden im Meer schwimmen. Wenn es regnet, besichtigen wir den alten Hafen und gehen einkaufen. Abends werden wir im Restaurant Fisch essen. Eines Tages fahren wir auf die Île de Ré: Wenn wir Zeit haben, mieten wir dort Fahrräder. Ich glaube, es wird ein wunderbarer Aufenthalt. Ende August fahren wir wieder nach Hause."
+            }
+          }
+        },
+        {
+          "id": "a2-city",
+          "title": {
+            "en": "Finding the way",
+            "de": "Den Weg finden"
+          },
+          "topics": [
+            "city",
+            "position",
+            "movement"
+          ],
+          "grammar": [
+            "fr-grammar:a2-prepositions-more",
+            "fr-grammar:a2-demonstrative-pronouns"
+          ],
+          "text": {
+            "title": "Le chemin du Vieux-Port",
+            "body": "Je suis à Marseille pour la première fois et je cherche le Vieux-Port. Je demande à un monsieur : « Excusez-moi, pour aller au Vieux-Port, je prends cette rue ou celle de gauche ? — Pas celle-ci : celle de gauche. Vous allez tout droit et vous passez sous le pont. Après le pont, vous tournez à droite. Avant l'église, vous traversez la place et vous continuez jusqu'à la station de métro. Le port est juste en face. — Il y a un bus ? — Oui, il y en a deux, le 49 et le 82. Prenez celui qui s'arrête devant l'église : c'est le plus rapide. Mais à pied, c'est à dix minutes. » Je le remercie et je pars à pied.",
+            "translation": {
+              "en": "I'm in Marseille for the first time and I'm looking for the Vieux-Port. I ask a gentleman: “Excuse me, to get to the Vieux-Port, do I take this street or the one on the left?” “Not this one: the one on the left. You go straight on and you go under the bridge. After the bridge you turn right. Before the church you cross the square and carry on as far as the metro station. The harbour is right opposite.” “Is there a bus?” “Yes, there are two, the 49 and the 82. Take the one that stops in front of the church: it's the quickest. But on foot it's ten minutes away.” I thank him and set off on foot.",
+              "de": "Ich bin zum ersten Mal in Marseille und suche den Vieux-Port. Ich frage einen Herrn: „Entschuldigen Sie, um zum Vieux-Port zu kommen, nehme ich diese Straße oder die links?“ – „Nicht diese, die links. Sie gehen geradeaus und unter der Brücke durch. Nach der Brücke biegen Sie rechts ab. Vor der Kirche überqueren Sie den Platz und gehen weiter bis zur Metrostation. Der Hafen ist direkt gegenüber.“ – „Gibt es einen Bus?“ – „Ja, es gibt zwei, den 49er und den 82er. Nehmen Sie den, der vor der Kirche hält: Das ist der schnellste. Aber zu Fuß sind es zehn Minuten.“ Ich bedanke mich und gehe zu Fuß los."
+            }
+          }
+        },
+        {
+          "id": "a2-health",
+          "title": {
+            "en": "At the doctor's",
+            "de": "Beim Arzt"
+          },
+          "topics": [
+            "body",
+            "health"
+          ],
+          "grammar": [
+            "fr-grammar:a2-il-faut",
+            "fr-grammar:a2-adverbs-ment"
+          ],
+          "text": {
+            "title": "Chez le médecin",
+            "body": "Depuis trois jours, j'ai mal à la gorge et j'ai de la fièvre. Ce matin, je suis allée chez le médecin, dans le centre de Grenoble. Il m'a demandé : « Où est-ce que vous avez mal ? » Je lui ai répondu : « J'ai mal à la tête et je tousse beaucoup, surtout la nuit. » Il a pris ma température et il a dit : « Ce n'est pas grave, c'est une grippe. Il faut vous reposer et boire beaucoup d'eau. Il ne faut pas aller au travail cette semaine. » Il m'a donné une ordonnance et je suis allée à la pharmacie. Le pharmacien m'a dit : « Il faut prendre ces médicaments régulièrement, trois fois par jour. » Heureusement, je vais déjà mieux !",
+            "translation": {
+              "en": "I've had a sore throat and a temperature for three days. This morning I went to the doctor's, in the centre of Grenoble. He asked me: “Where does it hurt?” I answered: “I've got a headache and I'm coughing a lot, especially at night.” He took my temperature and said: “It's nothing serious, it's flu. You must rest and drink plenty of water. You mustn't go to work this week.” He gave me a prescription and I went to the chemist's. The pharmacist told me: “You must take these medicines regularly, three times a day.” Luckily, I'm already feeling better!",
+              "de": "Seit drei Tagen habe ich Halsschmerzen und Fieber. Heute Morgen bin ich in der Innenstadt von Grenoble zum Arzt gegangen. Er hat mich gefragt: „Wo tut es Ihnen weh?“ Ich habe ihm geantwortet: „Ich habe Kopfschmerzen und huste viel, vor allem nachts.“ Er hat Fieber gemessen und gesagt: „Es ist nichts Schlimmes, es ist eine Grippe. Sie müssen sich ausruhen und viel Wasser trinken. Diese Woche dürfen Sie nicht zur Arbeit gehen.“ Er hat mir ein Rezept gegeben, und ich bin in die Apotheke gegangen. Der Apotheker hat mir gesagt: „Sie müssen diese Medikamente regelmäßig nehmen, dreimal am Tag.“ Zum Glück geht es mir schon besser!"
+            }
+          }
+        },
+        {
+          "id": "a2-study",
+          "title": {
+            "en": "Studying",
+            "de": "Studieren"
+          },
+          "topics": [
+            "school",
+            "language",
+            "communication"
+          ],
+          "grammar": [
+            "fr-grammar:a2-verbs-preposition",
+            "fr-grammar:a2-cest-il-est"
+          ],
+          "text": {
+            "title": "Mon premier semestre à Grenoble",
+            "body": "Je suis allemande et je suis étudiante à l'université de Grenoble depuis septembre. Au début, c'était difficile. J'ai commencé à apprendre le français il y a deux ans, mais ici les gens parlent vite ! J'essaie de parler français le plus souvent possible, avec les autres étudiants et au restaurant universitaire. J'ai décidé de lire un journal chaque matin et j'apprends à écrire des e-mails sans fautes. Mon professeur de grammaire est sympathique : c'est un homme patient et il explique les choses simplement. Il dit toujours : « Il est important de pratiquer chaque jour et il ne faut pas avoir peur de faire des erreurs. » Maintenant, j'ai moins de problèmes. C'est une belle ville et je suis contente d'être ici.",
+            "translation": {
+              "en": "I'm German and I've been a student at the University of Grenoble since September. At first it was hard. I started learning French two years ago, but here people speak fast! I try to speak French as often as possible, with the other students and in the canteen. I've decided to read a newspaper every morning, and I'm learning to write emails without mistakes. My grammar teacher is nice: he's a patient man and he explains things simply. He always says: “It's important to practise every day, and you mustn't be afraid of making mistakes.” Now I have fewer problems. It's a beautiful city and I'm happy to be here.",
+              "de": "Ich bin Deutsche und studiere seit September an der Universität Grenoble. Am Anfang war es schwer. Ich habe vor zwei Jahren angefangen, Französisch zu lernen, aber hier sprechen die Leute schnell! Ich versuche, so oft wie möglich Französisch zu sprechen, mit den anderen Studenten und in der Mensa. Ich habe beschlossen, jeden Morgen eine Zeitung zu lesen, und ich lerne, E-Mails ohne Fehler zu schreiben. Mein Grammatiklehrer ist nett: Er ist ein geduldiger Mensch und erklärt die Dinge einfach. Er sagt immer: „Es ist wichtig, jeden Tag zu üben, und man darf keine Angst haben, Fehler zu machen.“ Jetzt habe ich weniger Probleme. Es ist eine schöne Stadt, und ich bin froh, hier zu sein."
+            }
+          }
+        },
+        {
+          "id": "a2-work",
+          "title": {
+            "en": "At work",
+            "de": "Bei der Arbeit"
+          },
+          "topics": [
+            "work",
+            "business",
+            "people"
+          ],
+          "grammar": [
+            "fr-grammar:a2-relative-qui-que",
+            "fr-grammar:a2-relative-ou-dont"
+          ],
+          "text": {
+            "title": "Mon nouveau travail à Toulouse",
+            "body": "Depuis un mois, je travaille à Toulouse, dans une entreprise qui construit des avions. Le bureau où je travaille est au troisième étage, avec une vue magnifique sur la ville. Le collègue qui est assis à côté de moi est un ingénieur qui connaît tout le monde. Le projet que je dirige est un nouveau site internet pour nos clients. C'est un travail que j'aime beaucoup, même si les réunions sont longues. Et le patron dont je t'ai parlé ? Il est vraiment sympa ! Le premier jour, il m'a montré la cantine où nous déjeunons ensemble à midi. Toulouse est une ville dont je rêvais depuis longtemps, et je suis content d'être ici.",
+            "translation": {
+              "en": "For a month now I've been working in Toulouse, at a company that builds planes. The office where I work is on the third floor, with a wonderful view of the city. The colleague who sits next to me is an engineer who knows everyone. The project I lead is a new website for our customers. It's a job I really like, even if the meetings are long. And the boss I told you about? He's really nice! On the first day he showed me the canteen where we have lunch together at noon. Toulouse is a city I had dreamt of for a long time, and I'm happy to be here.",
+              "de": "Seit einem Monat arbeite ich in Toulouse, in einem Unternehmen, das Flugzeuge baut. Das Büro, in dem ich arbeite, ist im dritten Stock und hat einen herrlichen Blick auf die Stadt. Der Kollege, der neben mir sitzt, ist ein Ingenieur, der alle kennt. Das Projekt, das ich leite, ist eine neue Website für unsere Kunden. Es ist eine Arbeit, die mir sehr gefällt, auch wenn die Besprechungen lang sind. Und der Chef, von dem ich dir erzählt habe? Er ist wirklich nett! Am ersten Tag hat er mir die Kantine gezeigt, in der wir mittags zusammen essen. Toulouse ist eine Stadt, von der ich lange geträumt habe, und ich bin froh, hier zu sein."
+            }
+          }
+        },
+        {
+          "id": "a2-free-time",
+          "title": {
+            "en": "Free time",
+            "de": "Freizeit"
+          },
+          "topics": [
+            "hobbies",
+            "sports",
+            "arts"
+          ],
+          "grammar": [
+            "fr-grammar:a2-negation-more",
+            "fr-grammar:a2-participle-agreement"
+          ],
+          "text": {
+            "title": "Pas une minute à moi",
+            "body": "Cette semaine, à Bordeaux, je n'ai pas eu une minute de temps libre. Je travaille tard chaque soir et je ne vais plus jamais au cinéma. Je ne fais plus de sport non plus : mon club de basket joue sans moi. Le week-end, je ne vois personne, et personne ne m'appelle. Je n'ai rien fait d'amusant depuis un mois ! Hier soir, j'ai regardé les photos que j'ai prises l'été dernier en Espagne. La plage, les concerts, les randonnées que nous avons faites en montagne… Les amis que j'ai rencontrés là-bas me manquent. Ce week-end, c'est décidé : je ne travaillerai pas, j'irai au théâtre et je me promènerai sur les quais.",
+            "translation": {
+              "en": "This week, in Bordeaux, I haven't had a minute of free time. I work late every evening and I never go to the cinema any more. I don't do any sport any more either: my basketball club plays without me. At the weekend I see nobody, and nobody calls me. I haven't done anything fun for a month! Last night I looked at the photos I took last summer in Spain. The beach, the concerts, the hikes we did in the mountains… I miss the friends I met there. This weekend, my mind is made up: I won't work, I'll go to the theatre and I'll take a walk along the quays.",
+              "de": "Diese Woche hatte ich in Bordeaux keine Minute Freizeit. Ich arbeite jeden Abend lange und gehe überhaupt nicht mehr ins Kino. Sport mache ich auch keinen mehr: Mein Basketballverein spielt ohne mich. Am Wochenende sehe ich niemanden, und niemand ruft mich an. Seit einem Monat habe ich nichts Lustiges mehr gemacht! Gestern Abend habe ich mir die Fotos angesehen, die ich letzten Sommer in Spanien gemacht habe. Der Strand, die Konzerte, die Wanderungen, die wir in den Bergen gemacht haben … Die Freunde, die ich dort kennengelernt habe, fehlen mir. Für dieses Wochenende steht fest: Ich werde nicht arbeiten, ich gehe ins Theater und mache einen Spaziergang an den Kais."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "level": 3,
+      "title": {
+        "en": "≈ B1",
+        "de": "≈ B1"
+      },
+      "units": [
+        {
+          "id": "b1-wishes",
+          "title": {
+            "en": "Hopes and wishes",
+            "de": "Hoffnungen und Wünsche"
+          },
+          "topics": [
+            "festivals",
+            "family",
+            "feelings"
+          ],
+          "grammar": [
+            "fr-grammar:b1-subjonctif-forms",
+            "fr-grammar:b1-subjonctif-uses"
+          ],
+          "text": {
+            "title": "Lettre à Mamie",
+            "body": "Chère Mamie,\nNoël arrive et Colmar est déjà toute belle : il y a des lumières partout et le marché de Noël a ouvert hier. J'espère que tu vas bien et que ta jambe ne te fait plus mal. Maman veut que je vienne chez toi avant les fêtes pour t'aider à préparer ta valise, et j'en ai très envie. Je suis tellement contente que tu puisses passer Noël avec nous cette année ! Il faut que nous prenions le train du matin, parce que Papa viendra nous chercher à la gare. Je souhaite que toute la famille soit autour de la table, comme quand j'étais petite. C'est dommage que mon oncle ne soit pas là, mais il nous appellera. Et toi, tu me diras ce que tu veux pour Noël : je veux que tu aies un beau cadeau, toi aussi !\nJe t'embrasse très fort,\nLéa",
+            "translation": {
+              "en": "Dear Grandma,\nChristmas is coming and Colmar already looks lovely: there are lights everywhere and the Christmas market opened yesterday. I hope you're well and that your leg doesn't hurt any more. Mum wants me to come to yours before the holidays to help you pack your suitcase, and I'd really like to. I'm so glad you can spend Christmas with us this year! We have to take the morning train, because Dad will pick us up at the station. I hope the whole family will be around the table, like when I was little. It's a shame my uncle won't be there, but he'll call us. And you'll tell me what you want for Christmas: I want you to get a nice present too!\nLots of love,\nLéa",
+              "de": "Liebe Oma,\nbald ist Weihnachten, und Colmar ist schon festlich geschmückt: Überall sind Lichter, und gestern hat der Weihnachtsmarkt aufgemacht. Ich hoffe, es geht dir gut und dein Bein tut dir nicht mehr weh. Mama möchte, dass ich vor den Feiertagen zu dir komme und dir beim Kofferpacken helfe, und darauf freue ich mich sehr. Ich bin so froh, dass du dieses Jahr Weihnachten mit uns feiern kannst! Wir müssen den Zug am Morgen nehmen, weil Papa uns vom Bahnhof abholt. Ich wünsche mir, dass die ganze Familie um den Tisch sitzt, wie damals, als ich klein war. Schade, dass mein Onkel nicht da ist, aber er ruft uns an. Und du sagst mir, was du dir zu Weihnachten wünschst: Ich will, dass auch du ein schönes Geschenk bekommst!\nGanz liebe Grüße,\nLéa"
+            }
+          }
+        },
+        {
+          "id": "b1-opinions",
+          "title": {
+            "en": "What do you think?",
+            "de": "Was meinst du?"
+          },
+          "topics": [
+            "thinking",
+            "society",
+            "city"
+          ],
+          "grammar": [
+            "fr-grammar:b1-subjonctif-opinion",
+            "fr-grammar:b1-mise-en-relief"
+          ],
+          "text": {
+            "title": "Des voitures ou des vélos ?",
+            "body": "— Moi, je trouve que la ville a changé en bien. Il y a des vélos partout et on respire mieux.\n— Tu rigoles ? Je ne pense pas que Paris soit fait pour les vélos. Mon père, lui, a besoin de sa voiture pour travailler, et il passe une heure dans la circulation chaque matin.\n— Je doute que ce soit la faute des vélos. Le problème, ce sont les voitures : il y en a trop.\n— Peut-être, mais je ne crois pas que tout le monde puisse aller au travail à vélo. Ma grand-mère, elle, ne peut pas.\n— Bien sûr que non. Il est possible qu'on ait besoin de plus de bus, aussi.\n— De toute façon, ce n'est pas nous qui choisissons. C'est la mairie qui décide, et elle ne nous demande jamais notre avis !",
+            "translation": {
+              "en": "“Personally, I think the city has changed for the better. There are bikes everywhere and you can breathe more easily.”\n“You're joking! I don't think Paris is made for bikes. My dad needs his car for work, and he spends an hour in traffic every morning.”\n“I doubt that's the bikes' fault. The problem is the cars: there are too many of them.”\n“Maybe, but I don't think everyone can get to work by bike. My grandmother can't, for one.”\n“Of course not. We might need more buses as well.”\n“Anyway, it's not us who choose. It's the town hall that decides, and it never asks for our opinion!”",
+              "de": "„Also ich finde, die Stadt hat sich zum Guten verändert. Überall gibt es Fahrräder, und man kann besser atmen.“\n„Machst du Witze? Ich glaube nicht, dass Paris für Fahrräder gemacht ist. Mein Vater zum Beispiel braucht sein Auto für die Arbeit und steht jeden Morgen eine Stunde im Verkehr.“\n„Ich bezweifle, dass das an den Fahrrädern liegt. Das Problem sind die Autos: Es gibt zu viele.“\n„Vielleicht, aber ich glaube nicht, dass alle mit dem Fahrrad zur Arbeit fahren können. Meine Oma zum Beispiel kann das nicht.“\n„Natürlich nicht. Vielleicht braucht man auch mehr Busse.“\n„Wie auch immer, wir entscheiden das sowieso nicht. Das entscheidet das Rathaus, und das fragt uns nie nach unserer Meinung!“"
+            }
+          }
+        },
+        {
+          "id": "b1-if-only",
+          "title": {
+            "en": "If I could...",
+            "de": "Wenn ich könnte ..."
+          },
+          "topics": [
+            "thinking",
+            "nature",
+            "home"
+          ],
+          "grammar": [
+            "fr-grammar:b1-conditionnel",
+            "fr-grammar:b1-si-imparfait"
+          ],
+          "text": {
+            "title": "Une maison en Dordogne",
+            "body": "Si j'avais de l'argent, j'achèterais une vieille maison en pierre en Dordogne, près d'une rivière. Je quitterais la ville et son bruit, et je travaillerais depuis chez moi. Ma femme dit que je rêve. Elle a peut-être raison : si nous partions, les enfants devraient changer d'école, et nous serions loin de nos amis. Mais si elle avait le choix, elle resterait vraiment en ville ? Je ne crois pas. L'été dernier, à Sarlat, elle m'a dit : « On serait bien ici. » Moi, je ferais un jardin, j'aurais des poules, et le dimanche, on irait au marché acheter des noix et du fromage. Le soir, on inviterait les voisins à dîner dehors. Évidemment, il faudrait d'abord réparer le toit... Ce serait une autre vie. Pour l'instant, je regarde des maisons sur Internet chaque soir.",
+            "translation": {
+              "en": "If I had the money, I'd buy an old stone house in the Dordogne, near a river. I'd leave the city and its noise behind, and I'd work from home. My wife says I'm dreaming. Maybe she's right: if we moved, the children would have to change schools, and we'd be far from our friends. But if she had the choice, would she really stay in town? I don't think so. Last summer, in Sarlat, she said to me: “We'd be happy here.” Me, I'd plant a garden, I'd have hens, and on Sundays we'd go to the market to buy walnuts and cheese. In the evenings we'd invite the neighbours to have dinner outside. Of course, we'd have to fix the roof first... It would be a different life. For now, I look at houses online every evening.",
+              "de": "Wenn ich das Geld hätte, würde ich ein altes Steinhaus in der Dordogne kaufen, in der Nähe eines Flusses. Ich würde die Stadt mit ihrem Lärm verlassen und von zu Hause aus arbeiten. Meine Frau sagt, ich träume. Vielleicht hat sie recht: Wenn wir wegziehen würden, müssten die Kinder die Schule wechseln, und wir wären weit weg von unseren Freunden. Aber wenn sie die Wahl hätte, würde sie wirklich in der Stadt bleiben? Ich glaube nicht. Letzten Sommer in Sarlat hat sie zu mir gesagt: „Hier könnte es uns gut gehen.“ Ich würde einen Garten anlegen, ich hätte Hühner, und sonntags würden wir auf den Markt gehen und Walnüsse und Käse kaufen. Abends würden wir die Nachbarn zum Essen draußen einladen. Natürlich müssten wir zuerst das Dach reparieren ... Es wäre ein anderes Leben. Im Moment schaue ich mir jeden Abend Häuser im Internet an."
+            }
+          }
+        },
+        {
+          "id": "b1-regrets",
+          "title": {
+            "en": "Regrets",
+            "de": "Bedauern"
+          },
+          "topics": [
+            "feelings",
+            "work",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:b1-plus-que-parfait",
+            "fr-grammar:b1-conditionnel-passe"
+          ],
+          "text": {
+            "title": "Si j'avais su",
+            "body": "L'année dernière, une entreprise de Lille m'a proposé un poste formidable. Malheureusement, j'avais déjà accepté un autre travail dans le Sud une semaine plus tôt. J'aurais dû attendre un peu avant de dire oui. Si j'avais su, je serais resté dans le Nord. Mais le pire, c'est Thomas. C'était mon meilleur ami depuis le lycée. Avant de partir, je lui avais dit que je l'appellerais toutes les semaines. Je ne l'ai pas fait. Quand je suis revenu à Lille pour Noël, il avait déménagé et il avait changé de numéro. J'aurais pu lui écrire, j'aurais dû prendre de ses nouvelles. Si je l'avais appelé une seule fois, nous serions sans doute encore amis. Hier, un ancien camarade du lycée m'a dit que Thomas s'était marié en juin. Il ne m'avait pas invité, et je le comprends.",
+            "translation": {
+              "en": "Last year, a company in Lille offered me a fantastic job. Unfortunately, I had already accepted another job in the south a week earlier. I should have waited a bit before saying yes. If I'd known, I would have stayed in the north. But the worst part is Thomas. He had been my best friend since secondary school. Before I left, I'd told him I would call him every week. I didn't. When I came back to Lille for Christmas, he had moved and changed his number. I could have written to him, I should have kept in touch. If I had called him just once, we would probably still be friends. Yesterday, an old school friend told me Thomas had got married in June. He hadn't invited me, and I understand why.",
+              "de": "Letztes Jahr hat mir eine Firma in Lille eine tolle Stelle angeboten. Leider hatte ich eine Woche vorher schon eine andere Arbeit im Süden angenommen. Ich hätte etwas warten sollen, bevor ich zusagte. Hätte ich das gewusst, wäre ich im Norden geblieben. Aber das Schlimmste ist die Sache mit Thomas. Er war seit dem Gymnasium mein bester Freund. Bevor ich wegging, hatte ich ihm gesagt, dass ich ihn jede Woche anrufen würde. Ich habe es nicht getan. Als ich zu Weihnachten nach Lille zurückkam, war er umgezogen und hatte eine neue Nummer. Ich hätte ihm schreiben können, ich hätte mich bei ihm melden sollen. Wenn ich ihn nur ein einziges Mal angerufen hätte, wären wir wahrscheinlich noch Freunde. Gestern hat mir ein alter Schulkamerad erzählt, dass Thomas im Juni geheiratet hat. Er hatte mich nicht eingeladen, und ich kann das verstehen."
+            }
+          }
+        },
+        {
+          "id": "b1-plans",
+          "title": {
+            "en": "Moving house",
+            "de": "Umzug"
+          },
+          "topics": [
+            "work",
+            "home",
+            "money"
+          ],
+          "grammar": [
+            "fr-grammar:b1-futur-anterieur",
+            "fr-grammar:b1-time-clauses"
+          ],
+          "text": {
+            "title": "Départ pour Rennes",
+            "body": "Le mois prochain, je commence un nouveau travail à Rennes, et toute la famille va déménager. Il y a beaucoup à faire ! Dès que j'aurai reçu mon contrat, nous chercherons un appartement. Quand nous aurons trouvé quelque chose, nous inscrirons les enfants à l'école du quartier. Il faut que tout soit prêt avant que les cours commencent. Ma femme, elle, gardera son travail ici pendant trois mois, jusqu'à ce qu'elle trouve un poste à Rennes. Avant de partir, nous vendrons les vieux meubles et nous ferons une fête pour dire au revoir aux voisins. Après avoir rendu les clés, nous prendrons la route. J'espère qu'à Noël, nous serons bien installés et que les enfants se seront fait de nouveaux amis. D'ici là, j'aurai sûrement perdu deux kilos à force de porter des cartons !",
+            "translation": {
+              "en": "Next month I'm starting a new job in Rennes, and the whole family is moving. There's a lot to do! As soon as I've received my contract, we'll look for a flat. When we've found something, we'll enrol the children at the local school. Everything has to be ready before lessons start. My wife is keeping her job here for three months, until she finds a post in Rennes. Before we leave, we'll sell the old furniture and throw a party to say goodbye to the neighbours. Once we've handed back the keys, we'll hit the road. I hope that by Christmas we'll be properly settled in and the children will have made new friends. By then I'll surely have lost two kilos from carrying all those boxes!",
+              "de": "Nächsten Monat fange ich eine neue Arbeit in Rennes an, und die ganze Familie zieht um. Es gibt viel zu tun! Sobald ich meinen Vertrag bekommen habe, suchen wir eine Wohnung. Wenn wir etwas gefunden haben, melden wir die Kinder an der Schule im Viertel an. Alles muss fertig sein, bevor der Unterricht anfängt. Meine Frau behält ihre Arbeit hier noch drei Monate, bis sie eine Stelle in Rennes findet. Bevor wir losfahren, verkaufen wir die alten Möbel und feiern ein Fest, um uns von den Nachbarn zu verabschieden. Wenn wir die Schlüssel abgegeben haben, machen wir uns auf den Weg. Ich hoffe, dass wir uns bis Weihnachten gut eingelebt haben und die Kinder neue Freunde gefunden haben. Bis dahin werde ich vom Kartonschleppen bestimmt zwei Kilo abgenommen haben!"
+            }
+          }
+        },
+        {
+          "id": "b1-stories",
+          "title": {
+            "en": "A legend",
+            "de": "Eine Legende"
+          },
+          "topics": [
+            "culture",
+            "geography",
+            "family"
+          ],
+          "grammar": [
+            "fr-grammar:b1-passe-simple",
+            "fr-grammar:b1-irregular-forms"
+          ],
+          "text": {
+            "title": "La ville d'Ys",
+            "body": "Il y a très longtemps, en Bretagne, un roi vivait à Ys, une ville magnifique au bord de la mer. Pour la protéger des vagues, il fit construire un grand mur avec une porte dont lui seul avait la clé. Le roi avait une fille, Dahut, qui était très belle, mais qui aimait la fête plus que tout. Un soir, un bel homme habillé de rouge vint au château, et Dahut tomba amoureuse de lui. Pendant la nuit, elle vola la clé de son vieux père, qui dormait, et la donna à l'homme. Il ouvrit la porte, et la mer entra dans la ville. Le roi se réveilla, prit Dahut sur son cheval et s'enfuit. Mais les vagues étaient trop hautes. Une voix lui cria : « Si tu la gardes, tu mourras avec elle ! » Le vieil homme obéit, et Dahut disparut sous les eaux. Aujourd'hui encore, on dit que par temps calme, on entend les cloches d'Ys sous la mer.",
+            "translation": {
+              "en": "A very long time ago, in Brittany, a king lived in Ys, a magnificent city by the sea. To protect it from the waves, he had a great wall built with a gate to which he alone had the key. The king had a daughter, Dahut, who was very beautiful but loved parties more than anything. One evening, a handsome man dressed in red came to the castle, and Dahut fell in love with him. During the night, she stole the key from her old father while he slept and gave it to the man. He opened the gate, and the sea poured into the city. The king woke up, took Dahut onto his horse and fled. But the waves were too high. A voice cried out to him: “If you keep her, you will die with her!” The old man obeyed, and Dahut vanished beneath the waters. Even today, people say that when the sea is calm, you can hear the bells of Ys under the waves.",
+              "de": "Vor sehr langer Zeit lebte in der Bretagne ein König in Ys, einer prächtigen Stadt am Meer. Um sie vor den Wellen zu schützen, ließ er eine große Mauer mit einem Tor bauen, zu dem nur er den Schlüssel hatte. Der König hatte eine Tochter, Dahut, die sehr schön war, aber Feste über alles liebte. Eines Abends kam ein schöner, rot gekleideter Mann ins Schloss, und Dahut verliebte sich in ihn. In der Nacht stahl sie ihrem alten Vater, der schlief, den Schlüssel und gab ihn dem Mann. Er öffnete das Tor, und das Meer strömte in die Stadt. Der König wachte auf, nahm Dahut auf sein Pferd und floh. Aber die Wellen waren zu hoch. Eine Stimme rief ihm zu: „Wenn du sie behältst, wirst du mit ihr sterben!“ Der alte Mann gehorchte, und Dahut verschwand in den Fluten. Noch heute erzählt man, dass man bei ruhigem Wetter die Glocken von Ys unter dem Meer hört."
+            }
+          }
+        },
+        {
+          "id": "b1-mishaps",
+          "title": {
+            "en": "A day of strikes",
+            "de": "Ein Streiktag"
+          },
+          "topics": [
+            "routine",
+            "actions",
+            "transport"
+          ],
+          "grammar": [
+            "fr-grammar:b1-gerondif",
+            "fr-grammar:b1-participe-present"
+          ],
+          "text": {
+            "title": "Jour de grève",
+            "body": "Ce matin, en arrivant à la gare, j'ai vu que mon RER était supprimé : grève ! Comme des centaines d'autres personnes, j'ai attendu sur le quai en lisant les nouvelles sur mon téléphone. Ne voyant aucun train venir, je suis rentré chez moi chercher mon vélo. J'ai traversé la ville sous la pluie, mais je suis arrivé au bureau à l'heure. Les collègues habitant en banlieue, eux, ne sont pas venus du tout. Le soir, le métro marchait un peu mieux. Pourtant, en arrivant à la station, j'ai vu une foule de gens courant vers le quai. Tout le monde poussait en criant. J'ai réussi à monter en me glissant entre deux personnes, en serrant mon sac contre moi. En sortant du métro, je me suis dit : demain, je prends directement le vélo !",
+            "translation": {
+              "en": "This morning, when I got to the station, I saw that my RER had been cancelled: a strike! Like hundreds of other people, I waited on the platform, reading the news on my phone. Seeing no train coming, I went back home to get my bike. I crossed the city in the rain, but I got to the office on time. My colleagues who live in the suburbs didn't make it in at all. In the evening, the métro was running a little better. Even so, when I got to the station, I saw a crowd of people running towards the platform. Everyone was pushing and shouting. I managed to get on by squeezing between two people, holding my bag tight against me. Coming out of the métro, I said to myself: tomorrow, I'm taking the bike straight away!",
+              "de": "Als ich heute Morgen am Bahnhof ankam, sah ich, dass mein RER-Zug ausfiel: Streik! Wie Hunderte andere Leute wartete ich auf dem Bahnsteig und las die Nachrichten auf meinem Handy. Weil kein Zug kam, ging ich nach Hause zurück und holte mein Fahrrad. Ich fuhr im Regen quer durch die Stadt, kam aber pünktlich ins Büro. Die Kollegen, die in den Vororten wohnen, kamen überhaupt nicht. Am Abend lief die Métro etwas besser. Trotzdem sah ich, als ich an der Station ankam, eine Menschenmenge zum Bahnsteig rennen. Alle drängelten und schrien. Ich schaffte es einzusteigen, indem ich mich zwischen zwei Leute schob und meine Tasche fest an mich drückte. Als ich aus der Métro kam, sagte ich mir: Morgen nehme ich gleich das Fahrrad!"
+            }
+          }
+        },
+        {
+          "id": "b1-news",
+          "title": {
+            "en": "In the news",
+            "de": "In den Nachrichten"
+          },
+          "topics": [
+            "media",
+            "communication",
+            "society"
+          ],
+          "grammar": [
+            "fr-grammar:b1-reported-speech",
+            "fr-grammar:b1-reported-questions"
+          ],
+          "text": {
+            "title": "Ce matin à la radio",
+            "body": "Ce matin, j'ai écouté les infos à la radio. J'ai entendu que le maire de Marseille avait présenté un nouveau projet pour le port. Il a expliqué que la ville construirait un grand parc au bord de la mer et que les travaux commenceraient au printemps. Il a promis que les habitants pourraient donner leur avis. Ensuite, une journaliste lui a demandé si le projet coûterait cher et qui allait payer. Le maire a répondu qu'il ne connaissait pas encore le prix exact, mais que la région aiderait la ville. Elle a aussi voulu savoir ce que pensaient les pêcheurs du port. Il a dit qu'il les avait rencontrés la semaine d'avant et qu'ils étaient plutôt contents. À la fin, il a demandé aux habitants d'être patients. Mon voisin m'a dit qu'il n'y croyait pas du tout !",
+            "translation": {
+              "en": "This morning I listened to the news on the radio. I heard that the mayor of Marseille had presented a new project for the harbour. He explained that the city would build a big park by the sea and that work would start in the spring. He promised that residents would be able to give their opinion. Then a journalist asked him whether the project would be expensive and who was going to pay. The mayor answered that he didn't know the exact price yet, but that the region would help the city. She also wanted to know what the fishermen in the harbour thought. He said he had met them the week before and that they were fairly happy. At the end, he asked residents to be patient. My neighbour told me he didn't believe a word of it!",
+              "de": "Heute Morgen habe ich im Radio die Nachrichten gehört. Dabei habe ich erfahren, dass der Bürgermeister von Marseille ein neues Projekt für den Hafen vorgestellt hatte. Er erklärte, dass die Stadt einen großen Park am Meer bauen würde und dass die Arbeiten im Frühling beginnen würden. Er versprach, dass die Einwohner ihre Meinung sagen könnten. Dann fragte ihn eine Journalistin, ob das Projekt teuer wäre und wer bezahlen würde. Der Bürgermeister antwortete, dass er den genauen Preis noch nicht kenne, dass aber die Region der Stadt helfen werde. Sie wollte auch wissen, was die Fischer im Hafen davon hielten. Er sagte, er habe sie in der Woche davor getroffen und sie seien ziemlich zufrieden. Zum Schluss bat er die Einwohner, geduldig zu sein. Mein Nachbar hat mir gesagt, dass er überhaupt nicht daran glaubt!"
+            }
+          }
+        },
+        {
+          "id": "b1-art",
+          "title": {
+            "en": "At the museum",
+            "de": "Im Museum"
+          },
+          "topics": [
+            "culture",
+            "arts",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:b1-passive",
+            "fr-grammar:b1-relative-lequel"
+          ],
+          "text": {
+            "title": "Une journée au musée d'Orsay",
+            "body": "Samedi, nous avons visité le musée d'Orsay avec ma sœur. Le bâtiment est une ancienne gare, qui a été construite pour l'Exposition universelle de 1900. Elle a été fermée pendant longtemps, puis le musée a été ouvert au public en 1986. Aujourd'hui, il est visité par des millions de personnes chaque année. Nous avons d'abord bu un café au dernier étage, derrière la grande horloge, d'où on voit toute la ville. Cette horloge est connue du monde entier. Ensuite, nous avons vu les peintures les plus célèbres. Le tableau devant lequel nous sommes restées le plus longtemps a été peint par Monet. Ma sœur, qui fait des études d'art, m'a expliqué la raison pour laquelle les couleurs du tableau sont si fortes. Le soir, nous étions fatiguées mais très heureuses.",
+            "translation": {
+              "en": "On Saturday my sister and I visited the Musée d'Orsay. The building is a former railway station, which was built for the 1900 World's Fair. It was closed for a long time, and then the museum was opened to the public in 1986. Today it is visited by millions of people every year. First we had a coffee on the top floor, behind the great clock, from where you can see the whole city. This clock is known all over the world. Then we saw the most famous paintings. The painting in front of which we stayed the longest was painted by Monet. My sister, who is studying art, explained to me the reason why the colours of the painting are so strong. In the evening we were tired but very happy.",
+              "de": "Am Samstag haben meine Schwester und ich das Musée d'Orsay besucht. Das Gebäude ist ein ehemaliger Bahnhof, der für die Weltausstellung von 1900 gebaut wurde. Er war lange geschlossen, dann wurde 1986 das Museum für die Öffentlichkeit eröffnet. Heute wird es jedes Jahr von Millionen Menschen besucht. Zuerst haben wir im obersten Stock einen Kaffee getrunken, hinter der großen Uhr, von wo aus man die ganze Stadt sieht. Diese Uhr ist auf der ganzen Welt bekannt. Danach haben wir die berühmtesten Gemälde gesehen. Das Bild, vor dem wir am längsten stehen geblieben sind, wurde von Monet gemalt. Meine Schwester, die Kunst studiert, hat mir erklärt, warum die Farben des Bildes so kräftig sind. Am Abend waren wir müde, aber sehr glücklich."
+            }
+          }
+        },
+        {
+          "id": "b1-services",
+          "title": {
+            "en": "Getting things done",
+            "de": "Dinge erledigen lassen"
+          },
+          "topics": [
+            "home",
+            "work",
+            "actions"
+          ],
+          "grammar": [
+            "fr-grammar:b1-faire-causatif",
+            "fr-grammar:b1-pronominal-verbs"
+          ],
+          "text": {
+            "title": "Des travaux à Nantes",
+            "body": "Cette semaine, j'ai beaucoup de choses à faire. Lundi, j'ai fait réparer ma voiture dans un garage près de chez moi. On m'a dit que certaines pièces devaient être changées, et on me l'a rendue le lendemain. Pendant ce temps, mon voisin m'a prêté la sienne. Ensuite, j'ai fait peindre mon appartement, parce que les murs étaient vraiment sales. Les ouvriers se sont bien débrouillés : en trois jours, tout était fini. Ma voisine, elle, se fait couper les cheveux chez un coiffeur qui se trouve en bas de l'immeuble. Ici, à Nantes, les voisins se connaissent et se rendent souvent service : ça se fait beaucoup dans le quartier. Pour remercier mon voisin, je lui ai fait goûter mon gâteau. Le seul problème, c'est que les bons ouvriers ne se trouvent pas facilement : il faut souvent attendre plusieurs semaines. Mais finalement, tout s'est bien passé.",
+            "translation": {
+              "en": "I've got a lot to do this week. On Monday I had my car repaired at a garage near my place. They told me some parts had to be replaced, and they gave it back to me the next day. In the meantime, my neighbour lent me his. Then I had my flat painted, because the walls were really dirty. The workmen did a good job: in three days, everything was finished. My neighbour, for her part, has her hair cut at a hairdresser's on the ground floor of the building. Here in Nantes, neighbours know each other and often do each other favours: it's very common in the area. To thank my neighbour, I gave him some of my cake to taste. The only problem is that good workmen aren't easy to find: you often have to wait several weeks. But in the end, everything went well.",
+              "de": "Diese Woche habe ich viel zu erledigen. Am Montag habe ich mein Auto in einer Werkstatt bei mir in der Nähe reparieren lassen. Man hat mir gesagt, dass einige Teile ausgetauscht werden mussten, und am nächsten Tag habe ich es zurückbekommen. In der Zwischenzeit hat mir mein Nachbar seins geliehen. Dann habe ich meine Wohnung streichen lassen, weil die Wände wirklich schmutzig waren. Die Handwerker haben gute Arbeit geleistet: In drei Tagen war alles fertig. Meine Nachbarin lässt sich die Haare bei einem Friseur unten im Haus schneiden. Hier in Nantes kennen sich die Nachbarn und helfen einander oft aus: Das ist im Viertel ganz üblich. Um mich bei meinem Nachbarn zu bedanken, habe ich ihn meinen Kuchen probieren lassen. Das einzige Problem ist, dass man gute Handwerker nicht leicht findet: Oft muss man mehrere Wochen warten. Aber am Ende ist alles gut gegangen."
+            }
+          }
+        },
+        {
+          "id": "b1-advice",
+          "title": {
+            "en": "Staying healthy",
+            "de": "Gesund bleiben"
+          },
+          "topics": [
+            "health",
+            "body",
+            "sports"
+          ],
+          "grammar": [
+            "fr-grammar:b1-purpose",
+            "fr-grammar:b1-prepositions-verbs"
+          ],
+          "text": {
+            "title": "Avant de partir en montagne",
+            "body": "Vous partez bientôt marcher autour de Chamonix ? Voici des conseils pour que votre journée se passe bien. D'abord, commencez à vous entraîner plusieurs semaines avant, pour être en forme. Pensez à bien dormir la veille. Partez tôt le matin pour ne pas avoir trop chaud, et marchez lentement afin de ne pas être fatigué trop vite. N'oubliez pas de prendre beaucoup d'eau : il faut boire souvent, même si on n'a pas soif. Faites attention au soleil, qui est très fort en montagne : mettez des lunettes de soleil et de la crème pour protéger votre peau et vos yeux. Prenez aussi quelque chose à manger, pour avoir de l'énergie jusqu'en haut. Avant de partir, dites à quelqu'un où vous allez, pour qu'on puisse vous trouver en cas de problème. Si le temps change, n'hésitez pas à faire demi-tour : la montagne sera toujours là demain !",
+            "translation": {
+              "en": "Are you going walking around Chamonix soon? Here is some advice so that your day goes well. First, start training a few weeks beforehand, to be fit. Remember to get a good night's sleep the night before. Set off early in the morning so as not to get too hot, and walk slowly so that you don't get tired too quickly. Don't forget to take plenty of water: you need to drink often, even if you're not thirsty. Watch out for the sun, which is very strong in the mountains: wear sunglasses and sun cream to protect your skin and your eyes. Take something to eat too, so that you have energy all the way to the top. Before you leave, tell someone where you're going, so that you can be found if anything goes wrong. If the weather changes, don't hesitate to turn back: the mountain will still be there tomorrow!",
+              "de": "Sie gehen bald rund um Chamonix wandern? Hier ein paar Ratschläge, damit Ihr Tag gut verläuft. Fangen Sie zuerst ein paar Wochen vorher an zu trainieren, um fit zu sein. Denken Sie daran, am Abend vorher gut zu schlafen. Brechen Sie früh am Morgen auf, damit Ihnen nicht zu heiß wird, und gehen Sie langsam, um nicht zu schnell müde zu werden. Vergessen Sie nicht, viel Wasser mitzunehmen: Man muss oft trinken, auch wenn man keinen Durst hat. Passen Sie auf die Sonne auf, die in den Bergen sehr stark ist: Setzen Sie eine Sonnenbrille auf und nehmen Sie Sonnencreme, um Ihre Haut und Ihre Augen zu schützen. Nehmen Sie auch etwas zu essen mit, damit Sie bis ganz nach oben Energie haben. Sagen Sie vor dem Aufbruch jemandem, wohin Sie gehen, damit man Sie finden kann, falls etwas passiert. Wenn das Wetter umschlägt, zögern Sie nicht umzukehren: Der Berg ist morgen auch noch da!"
+            }
+          }
+        },
+        {
+          "id": "b1-society",
+          "title": {
+            "en": "Town and environment",
+            "de": "Stadt und Umwelt"
+          },
+          "topics": [
+            "society",
+            "transport",
+            "nature"
+          ],
+          "grammar": [
+            "fr-grammar:b1-cause-consequence",
+            "fr-grammar:b1-contrast"
+          ],
+          "text": {
+            "title": "Strasbourg à vélo",
+            "body": "Strasbourg est souvent présentée comme la capitale française du vélo. Comme la ville est plate, il est facile de s'y déplacer à vélo. Depuis trente ans, la mairie construit des pistes cyclables, c'est pourquoi on en compte aujourd'hui plus de six cents kilomètres. Grâce à ce réseau, beaucoup d'habitants laissent leur voiture au garage. Les rues du centre sont donc plus calmes et l'air est plus propre. Pourtant, tout le monde n'est pas content. Certains commerçants ne sont pas satisfaits, car leurs clients ne peuvent plus se garer devant les magasins. Bien que le tram soit pratique, les gens qui habitent loin du centre ont encore besoin de leur voiture. Ma cousine, par exemple, prend son vélo chaque jour, même s'il pleut. Son mari, alors qu'il travaille à deux kilomètres, prend toujours la voiture à cause de la pluie ! Malgré ces problèmes, la plupart des habitants sont fiers de leur ville.",
+            "translation": {
+              "en": "Strasbourg is often described as the cycling capital of France. As the city is flat, it's easy to get around by bike. For thirty years the city council has been building cycle lanes, which is why today there are more than six hundred kilometres of them. Thanks to this network, many residents leave their car in the garage. The streets in the centre are therefore quieter and the air is cleaner. And yet not everyone is happy. Some shopkeepers are not satisfied, because their customers can no longer park in front of the shops. Although the tram is practical, people who live far from the centre still need their car. My cousin, for example, takes her bike every day, even if it's raining. Her husband, even though he works two kilometres away, always takes the car because of the rain! Despite these problems, most residents are proud of their city.",
+              "de": "Straßburg wird oft als Fahrradhauptstadt Frankreichs bezeichnet. Da die Stadt flach ist, kommt man mit dem Fahrrad leicht überall hin. Seit dreißig Jahren baut die Stadt Radwege, deshalb gibt es heute mehr als sechshundert Kilometer davon. Dank dieses Netzes lassen viele Einwohner ihr Auto in der Garage stehen. Die Straßen im Zentrum sind daher ruhiger, und die Luft ist sauberer. Trotzdem sind nicht alle zufrieden. Manche Geschäftsleute sind unzufrieden, denn ihre Kunden können nicht mehr vor den Läden parken. Obwohl die Straßenbahn praktisch ist, brauchen die Leute, die weit vom Zentrum wohnen, immer noch ihr Auto. Meine Cousine zum Beispiel nimmt jeden Tag das Fahrrad, auch wenn es regnet. Ihr Mann dagegen, obwohl er nur zwei Kilometer entfernt arbeitet, nimmt wegen des Regens immer das Auto! Trotz dieser Probleme sind die meisten Einwohner stolz auf ihre Stadt."
+            }
+          }
+        },
+        {
+          "id": "b1-looking",
+          "title": {
+            "en": "Looking for a flat",
+            "de": "Wohnungssuche"
+          },
+          "topics": [
+            "home",
+            "money",
+            "people"
+          ],
+          "grammar": [
+            "fr-grammar:b1-ce-qui-ce-que",
+            "fr-grammar:b1-indefinites-more"
+          ],
+          "text": {
+            "title": "Un appartement à Bordeaux",
+            "body": "Depuis un mois, je cherche un appartement à Bordeaux, et ce n'est pas facile. Je sais exactement ce dont j'ai besoin : deux pièces, une cuisine et, si possible, un balcon. Ce qui compte surtout pour moi, c'est d'être près du tram. Ce que je ne supporte pas, ce sont les appartements sombres et bruyants. J'ai visité une dizaine d'appartements, mais aucun ne m'a plu. Le premier était trop cher, le deuxième n'avait aucune fenêtre dans la cuisine ! L'agent immobilier m'a dit : « Vous savez, à Bordeaux, beaucoup de gens cherchent, alors ils prennent n'importe quoi. » Mon meilleur ami pense que je suis trop difficile et que je devrais accepter n'importe quel logement. Mais je ne veux pas vivre n'importe où. Ce qui me fait peur, c'est de ne rien trouver avant septembre. Demain, je visite un studio disponible près du centre. Je croise les doigts !",
+            "translation": {
+              "en": "I've been looking for a flat in Bordeaux for a month, and it isn't easy. I know exactly what I need: two rooms, a kitchen and, if possible, a balcony. What matters most to me is being near the tram. What I can't stand is dark, noisy flats. I've seen about ten flats, but I didn't like any of them. The first was too expensive, the second didn't have a single window in the kitchen! The estate agent told me: “You know, in Bordeaux lots of people are looking, so they take anything.” My best friend thinks I'm too fussy and that I should accept any old place. But I don't want to live just anywhere. What scares me is not finding anything before September. Tomorrow I'm seeing a studio that's available near the centre. Fingers crossed!",
+              "de": "Seit einem Monat suche ich eine Wohnung in Bordeaux, und das ist nicht leicht. Ich weiß genau, was ich brauche: zwei Zimmer, eine Küche und, wenn möglich, einen Balkon. Was mir vor allem wichtig ist, ist die Nähe zur Straßenbahn. Was ich nicht ausstehen kann, sind dunkle, laute Wohnungen. Ich habe mir etwa zehn Wohnungen angesehen, aber keine hat mir gefallen. Die erste war zu teuer, die zweite hatte nicht ein einziges Fenster in der Küche! Der Immobilienmakler hat mir gesagt: „Wissen Sie, in Bordeaux suchen viele Leute, also nehmen sie irgendwas.“ Mein bester Freund meint, ich sei zu wählerisch und sollte irgendeine Wohnung nehmen. Aber ich will nicht irgendwo wohnen. Was mir Angst macht, ist, vor September nichts zu finden. Morgen sehe ich mir ein freies Studio in der Nähe des Zentrums an. Daumen drücken!"
+            }
+          }
+        },
+        {
+          "id": "b1-register",
+          "title": {
+            "en": "Formal and informal",
+            "de": "Förmlich und locker"
+          },
+          "topics": [
+            "communication",
+            "relationships",
+            "language"
+          ],
+          "grammar": [
+            "fr-grammar:b1-register",
+            "fr-grammar:b1-adverbs-nuance"
+          ],
+          "text": {
+            "title": "Deux messages, une nouvelle",
+            "body": "Texto à une amie :\nSalut ! Tu sais quoi ? On a trouvé un appart à la Croix-Rousse ! Il est plutôt petit, mais y a quand même une vue géniale. On déménage début mars. Je sais pas encore si on fait une fête, mais ça serait sympa, non ? T'es libre le week-end d'après ? Je t'appelle ce soir. Bisous !\n\nMail au propriétaire, M. Garnier :\nMonsieur,\nNous vous informons que nous quitterons l'appartement le 28 février, car nous avons trouvé un logement à la Croix-Rousse. Comme le prévoit le contrat, nous vous prévenons un mois à l'avance. L'état des lieux pourrait se faire le 28 au matin : merci de nous indiquer si cela vous convient. Nous restons d'ailleurs disponibles pour toute question.\nCordialement,\nClaire et Pierre Blanc",
+            "translation": {
+              "en": "Text to a friend:\nHi! Guess what? We've found a flat in the Croix-Rousse! It's on the small side, but it's got a great view all the same. We're moving at the beginning of March. Don't know yet if we'll have a party, but it'd be nice, wouldn't it? You free the weekend after? I'll call you tonight. Love!\n\nE-mail to the landlord, Mr Garnier:\nDear Mr Garnier,\nWe are writing to inform you that we will be leaving the flat on 28 February, as we have found accommodation in the Croix-Rousse. As provided for in the lease, we are giving you one month's notice. The check-out inspection could take place on the morning of the 28th: please let us know whether this suits you. We also remain available should you have any questions.\nKind regards,\nClaire and Pierre Blanc",
+              "de": "SMS an eine Freundin:\nHi! Weißt du was? Wir haben 'ne Wohnung in der Croix-Rousse gefunden! Sie ist eher klein, aber hat trotzdem 'nen tollen Ausblick. Wir ziehen Anfang März um. Weiß noch nicht, ob wir 'ne Party machen, aber wär doch cool, oder? Hast du am Wochenende danach Zeit? Ich ruf dich heute Abend an. Kuss!\n\nE-Mail an den Vermieter, Herrn Garnier:\nSehr geehrter Herr Garnier,\nhiermit teilen wir Ihnen mit, dass wir die Wohnung am 28. Februar verlassen werden, da wir eine Wohnung in der Croix-Rousse gefunden haben. Wie im Vertrag vorgesehen, kündigen wir Ihnen einen Monat im Voraus. Die Wohnungsübergabe könnte am Morgen des 28. stattfinden: Bitte teilen Sie uns mit, ob Ihnen das passt. Für Fragen stehen wir Ihnen im Übrigen gern zur Verfügung.\nMit freundlichen Grüßen\nClaire und Pierre Blanc"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "grammarLanguages": {
+    "fr-grammar": {
+      "de": "fr-grammar-de"
+    }
+  },
+  "skip": [
+    "abruti",
+    "bye",
+    "crétin",
+    "débile",
+    "défoncer",
+    "mater",
+    "mile",
+    "péter",
+    "sommer",
+    "sucer",
+    "viol",
+    "violer"
+  ]
+}

@@ -217,8 +217,8 @@ func pauseOffsite(ctx context.Context, path string) error {
 func quoteSQL(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 
 // SpeechPacksDir is the speech packs' folder under <data>/packs
-// (packs.SpeechStore): the Kokoro models, voices and dictionary of the
-// natural voice. A server backup leaves it out, as it leaves out the clip
+// (packs.SpeechStore): the Kokoro and Piper models, voices and dictionary
+// of the natural voice. A server backup leaves it out, as it leaves out the clip
 // cache <data>/speech-cache/ (never a part): both are fetched or made again,
 // and a restored server marks such a pack "Files missing: reinstall"
 // (docs/contracts/speech/README.md).

@@ -1,0 +1,2946 @@
+[
+	{
+		"id": "n4-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "赤ちゃんがおなかがすいて、大きなこえで（　　）います。",
+		"choices": [
+			"わらって",
+			"おどって",
+			"ないて",
+			"およいで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "なく: to cry, which is what a hungry baby does loudly. わらう (to laugh) does not fit being hungry, and おどる (to dance) and およぐ (to swim) cannot go with 大きなこえで.",
+			"ja": "おなかがすいた赤ちゃんが大きなこえを出すので「ないて」が合う。「わらう」はおなかがすいたときの様子に合わず、「おどる」「およぐ」は「大きなこえで」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "泣く",
+				"reading": "なく"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "来週の旅行の（　　）をしなければなりません。まだにもつをかばんに入れていません。",
+		"choices": [
+			"よしゅう",
+			"れんしゅう",
+			"ふくしゅう",
+			"じゅんび"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "じゅんび: getting ready, here packing for next week's trip. よしゅう (studying before a lesson) and ふくしゅう (reviewing after one) are only for study, and れんしゅう is practising a skill; none of them is done for a trip.",
+			"ja": "旅行の前ににもつを用意することなので「じゅんび」が合う。「よしゅう」「ふくしゅう」は勉強について使う言葉で、「れんしゅう」は上手になるために何度もすることなので、旅行には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "準備",
+				"reading": "じゅんび"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟がわたしのケーキを食べてしまったので、（　　）。",
+		"choices": [
+			"ほめました",
+			"たのしみました",
+			"よろこびました",
+			"おこりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おこる: to get angry, here because a brother ate your cake. ほめる (to praise), たのしむ (to enjoy) and よろこぶ (to be glad) are pleasant reactions that do not fit losing your cake.",
+			"ja": "自分のケーキを食べられていやな気持ちになったので「おこりました」が合う。「ほめる」「たのしむ」「よろこぶ」はいい気持ちのときの言葉で、この場面に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "怒る",
+				"reading": "おこる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一生けんめいがんばりましたが、しあいに（　　）しまいました。",
+		"choices": [
+			"かって",
+			"まけて",
+			"おちて",
+			"すべって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まける: to lose a match. ～ましたが shows the result was bad despite the effort, so かつ (to win) does not fit, and おちる (to fall, to fail an exam) and すべる (to slip) are not used with しあいに.",
+			"ja": "「がんばりましたが」のあとなので、悪い結果の「まけて」が合う。「かつ」はいい結果で「が」と合わず、「おちる」「すべる」は「しあいに」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "負ける",
+				"reading": "まける"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "じゅぎょう中に、だれかのけいたい電話が（　　）。",
+		"choices": [
+			"なきました",
+			"さきました",
+			"ふりました",
+			"なりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "なる: (a bell, an alarm or a phone) to ring. なく (鳴く) is used for animals and birds making their sound, さく for flowers blooming and ふる for rain or snow falling; none is used for a phone.",
+			"ja": "電話の音が出たので「なりました」が合う。「なく（鳴く）」は鳥や動物がこえを出すこと、「さく」は花がひらくこと、「ふる」は雨やゆきに使う言葉で、電話には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "鳴る",
+				"reading": "なる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "わたしの（　　）は古い切手を集めることです。",
+		"choices": [
+			"ようじ",
+			"りゆう",
+			"やくそく",
+			"しゅみ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しゅみ: hobby, what you like doing in your free time, such as collecting old stamps. ようじ is an errand you have to do, りゆう a reason and やくそく a promise; none of them describes collecting stamps for fun.",
+			"ja": "好きで楽しんでしていることなので「しゅみ」が合う。「ようじ」はしなければならないこと、「りゆう」はわけ、「やくそく」は人と決めたことで、切手を集めることのせつめいにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "趣味",
+				"reading": "しゅみ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日本の古い歌に（　　）があるので、よく聞いています。",
+		"choices": [
+			"きょうみ",
+			"しゅみ",
+			"けいけん",
+			"ようじ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "～にきょうみがある: to be interested in something, here old Japanese songs. しゅみ is not used with に in ～にしゅみがある, けいけん (experience) does not explain listening often, and ようじ (an errand) makes no sense with songs.",
+			"ja": "「～にきょうみがある」で、もっと知りたい、おもしろいと思うという意味になる。「しゅみ」は「～にしゅみがある」とは言わない。「けいけん」「ようじ」では、よく聞いているりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "興味",
+				"reading": "きょうみ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日曜日のデパートは人が多くて、とても（　　）いました。",
+		"choices": [
+			"すいて",
+			"あいて",
+			"しまって",
+			"こんで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "こむ: to be crowded, here a department store full of people on Sunday. すく (to be empty) is the opposite, and あく (to be open) and しまる (to be closed) do not follow from 人が多くて.",
+			"ja": "人が多いので「こんで」が合う。「すく」は人が少ないことで反対の意味、「あく」「しまる」は店が開いているか閉まっているかを表し、「人が多くて」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "込む",
+				"reading": "こむ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "朝、会社に着いたら、みんなに「おはようございます」と（　　）します。",
+		"choices": [
+			"しょうかい",
+			"せつめい",
+			"しょうたい",
+			"あいさつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "あいさつ: a greeting, such as saying おはようございます in the morning. しょうかい (introducing someone), せつめい (explaining) and しょうたい (inviting) are not what you do when you say good morning.",
+			"ja": "「おはようございます」は朝のあいさつの言葉なので「あいさつ」が合う。「しょうかい」は人を知らせること、「せつめい」はわかるように話すこと、「しょうたい」は人を呼ぶことで、どれも合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "挨拶",
+				"reading": "あいさつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "マラソンはとてもくるしかったですが、さいごまで（　　）走りました。",
+		"choices": [
+			"やすんで",
+			"がんばって",
+			"とまって",
+			"ねむって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "がんばる: to keep going and do your best, here running to the end of a hard marathon. やすむ (to rest), とまる (to stop) and ねむる (to sleep) contradict さいごまで走りました.",
+			"ja": "くるしくてもやめないで走ったので「がんばって」が合う。「やすむ」「とまる」「ねむる」は走ることをやめることになり、「さいごまで走りました」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頑張る",
+				"reading": "がんばる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "兄が大学に入ったので、家族で（　　）をしました。",
+		"choices": [
+			"おいわい",
+			"おみまい",
+			"おれい",
+			"おみやげ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おいわい: a celebration of good news, here a brother getting into university. おみまい is visiting someone who is ill, おれい is thanking someone and おみやげ is a souvenir; none of them fits celebrating.",
+			"ja": "うれしいことがあったときにするのは「おいわい」である。「おみまい」は病気の人に会いに行くこと、「おれい」はありがとうと伝えること、「おみやげ」は旅行先で買ってくる物なので合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お祝い",
+				"reading": "おいわい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "そぼがにゅういんしたので、花を持って（　　）に行きました。",
+		"choices": [
+			"おいわい",
+			"おれい",
+			"おまつり",
+			"おみまい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おみまい: a visit to someone who is ill or in hospital, often with flowers. おいわい is for happy news, おれい is thanking someone, and おまつり (a festival) is not something you visit a grandmother in hospital for.",
+			"ja": "病院にいる人に会いに行くことなので「おみまい」が合う。「おいわい」はうれしいことがあったとき、「おれい」はありがとうと伝えるときで、「おまつり」は町の行事なので合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お見舞い",
+				"reading": "おみまい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車の中に（　　）をしてしまったので、駅の人に聞きました。",
+		"choices": [
+			"わすれもの",
+			"かいもの",
+			"のりもの",
+			"おくりもの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "わすれものをする: to leave something behind, here on a train, so you ask the station staff. かいもの is shopping, のりもの a vehicle and おくりもの a gift; you would not ask station staff about any of these after してしまった.",
+			"ja": "電車の中に物を置いてきてしまったので「わすれもの」が合う。「かいもの」は物を買うこと、「のりもの」は電車やバスなど、「おくりもの」はプレゼントで、駅の人に聞くりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "忘れ物",
+				"reading": "わすれもの"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このかばんは色もかたちもいいですが、（　　）が高すぎて買えません。",
+		"choices": [
+			"ねだん",
+			"あじ",
+			"せき",
+			"いけん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ねだん: the price, which can be too high to buy something. あじ (taste) and せき (seat) are not what makes a bag too expensive, and いけん (opinion) cannot be 高すぎる in this sense.",
+			"ja": "高すぎて買えないのは物の「ねだん」である。「あじ」は食べ物、「せき」はすわる所、「いけん」は考えで、かばんが買えないりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "値段",
+				"reading": "ねだん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先生の（　　）がわかりやすかったので、しゅくだいがすぐにできました。",
+		"choices": [
+			"しゅみ",
+			"よやく",
+			"せつめい",
+			"ねだん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "せつめい: an explanation, here the teacher's, which made the homework easy. しゅみ (hobby), よやく (booking) and ねだん (price) are not something a teacher gives that helps you understand homework.",
+			"ja": "先生が話してくれたことがよくわかったので「せつめい」が合う。「しゅみ」は好きですること、「よやく」は席などを取っておくこと、「ねだん」は物の高さで、しゅくだいができたりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "説明",
+				"reading": "せつめい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "友だちが、いいはいしゃを（　　）してくれました。",
+		"choices": [
+			"しょうたい",
+			"しょうかい",
+			"そうだん",
+			"れんらく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "しょうかいする: to introduce or recommend someone, here a good dentist. しょうたい (inviting), そうだん (asking for advice) and れんらく (contacting) cannot take はいしゃを as their object in this way.",
+			"ja": "いいはいしゃがいることを教えてくれたので「しょうかい」が合う。「しょうたい」は人を呼ぶこと、「そうだん」は意見を聞くこと、「れんらく」は知らせることで、「はいしゃを～してくれた」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "紹介",
+				"reading": "しょうかい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "じゅぎょうを休むときは、学校に（　　）してください。",
+		"choices": [
+			"れんらく",
+			"しょうかい",
+			"しょうたい",
+			"あんない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "れんらくする: to contact or let someone know, here telling the school you will be absent. しょうかい (introducing), しょうたい (inviting) and あんない (showing the way) are not what a student does when missing a class.",
+			"ja": "休むことを学校に知らせるので「れんらく」が合う。「しょうかい」は人を知らせること、「しょうたい」は人を呼ぶこと、「あんない」は場所を教えて連れて行くことで、休むときにすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "連絡",
+				"reading": "れんらく"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "だいどころからカレーのいい（　　）がしてきました。",
+		"choices": [
+			"におい",
+			"おと",
+			"こえ",
+			"あじ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "においがする: something smells, here the nice smell of curry coming from the kitchen. おと and こえ are sounds, which curry does not make, and あじ (taste) cannot reach you from another room.",
+			"ja": "カレーのいいにおいがだいどころから来るので「におい」が合う。「おと」「こえ」はカレーから出るものではなく、「あじ」は食べたときにわかるもので、だいどころから「してくる」ものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "匂い",
+				"reading": "におい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雨が（　　）から、出かけましょう。",
+		"choices": [
+			"ふって",
+			"やんで",
+			"ぬれて",
+			"はれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "やむ: (rain or wind) to stop. Going out after the rain starts (ふって) makes no sense, ぬれる (to get wet) is used for people and things, not for rain, and はれる is said of the sky or weather, not of 雨が.",
+			"ja": "雨がふらなくなってから出かけるので「やんで」が合う。「ふってから出かける」は意味が通らず、「ぬれる」は人や物が水でぬれること、「はれる」はてんきについて言い、「雨が」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "止む",
+				"reading": "やむ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人気のレストランなので、一週間前に電話で（　　）しました。",
+		"choices": [
+			"よてい",
+			"よやく",
+			"よしゅう",
+			"ようい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "よやくする: to book or reserve, here a table at a popular restaurant. よてい is one's own plan, よしゅう studying before a lesson and ようい getting things ready; none of them is done by phoning a restaurant.",
+			"ja": "人気の店の席を前もって取っておくので「よやく」が合う。「よてい」は自分がこれからすること、「よしゅう」はじゅぎょうの前の勉強、「ようい」は物をそろえておくことで、レストランに電話してすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予約",
+				"reading": "よやく"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "さいふを家にわすれて、お金がはらえなくて（　　）。",
+		"choices": [
+			"まよいました",
+			"おこりました",
+			"よろこびました",
+			"こまりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "こまる: to be in trouble, not knowing what to do, here unable to pay. まよう is being unable to choose or losing your way, おこる is getting angry and よろこぶ is being glad; none matches forgetting your wallet.",
+			"ja": "お金がはらえなくてどうしたらいいかわからないので「こまりました」が合う。「まよう」は道がわからなくなることや決められないこと、「おこる」は腹を立てること、「よろこぶ」はうれしく思うことで、この場面に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "困る",
+				"reading": "こまる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今週の土曜日は、友だちとかいものに行く（　　）です。",
+		"choices": [
+			"よやく",
+			"よてい",
+			"しゅみ",
+			"りゆう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "よてい: a plan, something you are going to do at a set time, here shopping on Saturday. よやく is booking a seat or table with a shop, しゅみ a hobby and りゆう a reason; none fits ～に行く（　　）です for this Saturday.",
+			"ja": "今週の土曜日にすることなので「よてい」が合う。「よやく」は店などに席を取っておくこと、「しゅみ」は好きでいつもすること、「りゆう」はわけで、「土曜日は～行く～です」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予定",
+				"reading": "よてい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "学校をやめた（　　）を、だれにも話しませんでした。",
+		"choices": [
+			"よてい",
+			"いけん",
+			"りゆう",
+			"しゅみ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "りゆう: the reason why something happened, here why someone left school. よてい (a plan) is about the future and does not fit やめた, いけん is an opinion and しゅみ a hobby.",
+			"ja": "学校をやめたわけなので「りゆう」が合う。「よてい」はこれからすることで「やめた」と合わず、「いけん」は考え、「しゅみ」は好きですることで、意味が通らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "理由",
+				"reading": "りゆう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ゆうべ、空をとぶ（　　）を見ました。",
+		"choices": [
+			"こえ",
+			"におい",
+			"ゆめ",
+			"あじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ゆめを見る: to have a dream, here of flying in the sky last night. こえ (voice), におい (smell) and あじ (taste) are not things you 見る.",
+			"ja": "夜ねているときに見るものなので「ゆめ」が合う。「こえ」は聞くもの、「におい」はかぐもの、「あじ」は食べてわかるもので、「見ました」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "夢",
+				"reading": "ゆめ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎ばん八時から、すきなテレビ（　　）を見ています。",
+		"choices": [
+			"ばんごう",
+			"ばんぐみ",
+			"じしょ",
+			"てがみ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ばんぐみ: a programme on TV or radio, here a favourite TV show at eight. ばんごう is a number, and じしょ (dictionary) and てがみ (letter) are not things you watch on TV.",
+			"ja": "テレビで見るものなので「ばんぐみ」が合う。「ばんごう」は数字、「じしょ」「てがみ」は読む物で、テレビで見るものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "番組",
+				"reading": "ばんぐみ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "母が料理をしていたので、（　　）。",
+		"choices": [
+			"てつだいました",
+			"まちがえました",
+			"おこしました",
+			"あつめました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "てつだう: to help with what someone is doing, here mum's cooking. まちがえる (to make a mistake), おこす (to wake someone or cause something) and あつめる (to collect) need a different situation or object.",
+			"ja": "母が料理をしているのを見て手を貸したので「てつだいました」が合う。「まちがえる」はまちがうこと、「おこす」は寝ている人の目をさまさせること、「あつめる」は物を一つの所にまとめることで、この文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手伝う",
+				"reading": "てつだう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟は、しゅくだいをしたと（　　）をつきましたが、ほんとうはしていませんでした。",
+		"choices": [
+			"いけん",
+			"へんじ",
+			"おれい",
+			"うそ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "うそをつく: to tell a lie, here saying the homework was done when it was not. いけん (opinion), へんじ (reply) and おれい (thanks) do not go with をつく and would not explain ほんとうはしていませんでした.",
+			"ja": "ほんとうではないことを言ったので「うそ」が合う。「うそをつく」の形で使う。「いけん」「へんじ」「おれい」は「つく」と使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "嘘",
+				"reading": "うそ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "たんじょうびに友だちからプレゼントをもらって、とても（　　）です。",
+		"choices": [
+			"かなしい",
+			"こわい",
+			"うれしい",
+			"ねむい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うれしい: happy, glad, here after getting a birthday present. かなしい (sad) and こわい (scared) are the wrong feelings for a present, and ねむい (sleepy) has nothing to do with getting one.",
+			"ja": "プレゼントをもらっていい気持ちになったので「うれしい」が合う。「かなしい」「こわい」はプレゼントをもらったときの気持ちに合わず、「ねむい」は関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "嬉しい",
+				"reading": "うれしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "かっていた犬が死んでしまって、とても（　　）です。",
+		"choices": [
+			"うれしい",
+			"かなしい",
+			"めずらしい",
+			"うるさい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かなしい: sad, here after a pet dog dies. うれしい (glad) is the opposite feeling, めずらしい (rare) and うるさい (noisy) do not describe how you feel when a pet dies.",
+			"ja": "大切な犬が死んでしまったときの気持ちなので「かなしい」が合う。「うれしい」は反対の気持ちで、「めずらしい」「うるさい」は気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "悲しい",
+				"reading": "かなしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "図書館では大きなこえで（　　）はいけません。",
+		"choices": [
+			"いそいで",
+			"さわいで",
+			"およいで",
+			"ぬいで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "さわぐ: to make a noise, be loud, which is not allowed in a library. いそぐ (to hurry), およぐ (to swim) and ぬぐ (to take off clothes) do not go with 大きなこえで.",
+			"ja": "大きなこえを出してうるさくすることなので「さわいで」が合う。「いそぐ」「およぐ」「ぬぐ」は「大きなこえで」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "騒ぐ",
+				"reading": "さわぐ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車が止まったので、会社に三十分（　　）。",
+		"choices": [
+			"おくれました",
+			"いそぎました",
+			"もどりました",
+			"かよいました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おくれる: to be late, here thirty minutes because the train stopped. いそぐ (to hurry), もどる (to go back) and かよう (to commute regularly) do not fit 三十分 after a stopped train.",
+			"ja": "電車が止まって会社に着くのが三十分おそくなったので「おくれました」が合う。「いそぐ」は早くしようとすること、「もどる」は元の所に帰ること、「かよう」は毎日のように行くことで、合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遅れる",
+				"reading": "おくれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このおせんべいはとても（　　）て、おばあさんは食べられません。",
+		"choices": [
+			"かたく",
+			"やわらかく",
+			"ほそく",
+			"うすく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "かたい: hard, here a rice cracker too hard for grandma to bite. やわらかい (soft) is the opposite, and ほそい (thin, narrow) and うすい (thin) would make it easier, not harder, to eat.",
+			"ja": "おばあさんがかめないほどなので「かたく」が合う。「やわらかい」は反対の意味で、「ほそい」「うすい」は食べにくいりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "硬い",
+				"reading": "かたい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜おそくなっても子どもが帰ってこないので、母はとても（　　）しています。",
+		"choices": [
+			"あんしん",
+			"しっぱい",
+			"しんぱい",
+			"しつれい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しんぱいする: to worry, here because a child has not come home late at night. あんしん (relief) is the opposite feeling, しっぱい (a failure) and しつれい (rudeness) do not describe a mother waiting.",
+			"ja": "子どもが帰ってこなくて悪いことを考えてしまうので「しんぱい」が合う。「あんしん」は反対の気持ちで、「しっぱい」「しつれい」は待っている母の気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "心配",
+				"reading": "しんぱい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この仕事を一日で終わらせるのは（　　）です。三日ぐらいかかります。",
+		"choices": [
+			"むり",
+			"かんたん",
+			"ひつよう",
+			"とくべつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "むり: impossible, too much, here finishing three days' work in one day. かんたん (easy) contradicts 三日ぐらいかかります, and ひつよう (necessary) and とくべつ (special) do not say whether it can be done.",
+			"ja": "三日かかる仕事を一日でするのはできないので「むり」が合う。「かんたん」は次の文と合わず、「ひつよう」「とくべつ」はできるかどうかを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無理",
+				"reading": "むり"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "古いパソコンが（　　）、動かなくなりました。",
+		"choices": [
+			"こわれて",
+			"おれて",
+			"ゆれて",
+			"うまれて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "こわれる: to break or stop working, here an old computer. おれる is used for long thin things like sticks or bones, ゆれる means to shake and うまれる to be born; none explains why a computer stopped working.",
+			"ja": "パソコンが使えなくなったので「こわれて」が合う。「おれる」は木の枝や骨など細長い物に使い、「ゆれる」は左右に動くこと、「うまれる」は赤ちゃんなどがうまれることで、合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "壊れる",
+				"reading": "こわれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "かさをわすれたので、雨で服が（　　）しまいました。",
+		"choices": [
+			"かわいて",
+			"われて",
+			"こわれて",
+			"ぬれて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ぬれる: to get wet, here clothes in the rain without an umbrella. かわく (to dry) is the opposite, and われる (to crack, for glass or plates) and こわれる (to break, for machines) are not used for clothes in the rain.",
+			"ja": "雨で服に水がついたので「ぬれて」が合う。「かわく」は反対の意味で、「われる」はガラスやおさら、「こわれる」は機械などに使う言葉なので、服には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "濡れる",
+				"reading": "ぬれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ゆきの日は道が（　　）やすいので、気をつけてください。",
+		"choices": [
+			"すべり",
+			"たおれ",
+			"ゆれ",
+			"おれ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "すべる: to slip or be slippery; 道がすべりやすい means the road is slippery on a snowy day. たおれる (to fall over), ゆれる (to shake) and おれる (to snap) are not things a road does in snow.",
+			"ja": "ゆきで道の上で足がすべりやすくなるので「すべり」が合う。「たおれる」「ゆれる」「おれる」は道について言わないので合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "滑る",
+				"reading": "すべる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎ばんおそくにあまいものを食べていたら、三キロ（　　）。",
+		"choices": [
+			"やせました",
+			"なおりました",
+			"ふとりました",
+			"たりました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ふとる: to put on weight, here three kilos from eating sweets late at night. やせる (to lose weight) is the opposite of what late-night sweets do; なおる (to get well) and たりる (to be enough) do not go with 三キロ.",
+			"ja": "夜おそくあまい物を食べて体重がふえたので「ふとりました」が合う。「やせる」は反対の意味で、「なおる」は病気がよくなること、「たりる」は十分あることで、「三キロ」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "太る",
+				"reading": "ふとる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "明日は六時に起きたいので、母に「六時に（　　）ね」とたのみました。",
+		"choices": [
+			"おこして",
+			"とどけて",
+			"もどして",
+			"かえして"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おこす: to wake someone up, here asking mum to wake you at six. とどける (to deliver), もどす (to put back) and かえす (to give back) are done to things, not to a person you want woken at six.",
+			"ja": "六時に目をさまさせてほしいので「おこして」が合う。「とどける」は物を持って行くこと、「もどす」は元の所に置くこと、「かえす」は借りた物を持ち主に渡すことで、起きたいという話と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "起こす",
+				"reading": "おこす"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日曜日の朝、こうえんにたくさんの人が（　　）、そうじをしました。",
+		"choices": [
+			"きまって",
+			"とまって",
+			"あつまって",
+			"うまれて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "あつまる: (many people) to gather in one place, here in the park to clean. きまる (to be decided), とまる (to stop, for vehicles or machines) and うまれる (to be born) do not fit many people coming to clean.",
+			"ja": "たくさんの人が一つの場所に来たので「あつまって」が合う。「きまる」はことが決定すること、「とまる」は動いている物が動かなくなること、「うまれる」は生まれてくることで、そうじの前の様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "集まる",
+				"reading": "あつまる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今日は母のたんじょうびなので、夕ご飯はいつもとちがう（　　）な料理です。",
+		"choices": [
+			"ふべん",
+			"しつれい",
+			"きけん",
+			"とくべつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "とくべつ: special, different from usual, here a dinner for mum's birthday. ふべん (inconvenient), しつれい (rude) and きけん (dangerous) do not describe a birthday meal different from usual.",
+			"ja": "いつもとちがう、たんじょうびのための料理なので「とくべつ」が合う。「ふべん」「しつれい」「きけん」は料理の様子として意味が通らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "特別",
+				"reading": "とくべつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "じしんで家が大きく（　　）、とてもこわかったです。",
+		"choices": [
+			"ぬれて",
+			"ゆれて",
+			"はれて",
+			"うまれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ゆれる: to shake or sway, here a house in an earthquake. ぬれる (to get wet), はれる (to clear up, for weather) and うまれる (to be born) do not describe what an earthquake does to a house.",
+			"ja": "じしんで家が動いたので「ゆれて」が合う。「ぬれる」は水がつくこと、「はれる」はてんきがよくなること、「うまれる」は赤ちゃんなどに使う言葉で、じしんの様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "揺れる",
+				"reading": "ゆれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一人で外国に住んでいるので、家族に会えなくて（　　）です。",
+		"choices": [
+			"うるさい",
+			"さびしい",
+			"めずらしい",
+			"きびしい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "さびしい: lonely, missing someone, here living abroad away from family. うるさい (noisy), めずらしい (rare) and きびしい (strict) do not describe how you feel when you cannot see your family.",
+			"ja": "家族に会えなくて心が満たされない気持ちなので「さびしい」が合う。「うるさい」は音が大きくていやなこと、「めずらしい」はあまりないこと、「きびしい」は甘くないことで、気持ちに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寂しい",
+				"reading": "さびしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "みんなの前で転んでしまって、とても（　　）。",
+		"choices": [
+			"めずらしかったです",
+			"にがかったです",
+			"はずかしかったです",
+			"きびしかったです"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "はずかしい: embarrassed, here after falling over in front of everyone. めずらしい (rare), にがい (bitter) and きびしい (strict) do not describe how you feel after falling in front of people.",
+			"ja": "人の前で転んで顔が赤くなるような気持ちなので「はずかしかったです」が合う。「めずらしい」はあまりないこと、「にがい」は味、「きびしい」は人や規則が甘くないことで、気持ちに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "恥ずかしい",
+				"reading": "はずかしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜、一人でくらい道を歩くのは（　　）です。",
+		"choices": [
+			"こわい",
+			"にがい",
+			"めずらしい",
+			"やわらかい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "こわい: scary, frightening, like walking alone on a dark road at night. にがい is a taste, めずらしい means rare and やわらかい means soft; none describes a dark road at night.",
+			"ja": "夜のくらい道は何かありそうで不安なので「こわい」が合う。「にがい」は味、「めずらしい」はあまりないこと、「やわらかい」は物がかたくないことで、合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "怖い",
+				"reading": "こわい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この町でゆきがふるのは、とても（　　）ことです。",
+		"choices": [
+			"ただしい",
+			"にがい",
+			"あさい",
+			"めずらしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "めずらしい: rare, unusual, here snow falling in a town where it hardly ever does. ただしい (correct), にがい (bitter) and あさい (shallow) cannot describe how often something happens.",
+			"ja": "ゆきがあまりふらない町なので「めずらしい」が合う。「ただしい」はまちがっていないこと、「にがい」は味、「あさい」は水などが深くないことで、ゆきがふることに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "珍しい",
+				"reading": "めずらしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "田中先生は、しゅくだいをわすれるととてもおこる（　　）先生です。",
+		"choices": [
+			"やさしい",
+			"めずらしい",
+			"きびしい",
+			"ねむい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "きびしい: strict, here a teacher who gets very angry about forgotten homework. やさしい (kind) is the opposite, めずらしい (rare) and ねむい (sleepy) do not describe a teacher who scolds.",
+			"ja": "しゅくだいをわすれるとおこるので「きびしい」が合う。「やさしい」は反対の意味で、「めずらしい」「ねむい」はしゅくだいでおこる先生の様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "厳しい",
+				"reading": "きびしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "となりのへやの音が（　　）て、ねむれませんでした。",
+		"choices": [
+			"めずらしく",
+			"にがく",
+			"うるさく",
+			"あさく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うるさい: noisy, annoyingly loud, which keeps you from sleeping. めずらしい (rare), にがい (bitter) and あさい (shallow) cannot describe a sound that keeps you awake.",
+			"ja": "音が大きくていやなのでねむれなかった。だから「うるさく」が合う。「めずらしい」はあまりないこと、「にがい」は味、「あさい」は深くないことで、音には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うるさい",
+				"reading": "うるさい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのうの夜おそくまで起きていたので、じゅぎょう中とても（　　）。",
+		"choices": [
+			"にがかったです",
+			"ねむかったです",
+			"こわかったです",
+			"ただしかったです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ねむい: sleepy, here after staying up late. にがい (bitter), こわい (scared) and ただしい (correct) do not follow from going to bed late.",
+			"ja": "夜おそくまで起きていたので「ねむかったです」が合う。「にがい」は味、「こわい」は何かが不安なこと、「ただしい」はまちがっていないことで、おそく寝た結果にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "眠い",
+				"reading": "ねむい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このくすりはとても（　　）ので、子どもは飲みたがりません。",
+		"choices": [
+			"あさい",
+			"にがい",
+			"ほそい",
+			"ただしい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "にがい: bitter, the taste that makes children refuse medicine. あさい (shallow), ほそい (thin) and ただしい (correct) do not explain why a child does not want to drink it.",
+			"ja": "くすりの味がいやで子どもが飲みたがらないので「にがい」が合う。「あさい」は深くないこと、「ほそい」は太くないこと、「ただしい」はまちがっていないことで、飲みたがらないりゆうにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "苦い",
+				"reading": "にがい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このパンはやいたばかりで、とても（　　）です。",
+		"choices": [
+			"きびしい",
+			"さびしい",
+			"やわらかい",
+			"こわい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "やわらかい: soft, like bread fresh from the oven. きびしい (strict), さびしい (lonely) and こわい (scary) are about people or feelings, not about bread.",
+			"ja": "やいたばかりのパンはかたくないので「やわらかい」が合う。「きびしい」「さびしい」「こわい」は人や気持ちについて言う言葉で、パンには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "柔らかい",
+				"reading": "やわらかい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "楽しみにしていた旅行が雨でなくなって、（　　）です。",
+		"choices": [
+			"あんしん",
+			"ゆうめい",
+			"ひつよう",
+			"ざんねん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ざんねん: disappointing, a pity, here a trip you were looking forward to being called off. あんしん (relieved) is the opposite feeling, ゆうめい (famous) and ひつよう (necessary) do not describe a feeling.",
+			"ja": "楽しみにしていたことができなくなったので「ざんねん」が合う。「あんしん」は不安がなくなる気持ちで反対であり、「ゆうめい」「ひつよう」は気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "残念",
+				"reading": "ざんねん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "水は一人一本あれば（　　）です。",
+		"choices": [
+			"じゅうぶん",
+			"ひつよう",
+			"むり",
+			"ふべん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じゅうぶん: enough, here one bottle of water per person. ひつよう (necessary) does not go with ～あれば, and むり (impossible) and ふべん (inconvenient) make no sense after having a bottle each.",
+			"ja": "一本あればそれで足りるという意味なので「じゅうぶん」が合う。「ひつよう」は「あれば」と合わず、「むり」「ふべん」は一本ずつある様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "十分",
+				"reading": "じゅうぶん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この時計はそぼにもらったので、とても（　　）にしています。",
+		"choices": [
+			"きけん",
+			"だいじ",
+			"しつれい",
+			"べんり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "だいじにする: to take good care of something precious, here a watch from a grandmother. きけん (dangerous), しつれい (rude) and べんり (handy) cannot be used in ～にしています for treasuring something.",
+			"ja": "そぼにもらった時計をていねいに使っているので「だいじ」が合う。「だいじにする」で、大切にするという意味になる。「きけん」「しつれい」「べんり」は「～にしています」と言っても意味が通らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大事",
+				"reading": "だいじ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "店の人が、駅までの道を（　　）に教えてくれました。",
+		"choices": [
+			"ざんねん",
+			"きけん",
+			"ひつよう",
+			"ていねい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ていねいに: carefully and politely, here explaining the way to the station. ざんねん (a pity), きけん (dangerous) and ひつよう (necessary) do not say how someone explained the way.",
+			"ja": "わかりやすく、気持ちよく教えてくれたので「ていねい」が合う。「ざんねん」「きけん」「ひつよう」は教え方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "丁寧",
+				"reading": "ていねい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "妹は毎日（　　）にピアノをれんしゅうしています。",
+		"choices": [
+			"きけん",
+			"ゆうめい",
+			"ねっしん",
+			"しつれい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ねっしんに: eagerly, with enthusiasm, here practising the piano every day. きけん (dangerous), ゆうめい (famous) and しつれい (rude) do not describe how someone practises.",
+			"ja": "毎日一生けんめいれんしゅうしているので「ねっしん」が合う。「きけん」「ゆうめい」「しつれい」はれんしゅうのしかたを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "熱心",
+				"reading": "ねっしん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟はとても（　　）な学生で、じゅぎょうを一度も休んだことがありません。",
+		"choices": [
+			"まじめ",
+			"しつれい",
+			"きけん",
+			"ふくざつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "まじめ: serious and hard-working, here a student who has never missed a class. しつれい (rude), きけん (dangerous) and ふくざつ (complicated) do not describe a student who always attends.",
+			"ja": "じゅぎょうを一度も休まないので「まじめ」が合う。「しつれい」は人にていねいでないこと、「きけん」はあぶないこと、「ふくざつ」はわかりにくいことで、合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "真面目",
+				"reading": "まじめ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この家は駅からとおくて、かいものにも（　　）です。",
+		"choices": [
+			"べんり",
+			"あんぜん",
+			"ふべん",
+			"ゆうめい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ふべん: inconvenient, here a house far from the station and the shops. べんり (convenient) is the opposite, あんぜん (safe) and ゆうめい (famous) do not follow from being far from shops.",
+			"ja": "駅からとおくてかいものにも時間がかかるので「ふべん」が合う。「べんり」は反対の意味で、「あんぜん」「ゆうめい」は遠いこととつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不便",
+				"reading": "ふべん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "道にじてんしゃを止めると、歩く人の（　　）になります。",
+		"choices": [
+			"ひつよう",
+			"じゃま",
+			"とくべつ",
+			"あんぜん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "じゃまになる: to get in the way, here a bicycle left on the pavement. ひつよう (necessary), とくべつ (special) and あんぜん (safe) are good things and do not fit a bicycle blocking people.",
+			"ja": "道にじてんしゃがあると歩く人が通りにくいので「じゃま」が合う。「ひつよう」「とくべつ」「あんぜん」はいい意味で、通りにくくなる様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "邪魔",
+				"reading": "じゃま"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "田中さんは毎日れんしゅうしているから、明日のしあいには（　　）かつでしょう。",
+		"choices": [
+			"ぜひ",
+			"どうぞ",
+			"もっと",
+			"きっと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きっと: surely, very likely; it goes with ～でしょう to say you strongly think something will happen. ぜひ and どうぞ go with requests and wishes, not with でしょう, and もっと (more) does not go with かつ here.",
+			"ja": "「きっと～でしょう」で、強くそう思うという意味になる。「ぜひ」「どうぞ」はお願いのときに使い、「でしょう」とは使わない。「もっとかつ」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "きっと",
+				"reading": "きっと"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "朝からばんまで、（　　）ゲームをしていました。",
+		"choices": [
+			"やっと",
+			"さっき",
+			"ちょうど",
+			"ずっと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ずっと: all the time, without stopping, here playing games from morning to night. やっと (at last), さっき (a moment ago) and ちょうど (exactly) do not fit 朝からばんまで.",
+			"ja": "朝からばんまで続けていたので「ずっと」が合う。「やっと」は長く待ったあと、「さっき」は少し前、「ちょうど」はぴったりという意味で、「朝からばんまで」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずっと",
+				"reading": "ずっと"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "明日は大事な試験なので、今ばん（　　）勉強しておきます。",
+		"choices": [
+			"はっきり",
+			"びっくり",
+			"しっかり",
+			"がっかり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しっかり: properly, thoroughly, here studying well before an important exam. はっきり (clearly) is used for seeing, hearing or speaking, びっくり is being surprised and がっかり is being disappointed; none says how you study.",
+			"ja": "大事な試験の前によく勉強するので「しっかり」が合う。「はっきり」は見えたり聞こえたりする様子、「びっくり」はおどろくこと、「がっかり」は残念に思うことで、勉強のしかたを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しっかり",
+				"reading": "しっかり"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "へやを出るときは、（　　）でんきをけしてください。",
+		"choices": [
+			"たぶん",
+			"かならず",
+			"やっと",
+			"もし"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かならず: always, without fail, here switching off the light whenever you leave. たぶん (probably) does not go with a request, やっと (at last) does not fit a rule, and もし (if) needs a ～たら or ～ば clause.",
+			"ja": "へやを出るときはいつも消すように言っているので「かならず」が合う。「たぶん」はお願いの文には使わず、「やっと」は長く待ったあとに使う言葉で、「もし」は「～たら」などといっしょに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "必ず",
+				"reading": "かならず"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "九月になって、朝と夜は（　　）すずしくなってきました。",
+		"choices": [
+			"ちっとも",
+			"もうすぐ",
+			"だんだん",
+			"ぜひ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "だんだん: gradually, little by little, which goes naturally with ～てきました for a change that has been going on, here mornings and evenings getting cooler. ちっとも needs a negative, もうすぐ (soon) talks about something that has not happened yet and does not go with てきました, and ぜひ is for requests and wishes.",
+			"ja": "少しずつすずしくなる変化が今まで続いているので「だんだん」が合い、「～てきました」とよくいっしょに使う。「ちっとも」は「～ない」といっしょに使い、「もうすぐ」はまだ起きていないことに使うので「なってきました」と合わない。「ぜひ」はお願いや希望のときに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "だんだん",
+				"reading": "だんだん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "旅行に行く日を、家族と話して来月の五日に（　　）。",
+		"choices": [
+			"きまりました",
+			"まもりました",
+			"かぞえました",
+			"きめました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きめる: to decide something, used with を (旅行に行く日を…きめました). きまる means 'to be decided' and does not take を, まもる (to keep, protect) and かぞえる (to count) do not fit setting a date.",
+			"ja": "「日を～にきめる」で、話し合って日を一つにすることを表す。「きまる」は「～がきまる」と使い、「を」をとらない。「まもる」「かぞえる」は日をえらぶ意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "決める",
+				"reading": "きめる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "なくしたと思っていたかぎを、ソファの下で（　　）。",
+		"choices": [
+			"みえました",
+			"おとしました",
+			"わすれました",
+			"みつけました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "みつける: to find something you were looking for, here a key you thought was lost. みえる (to be visible) does not take を, and おとす (to drop) and わすれる (to forget) do not match a key you had already lost.",
+			"ja": "なくしたと思っていたかぎが見つかったので「みつけました」が合う。「みえる」は「～がみえる」と使い、「を」をとらない。「おとす」「わすれる」は、もうなくしていたかぎについて言うのはおかしい。"
+		},
+		"tests": {
+			"word": {
+				"form": "見つける",
+				"reading": "みつける"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "駅の前で友だちと「またあした」と言って（　　）、一人で家に帰りました。",
+		"choices": [
+			"わかれて",
+			"あって",
+			"あつまって",
+			"あそんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "わかれる: to part from someone, which is what you do after saying 'see you tomorrow' and before going home alone. あう (to meet) and あつまる (to gather) and あそぶ (to play together) do not come after saying goodbye.",
+			"ja": "「またあした」と言ったあと一人で帰ったので、友だちと別々になる「わかれて」が合う。「あう」「あつまる」「あそぶ」は、「またあした」と言ったあとにすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "別れる",
+				"reading": "わかれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟はいたずらをして、父に（　　）。",
+		"choices": [
+			"ほめられました",
+			"しかられました",
+			"たのまれました",
+			"えらばれました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "しかる: to scold, what a father does when a child plays a prank; しかられる is its passive. ほめる (to praise), たのむ (to ask a favour) and えらぶ (to choose) do not follow doing mischief.",
+			"ja": "いたずらをした子どもは、父に強く注意されるので「しかられました」が合う。「ほめられる」は反対で、「たのまれる」「えらばれる」はいたずらをした結果にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "叱る",
+				"reading": "しかる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "田中さんのおもしろい話を聞いて、みんな大きなこえで（　　）。",
+		"choices": [
+			"なきました",
+			"おこりました",
+			"こまりました",
+			"わらいました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "わらう: to laugh, the natural reaction to a funny story. なく (to cry), おこる (to get angry) and こまる (to be troubled) do not follow おもしろい話.",
+			"ja": "おもしろい話を聞いたので「わらいました」が合う。「なく」「おこる」「こまる」は、おもしろい話を聞いたときの様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "笑う",
+				"reading": "わらう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日れんしゅうしたので、テニスのしあいに（　　）。とてもうれしいです。",
+		"choices": [
+			"まけました",
+			"おくれました",
+			"かちました",
+			"すべりました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かつ: to win; しあいにかつ is to win a match, which explains being happy. まける (to lose) does not fit とてもうれしい, おくれる means being late for it, and すべる (to slip, to fail an exam) does not go with しあい.",
+			"ja": "れんしゅうしたので、そしてうれしいので「かちました」が合う。「まける」は「うれしい」と合わず、「おくれる」は時間におくれること、「すべる」は「しあい」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "勝つ",
+				"reading": "かつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "どろぼうは、おまわりさんを見ると、走って（　　）。",
+		"choices": [
+			"にげました",
+			"ならびました",
+			"すわりました",
+			"ねむりました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "にげる: to run away, what a thief does on seeing a police officer. ならぶ (to line up), すわる (to sit) and ねむる (to sleep) cannot follow 走って in this situation.",
+			"ja": "どろぼうがおまわりさんを見て走ったので、つかまらないように行ってしまう「にげました」が合う。「ならぶ」「すわる」「ねむる」は「走って」のあとに続かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "逃げる",
+				"reading": "にげる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どもたちが公園でボールを（　　）あそんでいます。",
+		"choices": [
+			"ぬいで",
+			"なげて",
+			"かけて",
+			"たてて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "なげる: to throw, the natural thing to do with a ball. ぬぐ is for taking off clothes, かける for hanging or putting on, and たてる for standing something up or building it.",
+			"ja": "ボールであそぶときは「なげる」と言う。「ぬぐ」は服やくつ、「かける」はめがねや電話など、「たてる」は家などに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "投げる",
+				"reading": "なげる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜の空で、ほしがきれいに（　　）います。",
+		"choices": [
+			"ひかって",
+			"ふって",
+			"ないて",
+			"さいて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひかる: to shine, what stars do at night. ふる is for rain and snow, なく for animals and people crying, and さく for flowers blooming.",
+			"ja": "ほしは夜に明るく見えるので「ひかって」が合う。「ふる」は雨やゆき、「なく」は人や動物、「さく」は花に使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "光る",
+				"reading": "ひかる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先月、姉に女の子の赤ちゃんが（　　）。",
+		"choices": [
+			"そだちました",
+			"うまれました",
+			"ふえました",
+			"なりました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "うまれる: to be born; 姉に赤ちゃんがうまれる is the usual way to say a sister had a baby. そだつ (to grow up) does not fit a baby of one month, ふえる (to increase) is for numbers, and なる needs a result such as ～に.",
+			"ja": "「～に赤ちゃんがうまれる」で、子どもが生まれたことを表す。「そだつ」は大きくなることで先月の赤ちゃんに合わず、「ふえる」は数が多くなること、「なる」は「～になる」の形が必要である。"
+		},
+		"tests": {
+			"word": {
+				"form": "生まれる",
+				"reading": "うまれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日曜日は休みですが、（　　）の日は毎朝七時に家を出ます。",
+		"choices": [
+			"しんせつ",
+			"ふつう",
+			"ていねい",
+			"ふくざつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ふつう: ordinary, usual; ふつうの日 means a normal weekday, the contrast with Sunday. しんせつ, ていねい and ふくざつ are な-adjectives and cannot be followed by の, and none means an ordinary day.",
+			"ja": "日曜日とちがういつもの日なので「ふつう」が合い、「ふつうの日」と言う。「しんせつ」「ていねい」「ふくざつ」は「～の日」とは言わず、いつもの日という意味にもならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "普通",
+				"reading": "ふつう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのう、たくさん歩いたので、今日は足が（　　）です。",
+		"choices": [
+			"いたい",
+			"にがい",
+			"あまい",
+			"うるさい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いたい: painful, sore, how your legs feel after a long walk. にがい (bitter) and あまい (sweet) are tastes, and うるさい (noisy) is not said of legs.",
+			"ja": "たくさん歩いたあとの足の様子なので「いたい」が合う。「にがい」「あまい」は味で、「うるさい」は足について言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "痛い",
+				"reading": "いたい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "めがねがどこにあるかわからないので、へやの中を（　　）います。",
+		"choices": [
+			"みつけて",
+			"おぼえて",
+			"さがして",
+			"なくして"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "さがす: to look for something, which is what you do when you do not know where your glasses are. みつける means you have already found them, おぼえる is to memorize, and なくす (to lose) does not go with へやの中を.",
+			"ja": "どこにあるかわからないので、見つけようとしている「さがして」が合う。「みつける」はもう見つかったこと、「おぼえる」は覚えること、「なくす」は「へやの中を」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "探す",
+				"reading": "さがす"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あまいものをやめて、毎日たくさん歩いたら、五キロ（　　）。ズボンが大きくなりました。",
+		"choices": [
+			"ふとりました",
+			"のびました",
+			"ふえました",
+			"やせました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "やせる: to lose weight, which explains why the trousers became too big. ふとる (to put on weight) is the opposite, のびる (to grow longer) is for height or hair, and ふえる (to increase) is not used for losing kilos.",
+			"ja": "ズボンが大きくなったので、体がほそくなった「やせました」が合う。「ふとる」は反対の意味、「のびる」はせや毛、「ふえる」は数が多くなることに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "痩せる",
+				"reading": "やせる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どもたちがどろの中であそんだので、服がとても（　　）なりました。",
+		"choices": [
+			"うすく",
+			"かるく",
+			"きたなく",
+			"すずしく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "きたない: dirty, what clothes become after playing in mud. うすい (thin), かるい (light) and すずしい (cool) do not describe what mud does to clothes.",
+			"ja": "どろの中であそぶと服はよごれるので「きたなく」が合う。「うすい」「かるい」「すずしい」は、どろであそんだ結果にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "汚い",
+				"reading": "きたない"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのうの夜は（　　）雨で、木がたくさんたおれました。",
+		"choices": [
+			"うすい",
+			"ひどい",
+			"よわい",
+			"ほそい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ひどい: terrible, very heavy, a rain strong enough to bring down trees. よわい (weak) is the opposite, and うすい and ほそい (thin) are not used for rain.",
+			"ja": "木がたくさんたおれるほど強い雨なので「ひどい」が合う。「よわい」は反対の意味で、「うすい」「ほそい」は雨には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "酷い",
+				"reading": "ひどい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このおてらのにわは、秋になると赤い木のはでとても（　　）です。",
+		"choices": [
+			"うつくしい",
+			"くわしい",
+			"あたたかい",
+			"はずかしい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "うつくしい: beautiful, said of a garden full of red autumn leaves. くわしい (detailed), あたたかい (warm) and はずかしい (embarrassed) do not describe how red leaves look.",
+			"ja": "赤い木のはでにわがきれいなので「うつくしい」が合う。「くわしい」「あたたかい」「はずかしい」は、けしきの様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "美しい",
+				"reading": "うつくしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この問題の（　　）答えを、下からえらんでください。",
+		"choices": [
+			"ただしい",
+			"めずらしい",
+			"にがい",
+			"ふかい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ただしい: correct, the usual word for the right answer to a question. めずらしい (rare), にがい (bitter) and ふかい (deep) are not said of answers in this sense.",
+			"ja": "問題の合っている答えをえらぶので「ただしい」が合う。「めずらしい」「にがい」「ふかい」は答えについて言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "正しい",
+				"reading": "ただしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この川は（　　）ので、子どもは入ってはいけません。",
+		"choices": [
+			"あさい",
+			"ほそい",
+			"ふかい",
+			"みじかい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ふかい: deep, the reason children must not go into a river. あさい (shallow) would make it safer, and ほそい (narrow) and みじかい (short) are not reasons a river is dangerous to enter.",
+			"ja": "子どもが入ってはいけない理由なので、水が多くて底が遠い「ふかい」が合う。「あさい」は反対で、「ほそい」「みじかい」は入ってはいけない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "深い",
+				"reading": "ふかい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "となりのおばあさんはとても（　　）人で、いつも子どもたちにこえをかけてくれます。",
+		"choices": [
+			"きびしい",
+			"こわい",
+			"うるさい",
+			"やさしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "やさしい: kind, gentle, someone who always speaks warmly to children. きびしい (strict), こわい (scary) and うるさい (noisy, fussy) do not fit the friendly ～てくれます.",
+			"ja": "いつも子どもたちにこえをかけてくれるので「やさしい」が合う。「きびしい」「こわい」「うるさい」は、「～てくれます」の親切な様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "優しい",
+				"reading": "やさしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このテレビは、昨日から音が（　　）です。ときどき止まります。",
+		"choices": [
+			"ただしい",
+			"やさしい",
+			"おもい",
+			"おかしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おかしい: strange, not working as it should, as a sound that keeps cutting out. ただしい (correct) and やさしい (easy, kind) are the opposite of a problem, and おもい (heavy) is not said of sound.",
+			"ja": "音がときどき止まるのはふつうではないので「おかしい」が合う。「ただしい」「やさしい」はよい様子で、「おもい」は音には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "可笑しい",
+				"reading": "おかしい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このかばんはとても（　　）で、十年使っても、こわれません。",
+		"choices": [
+			"じょうぶ",
+			"ふべん",
+			"しつれい",
+			"ざんねん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じょうぶ: strong, durable, a bag that does not break after ten years. ふべん (inconvenient), しつれい (rude) and ざんねん (a pity) do not explain why it lasts.",
+			"ja": "十年使ってもこわれないので「じょうぶ」が合う。「ふべん」「しつれい」「ざんねん」は、こわれない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "丈夫",
+				"reading": "じょうぶ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この道は車が多くて（　　）ですから、子どもは一人で通らないでください。",
+		"choices": [
+			"あんぜん",
+			"ゆうめい",
+			"しずか",
+			"きけん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きけん: dangerous, the reason a busy road is not for children alone. あんぜん (safe) and しずか (quiet) are the opposite of a road with many cars, and ゆうめい (famous) is no reason to keep children away.",
+			"ja": "車が多い道は子どもにはあぶないので「きけん」が合う。「あんぜん」「しずか」は車が多い様子と合わず、「ゆうめい」は通らない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "危険",
+				"reading": "きけん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このゲームはやり方が（　　）なので、小さい子どもでもすぐにできます。",
+		"choices": [
+			"ふくざつ",
+			"ざんねん",
+			"かんたん",
+			"ひつよう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かんたん: simple, easy, which is why even small children can play at once. ふくざつ (complicated) is the opposite, and ざんねん (a pity) and ひつよう (necessary) do not describe how to play.",
+			"ja": "小さい子どもでもすぐにできるので「かんたん」が合う。「ふくざつ」は反対の意味で、「ざんねん」「ひつよう」はやり方の様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "簡単",
+				"reading": "かんたん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "駅で道を聞いたら、知らない人が（　　）に教えてくれました。",
+		"choices": [
+			"ざんねん",
+			"ふべん",
+			"しんせつ",
+			"むり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しんせつ: kind, helpful; しんせつに教える is to show the way kindly. ざんねん (a pity), ふべん (inconvenient) and むり (impossible) cannot describe how someone helped you.",
+			"ja": "知らない人が道を教えてくれたので「しんせつ」が合う。「ざんねん」「ふべん」「むり」は、教えてくれた様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "親切",
+				"reading": "しんせつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "となりの家は大きくて（　　）な家です。",
+		"choices": [
+			"へた",
+			"ざんねん",
+			"ひま",
+			"りっぱ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "りっぱ: fine, splendid, said of a big impressive house. へた (unskilled) is for people's ability, ざんねん (a pity) is a feeling, and ひま (free time) is not said of a house.",
+			"ja": "大きくてすばらしい家なので「りっぱ」が合う。「へた」は人の力、「ざんねん」は気持ち、「ひま」は時間について言い、家には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "立派",
+				"reading": "りっぱ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この駅はでぐちがたくさんあって、とても（　　）です。よく道にまよいます。",
+		"choices": [
+			"かんたん",
+			"ふくざつ",
+			"べんり",
+			"じゆう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ふくざつ: complicated, a station with so many exits that people get lost. かんたん (simple) is the opposite, べんり (convenient) does not explain getting lost, and じゆう (free) is not said of a station's layout.",
+			"ja": "でぐちが多くてよくまよう駅なので「ふくざつ」が合う。「かんたん」は反対で、「べんり」はまよう理由にならず、「じゆう」は駅の様子に使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "複雑",
+				"reading": "ふくざつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この図書館の本は、だれでも（　　）に読むことができます。",
+		"choices": [
+			"しんせつ",
+			"ふべん",
+			"じゆう",
+			"しんぱい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "じゆう: free, as one likes; じゆうに読める means anyone may read the books freely. しんせつ (kind), ふべん (inconvenient) and しんぱい (worry) do not describe being allowed to read.",
+			"ja": "だれでも好きなように読めるので「じゆう」が合う。「しんせつ」「ふべん」「しんぱい」は、読むことができる様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "自由",
+				"reading": "じゆう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この町はサッカーが（　　）で、子どもから大人までみんなやっています。",
+		"choices": [
+			"じょうぶ",
+			"しずか",
+			"ていねい",
+			"さかん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "さかん: popular, widely practised, a sport that everyone in town plays. じょうぶ (strong, sturdy), しずか (quiet) and ていねい (polite, careful) are not said of how popular a sport is.",
+			"ja": "子どもから大人までみんながするので「さかん」が合う。「じょうぶ」「しずか」「ていねい」は、スポーツが多くの人にされている様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "盛ん",
+				"reading": "さかん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この公園は車が入れないので、子どもがあそぶのに（　　）です。",
+		"choices": [
+			"きけん",
+			"あんぜん",
+			"ふくざつ",
+			"ふべん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "あんぜん: safe, a park with no cars is a safe place for children. きけん (dangerous) is the opposite, and ふくざつ (complicated) and ふべん (inconvenient) do not follow from having no cars.",
+			"ja": "車が入れないので子どもにあぶなくないから「あんぜん」が合う。「きけん」は反対の意味で、「ふくざつ」「ふべん」は車が入れないことの結果にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "安全",
+				"reading": "あんぜん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "外国へ行くときは、パスポートが（　　）です。",
+		"choices": [
+			"ひつよう",
+			"とくべつ",
+			"ふべん",
+			"むり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひつよう: necessary, you must have a passport to go abroad. とくべつ (special), ふべん (inconvenient) and むり (impossible) do not say that you need it.",
+			"ja": "外国へ行くときはパスポートがなければならないので「ひつよう」が合う。「とくべつ」「ふべん」「むり」は、なければならないという意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "必要",
+				"reading": "ひつよう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ひっこしの日は、にもつが多くて、朝から夜までかかりました。とても（　　）でした。",
+		"choices": [
+			"ひま",
+			"たいへん",
+			"べんり",
+			"じょうず"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たいへん: hard, a lot of work: a moving day with so much luggage that it took from morning till night. ひま (free) and べんり (convenient) are the opposite of such a day, and じょうず (skilful) describes how good a person is at something.",
+			"ja": "ひっこしのにもつが多くて朝から夜までかかったので、「たいへん」が合う。「ひま」「べんり」はその様子と反対で、「じょうず」は人のうでについて言うことばである。"
+		},
+		"tests": {
+			"word": {
+				"form": "大変",
+				"reading": "たいへん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0097",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人の話を聞かないで、ずっとけいたい電話を見ているのは（　　）です。",
+		"choices": [
+			"じょうず",
+			"ひま",
+			"べんり",
+			"しつれい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しつれい: rude, impolite, as ignoring someone who is talking to you. じょうず (skilful), ひま (free) and べんり (convenient) do not describe bad manners.",
+			"ja": "人の話を聞かないのはよくないことなので「しつれい」が合う。「じょうず」「ひま」「べんり」は、まわりの人にわるいという意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "失礼",
+				"reading": "しつれい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0098",
+		"section": "vocab",
+		"type": "context",
+		"stem": "もうすぐ出かけるので、早く（　　）をしなさい。",
+		"choices": [
+			"けんか",
+			"したく",
+			"しっぱい",
+			"ちゅうい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "したく: getting ready, what you hurry to do before going out. けんか (a quarrel) and しっぱい (a failure) are not things you tell someone to do quickly, and ちゅういをする means to warn someone.",
+			"ja": "出かける前にすることなので「したく」が合う。「けんか」「しっぱい」は早くしなさいと言うことではなく、「ちゅういをする」はだれかに気をつけるように言うことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "支度",
+				"reading": "したく"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0099",
+		"section": "vocab",
+		"type": "context",
+		"stem": "姉は来月、大学のときの友だちと（　　）します。",
+		"choices": [
+			"けっこん",
+			"しょうかい",
+			"せつめい",
+			"ちゅうい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "けっこん: marriage; ～とけっこんする is to marry someone. しょうかい (introducing), せつめい (explaining) and ちゅうい (warning) do not take ～と for a partner in this way.",
+			"ja": "「～とけっこんする」で、ある人と夫婦になることを表す。「しょうかい」「せつめい」「ちゅうい」は「友だちと～します」の形で使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "結婚",
+				"reading": "けっこん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0100",
+		"section": "vocab",
+		"type": "context",
+		"stem": "兄は今年の三月に大学を（　　）して、四月から会社で働いています。",
+		"choices": [
+			"にゅういん",
+			"れんしゅう",
+			"よしゅう",
+			"そつぎょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "そつぎょう: graduation; 大学をそつぎょうする is to graduate and then start work. にゅういん (going into hospital) does not take 大学を, and れんしゅう (practice) and よしゅう (preparing a lesson) are not done to a university.",
+			"ja": "大学を終えて四月から働いているので「そつぎょう」が合う。「にゅういん」は「大学を」と使わず、「れんしゅう」「よしゅう」も大学を終えることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "卒業",
+				"reading": "そつぎょう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0101",
+		"section": "vocab",
+		"type": "context",
+		"stem": "かぜをひいて、（　　）が三十八度もあります。",
+		"choices": [
+			"ちから",
+			"こえ",
+			"ねつ",
+			"あせ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ねつ: a fever, measured in degrees when you have a cold. ちから (strength), こえ (voice) and あせ (sweat) are not measured in 度.",
+			"ja": "かぜをひいて体の温度が高いので「ねつ」が合う。「ちから」「こえ」「あせ」は「三十八度」と言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "熱",
+				"reading": "ねつ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0102",
+		"section": "vocab",
+		"type": "context",
+		"stem": "自転車でころんで、足に（　　）をしました。",
+		"choices": [
+			"びょうき",
+			"しっぱい",
+			"ねつ",
+			"けが"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "けが: an injury; 足にけがをする is to hurt your leg in a fall. びょうき (illness) and ねつ (fever) do not come from falling or sit on 足に, and しっぱい (a mistake) is not on a body part.",
+			"ja": "自転車でころんで足がいたくなったので「けが」が合う。「びょうき」「ねつ」はころんでなるものではなく、「しっぱい」は体について言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "怪我",
+				"reading": "けが"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0103",
+		"section": "vocab",
+		"type": "context",
+		"stem": "道で車の（　　）があって、バスがおくれました。",
+		"choices": [
+			"うんてん",
+			"じこ",
+			"きっぷ",
+			"しゅみ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "じこ: an accident, a car crash that held up the bus. うんてん (driving) is not something that 'happens' and delays a bus, and きっぷ (a ticket) and しゅみ (a hobby) do not fit.",
+			"ja": "車がぶつかったりしてバスがおくれたので「じこ」が合う。「うんてん」は「車の～があって」と言わず、「きっぷ」「しゅみ」も合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "事故",
+				"reading": "じこ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0104",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日曜日に、学校でサッカーの（　　）があります。",
+		"choices": [
+			"しゅくだい",
+			"けいけん",
+			"ばんぐみ",
+			"しあい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しあい: a match, a football game held at a school. しゅくだい (homework) and けいけん (experience) are not 'of football' that takes place, and a ばんぐみ (TV programme) is not held at a school.",
+			"ja": "学校でサッカーをして勝ち負けを決めるので「しあい」が合う。「しゅくだい」「けいけん」は「サッカーの～があります」と言わず、「ばんぐみ」はテレビのものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "試合",
+				"reading": "しあい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0105",
+		"section": "vocab",
+		"type": "context",
+		"stem": "手伝ってくれた友だちに、（　　）を言いました。",
+		"choices": [
+			"おいわい",
+			"おみやげ",
+			"おれい",
+			"おみまい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おれい: thanks; おれいを言う is to thank someone for their help. おいわい (a celebration), おみやげ (a souvenir) and おみまい (a sick visit) are not things you 'say' to a helper.",
+			"ja": "手伝ってもらったので、ありがとうと言う「おれい」が合う。「おいわい」「おみやげ」「おみまい」は「～を言う」と使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お礼",
+				"reading": "おれい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0106",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうとへ旅行に行って、家族に（　　）を買いました。",
+		"choices": [
+			"おつり",
+			"おみやげ",
+			"おまつり",
+			"おみまい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "おみやげ: a souvenir, something you buy on a trip for your family. おつり is change from a payment, おまつり is a festival, and おみまい is visiting someone who is ill; none is bought for family on a trip.",
+			"ja": "旅行に行って家族のために買う物なので「おみやげ」が合う。「おつり」はもらうお金、「おまつり」は行事、「おみまい」は病気の人に会いに行くことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "お土産",
+				"reading": "おみやげ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0107",
+		"section": "vocab",
+		"type": "context",
+		"stem": "千円出して三百円のパンを買ったので、（　　）は七百円です。",
+		"choices": [
+			"ねだん",
+			"おれい",
+			"おつり",
+			"ちょきん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おつり: change, the money you get back when you pay more than the price. ねだん (the price) is 300 yen here, and おれい (thanks) and ちょきん (savings) are not the money returned.",
+			"ja": "千円から三百円を引いてもどってくるお金なので「おつり」が合う。「ねだん」は三百円で、「おれい」「ちょきん」はもどってくるお金ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お釣り",
+				"reading": "おつり"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0108",
+		"section": "vocab",
+		"type": "context",
+		"stem": "おじいさんは病気で、先週から（　　）しています。",
+		"choices": [
+			"にゅういん",
+			"にゅうがく",
+			"しゅっぱつ",
+			"けんきゅう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "にゅういん: being in hospital, which an ill grandfather has been since last week. にゅうがく (starting school), しゅっぱつ (departure) and けんきゅう (research) do not follow being ill.",
+			"ja": "病気で病院に入っているので「にゅういん」が合う。「にゅうがく」は学校に入ること、「しゅっぱつ」は出かけること、「けんきゅう」は調べることで、病気と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "入院",
+				"reading": "にゅういん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0109",
+		"section": "vocab",
+		"type": "context",
+		"stem": "足のけががなおったので、明日病院を（　　）することになりました。",
+		"choices": [
+			"にゅういん",
+			"しゅっせき",
+			"たいいん",
+			"ちゅうい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たいいん: leaving hospital (病院をたいいんする), possible once the injury has healed. にゅういん (going into hospital) is the opposite and does not take 病院を, and しゅっせき (attending) and ちゅうい (care) cannot be done to a hospital.",
+			"ja": "けががなおって病院を出るので「たいいん」が合う。「にゅういん」は反対の意味で「病院を」とも使わず、「しゅっせき」「ちゅうい」は「病院を～する」と言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "退院",
+				"reading": "たいいん"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0110",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人は、水がなければ（　　）ことができません。",
+		"choices": [
+			"いきる",
+			"うまれる",
+			"わらう",
+			"ならぶ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いきる: to live, to stay alive, which people cannot do without water. うまれる (to be born), わらう (to laugh) and ならぶ (to line up) have nothing to do with needing water.",
+			"ja": "水がないと人は死んでしまうので「いきる」が合う。「うまれる」「わらう」「ならぶ」は水がないとできないことではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "生きる",
+				"reading": "いきる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0111",
+		"section": "vocab",
+		"type": "context",
+		"stem": "はさみは、つくえの（　　）の中に入っています。",
+		"choices": [
+			"ゆか",
+			"ひきだし",
+			"かべ",
+			"やね"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ひきだし: a drawer, a place in a desk that things are kept in. ゆか (floor), かべ (wall) and やね (roof) are not parts of a desk, and nothing is kept 'inside' them like this.",
+			"ja": "つくえの中の物を入れるところなので「ひきだし」が合う。「ゆか」「かべ」「やね」はつくえの部分ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "引き出し",
+				"reading": "ひきだし"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0112",
+		"section": "vocab",
+		"type": "context",
+		"stem": "来週の旅行がとても（　　）です。早く行きたいです。",
+		"choices": [
+			"しんぱい",
+			"ざんねん",
+			"ふべん",
+			"たのしみ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "たのしみ: something you look forward to, as a trip you want to go on soon. しんぱい (worry) and ざんねん (a pity) do not fit wanting to go soon, and ふべん (inconvenient) is not a feeling.",
+			"ja": "早く行きたいと思っているので「たのしみ」が合う。「しんぱい」「ざんねん」は早く行きたい気持ちと合わず、「ふべん」は気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "楽しみ",
+				"reading": "たのしみ"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0113",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎朝三十分ぐらい（　　）をするようにしています。体がじょうぶになりました。",
+		"choices": [
+			"うんどう",
+			"ちゅうい",
+			"けんか",
+			"しっぱい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "うんどう: exercise, which makes the body strong. ちゅうい (care, a warning), けんか (a quarrel) and しっぱい (a failure) are not done for thirty minutes to get fit.",
+			"ja": "体がじょうぶになったので、体を動かす「うんどう」が合う。「ちゅうい」「けんか」「しっぱい」は、体がじょうぶになる理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "運動",
+				"reading": "うんどう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0114",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あの二人は子どものときから（　　）がよくて、いつもいっしょにいます。",
+		"choices": [
+			"なか",
+			"あじ",
+			"におい",
+			"てんき"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "なか: the relationship between people; なかがいい is to be good friends, which is why they are always together. あじ (taste), におい (smell) and てんき (weather) are not said of two people.",
+			"ja": "いつもいっしょにいるので、二人の関係を言う「なか」が合う。「あじ」「におい」「てんき」は人と人の関係を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仲",
+				"reading": "なか"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0115",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この本はおもしろくて、（　　）まで一日で読んでしまいました。",
+		"choices": [
+			"さいきん",
+			"こんど",
+			"さいご",
+			"まえ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "さいご: the end; さいごまで読む is to read to the last page. さいきん (recently) and こんど (next time) are not points in a book, and まえまで does not mean the end.",
+			"ja": "本をおわりまで読んだので「さいご」が合う。「さいきん」「こんど」は本の中の場所ではなく、「まえまで」はおわりの意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "最後",
+				"reading": "さいご"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0116",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雨の（　　）は、しあいは来週になります。",
+		"choices": [
+			"ところ",
+			"ほう",
+			"うち",
+			"ばあい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ばあい: case; 雨のばあいは means 'if it rains'. 雨のところ (the place of rain), 雨のほう (the rain side) and 雨のうち do not make a condition.",
+			"ja": "「～のばあいは」で、もしそうなったらという意味になる。「ところ」「ほう」「うち」は「雨の～は」で条件の意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "場合",
+				"reading": "ばあい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0117",
+		"section": "vocab",
+		"type": "context",
+		"stem": "駅から会場まで、わたしが（　　）します。ついてきてください。",
+		"choices": [
+			"しょうかい",
+			"あんない",
+			"れんらく",
+			"しょうたい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "あんない: guiding, showing someone the way, as 'follow me'. しょうかい (introducing someone), れんらく (contacting) and しょうたい (inviting) are not taking people to a place.",
+			"ja": "「ついてきてください」と言っているので、道を教えながらいっしょに行く「あんない」が合う。「しょうかい」「れんらく」「しょうたい」は場所までつれて行くことではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "案内",
+				"reading": "あんない"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0118",
+		"section": "vocab",
+		"type": "context",
+		"stem": "来月のピアノのはっぴょうかいのために、毎日二時間（　　）しています。",
+		"choices": [
+			"けんきゅう",
+			"しっぱい",
+			"れんしゅう",
+			"しゅっせき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "れんしゅう: practice, what you do every day before a piano recital. けんきゅう (research) is for scholars, しっぱい (failing) is not done on purpose, and しゅっせき (attending) is not done for two hours a day to prepare.",
+			"ja": "はっぴょうかいのために毎日ピアノをひくので「れんしゅう」が合う。「けんきゅう」は学問について、「しっぱい」は目的を持ってすることではなく、「しゅっせき」は練習にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "練習",
+				"reading": "れんしゅう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0119",
+		"section": "vocab",
+		"type": "context",
+		"stem": "明日のじゅぎょうで習うところを、今日のうちに（　　）しておきます。",
+		"choices": [
+			"ふくしゅう",
+			"よしゅう",
+			"そつぎょう",
+			"にゅうがく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "よしゅう: preparing a lesson before class, studying what you will learn tomorrow. ふくしゅう is reviewing what you have already learned, and そつぎょう (graduation) and にゅうがく (entering a school) are not done with a lesson.",
+			"ja": "明日習うところを前に勉強するので「よしゅう」が合う。「ふくしゅう」はもう習ったことをもう一度勉強することで、「そつぎょう」「にゅうがく」はじゅぎょうについて言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予習",
+				"reading": "よしゅう"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0120",
+		"section": "vocab",
+		"type": "context",
+		"stem": "そふは、九十さいで（　　）。",
+		"choices": [
+			"うまれました",
+			"なくなりました",
+			"そだちました",
+			"きえました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "なくなる: to pass away, the polite way to say a person died. うまれる (to be born) and そだつ (to grow up) do not happen at ninety, and きえる (to disappear) is for lights and things, not for a death.",
+			"ja": "九十さいで死んだことをていねいに言う「なくなりました」が合う。「うまれる」「そだつ」は九十さいのことではなく、「きえる」は火や電気などに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "亡くなる",
+				"reading": "なくなる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0121",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一日中歩いたので、とても（　　）。",
+		"choices": [
+			"つかれました",
+			"なれました",
+			"わすれました",
+			"やせました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "つかれる: to get tired, after walking all day. なれる (to get used to) and わすれる (to forget) do not follow from walking, and やせる (to lose weight) does not happen in one day with とても.",
+			"ja": "一日中歩いて体が重くなったので「つかれました」が合う。「なれる」「わすれる」は歩いた結果にならず、「やせる」は一日でとてもなることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "疲れる",
+				"reading": "つかれる"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0122",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今週はいそがしかったですが、来週は（　　）なので、いっしょに映画を見ませんか。",
+		"choices": [
+			"たいへん",
+			"ざんねん",
+			"ひま",
+			"ふべん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ひま: free, having time, the contrast with being busy and the reason to go to a film. たいへん (hard, busy), ざんねん (a pity) and ふべん (inconvenient) are not reasons to invite someone.",
+			"ja": "いそがしい今週とちがって時間があるので「ひま」が合う。「たいへん」「ざんねん」「ふべん」は、映画にさそう理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "暇",
+				"reading": "ひま"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0123",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あの人は一人で十キロもおよげるそうです。（　　）ですね。",
+		"choices": [
+			"すごい",
+			"くわしい",
+			"うるさい",
+			"こまかい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "すごい: amazing, said of someone who can swim ten kilometres. くわしい (detailed), うるさい (noisy) and こまかい (small, fussy) do not express admiration for a feat.",
+			"ja": "十キロもおよげるのはおどろくほどなので「すごい」が合う。「くわしい」「うるさい」「こまかい」は、人の力をほめることばではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "凄い",
+				"reading": "すごい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0124",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）は、病院で働く医者になりたいです。",
+		"choices": [
+			"しょうらい",
+			"むかし",
+			"さいきん",
+			"きのう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "しょうらい: the future; しょうらいは～になりたい says what you want to become. むかし (long ago), さいきん (recently) and きのう (yesterday) are past and do not go with なりたい.",
+			"ja": "これから先のことを言うので「しょうらい」が合う。「むかし」「さいきん」「きのう」は前のことで、「なりたい」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "将来",
+				"reading": "しょうらい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0125",
+		"section": "vocab",
+		"type": "context",
+		"stem": "田中先生は、まだ二十五さいで、学校でいちばん（　　）先生です。",
+		"choices": [
+			"おもい",
+			"ほそい",
+			"みじかい",
+			"わかい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "わかい: young, a teacher who is only twenty-five. おもい (heavy), ほそい (thin) and みじかい (short) have nothing to do with being only twenty-five.",
+			"ja": "二十五さいで年が少ないので「わかい」が合う。「おもい」「ほそい」「みじかい」は年と関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "若い",
+				"reading": "わかい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0126",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）、この町には大きな工場がありましたが、今はありません。",
+		"choices": [
+			"しょうらい",
+			"こんど",
+			"むかし",
+			"これから"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "むかし: long ago, in the past, the contrast with 今はありません. しょうらい (the future), こんど (next time) and これから (from now) do not go with ありました.",
+			"ja": "今はないが前はあったので「むかし」が合う。「しょうらい」「こんど」「これから」はこれから先のことで、「ありました」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "昔",
+				"reading": "むかし"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0127",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このラーメンはとても（　　）ので、水をたくさん飲みました。",
+		"choices": [
+			"うすい",
+			"つめたい",
+			"からい",
+			"やすい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "からい: hot, spicy, which makes you drink a lot of water. うすい (bland) and つめたい (cold) would not make you thirsty, and やすい (cheap) is about price.",
+			"ja": "水をたくさん飲んだので、口の中があつくなる「からい」が合う。「うすい」「つめたい」は水がほしくなる理由にならず、「やすい」はねだんのことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "辛い",
+				"reading": "からい"
+			}
+		}
+	},
+	{
+		"id": "n4-context-0128",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夏になると、じんじゃで（　　）があって、たくさんの店が出ます。",
+		"choices": [
+			"しあい",
+			"まつり",
+			"みまい",
+			"りょこう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まつり: a festival, held at a shrine in summer with many stalls. しあい (a match), みまい (a sick visit) and りょこう (a trip) are not events with stalls at a shrine.",
+			"ja": "夏にじんじゃでたくさんの店が出るので「まつり」が合う。「しあい」「みまい」「りょこう」はじんじゃで店が出る行事ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "祭り",
+				"reading": "まつり"
+			}
+		}
+	}
+]

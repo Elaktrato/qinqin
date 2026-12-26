@@ -20,6 +20,7 @@ import { refreshOverlay } from './corrections';
 import { OfflineDB, type DictionaryRecord, type InstalledRevision, type StrokeFileRecord } from './db';
 import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
 import { api, apiBlob } from '#lib/api/client.ts';
+import { lookupStart } from '#lib/api/lookupWindow.ts';
 import { parseCatalogue } from '#lib/api/packages.ts';
 import { keptLemmaTable, type LemmaTableCache } from '#lib/packages/lemmaRules.ts';
 import { PackageStore, platformCaches } from '#lib/packages/store.ts';
@@ -441,7 +442,8 @@ export class OfflineDictionaries {
 		} catch {
 			// No readable table: surface forms only.
 		}
-		return offlineLookup(this.#db, { lang, text, offset, kinds, rules, userId });
+		// A Korean word is read from its first syllable, as online (lookupWindow.ts).
+		return offlineLookup(this.#db, { lang, text, offset: lookupStart(lang, text, offset), kinds, rules, userId });
 	}
 
 	/** lookupFor: `lookup` as a LookupController's offline option, for the person signed in when it runs. */

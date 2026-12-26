@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "graded/format",
- "doc": "The graded reader text file (README, Text file). A case without error parses; a case with error is refused with a message containing it. Go: server/internal/library/sources/graded/contract_test.go.",
+ "doc": "The graded reader text file (README, Text file): short texts and stories in chapters, with or without questions. A case without error parses; a case with error is refused with a message containing it. Go: server/internal/library/sources/graded/contract_test.go.",
  "cases": [
   {
    "name": "a valid file",
@@ -13,8 +13,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -50,8 +50,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -89,6 +89,188 @@
    }
   },
   {
+   "name": "a word language (German): Latin letters, a gloss without a reading",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du Tee?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word language (Russian)",
+   "file": {
+    "version": 1,
+    "language": "ru",
+    "scheme": "ru-levels",
+    "levels": [
+     "A1"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "ru-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Чай",
+      "paragraphs": [
+       "— Ты хочешь чай?",
+       "— Да, спасибо!"
+      ],
+      "names": [],
+      "glosses": [
+       {
+        "word": "чай",
+        "reading": "чай",
+        "meaning": "tea"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word language paragraph with digits",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du 2 Tassen Tee?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "digits"
+  },
+  {
+   "name": "a word language paragraph with letters of another script",
+   "file": {
+    "version": 1,
+    "language": "ru",
+    "scheme": "ru-levels",
+    "levels": [
+     "A1"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "ru-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Чай",
+      "paragraphs": [
+       "— Ты хочешь tea?",
+       "— Да, спасибо!"
+      ],
+      "names": [],
+      "glosses": [
+       {
+        "word": "чай",
+        "reading": "чай",
+        "meaning": "tea"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "script"
+  },
+  {
+   "name": "a Latin-script language paragraph with Han characters",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du 茶?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "script"
+  },
+  {
    "name": "another version",
    "file": {
     "version": 2,
@@ -98,8 +280,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -136,8 +318,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -175,7 +357,7 @@
      "HSK 1",
      "HSK 2"
     ],
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -212,8 +394,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-SA-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -250,7 +432,7 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
+    "license": "CC-BY-SA-4.0",
     "attribution": "",
     "humanReviewed": false,
     "texts": [
@@ -288,8 +470,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -323,8 +505,8 @@
     "language": "zh",
     "scheme": "hsk-words",
     "levels": [],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -361,8 +543,8 @@
      "HSK 1",
      "HSK 1"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -399,8 +581,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": []
    },
@@ -416,8 +598,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -454,8 +636,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -492,8 +674,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -550,8 +732,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -588,8 +770,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -626,8 +808,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -664,8 +846,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -702,8 +884,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -740,8 +922,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -775,8 +957,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -813,8 +995,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -850,8 +1032,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -887,8 +1069,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -924,8 +1106,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -961,8 +1143,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -999,8 +1181,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -1028,7 +1210,7 @@
    "error": "gloss"
   },
   {
-   "name": "a gloss without a reading",
+   "name": "a gloss without a reading (Chinese)",
    "file": {
     "version": 1,
     "language": "zh",
@@ -1037,8 +1219,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -1075,8 +1257,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -1118,8 +1300,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -1196,8 +1378,8 @@
      "HSK 1",
      "HSK 2"
     ],
-    "license": "CC-BY-4.0",
-    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
     "humanReviewed": false,
     "texts": [
      {
@@ -1223,6 +1405,2347 @@
     ]
    },
    "error": "language"
+  },
+  {
+   "name": "a story in chapters, each chapter with its own glosses",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "a story of one chapter",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapters"
+  },
+  {
+   "name": "a story with paragraphs of its own",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [],
+      "paragraphs": [
+       "王明喝茶。"
+      ]
+     }
+    ]
+   },
+   "error": "story keeps its paragraphs"
+  },
+  {
+   "name": "a story with glosses of its own",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "story keeps its paragraphs"
+  },
+  {
+   "name": "a repeated chapter title",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 2: title"
+  },
+  {
+   "name": "a word glossed differently in two chapters",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea (the drink)"
+         }
+        ]
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 2: gloss"
+  },
+  {
+   "name": "a chapter paragraph with Latin letters",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "Wang Ming"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 2: paragraph"
+  },
+  {
+   "name": "a chapter with nine glosses",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "字0",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字1",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字2",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字3",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字4",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字5",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字6",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字7",
+          "reading": "zì",
+          "meaning": "x"
+         },
+         {
+          "word": "字8",
+          "reading": "zì",
+          "meaning": "x"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 1: gloss"
+  },
+  {
+   "name": "a story of thirteen chapters",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "第一章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第二章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第三章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第四章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第五章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第六章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第七章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第八章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第九章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第十章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第甲章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第乙章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       },
+       {
+        "title": "第丙章",
+        "paragraphs": [
+         "王明喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapters"
+  },
+  {
+   "name": "a story with twenty names",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。李一也喝茶。李二也喝茶。李三也喝茶。李四也喝茶。李五也喝茶。李六也喝茶。李七也喝茶。李八也喝茶。李九也喝茶。李十也喝茶。李甲也喝茶。李乙也喝茶。李丙也喝茶。李丁也喝茶。李戊也喝茶。李己也喝茶。李庚也喝茶。李辛也喝茶。李壬也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明",
+       "李一",
+       "李二",
+       "李三",
+       "李四",
+       "李五",
+       "李六",
+       "李七",
+       "李八",
+       "李九",
+       "李十",
+       "李甲",
+       "李乙",
+       "李丙",
+       "李丁",
+       "李戊",
+       "李己",
+       "李庚",
+       "李辛",
+       "李壬"
+      ],
+      "glosses": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "a story with twenty-one names",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。李一也喝茶。李二也喝茶。李三也喝茶。李四也喝茶。李五也喝茶。李六也喝茶。李七也喝茶。李八也喝茶。李九也喝茶。李十也喝茶。李甲也喝茶。李乙也喝茶。李丙也喝茶。李丁也喝茶。李戊也喝茶。李己也喝茶。李庚也喝茶。李辛也喝茶。李壬也喝茶。李癸也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明",
+       "李一",
+       "李二",
+       "李三",
+       "李四",
+       "李五",
+       "李六",
+       "李七",
+       "李八",
+       "李九",
+       "李十",
+       "李甲",
+       "李乙",
+       "李丙",
+       "李丁",
+       "李戊",
+       "李己",
+       "李庚",
+       "李辛",
+       "李壬",
+       "李癸"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "names"
+  },
+  {
+   "name": "an empty chapter title",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 1: title"
+  },
+  {
+   "name": "a chapter without paragraphs",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 2: paragraphs"
+  },
+  {
+   "name": "a dialogue in chapters",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "only a story has chapters"
+  },
+  {
+   "name": "questions about a short text: two to five, three or four options each",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "one question is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    ]
+   },
+   "error": "questions: 1, want none or 2 to 5"
+  },
+  {
+   "name": "six questions are refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    ]
+   },
+   "error": "questions: 6, want none or 2 to 5"
+  },
+  {
+   "name": "an answer outside the options is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 3
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2: answer 3 is not one of its 3 options"
+  },
+  {
+   "name": "two options are refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         }
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2: 2 options, want 3 to 4"
+  },
+  {
+   "name": "a repeated option is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "茶",
+          "meaning": "tea"
+         }
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2, option 3 repeated"
+  },
+  {
+   "name": "Latin letters in a Chinese question are refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "王明喝 tea 吗？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2 has Latin letters or digits"
+  },
+  {
+   "name": "a question without a meaning is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "王明喝什么？",
+        "meaning": "",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2 needs a question and a meaning"
+  },
+  {
+   "name": "questions in a story chapter",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ],
+        "questions": [
+         {
+          "question": "王明喝什么？",
+          "meaning": "What does Wang Ming drink?",
+          "options": [
+           {
+            "text": "茶",
+            "meaning": "tea"
+           },
+           {
+            "text": "水",
+            "meaning": "water"
+           },
+           {
+            "text": "咖啡",
+            "meaning": "coffee"
+           }
+          ],
+          "answer": 0
+         },
+         {
+          "question": "谁喝茶？",
+          "meaning": "Who drinks tea?",
+          "options": [
+           {
+            "text": "王明",
+            "meaning": "something"
+           },
+           {
+            "text": "我",
+            "meaning": "something"
+           },
+           {
+            "text": "你们",
+            "meaning": "something"
+           }
+          ],
+          "answer": 1
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "questions on a story itself are refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": []
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    ]
+   },
+   "error": "a story keeps its paragraphs, glosses and questions in its chapters"
+  },
+  {
+   "name": "a question without an answer is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "a question needs its answer"
+  },
+  {
+   "name": "an unknown key in a question is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1,
+        "hint": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "unknown field"
+  },
+  {
+   "name": "an option without a meaning is refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们",
+          "meaning": ""
+         }
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2, option 3 needs a text and a meaning"
+  },
+  {
+   "name": "Latin letters in a Chinese option are refused",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-SA-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY-SA 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ],
+      "questions": [
+       {
+        "question": "王明喝什么？",
+        "meaning": "What does Wang Ming drink?",
+        "options": [
+         {
+          "text": "茶",
+          "meaning": "tea"
+         },
+         {
+          "text": "水",
+          "meaning": "water"
+         },
+         {
+          "text": "咖啡",
+          "meaning": "coffee"
+         }
+        ],
+        "answer": 0
+       },
+       {
+        "question": "谁喝茶？",
+        "meaning": "Who drinks tea?",
+        "options": [
+         {
+          "text": "王明",
+          "meaning": "something"
+         },
+         {
+          "text": "我",
+          "meaning": "something"
+         },
+         {
+          "text": "你们 OK",
+          "meaning": "something"
+         }
+        ],
+        "answer": 1
+       }
+      ]
+     }
+    ]
+   },
+   "error": "question 2, option 3 has Latin letters or digits"
   }
  ]
 }

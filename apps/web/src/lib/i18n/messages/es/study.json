@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: estas palabras no tienen caracteres con orden de trazos.",
 	"study.types.hidden.notInLevels": "{types}: no se estudian en las sesiones por nivel.",
 	"study.types.hidden.nothingNow": "{types}: nada que estudiar ahora mismo.",
+	"study.types.hidden.onlyCharacters": "{types}: se crean con palabras, y aquí las tarjetas son caracteres sueltos.",
 	"study.types.hidden.seed": "Las oraciones de ejemplo se instalan en el servidor con qinqin seed.",
 	"study.types.intro": "Elige al menos uno. Inversa, Huecos, Escucha, Dictado y Habla se aplican a todos los mazos; en «Ajustes avanzados» puedes ajustar cada mazo. Las tarjetas de oración, escritura y tonos se crean a partir de las palabras de tus mazos la primera vez que las estudias.",
 	"study.types.saveFailed": "No se pudo guardar el tipo de tarjeta. Inténtalo de nuevo.",

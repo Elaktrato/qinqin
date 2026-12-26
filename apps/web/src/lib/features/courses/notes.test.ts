@@ -101,6 +101,27 @@ describe('sentences to build', () => {
 		}
 	});
 
+	it("prompt with the interface language's translation, else English, else the first one (an English course, contract 322)", () => {
+		const english: CourseLesson = {
+			id: 'build',
+			kind: 'build',
+			items: [
+				{
+					tiles: ['How', 'are', 'you?'],
+					reading: '',
+					taiwan: '',
+					bopomofo: '',
+					translation: { de: 'Wie geht es dir?', hr: 'Kako si?' }
+				}
+			]
+		};
+		const prompt = (uiLanguage: string) =>
+			questions(buildLessonFlow({ ...base, voice: false, uiLanguage, lesson: english })!.steps)[0].prompt;
+		expect(prompt('hr')).toBe('Kako si?');
+		expect(prompt('en')).toBe('Wie geht es dir?');
+		expect(prompt('ja')).toBe('Wie geht es dir?');
+	});
+
 	it('are judged by the order', () => {
 		const flow = buildLessonFlow({ ...base, voice: false, lesson: build })!;
 		const run = new FlowRun(flow.steps, { retry: true });
