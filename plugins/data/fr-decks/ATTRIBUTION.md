@@ -24,7 +24,7 @@ the café and the restaurant (88), tu, vous and politeness (49), getting around 
 - A learner sees a word's pronunciation (the IPA of France) and meanings from the installed packs: `fr-words`,
   `enwiktionary-fr-en` and `dewiktionary-fr-de` (Wiktionary contributors, CC BY-SA 4.0). Deck words whose first English
   meaning is archaic, literary or missing (assiette, guichet, droite, essence, librairie, gentil, argent, hôtel …) have lines in
-  `server/tools/romancepacks/gloss-overrides-fr.tsv`, which the next French data build applies. Wiktionary's text is
+  `server/tools/romancepacks/gloss-overrides-fr.tsv`, applied in the meaning packs of the `data-2026-12-26` release. Wiktionary's text is
   never edited by hand.
 - Every word is a word of the French of France: no deck holds a word `fr-words` marks regional or old, nor another
   spelling (`go run ./tools/romancepacks decks` stops otherwise).
