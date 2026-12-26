@@ -7,6 +7,12 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.15.0** — Korean, Spanish, Lithuanian, Malay, English, French and Italian as study languages (Korean,
+  Lithuanian and Malay as interface languages too), practice exams for Japanese, Chinese, Korean and German,
+  specialised courses beside the base courses, phrasebooks, similar words, sayings, words that go together, word
+  families, Listen hands-free with natural voices, graded stories in chapters, Explain this sentence, printable sheets,
+  a year in review, faster search with every language installed, and the code under the AGPL
+  ([notes](releases/v0.15.0.md)).
 - **v0.14.0** — Russian, European Portuguese and German as study languages (courses, grammar, dictionaries with
   stress or IPA, inflected-word lookups, decks and drills), the interface in Croatian, Spanish and Simplified Chinese,
   the server as a non-root user, branding and legal pages, admin-provided AI, more sign-in providers, the APK's
@@ -76,13 +82,8 @@ detail.
 
 ## The road ahead
 
-The GitHub milestones are the plan; this section names their themes (checked 2026-12-23). Order inside a milestone
+The GitHub milestones are the plan; this section names their themes (checked 2026-12-26). Order inside a milestone
 is not a commitment.
-
-### v0.15.0
-
-Korean (#209), Spanish (#207), Lithuanian (#206) and Malay (#210) as study languages, with Korean, Lithuanian and
-Malay as interface languages too, and a timed practice exam for Japanese (#659).
 
 ### Maintenance
 
@@ -103,7 +104,8 @@ interface in German and Japanese. Then v1.0.0 is cut.
 
 Planned, not scheduled; each issue holds the detail.
 
-- More study languages beyond v0.15.0 (#201), frequency lists and CEFR estimates (#203).
+- More study languages beyond v0.15.0 (#201), frequency lists and CEFR estimates (#203), dialect courses (#1040,
+  Kansai-ben first: #1041).
 - Interface languages: Chinese beyond Simplified Chinese (#143).
 - Security: post-quantum signatures beyond passkeys, a watch list (#423).
 
