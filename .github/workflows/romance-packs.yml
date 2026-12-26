@@ -171,6 +171,17 @@ jobs:
           echo '--- filled.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
           echo '--- filled.tsv.gz.b64 end ---'
+      # The committed theme decks (<code>-decks, when server/tools/romancepacks/theme-decks-<code>.json exists) name
+      # <code>-words keys: a build whose words lack one, or mark one regional, obsolete or another spelling, stops here,
+      # and a decks.json that differs from the source fails too.
+      - name: Check the theme decks against the words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          if [ -f "tools/romancepacks/theme-decks-$LANGUAGE.json" ]; then
+            go run ./tools/romancepacks decks --language "$LANGUAGE" --words "$RUNNER_TEMP/packs/$LANGUAGE-words" --out "$RUNNER_TEMP/decks.json"
+            cmp "$RUNNER_TEMP/decks.json" "../plugins/data/$LANGUAGE-decks/decks.json"
+          fi
       # <code>-frequency and <code>-levels (as spanish-packs builds es-frequency and es-levels), from the <code>-words and
       # <code>-forms just built and FrequencyWords' list, downloaded at the commit server/tools/ptfrequency/<code>/pin.json
       # names (the frequency build refuses a file whose size or SHA-256 differs from the pin).
