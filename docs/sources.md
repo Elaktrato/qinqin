@@ -701,6 +701,21 @@ unverified facts marked unverified) must stay the same in both places.
   `ko-frequency`; it has no `skip` list. The grammar points name `ko-grammar` and, for a German interface,
   `ko-grammar-de`. An AI model wrote it; it was **reviewed by agents acting as native-speaker teachers, not yet by a
   person** (`REVIEW.md`); errors are possible.
+- **Italian course (standard Italian, ≈ A1–B1)** (`it-course`, type `course`; bundled): the course skeleton (a start
+  section "Sounds and spelling" that opens the `it-grammar` pronunciation lessons, with first phrases and numbers;
+  sections ≈ A1–B1, units, themes, the placement of the `it-grammar` lessons, checkpoints), the start section's notes
+  and checks and the reading texts of ≈ A1–B1 with their English and German translations, **written for qinqin by the
+  project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/it-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook, CILS, CELI or PLIDA material or a published
+  list. The pack contains **no level-list words** for its units: each server fills them from its installed
+  `it-levels` (estimated levels, CC BY-SA 4.0, "Italian" below), the Italian topic labels and `it-frequency`. Its
+  `skip` list names the written forms of 27 words the fill leaves out (offensive words, names and subtitle noise of a
+  band that is partly the next most frequent subtitle words, verb-and-pronoun forms, and forms whose dictionary entry
+  is another word, such as *roma* "a type of rice"); that is the project's choice, not a copy of the list. The grammar
+  points name `it-grammar` and, for a German interface, `it-grammar-de`. An AI model wrote it; it was **reviewed by
+  two agents acting as native-speaker teachers of Italian and an adjudicator, and it is not yet reviewed by a person**
+  (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -1034,6 +1049,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   read the English definitions of `enwiktionary-en-en`; the batches keep only the words and the answers. No picture
   hints. Reviewers: `en-labeller`, two British teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/en/REVIEW.md`).
+- **Italian** (read 2026-12-25): the 2,662 words of ≈ A1–≈ B1 of `it-levels` (the `it-levels` placements,
+  `server/tools/ptfrequency/it/levels-placements.tsv`, and FrequencyWords' Italian list, CC BY-SA 4.0; used only to
+  choose the words), each keyed by the `it-words` entry the level row resolves to (its own key, else the first entry of its form; `<word>|<part of speech>`; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for a course of standard Italian. The agents
+  read the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
+  `it-labeller`, two Italian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/it/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
@@ -2147,6 +2169,8 @@ the same `romance-packs` run. The eight packs are pinned on the `data-2026-12-25
 | `it-levels` | estimated A1–B2 levels (`levels --language it`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `romance-packs` |
 | `it-sentences-tatoeba-en` | example sentences with English (`go run ./tools/tatoeba italian`; elided words such as l' and dell' kept whole) | CC BY 2.0 FR | `romance-packs` |
 | `it-sentences-tatoeba-de` | example sentences with German (the same build) | CC BY 2.0 FR | `romance-packs` |
+| `it-decks` | eight theme decks of `it-words` entries by key: survival words and phrases, numbers and time, family, food, drink and the bar, forms of address (tu, Lei, voi), getting around (station, train, bus, tickets), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/it-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-it.tsv`, applied by the next Italian data build) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language it` from `server/tools/romancepacks/theme-decks-it.json` |
+| `it-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/it-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `it-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `it-grammar` lessons and a reading text set in Italy with English and German translations, and a skip list of 27 forms; no level-list words (each server fills the units from `it-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## English
 

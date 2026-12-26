@@ -1,0 +1,11 @@
+{
+  "id": "it-decks",
+  "name": "Italian theme decks",
+  "version": "2026-12-25",
+  "type": "decks",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Italian theme decks for standard Italian (survival words and phrases, numbers and time, family, food, drink and the bar, forms of address, getting around, false friends for English and for German speakers): a selection of words of the Wiktionary-based Italian dictionary (it-words) chosen for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Drafted by an AI model (Claude, Anthropic); reviewed by agents acting as native-speaker teachers of Italian, not yet by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Eight ready-made decks for standard Italian chosen for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): survival words and phrases, numbers and time, family, food, drink and the bar, forms of address (tu, Lei, voi), getting around (station, train, bus, tickets), and false friends for English and for German speakers. Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes. The words themselves, their pronunciation and their meanings are shown from the installed dictionary: [English](https://en.wiktionary.org) and [German Wiktionary](https://de.wiktionary.org)'s words and meanings via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0, the it-words, enwiktionary-it-en and dewiktionary-it-de packs). The lists, titles and notes were drafted by an AI model; they were reviewed by agents acting as native-speaker teachers of Italian, not yet by a person; corrections are welcome."
+}

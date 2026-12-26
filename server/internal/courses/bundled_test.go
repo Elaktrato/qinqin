@@ -51,6 +51,10 @@ var bundledCourseList = []bundledCourse{
 	// reading text in every unit of ≈ A1–B1.
 	{id: "es-course", language: "es", grammarPack: "es-grammar", wordScheme: "es-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
+	// Standard Italian: as Spanish, a sounds-and-spelling start that opens it-grammar's sounds lessons and a reading text
+	// in every unit of ≈ A1–B1.
+	{id: "it-course", language: "it", grammarPack: "it-grammar", wordScheme: "it-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de"}, latin: true},
 	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
 	{id: "ms-course", language: "ms", grammarPack: "ms-grammar", wordScheme: "ms-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en"}, latin: true},

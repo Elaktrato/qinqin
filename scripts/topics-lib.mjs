@@ -183,7 +183,7 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * is not given per sense.
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt', 'en'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'it', 'ms', 'ko', 'lt', 'en'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -230,9 +230,12 @@ export function ruTargets(levels, words, glosses, picture, levelNames) {
  */
 export function ptWordInfo(words, glosses) {
 	const out = new Map();
+	// byKey: every entry by its key, for a level row that names its entry (riso|noun|2, the rice, not the laughter)
+	out.byKey = new Map();
 	for (const w of words) {
-		if (out.has(w.written)) continue;
-		out.set(w.written, { key: w.key, pos: w.key.split('|')[1] ?? '', senses: glosses.get(w.key) ?? [] });
+		const info = { key: w.key, pos: w.key.split('|')[1] ?? '', senses: glosses.get(w.key) ?? [] };
+		out.byKey.set(w.key, info);
+		if (!out.has(w.written)) out.set(w.written, info);
 	}
 	return out;
 }
@@ -240,14 +243,15 @@ export function ptWordInfo(words, glosses) {
 /**
  * The Portuguese words to label (#747): the forms of the levels named (≈ A1-≈ B1 of pt-levels), then the forms of the
  * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo) gives each form's
- * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}). Spanish (#207):
+ * key, or the entry a row's own key names; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}). Spanish (#207):
  * ≈ A1-≈ B1 of es-levels, with no pictures (an empty map).
  */
 export function ptTargets(levels, info, picture, levelNames) {
 	const out = [];
 	const seen = new Set();
 	const add = (e) => {
-		const w = info.get(e.form);
+		// a row's key names its entry, as the level import reads it (levels.bestWord: KeyedWord first)
+		const w = (e.key && info.byKey?.get(e.key)) || info.get(e.form);
 		if (!w || seen.has(e.form)) return;
 		seen.add(e.form);
 		out.push({ key: w.key, form: e.form, pos: w.pos, senses: numbered(w.senses), picture: pictureHint(picture.get(e.form)) });
@@ -261,10 +265,13 @@ export function ptTargets(levels, info, picture, levelNames) {
 }
 
 /**
- * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo): each item takes the key of the
- * entry its form resolves to. Returns the items, the keys that changed and the forms no entry has (left as they are).
+ * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo, or a map of each form to the entry its
+ * level row resolves to): each item takes the key of the entry its form resolves to. `held`: every key the batches hold;
+ * an item stays when another item of its form already holds the target key and the build still has its own (a form can
+ * have two items, the first entry and the entry a keyed level row names, pt a|noun and a|preposition, which a move by
+ * form would merge). Returns the items, the keys that changed and the forms no entry has (left as they are).
  */
-export function ptRekey(items, info) {
+export function ptRekey(items, info, held = new Set()) {
 	const changed = [];
 	const missing = [];
 	const out = items.map((it) => {
@@ -274,6 +281,7 @@ export function ptRekey(items, info) {
 			return it;
 		}
 		if (w.key === it.key) return it;
+		if (held.has(w.key) && info.byKey?.has(it.key)) return it;
 		changed.push({ form: it.form, from: it.key, to: w.key });
 		return { ...it, key: w.key };
 	});
