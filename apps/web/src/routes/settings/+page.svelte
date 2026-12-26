@@ -7,7 +7,9 @@
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { aiOn } from '#lib/features/index.ts';
+	import { readAiVoice } from '#lib/audio/aiVoice.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import {
@@ -172,8 +174,9 @@
 								onChange={async (patch) =>
 									void (await session.workspaces.setSettings(active.id, patch))}
 							/>
-							<!-- The AI voice is not offered while the learner's AI switch is off (Settings → Features). -->
-							{#if aiOn(session.features.list)}
+							<!-- The AI voice is offered only with AI (the switch on and an AI key, aiReady); with the switch on
+							     but no key, one switched on earlier stays shown so it can be switched off. The switch off hides it. -->
+							{#if aiReady(session) || (aiOn(session.features.list) && readAiVoice(active.settings).enabled)}
 								<AiVoiceSettings
 									settings={active.settings}
 									language={active.language}

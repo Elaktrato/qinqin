@@ -1,17 +1,12 @@
 <script lang="ts">
 	// The AI voice of a workspace (#301, docs/contracts/audio/): off by default; the provider (one the learner holds
 	// a working key for that has voices), the voice, the model, the speed, a sample, what is sent and kept, and the
-	// learner's AI audio on the server with a button to clear it.
+	// learner's AI audio on the server with a button to clear it. Shown only with AI (the settings page checks aiReady)
+	// and a provider that can speak; one switched on earlier stays shown so it can be switched off (the settings page
+	// shows it then with the AI switch on but no AI key; with the AI switch off it is hidden).
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import {
-		clearSpeech,
-		getAiProviders,
-		getAiStatus,
-		getSpeechUsage,
-		type ProviderInfo,
-		type SpeechUsage
-	} from '#lib/api/ai.ts';
+	import { clearSpeech, getAiProviders, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '#lib/api/ai.ts';
 	import {
 		AI_VOICE_SPEEDS,
 		aiVoicePatch,
@@ -45,15 +40,29 @@
 	let pending = $state<Partial<AiVoiceSettings>>({});
 	const shown = $derived<AiVoiceSettings>({ ...current, ...pending });
 
-	let providers = $state.raw<ProviderInfo[]>([]);
+	// Every provider the server knows (loaded once); which of them can speak follows the live AI status below.
+	let all = $state.raw<ProviderInfo[] | null>(null);
 	let loaded = $state(false);
 	let usage = $state<SpeechUsage | null>(null);
 	let saving = $state(false);
 	let busy = $state(false);
-	let denied = $state(false);
+	// Read live, so a key changed in Settings → AI on the same page updates the list.
+	const st = $derived(session.ai.status);
+	// #319: the caller's groups do not allow AI: no provider can speak.
+	const denied = $derived(st?.reason === 'permission_denied');
 	// #342: the providers the person's own readable keys speak for, and the server key's provider.
-	let ownKeyed = $state.raw<Set<string>>(new Set());
-	let serverProvider = $state('');
+	const ownKeyed = $derived(
+		new Set(
+			st !== null && session.permissions.can('aiOwnKey')
+				? st.keys.filter((k) => k.state === 'ok').map((k) => k.provider)
+				: []
+		)
+	);
+	const serverProvider = $derived(st?.server?.speech ? st.server.provider : '');
+	const providers = $derived.by<ProviderInfo[]>(() => {
+		if (all === null || st === null || denied) return [];
+		return all.filter((p) => p.speech !== undefined && (ownKeyed.has(p.id) || p.id === serverProvider));
+	});
 	let error = $state('');
 	let status = $state('');
 
@@ -62,23 +71,16 @@
 	// The server's key speaks with the provider's default model: no model to choose then.
 	const onServer = $derived(provider !== null && !ownKeyed.has(provider.id) && provider.id === serverProvider);
 	const sample = $derived(aiVoiceSample(language));
+	// No provider can speak (none keyed, or the groups do not allow AI): the section is left out, no hint, unless
+	// the voice is on, so it can be switched off.
+	const offered = $derived(loaded && (shown.enabled || (!denied && providers.length > 0)));
 
 	onMount(async () => {
 		try {
-			const [list, st] = await Promise.all([getAiProviders(), getAiStatus()]);
-			// #342: the server's key speaks too when its provider can; own keys only with aiOwnKey.
-			const own = session.permissions.can('aiOwnKey') ? st.keys.filter((k) => k.state === 'ok') : [];
-			const keyed = new Set(own.map((k) => k.provider));
-			ownKeyed = new Set(keyed);
-			if (st.server?.speech) {
-				keyed.add(st.server.provider);
-				serverProvider = st.server.provider;
-			}
-			// #319: the caller's groups do not allow AI: no provider can speak.
-			denied = st.reason === 'permission_denied';
-			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
+			const [list] = await Promise.all([getAiProviders(), session.ai.whenSettled()]);
+			all = list.providers;
 		} catch {
-			providers = [];
+			all = null;
 		}
 		loaded = true;
 		await refreshUsage();
@@ -149,90 +151,86 @@
 	}
 </script>
 
-<Section title={t('settings.audio.ai.title')}>
-	<div class="ai-voice" aria-busy={saving || busy}>
-		<p class="hint">{t(onServer ? 'settings.audio.ai.ledeServer' : 'settings.audio.ai.lede')}</p>
-		{#if loaded && denied}
-			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
-		{:else if loaded && providers.length === 0}
-			<p class="hint">{t('settings.audio.ai.noKey')}</p>
-			<p><Button href="/settings?tab=ai">{t('settings.audio.ai.openAi')}</Button></p>
-		{/if}
-		<label class="switch">
-			<input
-				type="checkbox"
-				checked={shown.enabled}
-				disabled={!loaded || (providers.length === 0 && !shown.enabled)}
-				onchange={(event) => toggle(event.currentTarget.checked)}
-			/>
-			{t('settings.audio.ai.enable')}
-		</label>
-		{#if shown.enabled && providers.length > 0}
-			<Select
-				label={t('settings.audio.ai.provider')}
-				value={shown.provider}
-				options={[
-					...(provider === null
-						? [{ value: shown.provider, label: t('settings.audio.ai.choose'), disabled: true }]
-						: []),
-					...providers.map((p) => ({ value: p.id, label: p.name }))
-				]}
-				onchange={(event) => void change({ provider: event.currentTarget.value, model: '', voice: '' })}
-			/>
-			{#if speech}
-				<Select
-					label={t('settings.audio.ai.voice')}
-					value={shown.voice || speech.defaultVoice}
-					options={speech.voices.map((v) => ({ value: v.id, label: v.label }))}
-					onchange={(event) => void change({ voice: event.currentTarget.value })}
+{#if offered}<Section title={t('settings.audio.ai.title')}>
+		<div class="ai-voice" aria-busy={saving || busy}>
+			<p class="hint">{t(onServer ? 'settings.audio.ai.ledeServer' : 'settings.audio.ai.lede')}</p>
+			<label class="switch">
+				<input
+					type="checkbox"
+					checked={shown.enabled}
+					disabled={providers.length === 0 && !shown.enabled}
+					onchange={(event) => toggle(event.currentTarget.checked)}
 				/>
-				{#if onServer}
-					<p class="hint">{t('settings.audio.ai.serverModel')}</p>
-				{:else if speech.models.length > 1}
+				{t('settings.audio.ai.enable')}
+			</label>
+			{#if shown.enabled && providers.length > 0}
+				<Select
+					label={t('settings.audio.ai.provider')}
+					value={shown.provider}
+					options={[
+						...(provider === null
+							? [{ value: shown.provider, label: t('settings.audio.ai.choose'), disabled: true }]
+							: []),
+						...providers.map((p) => ({ value: p.id, label: p.name }))
+					]}
+					onchange={(event) => void change({ provider: event.currentTarget.value, model: '', voice: '' })}
+				/>
+				{#if speech}
 					<Select
-						label={t('settings.audio.ai.model')}
-						value={shown.model || speech.defaultModel}
-						options={speech.models.map((m) => ({ value: m.id, label: m.label }))}
-						onchange={(event) => void change({ model: event.currentTarget.value })}
+						label={t('settings.audio.ai.voice')}
+						value={shown.voice || speech.defaultVoice}
+						options={speech.voices.map((v) => ({ value: v.id, label: v.label }))}
+						onchange={(event) => void change({ voice: event.currentTarget.value })}
 					/>
-				{/if}
-				<Select
-					label={t('settings.audio.ai.speed')}
-					value={String(shown.speed)}
-					options={AI_VOICE_SPEEDS.map((s) => ({
-						value: String(s),
-						label: t('settings.audio.ai.speedValue', { speed: formatNumber(s) })
-					}))}
-					onchange={(event) => void change({ speed: Number(event.currentTarget.value) })}
-				/>
-				{#if sample}
-					<p>
-						<Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button>
+					{#if onServer}
+						<p class="hint">{t('settings.audio.ai.serverModel')}</p>
+					{:else if speech.models.length > 1}
+						<Select
+							label={t('settings.audio.ai.model')}
+							value={shown.model || speech.defaultModel}
+							options={speech.models.map((m) => ({ value: m.id, label: m.label }))}
+							onchange={(event) => void change({ model: event.currentTarget.value })}
+						/>
+					{/if}
+					<Select
+						label={t('settings.audio.ai.speed')}
+						value={String(shown.speed)}
+						options={AI_VOICE_SPEEDS.map((s) => ({
+							value: String(s),
+							label: t('settings.audio.ai.speedValue', { speed: formatNumber(s) })
+						}))}
+						onchange={(event) => void change({ speed: Number(event.currentTarget.value) })}
+					/>
+					{#if sample}
+						<p>
+							<Button onclick={() => void listen()} disabled={busy}>
+								{t('settings.audio.ai.listen')}
+							</Button>
+						</p>
+					{/if}
+					<p class="note">
+						{t(onServer ? 'settings.audio.ai.privacyServer' : 'settings.audio.ai.privacy', {
+							provider: provider?.name ?? ''
+						})}
 					</p>
 				{/if}
-				<p class="note">
-					{t(onServer ? 'settings.audio.ai.privacyServer' : 'settings.audio.ai.privacy', {
-						provider: provider?.name ?? ''
-					})}
+			{/if}
+			<p class="note">{t('settings.audio.ai.madeByAi')}</p>
+			<p class="note">{t('settings.audio.ai.storage')}</p>
+			{#if usage}
+				<p class="usage">
+					{t('settings.audio.ai.usage', { used: formatBytes(usage.bytes), cap: formatBytes(usage.capBytes) })}
 				</p>
+				{#if usage.clips > 0}
+					<p><Button onclick={() => void clear()} disabled={busy}>{t('settings.audio.ai.clear')}</Button></p>
+				{/if}
 			{/if}
-		{/if}
-		<p class="note">{t('settings.audio.ai.madeByAi')}</p>
-		<p class="note">{t('settings.audio.ai.storage')}</p>
-		{#if usage}
-			<p class="usage">
-				{t('settings.audio.ai.usage', { used: formatBytes(usage.bytes), cap: formatBytes(usage.capBytes) })}
-			</p>
-			{#if usage.clips > 0}
-				<p><Button onclick={() => void clear()} disabled={busy}>{t('settings.audio.ai.clear')}</Button></p>
+			<p class="status" role="status">{status}</p>
+			{#if error}
+				<p class="error" role="alert">{error}</p>
 			{/if}
-		{/if}
-		<p class="status" role="status">{status}</p>
-		{#if error}
-			<p class="error" role="alert">{error}</p>
-		{/if}
-	</div>
-</Section>
+		</div>
+	</Section>{/if}
 
 <style>
 	.ai-voice {

@@ -1,0 +1,3225 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Role language in Japanese fiction"
+ },
+ "about": {
+  "en": "How old professors, samurai, young ladies and tough guys talk in manga, anime and games"
+ },
+ "mark": "役割語",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "yk-intro",
+   "level": null,
+   "title": {
+    "en": "What role language is"
+   },
+   "units": [
+    {
+     "id": "yk-what",
+     "title": {
+      "en": "What role language is"
+     },
+     "grammar": [
+      "ja-grammar:n3-ppoi-rashii"
+     ],
+     "text": {
+      "title": "声だけでわかる",
+      "body": "日本語の授業で、先生が漫画のせりふを三つ読みました。絵は見せませんでした。\n一つ目は「わしは知っておるんじゃ」。クラスのみんなが「おじいさん！」と言いました。二つ目は「わたくし、存じておりますわ」。これは、お金持ちのお嬢様です。三つ目は「拙者は旅の者でござる」。もちろん、侍です。\n先生は「これを役割語と言います。でも、現実の日本人はこんなふうに話しません。みなさんは聞いてわかればいいです。使わないでくださいね」と笑いました。",
+      "translation": {
+       "en": "In Japanese class, the teacher read three lines from manga. She didn't show the pictures.\nThe first was \"I know it, I do.\" Everyone in the class said \"An old man!\" The second was \"I am aware of it.\" That is a rich young lady. The third was \"I am but a traveller.\" A samurai, of course.\nThe teacher laughed: \"This is called role language. But real Japanese people don't talk like this. It's enough if you understand it when you hear it. Please don't use it!\""
+      }
+     },
+     "notes": [
+      {
+       "id": "voices",
+       "title": {
+        "en": "A voice you know before you see the face"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Read these three lines without any picture: わしは知っておるんじゃ, わたくしは存じておりますわ, 拙者は旅の者でござる. Most Japanese readers see the speakers at once: an old professor with a white beard, a rich young lady, a samurai. Yet almost nobody in Japan really talks like any of them.\n\nA way of talking that makes you picture a certain kind of person is called 役割語 (yakuwarigo, \"role language\"). The term comes from the linguist 金水敏 (Kinsui Satoshi), who named and studied it in the early 2000s. Role language lives in manga, anime, games, children's books, novels and dubbed films. It is a shortcut: one line tells you the character's age, sex, class, home region or even species, before the story has said a word about them."
+         },
+         "examples": [
+          {
+           "text": "わしは知っておるんじゃ。",
+           "reading": "washi wa shitte oru n ja.",
+           "translation": {
+            "en": "I know it, I do. (an old man, fiction)"
+           }
+          },
+          {
+           "text": "わたくしは存じておりますわ。",
+           "reading": "watakushi wa zonjite orimasu wa.",
+           "translation": {
+            "en": "I am aware of it. (a young lady, fiction)"
+           }
+          },
+          {
+           "text": "拙者は旅の者でござる。",
+           "reading": "sessha wa tabi no mono de gozaru.",
+           "translation": {
+            "en": "I am but a traveller. (a samurai, fiction)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two small tools do most of the work. The first is the **first-person pronoun** (一人称, ichininshō), the word for \"I\": わし for an old man, わたくし for a lady or a butler, 拙者 for a samurai, おれ for a rough young man, ぼく for a boy, あたし for a girl, うち for a girl from Kansai (in fiction; in real life many girls and women in western Japan, and many young girls elsewhere too, say うち). The second is the **sentence ending** (語尾, gobi): じゃ (old man), ござる (samurai), ですわ (young lady), だぜ (tough guy), なのだ (a cheerful or childlike character, when said after every line; のだ itself is ordinary grammar).\n\nPut one pronoun and one ending together and the voice is there. The same plain sentence \"I am hungry\" becomes five different people."
+         },
+         "examples": [
+          {
+           "text": "わしは腹がへったのう。",
+           "reading": "washi wa hara ga hetta nō.",
+           "translation": {
+            "en": "I'm hungry, I am. (an old man, fiction)"
+           }
+          },
+          {
+           "text": "おれは腹がへったぜ。",
+           "reading": "ore wa hara ga hetta ze.",
+           "translation": {
+            "en": "I'm starving, man. (a tough guy, fiction)"
+           }
+          },
+          {
+           "text": "わたくし、おなかがすきましたわ。",
+           "reading": "watakushi, onaka ga sukimashita wa.",
+           "translation": {
+            "en": "I am rather hungry. (a young lady, fiction)"
+           }
+          },
+          {
+           "text": "ぼくはおなかがすいたのだ。",
+           "reading": "boku wa onaka ga suita no da.",
+           "translation": {
+            "en": "I'm hungry, I am! (a childlike character, fiction)"
+           }
+          },
+          {
+           "text": "「わし」も「拙者」も、一人称の一つです。",
+           "reading": "\"washi\" mo \"sessha\" mo, ichininshō no hitotsu desu.",
+           "translation": {
+            "en": "Both washi and sessha are words for \"I\"."
+           }
+          },
+          {
+           "text": "この登場人物の性格は、語尾でわかります。",
+           "reading": "kono tōjō jinbutsu no seikaku wa, gobi de wakarimasu.",
+           "translation": {
+            "en": "You can tell this character's personality from their sentence endings."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 役割語?"
+         },
+         "answer": {
+          "en": "A way of talking that makes you picture a kind of person"
+         },
+         "wrong": [
+          {
+           "en": "The polite language of the workplace"
+          },
+          {
+           "en": "The standard Japanese taught at school"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which two parts of a sentence do most of the work in role language?"
+         },
+         "answer": {
+          "en": "The word for \"I\" and the sentence ending"
+         },
+         "wrong": [
+          {
+           "en": "The verb and the object"
+          },
+          {
+           "en": "The counters and the numbers"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who says 拙者は旅の者でござる?"
+         },
+         "answer": {
+          "en": "A samurai"
+         },
+         "wrong": [
+          {
+           "en": "A young lady"
+          },
+          {
+           "en": "An old professor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "real",
+       "title": {
+        "en": "Fiction is not real life"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Role language is a **stereotype**, not a record of how people talk. Older people in Tokyo today say 私 or 僕 or 俺 and end their sentences with だよ or ですね, like everyone else; they do not say わしは…じゃ. Rich young women do not say ですわ (a plain わ at the end, as in 帰るわ, is real casual speech; ですわ with わたくし is the fiction lady), and there have been no samurai for 150 years. Readers understand these voices because they have met them in many manga, anime and old films since they were children, not because they hear them in the street.\n\nFor you as a learner this means two things. First, learn to **recognise** each voice: it tells you who a character is meant to be, and sometimes the joke depends on it. Second, **do not use** these forms in real life. A learner who says ござる at the post office sounds like a person in costume; a learner who copies a tough guy sounds rude. In this course every voice comes with its everyday equivalent.\n\nNotice also who gets these voices: the main hero usually speaks plain standard Japanese, so that every reader can identify with them, and the special voices go to the people around them."
+         },
+         "examples": [
+          {
+           "text": "現実のお年寄りは「わし」とあまり言いません。",
+           "reading": "genjitsu no otoshiyori wa \"washi\" to amari iimasen.",
+           "translation": {
+            "en": "Real old people don't often say \"washi\"."
+           }
+          },
+          {
+           "text": "これは小説やアニメの話し方です。",
+           "reading": "kore wa shōsetsu ya anime no hanashikata desu.",
+           "translation": {
+            "en": "This is the way people talk in novels and anime."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The same voice can also be used on purpose against the image. A small girl who speaks like an old professor is funny because of the mismatch; a polite butler who suddenly talks like a tough guy surprises the reader. Writers play with role language all the time, and that only works because everyone knows the image.\n\nA useful word here is らしい: 博士らしい話し方 is \"a way of talking typical of a professor\". And っぽい means \"-ish, like\": お嬢様っぽい is \"lady-like\". Both come up when Japanese people talk about characters and their voices."
+         },
+         "examples": [
+          {
+           "text": "この口調は博士らしいですね。",
+           "reading": "kono kuchō wa hakase rashii desu ne.",
+           "translation": {
+            "en": "That tone is just like a professor's, isn't it?"
+           }
+          },
+          {
+           "text": "その言い方、ちょっとお嬢様っぽいよ。",
+           "reading": "sono iikata, chotto ojōsama ppoi yo.",
+           "translation": {
+            "en": "The way you said that sounds a bit like a rich young lady."
+           }
+          },
+          {
+           "text": "漫画やゲームの作品には、いろいろなキャラクターが出てきます。",
+           "reading": "manga ya gēmu no sakuhin ni wa, iroiro na kyarakutā ga dete kimasu.",
+           "translation": {
+            "en": "Many kinds of characters appear in manga and games."
+           }
+          },
+          {
+           "text": "話し方で、その人物の印象が変わります。",
+           "reading": "hanashikata de, sono jinbutsu no inshō ga kawarimasu.",
+           "translation": {
+            "en": "The way a character talks changes the impression they make."
+           }
+          },
+          {
+           "text": "一番の特徴は語尾です。",
+           "reading": "ichiban no tokuchō wa gobi desu.",
+           "translation": {
+            "en": "The main feature is the sentence ending."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Do most old people in Tokyo say わしは…じゃ?"
+         },
+         "answer": {
+          "en": "No, they talk like everyone else"
+         },
+         "wrong": [
+          {
+           "en": "Yes, all of them"
+          },
+          {
+           "en": "Yes, most of them do"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What should a learner do with role language?"
+         },
+         "answer": {
+          "en": "Recognise it, but not use it in real life"
+         },
+         "wrong": [
+          {
+           "en": "Use it to sound more natural"
+          },
+          {
+           "en": "Avoid manga that uses it"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "博士らしい話し方 means…"
+         },
+         "answer": {
+          "en": "a way of talking typical of a professor"
+         },
+         "wrong": [
+          {
+           "en": "a professor's lecture notes"
+          },
+          {
+           "en": "a professor who cannot talk"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "わしは",
+        "知って",
+        "おるんじゃ。"
+       ],
+       "reading": "washi wa shitte oru n ja.",
+       "translation": {
+        "en": "I know it, I do. (an old man, fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "これは",
+        "役割語の",
+        "例です。"
+       ],
+       "reading": "kore wa yakuwarigo no rei desu.",
+       "translation": {
+        "en": "This is an example of role language."
+       }
+      },
+      {
+       "tiles": [
+        "語尾で",
+        "人物の",
+        "性格が",
+        "わかります。"
+       ],
+       "reading": "gobi de jinbutsu no seikaku ga wakarimasu.",
+       "translation": {
+        "en": "You can tell a character's personality from the sentence endings."
+       }
+      },
+      {
+       "tiles": [
+        "現実の",
+        "話し方とは",
+        "ちがいます。"
+       ],
+       "reading": "genjitsu no hanashikata to wa chigaimasu.",
+       "translation": {
+        "en": "It is different from the way people really talk."
+       }
+      },
+      {
+       "tiles": [
+        "この口調は",
+        "博士らしい",
+        "ですね。"
+       ],
+       "reading": "kono kuchō wa hakase rashii desu ne.",
+       "translation": {
+        "en": "That tone is just like a professor's, isn't it?"
+       }
+      },
+      {
+       "tiles": [
+        "漫画の",
+        "中だけの",
+        "言い方です。"
+       ],
+       "reading": "manga no naka dake no iikata desu.",
+       "translation": {
+        "en": "It's a way of saying things that only exists in manga."
+       }
+      }
+     ],
+     "words": [
+      "役割語",
+      "話し方",
+      {
+       "word": "語尾",
+       "meaning": {
+        "en": "sentence ending"
+       }
+      },
+      "一人称",
+      "登場人物",
+      "人物",
+      "漫画",
+      "アニメ",
+      "小説",
+      "ゲーム",
+      "作品",
+      {
+       "word": "キャラクター",
+       "meaning": {
+        "en": "(fictional) character"
+       }
+      },
+      "現実",
+      "印象",
+      "特徴",
+      "口調",
+      "言い方",
+      "性格"
+     ]
+    },
+    {
+     "id": "yk-pronouns",
+     "title": {
+      "en": "Who says \"I\" and \"you\" how"
+     },
+     "grammar": [
+      "ja-grammar:n3-ni-taishite"
+     ],
+     "text": {
+      "title": "「あなた」と言わない国",
+      "body": "日本に来て三か月ほどたったころ、こんな失敗をしました。会社の先輩に「あなたは何を飲みますか」と聞いたら、先輩は少しびっくりした顔をしました。\nあとで友達が教えてくれました。日本では、知っている人にはあまり「あなた」と言いません。名前に「さん」をつけて、「山本さんは何を飲みますか」と聞くのが普通だそうです。\nアニメでは「貴様」や「おぬし」をよく聞きます。でも、それは物語の中の言葉です。今は、相手の名前をちゃんと覚えるようにしています。",
+      "translation": {
+       "en": "About three months after I came to Japan, I made this mistake. When I asked a senior colleague at work \"What will you (anata) drink?\", she looked a little surprised.\nLater a friend explained. In Japan people don't often say \"anata\" to someone they know. It's normal to use the name with san and ask \"What will Ms Yamamoto drink?\"\nIn anime I often hear \"kisama\" and \"onushi\". But those are words of stories. Now I make sure to remember people's names properly."
+      }
+     },
+     "notes": [
+      {
+       "id": "i",
+       "title": {
+        "en": "Many words for \"I\""
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese has many words for \"I\", and in fiction each one is a costume. In real life the choice already says something; fiction turns it up.\n\n- 私 (watashi): neutral, for everyone in polite speech. The safe choice for you.\n- わたくし: very polite. Real in formal speeches and business; in fiction the voice of a lady or a butler.\n- 僕 (boku): real, used by many boys and men in casual speech; it sounds gentle. In fiction: a polite boy, a quiet young man.\n- 俺 (ore): real, used by many men among friends; rough in polite places. In fiction: the confident hero or the tough guy.\n- あたし: real, a casual female form of わたし. In fiction: a lively girl or woman."
+         },
+         "examples": [
+          {
+           "text": "私は学生です。",
+           "reading": "watashi wa gakusei desu.",
+           "translation": {
+            "en": "I am a student. (neutral)"
+           }
+          },
+          {
+           "text": "わたくしが担当いたします。",
+           "reading": "watakushi ga tantō itashimasu.",
+           "translation": {
+            "en": "I will be in charge of this. (very polite)"
+           }
+          },
+          {
+           "text": "僕も行きたいな。",
+           "reading": "boku mo ikitai na.",
+           "translation": {
+            "en": "I want to go too. (a boy, gently)"
+           }
+          },
+          {
+           "text": "俺がやるよ。",
+           "reading": "ore ga yaru yo.",
+           "translation": {
+            "en": "I'll do it. (a man, casual)"
+           }
+          },
+          {
+           "text": "あたし、それ好き！",
+           "reading": "atashi, sore suki!",
+           "translation": {
+            "en": "I love that! (a girl, casual)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some words for \"I\" are almost fiction only:\n\n- わし: an old man, a professor, a village elder. (In western Japan many men, not only old ones, really say it as part of their dialect, but in fiction it simply means \"old\".)\n- 拙者 (sessha): a samurai or ninja. Literally \"the clumsy one\", a humble word of the past.\n- うち: many girls and women in Kansai and much of western Japan really say うち for \"I\", and today many young girls elsewhere do too; in fiction it usually marks a Kansai girl.\n- おら: a country boy or farmer in fiction; it comes from real rural speech in eastern Japan.\n- わらわ: a princess or queen; 余 (yo): a lord or king. Both fiction only, from period and fantasy stories.\n\nLearners often ask which one to use. Use 私 in polite speech; men may use 僕 or 俺 with friends, women あたし or 私. Leave わし, 拙者 and おら to the characters."
+         },
+         "examples": [
+          {
+           "text": "わしはもう年じゃ。",
+           "reading": "washi wa mō toshi ja.",
+           "translation": {
+            "en": "I'm getting old. (an old man, fiction)"
+           }
+          },
+          {
+           "text": "拙者がお供いたす。",
+           "reading": "sessha ga otomo itasu.",
+           "translation": {
+            "en": "I shall go with you. (a samurai, fiction)"
+           }
+          },
+          {
+           "text": "おらの村さ、来てけろ。",
+           "reading": "ora no mura sa, kite kero.",
+           "translation": {
+            "en": "Come to my village. (a country boy, fiction)"
+           }
+          },
+          {
+           "text": "自分のことを何と呼ぶかで、その人の印象が変わります。",
+           "reading": "jibun no koto o nan to yobu ka de, sono hito no inshō ga kawarimasu.",
+           "translation": {
+            "en": "What a person calls themselves changes the impression they make."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word for \"I\" is the safe choice for a learner in polite speech?"
+         },
+         "answer": {
+          "en": "私"
+         },
+         "wrong": [
+          {
+           "en": "わし"
+          },
+          {
+           "en": "拙者"
+          },
+          {
+           "en": "おら"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who says 拙者 in fiction?"
+         },
+         "answer": {
+          "en": "A samurai or ninja"
+         },
+         "wrong": [
+          {
+           "en": "A Kansai girl"
+          },
+          {
+           "en": "A butler"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Is 俺 fiction only?"
+         },
+         "answer": {
+          "en": "No, many men use it among friends"
+         },
+         "wrong": [
+          {
+           "en": "Yes, only tough guys in manga"
+          },
+          {
+           "en": "Yes, only old men"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "you",
+       "title": {
+        "en": "Words for \"you\": from noble to rude"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Words for \"you\" (二人称, nininshō) are even more loaded. In real conversation Japanese people avoid \"you\" and use the name: 田中さんは行きますか, not あなたは行きますか. Fiction is full of \"you\" words, because they show at once who is above whom.\n\n- あなた: polite on paper, but to a person you know it can sound cold. Some wives call their husband あなた. A learner should use the person's name instead.\n- あなた様 (anata-sama): very respectful \"you\"; a butler, a servant, or a formal letter. Today it sounds theatrical: real shop and hotel staff say お客様.\n- そなた: archaic and noble; a princess, queen or lord to someone below. (A lord speaking to his retainers more often says そち or その方, sonohō.)\n- おぬし: archaic, an old master or samurai to an equal or someone below.\n- お前 (omae): real, rough and familiar: men among close friends, parents to children. Rude to strangers and to anyone above you.\n- あんた: a casual form of あなた; friendly or sharp, depending on the tone."
+         },
+         "examples": [
+          {
+           "text": "日本語には二人称がたくさんあります。",
+           "reading": "nihongo ni wa nininshō ga takusan arimasu.",
+           "translation": {
+            "en": "Japanese has many words for \"you\"."
+           }
+          },
+          {
+           "text": "田中さんは、明日来ますか。",
+           "reading": "tanaka-san wa, ashita kimasu ka.",
+           "translation": {
+            "en": "Are you coming tomorrow, Mr Tanaka? (real life: use the name)"
+           }
+          },
+          {
+           "text": "あなた様のお名前は？",
+           "reading": "anata-sama no onamae wa?",
+           "translation": {
+            "en": "And your name, sir? (a butler, very respectful)"
+           }
+          },
+          {
+           "text": "そなたの名は何と申す。",
+           "reading": "sonata no na wa nan to mōsu.",
+           "translation": {
+            "en": "What is your name? (a lord, archaic)"
+           }
+          },
+          {
+           "text": "おぬし、なかなかやるのう。",
+           "reading": "onushi, nakanaka yaru nō.",
+           "translation": {
+            "en": "You're not bad at all. (an old master, fiction)"
+           }
+          },
+          {
+           "text": "お前も来るか？",
+           "reading": "omae mo kuru ka?",
+           "translation": {
+            "en": "Are you coming too? (a man to a close friend; rough)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Then come the rude ones. **Do not use these**: they start fights.\n\n- 貴様 (kisama): written with \"noble\" and \"sir\", it was once respectful, but today it is an angry, insulting \"you\", the word of a villain or a furious soldier.\n- てめえ (temē): from 手前; very rough and insulting, the tough guy's \"you\" (more in the tough-guy unit).\n\nThe way a character addresses others (呼び方) tells you their relationship. A hero who says 貴様 to the villain is angry; a villain who says あなた様 with a smile is being ironic. Toward people above you (目上の人に対して) real speakers use a title or the name with さん, never these words."
+         },
+         "examples": [
+          {
+           "text": "貴様、何者だ！",
+           "reading": "kisama, nanimono da!",
+           "translation": {
+            "en": "Who the hell are you?! (rude, a furious hero or villain)"
+           }
+          },
+          {
+           "text": "目上の人に対しては、名前に「さん」をつけて呼びます。",
+           "reading": "meue no hito ni taishite wa, namae ni \"san\" o tsukete yobimasu.",
+           "translation": {
+            "en": "Toward people above you, you call them by name with san."
+           }
+          },
+          {
+           "text": "相手との関係は、呼び方でわかります。",
+           "reading": "aite to no kankei wa, yobikata de wakarimasu.",
+           "translation": {
+            "en": "You can tell the relationship with the other person from the way they address them."
+           }
+          },
+          {
+           "text": "友達に対しても、「てめえ」はとても乱暴な言葉です。",
+           "reading": "tomodachi ni taishite mo, \"temē\" wa totemo ranbō na kotoba desu.",
+           "translation": {
+            "en": "Even to a friend, temē is a very rough word."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do Japanese people usually say \"you\" to someone they know?"
+         },
+         "answer": {
+          "en": "They use the person's name"
+         },
+         "wrong": [
+          {
+           "en": "あなた"
+          },
+          {
+           "en": "貴様"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 貴様 sound like today?"
+         },
+         "answer": {
+          "en": "Angry and insulting"
+         },
+         "wrong": [
+          {
+           "en": "Very respectful"
+          },
+          {
+           "en": "Cute"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who might say そなた?"
+         },
+         "answer": {
+          "en": "A lord or princess in a historical story"
+         },
+         "wrong": [
+          {
+           "en": "A tough schoolboy"
+          },
+          {
+           "en": "A shop assistant"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "あなた様 is…"
+         },
+         "answer": {
+          "en": "a very respectful \"you\""
+         },
+         "wrong": [
+          {
+           "en": "a rude \"you\""
+          },
+          {
+           "en": "a word for \"I\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "私は",
+        "学生",
+        "です。"
+       ],
+       "reading": "watashi wa gakusei desu.",
+       "translation": {
+        "en": "I am a student."
+       }
+      },
+      {
+       "tiles": [
+        "俺が",
+        "やるよ。"
+       ],
+       "reading": "ore ga yaru yo.",
+       "translation": {
+        "en": "I'll do it. (a man, casual)"
+       }
+      },
+      {
+       "tiles": [
+        "田中さんは、",
+        "明日",
+        "来ますか。"
+       ],
+       "reading": "tanaka-san wa, ashita kimasu ka.",
+       "translation": {
+        "en": "Are you coming tomorrow, Mr Tanaka?"
+       }
+      },
+      {
+       "tiles": [
+        "おぬし、",
+        "なかなか",
+        "やるのう。"
+       ],
+       "reading": "onushi, nakanaka yaru nō.",
+       "translation": {
+        "en": "You're not bad at all. (an old master, fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "目上の人に",
+        "対しては",
+        "名前か",
+        "役職で",
+        "呼びます。"
+       ],
+       "reading": "meue no hito ni taishite wa namae ka yakushoku de yobimasu.",
+       "translation": {
+        "en": "Toward people above you, you use their name or their job title."
+       }
+      },
+      {
+       "tiles": [
+        "その",
+        "呼び方は",
+        "失礼です。"
+       ],
+       "reading": "sono yobikata wa shitsurei desu.",
+       "translation": {
+        "en": "That way of addressing someone is rude."
+       }
+      }
+     ],
+     "words": [
+      "二人称",
+      "私|わたくし",
+      "あたし",
+      "僕|ぼく",
+      "俺",
+      {
+       "word": "わし",
+       "key": "j:2015370"
+      },
+      "拙者",
+      "おら",
+      "あなた",
+      "あなた様",
+      {
+       "word": "そなた",
+       "key": "j:2869001",
+       "meaning": {
+        "en": "you (archaic)"
+       }
+      },
+      "おぬし",
+      "貴様",
+      "呼び方",
+      "目上",
+      {
+       "word": "相手",
+       "meaning": {
+        "en": "the other person"
+       }
+      },
+      "お前",
+      "失礼"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yk-voices",
+   "level": null,
+   "title": {
+    "en": "Voices"
+   },
+   "units": [
+    {
+     "id": "yk-hakase",
+     "title": {
+      "en": "The old professor"
+     },
+     "grammar": [
+      "ja-grammar:n5-teiru"
+     ],
+     "text": {
+      "title": "博士の発明",
+      "body": "少年「博士、こんにちは！　何をしているんですか。」\n博士「おお、来たか。わしは今、新しい発明の実験をしておるんじゃ。」\n少年「すごい！　それは何ですか。」\n博士「時間をもどす機械じゃよ。じゃが、まだ一分しかもどらんのう。」\n少年「一分だけですか。」\n博士「そうじゃ。じゃが、わすれ物をしたときには、とても役に立つぞ。」\n少年「博士、それなら、ぼくの宿題をやってくれる機械を作ってください！」\n博士「わっはっは。それは自分でやるんじゃな。」",
+      "translation": {
+       "en": "Boy: Hello, Professor! What are you doing?\nProfessor: Oh, it's you. I'm testing a new invention right now.\nBoy: Wow! What is it?\nProfessor: A machine that turns back time. But it only goes back one minute so far.\nBoy: Only one minute?\nProfessor: That's right. But when you've forgotten something, it's very handy!\nBoy: Then, Professor, please make a machine that does my homework for me!\nProfessor: Ha ha ha! That you'll have to do yourself."
+      }
+     },
+     "notes": [
+      {
+       "id": "hakase",
+       "title": {
+        "en": "わしは博士じゃ: the old man's voice"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The best-known role language is the voice of the old man: the professor in his laboratory, the village elder, the old master who teaches the hero. Japanese researchers call it 老人語 (rōjingo, \"old people's speech\") or 博士語 (hakasego, \"professor speech\"). It took shape in plays and books of the Edo period, more than 200 years ago, and it has hardly changed since.\n\nIts marks are easy to spot:\n\n- わし for \"I\".\n- じゃ in place of だ: そうじゃ for そうだ, 博士じゃ for 博士だ.\n- おる in place of いる, and 〜ておる for 〜ている.\n- ぬ for the negative, and ん: 知らぬ, 知らん for 知らない. (知らん and わからん are also normal casual speech in Kansai and much of western Japan, and many men elsewhere say them; what sounds old is ぬ, or ん together with わし, じゃ and のう.)\n- のう at the end, a slow, thoughtful ね."
+         },
+         "examples": [
+          {
+           "text": "わしは博士じゃ。",
+           "reading": "washi wa hakase ja.",
+           "translation": {
+            "en": "I am the professor. (fiction)"
+           }
+          },
+          {
+           "text": "ここに若者がおる。",
+           "reading": "koko ni wakamono ga oru.",
+           "translation": {
+            "en": "There is a young person here. (fiction)"
+           }
+          },
+          {
+           "text": "博士は研究所で実験をしておる。",
+           "reading": "hakase wa kenkyūjo de jikken o shite oru.",
+           "translation": {
+            "en": "The professor is doing an experiment in his laboratory. (fiction)"
+           }
+          },
+          {
+           "text": "そんなことは知らん。",
+           "reading": "sonna koto wa shiran.",
+           "translation": {
+            "en": "I know nothing of that. (an old man)"
+           }
+          },
+          {
+           "text": "今日は寒いのう。",
+           "reading": "kyō wa samui nō.",
+           "translation": {
+            "en": "Cold today, isn't it. (an old man, fiction)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Each form has an everyday partner. Learn the pairs: you will read the left side, and say the right side.\n\n- わしは博士じゃ → 私は博士です / 僕は博士だ\n- 〜しておる → 〜している\n- 知らん → 知らない (知らん itself is real casual speech, especially in western Japan; it is the bundle with わし and じゃ that makes the old man)\n- 寒いのう → 寒いね\n\nNotice ておる. You already know 〜ている for an action in progress or a state. The old man simply uses おる for いる. Careful: the polite form おります is very much alive in real Japanese. お待ちしております (\"we are waiting for you\") is humble business language you hear every day. What marks the old man is plain おる with わし and じゃ, not おります."
+         },
+         "examples": [
+          {
+           "text": "博士は発明をしている。",
+           "reading": "hakase wa hatsumei o shite iru.",
+           "translation": {
+            "en": "The professor is working on an invention. (everyday)"
+           }
+          },
+          {
+           "text": "お待ちしております。",
+           "reading": "omachi shite orimasu.",
+           "translation": {
+            "en": "We look forward to seeing you. (real, polite)"
+           }
+          },
+          {
+           "text": "物知りの老人が、孫に話しておる。",
+           "reading": "monoshiri no rōjin ga, mago ni hanashite oru.",
+           "translation": {
+            "en": "A wise old man is talking to his grandson. (fiction)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which ending does the old professor use in place of だ?"
+         },
+         "answer": {
+          "en": "じゃ"
+         },
+         "wrong": [
+          {
+           "en": "ぜ"
+          },
+          {
+           "en": "わ"
+          },
+          {
+           "en": "ござる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the everyday form of 知っておる?"
+         },
+         "answer": {
+          "en": "知っている"
+         },
+         "wrong": [
+          {
+           "en": "知っておりますわ"
+          },
+          {
+           "en": "知ってござる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Is お待ちしております fiction only?"
+         },
+         "answer": {
+          "en": "No, it is real polite business language"
+         },
+         "wrong": [
+          {
+           "en": "Yes, only old men say it"
+          },
+          {
+           "en": "Yes, only samurai say it"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "why",
+       "title": {
+        "en": "Where the old man is found, and why it works"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In fiction the old voice belongs to people who know a lot: the scientist who explains the strange machine, the old master in the mountains, the wise elder who tells the hero about the legend. The voice says \"old, wise, a little odd, kind under the surface\". It is so strong that a story can give it to a child genius or to an old tree that talks, and readers still hear an old professor.\n\nMany people in western Japan, young and old, really say じゃ, のう and 〜とる (Hiroshima, Okayama and others), and many men there say わし, because these are part of their dialects. The two sound alike for a reason: in the late Edo period, when Edo (today's Tokyo) took up its own eastern speech, conservative older people and scholars there kept the western (Kamigata) style, and plays and books turned that into the old man's voice. But the fiction voice is not today's western dialects; it is a fixed costume that everyone in Japan understands. To real older people, speak normally and politely; talking to a real older person in the old man's voice would be rude."
+         },
+         "examples": [
+          {
+           "text": "年寄りの博士には、知恵があります。",
+           "reading": "toshiyori no hakase ni wa, chie ga arimasu.",
+           "translation": {
+            "en": "The old professor has wisdom."
+           }
+          },
+          {
+           "text": "わしの若いころはのう…",
+           "reading": "washi no wakai koro wa nō…",
+           "translation": {
+            "en": "Back when I was young… (fiction)"
+           }
+          },
+          {
+           "text": "博士は白衣を着ていて、長いひげを生やしている。",
+           "reading": "hakase wa hakui o kite ite, nagai hige o hayashite iru.",
+           "translation": {
+            "en": "The professor wears a white coat and has a long beard."
+           }
+          },
+          {
+           "text": "この村の長老は、何でも知っておる。",
+           "reading": "kono mura no chōrō wa, nandemo shitte oru.",
+           "translation": {
+            "en": "The elder of this village knows everything. (fiction)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Check yourself. In each pair, the first line is the old man of fiction and the second is what a real person, young or old, would say. Read the first, say the second."
+         },
+         "examples": [
+          {
+           "text": "わしにはわからんのう。",
+           "reading": "washi ni wa wakaran nō.",
+           "translation": {
+            "en": "I can't make sense of it. (fiction)"
+           }
+          },
+          {
+           "text": "私にはよくわからないな。",
+           "reading": "watashi ni wa yoku wakaranai na.",
+           "translation": {
+            "en": "I don't understand it. (everyday)"
+           }
+          },
+          {
+           "text": "ここにおるのは誰じゃ。",
+           "reading": "koko ni oru no wa dare ja.",
+           "translation": {
+            "en": "Who is it that's here? (fiction)"
+           }
+          },
+          {
+           "text": "ここにいるのは誰？",
+           "reading": "koko ni iru no wa dare?",
+           "translation": {
+            "en": "Who's here? (everyday)"
+           }
+          },
+          {
+           "text": "博士は今、寝ておる。",
+           "reading": "hakase wa ima, nete oru.",
+           "translation": {
+            "en": "The professor is asleep now. (fiction)"
+           }
+          },
+          {
+           "text": "博士は今、寝ています。",
+           "reading": "hakase wa ima, nete imasu.",
+           "translation": {
+            "en": "The professor is asleep now. (everyday)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does the old man's voice usually suggest about a character?"
+         },
+         "answer": {
+          "en": "Old, wise and a little odd"
+         },
+         "wrong": [
+          {
+           "en": "Young and rude"
+          },
+          {
+           "en": "Rich and elegant"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How should you talk to a real older person?"
+         },
+         "answer": {
+          "en": "Normally and politely"
+         },
+         "wrong": [
+          {
+           "en": "In the old man's voice, to be friendly"
+          },
+          {
+           "en": "With ござる"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "わしは",
+        "博士",
+        "じゃ。"
+       ],
+       "reading": "washi wa hakase ja.",
+       "translation": {
+        "en": "I am the professor. (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "博士は",
+        "研究所で",
+        "実験を",
+        "しておる。"
+       ],
+       "reading": "hakase wa kenkyūjo de jikken o shite oru.",
+       "translation": {
+        "en": "The professor is doing an experiment in his laboratory. (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "博士は",
+        "研究所で",
+        "実験を",
+        "している。"
+       ],
+       "reading": "hakase wa kenkyūjo de jikken o shite iru.",
+       "translation": {
+        "en": "The professor is doing an experiment in his laboratory. (everyday)"
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "寒いのう。"
+       ],
+       "reading": "kyō wa samui nō.",
+       "translation": {
+        "en": "Cold today, isn't it. (an old man, fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "お待ち",
+        "しております。"
+       ],
+       "reading": "omachi shite orimasu.",
+       "translation": {
+        "en": "We look forward to seeing you. (real, polite)"
+       }
+      },
+      {
+       "tiles": [
+        "そんな",
+        "ことは",
+        "知らん。"
+       ],
+       "reading": "sonna koto wa shiran.",
+       "translation": {
+        "en": "I know nothing of that. (an old man)"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "博士|はかせ",
+       "meaning": {
+        "en": "professor; learned person"
+       }
+      },
+      "老人",
+      {
+       "word": "年寄り",
+       "meaning": {
+        "en": "old person (blunt; polite: お年寄り)"
+       }
+      },
+      "長老",
+      "研究所",
+      "実験",
+      "発明",
+      {
+       "word": "白衣|はくい",
+       "meaning": {
+        "en": "white coat (lab coat)"
+       }
+      },
+      {
+       "word": "ひげ",
+       "key": "j:1601810"
+      },
+      "物知り",
+      "知恵",
+      "孫",
+      "若者",
+      "居る|おる",
+      "村"
+     ]
+    },
+    {
+     "id": "yk-ojousama",
+     "title": {
+      "en": "The young lady and the butler"
+     },
+     "grammar": [
+      "ja-grammar:n4-o-ninaru-o-suru"
+     ],
+     "text": {
+      "title": "お嬢様と執事の朝",
+      "body": "朝七時、大きな屋敷の食堂。\n執事「おはようございます、お嬢様。本日の紅茶でございます。」\nお嬢様「ありがとう。今日の予定は何ですの？」\n執事「十時にピアノのレッスン、午後はお友達がいらっしゃいます。」\nお嬢様「まあ、楽しみですわ。でも、わたくし、たまには庶民のコンビニにも行ってみたいですわ。」\n執事「かしこまりました。では、旦那様には内緒でお連れいたします。」\nお嬢様「さすがですわね。」",
+      "translation": {
+       "en": "Seven in the morning, the dining room of a big mansion.\nButler: Good morning, miss. Here is today's tea.\nLady: Thank you. What is on today's schedule?\nButler: A piano lesson at ten, and in the afternoon your friends are coming.\nLady: Oh, I'm looking forward to it. But now and then I would like to go to one of those convenience stores of the common folk, too.\nButler: Certainly. Then I shall take you there without telling the master.\nLady: You never fail me."
+      }
+     },
+     "notes": [
+      {
+       "id": "lady",
+       "title": {
+        "en": "ごきげんよう: the young lady"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The お嬢様 (ojōsama) of manga and anime is the daughter of a very rich family. She lives in a big house, drinks black tea, and sometimes laughs おほほ behind her hand. Her speech, お嬢様言葉, is built from a few pieces:\n\n- わたくし for \"I\".\n- 〜ですわ, 〜ますわ: a soft わ after です or ます.\n- 〜ですの, 〜ますの: a gentle の, often for questions or explanations.\n- 〜でございますわ: very formal and very soft at once.\n- ごきげんよう for both hello and goodbye."
+         },
+         "examples": [
+          {
+           "text": "ごきげんよう、みなさま。",
+           "reading": "gokigen'yō, minasama.",
+           "translation": {
+            "en": "Good day, everyone. (a lady, fiction)"
+           }
+          },
+          {
+           "text": "わたくし、紅茶が好きですわ。",
+           "reading": "watakushi, kōcha ga suki desu wa.",
+           "translation": {
+            "en": "I do like black tea. (fiction)"
+           }
+          },
+          {
+           "text": "どちらへいらっしゃいますの？",
+           "reading": "dochira e irasshaimasu no?",
+           "translation": {
+            "en": "And where are you going? (fiction)"
+           }
+          },
+          {
+           "text": "こちらがわたくしの屋敷でございますわ。",
+           "reading": "kochira ga watakushi no yashiki de gozaimasu wa.",
+           "translation": {
+            "en": "This is my family's residence. (fiction)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Endings like 〜てよ and 〜だわ were the fashion of schoolgirls in Tokyo in the late 19th century, and later books gave them to elegant rich girls. Today the full お嬢様 voice is fiction. Many women, especially older ones, still use a soft わ or のよ in casual speech (いいわね, そうなのよ), and some private girls' schools are known for greeting each other with ごきげんよう; it is ですわ, ですの and ごきげんよう all day that is fiction.\n\nEveryday equivalents: 好きですわ → 好きです; いらっしゃいますの？ → いらっしゃいますか / どこに行くの？; わたくし → 私. Do not confuse this with the わ of Kansai speech, which men use too and which sounds quite different.\n\nFiction also gives many adult women endings like 〜わよ, 〜のよ and 〜かしら, especially in translated novels and dubbed foreign films. Younger women today use them much less; everyday casual speech is 〜よ, 〜の, 〜かな: 行くわよ → 行くよ, そうかしら → そうかな.\n\nIn stories the lady is often 上品 (elegant) and a little proud; she may call ordinary people 庶民 (\"the common folk\"), which is played for laughs. Her male counterpart is the 坊ちゃん, the rich young master (the word often teases a naive rich boy). A comic older relative of hers is the rich madam who says 〜ざます, fiction too."
+         },
+         "examples": [
+          {
+           "text": "あの令嬢は、とても上品で優雅だ。",
+           "reading": "ano reijō wa, totemo jōhin de yūga da.",
+           "translation": {
+            "en": "That young lady is very refined and graceful."
+           }
+          },
+          {
+           "text": "庶民の食べ物も、おいしいですわね。",
+           "reading": "shomin no tabemono mo, oishii desu wa ne.",
+           "translation": {
+            "en": "The food of the common folk is delicious too, isn't it. (a lady, fiction)"
+           }
+          },
+          {
+           "text": "お金持ちの坊ちゃんが、パーティーに来た。",
+           "reading": "okanemochi no botchan ga, pātī ni kita.",
+           "translation": {
+            "en": "The rich young master came to the party."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which ending belongs to the young lady?"
+         },
+         "answer": {
+          "en": "〜ですわ"
+         },
+         "wrong": [
+          {
+           "en": "〜じゃ"
+          },
+          {
+           "en": "〜でござる"
+          },
+          {
+           "en": "〜だぜ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ごきげんよう mean in her speech?"
+         },
+         "answer": {
+          "en": "Both hello and goodbye"
+         },
+         "wrong": [
+          {
+           "en": "Only thank you"
+          },
+          {
+           "en": "Only good night"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the everyday form of 紅茶が好きですわ?"
+         },
+         "answer": {
+          "en": "紅茶が好きです"
+         },
+         "wrong": [
+          {
+           "en": "紅茶が好きでござる"
+          },
+          {
+           "en": "紅茶が好きじゃ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "butler",
+       "title": {
+        "en": "かしこまりました: the butler"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Next to the lady stands the 執事 (shitsuji, butler), in a black suit, perfectly calm. He calls her お嬢様 and the master 旦那様, calls himself わたくし, and ends nearly everything with 〜でございます. When he receives an order he says かしこまりました.\n\nThe butler is an interesting case, because his Japanese is very close to real speech. でございます is the most formal form of です, and you hear it in department stores, hotels and on the phone with a company. お〜になる (respectful) and お〜する (humble) are real 敬語 too: the butler uses お帰りになる for the lady's actions and お持ちする (more humbly, お持ちいたす) for his own."
+         },
+         "examples": [
+          {
+           "text": "お嬢様、お帰りなさいませ。",
+           "reading": "ojōsama, okaerinasaimase.",
+           "translation": {
+            "en": "Welcome home, miss."
+           }
+          },
+          {
+           "text": "旦那様は、もうお帰りになりました。",
+           "reading": "danna-sama wa, mō okaeri ni narimashita.",
+           "translation": {
+            "en": "The master has already come home."
+           }
+          },
+          {
+           "text": "紅茶をお持ちいたします。",
+           "reading": "kōcha o omochi itashimasu.",
+           "translation": {
+            "en": "I will bring you some tea."
+           }
+          },
+          {
+           "text": "かしこまりました。",
+           "reading": "kashikomarimashita.",
+           "translation": {
+            "en": "Certainly. (I understand and will do it.)"
+           }
+          },
+          {
+           "text": "本日のお食事でございます。",
+           "reading": "honjitsu no oshokuji de gozaimasu.",
+           "translation": {
+            "en": "Here is today's meal."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "So which part is fiction? The house, the suit and the absolute calm, mostly. Real butlers are rare in Japan (the closest most people get is a 執事喫茶, a butler café whose staff play exactly this role); the 執事 is a figure from European stories that Japanese fiction loves. His language, though, is the one voice in this course you may borrow: でございます, かしこまりました and お〜する are what hotel staff and shop staff really say (borrow those, not お嬢様 and 旦那様 as forms of address).\n\nAs a customer you need not speak like this. です・ます is enough; staff will speak to you this way. But if you work in a Japanese shop or hotel, the butler's phrases are exactly what you will learn."
+         },
+         "examples": [
+          {
+           "text": "執事の言葉は、本物の敬語です。",
+           "reading": "shitsuji no kotoba wa, honmono no keigo desu.",
+           "translation": {
+            "en": "The butler's words are real keigo."
+           }
+          },
+          {
+           "text": "召し上がりますか。",
+           "reading": "meshiagarimasu ka.",
+           "translation": {
+            "en": "Would you like to eat? (respectful)"
+           }
+          },
+          {
+           "text": "執事はいつも丁寧に話す。",
+           "reading": "shitsuji wa itsumo teinei ni hanasu.",
+           "translation": {
+            "en": "The butler always speaks politely."
+           }
+          },
+          {
+           "text": "ホテルの人も「かしこまりました」と言います。",
+           "reading": "hoteru no hito mo \"kashikomarimashita\" to iimasu.",
+           "translation": {
+            "en": "Hotel staff say \"kashikomarimashita\" too."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which part of the butler's speech is real Japanese you may use at work?"
+         },
+         "answer": {
+          "en": "でございます and かしこまりました"
+         },
+         "wrong": [
+          {
+           "en": "ですわ and ごきげんよう"
+          },
+          {
+           "en": "でござる and かたじけない"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How does the butler talk about the lady coming home?"
+         },
+         "answer": {
+          "en": "お帰りになりました"
+         },
+         "wrong": [
+          {
+           "en": "お帰りしました"
+          },
+          {
+           "en": "帰ったぜ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does the butler call the master of the house?"
+         },
+         "answer": {
+          "en": "旦那様"
+         },
+         "wrong": [
+          {
+           "en": "貴様"
+          },
+          {
+           "en": "おぬし"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ごきげんよう、",
+        "みなさま。"
+       ],
+       "reading": "gokigen'yō, minasama.",
+       "translation": {
+        "en": "Good day, everyone. (a lady, fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "わたくし、",
+        "紅茶が",
+        "好きですわ。"
+       ],
+       "reading": "watakushi, kōcha ga suki desu wa.",
+       "translation": {
+        "en": "I do like black tea. (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "私は",
+        "紅茶が",
+        "好きです。"
+       ],
+       "reading": "watashi wa kōcha ga suki desu.",
+       "translation": {
+        "en": "I like black tea. (everyday)"
+       }
+      },
+      {
+       "tiles": [
+        "旦那様は",
+        "もう",
+        "お帰りに",
+        "なりました。"
+       ],
+       "reading": "danna-sama wa mō okaeri ni narimashita.",
+       "translation": {
+        "en": "The master has already come home."
+       }
+      },
+      {
+       "tiles": [
+        "紅茶を",
+        "お持ち",
+        "いたします。"
+       ],
+       "reading": "kōcha o omochi itashimasu.",
+       "translation": {
+        "en": "I will bring you some tea."
+       }
+      },
+      {
+       "tiles": [
+        "本日の",
+        "お食事で",
+        "ございます。"
+       ],
+       "reading": "honjitsu no oshokuji de gozaimasu.",
+       "translation": {
+        "en": "Here is today's meal."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "お嬢様",
+       "meaning": {
+        "en": "young lady (of a rich family)"
+       }
+      },
+      {
+       "word": "令嬢",
+       "meaning": {
+        "en": "young lady of a good family"
+       }
+      },
+      "坊ちゃん",
+      "お金持ち|おかねもち",
+      "執事",
+      {
+       "word": "旦那様",
+       "meaning": {
+        "en": "master (of the house)"
+       }
+      },
+      {
+       "word": "ごきげんよう",
+       "meaning": {
+        "en": "good day; farewell (elegant)"
+       }
+      },
+      "上品",
+      "優雅",
+      "屋敷",
+      "紅茶",
+      "庶民",
+      {
+       "word": "召し上がる",
+       "meaning": {
+        "en": "to eat, to drink (respectful)"
+       }
+      },
+      "丁寧",
+      "敬語"
+     ]
+    },
+    {
+     "id": "yk-bushi",
+     "title": {
+      "en": "Samurai and ninja"
+     },
+     "grammar": [
+      "ja-grammar:n3-kenjougo"
+     ],
+     "text": {
+      "title": "時代劇が好きな友達",
+      "body": "友達の健は時代劇が大好きです。週末はいつも古い侍の映画を見ています。\nこの前、わたしが健にペンを貸したら、健は頭を下げて「かたじけない」と言いました。わたしが笑うと、「拙者、ペンをわすれたでござる」とつづけました。\nもちろん、これは冗談です。健も会社では「ありがとうございます」と言います。でも、時代劇を見ていると、昔の言葉と今の言葉のつながりがわかって、おもしろいそうです。たとえば、「ございます」は「ござる」から来ているのです。",
+      "translation": {
+       "en": "My friend Ken loves period dramas. Every weekend he watches old samurai films.\nThe other day, when I lent Ken a pen, he bowed and said \"katajikenai\". When I laughed, he went on: \"This humble one forgot his pen, he did.\"\nOf course, it's a joke. At work Ken says \"arigatō gozaimasu\" too. But he says that watching period dramas is interesting because you see how old words and today's words are linked. For example, \"gozaimasu\" comes from \"gozaru\"."
+      }
+     },
+     "notes": [
+      {
+       "id": "samurai",
+       "title": {
+        "en": "拙者は侍でござる"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The samurai voice, 武士言葉 (bushi kotoba), goes back to real speech of the Edo period: samurai used でござる and similar forms on formal occasions. Kabuki, storytellers (講談, kōdan), period novels and later films and TV fixed it as a costume; today you know it from 時代劇 (jidaigeki), period dramas set in the Edo period. In manga and games it is used by samurai, wandering swordsmen (浪人, rōnin), ninja, and sometimes by a modern character who just loves the old style.\n\n- 拙者 (sessha) for \"I\": humble, \"this clumsy one\".\n- 〜でござる in place of です, and 〜でござるか for questions. ござる alone means ある or いる (\"is, is located\"): 城は山の上にござる = 城は山の上にあります.\n- かたじけない for \"thank you\" (\"I am grateful, I don't deserve it\").\n- 参る (mairu) for \"to go, to come\", humble; いざ、参る！ is \"Here I come!\" before a fight.\n- 殿 (tono) or 殿様 for the lord."
+         },
+         "examples": [
+          {
+           "text": "拙者は侍でござる。",
+           "reading": "sessha wa samurai de gozaru.",
+           "translation": {
+            "en": "I am a samurai. (fiction)"
+           }
+          },
+          {
+           "text": "それは本当でござるか。",
+           "reading": "sore wa hontō de gozaru ka.",
+           "translation": {
+            "en": "Is that true? (fiction)"
+           }
+          },
+          {
+           "text": "かたじけない。",
+           "reading": "katajikenai.",
+           "translation": {
+            "en": "I am in your debt. (thank you; fiction)"
+           }
+          },
+          {
+           "text": "いざ、参る！",
+           "reading": "iza, mairu!",
+           "translation": {
+            "en": "Here I come! (fiction)"
+           }
+          },
+          {
+           "text": "殿様の城は、あの山の上にござる。",
+           "reading": "tonosama no shiro wa, ano yama no ue ni gozaru.",
+           "translation": {
+            "en": "The lord's castle is on top of that mountain. (fiction)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "What is real here? ござる is the ancestor of a word you use every day: ございます, as in ありがとうございます and おはようございます. 参る is alive too, as humble 謙譲語: 参ります (\"I will go\") is polite business Japanese. But plain ござる, 拙者 and かたじけない are of the past.\n\nEveryday pairs:\n\n- 拙者 → 私\n- 〜でござる → 〜です\n- 〜でござるか → 〜ですか\n- 〜にござる → 〜にあります\n- かたじけない → ありがとうございます\n- 参る (plain) → 行く; polite: 参ります"
+         },
+         "examples": [
+          {
+           "text": "明日、そちらに参ります。",
+           "reading": "ashita, sochira ni mairimasu.",
+           "translation": {
+            "en": "I will come to you tomorrow. (real, humble)"
+           }
+          },
+          {
+           "text": "ありがとうございます。",
+           "reading": "arigatō gozaimasu.",
+           "translation": {
+            "en": "Thank you. (everyday)"
+           }
+          },
+          {
+           "text": "拙者の刀は、主君からいただいたものでござる。",
+           "reading": "sessha no katana wa, shukun kara itadaita mono de gozaru.",
+           "translation": {
+            "en": "My sword is one I received from my lord. (fiction)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the everyday form of そうでござる?"
+         },
+         "answer": {
+          "en": "そうです"
+         },
+         "wrong": [
+          {
+           "en": "そうじゃ"
+          },
+          {
+           "en": "そうですわ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which real word comes from ござる?"
+         },
+         "answer": {
+          "en": "ございます"
+         },
+         "wrong": [
+          {
+           "en": "ごちそうさま"
+          },
+          {
+           "en": "ごきげんよう"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "かたじけない means…"
+         },
+         "answer": {
+          "en": "thank you, I'm in your debt"
+         },
+         "wrong": [
+          {
+           "en": "I'm sorry I'm late"
+          },
+          {
+           "en": "Here I come"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ninja",
+       "title": {
+        "en": "Ninja, retainers and the lord"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The ninja (忍者) of fiction talks like a samurai, often with ござる, and is quiet, loyal and quick. A comic ninja may add a sound of his own at the end of every line. Around the lord stand his retainers (家来, kerai), who answer an order with ははっ (a deep \"yes, my lord\") or 御意 (gyoi, \"as you wish\"). The lord says そち or その方 (sonohō) to them and speaks in short, plain commands: よい, 下がれ (\"you may go\").\n\nNone of this is for real life. If you want to sound respectful today, the real tools are です・ます, 尊敬語 and 謙譲語, not the castle voice. But you will meet it in every period drama, in many games set in old Japan, and in jokes: a friend who says かたじけない for a small favour is being playful."
+         },
+         "examples": [
+          {
+           "text": "忍者は、夜の城にしのびこんだ。",
+           "reading": "ninja wa, yoru no shiro ni shinobikonda.",
+           "translation": {
+            "en": "The ninja crept into the castle at night."
+           }
+          },
+          {
+           "text": "殿、ご命令を。",
+           "reading": "tono, gomeirei o.",
+           "translation": {
+            "en": "Your orders, my lord."
+           }
+          },
+          {
+           "text": "御意。",
+           "reading": "gyoi.",
+           "translation": {
+            "en": "As you wish, my lord."
+           }
+          },
+          {
+           "text": "家来たちは、殿様の前で頭を下げた。",
+           "reading": "keraitachi wa, tonosama no mae de atama o sageta.",
+           "translation": {
+            "en": "The retainers bowed before the lord."
+           }
+          },
+          {
+           "text": "その浪人は、どの主君にも仕えていない。",
+           "reading": "sono rōnin wa, dono shukun ni mo tsukaete inai.",
+           "translation": {
+            "en": "That rōnin serves no lord."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "One more thing: modern comic samurai and ninja put でござる after anything, even a plain past verb (わかったでござる, ペンをわすれたでござる); older speech would not. It is a joke form.\n\nTime to check yourself. In each pair below, the first line is the samurai voice, the second the everyday sentence you would say."
+         },
+         "examples": [
+          {
+           "text": "拙者が参ろう。",
+           "reading": "sessha ga mairō.",
+           "translation": {
+            "en": "I shall go. (fiction)"
+           }
+          },
+          {
+           "text": "私が行きます。",
+           "reading": "watashi ga ikimasu.",
+           "translation": {
+            "en": "I'll go. (everyday)"
+           }
+          },
+          {
+           "text": "おぬし、名は何と申す。",
+           "reading": "onushi, na wa nan to mōsu.",
+           "translation": {
+            "en": "You there, what is your name? (fiction)"
+           }
+          },
+          {
+           "text": "お名前は何ですか。",
+           "reading": "onamae wa nan desu ka.",
+           "translation": {
+            "en": "What is your name? (everyday)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A retainer answers his lord's order. What does he say?"
+         },
+         "answer": {
+          "en": "御意"
+         },
+         "wrong": [
+          {
+           "en": "ごきげんよう"
+          },
+          {
+           "en": "だぜ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your friend lends you a pen and you want to be playful. Which line is a joke?"
+         },
+         "answer": {
+          "en": "かたじけない！"
+         },
+         "wrong": [
+          {
+           "en": "ありがとう！"
+          },
+          {
+           "en": "ありがとうございます。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means a samurai without a lord?"
+         },
+         "answer": {
+          "en": "浪人"
+         },
+         "wrong": [
+          {
+           "en": "家来"
+          },
+          {
+           "en": "殿様"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "拙者は",
+        "侍で",
+        "ござる。"
+       ],
+       "reading": "sessha wa samurai de gozaru.",
+       "translation": {
+        "en": "I am a samurai. (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "私は",
+        "侍",
+        "です。"
+       ],
+       "reading": "watashi wa samurai desu.",
+       "translation": {
+        "en": "I am a samurai. (everyday)"
+       }
+      },
+      {
+       "tiles": [
+        "それは",
+        "本当で",
+        "ござるか。"
+       ],
+       "reading": "sore wa hontō de gozaru ka.",
+       "translation": {
+        "en": "Is that true? (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "明日、",
+        "そちらに",
+        "参ります。"
+       ],
+       "reading": "ashita, sochira ni mairimasu.",
+       "translation": {
+        "en": "I will come to you tomorrow. (real, humble)"
+       }
+      },
+      {
+       "tiles": [
+        "殿様の",
+        "城は",
+        "山の",
+        "上に",
+        "ござる。"
+       ],
+       "reading": "tonosama no shiro wa yama no ue ni gozaru.",
+       "translation": {
+        "en": "The lord's castle is on top of the mountain. (fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "時代劇では",
+        "武士が",
+        "刀を",
+        "持っています。"
+       ],
+       "reading": "jidaigeki de wa bushi ga katana o motte imasu.",
+       "translation": {
+        "en": "In period dramas the samurai carry swords."
+       }
+      }
+     ],
+     "words": [
+      "武士",
+      "侍",
+      "忍者",
+      "浪人",
+      "家来",
+      "殿様",
+      "主君",
+      "城",
+      "刀",
+      "時代劇",
+      "冗談",
+      {
+       "word": "ござる",
+       "meaning": {
+        "en": "to be (samurai style)"
+       }
+      },
+      "かたじけない",
+      {
+       "word": "参る",
+       "meaning": {
+        "en": "to go, to come (humble)"
+       }
+      },
+      {
+       "word": "御意",
+       "meaning": {
+        "en": "as you wish (to a lord)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "yk-tough",
+     "title": {
+      "en": "Tough guys"
+     },
+     "grammar": [
+      "ja-grammar:n3-mono-ka"
+     ],
+     "text": {
+      "title": "こわい先輩",
+      "body": "高校に入ったとき、二年生にこわい先輩がいました。髪が金色で、いつも「うるせえ」「知らねえよ」と乱暴な言葉を使っていました。みんな「漫画のヤンキーみたいだ」と言っていました。\nある雨の日、わたしは駅でかさをなくして困っていました。そこへその先輩が来て、「ほら、使えよ」と自分のかさをくれました。「先輩はどうするんですか」と聞くと、「おれは走るからいいんだよ」と言って、雨の中を走っていきました。\nそれから、言葉づかいだけで人を判断するのはやめようと思いました。",
+      "translation": {
+       "en": "When I started high school, there was a scary second-year student. His hair was dyed blond and he always used rough words like \"shut up\" and \"how should I know\". Everyone said \"He's like a delinquent in a manga.\"\nOne rainy day I had lost my umbrella and was stuck at the station. That senior came along and gave me his own umbrella: \"Here, use it.\" When I asked \"What will you do?\", he said \"I'll run, so it's fine\" and ran off into the rain.\nAfter that I decided to stop judging people only by the way they talk."
+      }
+     },
+     "notes": [
+      {
+       "id": "tough",
+       "title": {
+        "en": "おれは負けねえぜ: the tough guy"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The tough guy of manga is a delinquent schoolboy (不良, furyō; in slang ヤンキー), a gang boss, or a hot-blooded hero. His voice is rough on purpose. **Most words on this page are rude**: learn to recognise them, do not say them to anyone.\n\n- おれ for \"I\" (in itself normal for men among friends).\n- 〜だぜ, 〜ぜ: a strong, showing-off \"you know\".\n- ねえ for ない: 知らねえ for 知らない, 〜じゃねえ for 〜じゃない. The sounds ai and oi become ē: ない → ねえ, うるさい → うるせえ, すごい → すげえ.\n- 〜んだよ, 〜だろうが: pushing, impatient.\n- ぶっ… in front of a verb to make it violent: ぶっ飛ばす, \"knock flying\"."
+         },
+         "examples": [
+          {
+           "text": "おれは負けねえぜ。",
+           "reading": "ore wa makenē ze.",
+           "translation": {
+            "en": "I won't lose, you hear me?"
+           }
+          },
+          {
+           "text": "知らねえよ。",
+           "reading": "shiranē yo.",
+           "translation": {
+            "en": "How should I know? (rude)"
+           }
+          },
+          {
+           "text": "うるせえ！",
+           "reading": "urusē!",
+           "translation": {
+            "en": "Shut up! (rude)"
+           }
+          },
+          {
+           "text": "すげえな、おまえ。",
+           "reading": "sugē na, omae.",
+           "translation": {
+            "en": "You're amazing, man. (rough but friendly; おまえ is a rough \"you\" for close friends only)"
+           }
+          },
+          {
+           "text": "ふざけんじゃねえ！",
+           "reading": "fuzaken ja nē!",
+           "translation": {
+            "en": "Don't mess with me! (rude)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Then the fighting words. These are **insults**; in real life they start a fight or end a friendship.\n\n- てめえ: an angry \"you\" (from 手前).\n- 野郎 (yarō): \"guy\", but used as an insult: この野郎.\n- なめんな (from なめるな): \"don't look down on me\". なめる literally means to lick; here it means to treat someone as weak.\n- ぶっ飛ばすぞ: \"I'll knock you flying\".\n\nThe tough guy also has his own ranks: the 番長 (banchō, the boss of a school's delinquents; like the girl boss スケバン, an old-fashioned manga image today), the 兄貴 (aniki, \"big brother\", the leader his followers admire) and his 仲間 (nakama, friends, the gang). In many stories the rough exterior hides a loyal, kind heart: he shouts and 威張る (acts big), but he protects the weak."
+         },
+         "examples": [
+          {
+           "text": "てめえ、なめんなよ！",
+           "reading": "temē, namen na yo!",
+           "translation": {
+            "en": "You, don't you dare look down on me! (very rude)"
+           }
+          },
+          {
+           "text": "この野郎、ぶっ飛ばすぞ！",
+           "reading": "kono yarō, buttobasu zo!",
+           "translation": {
+            "en": "You bastard, I'll knock you flying! (very rude)"
+           }
+          },
+          {
+           "text": "兄貴、待ってください！",
+           "reading": "aniki, matte kudasai!",
+           "translation": {
+            "en": "Boss, wait for me!"
+           }
+          },
+          {
+           "text": "番長は仲間を大切にする。",
+           "reading": "banchō wa nakama o taisetsu ni suru.",
+           "translation": {
+            "en": "The gang boss takes care of his friends."
+           }
+          },
+          {
+           "text": "あの不良は、いつも威張っている。",
+           "reading": "ano furyō wa, itsumo ibatte iru.",
+           "translation": {
+            "en": "That delinquent always acts big."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the everyday form of 知らねえ?"
+         },
+         "answer": {
+          "en": "知らない"
+         },
+         "wrong": [
+          {
+           "en": "知らぬでござる"
+          },
+          {
+           "en": "知りませんわ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which of these is an insult?"
+         },
+         "answer": {
+          "en": "てめえ"
+         },
+         "wrong": [
+          {
+           "en": "おれ"
+          },
+          {
+           "en": "兄貴"
+          },
+          {
+           "en": "仲間"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does なめんな mean in a tough guy's line?"
+         },
+         "answer": {
+          "en": "Don't look down on me"
+         },
+         "wrong": [
+          {
+           "en": "Don't run away"
+          },
+          {
+           "en": "Don't eat that"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "real",
+       "title": {
+        "en": "Rough, casual and rude: where the line is"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Not everything rough is rude. Many young men use おれ, すげえ and 〜じゃん with close friends, and that is ordinary casual speech. The line is crossed with insults (てめえ, 野郎), threats (ぶっ飛ばす) and shouting (怒鳴る, to yell in anger). A tough guy in a story is 乱暴 (rough, violent); a real speaker who copies him sounds aggressive or silly.\n\nEveryday pairs for casual speech with friends:\n\n- 知らねえ → 知らない / 知らないよ\n- 〜じゃねえ → 〜じゃない\n- すげえ → すごい\n- 〜だぜ → 〜だよ\n- てめえ, この野郎 → (no equivalent: don't)"
+         },
+         "examples": [
+          {
+           "text": "すごいね。",
+           "reading": "sugoi ne.",
+           "translation": {
+            "en": "That's amazing. (everyday)"
+           }
+          },
+          {
+           "text": "それ、本当じゃないよ。",
+           "reading": "sore, hontō ja nai yo.",
+           "translation": {
+            "en": "That's not true. (everyday casual)"
+           }
+          },
+          {
+           "text": "喧嘩はやめなさい。",
+           "reading": "kenka wa yamenasai.",
+           "translation": {
+            "en": "Stop fighting."
+           }
+          },
+          {
+           "text": "店の人を怒鳴ってはいけません。",
+           "reading": "mise no hito o donatte wa ikemasen.",
+           "translation": {
+            "en": "You must not yell at shop staff."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "One pattern the tough guy loves is 〜もんか (〜ものか): \"as if I would\", \"no way\". 負けるもんか is \"I'm not going to lose!\". It is strong but not rude, and real speakers use it too, often to themselves: 泣くもんか, \"I won't cry\". Hero speeches in sports manga are full of it."
+         },
+         "examples": [
+          {
+           "text": "負けるもんか！",
+           "reading": "makeru mon ka!",
+           "translation": {
+            "en": "No way am I going to lose!"
+           }
+          },
+          {
+           "text": "あんなやつに頭を下げるもんか。",
+           "reading": "anna yatsu ni atama o sageru mon ka.",
+           "translation": {
+            "en": "As if I'd bow to a guy like that."
+           }
+          },
+          {
+           "text": "こわくなんかねえ。泣くもんか。",
+           "reading": "kowaku nanka nē. naku mon ka.",
+           "translation": {
+            "en": "I'm not scared. I won't cry."
+           }
+          },
+          {
+           "text": "乱暴な言葉は、強そうに聞こえるだけだ。",
+           "reading": "ranbō na kotoba wa, tsuyosō ni kikoeru dake da.",
+           "translation": {
+            "en": "Rough words just sound strong; that's all."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Is すげえ with a close friend an insult?"
+         },
+         "answer": {
+          "en": "No, it is rough casual speech"
+         },
+         "wrong": [
+          {
+           "en": "Yes, it is always an insult"
+          },
+          {
+           "en": "It is the samurai voice"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 負けるもんか mean?"
+         },
+         "answer": {
+          "en": "No way am I going to lose"
+         },
+         "wrong": [
+          {
+           "en": "I will surely lose"
+          },
+          {
+           "en": "Did I lose?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the everyday form of それは本当だぜ?"
+         },
+         "answer": {
+          "en": "それは本当だよ"
+         },
+         "wrong": [
+          {
+           "en": "それは本当でござる"
+          },
+          {
+           "en": "それは本当じゃ"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "おれは",
+        "負けねえ",
+        "ぜ。"
+       ],
+       "reading": "ore wa makenē ze.",
+       "translation": {
+        "en": "I won't lose, you hear me? (rough)"
+       }
+      },
+      {
+       "tiles": [
+        "私は",
+        "負けない",
+        "よ。"
+       ],
+       "reading": "watashi wa makenai yo.",
+       "translation": {
+        "en": "I won't lose. (everyday)"
+       }
+      },
+      {
+       "tiles": [
+        "負ける",
+        "もんか！"
+       ],
+       "reading": "makeru mon ka!",
+       "translation": {
+        "en": "No way am I going to lose!"
+       }
+      },
+      {
+       "tiles": [
+        "番長は",
+        "仲間を",
+        "大切に",
+        "する。"
+       ],
+       "reading": "banchō wa nakama o taisetsu ni suru.",
+       "translation": {
+        "en": "The gang boss takes care of his friends."
+       }
+      },
+      {
+       "tiles": [
+        "喧嘩は",
+        "やめなさい。"
+       ],
+       "reading": "kenka wa yamenasai.",
+       "translation": {
+        "en": "Stop fighting."
+       }
+      },
+      {
+       "tiles": [
+        "それ、",
+        "本当",
+        "じゃないよ。"
+       ],
+       "reading": "sore, hontō ja nai yo.",
+       "translation": {
+        "en": "That's not true. (everyday casual)"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "不良",
+       "meaning": {
+        "en": "delinquent"
+       }
+      },
+      "ヤンキー",
+      "番長",
+      {
+       "word": "兄貴",
+       "meaning": {
+        "en": "big brother; gang leader"
+       }
+      },
+      "仲間",
+      {
+       "word": "てめえ",
+       "meaning": {
+        "en": "you (very rude)"
+       }
+      },
+      {
+       "word": "野郎",
+       "meaning": {
+        "en": "bastard (rude); guy"
+       }
+      },
+      {
+       "word": "なめる",
+       "key": "j:1571320",
+       "meaning": {
+        "en": "to look down on; to lick"
+       }
+      },
+      "ぶっ飛ばす",
+      "威張る",
+      "喧嘩",
+      "怒鳴る",
+      {
+       "word": "乱暴",
+       "meaning": {
+        "en": "rough; violent"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yk-more",
+   "level": null,
+   "title": {
+    "en": "More voices and using them"
+   },
+   "units": [
+    {
+     "id": "yk-regional",
+     "title": {
+      "en": "Dialect as a role"
+     },
+     "grammar": [
+      "ja-grammar:n3-ni-yotte"
+     ],
+     "text": {
+      "title": "大阪から来た友達",
+      "body": "大学の寮で、大阪から来たさくらと同じ部屋になりました。さくらは関西弁で話します。最初の日、わたしが「よろしくお願いします」と言うと、さくらは「こっちこそ、よろしく！　うち、さくらっていうねん」と笑いました。\nアニメでは、関西弁のキャラクターはいつも面白い人です。だから、さくらもずっと冗談を言うと思っていました。でも、本当のさくらは静かで、まじめに勉強する人でした。「アニメの関西弁は、ちょっとちがうねん」とさくらは言います。\n今では、わたしも「ほんま？」と言うようになりました。",
+      "translation": {
+       "en": "At my university dormitory I ended up sharing a room with Sakura, who comes from Osaka. Sakura speaks Kansai-ben. On the first day, when I said \"Pleased to meet you\", she laughed and said, in Kansai style, \"Same here! I'm Sakura.\"\nIn anime, Kansai-ben characters are always the funny ones. So I thought Sakura would tell jokes all the time. But the real Sakura was quiet and studied hard. \"Anime Kansai-ben is a bit different,\" she says.\nThese days even I have started saying \"honma?\"."
+      }
+     },
+     "notes": [
+      {
+       "id": "kansai",
+       "title": {
+        "en": "Kansai-ben: the funny friend"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japan has many real dialects (方言, hōgen), spoken by millions of people. Fiction borrows them as roles. This unit is about the image fiction gives a dialect, not about the dialect itself, so remember: the people of Osaka or Tōhoku are not their stereotype.\n\nThe most borrowed dialect is 関西弁 (Kansai-ben), the speech of Osaka, Kyoto, Kobe and the region around them. Osaka is the home of 漫才 (manzai), stand-up comedy for two, and many famous TV comedians (芸人, geinin) speak Kansai-ben on screen. So in manga and anime a character with Kansai-ben is often the funny one, the talkative friend, the merchant who loves a bargain, or the warm big sister. It can also be the tough one: Kansai-ben can sound strong to ears from Tokyo, and in gangster films and manga Kansai or Hiroshima speech often marks the yakuza.\n\nThe famous retort なんでやねん is mostly a comedy line, the answer of the ツッコミ (tsukkomi), the partner who corrects the funny one on stage; real Osaka people say it far less than fiction suggests."
+         },
+         "examples": [
+          {
+           "text": "ほんまに？",
+           "reading": "honma ni?",
+           "translation": {
+            "en": "Really? (Kansai)"
+           }
+          },
+          {
+           "text": "なんでやねん！",
+           "reading": "nande ya nen!",
+           "translation": {
+            "en": "Why on earth?! / Come off it! (Kansai, the classic comedy retort)"
+           }
+          },
+          {
+           "text": "あかん、それはあかんで。",
+           "reading": "akan, sore wa akan de.",
+           "translation": {
+            "en": "No, that's no good. (Kansai)"
+           }
+          },
+          {
+           "text": "おおきに。",
+           "reading": "ōkini.",
+           "translation": {
+            "en": "Thanks a lot. (Kansai, now mostly heard from older people and shops)"
+           }
+          },
+          {
+           "text": "大阪弁は、漫才でよく聞きます。",
+           "reading": "ōsakaben wa, manzai de yoku kikimasu.",
+           "translation": {
+            "en": "You often hear Osaka dialect in manzai comedy."
+           }
+          },
+          {
+           "text": "大阪出身の芸人が、テレビで関西弁を話す。",
+           "reading": "ōsaka shusshin no geinin ga, terebi de kansaiben o hanasu.",
+           "translation": {
+            "en": "Comedians from Osaka speak Kansai-ben on TV."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few marks of Kansai-ben, with the standard form (標準語, hyōjungo, or 共通語, kyōtsūgo, the common language) beside them:\n\n- や for だ: そうや → そうだ\n- へん for ない: 知らへん, わからへん → 知らない, わからない; some verbs change: 行かへん or 行けへん (行かない), 来えへん or けえへん (来ない), せえへん (しない). 知らん and わからん are just as Kansai.\n- あかん → だめだ\n- ほんま → 本当\n- 〜で, 〜やで at the end, like よ: 行くで → 行くよ\n- うち for \"I\" (women), and a falling わ that men use too: 行くわ → 行くよ\n\nKansai-ben is a real way of speaking, and many people are proud of it. Fiction writers from elsewhere sometimes get it wrong, and Kansai readers notice; Osaka, Kyoto and Kobe speech also differ from each other. Unless you live there, don't put on a Kansai accent as a joke: people call put-on Kansai speech エセ関西弁 (ese kansaiben), and many Kansai people dislike it."
+         },
+         "examples": [
+          {
+           "text": "学校では標準語を習います。",
+           "reading": "gakkō de wa hyōjungo o naraimasu.",
+           "translation": {
+            "en": "At school you learn standard Japanese."
+           }
+          },
+          {
+           "text": "共通語で話せば、どこでも通じます。",
+           "reading": "kyōtsūgo de hanaseba, doko demo tsūjimasu.",
+           "translation": {
+            "en": "If you speak the common language, you are understood everywhere."
+           }
+          },
+          {
+           "text": "そんなん、知らへんわ。",
+           "reading": "sonnan, shirahen wa.",
+           "translation": {
+            "en": "I don't know anything about that. (Kansai)"
+           }
+          },
+          {
+           "text": "そんなこと、知らないよ。",
+           "reading": "sonna koto, shiranai yo.",
+           "translation": {
+            "en": "I don't know anything about that. (standard)"
+           }
+          },
+          {
+           "text": "関西弁の登場人物は、明るくて面白いことが多い。",
+           "reading": "kansaiben no tōjō jinbutsu wa, akarukute omoshiroi koto ga ōi.",
+           "translation": {
+            "en": "Characters who speak Kansai-ben are often cheerful and funny."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the standard form of あかん?"
+         },
+         "answer": {
+          "en": "だめだ"
+         },
+         "wrong": [
+          {
+           "en": "ありがとう"
+          },
+          {
+           "en": "本当"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why is Kansai-ben often the funny character's voice in fiction?"
+         },
+         "answer": {
+          "en": "Many famous comedians and manzai come from Osaka"
+         },
+         "wrong": [
+          {
+           "en": "It is the only dialect in Japan"
+          },
+          {
+           "en": "Kansai people speak faster"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the standard form of 知らへん?"
+         },
+         "answer": {
+          "en": "知らない"
+         },
+         "wrong": [
+          {
+           "en": "知らん"
+          },
+          {
+           "en": "知らねえ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rural",
+       "title": {
+        "en": "Country speech and the danger of stereotypes"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The second big role is \"the countryside\" (田舎, inaka). In fiction a farmer, a kind grandmother in a mountain village or a simple, honest boy from the north speaks a mixed rural speech: おら for \"I\", だべ or だっぺ at the end, and a strong accent (訛り, namari). It is not one real dialect but a blend that writers built from the dialects of 東北 (Tōhoku, the north-east of Honshu) and the north of the Kantō area.\n\nReal dialects stand behind each piece. べ and だべ (\"right?\", \"let's\") are heard across Tōhoku, Hokkaido and parts of Kantō; だっぺ is best known from Ibaraki and its neighbours. Real speakers use them every day, including young people, at home and with friends."
+         },
+         "examples": [
+          {
+           "text": "アニメの田舎の人物は、よく「おら」と言います。",
+           "reading": "anime no inaka no jinbutsu wa, yoku \"ora\" to iimasu.",
+           "translation": {
+            "en": "Country characters in anime often say \"ora\"."
+           }
+          },
+          {
+           "text": "祖母は東北の出身で、今も方言で話します。",
+           "reading": "sobo wa tōhoku no shusshin de, ima mo hōgen de hanashimasu.",
+           "translation": {
+            "en": "My grandmother is from Tōhoku and still speaks her dialect."
+           }
+          },
+          {
+           "text": "おら、町さ行くだ。",
+           "reading": "ora, machi sa iku da.",
+           "translation": {
+            "en": "I'm goin' to town. (rural voice, fiction)"
+           }
+          },
+          {
+           "text": "そうだべ？",
+           "reading": "sō dabe?",
+           "translation": {
+            "en": "That's right, isn't it? (Tōhoku and others)"
+           }
+          },
+          {
+           "text": "いい天気だっぺ。",
+           "reading": "ii tenki dappe.",
+           "translation": {
+            "en": "Nice weather, isn't it? (Ibaraki and others)"
+           }
+          },
+          {
+           "text": "訛りは地方によってちがいます。",
+           "reading": "namari wa chihō ni yotte chigaimasu.",
+           "translation": {
+            "en": "Accents differ from region to region."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The trouble with this role is that it can carry a 偏見 (henken, prejudice): the country person as slow or unsophisticated. Speakers from Tōhoku in particular were long teased for their accent, and many older people learned to hide it at work or in the city. Modern fiction often turns that around, and the country character is the wisest or kindest one. Dialects also bring 親しみ (shitashimi, warmth, closeness): a line of local speech can make a character feel human and real.\n\nFor you: learn the standard language first, and understand dialect when you hear it. If you live in a region, picking up its dialect from your neighbours is natural and often welcome; copying a fiction voice is not the same thing."
+         },
+         "examples": [
+          {
+           "text": "方言を聞くと、親しみを感じます。",
+           "reading": "hōgen o kiku to, shitashimi o kanjimasu.",
+           "translation": {
+            "en": "When I hear a dialect, I feel a warmth toward the speaker."
+           }
+          },
+          {
+           "text": "方言で人を判断するのは偏見です。",
+           "reading": "hōgen de hito o handan suru no wa henken desu.",
+           "translation": {
+            "en": "Judging people by their dialect is prejudice."
+           }
+          },
+          {
+           "text": "地方によって、言葉も食べ物もちがう。",
+           "reading": "chihō ni yotte, kotoba mo tabemono mo chigau.",
+           "translation": {
+            "en": "Depending on the region, both language and food are different."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Is the \"country voice\" of fiction one real dialect?"
+         },
+         "answer": {
+          "en": "No, it is a blend of real dialects"
+         },
+         "wrong": [
+          {
+           "en": "Yes, it is exactly the dialect of Tōhoku"
+          },
+          {
+           "en": "Yes, the dialect of Osaka"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is だっぺ best known from?"
+         },
+         "answer": {
+          "en": "Ibaraki and its neighbours"
+         },
+         "wrong": [
+          {
+           "en": "Osaka"
+          },
+          {
+           "en": "Okinawa"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "訛りは地方によってちがいます means…"
+         },
+         "answer": {
+          "en": "Accents differ from region to region"
+         },
+         "wrong": [
+          {
+           "en": "Accents are the same everywhere"
+          },
+          {
+           "en": "Regions have no accents"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ほんまに",
+        "おおきに。"
+       ],
+       "reading": "honma ni ōkini.",
+       "translation": {
+        "en": "Thank you so much. (Kansai)"
+       }
+      },
+      {
+       "tiles": [
+        "本当に",
+        "ありがとう。"
+       ],
+       "reading": "hontō ni arigatō.",
+       "translation": {
+        "en": "Thank you so much. (standard)"
+       }
+      },
+      {
+       "tiles": [
+        "そんなん、",
+        "知らへんわ。"
+       ],
+       "reading": "sonnan, shirahen wa.",
+       "translation": {
+        "en": "I don't know anything about that. (Kansai)"
+       }
+      },
+      {
+       "tiles": [
+        "訛りは",
+        "地方に",
+        "よって",
+        "ちがいます。"
+       ],
+       "reading": "namari wa chihō ni yotte chigaimasu.",
+       "translation": {
+        "en": "Accents differ from region to region."
+       }
+      },
+      {
+       "tiles": [
+        "大阪弁は",
+        "漫才で",
+        "よく",
+        "聞きます。"
+       ],
+       "reading": "ōsakaben wa manzai de yoku kikimasu.",
+       "translation": {
+        "en": "You often hear Osaka dialect in manzai comedy."
+       }
+      },
+      {
+       "tiles": [
+        "方言を",
+        "聞くと",
+        "親しみを",
+        "感じます。"
+       ],
+       "reading": "hōgen o kiku to shitashimi o kanjimasu.",
+       "translation": {
+        "en": "When I hear a dialect, I feel a warmth toward the speaker."
+       }
+      }
+     ],
+     "words": [
+      "方言",
+      "関西弁",
+      "大阪弁",
+      "標準語",
+      {
+       "word": "共通語",
+       "meaning": {
+        "en": "common language; standard Japanese"
+       }
+      },
+      "漫才",
+      "芸人",
+      {
+       "word": "ほんま",
+       "meaning": {
+        "en": "really; true (Kansai)"
+       }
+      },
+      {
+       "word": "おおきに",
+       "meaning": {
+        "en": "thank you (Kansai)"
+       }
+      },
+      "田舎",
+      "訛り",
+      {
+       "word": "東北",
+       "meaning": {
+        "en": "Tōhoku (north-east Japan)"
+       }
+      },
+      "地方",
+      "偏見",
+      "親しみ",
+      {
+       "word": "面白い",
+       "meaning": {
+        "en": "funny; interesting"
+       }
+      }
+     ]
+    },
+    {
+     "id": "yk-cute",
+     "title": {
+      "en": "Cute endings and recognising a speaker"
+     },
+     "grammar": [
+      "ja-grammar:n4-you-mitai"
+     ],
+     "text": {
+      "title": "だれの台詞？",
+      "body": "日本語クラブで、ゲームをしました。先輩が台詞を読んで、わたしたちがだれの台詞かを当てます。\n「かたじけない」は、すぐに侍だとわかりました。「ごきげんよう」はお嬢様です。「おなかがすいたにゃ」は、もちろん猫のキャラです。\nむずかしかったのは「先輩、それいいっすね」でした。後輩みたいですが、先輩は「これは、わたしの本物の後輩の口癖だよ」と言いました。みんなで笑いました。\n最後に、自分のキャラを作って、新しい語尾を考えました。わたしのキャラは宇宙人で、語尾は「〜ピポ」です。",
+      "translation": {
+       "en": "At the Japanese club we played a game. A senior member read out lines, and we guessed whose lines they were.\n\"Katajikenai\" we knew at once: a samurai. \"Gokigen'yō\" is a young lady. \"I'm hungry, meow\" is a cat character, of course.\nThe hard one was \"Senpai, that's great (ssu)\". It sounds like a junior, but the senior said \"This is the pet phrase of my real junior!\" We all laughed.\nAt the end we each made our own character and thought up a new ending. My character is an alien, and its ending is \"pipo\"."
+      }
+     },
+     "notes": [
+      {
+       "id": "cute",
+       "title": {
+        "en": "なのだ, にゃ, ぴょん: character endings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many characters get an ending of their own, a 口癖 (kuchiguse, pet phrase) that works like a logo. Only that character says it, and fans recognise the voice at once. Some types:\n\n- 〜なのだ, 〜のだ at the end of every line: a confident, cheerful, slightly childish character: ぼくは天才なのだ. (のだ itself is normal grammar, the written form of んだ: それが問題なのだ in an essay is no character; it is the constant use that makes the voice.)\n- 〜にゃ: a cat, or a cat-like character; にゃ is the sound a cat makes (にゃー).\n- 〜ぴょん: a rabbit; ぴょん is the sound of hopping.\n- 〜でち, 〜でちゅ: baby talk for です, for a very small or babyish mascot.\n- 〜っす: the cheerful junior; more below.\n\nWriters also invent endings for fairies, robots and aliens. None of なのだ, にゃ, ぴょん and でち is used by real adults as a habit, except as a joke with close friends or with a pet. っす is different: see the next page."
+         },
+         "examples": [
+          {
+           "text": "ぼくは天才なのだ！",
+           "reading": "boku wa tensai na no da!",
+           "translation": {
+            "en": "I'm a genius, I am! (a character, fiction)"
+           }
+          },
+          {
+           "text": "おなかがすいたにゃ。",
+           "reading": "onaka ga suita nya.",
+           "translation": {
+            "en": "I'm hungry, meow. (a cat character)"
+           }
+          },
+          {
+           "text": "今日もがんばるぴょん！",
+           "reading": "kyō mo ganbaru pyon!",
+           "translation": {
+            "en": "I'll do my best today too, hop! (a rabbit character)"
+           }
+          },
+          {
+           "text": "ありがとうでち。",
+           "reading": "arigatō dechi.",
+           "translation": {
+            "en": "Fank you. (a baby mascot)"
+           }
+          },
+          {
+           "text": "この猫のマスコットの口癖は「にゃ」です。",
+           "reading": "kono neko no masukotto no kuchiguse wa \"nya\" desu.",
+           "translation": {
+            "en": "This cat mascot's pet phrase is \"nya\"."
+           }
+          },
+          {
+           "text": "うさぎのキャラは、語尾に「ぴょん」をつける。",
+           "reading": "usagi no kyara wa, gobi ni \"pyon\" o tsukeru.",
+           "translation": {
+            "en": "The rabbit character adds \"pyon\" to the end of its sentences."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two more types are closer to real life.\n\n**ボクっ娘 (bokukko)**: a girl who says ボク for \"I\". In fiction it marks a tomboy or a girl with an unusual, boyish charm. In real life some girls and women do use ぼく or other words for \"I\", and that is their own choice, not a costume. ボクっ娘 is a fan word for fictional characters; don't use it to label a real person.\n\n**〜っす**: a short form of です: そうっす, いいっす, 大丈夫っす. In fiction it is the voice of the eager junior (後輩, kōhai) who looks up to the senior (先輩, senpai), and of the tough guy's followers (兄貴、やったっすね！). In real life many young men, and some young women, really use っす with older friends, in sports clubs or part-time jobs: polite, but casual. Do not use it with a teacher, a customer or your boss; say です."
+         },
+         "examples": [
+          {
+           "text": "ボクっ娘の主人公が人気だ。",
+           "reading": "bokukko no shujinkō ga ninki da.",
+           "translation": {
+            "en": "The heroine who says \"boku\" is popular."
+           }
+          },
+          {
+           "text": "先輩、おはようございまっす！",
+           "reading": "senpai, ohayō gozaimassu!",
+           "translation": {
+            "en": "Morning, senpai! (an eager junior)"
+           }
+          },
+          {
+           "text": "それ、いいっすね。",
+           "reading": "sore, iissu ne.",
+           "translation": {
+            "en": "That's great. (a junior, casual-polite)"
+           }
+          },
+          {
+           "text": "それ、いいですね。",
+           "reading": "sore, ii desu ne.",
+           "translation": {
+            "en": "That's great. (polite)"
+           }
+          },
+          {
+           "text": "後輩は「大丈夫っす」と言った。",
+           "reading": "kōhai wa \"daijōbussu\" to itta.",
+           "translation": {
+            "en": "The junior said \"I'm fine\"."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which animal says 〜にゃ in fiction?"
+         },
+         "answer": {
+          "en": "A cat"
+         },
+         "wrong": [
+          {
+           "en": "A rabbit"
+          },
+          {
+           "en": "A dog"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who typically says 〜っす in fiction?"
+         },
+         "answer": {
+          "en": "An eager junior"
+         },
+         "wrong": [
+          {
+           "en": "An old professor"
+          },
+          {
+           "en": "A young lady"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Can you say いいっすね to your boss?"
+         },
+         "answer": {
+          "en": "No, say いいですね"
+         },
+         "wrong": [
+          {
+           "en": "Yes, it is very polite"
+          },
+          {
+           "en": "Yes, if your boss is young"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "guess",
+       "title": {
+        "en": "Who is speaking? Recognising a voice"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Now put everything together. When you meet a line in a manga or a game, look first at the word for \"I\" and at the ending. Ask: whose voice is this? みたいだ and ようだ help you say what you hear: 博士みたいだ (\"sounds like a professor\"), 侍のようだ (\"seems to be a samurai\").\n\n- わし, じゃ, おる, のう → the old professor or elder\n- わたくし, ですわ, ですの, ごきげんよう → the young lady\n- でございます, かしこまりました → the butler (real polite Japanese)\n- 拙者, ござる, かたじけない → the samurai or ninja\n- おれ, ぜ, ねえ, てめえ → the tough guy\n- や, へん, あかん, ほんま → Kansai\n- おら, だべ, だっぺ → the countryside\n- なのだ, にゃ, ぴょん, っす → a mascot, an animal, a junior"
+         },
+         "examples": [
+          {
+           "text": "「わしに任せるのじゃ」…博士みたいだね。",
+           "reading": "\"washi ni makaseru no ja\"… hakase mitai da ne.",
+           "translation": {
+            "en": "\"Leave it to me\"… sounds like a professor."
+           }
+          },
+          {
+           "text": "この話し方は、お嬢様のようだ。",
+           "reading": "kono hanashikata wa, ojōsama no yō da.",
+           "translation": {
+            "en": "This way of talking is like a young lady's."
+           }
+          },
+          {
+           "text": "声を聞かなくても、台詞だけで見分けられる。",
+           "reading": "koe o kikanakute mo, serifu dake de miwakerareru.",
+           "translation": {
+            "en": "Even without hearing the voice, you can tell them apart from the lines alone."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Writers also break the rules for fun or for a twist. A tiny girl who talks like an old professor may be a thousand-year-old witch; a cat who says ござる is a cat who thinks it is a samurai; a cold villain who suddenly says なのだ is not what he seems. When a voice and a face do not match, it is almost always on purpose, and you are meant to notice.\n\nLast reminder: all of this is for reading, watching and enjoying. In your own Japanese, keep to です・ます with people you don't know well and plain forms with friends, and let the characters keep their costumes."
+         },
+         "examples": [
+          {
+           "text": "この少女は、千年生きている魔女のようだ。",
+           "reading": "kono shōjo wa, sennen ikite iru majo no yō da.",
+           "translation": {
+            "en": "This girl seems to be a witch who has lived for a thousand years."
+           }
+          },
+          {
+           "text": "話し方と見た目がちがうのは、作者の工夫だ。",
+           "reading": "hanashikata to mitame ga chigau no wa, sakusha no kufū da.",
+           "translation": {
+            "en": "When the way of talking and the looks don't match, that's the author's trick."
+           }
+          },
+          {
+           "text": "想像してみてください。このロボットは、どんな声で話すでしょう。",
+           "reading": "sōzō shite mite kudasai. kono robotto wa, donna koe de hanasu deshō.",
+           "translation": {
+            "en": "Try to imagine it. What voice would this robot speak with?"
+           }
+          },
+          {
+           "text": "宇宙人の台詞は、どんな語尾にしますか。",
+           "reading": "uchūjin no serifu wa, donna gobi ni shimasu ka.",
+           "translation": {
+            "en": "What ending will you give the alien's lines?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "「おら、腹へったべ」 Who is speaking?"
+         },
+         "answer": {
+          "en": "A country character"
+         },
+         "wrong": [
+          {
+           "en": "A young lady"
+          },
+          {
+           "en": "A butler"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "「かしこまりました、お嬢様」 Who is speaking?"
+         },
+         "answer": {
+          "en": "A butler"
+         },
+         "wrong": [
+          {
+           "en": "A tough guy"
+          },
+          {
+           "en": "A samurai"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "「拙者にお任せあれ」 Who is speaking?"
+         },
+         "answer": {
+          "en": "A samurai or ninja"
+         },
+         "wrong": [
+          {
+           "en": "A Kansai comedian"
+          },
+          {
+           "en": "A cat mascot"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "「てめえ、なめんなよ」 Who is speaking?"
+         },
+         "answer": {
+          "en": "A tough guy"
+         },
+         "wrong": [
+          {
+           "en": "An old professor"
+          },
+          {
+           "en": "A young lady"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ぼくは",
+        "天才",
+        "なのだ！"
+       ],
+       "reading": "boku wa tensai na no da!",
+       "translation": {
+        "en": "I'm a genius, I am! (a character, fiction)"
+       }
+      },
+      {
+       "tiles": [
+        "おなかが",
+        "すいた",
+        "にゃ。"
+       ],
+       "reading": "onaka ga suita nya.",
+       "translation": {
+        "en": "I'm hungry, meow. (a cat character)"
+       }
+      },
+      {
+       "tiles": [
+        "それ、",
+        "いい",
+        "っすね。"
+       ],
+       "reading": "sore, iissu ne.",
+       "translation": {
+        "en": "That's great. (a junior, casual-polite)"
+       }
+      },
+      {
+       "tiles": [
+        "それ、",
+        "いい",
+        "ですね。"
+       ],
+       "reading": "sore, ii desu ne.",
+       "translation": {
+        "en": "That's great. (polite)"
+       }
+      },
+      {
+       "tiles": [
+        "この",
+        "話し方は",
+        "博士",
+        "みたいだ。"
+       ],
+       "reading": "kono hanashikata wa hakase mitai da.",
+       "translation": {
+        "en": "This way of talking sounds like a professor."
+       }
+      },
+      {
+       "tiles": [
+        "台詞",
+        "だけで",
+        "見分け",
+        "られる。"
+       ],
+       "reading": "serifu dake de miwakerareru.",
+       "translation": {
+        "en": "You can tell them apart from the lines alone."
+       }
+      },
+      {
+       "tiles": [
+        "この",
+        "少女は",
+        "魔女の",
+        "ようだ。"
+       ],
+       "reading": "kono shōjo wa majo no yō da.",
+       "translation": {
+        "en": "This girl seems to be a witch."
+       }
+      }
+     ],
+     "words": [
+      "口癖",
+      "マスコット",
+      "キャラ",
+      "天才",
+      "うさぎ",
+      {
+       "word": "なのだ",
+       "meaning": {
+        "en": "it is (that)…; explanatory のだ (also a character ending)"
+       }
+      },
+      {
+       "word": "っす",
+       "meaning": {
+        "en": "casual です (of juniors)"
+       }
+      },
+      "ボクっ娘",
+      "後輩",
+      "先輩",
+      "主人公",
+      "台詞|せりふ",
+      "見分ける",
+      "見た目",
+      "作者",
+      "魔女",
+      "宇宙人",
+      "想像"
+     ]
+    }
+   ]
+  }
+ ]
+}

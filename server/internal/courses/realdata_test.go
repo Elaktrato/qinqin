@@ -27,7 +27,7 @@ import (
 var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course", "it-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
-var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
+var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "ja-yakuwarigo", "ja-goroawase", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).

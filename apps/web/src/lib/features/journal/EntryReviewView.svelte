@@ -29,7 +29,6 @@
 		openId,
 		followups,
 		available,
-		banner,
 		providerNames,
 		onopen,
 		onopensheet,
@@ -55,7 +54,6 @@
 		openId: string | null;
 		followups: FollowupsState | null;
 		available: boolean | null;
-		banner: string | null;
 		providerNames: Map<string, string> | null;
 		onopen: (id: string | null) => void;
 		/** Opens the phone's correction sheet at the first correction. */
@@ -120,7 +118,6 @@
 		kind={null}
 		currentText={text}
 		{available}
-		{banner}
 		{providerNames}
 		{studyLang}
 		{explanationLang}

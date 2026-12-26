@@ -84,6 +84,19 @@ export const TABLE_FAMILIES: Readonly<Record<string, { families: readonly Tense[
 		defaults: ['present', 'preterite']
 	},
 	// A Russian verb has a present (imperfective) or a simple future (perfective), and every verb a past.
+	// Italian (Italian plan I6): the A1–B1 tenses on at the start, the passato remoto of books and the subjunctive later.
+	it: {
+		families: [
+			'present',
+			'imperfect',
+			'future',
+			'preterite',
+			'conditional',
+			'present-subjunctive',
+			'imperfect-subjunctive'
+		],
+		defaults: ['present', 'imperfect', 'future']
+	},
 	ru: { families: ['present', 'future', 'past'], defaults: ['present', 'future', 'past'] },
 	lt: {
 		families: ['present', 'past', 'future', 'past-frequentative', 'conditional'],

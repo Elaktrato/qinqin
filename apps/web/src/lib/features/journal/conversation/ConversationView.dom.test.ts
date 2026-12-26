@@ -136,9 +136,9 @@ const talked: Conversation = {
 	]
 };
 
-function show(props: Partial<{ aiAvailable: boolean | null; aiBanner: string | null }> = {}) {
+function show(props: Partial<{ aiAvailable: boolean | null }> = {}) {
 	return render(ConversationView, {
-		props: { workspaceId: 3, id: 'c1', studyLang: 'zh-Hans', aiAvailable: true, aiBanner: null, ...props },
+		props: { workspaceId: 3, id: 'c1', studyLang: 'zh-Hans', aiAvailable: true, ...props },
 		context: ctx.context
 	});
 }
@@ -341,11 +341,26 @@ describe('ConversationView', () => {
 		expect((await screen.findByRole('alert')).textContent).toContain('A message has at most 1,000 characters.');
 	});
 
-	it('says why it cannot send without a key and links the AI settings', async () => {
+	it('without a key shows the conversation and Save, but no message field and no hint or settings link', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
-		show({ aiAvailable: false, aiBanner: 'Add your AI key first.' });
-		expect(await screen.findByText(/Add your AI key first\./)).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Open Settings → AI' }).getAttribute('href')).toBe('/settings?tab=ai');
+		show({ aiAvailable: false });
+		expect(await screen.findByRole('button', { name: 'Save as journal entry' })).toBeTruthy();
+		expect(screen.queryByRole('textbox')).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Open Settings → AI' })).toBeNull();
+	});
+
+	it('while the AI is not known yet (null) shows no Begin, composer or speaking button, so none flashes', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		show({ aiAvailable: null });
+		expect(await screen.findByRole('button', { name: 'Save as journal entry' })).toBeTruthy();
+		expect(screen.queryByRole('textbox')).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Let the partner begin' })).toBeNull();
+		expect(document.querySelector('.speak')).toBeNull();
+		cleanup();
+		vi.mocked(getConversation).mockResolvedValue(empty);
+		show({ aiAvailable: null });
+		expect(await screen.findByRole('button', { name: 'Save as journal entry' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Let the partner begin' })).toBeNull();
 	});
 
 	it('saves the conversation as an entry and opens it', async () => {

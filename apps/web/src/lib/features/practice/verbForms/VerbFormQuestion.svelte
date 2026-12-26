@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One question of the verb-form drill (#746): the Portuguese or Spanish (#207) verb with its meaning, the tense's name and the person's
+	// One question of the verb-form drill (#746): the Portuguese, Spanish (#207) or Italian verb with its meaning, the tense's name and the person's
 	// cue with a gap (tu ___), and the tense's forms to choose from. After the answer the form is shown in the gap. The
 	// component stays mounted across items; a pick counts only for its own item.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
@@ -20,17 +20,27 @@
 	);
 	// The tense's name with its name in the studied language (teacher review: Pretérito perfeito is not German's
 	// Perfekt; Spain's pretérito indefinido is not its pretérito perfecto).
-	const TENSE_NAME: Record<RomanceTense, MessageKey> = {
+	const TENSE_NAME: Partial<Record<RomanceTense, MessageKey>> = {
 		present: 'practice.verbForms.tense.present',
 		preterite: 'practice.verbForms.tense.preterite',
 		imperfect: 'practice.verbForms.tense.imperfect'
 	};
-	const TENSE_NAME_ES: Record<RomanceTense, MessageKey> = {
+	const TENSE_NAME_ES: Partial<Record<RomanceTense, MessageKey>> = {
 		present: 'practice.verbForms.tenseEs.present',
 		preterite: 'practice.verbForms.tenseEs.preterite',
 		imperfect: 'practice.verbForms.tenseEs.imperfect'
 	};
-	const tenseName = $derived((data.language === 'es' ? TENSE_NAME_ES : TENSE_NAME)[data.tense]);
+	// Italian asks the present, the imperfetto and the futuro semplice (Italian plan I6).
+	const TENSE_NAME_IT: Record<RomanceTense, MessageKey> = {
+		present: 'practice.verbForms.tenseIt.present',
+		preterite: 'practice.verbForms.tenseIt.preterite',
+		imperfect: 'practice.verbForms.tenseIt.imperfect',
+		future: 'practice.verbForms.tenseIt.future'
+	};
+	const names = $derived(
+		data.language === 'es' ? TENSE_NAME_ES : data.language === 'it' ? TENSE_NAME_IT : TENSE_NAME
+	);
+	const tenseName = $derived(names[data.tense] ?? TENSE_NAME_IT[data.tense]);
 	const choices = $derived(data.choices.map((value) => ({ value })));
 	const right = $derived(data.choices.filter((c) => isRight(data, c)));
 </script>

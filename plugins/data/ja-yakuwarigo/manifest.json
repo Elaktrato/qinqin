@@ -1,0 +1,11 @@
+{
+  "id": "ja-yakuwarigo",
+  "name": "Role language in Japanese fiction",
+  "version": "1.0",
+  "type": "course",
+  "language": "ja",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Role language in Japanese fiction: a specialised course (notes, word selection, sentences and reading texts) written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Written by an agent acting as a Japanese teacher and reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "course-json",
+  "notice": "Role language in Japanese fiction (役割語), a specialised course beside the Japanese course, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course holds its own explanation notes, the words it chose for each unit, sentences to build and short reading texts with their translations; every character and line in it is invented. The term 役割語 is credited to the linguist Kinsui Satoshi; nothing is quoted from his work. The words are looked up in the dictionary installed on each server; it copies no level list. It reuses eight lessons of the bundled ja-grammar pack.\n\nThe course was written by an agent acting as a Japanese teacher and reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

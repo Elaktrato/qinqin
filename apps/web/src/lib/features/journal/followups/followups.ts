@@ -7,7 +7,7 @@ import { t } from '#lib/i18n/index.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import { annotationKind } from '../review';
 import type { AiGate } from '../editorLogic';
-import { plainText } from '../editorLogic';
+import { AI_OFF, plainText } from '../editorLogic';
 import { textHash } from '../textHash';
 import type { Annotation } from '../types';
 import type { FollowupMessage, Followups, FollowupSource, Thread } from './types';
@@ -108,42 +108,38 @@ export function askableText(text: string): string {
 
 /**
  * askGate: whether Ask may be pressed, and why not. `available` is null while
- * the capabilities load.
+ * the capabilities load; false (no AI key) leaves Ask out (AI_OFF).
  */
 export function askGate(input: {
 	available: boolean | null;
-	banner: string | null;
 	text: string;
 	threadQuestions: number;
 	documentQuestions: number;
 	busy: boolean;
 }): AiGate {
-	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
-	if (!input.available) return { enabled: false, hint: input.banner ?? t('journal.gate.noKey'), settingsLink: true };
+	if (input.available === null) return { enabled: false, hint: null };
+	if (!input.available) return AI_OFF;
 	if (input.threadQuestions >= FOLLOWUP_LIMITS.questionsPerThread) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread }),
-			settingsLink: false
+			hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread })
 		};
 	}
 	if (input.documentQuestions >= FOLLOWUP_LIMITS.questionsPerDocument) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument }),
-			settingsLink: false
+			hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument })
 		};
 	}
 	const text = askableText(input.text);
 	if ([...text].length > FOLLOWUP_LIMITS.questionRunes) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) }),
-			settingsLink: false
+			hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) })
 		};
 	}
-	if (input.busy || text === '') return { enabled: false, hint: null, settingsLink: false };
-	return { enabled: true, hint: null, settingsLink: false };
+	if (input.busy || text === '') return { enabled: false, hint: null };
+	return { enabled: true, hint: null };
 }
 
 /** isOlder: the message was about another version of the text (followups.json `older`). */

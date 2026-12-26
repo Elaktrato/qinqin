@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import type { Book } from '#lib/api/types.ts';
 import { t } from '#lib/i18n/index.ts';
-import { testContext } from '#lib/testing/context.ts';
+import { setAi, testContext } from '#lib/testing/context.ts';
 
 vi.mock('#lib/api/library.ts', () => ({ importText: vi.fn(), listBooks: vi.fn() }));
 vi.mock('./videoFile', () => ({ probeDuration: vi.fn(), sha256Hex: vi.fn() }));
@@ -21,9 +21,11 @@ const book = { id: 9, source: 'video', sourceId: 'abc', title: 'ep1' } as Book;
 
 afterEach(() => vi.resetAllMocks());
 
-function show() {
+function show(ai = true) {
 	const onstart = vi.fn();
-	render(VideoPick, { props: { workspaceId: 3, language: 'zh', onstart }, context: testContext().context });
+	const ctx = testContext();
+	setAi(ctx.session, ai);
+	render(VideoPick, { props: { workspaceId: 3, language: 'zh', onstart }, context: ctx.context });
 	const [videoInput, subsInput] = [...document.querySelectorAll('input[type="file"]')] as HTMLInputElement[];
 	return { onstart, videoInput, subsInput };
 }
@@ -101,5 +103,11 @@ describe('VideoPick', () => {
 			await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }))
 		).toBeTruthy();
 		expect(screen.getByRole('button', { name: t('reader.video.auto.start') })).toBeTruthy();
+	});
+
+	it('offers only a subtitle file without an AI key: no Write them automatically', () => {
+		show(false);
+		expect(screen.queryByRole('radio', { name: t('reader.video.auto.write') })).toBeNull();
+		expect(document.querySelectorAll('input[type="file"]')).toHaveLength(2);
 	});
 });

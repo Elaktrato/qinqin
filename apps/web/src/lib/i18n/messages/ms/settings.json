@@ -300,8 +300,6 @@
 	"settings.audio.ai.listen": "Dengar",
 	"settings.audio.ai.madeByAi": "Dihasilkan oleh AI: suara AI sekali-sekala boleh tersalah sebut perkataan. Rakaman daripada pek audio sentiasa dimainkan dahulu.",
 	"settings.audio.ai.model": "Model",
-	"settings.audio.ai.noKey": "Untuk menggunakan suara AI, tambahkan kunci API bagi penyedia yang mempunyai suara (OpenAI atau Google Gemini) dalam tetapan AI.",
-	"settings.audio.ai.openAi": "Buka tetapan AI",
 	"settings.audio.ai.playing": "Memainkan ayat contoh…",
 	"settings.audio.ai.privacy": "Hanya teks yang akan dituturkan dihantar kepada {provider}, dengan kunci anda. Tiada maklumat lain tentang anda atau pembelajaran anda dihantar.",
 	"settings.audio.ai.privacyServer": "Hanya teks yang akan dituturkan dihantar kepada {provider}, dengan kunci pentadbir anda. Tiada maklumat lain tentang anda atau pembelajaran anda dihantar.",

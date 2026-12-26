@@ -76,11 +76,12 @@ describe('StoryView', () => {
 		expect(screen.queryByRole('button', { name: 'Write the story' })).toBeNull();
 	});
 
-	it('points to the AI settings without a usable key', async () => {
+	it('goes back to the library without a usable key, with no hint or link to the settings', async () => {
 		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
 		render(StoryView, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: /AI settings|AI/ });
-		expect(link.getAttribute('href')).toBe('/settings?tab=ai');
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/reader', { replaceState: true }));
+		expect(screen.queryByRole('link', { name: /AI/ })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Write the story' })).toBeNull();
 	});
 
 	it('does not open the story once the page is gone', async () => {
