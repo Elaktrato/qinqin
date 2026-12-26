@@ -438,7 +438,8 @@ The same three drills for an Italian workspace (standard Italian), built from th
   shortened forms (il signor, po'), nouns with two accepted plurals, and the uncountable nouns the word list names
   (il coraggio, il nord, lo stress).
 - **Verb forms** shows a verb you study, a tense (present, imperfetto, futuro semplice) and a person (io ___, tu ___,
-  lui/lei ___, noi ___, voi ___, loro ___), and you choose the form among the tense's six forms. The lui form is also
+  lui/lei ___, noi ___, voi ___, loro ___), and you choose the form among the tense's forms (for je ___, only those that fit je or j': je ___ of aller offers
+  vais, vas, va and vont). The lui form is also
   the form of lei and the formal Lei. Verbs said of no person (piovere), verbs used in the third person (succedere,
   bastare) and pronominal verbs (chiamarsi, andarsene, esservi) are left out.
 
@@ -464,10 +465,12 @@ The same three drills for a French workspace (the French of France), built from 
   dictionary lists two plurals (yeux, œils) the first is asked and the other is never a wrong choice. Nouns used only
   in the plural and the uncountable nouns the word list names are not asked.
 - **Verb forms** shows a verb you study, a tense (présent, imparfait, futur simple) and a person (je ___, tu ___,
-  il/elle ___, nous ___, vous ___, ils/elles ___), and you choose the form among the tense's six forms. Before a vowel
-  or a mute h the cue is j'___ (j'aime, j'habite; je hais): the dictionary does not say which h is aspirated, so the
-  project keeps its own list (haïr, hurler; le hibou, la hache), which also gives the Starter cards le or la. Verbs said of no person (pleuvoir, falloir), pronominal
-  verbs (se laver, s'asseoir) and verbs used almost only with se (se souvenir, se méfier) are left out.
+  il/elle ___, nous ___, vous ___, ils/elles ___), and you choose the form among the tense's forms (for je ___, only
+  those that fit je or j': je ___ of aller offers vais, vas, va and vont). Before a vowel or a mute h the cue is j'___
+  (j'aime, j'habite; je hais): the dictionary does not say which h is aspirated, so the project keeps its own list
+  (haïr, hurler; le hibou, la hache), which also gives the Starter cards le or la. Verbs said of no person (pleuvoir,
+  falloir), pronominal verbs (se laver, s'asseoir) and verbs used almost only with se (se souvenir, se méfier) are left
+  out.
 
 The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated,
 historical or of a region outside France (Quebec, Belgium, Switzerland; a label that also names France counts as France's). The person cues and word lists are in
