@@ -24,7 +24,7 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course", "it-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course", "it-course", "fr-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
 var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "ja-yakuwarigo", "ja-goroawase", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
@@ -48,6 +48,11 @@ var grammarWords = map[string]map[string]bool{
 	// apostrophe and the lookup reads apart (l'acqua: l, acqua; c'è: c, è), and the article un.
 	"it": {"l": true, "un": true, "all": true, "dell": true, "nell": true, "sull": true, "dall": true, "quest": true,
 		"quell": true, "c": true, "d": true, "n": true, "m": true, "t": true, "s": true, "v": true},
+	// French: the elided articles, pronouns, ne, de and que the grammar lessons teach (fr-grammar sounds-elision,
+	// a1-definite-articles, a1-negation), which a text writes with an apostrophe and the lookup reads apart (l'eau: l,
+	// eau; j'ai: j, ai; qu'il: qu, il); aujourd'hui, quelqu'un and d'accord stay whole.
+	"fr": {"l": true, "j": true, "d": true, "m": true, "t": true, "s": true, "n": true, "c": true, "qu": true,
+		"jusqu": true, "lorsqu": true, "puisqu": true},
 	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
 	// which a text writes with an apostrophe and this check reads apart at it (don't: don, t).
 	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,

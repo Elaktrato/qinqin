@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French theme decks, course and topic labels (contract 328)
+
+- **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
+  `deck-packs/` (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and
+  politeness, getting around, false friends for English and for German speakers), each word an `fr-words` entry key
+  (`<word>|<part of speech>[|n]`) with its `form` and no `reading`, as `it-decks` has them. No change to the routes or
+  the format.
+- **A bundled `fr-course`**: the course list (`GET /api/courses`) can now hold a French course, with a start section
+  whose units open `fr-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `fr-levels`, `grammarLanguages`
+  naming `fr-grammar-de` and a `skip` list of 12 forms. The course format and the answers are unchanged.
+- **Suggested feeds** (`GET /api/library/feeds/suggested`): French ones (RFI's Journal en français facile, France 24,
+  franceinfo); `language` may be `fr`.
+- **`topics/`** (`README.md`): French labels (`labels/fr.json`) are
+  keyed to `fr-words` entries like the Italian ones and carry no reading; the course fill reads them for a French
+  course.
+
 ## French grammar drills and Starter words (contract 327)
 
 - **`languages/profiles.json`**: `fr` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.

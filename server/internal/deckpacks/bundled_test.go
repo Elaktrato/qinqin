@@ -183,6 +183,39 @@ func TestBundledItalianDecksImport(t *testing.T) {
 	}
 }
 
+// The committed fr-decks pack imports: its eight theme decks for the French
+// of France, every deck titled and explained in English and German, every
+// word named by its fr-words key with its written form and no reading.
+func TestBundledFrenchDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/fr-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 8 {
+		t.Fatalf("%d decks, want 8", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "fr-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "fr" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" || d.Note["en"] == "" || d.Note["de"] == "" {
+			t.Errorf("deck %s: titles %v, notes %d", d.ID, d.Title, len(d.Note))
+		}
+		for _, e := range d.Entries {
+			if !strings.Contains(e.Key, "|") || e.Form == "" || e.Reading != "" {
+				t.Errorf("deck %s: %+v: want a word|part-of-speech key and a form, no reading", d.ID, e)
+			}
+		}
+	}
+}
+
 // The committed ko-decks pack (#209, K17) imports: its eight theme decks,
 // each titled and explained in English and German, every word named by its
 // ko-words key (krdict:<id>) with its written form.

@@ -57,13 +57,14 @@ goes to your server, which stores it like any imported text (and counts it towar
 ## News and feeds
 
 **News** (a tile on the library page, and **Add text → News and feeds**, `/reader/feeds`) follows news sites and blogs
-through their RSS or Atom feeds, in Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian, Malay and English workspaces
+through their RSS or Atom feeds, in Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian, Malay, English and French workspaces
 (Korean has no suggested feeds yet).
 
 - **Suggested** lists feeds chosen for learners, easiest first, each with a rough level (**Beginner** ≈ HSK 1–3, N5–N4
   or CEFR A1–A2, **Intermediate** ≈ HSK 4–5, N3 or B1–B2, **Advanced** ≈ HSK 6 and up, N2–N1 or C1 and up) and the
   site's own range ("HSK 2–4", "N3", "B1"); the **Level** choice filters them. German starts at A2 with nachrichtenleicht (Deutschlandfunk's news in plain language), then DW's learner
-  news at B1, Russian and Portuguese (RTP Notícias, from Portugal) have only full-level news so far (their easy reading is the graded readers), and Malay (from Malaysia) starts at B1 with Kosmo!, then Utusan Malaysia; Lithuanian has full-level news (15min, then Bernardinai.lt), and English (British) starts at B1 with BBC Learning English's 6 Minute English, then BBC News. A beginner is pointed to the [graded readers](#importing-books) too. The
+  news at B1, Russian and Portuguese (RTP Notícias, from Portugal) have only full-level news so far (their easy reading is the graded readers), and Malay (from Malaysia) starts at B1 with Kosmo!, then Utusan Malaysia; Lithuanian has full-level news (15min, then Bernardinai.lt), and English (British) starts at B1 with BBC Learning English's 6 Minute English, then BBC News; French (from France) starts at A2–B1 with RFI's Journal en français facile (the day's news
+  in simpler French), then France 24 and franceinfo. A beginner is pointed to the [graded readers](#importing-books) too. The
   sites are not part of qinqin; their articles stay with their publishers, and the list may go out of date (the
   administrator can check it, [Development](Development#gates)). **Add** puts a feed under **Your feeds**.
 - **Your feeds** (per workspace, up to 20, kept in the workspace's settings so other devices follow): open one, or

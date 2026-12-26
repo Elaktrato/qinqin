@@ -9,31 +9,40 @@ import (
 	"qinqin/internal/deckpacks"
 )
 
-// The committed it-decks pack is what the decks command writes from theme-decks-it.json: run
-// `go run ./tools/romancepacks decks --language it --out ../plugins/data/it-decks/decks.json --words <build>/it-words`
+// The committed it-decks and fr-decks packs are what the decks command writes from theme-decks-<code>.json: run
+// `go run ./tools/romancepacks decks --language <code> --out ../plugins/data/<code>-decks/decks.json --words <build>/<code>-words`
 // after changing the source.
 func TestCommittedItalianDecksFollowTheSource(t *testing.T) {
-	src, err := themeDecksSource("it")
+	committedDecksFollowTheSource(t, "it", []string{"survival", "numbers-time", "family", "food-bar", "address", "getting-around", "false-friends-en", "false-friends-de"})
+}
+
+func TestCommittedFrenchDecksFollowTheSource(t *testing.T) {
+	committedDecksFollowTheSource(t, "fr", []string{"survival", "numbers-time", "family", "food-cafe", "address", "getting-around", "false-friends-en", "false-friends-de"})
+}
+
+func committedDecksFollowTheSource(t *testing.T, code string, ids []string) {
+	t.Helper()
+	src, err := themeDecksSource(code)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := themeDecksFile("it", src)
+	want, err := themeDecksFile(code, src)
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := os.ReadFile("../../../plugins/data/it-decks/decks.json")
+	got, err := os.ReadFile("../../../plugins/data/" + code + "-decks/decks.json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !bytes.Equal(got, want) {
-		t.Fatal("plugins/data/it-decks/decks.json differs from theme-decks-it.json: run the decks command")
+		t.Fatalf("plugins/data/%s-decks/decks.json differs from theme-decks-%s.json: run the decks command", code, code)
 	}
 	f, err := deckpacks.Parse(got)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f.Language != "it" {
-		t.Errorf("language %q, want it", f.Language)
+	if f.Language != code {
+		t.Errorf("language %q, want %s", f.Language, code)
 	}
 	sizes := map[string]int{}
 	for _, d := range f.Decks {
@@ -45,13 +54,13 @@ func TestCommittedItalianDecksFollowTheSource(t *testing.T) {
 			t.Errorf("deck %s has a note without English or German", d.ID)
 		}
 	}
-	for _, id := range []string{"survival", "numbers-time", "family", "food-bar", "address", "getting-around", "false-friends-en", "false-friends-de"} {
+	for _, id := range ids {
 		if sizes[id] == 0 {
 			t.Errorf("no deck %s", id)
 		}
 	}
-	if len(sizes) != 8 {
-		t.Errorf("%d decks, want 8", len(sizes))
+	if len(sizes) != len(ids) {
+		t.Errorf("%d decks, want %d", len(sizes), len(ids))
 	}
 }
 

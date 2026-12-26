@@ -716,6 +716,20 @@ unverified facts marked unverified) must stay the same in both places.
   points name `it-grammar` and, for a German interface, `it-grammar-de`. An AI model wrote it; it was **reviewed by
   two agents acting as native-speaker teachers of Italian and an adjudicator, and it is not yet reviewed by a person**
   (`REVIEW.md`); errors are possible.
+- **French course (the French of France, ≈ A1–B1)** (`fr-course`, type `course`; bundled): the course skeleton (a
+  start section "Sounds and spelling" that opens the ten `fr-grammar` pronunciation lessons, with first phrases and
+  numbers; sections ≈ A1–B1, units, themes, the placement of the `fr-grammar` lessons, checkpoints), the start
+  section's notes and checks and a reading text set in France in each unit of ≈ A1–B1 with English and German
+  translations, **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin
+  contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/fr-course` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook, DELF or DALF
+  material or a published list. The pack contains **no level-list words** for its units: each server fills them from
+  its installed `fr-levels` (estimated levels, CC BY-SA 4.0, "French" below), the French topic labels and
+  `fr-frequency`. Its `skip` list names the written forms of 12 words the fill leaves out (vulgar and offensive
+  words, English subtitle noise of ≈ B1 and forms whose entry is another word, such as *sommer* from *nous sommes*);
+  that is the project's choice, not a copy of the list. The grammar points name `fr-grammar` and, for a German
+  interface, `fr-grammar-de`. An AI model wrote it; it was **reviewed by agents acting as native-speaker teachers of
+  French, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -969,7 +983,7 @@ Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json`, `lt.json` and `en.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json`, `lt.json`, `en.json`, `it.json` and `fr.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (like the rest of the project's content; the Korean
 ones under CC BY-SA 2.0 KR, below): they
@@ -1056,6 +1070,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   read the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
   `it-labeller`, two Italian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/it/REVIEW.md`).
+- **French** (read 2026-12-26): the 2,847 words of ≈ A1–≈ B1 of `fr-levels` (595, 952 and 1,300; the `fr-levels`
+  placements, `server/tools/ptfrequency/fr/levels-placements.tsv`, and FrequencyWords' French list, CC BY-SA 4.0; used
+  only to choose the words), each keyed by the `fr-words` entry its form resolves to (`<word>|<part of speech>`, the
+  row's own key where it names one; English Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for
+  a course of the standard French of France. The agents read the word and its part of speech; the batches keep only
+  the words and the answers. No picture hints. Reviewers: `fr-labeller`, two French teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/fr/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
@@ -2137,6 +2158,8 @@ and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 
 | `fr-frequency` | how often each word occurs in subtitles, every form counted for its word (a hyphenated form such as *avez-vous* for the words of its pieces) | CC BY-SA 4.0 | `server/tools/ptfrequency --language fr` |
 | `fr-levels` | estimated A1–B2 word levels (not official DELF levels): about 1,600 words placed by hand by agents acting as teachers, the rest of B1 and B2 by frequency | CC BY-SA 4.0 | `server/tools/ptfrequency levels --language fr` |
 | `fr-sentences-tatoeba-en`, `fr-sentences-tatoeba-de` | Tatoeba sentences with English or German translations, filed under the fr-words entries | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `server/tools/tatoeba french` |
+| `fr-decks` | eight theme decks of `fr-words` entries by key: survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around (station, train, métro, directions), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/fr-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-fr.tsv`, applied by the next French data build) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language fr` from `server/tools/romancepacks/theme-decks-fr.json` |
+| `fr-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/fr-course`, `REVIEW.md`): a sounds-and-spelling start that opens the ten `fr-grammar` sounds lessons, with first phrases and numbers, then 40 units in ≈ A1–B1 with themes, the `fr-grammar` lessons and a reading text set in France with English and German translations, and a skip list of 12 forms; no level-list words (each server fills the units from `fr-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## Italian
 
@@ -3167,8 +3190,8 @@ them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). For
 
 ## Suggested news feeds (Reader)
 
-`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian and
-Portuguese news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian,
+Portuguese, Malay, Lithuanian, British English and French news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
 fetches a feed when the learner opens it, and an article becomes a book of that learner's library when they read it,
 as a web page import does (the book keeps the article's link and the feed's name). The articles belong to their
 publishers. Check the list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from

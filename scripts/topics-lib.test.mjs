@@ -430,6 +430,52 @@ test('senseRows: Portuguese labels are whole words too; buildLabels writes them 
 	assert.deepEqual(file.labels, [{ key: 'pão|noun', form: 'pão', topics: ['food'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['pt-teacher-1', 'pt-teacher-2'] }]);
 });
 
+// French: fr-words entries as the romancepacks build writes them (an elided form whole, a numbered homograph), fr-levels
+// rows that name their entry when the form's first entry is not the one meant.
+const FR_WORDS = [
+	{ written: 'livre', key: 'livre|noun', pos: ['noun'] },
+	{ written: 'livre', key: 'livre|noun|2', pos: ['noun'] },
+	{ written: "aujourd'hui", key: "aujourd'hui|adverb", pos: ['adverb'] },
+	{ written: 'glace', key: 'glace|noun', pos: ['noun'] },
+	{ written: 'pas', key: 'pas|noun', pos: ['noun'] },
+	{ written: 'pas', key: 'pas|adverb', pos: ['adverb'] }
+];
+const FR_GLOSSES = new Map([['livre|noun', [['book']]], ['livre|noun|2', [['pound']]], ['glace|noun', [['ice'], ['ice cream'], ['mirror']]]]);
+const FR_LEVELS = { unit: 'word', levels: [
+	{ name: '≈ A1', entries: [{ form: 'pas', reading: '', key: 'pas|adverb' }, { form: "aujourd'hui", reading: '' }, { form: 'livre', reading: '' }] },
+	{ name: '≈ A2', entries: [{ form: 'glace', reading: '' }] },
+	{ name: '≈ B2', entries: [{ form: 'livre', reading: '' }] }
+] };
+
+test('French: senseRows is false; ptTargets keys each ≈ A1-≈ B1 form once to its fr-words entry, the elided form whole', () => {
+	assert.equal(senseRows('fr'), false);
+	const t = ptTargets(FR_LEVELS, ptWordInfo(FR_WORDS, FR_GLOSSES), new Map(), ['≈ A1', '≈ A2', '≈ B1']);
+	assert.deepEqual(t.map((w) => [w.key, w.form]), [
+		['pas|adverb', 'pas'],
+		["aujourd'hui|adverb", "aujourd'hui"],
+		['livre|noun', 'livre'],
+		['glace|noun', 'glace']
+	], 'the row of pas names pas|adverb; livre once (its ≈ B2 row is the same form)');
+	assert.deepEqual(t[3].senses.map((s) => s.glosses[0]), ['ice', 'ice cream', 'mirror']);
+});
+
+test('French: buildLabels writes whole-word labels without reading or sense (a sense entry is dropped), two topics kept in order', () => {
+	const batch = {
+		language: 'fr',
+		batch: 1,
+		reviewers: { suggest: 'fr-labeller', a: 'fr-teacher-1', b: 'fr-teacher-2', c: 'fr-adjudicator' },
+		items: [{ i: 1, key: 'glace|noun', form: 'glace' }, { i: 2, key: "aujourd'hui|adverb", form: "aujourd'hui" }],
+		suggest: [{ i: 1, t: ['food', 'feelings'], s: { 3: ['work'] } }, { i: 2, t: ['function'] }],
+		a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }]
+	};
+	const file = buildLabels('fr', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'glace|noun', form: 'glace', topics: ['food', 'feelings'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['fr-teacher-1', 'fr-teacher-2'] },
+		{ key: "aujourd'hui|adverb", form: "aujourd'hui", topics: ['function'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['fr-teacher-1', 'fr-teacher-2'] }
+	]);
+});
+
 test('exchangeFiles: a stage run by hand reads every answer file of a batch in order and names the next prompt', () => {
 	assert.deepEqual(exchangeFiles('/x', 'suggest', 3, []), {
 		answers: [],

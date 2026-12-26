@@ -45,13 +45,13 @@ is set; reviewer ids are `[a-z0-9][a-z0-9-]{0,39}` and distinct; there are 1–5
 - `key` — the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the `ru-words` key `<stressed
   form>|<part of speech>`, #723; pt: the `pt-words` key `<headword>|<part of speech>`, with `|<n>` for a numbered
   homograph, #747; es: the `es-words` key, the same shape, #207; ko: the `ko-words` key `krdict:<id>`, `krdict:<id>/<written>` for a phrase (`krdict:<id>/<n>` past the 100-character key limit), one Basic Korean
-  Dictionary entry, so homographs are labelled apart, #209; lt: the `lt-words` key `<word>|<part of speech>`, `|2` for a homograph, #206; en: the `en-words` key `<word>|<part of speech>` of the entry the `en-levels` form resolves to; it: the `it-words` key of the entry the `it-levels` form resolves to), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
+  Dictionary entry, so homographs are labelled apart, #209; lt: the `lt-words` key `<word>|<part of speech>`, `|2` for a homograph, #206; en: the `en-words` key `<word>|<part of speech>` of the entry the `en-levels` form resolves to; it: the `it-words` key of the entry the `it-levels` form resolves to; fr: the `fr-words` key of the entry the `fr-levels` form resolves to), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
   reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its readings;
-  Russian labels carry the stressed form; Portuguese, Spanish and Korean labels carry none, as `pt-levels` and `es-levels` name none; Lithuanian, English and Italian labels carry none either,
+  Russian labels carry the stressed form; Portuguese, Spanish and Korean labels carry none, as `pt-levels` and `es-levels` name none; Lithuanian, English, Italian and French labels carry none either,
   the key naming the entry);
 - `sense` — absent (0) for the whole word, else 1–99: the 1-based sense of the entry as the importer numbers it (one
   CC-CEDICT line per sense; JMdict senses with an English gloss). A sense row exists only where a common sense
-  belongs to a different topic than the word. Russian, Portuguese, Spanish, Korean, Lithuanian, English and Italian labels have none (Korean labels start from
+  belongs to a different topic than the word. Russian, Portuguese, Spanish, Korean, Lithuanian, English, Italian and French labels have none (Korean labels start from
   the dictionary's classification of the entry, which is not given per sense). Russian, Portuguese, Spanish and Lithuanian senses come from the
   meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`; `enwiktionary-es-en`
   or `dewiktionary-es-de`; `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or `lt-de-ai`), so a sense number
