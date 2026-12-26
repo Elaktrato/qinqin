@@ -614,5 +614,12 @@
   {"i":2548,"v":"ok"},
   {"i":2549,"v":"ok"},
   {"i":2550,"v":"ok"}
+ ],
+ "c": [
+  {"i":2481,"t":["nature","clothing"],"n":"a gem and jewellery; shopping is loose"},
+  {"i":2491,"t":["home","routine","school"],"n":"dry laundry, se sécher (dry oneself), sécher les cours; weather is loose"},
+  {"i":2505,"t":["language","transport"],"n":"liaison in pronunciation and a transport link; love affair is not A1-B1"},
+  {"i":2522,"t":["school"],"n":"s'inscrire à un cours; language is loose"},
+  {"i":2550,"t":["body","thinking"],"n":"catch sight of, and s'apercevoir que (realise)"}
  ]
 }

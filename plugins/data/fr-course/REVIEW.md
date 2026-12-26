@@ -30,4 +30,5 @@ start-section notes) and an adjudicator, as for Italian. Points already open:
 
 - The `skip` list is a first guess (ten vulgar or offensive words and English subtitle noise of ≈ B1); the real fill
   will show more (names, forms whose entry is another word).
-- The fill reads no French topic labels until `labels/fr.json` exists: until then the units are filled without themes.
+- The ≈ B1 tail of `fr-levels` reads like film-subtitle vocabulary (*tuer*, *arme*, *cadavre*) and holds *sommer*
+  (from *nous sommes*); a follow-up for the levels data (`scripts/topics/fr/REVIEW.md`), the skip list meanwhile.

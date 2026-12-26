@@ -723,8 +723,8 @@ unverified facts marked unverified) must stay the same in both places.
   contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/fr-course` with `LICENSE`,
   `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook, DELF or DALF
   material or a published list. The pack contains **no level-list words** for its units: each server fills them from
-  its installed `fr-levels` (estimated levels, CC BY-SA 4.0, "French" below), the French topic labels once they exist
-  and `fr-frequency`. Its `skip` list names the written forms of 10 words the fill leaves out (vulgar and offensive
+  its installed `fr-levels` (estimated levels, CC BY-SA 4.0, "French" below), the French topic labels and
+  `fr-frequency`. Its `skip` list names the written forms of 10 words the fill leaves out (vulgar and offensive
   words and English subtitle noise of ≈ B1); that is the project's choice, not a copy of the list. The grammar points
   name `fr-grammar` and, for a German interface, `fr-grammar-de`. **A first draft**: the reading texts of ≈ A1–B1 are
   placeholders, and an AI model wrote the rest; it is **not yet reviewed by agents acting as teachers, nor by a
@@ -982,7 +982,7 @@ Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json`, `lt.json` and `en.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json`, `lt.json`, `en.json`, `it.json` and `fr.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (like the rest of the project's content; the Korean
 ones under CC BY-SA 2.0 KR, below): they
@@ -1069,14 +1069,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   read the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
   `it-labeller`, two Italian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/it/REVIEW.md`).
-- **French** (planned 2026-12-26): the 2,847 words of ≈ A1–≈ B1 of `fr-levels` (595, 952 and 1,300; the `fr-levels`
+- **French** (read 2026-12-26): the 2,847 words of ≈ A1–≈ B1 of `fr-levels` (595, 952 and 1,300; the `fr-levels`
   placements, `server/tools/ptfrequency/fr/levels-placements.tsv`, and FrequencyWords' French list, CC BY-SA 4.0; used
   only to choose the words), each keyed by the `fr-words` entry its form resolves to (`<word>|<part of speech>`, the
-  row's own key where it names one; English Wiktionary via kaikki.org, CC BY-SA 4.0), in 19 batches
-  (`scripts/topics/fr/`), to be labelled as whole words for a course of the standard French of France. The agents read
-  the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
-  `fr-labeller`, two French teacher agents and an adjudicator (`scripts/topics/reviewers.json`). Until the agents have
-  answered, there is no `labels/fr.json` and a French course fills its units without topics.
+  row's own key where it names one; English Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for
+  a course of the standard French of France. The agents read the word and its part of speech; the batches keep only
+  the words and the answers. No picture hints. Reviewers: `fr-labeller`, two French teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/fr/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and

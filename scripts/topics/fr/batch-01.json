@@ -614,5 +614,12 @@
   {"i":148,"v":"ok"},
   {"i":149,"v":"ok"},
   {"i":150,"v":"ok"}
+ ],
+ "c": [
+  {"i":67,"t":["function"],"n":"thing: general pronoun-like noun (quelque chose, autre chose), not a describing word"},
+  {"i":77,"t":["feelings","hobbies","relationships"],"n":"j'aime / je n'aime pas is taught in the hobbies unit at A1"},
+  {"i":94,"t":["communication","greetings","technology"],"n":"je m'appelle is the first introductions phrase; also call (phone)"},
+  {"i":129,"t":["body","relationships"],"n":"hear (senses); s'entendre avec is core A2 relationships; communication is loose"},
+  {"i":147,"t":["thinking"],"n":"problem: not a describing word"}
  ]
 }

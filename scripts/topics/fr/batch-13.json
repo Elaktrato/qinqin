@@ -614,5 +614,14 @@
   {"i":1948,"v":"ok"},
   {"i":1949,"v":"ok"},
   {"i":1950,"v":"ok"}
+ ],
+ "c": [
+  {"i":1801,"t":["transport"],"n":"track at the station and road lane; city is loose"},
+  {"i":1810,"t":["technology","transport"],"n":"code PIN, door code, and le code (driving theory test)"},
+  {"i":1825,"t":["money","home"],"n":"les charges on top of rent; work is loose"},
+  {"i":1852,"t":["feelings","greetings"],"n":"worry, and pas de souci as a common set phrase"},
+  {"i":1932,"t":["actions","routine"],"n":"veiller tard (stay up) and veiller sur (look after); time is loose"},
+  {"i":1943,"t":["actions","arts"],"n":"deed and act of a play; law is loose"},
+  {"i":1949,"t":["media","language","shopping"],"n":"newspaper article, article défini (grammar), and item for sale"}
  ]
 }

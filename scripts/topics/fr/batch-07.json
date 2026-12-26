@@ -614,5 +614,9 @@
   {"i":1048,"v":"ok"},
   {"i":1049,"v":"ok"},
   {"i":1050,"v":"ok"}
+ ],
+ "c": [
+  {"i":1031,"t":["home"],"n":"landlord/owner of a flat; money is loose"},
+  {"i":1036,"t":["geography","food"],"n":"coast (Côte d'Azur) and côte de bœuf/porc at the butcher; rib as body part is rare"}
  ]
 }

@@ -614,5 +614,11 @@
   {"i":298,"v":"ok"},
   {"i":299,"v":"ok"},
   {"i":300,"v":"ok"}
+ ],
+ "c": [
+  {"i":153,"t":["character","weather","qualities"],"n":"beautiful person, il fait beau, and beautiful things"},
+  {"i":160,"t":["money"],"n":"money; silver the metal is rare at A1-B1"},
+  {"i":247,"t":["money","shopping"],"n":"expensive; the letter opening cher/chère does not make a unit of its own"},
+  {"i":253,"t":["arts","school","measures"],"n":"book (reading, school), and une livre = 500 g at French markets; pound sterling is marginal for France"}
  ]
 }

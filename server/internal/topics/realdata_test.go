@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko", "lt", "en", "it"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko", "lt", "en", "it", "fr"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -302,9 +302,8 @@ func TestItalianLabels(t *testing.T) {
 	}
 }
 
-// TestFrenchLabels: once the agents have labelled the French batches (scripts/topics/fr), the labels are keyed by the
-// fr-words entry ("<word>|<part of speech>", the entry the fr-levels form resolves to), carry no reading and label
-// whole words. Until then there is no labels/fr.json.
+// TestFrenchLabels: the French labels (scripts/topics/fr) are keyed by the fr-words entry ("<word>|<part of speech>",
+// the entry the fr-levels form resolves to), carry no reading and label whole words.
 func TestFrenchLabels(t *testing.T) {
 	f, err := topics.Load("fr")
 	if err != nil {

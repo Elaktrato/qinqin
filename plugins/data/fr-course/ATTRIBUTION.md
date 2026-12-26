@@ -22,7 +22,7 @@ about B1, for English- and German-speaking adults (built as the Italian course `
 
 - `course.json` names no unit words. Each server fills the units from its installed `fr-levels` level list (qinqin's
   estimated levels, CC BY-SA 4.0; not the official DELF or DALF levels), by topic (the French topic labels,
-  `server/internal/topics/labels/fr.json`, once the agents have labelled `scripts/topics/fr`) and by the
+  `server/internal/topics/labels/fr.json`, CC BY-SA 4.0) and by the
   `fr-frequency` rank, so the list never travels inside this pack. The fill rule is
   `docs/contracts/courses/fill.json`.
 - `skip` names the written forms of level-list words the fill leaves out: ≈ B1 of `fr-levels` is partly the next most

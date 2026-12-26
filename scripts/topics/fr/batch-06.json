@@ -614,5 +614,12 @@
   {"i":898,"v":"ok"},
   {"i":899,"v":"ok"},
   {"i":900,"v":"ok"}
+ ],
+ "c": [
+  {"i":786,"t":["people","arts"],"n":"group of people, and un groupe = band"},
+  {"i":796,"t":["greetings","relationships"],"n":"excusez-moi de vous déranger is the polite set phrase learners meet first"},
+  {"i":810,"t":["transport","technology"],"n":"bus/metro line and en ligne; line as a shape is minor"},
+  {"i":831,"t":["time","language"],"n":"present, and le présent the tense"},
+  {"i":887,"t":["qualities","character","weather"],"n":"soft, gentle person, and il fait doux"}
  ]
 }

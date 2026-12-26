@@ -614,5 +614,12 @@
   {"i":1648,"v":"ok"},
   {"i":1649,"v":"ok"},
   {"i":1650,"v":"ok"}
+ ],
+ "c": [
+  {"i":1516,"t":["qualities","numbers"],"n":"not bad, and pas mal de = quite a lot"},
+  {"i":1527,"t":["home"],"n":"a room of the house; food is loose"},
+  {"i":1553,"t":["business","shopping","law"],"n":"business, une bonne affaire (bargain), legal case; belongings are under les affaires"},
+  {"i":1560,"t":["language","position","body"],"n":"meaning, direction (sens unique), the senses; thinking is loose"},
+  {"i":1633,"t":["law","society"],"n":"fight in war or against social ills; sports is loose"}
  ]
 }

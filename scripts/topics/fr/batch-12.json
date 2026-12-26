@@ -614,5 +614,12 @@
   {"i":1798,"v":"ok"},
   {"i":1799,"v":"ok"},
   {"i":1800,"v":"ok"}
+ ],
+ "c": [
+  {"i":1678,"t":["actions","thinking","arts"],"n":"carry out, realise, and réaliser un film"},
+  {"i":1688,"t":["movement","weather"],"n":"clear away, and le ciel se dégage in forecasts"},
+  {"i":1689,"t":["animals","money"],"n":"species, and payer en espèces (cash); science adds little"},
+  {"i":1727,"t":["communication"],"n":"a joke is something said; hobbies is loose"},
+  {"i":1749,"t":["health","science"],"n":"surgery, and a maths operation (mathematics)"}
  ]
 }

@@ -11,7 +11,7 @@
   like the labels built from them, are shared under **CC BY-SA 4.0**: the batches are keyed to CC-CEDICT, JMdict and
   OpenRussian words and English Wiktionary's Portuguese, Spanish, Malay, Lithuanian, English, Italian and French entries (forms, readings, JMdict sequence numbers,
   `ru-words`, `pt-words`, `es-words`, `lt-words`, `en-words`, `it-words` and `fr-words` keys; no dictionary glosses), all CC BY-SA 4.0. `ru/REVIEW.md` records the Russian teacher review
-  (#723), `pt/REVIEW.md` the European Portuguese one (#747), `ms/REVIEW.md` the Malay one (#210), `lt/REVIEW.md` the Lithuanian one (#206), `en/REVIEW.md` the English one, `it/REVIEW.md` the Italian one, `es/REVIEW.md` the
+  (#723), `pt/REVIEW.md` the European Portuguese one (#747), `ms/REVIEW.md` the Malay one (#210), `lt/REVIEW.md` the Lithuanian one (#206), `en/REVIEW.md` the English one, `it/REVIEW.md` the Italian one, `fr/REVIEW.md` the French one, `es/REVIEW.md` the
   Spanish labels, which await their teacher review (#207).
 - The labels files built from them, `server/internal/topics/labels/<lang>.json`, are **CC BY-SA 4.0**: adapted from
   OpenMoji's groups and keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary; each file's `attribution` credits them (see `docs/sources.md`,

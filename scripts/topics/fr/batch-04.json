@@ -614,5 +614,10 @@
   {"i":598,"v":"change","t":["qualities"],"n":"right/correct, fair, tight, just; the fairness sense is not a law-unit word"},
   {"i":599,"v":"ok"},
   {"i":600,"v":"ok"}
+ ],
+ "c": [
+  {"i":459,"t":["people","greetings"],"n":"first name belongs to introductions; language is loose"},
+  {"i":596,"t":["movement","time","school"],"n":"pass by, spend time, and passer un examen (false friend) met early"},
+  {"i":598,"t":["qualities"],"n":"correct, fair, tight; law is loose"}
  ]
 }

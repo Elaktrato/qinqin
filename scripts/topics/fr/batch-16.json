@@ -614,5 +614,13 @@
   {"i":2398,"v":"ok"},
   {"i":2399,"v":"ok"},
   {"i":2400,"v":"ok"}
+ ],
+ "c": [
+  {"i":2254,"t":["culture","festivals"],"n":"church bell and the Easter bells; city is loose"},
+  {"i":2259,"t":["communication","shopping"],"n":"je te garantis (assure) and product guarantee"},
+  {"i":2305,"t":["health","work"],"n":"doctor's surgery and office; ministerial cabinet is not a learner meaning"},
+  {"i":2351,"t":["qualities","nature"],"n":"en réserve and réserve naturelle; travel is loose"},
+  {"i":2368,"t":["transport","home"],"n":"number plate and plaque de cuisson (hob)"},
+  {"i":2390,"t":["health","law"],"n":"drowning is taught with accidents and emergencies; nature is loose"}
  ]
 }

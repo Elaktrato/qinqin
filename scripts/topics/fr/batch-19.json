@@ -602,5 +602,10 @@
   {"i":2845,"v":"ok"},
   {"i":2846,"v":"ok"},
   {"i":2847,"v":"ok"}
+ ],
+ "c": [
+  {"i":2773,"t":["communication"],"n":"recommend something to someone; travel is loose"},
+  {"i":2784,"t":["communication","shopping"],"n":"demand or complain, e.g. at a shop or service; law is loose"},
+  {"i":2806,"t":["communication","technology"],"n":"put up a notice / show on screen; city is loose"}
  ]
 }

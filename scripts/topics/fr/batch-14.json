@@ -614,5 +614,13 @@
   {"i":2098,"v":"ok"},
   {"i":2099,"v":"ok"},
   {"i":2100,"v":"ok"}
+ ],
+ "c": [
+  {"i":1961,"t":["qualities","transport"],"n":"change, and un changement à Lyon (change of trains)"},
+  {"i":1964,"t":["feelings","communication"],"n":"laugh and joke (tu rigoles ?); hobbies is loose"},
+  {"i":1966,"t":["character","greetings"],"n":"courage, and bon courage ! as a set phrase"},
+  {"i":2083,"t":["measures","society"],"n":"measurement, and measures taken by a government; law is loose"},
+  {"i":2095,"t":["shopping"],"n":"deliver goods/orders; work is loose"},
+  {"i":2097,"t":["actions","technology"],"n":"search/look for, also online; thinking is loose"}
  ]
 }

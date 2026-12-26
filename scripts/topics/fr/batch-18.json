@@ -614,5 +614,10 @@
   {"i":2698,"v":"ok"},
   {"i":2699,"v":"ok"},
   {"i":2700,"v":"ok"}
+ ],
+ "c": [
+  {"i":2575,"t":["health","feelings"],"n":"blood pressure and tension between people; voltage is not a learner meaning"},
+  {"i":2653,"t":["travel","city"],"n":"palace visited as a sight in town; society is loose"},
+  {"i":2673,"t":["body"],"n":"informal: to look at, ogle (senses)"}
  ]
 }

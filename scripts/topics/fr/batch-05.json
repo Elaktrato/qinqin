@@ -614,5 +614,14 @@
   {"i":748,"v":"change","t":["transport","travel"],"n":"a road between places (la route de Toulouse); not a town street"},
   {"i":749,"v":"ok"},
   {"i":750,"v":"change","t":["language","school"],"n":"mistake (faute d'orthographe) and fault; the law sense is not what learners meet"}
+ ],
+ "c": [
+  {"i":606,"t":["routine","time"],"n":"la vie quotidienne and lifetime; society is loose"},
+  {"i":655,"t":["actions"],"n":"help in general; emergencies is loose"},
+  {"i":669,"t":["feelings","transport"],"n":"tu me manques and manquer le train/bus; time is loose"},
+  {"i":718,"t":["business","home"],"n":"business, and one's belongings (range tes affaires), not specifically clothes"},
+  {"i":734,"t":["greetings","communication","relationships"],"n":"je vous présente... is taught in the introductions unit"},
+  {"i":736,"t":["actions"],"n":"hit, knock; home is loose"},
+  {"i":748,"t":["transport","travel"],"n":"road between places, en route; not a town street"}
  ]
 }

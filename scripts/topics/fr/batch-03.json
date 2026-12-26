@@ -614,5 +614,10 @@
   {"i":448,"v":"ok"},
   {"i":449,"v":"ok"},
   {"i":450,"v":"ok"}
+ ],
+ "c": [
+  {"i":303,"t":["weather","body","qualities"],"n":"il fait chaud and avoir chaud (A1 physical state)"},
+  {"i":308,"t":["weather","body","qualities"],"n":"il fait froid and avoir froid (A1 physical state)"},
+  {"i":339,"t":["home"],"n":"flat is taught in the home unit; city is loose"}
  ]
 }

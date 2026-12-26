@@ -614,5 +614,9 @@
   {"i":2248,"v":"ok"},
   {"i":2249,"v":"ok"},
   {"i":2250,"v":"ok"}
+ ],
+ "c": [
+  {"i":2119,"t":["work"],"n":"success at work or in general; feelings is loose"},
+  {"i":2201,"t":["clothing","arts","shopping"],"n":"fashion and artist's model, and the model of a product; transport is loose"}
  ]
 }

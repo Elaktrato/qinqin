@@ -614,5 +614,9 @@
   {"i":1198,"v":"ok"},
   {"i":1199,"v":"ok"},
   {"i":1200,"v":"ok"}
+ ],
+ "c": [
+  {"i":1055,"t":["money","actions"],"n":"borrow money or a book; emprunter une route is formal"},
+  {"i":1193,"t":["shopping","food","body"],"n":"perfume, and the flavour of ice cream or yoghurt"}
  ]
 }
