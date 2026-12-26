@@ -74,6 +74,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"en-decks":        {"CC BY-SA 4.0", "Wiktionary", "AI-written", "teachers of British English", "not yet by a person", "American words"},
 		"es-decks":        {"CC BY-SA 4.0", "Wiktionary", "AI model", "agents acting as native-speaker teachers", "not yet by a person"},
 		"it-decks":        {"CC BY-SA 4.0", "Wiktionary", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "standard Italian"},
+		"fr-decks":        {"CC BY-SA 4.0", "Wiktionary", "AI model", "first draft", "not yet by a person", "the French of France"},
 		"ko-decks":        {"CC BY-SA 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},

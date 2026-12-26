@@ -17,7 +17,7 @@ import (
 // The theme decks of a romance language (<code>-decks, as the Spanish es-decks of #207): theme-decks-<code>.json is the
 // reviewed source, each deck's id, titles, note and its words as <code>-words keys ("<word>|<part of speech>[|n]");
 // the decks command writes the pack's decks.json from it (packkit.DecksFile) and, with --words, checks every key
-// against a <code>-words build. Italian has one (plugins/data/it-decks/REVIEW.md).
+// against a <code>-words build. Italian has one (plugins/data/it-decks/REVIEW.md), and French (plugins/data/fr-decks).
 //
 //go:embed theme-decks-*.json
 var themeDecksFS embed.FS

@@ -1,0 +1,11 @@
+{
+  "id": "fr-decks",
+  "name": "French theme decks",
+  "version": "2026-12-26",
+  "type": "decks",
+  "language": "fr",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "French theme decks for the French of France (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around, false friends for English and for German speakers): a selection of words of the Wiktionary-based French dictionary (fr-words) chosen for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Drafted by an AI model (Claude, Anthropic); a first draft, not yet reviewed by agents acting as teachers nor by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Eight ready-made decks for the French of France chosen for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around (station, train, métro, directions), and false friends for English and for German speakers. Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes. The words themselves, their pronunciation and their meanings are shown from the installed dictionary: [English](https://en.wiktionary.org) and [German Wiktionary](https://de.wiktionary.org)'s words and meanings via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0, the fr-words, enwiktionary-fr-en and dewiktionary-fr-de packs). The lists, titles and notes were drafted by an AI model as a first draft; they are not yet reviewed by agents acting as native-speaker teachers of French, and not yet by a person; corrections are welcome."
+}
