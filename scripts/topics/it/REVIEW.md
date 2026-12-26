@@ -50,3 +50,9 @@ adjudicated.
 - ≈ B1 holds some noise of the subtitle corpus (*averla*, *starare*, *martin*, *carter*, *alice*), labelled by the plain
   meaning; the course's skip list keeps such words out of its units.
 - `law` is large (123 words first) because of the subtitle corpus, as in Spanish.
+
+## The build of data-2026-12-25.2
+
+The Italian packs of release data-2026-12-25.2 (the meaning fixes of the Starter, deck and course reviews) move one word
+of ≈ B1: *casino* came in and *umiliare* left (`prune it`, `plan it`). *casino* was labelled, reviewed and adjudicated as
+the others were (batch 19: qualities, the mess; the gambling house is *casinò*). `rekey it` moved no key.

@@ -925,6 +925,18 @@ dictionary: the drills read those at run time from the installed `fr-words` and 
 kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents acting as native teachers of French, not
 yet by a person** (notes: `grammarData/REVIEW-fr.md`); `humanReviewed` stays `false`. Credited on the Sources page
 under Practice.
+
+## Practice: the Italian grammar drills
+
+`apps/web/src/lib/features/practice/grammarData/it.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Italian grammar drills (standard Italian): the tenses and person cues of the verb drill (io ___, tu ___ …
+loro ___) and the words the drills leave out; `italianArticles.ts` beside it holds the articles of the gender and plural
+drills, which follow the noun's first sound (il, lo, l'; i, gli; la, l', le). The **project chose and wrote them** (CC
+BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); they hold no meaning, gender, plural or table of any dictionary:
+the drills read those at run time from the installed `it-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA
+4.0), which keep their own licence. **Reviewed by agents acting as native teachers of Italian, not yet by a person**
+(notes: `grammarData/REVIEW-it.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Practice: the Malay grammar drills
 
 `apps/web/src/lib/features/practice/grammarData/ms.json` (bundled in the web app, loaded when a drill needs it) is the
@@ -2192,7 +2204,7 @@ the same `romance-packs` run. The eight packs are pinned on the `data-2026-12-25
 | `it-levels` | estimated A1–B2 levels (`levels --language it`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `romance-packs` |
 | `it-sentences-tatoeba-en` | example sentences with English (`go run ./tools/tatoeba italian`; elided words such as l' and dell' kept whole) | CC BY 2.0 FR | `romance-packs` |
 | `it-sentences-tatoeba-de` | example sentences with German (the same build) | CC BY 2.0 FR | `romance-packs` |
-| `it-decks` | eight theme decks of `it-words` entries by key: survival words and phrases, numbers and time, family, food, drink and the bar, forms of address (tu, Lei, voi), getting around (station, train, bus, tickets), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/it-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-it.tsv`, applied by the next Italian data build) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language it` from `server/tools/romancepacks/theme-decks-it.json` |
+| `it-decks` | eight theme decks of `it-words` entries by key: survival words and phrases, numbers and time, family, food, drink and the bar, forms of address (tu, Lei, voi), getting around (station, train, bus, tickets), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/it-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-it.tsv`, applied by the Italian packs of release data-2026-12-25.2) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language it` from `server/tools/romancepacks/theme-decks-it.json` |
 | `it-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/it-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `it-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `it-grammar` lessons and a reading text set in Italy with English and German translations, and a skip list of 27 forms; no level-list words (each server fills the units from `it-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## English

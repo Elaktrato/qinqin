@@ -12,8 +12,7 @@ import (
 // it-words is a remote pack, not repository content, so the test keeps every it-words entry of a written form the set
 // uses (each one the resolver could choose between: riso the laughter and the rice, rosa the flower and the colour),
 // with only its `grammar` and `variety` attrs, and those entries' meanings in enwiktionary-it-en and dewiktionary-it-de
-// (as the build that made it wrote them: the Starter words' meaning fixes reach it when it is rewritten from the next
-// build).
+// (as the pinned build wrote them, with the reviewed meaning fixes of gloss-overrides-it.tsv).
 var itFixture = filepath.Join("testdata", "it")
 
 // itFixturePacks are the packs of the fixture, in import order: the language-only words first, then one meaning pack

@@ -100,9 +100,8 @@ the deck teaches goes first (cassa "cash desk, till", coperto "cover charge", co
 "jumper", box "garage", sensibile "sensitive", ragazzo "boy; boyfriend" …), and a vulgar sense goes after the everyday
 one (casino "mess, racket" first). All 69 are fixed in `server/tools/romancepacks/gloss-overrides-it.tsv` (67 lines
 marked "decks review"; servizio and accidente already had a line from the A1–B1 review, and the code review made
-accidente lead with mishap in German too, not the false friend „Unfall“). The pinned Italian packs do
-not have them yet: **the next Italian data build applies them**, until then a card can still show the old first
-meaning.
+accidente lead with mishap in German too, not the false friend „Unfall“). The Italian packs pinned on
+release data-2026-12-25.2 apply them.
 
 ## Points left open
 
