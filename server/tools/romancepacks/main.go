@@ -60,8 +60,11 @@ func run(args []string, out io.Writer) error {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
+	if cmd == "decks" {
+		return runDecks(rest, out)
+	}
 	if cmd != "build" {
-		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+		return fmt.Errorf("unknown command %q\n%s\n%s", cmd, usage, decksUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)

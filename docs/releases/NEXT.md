@@ -75,6 +75,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   fill-the-gap practice and, where the word order is fixed, word-order practice. The French of France is taught;
   Belgian and Swiss forms are named as regional. Written for qinqin by an AI model and reviewed by agents
   acting as native teachers; no person has reviewed them yet.
+- **Italian theme decks and course.** An Italian workspace gets eight decks under Ready-made decks, in standard
+  Italian: survival words and phrases (*prego*, *permesso*, *mi scusi*), numbers and time, family, food, drink and the
+  bar (*cornetto*, *scontrino*, *coperto*), forms of address (*tu*, *Lei*, *voi*), getting around (*binario*,
+  *convalidare*, *coincidenza*), and false friends for English speakers (*camera*, *parente*, *noioso*) and for German
+  speakers (*caldo*, *burro*, *cappotto*). The Course page has an Italian course from the first sounds to ≈ B1: a start
+  section on sounds and spelling with first phrases and numbers, then ≈ A1 (11 units), ≈ A2 (16) and ≈ B1 (15), each
+  level unit with a reading text set in Italy (Bologna, Turin, Naples, the Dolomites …) in English and German, and the
+  German grammar lessons in a German interface. Its words come from the Italian level list, grouped by topic with the
+  new Italian topic labels. Drafted by an AI model and reviewed by agents acting as native teachers of Italian; no
+  person has reviewed them yet. Some cards still show a misleading first meaning (*cassa* "case" before "till")
+  until the next Italian dictionary update, which fixes them.
 - **Italian Starter words.** Starter mode now covers Italian: 150 everyday words with pictures, each starting as a
   picture with the word and its article (il gatto, lo zaino, l'acqua), so you learn the gender with the noun. Chosen and
   reviewed by agents acting as teachers of Italian.

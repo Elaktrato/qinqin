@@ -24,7 +24,7 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course", "it-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
 var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "ja-yakuwarigo", "ja-goroawase", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
@@ -43,6 +43,11 @@ var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v":
 // contractions.
 var grammarWords = map[string]map[string]bool{
 	"de": {"am": true, "im": true, "ins": true, "zum": true, "zur": true, "beim": true, "vom": true, "ans": true, "aufs": true},
+	// Italian: the elided articles, articulated prepositions and pronouns the grammar lessons teach (it-grammar
+	// a1-definite-articles, a1-indefinite-articles, a1-articulated-prepositions, a1-ce-ci-sono, a1-ne-ci-basics), which a text writes with an
+	// apostrophe and the lookup reads apart (l'acqua: l, acqua; c'è: c, è), and the article un.
+	"it": {"l": true, "un": true, "all": true, "dell": true, "nell": true, "sull": true, "dall": true, "quest": true,
+		"quell": true, "c": true, "d": true, "n": true, "m": true, "t": true, "s": true, "v": true},
 	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
 	// which a text writes with an apostrophe and this check reads apart at it (don't: don, t).
 	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,
