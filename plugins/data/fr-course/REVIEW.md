@@ -32,3 +32,60 @@ start-section notes) and an adjudicator, as for Italian. Points already open:
   will show more (names, forms whose entry is another word).
 - The ≈ B1 tail of `fr-levels` reads like film-subtitle vocabulary (*tuer*, *arme*, *cadavre*) and holds *sommer*
   (from *nous sommes*); a follow-up for the levels data (`scripts/topics/fr/REVIEW.md`), the skip list meanwhile.
+
+## Round 1 (start and ≈ A1)
+
+A native-speaker teacher's review (an AI model acting as one) of the start section's notes and checks and of the 11
+units of ≈ A1: titles, grammar order, the reading texts and their English and German translations. The notes are
+correct for standard French (silent final consonants of *six* and *dix*, /z/ liaison of *deux*, *trois*, *six*,
+/v/ in *neuf ans*, *neuf heures*; *bonjour* on entering a shop; *tu* and *vous*), and the texts are correct, idiomatic
+and in their unit's grammar; du/Sie follow the French. 9 fixes, each text still within four new words on the real fill:
+
+- **Grammar order.** *a1-negation* moved from *a1-family* (unit 7) to *a1-who* (unit 2, after the indefinite articles
+  its *pas de* needs): *ne … pas* is in the texts from the first unit on (*il ne parle pas allemand*, *Ce n'est pas mon
+  jardin*, *je n'ai pas sommeil*).
+- **Start notes.** The welcome note's "four vowels are nasal" now adds that most speakers in France say *un* like *in*,
+  as the nasal-vowels lesson says; the diaeresis also stands on ü (*Saül*, *aigüe*), now "ë, ï, rarely ü".
+- **French usage.** *a1-hello*: Tom's bare *Je ne suis pas de Lyon* after *Tu es de Lyon ?* became *Moi ? Je ne suis
+  pas de Lyon.* *a1-numbers*: the stallholder's *Oui, merci !* in answer to *Je peux payer avec vingt euros ?* became
+  *Oui, très bien !* *a1-town*: *Nous allons sur le pont à pied* ("we go onto the bridge") became *Nous traversons le
+  pont à pied*; to stay within four new words the ride to the bridge is now *en bus* (was *en tram*). *a1-day*:
+  *Salut, Hugo !* with the comma before the name, as *Salut, Léa !* in *a1-hello*.
+- **English.** *I'm from Lyon* (not *Me, I'm from Lyon*); *Here's nine euros fifty change*.
+- **German.** *Ich wohne mit einem Freund in Toulouse* (word order); *Und neun Euro fünfzig zurück* (not *für Sie*).
+
+Left as they are: *Il lit et il écrit* in *a1-who* before the irregular present of *a1-time* (two common verbs, not far
+above the unit); *Vous voulez manger ?* in *a1-cafe* (a waiter would rather say *quelque chose à manger ?*, but that is
+a fifth new word); the bill asked for straight after ordering in *a1-cafe* (no time word without a new word); *très
+vieille* for the grandmother in *a1-family* (*âgée* is more polite, but the narrator speaks fondly and simply);
+*Je pars au bureau* in *a1-day* (everyday France French, purists write *pour*).
+
+## Round 1 (≈ A2 and ≈ B1)
+
+A native-speaker teacher's review (an AI model acting as one) of the 29 units of ≈ A2 and ≈ B1: titles, grammar
+order, the reading texts and their English and German translations. The French is correct and idiomatic throughout,
+each text uses its unit's grammar, and du/Sie follow the French. 14 fixes, each text still within four new words on
+the real fill:
+
+- **Facts.** *a2-plans*: the Île de Ré has been reached by bridge since 1988, so *nous prendrons le bateau pour l'île
+  de Ré* became *nous irons sur l'île de Ré … nous y louerons des vélos*. *b1-art*: at the Musée d'Orsay you see the
+  city through the big clock from the café behind it, not "behind" it; now *derrière la grande horloge, d'où on voit
+  toute la ville*. *b1-stories*: the colour of King Gradlon's horse varies between versions of the legend, so
+  *son cheval blanc* became *son cheval*.
+- **Logic.** *b1-advice*: *Vous partez marcher demain* followed by "start training several weeks before" became
+  *Vous partez bientôt marcher*. *b1-mishaps*: in the evening rush, *courant vers le dernier train* (the last train
+  of the night) became *courant vers le quai*.
+- **French usage.** *b1-register*: a formal French letter opens with *Monsieur,* and not *Monsieur Garnier,*; the
+  name moved to the heading (*Mail au propriétaire, M. Garnier :*), and *L'état des lieux pourrait avoir lieu* (lieux …
+  lieu) became *pourrait se faire*. *a2-study*: a university student eats *au restaurant universitaire*, not *à la
+  cantine* (schools and firms). *b1-advice*: *des lunettes* became *des lunettes de soleil*.
+- **German.** *An jedem Stand* (not *Auf*); *mein RER-Zug* (der RER, not *meine RER*); *Colmar ist schon festlich
+  geschmückt* (*ganz schön* reads as "quite"); *Dabei habe ich erfahren* in place of a second *Ich habe gehört*
+  (*b1-news*); the Île de Ré and Orsay sentences and the letter heading follow the French.
+- **English.** *I've had a sore throat and a temperature for three days* (word order); the Île de Ré, Orsay,
+  Chamonix, Dahut, strike and letter-heading sentences follow the French.
+
+Left as they are: *la mer est très chaude* in Corsica (a postcard's exaggeration); *Je viens de visiter une piscine*
+(*visiter* is usual for checking out a place); the studio visited at the end of *b1-looking* after asking for two
+rooms (the narrator's need to find something); *prend toujours la voiture à cause de la pluie* in *b1-society* (the
+husband's excuse, meant as a joke).

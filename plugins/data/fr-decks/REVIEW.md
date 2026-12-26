@@ -1,6 +1,6 @@
 # French theme decks: review
 
-**State: first draft (2026-12-26), review round 1 done (one teacher agent, below); a second reader and round 2 still to do.** An AI model drafted the eight decks of
+**State: first draft (2026-12-26), review rounds 1 and 2 done (teacher agents, below); a second, strict reader of France French register still to do.** An AI model drafted the eight decks of
 `server/tools/romancepacks/theme-decks-fr.json` from `fr-words` (the build pinned on 2026-12-25); every key was checked
 against that build by `go run ./tools/romancepacks decks --language fr --words …` (no missing, regional or old word, no
 other spelling).
@@ -83,3 +83,45 @@ have them yet; the next French data build applies them.
   themselves; kept because the notes point to them.
 - Many German month and season meanings are still definitions ending in the word („erster Monat des Jahres …;
   Januar“); right, but a short override would read better.
+
+## Round 2 (2026-12-26): a second teacher agent
+
+One agent acting as a native teacher of French (France) for adult English- and German-speaking beginners read every
+deck word again with its key, homograph twins and first three English and German meanings after
+`gloss-overrides-fr.tsv` (checked with packkit.ApplyGlossOverrides: en 79, de 263 lines apply, none missed), and every
+note. Keys, deck fit and the |2 picks hold (no deck word missing from fr-words, no wrong twin); no word was moved.
+100 fixes: 99 meaning lines (13 English, 86 German) and the German-speakers' false-friend note.
+
+### The three open points, settled
+
+- **entrée**: the card now reads "entrance, way in | starter (of a meal) | entry" and „Eingang | Vorspeise | Eintritt":
+  the sign meaning first for the survival deck, the starter second, so the food and false-friend cards show it
+  (an American entrée is le plat).
+- **Contrast words** (bibliothèque, lycée, ordonnance, retraite) stay: they are the word to use instead, and both
+  false-friend notes now say what the brackets hold ("in brackets the French for the German word").
+- **Months and seasons**: the twelve German calendar definitions are now der Januar … der Dezember, automne der Herbst,
+  été's repeated „Jahreszeit; Sommer“ removed; the English avril and septembre definitions are now April, September.
+
+### Meaning fixes (gloss-overrides-fr.tsv)
+
+- **False friends whose trap came first or was missing**: supporter "to support" (now to bear, to stand), ignorer (to
+  not know / „nicht wissen“ first), blâmer „blamieren“ and „bloßstellen“ removed (the very trap), rente's definition
+  (now Leibrente, with la retraite for the German Rente), avertissement without „Warnung“ (Zuspruch was wrong),
+  résumer „summieren“, large's list (überflüssig, versehen), direction "government" (now management, „Leitung“),
+  serviette, bureau, agenda and collège definitions replaced by words.
+- **Wrong first meanings**: anniversaire „Jahrestag“ before Geburtstag, police „Schriftart“ (the font is
+  police|noun|2), sortie mixing Ausgang with expenses (Aufwand, Auslage), près „beiläufig“, loin's particle list,
+  toilettes „Kapelle“, manger „fressen“, restaurant „Wirtshaus“ first, hôpital „Hospital“ first, bien sûr „gewiss“ and
+  „freilich“ before natürlich, eau gazeuse „Mineralwasser“ (now Sprudelwasser), porc das Schwein in the food deck
+  (now Schweinefleisch first), pâtisserie without the shop (Konditorei), divorcer „scheiden“ (sich scheiden lassen),
+  changer (to change trains / umsteigen first), toi only „du“, quel only „welche?“, dernier „letzt“.
+- **Definitions instead of words** (German, about 40): à bientôt, à demain, coûter, payer, ici, anglais, heure, minute,
+  nuit, semaine, an, demain, marié, pacs, enceinte, crêpe, assiette, fourchette, on, taxi, à pied, vol, guichet, trajet,
+  feu rouge, est, covoiturage, venir, arriver, rester …; English eau, sel, bouteille, couple, excuse-moi.
+
+### Left as is
+
+- Third meanings that a card rarely reaches (rue „Hubpodium“, occasion „Mezzie“, blâmer „abputzen“) and long but
+  correct lists (aider, toujours, il y a).
+- spirituel keeps „geistreich“ first (the trap for German speakers) though the French first sense is spiritual.
+
