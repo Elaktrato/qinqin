@@ -42,8 +42,9 @@ adjudicated.
 
 - **Keyed rows.** The first plan keyed the 63 rows above to the first entry of their form (*gelato*, *medico*,
   *vestito*, *piatto* to an adjective entry; *e*, *o*, *a* to the letter names). The code review caught it; `rekey it`
-  moved them to their level keys. The topics had been chosen for the word learners meet in that form, so they stay; only
-  *riso* (now the rice) lost feelings, which belonged to the laughter.
+  moved them to their level keys. The topics had been chosen for the word learners meet in that form; a topic that belongs
+  to the other entry went (*riso* the rice: feelings; *piatto*, *spesso*, *comune*, *fine*, *mobile*: qualities; *rosa*
+  the colour: plants; *piano* the adverb: home; *salutare* the verb: health).
 - ≈ B1 holds some noise of the subtitle corpus (*averla*, *starare*, *martin*, *carter*, *alice*), labelled by the plain
   meaning; the course's skip list keeps such words out of its units.
 - `law` is large (123 words first) because of the subtitle corpus, as in Spanish.

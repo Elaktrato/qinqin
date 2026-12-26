@@ -222,6 +222,21 @@ function itInfo(o) {
 	return ptWordInfo(words, glosses);
 }
 
+/** Each form of every level of a levels file -> its word (ptWordInfo): the entry the row's own key names, else the first
+ * entry of the form (a form no entry has keeps the plain lookup). */
+function rowInfo(levels, info) {
+	const out = new Map(info);
+	const seen = new Set();
+	for (const level of levels.levels)
+		for (const e of level.entries) {
+			const row = typeof e === 'string' ? { form: e } : e;
+			if (seen.has(row.form)) continue;
+			seen.add(row.form);
+			if (row.key && info.byKey.has(row.key)) out.set(row.form, info.byKey.get(row.key));
+		}
+	return out;
+}
+
 /** The Italian targets: ≈ A1-≈ B1 of it-levels, no pictures. */
 const itTargetList = (o) => ptTargets(jsonOf(join(o.it, 'it-levels', 'levels.json')), itInfo(o), new Map(), IT_LEVELS);
 
@@ -531,8 +546,10 @@ async function main() {
 	if (cmd === 'rekey') {
 		const o = opts(rest);
 		if (!(lang === 'pt' && o.pt) && !(lang === 'es' && o.es) && !(lang === 'it' && o.it)) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build> | rekey es --es <spanishpacks build> | rekey it --it <romancepacks build>');
-		// Italian: the key each level row resolves to (its own key first, ptTargets)
-		const info = lang === 'es' ? esInfo(o) : lang === 'it' ? new Map(itTargetList(o).map((w) => [w.form, w])) : ptInfo(o);
+		// Italian: each form -> the entry its level row resolves to, the row's own key first (as plan it keys them).
+		// Portuguese and Spanish keep the first entry of the form: their batches were keyed that way (a keyed row's entry
+		// has its own item where the picture rows added it), so a row-key rekey would move items onto those.
+		const info = lang === 'es' ? esInfo(o) : lang === 'it' ? rowInfo(jsonOf(join(o.it, 'it-levels', 'levels.json')), itInfo(o)) : ptInfo(o);
 		for (const f of batchFiles(lang)) {
 			const b = JSON.parse(readFileSync(f, 'utf8'));
 			const r = ptRekey(b.items, info);

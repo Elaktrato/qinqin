@@ -306,7 +306,7 @@
   {"i":294,"t":["food","character"]},
   {"i":295,"t":["weather"]},
   {"i":296,"t":["weather"]},
-  {"i":297,"t":["time","qualities"]},
+  {"i":297,"t":["time"]},
   {"i":298,"t":["relationships"]},
   {"i":299,"t":["qualities"]},
   {"i":300,"t":["transport","travel"]}
@@ -619,6 +619,6 @@
   {"i":161,"t":["numbers","time"],"n":"second in order and the second of time; 'secondo me' is the preposition, not this adjective"},
   {"i":178,"t":["qualities","character"],"n":"old for things and for how people look"},
   {"i":199,"t":["position"],"n":"near; the neighbour is the noun, qualities adds nothing"},
-  {"i":297,"t":["time","qualities"],"n":"often is what learners meet most; thick is the adjective sense"}
+  {"i":297,"t":["time"],"n":"often is what learners meet most; thick is the adjective sense"}
  ]
 }
