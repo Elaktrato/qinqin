@@ -1,0 +1,1818 @@
+{
+  "version": 1,
+  "language": "fr",
+  "title": {
+    "en": "The French of France from the first sounds to ≈ B1",
+    "de": "Französisch Frankreichs von den ersten Lauten bis ≈ B1"
+  },
+  "levels": {
+    "scheme": "fr-levels"
+  },
+  "checkpoints": {
+    "lesson": {
+      "questions": 5
+    },
+    "unit": {
+      "questions": 12,
+      "passPercent": 80
+    },
+    "section": {
+      "questions": 30,
+      "passPercent": 75
+    }
+  },
+  "sections": [
+    {
+      "id": "fr-start",
+      "level": null,
+      "title": {
+        "en": "Sounds and spelling",
+        "de": "Aussprache und Schreibung"
+      },
+      "units": [
+        {
+          "id": "fr-start-welcome",
+          "title": {
+            "en": "Welcome to the French of France",
+            "de": "Willkommen beim Französisch Frankreichs"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-vowels"
+          ],
+          "notes": [
+            {
+              "id": "france",
+              "title": {
+                "en": "The French of France",
+                "de": "Das Französisch Frankreichs"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "This course teaches the standard French of France: the French of school, the news, books and most films, spoken from Lille to Marseille with only small differences of accent. French is also spoken in Belgium, Switzerland, Quebec and much of Africa; where their words differ (septante for 70 in Belgium and Switzerland, déjeuner for breakfast in Quebec), the dictionary labels them, and the course teaches the word of France and mentions the other.\n\nFrench is written in the Latin alphabet with 26 letters and five marks: the acute accent (é), the grave accent (è, à, ù), the circumflex (ê, â, î, ô, û), the diaeresis (ë, ï) and the cedilla (ç). An apostrophe replaces a vowel dropped before another vowel: l'eau, j'aime, c'est.",
+                    "de": "Dieser Kurs lehrt das Standardfranzösisch Frankreichs: das Französisch der Schule, der Nachrichten, der Bücher und der meisten Filme, das von Lille bis Marseille mit nur kleinen Unterschieden im Akzent gesprochen wird. Französisch spricht man auch in Belgien, der Schweiz, Quebec und weiten Teilen Afrikas; wo deren Wörter abweichen (septante für 70 in Belgien und der Schweiz, déjeuner für das Frühstück in Quebec), kennzeichnet sie das Wörterbuch, und der Kurs lehrt das Wort Frankreichs und nennt das andere.\n\nFranzösisch wird mit dem lateinischen Alphabet geschrieben, mit 26 Buchstaben und fünf Zeichen: dem Akut (é), dem Gravis (è, à, ù), dem Zirkumflex (ê, â, î, ô, û), dem Trema (ë, ï) und der Cedille (ç). Ein Apostroph ersetzt einen Vokal, der vor einem anderen Vokal wegfällt: l'eau, j'aime, c'est."
+                  },
+                  "examples": [
+                    {
+                      "text": "Bonjour !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hello! / Good morning!",
+                        "de": "Guten Tag! / Hallo!"
+                      }
+                    },
+                    {
+                      "text": "la France",
+                      "reading": "",
+                      "translation": {
+                        "en": "France",
+                        "de": "Frankreich"
+                      }
+                    },
+                    {
+                      "text": "Paris et Lyon",
+                      "reading": "",
+                      "translation": {
+                        "en": "Paris and Lyon",
+                        "de": "Paris und Lyon"
+                      }
+                    },
+                    {
+                      "text": "l'eau",
+                      "reading": "",
+                      "translation": {
+                        "en": "the water",
+                        "de": "das Wasser"
+                      }
+                    },
+                    {
+                      "text": "le café",
+                      "reading": "",
+                      "translation": {
+                        "en": "the coffee",
+                        "de": "der Kaffee"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "body": {
+                    "en": "French is not read letter by letter: many final letters are silent (petit, ils parlent), several letters can make one sound (eau is /o/), and four vowels are nasal (an, in, on, un). A word that ends in a silent consonant often links to the next word when that begins with a vowel (les amis /le.z‿a.mi/). The start lessons go through these rules one by one; after them, most French words can be read aloud correctly.\n\nThe lessons write sounds in the International Phonetic Alphabet (IPA), between slashes. Tap the speaker button to hear a word; for the clearest sounds, install a French (France) voice on your device.",
+                    "de": "Französisch liest man nicht Buchstabe für Buchstabe: Viele Endbuchstaben sind stumm (petit, ils parlent), mehrere Buchstaben können einen Laut bilden (eau ist /o/), und vier Vokale sind nasal (an, in, on, un). Ein Wort, das auf einen stummen Konsonanten endet, wird oft mit dem nächsten verbunden, wenn dieses mit einem Vokal beginnt (les amis /le.z‿a.mi/). Die Startlektionen gehen diese Regeln eine nach der anderen durch; danach kannst du die meisten französischen Wörter richtig vorlesen.\n\nDie Lektionen geben die Laute im Internationalen Phonetischen Alphabet (IPA) wieder, zwischen Schrägstrichen. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es mit einer Stimme für Französisch (Frankreich) auf deinem Gerät."
+                  },
+                  "examples": [
+                    {
+                      "text": "petit",
+                      "reading": "",
+                      "translation": {
+                        "en": "small",
+                        "de": "klein"
+                      }
+                    },
+                    {
+                      "text": "l'eau",
+                      "reading": "",
+                      "translation": {
+                        "en": "the water",
+                        "de": "das Wasser"
+                      }
+                    },
+                    {
+                      "text": "le pain",
+                      "reading": "",
+                      "translation": {
+                        "en": "the bread",
+                        "de": "das Brot"
+                      }
+                    },
+                    {
+                      "text": "les amis",
+                      "reading": "",
+                      "translation": {
+                        "en": "the friends",
+                        "de": "die Freunde"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "Which French does this course teach?",
+                    "de": "Welches Französisch lehrt dieser Kurs?"
+                  },
+                  "answer": {
+                    "en": "The standard French of France",
+                    "de": "Das Standardfranzösisch Frankreichs"
+                  },
+                  "wrong": [
+                    {
+                      "en": "The French of Quebec",
+                      "de": "Das Französisch Quebecs"
+                    },
+                    {
+                      "en": "A mix of all French-speaking countries",
+                      "de": "Eine Mischung aller französischsprachigen Länder"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What does the apostrophe in l'eau show?",
+                    "de": "Was zeigt der Apostroph in l'eau?"
+                  },
+                  "answer": {
+                    "en": "A vowel dropped before another vowel (le eau → l'eau)",
+                    "de": "Einen Vokal, der vor einem anderen Vokal wegfällt (le eau → l'eau)"
+                  },
+                  "wrong": [
+                    {
+                      "en": "That the word is plural",
+                      "de": "Dass das Wort im Plural steht"
+                    },
+                    {
+                      "en": "That the word is stressed",
+                      "de": "Dass das Wort betont ist"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fr-start-nasals",
+          "title": {
+            "en": "The nasal vowels",
+            "de": "Die Nasalvokale"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-nasal-vowels"
+          ]
+        },
+        {
+          "id": "fr-start-silent",
+          "title": {
+            "en": "Silent letters and accents",
+            "de": "Stumme Buchstaben und Akzente"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-silent-letters",
+            "fr-grammar:sounds-accents"
+          ]
+        },
+        {
+          "id": "fr-start-consonants",
+          "title": {
+            "en": "The French r, c and g",
+            "de": "Das französische r, c und g"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-consonants",
+            "fr-grammar:sounds-c-g"
+          ]
+        },
+        {
+          "id": "fr-start-linking",
+          "title": {
+            "en": "Liaison and elision",
+            "de": "Liaison und Elision"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-liaison",
+            "fr-grammar:sounds-elision"
+          ]
+        },
+        {
+          "id": "fr-start-melody",
+          "title": {
+            "en": "Rhythm and melody",
+            "de": "Rhythmus und Melodie"
+          },
+          "test": false,
+          "grammar": [
+            "fr-grammar:sounds-rhythm",
+            "fr-grammar:sounds-intonation"
+          ]
+        },
+        {
+          "id": "fr-start-greetings",
+          "title": {
+            "en": "First phrases",
+            "de": "Erste Wendungen"
+          },
+          "test": false,
+          "notes": [
+            {
+              "id": "hello",
+              "title": {
+                "en": "Hello and goodbye",
+                "de": "Hallo und auf Wiedersehen"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "Bonjour (hello, good morning, good day) is the polite greeting until the late afternoon; then bonsoir (good evening). In France you say bonjour when you walk into a shop, a café, a bakery or a waiting room, and to the bus driver; leaving it out sounds rude. Add monsieur or madame to be more polite: Bonjour, madame. Salut is hi, and also bye, between friends, family and young people. Bonne nuit (good night) is only for going to bed.\n\nTo say goodbye: au revoir (goodbye), à bientôt (see you soon), à demain (see you tomorrow), à tout à l'heure (see you later, the same day), bonne journée (have a nice day) and bonne soirée (have a nice evening).",
+                    "de": "Bonjour (guten Tag, guten Morgen, hallo) ist der höfliche Gruß bis zum späten Nachmittag; danach bonsoir (guten Abend). In Frankreich sagt man bonjour, wenn man ein Geschäft, ein Café, eine Bäckerei oder ein Wartezimmer betritt, und zum Busfahrer; wer es weglässt, wirkt unhöflich. Mit monsieur oder madame ist es noch höflicher: Bonjour, madame. Salut heißt hallo und auch tschüss, unter Freunden, in der Familie und unter jungen Leuten. Bonne nuit (gute Nacht) sagt man nur vor dem Schlafengehen.\n\nZum Abschied: au revoir (auf Wiedersehen), à bientôt (bis bald), à demain (bis morgen), à tout à l'heure (bis später, am selben Tag), bonne journée (einen schönen Tag) und bonne soirée (einen schönen Abend)."
+                  },
+                  "examples": [
+                    {
+                      "text": "Bonjour, madame !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hello! (to a woman)",
+                        "de": "Guten Tag! (zu einer Frau)"
+                      }
+                    },
+                    {
+                      "text": "Bonsoir, monsieur !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Good evening! (to a man)",
+                        "de": "Guten Abend! (zu einem Mann)"
+                      }
+                    },
+                    {
+                      "text": "Salut !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Hi! / Bye!",
+                        "de": "Hallo! / Tschüss!"
+                      }
+                    },
+                    {
+                      "text": "Bonne nuit !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Good night!",
+                        "de": "Gute Nacht!"
+                      }
+                    },
+                    {
+                      "text": "Au revoir !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Goodbye!",
+                        "de": "Auf Wiedersehen!"
+                      }
+                    },
+                    {
+                      "text": "À bientôt !",
+                      "reading": "",
+                      "translation": {
+                        "en": "See you soon!",
+                        "de": "Bis bald!"
+                      }
+                    },
+                    {
+                      "text": "À demain !",
+                      "reading": "",
+                      "translation": {
+                        "en": "See you tomorrow!",
+                        "de": "Bis morgen!"
+                      }
+                    },
+                    {
+                      "text": "Bonne journée !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Have a nice day!",
+                        "de": "Einen schönen Tag!"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "You walk into a bakery at 9 in the morning. What do you say?",
+                    "de": "Du betrittst um 9 Uhr morgens eine Bäckerei. Was sagst du?"
+                  },
+                  "answer": {
+                    "en": "Bonjour !",
+                    "de": "Bonjour !"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Bonsoir !",
+                      "de": "Bonsoir !"
+                    },
+                    {
+                      "en": "Bonne nuit !",
+                      "de": "Bonne nuit !"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "Who do you say salut to?",
+                    "de": "Zu wem sagst du salut?"
+                  },
+                  "answer": {
+                    "en": "Friends, family and young people",
+                    "de": "Zu Freunden, der Familie und jungen Leuten"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Your bank manager",
+                      "de": "Zu deiner Bankberaterin"
+                    },
+                    {
+                      "en": "Only to children",
+                      "de": "Nur zu Kindern"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "When do you say bonne nuit?",
+                    "de": "Wann sagst du bonne nuit?"
+                  },
+                  "answer": {
+                    "en": "When someone goes to bed",
+                    "de": "Wenn jemand schlafen geht"
+                  },
+                  "wrong": [
+                    {
+                      "en": "When you walk into a restaurant at eight",
+                      "de": "Wenn du um acht ein Restaurant betrittst"
+                    },
+                    {
+                      "en": "In the morning",
+                      "de": "Am Morgen"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tu-vous",
+              "title": {
+                "en": "Tu and vous",
+                "de": "Tu und vous"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "French has two ways to say you to one person. Tu is for family, friends, children, young people among themselves and many colleagues: Comment vas-tu ? or, more casually, Ça va ? Vous is the polite you, for a stranger, an older person, a doctor, a shop assistant or a customer: Comment allez-vous ? Vous is also the only word for you to several people, polite or not.\n\nWhen you are not sure, say vous; the other person may suggest tu: On peut se tutoyer ? (Shall we say tu?) Saying tu is tutoyer, saying vous is vouvoyer.",
+                    "de": "Im Französischen gibt es zwei Arten, eine einzelne Person anzusprechen. Tu ist für Familie, Freunde, Kinder, junge Leute untereinander und viele Kollegen: Comment vas-tu ? oder lockerer Ça va ? Vous ist das höfliche Sie, für Fremde, ältere Menschen, die Ärztin, den Verkäufer oder Kunden: Comment allez-vous ? Vous ist auch das einzige Wort für ihr, für mehrere Personen, ob höflich oder nicht.\n\nWenn du unsicher bist, sag vous; dein Gegenüber schlägt vielleicht tu vor: On peut se tutoyer ? (Wollen wir uns duzen?) Duzen heißt tutoyer, siezen vouvoyer."
+                  },
+                  "examples": [
+                    {
+                      "text": "Ça va ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (casual)",
+                        "de": "Wie geht's?"
+                      }
+                    },
+                    {
+                      "text": "Comment vas-tu ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (to a friend)",
+                        "de": "Wie geht es dir?"
+                      }
+                    },
+                    {
+                      "text": "Comment allez-vous ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "How are you? (polite, or to several people)",
+                        "de": "Wie geht es Ihnen? / Wie geht es euch?"
+                      }
+                    },
+                    {
+                      "text": "On peut se tutoyer ?",
+                      "reading": "",
+                      "translation": {
+                        "en": "Shall we say tu?",
+                        "de": "Wollen wir uns duzen?"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "You ask a shop assistant how she is. What do you say?",
+                    "de": "Du fragst eine Verkäuferin, wie es ihr geht. Was sagst du?"
+                  },
+                  "answer": {
+                    "en": "Comment allez-vous ?",
+                    "de": "Comment allez-vous ?"
+                  },
+                  "wrong": [
+                    {
+                      "en": "Comment vas-tu ?",
+                      "de": "Comment vas-tu ?"
+                    },
+                    {
+                      "en": "Salut, ça va ?",
+                      "de": "Salut, ça va ?"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "You speak to three friends at once. Which word for you?",
+                    "de": "Du sprichst mit drei Freunden zugleich. Welches Wort?"
+                  },
+                  "answer": {
+                    "en": "vous",
+                    "de": "vous"
+                  },
+                  "wrong": [
+                    {
+                      "en": "tu",
+                      "de": "tu"
+                    },
+                    {
+                      "en": "on",
+                      "de": "on"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "please-thanks",
+              "title": {
+                "en": "Please, thank you and sorry",
+                "de": "Bitte, danke und Entschuldigung"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "S'il vous plaît is please to someone you say vous to, s'il te plaît to someone you say tu to. Merci is thank you, merci beaucoup thank you very much; the answer is de rien (you're welcome) or, more formally, je vous en prie. Pardon and excusez-moi say excuse me, to get past or to get attention; désolé (désolée, if you are a woman) says sorry.",
+                    "de": "S'il vous plaît heißt bitte zu jemandem, den du siezt, s'il te plaît zu jemandem, den du duzt. Merci heißt danke, merci beaucoup vielen Dank; die Antwort ist de rien (gern geschehen) oder förmlicher je vous en prie. Pardon und excusez-moi heißen Entschuldigung, um vorbeizukommen oder jemanden anzusprechen; désolé (désolée, wenn du eine Frau bist) heißt es tut mir leid."
+                  },
+                  "examples": [
+                    {
+                      "text": "Un café, s'il vous plaît.",
+                      "reading": "",
+                      "translation": {
+                        "en": "A coffee, please.",
+                        "de": "Einen Kaffee, bitte."
+                      }
+                    },
+                    {
+                      "text": "Merci beaucoup !",
+                      "reading": "",
+                      "translation": {
+                        "en": "Thank you very much!",
+                        "de": "Vielen Dank!"
+                      }
+                    },
+                    {
+                      "text": "De rien.",
+                      "reading": "",
+                      "translation": {
+                        "en": "You're welcome.",
+                        "de": "Gern geschehen."
+                      }
+                    },
+                    {
+                      "text": "Pardon, madame.",
+                      "reading": "",
+                      "translation": {
+                        "en": "Excuse me (to a woman).",
+                        "de": "Entschuldigung (zu einer Frau)."
+                      }
+                    },
+                    {
+                      "text": "Je suis désolé.",
+                      "reading": "",
+                      "translation": {
+                        "en": "I'm sorry.",
+                        "de": "Es tut mir leid."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "Someone says merci to you. What do you answer?",
+                    "de": "Jemand sagt merci zu dir. Was antwortest du?"
+                  },
+                  "answer": {
+                    "en": "De rien.",
+                    "de": "De rien."
+                  },
+                  "wrong": [
+                    {
+                      "en": "Pardon.",
+                      "de": "Pardon."
+                    },
+                    {
+                      "en": "S'il vous plaît.",
+                      "de": "S'il vous plaît."
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "How do you say please to a friend?",
+                    "de": "Wie sagst du bitte zu einem Freund?"
+                  },
+                  "answer": {
+                    "en": "S'il te plaît",
+                    "de": "S'il te plaît"
+                  },
+                  "wrong": [
+                    {
+                      "en": "S'il vous plaît",
+                      "de": "S'il vous plaît"
+                    },
+                    {
+                      "en": "Merci",
+                      "de": "Merci"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fr-start-numbers",
+          "title": {
+            "en": "Numbers from 0 to 20",
+            "de": "Zahlen von 0 bis 20"
+          },
+          "test": false,
+          "notes": [
+            {
+              "id": "to-ten",
+              "title": {
+                "en": "From 0 to 10",
+                "de": "Von 0 bis 10"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "Un changes with the gender of the noun: un café (masculine), une baguette (feminine). The other numbers do not change: deux cafés, deux baguettes.\n\nThe final consonant of six and dix is said on its own (/sis/, /dis/), dropped before a consonant (six croissants /si/) and linked as /z/ before a vowel (six amis /si.z‿a.mi/). Deux and trois link with /z/ too: deux euros /dø.z‿ø.ʁo/. The f of neuf becomes /v/ in neuf ans and neuf heures.",
+                    "de": "Un richtet sich nach dem Geschlecht des Substantivs: un café (männlich), une baguette (weiblich). Die anderen Zahlen ändern sich nicht: deux cafés, deux baguettes.\n\nDer Endkonsonant von six und dix wird allein ausgesprochen (/sis/, /dis/), vor einem Konsonanten weggelassen (six croissants /si/) und vor einem Vokal als /z/ gebunden (six amis /si.z‿a.mi/). Auch deux und trois binden mit /z/: deux euros /dø.z‿ø.ʁo/. Das f von neuf wird in neuf ans und neuf heures zu /v/."
+                  },
+                  "examples": [
+                    {
+                      "text": "zéro",
+                      "reading": "",
+                      "translation": {
+                        "en": "zero",
+                        "de": "null"
+                      }
+                    },
+                    {
+                      "text": "un, une",
+                      "reading": "",
+                      "translation": {
+                        "en": "one",
+                        "de": "eins, ein, eine"
+                      }
+                    },
+                    {
+                      "text": "deux, trois, quatre",
+                      "reading": "",
+                      "translation": {
+                        "en": "two, three, four",
+                        "de": "zwei, drei, vier"
+                      }
+                    },
+                    {
+                      "text": "cinq, six, sept",
+                      "reading": "",
+                      "translation": {
+                        "en": "five, six, seven",
+                        "de": "fünf, sechs, sieben"
+                      }
+                    },
+                    {
+                      "text": "huit, neuf, dix",
+                      "reading": "",
+                      "translation": {
+                        "en": "eight, nine, ten",
+                        "de": "acht, neun, zehn"
+                      }
+                    },
+                    {
+                      "text": "Un café et deux croissants, s'il vous plaît.",
+                      "reading": "",
+                      "translation": {
+                        "en": "One coffee and two croissants, please.",
+                        "de": "Einen Kaffee und zwei Croissants, bitte."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "How do you say \"one baguette\" (la baguette)?",
+                    "de": "Wie sagt man „ein Baguette“ (la baguette)?"
+                  },
+                  "answer": {
+                    "en": "une baguette",
+                    "de": "une baguette"
+                  },
+                  "wrong": [
+                    {
+                      "en": "un baguette",
+                      "de": "un baguette"
+                    },
+                    {
+                      "en": "uno baguette",
+                      "de": "uno baguette"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What is huit?",
+                    "de": "Was ist huit?"
+                  },
+                  "answer": {
+                    "en": "8",
+                    "de": "8"
+                  },
+                  "wrong": [
+                    {
+                      "en": "6",
+                      "de": "6"
+                    },
+                    {
+                      "en": "80",
+                      "de": "80"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "to-twenty",
+              "title": {
+                "en": "From 11 to 20",
+                "de": "Von 11 bis 20"
+              },
+              "pages": [
+                {
+                  "body": {
+                    "en": "From 11 to 16 the numbers are single words: onze, douze, treize, quatorze, quinze, seize. From 17 to 19 French adds ten and the unit with a hyphen: dix-sept, dix-huit, dix-neuf (ten-seven, ten-eight, ten-nine). Then vingt, whose t is silent on its own (/vɛ̃/).",
+                    "de": "Von 11 bis 16 sind die Zahlen einzelne Wörter: onze, douze, treize, quatorze, quinze, seize. Von 17 bis 19 setzt das Französische Zehn und Einer mit Bindestrich zusammen: dix-sept, dix-huit, dix-neuf (zehn-sieben, zehn-acht, zehn-neun), anders als im Deutschen. Dann vingt, dessen t allein stumm ist (/vɛ̃/)."
+                  },
+                  "examples": [
+                    {
+                      "text": "onze, douze, treize",
+                      "reading": "",
+                      "translation": {
+                        "en": "eleven, twelve, thirteen",
+                        "de": "elf, zwölf, dreizehn"
+                      }
+                    },
+                    {
+                      "text": "quatorze, quinze, seize",
+                      "reading": "",
+                      "translation": {
+                        "en": "fourteen, fifteen, sixteen",
+                        "de": "vierzehn, fünfzehn, sechzehn"
+                      }
+                    },
+                    {
+                      "text": "dix-sept, dix-huit",
+                      "reading": "",
+                      "translation": {
+                        "en": "seventeen, eighteen",
+                        "de": "siebzehn, achtzehn"
+                      }
+                    },
+                    {
+                      "text": "dix-neuf, vingt",
+                      "reading": "",
+                      "translation": {
+                        "en": "nineteen, twenty",
+                        "de": "neunzehn, zwanzig"
+                      }
+                    },
+                    {
+                      "text": "J'ai dix-neuf ans.",
+                      "reading": "",
+                      "translation": {
+                        "en": "I'm nineteen.",
+                        "de": "Ich bin neunzehn."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "checks": [
+                {
+                  "prompt": {
+                    "en": "How do you write 17 in French?",
+                    "de": "Wie schreibt man 17 auf Französisch?"
+                  },
+                  "answer": {
+                    "en": "dix-sept",
+                    "de": "dix-sept"
+                  },
+                  "wrong": [
+                    {
+                      "en": "sept-dix",
+                      "de": "sept-dix"
+                    },
+                    {
+                      "en": "dix et sept",
+                      "de": "dix et sept"
+                    }
+                  ]
+                },
+                {
+                  "prompt": {
+                    "en": "What is quinze?",
+                    "de": "Was ist quinze?"
+                  },
+                  "answer": {
+                    "en": "15",
+                    "de": "15"
+                  },
+                  "wrong": [
+                    {
+                      "en": "50",
+                      "de": "50"
+                    },
+                    {
+                      "en": "14",
+                      "de": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "level": 1,
+      "title": {
+        "en": "≈ A1",
+        "de": "≈ A1"
+      },
+      "units": [
+        {
+          "id": "a1-hello",
+          "title": {
+            "en": "Hello!",
+            "de": "Hallo!"
+          },
+          "topics": [
+            "greetings"
+          ],
+          "grammar": [
+            "fr-grammar:a1-subject-pronouns",
+            "fr-grammar:a1-etre",
+            "fr-grammar:a1-questions"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lyon. About: two students meet on their first day at a language school: names, where they are from, how they are. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-who",
+          "title": {
+            "en": "Who is it?",
+            "de": "Wer ist das?"
+          },
+          "topics": [
+            "people",
+            "geography",
+            "language"
+          ],
+          "grammar": [
+            "fr-grammar:a1-gender-nouns",
+            "fr-grammar:a1-indefinite-articles",
+            "fr-grammar:a1-present-er"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Bordeaux. About: an exchange student introduces herself and her flatmate: nationality, the languages they speak, what they study. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-home",
+          "title": {
+            "en": "At home",
+            "de": "Zu Hause"
+          },
+          "topics": [
+            "home",
+            "position"
+          ],
+          "grammar": [
+            "fr-grammar:a1-definite-articles",
+            "fr-grammar:a1-plural-nouns",
+            "fr-grammar:a1-il-y-a",
+            "fr-grammar:a1-demonstratives"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Paris. About: a small flat on the fifth floor: the rooms, what is in them and where. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-how",
+          "title": {
+            "en": "What are they like?",
+            "de": "Wie sind sie?"
+          },
+          "topics": [
+            "feelings",
+            "body",
+            "qualities"
+          ],
+          "grammar": [
+            "fr-grammar:a1-adjective-agreement",
+            "fr-grammar:a1-adjective-position",
+            "fr-grammar:a1-avoir"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lille. About: two friends describe each other: looks, character, age, hungry and tired after a day out. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-numbers",
+          "title": {
+            "en": "How much is it?",
+            "de": "Was kostet das?"
+          },
+          "topics": [
+            "numbers",
+            "money",
+            "shopping"
+          ],
+          "grammar": [
+            "fr-grammar:a1-numbers",
+            "fr-grammar:a1-question-words"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Aix-en-Provence. About: at the Saturday market: asking prices, numbers, how many, paying in euros. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-cafe",
+          "title": {
+            "en": "At the café",
+            "de": "Im Café"
+          },
+          "topics": [
+            "drink",
+            "food"
+          ],
+          "grammar": [
+            "fr-grammar:a1-partitive",
+            "fr-grammar:a1-modal-verbs"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Montpellier. About: ordering at a café terrace: un café, un crème, a croissant, some water; what you can and want to have. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-family",
+          "title": {
+            "en": "My family",
+            "de": "Meine Familie"
+          },
+          "topics": [
+            "family",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:a1-possessives",
+            "fr-grammar:a1-negation",
+            "fr-grammar:a1-stressed-pronouns"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Brittany (Rennes). About: showing a family photo: my parents, my brother, his wife, who is not married, who has no children. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-town",
+          "title": {
+            "en": "In town",
+            "de": "In der Stadt"
+          },
+          "topics": [
+            "city",
+            "transport",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:a1-aller-futur-proche",
+            "fr-grammar:a1-contractions",
+            "fr-grammar:a1-prepositions-place"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Strasbourg. About: a weekend plan: going to the cathedral, to the market, by tram; going to Germany across the bridge. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-likes",
+          "title": {
+            "en": "What do you like?",
+            "de": "Was magst du?"
+          },
+          "topics": [
+            "hobbies",
+            "sports",
+            "feelings"
+          ],
+          "grammar": [
+            "fr-grammar:a1-likes",
+            "fr-grammar:a1-faire",
+            "fr-grammar:a1-connectors-basic"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Toulouse. About: what two friends like doing: rugby, cinema, cooking; faire du sport; because, but, so. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-time",
+          "title": {
+            "en": "Days and times",
+            "de": "Tage und Uhrzeiten"
+          },
+          "topics": [
+            "time",
+            "calendar",
+            "weather"
+          ],
+          "grammar": [
+            "fr-grammar:a1-time",
+            "fr-grammar:a1-days-dates",
+            "fr-grammar:a1-present-irregular"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Nice. About: a week's timetable and the weather: Monday at nine, the 3rd of May, il fait beau; prendre, venir, partir. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a1-day",
+          "title": {
+            "en": "My day",
+            "de": "Mein Tag"
+          },
+          "topics": [
+            "routine",
+            "actions",
+            "work"
+          ],
+          "grammar": [
+            "fr-grammar:a1-reflexive-verbs",
+            "fr-grammar:a1-present-ir",
+            "fr-grammar:a1-imperative",
+            "fr-grammar:a1-passe-compose-avoir"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Nantes. About: an ordinary working day (se lever, finir at six), a note with instructions to a flatmate, and what I did yesterday (j'ai mangé). Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "level": 2,
+      "title": {
+        "en": "≈ A2",
+        "de": "≈ A2"
+      },
+      "units": [
+        {
+          "id": "a2-weekend",
+          "title": {
+            "en": "Last weekend",
+            "de": "Letztes Wochenende"
+          },
+          "topics": [
+            "routine",
+            "time",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:a2-passe-compose-irregular",
+            "fr-grammar:a2-passe-compose-etre"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Annecy. About: a weekend trip by train: we left early, went to the lake, took a boat, came back on Sunday. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-childhood",
+          "title": {
+            "en": "When I was little",
+            "de": "Als ich klein war"
+          },
+          "topics": [
+            "family",
+            "school",
+            "character"
+          ],
+          "grammar": [
+            "fr-grammar:a2-imparfait",
+            "fr-grammar:a2-pc-or-imparfait"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: a village in Normandy. About: childhood at the grandparents': what it was like, what we used to do, and the day something happened. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-lately",
+          "title": {
+            "en": "New in town",
+            "de": "Neu in der Stadt"
+          },
+          "topics": [
+            "work",
+            "routine",
+            "city"
+          ],
+          "grammar": [
+            "fr-grammar:a2-time-expressions",
+            "fr-grammar:a2-venir-de"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Montpellier. About: living here for six months, arrived in September, just found a flat, currently looking for a sports club. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-family",
+          "title": {
+            "en": "Sunday lunch",
+            "de": "Sonntagsessen"
+          },
+          "topics": [
+            "family",
+            "relationships",
+            "food"
+          ],
+          "grammar": [
+            "fr-grammar:a2-direct-object-pronouns",
+            "fr-grammar:a2-indirect-object-pronouns"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Dijon. About: the family Sunday lunch: who brings what, I call my mother, I give her the recipe, we see them every week. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-gifts",
+          "title": {
+            "en": "Presents",
+            "de": "Geschenke"
+          },
+          "topics": [
+            "festivals",
+            "shopping",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:a2-pronoun-order",
+            "fr-grammar:a2-possessive-pronouns"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lyon. About: Christmas presents: I give it to him, is this yours or mine?. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-holidays",
+          "title": {
+            "en": "On holiday",
+            "de": "Im Urlaub"
+          },
+          "topics": [
+            "travel",
+            "geography",
+            "nature"
+          ],
+          "grammar": [
+            "fr-grammar:a2-pronoun-y",
+            "fr-grammar:a2-pronoun-en"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Corsica. About: a postcard from Corsica: we go there every year, there are beaches, we ate a lot of cheese, I bought some. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-clothes",
+          "title": {
+            "en": "Clothes and the sales",
+            "de": "Kleidung und Schlussverkauf"
+          },
+          "topics": [
+            "clothing",
+            "colours",
+            "shopping"
+          ],
+          "grammar": [
+            "fr-grammar:a2-comparatives",
+            "fr-grammar:a2-superlatives"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Paris. About: shopping in the January sales: this jacket is cheaper than that one, the best shop, the prettiest dress. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-food",
+          "title": {
+            "en": "At the market",
+            "de": "Auf dem Markt"
+          },
+          "topics": [
+            "food",
+            "shopping",
+            "measures"
+          ],
+          "grammar": [
+            "fr-grammar:a2-indefinites",
+            "fr-grammar:a2-ne-que"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lyon (Croix-Rousse market). About: buying fruit, cheese and bread: a kilo, a piece, each stall, everything, there are only two left. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-restaurant",
+          "title": {
+            "en": "At the restaurant",
+            "de": "Im Restaurant"
+          },
+          "topics": [
+            "food",
+            "drink",
+            "money"
+          ],
+          "grammar": [
+            "fr-grammar:a2-conditionnel-politeness",
+            "fr-grammar:a2-quel-lequel"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lyon (a bouchon). About: ordering a menu: I would like, could you, which dish, which one; the bill and the tip. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-plans",
+          "title": {
+            "en": "Plans for the summer",
+            "de": "Pläne für den Sommer"
+          },
+          "topics": [
+            "travel",
+            "calendar",
+            "time"
+          ],
+          "grammar": [
+            "fr-grammar:a2-futur-simple",
+            "fr-grammar:a2-si-present"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: the Atlantic coast (La Rochelle). About: summer plans: we will rent a house, if it is nice we will go to the beach. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-city",
+          "title": {
+            "en": "Finding the way",
+            "de": "Den Weg finden"
+          },
+          "topics": [
+            "city",
+            "position",
+            "movement"
+          ],
+          "grammar": [
+            "fr-grammar:a2-prepositions-more",
+            "fr-grammar:a2-demonstrative-pronouns"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Marseille. About: asking the way to the Vieux-Port: before the bridge, after the church, under the station, this street or that one. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-health",
+          "title": {
+            "en": "At the doctor's",
+            "de": "Beim Arzt"
+          },
+          "topics": [
+            "body",
+            "health"
+          ],
+          "grammar": [
+            "fr-grammar:a2-il-faut",
+            "fr-grammar:a2-adverbs-ment"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Grenoble. About: a visit to the doctor: what hurts, you must rest, take the medicine regularly, the pharmacy. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-study",
+          "title": {
+            "en": "Studying",
+            "de": "Studieren"
+          },
+          "topics": [
+            "school",
+            "language",
+            "communication"
+          ],
+          "grammar": [
+            "fr-grammar:a2-verbs-preposition",
+            "fr-grammar:a2-cest-il-est"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Grenoble (university). About: a student's first term: I started to study, I try to speak French, it's hard, it is important to practise. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-work",
+          "title": {
+            "en": "At work",
+            "de": "Bei der Arbeit"
+          },
+          "topics": [
+            "work",
+            "business",
+            "people"
+          ],
+          "grammar": [
+            "fr-grammar:a2-relative-qui-que",
+            "fr-grammar:a2-relative-ou-dont"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Toulouse. About: a new job: the colleague who sits next to me, the project that I lead, the office where I work, the boss I told you about. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "a2-free-time",
+          "title": {
+            "en": "Free time",
+            "de": "Freizeit"
+          },
+          "topics": [
+            "hobbies",
+            "sports",
+            "arts"
+          ],
+          "grammar": [
+            "fr-grammar:a2-negation-more",
+            "fr-grammar:a2-participle-agreement"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Bordeaux. About: a busy week with no free time: I never go to the cinema any more, nobody calls; the photos I took. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "level": 3,
+      "title": {
+        "en": "≈ B1",
+        "de": "≈ B1"
+      },
+      "units": [
+        {
+          "id": "b1-wishes",
+          "title": {
+            "en": "Hopes and wishes",
+            "de": "Hoffnungen und Wünsche"
+          },
+          "topics": [
+            "festivals",
+            "family",
+            "feelings"
+          ],
+          "grammar": [
+            "fr-grammar:b1-subjonctif-forms",
+            "fr-grammar:b1-subjonctif-uses"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Alsace (Colmar). About: a letter to a grandmother before Christmas: I hope you are well, Mum wants me to come, I'm glad that you can come. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-opinions",
+          "title": {
+            "en": "What do you think?",
+            "de": "Was meinst du?"
+          },
+          "topics": [
+            "thinking",
+            "society",
+            "city"
+          ],
+          "grammar": [
+            "fr-grammar:b1-subjonctif-opinion",
+            "fr-grammar:b1-mise-en-relief"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Paris. About: two friends argue about cars and bikes in Paris: I think that..., I don't think that..., it's the town hall that decides. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-if-only",
+          "title": {
+            "en": "If I could...",
+            "de": "Wenn ich könnte ..."
+          },
+          "topics": [
+            "thinking",
+            "nature",
+            "home"
+          ],
+          "grammar": [
+            "fr-grammar:b1-conditionnel",
+            "fr-grammar:b1-si-imparfait"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: the Dordogne. About: dreaming of a house in the country: if I had the money, I would live in the Dordogne. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-regrets",
+          "title": {
+            "en": "Regrets",
+            "de": "Bedauern"
+          },
+          "topics": [
+            "feelings",
+            "work",
+            "relationships"
+          ],
+          "grammar": [
+            "fr-grammar:b1-plus-que-parfait",
+            "fr-grammar:b1-conditionnel-passe"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lille. About: a missed job and a missed friend: I had already accepted, I should have called, if I had known. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-plans",
+          "title": {
+            "en": "Moving house",
+            "de": "Umzug"
+          },
+          "topics": [
+            "work",
+            "home",
+            "money"
+          ],
+          "grammar": [
+            "fr-grammar:b1-futur-anterieur",
+            "fr-grammar:b1-time-clauses"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Rennes. About: moving for a new job: as soon as I have signed, before we leave, when we have found a flat. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-stories",
+          "title": {
+            "en": "A legend",
+            "de": "Eine Legende"
+          },
+          "topics": [
+            "culture",
+            "geography",
+            "family"
+          ],
+          "grammar": [
+            "fr-grammar:b1-passe-simple",
+            "fr-grammar:b1-irregular-forms"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Brittany (Mont-Saint-Michel or the town of Ys). About: a short legend told in the passé simple, with old men, beautiful women and white horses. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-mishaps",
+          "title": {
+            "en": "A day of strikes",
+            "de": "Ein Streiktag"
+          },
+          "topics": [
+            "routine",
+            "actions",
+            "transport"
+          ],
+          "grammar": [
+            "fr-grammar:b1-gerondif",
+            "fr-grammar:b1-participe-present"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Paris (RER, métro). About: a transport strike: waiting while reading, going to work by bike, a crowd of people running for the last train. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-news",
+          "title": {
+            "en": "In the news",
+            "de": "In den Nachrichten"
+          },
+          "topics": [
+            "media",
+            "communication",
+            "society"
+          ],
+          "grammar": [
+            "fr-grammar:b1-reported-speech",
+            "fr-grammar:b1-reported-questions"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Marseille. About: a radio report retold: the mayor said that..., a journalist asked whether.... Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-art",
+          "title": {
+            "en": "At the museum",
+            "de": "Im Museum"
+          },
+          "topics": [
+            "culture",
+            "arts",
+            "travel"
+          ],
+          "grammar": [
+            "fr-grammar:b1-passive",
+            "fr-grammar:b1-relative-lequel"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Paris (Musée d'Orsay). About: a visit to the Musée d'Orsay: the station was built in 1900, the painting in front of which we stopped. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-services",
+          "title": {
+            "en": "Getting things done",
+            "de": "Dinge erledigen lassen"
+          },
+          "topics": [
+            "home",
+            "work",
+            "actions"
+          ],
+          "grammar": [
+            "fr-grammar:b1-faire-causatif",
+            "fr-grammar:b1-pronominal-verbs"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Nantes. About: having the car repaired and the flat painted; how things are done and said here. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-advice",
+          "title": {
+            "en": "Staying healthy",
+            "de": "Gesund bleiben"
+          },
+          "topics": [
+            "health",
+            "body",
+            "sports"
+          ],
+          "grammar": [
+            "fr-grammar:b1-purpose",
+            "fr-grammar:b1-prepositions-verbs"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: the Alps (Chamonix). About: advice before a mountain walk: to stay fit, so that you don't get tired, think of water, be careful of the sun. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-society",
+          "title": {
+            "en": "Town and environment",
+            "de": "Stadt und Umwelt"
+          },
+          "topics": [
+            "society",
+            "transport",
+            "nature"
+          ],
+          "grammar": [
+            "fr-grammar:b1-cause-consequence",
+            "fr-grammar:b1-contrast"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Strasbourg. About: the city's bike policy: since, thanks to, therefore; and yet, although, even if. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-looking",
+          "title": {
+            "en": "Looking for a flat",
+            "de": "Wohnungssuche"
+          },
+          "topics": [
+            "home",
+            "money",
+            "people"
+          ],
+          "grammar": [
+            "fr-grammar:b1-ce-qui-ce-que",
+            "fr-grammar:b1-indefinites-more"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Bordeaux. About: flat hunting: what I need, what bothers me, no flat at all, anyone will do. Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        },
+        {
+          "id": "b1-register",
+          "title": {
+            "en": "Formal and informal",
+            "de": "Förmlich und locker"
+          },
+          "topics": [
+            "communication",
+            "relationships",
+            "language"
+          ],
+          "grammar": [
+            "fr-grammar:b1-register",
+            "fr-grammar:b1-adverbs-nuance"
+          ],
+          "text": {
+            "title": "TODO",
+            "body": "TODO: reading text to write (course-plan.md). Setting: Lyon. About: the same news in a text message to a friend (on, dropped ne, ça) and in an e-mail to a landlord (nous, vous, cela). Uses this unit's grammar; at most 4 words new on the real fill.",
+            "translation": {
+              "en": "TODO: English translation of the reading text.",
+              "de": "TODO: deutsche Übersetzung des Lesetexts."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "grammarLanguages": {
+    "fr-grammar": {
+      "de": "fr-grammar-de"
+    }
+  },
+  "skip": [
+    "abruti",
+    "bye",
+    "crétin",
+    "débile",
+    "défoncer",
+    "mile",
+    "péter",
+    "sucer",
+    "viol",
+    "violer"
+  ]
+}

@@ -99,6 +99,7 @@ export const PROJECT_PACKS = [
 	'fr-grammar',
 	'fr-grammar-de',
 	'fr-decks',
+	'fr-course',
 	'lt-decks',
 	'lt-course',
 	'pt-decks',
@@ -737,7 +738,8 @@ export const FRENCH_PACKS = {
 	'fr-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'fr-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
-	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
