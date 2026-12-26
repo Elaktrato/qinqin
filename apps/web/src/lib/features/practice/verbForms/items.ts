@@ -78,12 +78,15 @@ function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<
 					continue;
 				choices.push(f);
 			}
-			if (choices.length < MIN_CHOICES) continue;
 			const frame = data.verbFrames[tense][person];
 			if (frame === undefined) continue;
 			const key = `${id}:${tense}:${person}`;
 			const [cue, after] = frame.split(GAP);
-			const before = data.cueBefore ? data.cueBefore(cue, answer, base.written) : cue;
+			const cueOf = (form: string) => (data.cueBefore ? data.cueBefore(cue, form, base.written) : cue);
+			const before = cueOf(answer);
+			// A form the cue would not fit is no choice: j'___ would rule out vais and suis by their first letter alone.
+			const fitting = choices.filter((c) => cueOf(c) === before);
+			if (fitting.length < MIN_CHOICES) continue;
 			out.set(`${tense}:${person}`, {
 				key,
 				data: {
@@ -93,7 +96,7 @@ function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<
 					tense,
 					person,
 					answer,
-					choices: stableOrder(choices, key),
+					choices: stableOrder(fitting, key),
 					frame: { before, after }
 				}
 			});

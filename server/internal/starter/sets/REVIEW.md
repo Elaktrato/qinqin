@@ -689,7 +689,7 @@ dictionaries write it: l'eau (f.), l'arbre (m.), l'hôtel (m.). Italian shows l'
 or un' where the article is l', and the French gender drill asks un or une the same way, but a Starter front with an
 indefinite article reads oddly for the mass nouns of the set (une eau, un argent), so the front keeps l' and adds the
 gender. An aspirated h keeps le or la (the project's list in `frenchArticles.ts`: le hibou, la hache); the set has no
-such word. Every noun of the set has a gender of its own (a noun of common gender, enfant, médecin, bus, would stand
+such noun (huit has one, but a numeral shows no article). Every noun of the set has a gender of its own (a noun of common gender, enfant, médecin, bus, would stand
 bare), so enfant, médecin and bus are not in it (autobus is).
 
 **How it was made.** The agent that built it drafted the list from the concepts and pictures of the Italian set, then reviewed it in two teacher roles, of English-speaking adults in
@@ -721,7 +721,7 @@ another word's (neige keeps the snowflake, so it does not look like pluie's rain
 
 **Third review (2026-12-25, round 2).** A fresh agent in the same teacher role checked the words, articles, glosses,
 pictures, the front rule and the words left out again, this time against the installed meaning packs' first meanings.
-Twenty-one lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line had come in already):
+Twenty-two lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line had come in already):
 - English: cinéma's first meaning was the art of film-making (the place, "cinema (movie theatre)", the picture's,
   moves first); gâteau's was a narrow definition ("a sponge cake … as opposed to a denser torte"), now cake.
 - German, a definition before the translation, as with the words fixed before: chien (der Hund), cuillère (der
@@ -733,7 +733,7 @@ Twenty-one lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line 
   der Fernseher, the set the picture shows and the Starter gloss names.
 
 No Starter word, gender, gloss of the set or picture changed, so `testdata/fr` stands (the lines reach it with the next
-build). Checked and kept: every gender and elided article (no word of the set has an aspirated h); the front rule
+build). Checked and kept: every gender and elided article (huit is the set's only word with an aspirated h, and a numeral shows no article); the front rule
 l'eau (f.), which is how French dictionaries and classroom word lists mark the gender l' hides; the words left out
 (enfant, médecin and bus of common gender, glace, lunettes, orange), each for the reason above; the pictures, none a
 near thing or a look-alike (plage's beach umbrella and parapluie's rain umbrella are different scenes). Left as they

@@ -216,7 +216,8 @@ oui): le or la, l' before a vowel or a mute h; les.
   (yeux, cieux, messieurs): -s, -x, then the singular. At most four and at least three. The plural shows les, or des
   where the singular begins with h (un hibou, des hiboux).
 - **`verb-forms`** (French): as Spanish, with the six persons; the frame je ___ becomes j'___ before a form that begins
-  with a vowel or with h unless the verb's h is aspirated (j'aime, j'habite; je hais). A verb written with its pronoun
+  with a vowel or with h unless the verb's h is aspirated (j'aime, j'habite; je hais), and a form the cue would not fit is no choice (je ___ of aller offers vais, vas, va and
+  vont, not allons or allez). A verb written with its pronoun
   or with a space, hyphen or apostrophe (se laver, s'asseoir), or whose infinitive does not end in -er, -ir or -re, is
   never asked, here or in `conjugation`.
 
