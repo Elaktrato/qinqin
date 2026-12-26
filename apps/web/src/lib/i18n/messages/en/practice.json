@@ -418,7 +418,7 @@
 	"practice.plurals.description": "The plural of the Portuguese nouns you study that end in -ão, -l or -m.",
 	"practice.plurals.descriptionDe": "The plural of the German nouns you study: -e, -er, -en, -s, an umlaut or no change? der Hund, die Hunde; das Haus, die Häuser.",
 	"practice.plurals.descriptionEs": "The plural of the Spanish nouns you study whose plural changes a letter or an accent: luz, luces; canción, canciones; examen, exámenes.",
-	"practice.plurals.descriptionFr": "The plural of the French nouns you study whose plural is not just -s: bateau, bateaux; cheval, chevaux; bijou, bijoux; le bras, les bras; œil, yeux.",
+	"practice.plurals.descriptionFr": "The plural of the French nouns you study whose ending could take more than one plural: bateau, bateaux; cheval, chevaux; but pneu, pneus; le bras, les bras; œil, yeux.",
 	"practice.plurals.descriptionIt": "The plural of the Italian nouns you study whose plural is not just -i or -e: amico, amici; amica, amiche; problema, problemi; città, città; uomo, uomini.",
 	"practice.plurals.gap": "gap",
 	"practice.plurals.title": "Plurals",

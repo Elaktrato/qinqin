@@ -418,7 +418,7 @@
 	"practice.plurals.description": "学習中のポルトガル語の名詞のうち、-ão・-l・-mで終わるものの複数形を答えます。",
 	"practice.plurals.descriptionDe": "学習中のドイツ語の名詞の複数形：-e、-er、-en、-s、ウムラウト、それとも変化なし？ der Hund, die Hunde; das Haus, die Häuser。",
 	"practice.plurals.descriptionEs": "学習中のスペイン語の名詞のうち、複数形で文字やアクセントが変わるものの複数形を答えます（luz → luces、canción → canciones、examen → exámenes）。",
-	"practice.plurals.descriptionFr": "学習中のフランス語の名詞のうち、複数形が単純な -s にならないものの複数形を答えます（bateau → bateaux、cheval → chevaux、bijou → bijoux、le bras → les bras、œil → yeux）。",
+	"practice.plurals.descriptionFr": "学習中のフランス語の名詞のうち、語尾から複数形が何通りも考えられるものの複数形を答えます（bateau → bateaux、cheval → chevaux、ただし pneu → pneus、le bras → les bras、œil → yeux）。",
 	"practice.plurals.descriptionIt": "学習中のイタリア語の名詞のうち、複数形が単純な -i や -e にならないものの複数形を答えます（amico → amici、amica → amiche、problema → problemi、città → città、uomo → uomini）。",
 	"practice.plurals.gap": "空欄",
 	"practice.plurals.title": "複数形",

@@ -173,7 +173,7 @@
 	"practice.plurals.description": "Practice list, drill description of the plural drill (European Portuguese nouns ending in -ão, -l or -m; keep the endings as written).",
 	"practice.plurals.descriptionDe": "Practice list, drill description of the plural drill in a German workspace. Keep the German endings and examples as written.",
 	"practice.plurals.descriptionEs": "Practice list, drill description of the plural drill in a Spanish workspace (nouns ending in a consonant whose plural changes a letter or a written accent). Keep the Spanish example words as written.",
-	"practice.plurals.descriptionFr": "Practice list, drill description of the plural drill in a French workspace (nouns whose plural is not just -s: -x, -aux, nouns that do not change, irregular plurals). Keep the French examples as written.",
+	"practice.plurals.descriptionFr": "Practice list, drill description of the plural drill in a French workspace (nouns whose ending could take more than one plural: -x, -aux, nouns that do not change, irregular plurals, and regular -s nouns like pneus whose ending tempts another plural). Keep the French examples as written.",
 	"practice.plurals.descriptionIt": "Practice list, drill description of the plural drill in an Italian workspace (nouns whose plural is not just -o to -i or -a to -e). Keep the Italian examples as written.",
 	"practice.plurals.gap": "Screen-reader name of the blank (___) where the chosen plural goes.",
 	"practice.plurals.title": "Practice drill title: choosing the plural of a Portuguese noun (cão → cães).",

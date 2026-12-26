@@ -728,8 +728,8 @@ Twenty-one lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line 
   Löffel), fils (der Sohn), œil (das Auge), nez (die Nase), chapeau (der Hut), femme (die Frau), souris (die Maus),
   beurre (die Butter), couteau (das Messer), guitare (die Gitarre), lion (der Löwe), réfrigérateur (der Kühlschrank),
   bébé (das Baby), été (der Sommer), professeur (der Lehrer).
-- German, other: cadeau's list ended in Spende and Vermächtnis (donation, bequest), now das Geschenk; banane's gloss
-  carried a footnote mark (Banane ^([1])), now die Banane; télévision's first meaning was the medium (Fernsehen), now
+- German, other: cadeau's list ended in Spende and Vermächtnis (donation, bequest), now das Geschenk; banane's glosses
+  carried footnote marks (Banane ^([1])), now die Banane and die Gürteltasche; télévision's first meaning was the medium (Fernsehen), now
   der Fernseher, the set the picture shows and the Starter gloss names.
 
 No Starter word, gender, gloss of the set or picture changed, so `testdata/fr` stands (the lines reach it with the next

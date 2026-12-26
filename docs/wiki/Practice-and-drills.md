@@ -457,7 +457,7 @@ The same three drills for a French workspace (the French of France), built from 
   the answer the noun is shown with its article (une eau, un hibou). Abbreviations (TGV) are not asked; nor
   are nouns used only in the plural (lunettes, vacances), person nouns used for both sexes (un or une élève, un or une
   enfant), the months, est and ouest and words the dictionary also lists as nouns (mieux, pire).
-- **Plurals** shows a noun you study whose plural is not just the word and -s, with its article, and asks its plural
+- **Plurals** shows a noun you study whose ending could take more than one plural (also regular ones like pneus), with its article, and asks its plural
   (les ___) among three or four forms: -eaux, -aux and -eux (bateaux, tuyaux, cheveux; but pneus), -oux or -ous
   (bijoux, trous), -aux or -als (chevaux, festivals), -aux or -ails (travaux, détails), the nouns in -s, -x and -z that
   do not change (le bras, les bras; la voix; le nez) and irregular plurals (les yeux, les cieux, messieurs). Where the
