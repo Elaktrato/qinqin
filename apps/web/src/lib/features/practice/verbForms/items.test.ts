@@ -3,8 +3,10 @@ import { parsePtDrillData } from '../grammarData/portuguese';
 import pt from '../grammarData/pt.json';
 import { ptBase } from '../grammarData/testing/ptBase';
 import es from '../grammarData/es.json';
-import { ES_SPEC, parseRomanceDrillData } from '../grammarData/romance';
+import fr from '../grammarData/fr.json';
+import { ES_SPEC, FR_SPEC, parseRomanceDrillData } from '../grammarData/romance';
 import { esBase } from '../grammarData/testing/esBase';
+import { frBase } from '../grammarData/testing/frBase';
 import { isRight, verbFormItems } from './items';
 
 const data = parsePtDrillData(pt)!;
@@ -131,5 +133,27 @@ describe('Spanish verb forms (#207)', () => {
 		const items = verbFormItems([1, 2], tomar, spanish);
 		expect(new Set(items.map((i) => i.data!.written))).toEqual(new Set(['tomar']));
 		expect(items[0].data!.gloss).toBe('to have (a drink)');
+	});
+});
+
+describe('French verb forms', () => {
+	const french = parseRomanceDrillData(fr, FR_SPEC)!;
+	const ALLER = {
+		present: tense(['vais', 'vas', 'va', 'allons', 'allez', 'vont']),
+		imperfect: tense(['allais', 'allais', 'allait', 'allions', 'alliez', 'allaient']),
+		future: tense(['irai', 'iras', 'ira', 'irons', 'irez', 'iront'])
+	};
+	const bases = new Map([[1, frBase(1, 'aller', { pos: 'verb' }, { conjugation: ALLER, glosses: ['to go'] })]]);
+
+	it('offers no form the je or j’ cue would rule out by its first letter (je vais: not allons, allez)', () => {
+		const items = verbFormItems([1], bases, french);
+		const je = items.find((i) => i.key === '1:present:1s')!.data!;
+		expect(je.frame.before).toBe('je ');
+		expect([...je.choices].sort()).toEqual(['va', 'vais', 'vas', 'vont']);
+		const jIrai = items.find((i) => i.key === '1:future:1s')!.data!;
+		expect(jIrai.frame.before).toBe("j'");
+		expect(jIrai.choices).toHaveLength(6);
+		const nous = items.find((i) => i.key === '1:present:1p')!.data!;
+		expect(nous.choices).toHaveLength(6);
 	});
 });

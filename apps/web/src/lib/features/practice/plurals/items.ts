@@ -21,6 +21,11 @@
 // Italian (Italian plan I6) asks the nouns of itPluralCandidates (amici, amiche, camicie, negozi, problemi, città,
 // film, uomini) with their articles by their first sound (l'amico, gli amici; lo zio, gli zii; il problema, i
 // problemi).
+//
+// French asks the nouns of frPluralCandidates (bateaux, bijoux, chevaux, travaux, festivals, le bras, les bras; yeux),
+// with les for the plural (les arbres) and un, des before an h, whose aspiration the dictionary does not give (un
+// hibou, des hiboux). Where the dictionary lists two plurals (yeux, œils), the first is the answer and neither is a
+// wrong choice.
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
@@ -35,6 +40,7 @@ import {
 	type RomanceGender
 } from '../grammarData/romance';
 import type { GermanGender } from '../grammarData/german';
+import { frInvariable, frPluralCandidates } from './frenchPlurals';
 import type { DrillItem } from '../types';
 
 export const PLURALS_DRILL = 'plurals';
@@ -181,6 +187,7 @@ export function itInvariable(word: string): boolean {
 function candidatesOf(language: string, word: string, gender: RomanceGender, plural: string): Candidates | null {
 	if (language === 'es') return esPluralCandidates(word);
 	if (language === 'it') return itPluralCandidates(word, gender, plural);
+	if (language === 'fr') return frPluralCandidates(word, plural);
 	const errors = pluralCandidates(word);
 	return errors === null ? null : { errors, fillers: [] };
 }
@@ -198,8 +205,11 @@ export function pluralItems(
 		const g = wordGrammarOf(base.attrs);
 		if (g === null || g.pos !== 'noun' || g.number === 'plural-only') continue;
 		// An Italian noun listed without a plural whose ending does not change (città, film) is its own plural.
-		const plurals =
-			g.plural.length === 0 && data.language === 'it' && itInvariable(base.written) ? [base.written] : g.plural;
+		// So is a French one ending in -s, -x or -z (le bras, la voix); a French noun's first plural is its answer.
+		const fr = data.language === 'fr';
+		const invariable = fr ? frInvariable(base.written) : data.language === 'it' && itInvariable(base.written);
+		const listed = g.plural.length === 0 && invariable ? [base.written] : g.plural;
+		const plurals = fr ? listed.slice(0, 1) : listed;
 		if (plurals.length !== 1) continue;
 		const gender = g.gender;
 		if (gender !== 'm' && gender !== 'f') continue;
@@ -210,7 +220,7 @@ export function pluralItems(
 		const answer = plurals[0].normalize('NFC');
 		// The noun's plural and feminine forms are never wrong choices; its singular may be (Italian amici, amichi or
 		// amico).
-		const own = new Set([...plurals, ...g.feminine, ...g.femininePlural].map(romanceKey));
+		const own = new Set([...listed, ...g.feminine, ...g.femininePlural].map(romanceKey));
 		const choices = [answer];
 		const seen = new Set([romanceKey(answer)]);
 		const offer = (list: readonly string[], upTo: number) => {

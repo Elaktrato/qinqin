@@ -33,8 +33,8 @@ async function tableLanguageItems({ session, workspace, history }: DrillContext)
 	const families = enabledFamilies(workspace.settings, language);
 	const ids = drillEntryIds(history);
 	if (families.length === 0 || ids.length === 0) return [];
-	// Portuguese, Spanish and Italian leave out the verbs their verb-form drill leaves out (said of no person: chover;
-	// an Italian pronominal verb: chiamarsi).
+	// Portuguese, Spanish, Italian and French leave out the verbs their verb-form drill leaves out (said of no person:
+	// chover; an Italian pronominal verb: chiamarsi; a French one: se laver).
 	const romance = await loadRomanceDrillData(language);
 	const bases = await loadEntryBases(session.caches.entryBases, ids);
 	const words = new Map<number, TableWord>();

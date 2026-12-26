@@ -10,7 +10,9 @@
 // Spanish (#207, Spanish plan S6) is asked the same way from es-words' tables, with the six persons Spain teaches (yo,
 // tú, él, nosotros, vosotros, ellos), so a question offers up to six forms. Italian (Italian plan I6) asks the present,
 // the imperfetto and the futuro semplice from it-words' tables with io, tu, lui/lei, noi, voi, loro, and leaves out its
-// pronominal verbs (chiamarsi), whose tables hold the forms without the pronoun.
+// pronominal verbs (chiamarsi), whose tables hold the forms without the pronoun. French asks the présent, the imparfait
+// and the futur simple from fr-words' tables with je, tu, il/elle, nous, vous, ils/elles (j' before a vowel or a mute h:
+// j'aime, j'irai, but je vais), and leaves out the verbs written with their pronoun (se laver, s'appeler).
 //
 // The items are spread as the case drill's: in the first pass each verb asks its own slot (the first verb the present's
 // eu, the next the present's tu, …), in the next pass each one slot further on.
@@ -76,11 +78,15 @@ function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<
 					continue;
 				choices.push(f);
 			}
-			if (choices.length < MIN_CHOICES) continue;
 			const frame = data.verbFrames[tense][person];
 			if (frame === undefined) continue;
 			const key = `${id}:${tense}:${person}`;
-			const [before, after] = frame.split(GAP);
+			const [cue, after] = frame.split(GAP);
+			const cueOf = (form: string) => (data.cueBefore ? data.cueBefore(cue, form, base.written) : cue);
+			const before = cueOf(answer);
+			// A form the cue would not fit is no choice: j'___ would rule out vais and suis by their first letter alone.
+			const fitting = choices.filter((c) => cueOf(c) === before);
+			if (fitting.length < MIN_CHOICES) continue;
 			out.set(`${tense}:${person}`, {
 				key,
 				data: {
@@ -90,7 +96,7 @@ function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<
 					tense,
 					person,
 					answer,
-					choices: stableOrder(choices, key),
+					choices: stableOrder(fitting, key),
 					frame: { before, after }
 				}
 			});

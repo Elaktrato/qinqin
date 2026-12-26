@@ -94,6 +94,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   futuro semplice) and the conjugation trainer (present, imperfetto and futuro on at the start; passato remoto,
   condizionale and congiuntivo to switch on). The word page names the Italian tenses (passato remoto, futuro semplice)
   and writes the negative imperative with non. The word lists were reviewed by agents acting as native teachers.
+- **French Starter words.** Starter mode now covers French: 150 everyday words with pictures, each starting as a
+  picture with the word and its article (le chat, la maison), and where l' hides the gender, the gender after it
+  (l'eau (f.), l'arbre (m.)), so you learn the gender with the noun. Chosen and reviewed by agents acting as teachers
+  of French; no person has reviewed them yet.
+- **French practice drills.** Practice in a French workspace gets Noun gender (le or la; un or une before a vowel or
+  an h), Plurals (bateaux, bijoux, chevaux, travaux, le bras, les bras, yeux), Verb forms (présent, imparfait and
+  futur simple, with j' before a vowel) and the conjugation trainer (présent, imparfait and futur simple on at the
+  start; passé simple, conditionnel and subjonctif to switch on). The word page names the French tenses (passé simple,
+  futur simple, subjonctif imparfait), the participe passé and the participe présent. The word lists were reviewed by
+  agents acting as native teachers; no person has reviewed them yet.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

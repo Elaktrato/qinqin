@@ -1,0 +1,13 @@
+{
+  "id": "dewiktionary-fr-de",
+  "name": "Wiktionary French–German",
+  "version": "kaikki-2026-12-25+qinqin@6a67843a1",
+  "type": "dictionary",
+  "language": "fr",
+  "glossLanguage": "de",
+  "rudeLabels": true,
+  "license": "CC BY-SA 4.0",
+  "attribution": "German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "The German meanings of French words from [German Wiktionary](https://de.wiktionary.org) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of fr-words (install it first); the words' IPA, gender and tables come from there. Meanings used in France come first, regional ones last with a label; qinqin wrote the one-line meanings of other spellings (\"obsolete spelling of …\"). Words German Wiktionary has no French entry for take their meanings from the German word's translations: the German words whose translation table lists them. Nothing else was rewritten.",
+  "format": "glosses-json"
+}

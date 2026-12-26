@@ -73,7 +73,7 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, Spanish,
-#207, and Italian, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"), `collocations` (words that go together, `collocations/README.md`). Go `drills.IDs` and the web's `DRILL_IDS`
+#207, Italian and French, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"), `collocations` (words that go together, `collocations/README.md`). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -193,6 +193,33 @@ elided article is joined to the noun without a space (l'amico).
   made by hand and not complete.
 - **`verb-forms`** (Italian): as Spanish, with the six persons; a verb whose infinitive does not end in -re (a
   pronominal verb: chiamarsi, andarsene, esservi, fargliela) is never asked, here or in `conjugation`.
+
+**French (the French of France)** lists the same three, read by the same parser with its own spec. Its drill data
+(`grammarData/fr.json`) holds `m`: le, les; `f`: la, les, the présent, the imparfait and the futur simple with a frame
+for each of six persons (`1s` … `3p`: je, tu, il/elle, nous, vous, ils/elles) and the same skip lists. The dictionary
+does not mark the aspirated h, so the articles come from `grammarData/frenchArticles.ts`, with the project's list of
+nouns and verbs with an aspirated h (hibou, hache, héros, haricot, huit, haïr...) and of words that never elide (onze,
+oui): le or la, l' before a vowel or a mute h; les.
+
+- **`genders`** (French): the choices are le and la, or un and une where the noun would take l' or begins with h
+  (arbre, eau; hibou, hôtel, whether its h is aspirated or not). A noun with a character other than letters, spaces,
+  hyphens and apostrophes (M.), with two capitals (TGV) or whose first word is an article (le Pen, l'Oréal) is never
+  asked. The meaning shown in the three French drills is the first gloss whose leading labels say neither archaic,
+  obsolete, dated nor historical nor name a region outside France (Quebec, Belgium, Switzerland, Africa...), or the
+  first gloss when every one does.
+- **`plurals`** (French): a noun with gender `m` or `f`, not `plural-only`, written in letters only, whose first listed
+  plural (or the word itself, for a noun listed without a plural that ends in -s, -x or -z) is the answer; the other
+  listed plurals are never wrong choices (yeux, œils). A noun whose plural is just -s is not asked unless its ending
+  invites another: -eau, -au, -eu: -x, -s, then the singular; -ou: -s, -x, then the singular; -ail: -aux, -s, then the
+  singular and -aus; -al: -aux, -s, then the singular and -aus; a noun in -s, -x or -z, asked only when it is its own
+  plural (le bras, les bras; la voix; le nez): -es and -s cut to -x for -s, -s and -es for -x and -z; any other plural
+  (yeux, cieux, messieurs): -s, -x, then the singular. At most four and at least three. The plural shows les, or des
+  where the singular begins with h (un hibou, des hiboux).
+- **`verb-forms`** (French): as Spanish, with the six persons; the frame je ___ becomes j'___ before a form that begins
+  with a vowel or with h unless the verb's h is aspirated (j'aime, j'habite; je hais), and a form the cue would not fit is no choice (je ___ of aller offers vais, vas, va and
+  vont, not allons or allez). A verb written with its pronoun
+  or with a space, hyphen or apostrophe (se laver, s'asseoir), or whose infinitive does not end in -er, -ir or -re, is
+  never asked, here or in `conjugation`.
 
 **Malay** lists `affixes` and `classifiers`, two drills of the project's own data (`grammarData/ms.json`: per verb
 root its sentences, each with one gap `___`, the form that fills it and exactly three that do not, all four different,

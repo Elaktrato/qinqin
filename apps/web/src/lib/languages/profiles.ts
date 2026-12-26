@@ -546,7 +546,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: false,
-		grammarDrills: [],
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: {},
 		ipa: true,
 		hanja: false,

@@ -217,7 +217,7 @@ export function hasInflection(i: Inflection): boolean {
 
 /**
  * The pronoun of each row of a conjugation table in the studied language (data in that language, not interface text):
- * German, Russian (its past by gender: он, она́, оно́, они́), European Portuguese (#736), Lithuanian (#206) and Spanish (#207); a language without a list
+ * German, Russian (its past by gender: он, она́, оно́, они́), European Portuguese (#736), Lithuanian (#206), Spanish (#207), Italian and French; a language without a list
  * shows none.
  */
 const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
@@ -246,7 +246,9 @@ const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, str
 		'3p': 'ellos/ellas/ustedes'
 	},
 	// Standard Italian (Italian plan I6): Lei is the formal you, Loro its plural.
-	it: { '1s': 'io', '2s': 'tu', '3s': 'lui/lei/Lei', '1p': 'noi', '2p': 'voi', '3p': 'loro' }
+	it: { '1s': 'io', '2s': 'tu', '3s': 'lui/lei/Lei', '1p': 'noi', '2p': 'voi', '3p': 'loro' },
+	// The French of France: je is j' before a vowel or a mute h (j'aime), on shares il's form, vous is also the formal you.
+	fr: { '1s': "je/j'", '2s': 'tu', '3s': 'il/elle/on', '1p': 'nous', '2p': 'vous', '3p': 'ils/elles' }
 };
 
 /** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */

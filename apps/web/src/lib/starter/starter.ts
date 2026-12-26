@@ -15,13 +15,14 @@ import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { startsWithStressedA } from '#lib/features/practice/grammarData/romance.ts';
 import { italianDefinite, withArticle as joinArticle } from '#lib/features/practice/grammarData/italianArticles.ts';
+import { frenchDefinite } from '#lib/features/practice/grammarData/frenchArticles.ts';
 import { soundsAsWritten } from '#lib/languages/profiles.ts';
 import { primaryLanguage } from '#lib/languages/primary.ts';
 import { articlesOf } from '#lib/aids/genders.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de' | 'en' | 'it';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de' | 'en' | 'it' | 'fr';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -53,7 +54,10 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	en: [0, 2, 4],
 	// Italian (Italian plan I7): as Spanish, the picture to let go of; the noun with its article by its first sound (il
 	// gatto, lo zaino, l'acqua).
-	it: [0, 2, 4]
+	it: [0, 2, 4],
+	// French: as Italian, the picture to let go of; the noun with its article (le chat, la maison), and where the article
+	// is elided its gender after it (l'eau (f.), l'arbre (m.)).
+	fr: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
@@ -265,7 +269,8 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	lt: RU_STAGES,
 	de: RU_STAGES,
 	en: RU_STAGES,
-	it: RU_STAGES
+	it: RU_STAGES,
+	fr: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -364,6 +369,22 @@ export function withItalianArticle(entry: StarterEntryLike): string {
 }
 
 /**
+ * withFrenchArticle: a French noun with its definite article, from its `grammar` attr (fr-words): le, la, and l' joined
+ * before a vowel or a mute h, followed by the gender, which l' hides (l'eau (f.), l'arbre (m.), l'hôtel (m.); an
+ * aspirated h keeps le or la: le hibou, la hache); les and the gender for a plural-only noun (les lunettes (f.)). A noun
+ * of common gender, one whose gender changes with its meaning and every other word stay bare.
+ */
+export function withFrenchArticle(entry: StarterEntryLike): string {
+	const grammar = wordGrammarOf(entry.attrs);
+	if (grammar === null || grammar.pos !== 'noun' || (grammar.gender !== 'm' && grammar.gender !== 'f')) {
+		return entry.written;
+	}
+	const article = frenchDefinite(entry.written, grammar.gender, grammar.number === 'plural-only');
+	if (article === 'le' || article === 'la') return `${article} ${entry.written}`;
+	return `${joinArticle(article, entry.written)} (${grammar.gender}.)`;
+}
+
+/**
  * withGermanArticle: a German noun with its definite article, the first one of its first `article` reading
  * ("die Katze, die Katzen" gives die Katze; "der/das Teller" der Teller); a word without the reading stays bare.
  */
@@ -397,6 +418,8 @@ function slotFor(
 	if (profile === 'de') return { text: withGermanArticle(entry), lang: written.lang };
 	// Italian: a noun with its definite article by its first sound (il gatto, lo zaino, l'acqua).
 	if (profile === 'it') return { text: withItalianArticle(entry), lang: written.lang };
+	// French: a noun with its definite article (le chat, la maison), the gender after an elided one (l'eau (f.)).
+	if (profile === 'fr') return { text: withFrenchArticle(entry), lang: written.lang };
 	// Malay and English: the word as it is written (Malay has no readings or articles; an English front never shows
 	// IPA, and English has no gendered article to learn with the noun).
 	if (profile === 'ms' || profile === 'en') return written;

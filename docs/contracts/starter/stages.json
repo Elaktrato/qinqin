@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/stages",
- "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation. Spanish (`es`, #207) has Portuguese's stages; its reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el, la, los, las for a plural-only noun; a feminine noun that begins with a stressed a, its IPA beginning with ˈa or, without IPA, its letters with á or há, takes el in the singular: el agua; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Lithuanian (`lt`, #206) has Russian's stages; its reading is the word with its accent marks (its `stress` reading: vaĩkas, rankà), or the written word where the dictionary has none. German (`de`) has Russian's stages; its reading is a noun with the first article of its first `article` reading (`deArticles`: die Katze; der/das Tee gives der Tee, the line's first gender being the standard one), every other word as written. English (`en`) has Russian's stages; its reading is the word as it is written, as Malay's (an English front never shows IPA). Italian (`it`) has Russian's stages; its reading is a noun with its definite article by its first sound from the entry's `grammar` attr (`itArticles`: il, lo, l' joined, la; i, gli, le for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
+ "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation. Spanish (`es`, #207) has Portuguese's stages; its reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el, la, los, las for a plural-only noun; a feminine noun that begins with a stressed a, its IPA beginning with ˈa or, without IPA, its letters with á or há, takes el in the singular: el agua; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Lithuanian (`lt`, #206) has Russian's stages; its reading is the word with its accent marks (its `stress` reading: vaĩkas, rankà), or the written word where the dictionary has none. German (`de`) has Russian's stages; its reading is a noun with the first article of its first `article` reading (`deArticles`: die Katze; der/das Tee gives der Tee, the line's first gender being the standard one), every other word as written. English (`en`) has Russian's stages; its reading is the word as it is written, as Malay's (an English front never shows IPA). Italian (`it`) has Russian's stages; its reading is a noun with its definite article by its first sound from the entry's `grammar` attr (`itArticles`: il, lo, l' joined, la; i, gli, le for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. French (`fr`) has Russian's stages; its reading is a noun with its definite article from the entry's `grammar` attr (`frArticles`: le, la; l' joined before a vowel or a mute h, then the gender, which l' hides, as (m.) or (f.); an aspirated h of the project's list keeps le or la; les and the gender for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
  "minGapMinutes": 720,
  "successGrades": [3, 4],
  "pauseGrades": [2],
@@ -25,7 +25,8 @@
   "lt": [0, 2, 4],
   "de": [0, 2, 4],
   "en": [0, 2, 4],
-  "it": [0, 2, 4]
+  "it": [0, 2, 4],
+  "fr": [0, 2, 4]
  },
  "finalStage": {
   "ja": { "normal": 6, "usuallyKana": 4 },
@@ -38,7 +39,8 @@
   "lt": { "normal": 3 },
   "de": { "normal": 3 },
   "en": { "normal": 3 },
-  "it": { "normal": 3 }
+  "it": { "normal": 3 },
+  "fr": { "normal": 3 }
  },
  "stages": {
   "ja": [
@@ -100,6 +102,11 @@
    { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
    { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "fr": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
   ]
  },
  "deArticles": [
@@ -140,6 +147,18 @@
   { "name": "a feminine plural-only noun takes le", "written": "forbici", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}", "reading": "le forbici" },
   { "name": "a noun of common gender stays bare", "written": "insegnante", "grammar": "{\"pos\":\"noun\",\"gender\":\"common\"}", "reading": "insegnante" },
   { "name": "a verb stays bare", "written": "mangiare", "grammar": "{\"pos\":\"verb\"}", "reading": "mangiare" }
+ ],
+ "frArticles": [
+  { "name": "a masculine noun takes le", "written": "chat", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le chat" },
+  { "name": "a feminine noun takes la", "written": "maison", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "la maison" },
+  { "name": "a vowel takes l', joined, with the gender after it", "written": "eau", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\"}", "reading": "l'eau (f.)" },
+  { "name": "a masculine noun before a vowel", "written": "arbre", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "l'arbre (m.)" },
+  { "name": "a mute h elides", "written": "hôtel", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "l'hôtel (m.)" },
+  { "name": "an aspirated h keeps le", "written": "hibou", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le hibou" },
+  { "name": "a y keeps le", "written": "yaourt", "grammar": "{\"pos\":\"noun\",\"gender\":\"m\"}", "reading": "le yaourt" },
+  { "name": "a plural-only noun takes les and its gender", "written": "lunettes", "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}", "reading": "les lunettes (f.)" },
+  { "name": "a noun of common gender stays bare", "written": "enfant", "grammar": "{\"pos\":\"noun\",\"gender\":\"common\"}", "reading": "enfant" },
+  { "name": "a verb stays bare", "written": "manger", "grammar": "{\"pos\":\"verb\"}", "reading": "manger" }
  ],
  "koFronts": [
   { "name": "a word whose sound differs from its spelling", "written": "학교", "pron": "학꾜", "main": "학교", "annotation": "[학꾜]", "placement": "below" },
@@ -373,6 +392,7 @@
   },
   { "name": "en: no reviews", "profile": "en", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
   { "name": "it: no reviews", "profile": "it", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  { "name": "fr: no reviews", "profile": "fr", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
   {
    "name": "en: four spaced Goods reach the normal card",
    "profile": "en",

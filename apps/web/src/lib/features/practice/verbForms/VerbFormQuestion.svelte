@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One question of the verb-form drill (#746): the Portuguese, Spanish (#207) or Italian verb with its meaning, the tense's name and the person's
+	// One question of the verb-form drill (#746): the Portuguese, Spanish (#207), Italian or French verb with its meaning, the tense's name and the person's
 	// cue with a gap (tu ___), and the tense's forms to choose from. After the answer the form is shown in the gap. The
 	// component stays mounted across items; a pick counts only for its own item.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
@@ -37,9 +37,18 @@
 		imperfect: 'practice.verbForms.tenseIt.imperfect',
 		future: 'practice.verbForms.tenseIt.future'
 	};
-	const names = $derived(
-		data.language === 'es' ? TENSE_NAME_ES : data.language === 'it' ? TENSE_NAME_IT : TENSE_NAME
-	);
+	// French asks the présent, the imparfait and the futur simple.
+	const TENSE_NAME_FR: Partial<Record<RomanceTense, MessageKey>> = {
+		present: 'practice.verbForms.tenseFr.present',
+		imperfect: 'practice.verbForms.tenseFr.imperfect',
+		future: 'practice.verbForms.tenseFr.future'
+	};
+	const BY_LANGUAGE: Record<string, Partial<Record<RomanceTense, MessageKey>>> = {
+		es: TENSE_NAME_ES,
+		it: TENSE_NAME_IT,
+		fr: TENSE_NAME_FR
+	};
+	const names = $derived(BY_LANGUAGE[data.language] ?? TENSE_NAME);
 	const tenseName = $derived(names[data.tense] ?? TENSE_NAME_IT[data.tense]);
 	const choices = $derived(data.choices.map((value) => ({ value })));
 	const right = $derived(data.choices.filter((c) => isRight(data, c)));

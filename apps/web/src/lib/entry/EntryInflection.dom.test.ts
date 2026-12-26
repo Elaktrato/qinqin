@@ -178,6 +178,35 @@ describe('EntryInflection', () => {
 		expect(text).not.toContain('gerúndio');
 	});
 
+	it('draws a French verb with je/j’, its tenses named as France names them and its participles', async () => {
+		const row = (f: string[]) => ({
+			'1s': [f[0]],
+			'2s': [f[1]],
+			'3s': [f[2]],
+			'1p': [f[3]],
+			'2p': [f[4]],
+			'3p': [f[5]]
+		});
+		const conjugation = {
+			present: row(['aime', 'aimes', 'aime', 'aimons', 'aimez', 'aiment']),
+			preterite: row(['aimai', 'aimas', 'aima', 'aimâmes', 'aimâtes', 'aimèrent']),
+			imperative: { '2s': ['aime'], '1p': ['aimons'], '2p': ['aimez'] },
+			gerund: ['aimant'],
+			participle: ['aimé']
+		};
+		await open({ conjugation: JSON.stringify(conjugation) }, 'fr');
+		const captions = screen.getAllByRole('table').map((t) => t.querySelector('caption')?.textContent?.trim());
+		expect(captions).toEqual(['Present (présent)', 'Past historic (passé simple)']);
+		const present = screen.getByRole('table', { name: 'Present (présent)' });
+		expect(within(present).getAllByRole('row').map(cells)[0]).toBe("je/j' | aime");
+		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+		expect(text).toContain('Imperative (impératif)');
+		expect(text).toContain('Present participle (participe présent) aimant');
+		expect(text).toContain('Past participle (participe passé) aimé');
+		expect(text).not.toContain('gerúndio');
+		expect(text).not.toContain('Partizip');
+	});
+
 	it('draws an impersonal Portuguese verb with its third persons only (#736)', async () => {
 		await open(attrsOf('chover'), 'pt');
 		const present = screen.getByRole('table', { name: 'Present (presente)' });

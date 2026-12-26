@@ -37,7 +37,8 @@ var repoRoot = filepath.Join("..", "..", "..")
 // ko-words and krdict-en (testdata/ko, kofixture_test.go), the Lithuanian set against its cut of lt-words, lt-words-ai
 // and the four meaning packs (testdata/lt, ltfixture_test.go), the German set against its cut of enwiktionary-de-en,
 // dewiktionary-hr and de-hr-ai (testdata/de, defixture_test.go), the Italian set against its cut of it-words and its two
-// Wiktionary meaning packs (testdata/it, itfixture_test.go). Every word must
+// Wiktionary meaning packs (testdata/it, itfixture_test.go), the French set against its cut of fr-words and its two
+// Wiktionary meaning packs (testdata/fr, frfixture_test.go). Every word must
 // resolve, to its own entry (its key's, when it names one), carrying the word's form (or kana) and its reading when
 // the set names one, and the picture
 // the server would serve for that entry (the best row of the committed images mappings for its targets,
@@ -83,7 +84,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 	for _, fx := range []struct {
 		language, dir string
 		packs         []struct{ dir, file string }
-	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}, {"lt", ltFixture, ltFixturePacks}, {"de", deFixture, deFixturePacks}, {"en", enFixture, enFixturePacks}, {"it", itFixture, itFixturePacks}} {
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}, {"lt", ltFixture, ltFixturePacks}, {"de", deFixture, deFixturePacks}, {"en", enFixture, enFixturePacks}, {"it", itFixture, itFixturePacks}, {"fr", frFixture, frFixturePacks}} {
 		if words[fx.language] == nil {
 			continue
 		}

@@ -4,7 +4,8 @@
 // the drill data's skip list leaves out numerals and other words tagged as nouns. A Portuguese noun (#746) is asked by
 // its article, o or a (grammarData/pt.json), a Spanish one (#207) by el or la (grammarData/es.json; a feminine noun
 // that takes el, el agua, is never asked, nor a person noun whose feminine is the word itself, el or la cliente); an
-// Italian one (Italian plan I6) by il or la, lo or la, or un or un' where both definite articles are l'.
+// Italian one (Italian plan I6) by il or la, lo or la, or un or un' where both definite articles are l'; a French one by le
+// or la, or un or une before a vowel or an h (grammarData/frenchArticles.ts).
 
 import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
@@ -54,6 +55,8 @@ function describeGenders(language: string): string {
 			return t('practice.genders.descriptionEs');
 		case 'it':
 			return t('practice.genders.descriptionIt');
+		case 'fr':
+			return t('practice.genders.descriptionFr');
 		default:
 			return t('practice.genders.description');
 	}
@@ -68,7 +71,7 @@ export const gendersDrill: DrillDef = {
 	get description() {
 		return t('practice.genders.description');
 	},
-	// A Portuguese, Spanish or Italian workspace's nouns are asked as o or a, el or la, il or la.
+	// A Portuguese, Spanish, Italian or French workspace's nouns are asked as o or a, el or la, il or la, le or la.
 	describe: describeGenders,
 	appliesTo: drillAppliesTo(GENDERS_DRILL),
 	items: async ({ session, workspace, history }): Promise<DrillItem[]> => {

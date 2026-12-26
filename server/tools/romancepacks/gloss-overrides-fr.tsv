@@ -4,3 +4,59 @@
 # the reason. The rules are spanishpacks/gloss-overrides.tsv's (tools/internal/packkit). A line that finds no gloss is
 # listed in REPORT.md.
 lang	key	gloss	new	reason
+# 2026-12-25 teacher review of the French Starter words' first meanings, agents acting as teachers of French.
+en	voiture|noun	+	car	Starter words: the historical carriage came first; the everyday meaning is car
+en	argent|noun	+	money	Starter words: silver came first; the everyday meaning is money
+en	cochon|noun	+	pig	Starter words: an obsolete piglet came first
+en	hôtel|noun	+	hotel	Starter words: the town house came first; the everyday meaning is hotel
+en	lettre|noun	+	letter (written message)	Starter words: the letter of the alphabet came first, next to an envelope
+en	verre|noun	+	glass (for drinking)	Starter words: the substance came first, next to a drinking glass
+de	argent|noun	+	das Geld	Starter words: Silber came first; the everyday meaning is Geld
+de	lettre|noun	+	der Brief	Starter words: a definition of the letter of the alphabet came first
+de	verre|noun	+	das Glas	Starter words: a definition of the substance came first
+de	voiture|noun	+	das Auto	Starter words: a definition, not a translation
+de	cochon|noun	+	das Schwein	Starter words: a definition, not a translation
+de	chat|noun	+	die Katze	Starter words: a definition, not a translation
+de	mère|noun	+	die Mutter	Starter words: a definition first, not a translation
+de	fille|noun	+	das Mädchen	Starter words: a definition, not a translation
+de	garçon|noun	+	der Junge	Starter words: a definition, not a translation
+de	eau|noun	+	das Wasser	Starter words: a definition, not a translation
+de	soleil|noun	+	die Sonne	Starter words: a definition, not a translation
+de	pomme|noun	+	der Apfel	Starter words: a definition, not a translation
+de	bouche|noun	+	der Mund	Starter words: a definition, not a translation
+de	clé|noun	+	der Schlüssel	Starter words: a definition, not a translation
+de	train|noun	+	der Zug	Starter words: a definition, not a translation
+de	pied|noun	+	der Fuß	Starter words: a definition, not a translation
+de	vélo|noun	+	das Fahrrad	Starter words: a definition, not a translation
+de	église|noun	+	die Kirche	Starter words: a definition, not a translation
+de	tramway|noun	+	die Straßenbahn	Starter words: a definition, not a translation
+de	banque|noun	+	die Bank	Starter words: a definition, not a translation
+de	chocolat|noun	+	die Schokolade	Starter words: a definition, not a translation
+de	grand-père|noun	+	der Großvater	Starter words: a definition, not a translation
+de	café|noun	+	der Kaffee	Starter words: the beans came first; the drink is Kaffee
+de	boire|verb	+	trinken	Starter words: a definition, not a translation
+de	cinéma|noun	+	das Kino	Starter words: the art form (Film) came first; the everyday meaning is Kino
+# 2026-12-25 second teacher review (round 2): the Starter words' first meanings still a definition, a sense next to the
+# picture's, or a list with wrong members.
+en	cinéma|noun	+	cinema (movie theatre)	Starter words: the art of film-making came first; the picture and the everyday meaning are the place
+en	gâteau|noun	+	cake	Starter words: a narrow definition (sponge cake, not a torte) came first; gâteau is any cake
+de	chien|noun	+	der Hund	Starter words: a list with a definition, not a translation
+de	cuillère|noun	+	der Löffel	Starter words: a definition first, not a translation
+de	fils|noun	+	der Sohn	Starter words: a definition first, not a translation
+de	œil|noun	+	das Auge	Starter words: a definition first, not a translation
+de	nez|noun	+	die Nase	Starter words: a definition first, not a translation
+de	chapeau|noun	+	der Hut	Starter words: a definition first, not a translation
+de	femme|noun	+	die Frau	Starter words: a definition first, not a translation
+de	souris|noun	+	die Maus	Starter words: a definition first, not a translation
+de	beurre|noun	+	die Butter	Starter words: a definition first, not a translation
+de	couteau|noun	+	das Messer	Starter words: a definition first, not a translation
+de	guitare|noun	+	die Gitarre	Starter words: a definition first, not a translation
+de	lion|noun	+	der Löwe	Starter words: a definition first, not a translation
+de	réfrigérateur|noun	+	der Kühlschrank	Starter words: a definition first, not a translation
+de	bébé|noun	+	das Baby	Starter words: a definition first, not a translation
+de	été|noun	+	der Sommer	Starter words: a definition first, not a translation
+de	professeur|noun	+	der Lehrer	Starter words: a definition first, not a translation
+de	cadeau|noun	Geschenk n, Präsent n, Angebinde, Gabe, Spende, Vermächtnis	das Geschenk	Starter words: the list ends in Spende and Vermächtnis (donation, bequest), not a gift
+de	banane|noun	Banane ^([1])	die Banane	Starter words: a footnote mark (^([1])) in the gloss
+de	banane|noun	Gürteltasche, Banane ^([3])	die Gürteltasche	Starter words: a footnote mark (^([3])) in the gloss; the bum bag sense
+de	télévision|noun	+	der Fernseher	Starter words: the medium (Fernsehen) came first; the picture is the set

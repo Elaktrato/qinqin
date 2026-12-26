@@ -55,6 +55,8 @@ describe('starterProfile', () => {
 		expect(starterProfile('es')).toBe('es');
 		expect(starterProfile('es-ES')).toBe('es');
 		expect(starterProfile('it')).toBe('it');
+		expect(starterProfile('fr')).toBe('fr');
+		expect(starterProfile('fr-FR')).toBe('fr');
 		expect(starterProfile('nl')).toBeNull();
 	});
 });
@@ -536,5 +538,20 @@ describe('Italian Starter fronts (Italian plan I7)', () => {
 		expect(starterFront('it', 1, { usuallyKana: false }, entry('zaino', 'm'))?.main).toBe('lo zaino');
 		expect(starterFront('it', 1, { usuallyKana: false }, entry('acqua', 'f'))?.main).toBe("l'acqua");
 		expect(starterFront('it', 3, { usuallyKana: false }, entry('gatto', 'm'))).toBeNull();
+	});
+});
+
+describe('French Starter fronts', () => {
+	const entry = (written: string, gender: string) => ({
+		language: 'fr',
+		written,
+		readings: [{ type: 'ipa', value: '/x/' }],
+		attrs: { grammar: JSON.stringify({ pos: 'noun', gender }) }
+	});
+	it('shows the noun with its article, the gender after an elided one, never the IPA', () => {
+		expect(starterFront('fr', 1, { usuallyKana: false }, entry('chat', 'm'))?.main).toBe('le chat');
+		expect(starterFront('fr', 2, { usuallyKana: false }, entry('eau', 'f'))?.main).toBe("l'eau (f.)");
+		expect(starterFront('fr', 1, { usuallyKana: false }, entry('hache', 'f'))?.main).toBe('la hache');
+		expect(starterFront('fr', 3, { usuallyKana: false }, entry('chat', 'm'))).toBeNull();
 	});
 });

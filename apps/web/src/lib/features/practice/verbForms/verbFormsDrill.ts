@@ -23,13 +23,15 @@ export const verbFormsDrill: DrillDef = {
 	get description() {
 		return t('practice.verbForms.description');
 	},
-	// A Spanish or Italian workspace's description names its own persons and tenses (#207, Italian plan I6).
+	// A Spanish, Italian or French workspace's description names its own persons and tenses (#207, Italian plan I6).
 	describe: (language) => {
 		switch (primaryLanguage(language)) {
 			case 'es':
 				return t('practice.verbForms.descriptionEs');
 			case 'it':
 				return t('practice.verbForms.descriptionIt');
+			case 'fr':
+				return t('practice.verbForms.descriptionFr');
 			default:
 				return t('practice.verbForms.description');
 		}

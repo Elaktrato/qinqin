@@ -1,13 +1,14 @@
 // The data of the Romance-language grammar drills, European Portuguese (#746, Portuguese plan P9), the Spanish of
-// Spain (#207, Spanish plan S6) and standard Italian (Italian plan I6; docs/contracts/drills/README.md, "Grammar
-// drills"): the definite articles of each gender (the gender drill's choices, o and a or el and la, and the plural
-// drill's os and as or los and las; Italian picks them by the noun's first sound, italianArticles.ts), the tenses
+// Spain (#207, Spanish plan S6), standard Italian (Italian plan I6) and the French of France (docs/contracts/drills/
+// README.md, "Grammar drills"): the definite articles of each gender (the gender drill's choices, o and a or el and
+// la, and the plural drill's os and as or los and las; Italian picks them by the noun's first sound,
+// italianArticles.ts, French elides them before a vowel, frenchArticles.ts), the tenses
 // the verb drill asks and one cue per tense and person (`___` the gap), and the words the drills leave out (in all of
 // them or in one). One parser reads every file; a language's spec says which persons its verb drill teaches (Portuguese
-// leaves out vós, Spain's Spanish teaches vosotros, Italian voi). Written for the project (CC BY-SA 4.0) and reviewed by
-// agents acting as native teachers (REVIEW-pt.md, REVIEW-es.md, REVIEW-it.md). A file with a problem is never used: the
-// drills then have no items. The words, genders, plurals and tables come from the installed pt-words, es-words or
-// it-words at run time.
+// leaves out vós, Spain's Spanish teaches vosotros, Italian voi, French vous). Written for the project (CC BY-SA 4.0)
+// and reviewed by agents acting as native teachers (REVIEW-pt.md, REVIEW-es.md, REVIEW-it.md, REVIEW-fr.md). A file
+// with a problem is never used: the drills then have no items. The words, genders, plurals and tables come from the
+// installed pt-words, es-words, it-words or fr-words at run time.
 
 import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { EntryBaseRow } from '#lib/api/types.ts';
@@ -15,6 +16,13 @@ import type { Tense } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP } from './drillData';
 import { italianArticleUnsure, italianDefinite, italianGenderArticles } from './italianArticles';
+import {
+	frenchArticleUnsure,
+	frenchDrillArticle,
+	frenchGenderArticles,
+	frenchHAspire,
+	frenchStartsWithVowel
+} from './frenchArticles';
 
 /** The drills a skip list names. */
 export type RomanceDrill = 'genders' | 'plurals' | 'verb-forms';
@@ -56,6 +64,11 @@ export interface RomanceSpec {
 	genderArticlesOf?: (word: string) => Record<RomanceGender, string>;
 	/** Whether a noun's article is not settled by the rule (Italian loanwords, ps-, pn-, gn-): the drills leave it out. */
 	articleUnsure?: (word: string) => boolean;
+	/**
+	 * The text before the gap of a verb cue for one form, when it changes with the form (French je ___ is j'___ before a
+	 * vowel or a mute h: j'aime, j'habite, but je hais); without one, the file's.
+	 */
+	cueBefore?: (before: string, form: string, infinitive: string) => string;
 }
 
 /** Portuguese: eu, tu, ele, nós, eles (vós is not taught, #745). */
@@ -84,6 +97,29 @@ export const IT_SPEC: RomanceSpec = {
 	articleUnsure: italianArticleUnsure
 };
 
+/** French je before a verb form: j' before a vowel or a mute h (j'aime, j'irai, j'habite), je before haïr (je hais). */
+export function frenchCueBefore(before: string, form: string, infinitive: string): string {
+	if (!/(?:^|\s)je $/u.test(before)) return before;
+	const f = form.normalize('NFC').toLowerCase();
+	const elides = f.startsWith('h') ? !frenchHAspire(infinitive) : frenchStartsWithVowel(f);
+	return elides ? `${before.slice(0, -3)}j'` : before;
+}
+
+/**
+ * The French of France: je, tu, il/elle, nous, vous, ils/elles; le, la, l' and un, une by the noun's first sound
+ * (frenchArticles.ts); a person noun whose feminine is the word itself (un or une élève) is not asked.
+ */
+export const FR_SPEC: RomanceSpec = {
+	language: 'fr',
+	persons: ['1s', '2s', '3s', '1p', '2p', '3p'],
+	stressedAArticle: false,
+	sameFormFeminine: true,
+	articleOf: frenchDrillArticle,
+	genderArticlesOf: frenchGenderArticles,
+	articleUnsure: frenchArticleUnsure,
+	cueBefore: frenchCueBefore
+};
+
 export interface RomanceDrillData {
 	language: string;
 	/** The persons the verb drill asks (the spec's). */
@@ -106,6 +142,8 @@ export interface RomanceDrillData {
 	genderArticlesOf?: RomanceSpec['genderArticlesOf'];
 	/** The spec's nouns whose article the rule does not settle (Italian), if any. */
 	articleUnsure?: RomanceSpec['articleUnsure'];
+	/** The spec's cue before a form (French j'), if any. */
+	cueBefore?: RomanceSpec['cueBefore'];
 	/** The tenses the verb drill asks, in the order of the file. */
 	verbTenses: RomanceTense[];
 	/** Per tense and person (the spec's persons), one cue with one gap. */
@@ -199,6 +237,7 @@ export function parseRomanceDrillData(raw: unknown, spec: RomanceSpec): RomanceD
 		...(spec.articleOf ? { articleOf: spec.articleOf } : {}),
 		...(spec.genderArticlesOf ? { genderArticlesOf: spec.genderArticlesOf } : {}),
 		...(spec.articleUnsure ? { articleUnsure: spec.articleUnsure } : {}),
+		...(spec.cueBefore ? { cueBefore: spec.cueBefore } : {}),
 		...verbs
 	};
 }
@@ -230,14 +269,18 @@ export function romanceSkipped(
 }
 
 /**
- * romanceVerbSkipped: whether the verb-form and conjugation drills leave out a verb: the skip lists, and an Italian
+ * romanceVerbSkipped: whether the verb-form and conjugation drills leave out a verb: the skip lists, a French verb
+ * written with its pronoun (se laver, s'asseoir) or whose infinitive does not end in -er, -ir or -re, and an Italian
  * verb whose infinitive does not end in -re, a pronominal verb (chiamarsi, andarsene, esservi, fargliela), whose table
  * holds the bare forms (chiamo) that the cue io ___ would teach without mi; its plain verb is asked instead
  * (teachers' round 1).
  */
 export function romanceVerbSkipped(data: Pick<RomanceDrillData, 'skip' | 'language'>, written: string): boolean {
 	if (romanceSkipped(data, 'verb-forms', written)) return true;
-	return data.language === 'it' && !/re$/u.test(written.normalize('NFC').toLowerCase());
+	const w = written.normalize('NFC').toLowerCase();
+	// A French pronominal verb is written with its pronoun (se laver, s'appeler): its table holds the bare forms.
+	if (data.language === 'fr') return /[\s'’-]/u.test(w) || !/(?:er|ir|re|ïr)$/u.test(w);
+	return data.language === 'it' && !/re$/u.test(w);
 }
 
 /**
@@ -294,6 +337,13 @@ const OLD = /(?<!\p{L})(?:archaic|obsolete|dated|veraltet|archaisch|obsolet)/iu;
 const OUTSIDE_SPAIN =
 	/(?<!\p{L})(?:americ|amerik|lateinamerik|südamerik|mittelamerik|nordamerik|hispanoamerik|hispanic|caribbean|karibik|mexic|méxic|mexik|guatemal|hondur|salvador|nicaragu|costa ric|panam|cuba|kuba|dominican|dominikan|puerto ric|venezuel|colombia|kolumbi|ecuador|per[uú]|bolivi|chile|argentin|uruguay|paraguay|rioplat|river plate|andes|andean|anden|lunfardo|us(?!\p{L})|united states|usa(?!\p{L}))/iu;
 const SPAIN = /(?<!\p{L})(?:spain|spanien|peninsular)/iu;
+// A French meaning labelled historical (la voiture "(historical) carriage", la question "(historical) torture") is the
+// wrong first meaning for a learner too.
+const HISTORICAL = /(?<!\p{L})(?:historical|historisch)/iu;
+// The regions outside France, by the stems of the labels fr-words' meaning packs write ("(Quebec)", "(Belgium)",
+// "(outside France)"; the German pack's "(Schweiz)", "(außerhalb Frankreichs)").
+const OUTSIDE_FRANCE =
+	/(?<!\p{L})(?:quebec|québec|canad|kanad|acadi|akadi|louisian|belgi|switzerland|swiss|schweiz|luxemb|africa|afrika|maghreb|antill|haiti|réunion|reunion|new caledonia|neukaledon|north america|nordamerik)/iu;
 
 /**
  * leadingLabels: the words of a meaning's leading labels, `(…)` groups before its text, without what is nested in them:
@@ -319,10 +369,27 @@ export function notForSpain(gloss: string): boolean {
 	return OLD.test(labels) || (OUTSIDE_SPAIN.test(labels) && !SPAIN.test(labels));
 }
 
+// "(outside France)" always; a label that names France beside other regions ("(chiefly France, Réunion)") is France's.
+const NOT_FRANCE = /(?<!\p{L})(?:outside france|außerhalb frankreichs)/iu;
+const FRANCE = /(?<!\p{L})(?:france|frankreich)/iu;
+
+/** notForFrance: whether a meaning's leading labels make it an archaic, historical or regional sense (Quebec, Belgium). */
+export function notForFrance(gloss: string): boolean {
+	const labels = leadingLabels(gloss);
+	return (
+		OLD.test(labels) ||
+		HISTORICAL.test(labels) ||
+		NOT_FRANCE.test(labels) ||
+		(OUTSIDE_FRANCE.test(labels) && !FRANCE.test(labels))
+	);
+}
+
 /**
  * drillGloss: the meaning a drill shows under a word: its first one; for Spanish the first one not labelled archaic,
  * obsolete, dated or of a region outside Spain (tomar, curar), for Italian the first one not labelled archaic, obsolete
- * or dated, or the first one when all are; '' without any.
+ * or dated, for French the first one labelled neither so, nor historical, nor of a region outside France (Quebec,
+ * Belgium), or the
+ * first one when all are; '' without any.
  */
 export function drillGloss(language: string, glosses: readonly string[] | undefined): string {
 	const all = glosses ?? [];
@@ -332,14 +399,16 @@ export function drillGloss(language: string, glosses: readonly string[] | undefi
 			? all.find((g) => !notForSpain(g))
 			: p === 'it'
 				? all.find((g) => !OLD.test(leadingLabels(g)))
-				: undefined;
+				: p === 'fr'
+					? all.find((g) => !notForFrance(g))
+					: undefined;
 	return pick ?? all[0] ?? '';
 }
 
-/** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish, Italian). */
+/** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish, Italian, French). */
 export function isRomanceDrillLanguage(language: string): boolean {
 	const p = primaryLanguage(language);
-	return p === 'pt' || p === 'es' || p === 'it';
+	return p === 'pt' || p === 'es' || p === 'it' || p === 'fr';
 }
 
 /** loadRomanceDrillData: the grammar drills' data for a workspace language, or null for another language. */
@@ -351,6 +420,8 @@ export async function loadRomanceDrillData(language: string): Promise<RomanceDri
 			return parseRomanceDrillData((await import('./es.json')).default, ES_SPEC);
 		case 'it':
 			return parseRomanceDrillData((await import('./it.json')).default, IT_SPEC);
+		case 'fr':
+			return parseRomanceDrillData((await import('./fr.json')).default, FR_SPEC);
 		default:
 			return null;
 	}
