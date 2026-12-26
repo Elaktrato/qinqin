@@ -240,7 +240,7 @@
       {"key":"élever|verb","form":"élever"},
       {"key":"ressembler|verb","form":"ressembler"}
     ]},
-    {"id":"food-cafe","note":{"de":"un café ist ein kleiner Espresso; un crème hat Milch. Ein Essen hat entrée (Vorspeise), plat (Hauptgericht), dessert; das plat du jour ist das Tagesgericht, ein menu oder eine formule ein Festpreismenü, la carte die Speisekarte. Man bittet um l'addition; Bedienung ist inklusive, ein pourboire ein kleines Extra. Leitungswasser ist gratis: une carafe d'eau. déjeuner ist Mittagessen, dîner Abendessen, le goûter die Jause um vier. Steak: saignant, à point, bien cuit.","en":"un café is a small black espresso; un crème has milk. A meal runs entrée (the starter), plat (the main course), dessert; the plat du jour is the dish of the day, a menu or formule a set meal, la carte the list. Ask for l'addition; service is included, a pourboire is a small extra. Tap water is free: une carafe d'eau. déjeuner is lunch, dîner the evening meal, le goûter the four o'clock snack. Steak: saignant (rare), à point (medium), bien cuit (well done)."},"title":{"de":"Essen, Café und Restaurant","en":"Food, the café and the restaurant"},"entries":[
+    {"id":"food-cafe","note":{"de":"un café ist ein kleiner Espresso; un crème hat Milch. Ein Essen hat entrée (Vorspeise), plat (Hauptgericht), dessert; das plat du jour ist das Tagesgericht, ein menu oder eine formule ein Festpreismenü, la carte die Speisekarte. Man bittet um l'addition; Bedienung ist inklusive, ein pourboire ein kleines Extra. Leitungswasser ist gratis: une carafe d'eau. déjeuner ist Mittagessen, dîner Abendessen, le goûter der Nachmittagsimbiss um vier. Steak: saignant (blutig), à point (medium), bien cuit (durch).","en":"un café is a small black espresso; un crème has milk. A meal runs entrée (the starter), plat (the main course), dessert; the plat du jour is the dish of the day, a menu or formule a set meal, la carte the list. Ask for l'addition; service is included, a pourboire is a small extra. Tap water is free: une carafe d'eau. déjeuner is lunch, dîner the evening meal, le goûter the four o'clock snack. Steak: saignant (rare), à point (medium), bien cuit (well done)."},"title":{"de":"Essen, Café und Restaurant","en":"Food, the café and the restaurant"},"entries":[
       {"key":"café|noun","form":"café"},
       {"key":"thé|noun","form":"thé"},
       {"key":"eau|noun","form":"eau"},
@@ -381,7 +381,7 @@
       {"key":"cher|adjective","form":"cher"},
       {"key":"cordialement|adverb","form":"cordialement"}
     ]},
-    {"id":"getting-around","note":{"de":"Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Vor der Fahrt entwerten (valider; in älteren Zügen composter), sonst straft der contrôleur. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat eine péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber).","en":"A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it (valider; composter on older trains) before you travel, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite)."},"title":{"de":"Unterwegs","en":"Getting around"},"entries":[
+    {"id":"getting-around","note":{"de":"Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Ihn beim Einsteigen entwerten (valider); eine Papierfahrkarte muss am Bahnsteig manchmal gestempelt werden (composter), sonst straft der contrôleur. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat einen péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber).","en":"A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it as you board (valider); a paper train ticket may need punching (composter) on the platform, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite)."},"title":{"de":"Unterwegs","en":"Getting around"},"entries":[
       {"key":"gare|noun","form":"gare"},
       {"key":"train|noun","form":"train"},
       {"key":"TGV|noun","form":"TGV"},
@@ -464,7 +464,7 @@
       {"key":"tourner|verb","form":"tourner"},
       {"key":"traverser|verb","form":"traverser"}
     ]},
-    {"id":"false-friends-en","note":{"de":"Jedes Wort sieht englisch aus, bedeutet aber etwas anderes: librairie Buchhandlung (library: bibliothèque), actuellement zurzeit, éventuellement möglicherweise, sensible empfindlich, sympathique nett, assister à teilnehmen, attendre warten, blesser verletzen, rester bleiben, location Miete, lecture Lektüre, pièce Zimmer oder Münze, monnaie Wechselgeld, raisin Traube, prune Pflaume, entrée Vorspeise, préservatif Kondom, collège Mittelschule, stage Praktikum, veste Jacke, large breit, car Reisebus.","en":"Each word looks English but means something else: librairie bookshop (library: bibliothèque), actuellement currently, éventuellement possibly, sensible sensitive, sympathique nice, assister à to attend, attendre to wait, blesser to injure, rester to stay, location rental, lecture reading, pièce room or coin, monnaie change, raisin grape, prune plum, entrée starter, déception disappointment, préservatif condom, collège secondary school, stage internship, veste jacket, large wide, car coach."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
+    {"id":"false-friends-en","note":{"de":"Jedes Wort sieht englisch aus, bedeutet aber etwas anderes: librairie Buchhandlung (library: bibliothèque), actuellement zurzeit, éventuellement möglicherweise, sensible empfindlich, sympathique nett, assister à teilnehmen, attendre warten, blesser verletzen, rester bleiben, location Miete, lecture Lektüre, pièce Zimmer oder Münze, monnaie Wechselgeld, raisin Traube, prune Pflaume, entrée Vorspeise, préservatif Kondom, collège Schule für 11- bis 15-Jährige, stage Praktikum, veste Jacke, large breit, car Reisebus, chef Chef.","en":"Each word looks English but means something else: librairie bookshop (library: bibliothèque), actuellement currently, éventuellement possibly, sensible sensitive, sympathique nice, assister à to attend, attendre to wait, blesser to injure, rester to stay, location rental, lecture reading, pièce room or coin, monnaie change, raisin grape, prune plum, entrée starter, déception disappointment, préservatif condom, collège school for ages 11–15, stage internship, veste jacket, large wide, car coach, chef boss."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
       {"key":"librairie|noun","form":"librairie"},
       {"key":"bibliothèque|noun","form":"bibliothèque"},
       {"key":"actuellement|adverb","form":"actuellement"},
@@ -520,6 +520,7 @@
       {"key":"journal|noun","form":"journal"},
       {"key":"expérience|noun","form":"expérience"},
       {"key":"prétendre|verb","form":"prétendre"},
+      {"key":"chef|noun|2","form":"chef"},
       {"key":"patron|noun","form":"patron"},
       {"key":"habit|noun","form":"habit"},
       {"key":"achever|verb","form":"achever"},
@@ -528,11 +529,10 @@
       {"key":"gentil|adjective","form":"gentil"},
       {"key":"physicien|noun","form":"physicien"}
     ]},
-    {"id":"false-friends-de","note":{"de":"Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), stage Praktikum, blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), hasard Zufall, figure Gesicht, spirituel auch geistreich, conférence Vortrag, meeting Kundgebung, droguerie Haushaltswaren.","en":"Each word looks German but means something else: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local room, premises, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), stage internship, blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), hasard chance, figure face, spirituel also witty, conférence lecture, meeting rally, droguerie household shop."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
+    {"id":"false-friends-de","note":{"de":"Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), figure Gesicht, conférence Vortrag, meeting Kundgebung, promotion Beförderung oder Sonderangebot, régime Diät, tablette Tafel Schokolade, costume Herrenanzug, parfum auch Eissorte, droguerie Haushaltswaren.","en":"Each word looks German but means something else: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local premises, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), figure face, conférence lecture, meeting rally, promotion promotion or special offer, régime diet, tablette bar of chocolate, costume man's suit, parfum also flavour, droguerie household shop."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
       {"key":"gymnase|noun","form":"gymnase"},
       {"key":"lycée|noun","form":"lycée"},
       {"key":"blouse|noun","form":"blouse"},
-      {"key":"chef|noun|2","form":"chef"},
       {"key":"concours|noun","form":"concours"},
       {"key":"local|noun","form":"local"},
       {"key":"serviette|noun","form":"serviette"},
@@ -547,10 +547,9 @@
       {"key":"brave|adjective","form":"brave"},
       {"key":"hasard|noun","form":"hasard"},
       {"key":"promotion|noun","form":"promotion"},
-      {"key":"portable|noun","form":"portable"},
-      {"key":"mine|noun|2","form":"mine"},
       {"key":"régime|noun","form":"régime"},
       {"key":"tablette|noun","form":"tablette"},
+      {"key":"costume|noun","form":"costume"},
       {"key":"droguerie|noun","form":"droguerie"},
       {"key":"spirituel|adjective","form":"spirituel"},
       {"key":"bureau|noun","form":"bureau"},

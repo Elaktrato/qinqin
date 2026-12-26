@@ -279,7 +279,7 @@
    },
    "note": {
     "en": "un café is a small black espresso; un crème has milk. A meal runs entrée (the starter), plat (the main course), dessert; the plat du jour is the dish of the day, a menu or formule a set meal, la carte the list. Ask for l'addition; service is included, a pourboire is a small extra. Tap water is free: une carafe d'eau. déjeuner is lunch, dîner the evening meal, le goûter the four o'clock snack. Steak: saignant (rare), à point (medium), bien cuit (well done).",
-    "de": "un café ist ein kleiner Espresso; un crème hat Milch. Ein Essen hat entrée (Vorspeise), plat (Hauptgericht), dessert; das plat du jour ist das Tagesgericht, ein menu oder eine formule ein Festpreismenü, la carte die Speisekarte. Man bittet um l'addition; Bedienung ist inklusive, ein pourboire ein kleines Extra. Leitungswasser ist gratis: une carafe d'eau. déjeuner ist Mittagessen, dîner Abendessen, le goûter die Jause um vier. Steak: saignant, à point, bien cuit."
+    "de": "un café ist ein kleiner Espresso; un crème hat Milch. Ein Essen hat entrée (Vorspeise), plat (Hauptgericht), dessert; das plat du jour ist das Tagesgericht, ein menu oder eine formule ein Festpreismenü, la carte die Speisekarte. Man bittet um l'addition; Bedienung ist inklusive, ein pourboire ein kleines Extra. Leitungswasser ist gratis: une carafe d'eau. déjeuner ist Mittagessen, dîner Abendessen, le goûter der Nachmittagsimbiss um vier. Steak: saignant (blutig), à point (medium), bien cuit (durch)."
    },
    "words": [
     "café|noun",
@@ -441,8 +441,8 @@
     "de": "Unterwegs"
    },
    "note": {
-    "en": "A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it (valider; composter on older trains) before you travel, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite).",
-    "de": "Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Vor der Fahrt entwerten (valider; in älteren Zügen composter), sonst straft der contrôleur. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat eine péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber)."
+    "en": "A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it as you board (valider); a paper train ticket may need punching (composter) on the platform, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite).",
+    "de": "Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Ihn beim Einsteigen entwerten (valider); eine Papierfahrkarte muss am Bahnsteig manchmal gestempelt werden (composter), sonst straft der contrôleur. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat einen péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber)."
    },
    "words": [
     "gare|noun",
@@ -535,8 +535,8 @@
     "de": "Falsche Freunde für Englischsprachige"
    },
    "note": {
-    "en": "Each word looks English but means something else: librairie bookshop (library: bibliothèque), actuellement currently, éventuellement possibly, sensible sensitive, sympathique nice, assister à to attend, attendre to wait, blesser to injure, rester to stay, location rental, lecture reading, pièce room or coin, monnaie change, raisin grape, prune plum, entrée starter, déception disappointment, préservatif condom, collège secondary school, stage internship, veste jacket, large wide, car coach.",
-    "de": "Jedes Wort sieht englisch aus, bedeutet aber etwas anderes: librairie Buchhandlung (library: bibliothèque), actuellement zurzeit, éventuellement möglicherweise, sensible empfindlich, sympathique nett, assister à teilnehmen, attendre warten, blesser verletzen, rester bleiben, location Miete, lecture Lektüre, pièce Zimmer oder Münze, monnaie Wechselgeld, raisin Traube, prune Pflaume, entrée Vorspeise, préservatif Kondom, collège Mittelschule, stage Praktikum, veste Jacke, large breit, car Reisebus."
+    "en": "Each word looks English but means something else: librairie bookshop (library: bibliothèque), actuellement currently, éventuellement possibly, sensible sensitive, sympathique nice, assister à to attend, attendre to wait, blesser to injure, rester to stay, location rental, lecture reading, pièce room or coin, monnaie change, raisin grape, prune plum, entrée starter, déception disappointment, préservatif condom, collège school for ages 11–15, stage internship, veste jacket, large wide, car coach, chef boss.",
+    "de": "Jedes Wort sieht englisch aus, bedeutet aber etwas anderes: librairie Buchhandlung (library: bibliothèque), actuellement zurzeit, éventuellement möglicherweise, sensible empfindlich, sympathique nett, assister à teilnehmen, attendre warten, blesser verletzen, rester bleiben, location Miete, lecture Lektüre, pièce Zimmer oder Münze, monnaie Wechselgeld, raisin Traube, prune Pflaume, entrée Vorspeise, préservatif Kondom, collège Schule für 11- bis 15-Jährige, stage Praktikum, veste Jacke, large breit, car Reisebus, chef Chef."
    },
    "words": [
     "librairie|noun",
@@ -594,6 +594,7 @@
     "journal|noun",
     "expérience|noun",
     "prétendre|verb",
+    "chef|noun|2",
     "patron|noun",
     "habit|noun",
     "achever|verb",
@@ -610,14 +611,13 @@
     "de": "Falsche Freunde für Deutschsprachige"
    },
    "note": {
-    "en": "Each word looks German but means something else: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local room, premises, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), stage internship, blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), hasard chance, figure face, spirituel also witty, conférence lecture, meeting rally, droguerie household shop.",
-    "de": "Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), stage Praktikum, blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), hasard Zufall, figure Gesicht, spirituel auch geistreich, conférence Vortrag, meeting Kundgebung, droguerie Haushaltswaren."
+    "en": "Each word looks German but means something else: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local premises, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), figure face, conférence lecture, meeting rally, promotion promotion or special offer, régime diet, tablette bar of chocolate, costume man's suit, parfum also flavour, droguerie household shop.",
+    "de": "Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), figure Gesicht, conférence Vortrag, meeting Kundgebung, promotion Beförderung oder Sonderangebot, régime Diät, tablette Tafel Schokolade, costume Herrenanzug, parfum auch Eissorte, droguerie Haushaltswaren."
    },
    "words": [
     "gymnase|noun",
     "lycée|noun",
     "blouse|noun",
-    "chef|noun|2",
     "concours|noun",
     "local|noun",
     "serviette|noun",
@@ -632,10 +632,9 @@
     "brave|adjective",
     "hasard|noun",
     "promotion|noun",
-    "portable|noun",
-    "mine|noun|2",
     "régime|noun",
     "tablette|noun",
+    "costume|noun",
     "droguerie|noun",
     "spirituel|adjective",
     "bureau|noun",
