@@ -931,8 +931,8 @@ under Practice.
 `apps/web/src/lib/features/practice/grammarData/it.json` (bundled in the web app, loaded when a drill needs it) is the
 data of the Italian grammar drills (standard Italian): the tenses and person cues of the verb drill (io ___, tu ___ …
 loro ___) and the words the drills leave out; `italianArticles.ts` beside it holds the articles of the gender and plural
-drills, which follow the noun's first sound (il, lo, l'; i, gli; la, l', le; un, uno, una, un' where both
-definite articles would be l'). The **project chose and wrote them** (CC
+drills, which follow the noun's first sound (il, lo, l'; i, gli; la, l', le; in the gender drill un, un' where
+both would be l'). The **project chose and wrote them** (CC
 BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); they hold no meaning, gender, plural or table of any dictionary:
 the drills read those at run time from the installed `it-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA
 4.0), which keep their own licence. **Reviewed by agents acting as native teachers of Italian, not yet by a person**
