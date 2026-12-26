@@ -693,8 +693,8 @@ such word. Every noun of the set has a gender of its own (a noun of common gende
 bare), so enfant, médecin and bus are not in it (autobus is).
 
 **How it was made.** The agent that built it drafted the list from the concepts and pictures of the Italian set, then reviewed it in two teacher roles, of English-speaking adults in
-Paris and of German-speaking adults at a Volkshochschule, and decided as the builder. No fresh review agents could be
-started in that session; a review by fresh agents or a person is still open.
+Paris and of German-speaking adults at a Volkshochschule, and decided as the builder. Fresh agents in the same teacher role
+reviewed it twice afterwards (below).
 
 **What the review changed.** Left out: enfant and médecin (common gender), bus (common gender in the data; autobus
 instead), glace (its first meaning is ice, next to an ice cream), lunettes (not marked plural-only, so the front would

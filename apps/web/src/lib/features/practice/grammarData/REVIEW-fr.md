@@ -7,9 +7,8 @@ from the installed `fr-words` and meaning packs (Wiktionary via kaikki.org, CC B
 (`NOTICE`).
 
 **Status: reviewed by agents, rounds 1 to 3.** The file was written for qinqin, checked against real data and reviewed in
-teacher roles, not yet by a person (`humanReviewed: false`). The review follows the Italian one (`REVIEW-it.md`). No
-fresh review agents could be started in the session that built it, so the building agent played both teachers in two
-separate passes; a review by fresh agents or a person is still open.
+teacher roles, not yet by a person (`humanReviewed: false`). The review follows the Italian one (`REVIEW-it.md`). The
+building agent first played both teachers in two separate passes (round 1); rounds 2 and 3 were done by fresh agents.
 
 ## How the file was made
 

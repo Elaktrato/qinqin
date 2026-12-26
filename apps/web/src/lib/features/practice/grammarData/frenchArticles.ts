@@ -127,6 +127,11 @@ export function frenchElides(word: string): boolean {
 	return VOWEL.test(w);
 }
 
+/** frenchStartsWithVowel: whether a word's first letter is a vowel (aime, été, œuvre), for the je/j' cue. */
+export function frenchStartsWithVowel(word: string): boolean {
+	return VOWEL.test(firstWord(word));
+}
+
 /**
  * frenchArticleUnsure: a noun whose article the drills do not ask: a word with a character other than letters, spaces,
  * hyphens and apostrophes (a number, an abbreviation with a full stop) or with two capitals (an initialism read by its

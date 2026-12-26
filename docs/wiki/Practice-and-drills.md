@@ -454,10 +454,9 @@ The same three drills for a French workspace (the French of France), built from 
 
 - **Noun gender** shows a noun you study and two buttons: **le** or **la** (chat, maison), or **un** or **une** where
   the definite article would be l' and hide the gender (arbre, eau) or the noun begins with h (hôtel, hibou). After
-  the answer the noun is shown with its article (l'eau, le hibou). The dictionary does not say which h is aspirated,
-  so the project keeps its own list (le hibou, la hache, le héros, le haricot). Abbreviations (TGV) are not asked; nor
+  the answer the noun is shown with its article (une eau, un hibou). Abbreviations (TGV) are not asked; nor
   are nouns used only in the plural (lunettes, vacances), person nouns used for both sexes (un or une élève, un or une
-  enfant), the months, the points of the compass and words the dictionary also lists as nouns (mieux, pire).
+  enfant), the months, est and ouest and words the dictionary also lists as nouns (mieux, pire).
 - **Plurals** shows a noun you study whose plural is not just the word and -s, with its article, and asks its plural
   (les ___) among three or four forms: -eaux, -aux and -eux (bateaux, tuyaux, cheveux; but pneus), -oux or -ous
   (bijoux, trous), -aux or -als (chevaux, festivals), -aux or -ails (travaux, détails), the nouns in -s, -x and -z that
@@ -466,12 +465,13 @@ The same three drills for a French workspace (the French of France), built from 
   in the plural and the uncountable nouns the word list names are not asked.
 - **Verb forms** shows a verb you study, a tense (présent, imparfait, futur simple) and a person (je ___, tu ___,
   il/elle ___, nous ___, vous ___, ils/elles ___), and you choose the form among the tense's six forms. Before a vowel
-  or a mute h the cue is j'___ (j'aime, j'habite; je hais). Verbs said of no person (pleuvoir, falloir), pronominal
+  or a mute h the cue is j'___ (j'aime, j'habite; je hais): the dictionary does not say which h is aspirated, so the
+  project keeps its own list (haïr, hurler; le hibou, la hache), which also gives the Starter cards le or la. Verbs said of no person (pleuvoir, falloir), pronominal
   verbs (se laver, s'asseoir) and verbs used almost only with se (se souvenir, se méfier) are left out.
 
 The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated,
-historical or of a region outside France (Quebec, Belgium, Switzerland). The person cues and word lists are in
-`apps/web/src/lib/features/practice/grammarData/fr.json` (CC BY-SA 4.0), reviewed by an AI agent acting as native
+historical or of a region outside France (Quebec, Belgium, Switzerland; a label that also names France counts as France's). The person cues and word lists are in
+`apps/web/src/lib/features/practice/grammarData/fr.json` (CC BY-SA 4.0), reviewed by AI agents acting as native
 teachers of French (`REVIEW-fr.md`), not yet by a person; the articles and the list of aspirated h are in
 `frenchArticles.ts`; the words, their forms and meanings come from your French dictionary (`fr-words`).
 

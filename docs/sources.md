@@ -811,8 +811,8 @@ the third by two independent agents, a Korean and a German teacher, without an a
 agents, one for English-speaking and one for Croatian-speaking learners, and an adjudicator; for English two teacher agents
 of British English, one for German-speaking and one for Croatian-speaking learners, and the builder as adjudicator; for
 Italian one agent acting as two teachers of Italian, for English-speaking and for German-speaking learners; for French
-likewise, the agent that built the set acting as two teachers of French in two passes, no fresh review agent being
-available) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+likewise, the agent that built the set acting as two teachers of French in two passes, then two reviews by fresh agents in
+the same role) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
 German-speaking, and an adjudicator); its `attribution` says so.

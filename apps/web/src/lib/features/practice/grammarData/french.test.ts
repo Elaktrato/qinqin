@@ -111,6 +111,11 @@ describe('parseRomanceDrillData: the French file', () => {
 		expect(drillGloss('fr', ['(historical) carriage', 'car'])).toBe('car');
 		expect(drillGloss('fr', ['(Quebec) breakfast', 'lunch'])).toBe('lunch');
 		expect(drillGloss('fr', ['(obsolete) x', 'y'])).toBe('y');
+		expect(drillGloss('fr', ['(chiefly France, Réunion, West Africa) breakfast', 'lunch'])).toBe(
+			'(chiefly France, Réunion, West Africa) breakfast'
+		);
+		expect(drillGloss('fr', ['(outside France) x', 'y'])).toBe('y');
+		expect(drillGloss('fr', ['(außerhalb Frankreichs) x', 'y'])).toBe('y');
 		expect(drillGloss('fr', ['(Quebec) breakfast'])).toBe('(Quebec) breakfast');
 	});
 });

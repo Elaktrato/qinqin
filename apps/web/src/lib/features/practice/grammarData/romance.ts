@@ -16,7 +16,13 @@ import type { Tense } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP } from './drillData';
 import { italianArticleUnsure, italianDefinite, italianGenderArticles } from './italianArticles';
-import { frenchArticleUnsure, frenchDrillArticle, frenchGenderArticles, frenchHAspire } from './frenchArticles';
+import {
+	frenchArticleUnsure,
+	frenchDrillArticle,
+	frenchGenderArticles,
+	frenchHAspire,
+	frenchStartsWithVowel
+} from './frenchArticles';
 
 /** The drills a skip list names. */
 export type RomanceDrill = 'genders' | 'plurals' | 'verb-forms';
@@ -95,7 +101,7 @@ export const IT_SPEC: RomanceSpec = {
 export function frenchCueBefore(before: string, form: string, infinitive: string): string {
 	if (!/(?:^|\s)je $/u.test(before)) return before;
 	const f = form.normalize('NFC').toLowerCase();
-	const elides = f.startsWith('h') ? !frenchHAspire(infinitive) : /^[aàâeéèêiîoôuûœ]/u.test(f);
+	const elides = f.startsWith('h') ? !frenchHAspire(infinitive) : frenchStartsWithVowel(f);
 	return elides ? `${before.slice(0, -3)}j'` : before;
 }
 
@@ -337,7 +343,7 @@ const HISTORICAL = /(?<!\p{L})(?:historical|historisch)/iu;
 // The regions outside France, by the stems of the labels fr-words' meaning packs write ("(Quebec)", "(Belgium)",
 // "(outside France)"; the German pack's "(Schweiz)", "(außerhalb Frankreichs)").
 const OUTSIDE_FRANCE =
-	/(?<!\p{L})(?:outside france|außerhalb frankreichs|quebec|québec|canad|kanad|acadi|akadi|louisian|belgi|switzerland|swiss|schweiz|luxemb|africa|afrika|maghreb|antill|haiti|réunion|reunion|new caledonia|neukaledon|north america|nordamerik)/iu;
+	/(?<!\p{L})(?:quebec|québec|canad|kanad|acadi|akadi|louisian|belgi|switzerland|swiss|schweiz|luxemb|africa|afrika|maghreb|antill|haiti|réunion|reunion|new caledonia|neukaledon|north america|nordamerik)/iu;
 
 /**
  * leadingLabels: the words of a meaning's leading labels, `(…)` groups before its text, without what is nested in them:
@@ -363,10 +369,19 @@ export function notForSpain(gloss: string): boolean {
 	return OLD.test(labels) || (OUTSIDE_SPAIN.test(labels) && !SPAIN.test(labels));
 }
 
+// "(outside France)" always; a label that names France beside other regions ("(chiefly France, Réunion)") is France's.
+const NOT_FRANCE = /(?<!\p{L})(?:outside france|außerhalb frankreichs)/iu;
+const FRANCE = /(?<!\p{L})(?:france|frankreich)/iu;
+
 /** notForFrance: whether a meaning's leading labels make it an archaic, historical or regional sense (Quebec, Belgium). */
 export function notForFrance(gloss: string): boolean {
 	const labels = leadingLabels(gloss);
-	return OLD.test(labels) || HISTORICAL.test(labels) || OUTSIDE_FRANCE.test(labels);
+	return (
+		OLD.test(labels) ||
+		HISTORICAL.test(labels) ||
+		NOT_FRANCE.test(labels) ||
+		(OUTSIDE_FRANCE.test(labels) && !FRANCE.test(labels))
+	);
 }
 
 /**
