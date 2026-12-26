@@ -116,7 +116,9 @@ export interface LanguageProfile {
 	 * The language writes a word cut short before a vowel with an apostrophe joined to the next word (Italian l'uomo,
 	 * dell'acqua; French l'homme, qu'il) or ends a word with one (Italian po'): an apostrophe after a letter belongs to
 	 * the word a lookup sends (lookupWindow.ts), and the server reads the pieces up to each apostrophe, and on each side of
-	 * a hyphen between letters (French dit-il) (lemma/README.md, "Elided words").
+	 * a hyphen between letters (French dit-il) (lemma/README.md, "Elided words"). English has it for its contractions,
+	 * cut the other way and only before its clitics ('s, 'll, 've, 'm, 're, 'd, the apostrophe starting the clitic; n't
+	 * before the n of a verb that takes it: did + n't), never at a hyphen; a lookup at a clitic's apostrophe answers it.
 	 */
 	elision: boolean;
 }
@@ -574,7 +576,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		ipa: true,
 		hanja: false,
 		separableParticles: [],
-		elision: false
+		elision: true
 	},
 	{
 		code: '*',

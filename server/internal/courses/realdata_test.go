@@ -44,7 +44,7 @@ var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v":
 var grammarWords = map[string]map[string]bool{
 	"de": {"am": true, "im": true, "ins": true, "zum": true, "zur": true, "beim": true, "vom": true, "ans": true, "aufs": true},
 	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
-	// which a text writes with an apostrophe and the lookup reads apart (don't: don, t).
+	// which a text writes with an apostrophe and this check reads apart at it (don't: don, t).
 	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,
 		"didn": true, "isn": true, "aren": true, "wasn": true, "weren": true, "haven": true, "hasn": true, "hadn": true,
 		"couldn": true, "wouldn": true, "shouldn": true, "mustn": true, "won": true, "shan": true, "needn": true},

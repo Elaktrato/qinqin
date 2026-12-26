@@ -268,8 +268,14 @@ func (s Service) Lookup(ctx context.Context, language, text string, offset int, 
 
 // LookupIn is Lookup with the language's pack and table taken already.
 func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, kinds []string) ([]Result, error) {
+	return s.lookupIn(ctx, l, text, offset, kinds, false)
+}
+
+// lookupIn is LookupIn; piece: text is a piece of a word (elidedParts), which
+// may be an English clitic that starts at its apostrophe ('s).
+func (s Service) lookupIn(ctx context.Context, l Lang, text string, offset int, kinds []string, piece bool) ([]Result, error) {
 	language := l.Code
-	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false)
+	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false, piece)
 	if !ok {
 		return []Result{}, nil
 	}

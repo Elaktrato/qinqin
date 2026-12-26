@@ -69,7 +69,8 @@ func plainApostrophes(s string) string {
 //
 // In a language with elision (lang.Profile.Elision) an apostrophe after an
 // alphabetic letter is in word mode too: it is part of the word (l' of
-// l'uomo), and a lookup there answers the piece it ends.
+// l'uomo), and a lookup there answers the piece it ends (in English the
+// clitic it starts, 's of it's: PieceOffset).
 func WordMode(language string, runes []rune, offset int) bool {
 	if offset < 0 || offset >= len(runes) {
 		return false
@@ -221,8 +222,9 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 		return older, err
 	}
 	// A word with an apostrophe or a hyphen of a language with elision
-	// (l'uomo, po', dit-il): its pieces.
-	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) }) {
+	// (l'uomo, po', dit-il): its pieces (English: an apostrophe only, cut the
+	// other way, pieceBounds).
+	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) && !contracts(l.Code) }) {
 		return s.elidedParts(ctx, l, runes, start, end, kinds)
 	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
@@ -281,13 +283,44 @@ const maxElidedPieces = 6
 // between two letters, the hyphen in neither piece (dit | il of dit-il, a | t
 // | il of a-t-il). starts[k] and ends[k] are the offsets of piece k; nil when
 // the word has no cut.
-func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
+//
+// English (contractions) cuts the other way: before an apostrophe between two
+// letters, the apostrophe kept with the piece after it, as en-words writes
+// the clitics ('s, 'll, 've, 'm of it's, we'll, they've, I'm), and n't before
+// its n when a verb that takes it is left (did | n't of didn't; ain't and
+// shan't are not cut, ntStems). Only those clitics cut (enClitics): another
+// apostrophe (O'Brien, ma'am, rock'n'roll) leaves the word whole. A contraction en-words has whole (don't,
+// can't, o'clock) is found whole before the pieces are read. English cuts at
+// no hyphen: a hyphenated word no entry has stays unmatched, as before.
+func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends []int) {
 	starts = []int{start}
 	for i := start + 1; i < end; i++ {
 		switch {
-		case apostrophe(runes[i-1]) && wordRune(runes[i]):
+		case contractions && apostrophe(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+			cut := i
+			k := i + 1
+			for k < end && wordRune(runes[k]) {
+				k++
+			}
+			after := strings.ToLower(string(runes[i+1 : k]))
+			if after != "t" && !enClitics[after] {
+				continue // no clitic (O'Brien, ma'am, rock'n'roll): read whole or not at all
+			}
+			if after == "t" {
+				if runes[i-1] != 'n' && runes[i-1] != 'N' {
+					continue
+				}
+				// n't goes off a verb that takes it (did of didn't); ain't, shan't, can't and won't, whose
+				// stem is no word, are read whole or not at all (no ai, sha, ca or wo)
+				if !ntStems[strings.ToLower(string(runes[starts[len(starts)-1]:i-1]))] {
+					continue
+				}
+				cut = i - 1
+			}
+			ends, starts = append(ends, cut), append(starts, cut)
+		case !contractions && apostrophe(runes[i-1]) && wordRune(runes[i]):
 			ends, starts = append(ends, i), append(starts, i)
-		case joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+		case !contractions && joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
 			ends, starts = append(ends, i), append(starts, i+1)
 		}
 	}
@@ -313,13 +346,14 @@ func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
 // the apostrophe kept with the piece before it, as the dictionary writes an
 // elided word (l' + uomo, dell' + acqua, qu' + aujourd'hui), and a hyphen
 // between pieces left out (French dit + il, est + ce; the euphonic t of
-// mange-t-il is no piece: mange + il). From the
+// mange-t-il is no piece: mange + il); English the other way, before its
+// clitics, and never at a hyphen (it + 's: pieceBounds). From the
 // first piece on, the longest run of pieces that an entry matches whole is a
 // part (aujourd'hui and peut-être stay one); a piece no run starting with it
 // matches is skipped. A run ending the word in an apostrophe that no entry
 // keeps (a closing quotation mark: parola') is also tried without it.
 func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
-	starts, ends := pieceBounds(runes, start, end)
+	starts, ends := pieceBounds(runes, start, end, contracts(l.Code))
 	if starts == nil {
 		starts, ends = []int{start}, []int{end}
 	}
@@ -339,7 +373,7 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 				if from == start && e == end {
 					continue // the whole word: Parts tried it
 				}
-				got, err := s.LookupIn(ctx, l, string(runes[from:e]), 0, kinds)
+				got, err := s.lookupIn(ctx, l, string(runes[from:e]), 0, kinds, true)
 				if err != nil {
 					return nil, err
 				}
@@ -360,8 +394,8 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 // elidedPieces are the pieces of a word that elidedParts reads one by one,
 // each on its own (l' and uomo of l'uomo, dit and il of dit-il, and parola of
 // parola'); none for a word without a cut (pieceBounds) or a last apostrophe.
-func elidedPieces(word []rune) [][]rune {
-	starts, ends := pieceBounds(word, 0, len(word))
+func elidedPieces(code string, word []rune) [][]rune {
+	starts, ends := pieceBounds(word, 0, len(word), contracts(code))
 	if starts == nil {
 		if len(word) > 1 && apostrophe(word[len(word)-1]) {
 			return [][]rune{word[:len(word)-1]}
@@ -385,31 +419,60 @@ func elidedPieces(word []rune) [][]rune {
 // letter before an apostrophe (only a language with elision has a word-mode
 // lookup there, WordMode), so that a lookup at the apostrophe answers the
 // piece it ends, also when elidedParts dropped a last apostrophe (parola').
-func PieceOffset(runes []rune, offset int) int {
+// In English an apostrophe before a letter starts its piece ('s of it's) and
+// stays.
+func PieceOffset(code string, runes []rune, offset int) int {
 	if offset > 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		if contracts(code) && offset+1 < len(runes) && wordRune(runes[offset+1]) {
+			return offset
+		}
 		return offset - 1
 	}
 	return offset
+}
+
+// enClitics are the English clitics a contraction is cut before, written
+// after the apostrophe (it's, we'll, they've, I'm, you're, I'd: pieceBounds).
+var enClitics = map[string]bool{"s": true, "ll": true, "ve": true, "m": true, "re": true, "d": true}
+
+// ntStems are the English verbs n't is cut off (didn't: did | n't, pieceBounds).
+var ntStems = map[string]bool{"do": true, "does": true, "did": true, "is": true, "are": true, "was": true, "were": true,
+	"has": true, "have": true, "had": true, "could": true, "would": true, "should": true, "must": true, "need": true,
+	"might": true, "dare": true, "ought": true, "may": true}
+
+// contracts reports whether the language writes contractions whose clitic
+// starts at the apostrophe (English it's, we'll, didn't), the other way round
+// from elision (Italian l'uomo): pieceBounds.
+func contracts(code string) bool {
+	return lang.Primary(code) == "en"
 }
 
 // lookupWord is Lookup in word mode: the results of the word part holding
 // offset, with offsets of text.
 func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
 	start, end := WordSpan(l.Code, runes, offset)
-	offset = PieceOffset(runes, offset)
+	offset = PieceOffset(l.Code, runes, offset)
 	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
 	if err != nil {
 		return nil, err
 	}
-	for _, p := range parts {
-		if offset >= p.Start && offset < p.End {
-			if len(parts) > 1 {
-				return p.Results, nil
-			}
-			return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
+	if p, ok := PartAt(parts, offset); ok {
+		if len(parts) > 1 {
+			return p.Results, nil
 		}
+		return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
 	}
 	return []Result{}, nil
+}
+
+// PartAt is the part holding offset (PieceOffset's).
+func PartAt(parts []Part, offset int) (Part, bool) {
+	for _, p := range parts {
+		if offset >= p.Start && offset < p.End {
+			return p, true
+		}
+	}
+	return Part{}, false
 }
 
 // withSeparable puts the separable verbs the word's clause makes of it
