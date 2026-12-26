@@ -265,23 +265,23 @@ export function ptTargets(levels, info, picture, levelNames) {
 }
 
 /**
- * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo): each item takes the key of the
- * entry its form resolves to, unless the build still has its own key. Returns the items, the keys that changed and the forms
- * no entry has (left as they are).
+ * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo, or a map of each form to the entry its
+ * level row resolves to): each item takes the key of the entry its form resolves to. `held`: every key the batches hold;
+ * an item stays when another item of its form already holds the target key and the build still has its own (a form can
+ * have two items, the first entry and the entry a keyed level row names, pt a|noun and a|preposition, which a move by
+ * form would merge). Returns the items, the keys that changed and the forms no entry has (left as they are).
  */
-export function ptRekey(items, info) {
+export function ptRekey(items, info, held = new Set()) {
 	const changed = [];
 	const missing = [];
 	const out = items.map((it) => {
-		// an item whose entry the build still has keeps it: a form can have two items (the first entry and the entry a
-		// keyed level row names, pt a|noun and a|preposition), which a move by form would merge
-		if (info.byKey?.has(it.key)) return it;
 		const w = info.get(it.form);
 		if (!w) {
 			missing.push(it.form);
 			return it;
 		}
 		if (w.key === it.key) return it;
+		if (held.has(w.key) && info.byKey?.has(it.key)) return it;
 		changed.push({ form: it.form, from: it.key, to: w.key });
 		return { ...it, key: w.key };
 	});

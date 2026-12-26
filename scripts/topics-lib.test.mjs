@@ -378,23 +378,32 @@ test('ptTargets: the forms of ≈ A1-≈ B1 once, in list order, then the other 
 	assert.deepEqual(t[0], { key: 'pão|noun', form: 'pão', pos: 'noun', senses: [{ n: 1, glosses: ['bread'] }], picture: ['food'] });
 });
 
-test('ptRekey: items whose key the other build lacks take the key of the entry their form resolves to; the changes and the forms no entry has are reported', () => {
+test('ptRekey: items take the key of the entry their form resolves to in another build; the changes and the forms no entry has are reported', () => {
 	const items = [
-		{ i: 1, key: 'colher|adjective', form: 'colher' },
+		{ i: 1, key: 'colher|noun', form: 'colher' },
 		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
-		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' },
-		// a key the build still has stays, although its form resolves to another entry (two items of one form)
-		{ i: 4, key: 'colher|noun', form: 'colher' }
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
 	];
 	const r = ptRekey(items, ptWordInfo(PT_WORDS, PT_GLOSSES));
 	assert.deepEqual(r.items, [
 		{ i: 1, key: 'colher|verb', form: 'colher' },
 		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
-		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' },
-		{ i: 4, key: 'colher|noun', form: 'colher' }
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
 	]);
-	assert.deepEqual(r.changed, [{ form: 'colher', from: 'colher|adjective', to: 'colher|verb' }]);
+	assert.deepEqual(r.changed, [{ form: 'colher', from: 'colher|noun', to: 'colher|verb' }]);
 	assert.deepEqual(r.missing, ['bom dia']);
+});
+
+test('ptRekey: a lone item moves to the entry its level row names; one stays where another item of its form holds it', () => {
+	const info = ptWordInfo(PT_WORDS, PT_GLOSSES);
+	// the level row of sede names sede|noun|2: a map of each form to its row's entry
+	const rows = new Map(info);
+	rows.byKey = info.byKey;
+	rows.set('sede', info.byKey.get('sede|noun|2'));
+	const lone = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun']));
+	assert.deepEqual(lone.items, [{ i: 1, key: 'sede|noun|2', form: 'sede' }]);
+	const pair = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun', 'sede|noun|2']));
+	assert.deepEqual(pair.items, [{ i: 1, key: 'sede|noun', form: 'sede' }]);
 });
 
 test('overlayAnnotations: CLDR\'s pt-PT names and keywords win over pt\'s (Brazilian) ones, emoji by emoji', () => {

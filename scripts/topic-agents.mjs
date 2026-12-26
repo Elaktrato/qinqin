@@ -45,7 +45,9 @@
 //       with en-words and enwiktionary-en-en; run en needs it too).
 //   node scripts/topic-agents.mjs rekey <pt|es|it> --pt <dir> | --es <dir> | --it <dir>
 //       moves the Portuguese batch items to the keys of another pt-words
-//       build (the entry each form resolves to) and lists what changed: run
+//       build (the entry each form's level row resolves to: its own key, else
+//       the first entry of the form; an item stays where another item of its
+//       form holds that key) and lists what changed: run
 //       it on each new build before plan pt, then label the changed items
 //       (Spanish the same, with an es-words build).
 //   node scripts/topic-agents.mjs prune <pt|es|it> --pt <dir> --cache <dir> | --es <dir> | --it <dir>
@@ -551,9 +553,10 @@ async function main() {
 		// the build still has stays (ptRekey)
 		const words = lang === 'es' ? esInfo(o) : lang === 'it' ? itInfo(o) : ptInfo(o);
 		const info = rowInfo(jsonOf(join(o[lang], `${lang}-levels`, 'levels.json')), words);
+		const held = new Set(batchFiles(lang).flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items.map((it) => it.key)));
 		for (const f of batchFiles(lang)) {
 			const b = JSON.parse(readFileSync(f, 'utf8'));
-			const r = ptRekey(b.items, info);
+			const r = ptRekey(b.items, info, held);
 			for (const c of r.changed) console.log(`${f.split('/').pop()}: ${c.form} ${c.from} -> ${c.to}`);
 			for (const m of r.missing) console.log(`${f.split('/').pop()}: ${m}: no ${lang}-words entry`);
 			if (r.changed.length) writeFileSync(f, formatBatch({ ...b, items: r.items }));
