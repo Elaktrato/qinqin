@@ -7,8 +7,8 @@
     "de": "Wichtige Wörter und Wendungen für die ersten Tage"
    },
    "note": {
-    "en": "Some phrases are filed under their verb: je voudrais (I'd like) under vouloir, je m'appelle (my name is) under s'appeler. Say bonjour when you walk into a shop or a café and au revoir when you leave; bonsoir from the late afternoon, bonne nuit only at bedtime. salut is for friends. pardon and excusez-moi say excuse me (excuse-moi to someone you call tu); désolé(e) says sorry. de rien answers merci. ça va? asks how are you; ça va answers it.",
-    "de": "Manche Wendungen stehen unter ihrem Verb: je voudrais (ich hätte gern) unter vouloir, je m'appelle (ich heiße) unter s'appeler. Beim Betreten eines Geschäfts oder Cafés sagt man bonjour, beim Gehen au revoir; ab dem späten Nachmittag bonsoir, bonne nuit nur vor dem Schlafen. salut ist für Freunde. pardon und excusez-moi heißen Entschuldigung (excuse-moi beim Duzen); désolé(e) heißt es tut mir leid. de rien antwortet auf merci. ça va? fragt, wie es geht; ça va ist die Antwort."
+    "en": "Some phrases are filed under their verb: je voudrais (I'd like) under vouloir, je m'appelle (my name is) under s'appeler. Say bonjour when you walk into a shop or a café and au revoir when you leave; bonsoir from about 6 p.m., bonne nuit only at bedtime. salut is for friends. pardon and excusez-moi say excuse me (excuse-moi to someone you call tu); désolé(e) says sorry. de rien answers merci. ça va? asks how are you; ça va answers it.",
+    "de": "Manche Wendungen stehen unter ihrem Verb: je voudrais (ich hätte gern) unter vouloir, je m'appelle (ich heiße) unter s'appeler. Beim Betreten eines Geschäfts oder Cafés sagt man bonjour, beim Gehen au revoir; ab etwa 18 Uhr bonsoir, bonne nuit nur vor dem Schlafen. salut ist für Freunde. pardon und excusez-moi heißen Entschuldigung (excuse-moi beim Duzen); désolé(e) heißt es tut mir leid. de rien antwortet auf merci. ça va? fragt, wie es geht; ça va ist die Antwort."
    },
    "words": [
     "bonjour|interjection",
@@ -82,7 +82,9 @@
     "nom|noun",
     "anglais|noun",
     "français|noun",
-    "allemand|noun"
+    "allemand|noun",
+    "argent|noun",
+    "hôtel|noun"
    ]
   },
   {
@@ -93,7 +95,7 @@
    },
    "note": {
     "en": "France says soixante-dix (70), quatre-vingts (80) and quatre-vingt-dix (90); septante and nonante are Belgian and Swiss. 21, 31 … 71 take et (vingt et un), the others a hyphen (vingt-deux). Timetables use the 24-hour clock (dix-huit heures trente); speech also uses et quart, et demie, moins le quart. Days and months take no capital, and dates the plain number (le 14 juillet), except le premier. an and année both mean year: j'ai vingt ans, but toute l'année.",
-    "de": "Frankreich sagt soixante-dix (70), quatre-vingts (80) und quatre-vingt-dix (90); septante und nonante sind belgisch und schweizerisch. 21, 31 … 71 nehmen et (vingt et un), die anderen einen Bindestrich. Fahrpläne zählen 24 Stunden (dix-huit heures trente); gesprochen auch et quart, et demie, moins le quart. Wochentage und Monate schreibt man klein, Daten mit der Zahl (le 14 juillet), außer le premier. an und année heißen beide Jahr: j'ai vingt ans, aber toute l'année."
+    "de": "Frankreich sagt soixante-dix (70), quatre-vingts (80) und quatre-vingt-dix (90); septante und nonante sind belgisch und schweizerisch. 21, 31 … 71 nehmen et (vingt et un), die anderen einen Bindestrich. Fahrpläne nutzen die 24-Stunden-Uhr (dix-huit heures trente); gesprochen auch et quart, et demie, moins le quart. Wochentage und Monate schreibt man klein, Daten mit der Zahl (le 14 juillet), außer le premier. an und année heißen beide Jahr: j'ai vingt ans, aber toute l'année."
    },
    "words": [
     "zéro|numeral",
@@ -130,6 +132,7 @@
     "million|numeral",
     "premier|adjective",
     "deuxième|adjective",
+    "prochain|adjective",
     "dernier|adjective",
     "moitié|noun",
     "demi|adjective",
@@ -203,8 +206,8 @@
     "de": "Familie"
    },
    "note": {
-    "en": "un parent is a parent or any relative; mes parents are my parents. femme is woman and wife, fille girl and daughter. beau-père and belle-mère are the in-law and the step-parent; beau-frère and belle-sœur brother- and sister-in-law. copain and copine are friends, but mon copain, ma copine and petit ami, petite amie usually mean a boyfriend or girlfriend. In France many couples are pacsés (in a PACS, a civil partnership) rather than married.",
-    "de": "un parent ist ein Elternteil oder ein Verwandter; mes parents sind meine Eltern. femme heißt Frau und Ehefrau, fille Mädchen und Tochter. beau-père und belle-mère sind Schwieger- und Stiefeltern; beau-frère und belle-sœur Schwager und Schwägerin. copain und copine sind Freunde, mon copain, ma copine und petit ami, petite amie meist der feste Freund, die feste Freundin. Viele Paare in Frankreich sind pacsés (im PACS, einer eingetragenen Partnerschaft)."
+    "en": "un parent is a parent or any relative; mes parents are my parents. femme is woman and wife, fille girl and daughter. beau-père and belle-mère are the in-law and the step-parent; beau-frère and belle-sœur brother- and sister-in-law. copain and copine are friends, but mon copain, ma copine and petit ami, petite amie usually mean a boyfriend or girlfriend. se marier (to get married) is filed under marier. In France many couples are pacsés (in a PACS, a civil partnership) rather than married.",
+    "de": "un parent ist ein Elternteil oder ein Verwandter; mes parents sind meine Eltern. femme heißt Frau und Ehefrau, fille Mädchen und Tochter. beau-père und belle-mère sind Schwieger- und Stiefeltern; beau-frère und belle-sœur Schwager und Schwägerin. copain und copine sind Freunde, aber mon copain, ma copine und petit ami, petite amie meist der feste Freund, die feste Freundin. se marier (heiraten) steht unter marier. Viele Paare in Frankreich sind pacsés (im PACS, einer eingetragenen Partnerschaft)."
    },
    "words": [
     "famille|noun",
@@ -379,8 +382,8 @@
     "de": "Tu, vous und Höflichkeit"
    },
    "note": {
-    "en": "tu is for one person you know well (family, friends, children, many colleagues); vous for one person you address formally and for any group. tutoyer is to say tu, vouvoyer to say vous: wait for on peut se tutoyer? Address strangers as monsieur or madame, without the name; mademoiselle is old-fashioned. on is everyday we (on y va?). Friends greet with la bise, kisses on the cheeks; formally you shake hands (serrer la main). Formal e-mails end with cordialement.",
-    "de": "tu sagt man zu einer Person, die man gut kennt (Familie, Freunde, Kinder, viele Kollegen); vous zu einer Person, die man siezt, und zu jeder Gruppe. tutoyer heißt duzen, vouvoyer siezen: man wartet auf on peut se tutoyer? Unbekannte spricht man mit monsieur oder madame an, ohne Namen; mademoiselle ist altmodisch. on ist das Alltags-wir (on y va?). Freunde begrüßen sich mit la bise, Wangenküsschen; förmlich gibt man die Hand (serrer la main). Förmliche E-Mails enden mit cordialement."
+    "en": "tu is for one person you know well (family, friends, children, many colleagues); vous for one person you address formally and for any group. tutoyer is to say tu, vouvoyer to say vous: wait for on peut se tutoyer? Address strangers as monsieur or madame, without the name; mademoiselle is old-fashioned. on is everyday we (on y va?). Friends greet with la bise, kisses on the cheeks (un bisou is a familiar kiss; bisous signs off to friends); formally you shake hands (serrer la main). Formal e-mails end with cordialement.",
+    "de": "tu sagt man zu einer Person, die man gut kennt (Familie, Freunde, Kinder, viele Kollegen); vous zu einer Person, die man siezt, und zu jeder Gruppe. tutoyer heißt duzen, vouvoyer siezen: man wartet auf on peut se tutoyer? Unbekannte spricht man mit monsieur oder madame an, ohne Namen; mademoiselle ist altmodisch. on ist das Alltags-wir (on y va?). Freunde begrüßen sich mit la bise, Wangenküsschen (un bisou ist ein Küsschen, umgangssprachlich; bisous schließt Nachrichten an Freunde); förmlich gibt man die Hand (serrer la main). Förmliche E-Mails enden mit cordialement."
    },
    "words": [
     "tu|pronoun",
@@ -441,8 +444,8 @@
     "de": "Unterwegs"
    },
    "note": {
-    "en": "A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it as you board (valider); a paper train ticket may need punching (composter) on the platform, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite).",
-    "de": "Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Ihn beim Einsteigen entwerten (valider); eine Papierfahrkarte muss am Bahnsteig manchmal gestempelt werden (composter), sonst straft der contrôleur. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat einen péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber)."
+    "en": "A train ticket is un billet (book a TGV seat ahead); a bus, tram or métro ticket is un ticket. Validate it on boarding or at the gate (valider); a paper train ticket may need punching (composter) on the platform, or the contrôleur fines you. un car is a coach between towns, un bus a city bus; a correspondance is a connection, le quai the platform. The autoroute has a péage (toll); essence is petrol. Directions: à gauche, à droite, tout droit (straight on), au rond-point, au feu (at the lights), en face (opposite).",
+    "de": "Eine Zugfahrkarte ist un billet (im TGV reservieren); ein Fahrschein für Bus, Tram oder Métro un ticket. Man entwertet ihn beim Einsteigen oder an der Sperre (valider); eine Papierfahrkarte muss am Bahnsteig manchmal gestempelt werden (composter), sonst droht beim contrôleur eine Strafe. un car ist ein Reisebus, un bus ein Stadtbus; eine correspondance ist ein Anschluss, le quai der Bahnsteig. Die autoroute hat einen péage (Maut); essence ist Benzin. Wege: à gauche, à droite, tout droit (geradeaus), au rond-point, au feu (an der Ampel), en face (gegenüber)."
    },
    "words": [
     "gare|noun",
@@ -517,6 +520,7 @@
     "conduire|verb",
     "permis de conduire|noun",
     "covoiturage|noun",
+    "prendre|verb",
     "aller|verb",
     "venir|verb",
     "arriver|verb",
@@ -611,8 +615,8 @@
     "de": "Falsche Freunde für Deutschsprachige"
    },
    "note": {
-    "en": "Each word looks German but means something else; in brackets the French for the German word: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local premises, serviette towel, pétrole crude oil, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), figure face, conférence lecture, meeting rally, promotion also special offer, régime diet, tablette bar of chocolate, costume man's suit, parfum also flavour.",
-    "de": "Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes; in Klammern das Wort für das deutsche: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, serviette Handtuch, pétrole Erdöl, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), figure Gesicht, conférence Vortrag, meeting Kundgebung, promotion auch Sonderangebot, régime Diät, tablette Tafel Schokolade, costume Herrenanzug, parfum auch Eissorte."
+    "en": "Each looks German but means something else; in brackets the French for the German word: gymnase sports hall (Gymnasium: lycée), blouse work coat (Bluse: chemisier), concours competition (Konkurs: faillite), local premises, serviette also towel, pétrole crude oil, recette recipe (the doctor's Rezept: ordonnance), rente annuity (Rente: retraite), blâmer to criticise, brave good-natured before the noun, brave after it (brav: sage), figure face, conférence lecture, meeting rally, promotion also special offer, régime diet, tablette bar of chocolate, costume man's suit, parfum also flavour.",
+    "de": "Jedes Wort sieht deutsch aus, bedeutet aber etwas anderes; in Klammern das Wort für das deutsche: gymnase Turnhalle (Gymnasium: lycée), blouse Kittel (Bluse: chemisier), concours Wettbewerb (Konkurs: faillite), local Raum, serviette auch Handtuch, pétrole Erdöl, recette Kochrezept (Arztrezept: ordonnance), rente Leibrente (Rente: retraite), blâmer tadeln, brave vor dem Nomen gutmütig, danach mutig (brav: sage), figure Gesicht, conférence Vortrag, meeting Kundgebung, promotion auch Sonderangebot, régime Diät, tablette Tafel Schokolade, costume Herrenanzug, parfum auch Eissorte."
    },
    "words": [
     "gymnase|noun",

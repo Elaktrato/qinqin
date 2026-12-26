@@ -89,3 +89,35 @@ Left as they are: *la mer est très chaude* in Corsica (a postcard's exaggeratio
 (*visiter* is usual for checking out a place); the studio visited at the end of *b1-looking* after asking for two
 rooms (the narrator's need to find something); *prend toujours la voiture à cause de la pluie* in *b1-society* (the
 husband's excuse, meant as a joke).
+
+## Round 2
+
+A second, strict native-speaker teacher's review (an AI model acting as one) of the whole course: the start section's
+notes and checks, the 40 unit titles, the grammar order and the reading texts of ≈ A1–B1 with their English and German
+translations. The start notes hold for standard French (*six* /sis/, /si/, /si.z‿/; *neuf ans* /v/; *vingt* /vɛ̃/;
+*bonjour* until the late afternoon; *tu* and *vous*), the facts check out (Orsay built for 1900 and opened in 1986,
+the café behind its clock; Strasbourg's 600 km of cycle lanes; one month's notice in Lyon, a *zone tendue*; the man in
+red of the Ys legend), and du/Sie follow the French. 10 fixes, each text still within four new words on the real fill:
+
+- **Typography.** The dialogues of *a1-hello*, *a1-numbers* and *a1-cafe* wrote the dash without its space
+  (*—Bonjour !*); French sets *— Bonjour !*, as *a2-restaurant* and *b1-opinions* already did.
+- **Logic.** *a2-food*: *des fruits, des légumes, du fromage et du pain sur chaque stand* had every stall sell
+  everything, then the narrator goes to the baker for bread; now *Il y a des stands de fruits, de légumes, de fromage
+  et de pain* (*certains*, *chacun*, *quelque chose*, *tout* still carry the unit's indefinites). *a2-lately*: six
+  months in Montpellier, two of them at a friend's, then *je viens enfin de trouver* left four months unaccounted
+  for; now *Pendant cinq mois*. *b1-regrets*: *un ancien camarade … m'a dit qu'il s'était marié* read as the
+  classmate's wedding; now *que Thomas s'était marié*.
+- **French usage.** *a1-time*: *Le mardi et le jeudi* ("every Tuesday") in a single week's stay became *Mardi et
+  jeudi*, as *Mercredi* and *samedi matin* beside it.
+- **English.** *Those are my father and my mother* (*There are …* read as "there exist"); *Which one is better?* (two
+  starters); *On Tuesday and Thursday I'm going to the beach*; the Montpellier, market and Thomas sentences follow the
+  French.
+- **German.** *Daumen drücken!* (not *Ich drücke mir die Daumen*); *ein sehr schönes Weihnachtsfest* (*ein schönes
+  Weihnachten* is regional); the *tu/vous* check now asks *Welches Wort für „ihr“?* (was a bare *Welches Wort?*); the
+  Tuesday, Montpellier, market and Thomas sentences follow the French.
+
+Left as they are: *ce qu'elle cuisine* in *a2-family* before *ce que* of *b1-looking* (a common reported question,
+not far above A2); *parcels* for the wrapped presents in *a2-gifts* (British usage); *Il est important de pratiquer*
+in *a2-study* (*pratiquer une langue* is standard); the painters found at once in *b1-services* although *les bons
+ouvriers ne se trouvent pas facilement* (the narrator's *Mais finalement* makes it a lucky week); *Cordialement* to
+close the landlord's e-mail in *b1-register* (usual for an e-mail; a letter would take a full formula).

@@ -1,6 +1,6 @@
 # French theme decks: review
 
-**State: first draft (2026-12-26), review rounds 1 and 2 done (teacher agents, below); a second, strict reader of France French register still to do.** An AI model drafted the eight decks of
+**State: first draft (2026-12-26), review rounds 1, 2 and 3 done (teacher agents, below; round 3 a strict reader of France French register).** An AI model drafted the eight decks of
 `server/tools/romancepacks/theme-decks-fr.json` from `fr-words` (the build pinned on 2026-12-25); every key was checked
 against that build by `go run ./tools/romancepacks decks --language fr --words …` (no missing, regional or old word, no
 other spelling).
@@ -125,3 +125,34 @@ note. Keys, deck fit and the |2 picks hold (no deck word missing from fr-words, 
   correct lists (aider, toujours, il y a).
 - spirituel keeps „geistreich“ first (the trap for German speakers) though the French first sense is spiritual.
 
+## Round 3 (2026-12-26): a strict reader of register
+
+One agent acting as a strict native teacher of French (France), attentive to register, for adult English- and
+German-speaking learners read every deck word and both notes of each deck (not the meaning lines, which rounds 1 and 2
+covered). Register holds: the familiar words (salut, copain, copine, papa, maman, bisou) and the formal ones
+(mademoiselle, cordialement, je vous en prie) are each named in a note now; no slang, no regional or very formal word
+without one; every false friend is one (partial ones, such as terrible, chance, bureau, direction, hasard, kept: the
+trap is the common sense). 2 words added, the notes of 6 decks corrected (14 edits); sizes now survival 72, numbers-time 99,
+family 62, food-cafe 88, address 49, getting-around 82, false-friends-en 63, false-friends-de 27 (542 words).
+
+- **Missing essentials**: prendre (getting-around: prendre le train, le bus; no deck had it) and prochain
+  (numbers-time, beside dernier: la semaine prochaine). survival already holds au secours, pharmacie, police, urgence;
+  getting-around billet, quai, voie, composter.
+- **false-friends-de**: serviette is the napkin as well as the towel (German Serviette is right for the table), so the
+  note now says serviette "also towel" / „auch Handtuch“ (the English note drops "word" from "Each word looks German"
+  to stay under 600 bytes).
+- **survival**: bonsoir "from the late afternoon" / „ab dem späten Nachmittag“: at 4 or 5 p.m. France still says
+  bonjour; now "from about 6 p.m." / „ab etwa 18 Uhr“.
+- **family**: the card shows marier as "to marry (off)"; the note now says se marier (to get married, heiraten) is filed
+  under marier. German „copain und copine sind Freunde, mon copain …“ gained its „aber“.
+- **address**: bisou had no register note; now "un bisou is a familiar kiss; bisous signs off to friends".
+- **getting-around**: métro tickets are validated at the gate, not on boarding ("on boarding or at the gate", „beim
+  Einsteigen oder an der Sperre“); German „Ihn beim Einsteigen entwerten“ (an infinitive) and „sonst straft der
+  contrôleur“ (not idiomatic) now „Man entwertet ihn …“ and „sonst droht beim contrôleur eine Strafe“.
+- **numbers-time** German: „Fahrpläne zählen 24 Stunden“ now „Fahrpläne nutzen die 24-Stunden-Uhr“.
+
+### Left for a meaning line (gloss-overrides-fr.tsv, not edited in this round)
+
+- prochain shows "upcoming | nearby | next" and „baldig | nächst“: next / „nächst“ should come first.
+- Candidates left out because their first meaning would mislead without a line: argent ("silver" before money),
+  hôtel ("mansion" before hotel), boisson (an obsolete sense first). argent and carte bancaire would suit survival.
