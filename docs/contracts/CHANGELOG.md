@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Italian theme decks, course and topic labels (contract 325)
+## Italian theme decks, course and topic labels (contract 326)
 
 - **A bundled deck pack, `it-decks`**: eight theme decks of standard Italian in the `decks-json` format of
   `deck-packs/` (survival words and phrases, numbers and time, family, food, drink and the bar, forms of address,
@@ -18,6 +18,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   list of 27 forms. The course format and the answers are unchanged; a client shows it as any other course.
 - **`topics/`** (`README.md`): Italian labels (`labels/it.json`) are keyed to `it-words` entries like the Spanish ones
   and carry no reading; the course fill reads them for an Italian course.
+
+## English contractions in the Reader and English news feeds (contract 325)
+
+- **`languages/profiles.json`**: `en` has `elision` `true`. An English word-mode lookup keeps an apostrophe after a
+  letter in the word (a closing one too, *students'*) and reads a contraction no entry matches whole as its parts, cut
+  only before its clitics (*it* + *'s*, *we* + *'ll*: `s`, `ll`, `ve`, `m`, `re`, `d`; *n't* before the *n* of a verb
+  that takes it, *did* + *n't*), never at a hyphen; a lookup at that apostrophe answers the part it starts, so a
+  client sends the apostrophe's own offset there (`lemma/README.md`, "Elided words").
+- **Suggested feeds** (`GET /api/library/feeds/suggested`): English ones (BBC Learning English's 6 Minute English, BBC
+  News).
 
 ## Italian grammar drills and Starter words (contract 324)
 

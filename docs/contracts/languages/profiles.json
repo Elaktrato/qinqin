@@ -300,7 +300,7 @@
    "ipa": true,
    "hanja": false,
    "separableParticles": [],
-   "elision": false
+   "elision": true
   },
   {
    "code": "*",

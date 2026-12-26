@@ -85,6 +85,16 @@ describe('elided words (profile elision: Italian)', () => {
 	});
 });
 
+describe('English contractions (profile elision, cut before the apostrophe)', () => {
+	it('sends the whole word; at the apostrophe the offset stays there, where the clitic starts', () => {
+		expect(lookupWindow('en', "I think it's late.", 8, 16)).toEqual({ window: "it's", at: 0, base: 8 });
+		expect(lookupWindow('en', 'I think it’s late.', 10, 16)).toEqual({ window: 'it’s', at: 2, base: 8 });
+		expect(lookupWindow('en', "We didn't go.", 6, 16)).toEqual({ window: "didn't", at: 3, base: 3 });
+		// A closing apostrophe (the students' books) is the word's, a lookup there at the letter before it.
+		expect(lookupWindow('en', "the students' books", 12, 16)).toEqual({ window: "students'", at: 7, base: 4 });
+	});
+});
+
 describe('wordMode', () => {
 	it('is on for alphabetic letters outside Chinese and Japanese', () => {
 		expect(wordMode('de', 'ä')).toBe(true);

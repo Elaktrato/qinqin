@@ -49,7 +49,7 @@ var grammarWords = map[string]map[string]bool{
 	"it": {"l": true, "un": true, "all": true, "dell": true, "nell": true, "sull": true, "dall": true, "quest": true,
 		"quell": true, "c": true, "d": true, "n": true, "m": true, "t": true, "s": true, "v": true},
 	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
-	// which a text writes with an apostrophe and the lookup reads apart (don't: don, t).
+	// which a text writes with an apostrophe and this check reads apart at it (don't: don, t).
 	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,
 		"didn": true, "isn": true, "aren": true, "wasn": true, "weren": true, "haven": true, "hasn": true, "hadn": true,
 		"couldn": true, "wouldn": true, "shouldn": true, "mustn": true, "won": true, "shan": true, "needn": true},

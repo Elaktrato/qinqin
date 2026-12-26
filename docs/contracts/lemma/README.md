@@ -217,7 +217,7 @@ word in a window of 12 code points, every prefix deinflected by the `ko-lemma` t
 
 ## Elided words
 
-A language whose profile has **`elision`** (`languages/profiles.json`; Italian and French) writes a word cut short before a
+A language whose profile has **`elision`** (`languages/profiles.json`; Italian and French; English for its contractions, below) writes a word cut short before a
 vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'amica*; French *l'homme*, *qu'il*, *j'ai*) or ends a word with one (*po'*,
 *di'*). The dictionaries write such a word with its apostrophe, as its own headword (*l'*, *dell'*, *po'*:
 `server/internal/lookup/words.go`, `elidedParts`).
@@ -226,7 +226,8 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   word (`WordSpan`, the web's `wordSpan` in `lookupWindow.ts`): *l'uomo* and *po'* are one word each,
   *l''uomo* ends after the first apostrophe, and a leading apostrophe (*'ndrangheta*) is not part of it. In every other
   language an apostrophe ends the word, as before. A lookup at such an apostrophe answers the piece it ends (the web
-  sends the word with the offset of the letter before it). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
+  sends the word with the offset of the letter before it; in English an apostrophe before a letter starts the clitic
+  instead, "English contractions" below). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
   a word in every language, and is not read as an apostrophe here.
 - **Probes** write a typographic apostrophe as `'`: *l’uomo* finds *l'* (the offline lookup does the same), and so
   do the form index keys (*di’* is keyed *di'*).
@@ -243,6 +244,17 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
   each part as a token. Its prefetch reads each single piece (and a last one without its apostrophe) with the word;
   a run of several pieces (*aujourd'hui* of *qu'aujourd'hui*) is read when the lookup asks for it.
+- **English contractions** (`elision` on the English profile too): English cuts the other way, and only before its
+  clitics. The pieces start at an apostrophe between two letters that is followed by *s*, *ll*, *ve*, *m*, *re* or
+  *d*, the apostrophe kept with the piece after it, as en-words writes the clitics (*it* | *'s*, *we* | *'ll*, *they* |
+  *'ve*; en-words has no *'re* or *'d*, so *you're* gives *you* alone), and *n't* is cut before its *n* when a verb
+  that takes it is left (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't*
+  are not cut). Any other apostrophe cuts nothing: *O'Brien*, *ma'am* and *rock'n'roll* are read whole or not at all.
+  A contraction en-words has whole is found whole first (*don't*, *can't*, *o'clock*), a closing apostrophe is
+  dropped as above (*students'*), and English cuts at no hyphen (a hyphenated word no entry has stays unmatched, as
+  before). A lookup at a clitic's apostrophe answers the clitic (*'s*), so the web sends the offset of the apostrophe
+  itself; at a closing apostrophe it answers the piece it ends. An apostrophe that opens a word (*'cause*) is never a
+  clitic.
 
 ## Separable verbs
 

@@ -83,7 +83,7 @@ function buildProbes(rules: LemmaTable | null, window: string[], elision = false
 		return true;
 	};
 	for (let n = 1; n <= window.length; n++) {
-		// With elision (Italian, French) a typographic apostrophe is looked up as the dictionaries write it (l’ as l', words.go).
+		// With elision (Italian, French, English) a typographic apostrophe is looked up as the dictionaries write it (l’ as l', words.go).
 		const joined = window.slice(0, n).join('');
 		const prefix = elision ? joined.replaceAll('\u2019', "'") : joined;
 		if (!add({ term: prefix, form: prefix, length: n, reasons: null, class: '', compound: false })) break;
