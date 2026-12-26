@@ -50,8 +50,8 @@
               "pages": [
                 {
                   "body": {
-                    "en": "This course teaches standard Italian (l'italiano standard): the Italian of school, books, the news and television, which grew out of the Tuscan of Florence. Everyone in Italy speaks it, each region with its own accent, and many people also speak a dialect or a regional language, such as Neapolitan, Venetian or Sicilian. Where everyday Italian differs from north to south, the course teaches the form most Italians use and understand, and mentions the other: watermelon is anguria in Milan and cocomero in Rome; the dictionary labels regional words.\n\nItalian is written in the Latin alphabet with 21 letters; j, k, w, x and y appear only in words from other languages (il weekend, il taxi). A written accent stands only on the last vowel of a word: città, caffè, perché, più. An apostrophe replaces a vowel that is dropped before another vowel: l'acqua, un'amica, c'è.",
-                    "de": "Dieser Kurs lehrt das Standarditalienische (l'italiano standard): das Italienisch der Schule, der Bücher, der Nachrichten und des Fernsehens, das aus dem Toskanischen von Florenz hervorgegangen ist. In ganz Italien wird es gesprochen, in jeder Region mit eigenem Akzent, und viele Menschen sprechen außerdem einen Dialekt oder eine Regionalsprache, etwa Neapolitanisch, Venezianisch oder Sizilianisch. Wo sich das Alltagsitalienisch zwischen Norden und Süden unterscheidet, lehrt der Kurs die Form, die die meisten Italiener verwenden und verstehen, und nennt die andere: Die Wassermelone heißt in Mailand anguria und in Rom cocomero; regionale Wörter sind im Wörterbuch gekennzeichnet.\n\nItalienisch wird mit dem lateinischen Alphabet geschrieben, mit 21 Buchstaben; j, k, w, x und y kommen nur in Wörtern aus anderen Sprachen vor (il weekend, il taxi). Ein geschriebener Akzent steht nur auf dem letzten Vokal eines Wortes: città, caffè, perché, più. Ein Apostroph ersetzt einen Vokal, der vor einem anderen Vokal wegfällt: l'acqua, un'amica, c'è."
+                    "en": "This course teaches standard Italian (l'italiano standard): the Italian of school, books, the news and television, which grew out of the Tuscan of Florence. Almost everyone in Italy speaks it, each region with its own accent, and many people also speak a dialect or a regional language, such as Neapolitan, Venetian or Sicilian. Where everyday Italian differs from north to south, the course teaches the form most Italians use and understand, and mentions the other: watermelon is anguria in Milan and cocomero in Rome; the dictionary labels regional words.\n\nItalian is written in the Latin alphabet with 21 letters; j, k, w, x and y appear only in words from other languages (il weekend, il taxi). A written accent stands only on a stressed last vowel: città, caffè, perché, più. An apostrophe replaces a vowel that is dropped before another vowel: l'acqua, un'amica, c'è.",
+                    "de": "Dieser Kurs lehrt das Standarditalienische (l'italiano standard): das Italienisch der Schule, der Bücher, der Nachrichten und des Fernsehens, das aus dem Toskanischen von Florenz hervorgegangen ist. Fast alle in Italien sprechen es, in jeder Region mit eigenem Akzent, und viele Menschen sprechen außerdem einen Dialekt oder eine Regionalsprache, etwa Neapolitanisch, Venezianisch oder Sizilianisch. Wo sich das Alltagsitalienisch zwischen Norden und Süden unterscheidet, lehrt der Kurs die Form, die die meisten Italiener verwenden und verstehen, und nennt die andere: Die Wassermelone heißt in Mailand anguria und in Rom cocomero; regionale Wörter sind im Wörterbuch gekennzeichnet.\n\nItalienisch wird mit dem lateinischen Alphabet geschrieben, mit 21 Buchstaben; j, k, w, x und y kommen nur in Wörtern aus anderen Sprachen vor (il weekend, il taxi). Ein geschriebener Akzent steht nur auf einem betonten letzten Vokal: città, caffè, perché, più. Ein Apostroph ersetzt einen Vokal, der vor einem anderen Vokal wegfällt: l'acqua, un'amica, c'è."
                   },
                   "examples": [
                     {
@@ -164,8 +164,8 @@
                     "de": "Wo steht im Italienischen ein geschriebener Akzent?"
                   },
                   "answer": {
-                    "en": "On the last vowel: città, perché",
-                    "de": "Auf dem letzten Vokal: città, perché"
+                    "en": "On a stressed last vowel: città, perché",
+                    "de": "Auf einem betonten letzten Vokal: città, perché"
                   },
                   "wrong": [
                     {
@@ -420,8 +420,8 @@
               "pages": [
                 {
                   "body": {
-                    "en": "Italian has two ways to say you to one person. Tu is for family, friends, children, young people and colleagues: Come stai? Lei is the polite you, for a stranger, an older person, a doctor, a shop assistant or a customer; it takes the verb form of lei (she): Come sta? In writing, the polite Lei often has a capital letter.\n\nTo several people, Italians say voi, to friends and politely alike: Come state? (Loro, the old polite plural, is heard only in very formal settings.) When you are not sure, start with Lei; the other person may offer tu: Diamoci del tu! (Let's say tu.)",
-                    "de": "Im Italienischen gibt es zwei Wörter für „du“ und „Sie“ zu einer Person. Tu ist für Familie, Freunde, Kinder, junge Leute und Kollegen: Come stai? (Wie geht's dir?) Lei ist das höfliche „Sie“, für Fremde, ältere Menschen, den Arzt, Verkäufer oder Kunden; dazu gehört die Verbform von lei (sie): Come sta? (Wie geht es Ihnen?) Geschrieben wird das höfliche Lei oft groß.\n\nZu mehreren Personen sagt man voi, zu Freunden wie höflich: Come state? (Wie geht es euch / Ihnen?) (Loro, die alte höfliche Mehrzahl, hört man nur noch in sehr förmlichen Situationen.) Wenn du unsicher bist, beginne mit Lei; dein Gegenüber bietet dir vielleicht das tu an: Diamoci del tu! (Sagen wir du!)"
+                    "en": "Italian has two ways to say you to one person. Tu is for family, friends, children, young people and colleagues: Come stai? Lei is the polite you, for a stranger, an older person, a doctor, a shop assistant or a customer; it takes the verb form of lei (she): Come sta? In writing, the polite Lei often has a capital letter.\n\nTo several people, Italians say voi, to friends and politely alike: Come state? (Loro, the old polite plural, is heard only in very formal settings.) When you are not sure, start with Lei; the other person may offer tu: Diamoci del tu! (Let's use tu.)",
+                    "de": "Im Italienischen gibt es zwei Arten, eine einzelne Person anzusprechen. Tu ist für Familie, Freunde, Kinder, junge Leute und Kollegen: Come stai? (Wie geht's dir?) Lei ist das höfliche „Sie“, für Fremde, ältere Menschen, den Arzt, Verkäufer oder Kunden; dazu gehört die Verbform von lei (sie): Come sta? (Wie geht es Ihnen?) Geschrieben wird das höfliche Lei oft groß.\n\nZu mehreren Personen sagt man voi, zu Freunden wie höflich: Come state? (Wie geht es euch / Ihnen?) (Loro, die alte höfliche Mehrzahl, hört man nur noch in sehr förmlichen Situationen.) Wenn du unsicher bist, beginne mit Lei; dein Gegenüber bietet dir vielleicht das tu an: Diamoci del tu! (Wollen wir uns duzen?)"
                   },
                   "examples": [
                     {
@@ -587,8 +587,8 @@
               "pages": [
                 {
                   "body": {
-                    "en": "Per favore (or per piacere) is please, and grazie is thank you; grazie mille is thanks a lot. The answer is prego (you're welcome). Prego is a busy little word: a shop assistant says Prego? for \"Can I help you?\", and a host says Prego! for \"Come in!\" or \"Go ahead!\".\n\nScusa (to someone you say tu to) and scusi (polite) mean excuse me and sorry, for something small; to get past people on a crowded bus, say Permesso. Mi dispiace is I'm sorry, when something really matters. Sì is yes and no is no; va bene (OK) is everywhere: Ci vediamo alle otto? —Va bene!\n\nAt the bar, un caffè is an espresso; for a large cup, ask for un caffè americano.",
-                    "de": "Per favore (oder per piacere) heißt „bitte“, grazie „danke“, grazie mille „vielen Dank“. Die Antwort ist prego (gern geschehen). Prego ist ein fleißiges kleines Wort: Ein Verkäufer fragt Prego? für „Was darf es sein?“, und ein Gastgeber sagt Prego! für „Herein!“ oder „Bitte sehr!“.\n\nScusa (zu jemandem, den du duzt) und scusi (höflich) heißen „Entschuldigung“, für Kleinigkeiten; um im vollen Bus an Leuten vorbeizukommen, sagst du Permesso. Mi dispiace heißt „es tut mir leid“, wenn etwas wirklich zählt. Sì heißt „ja“, no „nein“; va bene (okay) hörst du überall: Ci vediamo alle otto? —Va bene!\n\nAn der Bar ist un caffè ein Espresso; für eine große Tasse bestellst du un caffè americano."
+                    "en": "Per favore (or per piacere) is please, and grazie is thank you; grazie mille is thanks a lot. The answer is prego (you're welcome). Prego is a busy little word: a shop assistant says Prego? for \"Can I help you?\", and a host says Prego! for \"Come in!\" or \"Go ahead!\".\n\nScusa (to someone you say tu to) and scusi (polite) mean excuse me and sorry, for something small; to get past people on a crowded bus, say Permesso, and say Permesso? as you step into someone's home. Mi dispiace is I'm sorry, when something really matters. Sì is yes and no is no; va bene (OK) is everywhere: Ci vediamo alle otto? —Va bene!\n\nAt the bar, un caffè is an espresso; for a large cup, ask for un caffè americano.",
+                    "de": "Per favore (oder per piacere) heißt „bitte“, grazie „danke“, grazie mille „vielen Dank“. Die Antwort ist prego (gern geschehen). Prego ist ein vielseitiges kleines Wort: Ein Verkäufer fragt Prego? für „Was darf es sein?“, und ein Gastgeber sagt Prego! für „Herein!“ oder „Bitte sehr!“.\n\nScusa (zu jemandem, den du duzt) und scusi (höflich) heißen „Entschuldigung“, für Kleinigkeiten; um im vollen Bus an Leuten vorbeizukommen, sagst du Permesso, und Permesso? sagst du auch, wenn du eine fremde Wohnung betrittst. Mi dispiace heißt „es tut mir leid“, wenn etwas wirklich zählt. Sì heißt „ja“, no „nein“; va bene (okay) hörst du überall: Ci vediamo alle otto? —Va bene!\n\nAn der Bar ist un caffè ein Espresso; für eine große Tasse bestellst du un caffè americano."
                   },
                   "examples": [
                     {
@@ -741,7 +741,7 @@
                 {
                   "body": {
                     "en": "Uno changes like the article in front of a noun: un caffè, uno zaino (before z, and before s + consonant), una pizza (feminine) and un'aranciata (feminine, before a vowel). The other numbers do not change: due caffè, due pizze.\n\nHold the double t of sette and otto, and say the z of zero as a voiced /dz/, like ds in English adds.",
-                    "de": "Uno verändert sich vor einem Substantiv wie der Artikel: un caffè, uno zaino (vor z und vor s + Konsonant), una pizza (weiblich) und un'aranciata (weiblich, vor einem Vokal). Die anderen Zahlen ändern sich nicht: due caffè, due pizze.\n\nHalte das doppelte t in sette und otto, und sprich das z in zero stimmhaft als /dz/, wie ein weiches „ds“."
+                    "de": "Uno verändert sich vor einem Substantiv wie der Artikel: un caffè, uno zaino (vor z und vor s + Konsonant), una pizza (weiblich) und un'aranciata (weiblich, vor einem Vokal). Die anderen Zahlen ändern sich nicht: due caffè, due pizze.\n\nHalte das doppelte t in sette und otto, und sprich das z in zero stimmhaft als /dz/, nicht wie das deutsche z /ts/ in „Zeit“."
                   },
                   "examples": [
                     {
@@ -956,8 +956,7 @@
             "de": "Hallo!"
           },
           "topics": [
-            "greetings",
-            "people"
+            "greetings"
           ],
           "grammar": [
             "it-grammar:a1-subject-pronouns",
@@ -966,10 +965,10 @@
           ],
           "text": {
             "title": "Il primo giorno",
-            "body": "—Ciao! Io sono Giulia. E tu, come ti chiami?\n—Mi chiamo Paul. Piacere!\n—Piacere! Sei inglese?\n—No, sono tedesco. E tu sei di qui?\n—Sì, sono di Roma. Ecco la professoressa!\n—Buongiorno, ragazzi! Benvenuti a Roma! Come state?\n—Bene, grazie. E Lei?\n—Molto bene, grazie!",
+            "body": "—Ciao! Sono Paul. E tu, come ti chiami?\n—Mi chiamo Giulia. Ciao, Paul! Benvenuto!\n—Grazie! Come stai?\n—Bene, grazie. E tu?\n—Bene, grazie! Arrivederci, Giulia!\n—Ciao, Paul! A presto!",
             "translation": {
-              "en": "“Hi! I'm Giulia. And you, what's your name?”\n“My name is Paul. Nice to meet you!”\n“Nice to meet you! Are you English?”\n“No, I'm German. And are you from here?”\n“Yes, I'm from Rome. Here's the teacher!”\n“Good morning, everyone! Welcome to Rome! How are you?”\n“Fine, thanks. And you?”\n“Very well, thank you!”",
-              "de": "„Hallo! Ich bin Giulia. Und du, wie heißt du?“\n„Ich heiße Paul. Freut mich!“\n„Freut mich! Bist du Engländer?“\n„Nein, ich bin Deutscher. Und bist du von hier?“\n„Ja, ich bin aus Rom. Da ist die Lehrerin!“\n„Guten Morgen, ihr alle! Willkommen in Rom! Wie geht es euch?“\n„Gut, danke. Und Ihnen?“\n„Sehr gut, danke!“"
+              "en": "“Hi! I'm Paul. And you, what's your name?”\n“My name is Giulia. Hi, Paul! Welcome!”\n“Thanks! How are you?”\n“Fine, thanks. And you?”\n“Fine, thanks! Goodbye, Giulia!”\n“Bye, Paul! See you soon!”",
+              "de": "„Hallo! Ich bin Paul. Und du, wie heißt du?“\n„Ich heiße Giulia. Hallo, Paul! Willkommen!“\n„Danke! Wie geht's dir?“\n„Gut, danke. Und dir?“\n„Gut, danke! Auf Wiedersehen, Giulia!“\n„Tschüss, Paul! Bis bald!“"
             }
           }
         },
@@ -990,11 +989,11 @@
             "it-grammar:a1-present-are"
           ],
           "text": {
-            "title": "Una classe a Firenze",
-            "body": "Studio italiano in una scuola di Firenze. Anna è una ragazza tedesca: parla tedesco, inglese e un po' di italiano. Marco è uno studente spagnolo. È simpatico e parla molto! La professoressa è italiana e in classe parla solo italiano. Il pomeriggio io e Marco mangiamo un gelato e guardiamo la città. Una lingua nuova è difficile, ma è anche bella.",
+            "title": "Anna e Marco",
+            "body": "Mi chiamo Anna e sono una ragazza tedesca. Parlo tedesco, inglese e francese. Marco è un ragazzo italiano: parla italiano e spagnolo. Con me Marco parla italiano e io penso: che bella lingua! Il nome Marco è italiano, ma il suo cognome è spagnolo. E Anna? Anna è un nome tedesco, italiano, inglese e anche spagnolo!",
             "translation": {
-              "en": "I'm studying Italian at a school in Florence. Anna is a German girl: she speaks German, English and a little Italian. Marco is a Spanish student. He's nice and he talks a lot! The teacher is Italian and in class she speaks only Italian. In the afternoon Marco and I eat an ice cream and look round the city. A new language is hard, but it's beautiful too.",
-              "de": "Ich lerne Italienisch an einer Schule in Florenz. Anna ist eine Deutsche: Sie spricht Deutsch, Englisch und ein bisschen Italienisch. Marco ist ein spanischer Student. Er ist nett und redet viel! Die Lehrerin ist Italienerin und spricht im Unterricht nur Italienisch. Am Nachmittag essen Marco und ich ein Eis und schauen uns die Stadt an. Eine neue Sprache ist schwer, aber auch schön."
+              "en": "My name is Anna and I'm a German girl. I speak German, English and French. Marco is an Italian boy: he speaks Italian and Spanish. With me Marco speaks Italian, and I think: what a beautiful language! The name Marco is Italian, but his surname is Spanish. And Anna? Anna is a German, Italian, English and Spanish name too!",
+              "de": "Ich heiße Anna und bin ein deutsches Mädchen. Ich spreche Deutsch, Englisch und Französisch. Marco ist ein italienischer Junge: Er spricht Italienisch und Spanisch. Mit mir spricht Marco Italienisch, und ich denke: Was für eine schöne Sprache! Der Name Marco ist italienisch, aber sein Nachname ist spanisch. Und Anna? Anna ist ein deutscher, italienischer, englischer und auch spanischer Name!"
             }
           }
         },
@@ -1015,11 +1014,11 @@
             "it-grammar:a1-demonstratives"
           ],
           "text": {
-            "title": "Un appartamento a Bologna",
-            "body": "—Ecco l'appartamento! Questa è la cucina e questo è il soggiorno.\n—Che bello! Ci sono due camere da letto?\n—Sì, ci sono due camere e un bagno. In cucina c'è un tavolo con quattro sedie.\n—E quella porta?\n—Quella è la porta del bagno. C'è anche un piccolo giardino.\n—E i letti sono nuovi?\n—Sì, i letti sono nuovi e gli armadi sono grandi.\n—È una casa molto bella!",
+            "title": "L'appartamento",
+            "body": "—Questo è l'appartamento. Qui c'è la cucina e lì c'è il soggiorno.\n—E la camera da letto?\n—È qua, vicino al bagno. In camera ci sono un letto e due armadi.\n—E quella porta?\n—Quella è la porta del giardino.\n—C'è un giardino?\n—Sì, è dietro la casa. In giardino ci sono un tavolo e quattro sedie.\n—Che bello!",
             "translation": {
-              "en": "“Here's the flat! This is the kitchen and this is the living room.”\n“How lovely! Are there two bedrooms?”\n“Yes, there are two bedrooms and a bathroom. In the kitchen there's a table with four chairs.”\n“And that door?”\n“That's the bathroom door. There's a small garden too.”\n“And are the beds new?”\n“Yes, the beds are new and the wardrobes are big.”\n“It's a really lovely home!”",
-              "de": "„Hier ist die Wohnung! Das ist die Küche, und das ist das Wohnzimmer.“\n„Wie schön! Gibt es zwei Schlafzimmer?“\n„Ja, es gibt zwei Schlafzimmer und ein Bad. In der Küche steht ein Tisch mit vier Stühlen.“\n„Und die Tür da?“\n„Das ist die Badezimmertür. Es gibt auch einen kleinen Garten.“\n„Und sind die Betten neu?“\n„Ja, die Betten sind neu, und die Schränke sind groß.“\n„Das ist eine sehr schöne Wohnung!“"
+              "en": "“This is the flat. Here's the kitchen and there's the living room.”\n“And the bedroom?”\n“It's here, near the bathroom. In the bedroom there's a bed and two wardrobes.”\n“And that door?”\n“That's the garden door.”\n“There's a garden?”\n“Yes, it's behind the house. In the garden there are a table and four chairs.”\n“How lovely!”",
+              "de": "„Das ist die Wohnung. Hier ist die Küche, und da ist das Wohnzimmer.“\n„Und das Schlafzimmer?“\n„Hier, neben dem Bad. Im Schlafzimmer stehen ein Bett und zwei Schränke.“\n„Und die Tür da?“\n„Das ist die Tür zum Garten.“\n„Es gibt einen Garten?“\n„Ja, hinter dem Haus. Im Garten stehen ein Tisch und vier Stühle.“\n„Wie schön!“"
             }
           }
         },
@@ -1041,10 +1040,10 @@
           ],
           "text": {
             "title": "Come stai?",
-            "body": "—Ciao, Luca! Come stai?\n—Così così. Sono molto stanco: lavoro tanto e dormo poco.\n—Hai fame? C'è un bar qui vicino.\n—Sì, ho fame e ho anche sete. E tu come stai?\n—Io sto bene! Sono contenta: ho un lavoro nuovo a Milano.\n—Che bello! È interessante?\n—Sì, molto. Le persone sono simpatiche e l'ufficio è grande e bello.",
+            "body": "—Ciao, Luca! Come stai?\n—Così così. Sono molto stanco e ho tanto sonno. E tu come stai?\n—Io sto bene, grazie! Ho un appartamento nuovo.\n—Che bello! È grande?\n—No, è piccolo, ma è bello e le finestre sono grandi. Hai fame?\n—Sì, ho molta fame e ho anche sete!",
             "translation": {
-              "en": "“Hi, Luca! How are you?”\n“So-so. I'm very tired: I work a lot and sleep little.”\n“Are you hungry? There's a bar near here.”\n“Yes, I'm hungry and I'm thirsty too. And how are you?”\n“I'm fine! I'm happy: I've got a new job in Milan.”\n“That's great! Is it interesting?”\n“Yes, very. The people are nice and the office is big and lovely.”",
-              "de": "„Hallo, Luca! Wie geht's dir?“\n„So lala. Ich bin sehr müde: Ich arbeite viel und schlafe wenig.“\n„Hast du Hunger? Hier in der Nähe ist eine Bar.“\n„Ja, ich habe Hunger und auch Durst. Und wie geht's dir?“\n„Mir geht's gut! Ich freue mich: Ich habe eine neue Arbeit in Mailand.“\n„Wie schön! Ist sie interessant?“\n„Ja, sehr. Die Leute sind nett, und das Büro ist groß und schön.“"
+              "en": "“Hi, Luca! How are you?”\n“So-so. I'm very tired and I'm really sleepy. And how are you?”\n“I'm fine, thanks! I've got a new flat.”\n“That's great! Is it big?”\n“No, it's small, but it's lovely and the windows are big. Are you hungry?”\n“Yes, I'm very hungry and I'm thirsty too!”",
+              "de": "„Hallo, Luca! Wie geht's dir?“\n„So lala. Ich bin sehr müde und total schläfrig. Und wie geht's dir?“\n„Mir geht's gut, danke! Ich habe eine neue Wohnung.“\n„Wie schön! Ist sie groß?“\n„Nein, sie ist klein, aber schön, und die Fenster sind groß. Hast du Hunger?“\n„Ja, ich habe großen Hunger und auch Durst!“"
             }
           }
         },
@@ -1065,10 +1064,10 @@
           ],
           "text": {
             "title": "Al mercato",
-            "body": "A Palermo il mercato apre presto la mattina.\n—Buongiorno! Quanto costano le arance?\n—Un euro e cinquanta al chilo. Sono molto dolci!\n—Allora prendo due chili di arance e un chilo di pomodori.\n—Ecco. Altro?\n—Sì, sei uova e un po' di formaggio. Quanto pago?\n—Sono sette euro e venti.\n—Ecco dieci euro.\n—Ecco il resto, due euro e ottanta. Grazie e arrivederci!",
+            "body": "Al mercato vedo una borsa molto bella. Leggo il prezzo: cinquanta euro!\n—Buongiorno! Scusi, quanto costa questa borsa?\n—Cinquanta euro, signora. Ma per Lei... trenta!\n—Trenta euro? Va bene, la compro. Posso pagare con la carta?\n—No, scusi, qui la carta no.\n—Allora ecco trenta euro.\n—Grazie, signora! Arrivederci!\nHo una borsa nuova, ma non ho più soldi!",
             "translation": {
-              "en": "In Palermo the market opens early in the morning.\n“Good morning! How much are the oranges?”\n“One euro fifty a kilo. They're very sweet!”\n“Then I'll take two kilos of oranges and a kilo of tomatoes.”\n“Here you are. Anything else?”\n“Yes, six eggs and a bit of cheese. How much is that?”\n“That's seven euros twenty.”\n“Here's ten euros.”\n“Here's your change, two euros eighty. Thank you and goodbye!”",
-              "de": "In Palermo öffnet der Markt früh am Morgen.\n„Guten Morgen! Was kosten die Orangen?“\n„Einen Euro fünfzig das Kilo. Sie sind sehr süß!“\n„Dann nehme ich zwei Kilo Orangen und ein Kilo Tomaten.“\n„Bitte schön. Sonst noch etwas?“\n„Ja, sechs Eier und ein bisschen Käse. Was macht das?“\n„Das macht sieben Euro zwanzig.“\n„Hier sind zehn Euro.“\n„Hier ist Ihr Wechselgeld, zwei Euro achtzig. Danke und auf Wiedersehen!“"
+              "en": "At the market I see a very nice bag. I read the price: fifty euros!\n“Good morning! Excuse me, how much is this bag?”\n“Fifty euros, madam. But for you... thirty!”\n“Thirty euros? All right, I'll buy it. Can I pay by card?”\n“No, sorry, no cards here.”\n“Then here's thirty euros.”\n“Thank you, madam! Goodbye!”\nI've got a new bag, but I've got no money left!",
+              "de": "Auf dem Markt sehe ich eine sehr schöne Tasche. Ich lese den Preis: fünfzig Euro!\n„Guten Tag! Entschuldigung, was kostet diese Tasche?“\n„Fünfzig Euro, meine Dame. Aber für Sie... dreißig!“\n„Dreißig Euro? In Ordnung, ich nehme sie. Kann ich mit Karte zahlen?“\n„Nein, tut mir leid, Karte geht hier nicht.“\n„Na dann, hier sind dreißig Euro.“\n„Danke, meine Dame! Auf Wiedersehen!“\nIch habe eine neue Tasche, aber kein Geld mehr!"
             }
           }
         },
@@ -1087,11 +1086,11 @@
             "it-grammar:a1-modal-verbs"
           ],
           "text": {
-            "title": "Una sera a Napoli",
-            "body": "—Sara, usciamo stasera? Viene anche Marco.\n—Sì! A che ora?\n—Alle nove, al bar della piazza.\n\n—Buonasera! Che cosa bevete?\n—Per me una birra, grazie.\n—Io non posso bere birra: domani mattina devo guidare. Per me un succo di frutta.\n—E tu, Marco?\n—Io voglio un caffè. Qui a Napoli il caffè è sempre buono!\n—Un caffè la sera? Ma poi non dormi!\n—Io dormo sempre bene!",
+            "title": "Al bar",
+            "body": "—Buonasera! Che cosa bevete?\n—Per me un caffè, grazie.\n—E per me un tè. Tu, Marco, che cosa bevi?\n—Io voglio una birra!\n—No, Marco, tu non puoi bere birra: hai quindici anni! Per lui un succo di frutta, per favore.\n—Va bene. E da mangiare?\n—Per noi due panini con prosciutto e formaggio. Possiamo avere anche una pizza?\n—Sì, arrivo subito!",
             "translation": {
-              "en": "“Sara, shall we go out tonight? Marco's coming too.”\n“Yes! What time?”\n“At nine, at the bar on the square.”\n\n“Good evening! What would you like to drink?”\n“A beer for me, thanks.”\n“I can't drink beer: I have to drive tomorrow morning. A fruit juice for me.”\n“And you, Marco?”\n“I want a coffee. Here in Naples the coffee is always good!”\n“A coffee in the evening? But then you won't sleep!”\n“I always sleep well!”",
-              "de": "„Sara, gehen wir heute Abend aus? Marco kommt auch.“\n„Ja! Um wie viel Uhr?“\n„Um neun, in der Bar am Platz.“\n\n„Guten Abend! Was möchtet ihr trinken?“\n„Für mich ein Bier, danke.“\n„Ich kann kein Bier trinken: Ich muss morgen früh fahren. Für mich einen Fruchtsaft.“\n„Und du, Marco?“\n„Ich will einen Kaffee. Hier in Neapel ist der Kaffee immer gut!“\n„Einen Kaffee am Abend? Dann schläfst du doch nicht!“\n„Ich schlafe immer gut!“"
+              "en": "“Good evening! What would you like to drink?”\n“A coffee for me, thanks.”\n“And a tea for me. Marco, what are you having?”\n“I want a beer!”\n“No, Marco, you can't drink beer: you're fifteen! A fruit juice for him, please.”\n“All right. And to eat?”\n“Two ham and cheese sandwiches for us, please. Can we have a pizza too?”\n“Yes, coming right up!”",
+              "de": "„Guten Abend! Was möchtet ihr trinken?“\n„Für mich einen Kaffee, danke.“\n„Und für mich einen Tee. Marco, was trinkst du?“\n„Ich will ein Bier!“\n„Nein, Marco, du darfst kein Bier trinken: Du bist fünfzehn! Für ihn einen Fruchtsaft, bitte.“\n„In Ordnung. Und zu essen?“\n„Für uns zwei Brötchen mit Schinken und Käse. Können wir auch eine Pizza haben?“\n„Ja, kommt sofort!“"
             }
           }
         },
@@ -1110,11 +1109,11 @@
             "it-grammar:a1-negation"
           ],
           "text": {
-            "title": "Una foto di famiglia",
-            "body": "Questa è una foto della mia famiglia a Verona. Questo è mio padre: lavora in banca. Mia madre è insegnante. Questa è mia sorella Elena con suo marito e i loro due bambini. I miei nonni abitano vicino al fiume. Io non sono sposata e non ho figli, ma ho un fidanzato. E mio fratello? Non è nella foto: vive lontano e non viene quasi mai a casa.",
+            "title": "La mia famiglia",
+            "body": "Ecco una foto della mia famiglia. Questo è mio padre: è medico. Mia madre non è medico: ha un negozio. Questa è mia sorella con suo marito e i loro due bambini. I miei nonni abitano vicino al fiume. Io non sono sposata e non ho figli, ma ho un ragazzo. E mio fratello? Non è nella foto: abita lontano e non lo vedo molto.",
             "translation": {
-              "en": "This is a photo of my family in Verona. This is my father: he works in a bank. My mother is a teacher. This is my sister Elena with her husband and their two children. My grandparents live near the river. I'm not married and I don't have children, but I have a boyfriend. And my brother? He's not in the photo: he lives far away and hardly ever comes home.",
-              "de": "Das ist ein Foto meiner Familie in Verona. Das ist mein Vater: Er arbeitet bei einer Bank. Meine Mutter ist Lehrerin. Das ist meine Schwester Elena mit ihrem Mann und ihren zwei Kindern. Meine Großeltern wohnen in der Nähe des Flusses. Ich bin nicht verheiratet und habe keine Kinder, aber ich habe einen Freund. Und mein Bruder? Er ist nicht auf dem Foto: Er wohnt weit weg und kommt fast nie nach Hause."
+              "en": "Here's a photo of my family. This is my father: he's a doctor. My mother isn't a doctor: she has a shop. This is my sister with her husband and their two children. My grandparents live near the river. I'm not married and I don't have children, but I have a boyfriend. And my brother? He's not in the photo: he lives far away and I don't see him much.",
+              "de": "Hier ist ein Foto meiner Familie. Das ist mein Vater: Er ist Arzt. Meine Mutter ist keine Ärztin: Sie hat ein Geschäft. Das ist meine Schwester mit ihrem Mann und ihren zwei Kindern. Meine Großeltern wohnen in der Nähe des Flusses. Ich bin nicht verheiratet und habe keine Kinder, aber ich habe einen Freund. Und mein Bruder? Er ist nicht auf dem Foto: Er wohnt weit weg, und ich sehe ihn nicht oft."
             }
           }
         },
@@ -1135,11 +1134,11 @@
             "it-grammar:a1-prepositions-place"
           ],
           "text": {
-            "title": "Domenica a Torino",
-            "body": "Sono a Torino per lavoro, ma oggi è domenica. La mattina faccio colazione in un bar della piazza. Poi vado al museo in metropolitana: la fermata è vicino all'albergo. Il pomeriggio vado da Marta, un'amica. Abita in una casa sul fiume, con un grande giardino. Stiamo in giardino e parliamo molto. La sera andiamo al ristorante e poi torno in albergo a piedi.",
+            "title": "In vacanza a Torino",
+            "body": "Sono a Torino in vacanza. Il mio albergo è vicino alla stazione. Vado al museo in metropolitana: la fermata è davanti all'albergo. Dal museo vado al parco a piedi. Nel parco c'è un bar: bevo un caffè e mangio un panino. Un'amica abita in una casa sul fiume, con un grande giardino. Vado da lei in autobus. Stiamo in giardino e parliamo molto. Poi andiamo insieme al cinema e io torno in albergo in taxi.",
             "translation": {
-              "en": "I'm in Turin for work, but today is Sunday. In the morning I have breakfast in a bar on the square. Then I go to the museum by underground: the stop is near the hotel. In the afternoon I go to Marta's, a friend of mine. She lives in a house on the river, with a big garden. We stay in the garden and talk a lot. In the evening we go to a restaurant, and then I walk back to the hotel.",
-              "de": "Ich bin beruflich in Turin, aber heute ist Sonntag. Am Morgen frühstücke ich in einer Bar am Platz. Dann fahre ich mit der U-Bahn ins Museum: Die Haltestelle ist in der Nähe des Hotels. Am Nachmittag gehe ich zu Marta, einer Freundin. Sie wohnt in einem Haus am Fluss, mit einem großen Garten. Wir bleiben im Garten und reden viel. Am Abend gehen wir ins Restaurant, und dann gehe ich zu Fuß zurück ins Hotel."
+              "en": "I'm on holiday in Turin. My hotel is near the station. I go to the museum by metro: the stop is in front of the hotel. From the museum I walk to the park. In the park there's a bar: I have a coffee and eat a sandwich. A friend of mine lives in a house on the river, with a big garden. I go to her place by bus. We stay in the garden and talk a lot. Then we go to the cinema together, and I go back to the hotel by taxi.",
+              "de": "Ich bin im Urlaub in Turin. Mein Hotel ist in der Nähe des Bahnhofs. Ich fahre mit der U-Bahn ins Museum: Die Haltestelle ist vor dem Hotel. Vom Museum gehe ich zu Fuß in den Park. Im Park gibt es eine Bar: Ich trinke einen Kaffee und esse ein Brötchen. Eine Freundin wohnt in einem Haus am Fluss, mit einem großen Garten. Ich fahre mit dem Bus zu ihr. Wir bleiben im Garten und reden viel. Dann gehen wir zusammen ins Kino, und ich fahre mit dem Taxi zurück ins Hotel."
             }
           }
         },
@@ -1161,11 +1160,11 @@
             "it-grammar:a1-connectors-basic"
           ],
           "text": {
-            "title": "Il fine settimana",
-            "body": "—Che cosa ti piace fare il fine settimana?\n—Mi piace nuotare e andare in bicicletta. E a te?\n—A me piacciono i film e i libri. Il sabato preferisco stare a casa, perché sono sempre stanca.\n—Io no! Sabato vado alle Cinque Terre con due amici. Andiamo a nuotare e a mangiare il pesce. Vieni anche tu?\n—Il mare non mi piace molto, ma il pesce sì! Va bene, vengo.",
+            "title": "Che cosa ti piace?",
+            "body": "—Ti piace lo sport?\n—Sì, mi piace nuotare e andare in bicicletta. E a te?\n—A me piacciono i film e i libri. Preferisco stare a casa, perché sono spesso stanca.\n—Io no! Sto per andare al mare con due amici. Andiamo a nuotare e a mangiare il pesce. Vieni anche tu?\n—Il mare non mi piace molto, ma il pesce sì! Va bene, vengo.",
             "translation": {
-              "en": "“What do you like doing at the weekend?”\n“I like swimming and cycling. And you?”\n“I like films and books. On Saturdays I prefer to stay at home, because I'm always tired.”\n“Not me! On Saturday I'm going to the Cinque Terre with two friends. We're going to swim and eat fish. Are you coming too?”\n“I don't like the sea much, but I do like fish! OK, I'll come.”",
-              "de": "„Was machst du am Wochenende gern?“\n„Ich schwimme gern und fahre gern Rad. Und du?“\n„Ich mag Filme und Bücher. Samstags bleibe ich lieber zu Hause, weil ich immer müde bin.“\n„Ich nicht! Am Samstag fahre ich mit zwei Freunden in die Cinque Terre. Wir gehen schwimmen und Fisch essen. Kommst du auch mit?“\n„Das Meer mag ich nicht so sehr, aber Fisch schon! Gut, ich komme mit.“"
+              "en": "“Do you like sport?”\n“Yes, I like swimming and cycling. And you?”\n“I like films and books. I prefer to stay at home, because I'm often tired.”\n“Not me! I'm about to go to the seaside with two friends. We're going to swim and eat fish. Are you coming too?”\n“I don't like the sea much, but I do like fish! OK, I'll come.”",
+              "de": "„Magst du Sport?“\n„Ja, ich schwimme gern und fahre gern Rad. Und du?“\n„Ich mag Filme und Bücher. Ich bleibe lieber zu Hause, weil ich oft müde bin.“\n„Ich nicht! Ich fahre gleich mit zwei Freunden ans Meer. Wir gehen schwimmen und Fisch essen. Kommst du auch mit?“\n„Das Meer mag ich nicht so sehr, aber Fisch schon! Gut, ich komme mit.“"
             }
           }
         },
@@ -1187,10 +1186,10 @@
           ],
           "text": {
             "title": "Una settimana a Venezia",
-            "body": "Giulia lavora in un albergo a Venezia. Il lunedì e il martedì comincia alle sette di mattina e finisce alle tre. Il mercoledì non lavora mai. Il giovedì e il venerdì lavora la sera, dalle quattro alle undici. Il sabato va spesso al mercato con la mamma, e la domenica dorme tanto. In inverno a Venezia piove spesso, ma oggi è il due maggio e c'è il sole.",
+            "body": "Mia sorella studia all'università a Venezia. Il lunedì e il martedì va all'università alle otto di mattina e torna a casa alle tre. Il mercoledì non studia mai. Il giovedì e il venerdì studia la sera, dalle sette alle undici. Il sabato va spesso al mercato con la mamma, e la domenica sta sempre a casa. In inverno a Venezia piove spesso, ma oggi è il due maggio e non piove.",
             "translation": {
-              "en": "Giulia works in a hotel in Venice. On Mondays and Tuesdays she starts at seven in the morning and finishes at three. On Wednesdays she never works. On Thursdays and Fridays she works in the evening, from four to eleven. On Saturdays she often goes to the market with her mum, and on Sundays she sleeps a lot. In winter it often rains in Venice, but today is the second of May and the sun is shining.",
-              "de": "Giulia arbeitet in einem Hotel in Venedig. Montags und dienstags fängt sie um sieben Uhr morgens an und hört um drei auf. Mittwochs arbeitet sie nie. Donnerstags und freitags arbeitet sie abends, von vier bis elf. Samstags geht sie oft mit ihrer Mutter auf den Markt, und sonntags schläft sie viel. Im Winter regnet es in Venedig oft, aber heute ist der zweite Mai, und die Sonne scheint."
+              "en": "My sister studies at the university in Venice. On Mondays and Tuesdays she goes to the university at eight in the morning and comes home at three. On Wednesdays she never studies. On Thursdays and Fridays she studies in the evening, from seven to eleven. On Saturdays she often goes to the market with our mum, and on Sundays she always stays at home. In winter it often rains in Venice, but today is the second of May and it isn't raining.",
+              "de": "Meine Schwester studiert an der Universität in Venedig. Montags und dienstags geht sie um acht Uhr morgens zur Uni und kommt um drei nach Hause. Mittwochs lernt sie nie. Donnerstags und freitags lernt sie abends, von sieben bis elf. Samstags geht sie oft mit unserer Mutter auf den Markt, und sonntags bleibt sie immer zu Hause. Im Winter regnet es in Venedig oft, aber heute ist der zweite Mai, und es regnet nicht."
             }
           }
         },
@@ -1215,8 +1214,8 @@
             "title": "Una giornata di Davide",
             "body": "Mi chiamo Davide e lavoro a Milano. La mattina mi sveglio alle sette, mi lavo e mi vesto. Faccio colazione con un caffè e un cornetto. In ufficio ci vado in bicicletta. Oggi ho lavorato molto e ho mangiato solo un panino. Adesso sono a casa e sto cucinando, perché stasera vengono due amici a cena. Ho comprato il vino? Sì. E il pane? Sì, ne ho preso tanto!",
             "translation": {
-              "en": "My name is Davide and I work in Milan. In the morning I wake up at seven, wash and get dressed. I have breakfast with a coffee and a croissant. I go to the office by bike. Today I worked a lot and only ate a sandwich. Now I'm at home and I'm cooking, because two friends are coming to dinner tonight. Have I bought the wine? Yes. And the bread? Yes, I've got loads!",
-              "de": "Ich heiße Davide und arbeite in Mailand. Morgens wache ich um sieben auf, wasche mich und ziehe mich an. Ich frühstücke mit einem Kaffee und einem Hörnchen. Ins Büro fahre ich mit dem Fahrrad. Heute habe ich viel gearbeitet und nur ein belegtes Brötchen gegessen. Jetzt bin ich zu Hause und koche gerade, denn heute Abend kommen zwei Freunde zum Essen. Habe ich Wein gekauft? Ja. Und Brot? Ja, davon habe ich jede Menge!"
+              "en": "My name is Davide and I work in Milan. In the morning I wake up at seven, wash and get dressed. I have breakfast with a coffee and a croissant. I go to the office by bike. Today I worked a lot and only ate a sandwich. Now I'm at home and I'm cooking, because two friends are coming to dinner tonight. Have I bought the wine? Yes. And the bread? Yes, I bought loads!",
+              "de": "Ich heiße Davide und arbeite in Mailand. Morgens wache ich um sieben auf, wasche mich und ziehe mich an. Zum Frühstück nehme ich einen Kaffee und ein Hörnchen. Ins Büro fahre ich mit dem Fahrrad. Heute habe ich viel gearbeitet und nur ein belegtes Brötchen gegessen. Jetzt bin ich zu Hause und koche gerade, denn heute Abend kommen zwei Freunde zum Essen. Habe ich Wein gekauft? Ja. Und Brot? Ja, davon habe ich jede Menge gekauft!"
             }
           }
         }
@@ -1248,10 +1247,10 @@
           ],
           "text": {
             "title": "Un fine settimana a Firenze",
-            "body": "Sabato scorso io e la mia amica Chiara siamo andate a Firenze in treno. Siamo arrivate alle nove e abbiamo fatto subito una passeggiata in centro. Abbiamo visto il Duomo e siamo salite fino in alto: che bella vista! A pranzo abbiamo preso un panino al mercato. Il pomeriggio siamo rimaste tre ore in un museo. La sera abbiamo mangiato una bistecca enorme e abbiamo bevuto un ottimo vino rosso. Domenica è piovuto tutto il giorno, così siamo tornate a casa presto. Ma è stato un fine settimana bellissimo!",
+            "body": "Sabato io e una mia amica siamo partite presto e siamo andate a Firenze in treno. Siamo arrivate alle nove e abbiamo visitato la città. A pranzo abbiamo preso un panino al mercato. Il pomeriggio siamo state tre ore in un museo. La sera abbiamo mangiato la pizza e abbiamo bevuto un buon vino rosso. Domenica è piovuto tutto il giorno, così siamo tornate a casa presto. Ma è stato un bel fine settimana!",
             "translation": {
-              "en": "Last Saturday my friend Chiara and I went to Florence by train. We arrived at nine and went straight for a walk in the centre. We saw the cathedral and climbed right to the top: what a lovely view! For lunch we got a sandwich at the market. In the afternoon we spent three hours in a museum. In the evening we ate an enormous steak and drank an excellent red wine. On Sunday it rained all day, so we went home early. But it was a wonderful weekend!",
-              "de": "Letzten Samstag sind meine Freundin Chiara und ich mit dem Zug nach Florenz gefahren. Wir sind um neun angekommen und haben gleich einen Spaziergang durch die Innenstadt gemacht. Wir haben den Dom gesehen und sind ganz nach oben gestiegen: Was für eine schöne Aussicht! Zu Mittag haben wir auf dem Markt ein belegtes Brötchen gegessen. Am Nachmittag sind wir drei Stunden in einem Museum geblieben. Am Abend haben wir ein riesiges Steak gegessen und einen ausgezeichneten Rotwein getrunken. Am Sonntag hat es den ganzen Tag geregnet, deshalb sind wir früh nach Hause gefahren. Aber es war ein wunderschönes Wochenende!"
+              "en": "On Saturday a friend of mine and I left early and went to Florence by train. We arrived at nine and went round the city. For lunch we got a sandwich at the market. In the afternoon we spent three hours in a museum. In the evening we ate pizza and drank a good red wine. On Sunday it rained all day, so we went home early. But it was a lovely weekend!",
+              "de": "Am Samstag sind eine Freundin und ich früh aufgebrochen und mit dem Zug nach Florenz gefahren. Wir sind um neun angekommen und haben die Stadt besichtigt. Zu Mittag haben wir auf dem Markt ein belegtes Brötchen gegessen. Am Nachmittag waren wir drei Stunden in einem Museum. Am Abend haben wir Pizza gegessen und einen guten Rotwein getrunken. Am Sonntag hat es den ganzen Tag geregnet, deshalb sind wir früh nach Hause gefahren. Aber es war ein schönes Wochenende!"
             }
           }
         },
@@ -1272,10 +1271,10 @@
           ],
           "text": {
             "title": "A Milano da sei mesi",
-            "body": "Abito a Milano da sei mesi. Sono arrivato a settembre per un nuovo lavoro. Ho già trovato un piccolo appartamento e ho conosciuto molti colleghi simpatici. Non ho ancora visto tutti i musei, ma sono già andato due volte alla Scala. Due settimane fa ho finalmente comprato una bicicletta: adesso vado in ufficio in venti minuti. Non sono mai stato in montagna, però. Un collega è appena tornato dalle Alpi e dice che sono stupende. Forse ci andiamo insieme a marzo.",
+            "body": "Abito a Milano da sei mesi. Sono arrivato a settembre per un nuovo lavoro. Ho già trovato un piccolo appartamento in centro e ho conosciuto molte persone simpatiche. Non ho ancora visto tutti i musei, ma ho già visto molte chiese e molti palazzi. Due settimane fa ho finalmente comprato una bicicletta: adesso vado in ufficio in venti minuti. Non sono ancora stato in montagna, ma il mio capo ci è appena stato e dice che è molto bella. Forse ci vado a maggio.",
             "translation": {
-              "en": "I've been living in Milan for six months. I arrived in September for a new job. I've already found a small flat and I've met lots of nice colleagues. I haven't seen all the museums yet, but I've already been to La Scala twice. Two weeks ago I finally bought a bike: now I get to the office in twenty minutes. I've never been to the mountains, though. A colleague has just come back from the Alps and says they're stunning. Maybe we'll go together in March.",
-              "de": "Ich wohne seit sechs Monaten in Mailand. Ich bin im September wegen einer neuen Arbeit gekommen. Ich habe schon eine kleine Wohnung gefunden und viele nette Kollegen kennengelernt. Ich habe noch nicht alle Museen gesehen, aber ich war schon zweimal in der Scala. Vor zwei Wochen habe ich endlich ein Fahrrad gekauft: Jetzt bin ich in zwanzig Minuten im Büro. In den Bergen war ich allerdings noch nie. Ein Kollege ist gerade aus den Alpen zurückgekommen und sagt, sie sind wunderschön. Vielleicht fahren wir im März zusammen hin."
+              "en": "I've been living in Milan for six months. I arrived in September for a new job. I've already found a small flat in the centre and I've met lots of nice people. I haven't seen all the museums yet, but I've already seen lots of churches and palaces. Two weeks ago I finally bought a bike: now I get to the office in twenty minutes. I haven't been to the mountains yet, but my boss has just been and says it's very beautiful. Maybe I'll go in May.",
+              "de": "Ich wohne seit sechs Monaten in Mailand. Ich bin im September wegen einer neuen Stelle gekommen. Ich habe schon eine kleine Wohnung im Zentrum gefunden und viele nette Leute kennengelernt. Ich habe noch nicht alle Museen gesehen, aber schon viele Kirchen und Paläste. Vor zwei Wochen habe ich endlich ein Fahrrad gekauft: Jetzt bin ich in zwanzig Minuten im Büro. In den Bergen war ich noch nicht, aber mein Chef war gerade erst dort und sagt, es ist sehr schön. Vielleicht fahre ich im Mai hin."
             }
           }
         },
@@ -1296,10 +1295,10 @@
           ],
           "text": {
             "title": "Il pranzo della domenica",
-            "body": "Ogni domenica andiamo a pranzo dalla nonna, a Napoli. La nonna cucina per tutti: il ragù lo prepara il sabato e lo lascia sul fuoco per ore. Quando arriviamo, ci abbraccia e ci chiede sempre: «Avete fame?». Io le porto i dolci: li compro la mattina, ancora caldi. Mio zio le regala dei fiori, e lei li mette subito sul tavolo. Dopo pranzo il nonno racconta storie ai bambini. Gli piacciono tanto, anche se le hanno già sentite mille volte.",
+            "body": "Ogni domenica andiamo a pranzo dalla nonna, a Napoli. La nonna cucina per tutti: la torta la fa il sabato. Quando arriviamo, ci abbraccia e ci chiede sempre: «Avete fame?». Io le porto i biscotti: li compro la mattina, ancora caldi. Mio zio le porta il vino, e lei lo mette subito sul tavolo. Dopo pranzo il nonno legge un libro ai bambini. Gli piace tanto, anche se l'hanno già sentito mille volte.",
             "translation": {
-              "en": "Every Sunday we go to Grandma's for lunch, in Naples. Grandma cooks for everyone: she makes the ragù on Saturday and leaves it on the stove for hours. When we arrive, she hugs us and always asks: “Are you hungry?” I bring her the pastries: I buy them in the morning, still warm. My uncle gives her flowers, and she puts them on the table straight away. After lunch Grandpa tells the children stories. They love them, even though they've heard them a thousand times.",
-              "de": "Jeden Sonntag gehen wir zum Mittagessen zur Oma, in Neapel. Die Oma kocht für alle: Das Ragù bereitet sie am Samstag zu und lässt es stundenlang auf dem Herd. Wenn wir ankommen, umarmt sie uns und fragt immer: „Habt ihr Hunger?“ Ich bringe ihr das Gebäck mit: Ich kaufe es morgens, noch warm. Mein Onkel schenkt ihr Blumen, und sie stellt sie sofort auf den Tisch. Nach dem Essen erzählt der Opa den Kindern Geschichten. Sie mögen sie sehr, obwohl sie sie schon tausendmal gehört haben."
+              "en": "Every Sunday we go to Grandma's for lunch, in Naples. Grandma cooks for everyone: she makes the cake on Saturday. When we arrive, she hugs us and always asks: “Are you hungry?” I bring her biscuits: I buy them in the morning, still warm. My uncle brings her wine, and she puts it on the table straight away. After lunch Grandpa reads a book to the children. They love it, even though they've already heard it a thousand times.",
+              "de": "Jeden Sonntag gehen wir zum Mittagessen zur Oma nach Neapel. Die Oma kocht für alle: Den Kuchen backt sie am Samstag. Wenn wir ankommen, umarmt sie uns und fragt immer: „Habt ihr Hunger?“ Ich bringe ihr Kekse mit: Ich kaufe sie morgens, noch warm. Mein Onkel bringt ihr Wein mit, und sie stellt ihn sofort auf den Tisch. Nach dem Essen liest der Opa den Kindern ein Buch vor. Sie mögen es sehr, obwohl sie es schon tausendmal gehört haben."
             }
           }
         },
@@ -1344,10 +1343,10 @@
           ],
           "text": {
             "title": "Le estati in Puglia",
-            "body": "Quando ero piccola, passavo ogni estate dai nonni, in Puglia. Abitavano in un paese vicino al mare, in una casa bianca con un grande giardino. La mattina andavo in spiaggia con mio cugino; il pomeriggio faceva troppo caldo e dormivamo. La nonna preparava la pasta fatta in casa, e il nonno ci raccontava storie di quando era giovane. Un'estate, quando avevo dieci anni, mio cugino è caduto da un albero e si è rotto un braccio. Così abbiamo passato il resto delle vacanze in casa a giocare a carte. Ma eravamo felici lo stesso.",
+            "body": "Quando ero piccola, andavo ogni estate dai nonni, in Puglia. Abitavano in un paese vicino al mare, in una casa bianca con un grande giardino. La mattina andavo in spiaggia con mio cugino; il pomeriggio faceva troppo caldo e dormivamo. La nonna faceva la pasta in casa, e il nonno ci parlava di quando era giovane. Un'estate, quando avevo dieci anni, mio cugino si è rotto un braccio in spiaggia. Così siamo stati in casa per tutta l'estate a giocare a carte. Ma eravamo felici lo stesso.",
             "translation": {
-              "en": "When I was little, I spent every summer at my grandparents' in Puglia. They lived in a village near the sea, in a white house with a big garden. In the morning I went to the beach with my cousin; in the afternoon it was too hot and we slept. Grandma made fresh pasta at home, and Grandpa told us stories from when he was young. One summer, when I was ten, my cousin fell out of a tree and broke his arm. So we spent the rest of the holidays indoors playing cards. But we were happy all the same.",
-              "de": "Als ich klein war, verbrachte ich jeden Sommer bei meinen Großeltern in Apulien. Sie wohnten in einem Dorf am Meer, in einem weißen Haus mit einem großen Garten. Morgens ging ich mit meinem Cousin an den Strand; nachmittags war es zu heiß, und wir schliefen. Die Oma machte die Nudeln selbst, und der Opa erzählte uns Geschichten aus seiner Jugend. In einem Sommer, als ich zehn war, ist mein Cousin von einem Baum gefallen und hat sich den Arm gebrochen. Also haben wir den Rest der Ferien drinnen verbracht und Karten gespielt. Aber wir waren trotzdem glücklich."
+              "en": "When I was little, I went to my grandparents' in Puglia every summer. They lived in a village near the sea, in a white house with a big garden. In the morning I went to the beach with my cousin; in the afternoon it was too hot and we slept. Grandma made pasta at home, and Grandpa told us about when he was young. One summer, when I was ten, my cousin broke his arm on the beach. So we stayed indoors all summer playing cards. But we were happy all the same.",
+              "de": "Als ich klein war, fuhr ich jeden Sommer zu meinen Großeltern nach Apulien. Sie wohnten in einem Dorf am Meer, in einem weißen Haus mit einem großen Garten. Morgens ging ich mit meinem Cousin an den Strand; nachmittags war es zu heiß, und wir schliefen. Die Oma machte die Nudeln selbst, und der Opa erzählte uns von seiner Jugend. In einem Sommer, als ich zehn war, hat sich mein Cousin am Strand den Arm gebrochen. Also sind wir den ganzen Sommer im Haus geblieben und haben Karten gespielt. Aber wir waren trotzdem glücklich."
             }
           }
         },
@@ -1389,11 +1388,11 @@
             "it-grammar:a2-superlatives"
           ],
           "text": {
-            "title": "I saldi a Milano",
-            "body": "A gennaio a Milano ci sono i saldi, e i negozi sono pieni di gente.\n—Buongiorno, cerco una giacca per l'inverno.\n—Ecco: questa nera è più calda di quella grigia.\n—È bella, ma è anche più cara. Quanto costa?\n—Duecento euro, ma con i saldi costa cento.\n—E quella blu?\n—È meno elegante, ma è la più comoda del negozio.\n—Posso provare quella blu? Porto la quaranta.\n—Certo. Allora, come va?\n—Benissimo! È comoda come la mia vecchia giacca, ma molto più bella. La prendo!",
+            "title": "Una giacca nuova",
+            "body": "A gennaio ci sono molte offerte e nei negozi c'è tanta gente.\n—Buongiorno, cerco una giacca per l'inverno.\n—Ecco: questa nera è più calda di quella grigia.\n—È bella, ma è anche più cara. Quanto costa?\n—Cento euro, ma in offerta costa settanta.\n—E quella blu?\n—È meno calda, ma è la giacca più economica del negozio.\n—Posso provare quella nera? Porto la quaranta.\n—Certo. Allora, come Le sta?\n—Benissimo! È più larga della mia vecchia giacca, ma è molto più bella. La prendo!",
             "translation": {
-              "en": "In January the sales are on in Milan, and the shops are full of people.\n“Good morning, I'm looking for a jacket for the winter.”\n“Here you are: this black one is warmer than the grey one.”\n“It's nice, but it's also more expensive. How much is it?”\n“Two hundred euros, but in the sales it's a hundred.”\n“And the blue one?”\n“It's less elegant, but it's the most comfortable one in the shop.”\n“Can I try the blue one on? I'm a size forty.”\n“Of course. Well, how is it?”\n“Perfect! It's as comfortable as my old jacket, but much nicer. I'll take it!”",
-              "de": "Im Januar ist in Mailand Schlussverkauf, und die Geschäfte sind voller Leute.\n„Guten Tag, ich suche eine Jacke für den Winter.“\n„Bitte: Diese schwarze ist wärmer als die graue.“\n„Sie ist schön, aber auch teurer. Was kostet sie?“\n„Zweihundert Euro, aber im Schlussverkauf kostet sie hundert.“\n„Und die blaue?“\n„Sie ist weniger elegant, aber die bequemste im ganzen Geschäft.“\n„Darf ich die blaue anprobieren? Ich trage Größe 40.“\n„Natürlich. Und, wie sitzt sie?“\n„Wunderbar! Sie ist so bequem wie meine alte Jacke, aber viel schöner. Ich nehme sie!“"
+              "en": "In January there are lots of special offers, and the shops are full of people.\n“Good morning, I'm looking for a jacket for the winter.”\n“Here you are: this black one is warmer than the grey one.”\n“It's nice, but it's also more expensive. How much is it?”\n“A hundred euros, but on offer it's seventy.”\n“And the blue one?”\n“It's less warm, but it's the cheapest jacket in the shop.”\n“Can I try the black one on? I'm an Italian size forty.”\n“Of course. Well, how does it fit?”\n“Perfectly! It's looser than my old jacket, but much nicer. I'll take it!”",
+              "de": "Im Januar gibt es viele Angebote, und in den Geschäften ist viel los.\n„Guten Tag, ich suche eine Jacke für den Winter.“\n„Hier, bitte: Diese schwarze ist wärmer als die graue.“\n„Sie ist schön, aber auch teurer. Was kostet sie?“\n„Hundert Euro, aber im Angebot kostet sie siebzig.“\n„Und die blaue?“\n„Sie ist weniger warm, aber die billigste Jacke im ganzen Geschäft.“\n„Darf ich die schwarze anprobieren? Ich habe italienische Größe 40.“\n„Natürlich. Und, wie sitzt sie?“\n„Wunderbar! Sie ist weiter als meine alte Jacke, aber viel schöner. Ich nehme sie!“"
             }
           }
         },
@@ -1414,10 +1413,10 @@
           ],
           "text": {
             "title": "La cena di sabato",
-            "body": "—Sabato vengono alcuni amici a cena. Facciamo la pasta fresca?\n—Buona idea! Abbiamo abbastanza farina?\n—Sì, ce n'è più di un chilo. Ma di uova ne abbiamo solo due.\n—Allora vado io al mercato. Prendo anche qualcosa per l'antipasto: un po' di prosciutto e qualche formaggio.\n—Ogni volta compri troppo! Ti ricordi l'ultima festa? Nessuno ha mangiato la frutta.\n—Va bene, ci penso io: niente frutta questa volta!\n—E il vino?\n—Qualche bottiglia c'è. Chiediamo a qualcuno di portare del vino.",
+            "body": "—Sabato vengono alcuni amici a cena. Facciamo una torta?\n—Buona idea! Abbiamo abbastanza zucchero?\n—Sì, ce n'è più di un chilo. Ma di uova ne abbiamo solo due.\n—Allora vado io al mercato. Prendo anche qualcosa per cominciare: un po' di prosciutto e qualche formaggio.\n—Ogni volta compri troppo! Ti ricordi l'ultima festa? Nessuno ha mangiato la frutta.\n—Va bene, ci penso io: niente frutta questa volta!\n—E il vino?\n—Ne abbiamo poco. Chiediamo a qualcuno di portarne un po'.",
             "translation": {
-              "en": "“Some friends are coming to dinner on Saturday. Shall we make fresh pasta?”\n“Good idea! Have we got enough flour?”\n“Yes, there's more than a kilo. But we've only got two eggs.”\n“Then I'll go to the market. I'll get something for the starter too: a bit of ham and a few cheeses.”\n“You always buy too much! Remember the last party? Nobody ate the fruit.”\n“All right, I'll see to it: no fruit this time!”\n“And the wine?”\n“There are a few bottles. Let's ask someone to bring some wine.”",
-              "de": "„Am Samstag kommen ein paar Freunde zum Abendessen. Machen wir frische Nudeln?“\n„Gute Idee! Haben wir genug Mehl?“\n„Ja, es ist mehr als ein Kilo da. Aber Eier haben wir nur zwei.“\n„Dann gehe ich auf den Markt. Ich nehme auch etwas für die Vorspeise mit: ein bisschen Schinken und ein paar Käsesorten.“\n„Jedes Mal kaufst du zu viel! Erinnerst du dich an die letzte Feier? Niemand hat das Obst gegessen.“\n„Schon gut, ich kümmere mich darum: diesmal kein Obst!“\n„Und der Wein?“\n„Ein paar Flaschen sind da. Wir bitten jemanden, Wein mitzubringen.“"
+              "en": "“Some friends are coming to dinner on Saturday. Shall we make a cake?”\n“Good idea! Have we got enough sugar?”\n“Yes, there's more than a kilo. But we've only got two eggs.”\n“Then I'll go to the market. I'll get something to start with too: a bit of ham and a few cheeses.”\n“You always buy too much! Remember the last party? Nobody ate the fruit.”\n“All right, I'll see to it: no fruit this time!”\n“And the wine?”\n“We haven't got much. Let's ask someone to bring some.”",
+              "de": "„Am Samstag kommen ein paar Freunde zum Abendessen. Backen wir einen Kuchen?“\n„Gute Idee! Haben wir genug Zucker?“\n„Ja, es ist mehr als ein Kilo da. Aber Eier haben wir nur zwei.“\n„Dann gehe ich auf den Markt. Ich nehme auch etwas für den Anfang mit: ein bisschen Schinken und ein paar Käsesorten.“\n„Jedes Mal kaufst du zu viel! Erinnerst du dich an die letzte Feier? Niemand hat das Obst gegessen.“\n„Schon gut, ich kümmere mich darum: diesmal kein Obst!“\n„Und der Wein?“\n„Davon haben wir wenig. Wir bitten jemanden, welchen mitzubringen.“"
             }
           }
         },
@@ -1440,8 +1439,8 @@
             "title": "In trattoria",
             "body": "—Buonasera, avete un tavolo per due?\n—Certo, prego. Ecco il menù.\n—Che cosa ci consiglierebbe?\n—Oggi la carbonara è molto buona.\n—Allora io prenderei la carbonara. E tu?\n—A me le uova non piacciono molto. Vorrei gli spaghetti al pomodoro.\n—E da bere?\n—Ci porterebbe mezzo litro di vino rosso e una bottiglia d'acqua?\n\n—Vi è piaciuta la cena?\n—Moltissimo, grazie! Ci mancano solo il caffè e il conto.",
             "translation": {
-              "en": "“Good evening, do you have a table for two?”\n“Of course, please come in. Here's the menu.”\n“What would you recommend?”\n“The carbonara is very good today.”\n“Then I'd have the carbonara. And you?”\n“I'm not very keen on eggs. I'd like the spaghetti with tomato sauce.”\n“And to drink?”\n“Could you bring us half a litre of red wine and a bottle of water?”\n\n“Did you enjoy the meal?”\n“Very much, thank you! All we need now is coffee and the bill.”",
-              "de": "„Guten Abend, haben Sie einen Tisch für zwei?“\n„Natürlich, bitte. Hier ist die Karte.“\n„Was würden Sie uns empfehlen?“\n„Heute ist die Carbonara sehr gut.“\n„Dann nehme ich die Carbonara. Und du?“\n„Ich mag Eier nicht so gern. Ich hätte gern Spaghetti mit Tomatensoße.“\n„Und zu trinken?“\n„Würden Sie uns einen halben Liter Rotwein und eine Flasche Wasser bringen?“\n\n„Hat Ihnen das Essen geschmeckt?“\n„Sehr, danke! Jetzt fehlen uns nur noch der Kaffee und die Rechnung.“"
+              "en": "“Good evening, do you have a table for two?”\n“Certainly, this way. Here's the menu.”\n“What would you recommend?”\n“The carbonara is very good today.”\n“Then I'd have the carbonara. And you?”\n“I'm not very keen on eggs. I'd like the spaghetti with tomato sauce.”\n“And to drink?”\n“Could you bring us half a litre of red wine and a bottle of water?”\n\n“Did you enjoy the meal?”\n“Very much, thank you! All we need now is coffee and the bill.”",
+              "de": "„Guten Abend, haben Sie einen Tisch für zwei?“\n„Natürlich, bitte sehr. Hier ist die Karte.“\n„Was würden Sie uns empfehlen?“\n„Heute ist die Carbonara sehr gut.“\n„Dann würde ich die Carbonara nehmen. Und du?“\n„Ich mag Eier nicht so gern. Ich hätte gern Spaghetti mit Tomatensoße.“\n„Und zu trinken?“\n„Würden Sie uns einen halben Liter Rotwein und eine Flasche Wasser bringen?“\n\n„Hat Ihnen das Essen geschmeckt?“\n„Sehr, danke! Jetzt fehlen uns nur noch der Kaffee und die Rechnung.“"
             }
           }
         },
@@ -1462,10 +1461,10 @@
           ],
           "text": {
             "title": "L'estate in Sardegna",
-            "body": "Quest'estate io e mio marito andremo in Sardegna per due settimane. Partiremo da Genova il primo agosto con il traghetto e arriveremo sull'isola la mattina dopo. Prima staremo qualche giorno sulla costa: faremo il bagno in un mare bellissimo. Poi affitteremo una macchina e visiteremo i paesi delle montagne. Mia madre dice che in agosto farà troppo caldo e ci sarà troppa gente. Avrà ragione, ma a noi piace il caldo! Domani prenoto il traghetto.",
+            "body": "Quest'estate io e mio marito andremo in Sardegna per due settimane. Partiremo da Genova il primo agosto con il traghetto e arriveremo sull'isola la mattina dopo. Prima staremo qualche giorno sulla costa: faremo il bagno in un mare bellissimo. Poi affitteremo una macchina e visiteremo i paesi di montagna. Mia madre dice che in agosto farà troppo caldo e ci sarà troppa gente. Avrà ragione, ma a noi piace il caldo! Domani prenoto il traghetto.",
             "translation": {
-              "en": "This summer my husband and I are going to Sardinia for two weeks. We'll leave from Genoa on the first of August on the ferry and arrive on the island the next morning. First we'll spend a few days on the coast: we'll swim in a beautiful sea. Then we'll hire a car and visit the villages in the mountains. My mother says that in August it'll be too hot and there'll be too many people. She's probably right, but we like the heat! Tomorrow I'm booking the ferry.",
-              "de": "Diesen Sommer fahren mein Mann und ich für zwei Wochen nach Sardinien. Wir fahren am ersten August mit der Fähre von Genua ab und kommen am nächsten Morgen auf der Insel an. Zuerst bleiben wir ein paar Tage an der Küste: Wir werden in einem wunderschönen Meer baden. Dann mieten wir ein Auto und besuchen die Dörfer in den Bergen. Meine Mutter sagt, im August wird es zu heiß sein, und es werden zu viele Leute da sein. Sie wird wohl recht haben, aber wir mögen die Hitze! Morgen buche ich die Fähre."
+              "en": "This summer my husband and I are going to Sardinia for two weeks. We'll leave from Genoa on the first of August on the ferry and arrive on the island the next morning. First we'll spend a few days on the coast: we'll swim in a beautiful sea. Then we'll hire a car and visit the mountain villages. My mother says that in August it'll be too hot and there'll be too many people. She's probably right, but we like the heat! Tomorrow I'm booking the ferry.",
+              "de": "Diesen Sommer fahren mein Mann und ich für zwei Wochen nach Sardinien. Wir fahren am ersten August mit der Fähre von Genua ab und kommen am nächsten Morgen auf der Insel an. Zuerst bleiben wir ein paar Tage an der Küste: Wir werden in einem wunderschönen Meer baden. Dann mieten wir ein Auto und besuchen die Bergdörfer. Meine Mutter sagt, im August wird es zu heiß sein, und es werden zu viele Leute da sein. Sie wird wohl recht haben, aber wir mögen die Hitze! Morgen buche ich die Fähre."
             }
           }
         },
@@ -1511,8 +1510,8 @@
             "title": "Dal medico",
             "body": "—Buongiorno, dottore. Da tre giorni ho mal di gola e la febbre.\n—Mi dica: ha anche la tosse?\n—Sì, soprattutto di notte.\n—Apra la bocca, per favore... Probabilmente è un'influenza, niente di serio. Stia a casa qualche giorno e beva molta acqua. Prenda questa medicina due volte al giorno. Se la febbre non passa, mi telefoni.\n\nA casa:\n—Mi dai la medicina, per favore?\n—Ecco. Prendila subito e poi vai a letto!\n—E il lavoro?\n—Non ci pensare! Telefona al capo e digli che sei malato.",
             "translation": {
-              "en": "“Good morning, doctor. I've had a sore throat and a temperature for three days.”\n“Tell me: do you have a cough too?”\n“Yes, especially at night.”\n“Open your mouth, please… It's probably flu, nothing serious. Stay at home for a few days and drink lots of water. Take this medicine twice a day. If the fever doesn't go down, give me a ring.”\n\nAt home:\n“Can you give me the medicine, please?”\n“Here. Take it now and then go to bed!”\n“And work?”\n“Don't think about it! Ring your boss and tell him you're ill.”",
-              "de": "„Guten Tag, Herr Doktor. Seit drei Tagen habe ich Halsschmerzen und Fieber.“\n„Sagen Sie: Haben Sie auch Husten?“\n„Ja, vor allem nachts.“\n„Machen Sie bitte den Mund auf … Das ist wahrscheinlich eine Grippe, nichts Ernstes. Bleiben Sie ein paar Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie dieses Medikament zweimal am Tag. Wenn das Fieber nicht weggeht, rufen Sie mich an.“\n\nZu Hause:\n„Gibst du mir bitte das Medikament?“\n„Hier. Nimm es sofort und geh dann ins Bett!“\n„Und die Arbeit?“\n„Denk nicht daran! Ruf deinen Chef an und sag ihm, dass du krank bist.“"
+              "en": "“Good morning, doctor. I've had a sore throat and a temperature for three days.”\n“Tell me: do you have a cough too?”\n“Yes, especially at night.”\n“Open your mouth, please… It's probably flu, nothing serious. Stay at home for a few days and drink lots of water. Take this medicine twice a day. If your temperature doesn't go down, give me a ring.”\n\nAt home:\n“Can you give me the medicine, please?”\n“Here. Take it now and then go to bed!”\n“And work?”\n“Don't think about it! Ring your boss and tell him you're ill.”",
+              "de": "„Guten Tag, Herr Doktor. Seit drei Tagen habe ich Halsschmerzen und Fieber.“\n„Sagen Sie, haben Sie auch Husten?“\n„Ja, vor allem nachts.“\n„Machen Sie bitte den Mund auf … Das ist wahrscheinlich eine Grippe, nichts Ernstes. Bleiben Sie ein paar Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie dieses Medikament zweimal am Tag. Wenn das Fieber nicht weggeht, rufen Sie mich an.“\n\nZu Hause:\n„Gibst du mir bitte das Medikament?“\n„Hier. Nimm es sofort und geh dann ins Bett!“\n„Und die Arbeit?“\n„Denk nicht daran! Ruf deinen Chef an und sag ihm, dass du krank bist.“"
             }
           }
         },
@@ -1541,8 +1540,8 @@
               "pages": [
                 {
                   "body": {
-                    "en": "Some Italian words look like English or German words but mean something else. A camera is a room (a camera da letto is a bedroom); a camera for photos is a macchina fotografica. Parenti are relatives, not just parents, who are genitori. A libreria is a bookshop; a library is a biblioteca. Attualmente means currently, not actually; actually is in realtà. A fattoria is a farm, not a factory, which is a fabbrica.\n\nGerman speakers have their own traps: caldo means hot, not kalt (cold is freddo), and on a tap C stands for caldo, hot water. Bravo means good at something or well-behaved, not just brav. A firma is a signature, not a Firma (that is a ditta or an azienda). And a ginnasio is a school, but a gym is a palestra.",
-                    "de": "Manche italienischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Eine camera ist ein Zimmer (eine camera da letto ist ein Schlafzimmer); die Kamera zum Fotografieren heißt macchina fotografica. Parenti sind Verwandte, nicht nur die Eltern wie das englische parents; die Eltern heißen genitori. Eine libreria ist eine Buchhandlung; die Bibliothek heißt biblioteca. Attualmente heißt „zurzeit“, nicht wie das englische actually „eigentlich“; „eigentlich“ heißt in realtà. Eine fattoria ist ein Bauernhof, keine Fabrik wie das englische factory; die Fabrik heißt fabbrica.\n\nFür Deutschsprachige gibt es eigene Fallen: caldo heißt „heiß, warm“, nicht „kalt“ („kalt“ heißt freddo), und am Wasserhahn steht C für caldo, warmes Wasser. Bravo heißt „gut in etwas“ oder „artig“, nicht nur „brav“. Eine firma ist eine Unterschrift, keine Firma (die heißt ditta oder azienda). Und ein ginnasio ist eine Schule, aber ein Fitnessstudio heißt palestra."
+                    "en": "Some Italian words look like English or German words but mean something else. A camera is a room (a camera da letto is a bedroom); a camera for photos is a macchina fotografica. Parenti are relatives, not parents, who are genitori. A libreria is a bookshop; a library is a biblioteca. Attualmente means currently, not actually; actually is in realtà. A fattoria is a farm, not a factory, which is a fabbrica.\n\nGerman speakers have their own traps: caldo means hot, not kalt (cold is freddo), and on a tap C stands for caldo, hot water. Bravo means good at something or well-behaved, not just brav. A firma is a signature, not a Firma (that is a ditta or an azienda). And a ginnasio is a school (the first years of a classical liceo), not a gym, which is a palestra; a German Gymnasium is a liceo.",
+                    "de": "Manche italienischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Eine camera ist ein Zimmer (eine camera da letto ist ein Schlafzimmer); die Kamera zum Fotografieren heißt macchina fotografica. Parenti sind Verwandte, nicht die Eltern wie das englische parents; die Eltern heißen genitori. Eine libreria ist eine Buchhandlung; die Bibliothek heißt biblioteca. Attualmente heißt „zurzeit“, nicht wie das englische actually „eigentlich“; „eigentlich“ heißt in realtà. Eine fattoria ist ein Bauernhof, keine Fabrik wie das englische factory; die Fabrik heißt fabbrica.\n\nFür Deutschsprachige gibt es eigene Fallen: caldo heißt „heiß, warm“, nicht „kalt“ („kalt“ heißt freddo), und am Wasserhahn steht C für caldo, warmes Wasser. Bravo heißt „gut in etwas“ oder „artig“, nicht nur „brav“. Eine firma ist eine Unterschrift, keine Firma (die heißt ditta oder azienda). Und ein ginnasio ist eine Schule (die ersten Jahre eines klassischen liceo); das deutsche Gymnasium heißt liceo, und ein Fitnessstudio heißt palestra."
                   },
                   "examples": [
                     {
@@ -1709,10 +1708,10 @@
           ],
           "text": {
             "title": "La chitarra e il nuoto",
-            "body": "Fino a due anni fa giocavo a calcio ogni settimana, ma dopo un incidente ho smesso di giocare. Il medico mi ha detto di fare uno sport più tranquillo, così ho cominciato a nuotare in piscina. L'anno scorso ho iniziato anche a suonare la chitarra. Continuo a sbagliare molte cose, ma il mio maestro è gentile. Stasera finisco di lavorare alle sei e poi vado a un concerto al Teatro Massimo di Palermo con mia sorella. Lo spettacolo sta per cominciare: devo correre!",
+            "body": "Fino a due anni fa giocavo a calcio ogni settimana, ma dopo un incidente ho smesso di giocare. Il medico mi ha detto di fare uno sport più tranquillo, così ho cominciato a nuotare in piscina. L'anno scorso ho iniziato anche a suonare la chitarra. Continuo a sbagliare molte cose, ma il mio maestro è gentile. Ho appena finito di lavorare e adesso vado a un concerto al Teatro Massimo di Palermo con mia sorella. Lo spettacolo sta per cominciare: devo correre!",
             "translation": {
-              "en": "Until two years ago I played football every week, but after an accident I stopped playing. The doctor told me to do a quieter sport, so I started swimming at the pool. Last year I also started playing the guitar. I keep making lots of mistakes, but my teacher is kind. Tonight I finish work at six and then I'm going to a concert at the Teatro Massimo in Palermo with my sister. The show is about to start: I have to run!",
-              "de": "Bis vor zwei Jahren habe ich jede Woche Fußball gespielt, aber nach einem Unfall habe ich damit aufgehört. Der Arzt hat mir gesagt, ich soll einen ruhigeren Sport machen, also habe ich angefangen, im Schwimmbad zu schwimmen. Letztes Jahr habe ich außerdem angefangen, Gitarre zu spielen. Ich mache immer noch viele Fehler, aber mein Lehrer ist freundlich. Heute Abend höre ich um sechs mit der Arbeit auf und gehe dann mit meiner Schwester in ein Konzert im Teatro Massimo in Palermo. Die Vorstellung fängt gleich an: Ich muss mich beeilen!"
+              "en": "Until two years ago I played football every week, but after an accident I stopped playing. The doctor told me to do a quieter sport, so I started swimming at the pool. Last year I also started playing the guitar. I keep making lots of mistakes, but my teacher is kind. I've just finished work and now I'm going to a concert at the Teatro Massimo in Palermo with my sister. The show is about to start: I have to run!",
+              "de": "Bis vor zwei Jahren habe ich jede Woche Fußball gespielt, aber nach einem Unfall habe ich damit aufgehört. Der Arzt hat mir gesagt, ich soll einen ruhigeren Sport machen, also habe ich angefangen, im Schwimmbad zu schwimmen. Letztes Jahr habe ich außerdem angefangen, Gitarre zu spielen. Ich mache immer noch viele Fehler, aber mein Lehrer ist freundlich. Ich habe gerade Feierabend gemacht und gehe jetzt mit meiner Schwester in ein Konzert im Teatro Massimo in Palermo. Die Vorstellung fängt gleich an: Ich muss mich beeilen!"
             }
           }
         },
@@ -1793,7 +1792,7 @@
             "body": "—Secondo me Venezia sta diventando un museo. Penso che ci siano troppi turisti e che i veneziani non possano più vivere in centro.\n—Sì, ma so che il turismo porta lavoro a molte famiglie. Non credo che la soluzione sia chiudere la città.\n—Non dico questo. Mi sembra però che un biglietto per chi viene solo per un giorno sia una buona idea.\n—Può darsi. Per me il vero problema sono gli affitti: è vero che un appartamento costa troppo, e penso che il comune debba aiutare i giovani a restare.",
             "translation": {
               "en": "“If you ask me, Venice is turning into a museum. I think there are too many tourists and that Venetians can't live in the centre any more.”\n“Yes, but I know that tourism brings work to lots of families. I don't think the answer is to close the city.”\n“That's not what I'm saying. But I think a ticket for people who only come for a day is a good idea.”\n“Maybe. For me the real problem is rents: it's true that a flat costs too much, and I think the city council should help young people to stay.”",
-              "de": "„Meiner Meinung nach wird Venedig zu einem Museum. Ich glaube, dass es zu viele Touristen gibt und dass die Venezianer nicht mehr in der Altstadt wohnen können.“\n„Ja, aber ich weiß, dass der Tourismus vielen Familien Arbeit bringt. Ich glaube nicht, dass die Lösung darin besteht, die Stadt zu schließen.“\n„Das sage ich nicht. Aber ich finde, ein Eintritt für Leute, die nur für einen Tag kommen, ist eine gute Idee.“\n„Kann sein. Für mich sind die Mieten das eigentliche Problem: Es stimmt, dass eine Wohnung zu viel kostet, und ich finde, die Stadt sollte den jungen Leuten helfen zu bleiben.“"
+              "de": "„Meiner Meinung nach wird Venedig zu einem Museum. Ich glaube, dass es zu viele Touristen gibt und dass die Venezianer nicht mehr in der Altstadt wohnen können.“\n„Ja, aber ich weiß, dass der Tourismus vielen Familien Arbeit bringt. Ich glaube nicht, dass die Lösung darin besteht, die Stadt zu schließen.“\n„Das sage ich nicht. Aber ich finde, ein Eintrittsgeld für Leute, die nur für einen Tag kommen, ist eine gute Idee.“\n„Kann sein. Für mich sind die Mieten das eigentliche Problem: Es stimmt, dass eine Wohnung zu viel kostet, und ich finde, die Stadt sollte den jungen Leuten helfen zu bleiben.“"
             }
           }
         },
@@ -1814,10 +1813,10 @@
           ],
           "text": {
             "title": "Sotto i portici di Bologna",
-            "body": "Il mio medico dice che è importante che io cammini almeno mezz'ora al giorno. Secondo lui, è meglio che io ceni presto e che non beva caffè dopo le cinque. Fumare fa male, lo so, e infatti ho smesso un anno fa. Prima di uscire la mattina, adesso faccio sempre colazione con calma. A Bologna camminare è facile: sotto i portici si può andare a piedi anche quando piove. Bisogna solo che io trovi il tempo. Non è sempre facile, ma vale la pena.",
+            "body": "Il mio medico dice che è importante che io cammini almeno mezz'ora al giorno. Secondo lui, è meglio che io ceni presto e che non beva caffè dopo le cinque. Fumare fa male, lo so, e infatti ho smesso un anno fa. Prima di uscire la mattina, adesso faccio sempre colazione con calma. A Bologna camminare è facile: sotto i portici si può andare a piedi anche quando piove. Bisogna solo che io trovi il tempo. Non è sempre facile, ma ne vale la pena.",
             "translation": {
               "en": "My doctor says it's important that I walk at least half an hour a day. In his view, it's better if I have dinner early and don't drink coffee after five. Smoking is bad for you, I know, and in fact I gave up a year ago. Before going out in the morning, I now always have breakfast without rushing. In Bologna walking is easy: under the arcades you can go on foot even when it rains. I just need to find the time. It isn't always easy, but it's worth it.",
-              "de": "Mein Arzt sagt, es ist wichtig, dass ich mindestens eine halbe Stunde am Tag zu Fuß gehe. Seiner Meinung nach ist es besser, wenn ich früh zu Abend esse und nach fünf keinen Kaffee mehr trinke. Rauchen schadet, das weiß ich, und ich habe tatsächlich vor einem Jahr aufgehört. Bevor ich morgens aus dem Haus gehe, frühstücke ich jetzt immer in Ruhe. In Bologna ist Gehen leicht: Unter den Arkaden kann man auch bei Regen zu Fuß gehen. Ich muss nur die Zeit dafür finden. Das ist nicht immer leicht, aber es lohnt sich."
+              "de": "Mein Arzt sagt, es ist wichtig, dass ich mindestens eine halbe Stunde am Tag zu Fuß gehe. Seiner Meinung nach ist es besser, wenn ich früh zu Abend esse und nach fünf keinen Kaffee mehr trinke. Rauchen schadet, das weiß ich, und ich habe tatsächlich vor einem Jahr aufgehört. Bevor ich morgens aus dem Haus gehe, frühstücke ich jetzt immer in Ruhe. In Bologna ist es leicht, zu Fuß zu gehen: Unter den Arkaden kommt man auch bei Regen trocken voran. Ich muss nur die Zeit dafür finden. Das ist nicht immer leicht, aber es lohnt sich."
             }
           }
         },
@@ -1837,11 +1836,11 @@
             "it-grammar:b1-if-clauses-real"
           ],
           "text": {
-            "title": "Un progetto in Puglia",
-            "body": "Io e mio fratello vogliamo aprire un piccolo albergo in Puglia, nella vecchia casa dei nonni. Se troviamo i soldi, cominciamo i lavori a settembre. Prima che arrivino i primi ospiti, però, dobbiamo rifare il tetto e i bagni. Mio fratello continuerà a lavorare in banca ancora un anno, affinché la banca ci dia un prestito. Benché sia un progetto difficile, siamo pronti a tutto. Accetteremo anche cani e gatti, a patto che non rompano i mobili! Se tutto va bene, apriremo la prossima estate.",
+            "title": "Un albergo in campagna",
+            "body": "Io e mio fratello vogliamo aprire un piccolo albergo in campagna, nella vecchia casa dei nonni. Se troviamo i soldi, cominciamo i lavori a settembre. Prima che arrivino i primi ospiti, però, dobbiamo riparare il tetto e i bagni. Mio fratello continuerà a lavorare in banca ancora un anno, affinché la banca ci dia un prestito. Benché non sia facile, siamo pronti a tutto. Prenderemo anche cani e gatti, purché non rompano i mobili! Se tutto va bene, apriremo la prossima estate.",
             "translation": {
-              "en": "My brother and I want to open a small hotel in Puglia, in our grandparents' old house. If we find the money, we'll start the work in September. Before the first guests arrive, though, we have to redo the roof and the bathrooms. My brother will keep working at the bank for another year, so that the bank will give us a loan. Although it's a difficult project, we're ready for anything. We'll even take cats and dogs, as long as they don't break the furniture! If all goes well, we'll open next summer.",
-              "de": "Mein Bruder und ich wollen ein kleines Hotel in Apulien eröffnen, im alten Haus unserer Großeltern. Wenn wir das Geld finden, fangen wir im September mit den Arbeiten an. Bevor die ersten Gäste kommen, müssen wir aber das Dach und die Bäder erneuern. Mein Bruder wird noch ein Jahr bei der Bank arbeiten, damit die Bank uns einen Kredit gibt. Obwohl es ein schwieriges Vorhaben ist, sind wir zu allem bereit. Wir nehmen sogar Hunde und Katzen auf, vorausgesetzt, sie machen die Möbel nicht kaputt! Wenn alles gut geht, eröffnen wir nächsten Sommer."
+              "en": "My brother and I want to open a small hotel in the countryside, in our grandparents' old house. If we find the money, we'll start the work in September. Before the first guests arrive, though, we have to repair the roof and the bathrooms. My brother will keep working at the bank for another year, so that the bank will give us a loan. Although it won't be easy, we're ready for anything. We'll even take cats and dogs, as long as they don't break the furniture! If all goes well, we'll open next summer.",
+              "de": "Mein Bruder und ich wollen ein kleines Hotel auf dem Land eröffnen, im alten Haus unserer Großeltern. Wenn wir das Geld finden, fangen wir im September mit den Arbeiten an. Bevor die ersten Gäste kommen, müssen wir aber das Dach und die Bäder reparieren. Mein Bruder wird noch ein Jahr bei der Bank arbeiten, damit die Bank uns einen Kredit gibt. Obwohl es nicht leicht ist, sind wir zu allem bereit. Wir nehmen sogar Hunde und Katzen auf, vorausgesetzt, sie machen die Möbel nicht kaputt! Wenn alles gut geht, eröffnen wir nächsten Sommer."
             }
           }
         },
@@ -1862,10 +1861,10 @@
           ],
           "text": {
             "title": "Ma dov'è Laura?",
-            "body": "Sono le nove e Laura non è ancora arrivata alla stazione di Bologna. Il suo treno doveva arrivare alle otto e mezza. Penso che abbia perso il treno, o forse si sarà addormentata. Le ho scritto tre messaggi, ma non ha risposto: avrà dimenticato il telefono a casa. Ho paura che le sia successo qualcosa. Finalmente arriva un messaggio: «Scusa! Il treno è stato fermo un'ora per un problema. Quando avrai letto questo messaggio, sarò già arrivata!». Mi sembra che abbia ragione: infatti la vedo sul binario!",
+            "body": "Sono le nove e Laura non è ancora arrivata alla stazione di Bologna. Il suo treno doveva arrivare alle otto e mezza. Penso che abbia perso il treno, o forse si sarà addormentata. Le ho scritto tre messaggi, ma non ha risposto: avrà dimenticato il telefono a casa. Ho paura che le sia successo qualcosa. Finalmente arriva un messaggio: «Scusa! Il treno è stato fermo mezz'ora per un problema. Quando avrai letto questo messaggio, sarò già arrivata!». Ha ragione: infatti la vedo già sul binario!",
             "translation": {
-              "en": "It's nine o'clock and Laura still hasn't arrived at Bologna station. Her train was due at half past eight. I think she's missed the train, or maybe she's fallen asleep. I've written her three messages, but she hasn't answered: she must have left her phone at home. I'm afraid something has happened to her. At last a message comes: “Sorry! The train was stuck for an hour because of a problem. By the time you've read this message, I'll already be there!” Looks like she's right: in fact, I can see her on the platform!",
-              "de": "Es ist neun Uhr, und Laura ist immer noch nicht am Bahnhof von Bologna angekommen. Ihr Zug sollte um halb neun ankommen. Ich glaube, sie hat den Zug verpasst, oder vielleicht ist sie eingeschlafen. Ich habe ihr drei Nachrichten geschrieben, aber sie hat nicht geantwortet: Sie wird ihr Handy zu Hause vergessen haben. Ich habe Angst, dass ihr etwas passiert ist. Endlich kommt eine Nachricht: „Entschuldige! Der Zug stand eine Stunde wegen eines Problems. Wenn du diese Nachricht gelesen hast, bin ich schon da!“ Es scheint, sie hat recht: Tatsächlich, ich sehe sie auf dem Bahnsteig!"
+              "en": "It's nine o'clock and Laura still hasn't arrived at Bologna station. Her train was due at half past eight. I think she's missed the train, or maybe she's fallen asleep. I've written her three messages, but she hasn't answered: she must have left her phone at home. I'm afraid something has happened to her. At last a message comes: “Sorry! The train was stuck for half an hour because of a problem. By the time you've read this message, I'll already be there!” She's right: I can already see her on the platform!",
+              "de": "Es ist neun Uhr, und Laura ist immer noch nicht am Bahnhof von Bologna angekommen. Ihr Zug sollte um halb neun ankommen. Ich glaube, sie hat den Zug verpasst, oder vielleicht ist sie eingeschlafen. Ich habe ihr drei Nachrichten geschrieben, aber sie hat nicht geantwortet: Sie wird ihr Handy zu Hause vergessen haben. Ich habe Angst, dass ihr etwas passiert ist. Endlich kommt eine Nachricht: „Entschuldige! Der Zug stand wegen eines Problems eine halbe Stunde. Wenn du diese Nachricht gelesen hast, bin ich schon da!“ Sie hat recht: Da sehe ich sie schon auf dem Bahnsteig!"
             }
           }
         },
@@ -1913,7 +1912,7 @@
             "body": "Stamattina stavo uscendo di casa quando mi sono accorto che non avevo le chiavi. Le ho cercate per dieci minuti: erano nella giacca. Poi, correndo verso la fermata, sono caduto e mi sono fatto male a un ginocchio. A Roma l'autobus non arriva mai in orario, ma stamattina era puntuale e stava per partire: per fortuna l'autista mi ha aspettato. In ufficio il capo se l'è presa perché ero in ritardo. Alle sei non ce la facevo più e me ne sono andato a casa. Sbagliando s'impara, dicono: da domani lascio le chiavi vicino alla porta!",
             "translation": {
               "en": "This morning I was just leaving the house when I realised I didn't have my keys. I looked for them for ten minutes: they were in my jacket. Then, running towards the stop, I fell and hurt my knee. In Rome the bus is never on time, but this morning it was punctual and about to leave: luckily the driver waited for me. At the office my boss got annoyed because I was late. By six I couldn't take any more and went home. You learn from your mistakes, they say: from tomorrow I'll leave my keys by the door!",
-              "de": "Heute Morgen wollte ich gerade aus dem Haus gehen, als ich merkte, dass ich meine Schlüssel nicht hatte. Ich habe sie zehn Minuten lang gesucht: Sie waren in der Jacke. Dann bin ich auf dem Weg zur Haltestelle hingefallen und habe mir das Knie verletzt. In Rom kommt der Bus nie pünktlich, aber heute Morgen war er pünktlich und wollte gerade abfahren: Zum Glück hat der Fahrer auf mich gewartet. Im Büro hat sich der Chef geärgert, weil ich zu spät war. Um sechs konnte ich nicht mehr und bin nach Hause gegangen. Aus Fehlern lernt man, sagt man: Ab morgen lege ich die Schlüssel neben die Tür!"
+              "de": "Heute Morgen wollte ich gerade aus dem Haus gehen, als ich merkte, dass ich meine Schlüssel nicht hatte. Ich habe sie zehn Minuten lang gesucht: Sie waren in der Jacke. Dann bin ich, als ich zur Haltestelle rannte, hingefallen und habe mir das Knie verletzt. In Rom kommt der Bus nie pünktlich, aber heute Morgen war er ausnahmsweise pünktlich und wollte gerade abfahren: Zum Glück hat der Fahrer auf mich gewartet. Im Büro hat sich der Chef geärgert, weil ich zu spät war. Um sechs konnte ich nicht mehr und bin nach Hause gegangen. Aus Fehlern lernt man, sagt man: Ab morgen lege ich die Schlüssel neben die Tür!"
             }
           }
         },
@@ -1935,7 +1934,7 @@
           ],
           "text": {
             "title": "Se avessi una casa in Toscana",
-            "body": "Se avessi più tempo e più soldi, andrei a vivere in campagna, in Toscana. Comprerei una vecchia casa di pietra con un grande giardino, e lì farei crescere pomodori e alberi da frutta. Mio marito dice che parlo come se fossi nata in campagna, ma io non ho mai avuto neanche una pianta! Forse ha ragione. Magari fosse così semplice! Se da giovane avessi saputo quanto amo la natura, avrei scelto un altro lavoro. Per ora vivo a Milano, lavoro in ufficio e sogno la Toscana.",
+            "body": "Se avessi più tempo e più soldi, andrei a vivere in campagna, in Toscana. Comprerei una vecchia casa di pietra con un grande giardino, e lì farei crescere pomodori e alberi da frutto. Mio marito dice che parlo come se fossi nata in campagna, ma io non ho mai avuto neanche una pianta! Forse ha ragione. Magari fosse così semplice! Se da giovane avessi saputo quanto amo la natura, avrei scelto un altro lavoro. Per ora vivo a Milano, lavoro in ufficio e sogno la Toscana.",
             "translation": {
               "en": "If I had more time and more money, I'd go and live in the country, in Tuscany. I'd buy an old stone house with a big garden, and there I'd grow tomatoes and fruit trees. My husband says I talk as if I'd been born in the country, but I've never even had a pot plant! Maybe he's right. If only it were that simple! If I'd known when I was young how much I love nature, I'd have chosen a different job. For now I live in Milan, work in an office and dream of Tuscany.",
               "de": "Wenn ich mehr Zeit und mehr Geld hätte, würde ich aufs Land ziehen, in die Toskana. Ich würde ein altes Steinhaus mit einem großen Garten kaufen und dort Tomaten und Obstbäume ziehen. Mein Mann sagt, ich rede, als ob ich auf dem Land geboren wäre, aber ich hatte noch nie auch nur eine Zimmerpflanze! Vielleicht hat er recht. Wenn es doch nur so einfach wäre! Hätte ich als junge Frau gewusst, wie sehr ich die Natur liebe, hätte ich einen anderen Beruf gewählt. Im Moment wohne ich in Mailand, arbeite im Büro und träume von der Toskana."
@@ -1986,7 +1985,7 @@
             "body": "Ieri sera alla radio hanno detto che oggi i treni non avrebbero viaggiato per uno sciopero. Allora ho chiamato il mio capo e gli ho chiesto se potevo lavorare da casa. Mi ha risposto che non c'era problema, ma che dovevo essere al computer alle nove. La mia vicina, che lavora all'aeroporto di Milano, mi ha detto che anche lì ci sarebbero stati problemi. Stamattina, però, il giornale scrive che lo sciopero è stato annullato. Il capo mi ha appena scritto: dice che mi aspetta in ufficio e mi chiede di non arrivare tardi!",
             "translation": {
               "en": "Last night on the radio they said there would be no trains today because of a strike. So I called my boss and asked him if I could work from home. He answered that it was no problem, but that I had to be at my computer at nine. My neighbour, who works at Milan airport, told me there would be problems there too. This morning, though, the paper says the strike has been called off. My boss has just written to me: he says he's expecting me at the office and asks me not to be late!",
-              "de": "Gestern Abend hieß es im Radio, dass heute wegen eines Streiks keine Züge fahren würden. Also habe ich meinen Chef angerufen und ihn gefragt, ob ich von zu Hause arbeiten könnte. Er hat geantwortet, das sei kein Problem, aber ich müsse um neun am Computer sein. Meine Nachbarin, die am Mailänder Flughafen arbeitet, hat mir gesagt, dass es auch dort Probleme geben würde. Heute Morgen schreibt die Zeitung aber, dass der Streik abgesagt worden ist. Mein Chef hat mir gerade geschrieben: Er sagt, er erwartet mich im Büro, und bittet mich, nicht zu spät zu kommen!"
+              "de": "Gestern Abend hieß es im Radio, dass heute wegen eines Streiks keine Züge fahren würden. Also habe ich meinen Chef angerufen und ihn gefragt, ob ich von zu Hause aus arbeiten könne. Er hat geantwortet, das sei kein Problem, aber ich müsse um neun am Computer sein. Meine Nachbarin, die am Mailänder Flughafen arbeitet, hat mir gesagt, dass es auch dort Probleme geben würde. Heute Morgen schreibt die Zeitung aber, dass der Streik abgesagt worden ist. Mein Chef hat mir gerade geschrieben: Er sagt, er erwartet mich im Büro, und bittet mich, nicht zu spät zu kommen!"
             }
           }
         },
@@ -2007,7 +2006,7 @@
           ],
           "text": {
             "title": "Il Colosseo",
-            "body": "Il Colosseo, il monumento più famoso di Roma, fu costruito quasi venti secoli fa. Ogni anno viene visitato da milioni di turisti. Qui si organizzavano giochi e spettacoli per il popolo, e ancora oggi si vedono i corridoi dove aspettavano gli animali. Per molti secoli il Colosseo fu usato come cava: molte delle sue pietre sono state usate per costruire chiese e palazzi. Oggi è protetto, e i lavori non finiscono mai. Un consiglio: i biglietti vanno comprati prima, perché in estate si vendono in pochi minuti.",
+            "body": "Il Colosseo, il monumento più famoso di Roma, fu costruito quasi venti secoli fa. Ogni anno viene visitato da milioni di turisti. Qui si organizzavano giochi e spettacoli per il popolo, e ancora oggi si vedono i corridoi dove aspettavano gli animali. Per molti secoli il Colosseo fu usato come cava: molte delle sue pietre furono usate per costruire chiese e palazzi. Oggi è protetto, e i lavori non finiscono mai. Un consiglio: i biglietti vanno comprati prima, perché in estate si vendono in pochi minuti.",
             "translation": {
               "en": "The Colosseum, the most famous monument in Rome, was built almost twenty centuries ago. Every year it's visited by millions of tourists. Games and shows for the people were held here, and you can still see the corridors where the animals waited. For many centuries the Colosseum was used as a quarry: many of its stones were used to build churches and palaces. Today it is protected, and the work on it never ends. A tip: tickets have to be bought in advance, because in summer they sell out in a few minutes.",
               "de": "Das Kolosseum, das berühmteste Denkmal Roms, wurde vor fast zwanzig Jahrhunderten erbaut. Jedes Jahr wird es von Millionen Touristen besucht. Hier wurden Spiele und Vorführungen für das Volk veranstaltet, und noch heute sieht man die Gänge, in denen die Tiere warteten. Viele Jahrhunderte lang wurde das Kolosseum als Steinbruch benutzt: Viele seiner Steine wurden für den Bau von Kirchen und Palästen verwendet. Heute steht es unter Schutz, und die Arbeiten hören nie auf. Ein Tipp: Die Karten muss man vorher kaufen, denn im Sommer sind sie in wenigen Minuten ausverkauft."
@@ -2031,10 +2030,10 @@
           ],
           "text": {
             "title": "Il trasloco",
-            "body": "Fra un mese ci trasferiamo in un appartamento più grande a Torino, e c'è ancora tanto da fare. Ieri ho fatto venire un elettricista: ci ha messo quattro ore, ma adesso la luce funziona in ogni stanza. Domani faccio dipingere le pareti della camera dei bambini. Per il trasloco ci vogliono un camion e almeno quattro persone. Mio marito pensava di farcela da solo con suo fratello, ma poi ha capito che era impossibile. Le scatole? Ne abbiamo già riempite trenta, e non ne posso più!",
+            "body": "Fra un mese ci trasferiamo in un appartamento più grande a Torino, e c'è ancora tanto da fare. Ieri ho fatto venire un elettricista: ci ha messo quattro ore, ma adesso la luce funziona in ogni stanza. Domani faccio dipingere le pareti della camera dei bambini. Per il trasloco ci vogliono un camion e almeno quattro persone. Mio marito pensava di farcela solo con suo fratello, ma poi ha capito che era impossibile. Le scatole? Ne abbiamo già riempite trenta, e non ne posso più!",
             "translation": {
-              "en": "In a month we're moving to a bigger flat in Turin, and there's still so much to do. Yesterday I had an electrician come: it took him four hours, but now the lights work in every room. Tomorrow I'm having the walls of the children's room painted. For the move you need a lorry and at least four people. My husband thought he could manage on his own with his brother, but then he realised it was impossible. The boxes? We've already filled thirty, and I've had enough!",
-              "de": "In einem Monat ziehen wir in eine größere Wohnung in Turin, und es gibt noch so viel zu tun. Gestern habe ich einen Elektriker kommen lassen: Er hat vier Stunden gebraucht, aber jetzt funktioniert das Licht in allen Zimmern. Morgen lasse ich die Wände im Kinderzimmer streichen. Für den Umzug braucht man einen Lastwagen und mindestens vier Leute. Mein Mann dachte, er schafft es allein mit seinem Bruder, aber dann hat er eingesehen, dass das unmöglich ist. Die Kisten? Dreißig haben wir schon gepackt, und ich kann nicht mehr!"
+              "en": "In a month we're moving to a bigger flat in Turin, and there's still so much to do. Yesterday I had an electrician come: it took him four hours, but now the lights work in every room. Tomorrow I'm having the walls of the children's room painted. For the move you need a lorry and at least four people. My husband thought he could manage with just his brother, but then he realised it was impossible. The boxes? We've already filled thirty, and I've had enough!",
+              "de": "In einem Monat ziehen wir in eine größere Wohnung in Turin, und es gibt noch so viel zu tun. Gestern habe ich einen Elektriker kommen lassen: Er hat vier Stunden gebraucht, aber jetzt funktioniert das Licht in allen Zimmern. Morgen lasse ich die Wände im Kinderzimmer streichen. Für den Umzug braucht man einen Lastwagen und mindestens vier Leute. Mein Mann dachte, er schafft es nur mit seinem Bruder, aber dann hat er eingesehen, dass das unmöglich ist. Die Kisten? Dreißig haben wir schon gepackt, und ich kann nicht mehr!"
             }
           }
         },
@@ -2057,7 +2056,7 @@
             "body": "Chi cerca casa a Bologna sa quanto è difficile: gli affitti sono alti e ci sono più studenti che stanze. La ragazza con la quale vivo adesso si sposa a giugno, quindi devo trovare un altro appartamento. Quello che mi serve è semplice: una camera con molta luce, una cucina in cui si possa cucinare e una zona tranquilla. Ieri ne ho visto uno bellissimo, il cui proprietario era molto gentile. Ciò che non mi piaceva era il prezzo: ottocento euro al mese! Chi conosce qualcuno che affitta una stanza, mi scriva!",
             "translation": {
               "en": "Anyone who's looking for a place in Bologna knows how hard it is: rents are high and there are more students than rooms. The girl I live with now is getting married in June, so I have to find another flat. What I need is simple: a room with lots of light, a kitchen you can actually cook in and a quiet area. Yesterday I saw a beautiful one, whose owner was very nice. What I didn't like was the price: eight hundred euros a month! If you know someone who rents out a room, write to me!",
-              "de": "Wer in Bologna eine Wohnung sucht, weiß, wie schwierig das ist: Die Mieten sind hoch, und es gibt mehr Studenten als Zimmer. Die junge Frau, mit der ich jetzt zusammenwohne, heiratet im Juni, also muss ich eine andere Wohnung finden. Was ich brauche, ist einfach: ein Zimmer mit viel Licht, eine Küche, in der man kochen kann, und eine ruhige Gegend. Gestern habe ich eine wunderschöne gesehen, deren Vermieter sehr freundlich war. Was mir nicht gefiel, war der Preis: achthundert Euro im Monat! Wer jemanden kennt, der ein Zimmer vermietet, schreibe mir!"
+              "de": "Wer in Bologna eine Wohnung sucht, weiß, wie schwierig das ist: Die Mieten sind hoch, und es gibt mehr Studenten als Zimmer. Die junge Frau, mit der ich jetzt zusammenwohne, heiratet im Juni, also muss ich eine andere Wohnung finden. Was ich brauche, ist einfach: ein Zimmer mit viel Licht, eine Küche, in der man kochen kann, und eine ruhige Gegend. Gestern habe ich eine wunderschöne gesehen, deren Vermieter sehr freundlich war. Was mir nicht gefiel, war der Preis: achthundert Euro im Monat! Wer jemanden kennt, der ein Zimmer vermietet, soll mir bitte schreiben!"
             }
           }
         },
@@ -2103,7 +2102,7 @@
             "body": "Molti dicono che a Roma andare in bicicletta sia impossibile. In realtà, negli ultimi anni le piste ciclabili sono aumentate. Comunque il traffico resta un problema serio, e infatti chi va in bici rischia ogni giorno. Il comune ha promesso nuove piste; tuttavia i lavori vanno avanti lentamente. Alcuni pensano che le macchine debbano restare fuori dal centro. Altri, invece, dicono che i negozi perderebbero clienti. Io non sono d'accordo: anzi, credo che con meno traffico la gente passeggerebbe e comprerebbe di più. Quindi, perché non provare?",
             "translation": {
               "en": "Lots of people say that cycling in Rome is impossible. In fact, in recent years the cycle lanes have increased. Still, traffic remains a serious problem, and indeed anyone who cycles takes a risk every day. The city council has promised new lanes; however, the work is going slowly. Some people think cars should stay out of the centre. Others, on the other hand, say the shops would lose customers. I don't agree: on the contrary, I think that with less traffic people would walk around and shop more. So why not give it a try?",
-              "de": "Viele sagen, in Rom Rad zu fahren sei unmöglich. Tatsächlich sind in den letzten Jahren die Radwege mehr geworden. Trotzdem bleibt der Verkehr ein ernstes Problem, und wer Rad fährt, geht tatsächlich jeden Tag ein Risiko ein. Die Stadt hat neue Radwege versprochen; die Arbeiten kommen jedoch nur langsam voran. Manche meinen, die Autos sollten draußen vor der Innenstadt bleiben. Andere dagegen sagen, die Geschäfte würden Kunden verlieren. Ich bin nicht einverstanden: Im Gegenteil, ich glaube, mit weniger Verkehr würden die Leute mehr spazieren gehen und mehr einkaufen. Also, warum es nicht versuchen?"
+              "de": "Viele sagen, in Rom Rad zu fahren sei unmöglich. In Wirklichkeit sind in den letzten Jahren mehr Radwege entstanden. Trotzdem bleibt der Verkehr ein ernstes Problem, und wer Rad fährt, geht ja auch jeden Tag ein Risiko ein. Die Stadt hat neue Radwege versprochen; die Arbeiten kommen jedoch nur langsam voran. Manche meinen, die Autos sollten aus der Innenstadt herausbleiben. Andere dagegen sagen, die Geschäfte würden Kunden verlieren. Ich bin nicht einverstanden: Im Gegenteil, ich glaube, mit weniger Verkehr würden die Leute mehr spazieren gehen und mehr einkaufen. Also, warum es nicht versuchen?"
             }
           }
         }
@@ -2116,12 +2115,32 @@
     }
   },
   "skip": [
+    "alice",
+    "averla",
+    "bianca",
+    "bisogna",
+    "carolino",
+    "carter",
+    "cerco",
+    "el",
+    "farla",
+    "fiori",
     "incazzare",
+    "ione",
+    "marco",
+    "martin",
     "negro",
     "prostituta",
+    "red",
+    "roma",
     "sbirro",
+    "sottotitolare",
+    "sottotitolo",
+    "stammi",
+    "starare",
     "stuprare",
     "troia",
+    "una",
     "violentare"
   ]
 }
