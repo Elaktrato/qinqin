@@ -51,8 +51,8 @@ travel courses' phrases and reviewed by agents acting as native-speaker teachers
 
 ## The bundled courses
 
-qinqin ships eleven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`, `it-course`):
+qinqin ships twelve courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`, `it-course`, `fr-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -110,6 +110,14 @@ qinqin ships eleven courses, installed with the other bundled packs (`zh-course`
   English and in German, and a German interface opens the German grammar lessons (`it-grammar-de`) when they are
   installed. Every unit of ≈ A1–B1 has a reading text, set in Italy. It was reviewed by agents acting as
   native-speaker teachers of Italian, not yet by a person.
+- **French (≈ A1–B1), a first draft:** the standard French of France (*tu* and *vous*); Belgian, Swiss and Quebec
+  words are mentioned, not taught. A start section "Sounds and spelling": a welcome note on the French of France,
+  then the vowels, the nasal vowels, silent letters and accents, r, c and g, liaison and elision, rhythm and
+  intonation (the pronunciation lessons of the French grammar, each sound in IPA), first phrases (greetings, *tu* and
+  *vous*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (15) and ≈ B1 (14), each with its
+  themes and the French grammar lessons (`fr-grammar-de` in a German interface). The words come from `fr-levels`
+  (estimated levels, not the official DELF or DALF levels). The reading texts are not written yet: their places hold
+  a placeholder, and the course is not yet reviewed.
 - **Malay (≈ A1–B1):** the Malay of Malaysia (Bahasa Melayu, Rumi spelling), not Indonesian. A start section
   "Sounds and spelling": what Malay is and where it is spoken, the letters, the two e sounds and stress, ng and ny,
   the final k and spelling (the sounds lessons of the Malay grammar, in IPA), then greetings, please and thank you,

@@ -18,6 +18,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   maison, l'eau (f.), l'arbre (m.), le hibou), never IPA. A new history covers it.
 - The server's Starter sets gain `starter-fr` (150 words of the French of France, each naming its `fr-words` key, with
   an English and a German review gloss).
+- **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
+  `deck-packs/` (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and
+  politeness, getting around, false friends for English and for German speakers), each word an `fr-words` entry key
+  (`<word>|<part of speech>[|n]`) with its `form` and no `reading`, as `it-decks` has them. No change to the routes or
+  the format.
+- **A bundled `fr-course`**: the course list (`GET /api/courses`) can now hold a French course, with a start section
+  whose units open `fr-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `fr-levels`, `grammarLanguages`
+  naming `fr-grammar-de` and a `skip` list of 10 forms. The course format and the answers are unchanged.
+- **`topics/`** (`README.md`): French labels (`labels/fr.json`, once the agents have labelled `scripts/topics/fr`) are
+  keyed to `fr-words` entries like the Italian ones and carry no reading; the course fill reads them for a French
+  course.
 
 ## Italian theme decks, course and topic labels (contract 326)
 

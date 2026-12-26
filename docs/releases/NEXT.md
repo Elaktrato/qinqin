@@ -104,6 +104,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   start; passé simple, conditionnel and subjonctif to switch on). The word page names the French tenses (passé simple,
   futur simple, subjonctif imparfait), the participe passé and the participe présent. The word lists were reviewed by
   agents acting as native teachers; no person has reviewed them yet.
+- **French theme decks and course (draft; this line is rewritten when the course texts and reviews are done).** A
+  French workspace gets eight decks under Ready-made decks, in the French of France: survival words and phrases
+  (*bonjour*, *excusez-moi*, *de rien*), numbers and time (*soixante-dix*, *quatre-vingts*), family, food, the café
+  and the restaurant (*un crème*, *l'addition*, *une carafe d'eau*), tu, vous and politeness (*tutoyer*, *la bise*),
+  getting around (*composter*, *le quai*, *le péage*), and false friends for English speakers (*librairie*,
+  *actuellement*, *location*) and for German speakers (*gymnase*, *blouse*, *recette*). The Course page has a French
+  course from the first sounds to ≈ B1: a start section on sounds and spelling with first phrases and numbers, then
+  ≈ A1 (11 units), ≈ A2 (15) and ≈ B1 (14), with the German grammar lessons in a German interface. Drafted by an AI
+  model.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

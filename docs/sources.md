@@ -716,6 +716,19 @@ unverified facts marked unverified) must stay the same in both places.
   points name `it-grammar` and, for a German interface, `it-grammar-de`. An AI model wrote it; it was **reviewed by
   two agents acting as native-speaker teachers of Italian and an adjudicator, and it is not yet reviewed by a person**
   (`REVIEW.md`); errors are possible.
+- **French course (the French of France, ≈ A1–B1)** (`fr-course`, type `course`; bundled): the course skeleton (a
+  start section "Sounds and spelling" that opens the ten `fr-grammar` pronunciation lessons, with first phrases and
+  numbers; sections ≈ A1–B1, units, themes, the placement of the `fr-grammar` lessons, checkpoints) and the start
+  section's notes and checks, **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin
+  contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/fr-course` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook, DELF or DALF
+  material or a published list. The pack contains **no level-list words** for its units: each server fills them from
+  its installed `fr-levels` (estimated levels, CC BY-SA 4.0, "French" below), the French topic labels once they exist
+  and `fr-frequency`. Its `skip` list names the written forms of 10 words the fill leaves out (vulgar and offensive
+  words and English subtitle noise of ≈ B1); that is the project's choice, not a copy of the list. The grammar points
+  name `fr-grammar` and, for a German interface, `fr-grammar-de`. **A first draft**: the reading texts of ≈ A1–B1 are
+  placeholders, and an AI model wrote the rest; it is **not yet reviewed by agents acting as teachers, nor by a
+  person** (`REVIEW.md`).
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
