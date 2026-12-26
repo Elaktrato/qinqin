@@ -14,7 +14,7 @@ format: `docs/contracts/courses/README.md`).
 - Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
   https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
-- Review: reviewed by agents acting as native-speaker teachers of French (two rounds), not yet by a person
+- Review: reviewed by agents acting as native-speaker teachers of French (three rounds), not yet by a person
   (`REVIEW.md`). `humanReviewed` is false.
 
 ## What the pack holds, and what it does not
