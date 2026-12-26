@@ -24,9 +24,9 @@ native-speaker teachers of Italian, not yet by a person** (`humanReviewed: false
 
 `it-labeller` (Florence) suggested the topics; `it-teacher-1` (Bologna, strict about standard Italian and register) and
 `it-teacher-2` (Milan, teaching German- and English-speaking adults) reviewed every word independently; `it-adjudicator`
-decided the 71 words where they differed (`scripts/topics/reviewers.json`). All were run by hand with `--answers <dir>`
-(`claude -p` cannot run here). Result: 2,542 labels confirmed by both teachers, 49 changed by both alike, 71
-adjudicated.
+decided the 72 words where they differed (`scripts/topics/reviewers.json`). All were run by hand with `--answers <dir>`
+(`claude -p` cannot run here). Result: 2,541 labels confirmed by both teachers, 49 changed by both alike, 72
+adjudicated (counted after the data-2026-12-25.2 build below).
 
 ## What the review caught
 
@@ -53,6 +53,6 @@ adjudicated.
 
 ## The build of data-2026-12-25.2
 
-The Italian packs of release data-2026-12-25.2 (the meaning fixes of the Starter, deck and course reviews) move one word
+The Italian packs of release data-2026-12-25.2 (every meaning fix of `gloss-overrides-it.tsv`) move one word
 of ≈ B1: *casino* came in and *umiliare* left (`prune it`, `plan it`). *casino* was labelled, reviewed and adjudicated as
 the others were (batch 19: qualities, the mess; the gambling house is *casinò*). `rekey it` moved no key.

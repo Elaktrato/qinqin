@@ -871,7 +871,7 @@ with English or German meanings. Its Wiktionary packs (`it-words`, `it-forms`, `
 `dewiktionary-it-de`) are built by `server/tools/romancepacks` with `--language it` (settings in `lang_it.go`: table
 cells keep a written stress mark only on the last letter, as Italian spelling does, plus è, dà, sé and the other
 accented one-syllable words; verb tables name their auxiliary, avere or essere; the articulated prepositions such as
-dell' and nella are contractions); six of the eight Italian remote packs are pinned on the `data-2026-12-25.2` release (with the meaning fixes of the Starter, deck and course reviews), the two Tatoeba sentence packs on `data-2026-12-25`. The frequency list `it-frequency` and the estimated levels
+dell' and nella are contractions); six of the eight Italian remote packs are pinned on the `data-2026-12-25.2` release (with every meaning fix of `gloss-overrides-it.tsv`), the two Tatoeba sentence packs on `data-2026-12-25`. The frequency list `it-frequency` and the estimated levels
 `it-levels` come from `server/tools/ptfrequency --language it` (FrequencyWords, with the accents subtitles drop put
 back: perche is perché). Example sentences: `it-sentences-tatoeba-en` and `it-sentences-tatoeba-de` from Tatoeba (CC BY
 2.0 FR), filed under the `it-words` entries by `server/tools/tatoeba italian` (an elided word keeps its apostrophe:

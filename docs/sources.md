@@ -931,7 +931,8 @@ under Practice.
 `apps/web/src/lib/features/practice/grammarData/it.json` (bundled in the web app, loaded when a drill needs it) is the
 data of the Italian grammar drills (standard Italian): the tenses and person cues of the verb drill (io ___, tu ___ …
 loro ___) and the words the drills leave out; `italianArticles.ts` beside it holds the articles of the gender and plural
-drills, which follow the noun's first sound (il, lo, l'; i, gli; la, l', le). The **project chose and wrote them** (CC
+drills, which follow the noun's first sound (il, lo, l'; i, gli; la, l', le; un, uno, una, un' where both
+definite articles would be l'). The **project chose and wrote them** (CC
 BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); they hold no meaning, gender, plural or table of any dictionary:
 the drills read those at run time from the installed `it-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA
 4.0), which keep their own licence. **Reviewed by agents acting as native teachers of Italian, not yet by a person**
@@ -2180,8 +2181,9 @@ and senses labelled Tuscany, Northern, Southern, Switzerland and other regions a
 the norm. The Spanish rules apply: one language pair per dictionary pack (it→en or it→de), shared data in language-only
 `it-*` packs, every licence read again from the source's own page when the packs are built. The packs are built by
 `server/tools/romancepacks --language it` (shared with French), then the frequency, levels and Tatoeba sentence packs in
-the same `romance-packs` run. The eight packs are pinned on the `data-2026-12-25` release (romance-packs run
-51819819933, kaikki extracts and Tatoeba exports of 2026-12-25).
+the same `romance-packs` run. Six packs are pinned on the `data-2026-12-25.2` release (romance-packs run
+51871513457, kaikki extracts of 2026-12-26, with every meaning fix of `gloss-overrides-it.tsv`); the two Tatoeba sentence
+packs stay on `data-2026-12-25` (run 51819819933, Tatoeba exports of 2026-12-25).
 
 **Sources surveyed (2026-12-25)**
 
