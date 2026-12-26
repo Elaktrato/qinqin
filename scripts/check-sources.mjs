@@ -94,6 +94,8 @@ export const PROJECT_PACKS = [
 	'lt-grammar',
 	'it-grammar',
 	'it-grammar-de',
+	'it-decks',
+	'it-course',
 	'fr-grammar',
 	'fr-grammar-de',
 	'lt-decks',
@@ -747,7 +749,9 @@ export const ITALIAN_PACKS = {
 	'it-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
+	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'it-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */

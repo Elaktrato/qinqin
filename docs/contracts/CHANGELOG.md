@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Italian theme decks, course and topic labels (contract 325)
+
+- **A bundled deck pack, `it-decks`**: eight theme decks of standard Italian in the `decks-json` format of
+  `deck-packs/` (survival words and phrases, numbers and time, family, food, drink and the bar, forms of address,
+  getting around, false friends for English and for German speakers), each word an `it-words` entry key
+  (`<word>|<part of speech>[|n]`) with its `form` and no `reading`, as `es-decks` has them. No change to the routes or
+  the format.
+- **A bundled `it-course`**: the course list (`GET /api/courses`) can now hold an Italian course, with a start section
+  whose units open `it-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `it-levels`, a reading text
+  with English and German translations in every level unit, `grammarLanguages` naming `it-grammar-de` and a `skip`
+  list of 27 forms. The course format and the answers are unchanged; a client shows it as any other course.
+- **`topics/`** (`README.md`): Italian labels (`labels/it.json`) are keyed to `it-words` entries like the Spanish ones
+  and carry no reading; the course fill reads them for an Italian course.
+
 ## Italian grammar drills and Starter words (contract 324)
 
 - **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.

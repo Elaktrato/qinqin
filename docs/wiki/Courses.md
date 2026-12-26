@@ -51,8 +51,8 @@ travel courses' phrases and reviewed by agents acting as native-speaker teachers
 
 ## The bundled courses
 
-qinqin ships ten courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`):
+qinqin ships eleven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`, `it-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -99,6 +99,17 @@ qinqin ships ten courses, installed with the other bundled packs (`zh-course`, `
   frequency band). Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`es-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set
   in Spain. It was reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person.
+- **Italian (≈ A1–B1):** standard Italian as taught in Italy (*tu*, *Lei* and *voi*); regional words and forms are
+  mentioned, not taught. A start section "Sounds and spelling": a welcome note on standard Italian, stress and the
+  written accent, double consonants and the rolled r, c and g, ch and gh, h and qu, gli, gn, sc, s and z, linking and
+  melody (the pronunciation lessons of the Italian grammar, each sound written in IPA), then first phrases
+  (greetings, *tu*, *Lei* and *voi*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16) and
+  ≈ B1 (15). The words come from `it-levels` (estimated levels, not the official CILS, CELI or PLIDA levels) once
+  your server has it; the course leaves out 27 words (offensive words, names and subtitle noise of a frequency band,
+  and forms whose dictionary entry is another word, such as *roma*). Titles, explanations and translations are in
+  English and in German, and a German interface opens the German grammar lessons (`it-grammar-de`) when they are
+  installed. Every unit of ≈ A1–B1 has a reading text, set in Italy. It was reviewed by agents acting as
+  native-speaker teachers of Italian, not yet by a person.
 - **Malay (≈ A1–B1):** the Malay of Malaysia (Bahasa Melayu, Rumi spelling), not Indonesian. A start section
   "Sounds and spelling": what Malay is and where it is spoken, the letters, the two e sounds and stress, ng and ny,
   the final k and spelling (the sounds lessons of the Malay grammar, in IPA), then greetings, please and thank you,
@@ -140,7 +151,7 @@ qinqin ships ten courses, installed with the other bundled packs (`zh-course`, `
   native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Italian, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY-SA 4.0) and
