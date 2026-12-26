@@ -24,7 +24,8 @@ German speakers (32).
 - A learner sees a word's pronunciation (the IPA of Italy) and meanings from the installed packs: `it-words`,
   `enwiktionary-it-en` and `dewiktionary-it-de` (Wiktionary contributors, CC BY-SA 4.0). The review named 69 deck words
   whose first meaning is not the one the deck teaches (cassa, coperto, corsa, binario, golf, box, casino …); the fixes
-  are lines of `server/tools/romancepacks/gloss-overrides-it.tsv`, which the next Italian data build applies.
+  are lines of `server/tools/romancepacks/gloss-overrides-it.tsv`, which the Italian packs of release
+  data-2026-12-25.2 apply.
   Wiktionary's text is never edited by hand.
 - Every word is a word of standard Italian: no deck holds a word `it-words` marks regional or old, nor another spelling
   (`go run ./tools/romancepacks decks` stops otherwise).

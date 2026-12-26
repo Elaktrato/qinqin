@@ -175,6 +175,16 @@ of the verb drill and the words the drills leave out) is chosen and written by t
 with the `NOTICE` beside it (rule i). It copies no meaning, gender, plural or table of Wiktionary or any other
 dictionary: the drills read those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0).
 Not yet reviewed by a person (`REVIEW-fr.md` beside it).
+
+### The Italian grammar drills' data: CC BY-SA 4.0
+
+The data of the Italian grammar drills (`apps/web/src/lib/features/practice/grammarData/it.json`: the tenses and person cues of the verb
+drill and the words the drills leave out; and the article rules in `italianArticles.ts`) is chosen and
+written by the project and is under CC BY-SA 4.0, with the `NOTICE` beside it (rule i). It copies no meaning, gender,
+plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed packs,
+which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native teachers of Italian, not yet by a
+person (`REVIEW-it.md` beside it).
+
 ### The Korean drills' data: CC BY-SA 4.0
 
 The data of the Korean drills (`apps/web/src/lib/features/practice/grammarData/ko.json`, #209: the particle frames and

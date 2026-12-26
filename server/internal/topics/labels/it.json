@@ -2676,7 +2676,6 @@
   {"key":"pianificare|verb","form":"pianificare","topics":["thinking","calendar"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"incantesimo|noun","form":"incantesimo","topics":["culture"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"territorio|noun","form":"territorio","topics":["geography"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
-  {"key":"umiliare|verb","form":"umiliare","topics":["feelings","relationships"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"dozzina|noun","form":"dozzina","topics":["numbers"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"friggere|verb","form":"friggere","topics":["food"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"godersi|verb","form":"godersi","topics":["feelings","hobbies"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
@@ -2692,6 +2691,7 @@
   {"key":"gradevole|adjective","form":"gradevole","topics":["qualities"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"bocciare|verb","form":"bocciare","topics":["school"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
   {"key":"radersi|verb","form":"radersi","topics":["routine","body"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
-  {"key":"dato|noun","form":"dato","topics":["science","technology"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]}
+  {"key":"dato|noun","form":"dato","topics":["science","technology"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["it-teacher-1","it-teacher-2"]},
+  {"key":"casino|noun","form":"casino","topics":["qualities"],"confidence":0.8,"basis":"agent","review":"adjudicated","by":["it-teacher-1","it-teacher-2","it-adjudicator"],"note":"colloquial noun for mess/chaos (a state); \"un casino di\" as a quantity is a figurative intensifier, not a numbers-unit word | core sense is mess/chaos/noise, a state; the quantity use \"un casino di\" is a colloquial intensifier taught as an idiom, not in a numbers unit"}
  ]
 }

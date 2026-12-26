@@ -84,8 +84,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   level unit with a reading text set in Italy (Bologna, Turin, Naples, the Dolomites …) in English and German, and the
   German grammar lessons in a German interface. Its words come from the Italian level list, grouped by topic with the
   new Italian topic labels. Drafted by an AI model and reviewed by agents acting as native teachers of Italian; no
-  person has reviewed them yet. Some cards still show a misleading first meaning (*cassa* "case" before "till")
-  until the next Italian dictionary update, which fixes them.
+  person has reviewed them yet. An update of the Italian dictionary puts the meaning a learner needs first on several
+  hundred words (*cassa* "till" before "case", *penna* "pen" before "feather").
 - **Italian Starter words.** Starter mode now covers Italian: 150 everyday words with pictures, each starting as a
   picture with the word and its article (il gatto, lo zaino, l'acqua), so you learn the gender with the noun. Chosen and
   reviewed by agents acting as teachers of Italian.

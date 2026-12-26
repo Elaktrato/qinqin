@@ -872,7 +872,7 @@ with English or German meanings. Its Wiktionary packs (`it-words`, `it-forms`, `
 `dewiktionary-it-de`) are built by `server/tools/romancepacks` with `--language it` (settings in `lang_it.go`: table
 cells keep a written stress mark only on the last letter, as Italian spelling does, plus è, dà, sé and the other
 accented one-syllable words; verb tables name their auxiliary, avere or essere; the articulated prepositions such as
-dell' and nella are contractions); all eight Italian remote packs are pinned on the `data-2026-12-25` release. The frequency list `it-frequency` and the estimated levels
+dell' and nella are contractions); six of the eight Italian remote packs are pinned on the `data-2026-12-25.2` release (with every meaning fix of `gloss-overrides-it.tsv`), the two Tatoeba sentence packs on `data-2026-12-25`. The frequency list `it-frequency` and the estimated levels
 `it-levels` come from `server/tools/ptfrequency --language it` (FrequencyWords, with the accents subtitles drop put
 back: perche is perché). Example sentences: `it-sentences-tatoeba-en` and `it-sentences-tatoeba-de` from Tatoeba (CC BY
 2.0 FR), filed under the `it-words` entries by `server/tools/tatoeba italian` (an elided word keeps its apostrophe:
@@ -891,8 +891,8 @@ dell'acqua is dell' + acqua, ’ read as '; po' and the other truncated words ke
   `server/tools/romancepacks/theme-decks-it.json` and stops on a missing key, a regional or obsolete word or another
   spelling; the `romance-packs` workflow checks every key against the `it-words` it builds. Drafted by an AI model,
   then reviewed by agents acting as native-speaker teachers of Italian, not yet by a person (`REVIEW.md` of the pack);
-  their meaning fixes are lines of `server/tools/romancepacks/gloss-overrides-it.tsv`, which the next Italian data
-  build applies to the meaning packs. Like `es-decks`, the decks give words no level badge.
+  their meaning fixes are lines of `server/tools/romancepacks/gloss-overrides-it.tsv`, which the meaning packs of
+  release data-2026-12-25.2 apply. Like `es-decks`, the decks give words no level badge.
 
 **Building them** (maintainers): label a pull request `romance-packs-it` (or run the `romance-packs` workflow by hand
 with the language `it`). It works as for French (above), with the extracts named on

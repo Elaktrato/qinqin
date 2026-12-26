@@ -148,8 +148,8 @@ of these texts (*stare*, *allora*, *fra* in time, *soggiorno* "living room", *ca
 fixed in `server/tools/romancepacks/gloss-overrides-it.tsv`: 55 lines marked "course review" (English *presto* leads
 with "soon; early", in the German order, since the course uses both), 4 shared with the theme
 decks' review (*bagno*, *pranzo*, *stazione*, *ordinare*) and German *presto*, which the A1–B1 review already leads with
-„bald“; English *sentire* and *torta* already had a line from the Starter set. The pinned Italian packs do not have them
-yet: **the next Italian data build applies them**.
+„bald“; English *sentire* and *torta* already had a line from the Starter set. The Italian packs pinned on release
+data-2026-12-25.2 apply them.
 
 ## Follow-ups (outside this pack)
 
