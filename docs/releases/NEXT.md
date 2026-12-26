@@ -117,7 +117,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Some cards still show a misleading first meaning (*argent* "silver" before "money", *assiette* an archaic sense
   before "plate") until the next French dictionary update, which fixes them.
 - **French news feeds.** The Reader's suggested feeds now include French ones from France: RFI's Journal en
-  français facile (the day's news read slowly, with its transcript), then France 24 and franceinfo.
+  français facile (the day's news in simpler French), then France 24 and franceinfo.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

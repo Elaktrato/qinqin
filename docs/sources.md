@@ -3190,8 +3190,8 @@ them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). For
 
 ## Suggested news feeds (Reader)
 
-`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian and
-Portuguese news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian,
+Portuguese, Malay, Lithuanian, British English and French news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
 fetches a feed when the learner opens it, and an article becomes a book of that learner's library when they read it,
 as a web page import does (the book keeps the article's link and the feed's name). The articles belong to their
 publishers. Check the list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from
