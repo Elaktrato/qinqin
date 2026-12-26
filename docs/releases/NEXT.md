@@ -114,6 +114,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   v, vowel length, the British r, stress and weak forms) to about B1: 39 units with every A1–B1 grammar lesson and a
   short reading text in each, translated into German and Croatian. Reviewed by agents acting as teachers, not yet by
   a person.
+- **English in the Reader.** A contraction is read as its parts: *it's* is *it* and *'s*, *we'll* *we* and *'ll*,
+  *didn't* *did*, while one the dictionary has whole stays one (*don't*, *can't*, *o'clock*). The Reader suggests
+  English news feeds: BBC Learning English's 6 Minute English (B1–B2), then BBC News.
 - **English theme decks.** Ten ready-made English decks under Ready-made decks: survival words and phrases,
   numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs,
   British and American words, and false friends for German and for Croatian speakers (become is not bekommen,

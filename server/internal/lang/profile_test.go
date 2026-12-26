@@ -177,10 +177,13 @@ func TestItalianProfile(t *testing.T) {
 			t.Errorf("%s folding = %v", code, it.Folding)
 		}
 	}
-	if !ProfileOf("fr").Elision {
-		t.Error("fr: Elision = false")
+	// English cuts its contractions the other way (it + 's), but on the same switch (lookup.pieceBounds).
+	for _, code := range []string{"fr", "en"} {
+		if !ProfileOf(code).Elision {
+			t.Errorf("%s: Elision = false", code)
+		}
 	}
-	for _, code := range []string{"zh", "ja", "es", "de", "ko", "ru", "pt", "lt", "ms", "en", "xx"} {
+	for _, code := range []string{"zh", "ja", "es", "de", "ko", "ru", "pt", "lt", "ms", "xx"} {
 		if ProfileOf(code).Elision {
 			t.Errorf("%s: Elision = true", code)
 		}
