@@ -306,11 +306,8 @@ func TestItalianLabels(t *testing.T) {
 // the entry the fr-levels form resolves to), carry no reading and label whole words.
 func TestFrenchLabels(t *testing.T) {
 	f, err := topics.Load("fr")
-	if err != nil {
-		t.Fatalf("fr: %v", err)
-	}
-	if f == nil {
-		t.Skip("no French labels yet: scripts/topic-agents.mjs run fr <stage> --answers <dir>, then scripts/build-topic-labels.mjs")
+	if err != nil || f == nil {
+		t.Fatalf("fr: %v %v", f, err)
 	}
 	for _, l := range f.Labels {
 		word, _, ok := strings.Cut(l.Key, "|")
@@ -323,5 +320,11 @@ func TestFrenchLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("train", ""); !slices.Contains(got, "transport") {
 		t.Errorf("train by form: %v, want transport", got)
+	}
+	// A level row that names its entry (level-keys) is labelled under that key, the one the course fill reads.
+	for key, topic := range map[string]string{"pas|adverb": "function", "la|determiner": "function", "dîner|noun": "food", "portable|noun": "technology"} {
+		if got := f.TopicsForKey(key); !slices.Contains(got, topic) {
+			t.Errorf("%s: %v, want %s among its topics", key, got, topic)
+		}
 	}
 }

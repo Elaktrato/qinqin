@@ -3,8 +3,8 @@
 `course.json` (a start section "Sounds and spelling" of 8 units, ≈ A1 11 units, ≈ A2 15 units, ≈ B1 14 units, 40
 reading texts set in France) was written for qinqin by an AI model (Claude, by Anthropic) acting as a native teacher of
 French as a foreign language, and **reviewed by agents acting as native-speaker teachers of French, not yet by a
-person** (two rounds below: in round 1 agents acting as native-speaker teachers read the start and ≈ A1, then ≈ A2
-and ≈ B1; in round 2 a strict native-speaker teacher read the whole course again); the manifest's attribution and notice say
+person** (three rounds below: in round 1 agents acting as native-speaker teachers read the start and ≈ A1, then ≈ A2
+and ≈ B1; in rounds 2 and 3 a strict native-speaker teacher read the whole course again); the manifest's attribution and notice say
 so, and `humanReviewed` is false. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
@@ -143,3 +143,26 @@ not far above A2); *parcels* for the wrapped presents in *a2-gifts* (British usa
 in *a2-study* (*pratiquer une langue* is standard); the painters found at once in *b1-services* although *les bons
 ouvriers ne se trouvent pas facilement* (the narrator's *Mais finalement* makes it a lucky week); *Cordialement* to
 close the landlord's e-mail in *b1-register* (usual for an e-mail; a letter would take a full formula).
+
+## Round 3
+
+A third, strict native-speaker teacher's review (an AI model acting as one) of the whole course: the start notes and
+checks, unit titles, grammar order, and the ≈ A1–B1 texts with their English and German translations. The start
+notes, the facts and the French of the other 39 texts hold. 4 fixes, each text still within four new words on the real
+fill:
+
+- **Logic.** *a2-gifts*: the children had already opened their parcels on the morning of the 25th, but the text ended
+  with *ils ont ouvert leurs cadeaux ensemble*. Also, *deux paquets pareils* could not be told apart by *Le mien est
+  rouge, le tien est bleu*. Now *deux cadeaux pareils* (the same present in two colours) and *Ils ont ri et ils ont
+  joué ensemble*. The English (*had got the same present*, *played together*) and German (*das gleiche Geschenk
+  bekommen*, *zusammen gespielt*) follow.
+- **German.** *a2-free-time*: *Für dieses Wochenende steht fest:* (the bare *Dieses Wochenende steht fest* read as
+  "this weekend is fixed").
+- **English typography.** *a2-gifts* and *b1-looking* used straight quotes in the English; they now use curly quotes,
+  like the other texts.
+
+Left as they are: the landlord's notice sent by e-mail in *b1-register*. Under French law a tenant's notice must go by
+registered letter or be handed over, but the text is about register, not procedure. Switching it to a letter would
+also change the closing formula. Also left: *la recette … la recette* in *a2-family* (*me la lit* would need the
+pronoun order of the next unit). *Laquelle est la meilleure ?* for two starters in *a2-restaurant* is usual spoken
+French.

@@ -12,7 +12,7 @@ test('the labels files are what the committed batches and pictures build', () =>
 	for (const lang of LANGS) {
 		const file = join(root, 'server/internal/topics/labels', `${lang}.json`);
 		const text = build(lang, ins);
-		// a language whose batches wait for their first answers (French, labelled by agents with run fr … --answers) has no file
+		// a language whose batches wait for their first answers (labelled by agents with run <lang> … --answers) has no file
 		if (text === NOT_YET) {
 			assert.ok(!existsSync(file), `${lang}: no answers yet, so no labels file: remove ${file}`);
 			continue;

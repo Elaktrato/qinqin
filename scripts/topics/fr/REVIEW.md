@@ -56,4 +56,4 @@ were run by hand with `--answers <dir>` (`claude -p` cannot run here). Result: 2
   from *nous sommes* being counted under the verb's form, not a word a ≈ B1 learner needs. They are labelled by the
   plain meaning; the levels data (`server/tools/ptfrequency/fr/`) should drop or demote such rows, and until then the
   course's skip list can keep them out of its units.
-- `law` is large (203 words, 210 first) because of the subtitle corpus, as in Spanish and Italian.
+- `law` is large (203 words, 132 with it first) because of the subtitle corpus, as in Spanish and Italian.

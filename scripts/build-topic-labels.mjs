@@ -68,7 +68,7 @@ export function batchFiles(lang) {
 		.map((n) => join(dir, n));
 }
 
-/** build's answer for a language whose batches no agent has answered yet (French while it waits for its labelling):
+/** build's answer for a language whose batches no agent has answered yet (a new language before its first agent run):
  * no labels file, since one needs at least one label. */
 export const NOT_YET = null;
 
