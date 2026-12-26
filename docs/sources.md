@@ -1032,7 +1032,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   `scripts/topics/en/REVIEW.md`).
 - **Italian** (read 2026-12-25): the 2,662 words of ≈ A1–≈ B1 of `it-levels` (the `it-levels` placements,
   `server/tools/ptfrequency/it/levels-placements.tsv`, and FrequencyWords' Italian list, CC BY-SA 4.0; used only to
-  choose the words), each keyed by the `it-words` entry its form resolves to (`<word>|<part of speech>`; English
+  choose the words), each keyed by the `it-words` entry the level row resolves to (its own key, else the first entry of its form; `<word>|<part of speech>`; English
   Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for a course of standard Italian. The agents
   read the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
   `it-labeller`, two Italian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;

@@ -293,4 +293,11 @@ func TestItalianLabels(t *testing.T) {
 	if got := f.TopicsFor("treno", ""); !slices.Contains(got, "transport") {
 		t.Errorf("treno by form: %v, want transport", got)
 	}
+	// A level row that names its entry is labelled under that key, the one the course fill reads (riso the rice, gelato
+	// the noun), not under the first entry of its form.
+	for key, topic := range map[string]string{"riso|noun|2": "food", "gelato|noun": "food", "e|conjunction": "function", "medico|noun": "health"} {
+		if got := f.TopicsForKey(key); !slices.Contains(got, topic) {
+			t.Errorf("%s: %v, want %s among its topics", key, got, topic)
+		}
+	}
 }

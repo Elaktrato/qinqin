@@ -12,8 +12,9 @@ native-speaker teachers of Italian, not yet by a person** (`humanReviewed: false
 
 - **≈ A1–≈ B1 of `it-levels`** (559, 803 and 1,300 words): the teachers' placements
   (`server/tools/ptfrequency/it/levels-placements.tsv`), then, in ≈ B1, the most frequent remaining words of
-  FrequencyWords' Italian list. A row is the first `it-words` entry of its written form, as the level import resolves
-  it, so each label is keyed to that entry (as Spanish does).
+  FrequencyWords' Italian list. A row is keyed to the entry the level import resolves it to: the entry its own key names
+  where it has one (63 rows: *riso* `riso|noun|2` the rice, *e* `e|conjunction`, *gelato* `gelato|noun`), else the
+  first `it-words` entry of its written form.
 - The agents read each word with its part of speech only (as for Spanish): the teachers know the words. Labels are whole
   words: no sense rows and no reading; a word with two common meanings in different themes gets both topics.
 - The keys come from the romancepacks build of 2026-12-25 (the Italian meaning fixes of `gloss-overrides-it.tsv` change
@@ -39,9 +40,10 @@ adjudicated.
 
 ## Open points
 
-- **Homographs whose first entry is not the word the level means.** The key is the entry the form resolves to; as for
-  Spanish, the topics were chosen for the word learners meet in that form (*gelato*, *medico*, *vestito*, *piatto*
-  resolve to an adjective entry; *e*, *o*, *a* to the letter names, labelled `function`).
+- **Keyed rows.** The first plan keyed the 63 rows above to the first entry of their form (*gelato*, *medico*,
+  *vestito*, *piatto* to an adjective entry; *e*, *o*, *a* to the letter names). The code review caught it; `rekey it`
+  moved them to their level keys. The topics had been chosen for the word learners meet in that form, so they stay; only
+  *riso* (now the rice) lost feelings, which belonged to the laughter.
 - ≈ B1 holds some noise of the subtitle corpus (*averla*, *starare*, *martin*, *carter*, *alice*), labelled by the plain
   meaning; the course's skip list keeps such words out of its units.
 - `law` is large (123 words first) because of the subtitle corpus, as in Spanish.

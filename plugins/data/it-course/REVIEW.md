@@ -144,8 +144,9 @@ The fill ran again on the same scratch database: every text still has at most fo
 For words of the texts and notes whose first sense in `enwiktionary-it-en` or `dewiktionary-it-de` misleads a learner
 of these texts (*stare*, *allora*, *fra* in time, *soggiorno* "living room", *carta* the bank card, *economico*
 "cheap", *servire* in *mi serve*, *ragione* in *avere ragione*, *professore* „Lehrer“, *pena* in *ne vale la pena*,
-*raccomandare* in *mi raccomando*, *darsi* in *può darsi* …), the review named 62 meanings to put first. 60 of them are
-fixed in `server/tools/romancepacks/gloss-overrides-it.tsv`: 55 lines marked "course review", 4 shared with the theme
+*raccomandare* in *mi raccomando*, *darsi* in *può darsi* …), the review named 62 meanings to put first. 59 of them are
+fixed in `server/tools/romancepacks/gloss-overrides-it.tsv`: 54 lines marked "course review" (the code review dropped
+*avanti*: its line was on the dated adjective, and the adverb already leads with forward), 4 shared with the theme
 decks' review (*bagno*, *pranzo*, *stazione*, *ordinare*) and German *presto*, which the A1–B1 review already leads with
 „bald“; English *sentire* and *torta* already had a line from the Starter set. The pinned Italian packs do not have them
 yet: **the next Italian data build applies them**.

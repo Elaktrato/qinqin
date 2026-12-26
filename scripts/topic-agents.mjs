@@ -531,7 +531,8 @@ async function main() {
 	if (cmd === 'rekey') {
 		const o = opts(rest);
 		if (!(lang === 'pt' && o.pt) && !(lang === 'es' && o.es) && !(lang === 'it' && o.it)) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build> | rekey es --es <spanishpacks build> | rekey it --it <romancepacks build>');
-		const info = lang === 'es' ? esInfo(o) : lang === 'it' ? itInfo(o) : ptInfo(o);
+		// Italian: the key each level row resolves to (its own key first, ptTargets)
+		const info = lang === 'es' ? esInfo(o) : lang === 'it' ? new Map(itTargetList(o).map((w) => [w.form, w])) : ptInfo(o);
 		for (const f of batchFiles(lang)) {
 			const b = JSON.parse(readFileSync(f, 'utf8'));
 			const r = ptRekey(b.items, info);
