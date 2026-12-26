@@ -394,6 +394,18 @@ test('ptRekey: items take the key of the entry their form resolves to in another
 	assert.deepEqual(r.missing, ['bom dia']);
 });
 
+test('ptRekey: a lone item moves to the entry its level row names; one stays where another item of its form holds it', () => {
+	const info = ptWordInfo(PT_WORDS, PT_GLOSSES);
+	// the level row of sede names sede|noun|2: a map of each form to its row's entry
+	const rows = new Map(info);
+	rows.byKey = info.byKey;
+	rows.set('sede', info.byKey.get('sede|noun|2'));
+	const lone = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun']));
+	assert.deepEqual(lone.items, [{ i: 1, key: 'sede|noun|2', form: 'sede' }]);
+	const pair = ptRekey([{ i: 1, key: 'sede|noun', form: 'sede' }], rows, new Set(['sede|noun', 'sede|noun|2']));
+	assert.deepEqual(pair.items, [{ i: 1, key: 'sede|noun', form: 'sede' }]);
+});
+
 test('overlayAnnotations: CLDR\'s pt-PT names and keywords win over pt\'s (Brazilian) ones, emoji by emoji', () => {
 	const pt = { '🚌': { default: ['ônibus', 'veículo'], tts: ['ônibus'] }, '🍞': { default: ['pão'], tts: ['pão'] } };
 	const ptPT = { '🚌': { default: ['autocarro', 'veículo'], tts: ['autocarro'] }, '🍞': { default: ['pão', 'torrada'] } };
