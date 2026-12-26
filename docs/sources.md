@@ -2145,8 +2145,11 @@ French as a study language with English and German meanings, the French of **Fra
 IPA of France); the words and senses of Quebec, Canada, Louisiana, Belgium, Switzerland and Africa are shown and
 labelled, never taught as the norm. The Spanish rules apply: one language pair per dictionary pack (fr→en or fr→de),
 shared data in language-only `fr-*` packs, every licence read again from the source's own page when the packs are built.
-The packs are built by `server/tools/romancepacks --language fr`. The four Wiktionary packs are pinned on the
-`data-2026-12-25` release (romance-packs run 51785239145, kaikki extracts of 2026-12-25); `fr-frequency`, `fr-levels`
+The packs are built by `server/tools/romancepacks --language fr`. `fr-words` and `fr-forms` are pinned on the
+`data-2026-12-25` release (romance-packs run 51785239145, kaikki extracts of 2026-12-25), the two meaning packs
+`enwiktionary-fr-en` and `dewiktionary-fr-de` on `data-2026-12-26` (romance-packs run 51883705499, kaikki extracts of
+2026-12-26, with the 344 meaning fixes of `gloss-overrides-fr.tsv` from the Starter, deck and course reviews);
+`fr-frequency`, `fr-levels`
 and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 51846181444, Tatoeba exports of
 2026-12-25).
 
@@ -2171,7 +2174,7 @@ and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 
 | `fr-frequency` | how often each word occurs in subtitles, every form counted for its word (a hyphenated form such as *avez-vous* for the words of its pieces) | CC BY-SA 4.0 | `server/tools/ptfrequency --language fr` |
 | `fr-levels` | estimated A1–B2 word levels (not official DELF levels): about 1,600 words placed by hand by agents acting as teachers, the rest of B1 and B2 by frequency | CC BY-SA 4.0 | `server/tools/ptfrequency levels --language fr` |
 | `fr-sentences-tatoeba-en`, `fr-sentences-tatoeba-de` | Tatoeba sentences with English or German translations, filed under the fr-words entries | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `server/tools/tatoeba french` |
-| `fr-decks` | eight theme decks of `fr-words` entries by key: survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around (station, train, métro, directions), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/fr-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-fr.tsv`, applied by the next French data build) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language fr` from `server/tools/romancepacks/theme-decks-fr.json` |
+| `fr-decks` | eight theme decks of `fr-words` entries by key: survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around (station, train, métro, directions), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/fr-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-fr.tsv`, applied in the meaning packs of `data-2026-12-26`) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language fr` from `server/tools/romancepacks/theme-decks-fr.json` |
 | `fr-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/fr-course`, `REVIEW.md`): a sounds-and-spelling start that opens the ten `fr-grammar` sounds lessons, with first phrases and numbers, then 40 units in ≈ A1–B1 with themes, the `fr-grammar` lessons and a reading text set in France with English and German translations, and a skip list of 12 forms; no level-list words (each server fills the units from `fr-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## Italian

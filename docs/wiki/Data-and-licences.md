@@ -822,7 +822,8 @@ go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugin
 French is a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
 senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
 are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
-`lang_<code>.go` file); they are pinned on the `data-2026-12-25` release, and `make data` fetches them. A word used
+`lang_<code>.go` file); `fr-words` and `fr-forms` are pinned on the `data-2026-12-25` release, the two meaning packs (with the review's
+meaning fixes) on `data-2026-12-26`, and `make data` fetches them. A word used
 only in some regions is labelled "regional" on its word page, and a regional form names the word it stands for, linked to its entry (Quebec *y*: *il*).
 The frequency list `fr-frequency` and the estimated levels `fr-levels` (A1–B2, not official DELF or DALF levels) come
 from `server/tools/ptfrequency --language fr` (FrequencyWords; a hyphenated form that is no word, such as *avez-vous*,
