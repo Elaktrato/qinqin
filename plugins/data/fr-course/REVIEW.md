@@ -53,7 +53,7 @@ After round 2 and the skip list: 2835 candidates, all placed, none unplaced (≈
 63–64 a unit; ≈ B1 1288, 92 a unit), every grammar point installed, **every text within four new words**; most new
 words are names (*Lyon*, *Léa*, *Bordeaux*) or the word the text is about (*rugby*, *bourguignon*, *grève*,
 *horloge*). Some cards of the fill still show a misleading first meaning (*assiette*, *voiture*, *argent*, *hôtel*,
-*prochain*): their lines in `server/tools/romancepacks/gloss-overrides-fr.tsv` apply at the next French data build.
+*prochain*): their lines in `server/tools/romancepacks/gloss-overrides-fr.tsv` are applied in the meaning packs of `data-2026-12-26`.
 
 ## Round 1 (start and ≈ A1)
 

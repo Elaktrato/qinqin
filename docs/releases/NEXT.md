@@ -114,8 +114,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   France (Lyon, Toulouse, Marseille, Strasbourg, Brittany …) in English and German, and the German grammar lessons in
   a German interface. Its words come from the French level list, grouped by topic with the new French topic labels.
   Drafted by an AI model and reviewed by agents acting as native teachers of French; no person has reviewed them yet.
-  Some cards still show a misleading first meaning (*argent* "silver" before "money", *assiette* an archaic sense
-  before "plate") until the next French dictionary update, which fixes them.
+  The French meaning packs are updated with about 340 fixes from these reviews (*argent* now "money" before "silver",
+  *assiette* "plate"; German translations in place of definitions): download them again under Server admin → Packs.
 - **French news feeds.** The Reader's suggested feeds now include French ones from France: RFI's Journal en
   français facile (the day's news in simpler French), then France 24 and franceinfo.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling

@@ -50,7 +50,7 @@ false-friends-de 27 (540 words).
 ### First meanings (gloss-overrides-fr.tsv): 179 lines (47 English, 132 German)
 
 All apply to the pinned extracts (checked with packkit.ApplyGlossOverrides: none missed). The pinned packs do not
-have them yet; the next French data build applies them.
+have them yet; the next French data build applies them (it did: the meaning packs of `data-2026-12-26`).
 
 - **The trap itself came first** (the false-friend deck would teach the wrong word): préservatif "preserver",
   assister "to assist", promotion „Promotion“ (doctorate), brave „brav“, droguerie "drugstore (medications)" (a
