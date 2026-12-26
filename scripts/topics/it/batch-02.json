@@ -306,7 +306,7 @@
   {"i":294,"t":["food","character"]},
   {"i":295,"t":["weather"]},
   {"i":296,"t":["weather"]},
-  {"i":297,"t":["time"]},
+  {"i":297,"t":["time","qualities"]},
   {"i":298,"t":["relationships"]},
   {"i":299,"t":["qualities"]},
   {"i":300,"t":["transport","travel"]}

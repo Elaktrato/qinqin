@@ -226,6 +226,7 @@ function itInfo(o) {
  * entry of the form (a form no entry has keeps the plain lookup). */
 function rowInfo(levels, info) {
 	const out = new Map(info);
+	out.byKey = info.byKey;
 	const seen = new Set();
 	for (const level of levels.levels)
 		for (const e of level.entries) {
@@ -546,10 +547,10 @@ async function main() {
 	if (cmd === 'rekey') {
 		const o = opts(rest);
 		if (!(lang === 'pt' && o.pt) && !(lang === 'es' && o.es) && !(lang === 'it' && o.it)) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build> | rekey es --es <spanishpacks build> | rekey it --it <romancepacks build>');
-		// Italian: each form -> the entry its level row resolves to, the row's own key first (as plan it keys them).
-		// Portuguese and Spanish keep the first entry of the form: their batches were keyed that way (a keyed row's entry
-		// has its own item where the picture rows added it), so a row-key rekey would move items onto those.
-		const info = lang === 'es' ? esInfo(o) : lang === 'it' ? rowInfo(jsonOf(join(o.it, 'it-levels', 'levels.json')), itInfo(o)) : ptInfo(o);
+		// each form -> the entry its level row resolves to, the row's own key first (as plan keys them); an item whose key
+		// the build still has stays (ptRekey)
+		const words = lang === 'es' ? esInfo(o) : lang === 'it' ? itInfo(o) : ptInfo(o);
+		const info = rowInfo(jsonOf(join(o[lang], `${lang}-levels`, 'levels.json')), words);
 		for (const f of batchFiles(lang)) {
 			const b = JSON.parse(readFileSync(f, 'utf8'));
 			const r = ptRekey(b.items, info);

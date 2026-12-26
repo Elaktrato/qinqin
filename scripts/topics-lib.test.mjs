@@ -378,19 +378,22 @@ test('ptTargets: the forms of ≈ A1-≈ B1 once, in list order, then the other 
 	assert.deepEqual(t[0], { key: 'pão|noun', form: 'pão', pos: 'noun', senses: [{ n: 1, glosses: ['bread'] }], picture: ['food'] });
 });
 
-test('ptRekey: items take the key of the entry their form resolves to in another build; the changes and the forms no entry has are reported', () => {
+test('ptRekey: items whose key the other build lacks take the key of the entry their form resolves to; the changes and the forms no entry has are reported', () => {
 	const items = [
-		{ i: 1, key: 'colher|noun', form: 'colher' },
+		{ i: 1, key: 'colher|adjective', form: 'colher' },
 		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
-		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' },
+		// a key the build still has stays, although its form resolves to another entry (two items of one form)
+		{ i: 4, key: 'colher|noun', form: 'colher' }
 	];
 	const r = ptRekey(items, ptWordInfo(PT_WORDS, PT_GLOSSES));
 	assert.deepEqual(r.items, [
 		{ i: 1, key: 'colher|verb', form: 'colher' },
 		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
-		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' },
+		{ i: 4, key: 'colher|noun', form: 'colher' }
 	]);
-	assert.deepEqual(r.changed, [{ form: 'colher', from: 'colher|noun', to: 'colher|verb' }]);
+	assert.deepEqual(r.changed, [{ form: 'colher', from: 'colher|adjective', to: 'colher|verb' }]);
 	assert.deepEqual(r.missing, ['bom dia']);
 });
 

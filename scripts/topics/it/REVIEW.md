@@ -44,7 +44,9 @@ adjudicated.
   *vestito*, *piatto* to an adjective entry; *e*, *o*, *a* to the letter names). The code review caught it; `rekey it`
   moved them to their level keys. The topics had been chosen for the word learners meet in that form; a topic that belongs
   to the other entry went (*riso* the rice: feelings; *piatto*, *spesso*, *comune*, *fine*, *mobile*: qualities; *rosa*
-  the colour: plants; *piano* the adverb: home; *salutare* the verb: health).
+  the colour: plants; *piano* the adverb: home; *salutare* the verb: health; *metro* the underground: measures; *peccato*
+  the interjection: culture; *permesso?*: law). Where the teachers had changed a label, the topic went from their answers
+  only, so the label keeps its review status.
 - ≈ B1 holds some noise of the subtitle corpus (*averla*, *starare*, *martin*, *carter*, *alice*), labelled by the plain
   meaning; the course's skip list keeps such words out of its units.
 - `law` is large (123 words first) because of the subtitle corpus, as in Spanish.

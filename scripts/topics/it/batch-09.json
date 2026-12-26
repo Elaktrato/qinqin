@@ -305,7 +305,7 @@
   {"i":1343,"t":["position"]},
   {"i":1344,"t":["time"]},
   {"i":1345,"t":["home","city"]},
-  {"i":1346,"t":["time"]},
+  {"i":1346,"t":["qualities"]},
   {"i":1347,"t":["food"]},
   {"i":1348,"t":["arts","technology"]},
   {"i":1349,"t":["school"]},
