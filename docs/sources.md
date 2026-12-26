@@ -883,6 +883,19 @@ packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. *
 native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
 `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+
+## Practice: the French grammar drills
+
+`apps/web/src/lib/features/practice/grammarData/fr.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the French grammar drills (the French of France): the tenses and person cues of the verb drill (je ___, tu ___
+… ils/elles ___) and the words the drills leave out (person nouns used for both sexes, nouns used only in the plural,
+plurals that would mislead, verbs used almost only with se); `frenchArticles.ts` and `plurals/frenchPlurals.ts` beside
+it hold the articles, the list of words with an aspirated h and the plural rules. The **project chose and wrote them**
+(CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); they hold no meaning, gender, plural or table of any
+dictionary: the drills read those at run time from the installed `fr-words` and meaning packs (Wiktionary via
+kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents acting as native teachers of French, not
+yet by a person** (notes: `grammarData/REVIEW-fr.md`); `humanReviewed` stays `false`. Credited on the Sources page
+under Practice.
 ## Practice: the Malay grammar drills
 
 `apps/web/src/lib/features/practice/grammarData/ms.json` (bundled in the web app, loaded when a drill needs it) is the

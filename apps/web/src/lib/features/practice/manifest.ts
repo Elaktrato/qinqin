@@ -57,6 +57,15 @@ export const practiceDef: FeatureDef = Object.freeze({
 			}
 		},
 		{
+			name: 'qinqin French grammar drills',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
+			get notice() {
+				return t('sources.credit.frGrammarDrills');
+			}
+		},
+		{
 			name: 'qinqin Malay grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
 			license: 'CC BY-SA 4.0',
