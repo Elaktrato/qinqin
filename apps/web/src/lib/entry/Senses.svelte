@@ -11,6 +11,7 @@
 	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
 	import { glossVariety } from './glossVariety';
+	import { measureNote, shownGloss } from './cedictGloss';
 	import { dialectLabels } from './dialect';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -136,7 +137,12 @@
 										{unit.of.pos.join(', ')}
 									</span>{/if}{#if tree}<span class="rich">
 										<RichGloss nodes={tree} dictionaryId={group.dictionaryId} />
-									</span>{:else}{variety?.text ?? gloss}{/if}
+									</span>{:else}{@const measures = measureNote(gloss)}{#if measures}<span
+											class="measures"
+											lang={getLanguage()}
+											>{t('practice.measureWords.title')}:
+											<span lang="zh-Hans">{measures.join(' · ')}</span></span
+										>{:else}{shownGloss(variety?.text ?? gloss)}{/if}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}
 										lang={session.workspaces.current?.language}
@@ -191,6 +197,9 @@
 		gap: var(--space-4);
 	}
 
+	.measures {
+		color: var(--readable-muted);
+	}
 	.glosses {
 		margin: 0;
 		padding-inline-start: 1.4em;
