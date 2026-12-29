@@ -1,0 +1,1627 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "memper-, memper-...-kan e memper-...-i",
+      "lesson": {
+        "id": "b1-memper",
+        "level": "b1",
+        "title": "memper-, memper-...-kan e memper-...-i",
+        "summary": "Memper- su un aggettivo significa rendere qualcosa più così (memperbesar, memperluas). Con -kan e -i forma verbi frequenti come memperkenalkan, mempelajari, memperbaiki e mempersoalkan. Il loro passivo è diper-.",
+        "pattern": [
+          "memper- + aggettivo: memperbesar, memperluas = ingrandire, allargare",
+          "memper-...-kan / memper-...-i: memperkenalkan, mempersoalkan, memperbaiki, mempelajari",
+          "passivo: diperbesar, diperkenalkan, diperbaiki, dipelajari"
+        ],
+        "body": [
+          "Memper- è la forma attiva dell’antico prefisso per-. Dopo memper- la radice non cambia mai il suono iniziale, a differenza di quanto succede dopo meN-: per + besar (grande) dà memperbesar, per + luas (ampio) dà memperluas. Su un aggettivo, memper- significa rendere qualcosa più di quanto già non sia, un po’ come l’italiano forma verbi da aggettivi: memperbesar (ingrandire), memperluas (ampliare, estendere), memperkukuh (rafforzare), mempercepat (accelerare). Sono verbi frequenti nei notiziari e nel malese ufficiale: Kerajaan akan memperluas program itu ke seluruh negara (Il governo estenderà il programma a tutto il Paese). Per allargare una strada in Malaysia si dice melebarkan jalan, da lebar (largo, di larghezza); luas indica l’ampiezza di una superficie o di una portata.",
+          "Memper- si combina anche con -kan e -i, e questi verbi vanno imparati come parole intere. Memperkenalkan (presentare una persona) viene da kenal (conoscere qualcuno): Izinkan saya memperkenalkan isteri saya (Permettimi di presentarti mia moglie). Mempersoalkan (mettere in discussione) viene da soal (domanda, questione). Memperbaiki (migliorare) viene da baik (buono): memperbaiki prestasi (migliorare il rendimento). Per riparare qualcosa di rotto, in Malaysia si dice di solito membaiki o baik pulih: kedai membaiki telefon (un negozio di riparazione telefoni); memperbaiki nel senso di riparare è la parola normale in indonesiano, mentre in Malaysia si sente soprattutto nello scritto formale. Mempelajari (studiare a fondo qualcosa) viene da ajar (insegnare); nota che per- diventa pel- davanti ad ajar, come in pelajar (studente), e così si ha pelajari. Confronta belajar (studiare, imparare), che spesso non ha complemento oggetto o ne ha uno generico (Saya belajar bahasa Melayu, sto imparando il malese), con mempelajari, più formale, che significa studiare da vicino una materia: Dia mempelajari sejarah Melaka (Studia la storia di Melaka).",
+          "Il passivo sostituisce mem- con di-: diperbesar (ingrandito), diperluas (ampliato), diperkenalkan (presentato, introdotto), diperbaiki (migliorato), dipelajari (studiato). Mutu perkhidmatan akan diperbaiki (La qualità del servizio sarà migliorata). Non mescolare le terminazioni: si dice memperbaiki, mai memperbaikkan, e memperkenalkan, mai memperkenali.",
+          "Che differenza c’è tra memperbesar e membesarkan? Tutti e due possono voler dire ingrandire, e in molte frasi vanno bene entrambi. Memper- mette l’accento sul rendere qualcosa più grande di prima, come una foto o un negozio. Membesarkan ha anche significati che memperbesar non ha, soprattutto crescere, allevare un figlio: Dia membesarkan tiga orang anak (Ha cresciuto tre figli). Non si dice mai memperbesar anak. Nel dubbio, la forma meN-...-kan è quella più generale, e la forma memper- è quella del grado."
+        ],
+        "examples": [
+          {
+            "id": "b1-memper-1",
+            "text": "Syarikat itu akan memperluas perniagaannya ke Sabah tahun depan.",
+            "translation": "L’azienda espanderà la sua attività in Sabah l’anno prossimo.",
+            "focus": "memperluas",
+            "distractors": [
+              "meluas",
+              "keluasan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-2",
+            "text": "Dia berusaha keras untuk memperbaiki prestasinya di sekolah.",
+            "translation": "Si impegna molto per migliorare il suo rendimento a scuola.",
+            "focus": "memperbaiki",
+            "distractors": [
+              "memperbaikkan",
+              "membaik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-3",
+            "text": "Izinkan saya memperkenalkan isteri saya, Aminah.",
+            "translation": "Permettimi di presentarti mia moglie, Aminah.",
+            "focus": "memperkenalkan",
+            "distractors": [
+              "memperkenali",
+              "berkenalan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-4",
+            "text": "Dia mempelajari sejarah Melaka selama tiga tahun.",
+            "translation": "Ha studiato la storia di Melaka per tre anni.",
+            "focus": "mempelajari",
+            "distractors": [
+              "mempelajar",
+              "memperajari"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-5",
+            "text": "Ramai orang mempersoalkan keputusan itu.",
+            "translation": "Molte persone hanno messo in discussione quella decisione.",
+            "focus": "mempersoalkan",
+            "distractors": [
+              "mempersoali",
+              "bersoal"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-6",
+            "text": "Mutu perkhidmatan bas akan diperbaiki tahun ini.",
+            "translation": "Quest’anno la qualità del servizio di autobus sarà migliorata.",
+            "focus": "diperbaiki",
+            "distractors": [
+              "memperbaiki",
+              "diperbaikkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-7",
+            "text": "Dia membesarkan tiga orang anak seorang diri.",
+            "translation": "Ha cresciuto tre figli da sola.",
+            "focus": "membesarkan",
+            "distractors": [
+              "memperbesar",
+              "diperbesar"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "besar",
+          "luas",
+          "baik",
+          "kenal",
+          "ajar",
+          "soal",
+          "kukuh",
+          "cepat"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Il passivo nella stampa e nello scritto",
+      "lesson": {
+        "id": "b1-oleh-passive",
+        "level": "b1",
+        "title": "Il passivo nella stampa e nello scritto: di- ... oleh",
+        "summary": "I notiziari malesi usano il passivo con di- molto spesso: di- + verbo, con chi compie l’azione dopo oleh (da) oppure taciuto. Conserva -kan e -i (diberikan, ditemui), accetta telah e akan davanti e nei titoli mette in fila più passivi.",
+        "pattern": [
+          "X + verbo con di- + (oleh + chi agisce): Jambatan itu dirasmikan oleh Perdana Menteri.",
+          "telah / akan + di-: telah ditutup, akan diumumkan",
+          "titolo: Dua lelaki ditahan, dadah dirampas"
+        ],
+        "body": [
+          "Il passivo con di- (il soggetto subisce l’azione) è la colonna portante dei notiziari e dello scritto ufficiale malesi. Si forma sostituendo meN- con di-: membina (costruire) diventa dibina (costruito), menutup (chiudere) diventa ditutup (chiuso), mengumumkan (annunciare) diventa diumumkan (annunciato). I suffissi -kan e -i restano: memberikan (dare) diventa diberikan, menemui (trovare, incontrare) diventa ditemui. Chi compie l’azione, se è nominato, viene dopo oleh, che corrisponde al «da» del complemento d’agente italiano: Jambatan itu dirasmikan oleh Perdana Menteri (Il ponte è stato inaugurato dal Primo Ministro). Quando chi agisce segue subito il verbo, oleh si può omettere anche nello scritto: dirasmikan Perdana Menteri. Il verbo non ha un ausiliare come essere o venire: basta di-.",
+          "Molto spesso chi agisce non è nominato affatto, perché è sconosciuto, ovvio o poco importante: Beg itu ditemui di dalam teksi (La borsa è stata trovata in un taxi), Jalan itu ditutup (La strada è chiusa). Il malese non ha desinenze di tempo, quindi il tempo lo danno le parole davanti al verbo: telah (già, ha fatto) e sudah per il passato, akan per il futuro, sedang per un’azione in corso. Keputusan akan diumumkan minggu depan (I risultati saranno annunciati la settimana prossima), Jalan itu telah ditutup sejak pagi (La strada è chiusa da stamattina).",
+          "I titoli dei giornali tolgono parole e mettono in fila più passivi, proprio come i titoli italiani: Dua lelaki ditahan, dadah dirampas (Arrestati due uomini, sequestrata droga). Leggi ogni parte come soggetto + verbo con di-: due uomini sono stati arrestati, la droga è stata sequestrata. Il malese sceglie il passivo ogni volta che l’argomento del discorso è la cosa che subisce l’azione, anche dove l’italiano userebbe di solito una frase attiva: Rumah itu dibina oleh datuk saya è il modo naturale di dire che quella casa l’ha costruita mio nonno, quando si parla della casa. Quando l’argomento è chi agisce, usa il verbo attivo con meN-: Polis sedang menyiasat kes itu (La polizia sta indagando sul caso).",
+          "Quando chi agisce è un pronome di prima o seconda persona, come saya, kami, kita, awak o kamu, il passivo ha un’altra forma, senza di- (Buku itu saya beli); questa forma ha una lezione a parte. Qui restiamo al passivo con di- e un agente di terza persona o non nominato, quello che trovi in ogni giornale."
+        ],
+        "examples": [
+          {
+            "id": "b1-oleh-passive-1",
+            "text": "Keputusan peperiksaan akan diumumkan minggu depan.",
+            "translation": "I risultati degli esami saranno annunciati la settimana prossima.",
+            "focus": "diumumkan",
+            "distractors": [
+              "mengumumkan",
+              "diumumi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-2",
+            "text": "Jambatan baharu itu dirasmikan oleh Perdana Menteri semalam.",
+            "translation": "Il nuovo ponte è stato inaugurato ieri dal Primo Ministro.",
+            "focus": "oleh",
+            "distractors": [
+              "dengan",
+              "kepada"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-3",
+            "text": "Beg tangan yang hilang itu ditemui di dalam teksi.",
+            "translation": "La borsetta smarrita è stata trovata in un taxi.",
+            "focus": "ditemui",
+            "distractors": [
+              "menemui",
+              "ditemu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-4",
+            "text": "Sebuah komputer riba diberikan kepada setiap pelajar.",
+            "translation": "A ogni studente è stato dato un computer portatile.",
+            "focus": "diberikan",
+            "distractors": [
+              "memberikan",
+              "memberi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-5",
+            "text": "Jalan itu telah ditutup sejak pagi tadi.",
+            "translation": "La strada è chiusa da stamattina.",
+            "focus": "ditutup",
+            "distractors": [
+              "menutup",
+              "penutup"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-6",
+            "text": "Dua lelaki ditahan, dadah bernilai RM1 juta dirampas",
+            "translation": "Arrestati due uomini, sequestrata droga per un valore di 1 milione di ringgit",
+            "focus": "dirampas",
+            "distractors": [
+              "merampas",
+              "rampasan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-7",
+            "text": "Rumah itu dibina oleh datuk saya pada tahun 1960.",
+            "translation": "Quella casa l’ha costruita mio nonno nel 1960.",
+            "focus": "dibina",
+            "distractors": [
+              "membina",
+              "terbina"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-8",
+            "text": "Polis sedang menyiasat kes itu.",
+            "translation": "La polizia sta indagando sul caso.",
+            "focus": "menyiasat",
+            "distractors": [
+              "disiasat",
+              "siasatan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "oleh",
+          "umum",
+          "temu",
+          "beri",
+          "tutup",
+          "bina",
+          "tahan",
+          "telah",
+          "akan"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "ter- o di-?",
+      "lesson": {
+        "id": "b1-ter-passive",
+        "level": "b1",
+        "title": "ter- o di-? Incidenti, risultati e possibilità",
+        "summary": "Ter- indica qualcosa che è successo senza che nessuno lo volesse, o lo stato che ne risulta (terlanggar, tertinggal, terpaksa); di- indica un’azione voluta. Dopo una negazione, ter- significa poter essere (tak terkata). Alcune parole con ter- sono fisse: tersebut, terutama.",
+        "pattern": [
+          "ter- = per caso o come risultato: terlanggar, tertinggal, terpaksa",
+          "di- = fatto apposta: Surat itu sengaja dibuka.",
+          "tidak / tak + ter- = che non si può: tak terkata, tidak terlupakan"
+        ],
+        "body": [
+          "Sia ter- sia di- possono formare un passivo, ma dicono cose diverse. Di- descrive un’azione voluta da qualcuno: Surat itu dibuka oleh kerani (La lettera è stata aperta dall’impiegato). Ter- descrive qualcosa che è successo senza che nessuno lo volesse, oppure lo stato che ne risulta: Kereta saya terlanggar tiang (La mia macchina ha urtato un palo, senza volerlo), Payung saya tertinggal di dalam bas (Mi è rimasto l’ombrello sull’autobus). L’italiano conosce questa idea: «mi è caduto», «mi è scappato» presentano il fatto come non voluto, e il malese fa lo stesso con tertinggal invece di dire che hai lasciato l’ombrello. Altri esempi quotidiani sono terjatuh (cadere per caso), terminum (bere senza volerlo) e terpijak (calpestare per sbaglio).",
+          "Terpaksa (costretto, dover per forza) è una delle parole con ter- più comuni. Significa che sono le circostanze, non una persona, a non lasciarti scelta: Kami terpaksa membatalkan percutian (Abbiamo dovuto annullare la vacanza). Dipaksa (costretto da qualcuno) rimanda invece a una persona che costringe. L’avverbio sengaja (apposta) va con i verbi voluti in di- o meN-, mai con un verbo involontario in ter-, mentre tidak sengaja (senza volere) si accompagna naturalmente a ter-: Saya tidak sengaja terpijak kakinya (Gli ho pestato il piede senza volere).",
+          "Dopo tidak o tak (non), ter- significa spesso poter essere, come gli aggettivi italiani in in-...-bile: tidak terkata (indicibile, che non si può dire a parole), tidak terkira (incalcolabile, innumerevole), tidak tertanggung (insopportabile). Ter- può prendere anche -kan: tidak terlupakan (indimenticabile), da lupa (dimenticare). Sono frequenti nello scritto e nei discorsi: Jasa guru itu tidak akan terlupakan (Ciò che ha fatto quell’insegnante non sarà mai dimenticato).",
+          "Alcune parole con ter- sono semplicemente lessico. Tersebut (suddetto, in questione, da sebut, nominare) rimanda a qualcosa già nominato, soprattutto nello scritto, come l’italiano burocratico «il suddetto»: syarikat tersebut (l’azienda in questione). Terutama (soprattutto, da utama, principale) aggiunge un esempio principale: terutama durian (soprattutto il durian). Anche terkenal (famoso) appartiene a questo gruppo. Non confondere tutto questo con ter- su un aggettivo nel senso di più (terbesar, il più grande), che fa parte dei comparativi."
+        ],
+        "examples": [
+          {
+            "id": "b1-ter-passive-1",
+            "text": "Kereta saya terlanggar tiang lampu di simpang itu.",
+            "translation": "La mia macchina ha urtato per sbaglio un lampione a quell’incrocio.",
+            "focus": "terlanggar",
+            "distractors": [
+              "dilanggar",
+              "melanggarkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-2",
+            "text": "Payung saya tertinggal di dalam bas.",
+            "translation": "Ho dimenticato l’ombrello sull’autobus.",
+            "focus": "tertinggal",
+            "distractors": [
+              "meninggal",
+              "tinggalan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-3",
+            "text": "Kami terpaksa membatalkan percutian kerana banjir.",
+            "translation": "Abbiamo dovuto annullare la vacanza a causa delle inondazioni.",
+            "focus": "terpaksa",
+            "distractors": [
+              "memaksa",
+              "paksaan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-4",
+            "text": "Surat itu sengaja dibuka oleh kerani.",
+            "translation": "L’impiegato ha aperto la lettera apposta.",
+            "focus": "dibuka",
+            "distractors": [
+              "terbuka",
+              "membuka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-5",
+            "text": "Kegembiraan mereka tidak terkata.",
+            "translation": "La loro gioia era indescrivibile.",
+            "focus": "terkata",
+            "distractors": [
+              "dikata",
+              "berkata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-6",
+            "text": "Jasa guru itu tidak akan terlupakan.",
+            "translation": "Ciò che ha fatto quell’insegnante non sarà mai dimenticato.",
+            "focus": "terlupakan",
+            "distractors": [
+              "melupakan",
+              "lupaan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-7",
+            "text": "Syarikat tersebut ditubuhkan pada tahun 1995.",
+            "translation": "L’azienda in questione è stata fondata nel 1995.",
+            "focus": "tersebut",
+            "distractors": [
+              "disebut",
+              "menyebut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-8",
+            "text": "Saya suka buah-buahan, terutama durian.",
+            "translation": "Mi piace la frutta, soprattutto il durian.",
+            "focus": "terutama",
+            "distractors": [
+              "diutama",
+              "keutamaan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "langgar",
+          "tinggal",
+          "paksa",
+          "sengaja",
+          "lupa",
+          "sebut",
+          "utama",
+          "kata"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "ber-...-kan e ber-...-an",
+      "lesson": {
+        "id": "b1-ber-kan-an",
+        "level": "b1",
+        "title": "ber-...-kan e ber-...-an",
+        "summary": "Ber-...-kan significa avere qualcosa sotto forma di: berdasarkan (basato su), bertemakan (con il tema di), beratapkan (con il tetto di). Ber-...-an descrive molti che fanno qualcosa insieme o che lo fanno l’uno all’altro: berlarian, berguguran, bersalaman, berdekatan.",
+        "pattern": [
+          "ber- + sostantivo + -kan + sostantivo: pondok beratapkan daun nipah",
+          "ber- + radice + -an: molti insieme (berlarian, berguguran)",
+          "ber- + radice + -an: reciproco (bersalaman, berdekatan)"
+        ],
+        "body": [
+          "Ber-...-kan su un sostantivo significa avere quella cosa nella forma indicata da ciò che segue. Un pondok beratapkan daun nipah è una capanna il cui tetto è fatto di foglie di nipa; atap significa tetto. Bertemakan (con il tema di) viene da tema (tema): majlis bertemakan warna putih (una festa a tema bianco). Berdasarkan (basato su) da dasar (base) è il più comune di tutti: Filem itu berdasarkan kisah benar (Il film è basato su una storia vera). La parola dopo ber-...-kan è sempre un sostantivo che completa il primo, e servono tutti e due: non ci si può fermare a beratapkan.",
+          "Confronta il semplice ber-, che significa solo avere: berbumbung (con il tetto), bertema (a tema). Ber-...-kan aggiunge il materiale o il contenuto. Queste forme si incontrano soprattutto nello scritto e nelle descrizioni, ma berdasarkan è malese di tutti i giorni anche nel parlato.",
+          "Ber-...-an ha due compiti. Con verbi di movimento e di cambiamento indica molte persone o cose che fanno qualcosa insieme, in tutte le direzioni: berlarian (correre qua e là), da lari (correre), e berguguran (cadere in gran numero, di foglie o petali), da gugur (cadere). Kanak-kanak berlarian di padang (I bambini correvano qua e là sul campo). Con altre radici indica due o più parti che fanno qualcosa l’una all’altra, come i verbi reciproci italiani con si: bersalaman (stringersi la mano), da salam (saluto), berpelukan (abbracciarsi), berpandangan (guardarsi; oggi significa più spesso essere dell’opinione).",
+          "Berdekatan (vicini l’uno all’altro, nelle vicinanze) viene da dekat (vicino) ed è molto comune per i luoghi: Rumah kami berdekatan dengan masjid (Casa nostra è vicina alla moschea). Un kedai berdekatan è un negozio qui vicino. Non tutte le parole in ber-...-an seguono questi schemi, quindi impara come lessico quelle comuni; i due significati visti qui ti aiuteranno a indovinare quelle nuove quando leggi."
+        ],
+        "examples": [
+          {
+            "id": "b1-ber-kan-an-1",
+            "text": "Filem itu berdasarkan kisah benar.",
+            "translation": "Il film è basato su una storia vera.",
+            "focus": "berdasarkan",
+            "distractors": [
+              "berdasaran",
+              "mendasar"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-2",
+            "text": "Majlis makan malam itu bertemakan warna putih.",
+            "translation": "La cena aveva come tema il colore bianco.",
+            "focus": "bertemakan",
+            "distractors": [
+              "bertemaan",
+              "ditema"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-3",
+            "text": "Mereka tinggal di sebuah pondok beratapkan daun nipah.",
+            "translation": "Vivono in una capanna con il tetto di foglie di nipa.",
+            "focus": "beratapkan",
+            "distractors": [
+              "beratapan",
+              "mengatapkan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-4",
+            "text": "Kanak-kanak berlarian di padang selepas sekolah.",
+            "translation": "Dopo la scuola i bambini correvano qua e là sul campo.",
+            "focus": "berlarian",
+            "distractors": [
+              "berlarikan",
+              "melarikan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-5",
+            "text": "Daun-daun berguguran apabila angin bertiup kencang.",
+            "translation": "Le foglie cadono a mucchi quando il vento soffia forte.",
+            "focus": "berguguran",
+            "distractors": [
+              "bergugurkan",
+              "menggugurkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-6",
+            "text": "Rumah kami berdekatan dengan masjid.",
+            "translation": "Casa nostra è vicina alla moschea.",
+            "focus": "berdekatan",
+            "distractors": [
+              "berdekatkan",
+              "mendekati"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-7",
+            "text": "Kedua-dua pemain bersalaman selepas perlawanan.",
+            "translation": "I due giocatori si sono stretti la mano dopo la partita.",
+            "focus": "bersalaman",
+            "distractors": [
+              "bersalamkan",
+              "menyalam"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dasar",
+          "tema",
+          "atap",
+          "lari",
+          "gugur",
+          "dekat",
+          "salam",
+          "peluk"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Nomi astratti: kebersihan, pendidikan, perkahwinan",
+      "lesson": {
+        "id": "b1-abstract-nouns",
+        "level": "b1",
+        "title": "Nomi astratti: kebersihan, pendidikan, perkahwinan",
+        "summary": "Il malese forma sostantivi dalle radici: ke-...-an per le qualità (kebersihan), peN-...-an per i processi dai verbi in meN- (pembangunan), per-...-an dai verbi in ber- (perkahwinan), -an per i risultati (tulisan) e peN- per chi compie l’azione (penulis).",
+        "pattern": [
+          "ke-...-an + aggettivo: kebersihan, kebaikan, kecantikan",
+          "verbo in meN- > peN-...-an: pendidikan, pembangunan; verbo in ber- > per-...-an: perkahwinan",
+          "-an = risultato o cosa: tulisan, minuman; peN- = chi agisce: penulis, pemandu"
+        ],
+        "body": [
+          "Per dare un nome a una qualità, metti ke-...-an intorno a un aggettivo, un po’ come fanno in italiano i suffissi -ezza, -ità, -ia: bersih (pulito) dà kebersihan (pulizia), baik (buono, gentile) dà kebaikan (bontà, gentilezza), cantik (bello) dà kecantikan (bellezza), sihat (sano) dà kesihatan (salute), selamat (sicuro) dà keselamatan (sicurezza). Lo schema è produttivo: puoi applicarlo alla maggior parte degli aggettivi e farti capire.",
+          "Per dare un nome a un processo o a un’attività, guarda il verbo. Se il verbo prende meN-, il sostantivo prende di solito peN-...-an, con lo stesso cambiamento di suono: membangun (sviluppare) dà pembangunan (sviluppo), mendidik (educare) dà pendidikan (istruzione), membina (costruire) dà pembinaan (costruzione). Se il verbo prende ber-, il sostantivo prende di solito per-...-an: berkahwin (sposarsi) dà perkahwinan (matrimonio), berbincang (discutere) dà perbincangan (discussione), bertemu (incontrarsi) dà pertemuan (incontro), berjalan (camminare, viaggiare) dà perjalanan (viaggio). Quindi, se conosci il verbo, conosci il sostantivo; pengahwinan o pembincangan sono errori.",
+          "Il semplice -an indica un risultato o una cosa: tulisan (scrittura, calligrafia, uno scritto) da tulis (scrivere), minuman (bevanda) da minum, makanan (cibo) da makan, bacaan (letture) da baca. PeN- da solo indica la persona o lo strumento che compie l’azione, come i suffissi italiani -tore e -ente: penulis (scrittore), pemandu (autista), pembaca (lettore), pemadam (gomma per cancellare). Tienili distinti: penulis è la persona, penulisan l’attività di scrivere, tulisan ciò che è scritto.",
+          "Molti di questi sostantivi hanno preso significati fissi che conviene imparare come parole: kerajaan (governo, letteralmente regno), keputusan (decisione, risultato), pelajaran (lezione, istruzione), perumahan (edilizia abitativa). Quando leggi, prendi lo schema come un forte indizio, poi controlla nel dizionario il senso esatto."
+        ],
+        "examples": [
+          {
+            "id": "b1-abstract-nouns-1",
+            "text": "Kebersihan tandas awam di sini sangat baik.",
+            "translation": "La pulizia dei bagni pubblici qui è ottima.",
+            "focus": "Kebersihan",
+            "distractors": [
+              "Bersihan",
+              "Perbersihan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-2",
+            "text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+            "translation": "L’istruzione gratuita è importante per tutti i bambini.",
+            "focus": "Pendidikan",
+            "distractors": [
+              "Kedidikan",
+              "Pedidikan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-3",
+            "text": "Majlis perkahwinan mereka diadakan di Ipoh.",
+            "translation": "Il loro matrimonio è stato celebrato a Ipoh.",
+            "focus": "perkahwinan",
+            "distractors": [
+              "pengahwinan",
+              "kekahwinan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-4",
+            "text": "Pembangunan bandar itu berlaku dengan pesat.",
+            "translation": "La città si è sviluppata rapidamente.",
+            "focus": "Pembangunan",
+            "distractors": [
+              "Bangunan",
+              "Perbangunan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-5",
+            "text": "Terima kasih atas kebaikan hati awak.",
+            "translation": "Grazie per la tua gentilezza.",
+            "focus": "kebaikan",
+            "distractors": [
+              "pembaikan",
+              "perbaikan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-6",
+            "text": "Penulis buku itu berasal dari Kelantan.",
+            "translation": "L’autore di quel libro viene dal Kelantan.",
+            "focus": "Penulis",
+            "distractors": [
+              "Penulisan",
+              "Tulisan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-7",
+            "text": "Tulisan adik saya sangat kemas.",
+            "translation": "La calligrafia di mio fratello minore è molto ordinata.",
+            "focus": "Tulisan",
+            "distractors": [
+              "Ketulisan",
+              "Pertulisan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-8",
+            "text": "Perbincangan itu mengambil masa dua jam.",
+            "translation": "La discussione è durata due ore.",
+            "focus": "Perbincangan",
+            "distractors": [
+              "Pembincangan",
+              "Kebincangan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bersih",
+          "baik",
+          "cantik",
+          "didik",
+          "bangun",
+          "kahwin",
+          "bincang",
+          "tulis",
+          "sihat"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Gli antichi infissi -el-, -em-, -er-",
+      "lesson": {
+        "id": "b1-infixes",
+        "level": "b1",
+        "title": "Gli antichi infissi -el-, -em-, -er-",
+        "summary": "Alcune parole malesi contengono un antico infisso, -el-, -em- o -er-, inserito dopo la prima consonante della radice: gelembung, gemuruh, gerigi, telunjuk, seruling, jelajah. Gli infissi non sono più produttivi: impara le parole e usa la radice per intuirne il significato quando leggi.",
+        "pattern": [
+          "t + el + unjuk = telunjuk (da tunjuk); g + em + uruh = gemuruh (da guruh)",
+          "g + er + igi = gerigi (da gigi); s + er + uling = seruling (da suling)",
+          "parole fisse: le riconosci, non ne crei di nuove"
+        ],
+        "body": [
+          "Oltre a prefissi e suffissi, il malese ha tre infissi, pezzi inseriti dentro una radice dopo la sua prima consonante: -el-, -em- ed -er-. L’italiano non ha nulla di simile. Telunjuk (indice, il dito) è tunjuk (indicare) con -el-: il dito con cui si indica. Gemuruh (rimbombante, fragoroso) è guruh (tuono) con -em-. Gerigi (dentellatura, piccoli denti lungo un bordo) è gigi (dente) con -er-; lo incontri soprattutto come bergerigi (seghettato, dentellato). Seruling (flauto) è legato a suling (flauto, fischietto), e gelembung (bolla) si fa risalire di solito a gembung (gonfio) con -el-.",
+          "Questi infissi hanno smesso di essere produttivi molto tempo fa. Non puoi aggiungere -el- a una radice per creare una parola nuova, e i malesi non li sentono più come parti separate. Ogni parola è semplicemente lessico con un significato proprio, spesso con un’idea di ripetizione, di intensità o di somiglianza con la radice: i gerigi sono tanti dentini, gemuruh è un suono lungo e rotolante.",
+          "Jelajah (girare, esplorare) viene da jajah (percorrere; oggi soprattutto colonizzare), con -el-. Prende i prefissi normali: menjelajah (esplorare), penjelajah (esploratore). Attenzione, perché la radice ha cambiato senso: menjajah significa colonizzare, mentre menjelajah significa esplorare. Mereka menjelajah hutan (Hanno esplorato la foresta) va bene; menjajah hutan vorrebbe dire colonizzarla.",
+          "Perché impararli? Perché compaiono nelle letture, nelle canzoni e nelle descrizioni, e riconoscere la radice aiuta a indovinare: quando incontri gemetar (tremante) puoi collegarlo a getar (vibrare, tremare), e gemilang (splendido, glorioso) a gilang (lucente). Tepukan gemuruh (applausi fragorosi) è un’espressione fissa che sentirai dopo ogni concerto."
+        ],
+        "examples": [
+          {
+            "id": "b1-infixes-1",
+            "text": "Kanak-kanak itu suka meniup gelembung sabun.",
+            "translation": "Al bambino piace soffiare bolle di sapone.",
+            "focus": "gelembung",
+            "distractors": [
+              "gemelbung",
+              "gerembung"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-2",
+            "text": "Tepukan gemuruh kedengaran selepas persembahan itu.",
+            "translation": "Dopo lo spettacolo si sono sentiti applausi fragorosi.",
+            "focus": "gemuruh",
+            "distractors": [
+              "guruhan",
+              "guruh"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-3",
+            "text": "Dia menunjuk ke arah peta dengan jari telunjuk.",
+            "translation": "Ha indicato la cartina con il dito indice.",
+            "focus": "telunjuk",
+            "distractors": [
+              "tenunjuk",
+              "terunjuk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-4",
+            "text": "Pak cik saya pandai bermain seruling.",
+            "translation": "Mio zio è bravo a suonare il flauto.",
+            "focus": "seruling",
+            "distractors": [
+              "seluling",
+              "semuling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-5",
+            "text": "Mereka menjelajah hutan Taman Negara selama seminggu.",
+            "translation": "Hanno esplorato la foresta del Taman Negara per una settimana.",
+            "focus": "menjelajah",
+            "distractors": [
+              "menjajah",
+              "mengelajah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-6",
+            "text": "Tepi daun pokok itu bergerigi.",
+            "translation": "I bordi delle foglie di quell’albero sono seghettati.",
+            "focus": "bergerigi",
+            "distractors": [
+              "bergegigi",
+              "bergelegi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gemuruh",
+          "gerigi",
+          "telunjuk",
+          "seruling",
+          "jelajah",
+          "tunjuk",
+          "guruh",
+          "gigi"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Riferire le parole di qualcuno: bahawa, kata, menurut",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "Riferire le parole di qualcuno: bahawa, kata, menurut",
+        "summary": "Si riferiscono le affermazioni con berkata (bahawa) o kata, le domande con bertanya sama ada o con una parola interrogativa, le fonti con menurut. Memberitahu ha come oggetto chi ascolta. Il verbo non cambia tempo: in malese non c’è un tempo da cambiare.",
+        "pattern": [
+          "X berkata bahawa ... / X memberitahu Y bahawa ...",
+          "X bertanya sama ada ... / X bertanya di mana ...",
+          "Menurut X, ... / \"...,\" kata X."
+        ],
+        "body": [
+          "Per riferire un’affermazione si usa berkata (dire) seguito da bahawa (che): Menteri itu berkata bahawa harga minyak tidak akan naik (Il ministro ha detto che i prezzi del carburante non aumenteranno). Bahawa è il legame standard dello scritto; nel parlato si dice kata o cakap (dire) e spesso bahawa si omette, cosa che in italiano non si può fare con «che»: Dia kata dia penat (Ha detto che era stanca). Nel parlato informale al posto di bahawa si sente anche yang (Dia cakap yang dia penat); quello yang è solo parlato, quindi nello scritto usa bahawa. Dopo una citazione diretta il verbo viene dopo le virgolette: \"Saya penat,\" kata Siti («Sono stanca», ha detto Siti).",
+          "Memberitahu (dire a qualcuno, informare) prende direttamente come oggetto la persona a cui si dice: Dia memberitahu saya bahawa dia akan berpindah (Mi ha detto che si sarebbe trasferito). Berkata non può avere direttamente chi ascolta; con berkata la persona viene dopo kepada (a): berkata kepada saya. Per indicare una fonte, comincia con menurut (secondo): Menurut ramalan cuaca, esok akan hujan (Secondo le previsioni del tempo, domani pioverà). In Malaysia si usa così anche mengikut (secondo).",
+          "Una domanda sì o no si riferisce con bertanya (chiedere) e sama ada (se): Ibu bertanya sama ada saya sudah makan (La mamma mi ha chiesto se avevo mangiato). Per una domanda con una parola interrogativa, tieni la parola interrogativa e usa l’ordine normale della frase affermativa: Cikgu bertanya di mana saya tinggal (L’insegnante mi ha chiesto dove abitavo). Bahawa non si usa con le domande.",
+          "In italiano il discorso indiretto segue la concordanza dei tempi: «verrò» diventa «sarebbe venuto», «è» diventa «era». I verbi malesi non hanno tempo, quindi non cambia niente: akan resta akan e tinggal (abitare) resta tinggal. Cambiano invece, come in italiano, i pronomi e le espressioni di tempo: saya (io) diventa dia (lui, lei), e esok (domani) in un racconto diventa keesokan harinya (il giorno dopo)."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Menteri itu berkata bahawa harga minyak tidak akan naik.",
+            "translation": "Il ministro ha detto che i prezzi del carburante non aumenteranno.",
+            "focus": "bahawa",
+            "distractors": [
+              "sama ada",
+              "supaya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Menurut ramalan cuaca, esok akan hujan.",
+            "translation": "Secondo le previsioni del tempo, domani pioverà.",
+            "focus": "Menurut",
+            "distractors": [
+              "Bahawa",
+              "Berkata"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Ibu bertanya sama ada saya sudah makan.",
+            "translation": "La mamma mi ha chiesto se avevo già mangiato.",
+            "focus": "sama ada",
+            "distractors": [
+              "bahawa",
+              "supaya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Dia memberitahu saya bahawa dia akan berpindah ke Johor.",
+            "translation": "Mi ha detto che si sarebbe trasferito a Johor.",
+            "focus": "memberitahu",
+            "distractors": [
+              "berkata",
+              "bertanya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Cikgu bertanya di mana saya tinggal.",
+            "translation": "L’insegnante mi ha chiesto dove abitavo.",
+            "focus": "di mana",
+            "distractors": [
+              "supaya",
+              "bahawa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "\"Saya penat,\" kata Siti.",
+            "translation": "«Sono stanca», ha detto Siti.",
+            "focus": "kata",
+            "distractors": [
+              "bahawa",
+              "sama ada"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kata",
+          "bahawa",
+          "menurut",
+          "tanya",
+          "beritahu",
+          "sama"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Per, affinché: untuk, supaya, agar, bagi",
+      "lesson": {
+        "id": "b1-purpose",
+        "level": "b1",
+        "title": "Per, affinché: untuk, supaya, agar, bagi",
+        "summary": "Untuk e bagi vanno davanti a un verbo o a un sostantivo (per); supaya e agar introducono una frase intera (affinché, così che). Demi significa per amore di, bagi pihak significa a nome di. Kerana dà una causa, non uno scopo.",
+        "pattern": [
+          "untuk / bagi + verbo o sostantivo: Kami menyimpan wang untuk membeli rumah.",
+          "supaya / agar + frase: Saya bangun awal supaya tidak terlepas bas.",
+          "demi keluarga = per il bene della famiglia; bagi pihak syarikat = a nome dell’azienda"
+        ],
+        "body": [
+          "Untuk (per) è la parola di tutti i giorni per lo scopo, davanti a un verbo o a un sostantivo, come «per» + infinito in italiano: Kami menyimpan wang untuk membeli rumah (Mettiamo da parte soldi per comprare una casa), Hadiah ini untuk awak (Questo regalo è per te). Bagi (per) fa lo stesso nel malese più formale: bagi memastikan keselamatan (per garantire la sicurezza). Bagi + una persona significa anche per quanto riguarda quella persona: Bagi saya, filem itu membosankan (Per me il film era noioso).",
+          "Supaya (affinché, così che) e agar (affinché, un po’ più formale) introducono una frase completa che indica lo scopo: Saya bangun awal supaya tidak terlepas bas (Mi sono alzato presto per non perdere l’autobus), Sila bercakap dengan kuat agar semua orang dapat mendengar (Per favore, parla a voce alta così che tutti possano sentire). Sono intercambiabili; supaya è il più comune nel parlato. Dopo supaya il verbo resta uguale: non c’è un congiuntivo come dopo «affinché».",
+          "Demi (per amore di, per il bene di) aggiunge peso e sentimento: Dia bekerja keras demi keluarganya (Lavora sodo per il bene della sua famiglia). Bagi pihak (a nome di) è un’espressione fissa: Bagi pihak syarikat, saya ingin mengucapkan terima kasih (A nome dell’azienda, desidero ringraziare).",
+          "Non confondere scopo e causa. Per chi parla italiano è una trappola, perché «perché» vuol dire sia a causa di sia affinché, mentre il malese usa due parole diverse. Kerana (perché, poiché) guarda indietro a una causa: Ali tidak datang kerana dia demam (Ali non è venuto perché aveva la febbre). Supaya guarda avanti, a uno scopo. Chiediti: è il motivo per cui è successo (kerana), o ciò che si vuole ottenere (untuk, supaya)?"
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-1",
+            "text": "Saya bangun awal supaya tidak terlepas bas.",
+            "translation": "Mi sono alzato presto per non perdere l’autobus.",
+            "focus": "supaya",
+            "distractors": [
+              "kerana",
+              "walaupun"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-2",
+            "text": "Dia bekerja keras demi keluarganya.",
+            "translation": "Lavora sodo per il bene della sua famiglia.",
+            "focus": "demi",
+            "distractors": [
+              "supaya",
+              "agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-3",
+            "text": "Ali tidak datang kerana dia demam.",
+            "translation": "Ali non è venuto perché aveva la febbre.",
+            "focus": "kerana",
+            "distractors": [
+              "supaya",
+              "untuk"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-4",
+            "text": "Kami menyimpan wang untuk membeli rumah.",
+            "translation": "Mettiamo da parte soldi per comprare una casa.",
+            "focus": "untuk",
+            "distractors": [
+              "bahawa",
+              "sama ada"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-5",
+            "text": "Bagi pihak syarikat, saya ingin mengucapkan terima kasih.",
+            "translation": "A nome dell’azienda, desidero ringraziare.",
+            "focus": "pihak",
+            "distractors": [
+              "untuk",
+              "demi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-6",
+            "text": "Sila bercakap dengan kuat agar semua orang dapat mendengar.",
+            "translation": "Per favore, parlate a voce alta così che tutti possano sentire.",
+            "focus": "agar",
+            "distractors": [
+              "kerana",
+              "bagi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-7",
+            "text": "Bagi saya, filem itu agak membosankan.",
+            "translation": "Per me quel film era piuttosto noioso.",
+            "focus": "Bagi",
+            "distractors": [
+              "Supaya",
+              "Agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "untuk",
+          "bagi",
+          "supaya",
+          "agar",
+          "demi",
+          "pihak",
+          "kerana"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Sebbene: walaupun, meskipun, biarpun",
+      "lesson": {
+        "id": "b1-although",
+        "level": "b1",
+        "title": "Sebbene: walaupun, meskipun, biarpun",
+        "summary": "Walaupun, meskipun, biarpun e sungguhpun significano tutti sebbene, anche se, e introducono una frase, prima o dopo la principale. Walau bagaimanapun e namun significano tuttavia e di solito aprono una nuova frase. Sekalipun di solito segue una parola: mahal sekalipun, anche se è caro.",
+        "pattern": [
+          "Walaupun / Meskipun + frase, frase principale (o al contrario)",
+          "Frase. Walau bagaimanapun, ... / Namun, ...",
+          "aggettivo o sostantivo + sekalipun = anche se, perfino"
+        ],
+        "body": [
+          "Walaupun (anche se, sebbene) è la parola di tutti i giorni: Walaupun hujan lebat, dia tetap datang (Anche se pioveva forte, è venuto lo stesso). Meskipun significa la stessa cosa, ma in Malaysia appartiene soprattutto allo scritto (è molto più frequente in indonesiano); biarpun (benché) e sungguhpun (sebbene) sono più letterari. La frase con walaupun può venire prima, seguita da una virgola, o dopo la principale: Dia tetap ceria meskipun sedang sakit (Resta allegra anche se è malata). Nella principale compare spesso tetap (comunque, lo stesso) per sottolineare il contrasto. Dopo walaupun il verbo non cambia: non serve un congiuntivo come dopo «sebbene».",
+          "Il malese standard non aggiunge tetapi (ma) alla frase principale dopo walaupun, così come l’italiano curato non dice «sebbene ..., ma ...». Nel parlato sentirai Walaupun ..., tetapi ..., ma nello scritto evitalo.",
+          "Walau bagaimanapun (tuttavia) e namun (tuttavia, però) fanno un altro lavoro: si collegano a tutta la frase precedente e di solito stanno all’inizio di una frase nuova, con la virgola. Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya (La casa è cara. Tuttavia vogliamo comprarla lo stesso). Namun è più breve e anche molto comune: Saya sudah berusaha. Namun, saya masih gagal (Ce l’ho messa tutta. Eppure ho fallito lo stesso). Namun può anche unire due frasi dopo una virgola (Dia kaya, namun dia tidak sombong; È ricco, ma non è arrogante), mentre walaupun non può mai ricollegarsi così a tutta una frase precedente.",
+          "Sekalipun (anche se, perfino) di solito viene dopo la parola a cui si riferisce: Mahal sekalipun, dia tetap akan membelinya (Anche se è caro, lo comprerà comunque), Menteri sekalipun mesti mematuhi undang-undang (Perfino un ministro deve rispettare la legge). Può anche aprire una frase come walaupun, soprattutto nello scritto: Sekalipun dia kaya, dia hidup sederhana (Pur essendo ricco, vive con semplicità)."
+        ],
+        "examples": [
+          {
+            "id": "b1-although-1",
+            "text": "Walaupun hujan lebat, dia tetap datang.",
+            "translation": "Anche se pioveva forte, è venuto lo stesso.",
+            "focus": "Walaupun",
+            "distractors": [
+              "Kerana",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-2",
+            "text": "Dia tetap ceria meskipun sedang sakit.",
+            "translation": "Resta allegra anche se è malata.",
+            "focus": "meskipun",
+            "distractors": [
+              "kerana",
+              "agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-3",
+            "text": "Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya.",
+            "translation": "La casa è cara. Tuttavia vogliamo comprarla lo stesso.",
+            "focus": "Walau bagaimanapun",
+            "distractors": [
+              "Walaupun",
+              "Meskipun"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-4",
+            "text": "Biarpun miskin, keluarga itu sangat bahagia.",
+            "translation": "Benché siano poveri, quella famiglia è molto felice.",
+            "focus": "Biarpun",
+            "distractors": [
+              "Bahawa",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-5",
+            "text": "Sungguhpun penat, dia menyiapkan kerja rumahnya.",
+            "translation": "Benché stanca, ha finito i compiti.",
+            "focus": "Sungguhpun",
+            "distractors": [
+              "Supaya",
+              "Agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-6",
+            "text": "Saya sudah berusaha. Namun, saya masih gagal.",
+            "translation": "Ce l’ho messa tutta. Eppure ho fallito lo stesso.",
+            "focus": "Namun",
+            "distractors": [
+              "Walaupun",
+              "Meskipun"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-7",
+            "text": "Mahal sekalipun, dia tetap akan membelinya.",
+            "translation": "Anche se è caro, lo comprerà comunque.",
+            "focus": "sekalipun",
+            "distractors": [
+              "sahaja",
+              "kerana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walaupun",
+          "meskipun",
+          "namun",
+          "sekalipun",
+          "tetap"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Collegare le idee: malah, bahkan, sebaliknya, selain itu",
+      "lesson": {
+        "id": "b1-connectors",
+        "level": "b1",
+        "title": "Collegare le idee: malah, bahkan, sebaliknya, selain itu",
+        "summary": "Malah e bahkan aggiungono qualcosa di più forte (anzi, perfino); selain itu e tambahan pula aggiungono un altro punto; sebaliknya passa al contrario; sementara itu significa nel frattempo; padahal significa mentre in realtà; justeru in Malaysia significa perciò.",
+        "pattern": [
+          "bukan sahaja ..., malah / bahkan ... = non solo ..., ma anche ...",
+          "Selain itu, / Tambahan pula, ... = inoltre, per di più",
+          "sebaliknya = invece, al contrario; padahal = mentre in realtà; justeru = perciò"
+        ],
+        "body": [
+          "Malah (anzi, perfino, per di più) aggiunge un punto più forte a quello di prima: Dia bukan sahaja pandai, malah sangat rajin (Non solo è intelligente, ma è anche molto diligente). Bahkan (perfino, addirittura) è vicino e un po’ più formale: Ramai orang datang, bahkan menteri pun (perfino) hadir (È venuta molta gente; c’era perfino il ministro). Malah può anche correggere un’aspettativa sbagliata, come l’italiano «anzi».",
+          "Per aggiungere un punto dello stesso peso, comincia una nuova frase con Selain itu (inoltre, oltre a questo) o Tambahan pula (per di più, inoltre): Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah (La casa è vicina alla stazione della LRT. Inoltre l’affitto è basso). Sebaliknya (invece, al contrario) introduce il contrario di ciò che ci si aspettava o che si è negato: Dia tidak marah; sebaliknya, dia ketawa (Non si è arrabbiato; anzi, si è messo a ridere). Namun (tuttavia) segna un semplice contrasto, come nella lezione su sebbene.",
+          "Sementara itu (nel frattempo) passa a qualcosa che succede nello stesso momento: Ibu memasak di dapur. Sementara itu, ayah membasuh kereta (La mamma cucinava. Nel frattempo il papà lavava la macchina). Padahal (mentre in realtà, quando invece), grafia del Kamus Dewan, che si vede scritta anche in due parole, pada hal, mostra che la verità va contro ciò che si è detto o ci si aspettava: Dia kata dia sibuk, padahal dia sedang menonton televisyen (Ha detto che era occupato, mentre in realtà stava guardando la TV).",
+          "Justeru nel malese della Malaysia significa perciò, quindi, ed è molto comune nello scritto formale e nei discorsi: Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu (L’inquinamento peggiora. Perciò il governo introduce nuove leggi). Il senso più antico, proprio, precisamente, ancora registrato nel Kamus Dewan, è raro nell’uso malese di tutti i giorni; in indonesiano justru significa proprio o al contrario, quindi non trasferire quel senso nel malese della Malaysia."
+        ],
+        "examples": [
+          {
+            "id": "b1-connectors-1",
+            "text": "Dia bukan sahaja pandai, malah sangat rajin.",
+            "translation": "Non solo è intelligente, ma è anche molto diligente.",
+            "focus": "malah",
+            "distractors": [
+              "sebaliknya",
+              "padahal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-2",
+            "text": "Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah.",
+            "translation": "La casa è vicina alla stazione della LRT. Inoltre l’affitto è basso.",
+            "focus": "Selain itu",
+            "distractors": [
+              "Sebaliknya",
+              "Sementara itu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-3",
+            "text": "Dia tidak marah; sebaliknya, dia ketawa.",
+            "translation": "Non si è arrabbiato; anzi, si è messo a ridere.",
+            "focus": "sebaliknya",
+            "distractors": [
+              "selain itu",
+              "tambahan pula"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-4",
+            "text": "Ibu memasak di dapur. Sementara itu, ayah membasuh kereta.",
+            "translation": "La mamma cucinava in cucina. Nel frattempo il papà lavava la macchina.",
+            "focus": "Sementara itu",
+            "distractors": [
+              "Malah",
+              "Justeru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-5",
+            "text": "Dia kata dia sibuk, padahal dia sedang menonton televisyen.",
+            "translation": "Ha detto che era occupato, mentre in realtà stava guardando la TV.",
+            "focus": "padahal",
+            "distractors": [
+              "tambahan pula",
+              "selain itu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-6",
+            "text": "Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu.",
+            "translation": "L’inquinamento peggiora sempre di più. Perciò il governo introduce nuove leggi.",
+            "focus": "Justeru",
+            "distractors": [
+              "Padahal",
+              "Sebaliknya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-7",
+            "text": "Ramai orang datang ke majlis itu, bahkan menteri pun hadir.",
+            "translation": "Alla cerimonia è venuta molta gente; c’era perfino il ministro.",
+            "focus": "bahkan",
+            "distractors": [
+              "sebaliknya",
+              "padahal"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "malah",
+          "bahkan",
+          "sebaliknya",
+          "selain",
+          "tambahan",
+          "namun",
+          "sementara",
+          "padahal"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Ancora su yang: il cui, con cui",
+      "lesson": {
+        "id": "b1-yang-more",
+        "level": "b1",
+        "title": "Ancora su yang: il cui, con cui, titoli e quello che",
+        "summary": "Il malese esprime «il cui» con yang + sostantivo + -nya (orang yang rumahnya besar) e di solito rende «con cui» con yang ... dengan. Tempat collega un luogo. Yang apre anche titoli reali e ufficiali e forma gruppi nominali: yang penting, yang merah.",
+        "pattern": [
+          "orang yang rumahnya besar = la persona la cui casa è grande",
+          "wanita yang bercakap dengan saya; kedai tempat saya bekerja",
+          "Yang di-Pertuan Agong, Yang Berhormat; yang penting, yang biru"
+        ],
+        "body": [
+          "Il malese non ha una parola per «il cui». Usa invece yang (che) e segna il sostantivo posseduto con -nya (suo): orang yang rumahnya besar (la persona la cui casa è grande, letteralmente la persona che la sua casa è grande). Lelaki yang keretanya dicuri itu sudah membuat laporan polis (L’uomo la cui macchina è stata rubata ha già sporto denuncia alla polizia). Senza -nya la frase non regge, quindi ricorda la coppia yang ... -nya.",
+          "«Con cui» ha un equivalente parola per parola, dengan siapa, che potresti trovare in testi tradotti, ma la grammatica standard lo considera un calco dell’inglese e alla maggior parte dei malesi suona straniero. La soluzione naturale è fare della persona il soggetto di yang: Wanita yang bercakap dengan saya tadi ialah pengurus baharu (La donna con cui parlavo poco fa è la nuova responsabile). Per i luoghi il malese usa tempat (luogo) come legame: kedai tempat saya bekerja (il negozio dove lavoro). Yang funziona con un luogo solo quando il luogo è soggetto o oggetto del verbo: tempat yang saya lawati (il posto che ho visitato). Per dire che cosa succede in quel luogo, usa tempat, oppure rimanda indietro con di situ (lì) in una frase a sé: Itulah kampung saya; di situlah saya dibesarkan (Quello è il mio villaggio; è lì che sono cresciuto). Evita di mana come relativo: in italiano «il negozio dove lavoro» è normalissimo, ma in malese di mana in questa funzione, anche se lo sentirai, è un calco dell’inglese where ed è malvisto nel malese standard.",
+          "Yang apre anche molti titoli reali e ufficiali, dove significa più o meno colui che è: Yang di-Pertuan Agong (il re della Malaysia; nota la grafia malese Agong), Yang Berhormat o YB (l’Onorevole, per i membri del parlamento e delle assemblee statali, come «onorevole» per i deputati italiani), Yang Amat Berhormat (per il Primo Ministro e i capi dei governi statali), Yang Berbahagia (per chi ha ricevuto onorificenze). La forma indonesiana Yang Terhormat non è quella malese.",
+          "Infine, yang con un aggettivo o un verbo e senza sostantivo funziona come «quello che» o «ciò che»: yang merah (quello rosso), yang biru (quello blu), yang penting (ciò che conta). Yang penting, kamu selamat (L’importante è che tu stia bene) è un modo molto comune di cominciare una frase."
+        ],
+        "examples": [
+          {
+            "id": "b1-yang-more-1",
+            "text": "Saya kenal seorang pelajar yang bapanya seorang doktor.",
+            "translation": "Conosco uno studente il cui padre è medico.",
+            "focus": "bapanya",
+            "distractors": [
+              "bapa",
+              "dia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-2",
+            "text": "Lelaki yang keretanya dicuri itu sudah membuat laporan polis.",
+            "translation": "L’uomo la cui macchina è stata rubata ha già sporto denuncia alla polizia.",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "di mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-3",
+            "text": "Inilah kedai tempat saya bekerja dulu.",
+            "translation": "Questo è il negozio dove lavoravo.",
+            "focus": "tempat",
+            "distractors": [
+              "siapa",
+              "di mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-4",
+            "text": "Wanita yang bercakap dengan saya tadi ialah pengurus baharu.",
+            "translation": "La donna con cui parlavo poco fa è la nuova responsabile.",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "dengan siapa"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-5",
+            "text": "Yang di-Pertuan Agong akan berangkat ke Sabah esok.",
+            "translation": "Domani il re partirà per il Sabah.",
+            "focus": "Yang",
+            "distractors": [
+              "Tuan",
+              "Sang"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-6",
+            "text": "Yang Berhormat Menteri akan merasmikan majlis itu.",
+            "translation": "L’onorevole ministro presiederà la cerimonia.",
+            "focus": "Berhormat",
+            "distractors": [
+              "Berhormati",
+              "Terhormat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-7",
+            "text": "Yang penting, kamu selamat.",
+            "translation": "L’importante è che tu stia bene.",
+            "focus": "Yang",
+            "distractors": [
+              "Siapa",
+              "Apa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-8",
+            "text": "Saya mahu baju yang merah, bukan yang biru.",
+            "translation": "Voglio la camicia rossa, non quella blu.",
+            "focus": "yang biru",
+            "distractors": [
+              "itu biru",
+              "apa biru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yang",
+          "tempat",
+          "hormat",
+          "penting",
+          "siapa"
+        ]
+      }
+    }
+  ]
+}
