@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"golang.org/x/text/unicode/norm"
 
@@ -294,7 +295,7 @@ func (ex *extraction) separable(l families.Link) bool {
 type dropReasons map[string]int
 
 // kept is the links the pack lists: both words dictionary words of the
-// extract, the parent no function word and no particle of its verb, each
+// extract, the parent no single letter, no function word and no particle of its verb, each
 // link once, sorted by word then parent.
 func (ex *extraction) kept() ([]families.Link, map[string]int, dropReasons) {
 	drops := dropReasons{}
@@ -310,6 +311,9 @@ func (ex *extraction) kept() ([]families.Link, map[string]int, dropReasons) {
 			drops["word not in the dictionary"]++
 		case ex.words[l.From] == nil || !ex.words[l.From].lemma:
 			drops["source not in the dictionary"]++
+		case utf8.RuneCountInString(l.From) < 2:
+			// a letter's name (Italian a in attraverso, abbastanza) is no root
+			drops["source is a single letter"]++
 		case !ex.keepParent(l.From):
 			drops["source is a function word"]++
 		case ex.separable(l.Link):

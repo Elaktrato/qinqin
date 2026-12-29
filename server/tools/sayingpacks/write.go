@@ -24,7 +24,7 @@ var minSayings = 10
 // the English name kaikki.org files their extract under.
 var languageNames = map[string]string{
 	"zh": "Chinese", "ja": "Japanese", "ko": "Korean", "de": "German", "es": "Spanish", "pt": "Portuguese",
-	"ru": "Russian", "lt": "Lithuanian", "ms": "Malay", "en": "English",
+	"ru": "Russian", "lt": "Lithuanian", "ms": "Malay", "en": "English", "fr": "French", "it": "Italian",
 }
 
 // kindWords name a language's sayings in the pack's name and notice.

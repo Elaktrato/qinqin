@@ -18,3 +18,6 @@
 {"word":"учи́тель","lang_code":"ru","pos":"noun","senses":[{"glosses":["teacher"]}]}
 {"word":"Fahrstuhl","lang_code":"nl","pos":"noun","senses":[{"glosses":["lift"]}],"etymology_templates":[{"name":"af","args":{"1":"nl","2":"fahren","3":"Stuhl"}}]}
 not json
+{"word":"a","lang_code":"de","pos":"noun","senses":[{"glosses":["the name of the Latin-script letter A"]}]}
+{"word":"Abseite","lang_code":"de","pos":"noun","senses":[{"glosses":["side aisle"]}],"etymology_templates":[{"name":"compound","args":{"1":"de","2":"a","3":"Seite"}}]}
+{"word":"Seite","lang_code":"de","pos":"noun","senses":[{"glosses":["side"]}]}

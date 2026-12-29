@@ -21,7 +21,7 @@ const (
 var languageNames = map[string]string{
 	// Lithuanian and Malay were tried on 2026-12-24 and gave under 2,000 links
 	// each, too few to be worth a pack.
-	"de": "German", "ru": "Russian", "es": "Spanish", "pt": "Portuguese",
+	"de": "German", "ru": "Russian", "es": "Spanish", "pt": "Portuguese", "fr": "French", "it": "Italian",
 }
 
 // probes are words whose families the report prints, so a reviewer sees
@@ -31,6 +31,8 @@ var probes = map[string][]string{
 	"ru": {"учительница", "писатель", "разговаривать", "домашний", "самолёт", "читать", "перевод"},
 	"es": {"panadero", "escritor", "enseñanza", "librería"},
 	"pt": {"padeiro", "escritor", "ensino", "livraria"},
+	"fr": {"boulanger", "écrivain", "enseignement", "librairie", "voyageur", "chanteuse"},
+	"it": {"panettiere", "scrittore", "insegnamento", "libreria", "viaggiatore", "cantante"},
 }
 
 func languageList() string {
