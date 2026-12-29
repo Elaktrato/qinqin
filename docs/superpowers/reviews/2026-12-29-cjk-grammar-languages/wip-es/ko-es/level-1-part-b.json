@@ -195,7 +195,7 @@
       ],
       "body": [
         "Para pedir o indicar a alguien con cortesía que haga algo, se añade -세요 a una raíz terminada en vocal (보세요, 기다리세요) y -으세요 a una raíz terminada en consonante (앉으세요, 잡으세요). Las raíces terminadas en ㄹ la pierden: 만들다 → 만드세요, 살다 → 사세요. Algunos verbos tienen una forma honorífica especial: 드세요 («coma, por favor», de 드시다) y 주무세요 («duerma», como en 안녕히 주무세요, «que descanse»). En español estas peticiones se suelen traducir con usted (siéntese, espere), pero no son lo mismo: -(으)세요 expresa respeto hacia el interlocutor y se usa también con personas a las que en español tratarías de tú.",
-        "La misma forma es también el presente honorífico en afirmaciones y preguntas sobre el interlocutor o sobre una persona mayor (el honorífico -(으)시- se verá más adelante): 선생님은 어디 가세요? («¿Adónde va, profesor?»). Por eso 안녕히 가세요 («vaya en paz», dicho a quien se marcha) y 안녕히 계세요 («quede en paz», dicho a quien se queda) terminan en -세요; el español tiene para ambos casos un solo «adiós». Para decir «por favor, no…» se usa -지 마세요: 가지 마세요 («no se vaya»)."
+        "La misma forma es también el presente honorífico en afirmaciones y preguntas sobre el interlocutor o sobre una persona mayor (el honorífico -(으)시- se verá más adelante): 선생님은 어디 가세요? («¿Adónde va, profesor?»). Por eso 안녕히 가세요 («vaya en paz», dicho a quien se marcha) y 안녕히 계세요 («quédese en paz», dicho a quien se queda) terminan en -세요; el español tiene para ambos casos un solo «adiós». Para decir «por favor, no…» se usa -지 마세요: 가지 마세요 («no se vaya»)."
       ],
       "examples": [
         {
@@ -351,7 +351,7 @@
       ],
       "body": [
         "Los números sinocoreanos se forman como en chino: 십일 (11, «diez-uno»), 이십 (20, «dos-diez»), 이십삼 (23), 백 (100), 천 (1000). El español agrupa las cifras grandes de mil en mil; el coreano, de diez mil en diez mil, con 만: 만 원 (10 000 wones), 십만 원 (100 000 wones), 백만 (1 000 000). Delante de 십, 백, 천 y 만 no se dice el número uno, igual que en español se dice «mil» y no «un mil»: 백 원, no 일백 원.",
-        "Se usan para los años, los meses y los días (이천이십오 년 삼월 십오 일), los precios (삼천오백 원), los minutos (사십 분), los números de teléfono (공일공, 010, con 공 para el cero), los pisos (오 층) y las cosas numeradas (삼 번 버스, «el autobús número 3»). Dos meses cambian: 6월 es 유월 y 10월 es 시월. Las horas usan los números nativos, así que las 2:30 son 두 시 삼십 분."
+        "Se usan para los años, los meses y los días (이천이십오 년 삼월 십오 일), los precios (삼천오백 원), los minutos (사십 분), los números de teléfono (공일공, 010, con 공 para el cero), los pisos (오 층, «la cuarta planta», porque en Corea 1층 es la planta baja) y las cosas numeradas (삼 번 버스, «el autobús número 3»). Dos meses cambian: 6월 es 유월 y 10월 es 시월. Las horas usan los números nativos, así que las 2:30 son 두 시 삼십 분."
       ],
       "examples": [
         {
@@ -364,7 +364,7 @@
         },
         {
           "id": "l1-sino-numbers-3",
-          "translation": "La oficina está en el quinto piso."
+          "translation": "La oficina está en la cuarta planta."
         },
         {
           "id": "l1-sino-numbers-4",

@@ -21,7 +21,7 @@
     },
     {
      "id": "hsk79-sizige-ban-bu-fei-2",
-     "translation": "Estos zapatos no me están ni grandes ni pequeños; me quedan justos."
+     "translation": "Estos zapatos no me están ni grandes ni pequeños; me quedan perfectos."
     },
     {
      "id": "hsk79-sizige-ban-bu-fei-3",
@@ -307,7 +307,7 @@
     },
     {
      "id": "hsk79-marker-concession-2",
-     "translation": "Tiene mal carácter; por otro lado, como persona es bastante buena gente."
+     "translation": "Tiene mal carácter; por otro lado, en el fondo es bastante buena persona."
     },
     {
      "id": "hsk79-marker-concession-3",
@@ -442,7 +442,7 @@
    "examples": [
     {
      "id": "hsk79-format-not-worth-1",
-     "translation": "Esta película no vale la pena."
+     "translation": "No merece la pena ver esta película."
     },
     {
      "id": "hsk79-format-not-worth-2",
@@ -450,7 +450,7 @@
     },
     {
      "id": "hsk79-format-not-worth-3",
-     "translation": "Esta heridita no es para preocuparse."
+     "translation": "Esta herida de nada no es para preocuparse."
     },
     {
      "id": "hsk79-format-not-worth-4",
@@ -711,7 +711,7 @@
     },
     {
      "id": "hsk79-suowei-jiushi-2",
-     "translation": "Que todos ganen significa que las dos partes salen beneficiadas."
+     "translation": "Lo que llamamos «ganar-ganar» significa que las dos partes salen beneficiadas."
     },
     {
      "id": "hsk79-suowei-jiushi-3",
@@ -841,7 +841,7 @@
     },
     {
      "id": "hsk79-x-dao-shi-x-6",
-     "translation": "El hermano pequeño, en cambio, es más alto que el mayor."
+     "translation": "Curiosamente, el hermano pequeño es más alto que el mayor."
     }
    ]
   },
@@ -1069,21 +1069,21 @@
   },
   {
    "id": "hsk79-bieshuo-bushuo",
-   "title": "Ni hablar de… y no solo…: 别说……，都 / 也…… y ……不说，还……",
+   "title": "No digamos ya… y no solo…: 别说……，都 / 也…… y ……不说，还……",
    "summary": "别说 descarta un caso más difícil antes de decir que incluso uno más fácil falla; ……不说，还…… añade un segundo hecho, normalmente peor.",
    "pattern": [
     "别说 + caso difícil，（连）+ caso fácil + 都 / 也 + ……",
     "A + 不说，还 + B"
    ],
    "body": [
-    "别说……，都 / 也…… («ni hablar de…», «ya no digamos…») nombra primero un caso más difícil o mayor y lo descarta, y luego dice que ni siquiera un caso más fácil se cumple, o que sí se cumple: 别说一百块，十块钱我都没有. La segunda oración suele llevar 都 o 也, a menudo con 连 o 就是: 别说是你，就是老师也答不上来.",
+    "别说……，都 / 也…… («no digamos ya…», «y no hablemos de…») nombra primero un caso más difícil o mayor y lo descarta, y luego dice que ni siquiera un caso más fácil se cumple, o que sí se cumple: 别说一百块，十块钱我都没有. La segunda oración suele llevar 都 o 也, a menudo con 连 o 就是: 别说是你，就是老师也答不上来.",
     "……不说，还…… («no solo…, sino que además…») presenta un primer hecho seguido de 不说 y añade con 还 un segundo hecho, normalmente peor: 他迟到不说，还找了一堆借口. Es coloquial y a menudo sirve para quejarse, aunque también puede elogiar: 菜好吃不说，价格还便宜.",
     "El ejemplo de contraste usa 不但……而且…… («no solo… sino también…»), la forma neutra de añadir una idea. 不说 va detrás de su oración, mientras que 不但 va delante. Un error frecuente es poner el caso más fácil detrás de 别说: lo que va detrás de 别说 es lo que queda aún más fuera de alcance."
    ],
    "examples": [
     {
      "id": "hsk79-bieshuo-bushuo-1",
-     "translation": "Ni siquiera puedo juntar diez yuanes, como para hablar de cien."
+     "translation": "No puedo juntar ni diez yuanes, así que imagínate cien."
     },
     {
      "id": "hsk79-bieshuo-bushuo-2",
@@ -1229,7 +1229,7 @@
   },
   {
    "id": "hsk79-multiple-clauses",
-   "title": "Oraciones compuestas de varios niveles (多重复句): coordinadas, adversativas, condicionales, causales y de gradación",
+   "title": "Oraciones compuestas de varios niveles (多重复句): coordinadas, adversativas, hipotéticas, causales y de gradación",
    "summary": "Una oración larga puede tener dos o más niveles de nexos; para leerla, busca primero el nexo del nivel superior y luego los de cada parte.",
    "pattern": [
     "一方面……，另一方面……，同时……",

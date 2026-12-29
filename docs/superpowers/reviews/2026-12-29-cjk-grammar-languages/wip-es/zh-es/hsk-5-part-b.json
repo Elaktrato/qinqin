@@ -299,7 +299,7 @@
     },
     {
      "id": "hsk5-youzhe-v-you-5",
-     "translation": "En el sobre figura la dirección del destinatario."
+     "translation": "En el sobre va escrita la dirección del destinatario."
     },
     {
      "id": "hsk5-youzhe-v-you-6",
@@ -318,7 +318,7 @@
    "body": [
     "En 把 + O + 一 + V, el 一 convierte el verbo en un acto breve y repentino, a menudo un gesto: 他把门一关 (cerró la puerta, sin más), 妈妈把眼睛一瞪, 他把手一挥. El verbo va solo, sin 了, y la oración casi siempre continúa diciendo qué pasó después: 他把手一挥，大家就安静了.",
     "En 把 + O1 + V + O2, el verbo sigue teniendo un complemento detrás. O2 puede ser la persona que recibe algo (把这件事告诉了经理, 把这个好消息告诉大家) o la parte o el resultado afectados (把橘子剥了皮, «peló la mandarina»). O1 es lo que se manipula; O2 completa el verbo.",
-    "El ejemplo de contraste usa 在: 请把车停在门口. Es la oración básica con 把 con un lugar detrás del verbo (HSK 3), en la que el objeto acaba en un sitio; 在 no es un segundo complemento.",
+    "El ejemplo de contraste usa 在: 请把车停在门口. Es la oración básica con 把 que lleva un lugar detrás del verbo (HSK 3), en la que el objeto acaba en un sitio; 在 no es un segundo complemento.",
     "Un error frecuente es añadir 了 a la forma del gesto rápido: 他把门一关了 es incorrecto; el 一 ya marca la acción como instantánea."
    ],
    "examples": [
@@ -478,7 +478,7 @@
   {
    "id": "hsk5-bian-sequence",
    "title": "……，便……: y entonces, enseguida (un 就 formal)",
-   "summary": "便 en la segunda oración indica que la acción siguiente ocurre de inmediato o como consecuencia natural de la primera; es una palabra más escrita y formal que 就.",
+   "summary": "便 en la segunda oración indica que la acción siguiente ocurre de inmediato o como consecuencia natural de la primera; es un equivalente de 就, más escrito y formal.",
    "pattern": [
     "oración 1，(S) + 便 + V",
     "一 + V1，便 + V2",
@@ -595,7 +595,7 @@
     },
     {
      "id": "hsk5-yidan-jiaru-7",
-     "translation": "Mientras tengas tiempo, ven a participar, anda."
+     "translation": "Con que tengas tiempo, anímate a venir."
     }
    ]
   },
@@ -673,7 +673,7 @@
     },
     {
      "id": "hsk5-yiner-kejian-4",
-     "translation": "Ha fallado incluso una pregunta tan fácil; está claro que no la leyó con atención."
+     "translation": "Ha fallado incluso una pregunta tan fácil; está claro que no la ha leído con atención."
     },
     {
      "id": "hsk5-yiner-kejian-5",
@@ -697,7 +697,7 @@
     "哪怕 (nǎpà) significa «aunque», «incluso si». Plantea una suposición, a menudo extrema, y la segunda oración dice que el resultado sigue siendo el mismo; 也 va delante de su verbo: 哪怕只有一点儿希望，我们也不能放弃. Se acerca a 即使 y 就算, pero es más coloquial y más enfático. Detrás suele aparecer 再 + adjetivo: 哪怕再忙 («por muy ocupado que esté»). Corresponde al «aunque» con subjuntivo del español («aunque llueva»), no al «aunque» con indicativo («aunque llueve»), que presenta un hecho real.",
     "El sujeto puede ir delante de 哪怕 cuando las dos oraciones lo comparten: 我哪怕不睡觉，也要把这本书看完. 也 va detrás de cualquier palabra de tiempo o sujeto de la segunda oración: 她每天也要给妈妈打个电话.",
     "El ejemplo de contraste usa 虽然……但是……: 虽然这家饭馆有点儿贵，但是我们还是常来. 虽然 admite un hecho real (el restaurante es caro de verdad); 哪怕 imagina un caso que quizá no ocurra. Por eso 哪怕 no se combina con 但是.",
-    "Un error frecuente es usar 就 en lugar de 也: 哪怕下雨，他就会去 es incorrecto; «aunque» necesita 也 (o 都)."
+    "Un error frecuente es usar 就 en lugar de 也: 哪怕下雨，他就会去 es incorrecto; 哪怕 necesita 也 (o 都)."
    ],
    "examples": [
     {
@@ -778,7 +778,7 @@
    "body": [
     "为的是 (wèi de shì) significa «la finalidad es», «es para». Primero dices lo que hace alguien y luego, tras una coma, 为的是 indica el objetivo: 他每天早起，为的是能多学一会儿, 妈妈这么做，为的是让你少走弯路. Pone el peso en la finalidad, a menudo para explicar o justificar una acción.",
     "为的是 es fijo: sus tres sílabas no cambian (ni 为得是 ni 为了是) y va detrás de la acción, normalmente al principio de la segunda oración.",
-    "El ejemplo de contraste usa 为了: 为了能早点儿到，我们打了一辆车. 为了 suele ir primero y da la finalidad antes de la acción; 为的是 va en segundo lugar. Por eso 为的是 no inicia una oración.",
+    "El ejemplo de contraste usa 为了: 为了能早点儿到，我们打了一辆车. 为了 suele ir primero y da la finalidad antes de la acción; 为的是 va en segundo lugar. Por eso una frase nunca empieza por 为的是.",
     "Un error frecuente es usar 因为是 para expresar finalidad: 因为 da un motivo (una causa), como «porque», y 为的是, un objetivo, como «para»."
    ],
    "examples": [

@@ -322,7 +322,7 @@
   {
    "id": "hsk3-bieren-zanmen",
    "title": "别人 («los demás») y 咱们 («nosotros», incluyéndote a ti)",
-   "summary": "别人 significa «los demás, otras personas» y funciona solo como pronombre; 咱们 significa «nosotros» e incluye siempre a la persona con la que hablas.",
+   "summary": "别人 significa «los demás, otras personas» y funciona por sí solo como pronombre; 咱们 significa «nosotros» e incluye siempre a la persona con la que hablas.",
    "pattern": [
     "别人 (+ 的 + S)",
     "V + 别人",
@@ -410,7 +410,7 @@
     "一把雨伞, 两张票, 几辆车, 一句话"
    ],
    "body": [
-    "En chino, entre el número y el sustantivo va siempre un clasificador (量词), algo parecido a lo que hace el español en «una hoja de papel» o «un vaso de agua», pero obligatorio con casi todos los sustantivos. 把 (bǎ) es para cosas que se cogen por un mango: 一把雨伞, 一把椅子. 双 (shuāng) es un par: 一双鞋, 一双筷子. 张 (zhāng) es para cosas planas: 一张票, 一张纸, 一张桌子. 种 (zhǒng) es un tipo o clase: 这种楼. 层 (céng) es una planta o una capa: 六层. 封 (fēng) es para cartas y 页 (yè) para páginas: 一封三页的信. 辆 (liàng) es para vehículos: 几辆车.",
+    "En chino, entre el número y el sustantivo va un clasificador (量词), algo parecido a lo que hace el español en «una hoja de papel» o «un vaso de agua», pero obligatorio con casi todos los sustantivos. 把 (bǎ) es para cosas que se cogen por un mango: 一把雨伞, 一把椅子. 双 (shuāng) es un par: 一双鞋, 一双筷子. 张 (zhāng) es para cosas planas: 一张票, 一张纸, 一张桌子. 种 (zhǒng) es un tipo o clase: 这种楼. 层 (céng) es una planta o una capa: 六层. 封 (fēng) es para cartas y 页 (yè) para páginas: 一封三页的信. 辆 (liàng) es para vehículos: 几辆车.",
     "节 (jié) cuenta horas de clase: 这节课. 所 (suǒ) es para escuelas y hospitales: 那所大学. 班 (bān) cuenta los servicios programados de un autobús, un tren o un avión: 下一班车. 段 (duàn) es un tramo o un fragmento: 这段路, 这段话. 头 (tóu) es para animales grandes: 一头牛. 句 (jù) cuenta frases: 一句话.",
     "El ejemplo de contraste usa 位 (nivel 2), el clasificador cortés para personas: 一位新同学. En esa misma oración 班 es un sustantivo («grupo, clase de alumnos»), no el clasificador de los servicios de autobús. Error frecuente: usar 个 o un clasificador equivocado con vehículos y animales (一个车, 一张牛); di 一辆车, 一头牛."
    ],
@@ -1088,7 +1088,7 @@
     },
     {
      "id": "hsk3-weile-wei-3",
-     "translation": "Todos nos alegramos por ti."
+     "translation": "Todos se alegran por ti."
     },
     {
      "id": "hsk3-weile-wei-4",

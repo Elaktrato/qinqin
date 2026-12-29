@@ -44,7 +44,7 @@
     "上 / 下 / 里 / 外 / 前 / 后 + 边"
    ],
    "body": [
-    "Un sufijo se une a la parte final de una palabra. 们 (men) forma el plural de pronombres y sustantivos de persona: 我们, 你们, 他们, 同学们, 老师们. A diferencia de la -s del español, no se usa con cosas ni detrás de un número (se dice 三个学生, no 三个学生们).",
+    "Un sufijo se une a la parte final de una palabra. 们 (men) forma el plural de pronombres y sustantivos de persona: 我们, 你们, 他们, 同学们, 老师们. A diferencia de la -s del español, no se usa con sustantivos de cosas ni detrás de un número (se dice 三个学生, no 三个学生们).",
     "边 (bian) se une a una palabra de posición para formar una palabra de lugar: 上边, 下边, 里边, 外边, 前边, 后边. El ejemplo de contraste usa el prefijo 小-, que va delante (小学生); los sufijos van detrás."
    ],
    "examples": [
@@ -1111,7 +1111,7 @@
   },
   {
    "id": "hsk1-attributive",
-   "title": "El modificador del sustantivo",
+   "title": "El modificador del nombre",
    "summary": "Un sustantivo, un adjetivo o un sintagma de numeral y clasificador puede modificar a un sustantivo, a menudo con 的.",
    "pattern": [
     "modificador (+ 的) + sustantivo"
@@ -1153,7 +1153,7 @@
    ],
    "body": [
     "El complemento circunstancial modifica al verbo o al adjetivo: un adverbio (很忙, 非常喜欢), una palabra de tiempo (明天去) o una expresión de lugar (在家吃饭). Va delante del verbo.",
-    "El ejemplo de contraste usa 的, que une un modificador a un sustantivo (姐姐的新手机), no un complemento circunstancial a un verbo. El complemento circunstancial modifica la acción; el modificador del sustantivo modifica una cosa. No pongas el tiempo ni el lugar detrás del verbo, aunque en español sea frecuente («voy mañana», «comemos en casa»)."
+    "El ejemplo de contraste usa 的, que une un modificador a un sustantivo (姐姐的新手机), no un complemento circunstancial a un verbo. El complemento circunstancial modifica la acción; el modificador del nombre modifica una cosa. No pongas el tiempo ni el lugar detrás del verbo, aunque en español sea frecuente («voy mañana», «comemos en casa»)."
    ],
    "examples": [
     {
