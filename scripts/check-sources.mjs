@@ -253,6 +253,7 @@ export const PROJECT_PACKS = [
 	'lt-grammar-hr',
 	'lt-grammar-es',
 	'lt-grammar-fr',
+	'lt-grammar-it',
 	'ms-grammar-de',
 	'ms-grammar-hr',
 	'de-grammar-ru',
@@ -265,9 +266,11 @@ export const PROJECT_PACKS = [
 	'ru-grammar-lt',
 	'ru-grammar-es',
 	'ru-grammar-fr',
+	'ru-grammar-it',
 	'ms-grammar-zh',
 	'ms-grammar-es',
 	'ms-grammar-fr',
+	'ms-grammar-it',
 	'en-grammar-ko',
 	'de-grammar-fr',
 	'en-grammar-pt',
@@ -641,7 +644,8 @@ export const RUSSIAN_PACKS = {
 	'ru-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
 	'ru-grammar-lt': { kind: 'project', gloss: 'lt', licence: 'CC BY-SA 4.0' },
 	'ru-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
-	'ru-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
+	'ru-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -771,7 +775,8 @@ export const MALAY_PACKS = {
 	'ms-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'ms-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
 	'ms-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
-	'ms-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
+	'ms-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule o: the Korean packs (#209, Korean plan K0) ----
@@ -845,7 +850,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'lt-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'lt-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
-	'lt-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
+	'lt-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'lt-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule s: the English packs (English plan) ----
