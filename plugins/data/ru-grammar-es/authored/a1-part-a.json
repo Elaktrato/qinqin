@@ -10,7 +10,7 @@
         "id": "a1-gender",
         "level": "a1",
         "title": "El género de los sustantivos: он, она́, оно́",
-        "summary": "Todo sustantivo ruso que tiene singular es masculino, femenino o neutro, y casi siempre lo ves en la terminación. Necesitas el género para elegir он, она́ o оно́; con las cosas, он y она́ también sustituyen a un objeto, como lo y la en español.",
+        "summary": "Todo sustantivo ruso que tiene singular es masculino, femenino o neutro, y casi siempre lo ves en la terminación. Necesitas el género para elegir он, она́ o оно́; con las cosas, он y она́ también sustituyen a un objeto, igual que en español eliges lo o la según el género.",
         "pattern": [
           "он: стол, музе́й (consonante, -й)",
           "она́: ма́ма, ку́хня (-а, -я); оно́: окно́, мо́ре (-о, -е)",
@@ -18,7 +18,7 @@
         ],
         "body": [
           "Todo sustantivo ruso que tiene singular es masculino, femenino o neutro: el ruso tiene tres géneros, uno más que el español. El género importa: decide si dices он, она́ o оно́, y más adelante decide las terminaciones de los adjetivos y de los verbos en pasado. Casi siempre se ve el género en la última letra de la forma del diccionario. Una consonante o -й indica masculino: стол (mesa), дом (casa), музе́й (museo). La terminación -а o -я indica femenino: ма́ма (mamá), кни́га (libro), ку́хня (cocina). La terminación -о o -е indica neutro: окно́ (ventana), мо́ре (mar), пла́тье (vestido). Aprende ya tres excepciones frecuentes: и́мя (nombre) y вре́мя (tiempo) terminan en -я, pero son neutros (оно́), y ко́фе (café) es masculino (он) en el ruso estándar.",
-          "Los sustantivos en -ь (el signo blando) pueden ser masculinos o femeninos, y la terminación no te dice cuál. Apréndelos siempre junto con su pronombre: слова́рь (diccionario) es он, pero тетра́дь (cuaderno) y дверь (puerta) son она́. En ruso, el pronombre que sustituye a una cosa sigue el género del sustantivo, como en español lo y la (el libro: lo tengo; la mesa: la veo). El problema es que el género ruso a menudo no coincide con el español: стол (la mesa) es masculino, кни́га (el libro) es femenino y окно́ (la ventana) es neutro. No traslades el género del español: piensa siempre en la palabra rusa. Где стол? Вот он. (¿Dónde está la mesa? Aquí está.)",
+          "Los sustantivos en -ь (el signo blando) pueden ser masculinos o femeninos, y la terminación no te dice cuál. Apréndelos siempre junto con su pronombre: слова́рь (diccionario) es он, pero тетра́дь (cuaderno) y дверь (puerta) son она́. En ruso, el pronombre que sustituye a una cosa sigue el género del sustantivo, como en español eliges lo o la (el libro: lo tengo; la mesa: la veo). El problema es que el género ruso a menudo no coincide con el español: стол (la mesa) es masculino, кни́га (el libro) es femenino y окно́ (la ventana) es neutro. No traslades el género del español: piensa siempre en la palabra rusa. Где стол? Вот он. (¿Dónde está la mesa? Aquí está.)",
           "Cuando un sustantivo nombra a un hombre, el significado manda sobre la terminación. Па́па (papá), дя́дя (tío) y las formas cortas y cotidianas de los nombres de hombre, como Ми́ша (de Михаи́л) y Ко́ля (de Никола́й), terminan en -а o -я, pero son masculinos, así que dices он: Где па́па? Вот он. (¿Dónde está papá? Ahí está.) Lo mismo pasa con мужчи́на (hombre). Esto te resultará familiar, porque en español papá y poeta también son masculinos aunque terminen en -a. Este es el ejemplo que debes mirar: la terminación parece femenina, pero un padre es un hombre, así que она́ sería un error."
         ],
         "examples": [
@@ -160,7 +160,7 @@
         "body": [
           "Э́то señala algo y lo nombra. Significa «esto es», «este es», «esa es», «estos son»..., y en este uso nunca cambia, mientras que el demostrativo español cambia de género y número: Э́то стол. (Esto es una mesa.) Э́то ма́ма. (Esta es mamá.) Э́то кни́ги. (Estos son libros.) (Más adelante verás э́тот, э́та, э́то, э́ти con el sentido de «este», «esta», «estos» delante de un sustantivo, como en э́та кни́га, «este libro». Es otro uso.) Para preguntar, pon кто o что delante: Кто э́то? (¿Quién es?) Что э́то? (¿Qué es esto?) La respuesta empieza otra vez con э́то: Что э́то? Э́то слова́рь. (¿Qué es esto? Es un diccionario.)",
           "En presente, el ruso omite el verbo. Он врач significa «es médico», y Я студе́нт, «soy estudiante». Por eso tampoco tienes que elegir entre ser y estar: en presente no hay ningún verbo. Fíjate también en que el ruso dice el pronombre (Он, Я), que en español solemos omitir. Tampoco hay artículos: дом puede ser «una casa» o «la casa», y la situación te dice cuál. No busques una palabra rusa para «es»: pon las dos partes una junto a otra. Por escrito, cuando las dos partes son sustantivos, una raya ocupa el lugar del verbo: Москва́ — столи́ца. (Moscú es la capital.) Мой брат — врач. (Mi hermano es médico.) Después de un pronombre, y después de э́то, normalmente no hay raya: Он врач. Э́то мой брат.",
-          "Muchos estudiantes confunden кто y что. El ruso usa кто para las personas y también para los animales, y что solo para las cosas. Así que, si preguntas por una persona, tiene que ser Кто э́то? Э́то Ива́н. (¿Quién es? Es Iván.) Es el primer ejemplo que debes mirar: Что э́то? sonaría como si Iván fuera un objeto. Incluso con un gato o un perro se dice Кто э́то?, donde en español solemos preguntar «¿qué es eso?»: Кто э́то? Э́то Му́рка, на́ша ко́шка. (¿Quién es? Es Murka, nuestra gata.) Es el segundo ejemplo que debes mirar."
+          "Muchos estudiantes confunden кто y что. El ruso usa кто para las personas y también para los animales, y что solo para las cosas. Así que, si preguntas por una persona, tiene que ser Кто э́то? Э́то Ива́н. (¿Quién es? Es Iván.) Es el primer ejemplo que debes mirar: Что э́то? sonaría como si Iván fuera un objeto. Incluso con un gato o un perro se dice Кто э́то?, donde en español a menudo preguntaríamos «¿qué es eso?»: Кто э́то? Э́то Му́рка, на́ша ко́шка. (¿Quién es? Es Murka, nuestra gata.) Es el segundo ejemplo que debes mirar."
         ],
         "examples": [
           {
@@ -543,7 +543,7 @@
             "id": "a1-plural-1",
             "text": "Это книги и ручки.",
             "reading": "Э́то кни́ги и ру́чки.",
-            "translation": "Son libros y bolígrafos.",
+            "translation": "Estos son libros y bolígrafos.",
             "focus": "книги",
             "distractors": [
               "книгы",
@@ -1680,7 +1680,7 @@
             "id": "a1-v-or-na-2",
             "text": "Мы гуляем на улице.",
             "reading": "Мы гуля́ем на у́лице.",
-            "translation": "Hemos salido a dar un paseo.",
+            "translation": "Estamos fuera, dando un paseo.",
             "focus": "на улице",
             "distractors": [
               "в улице",

@@ -485,7 +485,7 @@
           "ber- + raíz + -an: unos a otros (bersalaman, berdekatan)"
         ],
         "body": [
-          "Ber-...-kan sobre un sustantivo significa tener ese sustantivo en la forma de lo que viene detrás. Un pondok beratapkan daun nipah es una choza cuyo tejado son hojas de nipa; atap significa tejado. Bertemakan (con el tema de) viene de tema (tema): majlis bertemakan warna putih (una fiesta con el blanco como tema). Berdasarkan (basado en), de dasar (base), es el más frecuente de todos: Filem itu berdasarkan kisah benar (La película está basada en una historia real). La palabra que sigue a ber-...-kan es siempre un sustantivo que completa al primero, y hacen falta los dos: no puedes terminar la frase en beratapkan.",
+          "Ber-...-kan sobre un sustantivo significa tener ese sustantivo en la forma de lo que viene detrás. Un pondok beratapkan daun nipah es una choza cuyo tejado son hojas de nipa; atap significa tejado. Bertemakan (con el tema de) viene de tema (tema): majlis bertemakan warna putih (una fiesta con el blanco como temática). Berdasarkan (basado en), de dasar (base), es el más frecuente de todos: Filem itu berdasarkan kisah benar (La película está basada en una historia real). La palabra que sigue a ber-...-kan es siempre un sustantivo que completa al primero, y hacen falta los dos: no puedes terminar la frase en beratapkan.",
           "Compáralo con ber- solo, que significa simplemente tener: berbumbung (con tejado), bertema (con tema). Ber-...-kan añade el material o el contenido. Estas formas aparecen sobre todo por escrito y en descripciones, pero berdasarkan es malayo de todos los días también al hablar.",
           "Ber-...-an tiene dos funciones. Con verbos de movimiento y de cambio, muestra a muchas personas o cosas haciendo algo a la vez y en todas direcciones: berlarian (corretear de un lado a otro), de lari (correr), y berguguran (caer en cantidad, de hojas o pétalos), de gugur (caer). Kanak-kanak berlarian di padang (Los niños correteaban por el campo). Con otras raíces muestra a dos o más partes haciéndose algo mutuamente, como el «se» recíproco del español («se saludaron», «se abrazaron»): bersalaman (darse la mano), de salam (saludo), berpelukan (abrazarse), berpandangan (mirarse; hoy significa más a menudo opinar, ser de la opinión).",
           "Berdekatan (cerca el uno del otro, próximo) viene de dekat (cerca) y es muy común para hablar de lugares: Rumah kami berdekatan dengan masjid (Nuestra casa está cerca de la mezquita). Una tienda berdekatan es una que está cerca. No todas las palabras con ber-...-an siguen estos modelos, así que aprende las frecuentes como vocabulario; los dos significados de arriba te ayudarán a adivinar las nuevas al leer."
@@ -510,7 +510,7 @@
           {
             "id": "b1-ber-kan-an-2",
             "text": "Majlis makan malam itu bertemakan warna putih.",
-            "translation": "La cena tenía el blanco como tema.",
+            "translation": "La temática de la cena era el blanco.",
             "focus": "bertemakan",
             "distractors": [
               "bertemaan",
@@ -924,7 +924,7 @@
           "Para contar una afirmación, usa berkata (decir) seguido de bahawa (que): Menteri itu berkata bahawa harga minyak tidak akan naik (El ministro dijo que el precio del combustible no subirá). Bahawa es el enlace normal por escrito; al hablar se dice kata o cakap (decir) y a menudo se omite bahawa: Dia kata dia penat (Dijo que estaba cansada). Fíjate en que en español ese «que» no se suele omitir, pero en el malayo hablado sí. En la lengua coloquial también se pone yang donde iría bahawa (Dia cakap yang dia penat); ese yang es solo oral, así que por escrito pon bahawa. Detrás de una cita directa, el verbo va después de la cita: \"Saya penat,\" kata Siti («Estoy cansada», dijo Siti).",
           "Memberitahu (decir, informar, contar) lleva como complemento directo a la persona a la que se le dice: Dia memberitahu saya bahawa dia akan berpindah (Me dijo que se mudaría). Berkata no admite directamente a quien escucha; con berkata, el oyente va detrás de kepada (a): berkata kepada saya (decirme a mí). Para citar una fuente, empieza por menurut (según): Menurut ramalan cuaca, esok akan hujan (Según el pronóstico del tiempo, mañana lloverá). En Malasia también se usa mengikut (según) de esta manera.",
           "Para una pregunta de sí o no, cuéntala con bertanya (preguntar) y sama ada (si): Ibu bertanya sama ada saya sudah makan (Mamá preguntó si ya había comido). Para una pregunta con interrogativo, conserva el interrogativo y usa el orden normal de una afirmación: Cikgu bertanya di mana saya tinggal (La profesora preguntó dónde vivía). Bahawa no va con preguntas.",
-          "En español, el estilo indirecto obliga a cambiar los tiempos: «lloverá» pasa a «llovería», «está» pasa a «estaba». En malayo los verbos no tienen tiempo, así que no cambia nada: el akan (futuro) original sigue siendo akan, y tinggal (vivir) sigue siendo tinggal. Lo que sí cambia, como en español, son los pronombres y las palabras de tiempo: saya (yo) pasa a dia (él, ella), y esok (mañana) dentro de un relato pasa a keesokan harinya (al día siguiente)."
+          "En español, en el estilo indirecto los tiempos suelen cambiar: «lloverá» pasa a «llovería», «está» pasa a «estaba» (aunque se puede mantener el tiempo si lo dicho sigue siendo válido, como en «dijo que no subirá»). En malayo los verbos no tienen tiempo, así que no cambia nada: el akan (futuro) original sigue siendo akan, y tinggal (vivir) sigue siendo tinggal. Lo que sí cambia, como en español, son los pronombres y las palabras de tiempo: saya (yo) pasa a dia (él, ella), y esok (mañana) dentro de un relato pasa a keesokan harinya (al día siguiente)."
         ],
         "examples": [
           {
@@ -1249,7 +1249,7 @@
           {
             "id": "b1-although-4",
             "text": "Biarpun miskin, keluarga itu sangat bahagia.",
-            "translation": "Aunque son pobres, esa familia es muy feliz.",
+            "translation": "Aunque es pobre, esa familia es muy feliz.",
             "focus": "Biarpun",
             "distractors": [
               "Bahawa",
@@ -1336,7 +1336,7 @@
         "body": [
           "Malah (es más, incluso, encima) añade un punto más fuerte a lo dicho antes: Dia bukan sahaja pandai, malah sangat rajin (No solo es lista, sino también muy trabajadora). Bahkan (incluso, hasta) es parecido y algo más formal: Ramai orang datang, bahkan menteri pun (incluso) hadir (Vino mucha gente; hasta el ministro asistió). Malah puede también corregir una expectativa equivocada, como el español «al contrario».",
           "Para añadir un punto del mismo peso, empieza una frase nueva con Selain itu (además, aparte de eso) o Tambahan pula (además, por si fuera poco): Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah (La casa está cerca de la estación del LRT. Además, el alquiler es barato). Sebaliknya (en cambio, al contrario) introduce lo contrario de lo que se esperaba o se acaba de negar: Dia tidak marah; sebaliknya, dia ketawa (No se enfadó; al contrario, se echó a reír). Namun (sin embargo) marca un simple contraste, como en la lección sobre aunque.",
-          "Sementara itu (mientras tanto) pasa a algo que ocurre al mismo tiempo: Ibu memasak di dapur. Sementara itu, ayah membasuh kereta (Mamá cocinaba en la cocina. Mientras tanto, papá lavaba el coche). Padahal (cuando en realidad), que es la grafía del Kamus Dewan, aunque también se ve escrito en dos palabras, pada hal, muestra que la verdad va en contra de lo dicho o de lo esperado: Dia kata dia sibuk, padahal dia sedang menonton televisyen (Dijo que estaba ocupado, cuando en realidad estaba viendo la tele).",
+          "Sementara itu (mientras tanto) pasa a algo que ocurre al mismo tiempo: Ibu memasak di dapur. Sementara itu, ayah membasuh kereta (Mamá estaba haciendo la comida en la cocina. Mientras tanto, papá lavaba el coche). Padahal (cuando en realidad) muestra que la verdad va en contra de lo dicho o de lo esperado; es la grafía del Kamus Dewan, aunque también se ve en dos palabras, pada hal: Dia kata dia sibuk, padahal dia sedang menonton televisyen (Dijo que estaba ocupado, cuando en realidad estaba viendo la tele).",
           "Justeru en el malayo de Malasia significa por eso, por lo tanto, y es muy frecuente en textos formales y discursos: Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu (La contaminación va a peor. Por eso, el Gobierno introduce nuevas leyes). Su sentido antiguo, precisamente, que todavía recoge el Kamus Dewan, es raro en el uso diario en Malasia; en indonesio, justru significa precisamente o al contrario, así que no lleves ese sentido al malayo de Malasia."
         ],
         "examples": [
@@ -1391,7 +1391,7 @@
           {
             "id": "b1-connectors-4",
             "text": "Ibu memasak di dapur. Sementara itu, ayah membasuh kereta.",
-            "translation": "Mamá cocinaba en la cocina. Mientras tanto, papá lavaba el coche.",
+            "translation": "Mamá estaba haciendo la comida en la cocina. Mientras tanto, papá lavaba el coche.",
             "focus": "Sementara itu",
             "distractors": [
               "Malah",
@@ -1481,7 +1481,7 @@
         "body": [
           "El malayo no tiene una palabra como cuyo. En su lugar usa yang (que) y marca lo poseído con -nya (su): orang yang rumahnya besar (la persona cuya casa es grande, literalmente la persona que su casa es grande). En español esa versión literal, «que su casa», suena descuidada, pero en malayo es justo la forma correcta. Lelaki yang keretanya dicuri itu sudah membuat laporan polis (El hombre al que le robaron el coche ya ha puesto una denuncia). Sin -nya la frase no se sostiene, así que recuerda la pareja yang ... -nya.",
           "«Con quien» tiene un equivalente palabra por palabra, dengan siapa, que puedes encontrar en textos traducidos, pero la gramática estándar lo considera un calco del inglés y a la mayoría de los malasios les suena extranjero. Lo natural es convertir a la persona en sujeto de yang: Wanita yang bercakap dengan saya tadi ialah pengurus baharu (La mujer con la que estaba hablando hace un rato es la nueva gerente). Para lugares, el malayo usa tempat (lugar) como enlace: kedai tempat saya bekerja (la tienda donde trabajo). Yang solo sirve con un lugar cuando el lugar es sujeto o complemento del verbo: tempat yang saya lawati (el lugar que visité). Para decir lo que pasa allí, usa tempat, o remite con di situ (allí) en una oración aparte: Itulah kampung saya; di situlah saya dibesarkan (Ese es mi pueblo; allí es donde me crie). Evita di mana como enlace en estos casos, aunque al hispanohablante le salga solo por el «donde» del español: se oye, pero es una traducción del inglés where y en el malayo estándar está mal vista.",
-          "Yang abre además muchos tratamientos reales y oficiales, donde significa más o menos «el que es»: Yang di-Pertuan Agong (el rey de Malasia; fíjate en la grafía malasia Agong), Yang Berhormat o YB (el Honorable, para los diputados del Parlamento y de las asambleas de los estados), Yang Amat Berhormat (para el primer ministro y los ministros principales de los estados), Yang Berbahagia (para quienes tienen una condecoración). La forma indonesia Yang Terhormat no es la de Malasia.",
+          "Yang abre además muchos tratamientos reales y oficiales, donde significa más o menos «el que es»: Yang di-Pertuan Agong (el rey de Malasia; fíjate en la grafía malasia Agong), Yang Berhormat o YB (el Honorable, para los diputados del Parlamento y de las asambleas de los estados), Yang Amat Berhormat (para el primer ministro y los jefes de gobierno de los estados, el Menteri Besar o el Ketua Menteri), Yang Berbahagia (para quienes tienen una condecoración). La forma indonesia Yang Terhormat no es la de Malasia.",
           "Por último, yang con un adjetivo o un verbo y sin sustantivo funciona como «el que» o «lo»: yang merah (el rojo), yang biru (el azul), yang penting (lo importante). Es el mismo recurso que el español «el rojo» o «lo importante»: aquí yang hace el papel del artículo. Yang penting, kamu selamat (Lo importante es que estás bien) es una forma muy común de empezar una frase."
         ],
         "examples": [

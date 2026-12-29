@@ -18,7 +18,7 @@
         ],
         "body": [
           "Cuando le dices a alguien que no haga algo, usa не con el imperativo imperfectivo: Не опа́здывай! (no llegues tarde), Не говори́ ему́ (no se lo digas), Не покупа́й э́тот телефо́н (no compres ese teléfono), Не открыва́йте окно́ (no abráis la ventana). En español la orden negativa cambia de forma («di», pero «no digas»); en ruso lo que cambia es el aspecto, incluso cuando la orden afirmativa es perfectiva: Скажи́ ему́!, pero Не говори́ ему́!; Купи́ хлеб!, pero Не покупа́й хлеб! Un perfectivo detrás de не no es la manera normal de prohibir algo, y Не купи́ хлеб le suena mal a un ruso.",
-          "El imperativo perfectivo con не existe, pero es una advertencia: ten cuidado, que no te pase sin querer. Se usa para cosas que nadie hace a propósito: Не забу́дь! (no te olvides), Не упади́! (cuidado, no te caigas), Не урони́ ча́шку! (que no se te caiga la taza), Не опозда́й на по́езд! (a ver si vas a perder el tren). A menudo va delante смотри́ u осторо́жно: Смотри́, не потеря́й биле́т! (ojo, no pierdas el billete). Compara Не опа́здывай! (una petición o una norma: no llegues tarde) con Не опозда́й! (una advertencia preocupada por esta vez en concreto).",
+          "El imperativo perfectivo con не existe, pero es una advertencia: ten cuidado, que no te pase sin querer. Se usa para cosas que nadie hace a propósito: Не забу́дь! (no te olvides), Не упади́! (cuidado, no te caigas), Не урони́ ча́шку! (que no se te caiga la taza), Не опозда́й на по́езд! (no vayas a perder el tren). A menudo va delante смотри́ u осторо́жно: Смотри́, не потеря́й биле́т! (ojo, no pierdas el billete). Compara Не опа́здывай! (una petición o una norma: no llegues tarde) con Не опозда́й! (una advertencia preocupada por esta vez en concreto).",
           "El aspecto detrás de не también importa en pasado. Si la acción no tuvo lugar en absoluto, usa el imperfectivo: Я не чита́л э́ту кни́гу (no he leído este libro). Como en español «no lo he leído» suena a algo terminado, es fácil irse al perfectivo, pero no hay que hacerlo. Я не прочита́л э́ту кни́гу (no terminé este libro, no llegué a leerlo) significa otra cosa: lo empezaste o tenías que leerlo, y el resultado no llegó. Este uso del perfectivo es igual de frecuente: Он не пришёл (no vino, aunque lo esperábamos), Он обеща́л позвони́ть, но не позвони́л (prometió llamar, pero no llamó), Я не успе́л (no me dio tiempo). En pasado, никогда́ va con imperfectivo: Я никогда́ не чита́л э́ту кни́гу (nunca he leído este libro), no никогда́ не прочита́л. Solo la expresión fija так никогда́ и не («al final nunca») lleva perfectivo: Он так никогда́ и не позвони́л (al final nunca llamó). La frase con никогда́ не чита́л es el ejemplo de contraste."
         ],
         "examples": [
@@ -94,7 +94,7 @@
             "id": "b1-aspect-negation-5",
             "text": "Смотри, не забудь паспорт!",
             "reading": "Смотри́, не забу́дь па́спорт!",
-            "translation": "¡Ojo, no te olvides el pasaporte!",
+            "translation": "¡Ojo, no te olvides del pasaporte!",
             "focus": "забудь",
             "distractors": [
               "забыть",
@@ -158,7 +158,7 @@
           "на́до, ну́жно + perfectivo = una tarea concreta con resultado; не на́до, не ну́жно + imperfectivo"
         ],
         "body": [
-          "En español el infinitivo no tiene aspecto; en ruso sí, y cuando va detrás de otra palabra también tienes que elegirlo. A veces el primer verbo elige por ti. Detrás de начина́ть/нача́ть (empezar), зака́нчивать/зако́нчить (terminar), продолжа́ть (seguir) y переста́ть (dejar de) o бро́сить (dejar, abandonar) el infinitivo es siempre imperfectivo, porque estos verbos hablan de un proceso: Я на́чал чита́ть (empecé a leer), Мы зако́нчили обе́дать (terminamos de comer), Он переста́л кури́ть (dejó de fumar). Lo mismo vale para стать con el sentido de «empezar» (Он стал рабо́тать бо́льше, empezó a trabajar más) y para уста́ть, надое́сть y привы́кнуть (cansarse de, hartarse de, acostumbrarse a). Nunca pongas un infinitivo perfectivo detrás de estos verbos. El imperfectivo es también lo normal detrás de люби́ть y уме́ть, que hablan de una actividad en general: Я люблю́ гото́вить (me gusta cocinar), Макси́м уме́ет пла́вать (Maxim sabe nadar).",
+          "En español el infinitivo no distingue entre perfectivo e imperfectivo; en ruso sí, y cuando va detrás de otra palabra también tienes que elegirlo. A veces el primer verbo elige por ti. Detrás de начина́ть/нача́ть (empezar), зака́нчивать/зако́нчить (terminar), продолжа́ть (seguir) y переста́ть (dejar de) o бро́сить (dejar, abandonar) el infinitivo es siempre imperfectivo, porque estos verbos hablan de un proceso: Я на́чал чита́ть (empecé a leer), Мы зако́нчили обе́дать (terminamos de comer), Он переста́л кури́ть (dejó de fumar). Lo mismo vale para стать con el sentido de «empezar» (Он стал рабо́тать бо́льше, empezó a trabajar más) y para уста́ть, надое́сть y привы́кнуть (cansarse de, hartarse de, acostumbrarse a). Nunca pongas un infinitivo perfectivo detrás de estos verbos. El imperfectivo es también lo normal detrás de люби́ть y уме́ть, que hablan de una actividad en general: Я люблю́ гото́вить (me gusta cocinar), Макси́м уме́ет пла́вать (Maxim sabe nadar).",
           "Detrás de на́до, ну́жно, мо́жно, хоте́ть y мочь eliges el aspecto como siempre. Para una tarea concreta con resultado, usa el perfectivo: Мне на́до купи́ть хлеб (tengo que comprar pan), Тебе́ ну́жно позвони́ть ма́ме (tienes que llamar a tu madre). Para una costumbre, una acción repetida o la actividad en sí, usa el imperfectivo: Ка́ждый день на́до гуля́ть (hay que salir a pasear todos los días). Así, Я хочу́ посмотре́ть э́тот фильм habla de una película, mientras que Я хочу́ смотре́ть фи́льмы на ру́сском habla de una costumbre que te gustaría tener. Cuando quieres decir que ya es hora de empezar algo, el imperfectivo es lo normal aunque sea una sola acción: Уже́ во́семь, на́до встава́ть! (ya son las ocho, ¡hay que levantarse!), Нам пора́ идти́ (es hora de irnos). Pero detrás de не на́до y не ну́жно (no hace falta, no lo hagas) usa el imperfectivo, incluso para una acción concreta: Не на́до покупа́ть хлеб, у нас есть (no hace falta comprar pan, tenemos).",
           "La palabra нельзя́ tiene dos sentidos, y el aspecto los distingue. Con un infinitivo imperfectivo es una norma, algo que no está permitido: Здесь нельзя́ переходи́ть у́лицу (aquí no se puede cruzar la calle, está prohibido), В музе́е нельзя́ фотографи́ровать (en el museo no se pueden hacer fotos). Con un infinitivo perfectivo significa que es imposible, que no se puede hacer: Ключа́ нет, поэ́тому дверь нельзя́ откры́ть (no hay llave, así que la puerta no se puede abrir). El español dice «no se puede» en los dos casos, por eso es fácil equivocarse. Si usas нельзя́ + perfectivo para una norma, cambia el sentido: Здесь нельзя́ перейти́ у́лицу dice que aquí es físicamente imposible cruzar, por una valla o por mucho tráfico. Una excepción: con verbos de cosas que nadie hace a propósito, como опозда́ть, забы́ть o потеря́ть, нельзя́ + perfectivo significa «esto no puede pasar»: Нам нельзя́ опозда́ть на по́езд (no podemos perder el tren)."
         ],
@@ -325,8 +325,8 @@
         ],
         "body": [
           "Toma un verbo imperfectivo con complemento directo y añádele -ся: стро́ить pasa a стро́иться, продава́ть a продава́ться, писа́ть a писа́ться. Lo que era el complemento pasa a ser el sujeto, en nominativo, y el verbo concuerda con él. Es lo mismo que hace el español con «se»: «se construye una casa», «se venden billetes». Funciona cuando el sujeto es una cosa. Con una persona como sujeto, -ся suele significar que alguien se hace algo a sí mismo, igual que en español: Ма́ма мо́ет ребёнка (mamá lava al niño), pero Ребёнок мо́ется significa que el niño se lava, no que alguien lo lava. En presente casi solo necesitas la tercera persona: Дом стро́ится (se está construyendo la casa), Дома́ стро́ятся (se construyen casas). En pasado usas las terminaciones normales del pasado más -ся, o -сь detrás de vocal: Мост стро́ился два го́да (el puente tardó dos años en construirse), Шко́ла стро́илась, Дома́ стро́ились.",
-          "Esta pasiva describe un proceso, una costumbre o un hecho general, por eso se forma con verbos imperfectivos. La encontrarás en carteles y explicaciones: Здесь продаю́тся биле́ты (aquí se venden billetes), Как пи́шется э́то сло́во? (¿cómo se escribe esta palabra?), Э́тот суп гото́вится за час (esta sopa se hace en una hora). Normalmente no se dice quién hace la acción, porque no se sabe o no importa. Si de verdad hace falta, va en instrumental, y suele ser una organización, no una persona: Мост стро́ится иностра́нной компа́нией (una empresa extranjera construye el puente). Suena formal, como un informe o las noticias, algo así como «es construido por» en español; en la conversación es mejor la activa.",
-          "Compara la frase activa Рабо́чие стро́ят но́вый мост (los obreros están construyendo un puente nuevo) con la pasiva Но́вый мост стро́ится. La activa habla de los obreros y de lo que hacen; la pasiva pone el puente en primer plano y habla del proceso. En el habla de todos los días los rusos esconden a menudo a quien hace la acción de otra forma, igual que el español: la forma de они́ del verbo sin они́, como en Здесь продаю́т биле́ты (aquí venden billetes). Cuidado con una diferencia: en español el «se» funciona en cualquier tiempo («ya se ha vendido todo»), pero en ruso no añadas -ся a un verbo perfectivo para decir que algo ya está hecho. Para un resultado terminado el ruso tiene otra forma, Мост постро́ен, que verás en la próxima lección."
+          "Esta pasiva describe un proceso, una costumbre o un hecho general, por eso se forma con verbos imperfectivos. La encontrarás en carteles y explicaciones: Здесь продаю́тся биле́ты (aquí se venden billetes), Как пи́шется э́то сло́во? (¿cómo se escribe esta palabra?), Э́тот суп гото́вится за час (esta sopa se hace en una hora). Normalmente no se dice quién hace la acción, porque no se sabe o no importa. Si de verdad hace falta, va en instrumental, y suele ser una organización, no una persona: Мост стро́ится иностра́нной компа́нией (el puente está siendo construido por una empresa extranjera). Suena formal, como un informe o las noticias, igual que «está siendo construido por» en español; en la conversación es mejor la activa.",
+          "Compara la frase activa Рабо́чие стро́ят но́вый мост (los obreros están construyendo un puente nuevo) con la pasiva Но́вый мост стро́ится. La activa habla de los obreros y de lo que hacen; la pasiva pone el puente en primer plano y habla del proceso. En el habla de todos los días los rusos esconden a menudo a quien hace la acción de otra forma, igual que el español: la forma de они́ del verbo sin они́, como en Здесь продаю́т биле́ты (aquí venden billetes). Cuidado con una diferencia: en español el «se» sirve también para un resultado terminado («ya se ha vendido todo»), pero en ruso no añadas -ся a un verbo perfectivo para decir que algo ya está hecho. Para un resultado terminado el ruso tiene otra forma, Мост постро́ен, que verás en la próxima lección."
         ],
         "examples": [
           {
@@ -405,7 +405,7 @@
             "id": "b1-passive-sya-5",
             "text": "Такие вопросы решаются очень быстро.",
             "reading": "Таки́е вопро́сы реша́ются о́чень бы́стро.",
-            "translation": "Estas cuestiones se resuelven muy deprisa.",
+            "translation": "Las cuestiones de este tipo se resuelven muy rápido.",
             "focus": "решаются",
             "distractors": [
               "решается",
@@ -701,7 +701,7 @@
             "id": "b1-long-passive-participles-6",
             "text": "Купленные вчера билеты лежат на столе.",
             "reading": "Ку́пленные вчера́ биле́ты лежа́т на столе́.",
-            "translation": "Los billetes que compramos ayer están en la mesa.",
+            "translation": "Los billetes comprados ayer están en la mesa.",
             "focus": "Купленные",
             "distractors": [
               "Куплены",
@@ -1842,7 +1842,7 @@
             "id": "b1-impersonal-7",
             "text": "Вчера мне было холодно.",
             "reading": "Вчера́ мне бы́ло хо́лодно.",
-            "translation": "Ayer tenía frío.",
+            "translation": "Ayer pasé frío.",
             "focus": "было",
             "distractors": [
               "был",

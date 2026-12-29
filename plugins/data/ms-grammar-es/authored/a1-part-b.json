@@ -10,7 +10,7 @@
         "id": "a1-place",
         "level": "a1",
         "title": "Palabras de lugar: di, ke, dari, daripada y di atas, di bawah",
-        "summary": "Tres palabras cortas marcan el lugar: di (en), ke (a) y dari (de, desde). Daripada significa «de» cuando se trata de una persona, y también «que» al comparar. Las palabras de posición como atas (parte de arriba) y bawah (parte de abajo) van detrás: di atas meja, encima de la mesa.",
+        "summary": "Tres palabras cortas marcan el lugar: di (en), ke (a) y dari (de, desde). Daripada significa «de» cuando se trata de una persona, y también «que» al comparar. Las palabras de posición como atas (parte de arriba) y bawah (parte de abajo) van detrás de di, ke o dari: di atas meja, encima de la mesa.",
         "pattern": [
           "di + lugar: di rumah (en casa) · ke + lugar: ke sekolah (a la escuela)",
           "dari + lugar: dari pejabat (de la oficina) · daripada + persona: daripada ibu",
@@ -181,10 +181,10 @@
           "tidak ada / tiada · Ada air? — Ada. / Tak ada."
         ],
         "body": [
-          "Una sola palabra, ada, hace el trabajo de tres verbos españoles. Al principio de la oración significa «hay», como el «hay» español, que tampoco cambia: Ada kucing di luar (Hay un gato fuera), Ada banyak kereta hari ini (Hoy hay muchos coches). Detrás de una persona significa «tener»: Saya ada kereta (Tengo coche), Dia ada dua orang anak (Tiene dos hijos). Detrás de una persona o cosa y delante de un lugar significa «estar»: Ayah ada di rumah (Papá está en casa), Ali ada? (¿Está Ali?). Como todos los verbos malayos, no cambia nunca: ni persona, ni tiempo. En la escritura formal también se usa mempunyai (poseer) para «tener», pero al hablar y en la mayoría de los textos lo normal es ada.",
+          "Una sola palabra, ada, hace el trabajo de tres verbos españoles. Al principio de la oración significa «hay», como el «hay» español, que tampoco cambia: Ada kucing di luar (Hay un gato fuera), Ada banyak kereta hari ini (Hoy hay muchos coches). Detrás de una persona significa «tener»: Saya ada kereta (Tengo coche), Dia ada dua orang anak (Tiene dos hijos). Detrás de una persona o cosa y delante de un lugar significa «estar»: Ayah ada di rumah (Papá está en casa), Ali ada? (¿Está Ali?). Como todos los verbos malayos, no cambia nunca, ni por persona ni por tiempo. En la escritura formal también se usa mempunyai (poseer) para «tener», pero al hablar y en la mayoría de los textos lo normal es ada.",
           "Ada es un verbo, así que se niega con tidak (no) y no con bukan, que niega sustantivos: Saya tidak ada masa (No tengo tiempo). Tiada (no hay, no tener) es la fusión de las dos palabras en una; es frecuente por escrito y en carteles, por ejemplo Tiada orang di rumah (No hay nadie en casa). Fíjate en que el malayo no necesita una doble negación como «no hay nadie»: tiada orang basta. En la conversación los malasios dicen tak ada, que normalmente suena takde: Tak ada duit (No hay dinero). No confundas ada con adalah o ialah: esas palabras unen dos sustantivos (como «es» en «Ali es profesor») y nunca significan «hay» ni «tener».",
           "Ada también forma las preguntas más fáciles. Ada air? significa «¿Hay agua?» o «¿Tienes agua?», según la situación, y es la forma natural de preguntar en una tienda: Ada nasi lemak? (¿Tienen nasi lemak?). La respuesta corta repite la palabra: Ada (Sí, hay) o Tak ada (No, no hay). Para preguntar si alguien está, se pone primero a la persona: Encik Rahman ada? (¿Está el señor Rahman?).",
-          "En el malayo hablado de Malasia también oirás ada delante de otro verbo: Dia ada datang semalam (Sí que vino ayer), Saya ada call dia (Sí que la llamé). Subraya que la acción ocurrió de verdad, como el «sí que» español. Se oye constantemente en Malasia, pero no es malayo estándar: entiéndelo y no lo escribas. Por escrito di Dia datang semalam o Dia sudah datang."
+          "En el malayo hablado de Malasia también oirás ada delante de otro verbo: Dia ada datang semalam (Sí que vino ayer), Saya ada call dia (Sí que la llamé). Subraya que la acción ocurrió de verdad, como el «sí que» español. Se oye constantemente en Malasia, pero no es malayo estándar: entiéndelo y no lo escribas. Por escrito se dice Dia datang semalam o Dia sudah datang."
         ],
         "examples": [
           {
@@ -346,7 +346,7 @@
           {
             "id": "a1-aspect-1",
             "text": "Saya sudah makan tadi.",
-            "translation": "Ya comí antes.",
+            "translation": "Ya he comido antes.",
             "focus": "sudah",
             "distractors": [
               "akan",
@@ -1298,7 +1298,7 @@
           "Las palabras para querer, poder y tener que van justo delante del verbo, sin nada en medio: Saya mahu pergi (Quiero ir). A diferencia de «querer» o «poder», no se conjugan, y no hay ningún «que» como en «tener que». Para «querer» hay tres palabras frecuentes. Mahu (querer) es neutra: Saya mahu minum (Quiero beber algo); también puede llevar un sustantivo, Saya mahu kopi (Quiero café). Hendak (querer, tener intención de) es un poco más formal y educada. Nak, su forma corta, es lo que se oye en todas partes al hablar: Awak nak makan apa? (¿Qué quieres comer?). Ingin (desear) es más suave y literaria: Saya ingin melawat Jepun (Me encantaría visitar Japón). Mau es la grafía indonesia de mahu.",
           "Boleh (poder) cubre a la vez la capacidad y el permiso, como el «poder» español: Saya boleh memandu (Puedo conducir, sé conducir), Boleh saya duduk di sini? (¿Puedo sentarme aquí?). Dapat (poder, conseguir) se usa cuando las circunstancias permiten o impiden algo: Saya tidak dapat datang esok (Mañana no puedo venir). Para una habilidad, los malasios también dicen pandai (listo, que se le da bien) o tahu (saber), igual que el español «saber nadar»: Dia pandai memasak (Se le da bien cocinar), Saya tahu berenang (Sé nadar).",
           "Perlu (necesitar, hacer falta) dice que algo es necesario: Awak perlu berehat (Necesitas descansar). Mesti (tener que) es fuerte y firme: Kita mesti sampai sebelum pukul lapan (Tenemos que llegar antes de las ocho). Patut (deber, convenir) da un consejo, como «deberías»: Awak patut jumpa doktor (Deberías ir al médico). Harus (deber, tener que) es más formal y libresco en Malasia, mientras que en indonesio es la palabra normal para «tener que». En el malayo hablado de Malasia, la palabra cotidiana para «tener que» es kena: Saya kena balik sekarang (Tengo que irme a casa ya).",
-          "Para negar un modal se pone tidak, o tak al hablar, delante: tak boleh (no poder, no estar permitido), tak perlu (no hace falta), tak mahu (no querer), tak patut (no deber). Cuidado con tidak mesti: significa «no necesariamente», no «no debes». Es una trampa parecida a la del español, donde «no tienes que fumar» no prohíbe nada. Para prohibir di tidak boleh o jangan (no): Awak tidak boleh merokok di sini (Aquí no puedes fumar)."
+          "Para negar un modal se pone tidak, o tak al hablar, delante: tak boleh (no poder, no estar permitido), tak perlu (no hace falta), tak mahu (no querer), tak patut (no deber). Cuidado con tidak mesti: significa «no necesariamente», no «no debes». Es una trampa parecida a la del español, donde «no tienes que venir» quiere decir que no estás obligado, no que no debas venir. Para prohibir se usa tidak boleh o jangan (no): Awak tidak boleh merokok di sini (Aquí no puedes fumar)."
         ],
         "examples": [
           {
@@ -1768,7 +1768,7 @@
         "body": [
           "Para comparar, el malayo usa una palabra pequeña delante del adjetivo, como el español con «más». Lebih (más) va delante del adjetivo y daripada (que) delante de lo comparado, en el mismo orden que en español: Kuala Lumpur lebih besar daripada Ipoh (Kuala Lumpur es más grande que Ipoh), Kereta api lebih cepat daripada bas (El tren es más rápido que el autobús). No hay formas especiales como «mayor» o «mejor»: siempre lebih más el adjetivo. El malayo estándar de Malasia usa aquí daripada, no dari, que es para lugares y momentos; dari en las comparaciones es frecuente en el habla informal, y en indonesio, pero en las escuelas de Malasia se marca como error. Kurang (menos) funciona igual: Bas ini kurang selesa daripada kereta api (Este autobús es menos cómodo que el tren), aunque los malasios prefieren a menudo darle la vuelta a la oración con lebih.",
           "Para «el más», pon paling delante del adjetivo: paling murah (el más barato), y con un sustantivo normalmente yang paling, en el mismo orden que el español: kedai yang paling murah (la tienda más barata). El prefijo ter- dice lo mismo con un estilo más formal y escrito: termurah, terbesar (el más grande), tertinggi (el más alto): Gunung Kinabalu ialah gunung yang tertinggi di Malaysia (El monte Kinabalu es la montaña más alta de Malasia).",
-          "Para «tan ... como», di sama (igual) + adjetivo + dengan (con): Adik sama tinggi dengan saya (Mi hermano pequeño es tan alto como yo). El prefijo se- es una forma más corta y no lleva dengan: Adik setinggi saya, Rumah Ali sebesar rumah kami (La casa de Ali es tan grande como la nuestra). Así que recuerda las parejas: lebih y kurang van con daripada, sama va con dengan, y se- no necesita nada."
+          "Para «tan ... como» se dice sama (igual) + adjetivo + dengan (con): Adik sama tinggi dengan saya (Mi hermano pequeño es tan alto como yo). El prefijo se- es una forma más corta y no lleva dengan: Adik setinggi saya, Rumah Ali sebesar rumah kami (La casa de Ali es tan grande como la nuestra). Así que recuerda las parejas: lebih y kurang van con daripada, sama va con dengan, y se- no necesita nada."
         ],
         "examples": [
           {
