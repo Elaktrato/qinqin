@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {# carte n’a pas pu être identifiée : ce total peut être sous-estimé.} many {# de cartes n’ont pas pu être identifiées : ce total peut être sous-estimé.} other {# cartes n’ont pas pu être identifiées : ce total peut être sous-estimé.}}",
 	"widgets.course.description": "La prochaine leçon de votre cours, à portée de main, et votre progression.",
 	"widgets.course.done": "Vous avez terminé le cours.",
+	"widgets.course.fromBeginning": "Commencer au début",
+	"widgets.course.fromCards": "Vos cartes couvrent déjà {known} des {total} mots qui précèdent « {section} ».",
 	"widgets.course.progress": "Unités terminées : {done} sur {units} · Mots rencontrés : {met} sur {words}",
 	"widgets.course.roadmap": "Feuille de route",
 	"widgets.course.start": "Commencez par le tout début, une courte leçon à la fois.",

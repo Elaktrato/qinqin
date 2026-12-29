@@ -18,5 +18,5 @@
 	"features.stats.switchedOff": "Le statistiche sono disattivate",
 	"features.stats.title": "Statistiche",
 	"features.switchedOff.loadFailed": "Impossibile caricare le tue impostazioni. Ricarica la pagina per riprovare.",
-	"features.switchedOff.text": "Hai disattivato questa funzione per te. Riattivala in <link>«Impostazioni → Funzioni»</link>."
+	"features.switchedOff.text": "Questa funzione è disattivata per te. Riattivala in <link>«Impostazioni → Funzioni»</link>."
 }

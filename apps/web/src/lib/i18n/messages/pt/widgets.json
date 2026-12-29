@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {# cartão não pôde ser identificado, por isso os números podem ficar abaixo da realidade.} many {# de cartões não puderam ser identificados, por isso os números podem ficar abaixo da realidade.} other {# cartões não puderam ser identificados, por isso os números podem ficar abaixo da realidade.}}",
 	"widgets.course.description": "A próxima lição do seu curso, à distância de um toque, e o seu progresso.",
 	"widgets.course.done": "Concluiu o curso.",
+	"widgets.course.fromBeginning": "Começar do início",
+	"widgets.course.fromCards": "Graças aos seus cartões, já conhece {known} das {total} palavras anteriores a «{section}».",
 	"widgets.course.progress": "{done} de {units} unidades concluídas · {met} de {words} palavras vistas",
 	"widgets.course.roadmap": "Percurso",
 	"widgets.course.start": "Comece pelo início, uma lição curta de cada vez.",

@@ -146,7 +146,7 @@
 	"app.setup.modes.customise": "Выбрать по отдельности",
 	"app.setup.modes.goal.listening": "Слушать и говорить",
 	"app.setup.modes.goal.listeningSub": "Карточки на слух и вслух, упражнения на тоны и ударение, диктант, разговор с ИИ-собеседником",
-	"app.setup.modes.goal.reading": "Читать настоящие тексты",
+	"app.setup.modes.goal.reading": "Чтение и грамматика",
 	"app.setup.modes.goal.readingSub": "Читалка и новостные ленты, грамматика, предложения с пропусками, перевод, спряжение",
 	"app.setup.modes.goal.words": "Учить слова",
 	"app.setup.modes.goal.wordsSub": "Ваши колоды с обратными карточками, уроки по порядку, счётные слова и суффиксы",

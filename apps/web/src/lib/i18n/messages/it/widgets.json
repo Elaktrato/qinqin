@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {Non è stato possibile risolvere # scheda, quindi il totale potrebbe essere inferiore al reale.} many {Non è stato possibile risolvere # di schede, quindi il totale potrebbe essere inferiore al reale.} other {Non è stato possibile risolvere # schede, quindi il totale potrebbe essere inferiore al reale.}}",
 	"widgets.course.description": "La prossima lezione del tuo corso, a un tocco di distanza, e a che punto sei.",
 	"widgets.course.done": "Hai completato il corso.",
+	"widgets.course.fromBeginning": "Parti dall'inizio",
+	"widgets.course.fromCards": "Con le tue schede conosci già {known} delle {total} parole prima di «{section}».",
 	"widgets.course.progress": "{done} su {units} unità completate · {met} su {words} parole incontrate",
 	"widgets.course.roadmap": "Percorso",
 	"widgets.course.start": "Parti dall'inizio, una breve lezione alla volta.",
