@@ -26,5 +26,5 @@ pharmacies and clinics, convenience stores, 112, 119 and the 1330 tourist line, 
 `교통카드`); each server looks them up in its installed Korean dictionary, so a word's meanings follow that
 dictionary's licence. The grammar lessons it names (`l1-itda`, `l2-buteo-kkaji`, `l2-euro`, `l3-ado`, `l1-juseyo`,
 `l2-a-boda`, `l2-l-su-itda`, `l3-neyo-gunyo`, `l2-aseo`, `l1-past`, `l2-myeon`, `l3-a-juda`) are those of the bundled
-`ko-grammar` pack, shown in German from `ko-grammar-de`, in Croatian from `ko-grammar-hr`, in Japanese from `ko-grammar-ja` and in Chinese from `ko-grammar-zh`. The source the file is generated from lives outside the
+`ko-grammar` pack, shown in German from `ko-grammar-de`, in Croatian from `ko-grammar-hr`, in Japanese from `ko-grammar-ja`, in Chinese from `ko-grammar-zh` and in Spanish from `ko-grammar-es`. The source the file is generated from lives outside the
 repository (`gen.py` and its units); edit the generator, not the JSON, when it is at hand.
