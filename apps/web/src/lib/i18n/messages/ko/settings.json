@@ -651,6 +651,7 @@
 	"settings.placement.know": "알아요",
 	"settings.placement.noneKnown": "처음부터 시작해요. 통과한 급이 없어요.",
 	"settings.placement.nothing": "없음",
+	"settings.placement.nothingMarked": "아무것도 아는 단어로 표시하지 않아요. 처음부터 시작해요.",
 	"settings.placement.progress": "문제 {n}",
 	"settings.placement.promptChar": "이 글자를 아세요?",
 	"settings.placement.promptWord": "이 단어를 아세요?",
