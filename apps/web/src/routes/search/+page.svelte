@@ -41,7 +41,9 @@
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
-	import { languageLabel, usesHan } from '#lib/languages/index.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import MoreWays from '#lib/search/MoreWays.svelte';
+	import PageHead from '#lib/ui/PageHead.svelte';
 	import { PHONE_MEDIA_QUERY, followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
@@ -471,7 +473,7 @@
 {/snippet}
 
 <div class="page-body search-page">
-	<h1 class="visually-hidden">{t('search.title')}</h1>
+	<PageHead title={t('nav.dictionary')} />
 
 	<div class="split" class:has-selection={selected !== null}>
 		<div class="list-pane">
@@ -649,11 +651,7 @@
 			{/if}
 
 			{#if lang !== null}
-				<nav class="more-ways" aria-label={t('search.moreWays')}>
-					{#if usesHan(lang)}<a href="/search/parts">{t('search.byParts')}</a>{/if}
-					<a href="/lookups">{t('search.lookupsLink')}</a>
-					<a href="/sayings">{t('search.sayingsLink')}</a>
-				</nav>
+				<MoreWays {lang} />
 			{/if}
 		</div>
 
@@ -740,27 +738,10 @@
 		gap: var(--space-1);
 	}
 	.more-link,
-	.more-ways a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-		color: var(--accent);
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-bold);
-		text-decoration: none;
-	}
 	.more-tile:focus-visible,
-	.more-link:focus-visible,
-	.more-ways a:focus-visible {
+	.more-link:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
-	}
-	.more-ways {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-5);
-		padding-top: var(--space-2);
-		border-top: 1px solid var(--hair);
 	}
 	.note {
 		margin: 0;

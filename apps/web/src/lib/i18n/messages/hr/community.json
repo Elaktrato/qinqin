@@ -5,5 +5,8 @@
 	"community.shared.decks": "Špilovi",
 	"community.shared.mnemonics": "Pomagala za pamćenje tvojih riječi",
 	"community.shared.noDecks": "Na ovom jeziku još nema dijeljenih špilova.",
-	"community.shared.words": "{count, plural, one {# riječ} few {# riječi} other {# riječi}}"
+	"community.shared.words": "{count, plural, one {# riječ} few {# riječi} other {# riječi}}",
+	"community.start.action": "Pridruži se ili osnuj grupu",
+	"community.start.text": "Pridruži se grupi pomoću poveznice ili koda pozivnice ili osnuj grupu za svoj razred ili prijatelje.",
+	"community.start.title": "Učite s drugima"
 }

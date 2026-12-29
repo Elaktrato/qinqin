@@ -37,10 +37,10 @@ function mount(navigated = true) {
 }
 
 describe('/study', () => {
-	it('is the Study place: a hidden heading, Study all and the members as tiles in the board order, the notebook last', () => {
+	it('is the Study place: its title, Study all and the members as tiles in the board order, the notebook last', () => {
 		mount();
 		const h1 = screen.getByRole('heading', { level: 1, name: 'Study' });
-		expect(h1.classList.contains('visually-hidden')).toBe(true);
+		expect(h1.classList.contains('visually-hidden')).toBe(false);
 		const tiles = within(screen.getByRole('list', { name: 'Ways to study' })).getAllByRole('link');
 		expect(tiles.map((a) => a.textContent?.trim())).toEqual([
 			'Courses',

@@ -5,5 +5,8 @@
 	"community.shared.decks": "Dek",
 	"community.shared.mnemonics": "Mnemonik untuk perkataan anda",
 	"community.shared.noDecks": "Belum ada dek dikongsi dalam bahasa ini.",
-	"community.shared.words": "{count, plural, other {# perkataan}}"
+	"community.shared.words": "{count, plural, other {# perkataan}}",
+	"community.start.action": "Sertai atau mulakan kumpulan",
+	"community.start.text": "Sertai kumpulan dengan pautan atau kod jemputan, atau mulakan satu untuk kelas atau rakan anda.",
+	"community.start.title": "Belajar bersama orang lain"
 }

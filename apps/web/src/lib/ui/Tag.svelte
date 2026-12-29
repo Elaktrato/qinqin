@@ -25,15 +25,16 @@
 
 <style>
 	/* A block of text, not a flex box: the ellipsis of a tag cut short needs one. */
+	/* A label, not a button (design review 2026-12-29): a soft fill and no outline; outlines are for buttons. */
 	.tag {
 		display: inline-block;
 		box-sizing: border-box;
 		min-width: 0;
 		max-width: 100%;
 		padding: 0.125rem 0.625rem;
-		border: var(--outline-width) solid var(--readable-muted);
+		border: var(--outline-width) solid transparent;
 		border-radius: 999px;
-		background: transparent;
+		background: color-mix(in srgb, var(--readable-muted) 7%, transparent);
 		color: var(--readable-muted);
 		font-size: 0.8125rem;
 		font-weight: var(--weight-strong);
@@ -42,9 +43,10 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+	/* The accent is the fill; the words stay in the text colour, so they read on it in every theme. */
 	.accent {
-		border-color: var(--reading-accent);
-		color: var(--reading-accent);
+		background: color-mix(in srgb, var(--reading-accent) 14%, transparent);
+		color: var(--text);
 		font-weight: var(--weight-bold);
 	}
 	@media (forced-colors: active) {

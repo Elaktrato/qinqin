@@ -5,5 +5,8 @@
 	"community.shared.decks": "Paquets",
 	"community.shared.mnemonics": "Moyens mnémotechniques pour vos mots",
 	"community.shared.noDecks": "Aucun paquet partagé dans cette langue pour l’instant.",
-	"community.shared.words": "{count, plural, one {# mot} many {# de mots} other {# mots}}"
+	"community.shared.words": "{count, plural, one {# mot} many {# de mots} other {# mots}}",
+	"community.start.action": "Rejoindre ou créer un groupe",
+	"community.start.text": "Rejoignez un groupe avec un lien ou un code d’invitation, ou créez-en un pour votre classe ou vos amis.",
+	"community.start.title": "Apprendre avec d’autres"
 }

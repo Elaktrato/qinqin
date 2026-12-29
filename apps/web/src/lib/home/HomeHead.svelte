@@ -19,6 +19,7 @@
 	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
 	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+	import { ariaText } from '#lib/goals/goalText.ts';
 	import { flowerStage, strengthStage, type FlowerStage } from '#lib/goals/stage.ts';
 	import { drillStates } from '#lib/studycore/drills.ts';
 	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
@@ -66,6 +67,9 @@
 		areas: AreaStages[];
 		/** Today's goal stage; null without a goal (or while its activity cannot be read). */
 		goalStage?: FlowerStage | null;
+		/** Today's goal in words ("1 of 20 minutes of study today"): the head's date line says it, so Home needs no
+		 * separate Daily goals card (design review 2026-12-29). Null without a goal. */
+		goalText?: string | null;
 	}
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
@@ -126,9 +130,18 @@
 				if ((history.goals ?? null) === null) return head;
 				// An activity goal asks the server: the head shows meanwhile, with the stage it already had today.
 				const before = shown.value;
-				show({ ...head, goalStage: before?.today === today ? before.goalStage : null });
+				const kept = before?.today === today;
+				show({
+					...head,
+					goalStage: kept ? before.goalStage : null,
+					goalText: kept ? (before.goalText ?? null) : null
+				});
 				const goal = await loadGoalStatus(session, ws, { now }).catch(() => null);
-				return { ...head, goalStage: goal === null ? null : flowerStage(goal.today) };
+				return {
+					...head,
+					goalStage: goal === null ? null : flowerStage(goal.today),
+					goalText: goal === null || goal.today.target === null ? null : ariaText(goal.today, goal.sources)
+				};
 			},
 			(err) => errorText(err, t('app.home.loadFailed'))
 		);
@@ -233,6 +246,7 @@
 		// A head kept on the device by an older version has `minutes` as today's number: read it as unknown, 0.
 		const count =
 			(typeof head.minutes === 'object' && head.minutes !== null ? head.minutes[selected.day] : undefined) ?? 0;
+		if (selected.today && head.goalText) return head.goalText;
 		return selected.today ? t('app.home.minutesToday', { count }) : t('app.home.minutesOn', { count });
 	});
 

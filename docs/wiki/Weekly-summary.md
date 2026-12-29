@@ -2,7 +2,7 @@
 
 The weekly summary shows what you did in one workspace over one week, Monday to Sunday, compared with the week before. It is in the app only: there is no email and nothing is sent anywhere. The numbers are worked out from what you did each time you open it; nothing is stored.
 
-Open it from Progress → Overview (the line under **Time this week**, "… · your week"), at `/stats/week`, or from the **This week** widget on the home page (its link **See the week**). It is a page of its own with a back arrow to Progress. With Stats switched off the widget stays on the home page without that link.
+Open it from Progress → Overview (the **Your week** row under the head numbers, with the week's time beside it), at `/stats/week`, or from the **This week** widget on the home page (its link **See the week**). It is a page of its own with a back arrow to Progress. With Stats switched off the widget stays on the home page without that link.
 
 ## Which week
 

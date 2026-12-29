@@ -145,15 +145,14 @@
 		color: var(--readable-muted);
 		margin: 0 0 var(--space-3);
 	}
+	/* A list (design review 2026-12-29): the courses fit one phone screen; rows, not picture cards. */
 	.cards {
 		list-style: none;
 		margin: 0 0 var(--space-4);
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-		gap: var(--space-3);
 	}
 	.cards.base {
-		grid-template-columns: minmax(0, 28rem);
+		max-width: 36rem;
 	}
 </style>

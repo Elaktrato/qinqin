@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Home without a stored layout shows three widgets (contract 343)
+
+- **`settings/core-rows.json`**: `defaultLayout` is Continue course, the study plan and this week (was also the
+  activity heatmap, the flashcards summary and the daily goal; Home's head already shows the streak, today's goal and
+  the last 28 days). A stored `home-layout` row is read as before and never rewritten by the new default.
+
 ## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
 
 - **`courses/README.md`**: `grammarLanguages` holds at most 16 packs with 16 languages each (was 8), so a course can

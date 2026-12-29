@@ -323,6 +323,7 @@
 	"entry.sentences.removeFailed": "Nije moguće ukloniti ovu rečenicu.",
 	"entry.sentences.shareLabel": "Podijeli ovu rečenicu",
 	"entry.sentences.shared": "dijeljeno",
+	"entry.sentences.showMore": "{count, plural, one {Prikaži još # primjer} few {Prikaži još # primjera} other {Prikaži još # primjera}}",
 	"entry.sentences.source": "Izvor: {title}, poglavlje {n}",
 	"entry.sentences.sourceAt": "Izvor: {title}, {time}",
 	"entry.sentences.sourceGone": "knjiga je uklonjena",

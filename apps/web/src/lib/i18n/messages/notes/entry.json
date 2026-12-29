@@ -216,6 +216,7 @@
 	"entry.senses.noMeaning": "Shown on a word page and in the lookup popup when no installed dictionary gives the word a meaning (a Russian word whose meaning pack is not installed). {language} is the interface language's name, as Intl.DisplayNames writes it in that language (German, Deutsch, ドイツ語).",
 	"entry.sentences.clipKept": "Tooltip of the small play button after the source line of a sentence saved on the video page (#554): the line's sound was cut from the video on this device and is kept only there (never uploaded, synced or backed up).",
 	"entry.sentences.playClip": "Accessible name of that play button: plays the sound of the subtitle line the sentence came from, cut from the person's own video on this device.",
+	"entry.sentences.showMore": "Under the first three example sentences of an entry; opens the rest. # is how many more.",
 	"entry.sentences.sourceAt": "The source line of a sentence saved on the video page (#470): the video text's title and the line's time on the video ({time} is m:ss or h:mm:ss, e.g. 10:05). Replaces \"From {title}, chapter {n}\" for a video.",
 	"entry.sentences.sourceUntitledAt": "As entry.sentences.sourceAt, for a video text without a title.",
 	"entry.sentences.user": "{id} is the user's number with its sign (\"#5\").",

@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Dieser Satz ließ sich nicht entfernen.",
 	"entry.sentences.shareLabel": "Diesen Satz teilen",
 	"entry.sentences.shared": "geteilt",
+	"entry.sentences.showMore": "{count, plural, one {# weiteres Beispiel zeigen} other {# weitere Beispiele zeigen}}",
 	"entry.sentences.source": "Aus {title}, Kapitel {n}",
 	"entry.sentences.sourceAt": "Aus {title}, bei {time}",
 	"entry.sentences.sourceGone": "das Buch wurde entfernt",

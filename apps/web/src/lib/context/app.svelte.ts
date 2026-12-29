@@ -56,6 +56,10 @@ export class AppContext {
 	/** True once a client-side navigation has happened in this visit; false while the visit's first page shows. The
 	 * first page mounts after the app boots, so its own afterNavigate misses the 'enter' (#356: /study). */
 	navigated = $state(false);
+	/** Task flows on screen that take the whole window (design review 2026-12-29: a study session, a course lesson,
+	 * a drill round, a practice exam). While above 0 the frame hides its top and bottom bars; each flow has its own ✕.
+	 * A count, so a flow replacing another never shows the bars for a frame. */
+	focusFlows = $state(0);
 	#session = $state.raw<Session | null>(null);
 	// The stop of the running start(); null while not started.
 	#stop: (() => void) | null = null;

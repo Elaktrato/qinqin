@@ -323,6 +323,7 @@
 	"entry.sentences.removeFailed": "No se pudo quitar esta oración.",
 	"entry.sentences.shareLabel": "Compartir esta oración",
 	"entry.sentences.shared": "compartida",
+	"entry.sentences.showMore": "{count, plural, one {Mostrar # ejemplo más} many {Mostrar # de ejemplos más} other {Mostrar # ejemplos más}}",
 	"entry.sentences.source": "De {title}, capítulo {n}",
 	"entry.sentences.sourceAt": "De {title}, {time}",
 	"entry.sentences.sourceGone": "el libro se eliminó",

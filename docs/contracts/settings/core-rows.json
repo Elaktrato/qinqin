@@ -19,9 +19,6 @@
  ],
  "defaultLayout": [
   "course-continue",
-  "activity-heatmap",
-  "flashcards-summary",
-  "daily-goal",
   "study-plan",
   "weekly-summary"
  ],
@@ -138,9 +135,6 @@
    ],
    "surface": "home",
    "expect": [
-    "activity-heatmap",
-    "flashcards-summary",
-    "daily-goal",
     "weekly-summary"
    ]
   },

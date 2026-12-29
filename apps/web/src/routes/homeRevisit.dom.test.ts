@@ -1,4 +1,4 @@
-// Home on a large account, visited twice (#290): the default widgets on the
+// Home on a large account, visited twice (#290): the widgets of the old default layout on the
 // fake study server (2,000 cards, 3,000 reviews, 100 rows per pull page), a
 // first visit, then a revisit after the study cache's freshness window. It
 // counts the requests each visit sends before its content shows, and whether a
@@ -8,6 +8,18 @@ import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
+// The heavy widgets this measures (the default since the design review 2026-12-29 has fewer): a stored layout.
+vi.mock('#lib/widgets/layout.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/widgets/layout.ts')>()),
+	loadLayout: vi.fn(async () => [
+		'course-continue',
+		'activity-heatmap',
+		'flashcards-summary',
+		'daily-goal',
+		'study-plan',
+		'weekly-summary'
+	])
+}));
 
 import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import { StudyServer } from '#lib/testing/studyServer.ts';

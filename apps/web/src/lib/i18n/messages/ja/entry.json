@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "この例文を削除できませんでした。",
 	"entry.sentences.shareLabel": "この例文を共有",
 	"entry.sentences.shared": "共有済み",
+	"entry.sentences.showMore": "{count, plural, other {例文をあと#件表示}}",
 	"entry.sentences.source": "『{title}』第{n}章より",
 	"entry.sentences.sourceAt": "『{title}』（{time}）より",
 	"entry.sentences.sourceGone": "本は削除されました",

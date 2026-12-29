@@ -49,7 +49,7 @@
 	<FeatureGate id={STATS_ID}>
 		<div class="page-body progress">
 			{#if tabbed}
-				<h1 class="visually-hidden">{t('nav.progress')}</h1>
+				<PageHead title={t('nav.progress')} />
 				{#if tabs.length > 1}
 					<Tabs label={t('stats.tabsLabel')} tabs={tabItems} selected={active ?? ''} fill />
 				{/if}

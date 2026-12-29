@@ -23,7 +23,7 @@
 	import { drillStates } from '#lib/studycore/drills.ts';
 	import { notebookItems } from '#lib/studycore/notebook.ts';
 	import { withoutAiDrills } from '#lib/notebook/view.ts';
-	import { IconTile, KoiField, StudyAllButton } from '#lib/ui/index.ts';
+	import { IconTile, KoiField, PageHead, StudyAllButton } from '#lib/ui/index.ts';
 	import logoSource from '#lib/assets/qinqin-logo.svg?raw';
 
 	const app = useApp();
@@ -102,7 +102,7 @@
 </svelte:head>
 
 <div class="page-body study-place">
-	<h1 class="visually-hidden">{t('nav.study')}</h1>
+	<PageHead title={t('nav.study')} />
 	{#if canStudy}
 		<StudyAllButton
 			size="hub"
