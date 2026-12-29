@@ -1,0 +1,1666 @@
+[
+	{
+		"id": "a1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Grandma,\nGreetings from Tenby! We [1] here for a week and the weather is beautiful. Our hotel is small, [2] it's very near the beach. Every morning Dad [3] a newspaper and we have breakfast outside. Yesterday we [4] a bus to Pembroke and visited a museum there. The food is good too, and I eat fish and chips every day. We're coming home [5] Saturday. See you soon!\nLove, Ellie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"is",
+					"am",
+					"are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “we” the verb be is “are”: “We are here for a week.”",
+					"de": "Zu „we“ gehört die Form „are“: „We are here for a week.“",
+					"hr": "Uz „we“ glagol be glasi „are“: „We are here for a week.“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"but",
+					"so",
+					"because"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“but” joins two different ideas: the hotel is small, “but” it is near the beach.",
+					"de": "„but“ verbindet einen Gegensatz: Das Hotel ist klein, „but“ es liegt nah am Strand.",
+					"hr": "„but“ povezuje suprotne misli: hotel je malen, „but“ je blizu plaže."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-and-but-because"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"buy",
+					"buying",
+					"buys"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “Dad” (he) the present simple verb ends in -s: “Dad buys a newspaper”.",
+					"de": "Nach „Dad“ (he) hat das Verb im Present Simple ein -s: „Dad buys a newspaper“.",
+					"hr": "Nakon „Dad“ (he) glagol u present simpleu dobiva -s: „Dad buys a newspaper“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"take",
+					"took",
+					"taked"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Yesterday” needs the past: the past of “take” is irregular, “took”. “taked” is not a word.",
+					"de": "„Yesterday“ verlangt die Vergangenheit: „take“ ist unregelmäßig, „took“. „taked“ gibt es nicht.",
+					"hr": "„Yesterday“ traži prošlo vrijeme: „take“ je nepravilan glagol, „took“. „taked“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"in",
+					"on",
+					"at"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Days take “on”: “on Saturday”.",
+					"de": "Vor Wochentagen steht „on“: „on Saturday“.",
+					"hr": "Uz dane u tjednu stoji „on“: „on Saturday“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-time"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mrs Jones,\nMy name is Priya and I live in flat 4. I moved here [1] March. I [2] a doctor and I work at the hospital in town, so I'm sometimes at home in the day and sometimes at night. I've got [3] small dog called Juno. She is very good and never makes a noise! On Sunday my sister is bringing me a new bookcase from Leicester. Would you like [4] have my old one? It's free and it's very nice. [5] worry, my sister can bring it to your flat.\nBest wishes,\nPriya"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"on",
+					"at"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Months take “in”: “in March”.",
+					"de": "Vor Monaten steht „in“: „in March“.",
+					"hr": "Uz mjesece stoji „in“: „in March“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"is",
+					"am",
+					"are"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With “I” the verb be is “am”: “I am a doctor.”",
+					"de": "Zu „I“ gehört „am“: „I am a doctor.“",
+					"hr": "Uz „I“ glagol be glasi „am“: „I am a doctor.“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"an",
+					"the",
+					"a"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“small” starts with a consonant sound, so we say “a small dog”. We use “the” for a dog the reader already knows.",
+					"de": "„small“ beginnt mit einem Konsonanten, also „a small dog“. „the“ passt nur zu einem Hund, den der Leser schon kennt.",
+					"hr": "„small“ počinje suglasnikom, pa kažemo „a small dog“. „the“ bi stajao uz psa kojeg čitatelj već poznaje."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-a-an"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"to",
+					"for",
+					"of"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Would you like” + “to” + verb: “Would you like to have my old one?”",
+					"de": "Nach „Would you like“ folgt „to“ + Verb: „Would you like to have my old one?“",
+					"hr": "Nakon „Would you like“ dolazi „to“ + glagol: „Would you like to have my old one?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-like-would-like"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"Don't",
+					"Not",
+					"No"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A negative instruction is “Don't” + verb: “Don't worry.”",
+					"de": "Eine verneinte Aufforderung ist „Don't“ + Verb: „Don't worry.“",
+					"hr": "Niječna zapovijed je „Don't“ + glagol: „Don't worry.“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-imperatives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello everyone!\nI'm Tomasz and I'm from Gdańsk in Poland. Now I [1] in Bristol with my wife and our two [2]. I work in a big supermarket, so I sometimes work at night. Work [3] at ten o'clock in the evening! I haven't got much free time, but I [4] play football on Sundays with my friends. I'm in this English class because I want to speak better. My English isn't very good, but I can understand people when [5] don't speak very fast.\nTomasz"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"live",
+					"lives",
+					"living"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “I” the present simple has no -s: “I live in Bristol”. “living” needs “am” before it.",
+					"de": "Nach „I“ hat das Present Simple kein -s: „I live in Bristol“. „living“ braucht „am“ davor.",
+					"hr": "Nakon „I“ present simple nema -s: „I live in Bristol“. „living“ traži „am“ ispred sebe."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"child",
+					"childs",
+					"children"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The plural of “child” is irregular: “children”. “childs” is not a word.",
+					"de": "Die Mehrzahl von „child“ ist unregelmäßig: „children“. „childs“ gibt es nicht.",
+					"hr": "Množina od „child“ je nepravilna: „children“. „childs“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-plurals"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"start",
+					"starts",
+					"starting"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Work” is like “it”, so the verb ends in -s: “Work starts at ten o'clock”.",
+					"de": "„Work“ steht wie „it“, deshalb hat das Verb ein -s: „Work starts at ten o'clock“.",
+					"hr": "„Work“ se ponaša kao „it“, pa glagol dobiva -s: „Work starts at ten o'clock“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"can to",
+					"can",
+					"cans"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“can” is the same for all persons and comes before the verb without “to”: “I can play”.",
+					"de": "„can“ ist für alle Personen gleich und steht ohne „to“ vor dem Verb: „I can play“.",
+					"hr": "„can“ je isti za sve osobe i stoji ispred glagola bez „to“: „I can play“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-can"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"them",
+					"their",
+					"they"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before the verb we need a subject pronoun: “when they don't speak”. “them” is an object and “their” goes before a noun.",
+					"de": "Vor dem Verb steht ein Subjektpronomen: „when they don't speak“. „them“ ist ein Objekt, „their“ steht vor einem Nomen.",
+					"hr": "Ispred glagola treba zamjenica u ulozi subjekta: „when they don't speak“. „them“ je objekt, a „their“ stoji ispred imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Saturday, 14 March\nToday was a good day. In the morning I [1] into town with my sister Hannah. There [2] lots of people in the shops because the weather was sunny. I bought [3] apples and a big piece of cheese. Hannah wanted a new bag, but she [4] find one. In the afternoon we visited [5] aunt and had tea and cake in her garden. The cake was really good. I'm tired now, so I'm going to bed early!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"go",
+					"went",
+					"goed"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The day is over, so we need the past: the past of “go” is “went”. “goed” is not a word.",
+					"de": "Der Tag ist vorbei, also Vergangenheit: „go“ wird zu „went“. „goed“ gibt es nicht.",
+					"hr": "Dan je prošao, pa treba prošlo vrijeme: „go“ postaje „went“. „goed“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"was",
+					"were",
+					"be"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“lots of people” is plural, so in the past it is “There were”.",
+					"de": "„lots of people“ ist Mehrzahl, in der Vergangenheit also „There were“.",
+					"hr": "„lots of people“ je množina, pa je u prošlom vremenu „There were“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"some",
+					"any",
+					"a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a positive sentence with a plural we use “some”: “some apples”. “any” is for negatives and questions; “a” is not used with a plural.",
+					"de": "Im bejahten Satz mit Mehrzahl steht „some“: „some apples“. „any“ steht in Verneinung und Frage; „a“ nicht vor Mehrzahl.",
+					"hr": "U jesnoj rečenici s množinom stoji „some“: „some apples“. „any“ je za niječne rečenice i pitanja; „a“ ne ide uz množinu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-some-any"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"didn't",
+					"not",
+					"don't"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The negative of the past simple is “didn't” + verb: “she didn't find one”.",
+					"de": "Die Verneinung im Past Simple ist „didn't“ + Grundform: „she didn't find one“.",
+					"hr": "Nijekanje u past simpleu je „didn't“ + osnovni oblik: „she didn't find one“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"us",
+					"we",
+					"our"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a noun we need a possessive: “our aunt”. “us” and “we” are pronouns.",
+					"de": "Vor einem Nomen steht ein Besitzwort: „our aunt“. „us“ und „we“ sind Pronomen.",
+					"hr": "Ispred imenice stoji posvojna riječ: „our aunt“. „us“ i „we“ su osobne zamjenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Sam,\nAre you free [1] Saturday evening? I've got a new flat, and I'm having a party there on 9 May. My flat is [2] the second floor, above the shoe shop. [3] are about twenty people coming, and my brother is [4] the food. He's a really good cook! The party starts at eight o'clock. Can you bring some music? Please [5] late, because we're eating at half past eight!\nSee you,\nChidi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"at",
+					"on"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Days take “on”: “on Saturday evening”.",
+					"de": "Vor Wochentagen steht „on“: „on Saturday evening“.",
+					"hr": "Uz dane u tjednu stoji „on“: „on Saturday evening“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"on",
+					"in",
+					"at"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Floors of a building take “on”: “on the second floor”.",
+					"de": "Bei Stockwerken steht „on“: „on the second floor“.",
+					"hr": "Uz katove zgrade stoji „on“: „on the second floor“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"It",
+					"There",
+					"They"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“There are” + plural says what is somewhere: “There are about twenty people coming”.",
+					"de": "„There are“ + Mehrzahl sagt, was es gibt: „There are about twenty people coming“.",
+					"hr": "„There are“ + množina kaže što postoji: „There are about twenty people coming“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-there-is"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"make",
+					"makes",
+					"making"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “is” we need the -ing form: “my brother is making the food”.",
+					"de": "Nach „is“ steht die -ing-Form: „my brother is making the food“.",
+					"hr": "Nakon „is“ dolazi oblik na -ing: „my brother is making the food“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-continuous"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"not be",
+					"don't be",
+					"don't"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A negative instruction is “don't” + verb; with an adjective the verb is “be”: “Please don't be late”.",
+					"de": "Eine verneinte Aufforderung ist „don't“ + Verb; vor einem Adjektiv steht „be“: „Please don't be late“.",
+					"hr": "Niječna zapovijed je „don't“ + glagol; uz pridjev glagol je „be“: „Please don't be late“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-imperatives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My mornings\nI'm Fiona and I drive a bus in Glasgow. My day starts very early. I get up at half past four and I have [1] shower. Then I make a cup of tea. I [2] eat breakfast at home because I'm not hungry so early. My husband Callum is a teacher, so he [3] up later. I leave the house at five o'clock and walk to the bus station. It's cold in winter, but I like [4] job. I meet [5] interesting people every day!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"an",
+					"a",
+					"some"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“shower” starts with a consonant sound, so it is “have a shower”. “an” goes before a vowel sound.",
+					"de": "„shower“ beginnt mit einem Konsonanten: „have a shower“. „an“ steht vor einem Vokal.",
+					"hr": "„shower“ počinje suglasnikom: „have a shower“. „an“ stoji ispred samoglasnika."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-a-an"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"doesn't",
+					"not",
+					"don't"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “I” the negative is “don't” + verb: “I don't eat breakfast”. “doesn't” is for he, she and it.",
+					"de": "Bei „I“ lautet die Verneinung „don't“ + Verb: „I don't eat breakfast“. „doesn't“ steht bei he, she, it.",
+					"hr": "Uz „I“ nijekanje je „don't“ + glagol: „I don't eat breakfast“. „doesn't“ ide uz he, she, it."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple-questions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"gets",
+					"get",
+					"getting"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “he” the present simple verb ends in -s: “he gets up later”.",
+					"de": "Nach „he“ hat das Verb im Present Simple ein -s: „he gets up later“.",
+					"hr": "Nakon „he“ glagol u present simpleu dobiva -s: „he gets up later“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"me",
+					"I",
+					"my"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a noun we need a possessive: “my job”. “me” and “I” are pronouns.",
+					"de": "Vor einem Nomen steht ein Besitzwort: „my job“. „me“ und „I“ sind Pronomen.",
+					"hr": "Ispred imenice stoji posvojna riječ: „my job“. „me“ i „I“ su osobne zamjenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"much",
+					"a lot of",
+					"a"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“a lot of” goes with plurals in positive sentences: “a lot of interesting people”. “much” is for things we cannot count.",
+					"de": "„a lot of“ steht im bejahten Satz vor Mehrzahl: „a lot of interesting people“. „much“ steht bei Unzählbarem.",
+					"hr": "„a lot of“ stoji u jesnoj rečenici uz množinu: „a lot of interesting people“. „much“ ide uz nebrojive imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-much-many"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Owen,\nHow are you? I've got some news: I've got a new job! I [1] in a hotel in Cardiff now. It's in the city centre, [2] the station. I work from Tuesday to Saturday. My boss, Mrs Evans, is very nice and she helps [3] a lot. The hotel is full this week, and today I'm [4] tired! Yesterday I [5] sixty beds. Come and visit me soon!\nRhys"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"works",
+					"work",
+					"worked"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “I” the present simple has no -s: “I work in a hotel now”. “worked” is the past and does not go with “now”.",
+					"de": "Nach „I“ hat das Present Simple kein -s: „I work in a hotel now“. „worked“ ist Vergangenheit und passt nicht zu „now“.",
+					"hr": "Nakon „I“ present simple nema -s: „I work in a hotel now“. „worked“ je prošlo vrijeme i ne ide uz „now“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"next",
+					"between",
+					"near"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“near the station” means not far from it. “next” needs “to”, and “between” needs two places.",
+					"de": "„near the station“ heißt nicht weit vom Bahnhof. „next“ braucht „to“, „between“ braucht zwei Orte.",
+					"hr": "„near the station“ znači blizu kolodvora. „next“ traži „to“, a „between“ dva mjesta."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"me",
+					"my",
+					"I"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a verb we use the object pronoun: “she helps me”. “I” is a subject and “my” goes before a noun.",
+					"de": "Nach einem Verb steht die Objektform: „she helps me“. „I“ ist Subjekt, „my“ steht vor einem Nomen.",
+					"hr": "Nakon glagola dolazi objektna zamjenica: „she helps me“. „I“ je subjekt, a „my“ stoji ispred imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"many",
+					"very",
+					"much"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before an adjective we use “very”: “very tired”. “many” and “much” go with nouns.",
+					"de": "Vor einem Adjektiv steht „very“: „very tired“. „many“ und „much“ stehen bei Nomen.",
+					"hr": "Ispred pridjeva stoji „very“: „very tired“. „many“ i „much“ idu uz imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"made",
+					"make",
+					"maked"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Yesterday” needs the past: the past of “make” is irregular, “made”: “I made sixty beds”. “maked” is not a word.",
+					"de": "„Yesterday“ verlangt die Vergangenheit: „make“ ist unregelmäßig, „made“: „I made sixty beds“. „maked“ gibt es nicht.",
+					"hr": "„Yesterday“ traži prošlo vrijeme: „make“ je nepravilan glagol, „made“: „I made sixty beds“. „maked“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Mum and Dad,\nThank you for your help! We're flying to Spain tomorrow for my work, and we're coming back on Friday. Here are the keys to [1] house. Ayaan's school bag is in the kitchen, [2] the door. He has a swimming lesson twice [3] week, on Monday and Thursday. He [4] like milk, so please don't give him any. He likes [5] in the garden after school, so please give him his old shoes.\nThanks again,\nAisha"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"we",
+					"us",
+					"our"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a noun we need a possessive: “our house”. “we” and “us” are pronouns.",
+					"de": "Vor einem Nomen steht ein Besitzwort: „our house“. „we“ und „us“ sind Pronomen.",
+					"hr": "Ispred imenice stoji posvojna riječ: „our house“. „we“ i „us“ su osobne zamjenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"next",
+					"next to",
+					"next of"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The preposition is “next to”: “next to the door”. “next” alone and “next of” are wrong here.",
+					"de": "Die Präposition heißt „next to“: „next to the door“. „next“ allein und „next of“ sind hier falsch.",
+					"hr": "Prijedlog glasi „next to“: „next to the door“. Samo „next“ i „next of“ ovdje su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"a",
+					"the",
+					"an"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "How often: “twice a week”, like “once a day”. We do not say “twice the week”.",
+					"de": "Wie oft: „twice a week“, wie „once a day“. Man sagt nicht „twice the week“.",
+					"hr": "Koliko često: „twice a week“, kao „once a day“. Ne kaže se „twice the week“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-frequency-adverbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"don't",
+					"isn't",
+					"doesn't"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “he” the negative is “doesn't” + verb: “He doesn't like milk”.",
+					"de": "Bei „he“ heißt die Verneinung „doesn't“ + Verb: „He doesn't like milk“.",
+					"hr": "Uz „he“ niječni oblik je „doesn't“ + glagol: „He doesn't like milk“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple-questions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"plays",
+					"playing",
+					"play"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “like” a verb takes -ing: “He likes playing in the garden”.",
+					"de": "Nach „like“ steht das Verb mit -ing: „He likes playing in the garden“.",
+					"hr": "Nakon „like“ glagol dobiva -ing: „He likes playing in the garden“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-like-would-like"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Lucy and Ben,\nI'm in Edinburgh with my cousin Ravi. We [1] in a small hotel in the old town. It's raining today, so we're visiting [2] museums. Right now I'm sitting in a café and Ravi [3] postcards. Last night we [4] a great film at a little cinema near our hotel. The people here [5] very nice, and the food is good too. See you next week!\nArjun"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"are staying",
+					"staying",
+					"is staying"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Something for a short time now takes am/is/are + -ing; with “we” it is “We are staying”.",
+					"de": "Etwas Vorübergehendes steht mit am/is/are + -ing; bei „we“ also „We are staying“.",
+					"hr": "Nešto privremeno izražava se s am/is/are + -ing; uz „we“ je „We are staying“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-continuous"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"any",
+					"a",
+					"some"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In a positive sentence with a plural we use “some”: “some museums”. “a” does not go with a plural, and “any” is for negatives and questions.",
+					"de": "Im bejahten Satz mit Mehrzahl steht „some“: „some museums“. „a“ steht nicht vor Mehrzahl, „any“ in Verneinung und Frage.",
+					"hr": "U jesnoj rečenici s množinom stoji „some“: „some museums“. „a“ ne ide uz množinu, a „any“ je za niječne rečenice i pitanja."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-some-any"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"writes",
+					"is writing",
+					"are writing"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Right now” needs the present continuous; with “Ravi” (he) it is “is writing”.",
+					"de": "„Right now“ verlangt das Present Continuous; bei „Ravi“ (he) also „is writing“.",
+					"hr": "„Right now“ traži present continuous; uz „Ravi“ (he) je „is writing“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-simple-or-continuous"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"see",
+					"saw",
+					"seen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Last night” needs the past simple: “we saw”. “seen” cannot stand alone without “have”.",
+					"de": "„Last night“ verlangt das Past Simple: „we saw“. „seen“ steht nicht ohne „have“.",
+					"hr": "„Last night“ traži past simple: „we saw“. „seen“ ne može stajati bez „have“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"is",
+					"be",
+					"are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“people” is plural, so the verb is “are”: “The people here are very nice”.",
+					"de": "„people“ ist Mehrzahl, also „are“: „The people here are very nice“.",
+					"hr": "„people“ je množina, pa glagol glasi „are“: „The people here are very nice“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-be"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "About me and my family\nMy name is Mei Ling and I live in Liverpool. There are five people in my family. My [1] name is Wei and he is a doctor. My mum works in a shop. I've got two brothers, Jack and Leo. [2] are both twelve and they play football every day after school. I [3] got a sister. We also have a dog and a cat. The cat is black and [4] name is Smudge. On Sundays we all [5] dinner together."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"dads",
+					"dad's",
+					"dads'"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One person + 's shows that something is his or hers: “my dad's name”. “dads” is just a plural.",
+					"de": "Eine Person + 's zeigt den Besitz: „my dad's name“. „dads“ ist nur die Mehrzahl.",
+					"hr": "Jedna osoba + 's pokazuje pripadnost: „my dad's name“. „dads“ je samo množina."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessive-s"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"They",
+					"Them",
+					"Their"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject of the sentence needs a subject pronoun: “They are both twelve”. “Them” is an object, “Their” goes before a noun.",
+					"de": "Als Subjekt steht die Subjektform: „They are both twelve“. „Them“ ist Objekt, „Their“ steht vor einem Nomen.",
+					"hr": "Kao subjekt dolazi subjektna zamjenica: „They are both twelve“. „Them“ je objekt, a „Their“ stoji ispred imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"hasn't",
+					"don't",
+					"haven't"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “I” the negative of “have got” is “haven't got”: “I haven't got a sister”.",
+					"de": "Bei „I“ lautet die Verneinung von „have got“ „haven't got“: „I haven't got a sister“.",
+					"hr": "Uz „I“ niječni oblik od „have got“ je „haven't got“: „I haven't got a sister“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-have-got"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"its",
+					"it's",
+					"it"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“its” + noun means that the name belongs to the cat: “its name”. “it's” means “it is”.",
+					"de": "„its“ + Nomen zeigt, dass der Name zur Katze gehört: „its name“. „it's“ heißt „it is“.",
+					"hr": "„its“ + imenica znači da ime pripada mački: „its name“. „it's“ znači „it is“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"has",
+					"having",
+					"have"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “we” the present simple is “have”: “we all have dinner together”. “has” is for he, she and it.",
+					"de": "Bei „we“ heißt es im Present Simple „have“: „we all have dinner together“. „has“ steht bei he, she, it.",
+					"hr": "Uz „we“ present simple glasi „have“: „we all have dinner together“. „has“ ide uz he, she, it."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-have-got"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Kemi,\nWhat are you doing this weekend? [1] go to Scarborough on Saturday! We can [2] the early train from Leeds. It leaves [3] quarter past eight. I can bring sandwiches and some drinks. [4] you bring a ball or a game? We can play on the beach in the afternoon and have an ice cream. Call me tonight, but not after ten o'clock, please. My mum [5] to bed early!\nLove,\nZara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"Let's",
+					"Let",
+					"Let to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A suggestion for you and me is “Let's” + verb: “Let's go to Scarborough”.",
+					"de": "Ein Vorschlag für uns beide ist „Let's“ + Verb: „Let's go to Scarborough“.",
+					"hr": "Prijedlog za nas oboje je „Let's“ + glagol: „Let's go to Scarborough“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-imperatives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"to take",
+					"taking",
+					"take"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “can” the verb has no “to” and no -ing: “We can take the early train”.",
+					"de": "Nach „can“ steht das Verb ohne „to“ und ohne -ing: „We can take the early train“.",
+					"hr": "Nakon „can“ glagol dolazi bez „to“ i bez -ing: „We can take the early train“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-can"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"on",
+					"at",
+					"in"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Clock times take “at”: “at quarter past eight”.",
+					"de": "Vor Uhrzeiten steht „at“: „at quarter past eight“.",
+					"hr": "Uz sate stoji „at“: „at quarter past eight“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"Can",
+					"Does",
+					"Is"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To ask someone to do something we use “Can you” + verb: “Can you bring a ball?”",
+					"de": "Um jemanden um etwas zu bitten, sagt man „Can you“ + Verb: „Can you bring a ball?“",
+					"hr": "Kad nekoga molimo da nešto učini, kažemo „Can you“ + glagol: „Can you bring a ball?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-can"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"goes",
+					"go",
+					"going"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “My mum” (she) the present simple verb ends in -es: “My mum goes to bed early”.",
+					"de": "Nach „My mum“ (she) hat das Verb ein -es: „My mum goes to bed early“.",
+					"hr": "Nakon „My mum“ (she) glagol dobiva -es: „My mum goes to bed early“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sunday, 8 February\nIt [1] a very quiet day today. It rained all day, so I [2] at home. In the morning I cleaned my room and [3] my grandma in Belfast. She was happy because I don't often phone her. In the afternoon I watched two old films on TV. My brothers [4] at home because they were at the cinema with their friends. In the evening I cooked pasta for [5] when they came home."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"were",
+					"was",
+					"be"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The day is over, so we need the past of be; with “it” it is “was”.",
+					"de": "Der Tag ist vorbei, also die Vergangenheit von be; bei „it“ heißt sie „was“.",
+					"hr": "Dan je prošao, pa treba prošlo vrijeme od be; uz „it“ to je „was“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"stayed",
+					"stay",
+					"staying"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text tells about today in the past: “I stayed at home”, like “It rained”.",
+					"de": "Der Text erzählt in der Vergangenheit: „I stayed at home“, wie „It rained“.",
+					"hr": "Tekst priča u prošlom vremenu: „I stayed at home“, kao i „It rained“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"phone",
+					"phoned",
+					"phones"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Two actions in the past: “I cleaned my room and phoned my grandma”.",
+					"de": "Zwei Handlungen in der Vergangenheit: „I cleaned my room and phoned my grandma“.",
+					"hr": "Dvije radnje u prošlosti: „I cleaned my room and phoned my grandma“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"wasn't",
+					"didn't",
+					"weren't"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“My brothers” is plural, so the past of be is “weren't”. “didn't” needs a verb after it.",
+					"de": "„My brothers“ ist Mehrzahl, also „weren't“. Nach „didn't“ muss ein Verb stehen.",
+					"hr": "„My brothers“ je množina, pa je „weren't“. Nakon „didn't“ mora doći glagol."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"they",
+					"them",
+					"their"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “for” we use the object pronoun: “for them”. “they” is a subject.",
+					"de": "Nach „for“ steht die Objektform: „for them“. „they“ ist ein Subjekt.",
+					"hr": "Nakon „for“ dolazi objektna zamjenica: „for them“. „they“ je subjekt."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Aunt Marcia,\nThank you very much for the birthday present! I love the blue hat. Blue is [1] favourite colour, and the hat is very warm. I [2] it to school yesterday. My birthday was great. Mum made a chocolate cake and [3] friends came to our house. We played games and watched a film. I'm twelve now! How [4] you and Uncle Ray? [5] you coming to see us in the summer?\nLove,\nDaniel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"my",
+					"mine",
+					"me"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before a noun we need “my”: “my favourite colour”. “mine” stands alone, without a noun.",
+					"de": "Vor einem Nomen steht „my“: „my favourite colour“. „mine“ steht allein, ohne Nomen.",
+					"hr": "Ispred imenice stoji „my“: „my favourite colour“. „mine“ stoji sam, bez imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"weared",
+					"wore",
+					"wear"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Yesterday” needs the past: the past of “wear” is irregular, “wore”. “weared” is not a word.",
+					"de": "„Yesterday“ verlangt die Vergangenheit: „wear“ ist unregelmäßig, „wore“. „weared“ gibt es nicht.",
+					"hr": "„Yesterday“ traži prošlo vrijeme: „wear“ je nepravilan glagol, „wore“. „weared“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"some",
+					"any",
+					"a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a positive sentence with a plural we use “some”: “some friends came”. “a” does not go with a plural.",
+					"de": "Im bejahten Satz mit Mehrzahl steht „some“: „some friends came“. „a“ steht nicht vor Mehrzahl.",
+					"hr": "U jesnoj rečenici s množinom stoji „some“: „some friends came“. „a“ ne ide uz množinu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-some-any"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"am",
+					"is",
+					"are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“you and Uncle Ray” are two people, so the verb is “are”: “How are you and Uncle Ray?”",
+					"de": "„you and Uncle Ray“ sind zwei Personen, also „are“: „How are you and Uncle Ray?“",
+					"hr": "„you and Uncle Ray“ su dvije osobe, pa glagol glasi „are“: „How are you and Uncle Ray?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-be"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"Do",
+					"Is",
+					"Are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A question in the present continuous starts with am/is/are; with “you” it is “Are you coming?”",
+					"de": "Eine Frage im Present Continuous beginnt mit am/is/are; bei „you“ also „Are you coming?“",
+					"hr": "Pitanje u present continuousu počinje s am/is/are; uz „you“ je „Are you coming?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-continuous"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Carlos,\nMy name is Siobhan. I'm from Galway in Ireland, but I live in Newcastle now. I'm twenty-six and I'm [1] cook in a hotel. I [2] learning Spanish at the moment because I want to travel to Mexico next year. I've got [3] Spanish books, but I don't often speak Spanish. What about you? [4] do you live? Do you like your job? I can help you with your English, and you can help me with my Spanish. Please write [5] soon!\nSiobhan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"a",
+					"an",
+					"one"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For a job we use “a” before a consonant sound: “I'm a cook”.",
+					"de": "Bei Berufen steht „a“ vor einem Konsonanten: „I'm a cook“.",
+					"hr": "Uz zanimanja stoji „a“ ispred suglasnika: „I'm a cook“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-a-an"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"is",
+					"am",
+					"are"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The present continuous is am/is/are + -ing; with “I” it is “I am learning”.",
+					"de": "Das Present Continuous ist am/is/are + -ing; bei „I“ also „I am learning“.",
+					"hr": "Present continuous je am/is/are + -ing; uz „I“ je „I am learning“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-continuous"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"any",
+					"much",
+					"some"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In a positive sentence with a plural we use “some”: “some Spanish books”. “much” is for things we cannot count.",
+					"de": "Im bejahten Satz mit Mehrzahl steht „some“: „some Spanish books“. „much“ steht bei Unzählbarem.",
+					"hr": "U jesnoj rečenici s množinom stoji „some“: „some Spanish books“. „much“ ide uz nebrojive imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-some-any"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"Where",
+					"Who",
+					"What"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "We ask about a place with “Where”: “Where do you live?”",
+					"de": "Nach einem Ort fragt man mit „Where“: „Where do you live?“",
+					"hr": "Za mjesto pitamo s „Where“: „Where do you live?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-question-words"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"to my",
+					"to I",
+					"to me"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “to” we use the object pronoun: “write to me”. “I” is a subject and “my” goes before a noun.",
+					"de": "Nach „to“ steht die Objektform: „write to me“. „I“ ist Subjekt, „my“ steht vor einem Nomen.",
+					"hr": "Nakon „to“ dolazi objektna zamjenica: „write to me“. „I“ je subjekt, a „my“ stoji ispred imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My new flat\nLast month I moved into a new flat in Sheffield. It's small but nice. [1] is one bedroom, a living room, a kitchen and a bathroom. The kitchen is very old, but it [2] a big window. My bed is [3] the window in the bedroom, so I see the sun in the morning. There aren't [4] shops in my street, but there's a supermarket ten minutes away. I really like [5] flat, and I'm very happy here!\nHamza"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"It",
+					"They",
+					"There"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“There is” says what a place has: “There is one bedroom, a living room ...”",
+					"de": "„There is“ sagt, was es an einem Ort gibt: „There is one bedroom, a living room ...“",
+					"hr": "„There is“ kaže što postoji na nekom mjestu: „There is one bedroom, a living room ...“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-there-is"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"have got",
+					"has got",
+					"is got"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With “it” the form is “has got”: “it has got a big window”.",
+					"de": "Bei „it“ heißt es „has got“: „it has got a big window“.",
+					"hr": "Uz „it“ oblik glasi „has got“: „it has got a big window“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-have-got"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"next to",
+					"next",
+					"near of"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The preposition is “next to”: “next to the window”. “next” needs “to”, and we do not say “near of”.",
+					"de": "Die Präposition heißt „next to“: „next to the window“. „next“ braucht „to“, „near of“ sagt man nicht.",
+					"hr": "Prijedlog glasi „next to“: „next to the window“. „next“ traži „to“, a „near of“ se ne kaže."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"much",
+					"many",
+					"a lot"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“many” goes with plurals: “There aren't many shops”. “much” is for things we cannot count, and “a lot” needs “of”.",
+					"de": "„many“ steht bei Mehrzahl: „There aren't many shops“. „much“ steht bei Unzählbarem, „a lot“ braucht „of“.",
+					"hr": "„many“ ide uz množinu: „There aren't many shops“. „much“ ide uz nebrojive imenice, a „a lot“ traži „of“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-much-many"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"this",
+					"these",
+					"those"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“flat” is singular and Hamza is in it, so it is “this flat”. “these” and “those” are for plurals.",
+					"de": "„flat“ ist Einzahl und Hamza ist dort, also „this flat“. „these“ und „those“ stehen bei Mehrzahl.",
+					"hr": "„flat“ je jednina i Hamza je u njemu, pa je „this flat“. „these“ i „those“ idu uz množinu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-this-that"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mum,\nI came to Aberdeen last night for a week of classes for my work. The train was very slow, but it was fine. My room is small, but it's very near the office. Today we visited the office and [1] lunch with the other people in my class. The food was really [2]! Tomorrow is Tuesday and we're visiting a big shop outside the town. [3] there a bus in the morning? I don't know yet. I'm sending you some photos now. [4] photos are from the office today. How [5] Dad and the dogs?\nLove,\nLeah"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"haved",
+					"have",
+					"had"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two actions in the past: “we visited ... and had lunch”. The past of “have” is “had”; “haved” is not a word.",
+					"de": "Zwei Handlungen in der Vergangenheit: „we visited ... and had lunch“. „have“ wird zu „had“; „haved“ gibt es nicht.",
+					"hr": "Dvije radnje u prošlosti: „we visited ... and had lunch“. Prošlo vrijeme od „have“ je „had“; „haved“ ne postoji."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-past-simple-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"goods",
+					"good",
+					"well"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “was” we need an adjective: “The food was really good”. “well” says how we do something.",
+					"de": "Nach „was“ steht ein Adjektiv: „The food was really good“. „well“ sagt, wie man etwas tut.",
+					"hr": "Nakon „was“ dolazi pridjev: „The food was really good“. „well“ kaže kako nešto radimo."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"Is",
+					"Are",
+					"Does"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“a bus” is singular, so the question is “Is there a bus?”",
+					"de": "„a bus“ ist Einzahl, also lautet die Frage „Is there a bus?“",
+					"hr": "„a bus“ je jednina, pa pitanje glasi „Is there a bus?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-there-is"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"These",
+					"This",
+					"That"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“photos” is plural, so we use “These photos”. “This” and “That” go with a singular noun.",
+					"de": "„photos“ ist Mehrzahl, also „These photos“. „This“ und „That“ stehen bei Einzahl.",
+					"hr": "„photos“ je množina, pa je „These photos“. „This“ i „That“ idu uz jedninu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-this-that"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"is",
+					"be",
+					"are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Dad and the dogs” is plural, so the verb is “are”: “How are Dad and the dogs?”",
+					"de": "„Dad and the dogs“ ist Mehrzahl, also „are“: „How are Dad and the dogs?“",
+					"hr": "„Dad and the dogs“ je množina, pa glagol glasi „are“: „How are Dad and the dogs?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-be"
+				}
+			}
+		]
+	}
+]

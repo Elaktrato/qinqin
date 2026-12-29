@@ -124,8 +124,9 @@ The writer's checks:
   receipt (first said to be valid 180 days). Manifestação de interesse ended in June 2024 (Decreto-Lei 37-A/2024).
 - **EU citizens**: certificado de registo at the Câmara Municipal of residence, within 30 days after the first three
   months (AIMA page).
-- **NIF**: in person at Finanças, free; a non-resident outside the EU/EEA needs a representante fiscal (gov.pt guide
-  "Como pedir o NIF e o NISS"). NISS: online form, or requested by the employer.
+- **NIF**: in person at Finanças, free; since DL 44/2022 a non-resident outside the EU/EEA gets the NIF without a
+  representante fiscal, then either names one or signs up for electronic notifications (Portal das Finanças; corrected
+  in the second review, 2026-12-29). NISS: online form, or requested by the employer.
 - **SNS**: since 1 June 2022 user fees only at the urgência, not when referred by SNS 24 / a doctor or when admitted
   (DECO); número de utente at the first visit to a public unit; SNS 24 808 24 24 24, emergencies 112 (gov.pt
   migrants' health guide). Autodeclaração de doença: up to three days, twice a year, through SNS 24, not paid by
@@ -191,3 +192,9 @@ added. Recommendation, in order:
    foreign degrees** (links to the Doutor unit), **rent support** (Porta 65 Jovem) and the *seguro multirriscos*,
    the **EU registration certificate**'s fee, the **CPE** on the electricity contract and switching supplier, **AIMA
    contact** and the Livro de Reclamações for public services: later, if a fourth section or a second course is made.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-paperwork.md` in the project files).
+
+1 blocking fixed: a non-resident outside the EU/EEA no longer needs a representante fiscal to get a NIF (DL 44/2022; the facts list above is corrected too). 6 minor fixed: priority at the counter for people carrying a child up to two (DL 58/2016), *die PIN*, English and German wording. Rent limits and the self-declared sick leave were checked again and still hold.

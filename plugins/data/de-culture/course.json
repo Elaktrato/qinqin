@@ -81,7 +81,7 @@
            "reading": "",
            "translation": {
             "en": "May I introduce my colleague, Ms Weber?",
-            "hr": "Smijem li vas upoznati? Ovo je moja kolegica, gospođa Weber."
+            "hr": "Dopustite da vas upoznam: ovo je moja kolegica, gospođa Weber."
            }
           },
           {
@@ -533,7 +533,7 @@
            "text": "Sag ruhig du zu mir.",
            "reading": "",
            "translation": {
-            "en": "Feel free to call me du.",
+            "en": "Feel free to say du to me.",
             "hr": "Slobodno mi reci ti."
            }
           },
@@ -716,7 +716,7 @@
            "text": "Das ist sehr höflich von Ihnen. Ich möchte mich herzlich bedanken.",
            "reading": "",
            "translation": {
-            "en": "That's very kind of you. I'd like to thank you warmly.",
+            "en": "That's very polite of you. I'd like to thank you warmly.",
             "hr": "To je vrlo pristojno od vas. Želio bih vam od srca zahvaliti."
            }
           }
@@ -851,13 +851,14 @@
         "gesagt",
         "gefällt",
         "mir",
-        "das",
+        "die",
+        "Idee",
         "nicht."
        ],
        "reading": "",
        "translation": {
-        "en": "To be honest, I don't like it.",
-        "hr": "Iskreno rečeno, to mi se ne sviđa."
+        "en": "To be honest, I don't like the idea.",
+        "hr": "Iskreno rečeno, ideja mi se ne sviđa."
        }
       },
       {
@@ -1321,7 +1322,7 @@
       "body": "Interview mit Familie Schäfer aus Köln\nFrage: Wie sieht bei Ihnen ein normaler Tag aus?\nFrau Schäfer: Unter der Woche frühstücken wir schnell, meistens Müsli oder ein Brot mit Marmelade. Mittags sind die Kinder in der Schule, mein Mann isst in der Kantine, und ich nehme mir etwas mit ins Büro.\nFrage: Und abends?\nHerr Schäfer: Früher gab es bei meinen Eltern abends nur Abendbrot, also Brot, Käse und Aufschnitt. Wir kochen abends warm, weil wir mittags nicht zusammen essen können. Wenn wir alle am Tisch sitzen, sagen wir \"Guten Appetit\" und erzählen vom Tag.\nFrage: Und am Wochenende?\nLena (14): Am Samstag hole ich frische Brötchen beim Bäcker. Das Frühstück dauert dann ewig! Und am Sonntag kommt oft Oma zu Kaffee und Kuchen.\nFrage: Gehen Sie auch essen?\nFrau Schäfer: Ja, ab und zu mit Freunden. Dann zahlt jeder für sich. Nur an meinem Geburtstag lade ich alle ein.\nHerr Schäfer: Und ich gehe jeden Donnerstag zum Stammtisch in unsere Kneipe um die Ecke. Ein Kölsch, \"Prost!\", und dann reden wir über Fußball.",
       "translation": {
        "en": "Interview with the Schäfer family from Cologne\nQuestion: What does a normal day look like for you?\nMrs Schäfer: During the week we have a quick breakfast, usually muesli or bread with jam. At lunchtime the children are at school, my husband eats in the canteen and I take something with me to the office.\nQuestion: And in the evening?\nMr Schäfer: My parents used to have only a cold supper in the evening, so bread, cheese and cold meats. We cook a hot meal in the evening because we can't eat together at lunchtime. When we're all sitting at the table, we say \"Enjoy your meal\" and talk about our day.\nQuestion: And at the weekend?\nLena (14): On Saturday I get fresh rolls from the baker's. Breakfast then lasts forever! And on Sunday Grandma often comes for coffee and cake.\nQuestion: Do you also eat out?\nMrs Schäfer: Yes, now and then with friends. Then everyone pays for themselves. Only on my birthday do I treat everyone.\nMr Schäfer: And every Thursday I go to my regulars' table in our pub round the corner. A Kölsch, \"Cheers!\", and then we talk about football.",
-       "hr": "Intervju s obitelji Schäfer iz Kölna\nPitanje: Kako kod vas izgleda običan dan?\nGospođa Schäfer: Radnim danom brzo doručkujemo, uglavnom musli ili kruh s pekmezom. U podne su djeca u školi, suprug jede u menzi, a ja ponesem nešto u ured.\nPitanje: A navečer?\nGospodin Schäfer: Nekad su moji roditelji navečer jeli samo hladnu večeru, dakle kruh, sir i narezak. Mi navečer kuhamo toplo jer u podne ne možemo jesti zajedno. Kad svi sjedimo za stolom, kažemo \"Dobar tek\" i pričamo kako nam je prošao dan.\nPitanje: A vikendom?\nLena (14): U subotu kupujem svježa peciva u pekarnici. Doručak onda traje beskonačno! A u nedjelju baka često dođe na kavu i kolače.\nPitanje: Idete li i u restoran?\nGospođa Schäfer: Da, povremeno s prijateljima. Tada svatko plaća za sebe. Samo na svoj rođendan ja častim sve.\nGospodin Schäfer: A ja svakog četvrtka idem za stalni stol u našu birtiju iza ugla. Jedan Kölsch, \"Živjeli!\", i onda pričamo o nogometu."
+       "hr": "Intervju s obitelji Schäfer iz Kölna\nPitanje: Kako kod vas izgleda običan dan?\nGospođa Schäfer: Radnim danom brzo doručkujemo, uglavnom musli ili kruh s pekmezom. U podne su djeca u školi, suprug jede u menzi, a ja ponesem nešto u ured.\nPitanje: A navečer?\nGospodin Schäfer: Nekad su moji roditelji navečer jeli samo hladnu večeru, dakle kruh, sir i narezak. Mi navečer kuhamo toplo jer u podne ne možemo jesti zajedno. Kad svi sjedimo za stolom, kažemo \"Dobar tek\" i pričamo kako nam je prošao dan.\nPitanje: A vikendom?\nLena (14): U subotu kupujem svježa peciva u pekarnici. Doručak onda traje beskonačno! A u nedjelju baka često dođe na kavu i kolače.\nPitanje: Idete li i u restoran?\nGospođa Schäfer: Da, povremeno s prijateljima. Tada svatko plaća za sebe. Samo na svoj rođendan ja častim sve.\nGospodin Schäfer: A ja svakog četvrtka idem u našu birtiju iza ugla, za naš stalni stol. Jedan Kölsch, \"Živjeli!\", i onda pričamo o nogometu."
       }
      },
      "notes": [
@@ -2092,7 +2093,7 @@
         {
          "body": {
           "en": "Summer holidays (die Sommerferien) last about six weeks. The states start them on different dates, so that not all families are on the motorway at the same time. In most states the dates move every year; Bavaria and Baden-Württemberg always start last, around the end of July or early August.\n\nMany young people do not go to university but do an Ausbildung: two to three and a half years of training, partly at a company, which pays them, and partly at a vocational school. Bakers, electricians, nurses and bank clerks train this way. Austria and Switzerland have a similar dual system, and it is highly respected there.",
-          "hr": "Ljetni praznici (die Sommerferien) traju otprilike šest tjedana. Savezne zemlje počinju ih u različite datume, kako ne bi sve obitelji istodobno bile na autocesti. U većini saveznih zemalja datumi se svake godine pomiču; Bavarska i Baden-Württemberg uvijek počinju posljednje, krajem srpnja ili početkom kolovoza.\n\nMnogi mladi ne idu na fakultet, nego rade Ausbildung: dvije do tri i pol godine školovanja, dijelom u tvrtki koja ih plaća, a dijelom u strukovnoj školi. Tako se školuju pekari, električari, medicinske sestre i bankovni službenici. Austrija i Švicarska imaju sličan dualni sustav i ondje je vrlo cijenjen."
+          "hr": "Ljetni praznici (die Sommerferien) traju otprilike šest tjedana. Savezne zemlje počinju ih na različite datume, kako ne bi sve obitelji istodobno bile na autocesti. U većini saveznih zemalja datumi se svake godine pomiču; Bavarska i Baden-Württemberg uvijek počinju posljednje, krajem srpnja ili početkom kolovoza.\n\nMnogi mladi ne idu na fakultet, nego rade Ausbildung: dvije do tri i pol godine školovanja, dijelom u tvrtki koja ih plaća, a dijelom u strukovnoj školi. Tako se školuju pekari, električari, medicinske sestre i bankovni službenici. Austrija i Švicarska imaju sličan dualni sustav i ondje je vrlo cijenjen."
          },
          "examples": [
           {
@@ -2219,7 +2220,7 @@
         {
          "body": {
           "en": "Holidays from work: in Germany the law gives at least 20 days a year for a five-day week, and many contracts give 25 to 30. Austria gives five weeks by law, Switzerland at least four. People often plan their holidays months ahead and take two or three weeks in one go.\n\nA Brückentag (bridge day) is a working day between a public holiday and the weekend: if a holiday is on Thursday, many people take Friday off and get a long weekend.",
-          "hr": "Godišnji odmor: u Njemačkoj zakon daje najmanje 20 dana godišnje uz petodnevni radni tjedan, a mnogi ugovori daju 25 do 30. Austrija zakonom daje pet tjedana, Švicarska najmanje četiri. Ljudi godišnji često planiraju mjesecima unaprijed i uzimaju dva ili tri tjedna odjednom.\n\nBrückentag (dan premoštenja) radni je dan između blagdana i vikenda: ako je blagdan u četvrtak, mnogi uzmu slobodan petak i dobiju produženi vikend."
+          "hr": "Godišnji odmor: u Njemačkoj zakon daje najmanje 20 dana godišnje uz petodnevni radni tjedan, a mnogi ugovori daju 25 do 30. Austrija zakonom daje pet tjedana, Švicarska najmanje četiri. Ljudi godišnji često planiraju mjesecima unaprijed i uzimaju dva ili tri tjedna odjednom.\n\nBrückentag (doslovno \"dan-most\") radni je dan između blagdana i vikenda: ako je blagdan u četvrtak, mnogi uzmu slobodan petak i dobiju produženi vikend."
          },
          "examples": [
           {
@@ -2434,10 +2435,10 @@
      ],
      "text": {
       "title": "Toi, toi, toi!",
-      "body": "Luka: Morgen habe ich meine Deutschprüfung. Ich bin so nervös!\nSophie: Du schaffst das! Ich drücke dir die Daumen. Toi, toi, toi!\nLuka: Danke. Warum drückst du die Daumen? In Kroatien sagen wir \"držim fige\".\nSophie: Bei uns drückt man die Daumen. Und hier, für dich: ein kleines Kleeblatt.\nLuka: Ein Glücksbringer! Gibt es noch andere?\nSophie: Klar, das Hufeisen, den Marienkäfer, den Schornsteinfeger ... und das Schwein. Zu Silvester schenken wir uns kleine Schweine aus Marzipan.\nLuka: Schweine? Wirklich?\nSophie: Ja! Wenn man Glück hat, sagt man: \"Schwein gehabt!\"\nLuka: Und was soll ich lieber nicht machen?\nSophie: Hm, meine Oma sagt, man soll niemandem vor dem Geburtstag gratulieren. Und man darf beim Anstoßen nicht wegschauen, sonst gibt es sieben Jahre Pech!\nLuka: Okay, nach der Prüfung stoßen wir an, und ich schaue dir in die Augen.\nSophie: Abgemacht! Aber nicht mit Wasser, das bringt auch Unglück.\nLuka: Glaubst du das alles?\nSophie: Natürlich nicht. Aber sicher ist sicher!",
+      "body": "Luka: Morgen habe ich meine Deutschprüfung. Ich bin so nervös!\nSophie: Du schaffst das! Ich drücke dir die Daumen. Toi, toi, toi!\nLuka: Danke. Warum drückst du die Daumen? In Kroatien sagen wir \"držim fige\".\nSophie: Bei uns drückt man die Daumen. Und hier, für dich: ein kleines Kleeblatt.\nLuka: Ein Glücksbringer! Gibt es noch andere?\nSophie: Klar, das Hufeisen, den Marienkäfer, den Schornsteinfeger ... und das Schwein. Zu Silvester schenken wir uns kleine Schweine aus Marzipan.\nLuka: Schweine? Wirklich?\nSophie: Ja! Wenn man Glück hat, sagt man: \"Schwein gehabt!\"\nLuka: Und was soll ich lieber nicht machen?\nSophie: Hm, meine Oma sagt, man soll niemandem vor dem Geburtstag gratulieren. Und man darf beim Anstoßen nicht wegschauen, sonst hat man sieben Jahre Pech in der Liebe!\nLuka: Okay, nach der Prüfung stoßen wir an, und ich schaue dir in die Augen.\nSophie: Abgemacht! Aber nicht mit Wasser, das bringt auch Unglück.\nLuka: Glaubst du das alles?\nSophie: Natürlich nicht. Aber sicher ist sicher!",
       "translation": {
-       "en": "Luka: Tomorrow I have my German exam. I'm so nervous!\nSophie: You can do it! I'll keep my fingers crossed. Toi, toi, toi!\nLuka: Thanks. Why do you press your thumbs? In Croatia we say \"držim fige\" (\"I'm holding figs\").\nSophie: Here people press their thumbs. And here, for you: a little clover leaf.\nLuka: A lucky charm! Are there others?\nSophie: Sure, the horseshoe, the ladybird, the chimney sweep ... and the pig. On New Year's Eve we give each other little marzipan pigs.\nLuka: Pigs? Really?\nSophie: Yes! When you're lucky, you say \"Schwein gehabt!\" (literally \"had a pig\"), meaning \"lucky you!\"\nLuka: And what shouldn't I do?\nSophie: Hmm, my grandma says you shouldn't congratulate anyone before their birthday. And you mustn't look away when you clink glasses, or you'll have seven years of bad luck!\nLuka: OK, after the exam we'll clink glasses and I'll look you in the eyes.\nSophie: Deal! But not with water, that brings bad luck too.\nLuka: Do you believe all that?\nSophie: Of course not. But better safe than sorry!",
-       "hr": "Luka: Sutra imam ispit iz njemačkog. Tako sam nervozan!\nSophie: Uspjet ćeš! Stišćem ti palčeve. Toi, toi, toi!\nLuka: Hvala. Zašto stišćeš palčeve? U Hrvatskoj kažemo \"držim fige\".\nSophie: Kod nas se stišću palčevi. I evo, za tebe: mala djetelina.\nLuka: Talisman! Ima li još kojih?\nSophie: Naravno, potkova, bubamara, dimnjačar ... i svinja. Za Staru godinu poklanjamo jedni drugima male svinjice od marcipana.\nLuka: Svinje? Stvarno?\nSophie: Da! Kad netko ima sreće, kaže se: \"Schwein gehabt!\"\nLuka: A što bolje da ne radim?\nSophie: Hm, moja baka kaže da nikome ne treba čestitati prije rođendana. I dok nazdravljaš, ne smiješ gledati u stranu, inače slijedi sedam godina nesreće!\nLuka: Dobro, nakon ispita ćemo nazdraviti i gledat ću te u oči.\nSophie: Dogovoreno! Ali ne vodom, i to donosi nesreću.\nLuka: Vjeruješ li ti u sve to?\nSophie: Naravno da ne. Ali bolje spriječiti nego liječiti!"
+       "en": "Luka: Tomorrow I have my German exam. I'm so nervous!\nSophie: You can do it! I'll keep my fingers crossed. Toi, toi, toi!\nLuka: Thanks. Why do you press your thumbs? In Croatia we say \"držim fige\" (\"I'm holding figs\").\nSophie: Here people press their thumbs. And here, for you: a little clover leaf.\nLuka: A lucky charm! Are there others?\nSophie: Sure, the horseshoe, the ladybird, the chimney sweep ... and the pig. On New Year's Eve we give each other little marzipan pigs.\nLuka: Pigs? Really?\nSophie: Yes! When you're lucky, you say \"Schwein gehabt!\" (literally \"had a pig\"), meaning \"lucky you!\"\nLuka: And what shouldn't I do?\nSophie: Hmm, my grandma says you shouldn't congratulate anyone before their birthday. And you mustn't look away when you clink glasses, or you'll have seven years of bad luck in love!\nLuka: OK, after the exam we'll clink glasses and I'll look you in the eyes.\nSophie: Deal! But not with water, that brings bad luck too.\nLuka: Do you believe all that?\nSophie: Of course not. But better safe than sorry!",
+       "hr": "Luka: Sutra imam ispit iz njemačkog. Tako sam nervozan!\nSophie: Uspjet ćeš! Stišćem ti palčeve. Toi, toi, toi!\nLuka: Hvala. Zašto stišćeš palčeve? U Hrvatskoj kažemo \"držim fige\".\nSophie: Kod nas se stišću palčevi. I evo, za tebe: mala djetelina.\nLuka: Talisman! Ima li još kojih?\nSophie: Naravno, potkova, bubamara, dimnjačar ... i svinja. Za Staru godinu poklanjamo jedni drugima male svinjice od marcipana.\nLuka: Svinje? Stvarno?\nSophie: Da! Kad netko ima sreće, kaže se: \"Schwein gehabt!\" (doslovno \"imao svinju\", tj. \"baš si imao sreće!\")\nLuka: A što bolje da ne radim?\nSophie: Hm, moja baka kaže da nikome ne treba čestitati prije rođendana. I dok nazdravljaš, ne smiješ gledati u stranu, inače slijedi sedam godina nesreće u ljubavi!\nLuka: Dobro, nakon ispita ćemo nazdraviti i gledat ću te u oči.\nSophie: Dogovoreno! Ali ne vodom, i to donosi nesreću.\nLuka: Vjeruješ li ti u sve to?\nSophie: Naravno da ne. Ali bolje spriječiti nego liječiti!"
       }
      },
      "notes": [
@@ -2450,8 +2451,8 @@
        "pages": [
         {
          "body": {
-          "en": "Lucky charms (der Glücksbringer) are everywhere around New Year: the chimney sweep (der Schornsteinfeger), the four-leaf clover (das Kleeblatt), the horseshoe (das Hufeisen), the ladybird (der Marienkäfer) and the pig. Little marzipan pigs are a New Year present, and \"Schwein haben\" means to be lucky. Some people touch a chimney sweep's jacket for luck when they meet one.\n\nSeven is a lucky number; thirteen is unlucky for some, and Friday the 13th makes some people nervous. A black cat crossing from the left is an old sign of bad luck (das Pech).",
-          "hr": "Talismani (der Glücksbringer) oko Nove godine su posvuda: dimnjačar (der Schornsteinfeger), djetelina s četiri lista (das Kleeblatt), potkova (das Hufeisen), bubamara (der Marienkäfer) i svinja. Male marcipanske svinjice novogodišnji su dar, a \"Schwein haben\" znači imati sreće. Neki ljudi dotaknu dimnjačarevu jaknu za sreću kad ga sretnu.\n\nSedam je sretan broj; trinaest je nekima nesretan, a petak 13. neke čini nervoznima. Crna mačka koja prijeđe slijeva stari je znak nesreće (das Pech)."
+          "en": "Lucky charms (der Glücksbringer) are everywhere around New Year: the chimney sweep (der Schornsteinfeger), the four-leaf clover (das Kleeblatt), the horseshoe (das Hufeisen), the ladybird (der Marienkäfer) and the pig. Little marzipan pigs are a New Year present, and \"Schwein haben\" means to be lucky. Some people touch a button on a chimney sweep's jacket for luck when they meet one.\n\nSeven is a lucky number; thirteen is unlucky for some, and Friday the 13th makes some people nervous. A black cat crossing from the left is an old sign of bad luck (das Pech).",
+          "hr": "Talismani (der Glücksbringer) oko Nove godine su posvuda: dimnjačar (der Schornsteinfeger), djetelina s četiri lista (das Kleeblatt), potkova (das Hufeisen), bubamara (der Marienkäfer) i svinja. Male marcipanske svinjice novogodišnji su dar, a \"Schwein haben\" znači imati sreće. Neki ljudi dotaknu gumb na dimnjačarevoj jakni za sreću kad ga sretnu.\n\nSedam je sretan broj; trinaest je nekima nesretan, a petak 13. neke čini nervoznima. Crna mačka koja prijeđe slijeva stari je znak nesreće (das Pech)."
          },
          "examples": [
           {
@@ -2705,12 +2706,12 @@
       },
       {
        "tiles": [
-        "Man",
-        "soll",
-        "nicht",
-        "vor",
+        "Vor",
         "dem",
         "Geburtstag",
+        "soll",
+        "man",
+        "nicht",
         "gratulieren."
        ],
        "reading": "",
@@ -2764,15 +2765,14 @@
        "tiles": [
         "Soll",
         "ich",
-        "das",
-        "Geschenk",
+        "es",
         "gleich",
         "aufmachen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Should I open the present right away?",
-        "hr": "Trebam li odmah otvoriti dar?"
+        "en": "Should I open it right away?",
+        "hr": "Trebam li ga odmah otvoriti?"
        }
       }
      ],
@@ -2816,7 +2816,7 @@
       "body": "Ein Interview aus der Studentenzeitung mit Jonas (19), Student in Freiburg\nFrage: Jonas, was machst du am Wochenende?\nJonas: Samstags spiele ich Handball in meinem Verein. Ich bin seit meinem achten Lebensjahr dabei. Nach dem Spiel gehen wir oft zusammen etwas trinken.\nFrage: Und am Sonntag?\nJonas: Sonntag ist bei mir ruhig. Die Läden sind zu, also schlafe ich lange und gehe mit Freunden im Schwarzwald wandern. Abends schauen wir in unserer WG den Tatort. Wir raten immer, wer der Mörder ist.\nFrage: Interessierst du dich auch für Fußball?\nJonas: Natürlich! Ich bin Fan vom SC Freiburg. Wenn ich Zeit habe, gehe ich ins Stadion.\nFrage: Welche Musik hörst du?\nJonas: Meistens deutschen Rap. Aber auf der Hochzeit meiner Cousine haben alle Schlager gesungen, ich auch. Das war lustig.\nFrage: Und wenn es regnet?\nJonas: Dann spielen wir Brettspiele. Meine Mitbewohnerin hat über fünfzig! Ich freue mich schon auf Silvester. Vorher schauen wir \"Dinner for One\", und dann spielen wir die ganze Nacht.",
       "translation": {
        "en": "An interview from the student newspaper with Jonas (19), a student in Freiburg\nQuestion: Jonas, what do you do at the weekend?\nJonas: On Saturdays I play handball in my club. I've been a member since I was eight. After the match we often go for a drink together.\nQuestion: And on Sunday?\nJonas: Sunday is quiet for me. The shops are closed, so I sleep in and go hiking in the Black Forest with friends. In the evening we watch Tatort in our shared flat. We always guess who the murderer is.\nQuestion: Are you interested in football too?\nJonas: Of course! I'm a fan of SC Freiburg. When I have time, I go to the stadium.\nQuestion: What music do you listen to?\nJonas: Mostly German rap. But at my cousin's wedding everyone sang Schlager, me too. That was fun.\nQuestion: And when it rains?\nJonas: Then we play board games. My flatmate has over fifty! I'm already looking forward to New Year's Eve. First we watch \"Dinner for One\", and then we play all night.",
-       "hr": "Intervju iz studentskih novina s Jonasom (19), studentom u Freiburgu\nPitanje: Jonase, što radiš vikendom?\nJonas: Subotom igram rukomet u svom klubu. Ondje sam od svoje osme godine. Nakon utakmice često zajedno odemo na piće.\nPitanje: A u nedjelju?\nJonas: Nedjelja mi je mirna. Trgovine su zatvorene, pa dugo spavam i s prijateljima idem planinariti u Schwarzwald. Navečer u našem zajedničkom stanu gledamo Tatort. Uvijek pogađamo tko je ubojica.\nPitanje: Zanima li te i nogomet?\nJonas: Naravno! Navijam za SC Freiburg. Kad imam vremena, idem na stadion.\nPitanje: Kakvu glazbu slušaš?\nJonas: Uglavnom njemački rap. Ali na vjenčanju moje sestrične svi su pjevali Schlager, i ja. Bilo je zabavno.\nPitanje: A kad pada kiša?\nJonas: Onda igramo društvene igre. Moja cimerica ih ima više od pedeset! Već se veselim Staroj godini. Prvo gledamo \"Dinner for One\", a onda igramo cijelu noć."
+       "hr": "Intervju iz studentskih novina s Jonasom (19), studentom u Freiburgu\nPitanje: Jonase, što radiš vikendom?\nJonas: Subotom igram rukomet u svom klubu. Ondje sam od svoje osme godine. Nakon utakmice često zajedno odemo na piće.\nPitanje: A u nedjelju?\nJonas: Nedjelja mi je mirna. Trgovine su zatvorene, pa dugo spavam i s prijateljima idem planinariti u Schwarzwald. Navečer u našem zajedničkom stanu gledamo Tatort. Uvijek pogađamo tko je ubojica.\nPitanje: Zanima li te i nogomet?\nJonas: Naravno! Navijam za SC Freiburg. Kad imam vremena, idem na stadion.\nPitanje: Kakvu glazbu slušaš?\nJonas: Uglavnom njemački rap. Ali na vjenčanju moje sestrične svi su pjevali Schlager, i ja. Bilo je zabavno.\nPitanje: A kad pada kiša?\nJonas: Onda igramo društvene igre. Moja cimerica ih ima više od pedeset! Već se veselim dočeku Nove godine. Prvo gledamo \"Dinner for One\", a onda igramo cijelu noć."
       }
      },
      "notes": [
@@ -3162,7 +3162,7 @@
       "body": "In Deutschland wird das ganze Jahr gefeiert, aber nicht überall gleich.\nIm Januar wird noch von Silvester erzählt. Im Februar werden im Rheinland bunte Kostüme getragen: Karneval! In Köln, Düsseldorf und Mainz werden am Rosenmontag Bonbons von den Wagen geworfen. In Berlin dagegen merkt man davon fast nichts.\nZu Ostern werden Eier bemalt und im Garten versteckt. Am 1. Mai wird in vielen Dörfern in Bayern ein Maibaum aufgestellt. Im Sommer wird gegrillt, und fast jede Stadt hat ihr Volksfest. Das bekannteste ist das Oktoberfest in München, das schon im September beginnt.\nIm November wird es still. An Allerheiligen werden die Gräber besucht, und am Martinstag ziehen Kinder mit Laternen durch die Straßen. Dann kommt der Advent: Überall werden Weihnachtsmärkte aufgebaut, und es wird Glühwein getrunken.\nAm 24. Dezember wird der Baum geschmückt, und am Abend gibt es die Bescherung. Eine Woche später wird wieder gefeiert, mit Freunden, Sekt und Feuerwerk. Und dann beginnt alles von vorn.",
       "translation": {
        "en": "In Germany people celebrate all year round, but not the same way everywhere.\nIn January people are still talking about New Year's Eve. In February colourful costumes are worn in the Rhineland: carnival! In Cologne, Düsseldorf and Mainz sweets are thrown from the floats on Rose Monday. In Berlin, on the other hand, you hardly notice it.\nAt Easter eggs are painted and hidden in the garden. On 1 May a maypole is put up in many villages in Bavaria. In summer people grill, and almost every town has its fair. The best known is the Oktoberfest in Munich, which already starts in September.\nIn November it gets quiet. On All Saints' Day the graves are visited, and on St Martin's Day children walk through the streets with lanterns. Then comes Advent: Christmas markets are set up everywhere, and mulled wine is drunk.\nOn 24 December the tree is decorated, and in the evening the presents are given. A week later people celebrate again, with friends, sparkling wine and fireworks. And then it all starts again.",
-       "hr": "U Njemačkoj se slavi cijele godine, ali ne posvuda jednako.\nU siječnju se još priča o Staroj godini. U veljači se u Porajnju nose šareni kostimi: karneval! U Kölnu, Düsseldorfu i Mainzu na Rosenmontag se s kola bacaju bomboni. U Berlinu se, naprotiv, to gotovo i ne primjećuje.\nZa Uskrs se boje jaja i skrivaju u vrtu. Prvog svibnja u mnogim se bavarskim selima podiže majski stup. Ljeti se roštilja, a gotovo svaki grad ima svoj pučki sajam. Najpoznatiji je Oktoberfest u Münchenu, koji počinje već u rujnu.\nU studenome postaje tiho. Na Svisvete se posjećuju grobovi, a na Martinje djeca s lampionima hodaju ulicama. Zatim dolazi advent: posvuda se postavljaju božićni sajmovi i pije se kuhano vino.\nDvadeset četvrtog prosinca kiti se bor, a navečer se dijele darovi. Tjedan dana poslije opet se slavi, s prijateljima, pjenušcem i vatrometom. I onda sve počinje ispočetka."
+       "hr": "U Njemačkoj se slavi cijele godine, ali ne posvuda jednako.\nU siječnju se još priča o dočeku Nove godine. U veljači se u Porajnju nose šareni kostimi: karneval! U Kölnu, Düsseldorfu i Mainzu na Rosenmontag se s kola bacaju bomboni. U Berlinu se, naprotiv, to gotovo i ne primjećuje.\nZa Uskrs se boje jaja i skrivaju u vrtu. Prvog svibnja u mnogim se bavarskim selima podiže majski stup. Ljeti se roštilja, a gotovo svaki grad ima svoj pučki sajam. Najpoznatiji je Oktoberfest u Münchenu, koji počinje već u rujnu.\nU studenome postaje tiho. Na Sve svete posjećuju se grobovi, a na Martinje djeca s lampionima hodaju ulicama. Zatim dolazi advent: posvuda se postavljaju božićni sajmovi i pije se kuhano vino.\nDvadeset četvrtog prosinca kiti se bor, a navečer se dijele darovi. Tjedan dana poslije opet se slavi, s prijateljima, pjenušcem i vatrometom. I onda sve počinje ispočetka."
       }
      },
      "notes": [
@@ -3303,7 +3303,7 @@
         {
          "body": {
           "en": "Summer is the time of the long school holidays and of village and town fairs with rides and beer tents. The biggest is the Oktoberfest in Munich, which starts in the second half of September; many towns hold their own. Switzerland celebrates its national day on 1 August with bonfires and lanterns. 15 August, the Assumption (Mariä Himmelfahrt), is a holiday in Austria, Saarland and much of Bavaria.\n\nGermany's national holiday is 3 October, the Day of German Unity, which marks reunification in 1990. Austria's is 26 October. 31 October is Reformation Day, a holiday in most northern and eastern states, and Halloween has become popular with children. On 1 November, All Saints' Day, a holiday in the Catholic states, families visit graves, and two quiet Sundays later in November also remember the dead (Volkstrauertag, Totensonntag).",
-          "hr": "Ljeto je vrijeme dugih školskih praznika i seoskih i gradskih sajmova s vrtuljcima i pivskim šatorima. Najveći je Oktoberfest u Münchenu, koji počinje u drugoj polovici rujna; mnogi gradovi imaju svoj. Švicarska svoj nacionalni dan slavi 1. kolovoza krijesovima i lampionima. Petnaestog kolovoza, Velika Gospa (Mariä Himmelfahrt), blagdan je u Austriji, Saarlandu i velikom dijelu Bavarske.\n\nNjemački nacionalni praznik je 3. listopada, Dan njemačkog jedinstva, kojim se obilježava ponovno ujedinjenje 1990. Austrijski je 26. listopada. 31. listopada je Dan reformacije, blagdan u većini sjevernih i istočnih saveznih zemalja, a Halloween je postao popularan među djecom. Prvog studenoga, na Svisvete, blagdan u katoličkim saveznim zemljama, obitelji posjećuju grobove, a dvije tihe nedjelje kasnije u studenome također su posvećene sjećanju na mrtve (Volkstrauertag, Totensonntag)."
+          "hr": "Ljeto je vrijeme dugih školskih praznika i seoskih i gradskih sajmova s vrtuljcima i pivskim šatorima. Najveći je Oktoberfest u Münchenu, koji počinje u drugoj polovici rujna; mnogi gradovi imaju svoj. Švicarska svoj nacionalni dan slavi 1. kolovoza krijesovima i lampionima. Petnaestog kolovoza, Velika Gospa (Mariä Himmelfahrt), blagdan je u Austriji, Saarlandu i velikom dijelu Bavarske.\n\nNjemački nacionalni praznik je 3. listopada, Dan njemačkog jedinstva, kojim se obilježava ponovno ujedinjenje 1990. Austrijski je 26. listopada. 31. listopada je Dan reformacije, blagdan u većini sjevernih i istočnih saveznih zemalja, a Halloween je postao popularan među djecom. Prvog studenoga, na Sve svete, blagdan u katoličkim saveznim zemljama, obitelji posjećuju grobove, a dvije tihe nedjelje kasnije u studenome također su posvećene sjećanju na mrtve (Volkstrauertag, Totensonntag)."
          },
          "examples": [
           {
@@ -3460,21 +3460,18 @@
       },
       {
        "tiles": [
-        "In",
-        "vielen",
-        "Familien",
+        "Am",
+        "24.",
+        "Dezember",
         "wird",
         "der",
         "Baum",
-        "am",
-        "24.",
-        "Dezember",
         "geschmückt."
        ],
        "reading": "",
        "translation": {
-        "en": "In many families the tree is decorated on 24 December.",
-        "hr": "U mnogim se obiteljima bor kiti 24. prosinca."
+        "en": "On 24 December the tree is decorated.",
+        "hr": "Dvadeset četvrtog prosinca kiti se bor."
        }
       },
       {
@@ -3550,7 +3547,7 @@
       "body": "Im Zug von Hamburg nach München sitzen Finn aus Kiel und Lisa aus Rosenheim nebeneinander.\nLisa: Grüß Gott! Ist hier noch frei?\nFinn: Moin! Ja, klar.\nLisa: Moin? Ach, du kommst aus dem Norden!\nFinn: Genau, aus Kiel. Man hört es, oder?\nLisa: Ein bisschen. Ich fahre nach Hause, nach Rosenheim. Bei uns sind die Berge höher als bei euch die Häuser!\nFinn: Dafür haben wir das Meer. Und der Wind ist bei uns stärker. Im Süden ist es wärmer, oder?\nLisa: Im Sommer schon, aber im Winter haben wir viel mehr Schnee. Was isst man bei euch am liebsten?\nFinn: Fischbrötchen! Die sind in Kiel am besten.\nLisa: Brötchen? Bei uns heißt das Semmel. Und wir essen lieber Weißwurst mit Brezn.\nFinn: Und wie sagt ihr Tschüss?\nLisa: Servus! Das sagen wir zum Hallo und zum Tschüss. Mein Opa spricht übrigens nur Bairisch. Den verstehst du bestimmt nicht.\nFinn: Und meine Oma spricht Plattdeutsch. Die verstehst du auch nicht!\nLisa: Dann sprechen wir lieber Hochdeutsch. Das ist am einfachsten.",
       "translation": {
        "en": "On the train from Hamburg to Munich, Finn from Kiel and Lisa from Rosenheim sit next to each other.\nLisa: Hello! Is this seat free?\nFinn: Moin! Yes, sure.\nLisa: Moin? Ah, you're from the north!\nFinn: That's right, from Kiel. You can hear it, can't you?\nLisa: A little. I'm going home, to Rosenheim. Our mountains are higher than your houses!\nFinn: But we have the sea. And the wind is stronger where we live. It's warmer in the south, isn't it?\nLisa: In summer, yes, but in winter we have much more snow. What do people like to eat most where you live?\nFinn: Fish rolls! They're best in Kiel.\nLisa: Brötchen? We call them Semmel. And we prefer white sausage with a pretzel.\nFinn: And how do you say bye?\nLisa: Servus! We say it for hello and for bye. By the way, my grandpa only speaks Bavarian. You definitely wouldn't understand him.\nFinn: And my grandma speaks Low German. You wouldn't understand her either!\nLisa: Then let's speak standard German. That's easiest.",
-       "hr": "U vlaku od Hamburga do Münchena jedno pored drugoga sjede Finn iz Kiela i Lisa iz Rosenheima.\nLisa: Dobar dan! Je li ovdje slobodno?\nFinn: Moin! Da, naravno.\nLisa: Moin? Aha, ti si sa sjevera!\nFinn: Tako je, iz Kiela. Čuje se, zar ne?\nLisa: Malo. Ja idem kući, u Rosenheim. Kod nas su planine više nego kod vas kuće!\nFinn: Zato mi imamo more. I vjetar je kod nas jači. Na jugu je toplije, zar ne?\nLisa: Ljeti da, ali zimi imamo puno više snijega. Što se kod vas najradije jede?\nFinn: Peciva s ribom! U Kielu su najbolja.\nLisa: Brötchen? Kod nas se to zove Semmel. A mi radije jedemo bijelu kobasicu s perecom.\nFinn: A kako vi kažete bok na rastanku?\nLisa: Servus! To kažemo i za pozdrav i za rastanak. Usput, moj djed govori samo bavarski. Njega sigurno ne bi razumio.\nFinn: A moja baka govori donjonjemački. Ni nju ne bi razumjela!\nLisa: Onda radije govorimo standardni njemački. To je najjednostavnije."
+       "hr": "U vlaku od Hamburga do Münchena jedno pored drugoga sjede Finn iz Kiela i Lisa iz Rosenheima.\nLisa: Dobar dan! Je li ovdje slobodno?\nFinn: Moin! Da, naravno.\nLisa: Moin? Aha, ti si sa sjevera!\nFinn: Tako je, iz Kiela. Čuje se, zar ne?\nLisa: Malo. Ja idem kući, u Rosenheim. Kod nas su planine više nego kod vas kuće!\nFinn: Ali zato mi imamo more. I vjetar je kod nas jači. Na jugu je toplije, zar ne?\nLisa: Ljeti da, ali zimi imamo puno više snijega. Što se kod vas najradije jede?\nFinn: Peciva s ribom! U Kielu su najbolja.\nLisa: Brötchen? Kod nas se to zove Semmel. A mi radije jedemo bijelu kobasicu s perecom.\nFinn: A kako vi kažete bok na rastanku?\nLisa: Servus! To kažemo i za pozdrav i za rastanak. Usput, moj djed govori samo bavarski. Njega sigurno ne bi razumio.\nFinn: A moja baka govori donjonjemački. Ni nju ne bi razumjela!\nLisa: Onda radije govorimo standardni njemački. To je najjednostavnije."
       }
      },
      "notes": [
@@ -3683,7 +3680,7 @@
         {
          "body": {
           "en": "Everybody learns standard German at school and hears it on TV, but many people speak a dialect (der Dialekt, die Mundart) at home: Bavarian, Swabian, Saxon, Kölsch in Cologne (also the name of the local beer) or Low German in the north. Even in standard German you can often hear where someone comes from, by the accent (der Akzent). Many Germans believe that the clearest standard German is spoken around Hanover.\n\nEveryday words change too: the roll is Brötchen, Semmel, Schrippe or Weckle; Saturday is Samstag or, in the north and east, Sonnabend; \"hello\" is Moin, Servus or Grüß Gott.",
-          "hr": "Svi u školi uče standardni njemački i slušaju ga na televiziji, ali mnogi kod kuće govore dijalekt (der Dialekt, die Mundart): bavarski, švapski, saski, kölnski Kölsch (to je i ime lokalnog piva) ili donjonjemački na sjeveru. I u standardnom njemačkom često se po naglasku (der Akzent) čuje odakle je netko. Mnogi Nijemci vjeruju da se najčišći standardni njemački govori oko Hannovera.\n\nMijenjaju se i svakodnevne riječi: pecivo je Brötchen, Semmel, Schrippe ili Weckle; subota je Samstag ili, na sjeveru i istoku, Sonnabend; \"bok\" je Moin, Servus ili Grüß Gott."
+          "hr": "Svi u školi uče standardni njemački i slušaju ga na televiziji, ali mnogi kod kuće govore dijalekt (der Dialekt, die Mundart): bavarski, švapski, saski, kölnski Kölsch (to je i ime lokalnog piva) ili donjonjemački na sjeveru. I u standardnom njemačkom često se po naglasku (der Akzent) čuje odakle je netko. Mnogi Nijemci vjeruju da se najčišći standardni njemački govori oko Hannovera.\n\nMijenjaju se i svakodnevne riječi: pecivo je Brötchen, Semmel, Schrippe ili Weckle; subota je Samstag ili, na sjeveru i istoku, Sonnabend; pozdrav je Moin, Servus ili Grüß Gott."
          },
          "examples": [
           {
@@ -4274,7 +4271,7 @@
       "body": "Lieber Max,\nseit drei Wochen wohnst Du jetzt in Leipzig. Wie gefällt Dir die WG? Ich muss oft an meine erste Wohnung denken. Vor fünfzig Jahren bin ich nach Köln gezogen, in ein kleines Zimmer mit Ofen. Das Telefon war im Flur, und wir haben alle Briefe geschrieben.\nHeute ist so vieles anders. Vor ein paar Tagen hat mir Deine Schwester gezeigt, wie man mit dem Handy bezahlt. Ich zahle aber immer noch gern bar, das weißt Du ja. Seit letztem Jahr habe ich das Deutschlandticket und fahre mit dem Zug zu Tante Ruth. Das ist billiger als früher mit dem Auto.\nUnd der Müll! Früher kam alles in eine Tonne. Heute gibt es bei uns im Haus vier Tonnen: Papier, Bio, Gelb und Restmüll. Das Glas bringe ich zum Container. Herr Schulz von nebenan kontrolliert alles. Die Pfandflaschen bringe ich jeden Samstag zum Supermarkt.\nSeit Du weg bist, ist es hier ruhig. Schreib mir doch mal eine Nachricht, ich habe jetzt auch WhatsApp!\nViele Grüße\nDein Opa Heinz",
       "translation": {
        "en": "Dear Max,\nYou've been living in Leipzig for three weeks now. How do you like the shared flat? I often think of my first flat. Fifty years ago I moved to Cologne, into a small room with a stove. The telephone was in the hall, and we all wrote letters.\nToday so much is different. A few days ago your sister showed me how to pay with a phone. But I still like paying cash, as you know. Since last year I've had the Deutschlandticket and I take the train to Aunt Ruth. That's cheaper than going by car as I used to.\nAnd the rubbish! In the old days everything went into one bin. Today we have four bins in our building: paper, organic, yellow and general waste. I take the glass to the container. Mr Schulz next door checks everything. I take the deposit bottles to the supermarket every Saturday.\nSince you left, it's been quiet here. Do send me a message some time, I've got WhatsApp now too!\nBest wishes,\nYour grandpa Heinz",
-       "hr": "Dragi Max,\nveć tri tjedna živiš u Leipzigu. Kako ti se sviđa zajednički stan? Često mislim na svoj prvi stan. Prije pedeset godina preselio sam se u Köln, u malu sobu s peći. Telefon je bio u hodniku, a svi smo pisali pisma.\nDanas je toliko toga drukčije. Prije nekoliko dana tvoja mi je sestra pokazala kako se plaća mobitelom. Ali ja i dalje rado plaćam gotovinom, to znaš. Od prošle godine imam Deutschlandticket i vlakom idem k teti Ruth. To je jeftinije nego nekad autom.\nA smeće! Nekad je sve išlo u jednu kantu. Danas u našoj zgradi imamo četiri kante: papir, bio, žutu i miješani otpad. Staklo nosim u kontejner. Gospodin Schulz iz susjedstva sve kontrolira. Povratne boce svake subote nosim u supermarket.\nOtkad si otišao, ovdje je mirno. Pošalji mi koji put poruku, sad i ja imam WhatsApp!\nPuno pozdrava,\ntvoj djed Heinz"
+       "hr": "Dragi Max,\nveć tri tjedna živiš u Leipzigu. Kako ti se sviđa zajednički stan? Često mislim na svoj prvi stan. Prije pedeset godina preselio sam se u Köln, u malu sobu s peći. Telefon je bio u hodniku, a svi smo pisali pisma.\nDanas je toliko toga drukčije. Prije nekoliko dana tvoja mi je sestra pokazala kako se plaća mobitelom. Ali ja i dalje rado plaćam gotovinom, to znaš. Od prošle godine imam Deutschlandticket i vlakom idem k teti Ruth. To je jeftinije nego nekad autom.\nA smeće! Nekad je sve išlo u jednu kantu. Danas u našoj zgradi imamo četiri kante: za papir, za biootpad, žutu i za miješani otpad. Staklo nosim u kontejner. Gospodin Schulz iz susjedstva sve kontrolira. Povratne boce svake subote nosim u supermarket.\nOtkad si otišao, ovdje je mirno. Pošalji mi koji put poruku, sad i ja imam WhatsApp!\nPuno pozdrava,\ntvoj djed Heinz"
       }
      },
      "notes": [
@@ -4296,7 +4293,7 @@
            "reading": "",
            "translation": {
             "en": "The flat costs 900 euros including heating and service charges.",
-            "hr": "Stan košta 900 eura s grijanjem i ostalim troškovima (bez struje)."
+            "hr": "Stan košta 900 eura s grijanjem i ostalim troškovima."
            }
           },
           {

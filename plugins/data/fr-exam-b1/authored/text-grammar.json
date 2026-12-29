@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "b1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Perrine,\n\nJe t'écris depuis une roulotte, quelque part entre Mortagne-au-Perche et Bellême ! Avec Gwendal, les enfants et un [1] ami de Gwendal, nous avons loué cette roulotte tirée par un cheval pour une semaine dans le Perche. Au début, j'avais un peu peur, car aucun de nous ne s'était jamais occupé d'un cheval. Heureusement, la propriétaire, Ghislaine, nous a tout montré le premier jour. On avance très lentement, à quatre kilomètres à l'heure, et les étapes [2] par Ghislaine : chaque soir, un gîte nous attend. Les enfants adorent brosser le cheval. Hier, nous nous sommes arrêtés à Bellême, [3] nous avons mangé une énorme omelette aux pommes de terre. Si tu étais avec nous, tu [4] sûrement le paysage : des collines vertes, des chevaux percherons et de vieux manoirs en pierre. Je te montrerai les photos dès que nous [5] rentrés à Lyon.\n\nBises,\nArmelle"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"vieil",
+					"vieux",
+					"vieille"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before a masculine noun starting with a vowel, \"vieux\" becomes \"vieil\": \"un vieil ami\". \"Vieille\" is feminine.",
+					"de": "Vor einem maskulinen Nomen mit Vokal am Anfang wird „vieux“ zu „vieil“: „un vieil ami“. „Vieille“ ist feminin."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-irregular-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"organisent",
+					"sont organisées",
+					"sont organisés"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The stages do not organise anything, they are organised by Ghislaine (\"par\"): passive \"sont organisées\", agreeing with \"les étapes\" (feminine plural).",
+					"de": "Die Etappen werden von Ghislaine („par“) organisiert: Passiv „sont organisées“, angeglichen an „les étapes“ (feminin Plural)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"où",
+					"que",
+					"dont"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Où\" refers to the place Bellême: we ate an omelette there. \"Que\" and \"dont\" would need a missing object or a \"de\".",
+					"de": "„Où“ bezieht sich auf den Ort Bellême: Dort haben wir ein Omelett gegessen. „Que“ und „dont“ bräuchten ein fehlendes Objekt bzw. ein „de“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"aimes",
+					"aimerais",
+					"aimeras"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Si\" + imparfait (\"si tu étais\") is followed by the conditionnel: \"tu aimerais\".",
+					"de": "Auf „si“ + Imparfait („si tu étais“) folgt das Conditionnel: „tu aimerais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"serions",
+					"serons",
+					"soyons"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"dès que\" with a future main clause (\"je te montrerai\"), French uses the futur antérieur: \"dès que nous serons rentrés\". No subjunctive after \"dès que\".",
+					"de": "Nach „dès que“ mit Futur im Hauptsatz („je te montrerai“) steht das Futur antérieur: „dès que nous serons rentrés“. Nach „dès que“ kein Subjonctif."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-futur-anterieur"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mardi 13 janvier 2026\n\nQuelle soirée bizarre ! Vers dix-neuf heures, [1] la soupe quand toutes les lumières se sont éteintes d'un coup. J'ai d'abord pensé que c'était seulement chez moi, mais dans l'escalier, mes voisins se demandaient [2] se passait. En fait, toute la rue était dans le noir. Comme je n'avais [3] bougie, Mme Kerbrat, la voisine du dessus, m'en a donné deux. Finalement, nous avons dîné ensemble chez elle, à la lumière des bougies, [4] nos souvenirs de vacances. C'est drôle : j'habite ici depuis quatre ans et nous ne nous étions jamais vraiment parlé. Le courant est revenu à vingt-deux heures. Demain, il faut absolument que je [5] des courses : des bougies, des piles et une bonne lampe de poche !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"j'ai préparé",
+					"je préparerai",
+					"je préparais"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "An action in progress interrupted by another one (\"quand les lumières se sont éteintes\") is in the imparfait: \"je préparais\".",
+					"de": "Eine laufende Handlung, die von einer anderen unterbrochen wird („quand les lumières se sont éteintes“), steht im Imparfait: „je préparais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pc-or-imparfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"ce que",
+					"ce qui",
+					"ce dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In a reported question, \"Qu'est-ce qui se passe ?\" becomes \"ce qui se passait\": \"ce qui\" is the subject of \"se passait\".",
+					"de": "In der indirekten Frage wird „Qu'est-ce qui se passe ?“ zu „ce qui se passait“: „ce qui“ ist das Subjekt von „se passait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"aucune",
+					"aucun",
+					"pas"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ne … aucune\" + noun means \"not a single\"; it agrees with \"bougie\" (feminine). \"Pas\" would need \"de\": \"pas de bougie\".",
+					"de": "„Ne … aucune“ + Nomen heißt „kein einziger“; es richtet sich nach „bougie“ (feminin). „Pas“ bräuchte „de“: „pas de bougie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-indefinites-more"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"en raconté",
+					"en raconter",
+					"en racontant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two things at the same time (dining and telling): the gérondif, \"en\" + -ant: \"en racontant\".",
+					"de": "Zwei Dinge gleichzeitig (essen und erzählen): das Gérondif, „en“ + -ant: „en racontant“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-gerondif"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"fais",
+					"ferai",
+					"fasse"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il faut que\" is followed by the subjunctive; the subjunctive of \"faire\" is \"que je fasse\".",
+					"de": "Nach „il faut que“ steht der Subjonctif; der Subjonctif von „faire“ ist „que je fasse“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-forms"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un an à vélo\n\nIl y a un an, j'ai commencé à aller au bureau à vélo. Mes collègues pensaient que [1] au bout d'un mois ! Pourtant, aujourd'hui, j'y vais toujours, même en hiver. Le trajet dure vingt-cinq minutes, le long du canal. [2] j'aime le plus, c'est le calme du matin : je croise des joggeurs, des canards, et presque aucune voiture. Bien sûr, tout n'est pas parfait. Quand il pleut, j'arrive parfois mouillé, [3] je garde toujours une chemise propre dans mon bureau. Et en novembre, je me suis fait [4] ma selle devant la gare ! Depuis, je laisse mon vélo dans le garage de l'entreprise. Si vous hésitez encore, essayez pendant une semaine : vous verrez, on se sent vite en forme, [5] la fatigue des premiers jours.\n\nThibault, Strasbourg"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"j'arrêterai",
+					"j'arrêterais",
+					"j'arrête"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After a reporting verb in the past (\"pensaient que\"), a future idea becomes the conditionnel: \"j'arrêterais\".",
+					"de": "Nach einem einleitenden Verb in der Vergangenheit („pensaient que“) wird ein zukünftiger Gedanke zum Conditionnel: „j'arrêterais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"Ce qui",
+					"Ce que",
+					"Ce dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'aime\" already has a subject (\"je\") and needs an object, so \"ce que\": \"Ce que j'aime le plus, c'est …\".",
+					"de": "„J'aime“ hat schon ein Subjekt („je“) und braucht ein Objekt, also „ce que“: „Ce que j'aime le plus, c'est …“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-ce-qui-ce-que"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"c'est pourquoi",
+					"parce que",
+					"pourtant"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The clean shirt is the result of arriving wet, so \"c'est pourquoi\" (that is why). \"Parce que\" would turn the shirt into the cause.",
+					"de": "Das saubere Hemd ist die Folge davon, dass er nass ankommt, also „c'est pourquoi“ (deshalb). „Parce que“ würde das Hemd zur Ursache machen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"volé",
+					"volée",
+					"voler"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se faire\" + infinitive: \"je me suis fait voler ma selle\" (someone stole it from me). After \"fait\" comes the infinitive.",
+					"de": "„Se faire“ + Infinitiv: „je me suis fait voler ma selle“ (man hat mir den Sattel gestohlen). Nach „fait“ steht der Infinitiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-faire-causatif"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"bien que",
+					"même si",
+					"malgré"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A noun follows (\"la fatigue\"), so only \"malgré\" (despite) fits; \"bien que\" and \"même si\" need a clause with a verb.",
+					"de": "Es folgt ein Nomen („la fatigue“), also passt nur „malgré“ (trotz); „bien que“ und „même si“ brauchen einen Satz mit Verb."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à toutes et à tous,\n\nJe m'appelle Zohra Mekki, j'ai trente-six ans et je suis aide à domicile à Limoges. Je viens de m'inscrire à l'atelier de mosaïque du jeudi soir, et Sylvie m'a demandé de me présenter. Je n'ai jamais fait de mosaïque de ma vie, [1] j'ai toujours admiré les gens qui créent des objets avec leurs mains. Mon métier me plaît beaucoup, mais il est aussi très [2] : après mes journées chez les personnes âgées, j'ai besoin d'une activité calme, [3] mon esprit se repose un peu. C'est une collègue, [4] les tables en mosaïque sont magnifiques, qui m'a conseillé votre atelier. Je sais que je vais faire beaucoup d'erreurs au début. J'espère que vous [5] patients avec une débutante comme moi !\n\nÀ jeudi,\nZohra"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"pourtant",
+					"donc",
+					"car"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The two ideas are in contrast (never done mosaic, yet always admired makers), so \"pourtant\" (yet).",
+					"de": "Die beiden Gedanken stehen im Gegensatz (noch nie Mosaik gemacht, trotzdem immer bewundert), also „pourtant“ (trotzdem)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"fatiguant",
+					"fatigant",
+					"fatigante"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The adjective is spelled \"fatigant\" (without u), unlike the participle \"fatiguant\"; it agrees with \"il\" (= mon métier), masculine.",
+					"de": "Das Adjektiv schreibt man „fatigant“ (ohne u), anders als das Partizip „fatiguant“; es bezieht sich auf „il“ (= mon métier), maskulin."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-participe-present"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"pour",
+					"pour que",
+					"parce que"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A purpose with a new subject (\"mon esprit\") and the subjunctive \"se repose\": \"pour que\". \"Pour\" alone takes an infinitive.",
+					"de": "Ein Zweck mit neuem Subjekt („mon esprit“) und dem Subjonctif „se repose“: „pour que“. „Pour“ allein steht mit Infinitiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-purpose"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"dont",
+					"que",
+					"où"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Dont\" stands for \"de cette collègue\": \"les tables de cette collègue sont magnifiques\".",
+					"de": "„Dont“ steht für „de cette collègue“: „les tables de cette collègue sont magnifiques“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"soyez",
+					"serez",
+					"seriez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Espérer que\" is followed by the indicative, here the future: \"j'espère que vous serez patients\".",
+					"de": "Nach „espérer que“ steht der Indikativ, hier das Futur: „j'espère que vous serez patients“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers voisins,\n\nVous avez sans doute remarqué la petite armoire en bois qui [1] installée hier dans le hall, à côté des boîtes aux lettres. C'est une boîte à livres ! L'idée est simple : vous prenez un livre, vous le lisez, puis vous le rapportez ou vous en déposez un autre. C'est mon fils Ewen [2] l'a peinte en bleu pendant les vacances. Les livres pour enfants iront sur l'étagère du bas, devant [3] j'ai posé un petit tapis. Merci de ne pas y laisser de vieux magazines : la boîte doit rester agréable pour tout le monde. D'ici la fin du mois, j'[4] une petite affiche avec les règles. Je serais très contente que beaucoup d'habitants y [5] et que nous apprenions ainsi à mieux nous connaître.\n\nGwenola Le Roux, 2e étage"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"a",
+					"ont été",
+					"a été"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Someone installed the cupboard, so the passive \"a été installée\". \"Qui\" stands for \"l'armoire\" (singular), so not \"ont été\".",
+					"de": "Jemand hat den Schrank aufgestellt, also Passiv „a été installée“. „Qui“ steht für „l'armoire“ (Singular), also nicht „ont été“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"que",
+					"qui",
+					"dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"C'est … qui\" puts the subject in focus: \"mon fils Ewen\" is the one who painted it, so \"qui\" before the verb \"a peinte\".",
+					"de": "„C'est … qui“ hebt das Subjekt hervor: „mon fils Ewen“ hat sie gestrichen, also „qui“ vor dem Verb „a peinte“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-mise-en-relief"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"lequel",
+					"qui",
+					"laquelle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a preposition, a thing is taken up by \"lequel\", agreeing with \"l'étagère\" (feminine): \"devant laquelle\". \"Qui\" after a preposition is for people.",
+					"de": "Nach einer Präposition wird eine Sache mit „lequel“ aufgenommen, angeglichen an „l'étagère“ (feminin): „devant laquelle“. „Qui“ nach Präposition steht für Personen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"avais préparé",
+					"aurais préparé",
+					"aurai préparé"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"D'ici la fin du mois\" sets a deadline in the future: the futur antérieur \"j'aurai préparé\" (it will be done by then).",
+					"de": "„D'ici la fin du mois“ nennt eine Frist in der Zukunft: Futur antérieur „j'aurai préparé“ (bis dahin erledigt)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-futur-anterieur"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"participent",
+					"participeront",
+					"participaient"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A feeling (\"je serais très contente que\") is followed by the subjunctive: \"qu'ils participent\", like \"que nous apprenions\".",
+					"de": "Nach einem Gefühl („je serais très contente que“) steht der Subjonctif: „qu'ils participent“, wie „que nous apprenions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Kylian,\n\nMaman m'a appris la grande nouvelle : lundi prochain, tu commences ton apprentissage chez le menuisier de Vitré ! Bravo, je suis vraiment fière de toi. Je voulais te donner quelques conseils, [1] moi aussi, j'ai commencé à travailler à seize ans. D'abord, il faut que tu [2] toujours à l'heure, même si ton patron a l'air sympa. Avec lui, tu diras « [3] » au début, sauf s'il te propose de le tutoyer. Ensuite, n'aie pas peur de poser des questions : personne ne va se moquer de toi. Si tu ne comprends pas un geste, demande simplement à ton patron [4] te le montrer encore une fois. Moi, à ta place, je [5] un petit carnet pour noter tout ce que j'apprends chaque jour.\n\nJe t'embrasse,\nMorgane"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"puisque",
+					"pourtant",
+					"donc"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her own experience is the reason she can give advice, so a cause: \"puisque\" (since). \"Donc\" would make the advice the cause of her early start.",
+					"de": "Ihre eigene Erfahrung ist der Grund für die Ratschläge, also ein Grund: „puisque“ (da ja). „Donc“ würde die Ratschläge zur Ursache machen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"es",
+					"sois",
+					"seras"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il faut que\" takes the subjunctive; the subjunctive of \"être\" is \"que tu sois\".",
+					"de": "Nach „il faut que“ steht der Subjonctif; der Subjonctif von „être“ ist „que tu sois“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"tu",
+					"toi",
+					"vous"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With a boss you use \"vous\" until he offers \"tu\" (\"sauf s'il te propose de le tutoyer\"), so \"tu diras « vous »\".",
+					"de": "Beim Chef sagt man „vous“, bis er das Du anbietet („sauf s'il te propose de le tutoyer“), also „tu diras « vous »“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-register"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"à",
+					"de",
+					"pour"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Demander à quelqu'un de faire quelque chose\": \"demande à ton patron de te le montrer\".",
+					"de": "„Demander à quelqu'un de faire quelque chose“: „demande à ton patron de te le montrer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-prepositions-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"prendrais",
+					"prendrai",
+					"prenais"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"À ta place\" (if I were you) is followed by the conditionnel: \"je prendrais\".",
+					"de": "Nach „à ta place“ (an deiner Stelle) steht das Conditionnel: „je prendrais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Apolline,\n\nJe t'écris de la maison dans [1] ma grand-mère est née ! Elle se trouve dans un petit village près de Huế. C'est la première fois que je viens au Vietnam. Mes cousins, que je ne connaissais que par des photos, m'ont [2] comme une princesse. Hier matin, nous sommes allés au marché à six heures : il y avait des montagnes de fruits que je n'avais jamais goûtés. [3] il fait trop chaud l'après-midi, tout le monde se lève très tôt. Ma tante m'apprend à préparer les nems de la famille ; elle dit que je suis douée, mais je crois qu'elle est surtout gentille ! Si je n'avais pas pris ce billet, je n'[4] jamais connu cette partie de ma famille. Je te raconterai tout quand je [5] rentrée à Lille, début août.\n\nGrosses bises,\nLinh"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"lequel",
+					"quoi",
+					"laquelle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the preposition \"dans\", \"lequel\" agrees with the noun it replaces: \"la maison\" is feminine, so \"dans laquelle\".",
+					"de": "Nach der Präposition „dans“ richtet sich „lequel“ nach dem ersetzten Nomen: „la maison“ ist feminin, also „dans laquelle“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"accueilli",
+					"accueillie",
+					"accueillies"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The direct object \"m'\" (Linh, a woman: \"comme une princesse\") comes before \"avoir\", so the participle agrees: \"accueillie\".",
+					"de": "Das direkte Objekt „m'“ (Linh, eine Frau: „comme une princesse“) steht vor „avoir“, also wird angeglichen: „accueillie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-participle-agreement"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"Comme",
+					"Donc",
+					"Pourtant"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A cause placed at the start of the sentence is introduced by \"comme\": \"Comme il fait trop chaud …, tout le monde se lève tôt\".",
+					"de": "Ein Grund am Satzanfang wird mit „comme“ eingeleitet: „Comme il fait trop chaud …, tout le monde se lève tôt“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"avais",
+					"aurai",
+					"aurais"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Si\" + plus-que-parfait (\"si je n'avais pas pris\") goes with the conditionnel passé: \"je n'aurais jamais connu\".",
+					"de": "Zu „si“ + Plus-que-parfait („si je n'avais pas pris“) gehört das Conditionnel passé: „je n'aurais jamais connu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"serais",
+					"serai",
+					"sois"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Quand\" with a future main clause (\"je te raconterai\") takes the futur antérieur: \"quand je serai rentrée\".",
+					"de": "„Quand“ mit Futur im Hauptsatz („je te raconterai“) verlangt das Futur antérieur: „quand je serai rentrée“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-futur-anterieur"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lundi 2 mars 2026\n\nPremier jour de retraite ! Pendant quarante ans, je me suis levé à six heures pour aller à l'usine. Hier soir, j'avais décidé de dormir jusqu'à neuf heures, mais ce matin, à six heures pile, j'étais réveillé. Mon corps n'a pas encore compris ! Alors, je me suis fait un café et je suis allé marcher au bord de la Loire. C'est fou : en quarante ans, je n'y [1] jamais allé un lundi matin. Au déjeuner, Fatima m'a demandé [2] je voulais faire de mes journées. Je lui ai répondu que j'[3] bien apprendre la guitare. Elle a ri : selon elle, c'est moi qui [4] ça depuis vingt ans ! L'après-midi, mon ancien collègue Hervé m'a appelé. [5] soit content pour moi, je crois qu'il est un peu jaloux. Demain, je m'inscris à l'école de musique.\n\nAbdelkader"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"étais",
+					"avais",
+					"était"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aller\" forms its compound tenses with \"être\", and the subject is \"je\": before this morning it had never happened, so the plus-que-parfait \"je n'y étais jamais allé\".",
+					"de": "„Aller“ bildet zusammengesetzte Zeiten mit „être“, und das Subjekt ist „je“: Vor heute Morgen war das nie geschehen, also Plus-que-parfait „je n'y étais jamais allé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-plus-que-parfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"ce qui",
+					"ce que",
+					"ce dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The question \"Qu'est-ce que tu veux faire ?\" becomes \"ce que je voulais faire\" when reported: \"ce que\" is the object.",
+					"de": "Die Frage „Qu'est-ce que tu veux faire ?“ wird indirekt zu „ce que je voulais faire“: „ce que“ ist das Objekt."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"aimerais",
+					"aimerai",
+					"aimerait"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A wish is in the conditionnel, and the subject is \"je\": \"j'aimerais bien\". \"Aimerai\" (future) does not fit after a past reporting verb.",
+					"de": "Ein Wunsch steht im Conditionnel, und das Subjekt ist „je“: „j'aimerais bien“. „Aimerai“ (Futur) passt nicht nach einem Einleitungsverb in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"dit",
+					"disent",
+					"dis"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In \"c'est moi qui …\", the verb agrees with \"moi\", so first person: \"c'est moi qui dis\".",
+					"de": "In „c'est moi qui …“ richtet sich das Verb nach „moi“, also erste Person: „c'est moi qui dis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-mise-en-relief"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"Bien qu'il",
+					"Même s'il",
+					"Parce qu'il"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The verb \"soit\" is a subjunctive, and the idea is a contrast: only \"bien que\" takes the subjunctive. \"Même si\" takes the indicative.",
+					"de": "Das Verb „soit“ ist ein Subjonctif, und es geht um einen Gegensatz: Nur „bien que“ verlangt den Subjonctif. „Même si“ steht mit Indikativ."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Une année sans vêtements neufs\n\nLe 1er janvier dernier, j'ai pris une décision un peu folle : ne plus acheter de vêtements neufs pendant un an. Mes amies se [1] de moi, et je les comprends : j'adorais les magasins ! Au début, ce n'était pas facile. Puis j'ai découvert les friperies de mon quartier, dans [2] j'ai trouvé de vrais trésors : un manteau en laine pour quinze euros, des bottes presque neuves… J'ai aussi appris à recoudre mes boutons moi-même, [3] regardant des vidéos. Et le plus surprenant ? [4], rien ne m'a manqué. Aujourd'hui, l'année est presque finie, mais je vais continuer, parce que j'ai aussi économisé beaucoup d'argent. Si on m'avait dit ça il y a deux ans, je ne l'[5] pas cru !\n\nPauline, Rouen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"sont moqué",
+					"ont moquées",
+					"sont moquées"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se moquer\" is pronominal, so the passé composé takes \"être\" and the participle agrees with the subject \"mes amies\": \"se sont moquées\".",
+					"de": "„Se moquer“ ist reflexiv, also Passé composé mit „être“, und das Partizip richtet sich nach dem Subjekt „mes amies“: „se sont moquées“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"lesquels",
+					"laquelle",
+					"lesquelles"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"dans\", \"lequel\" takes the gender and number of \"les friperies\" (feminine plural): \"dans lesquelles\".",
+					"de": "Nach „dans“ übernimmt „lequel“ Genus und Numerus von „les friperies“ (feminin Plural): „dans lesquelles“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"en",
+					"par",
+					"pour"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The gérondif is \"en\" + -ant and says how she learned: \"en regardant des vidéos\" (by watching).",
+					"de": "Das Gérondif ist „en“ + -ant und sagt, wie sie es gelernt hat: „en regardant des vidéos“ (indem sie Videos ansah)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-gerondif"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"Actuellement",
+					"Plutôt",
+					"En fait"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"En fait\" means \"actually, in reality\". \"Actuellement\" is a false friend meaning \"currently\".",
+					"de": "„En fait“ bedeutet „eigentlich, tatsächlich“. „Actuellement“ ist ein falscher Freund und heißt „zurzeit“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-adverbs-nuance"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"avais",
+					"aurais",
+					"serais"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Si\" + plus-que-parfait (\"si on m'avait dit\") goes with the conditionnel passé of \"croire\", which takes \"avoir\": \"je ne l'aurais pas cru\".",
+					"de": "Zu „si“ + Plus-que-parfait („si on m'avait dit“) gehört das Conditionnel passé von „croire“, das mit „avoir“ gebildet wird: „je ne l'aurais pas cru“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Dorian,\n\nTu ne devineras jamais où j'ai dormi hier soir : à Clermont-Ferrand ! Mon train de Paris avait une heure de retard, et j'ai raté ma correspondance pour Aurillac. Quand je suis arrivé sur le quai, le dernier train [1] depuis dix minutes. J'étais furieux ! J'[2] dû partir le matin, comme tu me l'avais conseillé… Finalement, on m'a donné une chambre d'hôtel près de la gare. Le soir, j'ai trouvé un petit restaurant en face de la cathédrale. La serveuse m'a recommandé [3] tout le monde parle ici : une truffade, un plat chaud au fromage et aux pommes de terre. Au final, je ne regrette rien : [4] ce retard, j'ai découvert une ville magnifique ! Ce matin, ma mère m'a téléphoné pour me demander [5] j'avais bien dormi. Je repars à neuf heures.\n\nÀ bientôt,\nLudovic"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"était parti",
+					"est parti",
+					"partait"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The train left before he arrived on the platform: the earlier past action is in the plus-que-parfait, \"était parti\".",
+					"de": "Der Zug fuhr ab, bevor er auf den Bahnsteig kam: Die frühere Handlung steht im Plus-que-parfait, „était parti“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-plus-que-parfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"aurais",
+					"aurai",
+					"aie"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A regret about the past: conditionnel passé of \"devoir\", \"j'aurais dû\" (I should have).",
+					"de": "Bedauern über die Vergangenheit: Conditionnel passé von „devoir“, „j'aurais dû“ (ich hätte … sollen)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"ce que",
+					"ce qui",
+					"ce dont"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The expression is \"parler de\", so the \"de\" is taken up by \"ce dont\": \"ce dont tout le monde parle\".",
+					"de": "Der Ausdruck ist „parler de“, also wird das „de“ mit „ce dont“ aufgenommen: „ce dont tout le monde parle“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-ce-qui-ce-que"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"grâce à",
+					"puisque",
+					"car"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A noun follows (\"ce retard\") and the result is good, so \"grâce à\" (thanks to). \"Puisque\" and \"car\" need a clause.",
+					"de": "Es folgt ein Nomen („ce retard“) und das Ergebnis ist positiv, also „grâce à“ (dank). „Puisque“ und „car“ brauchen einen Nebensatz."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"ce que",
+					"si",
+					"ce qui"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A yes/no question (\"Tu as bien dormi ?\") is reported with \"si\": \"me demander si j'avais bien dormi\".",
+					"de": "Eine Ja/Nein-Frage („Tu as bien dormi ?“) wird mit „si“ wiedergegeben: „me demander si j'avais bien dormi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\n\nComme chaque année, il faut organiser l'été dans la maison de Mamie, sur l'île de Ré. Voici ce que je propose : nous, nous prendrons la maison en juillet, et Ronan et sa famille du 1er au 20 août. Si tante Soizic veut venir aussi, il vaut mieux qu'elle [1] la dernière semaine d'août, car la chambre du haut sera libre. Attention : l'été dernier, la terrasse n'[2] pas été nettoyée avant le départ, et Mamie n'était pas contente. Cette année, chaque famille passera voir la voisine, Mme Pires, en arrivant, [3] sache toujours qui est dans la maison. Enfin, Mamie aimerait qu'on [4] repeindre les volets avant l'été : je connais un bon peintre à Saint-Martin. Merci de me répondre avant que je [5] en Bretagne, le samedi 14 mars !\n\nBises,\nErwan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"vient",
+					"viendra",
+					"vienne"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il vaut mieux que\" is followed by the subjunctive; the subjunctive of \"venir\" is \"qu'elle vienne\".",
+					"de": "Nach „il vaut mieux que“ steht der Subjonctif; der Subjonctif von „venir“ ist „qu'elle vienne“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"a",
+					"est",
+					"ont"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the passive, \"être\" itself is used in the passé composé, which is formed with \"avoir\": \"la terrasse n'a pas été nettoyée\". The subject is singular.",
+					"de": "Im Passiv steht „être“ selbst im Passé composé, und das wird mit „avoir“ gebildet: „la terrasse n'a pas été nettoyée“. Das Subjekt ist Singular."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"pour elle",
+					"parce qu'elle",
+					"pour qu'elle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A purpose with a new subject (\"elle\", the neighbour) and the subjunctive \"sache\": \"pour qu'elle sache\".",
+					"de": "Ein Zweck mit neuem Subjekt („elle“, die Nachbarin) und dem Subjonctif „sache“: „pour qu'elle sache“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-purpose"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"fait",
+					"fasse",
+					"faire"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Faire repeindre\" = to have the shutters painted by someone; after \"aimerait que\" the subjunctive \"qu'on fasse\" is needed.",
+					"de": "„Faire repeindre“ = die Fensterläden streichen lassen; nach „aimerait que“ braucht man den Subjonctif „qu'on fasse“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-faire-causatif"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"parte",
+					"pars",
+					"partirai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Avant que\" is always followed by the subjunctive: \"avant que je parte\".",
+					"de": "Nach „avant que“ steht immer der Subjonctif: „avant que je parte“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-time-clauses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Justyna,\n\nTu te souviens de moi ? Je suis Clémence, ta correspondante française ! Nous nous [1] des lettres pendant quatre ans, quand nous étions au collège. Hier, en rangeant le grenier de mes parents, j'ai retrouvé toutes tes lettres dans une boîte à chaussures. Je les ai relues une par une, et j'ai décidé [2] te chercher sur Internet. Ce n'était pas facile, car tu as changé de nom ! Je ne pense pas que tu [3] que je vis maintenant à Angers et que j'ai deux filles. Et toi, qu'est-ce que tu deviens ? Tu habites toujours à Poznań ? Je me demande aussi [4] tu joues encore du violon. Ce serait génial que nous [5] nous revoir un jour, à Angers ou en Pologne !\n\nJe t'embrasse,\nClémence"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"avons écrit",
+					"sommes écrites",
+					"sommes écrit"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"S'écrire\" (to write to each other) takes \"être\"; \"nous\" is an indirect object here (écrire à quelqu'un), so no agreement: \"nous nous sommes écrit\".",
+					"de": "„S'écrire“ (sich gegenseitig schreiben) bildet das Perfekt mit „être“; „nous“ ist hier indirektes Objekt (écrire à quelqu'un), also keine Angleichung: „nous nous sommes écrit“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"de",
+					"à",
+					"pour"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Décider de\" + infinitive: \"j'ai décidé de te chercher\".",
+					"de": "„Décider de“ + Infinitiv: „j'ai décidé de te chercher“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-prepositions-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"sais",
+					"saches",
+					"sauras"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Je ne pense pas que\" expresses doubt, so the subjunctive: \"que tu saches\".",
+					"de": "„Je ne pense pas que“ drückt Zweifel aus, also Subjonctif: „que tu saches“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-opinion"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"ce que",
+					"si",
+					"ce qui"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A reported yes/no question (\"Tu joues encore du violon ?\") is introduced by \"si\": \"je me demande si tu joues\".",
+					"de": "Eine indirekte Ja/Nein-Frage („Tu joues encore du violon ?“) wird mit „si“ eingeleitet: „je me demande si tu joues“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"puissions",
+					"pouvons",
+					"pourrons"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ce serait génial que\" expresses a wish, so the subjunctive: \"que nous puissions\".",
+					"de": "„Ce serait génial que“ drückt einen Wunsch aus, also Subjonctif: „que nous puissions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Apprendre à nager à quarante ans\n\nPendant longtemps, j'ai eu honte : je ne savais pas nager. Enfant, j'avais peur de l'eau, et personne ne m'avait jamais vraiment appris. En septembre dernier, ma fille de huit ans m'a dit : « Maman, si tu savais nager, on [1] aller à la piscine ensemble le dimanche ! » Elle avait raison. Le lendemain, je me suis inscrite à un cours pour adultes à la piscine de Saint-Brieuc. Le premier jour, je tremblais [2] je suis entrée dans l'eau. Heureusement, le maître-nageur, Loïc, est très patient. Il nous fait [3] des exercices simples, d'abord avec une planche. Aujourd'hui, je nage vingt-cinq mètres sans m'arrêter. Ce n'est pas encore [4] parfait, mais je suis fière de moi. L'été prochain, je veux que ma fille et moi [5] nager ensemble à la mer !\n\nMorwenna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"pourrait",
+					"pourra",
+					"peut"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Si\" + imparfait (\"si tu savais\") is followed by the conditionnel: \"on pourrait\".",
+					"de": "Auf „si“ + Imparfait („si tu savais“) folgt das Conditionnel: „on pourrait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"pendant",
+					"avant de",
+					"lorsque"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A full clause follows (\"je suis entrée\"), so the conjunction \"lorsque\" (when). \"Pendant\" needs a noun, \"avant de\" an infinitive.",
+					"de": "Es folgt ein ganzer Satz („je suis entrée“), also die Konjunktion „lorsque“ (als). „Pendant“ braucht ein Nomen, „avant de“ einen Infinitiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-time-clauses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"fait",
+					"faites",
+					"faire"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Faire\" + infinitive: the instructor makes us do exercises, \"il nous fait faire des exercices\".",
+					"de": "„Faire“ + Infinitiv: Der Bademeister lässt uns Übungen machen, „il nous fait faire des exercices“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-faire-causatif"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"tout à fait",
+					"plutôt",
+					"plus tôt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pas tout à fait\" means \"not quite\": \"ce n'est pas encore tout à fait parfait\". \"Plus tôt\" means \"earlier\".",
+					"de": "„Pas tout à fait“ bedeutet „nicht ganz“: „ce n'est pas encore tout à fait parfait“. „Plus tôt“ heißt „früher“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-adverbs-nuance"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"allons",
+					"allions",
+					"irons"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Je veux que\" with a new subject takes the subjunctive; the subjunctive of \"aller\" for \"nous\" is \"que nous allions\".",
+					"de": "Nach „je veux que“ mit neuem Subjekt steht der Subjonctif; der Subjonctif von „aller“ für „nous“ ist „que nous allions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-forms"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vendredi 15 mai 2026\n\nCe soir, j'ai accueilli mon premier voyageur ! Il s'appelle Duarte, il est portugais et il fait le tour de France à vélo. Il est arrivé à Tours vers dix-huit heures, complètement mouillé, et je lui ai tout de suite prêté des vêtements secs. Ensuite, nous avons préparé ensemble une recette de sa grand-mère, avec du poisson et des pommes de terre. Pendant le repas, il m'a raconté qu'il [1] de Lisbonne trois mois plus tôt et qu'il avait déjà fait quatre mille kilomètres ! [2] très fatigué, il s'est couché dès vingt et une heures. Moi, je suis [3] fière de cette soirée : j'avais peur que ce [4] bizarre de recevoir un inconnu, mais finalement, c'était très naturel. Il repart demain vers Nantes. Je doute qu'il [5] le temps de m'écrire, mais il m'a promis une carte postale.\n\nHéloïse"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"est parti",
+					"était parti",
+					"partirait"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In reported speech after \"il m'a raconté\", an earlier past action is in the plus-que-parfait: \"qu'il était parti\", like \"qu'il avait déjà fait\".",
+					"de": "In der indirekten Rede nach „il m'a raconté“ steht eine frühere Handlung im Plus-que-parfait: „qu'il était parti“, wie „qu'il avait déjà fait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"Ayant",
+					"Été",
+					"Étant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The present participle gives the cause: \"Étant très fatigué\" (as he was very tired). \"Ayant fatigué\" would need an object.",
+					"de": "Das Partizip Präsens nennt den Grund: „Étant très fatigué“ (da er sehr müde war). „Ayant fatigué“ bräuchte ein Objekt."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-participe-present"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"plus tôt",
+					"plutôt",
+					"au plus tôt"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Plutôt\" (in one word) means \"rather, quite\": \"je suis plutôt fière\". \"Plus tôt\" means \"earlier\".",
+					"de": "„Plutôt“ (in einem Wort) bedeutet „ziemlich, eher“: „je suis plutôt fière“. „Plus tôt“ heißt „früher“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-adverbs-nuance"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"serait",
+					"est",
+					"soit"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A fear (\"j'avais peur que\") is followed by the subjunctive: \"que ce soit bizarre\".",
+					"de": "Nach einer Befürchtung („j'avais peur que“) steht der Subjonctif: „que ce soit bizarre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"aie",
+					"ait",
+					"a"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Je doute que\" takes the subjunctive, and the subject is \"il\": \"qu'il ait\". \"Aie\" is the form for \"je\".",
+					"de": "Nach „je doute que“ steht der Subjonctif, und das Subjekt ist „il“: „qu'il ait“. „Aie“ ist die Form für „je“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-opinion"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Yasmine,\n\nIl faut que je te [1] ce qui m'est arrivé jeudi ! En sortant du marché des Arceaux, je me suis rendu compte que je n'avais plus mon portefeuille. J'ai paniqué : il y avait dedans ma carte bancaire, mes papiers et deux cents euros. J'ai cherché partout, mais je ne l'ai trouvé [2] part. Le soir, une dame m'a téléphoné. Elle l'[3] trouvé par terre, près d'un stand de fruits, et elle avait vu mon numéro sur une vieille carte de visite. Elle m'a dit [4] passer le chercher chez elle, à deux rues de chez moi. Je voulais lui donner un peu d'argent pour la remercier, mais elle a refusé en souriant : « C'est normal, n'importe [5] aurait fait la même chose ! » Finalement, je lui ai apporté des fleurs.\n\nBisous,\nNoémie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"dise",
+					"dis",
+					"dirai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il faut que\" takes the subjunctive; the subjunctive of \"dire\" is \"que je dise\".",
+					"de": "Nach „il faut que“ steht der Subjonctif; der Subjonctif von „dire“ ist „que je dise“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"aucune",
+					"quelque",
+					"nulle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ne … nulle part\" means \"nowhere\": \"je ne l'ai trouvé nulle part\".",
+					"de": "„Ne … nulle part“ bedeutet „nirgends“: „je ne l'ai trouvé nulle part“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-indefinites-more"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"était",
+					"avait",
+					"a été"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She had found the wallet before she phoned: plus-que-parfait with \"avoir\", \"elle l'avait trouvé\", like \"elle avait vu\".",
+					"de": "Sie hatte die Geldbörse gefunden, bevor sie anrief: Plus-que-parfait mit „avoir“, „elle l'avait trouvé“, wie „elle avait vu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-plus-que-parfait"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"que",
+					"à",
+					"de"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A request reported after \"dire\" is \"de\" + infinitive: \"elle m'a dit de passer\".",
+					"de": "Eine wiedergegebene Aufforderung nach „dire“ ist „de“ + Infinitiv: „elle m'a dit de passer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"qui",
+					"quoi",
+					"où"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"N'importe qui\" means \"anybody\" and is the subject of \"aurait fait\". \"N'importe quoi\" is \"anything\".",
+					"de": "„N'importe qui“ bedeutet „jeder (beliebige)“ und ist Subjekt von „aurait fait“. „N'importe quoi“ heißt „irgendetwas“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-indefinites-more"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère famille Ferrer,\n\nNous sommes ravis de vous accueillir chez nous, à Chambéry, du 1er au 15 août, pendant que nous serons dans votre appartement de Valence ! Voici quelques informations. Les clés seront chez notre voisine, Mme Duval, au numéro 12. La maison est à dix minutes en voiture du lac du Bourget, au bord [1] il y a une jolie plage gratuite. Dans la cuisine, vous pouvez utiliser [2] vous trouvez dans les placards. Le lave-linge [3] facilement : il suffit d'appuyer sur le gros bouton vert. Dans le salon, vous trouverez des [4] de la région et des cartes de randonnée. Si vous aviez un problème, vous [5] appeler notre ami Antoine : son numéro est sur le frigo.\n\nBonnes vacances !\nSandrine et Mehdi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"de laquelle",
+					"duquel",
+					"dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Au bord de\" + \"lequel\" becomes \"duquel\", agreeing with \"le lac\" (masculine). After a compound preposition like \"au bord de\", \"dont\" is not possible.",
+					"de": "„Au bord de“ + „lequel“ wird zu „duquel“, passend zu „le lac“ (maskulin). Nach einer zusammengesetzten Präposition wie „au bord de“ ist „dont“ nicht möglich."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"ce que",
+					"ce qui",
+					"ce dont"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vous trouvez\" has a subject and needs an object, so \"ce que\": \"utiliser ce que vous trouvez\".",
+					"de": "„Vous trouvez“ hat ein Subjekt und braucht ein Objekt, also „ce que“: „utiliser ce que vous trouvez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-ce-qui-ce-que"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"s'utilise",
+					"utilise",
+					"est utilisant"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A pronominal verb can have a passive sense: \"le lave-linge s'utilise facilement\" (is easy to use).",
+					"de": "Ein reflexives Verb kann passive Bedeutung haben: „le lave-linge s'utilise facilement“ (lässt sich leicht benutzen)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"journals",
+					"journaux",
+					"journaus"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Nouns in -al have their plural in -aux: \"un journal, des journaux\".",
+					"de": "Nomen auf -al bilden den Plural auf -aux: „un journal, des journaux“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-irregular-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"pourrez",
+					"pouvez",
+					"pourriez"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Si\" + imparfait (\"si vous aviez\") is followed by the conditionnel: \"vous pourriez\".",
+					"de": "Auf „si“ + Imparfait („si vous aviez“) folgt das Conditionnel: „vous pourriez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			}
+		]
+	}
+]

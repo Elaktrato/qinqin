@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b2-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Acqua del rubinetto, ma in piazza: il successo delle case dell'acqua\n\nAlle sette e mezza di un martedì mattina, davanti alla piccola costruzione di legno nel parcheggio di via Mazzini, a Crema, ci sono già quattro persone in fila. Ognuna ha una cassetta di bottiglie di vetro vuote. Basta inserire una tessera, premere un pulsante e in pochi secondi la bottiglia si riempie di acqua fresca, naturale o frizzante. È la «casa dell'acqua», un distributore che il Comune ha installato tre anni fa e che oggi, secondo i dati dell'ufficio ambiente, fornisce circa 2.000 litri al giorno.\n\nL'idea non è nuova: in molte città del Nord distributori simili esistono da più di dieci anni. Quello che sorprende, a Crema, è la velocità con cui sono stati accettati. «All'inizio pensavamo che li avrebbero usati soprattutto gli anziani», racconta l'assessora all'ambiente Renata Scapin. «Invece i clienti più fedeli sono le famiglie giovani e gli studenti, che passano con le borracce prima di andare a lezione.» Dopo il primo distributore ne sono stati aperti altri due, uno vicino alla stazione e uno nel quartiere di Ombriano.\n\nL'acqua non è gratuita, ma quasi: un litro costa cinque centesimi, mentre la frizzante ne costa otto. Il prezzo serve a coprire la manutenzione e i controlli, che vengono fatti ogni mese da un laboratorio esterno. I risultati delle analisi sono pubblicati sul sito del Comune e su un cartello appeso accanto al distributore. Secondo Scapin, proprio questa trasparenza ha convinto molti cittadini che prima non si fidavano dell'acqua del rubinetto.\n\nIl vantaggio più evidente è la riduzione della plastica. Il Comune calcola che, solo nell'ultimo anno, siano state evitate oltre 400.000 bottiglie, cioè diversi camion di rifiuti in meno. Rodolfo Ghezzi, pensionato, è uno degli utenti più regolari: «Prima portavo a casa sei confezioni d'acqua alla settimana dal supermercato, e la mia schiena ne soffriva. Adesso vengo a piedi con il carrello e in più risparmio.»\n\nNon mancano però le critiche. Alcuni commercianti del centro lamentano che i distributori siano stati messi in zone già piene di traffico, dove la gente si ferma in doppia fila per pochi minuti. Altri fanno notare che la tessera si può ricaricare soltanto in due tabaccherie, il che non è comodo per chi lavora fino a tardi. L'assessora riconosce il problema e promette che entro l'estate sarà possibile ricaricarla anche con il telefono.\n\nIl prossimo passo, spiega, non sarà aprire nuovi distributori, ma convincere le scuole e gli uffici pubblici a eliminare le bottigliette di plastica dalle macchinette. «Una casa dell'acqua da sola non cambia le abitudini di una città», dice. «Però dimostra che, se offri un'alternativa semplice, le persone la scelgono.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0001-1",
+				"stem": "Chi usa più spesso le case dell'acqua di Crema?",
+				"choices": [
+					"soprattutto persone anziane che vivono vicino al parcheggio",
+					"soprattutto persone giovani, tra cui molti ragazzi che studiano",
+					"soprattutto commercianti che lavorano nelle vie del centro storico"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Scapin says the most loyal users are “le famiglie giovani e gli studenti”; the Comune had only expected older people.",
+					"de": "Laut Scapin sind die treuesten Nutzer „le famiglie giovani e gli studenti“; ältere Menschen hatte die Stadt nur erwartet."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-2",
+				"stem": "Perché per l'acqua dei distributori si paga un prezzo?",
+				"choices": [
+					"Il Comune vuole guadagnare per aprire nuovi distributori.",
+					"In questo modo la gente non prende più acqua del necessario.",
+					"Servono a pagare la cura degli impianti e le analisi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The price covers “la manutenzione e i controlli”. New dispensers are not the next goal, and wasting water is not mentioned.",
+					"de": "Der Preis deckt „la manutenzione e i controlli“. Neue Automaten sind nicht das nächste Ziel, und Verschwendung wird nicht erwähnt."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-3",
+				"stem": "Secondo l'assessora, che cosa ha fatto cambiare idea a chi non si fidava dell'acqua?",
+				"choices": [
+					"il fatto che chiunque possa leggere i risultati dei controlli",
+					"il prezzo molto più basso di quello dei supermercati",
+					"la presenza dei distributori vicino alla stazione"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Scapin says “questa trasparenza” convinced them: the test results are published online and next to the dispenser.",
+					"de": "Laut Scapin hat „questa trasparenza“ sie überzeugt: Die Ergebnisse stehen im Internet und am Automaten."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-4",
+				"stem": "Quale critica viene fatta ai distributori?",
+				"choices": [
+					"L'acqua frizzante costa quasi il doppio di quella naturale.",
+					"I distributori sono troppo lontani dalle zone del centro.",
+					"Ricaricare la tessera è difficile dopo un turno serale."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The card can only be topped up in two tobacco shops, which “non è comodo per chi lavora fino a tardi”. The prices are stated but nobody complains about them.",
+					"de": "Die Karte lässt sich nur in zwei Tabakläden aufladen, was „non è comodo per chi lavora fino a tardi“. Die Preise werden genannt, aber niemand beklagt sie."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-5",
+				"stem": "Qual è, secondo Renata Scapin, il prossimo obiettivo?",
+				"choices": [
+					"permettere di pagare l'acqua direttamente con il telefono",
+					"togliere l'acqua in bottiglie di plastica da scuole e uffici pubblici",
+					"aprire un nuovo distributore in ogni quartiere della città"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The next step is to get schools and public offices to remove “le bottigliette di plastica” from their vending machines, not to open more dispensers. Paying by phone is only for topping up the card.",
+					"de": "Als Nächstes sollen Schulen und Ämter „le bottigliette di plastica“ aus den Automaten nehmen, statt neue Automaten zu öffnen. Das Handy dient nur zum Aufladen der Karte."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il suono giusto\n\nIntervista a Codrin Vasilescu, 44 anni, nato a Iași, in Romania, che da diciotto anni accorda pianoforti tra Biella e la Valle d'Aosta.\n\nCome si diventa accordatore di pianoforti?\nNel mio caso, quasi per caso. In Romania avevo studiato pianoforte al conservatorio, ma mi ero reso conto presto che non sarei mai diventato un concertista: mi mancava il coraggio di suonare davanti al pubblico. Quando sono arrivato in Italia, nel 2008, lavoravo in un magazzino. Un giorno un collega mi ha detto che suo zio, accordatore a Biella, cercava qualcuno a cui insegnare il mestiere prima di andare in pensione. Sono rimasto con lui quattro anni.\n\nQuattro anni sono tanti.\nSì, ma servono tutti. Accordare non vuol dire soltanto avere un buon orecchio. Un pianoforte ha più di duecento corde, e ognuna deve essere tirata con la forza giusta. Bisogna conoscere anche la meccanica, il legno, i materiali. Il primo anno il mio maestro non mi lasciava toccare gli strumenti dei clienti: mi faceva lavorare su un vecchio pianoforte del suo laboratorio, che smontavo e rimontavo continuamente.\n\nChi sono oggi i suoi clienti?\nMeno scuole di musica di quanto si pensi, e molte più famiglie. Spesso mi chiamano per un pianoforte ereditato dai nonni, che nessuno suona da vent'anni. A volte, quando lo apro, capisco subito che la riparazione costerebbe più dello strumento. In quei casi lo dico con sincerità, anche se perdo un lavoro. Preferisco che un cliente mi richiami fra cinque anni piuttosto che si senta imbrogliato.\n\nCon le tastiere digitali, il suo mestiere ha un futuro?\nMe lo chiedono tutti. Le tastiere sono comode, costano poco e non vanno accordate, quindi è normale che molti principianti le scelgano. Però ho notato una cosa curiosa: chi suona seriamente, prima o poi, torna al pianoforte acustico. Dice che la tastiera risponde sempre allo stesso modo, mentre un pianoforte vero cambia con la stagione, con l'umidità, persino con la stanza in cui si trova. È proprio questo difetto, se vogliamo chiamarlo così, che lo rende vivo.\n\nQual è la parte più difficile del lavoro?\nNon quella tecnica. È difficile lavorare in case dove la televisione è accesa o i bambini corrono dappertutto: per accordare mi serve un silenzio quasi totale. Ho imparato a chiedere gentilmente, già al telefono, un'ora di calma. Quasi tutti capiscono.\n\nSe potesse cambiare qualcosa, che cosa cambierebbe?\nVorrei che nelle scuole si insegnasse ai ragazzi a curare gli strumenti, non solo a suonarli. Un pianoforte, se viene trattato bene, può durare cento anni. Mi piacerebbe anche che qualche giovane si appassionasse a questo mestiere: oggi in tutta la provincia siamo rimasti in tre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0002-1",
+				"stem": "Perché Codrin non è diventato pianista di professione?",
+				"choices": [
+					"Si sentiva troppo a disagio quando doveva esibirsi.",
+					"Non aveva terminato gli studi al conservatorio.",
+					"In Italia non aveva trovato lavoro come musicista."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says “mi mancava il coraggio di suonare davanti al pubblico”: playing in front of an audience was the problem, not his studies.",
+					"de": "Er sagt „mi mancava il coraggio di suonare davanti al pubblico“: Das Auftreten war das Problem, nicht das Studium."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-2",
+				"stem": "Come si è svolto il primo anno di formazione?",
+				"choices": [
+					"Accompagnava il maestro nelle case per osservarlo mentre lavorava.",
+					"Studiava la meccanica degli strumenti in una scuola di Biella.",
+					"Si esercitava in laboratorio, senza toccare strumenti di clienti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the first year “il mio maestro non mi lasciava toccare gli strumenti dei clienti”; he took an old piano apart and rebuilt it in the workshop.",
+					"de": "Er erzählt: „il mio maestro non mi lasciava toccare gli strumenti dei clienti“; im ersten Jahr nahm er in der Werkstatt ein altes Klavier immer wieder auseinander."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-3",
+				"stem": "Che cosa fa Codrin quando un vecchio pianoforte non vale la riparazione?",
+				"choices": [
+					"Propone alla famiglia di comprare una tastiera digitale.",
+					"Lo spiega onestamente al cliente, anche se così ci rimette.",
+					"Lo ripara lo stesso, ma chiede un prezzo più basso."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says it “con sincerità, anche se perdo un lavoro”, because he does not want the customer to feel cheated.",
+					"de": "Er sagt es „con sincerità, anche se perdo un lavoro“, weil sich der Kunde nicht betrogen fühlen soll."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-4",
+				"stem": "Secondo Codrin, perché chi suona seriamente torna al pianoforte acustico?",
+				"choices": [
+					"Perché il suo suono varia secondo il luogo e il clima.",
+					"Perché le tastiere digitali si rompono molto più spesso.",
+					"Perché, dopo molti anni, un pianoforte vero costa meno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A real piano “cambia con la stagione, con l'umidità” and with the room, while a keyboard always responds the same way.",
+					"de": "Ein echtes Klavier „cambia con la stagione, con l'umidità“ und mit dem Raum, ein Keyboard reagiert immer gleich."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-5",
+				"stem": "Che cosa desidera Codrin?",
+				"choices": [
+					"che le famiglie suonino di più i pianoforti dei nonni",
+					"che le scuole di musica comprino più strumenti acustici",
+					"che a scuola si insegni la cura degli strumenti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He would like schools to teach young people “a curare gli strumenti, non solo a suonarli”.",
+					"de": "Er wünscht sich, dass Schulen den Jugendlichen beibringen, „a curare gli strumenti, non solo a suonarli“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tornare sui banchi a cinquant'anni\n\nIn Italia si parla spesso dei giovani che lasciano l'università troppo presto. Si parla molto meno di chi ci entra tardi. Eppure, secondo i dati di diversi atenei, il numero di studenti con più di quarant'anni è cresciuto in modo costante nell'ultimo decennio. All'università di Varese sono quasi il quattro per cento degli iscritti: pochi, ma il doppio rispetto a dieci anni fa.\n\nBrunilda Kastrati è una di loro. Ha 52 anni, è arrivata dall'Albania quando ne aveva venti e per tre decenni ha lavorato come segretaria in uno studio dentistico. L'anno scorso si è iscritta a Scienze dell'educazione. «Avevo sempre pensato che fosse troppo tardi», racconta. «Poi mia figlia, che stava finendo la laurea, mi ha detto: se non lo fai adesso, fra dieci anni ti lamenterai di non averlo fatto. Aveva ragione.»\n\nLe motivazioni di chi torna a studiare sono diverse. Alcuni vogliono cambiare lavoro o ottenere un titolo che serve per una promozione. Altri, come Brunilda, desiderano semplicemente fare qualcosa che la vita non aveva permesso prima. Le difficoltà invece si somigliano: conciliare lezioni, lavoro e famiglia, e soprattutto ritrovare un metodo di studio. «Il primo esame è stato un disastro», ammette lei. «Leggevo le pagine tre volte e non mi restava niente in testa. Ho dovuto imparare di nuovo a prendere appunti.»\n\nPer questo alcune università hanno cominciato a offrire servizi pensati per gli adulti: corsi serali, lezioni registrate da seguire da casa, tutor che aiutano a programmare gli esami. Il professor Gerolamo Dalmasso, che coordina uno di questi progetti, è convinto che ne valga la pena. «Gli studenti adulti hanno meno tempo, ma sanno esattamente perché sono qui», dice. «Fanno domande concrete, collegano la teoria alla loro esperienza. Spesso aiutano anche i compagni più giovani a capire a che cosa serve quello che studiano.»\n\nNon tutti, però, la vedono così. Alcuni docenti temono che le lezioni online, nate per facilitare chi lavora, svuotino le aule e riducano il contatto tra le persone. Altri osservano che le tasse universitarie, per chi ha un reddito medio, restano alte, e che le borse di studio sono quasi sempre riservate a chi ha meno di trent'anni.\n\nBrunilda, intanto, ha superato cinque esami. Studia la sera, quando torna dal lavoro, e il sabato in biblioteca. Le compagne di corso, che hanno l'età di sua figlia, la chiamano scherzando «la prof». «All'inizio mi dava un po' fastidio», confessa. «Adesso mi fa piacere: vuol dire che mi considerano una di loro.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0003-1",
+				"stem": "Che cosa dice il testo degli studenti con più di quarant'anni a Varese?",
+				"choices": [
+					"Sono quasi la metà degli iscritti all'università.",
+					"Sono meno numerosi rispetto a dieci anni fa.",
+					"Sono una piccola minoranza, ma in forte crescita."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They are almost four per cent of students, “pochi, ma il doppio rispetto a dieci anni fa”.",
+					"de": "Sie sind fast vier Prozent der Studierenden, „pochi, ma il doppio rispetto a dieci anni fa“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-2",
+				"stem": "Che cosa ha spinto Brunilda a iscriversi?",
+				"choices": [
+					"le parole di una persona della sua famiglia",
+					"la possibilità di ottenere una promozione",
+					"il desiderio di lasciare lo studio dentistico"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her daughter told her that if she didn't do it now she would regret it in ten years: “Aveva ragione.” Promotion is a motive of other people.",
+					"de": "Ihre Tochter sagte ihr, sie werde es sonst in zehn Jahren bereuen: „Aveva ragione.“ Eine Beförderung ist das Motiv anderer."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-3",
+				"stem": "Quale difficoltà ha avuto Brunilda all'inizio?",
+				"choices": [
+					"Non trovava il tempo per seguire le lezioni.",
+					"Dimenticava subito quello che leggeva.",
+					"Non capiva le domande dei professori all'esame."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She read pages three times “e non mi restava niente in testa” and had to relearn how to take notes.",
+					"de": "Sie las die Seiten dreimal, „e non mi restava niente in testa“, und musste das Mitschreiben neu lernen."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-4",
+				"stem": "Che cosa pensa il professor Dalmasso degli studenti adulti?",
+				"choices": [
+					"Avrebbero bisogno di corsi separati da quelli dei giovani.",
+					"Dovrebbero seguire soprattutto le lezioni registrate.",
+					"Grazie all'esperienza aiutano anche gli altri a capire."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says they link theory to their experience and “aiutano anche i compagni più giovani” to see what their studies are for.",
+					"de": "Er sagt, sie verbinden Theorie mit Erfahrung und „aiutano anche i compagni più giovani“, den Sinn des Stoffes zu sehen."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-5",
+				"stem": "Quale problema viene segnalato da alcuni?",
+				"choices": [
+					"Gli aiuti economici sono pensati quasi solo per i più giovani.",
+					"Gli adulti superano meno esami dei loro compagni.",
+					"I tutor non hanno abbastanza tempo per tutti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some point out that “le borse di studio sono quasi sempre riservate a chi ha meno di trent'anni”.",
+					"de": "Einige weisen darauf hin, dass „le borse di studio sono quasi sempre riservate a chi ha meno di trent'anni“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Aurelio – Una vacanza senza fotografie\n\nQuest'estate ho fatto un esperimento che a molti amici è sembrato una follia: due settimane in Puglia senza scattare nemmeno una foto. Il telefono l'avevo con me, perché mi serviva per le mappe e per i biglietti del treno, ma la fotocamera era vietata. Vi racconto com'è andata, perché credo che l'esperienza mi abbia insegnato più di quanto mi aspettassi.\n\nTutto è nato una sera di gennaio. Stavo cercando una foto di un viaggio in Portogallo e mi sono accorto di averne più di ottocento, di cui forse venti avevano un senso. Le altre erano tramonti tutti uguali, piatti di pesce, monumenti fotografati da ogni lato. La cosa peggiore era che di quei giorni non ricordavo quasi nulla: ricordavo le foto, non i posti. E quella cartella, prima di quella sera, non l'avevo mai più riaperta, come quelle di tutti gli altri viaggi.\n\nI primi giorni sono stati strani, lo ammetto. Ogni volta che vedevo qualcosa di bello, la mano andava da sola verso la tasca. Mi sentivo quasi in colpa, come se stessi sprecando un'occasione. Poi, piano piano, ho cominciato a guardare in un altro modo. A Ostuni, invece di cercare la prospettiva migliore per una foto, mi sono seduto sui gradini di una chiesa e sono rimasto lì quasi un'ora. Ho notato dettagli che, con il telefono in mano, avrei sicuramente perso: una signora che stendeva la biancheria tra due balconi, il rumore di una bicicletta sulle pietre, l'odore del pane che arrivava da un forno nascosto.\n\nAl posto delle foto ho tenuto un piccolo quaderno. Ogni sera scrivevo cinque o sei righe: non descrizioni precise, ma impressioni, frasi sentite per strada, il nome di un piatto. Rileggendolo adesso, ritrovo quei giorni con una precisione che le foto non mi hanno mai dato.\n\nNon voglio fare la predica a nessuno. Le fotografie hanno un valore enorme, soprattutto quando si viaggia con la famiglia o con i bambini, e capisco chi vuole conservare dei ricordi da mostrare agli altri. Il mio problema non erano le foto in sé, ma l'abitudine di scattarle senza pensare, come se un posto esistesse solo dopo essere finito nella memoria del telefono.\n\nRifarei l'esperimento? Probabilmente non in modo così rigido. Nel prossimo viaggio mi concederò tre foto al giorno, non una di più. Credo che il limite mi costringerà a scegliere, e scegliere significa guardare con attenzione. E voi? Avete mai provato a viaggiare senza fotocamera? Raccontatemelo nei commenti."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0004-1",
+				"stem": "Perché Aurelio ha deciso di fare l'esperimento?",
+				"choices": [
+					"Il suo telefono non aveva più spazio per altre immagini.",
+					"Delle vacanze passate ricordava solo le foto.",
+					"Alcuni amici lo avevano sfidato a viaggiare senza fotocamera."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Looking at 800 photos of a trip, he realised “ricordavo le foto, non i posti”. The friends only thought the idea was crazy.",
+					"de": "Beim Anblick von 800 Fotos merkte er: „ricordavo le foto, non i posti“. Die Freunde fanden die Idee nur verrückt."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-2",
+				"stem": "Come si è sentito Aurelio nei primi giorni?",
+				"choices": [
+					"Aveva l'impressione di perdere qualcosa non facendo foto.",
+					"Era contento di non dover più pensare al telefono.",
+					"Aveva paura di non orientarsi senza le mappe."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He felt “quasi in colpa, come se stessi sprecando un'occasione”. He did use the phone for maps.",
+					"de": "Er fühlte sich „quasi in colpa, come se stessi sprecando un'occasione“. Die Karten auf dem Handy nutzte er weiter."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-3",
+				"stem": "Che cosa è successo a Ostuni?",
+				"choices": [
+					"Ha cercato il punto migliore da cui guardare la chiesa.",
+					"Ha comprato del pane in un piccolo forno del centro.",
+					"Si è fermato a lungo e ha osservato la vita intorno a sé."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Instead of looking for the best angle, “mi sono seduto sui gradini di una chiesa” for almost an hour and noticed small details. He only smelled the bread.",
+					"de": "Statt den besten Blickwinkel zu suchen, sagt er: „mi sono seduto sui gradini di una chiesa“; dort blieb er fast eine Stunde und bemerkte Details. Das Brot roch er nur."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-4",
+				"stem": "Che cosa pensa Aurelio delle fotografie?",
+				"choices": [
+					"Sono davvero utili soltanto a chi viaggia con i bambini.",
+					"Il problema è farle in modo automatico, non farle in generale.",
+					"Andrebbero mostrate solo alle persone della propria famiglia."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His problem was “l'abitudine di scattarle senza pensare”, not photos themselves, which he says have great value.",
+					"de": "Sein Problem war „l'abitudine di scattarle senza pensare“, nicht die Fotos an sich, die er für sehr wertvoll hält."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-5",
+				"stem": "Che cosa farà Aurelio nel prossimo viaggio?",
+				"choices": [
+					"Si darà un numero massimo di scatti per ogni giornata.",
+					"Lascerà il telefono a casa per tutta la vacanza.",
+					"Scriverà ogni sera un articolo per il suo blog."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He will allow himself “tre foto al giorno, non una di più”, because a limit makes him choose.",
+					"de": "Er erlaubt sich „tre foto al giorno, non una di più“, weil ihn die Grenze zum Auswählen zwingt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Cesena – Orti urbani\nRegole per l'assegnazione e l'uso degli appezzamenti\n\nChe cosa sono\nNei quartieri Vigne, Oltresavio e Case Finali il Comune mette a disposizione 120 appezzamenti di terreno di circa 50 metri quadrati ciascuno, da coltivare a orto per uso personale. Lo scopo non è soltanto produrre verdura: gli orti vogliono essere luoghi di incontro tra persone di età e provenienze diverse.\n\nChi può fare domanda\nPossono partecipare i maggiorenni residenti a Cesena che non possiedano già un terreno coltivabile, né di proprietà né in affitto. Ogni famiglia può presentare una sola domanda. Il 70 per cento degli appezzamenti è riservato ai pensionati; il resto viene assegnato a famiglie con figli minorenni e a scuole o associazioni che ne facciano richiesta per progetti educativi.\n\nCome si presenta la domanda\nLe domande si presentano online dal 2 al 27 febbraio 2026. Chi non ha la possibilità di farlo da casa può rivolgersi allo sportello del cittadino in piazza del Popolo, dove un impiegato aiuterà a compilare il modulo. Se le richieste superano gli appezzamenti disponibili, si procede per sorteggio. Le persone non estratte vengono inserite in una lista d'attesa valida per due anni.\n\nDurata e costi\nL'assegnazione dura tre anni e può essere rinnovata una sola volta. Il contributo annuale è di 40 euro e comprende l'acqua e l'uso del capanno comune per gli attrezzi. Chi ha un reddito familiare basso può chiedere di non pagare, presentando la relativa certificazione.\n\nChe cosa è permesso e che cosa no\nSi possono coltivare ortaggi, erbe aromatiche e fiori. Non è consentito piantare alberi, costruire recinti o piccole strutture di qualsiasi tipo, né tenere animali. È vietato l'uso di prodotti chimici contro insetti e malattie delle piante: sono ammessi soltanto metodi naturali, che verranno presentati in un incontro gratuito a marzo. I prodotti dell'orto non possono essere venduti, ma possono essere regalati o scambiati.\n\nImpegni degli assegnatari\nL'appezzamento deve essere curato in modo regolare. Se resta abbandonato per più di due mesi senza un motivo valido, come una malattia, il Comune può revocare l'assegnazione e darlo alla prima persona in lista d'attesa. Ogni assegnatario partecipa inoltre a due giornate all'anno di pulizia delle zone comuni. In caso di assenza prolungata, è possibile affidare il proprio orto a un familiare, a condizione di comunicarlo prima per iscritto all'ufficio.\n\nInformazioni\nUfficio Verde pubblico, telefono 0547 356 210, dal lunedì al venerdì dalle 9 alle 12."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0005-1",
+				"stem": "Chi non può ricevere un orto?",
+				"choices": [
+					"un pensionato che vive da solo in città",
+					"una scuola che vuole fare un progetto con gli alunni",
+					"chi coltiva già un terreno preso in affitto"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Only residents who do not already have farmable land, “né di proprietà né in affitto”, may apply. Pensioners and schools are explicitly included.",
+					"de": "Bewerben darf nur, wer kein Land besitzt oder pachtet: „né di proprietà né in affitto“. Rentner und Schulen sind ausdrücklich vorgesehen."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-2",
+				"stem": "Che cosa succede se le domande sono più degli orti disponibili?",
+				"choices": [
+					"Si dà la precedenza a chi ha presentato prima la domanda.",
+					"Gli orti vengono assegnati estraendo a sorte i nomi.",
+					"Gli appezzamenti vengono divisi in parti più piccole."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In that case “si procede per sorteggio”, a draw; the others go on a waiting list.",
+					"de": "In diesem Fall „si procede per sorteggio“, es wird gelost; die anderen kommen auf eine Warteliste."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-3",
+				"stem": "Che cosa comprende il contributo annuale di 40 euro?",
+				"choices": [
+					"l'acqua e un deposito comune per gli strumenti da giardino",
+					"l'acqua e un corso sui metodi naturali di coltivazione",
+					"l'acqua e le piantine da mettere nell'orto durante il primo anno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fee includes water and “l'uso del capanno comune per gli attrezzi”. The meeting on natural methods is free anyway.",
+					"de": "Der Beitrag umfasst Wasser und „l'uso del capanno comune per gli attrezzi“. Das Treffen zu natürlichen Methoden ist ohnehin kostenlos."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-4",
+				"stem": "Che cosa si può fare con la verdura raccolta?",
+				"choices": [
+					"offrirla gratis o darla in cambio di altri prodotti",
+					"venderla al mercato del quartiere una volta al mese",
+					"darla soltanto alle scuole che partecipano al progetto"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Produce may not be sold “ma possono essere regalati o scambiati”: given away or swapped.",
+					"de": "Die Ernte darf nicht verkauft werden, „ma possono essere regalati o scambiati“: verschenkt oder getauscht."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-5",
+				"stem": "In quale caso il Comune può togliere l'orto a chi lo ha ricevuto?",
+				"choices": [
+					"se chi lo ha ricevuto è malato per più di due mesi",
+					"se l'orto viene curato da un familiare dell'assegnatario",
+					"se resta a lungo trascurato senza un buon motivo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The plot can be taken back if it is left untended for over two months “senza un motivo valido”; illness counts as a valid reason, and a relative may look after it if the office is told.",
+					"de": "Das Beet kann entzogen werden, wenn es über zwei Monate „senza un motivo valido“ verwahrlost; Krankheit gilt als Grund, und Angehörige dürfen es nach Meldung pflegen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Correre all'alba, dopo il turno di notte\n\nSono le sette e un quarto di un giovedì di novembre e il parco di Monza è ancora quasi buio. Davanti al cancello principale una dozzina di persone fa stretching sotto un lampione. Hanno facce stanche, ma sorridono. Sono infermieri, operatori sanitari e qualche addetto alle pulizie dell'ospedale, e hanno appena finito il turno di notte.\n\nIl gruppo si chiama «Notte Bianca» ed è nato due anni fa da un'idea di Liwayway Manalo, infermiera di 39 anni arrivata da Manila nel 2011. «Dopo il turno ero sempre troppo agitata per dormire», racconta. «Tornavo a casa, guardavo il telefono per ore e mi addormentavo verso mezzogiorno, stanchissima e di cattivo umore. Un medico mi ha consigliato di fare un po' di movimento all'aria aperta prima di andare a letto. Da sola, però, non ci riuscivo: è difficile trovare la motivazione quando sei stanca.» Così ha appeso un foglio nella sala del personale, proponendo una corsa leggera nel parco. La prima mattina si sono presentate tre colleghe. Oggi la chat del gruppo conta più di sessanta iscritti.\n\nLe regole sono poche e chiare. Si corre al massimo per quaranta minuti, a un ritmo che permetta di parlare, e chi preferisce può semplicemente camminare. Nessuno controlla i tempi e non ci sono gare. «Non è un allenamento, è un modo per chiudere la notte», spiega Liwayway. «Alcuni vengono anche solo per fare due chiacchiere e bere un tè caldo alla fine.»\n\nChe l'attività fisica aiuti chi lavora di notte non è una sorpresa per gli esperti. Il dottor Eustachio Viganò, che si occupa di medicina del sonno, conferma che la luce del mattino e un movimento moderato possono aiutare il corpo a capire che è arrivato il momento di riposare. Ma avverte: «Bisogna evitare sforzi intensi. Una corsa troppo veloce ha l'effetto opposto e tiene svegli ancora di più.» Proprio per questo il gruppo ha scelto di non superare i quaranta minuti.\n\nPer molti, però, il vantaggio principale non è il sonno. Marco Sironi, operatore sanitario, è entrato nel gruppo dopo un periodo difficile. «Chi fa i turni di notte vive al contrario rispetto agli altri. Gli amici escono quando tu dormi, e quando sei libero loro lavorano. Qui ho trovato persone che hanno i miei stessi orari. È diventato il mio momento sociale della settimana.»\n\nL'ospedale ha notato l'iniziativa e da quest'anno mette a disposizione gli spogliatoi del personale, dove i partecipanti possono fare la doccia prima di tornare a casa. Liwayway, intanto, sogna di più: vorrebbe che anche altri ospedali della Lombardia creassero gruppi simili. «Non serve niente di speciale», dice. «Basta un parco, un paio di scarpe e qualcuno che ti aspetti al cancello.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0006-1",
+				"stem": "Quale problema aveva Liwayway prima di fondare il gruppo?",
+				"choices": [
+					"Dopo il lavoro era troppo nervosa per riposare.",
+					"Durante la settimana non aveva mai tempo per fare sport.",
+					"Si addormentava subito, ma si svegliava dopo poche ore."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After her shift she was “troppo agitata per dormire” and only fell asleep around noon, in a bad mood.",
+					"de": "Nach der Schicht war sie „troppo agitata per dormire“ und schlief erst gegen Mittag ein, schlecht gelaunt."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-2",
+				"stem": "Come è nato il gruppo?",
+				"choices": [
+					"Un medico ha proposto a Liwayway di organizzarlo.",
+					"Liwayway ha invitato i colleghi con un avviso al lavoro.",
+					"L'ospedale ha chiesto ai dipendenti di fare più movimento."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She “ha appeso un foglio nella sala del personale” suggesting a run. The doctor only advised her to exercise; he did not suggest a group.",
+					"de": "Sie „ha appeso un foglio nella sala del personale“ und schlug einen Lauf vor. Der Arzt riet ihr nur zu Bewegung, nicht zu einer Gruppe."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-3",
+				"stem": "Che cosa vale per chi partecipa alle uscite?",
+				"choices": [
+					"Deve correre per almeno quaranta minuti.",
+					"Deve scrivere i propri tempi nella chat.",
+					"Può anche non correre e andare a passo tranquillo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Chi preferisce può semplicemente camminare.” Forty minutes is the maximum, and nobody records times.",
+					"de": "„Chi preferisce può semplicemente camminare.“ Vierzig Minuten sind die Obergrenze, und niemand misst Zeiten."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-4",
+				"stem": "Che cosa dice il dottor Viganò?",
+				"choices": [
+					"Chi lavora di notte dovrebbe evitare del tutto la corsa.",
+					"La luce del mattino rende più difficile prendere sonno.",
+					"Uno sforzo eccessivo rende più difficile addormentarsi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He warns that a run that is too fast “tiene svegli ancora di più”. Morning light, on the contrary, helps.",
+					"de": "Er warnt, ein zu schneller Lauf „tiene svegli ancora di più“. Morgenlicht hilft dagegen."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-5",
+				"stem": "Che cosa apprezza soprattutto Marco Sironi del gruppo?",
+				"choices": [
+					"il fatto di dormire meglio dopo i lunghi turni di notte",
+					"il fatto di stare con chi ha i suoi stessi ritmi",
+					"il fatto di vedere più spesso i suoi vecchi amici"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For him sleep is not the main benefit: he found people “che hanno i miei stessi orari”, while his old friends are busy when he is free.",
+					"de": "Für ihn ist Schlaf nicht das Wichtigste: Er fand Menschen, „che hanno i miei stessi orari“; seine alten Freunde haben nie Zeit, wenn er frei hat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola Vela Libeccio – Lerici\nCorsi estivi 2026: condizioni di partecipazione\n\nPrima di iscrivervi, vi chiediamo di leggere con attenzione queste condizioni. L'iscrizione è valida solo dopo che le avete accettate.\n\nI corsi\nOrganizziamo corsi settimanali da giugno a settembre, per adulti e per ragazzi dai 10 ai 17 anni. Il corso base non richiede alcuna esperienza; il corso avanzato è aperto a chi ha già frequentato un corso base presso la nostra o un'altra scuola, oppure supera una breve prova in acqua il primo giorno. Ogni barca ospita al massimo quattro allievi con un istruttore.\n\nRequisiti\nTutti i partecipanti devono saper nuotare. Per i minorenni chiediamo una dichiarazione firmata da un genitore; gli adulti la firmano da soli. È inoltre necessario un certificato medico per attività sportiva non agonistica, da consegnare entro il primo giorno di corso. Senza certificato non sarà possibile salire in barca, e la quota non verrà restituita.\n\nPrezzi e pagamento\nIl corso base costa 290 euro, quello avanzato 340 euro. Al momento dell'iscrizione si versa un anticipo di 100 euro; il resto va pagato entro dieci giorni dall'inizio del corso. Fratelli e sorelle che si iscrivono nella stessa settimana hanno uno sconto del 15 per cento sulla seconda quota. Il prezzo comprende l'uso delle barche, il giubbotto di salvataggio e l'assicurazione. Mute e scarpe da barca non sono incluse, ma si possono noleggiare in segreteria.\n\nRinunce\nChi rinuncia almeno 30 giorni prima dell'inizio riceve indietro tutto quello che ha pagato, tranne 20 euro di spese. Chi rinuncia più tardi perde l'anticipo, a meno che non trovi un'altra persona disposta a prendere il suo posto nella stessa settimana. Non sono previsti rimborsi per i giorni persi durante il corso per motivi personali.\n\nIl tempo\nIl mare non si può programmare. Quando il vento è troppo forte o troppo debole per uscire in sicurezza, la decisione spetta sempre all'istruttore responsabile e non può essere discussa. In quei giorni le lezioni non vengono annullate, ma si svolgono a terra: nodi, regole di precedenza tra le barche, lettura delle carte del tempo. Se per tre giorni o più nella stessa settimana non è possibile uscire, offriremo un giorno in più gratuito in un'altra settimana, secondo la disponibilità.\n\nComportamento\nChiediamo puntualità: le barche partono alle 9.30 e non aspettano i ritardatari. Gli allievi aiutano a preparare e a riordinare le barche prima e dopo l'uscita: anche questo fa parte del corso. Telefoni e altri oggetti di valore restano nell'armadietto della segreteria."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0007-1",
+				"stem": "Chi può frequentare il corso avanzato?",
+				"choices": [
+					"solo chi ha fatto il corso base proprio in questa scuola",
+					"anche chi non ha fatto corsi, se supera una prova in acqua",
+					"solo i ragazzi che hanno compiuto almeno 17 anni"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The advanced course is open to those who did a basic course at any school “oppure supera una breve prova in acqua il primo giorno”.",
+					"de": "Der Fortgeschrittenenkurs steht allen mit Grundkurs offen, auch von anderen Schulen, „oppure supera una breve prova in acqua il primo giorno“."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-2",
+				"stem": "Che cosa succede a chi si presenta il primo giorno senza certificato medico?",
+				"choices": [
+					"Può uscire in barca, se un genitore firma per lui.",
+					"Ha dieci giorni di tempo per consegnarlo in segreteria.",
+					"Non può uscire in mare e perde i soldi pagati."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Senza certificato non sarà possibile salire in barca, e la quota non verrà restituita.” Ten days refers to the payment.",
+					"de": "„Senza certificato non sarà possibile salire in barca, e la quota non verrà restituita.“ Die zehn Tage betreffen die Zahlung."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-3",
+				"stem": "Che cosa è compreso nel prezzo del corso?",
+				"choices": [
+					"il giubbotto e la copertura assicurativa",
+					"le scarpe e il giubbotto di salvataggio",
+					"l'abbigliamento tecnico per stare in acqua"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The price includes boats, “il giubbotto di salvataggio e l'assicurazione”; wetsuits and boat shoes must be hired.",
+					"de": "Im Preis sind Boote, „il giubbotto di salvataggio e l'assicurazione“ enthalten; Neoprenanzug und Schuhe muss man leihen."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-4",
+				"stem": "Una persona rinuncia al corso due settimane prima dell'inizio. Che cosa succede?",
+				"choices": [
+					"Le vengono restituiti tutti i soldi, tranne 20 euro.",
+					"Perde i 100 euro, se nessuno prende il suo posto.",
+					"Può spostare gratis il corso in un'altra settimana."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Two weeks is less than 30 days, so “chi rinuncia più tardi perde l'anticipo” unless someone takes the place. The 20-euro rule is for 30 days or more.",
+					"de": "Zwei Wochen sind weniger als 30 Tage, also „chi rinuncia più tardi perde l'anticipo“, außer jemand übernimmt den Platz. Die 20-Euro-Regel gilt ab 30 Tagen."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-5",
+				"stem": "Che cosa succede in un giorno con troppo vento?",
+				"choices": [
+					"Gli allievi studiano a terra cose utili per andare in barca.",
+					"Gli allievi possono chiedere all'istruttore di uscire lo stesso.",
+					"La lezione viene recuperata subito in un'altra settimana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lessons are not cancelled “ma si svolgono a terra” (knots, rules, weather charts). An extra day is offered only after three or more such days.",
+					"de": "Der Unterricht fällt nicht aus, „ma si svolgono a terra“ (Knoten, Regeln, Wetterkarten). Einen Zusatztag gibt es erst nach drei solchen Tagen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "In prestito un pomodoro: a Pistoia apre la biblioteca dei semi\n\nNella biblioteca comunale di Pistoia, accanto agli scaffali dei libri di giardinaggio, c'è da qualche mese un vecchio mobile di legno con decine di piccoli cassetti. Su ogni cassetto c'è un'etichetta scritta a mano: fagiolo zolfino, cavolo nero, pomodoro fiorentino, zucca lunga. Dentro ci sono bustine di carta piene di semi. Chiunque abbia la tessera della biblioteca può prenderne fino a cinque al mese, gratis, come se prendesse in prestito un romanzo.\n\nLa differenza è nel modo di «restituire». Nessuno deve riportare le stesse bustine: chi ha preso i semi li pianta, lascia che alcune piante arrivino a maturazione completa e, a fine stagione, raccoglie i nuovi semi per riportarne una parte in biblioteca. In questo modo la raccolta si rinnova ogni anno da sola.\n\nL'idea è venuta a Fiorenza Brambati, bibliotecaria e appassionata di orti, dopo aver visitato un progetto simile in Francia. «Molte varietà locali stanno sparendo», spiega. «I semi che si comprano nei negozi sono spesso di poche varietà, prodotte per dare molta verdura tutta uguale. Ma i nostri nonni coltivavano piante che per secoli si erano adattate al clima e al terreno di queste colline. Se nessuno le semina più, si perdono per sempre.»\n\nIl progetto è partito con l'aiuto di un gruppo di anziani coltivatori della zona, che hanno donato i semi conservati in famiglia da generazioni. Uno di loro, Gino Paolieri, 81 anni, ha portato una varietà di fagiolo che, a quanto pare, non si trova più in nessun catalogo. «Mia madre lo seminava ogni anno alla fine di marzo, e io ho continuato a farlo. Non avrei mai pensato che un giorno qualcuno sarebbe venuto a chiedermelo.»\n\nNon tutto, ammette Brambati, funziona alla perfezione. Nel primo anno solo un terzo delle persone che avevano preso dei semi ne ha riportati di nuovi. Alcuni non sapevano come conservarli, altri hanno dimenticato le piante o le hanno raccolte troppo presto. Per questo la biblioteca organizza ora un incontro al mese in cui un esperto spiega come si raccolgono, si asciugano e si conservano i semi. Gli incontri sono gratuiti e sempre pieni.\n\nC'è anche chi critica l'iniziativa, sostenendo che una biblioteca dovrebbe occuparsi soltanto di libri. Brambati non è d'accordo. «Una biblioteca conserva il sapere di una comunità e lo mette a disposizione di tutti», risponde. «Un seme, in fondo, è proprio questo: conoscenza accumulata in centinaia di anni. Cambia soltanto il modo in cui la si legge.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0008-1",
+				"stem": "Come si «restituisce» ciò che si prende in prestito?",
+				"choices": [
+					"Si riportano entro un mese le bustine non utilizzate.",
+					"Si porta in biblioteca una parte della verdura raccolta.",
+					"Si portano semi delle piante che si sono coltivate."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Borrowers let some plants ripen fully and bring back part of “i nuovi semi” at the end of the season, not the same packets.",
+					"de": "Man lässt einige Pflanzen ausreifen und bringt am Saisonende einen Teil der „nuovi semi“ zurück, nicht dieselben Tütchen."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-2",
+				"stem": "Perché Fiorenza Brambati ha avviato il progetto?",
+				"choices": [
+					"per salvare piante tipiche della zona che rischiano di scomparire",
+					"per far conoscere ai lettori un'esperienza nata in Francia",
+					"per offrire a poco prezzo semi di qualità migliore"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says “molte varietà locali stanno sparendo” and would be lost for ever if nobody sowed them. The seeds are free.",
+					"de": "Sie sagt „molte varietà locali stanno sparendo“; ohne Aussaat gingen sie für immer verloren. Die Samen sind gratis."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-3",
+				"stem": "Che cosa racconta Gino Paolieri?",
+				"choices": [
+					"Ha ritrovato il suo fagiolo in un vecchio catalogo.",
+					"Non pensava che il suo fagiolo interessasse a qualcuno.",
+					"Ha imparato a coltivare il fagiolo da un vicino di casa."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He never thought “che un giorno qualcuno sarebbe venuto a chiedermelo”. The bean is in no catalogue, and he learned it from his mother.",
+					"de": "Er hätte nie gedacht, „che un giorno qualcuno sarebbe venuto a chiedermelo“. Die Bohne steht in keinem Katalog, und er hat sie von der Mutter."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-4",
+				"stem": "Quale problema c'è stato nel primo anno?",
+				"choices": [
+					"Molti non hanno riportato semi, spesso per inesperienza.",
+					"Il mobile con i semi si è svuotato già nei primi giorni di apertura.",
+					"Solo poche persone hanno preso dei semi in biblioteca."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only a third brought seeds back; some “non sapevano come conservarli”, so monthly meetings are now held.",
+					"de": "Nur ein Drittel brachte Samen zurück; manche „non sapevano come conservarli“, deshalb gibt es jetzt monatliche Treffen."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-5",
+				"stem": "Come risponde Brambati a chi critica il progetto?",
+				"choices": [
+					"Il progetto porta in biblioteca molti lettori nuovi.",
+					"In biblioteca c'è più spazio di quanto servirebbe per i libri.",
+					"Anche i semi trasmettono una conoscenza, proprio come i libri."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For her a library keeps a community's knowledge, and a seed is “conoscenza accumulata in centinaia di anni”.",
+					"de": "Für sie bewahrt eine Bibliothek das Wissen einer Gemeinschaft, und ein Samen ist „conoscenza accumulata in centinaia di anni“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Tecla – Pomeriggi vuoti (e va benissimo così)\n\nSettembre, per molte famiglie, è il mese delle iscrizioni. Nelle chat dei genitori della scuola di mia figlia, a Nuoro, girano da giorni volantini di corsi: nuoto, inglese, danza, scacchi, robotica, teatro. Ogni tanto qualcuno chiede: «E voi a che cosa l'avete iscritta?» Quest'anno ho risposto la verità: a niente, o quasi.\n\nNon è sempre stato così. L'anno scorso Margherita, che ha nove anni, aveva un'attività diversa ogni pomeriggio. Il lunedì nuoto, il martedì musica, il mercoledì inglese, e così via. Io la accompagnavo di corsa dopo il lavoro, mangiavamo un panino in macchina, e la sera arrivavamo a casa tutte e due sfinite. Mi dicevo che le stavo dando delle opportunità. Poi una domenica di febbraio, senza nessun programma, lei mi ha chiesto: «Mamma, adesso che cosa devo fare?» Non sapeva più stare da sola con il proprio tempo. È stato lì che ho cominciato a pensarci seriamente.\n\nHo parlato con la sua maestra, che mi ha detto una cosa che non mi aspettavo: i bambini più stanchi della classe non sono quelli che dormono poco, ma quelli che non hanno mai un'ora libera. Secondo lei la noia non è un nemico da combattere, ma il momento in cui un bambino impara a inventarsi qualcosa da fare.\n\nCosì quest'anno abbiamo scelto insieme una sola attività, la pallavolo, due volte alla settimana. Gli altri pomeriggi sono liberi. All'inizio Margherita si lamentava, girava per casa e mi seguiva da una stanza all'altra. Dopo un paio di settimane, però, ha cominciato a costruire città di cartone in salotto, a disegnare storie a fumetti e a passare ore in cortile con i figli dei vicini. Io, dal canto mio, ho scoperto che non devo per forza riempirle le giornate per essere una buona madre.\n\nCapisco bene che non tutte le famiglie possono fare questa scelta. Chi lavora fino a sera e non ha nonni vicini ha bisogno che i figli siano seguiti da qualcuno, e i corsi spesso sono l'unica soluzione. Non sto giudicando nessuno. Voglio solo dire che, se possiamo, forse dovremmo chiederci per chi riempiamo davvero quei pomeriggi: per i nostri figli o per la nostra paura che restino indietro.\n\nMargherita, quando le ho chiesto se vuole tornare a fare tutti i corsi dell'anno scorso, ci ha pensato un attimo e poi ha detto: «Forse uno. Ma solo se posso sceglierlo io.» Mi sembra una risposta molto saggia."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0009-1",
+				"stem": "Com'erano i pomeriggi di Tecla e di sua figlia l'anno scorso?",
+				"choices": [
+					"così pieni che la sera tutte e due erano stanchissime",
+					"tranquilli, perché la bambina faceva un solo corso",
+					"organizzati dai nonni, che accompagnavano la bambina"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Margherita had a different activity every afternoon, and in the evening they both got home “sfinite”.",
+					"de": "Margherita hatte jeden Nachmittag etwas anderes, und abends kamen beide „sfinite“ nach Hause."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-2",
+				"stem": "Che cosa ha fatto riflettere Tecla?",
+				"choices": [
+					"La maestra si era lamentata della stanchezza di Margherita.",
+					"Margherita aveva chiesto di smettere di andare a nuoto.",
+					"In un giorno libero, la figlia non sapeva che cosa fare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On a free Sunday Margherita asked “adesso che cosa devo fare?”. Tecla only spoke to the teacher afterwards.",
+					"de": "An einem freien Sonntag fragte Margherita „adesso che cosa devo fare?“. Mit der Lehrerin sprach Tecla erst danach."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-3",
+				"stem": "Che cosa pensa la maestra della noia?",
+				"choices": [
+					"Insegna ai bambini a occupare da soli il loro tempo.",
+					"È il motivo per cui alcuni alunni sono più stanchi degli altri.",
+					"È un problema che i genitori dovrebbero evitare con le attività."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For her boredom is “il momento in cui un bambino impara a inventarsi qualcosa da fare”. The tired children are those with no free time.",
+					"de": "Für sie ist Langeweile „il momento in cui un bambino impara a inventarsi qualcosa da fare“. Müde sind die Kinder ohne freie Zeit."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-4",
+				"stem": "Che cosa è successo dopo qualche settimana di pomeriggi liberi?",
+				"choices": [
+					"Margherita ha chiesto di iscriversi a un secondo sport.",
+					"Margherita ha cominciato a giocare e creare da sola.",
+					"Margherita ha continuato a lamentarsi e a seguire la madre."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After a couple of weeks she began “a costruire città di cartone”, drawing comics and playing outside. The complaining was only at the start.",
+					"de": "Nach ein paar Wochen begann sie „a costruire città di cartone“, zeichnete Comics und spielte draußen. Gejammert hat sie nur am Anfang."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-5",
+				"stem": "Che cosa pensa Tecla delle famiglie che iscrivono i figli a molti corsi?",
+				"choices": [
+					"Sbagliano, perché tutti i bambini hanno bisogno di annoiarsi.",
+					"Lo fanno soprattutto perché vogliono figli più bravi degli altri.",
+					"Per alcune i corsi sono necessari, perché i genitori lavorano a lungo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She understands that parents who work until evening without grandparents nearby need the courses, and says “Non sto giudicando nessuno.”",
+					"de": "Sie versteht, dass Eltern, die bis abends arbeiten, die Kurse brauchen, und sagt „Non sto giudicando nessuno.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Libri e caffè: come una piccola libreria è riuscita a restare aperta\n\nQuando ha aperto la sua libreria nel centro di Macerata, nell'autunno del 2019, Ofelia Arcangeli era convinta che bastasse amare i libri per farcela. Due stanze, scaffali di legno fino al soffitto, un angolo per i bambini e una vetrina che cambiava ogni settimana. «Il primo anno è andato benissimo», racconta. «La gente entrava per curiosità e usciva quasi sempre con qualcosa in mano. Poi le cose sono cambiate.»\n\nLa sua esperienza non è un caso isolato. Secondo un'associazione di categoria, negli ultimi dieci anni in Italia hanno chiuso centinaia di librerie indipendenti, soprattutto nelle città medie e piccole. I motivi sono diversi. Il primo è il prezzo: le grandi piattaforme online possono fare sconti che una piccola libreria non si può permettere, perché questa compra poche copie di ogni titolo e guadagna solo una piccola parte del prezzo di copertina. Il secondo è la comodità. «Molti clienti venivano a farsi consigliare, sfogliavano i libri, mi chiedevano un parere», spiega Arcangeli. «Poi tornavano a casa e li ordinavano dal telefono, perché arrivavano il giorno dopo.»\n\nC'è anche una questione di abitudini. In Italia si legge poco, e i cosiddetti lettori forti, cioè le persone che leggono almeno un libro al mese, sono una minoranza. Sono però proprio loro a tenere in vita le librerie, e per non perderli bisogna offrire qualcosa di più di uno scaffale ben ordinato.\n\nPer sopravvivere, Arcangeli ha dovuto cambiare strategia. Ha ridotto il numero di titoli, tenendo soprattutto i libri che lei e i suoi due collaboratori hanno letto e sanno consigliare, e ha trasformato la stanza sul retro in un piccolo caffè con sei tavolini. Lì si può leggere un libro prima di comprarlo, ma anche lavorare al computer o incontrare qualcuno. Due sere al mese il caffè ospita un gruppo di lettura, e il sabato mattina c'è un'ora di letture per bambini. «Così offro qualcosa che online non c'è. La gente non viene più da me soltanto per comprare, ma per passare del tempo con altre persone che amano leggere.»\n\nAnche le grandi catene, intanto, hanno iniziato ad aprire angoli caffè nei loro negozi. Per alcuni è una buona notizia, perché porta più persone tra gli scaffali. Per una libreria come la sua è invece una concorrenza difficile da affrontare. Arcangeli, però, la vede in modo positivo: «Se un giorno tutte le librerie diventassero luoghi dove ci si ferma e si parla, avremmo vinto comunque, anche se la mia non esistesse più.»\n\nOggi la libreria ha meno clienti di passaggio di un tempo, ma molti più clienti fissi. E il caffè, che all'inizio doveva servire solo ad attirare gente, porta ormai quasi un terzo degli incassi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0010-1",
+				"stem": "Che cosa si dice del primo periodo della libreria?",
+				"choices": [
+					"Quasi nessuno in città sapeva che esisteva.",
+					"All'inizio le vendite sono andate molto bene.",
+					"Vendeva soprattutto libri per bambini."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Arcangeli says “Il primo anno è andato benissimo”: people came in out of curiosity and nearly always bought something. The children's books were only one corner.",
+					"de": "Arcangeli sagt „Il primo anno è andato benissimo“: Die Leute kamen aus Neugier und kauften fast immer etwas. Kinderbücher waren nur eine Ecke."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-2",
+				"stem": "Perché, secondo il testo, una piccola libreria non può fare gli sconti delle piattaforme online?",
+				"choices": [
+					"Deve pagare due collaboratori oltre alla proprietaria.",
+					"Compra poche copie e guadagna poco su ogni libro.",
+					"Tiene solo libri che i librai hanno già letto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A small bookshop “compra poche copie di ogni titolo e guadagna solo una piccola parte del prezzo di copertina”.",
+					"de": "Eine kleine Buchhandlung „compra poche copie di ogni titolo e guadagna solo una piccola parte del prezzo di copertina“."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-3",
+				"stem": "Qual era il problema di molti clienti, secondo Arcangeli?",
+				"choices": [
+					"Trovavano la libreria troppo lontana da casa.",
+					"Cercavano titoli che la libreria non aveva.",
+					"Dopo i suoi consigli compravano i libri online."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Customers came for advice, then went home “e li ordinavano dal telefono”, because the books arrived the next day.",
+					"de": "Die Kunden ließen sich beraten, gingen nach Hause „e li ordinavano dal telefono“, weil die Bücher am nächsten Tag ankamen."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-4",
+				"stem": "Che cosa ha cambiato Arcangeli per andare avanti?",
+				"choices": [
+					"Ha meno titoli e un caffè dove si può leggere.",
+					"Ha aperto un angolo in una grande catena.",
+					"Organizza ogni sera un gruppo di lettura."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She reduced the number of titles and turned the back room into “un piccolo caffè con sei tavolini”. The reading group meets only twice a month.",
+					"de": "Sie hat das Sortiment verkleinert und das Hinterzimmer in „un piccolo caffè con sei tavolini“ verwandelt. Der Lesekreis trifft sich nur zweimal im Monat."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-5",
+				"stem": "Che cosa pensa Arcangeli degli angoli caffè delle grandi catene?",
+				"choices": [
+					"Sono il motivo principale per cui le librerie chiudono.",
+					"Attirano gente che non compra mai un libro.",
+					"Sono positivi, se cambiano il modo di vivere le librerie."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Although they are competition, she sees them positively: if all bookshops became meeting places, “avremmo vinto comunque”.",
+					"de": "Obwohl sie Konkurrenz sind, sieht sie sie positiv: Wenn alle Buchhandlungen Treffpunkte würden, „avremmo vinto comunque“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fili, legno e voce\n\nIntervista a Nayeli Paucar, 36 anni, nata a Huancayo, in Perù, burattinaia. Con la sua compagnia, «Il Teatrino Viaggiante», porta ogni anno i suoi spettacoli in più di cento scuole dell'Umbria e delle Marche.\n\nCome ha cominciato?\nDa bambina, a Huancayo, guardavo gli spettacoli di marionette che si facevano nelle piazze durante le feste. Però non avrei mai immaginato di farne un mestiere. Sono venuta in Italia a 22 anni per studiare architettura a Perugia. Durante l'università ho fatto un laboratorio di costruzione di burattini, solo per curiosità, e non ho più smesso. Dopo la laurea ho lavorato due anni in uno studio, ma la sera continuavo a costruire burattini nella mia cucina. A un certo punto ho capito che dovevo scegliere.\n\nGli studi di architettura le sono serviti?\nMoltissimo, anche se non sembra. Un burattino è una piccola struttura: deve essere leggero, resistente e muoversi bene. E anche la scenografia è un problema di spazi. Il nostro teatrino si monta in quaranta minuti e sta tutto in un furgone: senza quello che ho imparato all'università, non ci sarei mai riuscita.\n\nLe storie che raccontate da dove vengono?\nAlcune le scrivo io, altre sono leggende peruviane che ho adattato. Ma la cosa che preferisco è costruire uno spettacolo insieme ai bambini. In alcune scuole passiamo una settimana intera: i ragazzi inventano la trama, disegnano i personaggi e alla fine li costruiscono con materiali di recupero. L'ultimo giorno lo spettacolo lo fanno loro, davanti ai genitori.\n\nI bambini di oggi, abituati agli schermi, non si annoiano a guardare un burattino?\nÈ quello che temevo all'inizio. Invece succede il contrario. Lo schermo fa tutto al posto tuo; il burattino ti chiede di credere che un pezzo di legno sia vivo. I bambini lo accettano subito, molto più degli adulti. A volte, dopo lo spettacolo, vengono dietro le quinte e vogliono toccare i burattini per capire «come fanno a parlare».\n\nQual è la parte più faticosa del suo lavoro?\nNon lo spettacolo, che dura un'ora, ma tutto il resto: i chilometri in macchina, le telefonate alle scuole, i moduli da compilare. Una compagnia piccola come la nostra deve occuparsi di tutto da sola. Ci sono settimane in cui passo più tempo al computer che con i burattini in mano.\n\nHa un sogno nel cassetto?\nSì: vorrei aprire a Foligno, dove vivo, un piccolo laboratorio stabile, un luogo dove chiunque, bambini o adulti, possa venire a imparare a costruire burattini. Oggi lo facciamo solo nelle scuole, per pochi giorni. Mi piacerebbe che diventasse un posto aperto tutto l'anno."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0011-1",
+				"stem": "Come si è avvicinata Nayeli a questo mestiere?",
+				"choices": [
+					"Da ragazza ha lavorato in una compagnia di Huancayo.",
+					"Ha imparato da un collega dello studio in cui lavorava.",
+					"All'università ha seguito un corso per interesse."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "During university she took a puppet-making workshop “solo per curiosità”. In Huancayo she only watched shows as a child.",
+					"de": "Im Studium machte sie „solo per curiosità“ einen Workshop zum Puppenbau. In Huancayo hat sie als Kind nur zugeschaut."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-2",
+				"stem": "In che modo gli studi di architettura le sono stati utili?",
+				"choices": [
+					"Le hanno insegnato a progettare strutture e spazi.",
+					"Le hanno permesso di conoscere molte scuole dell'Umbria.",
+					"Le hanno insegnato a scrivere storie adatte ai bambini."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A puppet is “una piccola struttura” and the stage is a question of space: the theatre is set up in 40 minutes and fits in a van.",
+					"de": "Eine Puppe ist „una piccola struttura“, die Bühne eine Frage des Raums: Das Theater steht in 40 Minuten und passt in einen Transporter."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-3",
+				"stem": "Che cosa preferisce fare nelle scuole?",
+				"choices": [
+					"raccontare agli alunni antiche leggende del suo paese d'origine",
+					"preparare uno spettacolo con la partecipazione degli alunni",
+					"mostrare ai genitori i burattini che ha costruito lei"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her favourite thing is “costruire uno spettacolo insieme ai bambini”, who invent, draw, build and perform it.",
+					"de": "Am liebsten will sie „costruire uno spettacolo insieme ai bambini“; die Kinder erfinden, bauen und spielen es."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-4",
+				"stem": "Che cosa pensa Nayeli dei bambini di oggi?",
+				"choices": [
+					"Si stancano presto, perché sono abituati agli schermi.",
+					"Preferiscono guardare che cosa succede dietro le quinte.",
+					"Sono disposti a immaginare più facilmente degli adulti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She feared they would be bored, but they accept that a piece of wood is alive “molto più degli adulti”.",
+					"de": "Sie befürchtete Langeweile, doch Kinder glauben an das lebendige Holz „molto più degli adulti“."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-5",
+				"stem": "Che cosa trova più faticoso nel suo lavoro?",
+				"choices": [
+					"le ore passate a recitare davanti al pubblico",
+					"l'organizzazione e le pratiche da sbrigare",
+					"la costruzione di burattini sempre diversi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Not the one-hour show “ma tutto il resto”: driving, phone calls, forms and computer work.",
+					"de": "Nicht die einstündige Vorstellung, „ma tutto il resto“: Fahrten, Anrufe, Formulare, Computerarbeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il ritorno dei treni notturni\n\nPer anni sembravano destinati a scomparire. Lenti, poco comodi e spesso più cari di un volo low cost, i treni notturni erano diventati un ricordo da raccontare ai nipoti. Oggi, invece, in tutta Europa si assiste a un ritorno inaspettato: nuove linee collegano l'Italia con Vienna, Monaco, Parigi e Amsterdam, e alcune compagnie hanno rinnovato completamente i vagoni, con cabine private e perfino docce.\n\nDietro questo successo c'è soprattutto l'attenzione per l'ambiente. Un viaggio in treno produce molte meno emissioni di un volo sulla stessa distanza, e un numero crescente di persone sceglie di viaggiare in modo più sostenibile, anche se ci vuole più tempo. Ma l'ambiente non è l'unico motivo. «Per me è un modo di guadagnare una giornata», spiega Doina Rusu, 34 anni, ingegnera romena che vive a Torino e va spesso a Vienna per lavoro. «Parto alle nove di sera, dormo, e la mattina sono in centro città, senza dover andare all'aeroporto, fare i controlli e aspettare i bagagli. In aereo il volo dura un'ora e mezza, ma alla fine perdo comunque mezza giornata.»\n\nNon tutti, però, sono così entusiasti. Le cabine con letto costano ancora parecchio, soprattutto se si viaggia da soli, e i posti più economici, nelle carrozze con le poltrone, non permettono di dormire bene. Molti passeggeri si lamentano anche dei ritardi, che su percorsi così lunghi e attraverso diversi Paesi sono frequenti. Inoltre i biglietti si esauriscono molto presto: chi vuole partire in agosto o durante le vacanze di Natale deve prenotare con mesi di anticipo.\n\nGli esperti del settore spiegano che il problema principale è economico. Un treno notturno fa un solo viaggio in ventiquattr'ore, mentre gli stessi vagoni, di giorno, potrebbero fare più corse. Inoltre in ogni Paese le compagnie devono pagare per usare i binari, e questi costi variano molto da uno Stato all'altro. Senza un aiuto pubblico, sostengono, molte linee non riuscirebbero a sopravvivere. Alcuni governi hanno già deciso di finanziarle; altri sono più prudenti.\n\nDoina, intanto, ha trasformato il viaggio in una piccola abitudine. «Porto sempre un libro, un tè e i tappi per le orecchie», racconta ridendo. «La prima volta non ho chiuso occhio, ero troppo curiosa di guardare fuori dal finestrino. Adesso mi addormento appena il treno parte.» E aggiunge che, per lei, il treno notturno ha anche un fascino che l'aereo non avrà mai: «Ti addormenti in un Paese e ti svegli in un altro. C'è qualcosa di magico.»\n\nPer capire se questo ritorno durerà bisognerà aspettare qualche anno. Di sicuro, però, il treno della notte non è più soltanto un ricordo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0012-1",
+				"stem": "Che cosa dice il testo dei treni notturni di oggi?",
+				"choices": [
+					"Alcuni hanno vagoni rinnovati e più comodi.",
+					"Ormai costano meno della maggior parte dei voli low cost.",
+					"Collegano l'Italia soprattutto con le città dell'Est."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some companies “hanno rinnovato completamente i vagoni”, with private cabins and even showers. Being dearer than flights was the old problem.",
+					"de": "Manche Gesellschaften „hanno rinnovato completamente i vagoni“, mit Kabinen und sogar Duschen. Teurer als Flüge waren sie früher."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-2",
+				"stem": "Perché Doina preferisce il treno notturno?",
+				"choices": [
+					"Ha paura di viaggiare in aereo.",
+					"Le costa meno del volo per Vienna.",
+					"Le fa sfruttare meglio il suo tempo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For her it is “un modo di guadagnare una giornata”: she sleeps on the way and avoids airport time.",
+					"de": "Für sie ist es „un modo di guadagnare una giornata“: Sie schläft unterwegs und spart sich die Zeit am Flughafen."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-3",
+				"stem": "Quale svantaggio dei treni notturni viene citato?",
+				"choices": [
+					"Le cabine private non hanno quasi mai la doccia.",
+					"Nei periodi di vacanza i posti finiscono molto presto.",
+					"Le carrozze con le poltrone sono sempre troppo piene."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tickets “si esauriscono molto presto”: for August or Christmas you must book months ahead.",
+					"de": "Die Tickets „si esauriscono molto presto“: Für August oder Weihnachten muss man Monate vorher buchen."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-4",
+				"stem": "Secondo gli esperti, perché i treni notturni costano tanto alle compagnie?",
+				"choices": [
+					"Usato di notte, un treno non può fare corse di giorno.",
+					"Le compagnie devono rinnovare spesso i vagoni.",
+					"I biglietti vengono venduti con molti mesi di anticipo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A night train makes “un solo viaggio in ventiquattr'ore”, while the same carriages could run several trips by day.",
+					"de": "Ein Nachtzug fährt „un solo viaggio in ventiquattr'ore“, dieselben Wagen könnten tagsüber mehrmals fahren."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-5",
+				"stem": "Che cosa racconta Doina del suo primo viaggio?",
+				"choices": [
+					"Si è addormentata subito dopo la partenza.",
+					"Non ha dormito perché voleva guardare il paesaggio.",
+					"Non ha dormito a causa del rumore del treno."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The first time “non ho chiuso occhio”, because she was too curious to look out of the window. Now she falls asleep at once.",
+					"de": "Beim ersten Mal „non ho chiuso occhio“, weil sie neugierig aus dem Fenster schaute. Heute schläft sie sofort ein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mercato contadino «Terre del Canavese» – Ivrea\nRegolamento per i produttori, stagione 2026\n\nIl mercato si tiene ogni sabato mattina, dalle 7.30 alle 13, in piazza di Città, da aprile a novembre. In inverno si sposta sotto i portici del mercato coperto e si svolge solo il primo e il terzo sabato del mese. Questo regolamento vale per tutti i produttori che desiderano avere un banco.\n\nChi può vendere\nPossono partecipare soltanto aziende agricole con sede in provincia di Torino o nelle province confinanti, a non più di 70 chilometri da Ivrea. Ogni produttore può vendere esclusivamente ciò che coltiva, alleva o trasforma nella propria azienda. È ammesso vendere prodotti di altre aziende solo se fanno parte dello stesso consorzio e se vengono indicati chiaramente sul banco, con il nome dell'azienda di provenienza; in ogni caso non possono superare un quarto della merce esposta.\n\nCome si chiede un posto\nLa richiesta si invia all'associazione entro il 31 gennaio, insieme alla descrizione dei prodotti e ai documenti dell'azienda. Prima della prima assegnazione un incaricato dell'associazione visita l'azienda, per verificare che i prodotti siano effettivamente coltivati sul posto. I posti sono assegnati per un anno; chi è già presente ha la precedenza, a condizione di non aver avuto richiami nella stagione precedente.\n\nCosti\nLa quota annuale è di 180 euro per un banco singolo e di 300 euro per un banco doppio. Il pagamento si effettua in due rate, a marzo e a luglio. I produttori che partecipano per la prima volta pagano la metà nel primo anno.\n\nPresenza\nChi ha un posto deve essere presente ad almeno tre quarti dei mercati della stagione. Le assenze vanno comunicate entro il giovedì precedente; chi manca senza avvisare per due volte perde il posto per la stagione successiva. Le assenze per maltempo grave o per motivi di salute non vengono contate.\n\nPrezzi ed etichette\nI prezzi devono essere scritti in modo chiaro su ogni prodotto. Per formaggi, salumi, conserve e miele è obbligatoria un'etichetta con la data di produzione. L'associazione non fissa i prezzi, ma chiede ai produttori di non vendere sotto il costo per fare concorrenza ai colleghi.\n\nRifiuti e pulizia\nOgni banco deve lasciare il proprio spazio pulito entro le 14. Sono vietati i sacchetti di plastica: si possono usare soltanto sacchetti di carta o compostabili. I produttori che offrono un piccolo sconto ai clienti che portano la propria borsa vengono segnalati sul sito del mercato.\n\nContatti\nAssociazione Terre del Canavese, telefono 0125 418 377, il martedì e il venerdì dalle 15 alle 18."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0013-1",
+				"stem": "Che cosa vale per i prodotti di altre aziende?",
+				"choices": [
+					"Non possono mai essere venduti al mercato.",
+					"Si possono vendere in quantità limitata, dicendo da dove vengono.",
+					"Si possono vendere se l'azienda è a meno di 70 chilometri."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They are allowed only from the same consortium, with the producer's name shown, and “non possono superare un quarto della merce esposta”.",
+					"de": "Erlaubt nur aus demselben Konsortium, mit Herkunftsangabe, und sie „non possono superare un quarto della merce esposta“."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-2",
+				"stem": "Che cosa succede prima che un nuovo produttore riceva un posto?",
+				"choices": [
+					"Qualcuno dell'associazione va a vedere la sua azienda.",
+					"Il produttore deve partecipare prima a un mercato di prova.",
+					"Il produttore deve pagare in anticipo tutta la quota."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before the first allocation “un incaricato dell'associazione visita l'azienda” to check the produce is grown there.",
+					"de": "Vor der ersten Vergabe „un incaricato dell'associazione visita l'azienda“, um den eigenen Anbau zu prüfen."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-3",
+				"stem": "Quanto paga nel primo anno un produttore nuovo con un banco singolo?",
+				"choices": [
+					"180 euro",
+					"150 euro",
+					"90 euro"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A single stall costs 180 euros, but first-time producers “pagano la metà nel primo anno”, so 90 euros.",
+					"de": "Ein Einzelstand kostet 180 Euro, doch Neue „pagano la metà nel primo anno“, also 90 Euro."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-4",
+				"stem": "In quale caso un produttore perde il posto per la stagione successiva?",
+				"choices": [
+					"se manca per due volte a causa del maltempo",
+					"se comunica la sua assenza solo il giovedì prima",
+					"se per due volte non viene e non avverte"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Chi manca senza avvisare per due volte perde il posto.” Bad weather does not count, and Thursday is the deadline, so it is in time.",
+					"de": "„Chi manca senza avvisare per due volte perde il posto.“ Unwetter zählt nicht, und Donnerstag ist noch rechtzeitig."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-5",
+				"stem": "Che cosa chiede l'associazione a proposito dei prezzi?",
+				"choices": [
+					"di non abbassarli troppo per togliere clienti agli altri",
+					"di tenerli uguali per tutti i banchi del mercato",
+					"di fare uno sconto a chi porta una borsa da casa"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It does not fix prices but asks producers “di non vendere sotto il costo per fare concorrenza ai colleghi”. The bag discount is optional.",
+					"de": "Sie legt keine Preise fest, bittet aber, „di non vendere sotto il costo per fare concorrenza ai colleghi“. Der Taschenrabatt ist freiwillig."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "La portineria di quartiere: un vecchio mestiere con nuove idee\n\nUna volta, in molti palazzi italiani, c'era il portiere: sapeva chi entrava e chi usciva, ritirava la posta, teneva le chiavi di riserva e conosceva tutti per nome. Negli ultimi trent'anni questa figura è quasi sparita, soprattutto per i costi. Oggi però, in diverse città, sta tornando in una forma nuova: non più un portiere per ogni palazzo, ma una portineria per un intero quartiere.\n\nA Imola la prima ha aperto un anno e mezzo fa in un ex negozio di scarpe in via Appia. È aperta dal lunedì al sabato, dalle 8 alle 19, e offre servizi molto diversi. Si possono lasciare e ritirare pacchi, depositare le chiavi per un idraulico o per un ospite, chiedere informazioni su uffici e medici. Ma c'è anche una bacheca dove i residenti offrono e cercano aiuto: lezioni di matematica, una mano per un trasloco, qualcuno che porti a spasso il cane.\n\nDietro il banco c'è quasi sempre Loretta Callegaro, 47 anni, che prima lavorava in un'agenzia di viaggi. «Pensavo che la gente sarebbe venuta soprattutto per i pacchi», racconta. «E all'inizio è stato così. Poi hanno cominciato a fermarsi a fare due chiacchiere, a chiedermi consiglio, a presentarmi i vicini. Adesso so che la signora del terzo piano di via Cavour non sa usare il nuovo sito del Comune e che lo studente del palazzo accanto potrebbe aiutarla. Il mio lavoro è anche mettere in contatto le persone.»\n\nIl progetto è finanziato in parte dal Comune e in parte da una cooperativa sociale, che ne è responsabile. I servizi di base sono gratuiti; alcuni, come la consegna della spesa a domicilio, costano pochi euro. Vasco Zanella, coordinatore della cooperativa, spiega che l'obiettivo non è sostituire i servizi pubblici: «Non facciamo il lavoro degli assistenti sociali né dei vigili. Siamo un punto di riferimento, un luogo dove chi si sente solo o non sa a chi rivolgersi trova una persona disponibile.»\n\nSecondo un primo studio dell'università di Bologna, i risultati sono incoraggianti: nel quartiere sono aumentati i contatti tra vicini e gli anziani dicono di sentirsi più sicuri. Restano però alcune incertezze. Il finanziamento del Comune è garantito solo per altri due anni, e non è chiaro che cosa succederà dopo. Alcuni residenti, inoltre, si sono chiesti se sia giusto che una persona conosca così tante informazioni private sul quartiere. La cooperativa ha risposto preparando regole precise sulla riservatezza, che ogni operatore deve firmare.\n\nLoretta non sembra preoccupata. «La fiducia non si costruisce con un contratto», dice. «Si costruisce giorno dopo giorno, salutando la gente per nome.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0014-1",
+				"stem": "Che cosa cambia rispetto ai portieri di una volta?",
+				"choices": [
+					"Il portiere abita nello stesso palazzo in cui lavora.",
+					"Il servizio si occupa soltanto di posta e di pacchi.",
+					"Un unico servizio è a disposizione di molte strade insieme."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Today there is “non più un portiere per ogni palazzo, ma una portineria per un intero quartiere”.",
+					"de": "Heute gibt es „non più un portiere per ogni palazzo, ma una portineria per un intero quartiere“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-2",
+				"stem": "Che cosa ha capito Loretta dopo i primi tempi?",
+				"choices": [
+					"La gente veniva quasi solo per ritirare i pacchi.",
+					"La gente cercava anche compagnia e consigli.",
+					"La gente voleva imparare a usare il computer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At first people came for parcels; then “hanno cominciato a fermarsi a fare due chiacchiere, a chiedermi consiglio”.",
+					"de": "Anfangs kamen die Leute wegen der Pakete; dann „hanno cominciato a fermarsi a fare due chiacchiere, a chiedermi consiglio“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-3",
+				"stem": "Che cosa dice Vasco Zanella sul ruolo della portineria?",
+				"choices": [
+					"Non vuole prendere il posto dei servizi pubblici del Comune.",
+					"Non offre ai residenti nessun servizio a pagamento.",
+					"Non si occupa di chi si sente solo nel quartiere."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says “Non facciamo il lavoro degli assistenti sociali né dei vigili”. Some services do cost a few euros, and lonely people are welcome.",
+					"de": "Er sagt „Non facciamo il lavoro degli assistenti sociali né dei vigili“. Manches kostet ein paar Euro, und Einsame sind willkommen."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-4",
+				"stem": "Che cosa preoccupa alcuni residenti?",
+				"choices": [
+					"che gli anziani del quartiere si sentano meno sicuri",
+					"che una sola persona sappia troppe cose della vita altrui",
+					"che il servizio costi troppo ai cittadini del quartiere"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some wondered whether it is right that one person knows “così tante informazioni private sul quartiere”. Older people actually feel safer.",
+					"de": "Einige fragten, ob eine Person „così tante informazioni private sul quartiere“ kennen sollte. Ältere fühlen sich sogar sicherer."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-5",
+				"stem": "Che cosa pensa Loretta della fiducia?",
+				"choices": [
+					"Dipende soprattutto dalle regole che gli operatori firmano.",
+					"Serve prima di tutto per ottenere nuovi finanziamenti.",
+					"Nasce dal contatto con le persone, giorno dopo giorno."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“La fiducia non si costruisce con un contratto”: it grows by greeting people by name every day.",
+					"de": "„La fiducia non si costruisce con un contratto“: Sie wächst, indem man die Leute täglich mit Namen grüßt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "La voce dietro lo schermo\n\nIntervista a Gao Wenjun, 31 anni, nato a Taranto da genitori arrivati dalla provincia dello Zhejiang. Da otto anni fa il doppiatore a Roma: presta la voce a personaggi di serie televisive, film d'animazione e videogiochi.\n\nCome si diventa doppiatori?\nNon esiste una strada unica. Io ho frequentato una scuola di recitazione a Taranto, poi un corso di doppiaggio a Roma che durava due anni. Ma il corso non basta: bisogna passare molto tempo negli studi come «ascoltatore», cioè guardare lavorare i colleghi più esperti senza essere pagati. È una cosa che pochi raccontano. Io l'ho fatto per quasi un anno, mentre la sera lavoravo in un ristorante per pagare l'affitto.\n\nChe cosa si fa concretamente in sala?\nSi lavora a pezzi brevi, chiamati «anelli», di pochi secondi ciascuno. Il direttore di doppiaggio ti fa vedere la scena in lingua originale, poi la ripeti in italiano, cercando di far coincidere le parole con il movimento delle labbra dell'attore. Non sai quasi mai come finisce la storia: a volte doppi un personaggio per mesi senza aver visto un episodio completo.\n\nÈ più difficile la voce o la recitazione?\nLa recitazione, senza dubbio. Avere una bella voce aiuta, ma non è la cosa principale. Il doppiatore deve capire in pochi secondi che cosa prova il personaggio e rendere quell'emozione con il suo stesso ritmo. Se l'attore originale ride mentre parla, devi ridere anche tu, esattamente nello stesso momento.\n\nLe è mai capitato di non ottenere una parte per le sue origini?\nAll'inizio qualcuno mi chiamava solo per personaggi asiatici, spesso con battute piene di stereotipi. Ho detto di no a qualche lavoro, anche se mi serviva. Oggi le cose sono molto cambiate: doppio personaggi di ogni tipo, e nessuno si chiede più che aspetto ho. Del resto, il pubblico non mi vede: sente solo la mia voce, con il mio accento di Taranto, che però in sala devo nascondere.\n\nSi parla molto dell'intelligenza artificiale che potrebbe sostituire i doppiatori. È preoccupato?\nUn po', sì. Le voci create al computer sono già usate per alcuni documentari e pubblicità. Credo però che per i film e le serie il pubblico si accorga della differenza: una macchina può copiare una voce, ma non sa ancora decidere che una frase va detta con un filo di tristezza. Più che di sparire, temo che i compensi diventino più bassi.\n\nChe consiglio darebbe a chi vuole cominciare?\nDi andare a teatro il più possibile e di leggere ad alta voce ogni giorno. E di avere pazienza: i primi anni si guadagna poco e si lavora a orari strani. Ma quando senti la tua voce uscire da un personaggio che ami, ti ripaga di tutto."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0015-1",
+				"stem": "Che cosa racconta Gao della sua formazione?",
+				"choices": [
+					"Ha guardato a lungo i colleghi, lavorando gratis.",
+					"Ha imparato il mestiere lavorando la sera in uno studio.",
+					"Ha trovato lavoro subito dopo il corso di due anni."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For almost a year he watched experienced colleagues as an “ascoltatore”, “senza essere pagati”. In the evenings he worked in a restaurant.",
+					"de": "Fast ein Jahr sah er als „ascoltatore“ erfahrenen Kollegen zu, „senza essere pagati“. Abends arbeitete er im Restaurant."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-2",
+				"stem": "Che cosa succede spesso durante il lavoro in sala?",
+				"choices": [
+					"Il doppiatore registra un episodio intero senza fermarsi.",
+					"Il doppiatore può cambiare le battute che non gli piacciono.",
+					"Il doppiatore non conosce la storia completa del personaggio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Work is done in short pieces and “non sai quasi mai come finisce la storia”.",
+					"de": "Man arbeitet in kurzen Stücken, und „non sai quasi mai come finisce la storia“."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-3",
+				"stem": "Secondo Gao, che cosa conta di più per un doppiatore?",
+				"choices": [
+					"avere una voce bella e facile da riconoscere",
+					"conoscere bene la lingua originale del film",
+					"saper trasmettere subito i sentimenti del personaggio"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Acting matters more than the voice: you must grasp “in pochi secondi che cosa prova il personaggio” and render it.",
+					"de": "Schauspiel zählt mehr als die Stimme: Man muss „in pochi secondi che cosa prova il personaggio“ erfassen und wiedergeben."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-4",
+				"stem": "Che cosa dice Gao dei suoi primi anni di lavoro?",
+				"choices": [
+					"Non riusciva a nascondere l'accento della sua città.",
+					"Ha rifiutato alcuni ruoli che rappresentavano male gli asiatici.",
+					"Gli offrivano soprattutto lavori per documentari e pubblicità."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He was offered Asian roles full of stereotypes and “ho detto di no a qualche lavoro, anche se mi serviva”.",
+					"de": "Man bot ihm klischeehafte asiatische Rollen an, und „ho detto di no a qualche lavoro, anche se mi serviva“."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-5",
+				"stem": "Che cosa teme Gao a causa dell'intelligenza artificiale?",
+				"choices": [
+					"di guadagnare meno, più che di perdere il lavoro",
+					"che il pubblico non noti più nessuna differenza tra le voci",
+					"che tutti i film vengano doppiati al computer"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Più che di sparire, temo che i compensi diventino più bassi.” He believes audiences still notice the difference.",
+					"de": "„Più che di sparire, temo che i compensi diventino più bassi.“ Er glaubt, das Publikum merke den Unterschied noch."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Albana – Perché scrivo ancora lettere a mano\n\nLo confesso: ogni mese spendo una piccola cifra in francobolli. Non per lavoro, ma per scrivere lettere a mano a cinque persone: mia nonna a Valona, due amiche dell'università, un ex collega che si è trasferito in Canada e una signora di Senigallia, la mia città, che ho conosciuto in treno quattro anni fa. Quando lo racconto, la reazione è quasi sempre la stessa: «Ma perché, se esistono i messaggi sul telefono?» Provo a rispondere qui.\n\nPrima di tutto, non sono contraria ai messaggi. Li uso tutto il giorno, come chiunque, e senza di loro sarebbe molto più difficile organizzare la vita. Il problema, secondo me, è che i messaggi si mescolano tutti: quello della persona che ami arriva tra la pubblicità del supermercato e la chat del condominio. Una lettera, invece, arriva da sola. Ha un peso, una calligrafia, a volte perfino un odore. Non la leggi in fretta mentre aspetti l'autobus: la apri quando hai tempo, ti siedi, la rileggi.\n\nIn secondo luogo, scrivere a mano mi obbliga a pensare. Sulla tastiera cancello e riscrivo cento volte; con la penna devo decidere prima che cosa voglio dire. Le mie lettere sono piene di cancellature, è vero, ma sono più sincere dei miei messaggi. Nei messaggi rispondo; nelle lettere racconto.\n\nC'è poi la questione del tempo. Tra una lettera e la risposta passano due o tre settimane. Molti lo considerano un difetto; per me è il contrario. Quell'attesa mi costringe a scegliere che cosa vale davvero la pena raccontare. Nessuno mi scrive per dire che ha perso l'autobus o che fuori piove. Quando la nonna mi risponde, mi parla del suo orto, dei libri che legge, di ricordi che al telefono non mi aveva mai raccontato.\n\nNon pretendo che tutti tornino alla carta. Capisco che per molti sia un'abitudine scomoda, e che per chi ha poco tempo sia quasi impossibile. Però inviterei chiunque a provare almeno una volta: scegliete una persona importante e scrivetele una lettera, senza un motivo preciso. Non aspettatevi una risposta veloce, anzi, non aspettatevela affatto.\n\nQualche settimana fa la signora conosciuta in treno mi ha mandato, insieme alla sua lettera, la fotografia di una scatola. Dentro c'erano tutte le lettere che le ho scritto in questi anni. «Le tengo qui», mi ha scritto, «perché i messaggi sul telefono prima o poi si perdono. Queste no.» Credo che non ci sia una risposta migliore alla domanda «perché?»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0016-1",
+				"stem": "A chi scrive Albana le sue lettere?",
+				"choices": [
+					"soprattutto a ex colleghi che oggi vivono e lavorano all'estero",
+					"ad alcune persone care, tra cui una conosciuta in viaggio",
+					"soltanto a parenti che abitano ancora in Albania"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes to her grandmother, two friends, a former colleague and a woman “che ho conosciuto in treno”.",
+					"de": "Sie schreibt ihrer Großmutter, zwei Freundinnen, einem Ex-Kollegen und einer Frau, „che ho conosciuto in treno“."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-2",
+				"stem": "Secondo Albana, qual è il problema dei messaggi?",
+				"choices": [
+					"Quelli importanti si perdono in mezzo a tutti gli altri.",
+					"Rendono molto più complicato organizzare la giornata.",
+					"Si leggono solo mentre si aspetta qualcosa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A message from someone you love arrives “tra la pubblicità del supermercato e la chat del condominio”. She says messages make life easier to organise.",
+					"de": "Die Nachricht eines geliebten Menschen kommt „tra la pubblicità del supermercato e la chat del condominio“. Organisieren erleichtern sie sogar."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-3",
+				"stem": "Che cosa cambia, per Albana, quando scrive con la penna?",
+				"choices": [
+					"Deve riflettere meglio prima di scrivere.",
+					"Fa molti meno errori di quando scrive sulla tastiera.",
+					"Scrive frasi più corte e più semplici."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a pen “devo decidere prima che cosa voglio dire”. Her letters are actually full of crossings-out.",
+					"de": "Mit dem Stift „devo decidere prima che cosa voglio dire“. Ihre Briefe sind sogar voller Streichungen."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-4",
+				"stem": "Che cosa pensa Albana dell'attesa tra una lettera e la risposta?",
+				"choices": [
+					"È il motivo per cui molti hanno smesso di scrivere.",
+					"È troppo lunga per parlare di cose importanti.",
+					"È utile, perché si racconta solo ciò che conta."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many see it as a flaw, “per me è il contrario”: waiting makes her choose what is really worth telling.",
+					"de": "Viele sehen darin einen Nachteil, „per me è il contrario“: Das Warten lässt sie wählen, was wirklich zählt."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-5",
+				"stem": "Che cosa ha fatto la signora conosciuta in treno?",
+				"choices": [
+					"Le ha regalato una scatola per tenere le lettere.",
+					"Le ha detto che tiene tutte le sue lettere.",
+					"Le ha chiesto di scriverle anche sul telefono."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She sent a photo of a box holding all of Albana's letters: “Le tengo qui.” The box itself was not a gift.",
+					"de": "Sie schickte ein Foto einer Schachtel mit allen Briefen: „Le tengo qui.“ Die Schachtel war kein Geschenk."
+				}
+			}
+		]
+	}
+]

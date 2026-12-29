@@ -137,3 +137,9 @@ placed, 0 unplaced.
     staff switching to *tu* [one line each where they fit].
   - Culture: fado etiquette, the *santos populares*, regional food (francesinha, bifana, prego, caldo verde) [for the
     planned culture course, not this one].
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-travel.md` in the project files).
+
+0 blocking, 9 minor fixed: the Entry/Exit System covers visitors from outside the EU *and the Schengen area* (the Swiss are exempt); a *meia de leite* is half coffee, half milk in a cup, not a *galão* in a cup; a hotel answers the phone with its name (*Hotel do Rio, bom dia*), not *Estou?*; Lukas now says *tenho de pagar mais uma noite* (he has not paid yet); English and German lines made more natural.

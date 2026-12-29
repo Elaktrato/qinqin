@@ -145,7 +145,7 @@
         "the marks are in dictionaries and in this app, never in normal writing"
       ],
       "body": [
-        "Every Lithuanian word of more than one syllable has one stressed syllable, said louder and longer than the others, but ordinary spelling does not show which one it is. The stress is free: it can fall on the first syllable, as in vyras (man), on the last, as in ranka (hand), or in the middle of a longer word. It is also mobile, which means that one word can move it between its forms. Vaikas (child) is stressed on its first syllable, but the plural vaikai (children) is stressed on the last. Many nouns and verbs behave like this, so the stress of one form does not tell you the stress of the others.",
+        "Every Lithuanian word of more than one syllable has one stressed syllable, said more strongly than the others, but ordinary spelling does not show which one it is. The stress is free: it can fall on the first syllable, as in vyras (man), on the last, as in ranka (hand), or in the middle of a longer word. It is also mobile, which means that one word can move it between its forms. Vaikas (child) is stressed on its first syllable, but the plural vaikai (children) is stressed on the last. Many nouns and verbs behave like this, so the stress of one form does not tell you the stress of the others.",
         "Because ordinary text shows none of this, dictionaries, textbooks and this app mark the stress with three accent signs. The acute stands on a long stressed vowel or diphthong: výras (man). The grave stands on a short stressed vowel: rankà (hand), knygà (book), žmogùs (person). The tilde also marks a long stressed syllable, as in vaĩkas (child) and namõ (home, towards home), and when a vowel is followed by l, m, n or r in the same syllable, the tilde can sit on that consonant: vil̃kas (wolf). In the plural the stress of vaĩkas moves to the end: vaikaĩ (children).",
         "The acute and the tilde both tell you to stress and lengthen the syllable. The difference between them is one of pitch: with the acute the voice starts high and falls, with the tilde it rises. Linguists care about this, and it explains some changes in endings, but a learner is understood perfectly well without it. What matters is to stress the right syllable and to keep long vowels long and short vowels short. When you learn a new word, look where the mark stands and say the word aloud a few times with that stress.",
         "The marks are never written in normal Lithuanian: not in books, newspapers, signs or messages, so do not add them when you write. In this app the sentences are written the normal way, and the app draws the accent marks over the words for you, taken from its dictionaries. Use them as a reading aid, not as part of the spelling."
@@ -164,12 +164,12 @@
         },
         {
           "id": "sounds-accents-2",
-          "text": "Man skauda ranką.",
-          "translation": "My hand hurts.",
-          "focus": "ranką",
+          "text": "Mano ranka šalta.",
+          "translation": "My hand is cold.",
+          "focus": "ranka",
           "distractors": [
-            "rankai",
-            "rankomis"
+            "ranką",
+            "rankos"
           ],
           "noOrder": true
         },
@@ -3009,7 +3009,7 @@
       "body": [
         "Many Lithuanian verbs have a reflexive form that ends in -tis instead of -ti. The reflexive ending often means oneself: prausti (to wash someone) and praustis (to wash oneself), rengti (to dress someone) and rengtis (to get dressed). Many everyday verbs exist only or mainly in this form, and English has no oneself in them: mokytis (to learn, to study), keltis (to get up), juoktis (to laugh), jaustis (to feel), vadintis (to be called).",
         "In the present the reflexive ending is added after the normal ending. Take praustis, whose plain verb prausti has the present prausia: aš prausiuosi (I wash), tu prausiesi (you wash), jis prausiasi (he washes), mes prausiamės (we wash), jūs prausiatės (you wash), jie prausiasi (they wash). The rule is: -iu becomes -iuosi, -i becomes -iesi, the third person adds -si, and -me and -te become -mės and -tės. After -au and -ai only -si is added, so mokytis, present mokosi, gives mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, and keltis gives keliuosi, keliesi, keliasi.",
-        "The reflexive particle moves when something comes before the verb. With ne, si goes between ne and the verb, and the end of the verb loses it: mokosi (studies) but nesimoko (does not study), keliuosi (I get up) but nesikeliu (I do not get up). The same happens with a prefix: rengiasi (gets dressed) but apsirengia (gets dressed, gets ready), from apsirengti. So si stands either after the prefix or at the very end, never in both places.",
+        "The reflexive particle moves when something comes before the verb. With ne, si goes between ne and the verb, and the end of the verb loses it: mokosi (studies) but nesimoko (does not study), keliuosi (I get up) but nesikeliu (I do not get up). The same happens with a prefix: rengiasi (gets dressed) but apsirengia (gets dressed, puts on all one's clothes), from apsirengti. So si stands either after the prefix or at the very end, never in both places.",
         "Some reflexive verbs take something other than an accusative object. Mokytis takes the genitive for what you learn: Mokausi lietuvių kalbos (I am learning Lithuanian). Vadintis takes the name in the nominative: Kaip vadinasi ši gatvė? (what is this street called?). Praustis already contains the oneself, so when you wash someone else you use the plain verb with an accusative object: Mama prausia vaiką (Mum is washing the child). Learn reflexive verbs with their three main forms, as dictionaries list them: mokytis, mokosi, mokėsi."
       ],
       "examples": [
@@ -3568,7 +3568,7 @@
       "summary": "To say whose something is, or what it belongs to, put the owner in the genitive in front of the noun: brolio knyga (my brother's book), Lietuvos sostinė (the capital of Lithuania). The question is kieno? (whose).",
       "pattern": [
         "owner in the genitive + noun: brolio knyga, mamos rankinė",
-        "-as → -o, -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+        "-as → -o, masculine -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
         "Kieno tai knyga? Petro."
       ],
       "body": [
@@ -3815,7 +3815,7 @@
         "uncountable: daug laiko, šiek tiek cukraus"
       ],
       "body": [
-        "The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
+        "The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Most nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių; a few feminine -is nouns do not, such as naktis (night), naktų. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
         "Words of amount take the genitive: daug (a lot of, many, much), mažai (little, few), nedaug (not many), kiek (how many, how much), keletas (a few, several), šiek tiek (a little), dauguma (most). With a countable noun the genitive is plural: daug vaikų (many children), mažai pinigų (little money), Kiek knygų perskaitei? (How many books have you read?), keletas žodžių (a few words). The amount word itself does not change, and the verb with keletas or daug as subject is in the third person, which is the same form for singular and plural anyway: Parke auga keletas medžių (A few trees grow in the park).",
         "A noun that you cannot count, such as laikas (time), cukrus (sugar), vanduo (water) or pienas (milk), stays in the genitive singular: daug laiko (a lot of time), šiek tiek cukraus (a little sugar), mažai pieno (not much milk). English makes the same split with many and much, so if you would say much in English, the Lithuanian noun is usually singular.",
         "Do not confuse keletas with keli and kelios, which also mean a few or several. Keletas is a noun and takes the genitive plural, but keli (masculine) and kelios (feminine) are adjective-like and agree with their noun in case: keli vaikai (a few children), Turiu kelis klausimus (I have a few questions), kelios knygos. Both are common and mean nearly the same."
@@ -3937,7 +3937,7 @@
         "20, 30, 100, 1000: trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
       ],
       "body": [
-        "The tens are built from the units with -asdešimt: trisdešimt (30), keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) is the odd one out. Then come šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) and milijonas (a million). A compound number is said in order, largest part first, with no and: šimtas dvidešimt trys (123).",
+        "The tens from 40 to 90 are built from the units with -asdešimt: keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) and trisdešimt (30) are shorter and have no -as-. Then come šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) and milijonas (a million). A compound number is said in order, largest part first, with no and: šimtas dvidešimt trys (123).",
         "The rule for the noun is simple: look only at the last word of the number. If it is vienas or viena (one), the noun is singular, even in 21 or 101: dvidešimt vienas studentas (21 students), šimtas viena knyga (101 books). If it is 2 to 9, the noun is plural and agrees with the number as it did below ten: dvidešimt du broliai (22 brothers), trisdešimt penkios knygos (35 books), dvidešimt keturi mokiniai (24 pupils). If the number ends in 10 to 19 or a round ten, the noun is in the genitive plural: dvidešimt kėdžių (20 chairs), trisdešimt šeimų (30 families), šimtas penkiolika eurų (115 euros).",
         "Šimtas, tūkstantis and milijonas are really nouns, so the thing counted follows in the genitive plural: šimtas eurų (100 euros), tūkstantis darbuotojų (1000 employees). They also have their own plural, which agrees with the number in front of them: du šimtai (200), penki šimtai (500), trys tūkstančiai (3000), dešimt tūkstančių (10,000), and the counted noun is still in the genitive plural: du šimtai tūkstančių žmonių (200,000 people).",
         "When the whole phrase is the object of a verb, a number ending in 1 to 9 goes into the accusative with its noun, while the genitive after round numbers stays as it is. Bilietas kainuoja dvidešimt penkis eurus (The ticket costs 25 euros) has penkis eurus in the accusative, but Bilietas kainuoja dvidešimt eurų (20 euros) keeps eurų. Kainuoti (to cost) is followed by the accusative, so you will hear this every time you shop."
@@ -4405,7 +4405,7 @@
         "yra + nominative: Mano tėvas yra inžinierius."
       ],
       "body": [
-        "When you say what work someone does, Lithuanian uses dirbti (to work) with the job in the instrumental: Brolis dirba vairuotoju (My brother works as a driver), Vasarą dirbau padavėju (In the summer I worked as a waiter). English needs as; Lithuanian uses only the ending. The verb tapti (to become; tampa, tapo) always takes the instrumental too: Jis tapo direktoriumi (He became the director), Ji nori tapti aktore (She wants to become an actress). So do some verbs of choosing and naming, such as išrinkti (to elect): Jį išrinko seniūnu (They elected him class leader).",
+        "When you say what work someone does, Lithuanian uses dirbti (to work) with the job in the instrumental: Brolis dirba vairuotoju (My brother works as a driver), Vasarą dirbau padavėju (In the summer I worked as a waiter). English needs as; Lithuanian uses only the ending. The verb tapti (to become; tampa, tapo) always takes the instrumental too: Jis tapo direktoriumi (He became the director), Ji nori tapti aktore (She wants to become an actress). So do some verbs of choosing and naming, such as išrinkti (to elect): Jį išrinko klasės seniūnu (They elected him class leader).",
         "The endings are those of the instrumental lesson: -as becomes -u (padavėjas, padavėju), -ius becomes -iumi (direktorius, direktoriumi), -a stays -a (slaugytoja, nurse) and -ė becomes -e (aktorė, aktore). For a feminine job in -a the instrumental looks the same as the nominative, so Ji dirba mokytoja (She works as a teacher) does not look different, but it is the instrumental. The question word is kuo?: Kuo tu dirbi? (What do you do for a living?), Kuo nori būti? (What do you want to be?).",
         "With būti (to be) the choice is freer. In the present, to say what someone is, the usual and safest form is the nominative: Mano tėvas yra inžinierius (My father is an engineer), Ji yra gydytoja (She is a doctor). In the past, the future and after an infinitive, Lithuanians use both cases. The nominative simply states what someone is or was: Senelis buvo mokytojas (Grandad was a teacher). The instrumental presents it as a role held for a time or a goal: Kai užaugsiu, būsiu gydytoju (When I grow up, I'll be a doctor), Noriu būti lakūnu (I want to be a pilot). Both are correct; usage guides prefer the nominative for lasting qualities and the instrumental for a role or a temporary state.",
         "A practical rule for a learner: after dirbti and tapti, always the instrumental; after yra and esu, the nominative; in the other forms of būti, either, with the instrumental sounding more like a role. Do not put a job after dirbti in the nominative or the accusative: dirba mokytojas or dirba mokytoją are both wrong."
@@ -4419,7 +4419,7 @@
           "distractors": [
             "vairuotoją",
             "vairuotojo",
-            "vairuotojui"
+            "vairuotojas"
           ],
           "noOrder": true
         },
@@ -4430,8 +4430,8 @@
           "focus": "slaugytoja",
           "distractors": [
             "slaugytoją",
-            "slaugytojos",
-            "slaugytojai"
+            "slaugytojas",
+            "slaugytojoje"
           ],
           "noOrder": true
         },
@@ -4467,7 +4467,7 @@
           "distractors": [
             "padavėją",
             "padavėjas",
-            "padavėjo"
+            "padavėje"
           ],
           "noOrder": true
         },
@@ -4906,7 +4906,7 @@
           "distractors": [
             "broliai",
             "broliams",
-            "brolių"
+            "broliais"
           ],
           "noOrder": true
         },
@@ -5125,9 +5125,9 @@
           "translation": "Go home, it's late.",
           "focus": "Eik",
           "distractors": [
-            "Ėjai",
-            "Ėjote",
-            "Ėjo"
+            "Eitk",
+            "Eikis",
+            "Eitas"
           ],
           "noOrder": true
         },
@@ -6053,7 +6053,7 @@
       "id": "a2-relative",
       "level": "a2",
       "title": "Relative clauses: kuris, kuri",
-      "summary": "Kuris (masculine) and kuri (feminine) mean who, which or that: Žmogus, kuris dirba... Its gender and number come from the noun, its case from its job in the clause: knyga, kurią skaitau. After viskas and tai, use kas or ką. A comma always comes before kuris.",
+      "summary": "Kuris (masculine) and kuri (feminine) mean who, which or that: Žmogus, kuris dirba... Its gender and number come from the noun, its case from its job in the clause: knyga, kurią skaitau. After viskas and tai, use kas or ką. A comma always comes before the kuris clause.",
       "pattern": [
         "Žmogus, kuris dirba čia... · Knyga, kurią skaitau, ...",
         "kuris, kurio, kuriam, kurį, kuriuo, kuriame · kuri, kurios, kuriai, kurią, kuria, kurioje",
@@ -6062,7 +6062,7 @@
       "body": [
         "To join a description to a noun, as in the man who works here, Lithuanian uses kuris (which, who). It has gender and number like an adjective: kuris for a masculine noun, kuri for a feminine one, kurie and kurios in the plural. Unlike English, it is used for people and things alike: žmogus, kuris dirba šalia manęs (the man who works next to me), knyga, kuri guli ant stalo (the book that is lying on the table). It can never be left out, as that often is in English: the book I'm reading must be knyga, kurią skaitau.",
         "The hard part is the case. Kuris takes its gender and number from the noun it refers to, but its case from its job inside its own clause. In knyga, kurią skaitau (the book I'm reading), knyga is feminine, and the book is the object of skaitau, so kuri goes into the accusative: kurią. In draugas, kuriam galiu paskambinti (a friend I can phone), paskambinti needs a dative, so kuriam. After a preposition, it takes that preposition's case: mergina, su kuria kalbėjai (the girl you were talking to), miestas, kuriame gyvenu (the town I live in). The singular forms are kuris, kurio, kuriam, kurį, kuriuo, kuriame (masculine) and kuri, kurios, kuriai, kurią, kuria, kurioje (feminine). In the plural: kurie, kurių, kuriems, kuriuos, kuriais, kuriuose; kurios, kurių, kurioms, kurias, kuriomis, kuriose.",
-        "Lithuanian punctuation is strict here: a comma always comes before kuris, and another one after the clause if the sentence goes on: Knyga, kurią skaitau, labai įdomi (the book I'm reading is very interesting). There is no difference between defining and non-defining clauses as in English; the commas are always there.",
+        "Lithuanian punctuation is strict here: a comma always comes before the kuris clause (before kuris itself, or before its preposition, as in mergina, su kuria kalbėjai), and another one after the clause if the sentence goes on: Knyga, kurią skaitau, labai įdomi (the book I'm reading is very interesting). There is no difference between defining and non-defining clauses as in English; the commas are always there.",
         "After words like viskas (everything) and tai (that, what), the relative word is kas (what, who) instead of kuris, again in the case of its job: Viskas, ką sakai, yra tiesa (everything you say is true; ką is the object of sakai), Tai, kas atsitiko, mus nustebino (what happened surprised us; kas is the subject). After tas (the one) both are used: tas, kas and tas, kuris. In speech you may hear kas used instead of kuris after an ordinary noun, as in žmogus, kas dirba, but this is not standard; use kuris."
       ],
       "examples": [
@@ -6419,7 +6419,7 @@
         "Most Lithuanian nouns keep the same stem in every case, but a small group of very common ones adds something after the nominative singular. Two are feminine family words. Sesuo (sister) has the stem seser-: sesers (of a sister), seseriai, seserį, seserimi, seseryje, plural seserys, seserų. Duktė (daughter) has the stem dukter-: dukters, dukteriai, dukterį, dukterimi, dukteryje, plural dukterys, dukterų. So Tai mano sesers vyras means that's my sister's husband. In everyday speech you will also hear dukra, a regular -a noun with the same meaning (dukros, dukrai, dukrą); both words are standard.",
         "The masculine nouns in -uo add -en-: akmuo (stone) gives akmens, akmeniui, akmenį, akmeniu, akmenyje, plural akmenys, akmenų. Three everyday words follow the same pattern: vanduo (water) with vandens, vandenį; ruduo (autumn) with rudens, rudenį (also in autumn); and šuo (dog), shorter, with šuns, šuniui, šunį, šunimi, plural šunys, šunų. Mėnuo (month) is different again: its other forms come from mėnes-, and it declines like brolis: mėnesio, mėnesiui, mėnesį, mėnesiu, mėnesyje, plural mėnesiai, mėnesių. Do not confuse it with mėnulis (the moon).",
         "Žmogus (person, human being, man) is regular in the singular, like sūnus: žmogaus, žmogui, žmogų, žmogumi, žmoguje. Its plural, however, is a different word, žmonės (people), which declines like a feminine -ė noun but stays masculine: žmonių, žmonėms, žmones, žmonėmis, žmonėse. Gatvėje buvo daug žmonių means there were many people in the street, and Šie žmonės man padėjo means these people helped me. Be careful not to say žmonų: that is the genitive plural of žmona (wife).",
-        "The good news is that most endings after the long stem are ones you know: sesuo, duktė, akmuo, vanduo and šuo mostly take the endings of naktis (night), so seserį and akmenį go like naktį, and seserų and akmenų like naktų, while mėnuo takes those of brolis. Only the genitive singular in -s, as in sesers and akmens, is their own. Once you remember the long stem, from the genitive in the dictionary, the rest follows. Dictionaries list it right after the headword: sesuo, sesers; akmuo, akmens."
+        "The good news is that most endings after the long stem are ones you know: sesuo, duktė, akmuo, vanduo and šuo mostly take the endings of naktis (night), so seserį and akmenį go like naktį, and seserų and akmenų like naktų, while mėnuo takes those of brolis. Their own are the genitive singular in -s, as in sesers and akmens, and, in the masculine ones, a few masculine endings such as akmeniui and šuniui. Once you remember the long stem, from the genitive in the dictionary, the rest follows. Dictionaries list it right after the headword: sesuo, sesers; akmuo, akmens."
       ],
       "examples": [
         {
@@ -7365,7 +7365,7 @@
         "English says 'I want you to come', with an object and an infinitive. Lithuanian cannot do that. It needs a clause with kad (that), and the verb in that clause goes into the conditional: Noriu, kad tu ateitum į mano gimtadienį (I want you to come to my birthday party). Ateitum is the conditional of ateiti (to come), 'you would come'. The same pattern follows every verb of wishing, asking and needing: prašyti (to ask): Mama prašo, kad vaikai grįžtų namo iki devynių (Mum asks the children to be home by nine); reikia (it is necessary) and svarbu (it is important): Svarbu, kad visi suprastų (It is important that everyone understands). A comma always comes before kad.",
         "The conditional after kad also passes on a request or an order. Pasakyk jam, kad man paskambintų (Tell him to call me) reports the command Paskambink man! (Call me!). Compare Pasakyk jam, kad aš paskambinau (Tell him that I called), a plain statement with the past tense. A wish on its own can start with kad tik (if only, let's hope): Kad tik rytoj nelytų! (I do hope it doesn't rain tomorrow!)",
         "Kad with the conditional also expresses purpose, 'so that, in order to': Kalbėk lėčiau, kad visi suprastų (Speak more slowly so that everyone understands). Even when the subject is the same, kad plus the conditional is correct: Atėjau, kad padėčiau tau (I came to help you). After verbs of motion, Lithuanian also uses a plain infinitive for purpose, which is shorter and very common: Atėjau tau padėti. Einu pirkti duonos (I'm going to buy bread).",
-        "When the person who wants and the person who acts are the same, there is no kad at all, just the infinitive, as in English: Jis nori išmokti vairuoti (He wants to learn to drive). Only a second person needs the kad clause: Jis nori, kad sūnus išmoktų vairuoti (He wants his son to learn to drive). And after verbs of saying and knowing, kad means a plain 'that' and takes the normal tenses: Žinau, kad tu ateisi (I know that you will come). Reported speech has a lesson of its own."
+        "When the person who wants and the person who acts are the same, there is no kad at all, just the infinitive, as in English: Jis nori išmokti vairuoti (He wants to learn to drive). Only when someone else is to act do you need the kad clause: Jis nori, kad sūnus išmoktų vairuoti (He wants his son to learn to drive). And after verbs of saying and knowing, kad means a plain 'that' and takes the normal tenses: Žinau, kad tu ateisi (I know that you will come). Reported speech has a lesson of its own."
       ],
       "examples": [
         {
@@ -7576,7 +7576,7 @@
       ],
       "body": [
         "An indirect question is a question inside another sentence: 'I don't know if he'll come', 'Ask where he lives'. In Lithuanian, a yes-no question becomes a clause with ar, the same word that starts a direct yes-no question: Ar jis ateis? (Will he come?) becomes Nežinau, ar jis ateis (I don't know if he will come). English uses 'if' here, but Lithuanian never uses jei (if) for this: jei is only for conditions. Common verbs before an indirect question are žinoti (to know), klausti and paklausti (to ask), nesuprasti (not to understand), pasakyti (to tell), įdomu (I wonder, literally 'it is interesting').",
-        "Other questions keep their question word: kas (who, what), kur (where), kada (when), kodėl (why), kaip (how), kiek (how much, how many), kuris (which). Paklausk, kur jis gyvena (Ask where he lives). Jis paklausė, kada prasideda filmas (He asked when the film starts). Use kada, not kai, for 'when' in a question: kai is the 'when' of time clauses (Kai grįšiu, paskambinsiu, When I get back, I'll call). Kas changes its case to fit its own clause: Nesuprantu, ką tu nori pasakyti (I don't understand what you mean), with the accusative ką as the object of pasakyti (to say).",
+        "Other questions keep their question word: kas (who, what), kur (where), kada (when), kodėl (why), kaip (how), kiek (how much, how many), kuris (which). Paklausk, kur jis gyvena (Ask where he lives). Jis paklausė, kada prasideda filmas (He asked when the film started). Use kada, not kai, for 'when' in a question: kai is the 'when' of time clauses (Kai grįšiu, paskambinsiu, When I get back, I'll call). Kas changes its case to fit its own clause: Nesuprantu, ką tu nori pasakyti (I don't understand what you mean), with the accusative ką as the object of pasakyti (to say).",
         "Three things are simpler than in English. The tense is not shifted back: Jis paklausė, kada prasideda filmas means 'He asked when the film started', with the present prasideda, as in the lesson on reported speech. The word order is the same as in a direct question or a statement, so you never need to rearrange anything. And a question word can be followed directly by an infinitive: Nežinau, ką jam padovanoti (I don't know what to give him), Nežinau, kur eiti (I don't know where to go).",
         "A comma always separates the indirect question from the main clause. The sentence ends with a full stop, unless the main clause itself is a question: Ar žinai, kiek kainuoja bilietas? (Do you know how much the ticket costs?) Compare the condition, where jei is right: Jei jis paskambins, pasakyk, kad manęs nėra (If he calls, say I'm not here)."
       ],
@@ -7637,7 +7637,7 @@
           "distractors": [
             "kai",
             "ką",
-            "kam"
+            "kas"
           ],
           "noOrder": true
         },
@@ -9587,7 +9587,7 @@
         "dar ne- = not yet; jau nebe- = no longer"
       ],
       "body": [
-        "juk (after all, you know, but) reminds the listener of something they know or should know, and usually comes first: Juk sakiau! (I told you so!), Juk šiandien sekmadienis (but it is Sunday today, you know), Juk tu žinai, kad aš negaliu (you know I can't). gi adds insistence or impatience and follows the word it stresses: Ateik gi! (do come!), Kur gi tu buvai? (where on earth were you?). A few words with gi are written as one word: argi, negi, nejaugi (really? surely not?): Argi tu nežinojai? (didn't you really know?).",
+        "juk (after all, you know, but) reminds the listener of something they know or should know, and usually comes first: Juk sakiau! (I told you so!), Juk šiandien sekmadienis (but it is Sunday today, you know), Juk tu žinai, kad aš negaliu (you know I can't). gi adds insistence or impatience and follows the word it stresses: Ateik gi! (do come!), Kur gi tu buvai? (where on earth were you?). A few words with gi are written as one word: argi, negi, nejaugi (really? surely not?): Argi tu nežinojai? (did you really not know?).",
         "net (even) and tik (only) stand right before the word they focus on, so moving them changes the meaning: Net vaikai tai žino (even children know that), Jis net nepaskambino (he did not even call), Tik Jonas atėjo laiku (only Jonas came on time), Liko tik dvi minutės (there are only two minutes left). For just in the sense of a moment ago, say ką tik: Jonas ką tik atėjo (Jonas has just come).",
         "dar means still, yet and more: Jis dar miega (he is still asleep), Dar kavos? (more coffee?), dar kartą (once more). With ne- it means not yet: Dar nebaigiau (I have not finished yet). jau means already: Jau baigiau (I have already finished). For no longer, not any more, Lithuanian uses the prefix nebe- on the verb, usually with jau: Aš ten jau nebedirbu (I no longer work there). So dar ne- and jau nebe- are opposites, which English speakers easily mix up.",
         "Particles such as juk, gi, net, tik, dar and jau are not set off with commas: Juk sakiau, with no comma after Juk. The exception is na (well), which usually takes a comma: Na, gerai (well, all right). They are short and mostly unstressed, so they are easy to miss when listening, yet they carry the speaker's attitude. Others you will hear often are gal (maybe), vos (hardly, barely), lyg (as if) and na (well)."
@@ -9680,7 +9680,7 @@
         {
           "id": "b1-particles-8",
           "text": "Argi tu nežinojai?",
-          "translation": "Didn't you really know?",
+          "translation": "Did you really not know?",
           "focus": "Argi",
           "distractors": [
             "Ar gi",
@@ -9936,7 +9936,7 @@
         "Object pronouns before the verb: Aš jį mačiau. Ji man padėjo."
       ],
       "body": [
-        "Case endings show the role of each word, so Lithuanian can move words around without losing who did what to whom: Šuo kandė katę and Katę kandė šuo both mean that the dog bit the cat, because šuo (dog) is in the nominative and katę (cat) in the accusative. The neutral order is the same as in English, subject, verb, object: Jonas skaito knygą (Jonas is reading a book). But the order is not random: it shows what the sentence is about and what is new.",
+        "Case endings show the role of each word, so Lithuanian can move words around without losing who did what to whom: Šuo kando katę and Katę kando šuo both mean that the dog bit the cat, because šuo (dog) is in the nominative and katę (cat) in the accusative. The neutral order is the same as in English, subject, verb, object: Jonas skaito knygą (Jonas is reading a book). But the order is not random: it shows what the sentence is about and what is new.",
         "The rule of thumb is that what is already known, the topic, comes first and the new, important information goes at the end. Vakar perskaičiau knygą (yesterday I read a book) answers what did you do yesterday? Knygą perskaičiau vakar (I read the book yesterday) answers when did you read the book?, and the book is already known. In the same way Į Vilnių atvažiavo prezidentas (the president has come to Vilnius) tells us who has come, while Prezidentas atvažiavo į Vilnių tells us where the president went. English does this with stress or a different construction; Lithuanian simply moves the word to the end.",
         "Unstressed object pronouns (mane, tave, jį, ją, man, tau, jam and so on) usually stand before the verb: Aš jį mačiau (I saw him), Ji man labai padėjo (she helped me a lot), Aš tave myliu (I love you). Putting the pronoun after the verb is also correct, but it stresses the pronoun: Aš mačiau jį, ne ją (I saw him, not her). Words of time and place often open the sentence and set the scene: Vakar, Šiandien, Lietuvoje.",
         "Some orders are fixed. Adjectives, possessives and nouns in the genitive come before their noun: gražus senas miestas (a beautiful old town), mano brolis (my brother), brolio namas (my brother's house); after the noun they sound poetic or marked. Prepositions stand before their noun, ne stands right before the word it negates, and question words and ar normally come first: Kur tu gyveni? In casual speech a known topic often goes in front of the question word: Tu kur gyveni? In a clause with kad, kuris or nes, that word comes first and the rest is free."
@@ -9944,7 +9944,7 @@
       "examples": [
         {
           "id": "b1-word-order-1",
-          "text": "Katę kandė šuo.",
+          "text": "Katę kando šuo.",
           "translation": "A dog bit the cat.",
           "focus": "šuo",
           "distractors": [

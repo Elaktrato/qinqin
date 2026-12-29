@@ -41,4 +41,12 @@ say so. The owner reviews and corrects it later, in use. Licence: CC BY-SA 4.0 (
   this project's tooling does not reach, so nothing was downloaded.
 - **Kyoto in depth.** The course is Osaka-centred with one Kyoto unit; a separate Kyoto course (京言葉, はる and
   やはる in depth, 花街言葉) or Kobe and Hyōgo notes could follow.
-- A short unit on the ないで / んと forms (行かんと, 〜せな) and on うち/うちら was not added, to keep units small.
+- A short unit on the ないで / んと forms (行かんと, 〜せな, 〜なあかん) and on うち/うちら was not added, to keep units small;
+  the ks-because text already uses 寝なあかん, which only its translation explains.
+
+## Second teacher review (2026-12-29)
+
+A fresh agent acting as a native-speaker teacher read every item again, as part of the second review of all
+Chinese, Japanese and Korean content; a second teacher then checked those fixes and went through the suggestions:
+3 fixes in round 1 and 5 suggestions applied in round 2. Every change and skipped suggestion is listed in [`ja/course-ja-kansai.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-kansai.md) and
+[`round2/ja/kansai-decks.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/round2/ja/kansai-decks.md). Still not reviewed by a person.

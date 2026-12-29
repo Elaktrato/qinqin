@@ -1266,13 +1266,13 @@
           },
           {
             "id": "a2-participles-3",
-            "text": "O jantar já está feito.",
-            "translation": "Das Abendessen ist schon fertig.",
-            "focus": "feito",
+            "text": "A cama está feita.",
+            "translation": "Das Bett ist gemacht.",
+            "focus": "feita",
             "distractors": [
               "fazido",
-              "feita",
-              "feitos"
+              "feito",
+              "feitas"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1872,8 +1872,8 @@
             "translation": "Ich an deiner Stelle würde zum Arzt gehen.",
             "focus": "ia",
             "distractors": [
-              "fui",
-              "vá",
+              "vais",
+              "foste",
               "ir"
             ],
             "noOrder": true,

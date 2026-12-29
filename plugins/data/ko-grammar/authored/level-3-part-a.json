@@ -340,7 +340,7 @@
     ],
     "body": [
      "Almost every stem in 르 behaves this way before -아/어 endings: 저는 그 사람을 몰라요 (I do not know that person), 노래를 불렀어요 (I sang a song), 지하철이 빨라요 (The subway is fast), 한국과 일본은 문화가 달라요. The vowel follows the usual rule: 몰라 (ㅗ before) but 불러 (ㅜ before).",
-     "Before endings that do not start with -아/어 nothing changes: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Three verbs, 따르다 (follow, pour), 치르다 (pay, hold) and 들르다 (drop by), are 으-drop verbs instead: 따라요, 치러요, 들러요."
+     "Before endings that do not start with -아/어 nothing changes: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. A few verbs, such as 따르다 (follow, pour), 치르다 (pay, hold) and 들르다 (drop by), are 으-drop verbs instead: 따라요, 치러요, 들러요."
     ],
     "examples": [
      {
@@ -837,7 +837,7 @@
       "focus": "만든",
       "distractors": [
        "만들은",
-       "만드는"
+       "만들는"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1054,7 +1054,7 @@
       "translation": "When I got home, it was raining.",
       "focus": "도착했을",
       "distractors": [
-       "도착할",
+       "도착하는",
        "도착한"
       ],
       "noOrder": true,
@@ -1359,7 +1359,7 @@
       "translation": "What are you doing?",
       "focus": "해",
       "distractors": [
-       "해요",
+       "하요",
        "합니다"
       ],
       "noOrder": true,
@@ -1376,7 +1376,7 @@
       "translation": "Did you eat?",
       "focus": "먹었어",
       "distractors": [
-       "먹었어요",
+       "먹았어",
        "먹었다요"
       ],
       "noOrder": true,

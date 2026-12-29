@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b1-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Studenti e anziani sotto lo stesso tetto: il progetto «Due chiavi» di Trento\n\nTrovare una stanza a Trento, per uno studente, non è facile: una singola costa in media 450 euro al mese, e spesso bisogna cercare per settimane. Nello stesso tempo, in città vivono migliaia di persone con più di 70 anni che abitano da sole in appartamenti grandi, con camere vuote da anni. Da questa osservazione, nel 2023, è nato il progetto «Due chiavi», organizzato da un'associazione di volontari insieme all'università.\n\nL'idea è semplice: l'anziano offre una camera, lo studente paga un affitto molto basso, 120 euro al mese per le spese di luce e gas, e in cambio passa del tempo con la persona che lo ospita. Non si tratta di fare l'infermiere o la badante: lo studente deve cenare a casa almeno tre sere alla settimana e rientrare entro le undici, salvo accordi diversi. Il resto si decide insieme.\n\nPrima di cominciare, l'associazione incontra tutti e due più volte. «Non mettiamo insieme le persone a caso», spiega la coordinatrice, Federica Moser. «Chiediamo le abitudini, gli orari, se uno fuma, se ama la musica alta. Una coppia che non funziona è una delusione per entrambi.» Ogni mese, poi, una volontaria passa a vedere come va.\n\nLuisa Pedrotti, 81 anni, ex maestra, ospita da un anno e mezzo Rahul Mehta, 24 anni, che studia ingegneria. «Da quando i miei figli si sono trasferiti all'estero, la casa era troppo silenziosa», racconta. «Adesso la sera c'è qualcuno con cui commentare il telegiornale.» Rahul ride: «Lei mi ha insegnato a fare i canederli, io le ho insegnato a fare le videochiamate con i nipoti in Canada.»\n\nNon sempre, però, va tutto bene. Su circa 90 coppie formate finora, una ventina si sono separate prima della fine dell'anno, di solito per differenze di orari o di carattere. In questi casi l'associazione cerca una nuova sistemazione per lo studente, che non resta mai senza casa.\n\nPer l'anno prossimo il progetto cerca soprattutto nuovi ospiti: le domande degli studenti sono il triplo delle camere disponibili. Chi ha una camera libera può telefonare all'associazione o passare allo sportello dell'università il martedì pomeriggio."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0001-1",
+				"stem": "Secondo il testo, il progetto è nato perché …",
+				"choices": [
+					"c'erano camere vuote e studenti senza stanza.",
+					"l'università voleva aprire una nuova residenza.",
+					"molti anziani soli chiedevano aiuto in casa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Rooms are hard and expensive for students to find, while many people over 70 live alone with rooms that have been empty for years.",
+					"de": "Studierende finden schwer und teuer ein Zimmer, während viele Menschen über 70 allein leben und seit Jahren leere Zimmer haben."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-2",
+				"stem": "Che cosa deve fare lo studente in cambio della camera?",
+				"choices": [
+					"Aiutare l'anziano a prendere le medicine.",
+					"Pagare l'affitto normale di una singola.",
+					"Cenare con chi lo ospita alcune sere."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The student pays only 120 euros and \"deve cenare a casa almeno tre sere alla settimana\". It is not a nursing job.",
+					"de": "Die Studierenden zahlen nur 120 Euro und „deve cenare a casa almeno tre sere alla settimana“. Pflegearbeit ist es nicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-3",
+				"stem": "Che cosa chiede l'associazione negli incontri prima di cominciare?",
+				"choices": [
+					"Quanto può pagare lo studente per la camera.",
+					"Come passano di solito la giornata tutti e due.",
+					"Quali materie studia lo studente all'università."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The association asks about the habits and daily hours of both people (\"le abitudini, gli orari, se uno fuma\"). The rent is always 120 euros.",
+					"de": "Der Verein fragt nach den Gewohnheiten und dem Tagesablauf beider Personen („le abitudini, gli orari, se uno fuma“). Die Miete beträgt immer 120 Euro."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-4",
+				"stem": "Che cosa racconta Luisa Pedrotti?",
+				"choices": [
+					"Prima la sua casa era troppo tranquilla.",
+					"Ha cominciato perché le servivano soldi.",
+					"Vorrebbe trasferirsi dai figli in Canada."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Since her children moved abroad \"la casa era troppo silenziosa\"; now she has company in the evening.",
+					"de": "Seit ihre Kinder ins Ausland gezogen sind, „la casa era troppo silenziosa“; jetzt hat sie abends Gesellschaft."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-5",
+				"stem": "Di che cosa ha bisogno adesso il progetto?",
+				"choices": [
+					"Di più studenti che vogliano partecipare.",
+					"Di volontari per le visite di ogni mese.",
+					"Di altre persone che offrano una stanza."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Student applications are three times the available rooms, so the project \"cerca soprattutto nuovi ospiti\".",
+					"de": "Es gibt dreimal so viele Bewerbungen von Studierenden wie Zimmer, deshalb „cerca soprattutto nuovi ospiti“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Una stagione a 2.300 metri\n\nIntervista a Sorin Matei, che con la compagna Chiara Vuillermoz gestisce il rifugio Lago Bianco, in Valle d'Aosta.\n\nSorin, come siete arrivati quassù?\nFino a quattro anni fa lavoravo in una banca a Milano e Chiara faceva la cuoca in un ristorante del centro. Ogni estate venivamo in montagna per una settimana e ogni volta tornare in città era più difficile. Quando abbiamo letto che il Comune cercava qualcuno per gestire il rifugio, abbiamo mandato la domanda quasi per scherzo. Ci hanno scelti, e a quel punto non potevamo più dire di no.\n\nCom'è una giornata tipica?\nMi alzo alle cinque, perché molti escursionisti partono presto e vogliono fare colazione. Poi si pulisce, si preparano i letti, si cucina per il pranzo. Il pomeriggio arrivano le persone che dormono qui: in tutto abbiamo 28 posti. La sera, dopo cena, finalmente mi siedo fuori a guardare le stelle.\n\nQual è la cosa più difficile?\nNon è la fatica, a quella ci si abitua. È che qui manca tutto quello che in città sembra normale. L'acqua calda è poca, la corrente viene dai pannelli solari e la spesa arriva una volta alla settimana con l'elicottero. Se il tempo è brutto, l'elicottero non vola e bisogna cambiare il menù.\n\nE gli ospiti? Si lamentano?\nAlcuni sì, soprattutto quelli che vengono per la prima volta. Pensano di trovare un albergo e chiedono la doccia lunga o il wifi. Io spiego che in un rifugio si divide tutto: la camera, il tavolo, perfino la conversazione. Di solito dopo una sera capiscono e se ne vanno contenti.\n\nIl rifugio è aperto tutto l'anno?\nNo, solo da metà giugno a metà settembre. D'inverno torniamo giù ad Aosta: io tengo i conti di alcune piccole ditte, Chiara insegna in una scuola di cucina.\n\nRifareste questa scelta?\nSenza dubbio. Guadagniamo meno di prima e lavoriamo di più, ma non ci siamo mai sentiti così bene. In città aspettavo sempre il fine settimana; quassù non guardo quasi mai il calendario."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0002-1",
+				"stem": "Come hanno ottenuto Sorin e Chiara il lavoro al rifugio?",
+				"choices": [
+					"Un amico del Comune li ha chiamati durante una vacanza.",
+					"Hanno risposto a un annuncio senza crederci molto.",
+					"Hanno lasciato la banca per comprare il rifugio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They read that the Comune was looking for someone and sent the application \"quasi per scherzo\", almost as a joke, and were chosen.",
+					"de": "Sie lasen, dass der Comune jemanden suchte, und schickten die Bewerbung „quasi per scherzo“, fast aus Spaß – und wurden ausgewählt."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-2",
+				"stem": "Perché a volte bisogna cambiare il menù?",
+				"choices": [
+					"Con il brutto tempo la spesa non può arrivare.",
+					"La corrente dei pannelli solari non basta per cucinare.",
+					"Molti escursionisti partono presto e non mangiano."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Food arrives by helicopter, and \"se il tempo è brutto, l'elicottero non vola\", so the planned food is missing.",
+					"de": "Die Lebensmittel kommen mit dem Hubschrauber, und „se il tempo è brutto, l'elicottero non vola“, also fehlt der geplante Einkauf."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-3",
+				"stem": "Secondo Sorin, perché alcuni ospiti si lamentano?",
+				"choices": [
+					"Non gli piace dormire in camere così piccole.",
+					"Arrivano al rifugio troppo tardi per la cena.",
+					"Si aspettano i servizi di un albergo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "First-time guests \"pensano di trovare un albergo\" and ask for long showers or wifi.",
+					"de": "Gäste, die zum ersten Mal kommen, „pensano di trovare un albergo“ und wollen lange duschen oder WLAN."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-4",
+				"stem": "Che cosa fa Sorin in inverno?",
+				"choices": [
+					"Insegna in una scuola di cucina ad Aosta.",
+					"Tiene la contabilità di alcune ditte.",
+					"Lavora di nuovo per una banca di Milano."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Io tengo i conti di alcune piccole ditte\": he does the accounts for small firms. It is Chiara who teaches cooking.",
+					"de": "„Io tengo i conti di alcune piccole ditte“: Er macht die Buchhaltung für kleine Firmen. Kochen unterrichtet Chiara."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-5",
+				"stem": "Che cosa pensa Sorin della sua nuova vita?",
+				"choices": [
+					"Gli lascia più tempo libero che in città.",
+					"È più comoda di come se l'era immaginata.",
+					"È più faticosa, ma lo fa stare meglio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says they earn less and work more, \"ma non ci siamo mai sentiti così bene\".",
+					"de": "Er sagt, sie verdienen weniger und arbeiten mehr, „ma non ci siamo mai sentiti così bene“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lavorare per Milano, vivere in Puglia\n\nDa qualche anno sempre più giovani lavorano per aziende del Nord senza abitare al Nord. Lo chiamano «south working»: si lavora da casa, al computer, ma la casa è a Lecce, a Matera o in un piccolo paese della Calabria. Secondo un'associazione che studia il fenomeno, nel 2026 le persone che lavorano così sono più di centomila.\n\nLe ragioni sono diverse. La prima è economica: a Milano un monolocale costa spesso più di mille euro al mese, mentre in molte città del Sud con la stessa cifra si affitta una casa con tre camere. Ma i soldi non sono tutto. «Sono tornata a Galatina per stare vicino ai miei genitori, che hanno più di ottant'anni», racconta Annalisa Greco, 33 anni, grafica per un'agenzia di Torino. «E poi qui, quando spengo il computer, in dieci minuti sono al mare.»\n\nNon tutti, però, sono così entusiasti. Rocco Lattanzi, 29 anni, ha passato un anno a Potenza lavorando per una banca di Bologna e poi è tornato al Nord. «All'inizio era bellissimo», dice. «Ma dopo qualche mese mi sentivo fuori da tutto. Le decisioni importanti si prendevano alla macchinetta del caffè, in ufficio, e io non c'ero.» Anche internet è un problema: in alcuni paesi la connessione è ancora lenta e si interrompe spesso.\n\nPer questo in diverse città sono nati spazi di lavoro comuni, dove si affitta una scrivania per pochi euro al giorno. A Cosenza, in un vecchio mercato coperto, ce ne sono quaranta. «Non si viene qui solo per il wifi veloce», spiega Teresa Mancuso, che gestisce lo spazio. «Si viene soprattutto per non lavorare da soli. Molti trovano qui colleghi, amici e a volte anche nuovi clienti.»\n\nE le città del Sud che cosa ne pensano? Alcuni sindaci sono contenti, perché i nuovi arrivati spendono nei negozi e riaprono case chiuse da anni. Altri temono che gli affitti salgano anche per chi abita lì da sempre. La questione è aperta, ma una cosa è chiara: dopo anni in cui i giovani lasciavano il Sud, qualcuno ha cominciato a tornare."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0003-1",
+				"stem": "Secondo il testo, una delle ragioni del «south working» è che …",
+				"choices": [
+					"le aziende del Nord pagano uno stipendio più alto a chi vive al Sud.",
+					"a Milano è difficile trovare monolocali in affitto.",
+					"al Sud con lo stesso affitto si ha molto più spazio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For the price of a studio flat in Milan you can rent \"una casa con tre camere\" in many southern towns.",
+					"de": "Für den Preis einer Einzimmerwohnung in Mailand mietet man in vielen Städten im Süden „una casa con tre camere“."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-2",
+				"stem": "Perché Annalisa Greco è tornata a Galatina?",
+				"choices": [
+					"Voleva vivere vicino alla sua famiglia.",
+					"La sua agenzia di Torino ha chiuso.",
+					"Cercava un lavoro nuovo in una città di mare."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She came back \"per stare vicino ai miei genitori\". The sea is a bonus, and she still works for the agency in Turin.",
+					"de": "Sie kam zurück, „per stare vicino ai miei genitori“. Das Meer ist nur ein Vorteil, und sie arbeitet weiter für die Agentur in Turin."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-3",
+				"stem": "Perché Rocco Lattanzi è tornato al Nord?",
+				"choices": [
+					"La sua banca non gli permetteva più di lavorare da casa.",
+					"Lontano dall'ufficio si sentiva escluso da tutto.",
+					"A Potenza la connessione a internet non funzionava mai."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He felt \"fuori da tutto\": the important decisions were made in the office without him. Slow internet is mentioned only for some villages in general.",
+					"de": "Er fühlte sich „fuori da tutto“: Die wichtigen Entscheidungen fielen im Büro ohne ihn. Langsames Internet wird nur allgemein für manche Dörfer erwähnt."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-4",
+				"stem": "Secondo Teresa Mancuso, le persone vengono nel suo spazio soprattutto …",
+				"choices": [
+					"perché lì internet è più veloce.",
+					"perché lì le scrivanie costano poco.",
+					"per non stare da soli."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says people come \"soprattutto per non lavorare da soli\", not only for the fast wifi.",
+					"de": "Sie sagt, die Leute kommen „soprattutto per non lavorare da soli“, nicht nur wegen des schnellen WLANs."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-5",
+				"stem": "Che cosa temono alcuni sindaci?",
+				"choices": [
+					"Che chi abita lì debba pagare affitti più alti.",
+					"Che i nuovi arrivati non spendano nei negozi.",
+					"Che molte case restino chiuse e vuote."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some mayors fear \"che gli affitti salgano anche per chi abita lì da sempre\". Spending in shops and reopened houses are what the happy mayors see.",
+					"de": "Einige Bürgermeister fürchten, „che gli affitti salgano anche per chi abita lì da sempre“. Einkäufe in Geschäften und wieder geöffnete Häuser sehen die zufriedenen Bürgermeister."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Viola – Un anno senza comprare vestiti: com'è andata\n\nIl primo gennaio dell'anno scorso ho fatto una promessa a me stessa: per dodici mesi non avrei comprato nessun vestito nuovo. Niente magliette, niente scarpe, niente giacche. Le uniche eccezioni erano la biancheria e le calze. Oggi l'anno è finito e vi racconto com'è andata.\n\nPrima di tutto, perché l'ho fatto? Non per i soldi, anche se alla fine ho risparmiato più di 900 euro. L'ho fatto perché un giorno, mentre cercavo una sciarpa, ho contato i miei vestiti: erano 214. Molti li avevo messi una volta sola, alcuni avevano ancora l'etichetta. Mi sono sentita un po' stupida.\n\nI primi due mesi sono stati i più difficili. Passavo davanti alle vetrine con i saldi e sentivo una specie di fame. Ho scoperto che compravo soprattutto quando ero stanca o annoiata, non quando avevo bisogno di qualcosa. Così ho tolto dal telefono le app dei negozi e ho smesso di leggere le email con le offerte.\n\nPoi è successa una cosa strana: ho cominciato a guardare il mio armadio in un altro modo. Ho rimesso maglioni dimenticati, ho fatto accorciare da una sarta due pantaloni che non mettevo più perché erano troppo lunghi, e per due matrimoni ho chiesto aiuto a mia sorella Lavinia, che mi ha prestato i suoi vestiti eleganti. In cambio lei ha usato per tutto l'inverno il mio cappotto rosso. Tecnicamente non ho comprato niente!\n\nNon tutto è stato perfetto. A settembre si sono rotte le mie scarpe da corsa e per tre settimane non sono andata a correre, perché non volevo rompere la promessa. Alla fine ne ho comprato un paio usato su internet. Era un errore? Forse sì, forse no.\n\nChe cosa penso adesso? Non credo che tutti debbano smettere di comprare vestiti: sarebbe un problema anche per chi lavora nei negozi. Però penso che valga la pena fermarsi e chiedersi, prima di ogni acquisto: lo voglio davvero o sono solo stanca? Quest'anno compro di nuovo, ma poco, e quasi sempre usato."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0004-1",
+				"stem": "Perché Viola ha deciso di non comprare vestiti per un anno?",
+				"choices": [
+					"Si è accorta di averne moltissimi che non usava.",
+					"Voleva risparmiare soldi per un viaggio.",
+					"Non trovava più la sua sciarpa preferita."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She counted 214 pieces, many worn once or still with the label. She says it was \"non per i soldi\".",
+					"de": "Sie zählte 214 Kleidungsstücke, viele nur einmal getragen oder noch mit Etikett. Sie sagt, es war „non per i soldi“."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-2",
+				"stem": "Che cosa ha scoperto Viola nei primi mesi?",
+				"choices": [
+					"Le offerte dei saldi erano meno buone di quanto pensava.",
+					"Comprava più per stanchezza o noia che per bisogno.",
+					"Le app dei negozi la aiutavano a spendere meno."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Compravo soprattutto quando ero stanca o annoiata, non quando avevo bisogno di qualcosa.\"",
+					"de": "„Compravo soprattutto quando ero stanca o annoiata, non quando avevo bisogno di qualcosa.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0004-3",
+				"stem": "Che cosa ha fatto Viola per andare a due matrimoni?",
+				"choices": [
+					"Ha fatto preparare un vestito da una sarta.",
+					"Ha comprato un vestito usato su internet.",
+					"Ha messo dei vestiti di sua sorella."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her sister Lavinia lent her her elegant clothes for the two weddings. The tailor only shortened trousers, and the used purchase online was running shoes.",
+					"de": "Ihre Schwester Lavinia hat ihr für die zwei Hochzeiten ihre eleganten Kleider geliehen. Die Schneiderin hat nur Hosen gekürzt, und gebraucht im Internet gekauft hat sie Laufschuhe."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-4",
+				"stem": "Che cosa è successo a settembre?",
+				"choices": [
+					"Viola ha comprato scarpe nuove in un negozio.",
+					"Viola ha smesso di correre per un po' di tempo.",
+					"Viola ha deciso di finire prima la sua promessa."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her running shoes broke and for three weeks she did not go running. Then she bought a used pair online, not new ones in a shop.",
+					"de": "Ihre Laufschuhe gingen kaputt, und drei Wochen lang ging sie nicht laufen. Dann kaufte sie ein gebrauchtes Paar im Internet, keine neuen im Geschäft."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-5",
+				"stem": "Che cosa pensa Viola adesso?",
+				"choices": [
+					"È utile chiedersi se si vuole davvero una cosa.",
+					"Tutti dovrebbero smettere di comprare vestiti nuovi.",
+					"Comprare vestiti usati non è mai una buona idea."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She thinks \"valga la pena fermarsi e chiedersi\" before buying if you really want it. She says not everyone has to stop buying clothes.",
+					"de": "Sie findet, „valga la pena fermarsi e chiedersi“, ob man etwas wirklich will. Nicht alle müssten aufhören, Kleidung zu kaufen, sagt sie."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Università del Tempo Libero di Treviso – Corsi 2026/2027: condizioni di iscrizione\n\nChi può iscriversi\nI nostri corsi sono aperti a tutti gli adulti, senza limiti di età e senza bisogno di un titolo di studio. Per frequentare un corso bisogna essere soci dell'associazione: la tessera costa 25 euro, vale da settembre a giugno e dà diritto anche a uno sconto del 10% nella libreria Pagine Sparse di via Roma.\n\nCome ci si iscrive\nLe iscrizioni si aprono lunedì 7 settembre 2026. Ci si può iscrivere in segreteria, dal lunedì al venerdì dalle 9 alle 12, oppure sul nostro sito. Chi si iscrive online deve comunque passare in segreteria entro la prima lezione per ritirare la tessera. Il pagamento si fa al momento dell'iscrizione; per i corsi che costano più di 150 euro si può pagare in due volte.\n\nQuando parte un corso\nUn corso parte solo se ci sono almeno otto iscritti. Se questo numero non viene raggiunto, la segreteria avvisa gli iscritti per telefono almeno tre giorni prima della data di inizio e restituisce tutta la quota, oppure propone di passare a un altro corso.\n\nRitiri e rimborsi\nChi decide di lasciare un corso prima della seconda lezione riceve indietro la quota, meno 15 euro per le spese. Dopo la seconda lezione non è più possibile avere un rimborso, ma si può cedere il proprio posto a un'altra persona, che però deve diventare socia.\n\nLezioni perse\nLe lezioni che l'insegnante non può fare vengono sempre recuperate, di solito alla fine del corso. Le lezioni perse dallo studente, invece, non si recuperano. Nei corsi di lingue, però, gli studenti assenti possono chiedere all'insegnante i materiali della lezione.\n\nAttestato\nAlla fine del corso chi ha frequentato almeno due terzi delle lezioni riceve un attestato di partecipazione. L'attestato non è un titolo ufficiale, ma molti studenti lo inseriscono nel curriculum.\n\nPer informazioni: segreteria dell'Università del Tempo Libero, tel. 0422 518 337."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0005-1",
+				"stem": "Secondo il testo, la tessera dell'associazione …",
+				"choices": [
+					"dà diritto a uno sconto sul prezzo di tutti i corsi.",
+					"serve per poter frequentare qualsiasi corso.",
+					"è necessaria solo per chi non ha un titolo di studio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Per frequentare un corso bisogna essere soci\": you need the card for any course. The 10% discount is in a bookshop, not on the courses.",
+					"de": "„Per frequentare un corso bisogna essere soci“: Für jeden Kurs braucht man den Ausweis. Die 10 % Rabatt gibt es in einer Buchhandlung, nicht auf die Kurse."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-2",
+				"stem": "Chi si iscrive sul sito …",
+				"choices": [
+					"può pagare qualsiasi corso in due volte, se vuole.",
+					"non deve mai andare in segreteria.",
+					"deve andare in segreteria per la tessera."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Online enrolees \"deve comunque passare in segreteria\" before the first lesson to collect the card. Paying in two parts is only for courses over 150 euros.",
+					"de": "Wer sich online anmeldet, „deve comunque passare in segreteria“, um vor der ersten Stunde den Ausweis abzuholen. In zwei Raten zahlen kann man nur bei Kursen über 150 Euro."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-3",
+				"stem": "Che cosa succede se un corso ha solo sei iscritti?",
+				"choices": [
+					"Gli iscritti riavranno i soldi o cambieranno corso.",
+					"Il corso comincerà tre giorni dopo la data prevista.",
+					"Gli iscritti dovranno pagare 15 euro di spese in più."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A course needs at least eight people; otherwise the office gives the whole fee back \"oppure propone di passare a un altro corso\".",
+					"de": "Ein Kurs braucht mindestens acht Teilnehmende; sonst zahlt das Sekretariat alles zurück „oppure propone di passare a un altro corso“."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-4",
+				"stem": "Una studentessa vuole lasciare il corso dopo la terza lezione. Che cosa può fare?",
+				"choices": [
+					"Chiedere indietro la quota meno 15 euro di spese.",
+					"Recuperare le lezioni alla fine del corso.",
+					"Dare il suo posto a un'altra persona."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the second lesson there is no refund, \"ma si può cedere il proprio posto a un'altra persona\". The refund minus 15 euros is only before the second lesson.",
+					"de": "Nach der zweiten Stunde gibt es kein Geld zurück, „ma si può cedere il proprio posto a un'altra persona“. Die Rückzahlung minus 15 Euro gilt nur vor der zweiten Stunde."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-5",
+				"stem": "Secondo il testo, l'attestato …",
+				"choices": [
+					"è un documento ufficiale che serve per il lavoro.",
+					"lo riceve chi è venuto ad almeno due lezioni su tre.",
+					"viene dato alla fine a tutti gli iscritti."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You get it if you attended \"almeno due terzi delle lezioni\". The text says it is not an official qualification.",
+					"de": "Man bekommt es, wenn man „almeno due terzi delle lezioni“ besucht hat. Laut Text ist es kein offizieller Abschluss."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dolci di due sponde\n\nNawal Ben Salah, 38 anni, è nata a Tunisi ed è arrivata a Torino a dieci anni. Oggi ha una pasticceria nel quartiere di San Salvario, dove i bignè stanno accanto ai dolci ai datteri e al sesamo. L'abbiamo incontrata una mattina, tra un'infornata e l'altra.\n\nQuando ha capito che voleva fare la pasticcera?\nDa bambina guardavo mia nonna preparare i dolci per le feste. Ma il mestiere l'ho scelto tardi. Dopo il liceo ho lavorato sei anni in un ufficio di assicurazioni. Ero brava, ma la sera ero sempre triste. A 28 anni mi sono iscritta a una scuola di pasticceria. Mia madre all'inizio era preoccupata: per lei un lavoro in ufficio era più sicuro.\n\nI suoi dolci uniscono due tradizioni. Come nascono?\nQuasi sempre da un errore o da un ricordo. Il nostro dolce più venduto è un gianduiotto con dentro la pasta di datteri. È nato perché un giorno avevo finito la crema di nocciole e ho usato quello che avevo. I clienti piemontesi all'inizio erano diffidenti, adesso lo chiedono per Natale.\n\nChi sono i suoi clienti?\nDi tutti i tipi. Le signore del quartiere che vengono per il caffè e la brioche, gli studenti, le famiglie tunisine che ordinano i dolci per i matrimoni. Mi piace che nel mio negozio si incontrino persone che fuori forse non si parlerebbero.\n\nCi sono state difficoltà?\nTante. Il primo anno ho perso soldi, perché avevo calcolato male i prezzi. E all'inizio qualche fornitore parlava con mio marito invece che con me, anche se il negozio è mio. Adesso non succede più.\n\nChe cosa consiglia a chi vuole aprire una pasticceria?\nDi lavorare prima almeno due anni nel negozio di un altro. A scuola si impara a fare i dolci, ma non a gestire un negozio: gli orari, i fornitori, i conti. Io questo l'ho imparato da Franco, il pasticcere che mi ha presa come aiutante dopo la scuola. Gli devo moltissimo.\n\nE il futuro?\nVorrei aprire un piccolo laboratorio per insegnare ai ragazzi del quartiere. Non per forza per farli diventare pasticceri: anche solo per fargli vedere che con le mani si possono fare cose belle."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0006-1",
+				"stem": "Che cosa ha fatto Nawal prima di diventare pasticcera?",
+				"choices": [
+					"Ha aiutato la nonna a vendere dolci a Tunisi.",
+					"È andata a scuola di pasticceria subito dopo il liceo.",
+					"Ha lavorato per alcuni anni in un ufficio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After school she worked \"sei anni in un ufficio di assicurazioni\" and started pastry school only at 28.",
+					"de": "Nach dem Gymnasium arbeitete sie „sei anni in un ufficio di assicurazioni“ und begann die Konditorschule erst mit 28."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-2",
+				"stem": "Come è nato il dolce più venduto della pasticceria?",
+				"choices": [
+					"I clienti piemontesi lo hanno chiesto per le feste di Natale.",
+					"Mancava un ingrediente e Nawal ne ha usato un altro.",
+					"Era una vecchia ricetta della nonna di Nawal."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She had run out of hazelnut cream and used what she had, dates. The Christmas orders came later.",
+					"de": "Ihr war die Haselnusscreme ausgegangen, und sie nahm, was sie hatte: Datteln. Die Bestellungen zu Weihnachten kamen erst später."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-3",
+				"stem": "Che cosa piace a Nawal del suo negozio?",
+				"choices": [
+					"Ci si incontrano persone molto diverse.",
+					"Ci vengono quasi solo persone del quartiere.",
+					"I clienti poi si vedono anche fuori dal negozio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She likes that people meet there \"che fuori forse non si parlerebbero\": very different kinds of customers.",
+					"de": "Ihr gefällt, dass sich dort Menschen treffen, „che fuori forse non si parlerebbero“: sehr unterschiedliche Kunden."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-4",
+				"stem": "Quale problema ha avuto Nawal all'inizio?",
+				"choices": [
+					"Il marito non voleva che aprisse il negozio.",
+					"Alcuni fornitori non la vedevano come la padrona.",
+					"Per qualche mese ha dovuto chiudere la pasticceria."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some suppliers spoke to her husband \"invece che con me, anche se il negozio è mio\".",
+					"de": "Einige Lieferanten sprachen mit ihrem Mann „invece che con me, anche se il negozio è mio“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-5",
+				"stem": "Perché Nawal consiglia di lavorare prima nel negozio di un altro?",
+				"choices": [
+					"A scuola non si impara a gestire un'attività.",
+					"Così si impara a fare dolci più buoni e più belli.",
+					"I fornitori preferiscono chi ha già lavorato."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At school \"si impara a fare i dolci, ma non a gestire un negozio\": hours, suppliers and accounts.",
+					"de": "In der Schule „si impara a fare i dolci, ma non a gestire un negozio“: Öffnungszeiten, Lieferanten und Abrechnungen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il frigorifero di tutti\n\nIn via Manzari, nel quartiere Libertà di Bari, davanti a una farmacia, c'è un grande frigorifero bianco con la porta di vetro. Chiunque può aprirlo, lasciare del cibo o prenderne, senza chiedere il permesso e senza dire il proprio nome. È il primo «frigo solidale» della città e, da quando è arrivato, nel marzo del 2025, è diventato un piccolo caso.\n\nL'idea è di un gruppo di studenti di Economia guidato da Simona Delle Foglie, 24 anni. «Abbiamo letto che ogni famiglia italiana butta via ogni anno decine di chili di cibo ancora buono», spiega. «Nello stesso tempo, nel nostro quartiere molte persone fanno fatica ad arrivare alla fine del mese. Ci sembrava assurdo.» Il farmacista, Gaetano Tritto, ha offerto lo spazio e paga anche la corrente.\n\nLe regole sono poche ma chiare, e sono scritte su un cartello accanto al frigo. Si possono lasciare frutta, verdura, pane, formaggi e piatti cucinati in casa, se sul contenitore c'è la data in cui sono stati preparati. Non si possono lasciare carne o pesce crudi, alcolici e prodotti già scaduti. Ogni sera alle otto un volontario controlla e butta quello che non va bene.\n\nAll'inizio molti erano scettici. «Pensavano che qualcuno avrebbe preso tutto per rivenderlo», racconta Simona. «Non è mai successo.» Il problema, semmai, era il contrario: nei primi mesi il frigo era spesso pieno, perché la gente si vergognava di prendere. Per questo i volontari hanno messo accanto al frigo un quaderno, dove chi prende qualcosa può lasciare un messaggio. Oggi ci sono più di trecento pagine di grazie, ricette e disegni di bambini.\n\nAdesso anche due panifici e un supermercato della zona portano ogni sera i prodotti che non hanno venduto. Il Comune ha chiesto agli studenti di aiutare altri quartieri a fare lo stesso, ed entro l'estate dovrebbero aprire altri tre frigoriferi. Simona però è prudente: «Un frigo funziona solo se c'è un quartiere che lo sente suo. Non basta comprarlo e metterlo in strada.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0007-1",
+				"stem": "Perché gli studenti hanno avuto l'idea del frigo?",
+				"choices": [
+					"Il farmacista aveva un frigorifero che non usava più.",
+					"Si buttava cibo buono mentre ad altri mancava.",
+					"Il Comune cercava un progetto per il quartiere."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They read that families throw away a lot of good food while many people in the area struggle to get to the end of the month. The pharmacist only offered the space.",
+					"de": "Sie lasen, dass Familien viel gutes Essen wegwerfen, während viele im Viertel kaum bis zum Monatsende kommen. Der Apotheker stellte nur den Platz zur Verfügung."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-2",
+				"stem": "Quale di questi cibi si può lasciare nel frigo?",
+				"choices": [
+					"Del pesce fresco comprato la mattina al mercato.",
+					"Un piatto di pasta fatto in casa, senza data.",
+					"Una torta fatta in casa, con la data sul contenitore."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Home-cooked food is allowed if the container shows the date. Raw fish is not allowed, and dishes need a date.",
+					"de": "Selbst Gekochtes ist erlaubt, wenn das Datum auf dem Behälter steht. Roher Fisch ist verboten, und Gerichte brauchen ein Datum."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-3",
+				"stem": "Che cosa succedeva nei primi mesi?",
+				"choices": [
+					"Molte persone avevano vergogna di prendere il cibo.",
+					"Qualcuno prendeva tutto il cibo per rivenderlo.",
+					"I volontari dovevano buttare quasi tutto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La gente si vergognava di prendere\", so the fridge was often full. Reselling was only a fear: \"non è mai successo\".",
+					"de": "„La gente si vergognava di prendere“, deshalb war der Kühlschrank oft voll. Das Weiterverkaufen war nur eine Befürchtung: „non è mai successo“."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-4",
+				"stem": "A che cosa serve il quaderno accanto al frigo?",
+				"choices": [
+					"Chi prende qualcosa può lasciare due parole.",
+					"I volontari ci scrivono che cosa hanno buttato.",
+					"Chi porta il cibo ci deve scrivere il suo nome."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the notebook \"chi prende qualcosa può lasciare un messaggio\", such as thanks or recipes. Nobody has to give their name.",
+					"de": "Im Heft „chi prende qualcosa può lasciare un messaggio“, etwa einen Dank oder ein Rezept. Seinen Namen muss niemand nennen."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-5",
+				"stem": "Che cosa pensa Simona dei nuovi frigoriferi?",
+				"choices": [
+					"Il Comune dovrebbe comprarne molti di più.",
+					"Funzioneranno solo se la gente li sente propri.",
+					"Saranno utili soprattutto nei quartieri senza negozi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says a fridge works only \"se c'è un quartiere che lo sente suo\"; buying it is not enough.",
+					"de": "Sie sagt, ein Kühlschrank funktioniert nur, „se c'è un quartiere che lo sente suo“; ihn zu kaufen reicht nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "BiciBerg – Il bike sharing di Bergamo: guida per i nuovi utenti\n\nChe cos'è\nBiciBerg è il servizio di biciclette pubbliche del Comune di Bergamo. In città ci sono 60 stazioni e più di 700 biciclette, di cui 250 elettriche. Le stazioni si trovano vicino alle fermate dei bus, alla stazione dei treni, all'ospedale e in tutte le piazze principali. Per salire in Città Alta consigliamo le biciclette elettriche: la strada è molto ripida.\n\nCome si usa\nPer usare il servizio bisogna scaricare l'app BiciBerg e registrarsi con un documento e una carta di pagamento. Chi non ha uno smartphone può chiedere una tessera all'ufficio Mobilità, in piazza Matteotti. Per prendere una bicicletta si avvicina il telefono o la tessera alla stazione; per restituirla basta lasciarla in una stazione qualsiasi e aspettare la luce verde.\n\nQuanto costa\nL'abbonamento annuale costa 36 euro. Con l'abbonamento, la prima mezz'ora di ogni viaggio in bicicletta normale è gratuita; dopo si pagano 50 centesimi per ogni mezz'ora. Le biciclette elettriche costano 1 euro ogni mezz'ora, fin dal primo minuto. Chi usa il servizio solo ogni tanto può comprare un abbonamento giornaliero da 5 euro.\n\nRegole importanti\nIl servizio è riservato a chi ha almeno 16 anni. Una bicicletta non può essere usata per più di quattro ore di seguito: dopo, si paga una penale di 20 euro. Non si può lasciare la bicicletta fuori dalle stazioni, nemmeno per pochi minuti: se viene rubata, l'utente paga 300 euro. Di notte, dall'una alle cinque, le stazioni restano aperte, ma le biciclette elettriche non sono disponibili, perché vengono ricaricate.\n\nProblemi?\nSe la bicicletta si rompe, bisogna riportarla alla stazione più vicina e segnalarlo nell'app con il tasto «Bici rotta». In questo caso il viaggio non si paga. Se una stazione è piena, l'app mostra la stazione più vicina con posti liberi e regala 15 minuti in più per arrivarci.\n\nPer informazioni: numero verde 800 214 660, tutti i giorni dalle 7 alle 22."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0008-1",
+				"stem": "Che cosa dice il testo delle stazioni BiciBerg?",
+				"choices": [
+					"Ce ne sono anche vicino all'ospedale.",
+					"Di notte restano chiuse dall'una alle cinque.",
+					"Sono più di 700 in tutta la città."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The stations are near bus stops, the railway station, \"all'ospedale\" and the main squares. At night they stay open, and 700 is the number of bikes.",
+					"de": "Die Stationen liegen bei Bushaltestellen, am Bahnhof, „all'ospedale“ und auf den Hauptplätzen. Nachts bleiben sie offen, und 700 ist die Zahl der Räder."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-2",
+				"stem": "Chi non ha uno smartphone …",
+				"choices": [
+					"non può usare le biciclette pubbliche.",
+					"deve pagare il viaggio direttamente alla stazione.",
+					"può ritirare una tessera in un ufficio comunale."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Without a smartphone you can ask for a card \"all'ufficio Mobilità, in piazza Matteotti\".",
+					"de": "Ohne Smartphone kann man eine Karte beantragen, „all'ufficio Mobilità, in piazza Matteotti“."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-3",
+				"stem": "Un abbonato usa una bici normale per 50 minuti. Quanto paga?",
+				"choices": [
+					"Niente, perché ha l'abbonamento.",
+					"Cinquanta centesimi.",
+					"Un euro e cinquanta."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The first half hour is free, then 50 cents per half hour, so 50 minutes cost \"50 centesimi\". One euro per half hour is the price of electric bikes.",
+					"de": "Die erste halbe Stunde ist frei, danach kostet jede halbe Stunde 50 Cent, 50 Minuten also „50 centesimi“. Ein Euro pro halbe Stunde gilt für E-Bikes."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-4",
+				"stem": "Che cosa succede se qualcuno lascia la bici fuori da una stazione e la bici viene rubata?",
+				"choices": [
+					"Paga una penale di 20 euro.",
+					"Deve pagare 300 euro.",
+					"Perde l'abbonamento annuale."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Se viene rubata, l'utente paga 300 euro.\" The 20-euro fine is for using a bike more than four hours.",
+					"de": "„Se viene rubata, l'utente paga 300 euro.“ Die 20 Euro Strafe gelten, wenn man ein Rad länger als vier Stunden benutzt."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-5",
+				"stem": "Se la stazione dove si vuole lasciare la bici è piena …",
+				"choices": [
+					"si può lasciare la bici accanto alla stazione piena.",
+					"bisogna premere nell'app il tasto «Bici rotta».",
+					"si ha qualche minuto gratis per un'altra stazione."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The app shows the nearest station with free places \"e regala 15 minuti in più\". You may never leave a bike outside a station.",
+					"de": "Die App zeigt die nächste Station mit freien Plätzen „e regala 15 minuti in più“. Außerhalb einer Station darf man das Rad nie abstellen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dadi, carte e un caffè: i giovani tornano a giocare\n\nIl giovedì sera, al «Tavolo Verde» di Padova, è difficile trovare un posto libero. Intorno ai tavoli ci sono gruppi di ragazzi tra i 20 e i 35 anni, ma non guardano il telefono: muovono pedine, tirano dadi, discutono di regole. Il locale ha circa 650 giochi da tavolo su grandi scaffali e chi entra paga 4 euro a persona per giocare tutta la sera, oltre a quello che beve o mangia.\n\nLocali come questo dieci anni fa in Italia erano quasi sconosciuti. Oggi, secondo un'associazione di negozianti del settore, sono circa trecento, e le vendite di giochi da tavolo crescono ogni anno. Ma perché una generazione cresciuta con i videogiochi torna alle carte e ai dadi?\n\n«Perché qui ci si guarda in faccia», risponde Lorenzo Battistin, 31 anni, che ha aperto il locale con la sorella Marta. «Tutto il giorno siamo davanti a uno schermo, al lavoro e a casa. Qui per tre ore lo schermo non serve.» Marta aggiunge un'altra ragione: «Per molti è un modo semplice di conoscere gente. Uscire a bere qualcosa con persone nuove è difficile, ma se giochi insieme hai subito qualcosa da fare e di cui parlare.» Per questo il martedì il locale organizza serate per chi viene da solo: lo staff forma i gruppi e spiega i giochi.\n\nGià, spiegare. È questo, dice Lorenzo, il vero lavoro: «Alcuni giochi hanno libretti di venti pagine. Nessuno ha voglia di leggerli dopo una giornata di lavoro. Noi spieghiamo in cinque minuti e la gente comincia subito.»\n\nNon tutti, però, sono convinti che si tratti di una vera moda. Il sociologo Fabio Zennaro, che insegna all'università di Venezia, pensa che il fenomeno vada guardato con calma: «I numeri crescono, ma partono da molto in basso. E chi frequenta questi locali è soprattutto chi ha studiato e vive in città. Nei paesi, i giovani giocano ancora molto di più ai videogiochi.»\n\nAl Tavolo Verde non sembrano preoccupati. Il prossimo progetto è un torneo tra le scuole della città, a maggio. Il premio? Naturalmente, una scatola di giochi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0009-1",
+				"stem": "Quanto si paga per giocare al «Tavolo Verde»?",
+				"choices": [
+					"Quattro euro per ogni gioco che si prende dagli scaffali.",
+					"Niente, se si ordina qualcosa da bere.",
+					"Un prezzo fisso a testa, più le consumazioni."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Everyone pays \"4 euro a persona per giocare tutta la sera\", plus what they eat or drink – not per game.",
+					"de": "Jeder zahlt „4 euro a persona per giocare tutta la sera“, dazu kommt, was man isst oder trinkt – nicht pro Spiel."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-2",
+				"stem": "Secondo Lorenzo, i giovani vengono nel locale perché …",
+				"choices": [
+					"lì per qualche ora non hanno bisogno di schermi.",
+					"i videogiochi sono diventati troppo cari.",
+					"al lavoro non hanno tempo per parlare."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lorenzo says people spend all day in front of a screen, and \"qui per tre ore lo schermo non serve\".",
+					"de": "Lorenzo sagt, man sitzt den ganzen Tag vor einem Bildschirm, und „qui per tre ore lo schermo non serve“."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-3",
+				"stem": "Perché il martedì ci sono serate speciali?",
+				"choices": [
+					"Per spiegare i giochi con i libretti più lunghi.",
+					"Per aiutare chi viene da solo a conoscere gente.",
+					"Per preparare il torneo tra le scuole di maggio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tuesday evenings are \"per chi viene da solo\": the staff put people into groups, because playing together makes meeting new people easy.",
+					"de": "Die Dienstagabende sind „per chi viene da solo“: Das Team bildet Gruppen, weil gemeinsames Spielen das Kennenlernen leicht macht."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-4",
+				"stem": "Secondo Lorenzo, il lavoro più importante dello staff è …",
+				"choices": [
+					"scegliere quali giochi comprare.",
+					"leggere i libretti prima dei clienti.",
+					"spiegare velocemente le regole."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"È questo … il vero lavoro\": explaining a game in five minutes so that people can start at once.",
+					"de": "„È questo … il vero lavoro“: ein Spiel in fünf Minuten erklären, damit die Leute sofort anfangen können."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-5",
+				"stem": "Che cosa pensa il sociologo Fabio Zennaro?",
+				"choices": [
+					"Per ora la moda riguarda solo una parte dei giovani.",
+					"Nei paesi si gioca di più ai giochi da tavolo che in città.",
+					"Il numero di questi locali sta già diminuendo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says the numbers start from very low and the players are mostly educated people living in cities; in villages young people still play video games more.",
+					"de": "Er sagt, die Zahlen kommen von sehr weit unten, und es spielen vor allem gebildete Leute in Städten; auf dem Land spielen Jugendliche noch viel mehr Videospiele."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Dritan – Perché ho venduto la macchina (e non la ricomprerei)\n\nDue anni fa ho fatto una cosa che i miei amici hanno considerato una follia: ho venduto la mia macchina. Abito a Bologna, lavoro come tecnico in un'azienda di Casalecchio, a nove chilometri da casa, e ho due figli di 7 e 10 anni. Tutti mi dicevano: «Con i bambini non ce la farai.» Invece ce l'ho fatta, e oggi vi spiego perché secondo me molti potrebbero fare lo stesso.\n\nTutto è cominciato con un conto. Una sera ho sommato quanto spendevo per la macchina: assicurazione, benzina, parcheggio, controlli dal meccanico, una multa ogni tanto. Erano più di 3.800 euro all'anno, per un'auto che restava ferma sotto casa sei giorni su sette. Mia moglie Elena aveva già una piccola macchina per il suo lavoro, quindi ho deciso di provare per sei mesi.\n\nPer andare al lavoro uso il treno regionale e, per l'ultimo chilometro, una bici pieghevole che porto con me. Ci metto dieci minuti in più rispetto alla macchina, ma in treno leggo, rispondo alle email o semplicemente guardo fuori. Prima arrivavo in ufficio già nervoso per il traffico; adesso arrivo tranquillo.\n\nCon i bambini è stato più facile di quanto pensassi. Vanno a scuola a piedi e agli allenamenti di nuoto in autobus. Mio figlio grande, all'inizio, si lamentava. Adesso conosce le linee meglio di me e ne è orgoglioso.\n\nNon voglio dire che sia sempre comodo. Quando piove forte, la bici è un problema. E per le vacanze in montagna noleggiamo un'auto, che costa circa 300 euro alla settimana. Ma anche contando questo, risparmiamo molto.\n\nLo so, non tutti possono farlo. Chi abita in un paese senza treni o lavora di notte ha bisogno della macchina, e non lo critico. Penso però che in città molte persone tengano l'auto più per abitudine che per necessità. Il mio consiglio? Non vendetela subito: provate a lasciarla ferma per un mese e guardate che cosa succede."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0010-1",
+				"stem": "Che cosa pensavano gli amici della decisione di Dritan?",
+				"choices": [
+					"Che in treno avrebbe speso ancora di più.",
+					"Che con i figli sarebbe stato difficile.",
+					"Che per il suo lavoro era un'ottima idea."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They called it \"una follia\" and said: \"Con i bambini non ce la farai.\"",
+					"de": "Sie nannten es „una follia“ und sagten: „Con i bambini non ce la farai.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0010-2",
+				"stem": "Perché Dritan ha deciso di provare a vivere senza macchina?",
+				"choices": [
+					"L'auto gli costava tanto e la usava poco.",
+					"Aveva preso troppe multe per il parcheggio.",
+					"Sua moglie voleva una macchina più grande."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He worked out that the car cost over 3,800 euros a year although it stood still \"sei giorni su sette\".",
+					"de": "Er rechnete aus, dass das Auto über 3.800 Euro im Jahr kostete, obwohl es „sei giorni su sette“ stand."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-3",
+				"stem": "Com'è cambiato il viaggio di Dritan verso il lavoro?",
+				"choices": [
+					"È più breve, perché il treno evita il traffico.",
+					"È più faticoso, perché fa quasi tutto in bici.",
+					"Dura un po' di più, ma è molto più rilassante."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It takes \"dieci minuti in più\", but now he arrives calm instead of nervous. He cycles only the last kilometre.",
+					"de": "Er braucht „dieci minuti in più“, kommt aber jetzt ruhig statt nervös an. Mit dem Rad fährt er nur den letzten Kilometer."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-4",
+				"stem": "Come vanno i figli di Dritan agli allenamenti di nuoto?",
+				"choices": [
+					"Con i mezzi pubblici.",
+					"Con la macchina della mamma.",
+					"A piedi con il fratello."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They go to swimming practice \"in autobus\". They walk only to school.",
+					"de": "Zum Schwimmtraining fahren sie „in autobus“. Zu Fuß gehen sie nur zur Schule."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-5",
+				"stem": "Che cosa consiglia Dritan ai lettori?",
+				"choices": [
+					"Di vendere l'auto il prima possibile.",
+					"Di non usarla per un po' e poi decidere.",
+					"Di noleggiare un'auto solo per le vacanze."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Non vendetela subito\": leave the car unused for a month and see what happens.",
+					"de": "„Non vendetela subito“: das Auto einen Monat stehen lassen und sehen, was passiert."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Barche che tornano a vivere\n\nIntervista a Ante Jurić, 46 anni, nato a Spalato, che da quindici anni restaura barche di legno a Chioggia.\n\nSignor Jurić, come ha cominciato?\nMio padre costruiva barche da pesca in Croazia, quindi il legno l'ho sempre avuto in casa. Quando sono arrivato in Italia, però, ho fatto altri lavori: il cameriere, poi il magazziniere. Un giorno ho visto in un cantiere di Chioggia una vecchia barca abbandonata e ho chiesto al proprietario se potevo provare a sistemarla. Mi ha detto di sì, forse per curiosità. Dopo un anno la barca era di nuovo in acqua, e lui mi ha offerto un lavoro.\n\nChe tipo di barche restaura?\nSoprattutto le barche tradizionali della laguna, che una volta servivano per pescare e per trasportare merci. Oggi non le usa quasi più nessuno per lavorare: i proprietari sono appassionati, famiglie che le hanno ricevute dai nonni, qualche associazione sportiva.\n\nQuanto tempo ci vuole per un restauro?\nDipende. Una barca piccola in buone condizioni la sistemo in due o tre mesi. Per una barca grande, molto rovinata, ci possono volere due anni. Il lavoro più lungo non è sostituire il legno, ma capire com'era fatta la barca all'inizio. Spesso non ci sono disegni, e allora parlo con i vecchi pescatori. Loro si ricordano tutto.\n\nÈ un lavoro che ha futuro?\nIl lavoro c'è, anzi ne abbiamo troppo: abbiamo una lista d'attesa di quasi un anno. Il problema è che mancano i giovani. Imparare richiede anni e all'inizio si guadagna poco. Nel nostro cantiere adesso c'è un solo apprendista, Mattia, che ha 19 anni. È bravissimo, ma da solo non basta.\n\nChe cosa le piace di più del suo mestiere?\nIl giorno in cui una barca torna in acqua. Di solito viene tutta la famiglia del proprietario, a volte anche i nonni. Una volta un signore di novant'anni si è messo a piangere di gioia: su quella barca aveva imparato a pescare da bambino.\n\nE lei, va in barca?\nPochissimo, a dire la verità. Soffro il mal di mare. Ma questo non lo dica a nessuno!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0011-1",
+				"stem": "Come ha ottenuto Ante il lavoro nel cantiere?",
+				"choices": [
+					"Suo padre conosceva il proprietario del cantiere.",
+					"Ci lavorava già da anni come magazziniere.",
+					"Ha sistemato una vecchia barca e l'hanno assunto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He asked to try repairing an abandoned boat; after a year it was back in the water and the owner \"mi ha offerto un lavoro\".",
+					"de": "Er bat darum, ein verlassenes Boot reparieren zu dürfen; nach einem Jahr war es wieder im Wasser, und der Besitzer „mi ha offerto un lavoro“."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-2",
+				"stem": "Chi sono oggi i proprietari delle barche che Ante restaura?",
+				"choices": [
+					"Pescatori che le usano ancora ogni giorno.",
+					"Appassionati, famiglie e associazioni.",
+					"Ditte che trasportano merci in laguna."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Hardly anyone uses them for work any more: the owners are enthusiasts, families who got them from their grandparents and some sports clubs.",
+					"de": "Kaum jemand nutzt sie noch zum Arbeiten: Die Besitzer sind Liebhaber, Familien, die sie von den Großeltern haben, und einige Sportvereine."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-3",
+				"stem": "Secondo Ante, la parte più lunga di un restauro è …",
+				"choices": [
+					"capire com'era la barca in origine.",
+					"sostituire il legno rovinato.",
+					"preparare i disegni per i clienti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il lavoro più lungo non è sostituire il legno, ma capire com'era fatta la barca all'inizio.\"",
+					"de": "„Il lavoro più lungo non è sostituire il legno, ma capire com'era fatta la barca all'inizio.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0011-4",
+				"stem": "Qual è il problema principale del cantiere?",
+				"choices": [
+					"Ha troppo pochi clienti ogni anno.",
+					"Mattia è ancora poco bravo.",
+					"Mancano giovani che imparino."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "There is too much work, but \"mancano i giovani\". Mattia is called \"bravissimo\".",
+					"de": "Es gibt zu viel Arbeit, aber „mancano i giovani“. Mattia wird „bravissimo“ genannt."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-5",
+				"stem": "Che cosa racconta Ante alla fine dell'intervista?",
+				"choices": [
+					"Va spesso a pescare con i clienti.",
+					"Va poco in barca perché in mare si sente male.",
+					"Ha imparato a pescare da bambino."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He hardly ever goes on a boat: \"Soffro il mal di mare.\" It was the 90-year-old man who learned to fish as a child.",
+					"de": "Er fährt kaum Boot: „Soffro il mal di mare.“ Fischen als Kind gelernt hat der 90-jährige Mann."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "In cammino, piano piano\n\nFino a pochi anni fa, in Italia, chi partiva a piedi per una settimana con lo zaino sulle spalle era considerato un po' strano. Oggi non più. Secondo i dati raccolti dalle associazioni dei cammini, nel 2025 più di 120.000 persone hanno percorso a piedi uno dei tanti itinerari del Paese, quasi il doppio rispetto a cinque anni prima.\n\nPrendiamo la Via dei Mulini, un percorso di 140 chilometri tra le colline delle Marche, che passa per piccoli paesi e vecchi mulini sul fiume. Fino al 2019 la percorrevano poche decine di persone all'anno. L'anno scorso sono state quasi quattromila. Chi la fa riceve una specie di passaporto, la «credenziale», da far timbrare ogni sera nel posto dove dorme.\n\nChi sono questi camminatori? Non solo sportivi. «Ci sono pensionati, coppie, molte donne che viaggiano da sole», racconta Loredana Sabbatini, che a Montecosaro gestisce un piccolo ostello di dodici letti. «La maggior parte non cerca un'avventura. Cerca silenzio, tempo per pensare.» Lei stessa ha aperto l'ostello dopo aver fatto il percorso. «Ho visto che nel mio paese non c'era un posto per dormire a un prezzo basso. Così ho trasformato la casa dei miei nonni.»\n\nPer i paesi è un'occasione importante. Nei borghi dove i negozi chiudevano uno dopo l'altro, adesso c'è chi riapre un bar o un forno. Il sindaco di uno di questi paesi racconta che, per la prima volta dopo vent'anni, ha riaperto l'unica trattoria.\n\nMa camminare non è una passeggiata, ricordano gli esperti. Il consiglio più importante è di non portare troppo peso: lo zaino non dovrebbe superare un decimo del proprio peso. E poi le scarpe: devono essere comode e già usate, mai nuove. «Ogni settimana arriva qualcuno con le scarpe comprate il giorno prima», dice Loredana ridendo. «Il secondo giorno ha i piedi distrutti.»\n\nC'è anche chi teme che i cammini diventino troppo famosi, con le stesse file e gli stessi prezzi alti delle città d'arte. Per ora, però, il rischio sembra lontano: sulla Via dei Mulini, in molti giorni, si cammina ancora per ore senza incontrare nessuno."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0012-1",
+				"stem": "Secondo il testo, rispetto a cinque anni prima, nel 2025 i camminatori in Italia erano …",
+				"choices": [
+					"quasi il doppio.",
+					"circa quattromila in più.",
+					"più di quattro volte tanti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "120,000 people walked a route in 2025, \"quasi il doppio rispetto a cinque anni prima\". The four thousand are the walkers of one route.",
+					"de": "2025 waren es 120.000 Menschen, „quasi il doppio rispetto a cinque anni prima“. Die viertausend sind die Wanderer eines einzigen Weges."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-2",
+				"stem": "A che cosa serve la «credenziale»?",
+				"choices": [
+					"A dormire gratis negli ostelli lungo la strada.",
+					"A raccogliere un timbro per ogni notte.",
+					"A trovare la strada tra un mulino e l'altro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is a kind of passport \"da far timbrare ogni sera nel posto dove dorme\".",
+					"de": "Es ist eine Art Pass, „da far timbrare ogni sera nel posto dove dorme“."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-3",
+				"stem": "Secondo Loredana, la maggior parte dei camminatori …",
+				"choices": [
+					"cerca soprattutto un'avventura sportiva.",
+					"viaggia in coppia o in piccoli gruppi.",
+					"vuole tranquillità e tempo per riflettere."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La maggior parte non cerca un'avventura. Cerca silenzio, tempo per pensare.\"",
+					"de": "„La maggior parte non cerca un'avventura. Cerca silenzio, tempo per pensare.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0012-4",
+				"stem": "Perché Loredana ha aperto l'ostello?",
+				"choices": [
+					"Nel paese non si poteva dormire spendendo poco.",
+					"I suoi nonni volevano vendere la loro vecchia casa.",
+					"Il sindaco le aveva chiesto di aprire qualcosa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After walking the route she saw there was no place to sleep \"a un prezzo basso\" in her village.",
+					"de": "Nach der Wanderung merkte sie, dass es in ihrem Dorf keinen Schlafplatz „a un prezzo basso“ gab."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-5",
+				"stem": "Che cosa dicono gli esperti sulle scarpe?",
+				"choices": [
+					"È meglio comprarne un paio nuovo per il viaggio.",
+					"Non devono pesare più di un decimo dello zaino.",
+					"Bisogna averle già portate prima di partire."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Shoes \"devono essere comode e già usate, mai nuove\". The one-tenth rule is about the rucksack and your body weight.",
+					"de": "Die Schuhe „devono essere comode e già usate, mai nuove“. Die Zehntel-Regel betrifft den Rucksack und das Körpergewicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Quattro giorni di lavoro, tre di riposo: com'è andato l'esperimento\n\nA gennaio la Zordan Serramenti, un'azienda di Thiene, in provincia di Vicenza, che produce finestre e porte e ha 140 dipendenti, ha fatto una scelta che in Italia fanno ancora in pochi: per sei mesi i dipendenti hanno lavorato quattro giorni alla settimana invece di cinque, con lo stesso stipendio. L'esperimento è finito a giugno. Abbiamo chiesto com'è andata.\n\nPrima di tutto, una precisazione: le ore non sono diminuite di molto. Prima si lavorava 40 ore in cinque giorni, adesso 36 in quattro giorni, cioè nove ore al giorno. «Non abbiamo regalato niente», spiega il direttore del personale, Michele Dal Santo. «Abbiamo chiesto di organizzare meglio il tempo: meno riunioni, pause più brevi, meno email inutili.»\n\nI risultati, secondo l'azienda, sono stati buoni. La produzione è rimasta la stessa e le assenze per malattia sono scese di quasi un terzo. Ma il dato che ha sorpreso di più il direttore è un altro: nei sei mesi nessuno si è licenziato, mentre l'anno prima se n'erano andate diciotto persone, quasi tutte giovani.\n\nE i dipendenti? Nadia Rigoni, 41 anni, lavora in amministrazione e ha due figli. «Il venerdì libero ha cambiato la mia settimana. Faccio le visite mediche, le commissioni, la spesa grande. Così il sabato e la domenica sono davvero per la famiglia.» Non tutti però sono così contenti. Gheorghe Ursu, 55 anni, operaio, dice che nove ore in fabbrica sono tante: «La sera arrivo a casa stanchissimo. E poi non so che cosa fare il venerdì: mia moglie lavora e i figli sono grandi.»\n\nCi sono state anche difficoltà pratiche. Alcuni clienti si sono lamentati perché il venerdì non trovavano nessuno al telefono. Per questo l'ufficio vendite ha diviso il personale in due gruppi: metà riposa il venerdì, metà il lunedì.\n\nDopo una lunga discussione con i rappresentanti dei lavoratori, l'azienda ha deciso di continuare. Da settembre, però, ogni dipendente potrà scegliere: quattro giorni da nove ore o cinque giorni come prima. «Non esiste un orario perfetto per tutti», dice Dal Santo. «Esiste quello giusto per ognuno.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0013-1",
+				"stem": "Durante l'esperimento, i dipendenti …",
+				"choices": [
+					"guadagnavano un po' meno di prima.",
+					"facevano meno ore, ma con giornate più lunghe.",
+					"facevano sempre 40 ore, ma in quattro giorni."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They went from 40 hours in five days to 36 hours in four days, \"cioè nove ore al giorno\", with the same pay.",
+					"de": "Sie arbeiteten statt 40 Stunden an fünf Tagen 36 Stunden an vier Tagen, „cioè nove ore al giorno“, bei gleichem Lohn."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-2",
+				"stem": "Secondo Michele Dal Santo, il nuovo orario funziona perché …",
+				"choices": [
+					"l'azienda ha assunto altre persone in fabbrica.",
+					"i dipendenti fanno pause più lunghe.",
+					"si perde meno tempo durante il lavoro."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The company asked staff to organise time better: \"meno riunioni, pause più brevi, meno email inutili\". Breaks became shorter, not longer.",
+					"de": "Die Firma bat darum, die Zeit besser zu nutzen: „meno riunioni, pause più brevi, meno email inutili“. Die Pausen wurden kürzer, nicht länger."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-3",
+				"stem": "Che cosa ha sorpreso di più il direttore?",
+				"choices": [
+					"Nessuno ha lasciato il lavoro.",
+					"Ci sono state meno malattie.",
+					"La produzione è cresciuta molto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The figure that surprised him most: \"nessuno si è licenziato\", while 18 people had left the year before. Production stayed the same.",
+					"de": "Am meisten überraschte ihn: „nessuno si è licenziato“, während im Jahr davor 18 Personen gegangen waren. Die Produktion blieb gleich."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-4",
+				"stem": "Perché Gheorghe Ursu non è contento del nuovo orario?",
+				"choices": [
+					"Il venerdì deve sostituire i colleghi in ufficio.",
+					"Non può più fare la spesa insieme alla moglie.",
+					"È stanco e non sa che fare il venerdì."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He finds nine hours in the factory too tiring, and on Fridays he doesn't know what to do because his wife works and his children are grown up.",
+					"de": "Neun Stunden in der Fabrik machen ihn sehr müde, und freitags weiß er nichts anzufangen, weil seine Frau arbeitet und die Kinder erwachsen sind."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-5",
+				"stem": "Che cosa succederà da settembre?",
+				"choices": [
+					"Tutti torneranno all'orario di cinque giorni.",
+					"Ognuno potrà scegliere l'orario che preferisce.",
+					"Tutti riposeranno il lunedì oppure il venerdì."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ogni dipendente potrà scegliere\": four nine-hour days or five days as before. The Monday/Friday split is only for the sales office.",
+					"de": "„Ogni dipendente potrà scegliere“: vier Tage zu neun Stunden oder fünf Tage wie früher. Die Aufteilung auf Montag und Freitag gilt nur für den Vertrieb."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Due lingue a tavola\n\nQiao Meiling, 27 anni, è arrivata a Milano da Harbin a due anni, nel 2001. Da due anni registra «Bilingui per caso», un podcast in italiano sulle famiglie che parlano più lingue. Ogni puntata è ascoltata da circa ventimila persone.\n\nCom'è nata l'idea del podcast?\nDa una litigata con mia madre, a dire la verità. Mia nipote, che ha cinque anni, non voleva più parlare cinese, e mia madre diceva che era colpa di noi giovani, perché in casa parliamo sempre italiano. Mi sono chiesta: succede anche ad altre famiglie? Ho cominciato a fare domande ad amici e conoscenti e ho capito che era un tema enorme.\n\nChi intervista nelle puntate?\nFamiglie di tutti i tipi: una mamma peruviana e un papà siciliano, due genitori ucraini, una coppia di Bolzano che parla tedesco e italiano. Ogni tanto invito anche un'esperta, per esempio una logopedista o un'insegnante. Le famiglie però mi interessano di più, perché raccontano la vita vera, con i problemi e le cose divertenti.\n\nChe cosa ha imparato in questi due anni?\nChe quasi tutti i genitori hanno paura di sbagliare. Alcuni pensano che due lingue confondano i bambini, ma le esperte che ho intervistato dicono di no: all'inizio i bambini mescolano le parole, ed è normale: di solito, verso i quattro anni, smettono da soli. Il vero rischio è un altro: che la lingua di casa diventi una lingua solo per sgridare. Se la mamma parla cinese solo quando è arrabbiata, il bambino non ha voglia di impararlo.\n\nE nella sua famiglia com'è andata a finire?\nAbbiamo fatto un patto: la domenica a pranzo si parla solo cinese, anche io e mia sorella. All'inizio era un po' ridicolo, ma adesso è diventato un gioco. Mia nipote corregge i miei errori, perché lei frequenta una scuola di cinese il sabato e io no!\n\nProgetti per il futuro?\nMi piacerebbe fare una puntata dal vivo, con il pubblico, magari in una biblioteca. E poi vorrei scrivere un libro per genitori, semplice, senza teorie difficili. Ma prima devo trovare il tempo: di giorno lavoro ancora in un'agenzia di viaggi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0014-1",
+				"stem": "Da che cosa è nato il podcast di Meiling?",
+				"choices": [
+					"Da una discussione in famiglia sulla nipote.",
+					"Da una richiesta di una scuola di Milano.",
+					"Dal suo lavoro in un'agenzia di viaggi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It started with \"una litigata con mia madre\" because her five-year-old niece no longer wanted to speak Chinese.",
+					"de": "Es begann mit „una litigata con mia madre“, weil ihre fünfjährige Nichte kein Chinesisch mehr sprechen wollte."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-2",
+				"stem": "Perché Meiling preferisce intervistare le famiglie?",
+				"choices": [
+					"Le esperte hanno poco tempo per il podcast.",
+					"Le loro puntate hanno più ascoltatori.",
+					"Raccontano esperienze reali, belle e brutte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Families \"raccontano la vita vera, con i problemi e le cose divertenti\". Nothing is said about the experts' time or listener numbers.",
+					"de": "Familien „raccontano la vita vera, con i problemi e le cose divertenti“. Über die Zeit der Expertinnen oder Hörerzahlen steht nichts im Text."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-3",
+				"stem": "Secondo le esperte, i bambini piccoli che mescolano due lingue …",
+				"choices": [
+					"smettono solo quando vanno a scuola, verso i sei anni.",
+					"di solito smettono da soli verso i quattro anni.",
+					"devono andare da una logopedista prima dei quattro anni."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mixing words at first \"è normale\", and children \"verso i quattro anni smettono da soli\". A speech therapist is only one of the experts Meiling invites.",
+					"de": "Am Anfang Wörter zu mischen, „è normale“, und Kinder hören „verso i quattro anni“ von selbst damit auf. Eine Logopädin ist nur eine der Expertinnen, die Meiling einlädt."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-4",
+				"stem": "Qual è, secondo Meiling, il vero rischio?",
+				"choices": [
+					"Che la lingua di casa serva solo a rimproverare.",
+					"Che il bambino impari l'italiano meglio dei genitori.",
+					"Che i genitori correggano troppo spesso i bambini."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The real risk is that the home language becomes \"una lingua solo per sgridare\", used only when the parent is angry.",
+					"de": "Die eigentliche Gefahr ist, dass die Familiensprache „una lingua solo per sgridare“ wird, nur für Momente, in denen die Eltern wütend sind."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-5",
+				"stem": "Perché la nipote corregge gli errori di Meiling?",
+				"choices": [
+					"Ascolta tutte le puntate del podcast.",
+					"Parla cinese ogni giorno con la nonna.",
+					"Il sabato va a una scuola di cinese."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her niece \"frequenta una scuola di cinese il sabato\" and Meiling does not.",
+					"de": "Ihre Nichte „frequenta una scuola di cinese il sabato“, Meiling nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Lucca – Centri estivi 2026: informazioni per le famiglie\n\nAnche quest'estate il Comune organizza i centri estivi per bambini e ragazzi in quattro scuole della città. I centri sono aperti da lunedì 15 giugno a venerdì 31 luglio, dal lunedì al venerdì, dalle 8 alle 16. Per chi ne ha bisogno l'entrata è possibile già alle 7.30, ma bisogna chiederlo al momento dell'iscrizione.\n\nChi può partecipare\nPossono partecipare i bambini dai 6 agli 11 anni (scuola primaria) e i ragazzi dai 12 ai 14 anni (scuola media). I due gruppi fanno attività diverse e stanno in edifici diversi. I bambini più piccoli, che hanno appena finito la scuola dell'infanzia, possono partecipare solo alla scuola Collodi, dove c'è un gruppo speciale per loro.\n\nIscrizioni e prezzi\nLe iscrizioni si fanno solo online, da lunedì 4 a venerdì 22 maggio. Si può scegliere da una a sette settimane. Una settimana costa 85 euro, pranzo compreso; dalla seconda settimana in poi il prezzo scende a 75 euro. Per il secondo figlio iscritto c'è uno sconto del 20%. Le famiglie con un reddito basso possono chiedere un aiuto al Comune: le informazioni sono sul sito.\n\nChe cosa portare\nOgni giorno: uno zaino con un cappellino, una bottiglia d'acqua, la crema per il sole e un cambio di vestiti. Il mercoledì si va in piscina, quindi servono anche costume, asciugamano e ciabatte. Telefoni e giochi elettronici non sono ammessi: chi li porta li consegna agli educatori e li riprende all'uscita.\n\nPasti\nIl pranzo è preparato dalla stessa cucina delle mense scolastiche. Chi ha allergie o segue una dieta particolare deve portare un certificato medico entro il primo giorno. La merenda del pomeriggio, invece, si porta da casa.\n\nAssenze e rimborsi\nLe settimane pagate e non frequentate non vengono rimborsate. Solo in caso di malattia di almeno tre giorni, con certificato del medico, la famiglia riceve indietro il costo dei pasti non consumati.\n\nPer informazioni: Ufficio Scuola, via del Moro 12, dal lunedì al giovedì, 9–13."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0015-1",
+				"stem": "Un bambino può entrare già alle 7.30 …",
+				"choices": [
+					"solo se frequenta la scuola Collodi.",
+					"se la famiglia l'ha chiesto all'iscrizione.",
+					"tutti i giorni, senza chiedere niente."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Early entry at 7.30 is possible, \"ma bisogna chiederlo al momento dell'iscrizione\".",
+					"de": "Der frühe Einlass um 7.30 Uhr ist möglich, „ma bisogna chiederlo al momento dell'iscrizione“."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-2",
+				"stem": "Che cosa dice il testo dei bambini che hanno appena finito la scuola dell'infanzia?",
+				"choices": [
+					"Possono andare in una sola delle quattro scuole.",
+					"Non possono partecipare ai centri estivi.",
+					"Stanno nello stesso gruppo dei bambini di 6 anni."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They can take part \"solo alla scuola Collodi\", where there is a special group for them.",
+					"de": "Sie können „solo alla scuola Collodi“ teilnehmen, wo es eine eigene Gruppe für sie gibt."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-3",
+				"stem": "Una famiglia iscrive un solo figlio per tre settimane. Quanto paga in tutto?",
+				"choices": [
+					"255 euro.",
+					"225 euro.",
+					"235 euro."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The first week costs 85 euros and each further week 75: 85 + 75 + 75 = 235 euros.",
+					"de": "Die erste Woche kostet 85 Euro, jede weitere 75: 85 + 75 + 75 = 235 Euro."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-4",
+				"stem": "Che cosa bisogna portare solo il mercoledì?",
+				"choices": [
+					"La merenda per il pomeriggio.",
+					"La crema per proteggersi dal sole.",
+					"Le cose che servono per nuotare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Wednesdays they go to the pool, so swimsuit, towel and flip-flops are needed. Sun cream and the snack are needed every day.",
+					"de": "Mittwochs geht es ins Schwimmbad, also braucht man Badesachen, Handtuch und Badeschlappen. Sonnencreme und Snack braucht man jeden Tag."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-5",
+				"stem": "Un bambino resta a casa malato per quattro giorni e porta il certificato. Che cosa riceve la famiglia?",
+				"choices": [
+					"Il costo dei pranzi saltati.",
+					"Il prezzo di tutta la settimana di assenza.",
+					"Niente, perché le settimane non si rimborsano mai."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With an illness of at least three days and a doctor's certificate, the family gets back \"il costo dei pasti non consumati\", not the whole week.",
+					"de": "Bei einer Krankheit von mindestens drei Tagen mit Attest bekommt die Familie „il costo dei pasti non consumati“ zurück, nicht die ganze Woche."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il paese che ha spento le luci\n\nA Castelvetere, un paese di 600 abitanti sulle montagne del Molise, ogni sera alle undici succede una cosa strana: metà dei lampioni si spegne. Non è un guasto, ma una scelta. Da tre anni il paese fa parte di una piccola rete di località che vogliono proteggere il cielo notturno dall'inquinamento luminoso, cioè dalla troppa luce artificiale che non permette di vedere le stelle.\n\nL'idea è venuta a Ernesto Di Iorio, insegnante di fisica in pensione e da sempre appassionato di astronomia. «Quando ero bambino, d'estate, qui si vedeva la Via Lattea a occhio nudo», racconta. «Poi sono arrivati i lampioni nuovi, fortissimi, anche nelle strade dove non passava nessuno. Le stelle sono sparite.» Ha scritto una lettera al sindaco, che all'inizio non era convinto. A convincerlo sono stati i conti: con le nuove lampade, più basse e più deboli, il Comune spende il 40% in meno di elettricità.\n\nNon tutti gli abitanti erano d'accordo. Alcuni anziani avevano paura di uscire la sera al buio. Per questo nelle strade principali le luci restano accese tutta la notte, e solo nelle zone fuori dal centro si spengono dopo le undici. Sono state messe anche nuove luci, basse e gialle, vicino alle scale e agli incroci.\n\nOggi il cielo di Castelvetere attira visitatori da tutta Italia. Sulla collina sopra il paese c'è un piccolo osservatorio con due telescopi, aperto il venerdì e il sabato sera da aprile a ottobre. Le visite costano 8 euro e sono guidate da volontari, che spiegano le costellazioni anche ai bambini. Due famiglie hanno aperto un bed and breakfast, e la pizzeria del paese adesso resta aperta fino a tardi.\n\nIl momento più importante dell'anno è la notte del 10 agosto, quando si guardano le stelle cadenti. L'anno scorso sono arrivate più di mille persone, e per una sera il paese è stato pieno come non succedeva da decenni.\n\nErnesto, però, non vuole che Castelvetere diventi famoso solo per una notte. «Il cielo è bello tutto l'anno», dice. «E chi viene qui una volta, di solito ritorna. Le stelle, a differenza di noi, hanno molta pazienza.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0016-1",
+				"stem": "Perché a Castelvetere metà dei lampioni si spegne alle undici?",
+				"choices": [
+					"Da tre anni l'impianto ha un guasto.",
+					"Si vuole tornare a vedere bene le stelle.",
+					"Gli anziani preferiscono il buio di notte."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Non è un guasto, ma una scelta\": the village wants to protect the night sky from too much artificial light.",
+					"de": "„Non è un guasto, ma una scelta“: Das Dorf will den Nachthimmel vor zu viel künstlichem Licht schützen."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-2",
+				"stem": "Che cosa ha convinto il sindaco?",
+				"choices": [
+					"La lettera di un insegnante in pensione.",
+					"Le richieste degli abitanti più anziani.",
+					"Il risparmio sulla spesa per la corrente."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"A convincerlo sono stati i conti\": the new lamps use 40% less electricity. The letter alone did not convince him.",
+					"de": "„A convincerlo sono stati i conti“: Die neuen Lampen brauchen 40 % weniger Strom. Der Brief allein überzeugte ihn nicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-3",
+				"stem": "Che cosa si è fatto per gli anziani che avevano paura del buio?",
+				"choices": [
+					"Nelle vie centrali la luce resta accesa.",
+					"Le luci si spengono solo dopo mezzanotte.",
+					"I volontari li accompagnano a casa la sera."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Nelle strade principali le luci restano accese tutta la notte\", and small lights were added near steps and crossings.",
+					"de": "„Nelle strade principali le luci restano accese tutta la notte“, und an Treppen und Kreuzungen kamen kleine Lampen dazu."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-4",
+				"stem": "Secondo il testo, l'osservatorio …",
+				"choices": [
+					"è aperto tutto l'anno il venerdì e il sabato.",
+					"è gratuito per i bambini con la famiglia.",
+					"si visita solo in alcune sere e mesi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It is open on Friday and Saturday evenings \"da aprile a ottobre\". The 8-euro price applies; nothing is said about free entry for children.",
+					"de": "Es ist freitags und samstags abends „da aprile a ottobre“ geöffnet. Es kostet 8 Euro; von freiem Eintritt für Kinder steht nichts im Text."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-5",
+				"stem": "Che cosa spera Ernesto?",
+				"choices": [
+					"Che il 10 agosto arrivino ancora più persone di quest'anno.",
+					"Che i visitatori vengano anche in altri periodi.",
+					"Che in paese aprano altri bed and breakfast."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He doesn't want the village to be famous \"solo per una notte\": \"il cielo è bello tutto l'anno\".",
+					"de": "Er will nicht, dass das Dorf „solo per una notte“ berühmt ist: „il cielo è bello tutto l'anno“."
+				}
+			}
+		]
+	}
+]

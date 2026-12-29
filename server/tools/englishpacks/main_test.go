@@ -66,7 +66,7 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
+	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "good evening|interjection", "go|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
 		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "well|adverb", "well|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
@@ -94,6 +94,10 @@ func TestWords(t *testing.T) {
 	}
 	if s := words["sidewalk|noun"]; s.Attrs["variety"] != varietyUS || s.Readings[0].Value != "/ˈsaɪdwɔːk/" {
 		t.Errorf("sidewalk %+v", s)
+	}
+	// "(generally formal in US, Canada)", tagged only "Canada" as on Wiktionary, names the register there, not a word only America uses: no variety (good evening).
+	if g := words["good evening|interjection"]; g.Attrs["variety"] != "" {
+		t.Errorf("good evening: a register label in the US is no American word: %+v", g)
 	}
 	if h := words["house|noun"]; h.Attrs["ipaUS"] != "" || h.Readings[0].Value != "/haʊs/" {
 		t.Errorf("house: one transcription for both accents, no ipaUS: %+v", h)
@@ -771,6 +775,25 @@ func TestDecks(t *testing.T) {
 		write(bad)
 		if err := run([]string{"decks", "--words", words, "--decks", decks}, io.Discard); err == nil {
 			t.Errorf("%s was accepted", bad)
+		}
+	}
+}
+
+// TestFormalLabel: only the whole word "formal" in the opening label names a register; "informal" (howdy, math) does
+// not, and a label later in the gloss does not either.
+func TestFormalLabel(t *testing.T) {
+	for _, c := range []struct {
+		gloss string
+		want  bool
+	}{
+		{"(generally formal in US, Canada) Used as a greeting in the evening.", true},
+		{"(Canada, US, informal) Hello.", false},
+		{"(US) Mathematics.", false},
+		{"A greeting (formal in US).", false},
+		{"(formal", false},
+	} {
+		if got := formalLabel(c.gloss); got != c.want {
+			t.Errorf("formalLabel(%q) = %v, want %v", c.gloss, got, c.want)
 		}
 	}
 }

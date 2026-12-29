@@ -2,9 +2,9 @@
 
 Short stories, dialogues and informational texts written for qinqin at each level of a word level list: five a level,
 ≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels`,
-`pt-levels`, `ms-levels`, `es-levels` and `lt-levels`, and the first two (Beginner, Intermediate) of `ko-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
+`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `fr-levels`, `it-levels` and `en-levels`, and the first two (Beginner, Intermediate) of `ko-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
-(`server/internal/library/sources/graded/texts/{de,es,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY-SA 4.0, `NOTICE`, reviewed by agents acting as
+(`server/internal/library/sources/graded/texts/{de,en,es,fr,it,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY-SA 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
 added to a workspace's library as a book through `POST /api/library/sources/graded/import`: a short text as one chapter, a
 story in chapters with one chapter per story chapter.
@@ -32,7 +32,7 @@ the levels belong to), `levels` (the scheme's level names as its pack writes the
 | `chapters` | instead of `paragraphs`, `glosses` and `questions`, a **story in chapters**: 2–12 `{title, paragraphs, glosses, questions}`; each `title` 1–40 characters, distinct in the story; each chapter's `paragraphs` and `glosses` follow the rules of a short text's (the text's own `paragraphs`, `glosses` and `questions` are then empty or left out); a word glossed in more than one chapter has the same reading and meaning in each |
 | `names` | at most 10 proper names (20 for a story) (people, places, countries), each 1–20 characters and occurring in the paragraphs |
 | `glosses` | at most 8 `{word, reading, meaning}`: the words above the text's level, each key 1–20 / 60 / 120 characters, `word` distinct; `reading` pinyin with tone marks or kana; in a word language it may be empty (German, Portuguese: the noun with its article; Russian: the dictionary form with its stress mark); `meaning` short English |
-| `questions` | none, or 2–5 multiple-choice questions about the text (a story: in each chapter, beside its `glosses`; never on the story itself), asked after the learner has read or heard it (stories read aloud): `{question, meaning, options, answer}`, `question` 1–150 characters in the text's language and script (the paragraphs' rules), `meaning` its short English translation (1–200), `options` 3–4 `{text, meaning}` (`text` 1–80 characters, the paragraphs' rules, distinct in the question; `meaning` short English, 1–100), `answer` the index of the right option. Written at the text's level from its words; not held to the level rule. The device grades them |
+| `questions` | none, or 2–5 multiple-choice questions about the text (a story: in each chapter, beside its `glosses`; never on the story itself), asked after the learner has read or heard it (stories read aloud): `{question, meaning, options, answer}`, `question` 1–150 characters in the text's language and script (the paragraphs' rules), `meaning` its short English translation (1–200; in an English text the question itself), `options` 3–4 `{text, meaning}` (`text` 1–80 characters, the paragraphs' rules, distinct in the question; `meaning` short English, 1–100), `answer` the index of the right option. Written at the text's level from its words; not held to the level rule. The device grades them |
 
 The text the segmenter and the level rule read is the paragraphs joined by a line break (`\n`); a story is read and
 held to its level **chapter by chapter**, each chapter on its own with its own glosses and the story's names (a chapter
@@ -67,10 +67,10 @@ match, each run of adjacent tokens above the declared level: the segmenter can s
 an expression of known words as one unlisted entry (#223 ruling 13). A word language is read word by word and not
 read again; its dictionary and form index packs (`words_test.go`: `enwiktionary-de-en`; `ru-words` and `ru-forms`;
 `pt-words` and `pt-forms`; `enwiktionary-ms-en`, `ms-en-ai` and `ms-forms`; `es-words` and `es-forms`; `lt-words`,
-`lt-words-ai`, `lt-forms` and `lt-forms-ai`; `ko-words`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
+`lt-words-ai`, `lt-forms` and `lt-forms-ai`; `fr-words` and `fr-forms`; `it-words` and `it-forms`; `en-words` and `en-forms`; `ko-words`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
 the dictionary has a short form entry for (German `bin`, `dem`, `gegangen`: "first-person singular present of sein")
 also counts at the level of the lemma that entry names, as a learner who knows `sein` reads `bin`; a reduplicated
-word (Malay `kadang-kadang`) counts at its base word's level. A client that counts
+word (Malay `kadang-kadang`) counts at its base word's level; an elided or cut-short word or clitic the dictionary keeps as an entry of its own (French `l'`, `qu'`, `n'est`; Italian `dell'`, `bel`, `signor`; English `'s`, `'ll`, `don't`) counts at the level of the full word it is cut from (`le`, `que`, `ne`; `di`, `bello`, `signore`; `be`, `will`, `do`: `elidedForms`), and the pieces of such a word (`l'` + `école`) are cut with the apostrophe kept, as the dictionary writes them. A client that counts
 a text the same way (#183) uses the segmenter's tokens as they are.
 
 ## Catalogue (`GET /api/library/graded`)

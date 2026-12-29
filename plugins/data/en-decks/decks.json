@@ -7,7 +7,7 @@
    "note": {
     "de": "Hello und hi sind beide alltäglich, hi ist lockerer. Cheers heißt Prost, in Großbritannien aber auch danke oder tschüss. Sorry entschuldigt und fragt auch nach (Sorry? = Wie bitte?), ebenso Pardon? Mit Excuse me spricht man jemanden an oder bittet, vorbeizudürfen. Please und thank you sagt man öfter als im Deutschen: Eine Bitte ohne please kann unhöflich wirken. How are you? ist ein Gruß, keine echte Frage. Antwort: Fine, thanks, and you? Toilet ist neutral, loo umgangssprachlich britisch.",
     "en": "Hello and hi are both everyday; hi is more casual. Cheers is a toast, but in Britain it also means thanks or goodbye. Sorry apologises and also asks someone to repeat (Sorry?), as does Pardon? Excuse me gets attention or asks to pass. Please and thank you are used more often than in many languages: a request without please can sound rude. How are you? is a greeting, not a real question: answer Fine, thanks, and you? Toilet is the neutral word; loo is informal British.",
-    "hr": "Hello i hi svakodnevni su pozdravi; hi je opušteniji. Cheers je zdravica, ali u Britaniji znači i hvala ili bok. Sorry je isprika, a Sorry? ili Pardon? traže da netko ponovi (molim?). Excuse me privlači pozornost ili traži prolaz. Please i thank you čuju se češće nego u hrvatskom: molba bez please zvuči grubo. How are you? pozdrav je, a ne pravo pitanje: odgovorite Fine, thanks, and you?"
+    "hr": "Hello i hi svakodnevni su pozdravi; hi je opušteniji. Cheers je zdravica, ali u Britaniji znači i hvala ili bok. Sorry je isprika, a Sorry? ili Pardon? traže da netko ponovi (molim?). Excuse me privlači pozornost ili traži prolaz. Please i thank you čuju se češće nego u hrvatskom: molba bez please može zvučati grubo. How are you? pozdrav je, a ne pravo pitanje: odgovorite Fine, thanks, and you? Toilet je neutralna riječ, a loo razgovorna britanska."
    },
    "title": {
     "de": "Erste Wörter und Wendungen",
@@ -270,7 +270,7 @@
    "note": {
     "de": "Im britischen Englisch steht and in Zahlen: two hundred and five. Uhrzeit: half past two ist 2:30, quarter to six ist 5:45. Umgangssprachlich heißt half three 3:30, nicht 2:30 wie halb drei! Datum: the fifth of May oder May the fifth, geschrieben 5 May. Wochentage und Monate schreibt man immer groß. Forty schreibt man ohne u. A fortnight sind zwei Wochen. Autumn ist das britische Wort für Herbst, Amerikaner sagen auch fall.",
     "en": "British English says and in numbers: two hundred and five. The time: half past two is 2:30 and quarter to six is 5:45. In casual British speech half three means 3:30, not 2:30 like German halb drei. Dates are said the fifth of May or May the fifth and written 5 May. Days and months always start with a capital letter. Forty has no u. A fortnight is two weeks. Autumn is the British word; Americans also say fall.",
-    "hr": "Britanci u brojevima kažu and: two hundred and five. Vrijeme: half past two je 2:30; u opuštenom britanskom govoru half three je 3:30, a ne 2:30 kao naše pola tri. Quarter to six je 5:45. Datum se kaže the fifth of May ili May the fifth, a piše 5 May. Dani i mjeseci uvijek se pišu velikim slovom. Fortnight su dva tjedna. Autumn je britanska riječ za jesen; Amerikanci kažu i fall."
+    "hr": "Britanci u brojevima kažu and: two hundred and five. Vrijeme: half past two je 2:30; u opuštenom britanskom govoru half three je 3:30, a ne 2:30 kao naše pola tri. Quarter to six je 5:45. Datum se kaže the fifth of May ili May the fifth, a piše 5 May. Dani i mjeseci uvijek se pišu velikim slovom. Forty se piše bez u. Fortnight su dva tjedna. Autumn je britanska riječ za jesen; Amerikanci kažu i fall."
    },
    "title": {
     "de": "Zahlen und Zeit",
@@ -527,6 +527,10 @@
      "form": "September"
     },
     {
+     "key": "October|name",
+     "form": "October"
+    },
+    {
      "key": "November|name",
      "form": "November"
     },
@@ -567,10 +571,6 @@
      "form": "yesterday"
     },
     {
-     "key": "October|name",
-     "form": "October"
-    },
-    {
      "key": "forty|numeral",
      "form": "forty"
     },
@@ -609,7 +609,7 @@
    "note": {
     "de": "Mum ist das britische Alltagswort (amerikanisch: mom), dad gilt für beide. Parents sind die Eltern, relatives die Verwandten. Cousin steht für Cousin und Cousine. People ist der übliche Plural von person, children der von child; kid ist umgangssprachlich für Kind. Grandparent, grandson, granddaughter und grandchild sind wie grandmother gebildet.",
     "en": "Mum is the British everyday word (American: mom); dad is the same in both. Parents are the mother and father; relatives are the wider family. Cousin is used for both a man and a woman. People is the usual plural of person, and children of child; kid is an informal word for child. Grandparent, grandson, granddaughter and grandchild are built like grandmother.",
-    "hr": "Mum i dad svakodnevne su britanske riječi za mamu i tatu (američki: mom). Parents su roditelji, a relatives šira rodbina. Cousin je i rođak i rođakinja. People je uobičajena množina od person. Grandparent, grandson i granddaughter tvore se kao grandmother. Engleski nema posebne riječi za strica, ujaka i tetka: svi su uncle."
+    "hr": "Mum i dad svakodnevne su britanske riječi za mamu i tatu (američki: mom). Parents su roditelji, a relatives šira rodbina. Cousin je i rođak i rođakinja. People je uobičajena množina od person, a children od child; kid je razgovorna riječ za dijete. Grandparent, grandson, granddaughter i grandchild tvore se kao grandmother. Engleski nema posebne riječi za strica, ujaka i tetka: svi su uncle, a strina, ujna i teta su aunt."
    },
    "title": {
     "de": "Familie und Menschen",
@@ -830,9 +830,9 @@
   {
    "id": "food-drink",
    "note": {
-    "de": "Die üblichen Mahlzeiten sind breakfast, lunch und dinner; in Teilen Großbritanniens heißt das Abendessen tea, supper ist ein spätes oder leichtes Abendessen. Biscuit ist ein Keks (amerikanisch: cookie). Chips sind Pommes (amerikanisch: French fries), crisps sind Kartoffelchips (amerikanisch: chips). Pudding heißt oft einfach Nachtisch. Im Restaurant verlangt man the bill (amerikanisch: check). Viele Lebensmittel sind unzählbar: some bread, a piece of cake, a glass of water.",
+    "de": "Die üblichen Mahlzeiten sind breakfast, lunch und dinner; in Teilen Großbritanniens heißt das Abendessen tea, supper ist ein spätes oder leichtes Abendessen. Biscuit ist ein Keks (amerikanisch: cookie). Chips sind Pommes (amerikanisch: French fries), crisps sind Kartoffelchips (amerikanisch: chips). Pudding heißt oft einfach Nachtisch. Im Restaurant verlangt man the bill (amerikanisch: check). Viele Wörter für Lebensmittel sind unzählbar: some bread, a piece of cake, a glass of water.",
     "en": "Breakfast, lunch and dinner are the usual meals; in parts of Britain the evening meal is called tea, and supper is a late or light one. A biscuit is a sweet baked snack (American: cookie). Chips are hot fried potatoes (American: French fries); crisps come in a bag (American: chips). Pudding often just means dessert. In a restaurant you ask for the bill (American: check). Many food words are uncountable: some bread, a piece of cake, a glass of water.",
-    "hr": "Breakfast, lunch i dinner uobičajeni su obroci; u dijelovima Britanije večera se zove tea, a supper je kasni ili lagani obrok. Biscuit je slatki keks (američki: cookie). Bill je račun koji tražite u restoranu (američki: check). Većina riječi za hranu je nebrojiva: some bread, a piece of cake, a glass of water."
+    "hr": "Breakfast, lunch i dinner uobičajeni su obroci; u dijelovima Britanije večera se zove tea, a supper je kasni ili lagani obrok. Biscuit je slatki keks (američki: cookie). Chips su pomfrit (američki: French fries), a crisps čips iz vrećice (američki: chips). Pudding često znači jednostavno desert. Bill je račun koji tražite u restoranu (američki: check). Mnoge riječi za hranu su nebrojive: some bread, a piece of cake, a glass of water."
    },
    "title": {
     "de": "Essen und Trinken",
@@ -1121,9 +1121,9 @@
   {
    "id": "home-town",
    "note": {
-    "de": "Flat ist das britische Wort für Wohnung (amerikanisch: apartment). Medikamente gibt es beim chemist (chemist's) oder in der pharmacy (amerikanisch: drugstore). Ein pub ist eine Kneipe, oft mit Essen. The underground (in London: the Tube) ist die U-Bahn. Car park heißt Parkplatz, high street Haupteinkaufsstraße. Ground floor ist das Erdgeschoss, first floor wie im Deutschen der erste Stock. Wegbeschreibung: turn left, turn right, go straight on; it's next to / opposite the bank.",
-    "en": "A flat is the British word for an apartment. A chemist (or chemist's) sells medicine; pharmacy is also used (American: drugstore). A pub serves drinks and often food. The underground (the Tube in London) is the metro (American: subway). A car park is a parking lot; the high street is the main shopping street. The ground floor is at street level and the first floor is one up, as in German (American: first floor = ground floor). Directions: turn left, turn right, go straight on; it's next to or opposite the bank.",
-    "hr": "Flat je britanska riječ za stan (američki: apartment), a chemist (ili chemist's) je ljekarna (američki: drugstore, pharmacy). Pub je lokal u kojem se i jede. Underground (u Londonu the Tube) je podzemna željeznica. Upute za put: turn left, turn right, go straight on (idite ravno), it's next to ili opposite the bank (pokraj banke ili nasuprot banci)."
+    "de": "Flat ist das britische Wort für Wohnung (amerikanisch: apartment). Medikamente gibt es beim chemist (chemist's) oder in der pharmacy (amerikanisch: drugstore). Ein pub ist eine Kneipe, oft mit Essen. The underground (in London: the Tube) ist die U-Bahn (amerikanisch: subway). Car park heißt Parkplatz, high street Haupteinkaufsstraße. Ground floor ist das Erdgeschoss, first floor wie im Deutschen der erste Stock (amerikanisch: first floor = Erdgeschoss). Wegbeschreibung: turn left, turn right, go straight on; it's next to / opposite the bank.",
+    "en": "A flat is the British word for an apartment. A chemist (or chemist's) sells medicine; pharmacy is also used (American: drugstore). A pub serves drinks and often food. The underground (the Tube in London) is the metro (American: subway). A car park is a parking lot; the high street is the main shopping street. The ground floor is at street level and the first floor is one up, as in German and Croatian (American: first floor = ground floor). Directions: turn left, turn right, go straight on; it's next to or opposite the bank.",
+    "hr": "Flat je britanska riječ za stan (američki: apartment), a chemist (ili chemist's) je ljekarna; kaže se i pharmacy (američki: drugstore). U pubu se pije, a često i jede. Underground (u Londonu the Tube) je podzemna željeznica (američki: subway). Car park je parkiralište, a high street glavna trgovačka ulica. Ground floor je prizemlje, a first floor prvi kat, kao kod nas (američki: first floor = prizemlje). Upute za put: turn left, turn right, go straight on (idite ravno), it's next to ili opposite the bank (pokraj banke ili nasuprot banci)."
    },
    "title": {
     "de": "Zuhause und in der Stadt",
@@ -1413,8 +1413,8 @@
    "id": "everyday-verbs",
    "note": {
     "de": "Viele häufige Verben sind unregelmäßig: go, went, gone; get, got, got (amerikanisch oft gotten). Get steckt überall: get up, get home, get tired. Make oder do: make a cake, make a mistake (einen Fehler machen); do homework, do the shopping. Say something, aber tell someone something. Bei Phrasal Verbs wie get up (aufstehen) und wake up (aufwachen) gehört das kleine zweite Wort zum Verb.",
-    "en": "Many common verbs are irregular: go, went, gone; get, got, got (American often gotten). Get is everywhere: get up, get home, get tired. Make or do: make a cake, make a mistake; do homework, do the shopping. Say something, tell someone something. In phrasal verbs like get up and wake up the small second word belongs to the verb: get up means rise from bed, not obtain.",
-    "hr": "Mnogi česti glagoli su nepravilni: go, went, gone; get, got, got (američki često gotten). Get je posvuda: get up (ustati), get home (doći kući), get tired (umoriti se). Make ili do: make a cake, make a mistake; do homework, do the shopping. Say something, ali tell someone something. Wake up je frazni glagol: druga riječ mijenja značenje."
+    "en": "Many common verbs are irregular: go, went, gone; get, got, got (American often gotten). Get is everywhere: get up, get home, get tired. Make or do: make a cake, make a mistake; do homework, do the shopping. Say something, tell someone something. In phrasal verbs like get up and wake up the small second word belongs to the verb: get up means get out of bed, not obtain.",
+    "hr": "Mnogi česti glagoli su nepravilni: go, went, gone; get, got, got (američki često gotten). Get je posvuda: get up (ustati), get home (doći kući), get tired (umoriti se). Make ili do: make a cake, make a mistake; do homework, do the shopping. Say something, ali tell someone something. U fraznim glagolima kao get up i wake up mala druga riječ pripada glagolu: get up znači ustati, a ne dobiti."
    },
    "title": {
     "de": "Alltagsverben",
@@ -1693,7 +1693,7 @@
    "note": {
     "de": "Die meisten dieser Adjektive bilden Gegensatzpaare: big und small, hot und cold, cheap und expensive. Englische Adjektive ändern sich nie nach Geschlecht, Zahl oder Fall: a big house, big houses. Sie stehen vor dem Nomen oder nach be. Tall sagt man bei Menschen, Bäumen und Gebäuden, high bei Bergen und Dingen weit über dem Boden. Light hat zwei Gegenteile: dark (dunkel) und heavy (schwer).",
     "en": "Most of these adjectives come in opposite pairs: big and small, hot and cold, cheap and expensive. English adjectives never change for gender, number or case: a big house, big houses. They go before the noun or after be. Tall is for people, trees and buildings, high for mountains and things off the ground. Light has two opposites: dark (colour) and heavy (weight).",
-    "hr": "Ovi pridjevi dolaze u parovima suprotnosti: big i small, hot i cold, cheap i expensive. Engleski pridjevi nikad ne mijenjaju nastavak, nema roda ni padeža: a big house, big houses. Stoje ispred imenice ili iza be. Tall se kaže za ljude i zgrade, a high za planine i stvari visoko od tla."
+    "hr": "Većina ovih pridjeva dolazi u parovima suprotnosti: big i small, hot i cold, cheap i expensive. Engleski pridjevi ne mijenjaju se po rodu, broju ni padežu: a big house, big houses. Stoje ispred imenice ili iza be. Tall se kaže za ljude, drveće i zgrade, a high za planine i stvari visoko iznad tla. Light ima dvije suprotnosti: dark (boja) i heavy (težina)."
    },
    "title": {
     "de": "Eigenschaften in Gegensatzpaaren",
@@ -1940,7 +1940,7 @@
    "note": {
     "de": "Diese App lehrt britisches Englisch und zeigt amerikanische Wörter mit Kennzeichnung. Diese Paare bedeuten dasselbe: flat und apartment, lift und elevator, holiday und vacation, biscuit und cookie, chips und French fries, lorry und truck, trousers und pants (in Großbritannien sind pants Unterhosen!). Auch die Schreibung unterscheidet sich: colour/color, centre/center, realise/realize (realize ist auch in Großbritannien üblich).",
     "en": "This app teaches British English and shows American words with a label. The pairs here mean the same: flat and apartment, lift and elevator, holiday and vacation, biscuit and cookie, chips and French fries, lorry and truck, trousers and pants (in Britain pants are underwear!). Spelling differs too: colour and color, centre and center, realise and realize (realize is also used in Britain).",
-    "hr": "Aplikacija uči britanski engleski, a američke riječi prikazuje s oznakom. Parovi ovdje znače isto: flat i apartment, lift i elevator, holiday i vacation, biscuit i cookie, trousers i pants (u Britaniji su pants gaće!). Razlikuje se i pravopis: colour i color, centre i center, realise i realize (realize se rabi i u Britaniji)."
+    "hr": "Aplikacija uči britanski engleski, a američke riječi prikazuje s oznakom. Parovi ovdje znače isto: flat i apartment, lift i elevator, holiday i vacation, biscuit i cookie, chips i French fries, lorry i truck, trousers i pants (u Britaniji su pants gaće!). Razlikuje se i pravopis: colour i color, centre i center, realise i realize (realize se rabi i u Britaniji)."
    },
    "title": {
     "de": "Britisches und amerikanisches Englisch",
@@ -2210,8 +2210,8 @@
    "id": "ff-de",
    "note": {
     "de": "Diese englischen Wörter sehen deutschen ähnlich, bedeuten aber etwas anderes: become heißt werden (bekommen ist get), gift heißt Geschenk, handy heißt praktisch (das Handy ist a mobile phone), chef ist der Koch (der Chef ist the boss), also heißt auch, eventually schließlich (eventuell ist possibly), actually eigentlich, sensible vernünftig, sympathetic mitfühlend, brave mutig, art Kunst, rent Miete, pregnant schwanger, will werden, who wer und where wo.",
-    "en": "These English words look like German ones but mean something else: become is werden (bekommen is get), gift is ein Geschenk (Gift is poison), handy is praktisch (das Handy is a mobile phone), chef is der Koch (der Chef is the boss), also is auch, eventually is schließlich (eventuell is possibly), actually is eigentlich, sensible is vernünftig, sympathetic is mitfühlend, brave is mutig, art is Kunst, rent is Miete (Rente is a pension), will is werden, who is wer and where is wo.",
-    "hr": "Ove engleske riječi nalikuju njemačkima, ali znače nešto drugo: become je werden (bekommen je get), gift je Geschenk (Gift je otrov), handy je praktisch (das Handy je mobitel), chef je der Koch (der Chef je šef), also je auch, eventually je schließlich (eventuell je možda), actually je eigentlich, sensible je vernünftig, sympathetic je mitfühlend, brave je mutig, art je Kunst, will je werden, who je wer, a where je wo."
+    "en": "These English words look like German ones but mean something else: become is werden (bekommen is get), gift is ein Geschenk (Gift is poison), handy is praktisch (das Handy is a mobile phone), chef is der Koch (der Chef is the boss), also is auch, eventually is schließlich (eventuell is possibly), actually is eigentlich, sensible is vernünftig, sympathetic is mitfühlend, brave is mutig, art is Kunst, rent is Miete (Rente is a pension), pregnant is schwanger (prägnant is concise), will is werden, who is wer and where is wo.",
+    "hr": "Ove engleske riječi nalikuju njemačkima, ali znače nešto drugo: become je werden (bekommen je get), gift je Geschenk (Gift je otrov), handy je praktisch (das Handy je mobitel), chef je der Koch (der Chef je šef), also je auch, eventually je schließlich (eventuell je možda), actually je eigentlich, sensible je vernünftig, sympathetic je mitfühlend, brave je mutig, art je Kunst, rent je Miete (Rente je mirovina), pregnant je schwanger (prägnant je sažet), will je werden, who je wer, a where je wo."
    },
    "title": {
     "de": "Falsche Freunde für Deutschsprachige",
@@ -2412,9 +2412,9 @@
   {
    "id": "ff-hr",
    "note": {
-    "de": "Diese englischen Wörter sehen kroatischen ähnlich, bedeuten aber etwas anderes: actual heißt tatsächlich (kroatisch aktualan ist aktuell), eventually heißt schließlich (eventualno ist eventuell), sympathetic heißt mitfühlend, chef ist der Koch (šef ist der Chef), receipt ist die Quittung (recept ist Rezept), magazine ist eine Zeitschrift (magazin ist ein Lager), billion ist eine Milliarde.",
-    "en": "These English words look like Croatian ones but mean something else: actual is stvaran (aktualan is current), eventually is na kraju (eventualno is possibly), sympathetic is suosjećajan (simpatičan is nice), chef is a cook (šef is the boss), receipt is račun (recept is a recipe or prescription), ambulance is kola hitne pomoći (ambulanta is a GP's surgery), fabric is cloth (fabrika is a factory), novel is roman, lecture is predavanje, dress is haljina (dres is a sports kit), billion is milijarda.",
-    "hr": "Ove engleske riječi nalikuju hrvatskima, ali znače nešto drugo: actual je stvaran (ne aktualan), eventually je na kraju (ne eventualno), sympathetic je suosjećajan (ne simpatičan), chef je kuhar (ne šef), receipt je račun (ne recept), ambulance su kola hitne pomoći (ne ambulanta), fabric je tkanina (ne fabrika), novel je roman, lecture je predavanje, dress je haljina (ne dres), billion je milijarda."
+    "de": "Diese englischen Wörter sehen kroatischen ähnlich, bedeuten aber etwas anderes: actual heißt tatsächlich (aktualan ist aktuell), eventually heißt schließlich (eventualno ist eventuell), sympathetic heißt mitfühlend (simpatičan ist sympathisch), chef ist der Koch (šef ist der Chef), receipt ist die Quittung (recept ist Rezept), ambulance ist der Krankenwagen (ambulanta ist eine Arztpraxis), fabric ist der Stoff (fabrika ist eine Fabrik), novel ist ein Roman (novela ist eine Novelle), lecture ist eine Vorlesung, dress ist ein Kleid (dres ist ein Trikot), billion ist eine Milliarde.",
+    "en": "These English words look like Croatian ones but mean something else: actual is stvaran (aktualan is current), eventually is na kraju (eventualno is possibly), sympathetic is suosjećajan (simpatičan is nice), chef is a cook (šef is the boss), receipt is račun (recept is a recipe or prescription), ambulance is kola hitne pomoći (ambulanta is a GP's surgery), fabric is cloth (fabrika is a factory), novel is roman (novela is a novella), lecture is predavanje, dress is haljina (dres is a sports kit), billion is milijarda.",
+    "hr": "Ove engleske riječi nalikuju hrvatskima, ali znače nešto drugo: actual je stvaran (ne aktualan), eventually je na kraju (ne eventualno), sympathetic je suosjećajan (ne simpatičan), chef je kuhar (ne šef), receipt je račun (ne recept), ambulance su kola hitne pomoći (ne ambulanta), fabric je tkanina (ne fabrika), novel je roman (ne novela), lecture je predavanje, dress je haljina (ne dres), billion je milijarda."
    },
    "title": {
     "de": "Falsche Freunde für Kroatischsprachige",

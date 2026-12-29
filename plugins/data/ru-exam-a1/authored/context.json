@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наш поезд в Казань уходит в семь часов, поэтому мы едем на （　　）.",
+		"choices": [
+			"стадион",
+			"вокзал",
+			"рынок"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Trains leave from the station: \"вокзал\". A market or a stadium is not where you catch a train.",
+			"de": "Züge fahren vom Bahnhof ab: „вокзал“. Auf dem Markt oder im Stadion steigt man nicht in den Zug."
+		},
+		"tests": {
+			"word": {
+				"form": "вокзал"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В холодильнике нет молока. Надо （　　） молоко в магазине.",
+		"choices": [
+			"продать",
+			"купить",
+			"показать"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "There is no milk, so you have to buy some: \"купить\". \"продать\" means to sell.",
+			"de": "Es gibt keine Milch, also muss man welche kaufen: „купить“. „продать“ heißt verkaufen."
+		},
+		"tests": {
+			"word": {
+				"form": "купить"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У Гоар болит голова, и она идёт в （　　） за таблетками.",
+		"choices": [
+			"аптеку",
+			"школу",
+			"библиотеку"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You get tablets at the chemist's: \"аптеку\" (аптека).",
+			"de": "Tabletten bekommt man in der Apotheke: „аптеку“ (аптека)."
+		},
+		"tests": {
+			"word": {
+				"form": "аптека"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня я не завтракал и не обедал. Я очень （　　）!",
+		"choices": [
+			"громкий",
+			"дорогой",
+			"голодный"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "No breakfast and no lunch, so he is hungry: \"голодный\".",
+			"de": "Kein Frühstück und kein Mittagessen, also hat er Hunger: „голодный“."
+		},
+		"tests": {
+			"word": {
+				"form": "голодный"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не могу открыть дверь, потому что забыл （　　） дома.",
+		"choices": [
+			"стул",
+			"ключ",
+			"хлеб"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You need a key to open a door: \"ключ\".",
+			"de": "Um eine Tür zu öffnen, braucht man einen Schlüssel: „ключ“."
+		},
+		"tests": {
+			"word": {
+				"form": "ключ"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Тише, пожалуйста! Ребёнок уже （　　）.",
+		"choices": [
+			"спит",
+			"гуляет",
+			"обедает"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "People are asked to be quiet because the child is sleeping: \"спит\" (спать).",
+			"de": "Man soll leise sein, weil das Kind schläft: „спит“ (спать)."
+		},
+		"tests": {
+			"word": {
+				"form": "спать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Эта сумка стоит только триста рублей. Она очень （　　）.",
+		"choices": [
+			"дешёвая",
+			"длинная",
+			"дорогая"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Only 300 roubles: the bag is cheap, \"дешёвая\" (дешёвый). \"дорогая\" means expensive.",
+			"de": "Nur 300 Rubel: Die Tasche ist billig, „дешёвая“ (дешёвый). „дорогая“ heißt teuer."
+		},
+		"tests": {
+			"word": {
+				"form": "дешёвый"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я сейчас не могу говорить. Я （　　） тебе через час, хорошо?",
+		"choices": [
+			"подарю",
+			"покажу",
+			"позвоню"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"I can't talk now, I'll call you in an hour\": \"позвоню\" (позвонить).",
+			"de": "„Ich kann jetzt nicht reden, ich rufe dich in einer Stunde an“: „позвоню“ (позвонить)."
+		},
+		"tests": {
+			"word": {
+				"form": "позвонить"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня минус двадцать, на улице очень （　　）.",
+		"choices": [
+			"жарко",
+			"тепло",
+			"холодно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Minus twenty degrees is very cold: \"холодно\". \"жарко\" and \"тепло\" mean hot and warm.",
+			"de": "Minus zwanzig Grad ist sehr kalt: „холодно“. „жарко“ und „тепло“ heißen heiß und warm."
+		},
+		"tests": {
+			"word": {
+				"form": "холодно"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Летом в Астрахани плюс тридцать пять, там очень （　　）.",
+		"choices": [
+			"жарко",
+			"холодно",
+			"прохладно"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Plus thirty-five degrees is hot: \"жарко\".",
+			"de": "Plus fünfunddreißig Grad ist heiß: „жарко“."
+		},
+		"tests": {
+			"word": {
+				"form": "жарко"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Моя сестра Нино работает в больнице. Она （　　）.",
+		"choices": [
+			"продавец",
+			"врач",
+			"учитель"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who works in a hospital is a doctor here: \"врач\". Teachers and shop assistants work elsewhere.",
+			"de": "Wer im Krankenhaus arbeitet, ist hier Ärztin: „врач“. Lehrer und Verkäufer arbeiten woanders."
+		},
+		"tests": {
+			"word": {
+				"form": "врач"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дедушка заболел, и сейчас он лежит в （　　）.",
+		"choices": [
+			"библиотеке",
+			"гостинице",
+			"больнице"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A sick person stays in hospital: \"больнице\" (больница).",
+			"de": "Ein Kranker liegt im Krankenhaus: „больнице“ (больница)."
+		},
+		"tests": {
+			"word": {
+				"form": "больница"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не покупаю книги, я беру их в （　　）. Это бесплатно.",
+		"choices": [
+			"аптеке",
+			"библиотеке",
+			"столовой"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You borrow books for free in a library: \"библиотеке\" (библиотека).",
+			"de": "Bücher leiht man kostenlos in der Bibliothek aus: „библиотеке“ (библиотека)."
+		},
+		"tests": {
+			"word": {
+				"form": "библиотека"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В кафе （　　） принёс нам кофе и пирожки.",
+		"choices": [
+			"официант",
+			"врач",
+			"водитель"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a café the waiter brings the food: \"официант\".",
+			"de": "Im Café bringt der Kellner das Essen: „официант“."
+		},
+		"tests": {
+			"word": {
+				"form": "официант"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Можно, пожалуйста, （　　）? Мы хотим заказать обед.\nB: Конечно, вот, пожалуйста.",
+		"choices": [
+			"счёт",
+			"паспорт",
+			"меню"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To order lunch you ask for the menu: \"меню\". \"счёт\" is the bill, which comes after the meal.",
+			"de": "Zum Bestellen braucht man die Speisekarte: „меню“. „счёт“ ist die Rechnung, die kommt nach dem Essen."
+		},
+		"tests": {
+			"word": {
+				"form": "меню"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Спасибо, всё было очень вкусно! Принесите, пожалуйста, （　　）, мы хотим заплатить.",
+		"choices": [
+			"чай",
+			"счёт",
+			"меню"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you want to pay, you ask for the bill: \"счёт\".",
+			"de": "Wenn man bezahlen will, bittet man um die Rechnung: „счёт“."
+		},
+		"tests": {
+			"word": {
+				"form": "счёт"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вчера Тимур купил （　　） в театр на субботу.",
+		"choices": [
+			"стол",
+			"билет",
+			"ключ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You buy a ticket for the theatre: \"билет\".",
+			"de": "Für das Theater kauft man eine Eintrittskarte: „билет“."
+		},
+		"tests": {
+			"word": {
+				"form": "билет"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Добрый вечер! Я заказал номер в вашей гостинице.\nB: Добрый вечер! Ваш （　　）, пожалуйста.",
+		"choices": [
+			"стакан",
+			"обед",
+			"паспорт"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At a hotel reception they ask for your passport: \"паспорт\".",
+			"de": "An der Hotelrezeption wird man nach dem Pass gefragt: „паспорт“."
+		},
+		"tests": {
+			"word": {
+				"form": "паспорт"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы приехали в Ярославль на три дня и живём в （　　） в центре.",
+		"choices": [
+			"гостинице",
+			"аптеке",
+			"больнице"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Travellers stay in a hotel: \"гостинице\" (гостиница).",
+			"de": "Reisende wohnen im Hotel: „гостинице“ (гостиница)."
+		},
+		"tests": {
+			"word": {
+				"form": "гостиница"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня хорошая （　　）: светит солнце и тепло.",
+		"choices": [
+			"музыка",
+			"неделя",
+			"погода"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Sun and warmth describe the weather: \"погода\".",
+			"de": "Sonne und Wärme beschreiben das Wetter: „погода“."
+		},
+		"tests": {
+			"word": {
+				"form": "погода"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Возьми зонт, на улице идёт （　　）.",
+		"choices": [
+			"дождь",
+			"урок",
+			"фильм"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You take an umbrella because it is raining: \"идёт дождь\".",
+			"de": "Man nimmt einen Regenschirm, weil es regnet: „идёт дождь“."
+		},
+		"tests": {
+			"word": {
+				"form": "дождь"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Зимой в Якутске часто идёт （　　）, и всё вокруг белое.",
+		"choices": [
+			"автобус",
+			"снег",
+			"дождь"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Everything is white because it snows: \"снег\". Rain does not make things white.",
+			"de": "Alles ist weiß, weil es schneit: „снег“. Regen macht nichts weiß."
+		},
+		"tests": {
+			"word": {
+				"form": "снег"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мясо и молоко лежат в （　　）, там холодно.",
+		"choices": [
+			"столе",
+			"шкафу",
+			"холодильнике"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The cold place for meat and milk is the fridge: \"холодильнике\" (холодильник).",
+			"de": "Der kalte Ort für Fleisch und Milch ist der Kühlschrank: „холодильнике“ (холодильник)."
+		},
+		"tests": {
+			"word": {
+				"form": "холодильник"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мама готовит обед на （　　）.",
+		"choices": [
+			"вокзале",
+			"кухне",
+			"почте"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Lunch is cooked in the kitchen: \"на кухне\" (кухня).",
+			"de": "Das Mittagessen wird in der Küche gekocht: „на кухне“ (кухня)."
+		},
+		"tests": {
+			"word": {
+				"form": "кухня"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Суп едят ложкой, а мясо — （　　）.",
+		"choices": [
+			"чашкой",
+			"тарелкой",
+			"вилкой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You eat meat with a fork: \"вилкой\" (вилка). You don't eat with a cup or a plate.",
+			"de": "Fleisch isst man mit der Gabel: „вилкой“ (вилка). Mit Tasse oder Teller isst man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "вилка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дай мне, пожалуйста, （　　）, я хочу есть суп.",
+		"choices": [
+			"ручку",
+			"сумку",
+			"ложку"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Soup is eaten with a spoon: \"ложку\" (ложка). \"ручку\" is a pen.",
+			"de": "Suppe isst man mit dem Löffel: „ложку“ (ложка). „ручку“ ist ein Kugelschreiber."
+		},
+		"tests": {
+			"word": {
+				"form": "ложка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждое утро Айгуль пьёт （　　） кофе.",
+		"choices": [
+			"ложку",
+			"тарелку",
+			"чашку"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You drink a cup of coffee: \"чашку\" (чашка).",
+			"de": "Man trinkt eine Tasse Kaffee: „чашку“ (чашка)."
+		},
+		"tests": {
+			"word": {
+				"form": "чашка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Положи рис и мясо на （　　）, и будем обедать.",
+		"choices": [
+			"ручку",
+			"тарелку",
+			"книгу"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Food goes on a plate: \"тарелку\" (тарелка).",
+			"de": "Essen legt man auf einen Teller: „тарелку“ (тарелка)."
+		},
+		"tests": {
+			"word": {
+				"form": "тарелка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Утром на （　　） я ем кашу и пью чай.",
+		"choices": [
+			"ужин",
+			"обед",
+			"завтрак"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The morning meal is breakfast: \"завтрак\". \"ужин\" is dinner, \"обед\" lunch.",
+			"de": "Die Mahlzeit am Morgen ist das Frühstück: „завтрак“. „ужин“ ist das Abendessen, „обед“ das Mittagessen."
+		},
+		"tests": {
+			"word": {
+				"form": "завтрак"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Утром у нас завтрак, днём обед, а вечером — （　　）.",
+		"choices": [
+			"ужин",
+			"рынок",
+			"утро"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The evening meal is dinner: \"ужин\".",
+			"de": "Die Mahlzeit am Abend ist das Abendessen: „ужин“."
+		},
+		"tests": {
+			"word": {
+				"form": "ужин"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В час дня мы с коллегами идём （　　） в кафе.",
+		"choices": [
+			"обедать",
+			"учиться",
+			"спать"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At one o'clock colleagues go to a café to have lunch: \"обедать\".",
+			"de": "Um ein Uhr gehen Kollegen ins Café, um zu Mittag zu essen: „обедать“."
+		},
+		"tests": {
+			"word": {
+				"form": "обедать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я плохо спал, и утром у меня болела （　　）.",
+		"choices": [
+			"тарелка",
+			"голова",
+			"книга"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Only a part of the body can hurt: \"голова\", the head.",
+			"de": "Nur ein Körperteil kann wehtun: „голова“, der Kopf."
+		},
+		"tests": {
+			"word": {
+				"form": "голова"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ахмед долго бегал в парке, и теперь у него болит （　　）.",
+		"choices": [
+			"шапка",
+			"ручка",
+			"нога"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After running, a leg can hurt: \"нога\". A hat or a pen can't hurt.",
+			"de": "Nach dem Laufen kann das Bein wehtun: „нога“. Eine Mütze oder ein Stift tut nicht weh."
+		},
+		"tests": {
+			"word": {
+				"form": "нога"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Перед едой надо мыть （　　） с мылом.",
+		"choices": [
+			"руки",
+			"деньги",
+			"книги"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before eating you wash your hands: \"руки\" (рука).",
+			"de": "Vor dem Essen wäscht man sich die Hände: „руки“ (рука)."
+		},
+		"tests": {
+			"word": {
+				"form": "рука"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Зимой холодно, надень （　　） на голову.",
+		"choices": [
+			"юбку",
+			"рубашку",
+			"шапку"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You put a hat on your head: \"шапку\" (шапка). A skirt or a shirt doesn't go on the head.",
+			"de": "Auf den Kopf setzt man eine Mütze: „шапку“ (шапка). Rock und Hemd trägt man nicht auf dem Kopf."
+		},
+		"tests": {
+			"word": {
+				"form": "шапка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На улице минус пять и сильный ветер. Надень （　　）, а не рубашку.",
+		"choices": [
+			"пальто",
+			"футболку",
+			"шорты"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At minus five you need a coat: \"пальто\". Shorts or a T-shirt are too light.",
+			"de": "Bei minus fünf Grad braucht man einen Mantel: „пальто“. Shorts oder T-Shirt sind zu leicht."
+		},
+		"tests": {
+			"word": {
+				"form": "пальто"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На день рождения Карина надела новое красное （　　）.",
+		"choices": [
+			"яблоко",
+			"платье",
+			"письмо"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you put on is clothing: \"платье\", a dress.",
+			"de": "Was man anzieht, ist Kleidung: „платье“, ein Kleid."
+		},
+		"tests": {
+			"word": {
+				"form": "платье"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Покупки я несу домой в большой （　　）.",
+		"choices": [
+			"чашке",
+			"тарелке",
+			"сумке"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You carry shopping home in a bag: \"сумке\" (сумка).",
+			"de": "Einkäufe trägt man in einer Tasche nach Hause: „сумке“ (сумка)."
+		},
+		"tests": {
+			"word": {
+				"form": "сумка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У Димы завтра день рождения. Я купила ему （　　） — новую книгу.",
+		"choices": [
+			"урок",
+			"подарок",
+			"завтрак"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A book bought for a birthday is a present: \"подарок\".",
+			"de": "Ein Buch zum Geburtstag ist ein Geschenk: „подарок“."
+		},
+		"tests": {
+			"word": {
+				"form": "подарок"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Новый год — мой любимый （　　）.",
+		"choices": [
+			"праздник",
+			"магазин",
+			"урок"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "New Year is a holiday: \"праздник\".",
+			"de": "Neujahr ist ein Fest: „праздник“."
+		},
+		"tests": {
+			"word": {
+				"form": "праздник"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня у мамы день рождения, и я дарю ей красивые （　　）.",
+		"choices": [
+			"окна",
+			"цветы",
+			"столы"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "On a birthday you give flowers: \"цветы\" (цветок).",
+			"de": "Zum Geburtstag schenkt man Blumen: „цветы“ (цветок)."
+		},
+		"tests": {
+			"word": {
+				"form": "цветок"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вчера мы с Тарасом смотрели в кино новый （　　）.",
+		"choices": [
+			"урок",
+			"обед",
+			"фильм"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In the cinema you watch a film: \"фильм\".",
+			"de": "Im Kino sieht man einen Film: „фильм“."
+		},
+		"tests": {
+			"word": {
+				"form": "фильм"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вечером мы идём в （　　） на балет.",
+		"choices": [
+			"лес",
+			"театр",
+			"банк"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Ballet is shown in a theatre: \"театр\".",
+			"de": "Ballett sieht man im Theater: „театр“."
+		},
+		"tests": {
+			"word": {
+				"form": "театр"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом （　　） можно посмотреть старые картины.",
+		"choices": [
+			"супермаркете",
+			"банке",
+			"музее"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Old paintings are shown in a museum: \"музее\" (музей).",
+			"de": "Alte Bilder sieht man im Museum: „музее“ (музей)."
+		},
+		"tests": {
+			"word": {
+				"form": "музей"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В воскресенье мы гуляем в （　　）: там много деревьев и цветов.",
+		"choices": [
+			"банке",
+			"парке",
+			"магазине"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A place with many trees where you walk is a park: \"парке\" (парк).",
+			"de": "Ein Ort mit vielen Bäumen zum Spazierengehen ist ein Park: „парке“ (парк)."
+		},
+		"tests": {
+			"word": {
+				"form": "парк"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Осенью мы с дедушкой собираем грибы в （　　）.",
+		"choices": [
+			"доме",
+			"лесу",
+			"банке"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Mushrooms are picked in the forest: \"в лесу\" (лес).",
+			"de": "Pilze sammelt man im Wald: „в лесу“ (лес)."
+		},
+		"tests": {
+			"word": {
+				"form": "лес"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Летом мы плаваем в （　　） за деревней.",
+		"choices": [
+			"озере",
+			"магазине",
+			"театре"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You swim in a lake: \"озере\" (озеро).",
+			"de": "Schwimmen kann man im See: „озере“ (озеро)."
+		},
+		"tests": {
+			"word": {
+				"form": "озеро"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждое лето мы отдыхаем на （　　） в Сочи и много плаваем.",
+		"choices": [
+			"работе",
+			"почте",
+			"море"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A summer holiday with lots of swimming is at the sea: \"на море\".",
+			"de": "Sommerurlaub mit viel Schwimmen macht man am Meer: „на море“."
+		},
+		"tests": {
+			"word": {
+				"form": "море"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Самара стоит на большой （　　） Волге.",
+		"choices": [
+			"горе",
+			"реке",
+			"улице"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The Volga is a river: \"реке\" (река).",
+			"de": "Die Wolga ist ein Fluss: „реке“ (река)."
+		},
+		"tests": {
+			"word": {
+				"form": "река"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы долго шли на （　　）, но наверху был очень красивый вид.",
+		"choices": [
+			"реку",
+			"кухню",
+			"гору"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You climb up to the top of a mountain: \"гору\" (гора). A river or a kitchen has no top with a view.",
+			"de": "Nach oben steigt man auf einen Berg: „гору“ (гора). Ein Fluss oder eine Küche hat keinen Gipfel mit Aussicht."
+		},
+		"tests": {
+			"word": {
+				"form": "гора"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Погода сегодня отличная, пойдём （　　） в парк!",
+		"choices": [
+			"спать",
+			"гулять",
+			"болеть"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In good weather you go for a walk in the park: \"гулять\".",
+			"de": "Bei schönem Wetter geht man im Park spazieren: „гулять“."
+		},
+		"tests": {
+			"word": {
+				"form": "гулять"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Летом я не работаю, я （　　） на даче.",
+		"choices": [
+			"опаздываю",
+			"работаю",
+			"отдыхаю"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"I don't work, I relax at the dacha\": \"отдыхаю\" (отдыхать). \"работаю\" contradicts the first part.",
+			"de": "„Ich arbeite nicht, ich erhole mich auf der Datscha“: „отдыхаю“ (отдыхать). „работаю“ widerspricht dem ersten Teil."
+		},
+		"tests": {
+			"word": {
+				"form": "отдыхать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "После школы мальчики （　　） в футбол во дворе.",
+		"choices": [
+			"поют",
+			"читают",
+			"играют"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Football is played: \"играют в футбол\" (играть).",
+			"de": "Fußball spielt man: „играют в футбол“ (играть)."
+		},
+		"tests": {
+			"word": {
+				"form": "играть"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я очень люблю （　　） музыку, особенно джаз.",
+		"choices": [
+			"есть",
+			"слушать",
+			"мыть"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You listen to music: \"слушать\".",
+			"de": "Musik hört man: „слушать“."
+		},
+		"tests": {
+			"word": {
+				"form": "слушать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вечером дедушка сидит на диване и （　　） газету.",
+		"choices": [
+			"читает",
+			"моет",
+			"пьёт"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A newspaper is read: \"читает\" (читать).",
+			"de": "Eine Zeitung liest man: „читает“ (читать)."
+		},
+		"tests": {
+			"word": {
+				"form": "читать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Алеся сидит за столом и （　　） письмо бабушке в Минск.",
+		"choices": [
+			"ест",
+			"пишет",
+			"пьёт"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A letter to grandmother is written: \"пишет\" (писать).",
+			"de": "Einen Brief an die Oma schreibt man: „пишет“ (писать)."
+		},
+		"tests": {
+			"word": {
+				"form": "писать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждый вечер папа （　　） телевизор.",
+		"choices": [
+			"смотрит",
+			"читает",
+			"пьёт"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Television is watched: \"смотрит\" (смотреть).",
+			"de": "Fernsehen schaut man: „смотрит“ (смотреть)."
+		},
+		"tests": {
+			"word": {
+				"form": "смотреть"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я стою на остановке и （　　） автобус.",
+		"choices": [
+			"читаю",
+			"жду",
+			"пью"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At a bus stop you wait for the bus: \"жду\" (ждать).",
+			"de": "An der Haltestelle wartet man auf den Bus: „жду“ (ждать)."
+		},
+		"tests": {
+			"word": {
+				"form": "ждать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Выходите на следующей （　　）, там рядом музей.",
+		"choices": [
+			"кухне",
+			"остановке",
+			"почте"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You get off a bus at a stop: \"остановке\" (остановка).",
+			"de": "Aus dem Bus steigt man an der Haltestelle aus: „остановке“ (остановка)."
+		},
+		"tests": {
+			"word": {
+				"form": "остановка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "До университета я еду на （　　） номер семь.",
+		"choices": [
+			"автобусе",
+			"самолёте",
+			"лифте"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Number seven going to the university is a bus: \"автобусе\" (автобус).",
+			"de": "Die Nummer sieben zur Universität ist ein Bus: „автобусе“ (автобус)."
+		},
+		"tests": {
+			"word": {
+				"form": "автобус"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Из Москвы во Владивосток мы летим на （　　）.",
+		"choices": [
+			"самолёте",
+			"поезде",
+			"автобусе"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"летим\" means flying, so it is a plane: \"самолёте\" (самолёт). A train or a bus doesn't fly.",
+			"de": "„летим“ heißt fliegen, also ist es ein Flugzeug: „самолёте“ (самолёт). Zug und Bus fliegen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "самолёт"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Станция （　　） «Арбатская» находится недалеко отсюда.",
+		"choices": [
+			"кафе",
+			"метро",
+			"кино"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Арбатская\" is a station of the underground: \"станция метро\".",
+			"de": "„Arbatskaja“ ist eine U-Bahn-Station: „станция метро“."
+		},
+		"tests": {
+			"word": {
+				"form": "метро"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "До Петербурга мы едем на （　　） всю ночь и спим в вагоне.",
+		"choices": [
+			"поезде",
+			"самолёте",
+			"велосипеде"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You travel all night and sleep in a carriage on a train: \"поезде\" (поезд).",
+			"de": "Eine Nacht lang fahren und im Waggon schlafen kann man im Zug: „поезде“ (поезд)."
+		},
+		"tests": {
+			"word": {
+				"form": "поезд"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Эмиль ездит в школу на （　　）. Это полезно и бесплатно.",
+		"choices": [
+			"велосипеде",
+			"самолёте",
+			"такси"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Healthy and free: riding a bike, \"велосипеде\" (велосипед). A taxi costs money.",
+			"de": "Gesund und kostenlos ist das Fahrrad: „велосипеде“ (велосипед). Ein Taxi kostet Geld."
+		},
+		"tests": {
+			"word": {
+				"form": "велосипед"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Школа совсем близко, поэтому дети ходят туда （　　）.",
+		"choices": [
+			"далеко",
+			"громко",
+			"пешком"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The school is close, so the children walk there: \"пешком\", on foot.",
+			"de": "Die Schule ist nah, deshalb gehen die Kinder zu Fuß: „пешком“."
+		},
+		"tests": {
+			"word": {
+				"form": "пешком"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Аэропорт （　　） от центра: туда надо ехать час.",
+		"choices": [
+			"недалеко",
+			"слева",
+			"далеко"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An hour's drive means far: \"далеко\". \"недалеко\" means not far, \"слева\" on the left.",
+			"de": "Eine Stunde Fahrt bedeutet weit: „далеко“. „недалеко“ heißt nicht weit, „слева“ links."
+		},
+		"tests": {
+			"word": {
+				"form": "далеко"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Магазин очень （　　）, всего пять минут пешком.",
+		"choices": [
+			"далеко",
+			"долго",
+			"близко"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Five minutes on foot means near: \"близко\".",
+			"de": "Fünf Minuten zu Fuß bedeutet nah: „близко“."
+		},
+		"tests": {
+			"word": {
+				"form": "близко"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Простите, где здесь касса?\nB: Видите дверь справа? Вам туда, （　　）.",
+		"choices": [
+			"налево",
+			"направо",
+			"назад"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The door is on the right, so you go right: \"направо\".",
+			"de": "Die Tür ist rechts, also geht man nach rechts: „направо“."
+		},
+		"tests": {
+			"word": {
+				"form": "направо"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы хотим войти в музей, но не знаем, где （　　）.",
+		"choices": [
+			"вход",
+			"выход",
+			"этаж"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To get in you look for the entrance: \"вход\". \"выход\" is the exit.",
+			"de": "Um hineinzugehen, sucht man den Eingang: „вход“. „выход“ ist der Ausgang."
+		},
+		"tests": {
+			"word": {
+				"form": "вход"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Поезд уходит в пять утра, поэтому завтра я встаю очень （　　）.",
+		"choices": [
+			"поздно",
+			"громко",
+			"рано"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A train at five in the morning means getting up early: \"рано\". \"поздно\" means late.",
+			"de": "Ein Zug um fünf Uhr morgens heißt früh aufstehen: „рано“. „поздно“ heißt spät."
+		},
+		"tests": {
+			"word": {
+				"form": "рано"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я живу на десятом этаже, поэтому езжу на （　　）.",
+		"choices": [
+			"велосипеде",
+			"такси",
+			"лифте"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To get up to the tenth floor you take the lift: \"лифте\" (лифт).",
+			"de": "In den zehnten Stock fährt man mit dem Aufzug: „лифте“ (лифт)."
+		},
+		"tests": {
+			"word": {
+				"form": "лифт"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы живём в большой （　　） на пятом этаже, с балконом.",
+		"choices": [
+			"машине",
+			"квартире",
+			"школе"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People live on the fifth floor of a building with a balcony in a flat: \"квартире\" (from \"квартира\").",
+			"de": "Man wohnt im fünften Stock mit Balkon in einer Wohnung: „квартире“ (von „квартира“)."
+		},
+		"tests": {
+			"word": {
+				"form": "квартира"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Это большой дом: в нём восемь （　　） и две кухни.",
+		"choices": [
+			"комнат",
+			"стран",
+			"улиц"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A house has rooms: \"комнат\" (комната). Countries and streets are not inside a house.",
+			"de": "Ein Haus hat Zimmer: „комнат“ (комната). Länder und Straßen sind nicht in einem Haus."
+		},
+		"tests": {
+			"word": {
+				"form": "комната"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ночью я сплю на большой мягкой （　　）.",
+		"choices": [
+			"тарелке",
+			"кровати",
+			"сумке"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You sleep in a bed: \"кровати\" (кровать).",
+			"de": "Man schläft im Bett: „кровати“ (кровать)."
+		},
+		"tests": {
+			"word": {
+				"form": "кровать"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вечером мы сидим на （　　） и смотрим телевизор.",
+		"choices": [
+			"тарелке",
+			"холодильнике",
+			"диване"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You sit on a sofa to watch TV: \"диване\" (диван).",
+			"de": "Zum Fernsehen sitzt man auf dem Sofa: „диване“ (диван)."
+		},
+		"tests": {
+			"word": {
+				"form": "диван"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Свою одежду я вешаю в （　　）.",
+		"choices": [
+			"шкаф",
+			"стакан",
+			"холодильник"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Clothes hang in a wardrobe: \"шкаф\".",
+			"de": "Kleidung hängt man in den Schrank: „шкаф“."
+		},
+		"tests": {
+			"word": {
+				"form": "шкаф"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В комнате очень жарко. Открой, пожалуйста, （　　）.",
+		"choices": [
+			"окно",
+			"книгу",
+			"сумку"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When a room is hot, you open the window: \"окно\".",
+			"de": "Wenn es im Zimmer heiß ist, öffnet man das Fenster: „окно“."
+		},
+		"tests": {
+			"word": {
+				"form": "окно"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Кто-то звонит в （　　）. Наверное, это соседка.",
+		"choices": [
+			"стол",
+			"дверь",
+			"окно"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People ring at the door: \"звонить в дверь\".",
+			"de": "Man klingelt an der Tür: „звонить в дверь“."
+		},
+		"tests": {
+			"word": {
+				"form": "дверь"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой （　　） не работает, и я не могу тебе позвонить.",
+		"choices": [
+			"стол",
+			"холодильник",
+			"телефон"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You call someone with a phone: \"телефон\".",
+			"de": "Man ruft mit dem Telefon an: „телефон“."
+		},
+		"tests": {
+			"word": {
+				"form": "телефон"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой （　　） очень старый, интернет на нём работает медленно.",
+		"choices": [
+			"компьютер",
+			"шкаф",
+			"диван"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The internet runs on a computer: \"компьютер\".",
+			"de": "Das Internet läuft auf dem Computer: „компьютер“."
+		},
+		"tests": {
+			"word": {
+				"form": "компьютер"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У меня сейчас нет （　　）, поэтому я не могу купить билет.",
+		"choices": [
+			"кошки",
+			"денег",
+			"сестры"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You can't buy a ticket without money: \"денег\" (деньги).",
+			"de": "Ohne Geld kann man keine Fahrkarte kaufen: „денег“ (деньги)."
+		},
+		"tests": {
+			"word": {
+				"form": "деньги"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Мне нужны деньги. Где здесь （　　）?\nB: Вон там, у входа в супермаркет.",
+		"choices": [
+			"вход",
+			"лифт",
+			"банкомат"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You get cash from a cash machine: \"банкомат\".",
+			"de": "Bargeld bekommt man am Geldautomaten: „банкомат“."
+		},
+		"tests": {
+			"word": {
+				"form": "банкомат"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этой булочной хлеб стоит пятьдесят （　　）.",
+		"choices": [
+			"рублей",
+			"километров",
+			"минут"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A price is given in roubles: \"рублей\" (рубль).",
+			"de": "Ein Preis wird in Rubel angegeben: „рублей“ (рубль)."
+		},
+		"tests": {
+			"word": {
+				"form": "рубль"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Простите, сколько （　　） эта рубашка?",
+		"choices": [
+			"стоит",
+			"читает",
+			"говорит"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Asking for a price: \"Сколько стоит…?\" (стоить).",
+			"de": "So fragt man nach dem Preis: „Сколько стоит…?“ (стоить)."
+		},
+		"tests": {
+			"word": {
+				"form": "стоить"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом магазине можно （　　） картой.",
+		"choices": [
+			"платить",
+			"звонить",
+			"спать"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a shop you can pay by card: \"платить картой\".",
+			"de": "Im Geschäft kann man mit Karte bezahlen: „платить картой“."
+		},
+		"tests": {
+			"word": {
+				"form": "платить"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не покупаю фрукты на этом рынке, они там слишком （　　）.",
+		"choices": [
+			"полезные",
+			"дорогие",
+			"вкусные"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A reason not to buy is that they are too expensive: \"дорогие\" (дорогой).",
+			"de": "Ein Grund, nicht zu kaufen: Sie sind zu teuer, „дорогие“ (дорогой)."
+		},
+		"tests": {
+			"word": {
+				"form": "дорогой"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Бабушка приготовила очень （　　） суп, я съел две тарелки.",
+		"choices": [
+			"вкусный",
+			"старый",
+			"грязный"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two plates show that the soup was tasty: \"вкусный\".",
+			"de": "Zwei Teller zeigen, dass die Suppe lecker war: „вкусный“."
+		},
+		"tests": {
+			"word": {
+				"form": "вкусный"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На десерт я обычно ем （　　） или банан.",
+		"choices": [
+			"яблоко",
+			"хлеб",
+			"мясо"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A dessert like a banana is a fruit: \"яблоко\", an apple.",
+			"de": "Ein Nachtisch wie eine Banane ist Obst: „яблоко“, ein Apfel."
+		},
+		"tests": {
+			"word": {
+				"form": "яблоко"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня Ашот не идёт на работу, （　　） он болеет.",
+		"choices": [
+			"потому что",
+			"поэтому",
+			"но"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Being ill is the reason: \"потому что\" (because). \"поэтому\" would make it the result.",
+			"de": "Krank sein ist der Grund: „потому что“ (weil). „поэтому“ würde es zur Folge machen."
+		},
+		"tests": {
+			"word": {
+				"form": "потому что"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой сын не пьёт кофе, он пьёт апельсиновый （　　）.",
+		"choices": [
+			"сыр",
+			"хлеб",
+			"сок"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something you drink made from oranges is juice: \"сок\".",
+			"de": "Was man aus Orangen trinkt, ist Saft: „сок“."
+		},
+		"tests": {
+			"word": {
+				"form": "сок"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я люблю сладкий чай. Положи, пожалуйста, в чай （　　）.",
+		"choices": [
+			"сахар",
+			"соль",
+			"рис"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Sweet tea needs sugar: \"сахар\". \"соль\" is salt.",
+			"de": "Süßer Tee braucht Zucker: „сахар“. „соль“ ist Salz."
+		},
+		"tests": {
+			"word": {
+				"form": "сахар"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Суп совсем невкусный. Дай, пожалуйста, （　　） и перец.",
+		"choices": [
+			"соль",
+			"молоко",
+			"сахар"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Soup gets salt and pepper: \"соль\". Milk and sugar do not go into soup.",
+			"de": "In die Suppe kommen Salz und Pfeffer: „соль“. Milch und Zucker gibt man nicht in die Suppe."
+		},
+		"tests": {
+			"word": {
+				"form": "соль"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом озере живёт много （　　）.",
+		"choices": [
+			"бумаги",
+			"рыбы",
+			"хлеба"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "What lives in a lake is fish: \"рыбы\" (рыба).",
+			"de": "Im See leben Fische: „рыбы“ (рыба)."
+		},
+		"tests": {
+			"word": {
+				"form": "рыба"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дильноза — вегетарианка, она не ест （　　）.",
+		"choices": [
+			"хлеб",
+			"мясо",
+			"салат"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A vegetarian doesn't eat meat: \"мясо\".",
+			"de": "Eine Vegetarierin isst kein Fleisch: „мясо“."
+		},
+		"tests": {
+			"word": {
+				"form": "мясо"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наша （　　） Мурка любит спать на солнце и пить молоко.",
+		"choices": [
+			"улица",
+			"сумка",
+			"кошка"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Murka who sleeps and drinks milk is a cat: \"кошка\".",
+			"de": "Murka, die schläft und Milch trinkt, ist eine Katze: „кошка“."
+		},
+		"tests": {
+			"word": {
+				"form": "кошка"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Утром Лейла идёт в парк с （　　）: она очень любит бегать и играть с мячом.",
+		"choices": [
+			"кашей",
+			"тарелкой",
+			"собакой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something that likes to run and play with a ball is a dog: \"собакой\" (собака).",
+			"de": "Etwas, das gern rennt und mit dem Ball spielt, ist ein Hund: „собакой“ (собака)."
+		},
+		"tests": {
+			"word": {
+				"form": "собака"
+			}
+		}
+	}
+]

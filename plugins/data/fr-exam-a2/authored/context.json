@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pardon, madame, j'ai （　　） mes lunettes à la maison. Vous pouvez lire le prix pour moi ?",
+		"choices": [
+			"réparé",
+			"vendu",
+			"oublié"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The glasses stayed at home, so the speaker \"oublié\" (forgot) them and cannot read the price.",
+			"de": "Die Brille ist zu Hause geblieben: Die Person hat sie „oublié“ (vergessen) und kann den Preis nicht lesen."
+		},
+		"tests": {
+			"word": {
+				"form": "oublier"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je n'ai pas de voiture ce week-end. Je vais （　　） celle de mon frère pour aller à Vannes.",
+		"choices": [
+			"prêter",
+			"vendre",
+			"emprunter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without a car, you \"emprunter\" (borrow) your brother's. \"Prêter\" means to lend, which is what the brother does.",
+			"de": "Ohne eigenes Auto leiht man sich das des Bruders aus: „emprunter“. „Prêter“ heißt verleihen, das tut der Bruder."
+		},
+		"tests": {
+			"word": {
+				"form": "emprunter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le vélo de Yanis est cassé. Tu peux lui （　　） le tien pour aller au collège ?",
+		"choices": [
+			"emprunter",
+			"laver",
+			"prêter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You give your bike to Yanis for a while: \"prêter\" (to lend). \"Emprunter\" is what Yanis does.",
+			"de": "Man gibt Yanis das eigene Fahrrad für eine Weile: „prêter“ (verleihen). „Emprunter“ (ausleihen) macht Yanis."
+		},
+		"tests": {
+			"word": {
+				"form": "prêter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour nos deux semaines de vacances à Biarritz, nous allons （　　） une petite maison : 600 euros la semaine.",
+		"choices": [
+			"construire",
+			"vendre",
+			"louer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You pay 600 euros a week to use a house for the holidays: \"louer\" (to rent).",
+			"de": "Man zahlt 600 Euro pro Woche, um ein Haus in den Ferien zu nutzen: „louer“ (mieten)."
+		},
+		"tests": {
+			"word": {
+				"form": "louer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Notre appartement est trop petit depuis la naissance des jumeaux. Nous allons （　　） en mars.",
+		"choices": [
+			"déménager",
+			"rester",
+			"voyager"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The flat is too small, so the family will move out: \"déménager\".",
+			"de": "Die Wohnung ist zu klein, also zieht die Familie um: „déménager“."
+		},
+		"tests": {
+			"word": {
+				"form": "déménager"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La machine à laver ne marche plus. Le technicien vient la （　　） jeudi matin.",
+		"choices": [
+			"casser",
+			"réparer",
+			"vendre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The machine does not work, so the technician comes to \"réparer\" (repair) it.",
+			"de": "Die Maschine funktioniert nicht, der Techniker kommt, um sie zu „réparer“ (reparieren)."
+		},
+		"tests": {
+			"word": {
+				"form": "réparer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le chanteur est malade, alors le concert de samedi est （　　）.",
+		"choices": [
+			"réservé",
+			"annulé",
+			"allumé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When the singer is ill, the concert does not take place: it is \"annulé\" (cancelled).",
+			"de": "Wenn der Sänger krank ist, findet das Konzert nicht statt: Es ist „annulé“ (abgesagt)."
+		},
+		"tests": {
+			"word": {
+				"form": "annuler"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le restaurant Chez Malou est souvent plein le vendredi. Il faut （　　） une table.",
+		"choices": [
+			"réserver",
+			"vendre",
+			"regarder"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When a restaurant is often full, you \"réserver\" (book) a table.",
+			"de": "Wenn ein Restaurant oft voll ist, muss man einen Tisch „réserver“ (reservieren)."
+		},
+		"tests": {
+			"word": {
+				"form": "réserver"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je suis arrivé sur le quai à 8 h 02, et le train est parti à 8 h. J'ai （　　） mon train !",
+		"choices": [
+			"raté",
+			"pris",
+			"attendu"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The train left before you arrived: you \"raté\" (missed) it, so you neither took nor waited for it.",
+			"de": "Der Zug ist vor der Ankunft abgefahren: Man hat ihn „raté“ (verpasst)."
+		},
+		"tests": {
+			"word": {
+				"form": "rater"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il n'y a pas de place dans la rue. Tu peux （　　） la voiture au parking de la gare.",
+		"choices": [
+			"acheter",
+			"laver",
+			"garer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "There is no space in the street, so you \"garer\" (park) the car in the car park.",
+			"de": "In der Straße ist kein Platz, also kann man das Auto im Parkhaus „garer“ (parken)."
+		},
+		"tests": {
+			"word": {
+				"form": "garer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu es le dernier à partir du bureau : n'oublie pas d'（　　） la lumière.",
+		"choices": [
+			"allumer",
+			"éteindre",
+			"enlever"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The last one to leave turns the light off: \"éteindre\". \"Allumer\" is to switch it on.",
+			"de": "Wer als Letzter geht, macht das Licht aus: „éteindre“. „Allumer“ heißt einschalten."
+		},
+		"tests": {
+			"word": {
+				"form": "éteindre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il y a des jouets partout dans ta chambre ! （　　） tes jouets avant le dîner, s'il te plaît.",
+		"choices": [
+			"Casse",
+			"Range",
+			"Vends"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Toys everywhere must be put away: \"Range\" (from \"ranger\", to tidy up).",
+			"de": "Überall liegt Spielzeug, es soll aufgeräumt werden: „Range“ (von „ranger“, aufräumen)."
+		},
+		"tests": {
+			"word": {
+				"form": "ranger"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ma fille a mis du chocolat partout sur la table. Je dois la （　　） avant le repas.",
+		"choices": [
+			"casser",
+			"nettoyer",
+			"construire"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A table covered in chocolate must be cleaned: \"nettoyer\".",
+			"de": "Ein Tisch voller Schokolade muss gereinigt werden: „nettoyer“ (putzen)."
+		},
+		"tests": {
+			"word": {
+				"form": "nettoyer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous voulons acheter une voiture l'année prochaine, alors nous （　　） 200 euros par mois.",
+		"choices": [
+			"dépensons",
+			"économisons",
+			"perdons"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To buy a car later, you put money aside: \"économisons\" (we save).",
+			"de": "Um später ein Auto zu kaufen, legt man Geld zur Seite: „économisons“ (wir sparen)."
+		},
+		"tests": {
+			"word": {
+				"form": "économiser"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au marché de Noël, Agathe a （　　） 80 euros en cadeaux ! Elle n'a plus d'argent.",
+		"choices": [
+			"gagné",
+			"économisé",
+			"dépensé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She has no money left because she \"dépensé\" (spent) 80 euros on presents.",
+			"de": "Sie hat kein Geld mehr, weil sie 80 Euro für Geschenke „dépensé“ (ausgegeben) hat."
+		},
+		"tests": {
+			"word": {
+				"form": "dépenser"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Attention aux voitures quand tu （　　） la rue !",
+		"choices": [
+			"fermes",
+			"traverses",
+			"ranges"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You watch out for cars when you cross the street: \"traverses\" (from \"traverser\").",
+			"de": "Auf Autos achtet man, wenn man die Straße überquert: „traverses“ (von „traverser“)."
+		},
+		"tests": {
+			"word": {
+				"form": "traverser"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu veux （　　） ma soupe aux champignons ? Dis-moi si elle est assez salée.",
+		"choices": [
+			"couper",
+			"goûter",
+			"ranger"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To say if a soup is salty enough, you taste it: \"goûter\".",
+			"de": "Um zu sagen, ob die Suppe salzig genug ist, probiert man sie: „goûter“."
+		},
+		"tests": {
+			"word": {
+				"form": "goûter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce pantalon est joli. Je peux l'（　　） ? Où sont les cabines ?",
+		"choices": [
+			"acheter",
+			"oublier",
+			"essayer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You ask for the changing rooms because you want to try the trousers on: \"essayer\".",
+			"de": "Man fragt nach den Umkleiden, weil man die Hose anprobieren möchte: „essayer“."
+		},
+		"tests": {
+			"word": {
+				"form": "essayer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'ai écrit une carte postale à ma grand-mère. Je vais l'（　　） demain matin.",
+		"choices": [
+			"ouvrir",
+			"envoyer",
+			"attendre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After writing a postcard, you send it: \"envoyer\".",
+			"de": "Nachdem man eine Postkarte geschrieben hat, schickt man sie: „envoyer“."
+		},
+		"tests": {
+			"word": {
+				"form": "envoyer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Merci pour ton message, Clémence ! Je l'ai （　　） ce matin.",
+		"choices": [
+			"reçu",
+			"envoyé",
+			"écrit"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Clémence wrote the message; the speaker \"reçu\" (received) it.",
+			"de": "Clémence hat die Nachricht geschrieben; die Person hat sie „reçu“ (bekommen)."
+		},
+		"tests": {
+			"word": {
+				"form": "recevoir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Karim nous a aidés à porter les cartons. Il faut le （　　） avec une bonne bouteille !",
+		"choices": [
+			"remercier",
+			"déranger",
+			"réveiller"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Karim helped, so you thank him with a bottle: \"remercier\".",
+			"de": "Karim hat geholfen, also bedankt man sich mit einer Flasche: „remercier“."
+		},
+		"tests": {
+			"word": {
+				"form": "remercier"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette nuit, Lou n'a pas dormi : elle a （　　） sans arrêt. Elle doit voir un médecin.",
+		"choices": [
+			"chanté",
+			"dansé",
+			"toussé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She needs a doctor because she \"toussé\" (coughed) all night.",
+			"de": "Sie muss zum Arzt, weil sie die ganze Nacht „toussé“ (gehustet) hat."
+		},
+		"tests": {
+			"word": {
+				"form": "tousser"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous avons une nouvelle télé. Nous voulons （　　） l'ancienne sur internet : 50 euros.",
+		"choices": [
+			"vendre",
+			"garder",
+			"allumer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You offer the old TV online for 50 euros: \"vendre\" (to sell).",
+			"de": "Man bietet den alten Fernseher für 50 Euro im Internet an: „vendre“ (verkaufen)."
+		},
+		"tests": {
+			"word": {
+				"form": "vendre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant d'envoyer le mail au client, （　　） bien l'adresse : il ne faut pas d'erreur.",
+		"choices": [
+			"oublie",
+			"vérifie",
+			"dessine"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To avoid a mistake, you check the address: \"vérifie\" (from \"vérifier\").",
+			"de": "Um Fehler zu vermeiden, prüft man die Adresse: „vérifie“ (von „vérifier“)."
+		},
+		"tests": {
+			"word": {
+				"form": "vérifier"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon voisin Piotr est polonais. Il m'a aidée à （　　） une lettre du polonais en français.",
+		"choices": [
+			"traduire",
+			"ranger",
+			"lire"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Putting a letter from Polish into French is \"traduire\" (to translate).",
+			"de": "Einen Brief vom Polnischen ins Französische bringen heißt „traduire“ (übersetzen)."
+		},
+		"tests": {
+			"word": {
+				"form": "traduire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour acheter ton billet de tram, il faut （　　） l'application sur ton téléphone.",
+		"choices": [
+			"télécharger",
+			"éteindre",
+			"casser"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You must first put the app on your phone: \"télécharger\" (to download).",
+			"de": "Man muss die App zuerst aufs Handy laden: „télécharger“ (herunterladen)."
+		},
+		"tests": {
+			"word": {
+				"form": "télécharger"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "On a （　　） à la porte. Tu peux ouvrir ? C'est peut-être le facteur.",
+		"choices": [
+			"fermé",
+			"sonné",
+			"dormi"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone rang the bell at the door, so you go and open it: \"sonné\".",
+			"de": "Jemand hat an der Tür geklingelt, also macht man auf: „sonné“."
+		},
+		"tests": {
+			"word": {
+				"form": "sonner"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le film （　　） deux heures et demie. On prend des bonbons ?",
+		"choices": [
+			"dure",
+			"coûte",
+			"arrive"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two and a half hours is the length of the film: \"dure\" (from \"durer\", to last).",
+			"de": "Zweieinhalb Stunden ist die Länge des Films: „dure“ (von „durer“, dauern)."
+		},
+		"tests": {
+			"word": {
+				"form": "durer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce mois-ci, la （　　） d'électricité est de 95 euros. Je la paie en ligne.",
+		"choices": [
+			"facture",
+			"boîte",
+			"carte"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "What you pay for electricity each month is the \"facture\" (bill).",
+			"de": "Was man monatlich für Strom bezahlt, ist die „facture“ (Rechnung)."
+		},
+		"tests": {
+			"word": {
+				"form": "facture"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon studio à Montpellier est petit, mais le （　　） n'est pas cher : 450 euros par mois.",
+		"choices": [
+			"balcon",
+			"voisin",
+			"loyer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The money you pay each month for a flat is the \"loyer\" (rent).",
+			"de": "Das Geld, das man jeden Monat für eine Wohnung zahlt, ist der „loyer“ (Miete)."
+		},
+		"tests": {
+			"word": {
+				"form": "loyer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'ai perdu mon （　　） avec ma carte bancaire et 40 euros dedans.",
+		"choices": [
+			"portefeuille",
+			"parapluie",
+			"appareil photo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You keep a bank card and money in a \"portefeuille\" (wallet).",
+			"de": "Bankkarte und Geld hat man in der Brieftasche: „portefeuille“."
+		},
+		"tests": {
+			"word": {
+				"form": "portefeuille"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le ciel est gris et il va pleuvoir cet après-midi. Prends ton （　　） !",
+		"choices": [
+			"ballon",
+			"oreiller",
+			"parapluie"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When it is going to rain, you take an umbrella: \"parapluie\".",
+			"de": "Wenn es regnen wird, nimmt man einen Regenschirm mit: „parapluie“."
+		},
+		"tests": {
+			"word": {
+				"form": "parapluie"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fatou part une semaine à Lisbonne. Elle prépare sa （　　） : des vêtements, des chaussures, un livre.",
+		"choices": [
+			"soupe",
+			"valise",
+			"facture"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a trip, you pack clothes and shoes in a \"valise\" (suitcase).",
+			"de": "Vor einer Reise packt man Kleidung und Schuhe in den Koffer: „valise“."
+		},
+		"tests": {
+			"word": {
+				"form": "valise"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le médecin a écrit le nom des médicaments sur l'（　　）. Tu la donnes au pharmacien.",
+		"choices": [
+			"addition",
+			"ordonnance",
+			"imprimante"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The doctor writes the medicines on an \"ordonnance\" (prescription). \"Addition\" is a restaurant bill.",
+			"de": "Der Arzt schreibt die Medikamente auf eine „ordonnance“ (Rezept). „Addition“ ist die Rechnung im Restaurant."
+		},
+		"tests": {
+			"word": {
+				"form": "ordonnance"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon fils a 39 de （　　） : il reste au lit aujourd'hui.",
+		"choices": [
+			"grippe",
+			"fièvre",
+			"douleur"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "39 degrees is a body temperature: \"39 de fièvre\" (a fever of 39).",
+			"de": "39 Grad ist die Körpertemperatur: „39 de fièvre“ (39 Grad Fieber)."
+		},
+		"tests": {
+			"word": {
+				"form": "fièvre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Monsieur Le Goff habite juste à côté de chez nous : c'est notre （　　）.",
+		"choices": [
+			"voisin",
+			"patron",
+			"facteur"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who lives next door is a \"voisin\" (neighbour).",
+			"de": "Wer direkt nebenan wohnt, ist ein „voisin“ (Nachbar)."
+		},
+		"tests": {
+			"word": {
+				"form": "voisin"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au travail, je partage mon bureau avec une （　　） très sympa, Mai Linh.",
+		"choices": [
+			"collègue",
+			"voisine",
+			"touriste"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A person you share an office with at work is a \"collègue\" (colleague).",
+			"de": "Eine Person, mit der man bei der Arbeit das Büro teilt, ist eine „collègue“ (Kollegin)."
+		},
+		"tests": {
+			"word": {
+				"form": "collègue"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Demain, Rachid a un （　　） pour un poste d'infirmier à l'hôpital de Brest.",
+		"choices": [
+			"salaire",
+			"appartement",
+			"entretien"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before you get a job, you have an \"entretien\" (job interview).",
+			"de": "Bevor man eine Stelle bekommt, hat man ein „entretien“ (Vorstellungsgespräch)."
+		},
+		"tests": {
+			"word": {
+				"form": "entretien"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Gaëtan gagne bien sa vie : son （　　） est de 2 800 euros par mois.",
+		"choices": [
+			"métier",
+			"salaire",
+			"bureau"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The money you earn each month is your \"salaire\" (salary).",
+			"de": "Das Geld, das man jeden Monat verdient, ist das „salaire“ (Gehalt)."
+		},
+		"tests": {
+			"word": {
+				"form": "salaire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Toute l'équipe est dans la salle 4 : il y a une （　　） avec la directrice jusqu'à 11 h.",
+		"choices": [
+			"réunion",
+			"chanson",
+			"valise"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The whole team meets the director in a room: a \"réunion\" (meeting).",
+			"de": "Das ganze Team trifft die Chefin in einem Raum: eine „réunion“ (Besprechung)."
+		},
+		"tests": {
+			"word": {
+				"form": "réunion"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Regarde l'（　　） des bus sur internet : le prochain passe à quelle heure ?",
+		"choices": [
+			"horaire",
+			"addition",
+			"étage"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The bus times are in the \"horaire\" (timetable).",
+			"de": "Die Abfahrtszeiten der Busse stehen im „horaire“ (Fahrplan)."
+		},
+		"tests": {
+			"word": {
+				"form": "horaire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le TER pour Quimper part du （　　） numéro 3.",
+		"choices": [
+			"pont",
+			"quai",
+			"bord"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a station, trains leave from a numbered \"quai\" (platform).",
+			"de": "Im Bahnhof fahren Züge von einem nummerierten „quai“ (Bahnsteig) ab."
+		},
+		"tests": {
+			"word": {
+				"form": "quai"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Désolée, mon bus est en （　　） : j'arrive dans vingt minutes.",
+		"choices": [
+			"retard",
+			"avance",
+			"colère"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "She apologises because the bus is late: \"en retard\". \"En avance\" means early.",
+			"de": "Sie entschuldigt sich, weil der Bus Verspätung hat: „en retard“. „En avance“ heißt zu früh."
+		},
+		"tests": {
+			"word": {
+				"form": "retard"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne peux pas venir en voiture : elle est en （　　） depuis hier.",
+		"choices": [
+			"forme",
+			"avance",
+			"panne"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A car that does not work is \"en panne\" (broken down).",
+			"de": "Ein Auto, das nicht fährt, ist „en panne“ (kaputt, liegen geblieben)."
+		},
+		"tests": {
+			"word": {
+				"form": "panne"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "On habite au septième étage et l'（　　） ne marche pas : on monte à pied !",
+		"choices": [
+			"escalier",
+			"arbre",
+			"ascenseur"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You walk up because the lift does not work: \"ascenseur\". You walk up the \"escalier\" (stairs).",
+			"de": "Man geht zu Fuß, weil der Aufzug nicht funktioniert: „ascenseur“. Die Treppe („escalier“) nimmt man zu Fuß."
+		},
+		"tests": {
+			"word": {
+				"form": "ascenseur"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous habitons au premier （　　）, juste au-dessus de la boulangerie.",
+		"choices": [
+			"mur",
+			"étage",
+			"toit"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The level of a flat in a building is the \"étage\" (floor).",
+			"de": "Die Ebene einer Wohnung im Haus ist das Stockwerk: „étage“."
+		},
+		"tests": {
+			"word": {
+				"form": "étage"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les enfants, marchez sur le （　　）, pas sur la route !",
+		"choices": [
+			"toit",
+			"lit",
+			"trottoir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "People walk on the \"trottoir\" (pavement), not on the road.",
+			"de": "Fußgänger gehen auf dem „trottoir“ (Gehweg), nicht auf der Straße."
+		},
+		"tests": {
+			"word": {
+				"form": "trottoir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour avoir une nouvelle carte d'identité, Mme Fernandes doit aller à la （　　）.",
+		"choices": [
+			"mairie",
+			"boucherie",
+			"plage"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In France, you ask for an identity card at the \"mairie\" (town hall).",
+			"de": "In Frankreich beantragt man den Personalausweis in der „mairie“ (Rathaus)."
+		},
+		"tests": {
+			"word": {
+				"form": "mairie"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'emprunte trois livres par mois à la （　　） du quartier. C'est gratuit.",
+		"choices": [
+			"librairie",
+			"station-service",
+			"bibliothèque"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You borrow books for free at a \"bibliothèque\" (library). In a \"librairie\" you buy them.",
+			"de": "Bücher leiht man kostenlos in der „bibliothèque“ (Bibliothek) aus. In der „librairie“ kauft man sie."
+		},
+		"tests": {
+			"word": {
+				"form": "bibliothèque"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour le poulet et les steaks, on va à la （　　） de M. Benali.",
+		"choices": [
+			"librairie",
+			"boucherie",
+			"pharmacie"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Meat is sold at the \"boucherie\" (butcher's).",
+			"de": "Fleisch kauft man in der „boucherie“ (Metzgerei)."
+		},
+		"tests": {
+			"word": {
+				"form": "boucherie"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La （　　） dit qu'il va pleuvoir demain à Lille.",
+		"choices": [
+			"musique",
+			"météo",
+			"chanson"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The \"météo\" (weather forecast) tells you if it will rain.",
+			"de": "Die „météo“ (Wettervorhersage) sagt, ob es regnen wird."
+		},
+		"tests": {
+			"word": {
+				"form": "météo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce matin, il y a du （　　） : on ne voit même pas la maison d'en face.",
+		"choices": [
+			"soleil",
+			"brouillard",
+			"vent"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You cannot see the house opposite because of fog: \"brouillard\".",
+			"de": "Man sieht das Haus gegenüber nicht, weil Nebel ist: „brouillard“."
+		},
+		"tests": {
+			"word": {
+				"form": "brouillard"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ne jette pas tes papiers par terre : mets-les à la （　　） !",
+		"choices": [
+			"caisse",
+			"plage",
+			"poubelle"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Rubbish goes in the \"poubelle\" (bin), not on the ground.",
+			"de": "Abfall gehört in die „poubelle“ (Mülleimer), nicht auf den Boden."
+		},
+		"tests": {
+			"word": {
+				"form": "poubelle"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les fourchettes et les couteaux sont dans le （　　） à côté du four.",
+		"choices": [
+			"jardin",
+			"toit",
+			"tiroir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a kitchen, cutlery is kept in a \"tiroir\" (drawer).",
+			"de": "In der Küche liegt das Besteck in der Schublade: „tiroir“."
+		},
+		"tests": {
+			"word": {
+				"form": "tiroir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Demain, je dois me lever à 5 h. Je mets mon （　　） à 4 h 45.",
+		"choices": [
+			"manteau",
+			"réveil",
+			"pyjama"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To wake up at a set time, you set your \"réveil\" (alarm clock).",
+			"de": "Um zu einer bestimmten Zeit aufzuwachen, stellt man den „réveil“ (Wecker)."
+		},
+		"tests": {
+			"word": {
+				"form": "réveil"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je n'ai qu'un billet de 50 euros. Vous avez de la （　　） ?",
+		"choices": [
+			"neige",
+			"monnaie",
+			"colère"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a big note, you ask for change: \"de la monnaie\".",
+			"de": "Mit einem großen Schein fragt man nach Wechselgeld: „de la monnaie“."
+		},
+		"tests": {
+			"word": {
+				"form": "monnaie"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le serveur a été très gentil. On lui laisse un （　　） de 5 euros ?",
+		"choices": [
+			"salaire",
+			"pourboire",
+			"loyer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Extra money for a kind waiter is a \"pourboire\" (tip).",
+			"de": "Zusätzliches Geld für einen netten Kellner ist ein „pourboire“ (Trinkgeld)."
+		},
+		"tests": {
+			"word": {
+				"form": "pourboire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avec ta carte d'étudiant, tu as une （　　） de 30 % sur le billet de train.",
+		"choices": [
+			"facture",
+			"taille",
+			"réduction"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "30 % less with a student card is a \"réduction\" (discount).",
+			"de": "30 % weniger mit dem Studentenausweis ist eine „réduction“ (Ermäßigung)."
+		},
+		"tests": {
+			"word": {
+				"form": "réduction"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A : Ces chaussures sont belles. Quelle est votre （　　） ?\nB : Je fais du 41.",
+		"choices": [
+			"adresse",
+			"pointure",
+			"nationalité"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The number of a shoe size is the \"pointure\".",
+			"de": "Die Schuhgröße heißt „pointure“."
+		},
+		"tests": {
+			"word": {
+				"form": "pointure"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dimanche, on fait une （　　） de 15 kilomètres dans les Pyrénées. Prends de bonnes chaussures !",
+		"choices": [
+			"soirée",
+			"conversation",
+			"randonnée"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A 15-kilometre walk in the mountains is a \"randonnée\" (hike).",
+			"de": "Eine Wanderung von 15 Kilometern in den Bergen ist eine „randonnée“."
+		},
+		"tests": {
+			"word": {
+				"form": "randonnée"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il fait froid dans la maison. Tu peux allumer le （　　） ?",
+		"choices": [
+			"frigo",
+			"chauffage",
+			"réveil"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When the house is cold, you switch on the \"chauffage\" (heating).",
+			"de": "Wenn es im Haus kalt ist, macht man die Heizung an: „chauffage“."
+		},
+		"tests": {
+			"word": {
+				"form": "chauffage"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'ai oublié le （　　） de mon ordinateur : je ne peux pas l'utiliser.",
+		"choices": [
+			"prix",
+			"porte-monnaie",
+			"mot de passe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without the \"mot de passe\" (password), you cannot use the computer.",
+			"de": "Ohne „mot de passe“ (Passwort) kann man den Computer nicht benutzen."
+		},
+		"tests": {
+			"word": {
+				"form": "mot de passe"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le musée Matisse est （　　） le premier dimanche du mois : on ne paie pas l'entrée.",
+		"choices": [
+			"gratuit",
+			"cher",
+			"plein"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You do not pay to go in: it is \"gratuit\" (free).",
+			"de": "Man zahlt keinen Eintritt: Es ist „gratuit“ (kostenlos)."
+		},
+		"tests": {
+			"word": {
+				"form": "gratuit"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne peux pas porter ce carton tout seul, il est trop （　　）.",
+		"choices": [
+			"léger",
+			"lourd",
+			"court"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You cannot carry a box alone when it is too \"lourd\" (heavy). \"Léger\" means light.",
+			"de": "Man kann einen Karton nicht allein tragen, wenn er zu „lourd“ (schwer) ist. „Léger“ heißt leicht."
+		},
+		"tests": {
+			"word": {
+				"form": "lourd"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Notre rue est très （　　） : il y a des voitures et des camions jour et nuit.",
+		"choices": [
+			"bruyante",
+			"calme",
+			"vide"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cars and lorries day and night make the street \"bruyante\" (noisy).",
+			"de": "Autos und Lastwagen Tag und Nacht machen die Straße „bruyante“ (laut)."
+		},
+		"tests": {
+			"word": {
+				"form": "bruyant"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce chemin est trop （　　） pour deux vélos : on roule l'un derrière l'autre.",
+		"choices": [
+			"étroit",
+			"large",
+			"tranquille"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two bikes cannot ride side by side on a path that is too \"étroit\" (narrow).",
+			"de": "Auf einem zu „étroit“ (engen) Weg können zwei Fahrräder nicht nebeneinander fahren."
+		},
+		"tests": {
+			"word": {
+				"form": "étroit"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce plat est très （　　） : il y a beaucoup de poivre. Je bois de l'eau !",
+		"choices": [
+			"sucré",
+			"froid",
+			"épicé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A lot of pepper makes a dish \"épicé\" (spicy).",
+			"de": "Viel Pfeffer macht ein Gericht „épicé“ (scharf)."
+		},
+		"tests": {
+			"word": {
+				"form": "épicé"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il neige ce soir. Sois （　　） sur la route et ne roule pas trop vite !",
+		"choices": [
+			"fier",
+			"généreux",
+			"prudent"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In snow you must be careful: \"prudent\".",
+			"de": "Bei Schnee muss man vorsichtig sein: „prudent“."
+		},
+		"tests": {
+			"word": {
+				"form": "prudent"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A : Pardon, monsieur, cette place est （　　） ?\nB : Oui, asseyez-vous.",
+		"choices": [
+			"occupée",
+			"sale",
+			"libre"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You may sit down because the seat is \"libre\" (free). \"Occupée\" means taken.",
+			"de": "Man darf sich setzen, weil der Platz „libre“ (frei) ist. „Occupée“ heißt besetzt."
+		},
+		"tests": {
+			"word": {
+				"form": "libre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lina voulait voir le spectacle, mais il n'y avait plus de billets. Elle est très （　　）.",
+		"choices": [
+			"ravie",
+			"fière",
+			"déçue"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She could not see the show, so she is \"déçue\" (disappointed).",
+			"de": "Sie konnte die Vorstellung nicht sehen, deshalb ist sie „déçue“ (enttäuscht)."
+		},
+		"tests": {
+			"word": {
+				"form": "déçu"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon fils Erwan est （　　） : il ne parle pas beaucoup avec les gens qu'il ne connaît pas.",
+		"choices": [
+			"timide",
+			"curieux",
+			"sportif"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who does not talk much to strangers is \"timide\" (shy).",
+			"de": "Wer mit Fremden wenig spricht, ist „timide“ (schüchtern)."
+		},
+		"tests": {
+			"word": {
+				"form": "timide"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il a plu toute la semaine : les serviettes sur le balcon sont encore （　　）.",
+		"choices": [
+			"humides",
+			"sèches",
+			"confortables"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a week of rain, the towels are still \"humides\" (damp). \"Sèches\" means dry.",
+			"de": "Nach einer Woche Regen sind die Handtücher noch „humides“ (feucht). „Sèches“ heißt trocken."
+		},
+		"tests": {
+			"word": {
+				"form": "humide"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pardon, je ne parle pas bien français. Vous pouvez parler plus （　　）, s'il vous plaît ?",
+		"choices": [
+			"vite",
+			"souvent",
+			"lentement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A learner asks you to speak more slowly: \"plus lentement\". \"Plus vite\" is the opposite.",
+			"de": "Ein Lernender bittet, langsamer zu sprechen: „plus lentement“. „Plus vite“ ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "lentement"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Abdou n'aime pas beaucoup la télé : il la regarde très （　　）, une fois par mois.",
+		"choices": [
+			"souvent",
+			"toujours",
+			"rarement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Once a month is not often: \"rarement\" (rarely).",
+			"de": "Einmal im Monat ist nicht oft: „rarement“ (selten)."
+		},
+		"tests": {
+			"word": {
+				"form": "rarement"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les vacances commencent dans trois jours : c'est （　　） !",
+		"choices": [
+			"hier",
+			"bientôt",
+			"avant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In three days is soon: \"bientôt\".",
+			"de": "In drei Tagen ist bald: „bientôt“."
+		},
+		"tests": {
+			"word": {
+				"form": "bientôt"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La bouteille est （　　） vide : il reste juste un peu d'eau.",
+		"choices": [
+			"jamais",
+			"déjà",
+			"presque"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "There is still a little water, so the bottle is \"presque\" (almost) empty, not completely.",
+			"de": "Es ist noch etwas Wasser da, also ist die Flasche „presque“ (fast) leer, nicht ganz."
+		},
+		"tests": {
+			"word": {
+				"form": "presque"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'avais oublié mon porte-monnaie, mais （　　）, Inès avait de l'argent pour payer.",
+		"choices": [
+			"malheureusement",
+			"jamais",
+			"heureusement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Inès could pay, which is good news: \"heureusement\" (luckily).",
+			"de": "Inès konnte bezahlen, das ist gut: „heureusement“ (zum Glück)."
+		},
+		"tests": {
+			"word": {
+				"form": "heureusement"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A : Tu veux un café ?\nB : Oui, （　　） ! Avec un peu de lait.",
+		"choices": [
+			"volontiers",
+			"jamais",
+			"rarement"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Oui, volontiers\" means \"yes, gladly\" when you accept an offer.",
+			"de": "„Oui, volontiers“ heißt „ja, gern“, wenn man ein Angebot annimmt."
+		},
+		"tests": {
+			"word": {
+				"form": "volontiers"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le match de foot des enfants est annulé （　　） la pluie.",
+		"choices": [
+			"à cause de",
+			"grâce à",
+			"à partir de"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The rain is the bad reason for the cancellation: \"à cause de\". \"Grâce à\" is for a good result.",
+			"de": "Der Regen ist der (schlechte) Grund für die Absage: „à cause de“. „Grâce à“ steht bei einem guten Ergebnis."
+		},
+		"tests": {
+			"word": {
+				"form": "à cause de"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'ai dormi （　　） tout le voyage en train, de Paris à Marseille.",
+		"choices": [
+			"depuis",
+			"pendant",
+			"avant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You slept for the whole length of the trip: \"pendant\" (during).",
+			"de": "Man hat die ganze Reise lang geschlafen: „pendant“ (während)."
+		},
+		"tests": {
+			"word": {
+				"form": "pendant"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour voir toute la ville, vous pouvez （　　） en haut de la tour à pied ou en ascenseur.",
+		"choices": [
+			"descendre",
+			"monter",
+			"tomber"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To get to the top of the tower, you go up: \"monter\".",
+			"de": "Um oben auf den Turm zu kommen, geht man hinauf: „monter“."
+		},
+		"tests": {
+			"word": {
+				"form": "monter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pardon, monsieur, je suis dans le bus et je dois （　　） à la place Wilson. C'est le prochain arrêt ?",
+		"choices": [
+			"descendre",
+			"monter",
+			"traverser"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You get off a bus at a stop: \"descendre\". \"Monter\" is to get on.",
+			"de": "An einer Haltestelle steigt man aus dem Bus aus: „descendre“. „Monter“ heißt einsteigen."
+		},
+		"tests": {
+			"word": {
+				"form": "descendre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce verre est sale. Tu peux m'en donner un （　　）, s'il te plaît ?",
+		"choices": [
+			"propre",
+			"lourd",
+			"triste"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Instead of a dirty glass, you want a clean one: \"propre\".",
+			"de": "Statt eines schmutzigen Glases möchte man ein sauberes: „propre“."
+		},
+		"tests": {
+			"word": {
+				"form": "propre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'exercice de maths est très （　　） : j'ai fini en cinq minutes !",
+		"choices": [
+			"simple",
+			"difficile",
+			"long"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Finishing in five minutes shows the exercise is \"simple\" (easy).",
+			"de": "In fünf Minuten fertig: Die Aufgabe ist „simple“ (einfach)."
+		},
+		"tests": {
+			"word": {
+				"form": "simple"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "À Carcassonne, nous avons （　　） le château et la vieille ville avec un guide.",
+		"choices": [
+			"habité",
+			"payé",
+			"visité"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tourists \"visité\" (visited) the castle with a guide.",
+			"de": "Als Touristen hat man die Burg mit einem Führer „visité“ (besichtigt)."
+		},
+		"tests": {
+			"word": {
+				"form": "visiter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour aller à Bordeaux, le TGV est plus （　　） que la voiture : seulement deux heures.",
+		"choices": [
+			"rapide",
+			"lent",
+			"cher"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Only two hours means the train is faster: \"plus rapide\".",
+			"de": "Nur zwei Stunden heißt, der Zug ist schneller: „plus rapide“."
+		},
+		"tests": {
+			"word": {
+				"form": "rapide"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette robe est trop （　　） : pour le mariage, je préfère une robe plus longue.",
+		"choices": [
+			"chère",
+			"large",
+			"courte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She wants a longer dress, so this one is too \"courte\" (short).",
+			"de": "Sie möchte ein längeres Kleid, also ist dieses zu „courte“ (kurz)."
+		},
+		"tests": {
+			"word": {
+				"form": "court"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce soir, c'est Paul qui va （　　） : il fait un couscous pour toute la famille.",
+		"choices": [
+			"dormir",
+			"cuisiner",
+			"nager"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Making a couscous for the family is to \"cuisiner\" (cook).",
+			"de": "Einen Couscous für die Familie machen heißt „cuisiner“ (kochen)."
+		},
+		"tests": {
+			"word": {
+				"form": "cuisiner"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A : Tu viens voir le film avec nous ?\nB : Non merci, je l'ai （　　） vu la semaine dernière.",
+		"choices": [
+			"déjà",
+			"souvent",
+			"toujours"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He saw the film last week, so he has \"déjà\" (already) seen it.",
+			"de": "Er hat den Film letzte Woche gesehen, also schon: „déjà“."
+		},
+		"tests": {
+			"word": {
+				"form": "déjà"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il fait encore 20 degrés à Bordeaux, mais demain, il va （　　） toute la journée : prends ton imperméable.",
+		"choices": [
+			"neiger",
+			"geler",
+			"pleuvoir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At 20 degrees it is too warm for snow or frost; with a raincoat, it is going to rain: \"pleuvoir\".",
+			"de": "Bei 20 Grad ist es zu warm für Schnee oder Frost; mit Regenmantel wird es regnen: „pleuvoir“."
+		},
+		"tests": {
+			"word": {
+				"form": "pleuvoir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon frère a mangé tout mon gâteau sans rien demander. Je suis très （　　） !",
+		"choices": [
+			"fâché",
+			"ravi",
+			"poli"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When someone eats all your cake without asking, you are \"fâché\" (angry).",
+			"de": "Wenn jemand ohne zu fragen den ganzen Kuchen isst, ist man „fâché“ (verärgert)."
+		},
+		"tests": {
+			"word": {
+				"form": "fâché"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Merci de m'aider avec mes sacs, monsieur, vous êtes très （　　） !",
+		"choices": [
+			"gentil",
+			"méchant",
+			"malade"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You thank someone who helps you: he is \"gentil\" (kind).",
+			"de": "Man dankt jemandem, der hilft: Er ist „gentil“ (nett)."
+		},
+		"tests": {
+			"word": {
+				"form": "gentil"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Range tes pulls et tes pantalons dans l'（　　） de ta chambre.",
+		"choices": [
+			"assiette",
+			"école",
+			"armoire"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Clothes are put away in an \"armoire\" (wardrobe).",
+			"de": "Kleidung räumt man in den Kleiderschrank: „armoire“."
+		},
+		"tests": {
+			"word": {
+				"form": "armoire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'habite tout （　　） de mon travail : cinq minutes à pied.",
+		"choices": [
+			"loin",
+			"près",
+			"autour"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Five minutes on foot is close: \"tout près de\". \"Loin\" means far.",
+			"de": "Fünf Minuten zu Fuß ist nah: „tout près de“. „Loin“ heißt weit."
+		},
+		"tests": {
+			"word": {
+				"form": "près"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour aller à la poste, continuez tout droit, puis （　　） à gauche après la pharmacie.",
+		"choices": [
+			"tournez",
+			"fermez",
+			"reposez"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In directions, you turn left: \"tournez à gauche\".",
+			"de": "Bei einer Wegbeschreibung biegt man links ab: „tournez à gauche“."
+		},
+		"tests": {
+			"word": {
+				"form": "tourner"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'automne est ma （　　） préférée : j'adore les couleurs des arbres.",
+		"choices": [
+			"journée",
+			"saison",
+			"semaine"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Autumn is one of the four seasons: \"saison\".",
+			"de": "Der Herbst ist eine der vier Jahreszeiten: „saison“."
+		},
+		"tests": {
+			"word": {
+				"form": "saison"
+			}
+		}
+	}
+]

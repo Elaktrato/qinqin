@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "a2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara Elisa,\nti scrivo da Matera! Io e mia sorella Ioana [1] sabato mattina da Bari con il pullman e dopo un'ora eravamo già qui. La città è bellissima: secondo me è il posto [2] interessante di tutto il Sud. Ieri abbiamo [3] una lunga passeggiata tra i Sassi, le vecchie case di pietra. Un signore del posto ci ha raccontato che una volta qui le famiglie [4] con gli animali in una sola stanza! Stasera ceniamo fuori in una piazzetta tranquilla e domani prendiamo il treno per Altamura. Ti porto un regalino: sono sicura che [5] piacerà!\nUn abbraccio,\nMirela"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"siamo partite",
+					"abbiamo partito",
+					"siamo partiti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Partire\" takes \"essere\", and the participle agrees with the subject: two women, so \"siamo partite\".",
+					"de": "„Partire“ bildet das Perfekt mit „essere“, und das Partizip richtet sich nach dem Subjekt: zwei Frauen, also „siamo partite“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-passato-prossimo-essere"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"molto",
+					"più",
+					"migliore"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The relative superlative is article + noun + \"più\" + adjective + \"di\": \"il posto più interessante di tutto il Sud\". \"Migliore\" already means \"better\" and cannot stand before another adjective.",
+					"de": "Der relative Superlativ lautet Artikel + Nomen + „più“ + Adjektiv + „di“: „il posto più interessante di tutto il Sud“. „Migliore“ heißt schon „besser“ und steht nicht vor einem anderen Adjektiv."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"fatto",
+					"fatti",
+					"fatta"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The participle of \"fare\" is \"fatto\", and with \"avere\" it does not agree with the object: \"abbiamo fatto una passeggiata\".",
+					"de": "Das Partizip von „fare“ ist „fatto“, und mit „avere“ richtet es sich nicht nach dem Objekt: „abbiamo fatto una passeggiata“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-passato-prossimo-avere"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"vivranno",
+					"vivevano",
+					"vivono"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Una volta\" (in the old days) describes how life used to be, so the imperfetto is needed: \"vivevano\".",
+					"de": "„Una volta“ (früher) beschreibt, wie das Leben damals war, deshalb braucht man das Imperfetto: „vivevano“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperfetto"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"lo",
+					"te",
+					"ti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"piacere\" the person who likes something is an indirect object: \"ti piacerà\" (you will like it). \"Lo\" is a direct object pronoun.",
+					"de": "Bei „piacere“ steht die Person, der etwas gefällt, als indirektes Objekt: „ti piacerà“ (es wird dir gefallen). „Lo“ ist ein direktes Objektpronomen."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-piacere-type"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Federica!\nTi ricordi di me? Sono Nadia, eravamo in classe insieme al liceo di Ancona. Ti ho trovata su internet qualche giorno [1]! Ci [2] conosciute nel 2009, il primo giorno di scuola: tu avevi uno zaino giallo enorme e io ero troppo timida per parlarti. Ai tempi del liceo, ogni estate [3] al mare insieme a Portonovo, ti ricordi? Adesso abito a Modena [4] sei anni e lavoro come infermiera in un ospedale. Ho sposato Karim, il ragazzo [5] ti ho parlato tante volte a quel tempo. E tu? Che cosa fai adesso? Scrivimi presto!\nUn bacio,\nNadia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"fa",
+					"per",
+					"da"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A point in the past is a length of time + \"fa\": \"qualche giorno fa\" (a few days ago).",
+					"de": "Einen Zeitpunkt in der Vergangenheit drückt man mit Zeitraum + „fa“ aus: „qualche giorno fa“ (vor ein paar Tagen)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-time-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"siamo",
+					"abbiamo",
+					"sono"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Reciprocal verbs take \"essere\" in the passato prossimo; with \"ci\" (we) the form is \"ci siamo conosciute\".",
+					"de": "Reziproke Verben bilden das Passato prossimo mit „essere“; zu „ci“ (wir) gehört „ci siamo conosciute“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-reflexive-reciprocal"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"andremo",
+					"andavamo",
+					"andiamo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ai tempi del liceo, ogni estate\" describes a habit in the past, so the imperfetto is right: \"andavamo\".",
+					"de": "„Ai tempi del liceo, ogni estate“ beschreibt eine Gewohnheit in der Vergangenheit, deshalb ist das Imperfetto richtig: „andavamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperfetto"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"per",
+					"tra",
+					"da"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Something that started in the past and still goes on takes the present + \"da\": \"abito a Modena da sei anni\". \"Per\" with the present is a typical mistake from English.",
+					"de": "Etwas, das in der Vergangenheit begonnen hat und noch andauert, steht im Präsens mit „da“: „abito a Modena da sei anni“. „Per“ mit dem Präsens ist ein typischer Fehler."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-time-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"di cui",
+					"a cui",
+					"che"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "One says \"parlare di qualcuno\", so after the preposition the relative pronoun is \"cui\": \"il ragazzo di cui ti ho parlato\".",
+					"de": "Man sagt „parlare di qualcuno“, deshalb steht nach der Präposition „cui“: „il ragazzo di cui ti ho parlato“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Giovedì 12 marzo\nFinalmente ho la patente! Stamattina [1] svegliata alle sei perché ero troppo nervosa. All'esame c'era un signore serio con gli occhiali, e io pensavo: con lui in macchina non [2] a guidare bene! Ma dopo dieci minuti ero già più tranquilla. [3] guidavo in via Emilia, una bicicletta è uscita all'improvviso da una strada piccola, ma mi sono fermata in tempo. [4] fine il signore mi ha detto: «Brava, signora Quispe!» Ho subito telefonato a mio marito, che stava [5] uscire dall'ufficio. Lui non ci credeva! Da lunedì non prendo più l'autobus: vado al lavoro in macchina."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"mi ho",
+					"mi sono",
+					"sono"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Svegliarsi\" is reflexive: it needs the pronoun and \"essere\": \"mi sono svegliata\".",
+					"de": "„Svegliarsi“ ist reflexiv: Es braucht das Pronomen und „essere“: „mi sono svegliata“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-reflexive-reciprocal"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"posso",
+					"so",
+					"riesco"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Riuscire a\" + infinitive means \"to manage to\": \"non riesco a guidare bene\". \"Potere\" and \"sapere\" are followed directly by the infinitive, without \"a\".",
+					"de": "„Riuscire a“ + Infinitiv heißt „schaffen, es gelingt mir“: „non riesco a guidare bene“. Nach „potere“ und „sapere“ folgt der Infinitiv ohne „a“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-sapere-conoscere"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"Dopo",
+					"Mentre",
+					"Durante"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before a verb in the imperfetto for an action in progress, the connector is \"mentre\": \"Mentre guidavo...\". \"Durante\" goes before a noun (\"durante l'esame\").",
+					"de": "Vor einem Verb im Imperfetto für eine laufende Handlung steht „mentre“: „Mentre guidavo...“. „Durante“ steht vor einem Nomen („durante l'esame“)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-narrative-connectors"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"Al",
+					"Nella",
+					"Alla"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The fixed expression is \"alla fine\" (in the end): \"fine\" is feminine, so a + la = \"alla\".",
+					"de": "Der feste Ausdruck heißt „alla fine“ (am Ende): „fine“ ist feminin, also a + la = „alla“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-narrative-connectors"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"di",
+					"a",
+					"per"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Stare per\" + infinitive means \"to be about to\": \"stava per uscire\".",
+					"de": "„Stare per“ + Infinitiv bedeutet „gerade dabei sein, etwas zu tun“: „stava per uscire“ (er wollte gerade gehen)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-periphrases"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Le mie estati in Calabria\nQuando ero bambino, ogni estate [1] due mesi a Pentone, il paese dei miei nonni. Il nonno Ciccio aveva un orto grande e io lo aiutavo [2] lavorare la terra. La nonna faceva il pane in casa: era un pane [3]! Il pomeriggio giocavo a calcio in piazza con [4] bambini del paese. Una volta, nel 1998, [5] la finestra del bar con il pallone, e il nonno ha dovuto pagare tutto! Oggi i nonni abitano a Catanzaro, vicino a mia zia, ma la vecchia casa del paese c'è ancora. Quest'estate ci vado con mio figlio Tommaso, che ha sette anni: voglio fargli vedere i posti della mia infanzia."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"passavo",
+					"passerò",
+					"passo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Quando ero bambino, ogni estate\" describes a habit in the past, so the imperfetto is needed: \"passavo\".",
+					"de": "„Quando ero bambino, ogni estate“ beschreibt eine Gewohnheit in der Vergangenheit, deshalb braucht man das Imperfetto: „passavo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperfetto"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"per",
+					"di",
+					"a"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Aiutare\" is followed by \"a\" + infinitive: \"lo aiutavo a lavorare\".",
+					"de": "Nach „aiutare“ folgt „a“ + Infinitiv: „lo aiutavo a lavorare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"buonissimo",
+					"più buonissimo",
+					"molto buonissimo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"-issimo\" already means \"very\", so it cannot be combined with \"molto\" or \"più\": \"un pane buonissimo\".",
+					"de": "„-issimo“ bedeutet schon „sehr“, deshalb kann man es nicht mit „molto“ oder „più“ verbinden: „un pane buonissimo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"gli altri",
+					"le altre",
+					"i altri"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bambini\" is masculine plural and \"altri\" begins with a vowel, so the article is \"gli\": \"gli altri bambini\".",
+					"de": "„Bambini“ ist maskulin Plural und „altri“ beginnt mit einem Vokal, deshalb ist der Artikel „gli“: „gli altri bambini“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-definite-articles"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"ho rompito",
+					"rompevo",
+					"ho rotto"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Una volta, nel 1998\" introduces a single finished event, so the passato prossimo is used; the participle of \"rompere\" is irregular: \"ho rotto\".",
+					"de": "„Una volta, nel 1998“ leitet ein einmaliges, abgeschlossenes Ereignis ein, deshalb steht das Passato prossimo; das Partizip von „rompere“ ist unregelmäßig: „ho rotto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperfetto-vs-passato"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Giulia,\nscusa se rispondo solo adesso! Sì, ho ancora la tua macchina fotografica: [1] riporto domenica, quando vengo a pranzo da mamma. Le foto del viaggio a Trieste sono venute benissimo, ma la batteria è scarica e per ricaricarla [2] tre ore. C'è solo un problema: la borsa nera della macchina. Non la trovo più, forse l'ho lasciata in albergo. Ho già scritto alla signora della reception e [3] ho chiesto di cercarla. Se non la trova, [4] compro una nuova, promesso! Intanto guarda le foto che ti ho mandato sul telefono e dimmi quali [5] piacciono di più.\nUn bacio,\nSimone"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"te lo",
+					"ti la",
+					"te la"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before \"lo, la\" the pronoun \"ti\" becomes \"te\", and \"macchina\" is feminine: \"te la riporto\".",
+					"de": "Vor „lo, la“ wird „ti“ zu „te“, und „macchina“ ist feminin: „te la riporto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"ne vogliono",
+					"ci vogliono",
+					"ci vuole"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Volerci\" means \"to take (time)\", and the verb agrees with what is needed: \"tre ore\" is plural, so \"ci vogliono\".",
+					"de": "„Volerci“ bedeutet „(Zeit) brauchen“, und das Verb richtet sich nach dem, was man braucht: „tre ore“ ist Plural, also „ci vogliono“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-ci-ne-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"le",
+					"lei",
+					"la"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Chiedere a qualcuno\" takes an indirect object; for a woman the pronoun is \"le\": \"le ho chiesto\".",
+					"de": "„Chiedere a qualcuno“ verlangt ein indirektes Objekt; für eine Frau heißt das Pronomen „le“: „le ho chiesto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-indirect-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"ti ne",
+					"te lo",
+					"te ne"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ne\" stands for \"una borsa\" (one of them), and \"ti\" becomes \"te\" before it: \"te ne compro una nuova\".",
+					"de": "„Ne“ steht für „una borsa“ (eine davon), und „ti“ wird davor zu „te“: „te ne compro una nuova“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"te",
+					"tu",
+					"ti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"piacere\" the person is an indirect object pronoun before the verb: \"quali ti piacciono\".",
+					"de": "Bei „piacere“ steht die Person als indirektes Objektpronomen vor dem Verb: „quali ti piacciono“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-piacere-type"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao! Mi chiamo Ji-woo, sono coreana e vivo a Parma [1] un anno e mezzo. Studio canto al conservatorio. Parlo bene l'inglese, ma l'italiano lo studio solo da poco e [2] ancora poche persone qui. Cerco persone [3] hanno voglia di fare musica con me: io canto, ma non so suonare nessuno strumento. Non serve essere bravi, basta amare la musica. [4] incontrarci una volta alla settimana, magari il sabato pomeriggio a casa mia. Mi piace molto cucinare, quindi dopo la musica [5] anche insegnarvi a fare il kimchi! Scrivetemi qui se vi interessa.\nJi-woo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"fa",
+					"da",
+					"dopo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For something that started in the past and still goes on, Italian uses the present + \"da\": \"vivo a Parma da un anno e mezzo\". \"Fa\" goes after the time (\"un anno fa\") and means \"ago\".",
+					"de": "Für etwas, das in der Vergangenheit begonnen hat und noch andauert, verwendet man das Präsens + „da“: „vivo a Parma da un anno e mezzo“. „Fa“ steht nach der Zeitangabe („un anno fa“) und bedeutet „vor“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-time-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"conosco",
+					"sapevo",
+					"so"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With people as object the verb is \"conoscere\": \"conosco ancora poche persone\". \"Sapere\" is used for facts and skills.",
+					"de": "Mit Personen als Objekt steht „conoscere“: „conosco ancora poche persone“. „Sapere“ verwendet man für Tatsachen und Fähigkeiten."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-sapere-conoscere"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"cui",
+					"dove",
+					"che"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The relative pronoun is the subject of \"hanno voglia\", with no preposition, so it is \"che\": \"persone che hanno voglia...\".",
+					"de": "Das Relativpronomen ist Subjekt von „hanno voglia“ und steht ohne Präposition, also „che“: „persone che hanno voglia...“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"Potremmo",
+					"Potrei",
+					"Potrebbero"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Incontrarci\" means \"we meet\", so the verb must be in the \"noi\" form: \"Potremmo incontrarci\" (we could meet).",
+					"de": "„Incontrarci“ bedeutet „wir treffen uns“, deshalb braucht das Verb die „noi“-Form: „Potremmo incontrarci“ (wir könnten uns treffen)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-conditional"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"potreste",
+					"potrei",
+					"potresti"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ji-woo is speaking about herself (io) and teaching \"you all\" (-vi): \"potrei insegnarvi\".",
+					"de": "Ji-woo spricht über sich selbst (io), die euch (-vi) etwas beibringt: „potrei insegnarvi“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-conditional"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Caro Bogdan,\nho una bella notizia: io e Valentina ci [1] a giugno! La festa sarà sabato 20 giugno in una vecchia masseria vicino a Ostuni. Per me sei come un fratello, lo sai: [2] essere il mio testimone? So che il viaggio dalla Romania è lungo, ma [3] aiuto io con l'organizzazione. Il volo da Bucarest a Brindisi [4] prenoto io, e poi vengo a prenderti all'aeroporto. Dormirai da noi: la casa è piccola, ma c'è un divano comodo. Valentina ti saluta e [5] aspetta a braccia aperte!\nRispondimi presto!\nEnrico"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"sposiamo",
+					"sposate",
+					"sposano"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"io e Valentina\" (we), so the reflexive verb is \"ci sposiamo\".",
+					"de": "Das Subjekt ist „io e Valentina“ (wir), deshalb heißt das reflexive Verb „ci sposiamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"Vorrebbe",
+					"Vorrei",
+					"Vorresti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Enrico asks his friend (tu) politely, so the conditional in the \"tu\" form is needed: \"Vorresti essere...?\".",
+					"de": "Enrico fragt seinen Freund (tu) höflich, deshalb braucht man das Konditional in der „tu“-Form: „Vorresti essere...?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-conditional"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"te",
+					"ti",
+					"gli"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Aiutare\" takes a direct object in Italian: \"ti aiuto\" (I help you). \"Gli\" would be an indirect object and means \"him\".",
+					"de": "„Aiutare“ hat im Italienischen ein direktes Objekt: „ti aiuto“ (ich helfe dir). „Gli“ wäre ein indirektes Objekt und heißt „ihm“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"te la",
+					"te lo",
+					"ti lo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il volo\" is masculine (lo), and \"ti\" becomes \"te\" before it: \"te lo prenoto io\".",
+					"de": "„Il volo“ ist maskulin (lo), und „ti“ wird davor zu „te“: „te lo prenoto io“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"ti",
+					"te",
+					"tu"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aspettare qualcuno\" takes a direct object, which goes before the verb as \"ti\": \"ti aspetta\".",
+					"de": "„Aspettare qualcuno“ hat ein direktes Objekt, das als „ti“ vor dem Verb steht: „ti aspetta“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il mio orto in città\nDa due anni ho un piccolo orto nel parco di San Giuliano, a Mestre. Il Comune dà un pezzo di terra alle persone [1] lo chiedono, per 40 euro all'anno. All'inizio non sapevo niente, ma un signore anziano, Gino, mi ha insegnato tutto. Qui [2] lavora la mattina presto o la sera, quando non fa troppo caldo. Ad aprile ho cominciato [3] piantare i pomodori e le zucchine. Quest'anno i pomodori sono tantissimi: [4] ho raccolti dieci chili solo a luglio! Anche la mia vicina Rosa ha un orto, ma il [5] è più piccolo del mio. Spesso lavoriamo insieme e alla fine ci dividiamo la verdura.\nSamira"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"che",
+					"cui",
+					"chi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le persone\" is the subject of \"chiedono\", with no preposition, so \"che\". \"Cui\" comes after a preposition.",
+					"de": "„Le persone“ ist Subjekt von „chiedono“, ohne Präposition, also „che“. „Cui“ steht nach einer Präposition."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"ne",
+					"si",
+					"se"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For \"people in general\" Italian uses impersonal \"si\" + third person singular: \"qui si lavora\". \"Se\" is not a pronoun here.",
+					"de": "Für „man“ verwendet das Italienische das unpersönliche „si“ + 3. Person Singular: „qui si lavora“. „Se“ ist hier kein Pronomen."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-si-impersonale"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"per",
+					"di",
+					"a"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Cominciare\" is followed by \"a\" + infinitive: \"ho cominciato a piantare\".",
+					"de": "Nach „cominciare“ folgt „a“ + Infinitiv: „ho cominciato a piantare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-periphrases"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"ci",
+					"ne",
+					"li"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With a quantity (\"dieci chili\") the pronoun is \"ne\" (of them): \"ne ho raccolti dieci chili\".",
+					"de": "Mit einer Mengenangabe („dieci chili“) steht das Pronomen „ne“ (davon): „ne ho raccolti dieci chili“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-ci-ne-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"suoi",
+					"suo",
+					"sua"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The possessive pronoun replaces \"orto\" (masculine singular) and refers to Rosa: \"il suo\". Its form depends on the thing, not on the owner.",
+					"de": "Das Possessivpronomen ersetzt „orto“ (maskulin Singular) und bezieht sich auf Rosa: „il suo“. Die Form richtet sich nach der Sache, nicht nach der Besitzerin."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-possessive-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signor Bertolini,\nsono Lucia Ferrante, abito nell'appartamento sopra il Suo. Da lunedì 9 novembre alcuni operai [1] dei lavori nel mio bagno, e per una settimana sentirà qualche rumore, ma solo di giorno, dalle 9 alle 16. Mi dispiace molto! Se il rumore Le dà fastidio, [2] pure a parlarmi o mi telefoni: il mio numero è 347 2185903. Se ha bisogno di qualcosa, [3] dica senza problemi. Per ringraziarLa ho anche un piccolo regalo, una torta che ho fatto io: [4] porto domenica pomeriggio, se è a casa. [5] pazienza e grazie mille!\nLucia Ferrante"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"farebbero",
+					"facevano",
+					"faranno"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The work will start next Monday, so the future fits: \"faranno dei lavori\". The imperfetto is for the past, and the conditional needs a condition.",
+					"de": "Die Arbeiten beginnen nächsten Montag, deshalb passt das Futur: „faranno dei lavori“. Das Imperfetto ist für die Vergangenheit, und das Konditional braucht eine Bedingung."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-future"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"venga",
+					"vieni",
+					"viene"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lucia uses \"Lei\", and the Lei imperative of \"venire\" comes from \"vengo\": \"venga pure\".",
+					"de": "Lucia siezt ihn („Lei“), und der Imperativ mit Lei von „venire“ kommt von „vengo“: „venga pure“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-lei"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"mi lo",
+					"me lo",
+					"me la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the Lei imperative the pronouns go before the verb, and \"mi\" becomes \"me\" before \"lo\": \"me lo dica\". \"Lo\" refers to the whole idea, not to a feminine noun.",
+					"de": "Beim Imperativ mit Lei stehen die Pronomen vor dem Verb, und „mi“ wird vor „lo“ zu „me“: „me lo dica“. „Lo“ steht für den ganzen Gedanken, nicht für ein feminines Nomen."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"gliele",
+					"gliela",
+					"le la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le\" (to you, formal) + \"la\" (the cake) becomes one word: \"gliela porto\".",
+					"de": "„Le“ (Ihnen) + „la“ (die Torte) werden zu einem Wort: „gliela porto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"Abbiate",
+					"Ha",
+					"Abbia"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The Lei imperative of \"avere\" is irregular: \"Abbia pazienza\". \"Abbiate\" is for \"voi\", and \"ha\" is the present.",
+					"de": "Der Imperativ mit Lei von „avere“ ist unregelmäßig: „Abbia pazienza“. „Abbiate“ ist für „voi“, und „ha“ ist das Präsens."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-lei"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Martedì 21 aprile\nChe giornata! Stamattina [1] il treno delle 7.40 per Verona, come sempre. Il treno era pieno e io ero stanchissima, così ho dormito un po'. Quando sono scesa, ho cercato il telefono nella borsa, ma non [2] trovavo. Allora sono andata subito all'ufficio della stazione. Il signore era molto gentile e ha chiamato il controllore del treno. [3] aspettavo, ho bevuto un caffè al bar. Dopo mezz'ora il signore mi ha detto: «Una ragazza ha trovato un telefono rosa sul treno. È il Suo?» Sì, era il mio! Adesso [4] di nuovo e sono molto contenta. Da domani [5] più attenta, lo prometto!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"ho prenduto",
+					"ho preso",
+					"sono presa"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The participle of \"prendere\" is irregular, \"preso\", and \"prendere\" takes \"avere\": \"ho preso il treno\".",
+					"de": "Das Partizip von „prendere“ ist unregelmäßig, „preso“, und „prendere“ bildet das Perfekt mit „avere“: „ho preso il treno“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-irregular-participles"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"li",
+					"lo",
+					"la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pronoun stands for \"il telefono\", masculine singular: \"non lo trovavo\".",
+					"de": "Das Pronomen steht für „il telefono“, maskulin Singular: „non lo trovavo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"Prima",
+					"Durante",
+					"Mentre"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a verb in the imperfetto for an action in progress, the connector is \"mentre\": \"Mentre aspettavo...\". \"Durante\" needs a noun, \"prima\" would need \"di\" + infinitive.",
+					"de": "Vor einem Verb im Imperfetto für eine laufende Handlung steht „mentre“: „Mentre aspettavo...“. „Durante“ braucht ein Nomen, „prima“ bräuchte „di“ + Infinitiv."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-narrative-connectors"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"ce l'ho",
+					"ce lo ho",
+					"ci l'ho"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Avercelo\" (to have it) is written \"ce l'ho\": \"ci\" becomes \"ce\" before \"lo\", and \"lo\" is elided before \"ho\".",
+					"de": "„Avercelo“ (es haben) schreibt man „ce l'ho“: „ci“ wird vor „lo“ zu „ce“, und „lo“ wird vor „ho“ apostrophiert."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-ci-ne-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"starò",
+					"stavo",
+					"sono stata"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Da domani... lo prometto\" is a promise about the future, so the future is right: \"starò più attenta\".",
+					"de": "„Da domani... lo prometto“ ist ein Versprechen für die Zukunft, deshalb ist das Futur richtig: „starò più attenta“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-future-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile professoressa Mancini,\nsono Erion, il ragazzo albanese del Suo corso di italiano di tre anni fa. Le scrivo per dirLe grazie: a ottobre [1] cominciato l'università a Pavia! Studio ingegneria e le lezioni sono [2] difficili di quelle del liceo, ma i professori sono bravi e i compagni mi aiutano. Il Suo corso [3] è piaciuto moltissimo: ricordo ancora le canzoni [4] ascoltavamo in classe il venerdì. Ogni tanto mi mancano quelle lezioni e anche i miei compagni di allora. Se un giorno viene a Pavia, [5] offro volentieri un caffè!\nCordiali saluti,\nErion Kola"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"avevo",
+					"ho",
+					"sono"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Cominciare\" takes \"avere\" when it has an object: \"ho cominciato l'università\".",
+					"de": "„Cominciare“ bildet das Perfekt mit „avere“, wenn es ein Objekt hat: „ho cominciato l'università“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-avere-or-essere"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"molto",
+					"più",
+					"tanto"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A comparison with \"di\" needs \"più\" (or \"meno\"): \"più difficili di quelle del liceo\".",
+					"de": "Ein Vergleich mit „di“ braucht „più“ (oder „meno“): „più difficili di quelle del liceo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"mi",
+					"io",
+					"me"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"piacere\" the person is an indirect object pronoun, and the past takes \"essere\": \"mi è piaciuto\".",
+					"de": "Bei „piacere“ steht die Person als indirektes Objektpronomen, und die Vergangenheit bildet man mit „essere“: „mi è piaciuto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-piacere-type"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"che",
+					"dove",
+					"cui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le canzoni\" is the object of \"ascoltavamo\", with no preposition, so the relative pronoun is \"che\".",
+					"de": "„Le canzoni“ ist das Objekt von „ascoltavamo“, ohne Präposition, deshalb ist das Relativpronomen „che“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"Lei",
+					"Le",
+					"La"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Offrire qualcosa a qualcuno\" takes an indirect object; the formal form is \"Le\": \"Le offro un caffè\".",
+					"de": "„Offrire qualcosa a qualcuno“ verlangt ein indirektes Objekt; die Höflichkeitsform ist „Le“: „Le offro un caffè“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-indirect-object-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cari mamma e papà,\nsiamo sul lago di Garda da cinque giorni e facciamo il giro del lago [1] bicicletta. Ogni giorno facciamo circa quaranta chilometri: io sono [2] veloce di Ramon, ma lui è più forte in salita! Ieri siamo arrivati a Limone, un paese [3] si vedono limoni in tutti i giardini. Il tempo è stato perfetto, solo giovedì ha piovuto un po'. Stanotte dormiamo in un piccolo albergo a Riva. Domani [4] l'ultimo giorno: prima di [5] a Milano, andremo in battello a Sirmione. Vi mando le foto stasera.\nBaci,\nRowena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"per",
+					"su"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With means of transport Italian uses \"in\": \"in bicicletta\", like \"in treno\" or \"in macchina\".",
+					"de": "Bei Verkehrsmitteln verwendet man „in“: „in bicicletta“, wie „in treno“ oder „in macchina“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"tanto",
+					"più",
+					"di più"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The comparative is \"più\" + adjective + \"di\": \"più veloce di Ramon\". \"Di più\" goes after a verb, not before an adjective.",
+					"de": "Der Komparativ lautet „più“ + Adjektiv + „di“: „più veloce di Ramon“. „Di più“ steht nach einem Verb, nicht vor einem Adjektiv."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"cui",
+					"che",
+					"dove"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For a place the relative word is \"dove\" (or \"in cui\"): \"un paese dove si vedono limoni\". \"Cui\" alone needs a preposition.",
+					"de": "Für einen Ort steht „dove“ (oder „in cui“): „un paese dove si vedono limoni“. „Cui“ allein braucht eine Präposition."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"sarà",
+					"era",
+					"è stato"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Domani\" points to the future: \"Domani sarà l'ultimo giorno\". The other two forms are past.",
+					"de": "„Domani“ zeigt in die Zukunft: „Domani sarà l'ultimo giorno“. Die anderen beiden Formen sind Vergangenheit."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-future"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"tornando",
+					"torniamo",
+					"tornare"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Prima di\" is followed by an infinitive: \"prima di tornare a Milano\".",
+					"de": "Nach „prima di“ folgt ein Infinitiv: „prima di tornare a Milano“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-narrative-connectors"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Tiziana,\necco la ricetta della pasta alla Norma di mia nonna, come ti ho promesso! Prima prendi due melanzane, [1] a pezzi e poi friggi i pezzi in olio caldo. Intanto prepara il sugo con pomodoro, aglio e basilico. Quando le melanzane sono pronte, [2] nel sugo e lascia cuocere cinque minuti. Poi cuoci la pasta, ma non [3] troppo: deve restare al dente! Alla fine metti sopra un po' di ricotta salata. Per quattro persone [4] 400 grammi di pasta. È più facile di quello che pensi, vedrai. Se hai dubbi, [5] pure, anche tardi!\nUn abbraccio,\nMarisa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"taglile",
+					"tagliale",
+					"tagliala"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the tu imperative the pronoun is joined to the verb; \"melanzane\" is feminine plural, so \"tagliale\".",
+					"de": "Beim Imperativ mit tu wird das Pronomen an das Verb angehängt; „melanzane“ ist feminin Plural, also „tagliale“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"mettele",
+					"mettili",
+					"mettile"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The tu imperative of \"mettere\" is \"metti\", and the pronoun for \"le melanzane\" is \"le\": \"mettile\".",
+					"de": "Der Imperativ mit tu von „mettere“ ist „metti“, und das Pronomen für „le melanzane“ ist „le“: „mettile“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"cuocila",
+					"cuocerla",
+					"cuoci"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The negative tu imperative is \"non\" + infinitive, here with the pronoun for \"la pasta\": \"non cuocerla\".",
+					"de": "Der verneinte Imperativ mit tu ist „non“ + Infinitiv, hier mit dem Pronomen für „la pasta“: „non cuocerla“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-tu-voi"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"bastano",
+					"basta",
+					"basti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bastare\" agrees with what is enough: \"400 grammi\" is plural, so \"bastano\".",
+					"de": "„Bastare“ richtet sich nach dem, was genügt: „400 grammi“ ist Plural, also „bastano“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-piacere-type"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"chiamami",
+					"mi chiama",
+					"chiamarmi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An affirmative tu imperative takes the pronoun at the end, in one word: \"chiamami pure\".",
+					"de": "Beim bejahten Imperativ mit tu wird das Pronomen angehängt: „chiamami pure“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un anno con Pistacchio\nEsattamente un anno fa sono andata al canile di Prato e ho visto Pistacchio per la prima volta: era piccolo, nero e molto timido. Adesso è un cane felice e [1] giorno corre con me al parco. All'inizio piangeva sempre quando uscivo, ma piano piano ha capito che torno. Ora lo porto anche al lavoro, perché il mio capo ama i cani. I colleghi lo trattano [2]: tutti gli danno biscotti, anche se non dovrebbero! [3] dice che Pistacchio è il vero capo dell'ufficio. Mia sorella ha due gatti, ma secondo me il mio animale è più simpatico dei [4]! E voi, avete [5] pensato di prendere un cane dal canile?\nHui"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"tutti",
+					"ogni",
+					"alcuni"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ogni\" goes with a singular noun: \"ogni giorno\". \"Tutti\" and \"alcuni\" need a plural (\"tutti i giorni\").",
+					"de": "„Ogni“ steht mit einem Nomen im Singular: „ogni giorno“. „Tutti“ und „alcuni“ brauchen den Plural („tutti i giorni“)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"gentilmente",
+					"gentile",
+					"gentili"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The word describes how they treat him, so an adverb is needed: \"gentile\" + \"-mente\" = \"gentilmente\".",
+					"de": "Das Wort beschreibt, wie sie ihn behandeln, deshalb braucht man ein Adverb: „gentile“ + „-mente“ = „gentilmente“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-adverbs-mente"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"Qualcuno",
+					"Qualche",
+					"Alcuno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Qualcuno\" (someone) stands alone as a pronoun: \"Qualcuno dice...\". \"Qualche\" must go before a noun.",
+					"de": "„Qualcuno“ (jemand) steht allein als Pronomen: „Qualcuno dice...“. „Qualche“ muss vor einem Nomen stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"sue",
+					"suoi",
+					"loro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pronoun replaces \"gatti\" (masculine plural) of her sister: \"dei suoi\". \"Loro\" would mean the cats belong to several people.",
+					"de": "Das Pronomen ersetzt „gatti“ (maskulin Plural) der Schwester: „dei suoi“. „Loro“ hieße, dass die Katzen mehreren Personen gehören."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-possessive-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"niente",
+					"mai",
+					"nessuno"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In a question \"mai\" means \"ever\" and goes between the auxiliary and the participle: \"avete mai pensato...?\".",
+					"de": "In einer Frage bedeutet „mai“ „jemals“ und steht zwischen Hilfsverb und Partizip: „avete mai pensato...?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-gia-ancora"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cari tutti,\neccomi a Lisbona! Sono qui da tre settimane per l'Erasmus e mi trovo benissimo. La città è [1] grande di Perugia e all'inizio mi perdevo sempre. Qui [2] cena molto più tardi che in Italia: la prima sera ho aspettato fino alle dieci! L'università è moderna e i corsi sono in inglese, ma ho deciso [3] studiare anche il portoghese. Abito con due ragazze, una tedesca e una polacca, e il venerdì [4] di noi cucina un piatto del suo paese. Mi mancate tanto, soprattutto la cucina di papà! E non ho [5] trovato un buon caffè... A dicembre torno a casa per due settimane.\nUn bacio grande,\nChiara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"molta più",
+					"tanta più",
+					"molto più"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before \"più\" + adjective, \"molto\" is an adverb and does not change: \"molto più grande\".",
+					"de": "Vor „più“ + Adjektiv ist „molto“ ein Adverb und bleibt unverändert: „molto più grande“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-molto-tanto-poco"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"la",
+					"si",
+					"ci"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For \"people in general\" Italian uses \"si\" + third person singular: \"Qui si cena tardi\".",
+					"de": "Für „man“ verwendet das Italienische „si“ + 3. Person Singular: „Qui si cena tardi“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-si-impersonale"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"di",
+					"per",
+					"a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Decidere\" is followed by \"di\" + infinitive: \"ho deciso di studiare\".",
+					"de": "Nach „decidere“ folgt „di“ + Infinitiv: „ho deciso di studiare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"qualche",
+					"ogni",
+					"ognuna"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ognuna\" (each one) stands alone as a pronoun before \"di noi\". \"Ogni\" and \"qualche\" must go before a noun.",
+					"de": "„Ognuna“ (jede) steht allein als Pronomen vor „di noi“. „Ogni“ und „qualche“ müssen vor einem Nomen stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"già",
+					"appena",
+					"ancora"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Non ho ancora trovato\" means \"I haven't found yet\". \"Già\" and \"appena\" are not used this way after \"non\".",
+					"de": "„Non ho ancora trovato“ heißt „ich habe noch nicht gefunden“. „Già“ und „appena“ verwendet man nach „non“ nicht so."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-gia-ancora"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao ragazzi!\nAllora, i biglietti per il concerto di sabato all'Arena di Verona li [1] io ieri sera: sono quattro, uno per ciascuno. Andiamo con la mia macchina. Da Mantova ci vuole circa un'ora, ma a quell'ora ci [2] già tanto traffico, quindi partiamo alle sei. Ci vediamo davanti alla stazione: [3] puntuali, per favore! Fatima, tu finisci di lavorare alle cinque e mezza, vero? Allora ti passo a prendere io al negozio. Giacomo, i soldi del biglietto [4] dai quando vuoi, non c'è fretta. Ah, ragazzi, non [5] tardi venerdì sera: sabato dobbiamo essere in forma!\nBruno"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"ho presi",
+					"sono presi",
+					"ho preso"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When \"li\" comes before the passato prossimo, the participle agrees with it: \"li ho presi\".",
+					"de": "Steht „li“ vor dem Passato prossimo, richtet sich das Partizip danach: „li ho presi“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"era",
+					"sia",
+					"sarà"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Bruno makes a prediction about Saturday evening, so the future is used: \"ci sarà già tanto traffico\".",
+					"de": "Bruno macht eine Vorhersage für Samstagabend, deshalb steht das Futur: „ci sarà già tanto traffico“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-future-uses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"siete",
+					"state",
+					"siate"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The voi imperative of \"essere\" is irregular: \"siate puntuali\". \"Siete\" is the present.",
+					"de": "Der Imperativ mit voi von „essere“ ist unregelmäßig: „siate puntuali“. „Siete“ ist das Präsens."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-tu-voi"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"me li",
+					"me le",
+					"mi li"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"I soldi\" is masculine plural (li), and \"mi\" becomes \"me\" before it: \"me li dai\".",
+					"de": "„I soldi“ ist maskulin Plural (li), und „mi“ wird davor zu „me“: „me li dai“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"fare",
+					"facciate",
+					"fate"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Bruno speaks to the whole group (voi), and the negative voi imperative is \"non\" + the voi form: \"non fate tardi\". \"Non fare\" is only for \"tu\".",
+					"de": "Bruno spricht die ganze Gruppe an (voi), und der verneinte Imperativ mit voi ist „non“ + die voi-Form: „non fate tardi“. „Non fare“ gilt nur für „tu“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-imperative-tu-voi"
+				}
+			}
+		]
+	}
+]

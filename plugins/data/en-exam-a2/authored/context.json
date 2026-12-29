@@ -1,0 +1,2114 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My laptop isn't working. Could I （　　） yours for an hour, please?",
+		"choices": [
+			"borrow",
+			"lend",
+			"sell"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You “borrow” something when you take it for a short time and give it back. The owner is the one who “lends” it.",
+			"de": "„Borrow“ heißt, sich etwas für kurze Zeit leihen und es zurückgeben. „Lend“ macht der Besitzer: Er verleiht es.",
+			"hr": "„Borrow“ znači posuditi nešto od nekoga na kratko i vratiti. „Lend“ radi vlasnik kad nekome nešto posudi."
+		},
+		"tests": {
+			"word": {
+				"form": "borrow"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "There was a long （　　） outside the post office, so Aisha waited for twenty minutes.",
+		"choices": [
+			"sign",
+			"queue",
+			"bill"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People who wait one behind the other stand in a “queue”. A “sign” or a “bill” is not something you wait in.",
+			"de": "Menschen, die hintereinander warten, stehen in einer „queue“ (Schlange). Ein „sign“ (Schild) oder eine „bill“ (Rechnung) passt nicht.",
+			"hr": "Ljudi koji čekaju jedan iza drugoga stoje u „queue“ (red). „Sign“ (natpis) i „bill“ (račun) ovdje nemaju smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "queue"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mr Okafor's flat is on the ninth floor, so he always takes the （　　） up.",
+		"choices": [
+			"lift",
+			"hall",
+			"roof"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In British English a “lift” carries people up and down in a building. You cannot “take” the “roof” or the “hall” up.",
+			"de": "Ein „lift“ (Aufzug) bringt Menschen im Haus nach oben und unten. „Roof“ (Dach) und „hall“ (Flur) passen nicht.",
+			"hr": "„Lift“ (dizalo) vozi ljude gore i dolje u zgradi. „Roof“ (krov) i „hall“ (hodnik) ovdje ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "lift"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The football match on Saturday was （　　） because of the storm, so we stayed at home.",
+		"choices": [
+			"invited",
+			"cancelled",
+			"borrowed"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When an event does not happen, it is “cancelled”. A match cannot be “invited” or “borrowed”.",
+			"de": "Wenn eine Veranstaltung nicht stattfindet, ist sie „cancelled“ (abgesagt). „Invited“ heißt eingeladen, „borrowed“ geliehen.",
+			"hr": "Kad se događaj ne održi, on je „cancelled“ (otkazan). „Invited“ znači pozvan, a „borrowed“ posuđen."
+		},
+		"tests": {
+			"word": {
+				"form": "cancel"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The train to Leeds was so （　　） that Gemma had to stand all the way.",
+		"choices": [
+			"empty",
+			"comfortable",
+			"crowded"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You have to stand when there are too many people: the train was “crowded”. In an “empty” train there are many free seats.",
+			"de": "Man muss stehen, wenn zu viele Leute da sind: Der Zug war „crowded“ (überfüllt). In einem „empty“ (leeren) Zug gibt es viele Plätze.",
+			"hr": "Moraš stajati kad ima previše ljudi: vlak je bio „crowded“ (prepun). U „empty“ (praznom) vlaku ima mnogo slobodnih mjesta."
+		},
+		"tests": {
+			"word": {
+				"form": "crowded"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Which restaurant can you （　　） near here?\nB: Try Rosa's on Bridge Street. The pasta is great.",
+		"choices": [
+			"imagine",
+			"explain",
+			"recommend"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "B tells A which restaurant is good, so A asks B to “recommend” one. You do not “explain” or “imagine” a restaurant here.",
+			"de": "B sagt, welches Restaurant gut ist; A bittet also um eine Empfehlung: „recommend“ (empfehlen). „Explain“ heißt erklären, „imagine“ sich vorstellen.",
+			"hr": "B kaže koji je restoran dobar, pa A traži preporuku: „recommend“ (preporučiti). „Explain“ znači objasniti, a „imagine“ zamisliti."
+		},
+		"tests": {
+			"word": {
+				"form": "recommend"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sanjay （　　） a lot of time in his garden at the weekend.",
+		"choices": [
+			"spends",
+			"costs",
+			"keeps"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You “spend” time doing something. Things “cost” money, and you do not “keep” time in a place.",
+			"de": "Zeit verbringt man: „spend“. „Cost“ heißt kosten (Geld), „keep“ heißt behalten.",
+			"hr": "Vrijeme se provodi: „spend“. „Cost“ znači koštati (novac), a „keep“ zadržati."
+		},
+		"tests": {
+			"word": {
+				"form": "spend"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Our flight from Lisbon （　　） in Glasgow at half past six, so we can have dinner at home.",
+		"choices": [
+			"arrives",
+			"starts",
+			"waits"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A flight from Lisbon ends in Glasgow: it “arrives” there. It does not “start” in Glasgow.",
+			"de": "Ein Flug aus Lissabon kommt in Glasgow an: „arrives“. Er „starts“ (beginnt) nicht in Glasgow.",
+			"hr": "Let iz Lisabona stiže u Glasgow: „arrives“. On ne „starts“ (počinje) u Glasgowu."
+		},
+		"tests": {
+			"word": {
+				"form": "arrive"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We had too much （　　） for the small car, so we put two bags on the back seat.",
+		"choices": [
+			"furniture",
+			"traffic",
+			"luggage"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Luggage” means the bags and suitcases you take on a trip. “Furniture” is tables and chairs.",
+			"de": "„Luggage“ ist das Gepäck: Taschen und Koffer für die Reise. „Furniture“ sind Möbel, „traffic“ ist Verkehr.",
+			"hr": "„Luggage“ je prtljaga: torbe i kovčezi za put. „Furniture“ je namještaj, a „traffic“ promet."
+		},
+		"tests": {
+			"word": {
+				"form": "luggage"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Take an （　　） with you. It's going to rain this afternoon.",
+		"choices": [
+			"envelope",
+			"umbrella",
+			"oven"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it rains you need an “umbrella”. An “envelope” is for a letter.",
+			"de": "Bei Regen braucht man einen „umbrella“ (Regenschirm). Ein „envelope“ ist ein Briefumschlag.",
+			"hr": "Kad pada kiša, treba ti „umbrella“ (kišobran). „Envelope“ je omotnica za pismo."
+		},
+		"tests": {
+			"word": {
+				"form": "umbrella"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The cups are in the （　　） above the sink. Help yourself.",
+		"choices": [
+			"cupboard",
+			"pillow",
+			"carpet"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cups are kept in a “cupboard” in the kitchen. A “carpet” is on the floor and a “pillow” is on the bed.",
+			"de": "Tassen stehen im „cupboard“ (Küchenschrank). Ein „carpet“ (Teppich) liegt auf dem Boden, ein „pillow“ (Kissen) auf dem Bett.",
+			"hr": "Šalice stoje u „cupboard“ (kuhinjski ormarić). „Carpet“ (tepih) je na podu, a „pillow“ (jastuk) na krevetu."
+		},
+		"tests": {
+			"word": {
+				"form": "cupboard"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can you put the （　　） on? I'd love a cup of tea.",
+		"choices": [
+			"freezer",
+			"kettle",
+			"printer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You boil water for tea in a “kettle”. A “freezer” makes things very cold.",
+			"de": "Wasser für Tee kocht man im „kettle“ (Wasserkocher). Ein „freezer“ ist ein Gefrierschrank.",
+			"hr": "Vodu za čaj kuhaš u „kettle“ (kuhalo za vodu). „Freezer“ je zamrzivač."
+		},
+		"tests": {
+			"word": {
+				"form": "kettle"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You can buy something for your cough at the （　　） on the corner.",
+		"choices": [
+			"playground",
+			"bakery",
+			"pharmacy"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Medicine for a cough is sold at a “pharmacy”. A “bakery” sells bread.",
+			"de": "Medikamente gegen Husten gibt es in der „pharmacy“ (Apotheke). Eine „bakery“ verkauft Brot.",
+			"hr": "Lijek za kašalj kupuje se u „pharmacy“ (ljekarna). „Bakery“ prodaje kruh."
+		},
+		"tests": {
+			"word": {
+				"form": "pharmacy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I've got a terrible （　　）, so I'm going to lie down in a dark room.",
+		"choices": [
+			"haircut",
+			"backpack",
+			"headache"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “headache” is a pain in your head, and resting in a dark room helps. A “haircut” is when your hair is cut.",
+			"de": "Ein „headache“ sind Kopfschmerzen; dagegen hilft Ruhe im dunklen Zimmer. Ein „haircut“ ist ein Haarschnitt.",
+			"hr": "„Headache“ je glavobolja; pomaže odmor u tamnoj sobi. „Haircut“ je šišanje."
+		},
+		"tests": {
+			"word": {
+				"form": "headache"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "One of my teeth hurts, so I'm seeing the （　　） on Thursday morning.",
+		"choices": [
+			"dentist",
+			"postman",
+			"architect"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “dentist” looks after your teeth. A “postman” brings letters.",
+			"de": "Ein „dentist“ (Zahnarzt) kümmert sich um die Zähne. Ein „postman“ bringt Briefe.",
+			"hr": "„Dentist“ (zubar) brine o zubima. „Postman“ (poštar) donosi pisma."
+		},
+		"tests": {
+			"word": {
+				"form": "dentist"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Don't forget to bring a （　　）. There are showers at the swimming pool.",
+		"choices": [
+			"ruler",
+			"towel",
+			"candle"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a shower you dry yourself with a “towel”. A “ruler” is for drawing lines.",
+			"de": "Nach dem Duschen trocknet man sich mit einem „towel“ (Handtuch) ab. Ein „ruler“ ist ein Lineal.",
+			"hr": "Nakon tuširanja brišeš se „towel“ (ručnikom). „Ruler“ je ravnalo."
+		},
+		"tests": {
+			"word": {
+				"form": "towel"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mateusz couldn't pay for his lunch because he had left his （　　） at home.",
+		"choices": [
+			"calendar",
+			"wallet",
+			"pillow"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Your money and cards are in your “wallet”, so without it you cannot pay.",
+			"de": "Geld und Karten sind im „wallet“ (Portemonnaie); ohne das kann man nicht bezahlen.",
+			"hr": "Novac i kartice su u „wallet“ (novčaniku); bez njega ne možeš platiti."
+		},
+		"tests": {
+			"word": {
+				"form": "wallet"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "At the airport, the woman at the desk asked to see my （　　）.",
+		"choices": [
+			"passport",
+			"postcard",
+			"password"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At the airport you show your “passport”. A “password” is secret and is for a computer, so nobody asks to see it.",
+			"de": "Am Flughafen zeigt man den „passport“ (Reisepass). Ein „password“ ist ein geheimes Passwort für den Computer.",
+			"hr": "Na zračnoj luci pokazuješ „passport“ (putovnicu). „Password“ je tajna lozinka za računalo."
+		},
+		"tests": {
+			"word": {
+				"form": "passport"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hurry up! The train to Cardiff leaves from （　　） 4 in five minutes.",
+		"choices": [
+			"platform",
+			"entrance",
+			"seat"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At a station, trains leave from a numbered “platform”.",
+			"de": "Am Bahnhof fahren Züge von einem „platform“ (Bahnsteig, Gleis) ab.",
+			"hr": "Na kolodvoru vlakovi polaze s „platform“ (perona)."
+		},
+		"tests": {
+			"word": {
+				"form": "platform"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We took the （　　） from Holyhead to Dublin. We were on the sea for three hours.",
+		"choices": [
+			"scooter",
+			"lorry",
+			"ferry"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “ferry” is a ship that carries people and cars across the sea. A “lorry” is a big vehicle on the road.",
+			"de": "Eine „ferry“ (Fähre) bringt Menschen und Autos übers Meer. Ein „lorry“ ist ein Lastwagen.",
+			"hr": "„Ferry“ (trajekt) prevozi ljude i automobile preko mora. „Lorry“ je kamion."
+		},
+		"tests": {
+			"word": {
+				"form": "ferry"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The car needs （　　）. Let's stop at the garage before we get on the motorway.",
+		"choices": [
+			"soap",
+			"petrol",
+			"flour"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cars need “petrol” to drive. “Flour” is for baking and “soap” is for washing.",
+			"de": "Autos brauchen „petrol“ (Benzin). „Flour“ ist Mehl, „soap“ ist Seife.",
+			"hr": "Automobilu treba „petrol“ (benzin). „Flour“ je brašno, a „soap“ sapun."
+		},
+		"tests": {
+			"word": {
+				"form": "petrol"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Thank you for dinner, Nkechi. The fish soup was （　　）!",
+		"choices": [
+			"careful",
+			"dangerous",
+			"delicious"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You thank someone and say the food tasted very good: “delicious”. Soup cannot be “careful”.",
+			"de": "Man bedankt sich und sagt, das Essen war sehr lecker: „delicious“. „Dangerous“ heißt gefährlich, „careful“ vorsichtig.",
+			"hr": "Zahvaljuješ se i kažeš da je jelo bilo vrlo ukusno: „delicious“. „Dangerous“ znači opasan, a „careful“ oprezan."
+		},
+		"tests": {
+			"word": {
+				"form": "delicious"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This curry is too （　　） for me. Could I have a glass of water, please?",
+		"choices": [
+			"spicy",
+			"rude",
+			"empty"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Food with a lot of chilli is “spicy”, and water helps. Food cannot be “rude”.",
+			"de": "Essen mit viel Chili ist „spicy“ (scharf); da hilft Wasser. „Empty“ heißt leer, „rude“ unhöflich.",
+			"hr": "Jelo s puno čilija je „spicy“ (ljuto); voda pomaže. „Empty“ znači prazan, a „rude“ nepristojan."
+		},
+		"tests": {
+			"word": {
+				"form": "spicy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's （　　） to say 'thank you' when someone holds the door open for you.",
+		"choices": [
+			"polite",
+			"dangerous",
+			"rude"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Saying “thank you” is good manners: it is “polite”. “Rude” means the opposite.",
+			"de": "Danke sagen gehört sich: Es ist „polite“ (höflich). „Rude“ (unhöflich) ist das Gegenteil.",
+			"hr": "Reći hvala je pristojno: „polite“. „Rude“ (nepristojan) je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "polite"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ewa is a bit （　　） because she has her driving test tomorrow morning.",
+		"choices": [
+			"wet",
+			"heavy",
+			"nervous"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a test many people feel worried: “nervous”. A person is not “heavy” or “wet” because of a test.",
+			"de": "Vor einer Prüfung ist man oft aufgeregt: „nervous“ (nervös). „Heavy“ heißt schwer, „wet“ nass.",
+			"hr": "Prije ispita ljudi su često nervozni: „nervous“ (nervozan). „Heavy“ znači težak, a „wet“ mokar."
+		},
+		"tests": {
+			"word": {
+				"form": "nervous"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The little boy was very （　　） at the doctor's and didn't cry at all.",
+		"choices": [
+			"noisy",
+			"brave",
+			"dirty"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A child who is not afraid and does not cry is “brave”. “Noisy” means loud.",
+			"de": "Ein Kind, das keine Angst hat und nicht weint, ist „brave“ (tapfer). „Noisy“ heißt laut.",
+			"hr": "Dijete koje se ne boji i ne plače je „brave“ (hrabro). „Noisy“ znači bučan."
+		},
+		"tests": {
+			"word": {
+				"form": "brave"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please make your room （　　） before Grandma visits. There are clothes all over the floor.",
+		"choices": [
+			"tidy",
+			"ugly",
+			"dirty"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With clothes all over the floor, the room must be put in order: “tidy”. “Dirty” is the opposite of clean.",
+			"de": "Bei Kleidern auf dem Boden soll das Zimmer ordentlich werden: „tidy“. „Dirty“ heißt schmutzig.",
+			"hr": "S odjećom po podu soba treba postati uredna: „tidy“. „Dirty“ znači prljav."
+		},
+		"tests": {
+			"word": {
+				"form": "tidy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I can't sleep in this hotel room. It's very （　　） because it's above the bar.",
+		"choices": [
+			"quiet",
+			"wide",
+			"noisy"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A room above a bar is loud, so you cannot sleep: it is “noisy”. A “quiet” room is good for sleeping.",
+			"de": "Ein Zimmer über der Bar ist laut, man kann nicht schlafen: „noisy“. Ein „quiet“ (ruhiges) Zimmer wäre gut.",
+			"hr": "Soba iznad bara je bučna pa ne možeš spavati: „noisy“. „Quiet“ (tiha) soba bila bi dobra za spavanje."
+		},
+		"tests": {
+			"word": {
+				"form": "noisy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "These new shoes are really （　　）. I can walk in them all day.",
+		"choices": [
+			"broken",
+			"comfortable",
+			"tiny"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Shoes you can wear all day without pain are “comfortable”. “Tiny” means very small.",
+			"de": "Schuhe, in denen man den ganzen Tag gehen kann, sind „comfortable“ (bequem). „Tiny“ heißt winzig.",
+			"hr": "Cipele u kojima možeš hodati cijeli dan su „comfortable“ (udobne). „Tiny“ znači sićušan."
+		},
+		"tests": {
+			"word": {
+				"form": "comfortable"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The fridge is almost （　　）. We need to go to the supermarket.",
+		"choices": [
+			"wet",
+			"empty",
+			"full"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You go shopping when there is nearly nothing in the fridge: it is “empty”. “Full” is the opposite.",
+			"de": "Man geht einkaufen, wenn fast nichts im Kühlschrank ist: Er ist „empty“ (leer). „Full“ (voll) ist das Gegenteil.",
+			"hr": "Ideš u kupnju kad u hladnjaku gotovo ništa nema: „empty“ (prazan). „Full“ (pun) je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "empty"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This box is too （　　） for me to carry. Can you help me with it?",
+		"choices": [
+			"light",
+			"soft",
+			"heavy"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You need help when a box weighs a lot: it is “heavy”. A “light” box is easy to carry.",
+			"de": "Hilfe braucht man, wenn die Kiste viel wiegt: „heavy“ (schwer). Eine „light“ (leichte) Kiste trägt man leicht.",
+			"hr": "Pomoć trebaš kad je kutija teška: „heavy“. „Light“ (lagana) kutija se lako nosi."
+		},
+		"tests": {
+			"word": {
+				"form": "heavy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My brother is so （　　）. He stays in bed until midday and never helps at home.",
+		"choices": [
+			"clever",
+			"lazy",
+			"busy"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who stays in bed and does no work is “lazy”. A “busy” person has a lot to do.",
+			"de": "Wer lange im Bett bleibt und nicht hilft, ist „lazy“ (faul). „Busy“ heißt beschäftigt.",
+			"hr": "Tko dugo leži i ne pomaže, je „lazy“ (lijen). „Busy“ znači zauzet."
+		},
+		"tests": {
+			"word": {
+				"form": "lazy"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Be （　　） with that knife. It's very sharp.",
+		"choices": [
+			"careful",
+			"polite",
+			"friendly"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A sharp knife can hurt you, so you must be “careful”.",
+			"de": "Ein scharfes Messer kann verletzen, also muss man „careful“ (vorsichtig) sein.",
+			"hr": "Oštar nož može ozlijediti, pa treba biti „careful“ (oprezan)."
+		},
+		"tests": {
+			"word": {
+				"form": "careful"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Is the room still （　　） for this weekend?\nB: Yes, we have one double room left.",
+		"choices": [
+			"dangerous",
+			"available",
+			"famous"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A room that you can still book is “available”. “Famous” means known by many people.",
+			"de": "Ein Zimmer, das man noch buchen kann, ist „available“ (frei, verfügbar). „Famous“ heißt berühmt.",
+			"hr": "Soba koju još možeš rezervirati je „available“ (slobodna). „Famous“ znači poznat."
+		},
+		"tests": {
+			"word": {
+				"form": "available"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can you send me the （　　） for that chocolate cake? I want to make it myself.",
+		"choices": [
+			"recipe",
+			"address",
+			"menu"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “recipe” tells you how to make a dish. A “menu” is the list of food in a restaurant.",
+			"de": "Ein „recipe“ (Rezept) erklärt, wie man ein Gericht macht. Ein „menu“ ist die Speisekarte.",
+			"hr": "„Recipe“ (recept) kaže kako se priprema jelo. „Menu“ je jelovnik."
+		},
+		"tests": {
+			"word": {
+				"form": "recipe"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Butter, sugar, eggs and flour are the main （　　） in these biscuits.",
+		"choices": [
+			"tools",
+			"instructions",
+			"ingredients"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The things you put into food are its “ingredients”. “Tools” are things you work with.",
+			"de": "Was in ein Essen kommt, sind die „ingredients“ (Zutaten). „Tools“ sind Werkzeuge.",
+			"hr": "Ono što ide u jelo su „ingredients“ (sastojci). „Tools“ su alati."
+		},
+		"tests": {
+			"word": {
+				"form": "ingredient"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "To make pancakes, you need （　　）, milk and eggs.",
+		"choices": [
+			"plastic",
+			"sand",
+			"flour"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Pancakes are made with “flour”, milk and eggs. “Sand” is on the beach.",
+			"de": "Pfannkuchen macht man aus „flour“ (Mehl), Milch und Eiern. „Sand“ ist am Strand.",
+			"hr": "Palačinke se rade od „flour“ (brašna), mlijeka i jaja. „Sand“ (pijesak) je na plaži."
+		},
+		"tests": {
+			"word": {
+				"form": "flour"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） the pasta in salted water for ten minutes.",
+		"choices": [
+			"Bake",
+			"Boil",
+			"Fry"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You cook pasta in hot water: you “boil” it. You “bake” things in an oven.",
+			"de": "Nudeln kocht man in heißem Wasser: „boil“. „Bake“ heißt im Ofen backen.",
+			"hr": "Tjestenina se kuha u vrućoj vodi: „boil“. „Bake“ znači peći u pećnici."
+		},
+		"tests": {
+			"word": {
+				"form": "boil"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Every Saturday afternoon, Bronwen （　　） a big chocolate cake for her grandchildren.",
+		"choices": [
+			"boils",
+			"washes",
+			"bakes"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A cake is made in an oven: you “bake” it. You do not “boil” or “wash” a cake.",
+			"de": "Einen Kuchen macht man im Ofen: „bake“ (backen). Einen Kuchen „boils“ (kocht) oder „washes“ (wäscht) man nicht.",
+			"hr": "Kolač se radi u pećnici: „bake“ (peći). Kolač se ne „boil“ (kuha) i ne „wash“ (pere)."
+		},
+		"tests": {
+			"word": {
+				"form": "bake"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Would you like another （　　） of cake, Mr Hussain?",
+		"choices": [
+			"bottle",
+			"glass",
+			"slice"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A piece cut from a cake is a “slice”. A “glass” is for drinks.",
+			"de": "Ein Stück vom Kuchen ist ein „slice“. Ein „glass“ ist für Getränke.",
+			"hr": "Komad torte je „slice“ (kriška). „Glass“ (čaša) je za piće."
+		},
+		"tests": {
+			"word": {
+				"form": "slice"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Our new （　　） moved into the house next door last week. They seem very friendly.",
+		"choices": [
+			"passengers",
+			"neighbours",
+			"customers"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People who live next door are your “neighbours”. “Customers” buy things in a shop.",
+			"de": "Menschen, die nebenan wohnen, sind „neighbours“ (Nachbarn). „Customers“ sind Kunden.",
+			"hr": "Ljudi koji žive u susjednoj kući su „neighbours“ (susjedi). „Customers“ su kupci."
+		},
+		"tests": {
+			"word": {
+				"form": "neighbour"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The （　　） for our flat is £950 a month, and that includes the water.",
+		"choices": [
+			"prize",
+			"weight",
+			"rent"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The money you pay every month to live in a flat is the “rent”. A “prize” is something you win.",
+			"de": "Das Geld, das man jeden Monat für eine Wohnung zahlt, ist die „rent“ (Miete). Ein „prize“ ist ein Preis, den man gewinnt.",
+			"hr": "Novac koji svaki mjesec plaćaš za stan je „rent“ (najamnina). „Prize“ je nagrada koju osvojiš."
+		},
+		"tests": {
+			"word": {
+				"form": "rent"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The hotel room was dirty, so we went down to reception to （　　）.",
+		"choices": [
+			"relax",
+			"complain",
+			"celebrate"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When something is wrong, you tell someone you are not happy: you “complain”.",
+			"de": "Wenn etwas nicht in Ordnung ist, beschwert man sich: „complain“.",
+			"hr": "Kad nešto nije u redu, žališ se: „complain“."
+		},
+		"tests": {
+			"word": {
+				"form": "complain"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I didn't understand the homework, so I asked Mrs Kowalski to （　　） it again.",
+		"choices": [
+			"explain",
+			"remember",
+			"forget"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A teacher makes something clear for you: she “explains” it.",
+			"de": "Eine Lehrerin macht etwas verständlich: Sie „explains“ (erklärt) es.",
+			"hr": "Učiteljica nešto pojašnjava: „explain“ (objasniti)."
+		},
+		"tests": {
+			"word": {
+				"form": "explain"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Shall we （　　） your cousins to lunch on Sunday? We haven't seen them for ages.",
+		"choices": [
+			"repeat",
+			"invite",
+			"borrow"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You ask people to come to a meal: you “invite” them. You cannot “borrow” people.",
+			"de": "Man bittet Leute zum Essen: Man „invites“ (lädt sie ein). Menschen kann man nicht „borrow“ (leihen).",
+			"hr": "Ljude zoveš na ručak: „invite“ (pozvati). Ljude ne možeš „borrow“ (posuditi)."
+		},
+		"tests": {
+			"word": {
+				"form": "invite"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Do you like football?\nB: Not really. I （　　） tennis. It's more fun.",
+		"choices": [
+			"prefer",
+			"hate",
+			"forget"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B says tennis is more fun, so B likes it more: “prefer”. “Hate” does not go with “more fun”.",
+			"de": "B findet Tennis lustiger, mag es also lieber: „prefer“ (vorziehen). „Hate“ (hassen) passt nicht zu „more fun“.",
+			"hr": "B kaže da je tenis zabavniji, dakle više ga voli: „prefer“. „Hate“ (mrziti) ne ide uz „more fun“."
+		},
+		"tests": {
+			"word": {
+				"form": "prefer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Joining a conversation club is a great way to （　　） your English.",
+		"choices": [
+			"break",
+			"forget",
+			"improve"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To make your English better is to “improve” it.",
+			"de": "Sein Englisch besser machen heißt „improve“ (verbessern).",
+			"hr": "Poboljšati svoj engleski znači „improve“."
+		},
+		"tests": {
+			"word": {
+				"form": "improve"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If you want to play the piano well, you have to （　　） every day.",
+		"choices": [
+			"practise",
+			"fail",
+			"complain"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To get better at something, you do it again and again: you “practise” (British spelling for the verb).",
+			"de": "Um besser zu werden, übt man immer wieder: „practise“ (üben; britische Schreibung des Verbs).",
+			"hr": "Da bi postao bolji, stalno vježbaš: „practise“ (vježbati; britanski pravopis glagola)."
+		},
+		"tests": {
+			"word": {
+				"form": "practise"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can you （　　） this letter from Polish into English for me?",
+		"choices": [
+			"pronounce",
+			"translate",
+			"repeat"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To change words from one language into another is to “translate” them. To “pronounce” means to say a word.",
+			"de": "Wörter von einer Sprache in eine andere bringen heißt „translate“ (übersetzen). „Pronounce“ heißt aussprechen.",
+			"hr": "Prenijeti riječi iz jednog jezika u drugi znači „translate“ (prevesti). „Pronounce“ znači izgovoriti."
+		},
+		"tests": {
+			"word": {
+				"form": "translate"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "How do you （　　） this word? I can read it, but I don't know how to say it.",
+		"choices": [
+			"pronounce",
+			"describe",
+			"spell"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The speaker wants to know how to say the word: how to “pronounce” it. To “spell” a word is to give its letters.",
+			"de": "Gefragt ist, wie man das Wort sagt: „pronounce“ (aussprechen). „Spell“ heißt buchstabieren.",
+			"hr": "Pita se kako se riječ kaže: „pronounce“ (izgovoriti). „Spell“ znači sricati."
+		},
+		"tests": {
+			"word": {
+				"form": "pronounce"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We're going to （　　） the living room. We've already bought some light green paint.",
+		"choices": [
+			"organise",
+			"tidy",
+			"decorate"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With new paint you make a room look new: you “decorate” it. To “tidy” a room is to put things in order.",
+			"de": "Mit neuer Farbe gestaltet man ein Zimmer neu: „decorate“ (renovieren, streichen). „Tidy“ heißt aufräumen.",
+			"hr": "Novom bojom sobu uređuješ: „decorate“ (urediti, okrečiti). „Tidy“ znači pospremiti."
+		},
+		"tests": {
+			"word": {
+				"form": "decorate"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ji-woo passed all her exams, so we went out for dinner to （　　）.",
+		"choices": [
+			"worry",
+			"complain",
+			"celebrate"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Good news is a reason to have a special dinner: you “celebrate”.",
+			"de": "Gute Nachrichten feiert man mit einem besonderen Essen: „celebrate“ (feiern).",
+			"hr": "Dobre vijesti slave se posebnom večerom: „celebrate“ (slaviti)."
+		},
+		"tests": {
+			"word": {
+				"form": "celebrate"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My uncle （　　） old coins. He has more than 800 of them in a big box.",
+		"choices": [
+			"throws",
+			"collects",
+			"decorates"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who keeps many things of one kind as a hobby “collects” them.",
+			"de": "Wer viele Dinge einer Art als Hobby sammelt, „collects“ sie.",
+			"hr": "Tko iz hobija skuplja mnogo stvari iste vrste, „collects“ (skuplja) ih."
+		},
+		"tests": {
+			"word": {
+				"form": "collect"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Last summer we （　　） Ben Nevis. It took us seven hours to get to the top and back.",
+		"choices": [
+			"climbed",
+			"jumped",
+			"borrowed"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You go up a mountain to the top on foot: you “climb” it.",
+			"de": "Auf einen Berg bis zum Gipfel geht man: „climb“ (besteigen, klettern).",
+			"hr": "Na planinu do vrha se penješ: „climb“ (popeti se)."
+		},
+		"tests": {
+			"word": {
+				"form": "climb"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "After a long day at work, I like to （　　） on the sofa with a good book.",
+		"choices": [
+			"relax",
+			"complain",
+			"hurry"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Resting on the sofa after work is how you “relax”. To “hurry” means to be quick.",
+			"de": "Sich nach der Arbeit auf dem Sofa ausruhen: „relax“ (sich entspannen). „Hurry“ heißt sich beeilen.",
+			"hr": "Odmor na kauču nakon posla: „relax“ (opustiti se). „Hurry“ znači žuriti."
+		},
+		"tests": {
+			"word": {
+				"form": "relax"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We'll have to （　　） or we'll miss the last bus home.",
+		"choices": [
+			"relax",
+			"wait",
+			"hurry"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you do not want to miss the bus, you must be quick: you “hurry”.",
+			"de": "Um den Bus nicht zu verpassen, muss man sich beeilen: „hurry“.",
+			"hr": "Da ne propustiš autobus, moraš požuriti: „hurry“."
+		},
+		"tests": {
+			"word": {
+				"form": "hurry"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You can （　　） the app for free and buy your train tickets on your phone.",
+		"choices": [
+			"borrow",
+			"download",
+			"translate"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You get an app from the internet onto your phone: you “download” it.",
+			"de": "Eine App holt man aus dem Internet aufs Handy: „download“ (herunterladen).",
+			"hr": "Aplikaciju s interneta stavljaš na mobitel: „download“ (preuzeti)."
+		},
+		"tests": {
+			"word": {
+				"form": "download"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I can't open my email because I've forgotten my （　　）.",
+		"choices": [
+			"battery",
+			"umbrella",
+			"password"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To open an email account you need a secret word: a “password”.",
+			"de": "Für das E-Mail-Konto braucht man ein geheimes Wort: „password“ (Passwort).",
+			"hr": "Za otvaranje e-pošte trebaš tajnu riječ: „password“ (lozinka)."
+		},
+		"tests": {
+			"word": {
+				"form": "password"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The （　　） in the office isn't working, so I can't make a copy of the report.",
+		"choices": [
+			"kettle",
+			"printer",
+			"microwave"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You make paper copies with a “printer”. A “kettle” boils water.",
+			"de": "Papierkopien macht man mit einem „printer“ (Drucker). Ein „kettle“ kocht Wasser.",
+			"hr": "Kopije na papiru radiš „printer“ (pisačem). „Kettle“ kuha vodu."
+		},
+		"tests": {
+			"word": {
+				"form": "printer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can I charge my phone somewhere? The （　　） is almost flat.",
+		"choices": [
+			"battery",
+			"screen",
+			"button"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A phone needs charging when its “battery” is almost flat (has nearly no power left).",
+			"de": "Ein Handy muss geladen werden, wenn der „battery“ (Akku) fast leer ist.",
+			"hr": "Mobitel treba puniti kad je „battery“ (baterija) gotovo prazna."
+		},
+		"tests": {
+			"word": {
+				"form": "battery"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marta bought a little model of Big Ben as a （　　） of her trip to London.",
+		"choices": [
+			"souvenir",
+			"ticket",
+			"passenger"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Something you buy to remember a trip is a “souvenir”.",
+			"de": "Etwas, das man kauft, um sich an eine Reise zu erinnern, ist ein „souvenir“ (Andenken).",
+			"hr": "Nešto što kupiš za uspomenu na putovanje je „souvenir“ (suvenir)."
+		},
+		"tests": {
+			"word": {
+				"form": "souvenir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's very bright and sunny today. Don't forget your （　　）.",
+		"choices": [
+			"toothbrush",
+			"sunglasses",
+			"gloves"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When the sun is bright, you wear “sunglasses” for your eyes. “Gloves” are for cold hands.",
+			"de": "Bei hellem Sonnenschein trägt man „sunglasses“ (Sonnenbrille). „Gloves“ sind Handschuhe.",
+			"hr": "Kad je jako sunce, nosiš „sunglasses“ (sunčane naočale). „Gloves“ su rukavice."
+		},
+		"tests": {
+			"word": {
+				"form": "sunglasses"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The heating isn't on yet. I'm going to put on a （　　）.",
+		"choices": [
+			"belt",
+			"jumper",
+			"bikini"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you are cold, you put on something warm: a “jumper” (British English for a warm top).",
+			"de": "Wenn einem kalt ist, zieht man etwas Warmes an: einen „jumper“ (Pullover, britisches Englisch).",
+			"hr": "Kad ti je hladno, obučeš nešto toplo: „jumper“ (džemper, britanski engleski)."
+		},
+		"tests": {
+			"word": {
+				"form": "jumper"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wear a （　　） round your neck. It's freezing outside.",
+		"choices": [
+			"scarf",
+			"necklace",
+			"bracelet"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “scarf” keeps your neck warm. A “necklace” is jewellery and does not keep you warm.",
+			"de": "Ein „scarf“ (Schal) wärmt den Hals. Eine „necklace“ (Halskette) ist Schmuck.",
+			"hr": "„Scarf“ (šal) grije vrat. „Necklace“ (ogrlica) je nakit."
+		},
+		"tests": {
+			"word": {
+				"form": "scarf"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Have you packed your （　　） yet? The taxi to the airport is coming at six.",
+		"choices": [
+			"cupboard",
+			"suitcase",
+			"drawer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You pack your clothes in a “suitcase” when you travel.",
+			"de": "Für die Reise packt man die Kleider in einen „suitcase“ (Koffer).",
+			"hr": "Za put pakiraš odjeću u „suitcase“ (kovčeg)."
+		},
+		"tests": {
+			"word": {
+				"form": "suitcase"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We asked the （　　） for the bill and paid by card.",
+		"choices": [
+			"waiter",
+			"farmer",
+			"driver"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a restaurant, the “waiter” brings the food and the bill.",
+			"de": "Im Restaurant bringt der „waiter“ (Kellner) Essen und Rechnung.",
+			"hr": "U restoranu „waiter“ (konobar) donosi jelo i račun."
+		},
+		"tests": {
+			"word": {
+				"form": "waiter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The shop is very busy today. There are lots of （　　） waiting to pay.",
+		"choices": [
+			"patients",
+			"customers",
+			"passengers"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People who buy things in a shop are “customers”. “Patients” see a doctor, and “passengers” travel on a bus or train.",
+			"de": "Menschen, die im Geschäft einkaufen, sind „customers“ (Kunden). „Patients“ sind Patienten beim Arzt, „passengers“ Fahrgäste.",
+			"hr": "Ljudi koji kupuju u trgovini su „customers“ (kupci). „Patients“ su pacijenti kod liječnika, a „passengers“ putnici."
+		},
+		"tests": {
+			"word": {
+				"form": "customer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "When you arrive at the hotel, the （　　） will give you your room key.",
+		"choices": [
+			"farmer",
+			"receptionist",
+			"photographer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The person at the front desk of a hotel is the “receptionist”.",
+			"de": "Die Person am Empfang eines Hotels ist der oder die „receptionist“ (Rezeptionist).",
+			"hr": "Osoba na recepciji hotela je „receptionist“ (recepcionar)."
+		},
+		"tests": {
+			"word": {
+				"form": "receptionist"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Shreya's hair is far too long, so she's going to the （　　）'s on Friday.",
+		"choices": [
+			"baker",
+			"photographer",
+			"hairdresser"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “hairdresser” cuts your hair. A “baker” makes bread.",
+			"de": "Ein „hairdresser“ (Friseur) schneidet die Haare. Ein „baker“ backt Brot.",
+			"hr": "„Hairdresser“ (frizer) šiša kosu. „Baker“ (pekar) peče kruh."
+		},
+		"tests": {
+			"word": {
+				"form": "hairdresser"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I buy fresh bread and rolls at the （　　） on my way to work.",
+		"choices": [
+			"bakery",
+			"library",
+			"garage"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Fresh bread is sold at a “bakery”. In a “library” you borrow books.",
+			"de": "Frisches Brot gibt es in der „bakery“ (Bäckerei). In der „library“ leiht man Bücher.",
+			"hr": "Svjež kruh prodaje se u „bakery“ (pekarnici). U „library“ (knjižnici) posuđuješ knjige."
+		},
+		"tests": {
+			"word": {
+				"form": "bakery"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dafydd has never been （　　）. He has only had holidays in Wales.",
+		"choices": [
+			"downstairs",
+			"upstairs",
+			"abroad"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Going to another country is going “abroad”. Dafydd has only been in his own country.",
+			"de": "In ein anderes Land reisen heißt „abroad“ (ins Ausland). Dafydd war nur im eigenen Land.",
+			"hr": "Ići u drugu zemlju znači „abroad“ (u inozemstvo). Dafydd je bio samo u svojoj zemlji."
+		},
+		"tests": {
+			"word": {
+				"form": "abroad"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Is there a bank （　　）? I need to get some cash.",
+		"choices": [
+			"nearby",
+			"tonight",
+			"abroad"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Nearby” means not far away. You want a bank close to where you are.",
+			"de": "„Nearby“ heißt in der Nähe. Man sucht eine Bank nicht weit weg.",
+			"hr": "„Nearby“ znači u blizini. Tražiš banku nedaleko od sebe."
+		},
+		"tests": {
+			"word": {
+				"form": "nearby"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We were having a picnic by the lake when （　　） it started to rain.",
+		"choices": [
+			"suddenly",
+			"carefully",
+			"politely"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Suddenly” means very quickly and when you do not expect it, like the rain here.",
+			"de": "„Suddenly“ heißt plötzlich, ganz unerwartet, wie hier der Regen.",
+			"hr": "„Suddenly“ znači iznenada, kad to ne očekuješ, kao kiša ovdje."
+		},
+		"tests": {
+			"word": {
+				"form": "suddenly"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I've （　　） started a Spanish course. It's only my third week.",
+		"choices": [
+			"never",
+			"recently",
+			"twice"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something that started a short time ago started “recently”. “Never” does not fit: the course has started.",
+			"de": "Was vor kurzer Zeit begonnen hat, begann „recently“ (vor Kurzem). „Never“ passt nicht: Der Kurs läuft schon.",
+			"hr": "Ono što je počelo prije kratkog vremena počelo je „recently“ (nedavno). „Never“ ne odgovara: tečaj je već počeo."
+		},
+		"tests": {
+			"word": {
+				"form": "recently"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I wanted to see the new film on Saturday. （　　）, all the tickets were sold out.",
+		"choices": [
+			"Luckily",
+			"Happily",
+			"Unfortunately"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "No tickets is bad news, so the sentence starts with “Unfortunately”. “Luckily” is for good news.",
+			"de": "Keine Karten sind eine schlechte Nachricht: „Unfortunately“ (leider). „Luckily“ (zum Glück) steht bei guten Nachrichten.",
+			"hr": "Nema ulaznica, to je loša vijest: „Unfortunately“ (nažalost). „Luckily“ (srećom) ide uz dobre vijesti."
+		},
+		"tests": {
+			"word": {
+				"form": "unfortunately"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The bus stop is （　　） the school, on the other side of the road.",
+		"choices": [
+			"under",
+			"inside",
+			"opposite"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "On the other side of the road, facing the school, is “opposite” it.",
+			"de": "Auf der anderen Straßenseite, der Schule gegenüber: „opposite“ (gegenüber).",
+			"hr": "S druge strane ceste, nasuprot školi: „opposite“ (nasuprot)."
+		},
+		"tests": {
+			"word": {
+				"form": "opposite"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "On weekdays I （　　） get up at seven, but on Sundays I stay in bed until ten.",
+		"choices": [
+			"never",
+			"usually",
+			"hardly"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Getting up at seven is what normally happens on weekdays: “usually”. With “never” the sentence makes no sense.",
+			"de": "Um sieben aufstehen ist an Werktagen normal: „usually“ (normalerweise). „Never“ (nie) ergibt keinen Sinn.",
+			"hr": "Ustajanje u sedam uobičajeno je radnim danom: „usually“ (obično). „Never“ (nikad) nema smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "usually"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kavita isn't at her desk at the moment. Can I take a （　　） for her?",
+		"choices": [
+			"message",
+			"shower",
+			"lesson"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When someone is not there, you can write down what the caller wants to tell her: you take a “message”.",
+			"de": "Wenn jemand nicht da ist, kann man etwas für sie notieren: eine „message“ (Nachricht) entgegennehmen.",
+			"hr": "Kad nekoga nema, možeš zapisati što mu se želi poručiti: primiti „message“ (poruku)."
+		},
+		"tests": {
+			"word": {
+				"form": "message"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Finish your （　　） before you play computer games, Ahmed.",
+		"choices": [
+			"weather",
+			"holiday",
+			"homework"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The work a child must do for school at home is “homework”.",
+			"de": "Die Aufgaben, die ein Kind zu Hause für die Schule macht, sind „homework“ (Hausaufgaben).",
+			"hr": "Zadaci koje dijete radi kod kuće za školu su „homework“ (domaća zadaća)."
+		},
+		"tests": {
+			"word": {
+				"form": "homework"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ifeoma studied hard all month and passed her maths （　　） with a very good mark.",
+		"choices": [
+			"book",
+			"teacher",
+			"exam"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You pass an “exam” and get a mark. You cannot pass a “teacher”.",
+			"de": "Eine „exam“ (Prüfung) besteht man und bekommt eine Note. Einen „teacher“ (Lehrer) kann man nicht bestehen.",
+			"hr": "„Exam“ (ispit) položiš i dobiješ ocjenu. „Teacher“ (učitelja) ne možeš položiti."
+		},
+		"tests": {
+			"word": {
+				"form": "exam"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: I can't find my bag anywhere.\nB: Can you （　　） it? What colour is it?",
+		"choices": [
+			"repeat",
+			"describe",
+			"organise"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "B asks what the bag looks like, so B wants A to “describe” it.",
+			"de": "B fragt, wie die Tasche aussieht; A soll sie also „describe“ (beschreiben).",
+			"hr": "B pita kako torba izgleda, dakle A je treba „describe“ (opisati)."
+		},
+		"tests": {
+			"word": {
+				"form": "describe"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marek loves to （　　）. He has been to twenty different countries.",
+		"choices": [
+			"travel",
+			"practise",
+			"wait"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who has been to many countries loves to “travel”.",
+			"de": "Wer schon in vielen Ländern war, reist gern: „travel“ (reisen).",
+			"hr": "Tko je bio u mnogim zemljama, voli „travel“ (putovati)."
+		},
+		"tests": {
+			"word": {
+				"form": "travel"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The film doesn't （　　） until half past eleven, so we'll get a taxi home.",
+		"choices": [
+			"close",
+			"open",
+			"finish"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A film ends: it “finishes”. A shop can “close” or “open”, but a film does not.",
+			"de": "Ein Film endet: „finish“ (zu Ende sein). „Close“ und „open“ sagt man von Geschäften.",
+			"hr": "Film završava: „finish“. „Close“ i „open“ kaže se za trgovine."
+		},
+		"tests": {
+			"word": {
+				"form": "finish"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Take a coat. It's sunny, but it isn't very （　　） today.",
+		"choices": [
+			"busy",
+			"clean",
+			"warm"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You need a coat when the air is not “warm”, even if the sun is out.",
+			"de": "Man braucht eine Jacke, wenn es nicht „warm“ ist, auch wenn die Sonne scheint.",
+			"hr": "Kaput ti treba kad nije „warm“ (toplo), čak i kad je sunčano."
+		},
+		"tests": {
+			"word": {
+				"form": "warm"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Is the hotel （　　） the beach?\nB: Yes, it's only two minutes' walk.",
+		"choices": [
+			"near",
+			"under",
+			"inside"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two minutes' walk is not far, so the hotel is “near” the beach.",
+			"de": "Zwei Minuten zu Fuß sind nicht weit: Das Hotel ist „near“ (nahe am) Strand.",
+			"hr": "Dvije minute hoda nije daleko: hotel je „near“ (blizu) plaže."
+		},
+		"tests": {
+			"word": {
+				"form": "near"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's a lovely warm evening. Let's eat （　　） in the garden.",
+		"choices": [
+			"upstairs",
+			"outside",
+			"abroad"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The garden is not in the house: you eat “outside”.",
+			"de": "Der Garten ist nicht im Haus: Man isst „outside“ (draußen).",
+			"hr": "Vrt nije u kući: jedeš „outside“ (vani)."
+		},
+		"tests": {
+			"word": {
+				"form": "outside"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The castle is （　　） for children, so they don't have to pay anything.",
+		"choices": [
+			"open",
+			"free",
+			"full"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you do not have to pay, it is “free”. “Open” only means you can go in.",
+			"de": "Wenn man nichts bezahlen muss, ist es „free“ (kostenlos). „Open“ heißt nur geöffnet.",
+			"hr": "Ako ne moraš platiti, to je „free“ (besplatno). „Open“ znači samo otvoreno."
+		},
+		"tests": {
+			"word": {
+				"form": "free"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please come to the meeting on Monday. It's very （　　）.",
+		"choices": [
+			"empty",
+			"expensive",
+			"important"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You ask people to come because the meeting matters: it is “important”.",
+			"de": "Man bittet alle zu kommen, weil das Treffen „important“ (wichtig) ist.",
+			"hr": "Moliš ljude da dođu jer je sastanak „important“ (važan)."
+		},
+		"tests": {
+			"word": {
+				"form": "important"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "That film was so （　　）. We laughed all the way through it.",
+		"choices": [
+			"boring",
+			"funny",
+			"sad"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A film that makes you laugh is “funny”. A “sad” film makes you cry.",
+			"de": "Ein Film, über den man lacht, ist „funny“ (lustig). Ein „sad“ (trauriger) Film bringt einen zum Weinen.",
+			"hr": "Film zbog kojeg se smiješ je „funny“ (smiješan). „Sad“ (tužan) film rasplače."
+		},
+		"tests": {
+			"word": {
+				"form": "funny"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kwame is very （　　）. He's nearly two metres.",
+		"choices": [
+			"long",
+			"high",
+			"tall"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For people we say “tall”. “Long” is for things like a road, and “high” for things like a mountain.",
+			"de": "Bei Menschen sagt man „tall“ (groß). „Long“ (lang) sagt man z. B. von Straßen, „high“ (hoch) von Bergen.",
+			"hr": "Za ljude se kaže „tall“ (visok). „Long“ (dug) ide npr. uz cestu, a „high“ (visok) uz planinu."
+		},
+		"tests": {
+			"word": {
+				"form": "tall"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mrs Begum （　　） French at our school. She has been a teacher there for ten years.",
+		"choices": [
+			"teaches",
+			"learns",
+			"studies"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A teacher gives lessons: she “teaches”. Pupils “learn” and “study”.",
+			"de": "Eine Lehrerin unterrichtet: „teaches“. Schüler „learn“ (lernen) und „study“.",
+			"hr": "Učiteljica podučava: „teaches“. Učenici „learn“ i „study“ (uče)."
+		},
+		"tests": {
+			"word": {
+				"form": "teach"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Shh! I'm trying to （　　） to the news on the radio.",
+		"choices": [
+			"write",
+			"listen",
+			"speak"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You “listen to” the radio. You cannot “write” to the radio news.",
+			"de": "Radio hört man: „listen to“ (zuhören). „Speak“ heißt sprechen, „write“ schreiben.",
+			"hr": "Radio slušaš: „listen to“. „Speak“ znači govoriti, a „write“ pisati."
+		},
+		"tests": {
+			"word": {
+				"form": "listen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Let's （　　） outside the cinema at seven, then we can buy the tickets together.",
+		"choices": [
+			"know",
+			"visit",
+			"meet"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two people come to the same place: they “meet”. You “visit” a person or a place, not “outside” something.",
+			"de": "Zwei Menschen kommen am selben Ort zusammen: „meet“ (sich treffen). „Visit“ heißt besuchen.",
+			"hr": "Dvoje ljudi dolaze na isto mjesto: „meet“ (naći se). „Visit“ znači posjetiti."
+		},
+		"tests": {
+			"word": {
+				"form": "meet"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We kept getting lost in Edinburgh, so we bought a （　　） of the city.",
+		"choices": [
+			"map",
+			"ticket",
+			"menu"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “map” shows you the streets, so you do not get lost.",
+			"de": "Eine „map“ (Stadtplan, Karte) zeigt die Straßen, damit man sich nicht verläuft.",
+			"hr": "„Map“ (plan grada, karta) pokazuje ulice pa se ne izgubiš."
+		},
+		"tests": {
+			"word": {
+				"form": "map"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Could you get me a （　　） of water from the fridge, please?",
+		"choices": [
+			"packet",
+			"slice",
+			"bottle"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Water comes in a “bottle”. A “slice” is a thin piece of bread or cake.",
+			"de": "Wasser gibt es in einer „bottle“ (Flasche). Eine „slice“ ist eine Scheibe Brot oder Kuchen.",
+			"hr": "Voda dolazi u „bottle“ (boci). „Slice“ je kriška kruha ili kolača."
+		},
+		"tests": {
+			"word": {
+				"form": "bottle"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My （　　） Siobhan is my mum's younger sister. She lives in Cork.",
+		"choices": [
+			"aunt",
+			"cousin",
+			"niece"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Your mother's sister is your “aunt”. A “cousin” is your aunt's child.",
+			"de": "Die Schwester der Mutter ist die „aunt“ (Tante). Ein „cousin“ ist das Kind der Tante.",
+			"hr": "Majčina sestra je „aunt“ (teta). „Cousin“ je tetino dijete (bratić ili sestrična)."
+		},
+		"tests": {
+			"word": {
+				"form": "aunt"
+			}
+		}
+	}
+]

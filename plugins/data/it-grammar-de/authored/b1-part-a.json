@@ -163,7 +163,7 @@
 					"Der passato remoto (historische Vergangenheit, etwa wie das deutsche Präteritum der Erzählung) ist die Zeitform geschriebener Geschichten. Regelmäßige Verben hängen -ai, -asti, -ò, -ammo, -aste, -arono an (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, viele auch -etti, -ette, -ettero: credetti, credette) und -ii, -isti, -ì, -immo, -iste, -irono (-ire). Viele häufige Verben sind unregelmäßig, aber fast immer in denselben drei Personen, io, lui/lei und loro, während die anderen Personen regelmäßig sind: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Lerne die io-Form, der Rest ergibt sich: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere ist durchgehend unregelmäßig: fui, fosti, fu, fummo, foste, furono.",
 					"Wo du ihn triffst: in der Geschichte (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), in Biografien, in Zeitungen, die von Vergangenem erzählen, und in jedem Roman und Märchen (C'era una volta un re... Il principe salì sul cavallo e partì). Der imperfetto (Imperfekt) behält dabei seine Aufgabe für Hintergrund und Beschreibung: C'era una volta, era un periodo difficile. Nur die Ereignisse stehen im passato remoto.",
 					"Im Gesprochenen ist das Bild regional. Im Norden ist der passato remoto aus der Unterhaltung praktisch verschwunden: ieri ho visto un film. In der Toskana verwendet man beide, den passato remoto für Ereignisse, die man als weit zurückliegend empfindet. In weiten Teilen des Südens, in Sizilien, Kalabrien oder Apulien, verwenden viele den passato remoto für jedes abgeschlossene Ereignis, sogar mit ieri: Ieri andai al mare. Das ist regionaler Sprachgebrauch. Erzähl Alltägliches mit dem passato prossimo (Perfekt) und heb dir den passato remoto zum Schreiben, für Geschichte und zum Lesen auf.",
-					"Achte auf die Betonung. In der loro-Form liegt sie dort, wo sie im Infinitiv liegt: parlàrono, arrivàrono, finìrono, nicht wie im Präsens pàrlano. Die Formen auf -ò, -é, -ì tragen einen geschriebenen Akzent, der die Bedeutung ändert: parlo heißt ich spreche, parlò er sprach. Unregelmäßige Formen wie fu (essere), fece (fare) oder ebbe (avere) erkennt man nicht von selbst; lerne sie wie Vokabeln. Du kennst die Zeitform als das deutsche Präteritum geschriebener Geschichten, solltest aber das gesprochene deutsche war und hatte nicht übertragen: Im italienischen Gespräch übernehmen ero, avevo und sono stato diese Aufgabe, nicht fui und ebbi."
+					"Achte auf die Betonung. In der regelmäßigen loro-Form liegt sie auf dem Vokal vor -rono: parlàrono, arrivàrono, finìrono, credérono, nicht wie im Präsens pàrlano. Unregelmäßige loro-Formen betonen den Stamm: èbbero, fécero, dìssero. Die Formen auf -ò, -é, -ì tragen einen geschriebenen Akzent, der die Bedeutung ändert: parlo heißt ich spreche, parlò er sprach. Unregelmäßige Formen wie fu (essere), fece (fare) oder ebbe (avere) erkennt man nicht von selbst; lerne sie wie Vokabeln. Du kennst die Zeitform als das deutsche Präteritum geschriebener Geschichten, solltest aber das gesprochene deutsche war und hatte nicht übertragen: Im italienischen Gespräch übernehmen ero, avevo und sono stato diese Aufgabe, nicht fui und ebbi."
 				],
 				"examples": [
 					{
@@ -1100,7 +1100,7 @@
 							"vienga",
 							"venire"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1767,10 +1767,10 @@
 					{
 						"id": "b1-indicative-or-subjunctive-3",
 						"text": "Sono sicura che domani farà bel tempo.",
-						"translation": "Ich bin sicher, dass morgen schönes Wetter wird.",
+						"translation": "Ich bin sicher, dass das Wetter morgen schön wird.",
 						"focus": "farà",
 						"distractors": [
-							"faccia",
+							"farei",
 							"facesse",
 							"fosse"
 						],
@@ -2046,7 +2046,7 @@
 				"body": [
 					"Im passato prossimo (Perfekt) stehen ne und ci wie die anderen Pronomen vor dem Hilfsverb. Wenn ne für eine Menge steht, richtet sich das Partizip nach dem Nomen, das es ersetzt: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Du hörst auch ne ho fatto, aber die Angleichung ist die sorgfältige Form. Ci für einen Ort ändert am Partizip nichts außer der üblichen Angleichung bei essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
 					"Andarsene heißt weggehen, gehen: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Das Reflexivpronomen wird vor ne zu me, te, se, ce, ve. Im passato prossimo nimmt es essere: me ne sono andata, se n'è andato senza salutare. Farcela heißt es schaffen und behält das la: ce la faccio, ce la fai; in der Vergangenheit richtet sich das Partizip nach diesem la, ce l'ho fatta, nie ce l'ho fatto.",
-					"Metterci und volerci entsprechen beide dem deutschen dauern oder brauchen, und die Italiener unterscheiden sie nach dem Subjekt. Metterci hat eine Person als Subjekt und richtet sich nach ihr: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci hat die Zeit oder das Benötigte als Subjekt, steht also im Singular oder Plural mit ihm: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In der Vergangenheit nimmt volerci essere und wird angeglichen: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Metterci und volerci entsprechen beide dem deutschen dauern oder brauchen, und die Italiener unterscheiden sie nach dem Subjekt. Metterci hat eine Person (oder ein Verkehrsmittel: il treno ci mette tre ore) als Subjekt und richtet sich nach ihr: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci hat die Zeit oder das Benötigte als Subjekt, steht also im Singular oder Plural mit ihm: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In der Vergangenheit nimmt volerci essere und wird angeglichen: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
 					"Das Deutsche hilft dir hier: ich brauche eine halbe Stunde ist ci metto mezz'ora, es dauert drei Stunden ist ci vogliono tre ore. Mi ci vuole mezz'ora gibt es auch, aber die Alltagsantwort ist ci metto mezz'ora. Vergiss bei volerci den Plural nicht: ci vuole tre ore fällt Italienern sofort auf. Und lass die kleinen Pronomen nicht weg, nur weil das Deutsche dort nichts hat: vado heißt ich gehe, me ne vado heißt ich bin weg, ich gehe jetzt; faccio heißt ich mache, ce la faccio heißt ich schaffe es."
 				],
 				"examples": [

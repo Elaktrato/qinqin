@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi ordenador portátil no funciona. Lo llevo a una tienda de Lugo para （　　） la pantalla.",
+		"choices": [
+			"planchar",
+			"alquilar",
+			"arreglar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A broken screen is taken to a shop to be fixed: \"arreglar\" (to repair). \"planchar\" means to iron.",
+			"de": "Einen kaputten Bildschirm bringt man zum Reparieren: „arreglar“ (reparieren). „planchar“ heißt bügeln."
+		},
+		"tests": {
+			"word": {
+				"form": "arreglar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Las clases terminan a las cinco. Ese día Ainhoa va al colegio en coche para （　　） a sus hijos y llevarlos a casa.",
+		"choices": [
+			"recoger",
+			"felicitar",
+			"despedir"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"recoger\" a alguien means to pick someone up, here the children after school.",
+			"de": "„recoger“ a alguien heißt jemanden abholen, hier die Kinder nach der Schule."
+		},
+		"tests": {
+			"word": {
+				"form": "recoger"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Vamos a cenar al restaurante de la plaza el sábado?\nB: Vale, pero tenemos que （　　） mesa; siempre está lleno.",
+		"choices": [
+			"ahorrar",
+			"cortar",
+			"reservar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When a restaurant is always full, you book a table: \"reservar mesa\".",
+			"de": "Wenn ein Restaurant immer voll ist, reserviert man einen Tisch: „reservar mesa“."
+		},
+		"tests": {
+			"word": {
+				"form": "reservar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No queremos comprar un coche para las vacaciones en Menorca. Vamos a （　　） uno en el aeropuerto.",
+		"choices": [
+			"vender",
+			"arreglar",
+			"alquilar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Not buying but using a car for the holidays means renting one: \"alquilar\".",
+			"de": "Ein Auto für den Urlaub nicht kaufen, sondern mieten: „alquilar“."
+		},
+		"tests": {
+			"word": {
+				"form": "alquilar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estos pantalones me quedan pequeños. Mañana los voy a （　　） a la tienda.",
+		"choices": [
+			"guardar",
+			"devolver",
+			"prestar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Clothes that are too small are taken back to the shop: \"devolver\" (to return). \"prestar\" means to lend.",
+			"de": "Zu kleine Kleidung bringt man in den Laden zurück: „devolver“ (zurückgeben). „prestar“ heißt leihen."
+		},
+		"tests": {
+			"word": {
+				"form": "devolver"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En el centro de Pamplona es difícil （　　） el coche: casi no hay sitio en la calle.",
+		"choices": [
+			"vender",
+			"pintar",
+			"aparcar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "No space in the street makes it hard to park: \"aparcar\".",
+			"de": "Wenig Platz auf der Straße macht das Parken schwer: „aparcar“ (parken)."
+		},
+		"tests": {
+			"word": {
+				"form": "aparcar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Leonor quiere viajar a Japón el año que viene; por eso este año intenta （　　） dinero.",
+		"choices": [
+			"ahorrar",
+			"gastar",
+			"perder"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To pay for a trip next year she saves money: \"ahorrar\". \"gastar\" is the opposite (to spend).",
+			"de": "Für eine Reise im nächsten Jahr spart sie Geld: „ahorrar“. „gastar“ ist das Gegenteil (ausgeben)."
+		},
+		"tests": {
+			"word": {
+				"form": "ahorrar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El autobús de Granada a Málaga （　　） dos horas.",
+		"choices": [
+			"sale",
+			"llega",
+			"tarda"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"tardar\" + time says how long something takes: \"tarda dos horas\".",
+			"de": "„tardar“ + Zeitangabe sagt, wie lange etwas braucht: „tarda dos horas“ (braucht zwei Stunden)."
+		},
+		"tests": {
+			"word": {
+				"form": "tardar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para hacer la tortilla tengo huevos y patatas, pero me （　　） la cebolla.",
+		"choices": [
+			"duele",
+			"molesta",
+			"falta"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"me falta\" means I am missing something: the onion is the missing ingredient.",
+			"de": "„me falta“ heißt, mir fehlt etwas: Die Zwiebel fehlt noch."
+		},
+		"tests": {
+			"word": {
+				"form": "faltar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ayer jugué al tenis tres horas y hoy me （　　） mucho el hombro.",
+		"choices": [
+			"duele",
+			"falta",
+			"apetece"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After three hours of tennis the shoulder hurts: \"me duele el hombro\".",
+			"de": "Nach drei Stunden Tennis tut die Schulter weh: „me duele el hombro“."
+		},
+		"tests": {
+			"word": {
+				"form": "doler"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Te （　　） un helado? Hace mucho calor.\nB: Sí, uno de limón, por favor.",
+		"choices": [
+			"importa",
+			"apetece",
+			"falta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"¿Te apetece…?\" asks if someone feels like having something.",
+			"de": "„¿Te apetece…?“ fragt, ob jemand Lust auf etwas hat."
+		},
+		"tests": {
+			"word": {
+				"form": "apetecer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nunca he comido pulpo. Hoy, en Santiago, lo voy a （　　） por primera vez.",
+		"choices": [
+			"probar",
+			"vender",
+			"mover"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To eat something for the first time is \"probar\" (to try, to taste).",
+			"de": "Etwas zum ersten Mal essen heißt „probar“ (probieren)."
+		},
+		"tests": {
+			"word": {
+				"form": "probar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¡Qué rabia! He （　　） el paraguas en el autobús y ahora está lloviendo.",
+		"choices": [
+			"guardado",
+			"olvidado",
+			"encontrado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She is annoyed because she left the umbrella on the bus: \"he olvidado\" (I have forgotten).",
+			"de": "Sie ärgert sich, weil sie den Schirm im Bus vergessen hat: „he olvidado“."
+		},
+		"tests": {
+			"word": {
+				"form": "olvidar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Salí de casa tarde, llegué a la estación a las 7:45 y （　　） el tren de las 7:40.",
+		"choices": [
+			"cogí",
+			"esperé",
+			"perdí"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Arriving at 7:45 for a 7:40 train means missing it: \"perdí el tren\".",
+			"de": "Wer um 7:45 Uhr für den Zug um 7:40 Uhr kommt, verpasst ihn: „perdí el tren“."
+		},
+		"tests": {
+			"word": {
+				"form": "perder"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi tía Montserrat es profesora: （　　） música en un instituto de Girona.",
+		"choices": [
+			"enseña",
+			"aprende",
+			"estudia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A teacher teaches: \"enseña\". \"aprende\" (learns) is what the pupils do.",
+			"de": "Eine Lehrerin unterrichtet: „enseña“. „aprende“ (lernt) tun die Schüler."
+		},
+		"tests": {
+			"word": {
+				"form": "enseñar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Cuánto （　　） el mecánico por arreglar el coche?\nB: Ochenta euros, más las piezas.",
+		"choices": [
+			"paga",
+			"gasta",
+			"cobra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The mechanic is the one who charges: \"cobrar\". \"pagar\" is what the customer does.",
+			"de": "Der Mechaniker verlangt Geld: „cobrar“. „pagar“ (bezahlen) macht der Kunde."
+		},
+		"tests": {
+			"word": {
+				"form": "cobrar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy es mi santo y quiero （　　） a mis compañeros de trabajo a un café.",
+		"choices": [
+			"visitar",
+			"invitar",
+			"prestar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"invitar a alguien a un café\" means to treat someone to a coffee.",
+			"de": "„invitar a alguien a un café“ heißt, jemanden zu einem Kaffee einladen."
+		},
+		"tests": {
+			"word": {
+				"form": "invitar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Rafael y Julia tienen un bebé y su piso es pequeño. En marzo se （　　） a una casa con jardín.",
+		"choices": [
+			"casan",
+			"mudan",
+			"quedan"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"mudarse a\" means to move to a new home.",
+			"de": "„mudarse a“ heißt umziehen, in eine neue Wohnung ziehen."
+		},
+		"tests": {
+			"word": {
+				"form": "mudar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Laia no tiene mucho dinero. （　　） un piso con dos chicas de su universidad.",
+		"choices": [
+			"Vende",
+			"Pinta",
+			"Comparte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To pay less, she shares a flat with two other students: \"comparte\".",
+			"de": "Um weniger zu zahlen, teilt sie sich eine Wohnung: „comparte“."
+		},
+		"tests": {
+			"word": {
+				"form": "compartir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para llegar a la farmacia, tienes que （　　） la calle en el semáforo.",
+		"choices": [
+			"girar",
+			"cruzar",
+			"cerrar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At the traffic light you cross the street: \"cruzar la calle\".",
+			"de": "An der Ampel überquert man die Straße: „cruzar la calle“."
+		},
+		"tests": {
+			"word": {
+				"form": "cruzar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sigue todo recto y, en la segunda esquina, （　　） a la derecha.",
+		"choices": [
+			"termina",
+			"gira",
+			"llega"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"girar a la derecha\" means to turn right.",
+			"de": "„girar a la derecha“ heißt rechts abbiegen."
+		},
+		"tests": {
+			"word": {
+				"form": "girar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tengo sed. Voy a （　　） la botella de agua en la fuente del parque.",
+		"choices": [
+			"llenar",
+			"romper",
+			"tirar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At a fountain you fill your bottle: \"llenar\".",
+			"de": "Am Brunnen füllt man die Flasche: „llenar“."
+		},
+		"tests": {
+			"word": {
+				"form": "llenar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de salir de clase, por favor, （　　） las luces.",
+		"choices": [
+			"encended",
+			"mirad",
+			"apagad"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you leave a room you switch the lights off: \"apagad\". \"encended\" means switch on.",
+			"de": "Beim Verlassen des Raums macht man das Licht aus: „apagad“. „encended“ heißt einschalten."
+		},
+		"tests": {
+			"word": {
+				"form": "apagar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hace mucho frío en el salón. ¿（　　） la calefacción?",
+		"choices": [
+			"Enciendo",
+			"Apago",
+			"Cierro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it is cold you switch the heating on: \"enciendo\".",
+			"de": "Wenn es kalt ist, schaltet man die Heizung ein: „enciendo“."
+		},
+		"tests": {
+			"word": {
+				"form": "encender"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En esta heladería hay helados de veinte sabores y Mateo no sabe cuál （　　）.",
+		"choices": [
+			"vender",
+			"elegir",
+			"cobrar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With twenty flavours he cannot decide which one to choose: \"elegir\".",
+			"de": "Bei zwanzig Sorten weiß er nicht, welche er wählen soll: „elegir“."
+		},
+		"tests": {
+			"word": {
+				"form": "elegir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Qué plato nos （　　）?\nB: El arroz con verduras está muy bueno hoy.",
+		"choices": [
+			"recomienda",
+			"pregunta",
+			"cuenta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The guest asks the waiter for advice: \"¿qué nos recomienda?\" (what do you recommend?).",
+			"de": "Der Gast bittet um eine Empfehlung: „¿qué nos recomienda?“ (was empfehlen Sie?)."
+		},
+		"tests": {
+			"word": {
+				"form": "recomendar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi sobrino Iñaki （　　） doce años el 4 de mayo.",
+		"choices": [
+			"cuenta",
+			"cumple",
+			"pasa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"cumplir años\" means to turn a certain age: \"cumple doce años\".",
+			"de": "„cumplir años“ heißt, ein Alter erreichen: „cumple doce años“ (wird zwölf)."
+		},
+		"tests": {
+			"word": {
+				"form": "cumplir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi abuela （　　） en un pueblo de Cáceres en 1950.",
+		"choices": [
+			"volvió",
+			"nació",
+			"cayó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A place and a year tell us where and when she was born: \"nació\".",
+			"de": "Ort und Jahr sagen, wo und wann sie geboren wurde: „nació“."
+		},
+		"tests": {
+			"word": {
+				"form": "nacer"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de una semana con mucho trabajo, el domingo solo quiero （　　） en casa.",
+		"choices": [
+			"descansar",
+			"trabajar",
+			"correr"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a hard week you want to rest: \"descansar\".",
+			"de": "Nach einer anstrengenden Woche möchte man sich ausruhen: „descansar“."
+		},
+		"tests": {
+			"word": {
+				"form": "descansar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este verano Natalia ha （　　） mucho en las playas de Cádiz: dice que han sido sus mejores vacaciones.",
+		"choices": [
+			"llorado",
+			"trabajado",
+			"disfrutado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Her best holidays: she enjoyed herself a lot, \"ha disfrutado\".",
+			"de": "Ihr bester Urlaub: Sie hat ihn sehr genossen, „ha disfrutado“."
+		},
+		"tests": {
+			"word": {
+				"form": "disfrutar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El 15 de junio mis padres （　　） treinta años de casados con una cena en un restaurante.",
+		"choices": [
+			"ganan",
+			"sacan",
+			"celebran"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An anniversary with a dinner is celebrated: \"celebran\".",
+			"de": "Einen Hochzeitstag mit einem Essen feiert man: „celebran“."
+		},
+		"tests": {
+			"word": {
+				"form": "celebrar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nuestro equipo de baloncesto （　　） el partido de ayer: 78 puntos nosotros y 70 ellos. ¡Qué alegría!",
+		"choices": [
+			"ganó",
+			"perdió",
+			"dejó"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With more points than the other team, they won: \"ganó\". \"perdió\" means lost.",
+			"de": "Mit mehr Punkten als der Gegner hat das Team gewonnen: „ganó“. „perdió“ heißt verloren."
+		},
+		"tests": {
+			"word": {
+				"form": "ganar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Rocío estudió mucho y （　　） el examen de conducir a la primera.",
+		"choices": [
+			"suspendió",
+			"aprobó",
+			"preparó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She studied a lot and passed at the first attempt: \"aprobó\".",
+			"de": "Sie hat viel gelernt und die Prüfung beim ersten Mal bestanden: „aprobó“."
+		},
+		"tests": {
+			"word": {
+				"form": "aprobar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pedro no estudió nada y （　　） el examen de matemáticas. Tiene que repetirlo en septiembre.",
+		"choices": [
+			"aprobó",
+			"terminó",
+			"suspendió"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If he must take the exam again, he failed it: \"suspendió\".",
+			"de": "Wenn er die Prüfung wiederholen muss, ist er durchgefallen: „suspendió“."
+		},
+		"tests": {
+			"word": {
+				"form": "suspender"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cuando entro en la oficina por la mañana, siempre （　　） a la recepcionista con un «buenos días».",
+		"choices": [
+			"despido",
+			"saludo",
+			"pregunto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"buenos días\" you greet someone: \"saludo\". \"despido\" is for saying goodbye.",
+			"de": "Mit „buenos días“ grüßt man: „saludo“. „despido“ (verabschiede) passt zum Gehen."
+		},
+		"tests": {
+			"word": {
+				"form": "saludar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estoy en el cine y de repente （　　） mi móvil con una música muy alta. ¡Qué vergüenza!",
+		"choices": [
+			"funciona",
+			"cae",
+			"suena"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A phone that rings in the cinema is embarrassing: \"suena\" (rings).",
+			"de": "Ein Handy, das im Kino klingelt, ist peinlich: „suena“ (klingelt)."
+		},
+		"tests": {
+			"word": {
+				"form": "sonar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Te （　　） la música? La puedo poner más baja.\nB: Sí, un poco. Gracias.",
+		"choices": [
+			"molesta",
+			"gusta",
+			"falta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Offering to turn the music down means it may bother the other person: \"¿te molesta?\".",
+			"de": "Wer anbietet, die Musik leiser zu machen, fragt, ob sie stört: „¿te molesta?“."
+		},
+		"tests": {
+			"word": {
+				"form": "molestar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hija Itziar tiene fiebre desde ayer y eso me （　　） mucho.",
+		"choices": [
+			"alegra",
+			"divierte",
+			"preocupa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A child with a fever worries a parent: \"me preocupa\".",
+			"de": "Ein Kind mit Fieber macht den Eltern Sorgen: „me preocupa“."
+		},
+		"tests": {
+			"word": {
+				"form": "preocupar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marcos llegó tarde otra vez a la cita y su novia se （　　） mucho.",
+		"choices": [
+			"enfadó",
+			"alegró",
+			"divirtió"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Being late again makes his girlfriend angry: \"se enfadó\".",
+			"de": "Wieder zu spät zu kommen macht seine Freundin wütend: „se enfadó“."
+		},
+		"tests": {
+			"word": {
+				"form": "enfadar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Por fin tengo trabajo en una empresa de Bilbao.\nB: ¡Me （　　） mucho! Enhorabuena.",
+		"choices": [
+			"enfado",
+			"alegro",
+			"preocupo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"¡Me alegro!\" means I am glad, the right reaction to good news.",
+			"de": "„¡Me alegro!“ heißt „Das freut mich“, die richtige Reaktion auf eine gute Nachricht."
+		},
+		"tests": {
+			"word": {
+				"form": "alegrar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Una noche oímos un ruido muy fuerte en la cocina y nos （　　） mucho. ¡Era el gato Membrillo!",
+		"choices": [
+			"aburrimos",
+			"casamos",
+			"asustamos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A loud noise at night frightens people: \"nos asustamos\" (we got scared).",
+			"de": "Ein lautes Geräusch in der Nacht erschreckt: „nos asustamos“ (wir erschraken)."
+		},
+		"tests": {
+			"word": {
+				"form": "asustar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta noche te （　　） por el móvil las fotos de la excursión a Cuenca.",
+		"choices": [
+			"pinto",
+			"mando",
+			"leo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You send photos by phone: \"te mando\" (I send you).",
+			"de": "Fotos schickt man mit dem Handy: „te mando“ (ich schicke dir)."
+		},
+		"tests": {
+			"word": {
+				"form": "mandar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para alquilar el piso tienes que （　　） el contrato aquí abajo, con tu nombre.",
+		"choices": [
+			"firmar",
+			"romper",
+			"dibujar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You sign a contract with your name at the bottom: \"firmar\".",
+			"de": "Einen Vertrag unterschreibt man unten mit seinem Namen: „firmar“."
+		},
+		"tests": {
+			"word": {
+				"form": "firmar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para abrir una cuenta en el banco, primero tiene que （　　） este formulario con sus datos.",
+		"choices": [
+			"cobrar",
+			"romper",
+			"rellenar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You fill in a form with your details: \"rellenar\".",
+			"de": "Ein Formular füllt man mit seinen Daten aus: „rellenar“."
+		},
+		"tests": {
+			"word": {
+				"form": "rellenar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Karim habla árabe y español. Hoy （　　） al español una carta de su tía de Marruecos.",
+		"choices": [
+			"manda",
+			"traduce",
+			"cuenta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"traducir al español\" means to translate into Spanish.",
+			"de": "„traducir al español“ heißt ins Spanische übersetzen."
+		},
+		"tests": {
+			"word": {
+				"form": "traducir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Perdone, no he entendido bien. ¿Puede （　　） el número, por favor?\nB: Claro: 954 33 21 08.",
+		"choices": [
+			"olvidar",
+			"cambiar",
+			"repetir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you did not understand, you ask someone to say it again: \"repetir\".",
+			"de": "Wenn man etwas nicht verstanden hat, bittet man um Wiederholung: „repetir“."
+		},
+		"tests": {
+			"word": {
+				"form": "repetir"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La profesora （　　） otra vez el ejercicio porque nadie lo ha entendido.",
+		"choices": [
+			"explica",
+			"olvida",
+			"aprueba"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If nobody understood, the teacher explains it again: \"explica\".",
+			"de": "Wenn niemand es verstanden hat, erklärt die Lehrerin es noch einmal: „explica“."
+		},
+		"tests": {
+			"word": {
+				"form": "explicar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Te he llamado tres veces esta mañana, pero no （　　） al teléfono.",
+		"choices": [
+			"esperas",
+			"llegas",
+			"contestas"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"contestar al teléfono\" means to answer the phone.",
+			"de": "„contestar al teléfono“ heißt ans Telefon gehen."
+		},
+		"tests": {
+			"word": {
+				"form": "contestar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La comida fue estupenda y el camarero muy amable, así que le dejamos una （　　） de cinco euros.",
+		"choices": [
+			"propina",
+			"cuenta",
+			"receta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Money left for a friendly waiter is a tip: \"propina\".",
+			"de": "Geld für einen freundlichen Kellner ist Trinkgeld: „propina“."
+		},
+		"tests": {
+			"word": {
+				"form": "propina"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En este vuelo solo puedes llevar diez kilos de （　　）.",
+		"choices": [
+			"equipaje",
+			"billete",
+			"asiento"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Kilos on a flight refer to your luggage: \"equipaje\".",
+			"de": "Kilos auf einem Flug beziehen sich auf das Gepäck: „equipaje“."
+		},
+		"tests": {
+			"word": {
+				"form": "equipaje"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El tren de Valladolid llega con veinte minutos de （　　）.",
+		"choices": [
+			"prisa",
+			"retraso",
+			"salida"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"llegar con retraso\" means to arrive late, with a delay.",
+			"de": "„llegar con retraso“ heißt mit Verspätung ankommen."
+		},
+		"tests": {
+			"word": {
+				"form": "retraso"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Cuál es el （　　） de la biblioteca?\nB: Abre de nueve a nueve, de lunes a viernes.",
+		"choices": [
+			"horario",
+			"precio",
+			"camino"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer gives opening times: \"horario\".",
+			"de": "Die Antwort nennt die Öffnungszeiten: „horario“."
+		},
+		"tests": {
+			"word": {
+				"form": "horario"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vivo en un sexto piso, pero el edificio no tiene （　　）. Tengo que subir siempre por la escalera.",
+		"choices": [
+			"balcón",
+			"ascensor",
+			"garaje"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you always have to take the stairs, there is no lift: \"ascensor\".",
+			"de": "Wer immer die Treppe nehmen muss, hat keinen Aufzug: „ascensor“."
+		},
+		"tests": {
+			"word": {
+				"form": "ascensor"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El piso es bonito, pero el （　　） es muy caro: 1.200 euros al mes.",
+		"choices": [
+			"alquiler",
+			"pasillo",
+			"balcón"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Euros per month for a flat is the rent: \"alquiler\".",
+			"de": "Euro pro Monat für eine Wohnung sind die Miete: „alquiler“."
+		},
+		"tests": {
+			"word": {
+				"form": "alquiler"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me gusta mi trabajo, pero el （　　） es bajo y no puedo ahorrar.",
+		"choices": [
+			"horario",
+			"sueldo",
+			"equipo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you cannot save, your pay is low: \"sueldo\" (salary).",
+			"de": "Wenn man nicht sparen kann, ist das Gehalt niedrig: „sueldo“."
+		},
+		"tests": {
+			"word": {
+				"form": "sueldo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mañana a las diez tengo una （　　） de trabajo en una empresa de Logroño: me van a hacer muchas preguntas.",
+		"choices": [
+			"oferta",
+			"carrera",
+			"entrevista"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A meeting where they ask you many questions about a job is an interview: \"entrevista\".",
+			"de": "Ein Termin mit vielen Fragen zu einer Stelle ist ein Vorstellungsgespräch: „entrevista“."
+		},
+		"tests": {
+			"word": {
+				"form": "entrevista"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Puedo ver hoy a la doctora Ruiz?\nB: Lo siento, sin （　　） no es posible. Tiene un hueco el jueves.",
+		"choices": [
+			"receta",
+			"cita",
+			"pastilla"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To see a doctor you need an appointment: \"cita\".",
+			"de": "Für einen Arztbesuch braucht man einen Termin: „cita“."
+		},
+		"tests": {
+			"word": {
+				"form": "cita"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El médico me ha dado una （　　） para comprar el medicamento en la farmacia.",
+		"choices": [
+			"receta",
+			"cita",
+			"herida"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The paper from the doctor for the pharmacy is a prescription: \"receta\".",
+			"de": "Das Papier vom Arzt für die Apotheke ist ein Rezept: „receta“."
+		},
+		"tests": {
+			"word": {
+				"form": "receta"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hijo Bruno tiene 39 de （　　）; hoy no va al colegio.",
+		"choices": [
+			"tos",
+			"fiebre",
+			"gripe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "39 degrees is a temperature: \"fiebre\" (fever).",
+			"de": "39 Grad sind Fieber: „fiebre“."
+		},
+		"tests": {
+			"word": {
+				"form": "fiebre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estoy （　　）: tengo tos y me duele la garganta.",
+		"choices": [
+			"enfadado",
+			"resfriado",
+			"ocupado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A cough and a sore throat mean you have a cold: \"resfriado\".",
+			"de": "Husten und Halsschmerzen bedeuten eine Erkältung: „resfriado“ (erkältet)."
+		},
+		"tests": {
+			"word": {
+				"form": "resfriado"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Según la radio, hoy va a llover. No olvides el （　　）.",
+		"choices": [
+			"paraguas",
+			"bañador",
+			"pijama"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it rains you take an umbrella: \"paraguas\".",
+			"de": "Wenn es regnet, nimmt man einen Schirm mit: „paraguas“."
+		},
+		"tests": {
+			"word": {
+				"form": "paraguas"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hace mucho frío y me duele la garganta, así que me pongo una （　　） de lana.",
+		"choices": [
+			"corbata",
+			"bufanda",
+			"toalla"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Against cold on your throat you wear a woollen scarf: \"bufanda\".",
+			"de": "Gegen Kälte am Hals trägt man einen Wollschal: „bufanda“."
+		},
+		"tests": {
+			"word": {
+				"form": "bufanda"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Voy a la piscina. En la mochila llevo el gorro, el bañador y una （　　） grande.",
+		"choices": [
+			"almohada",
+			"sábana",
+			"toalla"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At the pool you dry yourself with a towel: \"toalla\".",
+			"de": "Im Schwimmbad trocknet man sich mit einem Handtuch ab: „toalla“."
+		},
+		"tests": {
+			"word": {
+				"form": "toalla"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Estos vaqueros me quedan pequeños. ¿Tiene una （　　） más grande?\nB: Sí, aquí tiene la 42.",
+		"choices": [
+			"caja",
+			"talla",
+			"bolsa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Clothes come in sizes: \"talla\", here number 42.",
+			"de": "Kleidung hat Größen: „talla“, hier Größe 42."
+		},
+		"tests": {
+			"word": {
+				"form": "talla"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta semana el aceite está de （　　）: dos botellas por seis euros.",
+		"choices": [
+			"oferta",
+			"moda",
+			"compra"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"estar de oferta\" means to be on special offer.",
+			"de": "„estar de oferta“ heißt im Angebot sein."
+		},
+		"tests": {
+			"word": {
+				"form": "oferta"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Paga con tarjeta?\nB: No, en （　　）. Aquí tiene veinte euros.",
+		"choices": [
+			"caja",
+			"cuenta",
+			"efectivo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Paying with notes, not a card, is paying in cash: \"en efectivo\".",
+			"de": "Mit Scheinen statt Karte zahlt man bar: „en efectivo“."
+		},
+		"tests": {
+			"word": {
+				"form": "efectivo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No llevo dinero. Voy al （　　） de la esquina a sacar cincuenta euros.",
+		"choices": [
+			"cajero",
+			"quiosco",
+			"mercado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You take out money at a cash machine: \"cajero\".",
+			"de": "Geld holt man am Geldautomaten: „cajero“."
+		},
+		"tests": {
+			"word": {
+				"form": "cajero"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para enviar esta postal a Rumanía necesito un （　　） de 1,85 euros.",
+		"choices": [
+			"mapa",
+			"sello",
+			"billete"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A postcard needs a stamp: \"sello\".",
+			"de": "Eine Postkarte braucht eine Briefmarke: „sello“."
+		},
+		"tests": {
+			"word": {
+				"form": "sello"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El cartero ha traído un （　　） con los libros que pedí por internet.",
+		"choices": [
+			"paquete",
+			"sello",
+			"mensaje"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Books sent by post come in a parcel: \"paquete\".",
+			"de": "Bücher per Post kommen in einem Paket: „paquete“."
+		},
+		"tests": {
+			"word": {
+				"form": "paquete"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los coches paran porque el （　　） está en rojo.",
+		"choices": [
+			"puente",
+			"semáforo",
+			"tráfico"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something that is red and makes cars stop is a traffic light: \"semáforo\".",
+			"de": "Was rot ist und Autos anhalten lässt, ist die Ampel: „semáforo“."
+		},
+		"tests": {
+			"word": {
+				"form": "semáforo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cerca del hospital hay un （　　） grande y es fácil dejar el coche.",
+		"choices": [
+			"aparcamiento",
+			"ayuntamiento",
+			"ascensor"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A place to leave your car is a car park: \"aparcamiento\".",
+			"de": "Ein Ort zum Abstellen des Autos ist ein Parkplatz: „aparcamiento“."
+		},
+		"tests": {
+			"word": {
+				"form": "aparcamiento"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El coche casi no tiene gasolina. Paramos en la próxima （　　）.",
+		"choices": [
+			"carretera",
+			"autopista",
+			"gasolinera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You buy petrol at a petrol station: \"gasolinera\".",
+			"de": "Benzin tankt man an der Tankstelle: „gasolinera“."
+		},
+		"tests": {
+			"word": {
+				"form": "gasolinera"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Liu llega cada día a la oficina a las nueve en punto, ni un minuto más tarde. Es muy （　　）.",
+		"choices": [
+			"tímido",
+			"puntual",
+			"lento"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who always arrives exactly on time is punctual: \"puntual\".",
+			"de": "Wer immer pünktlich auf die Minute kommt, ist „puntual“ (pünktlich)."
+		},
+		"tests": {
+			"word": {
+				"form": "puntual"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hijo Teo es muy （　　）: no habla mucho con las personas que no conoce.",
+		"choices": [
+			"tímido",
+			"generoso",
+			"ruidoso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Not talking to people you do not know is typical of a shy person: \"tímido\".",
+			"de": "Mit Fremden kaum zu sprechen ist typisch für einen schüchternen Menschen: „tímido“."
+		},
+		"tests": {
+			"word": {
+				"form": "tímido"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi tío Abdel es muy （　　）: siempre nos invita a comer y nos hace muchos regalos.",
+		"choices": [
+			"puntual",
+			"generoso",
+			"pesado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who invites people and gives many presents is generous: \"generoso\".",
+			"de": "Wer einlädt und viel schenkt, ist großzügig: „generoso“."
+		},
+		"tests": {
+			"word": {
+				"form": "generoso"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No puedo dormir en este hotel: mi habitación está al lado de la calle y es muy （　　）.",
+		"choices": [
+			"cómoda",
+			"limpia",
+			"ruidosa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A room next to the street that keeps you awake is noisy: \"ruidosa\".",
+			"de": "Ein Zimmer zur Straße, in dem man nicht schlafen kann, ist laut: „ruidosa“."
+		},
+		"tests": {
+			"word": {
+				"form": "ruidoso"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este sillón es muy （　　）: me siento después de comer y me quedo dormido.",
+		"choices": [
+			"cómodo",
+			"estrecho",
+			"duro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An armchair you fall asleep in is comfortable: \"cómodo\".",
+			"de": "Ein Sessel, in dem man einschläft, ist bequem: „cómodo“."
+		},
+		"tests": {
+			"word": {
+				"form": "cómodo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No me pongas mucha salsa de chile, por favor. No me gusta la comida （　　）.",
+		"choices": [
+			"picante",
+			"barata",
+			"limpia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Chilli sauce makes food hot: \"picante\" (spicy).",
+			"de": "Chilisoße macht Essen scharf: „picante“."
+		},
+		"tests": {
+			"word": {
+				"form": "picante"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El frigorífico está （　　）: no hay ni leche ni huevos. Tenemos que ir a comprar.",
+		"choices": [
+			"lleno",
+			"roto",
+			"vacío"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With no milk or eggs, the fridge is empty: \"vacío\". \"lleno\" means full.",
+			"de": "Ohne Milch und Eier ist der Kühlschrank leer: „vacío“. „lleno“ heißt voll."
+		},
+		"tests": {
+			"word": {
+				"form": "vacío"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No podemos cenar en La Gaviota esta noche: el restaurante está （　　） y no hay ninguna mesa libre.",
+		"choices": [
+			"lleno",
+			"vacío",
+			"cerrado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "No free table means the restaurant is full: \"lleno\".",
+			"de": "Kein freier Tisch bedeutet, das Restaurant ist voll: „lleno“."
+		},
+		"tests": {
+			"word": {
+				"form": "lleno"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Está libre este asiento?\nB: No, lo siento, está （　　）. Mi amiga vuelve enseguida.",
+		"choices": [
+			"cansado",
+			"enfadado",
+			"ocupado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A seat that is not free is taken: \"ocupado\".",
+			"de": "Ein Platz, der nicht frei ist, ist besetzt: „ocupado“."
+		},
+		"tests": {
+			"word": {
+				"form": "ocupado"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy no hace sol: el cielo está （　　） y parece que va a llover.",
+		"choices": [
+			"nublado",
+			"seco",
+			"roto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "No sun and rain coming: the sky is cloudy, \"nublado\".",
+			"de": "Keine Sonne und bald Regen: Der Himmel ist bewölkt, „nublado“."
+		},
+		"tests": {
+			"word": {
+				"form": "nublado"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La calle de mi abuela en Toledo es muy （　　）: no pueden pasar dos coches a la vez.",
+		"choices": [
+			"ancha",
+			"estrecha",
+			"larga"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If two cars cannot pass, the street is narrow: \"estrecha\". \"ancha\" means wide.",
+			"de": "Wenn zwei Autos nicht aneinander vorbeikommen, ist die Straße eng: „estrecha“. „ancha“ heißt breit."
+		},
+		"tests": {
+			"word": {
+				"form": "estrecho"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi abuelo tiene noventa años y le duele la rodilla, así que camina muy （　　）.",
+		"choices": [
+			"deprisa",
+			"pronto",
+			"despacio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With a bad knee you walk slowly: \"despacio\". \"deprisa\" means fast.",
+			"de": "Mit schmerzendem Knie geht man langsam: „despacio“. „deprisa“ heißt schnell."
+		},
+		"tests": {
+			"word": {
+				"form": "despacio"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Perdone, ¿nos trae dos cafés con leche?\nB: Sí, （　　）. Un momento.",
+		"choices": [
+			"anoche",
+			"enseguida",
+			"nunca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"enseguida\" means right away: the waiter brings them in a moment.",
+			"de": "„enseguida“ heißt sofort: Der Kellner bringt sie gleich."
+		},
+		"tests": {
+			"word": {
+				"form": "enseguida"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） me acosté a las dos de la mañana y hoy estoy muy cansada.",
+		"choices": [
+			"Nunca",
+			"Anoche",
+			"Luego"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Going to bed late last night explains being tired today: \"anoche\" (last night).",
+			"de": "Spät ins Bett gestern Nacht erklärt die Müdigkeit heute: „anoche“ (gestern Abend)."
+		},
+		"tests": {
+			"word": {
+				"form": "anoche"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No quiero postre, gracias. He comido （　　）.",
+		"choices": [
+			"poco",
+			"temprano",
+			"demasiado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Refusing dessert because you have eaten too much: \"demasiado\".",
+			"de": "Man lehnt den Nachtisch ab, weil man zu viel gegessen hat: „demasiado“."
+		},
+		"tests": {
+			"word": {
+				"form": "demasiado"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） el periódico, mañana va a nevar en Soria.",
+		"choices": [
+			"Contra",
+			"Hacia",
+			"Según"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"según\" means according to: the newspaper says it.",
+			"de": "„según“ heißt laut, nach Angaben von: Die Zeitung sagt es."
+		},
+		"tests": {
+			"word": {
+				"form": "según"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi amiga Dorina vivió en Valencia （　　） tres años y después volvió a Bucarest.",
+		"choices": [
+			"durante",
+			"hacia",
+			"contra"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"durante tres años\" means for three years.",
+			"de": "„durante tres años“ heißt drei Jahre lang."
+		},
+		"tests": {
+			"word": {
+				"form": "durante"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy salimos a pasear por la playa （　　） hace mucho frío. Nos ponemos el abrigo y ya está.",
+		"choices": [
+			"porque",
+			"aunque",
+			"si"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "They go out in spite of the cold: \"aunque\" (although).",
+			"de": "Sie gehen trotz der Kälte spazieren: „aunque“ (obwohl)."
+		},
+		"tests": {
+			"word": {
+				"form": "aunque"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi padre siempre lee el periódico （　　） desayuna.",
+		"choices": [
+			"mientras",
+			"aunque",
+			"según"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two things at the same time: \"mientras\" (while).",
+			"de": "Zwei Dinge gleichzeitig: „mientras“ (während)."
+		},
+		"tests": {
+			"word": {
+				"form": "mientras"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este piso es grande y tiene mucha luz; （　　）, está cerca del metro.",
+		"choices": [
+			"tampoco",
+			"aunque",
+			"además"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Adding one more good point: \"además\" (moreover, also).",
+			"de": "Ein weiterer Vorteil kommt hinzu: „además“ (außerdem)."
+		},
+		"tests": {
+			"word": {
+				"form": "además"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de comer, Hassan （　　） los platos y su mujer prepara el café.",
+		"choices": [
+			"lava",
+			"corta",
+			"compra"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a meal you wash the dishes: \"lava los platos\".",
+			"de": "Nach dem Essen spült man das Geschirr: „lava los platos“."
+		},
+		"tests": {
+			"word": {
+				"form": "lavar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi （　　） del tercero toca el piano todas las noches y lo oigo desde mi piso.",
+		"choices": [
+			"jefe",
+			"abogado",
+			"vecino"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone living on another floor of your building is your neighbour: \"vecino\".",
+			"de": "Wer in einem anderen Stock deines Hauses wohnt, ist dein Nachbar: „vecino“."
+		},
+		"tests": {
+			"word": {
+				"form": "vecino"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Llego a la parada a las ocho y （　　） el autobús diez minutos.",
+		"choices": [
+			"pierdo",
+			"cojo",
+			"espero"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wait ten minutes for the bus: \"espero\".",
+			"de": "Man wartet zehn Minuten auf den Bus: „espero“."
+		},
+		"tests": {
+			"word": {
+				"form": "esperar"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para el santo de mi madre le compramos un （　　）: un libro de cocina vasca.",
+		"choices": [
+			"premio",
+			"regalo",
+			"juego"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you buy for someone on a special day is a present: \"regalo\".",
+			"de": "Was man jemandem zu einem besonderen Tag kauft, ist ein Geschenk: „regalo“."
+		},
+		"tests": {
+			"word": {
+				"form": "regalo"
+			}
+		}
+	}
+]

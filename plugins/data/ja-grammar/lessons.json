@@ -282,7 +282,7 @@
       ],
       "body": [
         "A yes/no question is a statement with か at the end: 学生です becomes 学生ですか. The word order does not change, and a question mark is optional in Japanese writing. A question word sits where the answer would sit: 何 (what), 誰 (who), どこ (where), いつ (when), どれ (which one), いくら (how much).",
-        "何 is read なに before を and most words (何を), and なん before です and counters (何ですか). These questions are polite with ですか or ますか; in casual speech the か is often dropped and the voice rises.",
+        "何 is read なに before を and most words (何を), and なん before です, の and counters (何ですか, 何の本, 何時). These questions are polite with ですか or ますか; in casual speech the か is often dropped and the voice rises.",
         "The contrast example uses が after a question word that is the subject: 誰が来ましたか. A question word never takes は, so 誰は来ましたか is wrong. A common mistake is to forget か in a polite question."
       ],
       "examples": [
@@ -1244,7 +1244,7 @@
       ],
       "body": [
         "The past tense of a polite verb changes only the ending: 見ます becomes 見ました (saw), 行きます becomes 行きました (went), します becomes しました (did). The negative ません becomes ませんでした: 食べませんでした, did not eat. A question adds か: しましたか.",
-        "Past time words such as 昨日, 先週, 去年 and 今朝 go with these forms, never with ます. 何も (nothing) needs a negative verb: 何も食べませんでした.",
+        "Past time words such as 昨日, 先週, 去年 and 今朝, when they say when the action happened, go with these forms, not with ます. 何も (nothing) needs a negative verb: 何も食べませんでした.",
         "The contrast example uses でした, the past of です, which follows nouns and な-adjectives (学生でした). Verbs take ました. A common mistake is to say 行きでした or 食べないでした."
       ],
       "examples": [
@@ -2122,7 +2122,7 @@
           "id": "n5-na-adjectives-4",
           "text": "山口さんは有名な歌手です。",
           "reading": "やまぐちさんはゆうめいなかしゅです。",
-          "translation": "Ms Yamaguchi is a famous singer.",
+          "translation": "Mr Yamaguchi is a famous singer.",
           "focus": "有名な",
           "distractors": [
             "有名い",
@@ -2276,7 +2276,7 @@
       "body": [
         "In English like and understand take an object, but in Japanese the thing is marked with が: 猫が好きです, I like cats; 日本語が少し分かります, I understand a little Japanese. The person who likes or understands is the topic with は.",
         "好き (like), 嫌い (dislike), 上手 (good at) and 下手 (bad at) are な-adjectives, so they take です, じゃない and でした. 上手 praises others; about yourself, it sounds like boasting, so people say 下手です or use a different word.",
-        "The contrast example uses を with an ordinary verb (歌を歌います). Action verbs take を; these likes and skills words take が. A common mistake is to say 分かるます or 上手いです for 上手です."
+        "The contrast example uses を with an ordinary verb (歌を歌います). Action verbs take を; these likes and skills words take が. A common mistake is to say 分かるます, or to use を with these words, as in 日本語を分かります."
       ],
       "examples": [
         {
@@ -2499,7 +2499,7 @@
           "id": "n5-wa-ga-7",
           "text": "誰を呼びましたか。",
           "reading": "だれをよびましたか。",
-          "translation": "Who did you call?",
+          "translation": "Who did you call over?",
           "focus": "を",
           "distractors": [
             "は",
@@ -3481,7 +3481,7 @@
       ],
       "body": [
         "Use the plain past た form and add ことがあります: 登ったことがあります, I have climbed it. The question 食べたことがありますか asks have you ever eaten. The negative ことがありません, often with 一度も, means have never.",
-        "The pattern talks about life experience, not about one dated event. It does not combine with a specific time like 昨日; for that, use the plain past ました.",
+        "The pattern talks about life experience, not about one dated event. It does not combine with a specific time like 昨日; for that, use the simple polite past ました.",
         "The contrast example uses 昨日、映画を見ました, a simple past with a date. A common mistake is to use the dictionary form, as in 見ることがあります; that means sometimes do, a different pattern. Experience always takes the た form."
       ],
       "examples": [
@@ -4118,7 +4118,7 @@
       "body": [
         "より means than and follows the thing you compare against: 東京は大阪より大きいです, Tokyo is bigger than Osaka. Japanese adjectives have no comparative form; より does the work. のほうが marks the side that is more: 電車のほうがバスより速いです. Both parts can come in either order: バスより電車のほうが速いです is just as natural.",
         "To ask which of two, use A と B と、どちらが〜ですか, and answer with A のほうが〜です. どちら is for two items; for three or more, see いちばん.",
-        "The contrast example uses ほど with a negative: 私ほど背が高くないです, not as tall as me. ほど needs a negative predicate, while より works with a positive one. A common mistake is to put が after より, as in より が; より takes no other particle here, and が goes after のほう."
+        "The contrast example uses ほど with a negative: 私ほど背が高くないです, not as tall as me. ほど needs a negative predicate, while より works with a positive one. A common mistake is to put が after より, as in より が; より does not take が (よりも is fine), and が goes after のほう."
       ],
       "examples": [
         {
@@ -4368,7 +4368,7 @@
       "body": [
         "もう with a past verb means already: もう食べましたか, have you eaten yet. With a negative it means no longer or no more. まだ with a positive means still: まだ寝ています. まだ with a negative means not yet, and the verb takes ていません: まだ食べていません. The short answer is いいえ、まだです.",
         "The pair often appears as a question and answer: もう〜ましたか, はい、もう〜ました or いいえ、まだ〜ていません.",
-        "The contrast example uses the plain past negative ませんでした for a finished time: 昨日は朝ご飯を食べませんでした. ませんでした says it did not happen then; まだ〜ていません says it has not happened yet but still may. A common mistake is to answer a もう question with まだ食べませんでした; for not yet, use まだ食べていません."
+        "The contrast example uses the polite past negative ませんでした for a finished time: 昨日は朝ご飯を食べませんでした. ませんでした says it did not happen then; まだ〜ていません says it has not happened yet but still may. A common mistake is to answer a もう question with まだ食べませんでした; for not yet, use まだ食べていません."
       ],
       "examples": [
         {
@@ -4597,7 +4597,7 @@
       ],
       "body": [
         "Hours are number + 時: 三時 さんじ, 七時 しちじ, 九時 くじ, four o'clock よじ. Minutes are number + 分, read ふん or ぷん: 十五分 じゅうごふん, 十分 じゅっぷん. 半 means half past. Days are 月曜日 to 日曜日, and 何曜日 asks the day.",
-        "A clock time, a day of the week or a date takes に when it says when something happens: 七時に起きます, 土曜日に買い物に行きます. Words that are relative to now, such as 今日, 明日, 昨日, 毎朝 and 来週, take no に: 昨日、友だちが来ました.",
+        "A clock time, a day of the week or a date takes に when it says when something happens: 七時に起きます, 土曜日に買い物に行きます. Words that are relative to now, such as 今日, 明日, 昨日 and 来週, and words like 毎朝, take no に: 昨日、友だちが来ました.",
         "The contrast example uses から and まで for a span of time: 十二時から一時まで. に marks one point in time; から and まで mark where a period starts and ends. A common mistake is to add に to relative time words, as in 昨日に; leave it out."
       ],
       "examples": [
@@ -4828,7 +4828,7 @@
       ],
       "body": [
         "前に follows the dictionary form even when the sentence is in the past: 寝る前に歯をみがきます. After a noun, add の: ご飯の前に. てから joins two actions and stresses that the first one is finished before the second starts: 宿題をしてから、テレビを見ます. あとで follows the た form or N の: 映画を見たあとで, 仕事のあとで.",
-        "てから and たあとで are close in meaning; てから stresses the order of a fixed routine, あとで simply places one event after another.",
+        "てから and たあとで are close in meaning; てから stresses that the first action is done first, often as a step before the second; あとで simply places one event after another.",
         "The contrast example uses 前に for place: 家の前に公園があります, in front of my house. With a place noun and ある or いる, 前 means in front of. A common mistake is to use the た form before 前に, as in 寝た前に, or the dictionary form before あとで, as in 見るあとで; it is 寝る前に and 見たあとで."
       ],
       "examples": [
@@ -5824,7 +5824,7 @@
       "body": [
         "After a verb, ために follows the dictionary form: 買うために, 合格するために. The verb must be something the subject does on purpose, and the subject of both clauses is the same person. After a noun, use の: 健康のために, 家族のために.",
         "N のために means for the benefit of N: 家族のために料理を作りました. With a goal clause, ために sounds clear and a little formal; it often explains why you are doing something difficult.",
-        "The contrast example uses ように with a potential verb (走れるように). A potential or a ない form describes a state, not a deliberate act, so it takes ように instead of ために. A common mistake is to drop の after a noun: 家族ために is wrong; say 家族のために."
+        "The contrast example uses ように with a potential verb (走れるように). A potential or a ない form describes a state, not a deliberate act, so it usually takes ように instead of ために. A common mistake is to drop の after a noun: 家族ために is wrong; say 家族のために."
       ],
       "examples": [
         {
@@ -6185,7 +6185,7 @@
         "V-dict / A-い + なら、advice or opinion"
       ],
       "body": [
-        "なら follows a noun directly (山口さんなら, 日本料理なら), a な-adjective stem, an い-adjective (寒いなら) or a verb's dictionary form (行くなら, 運転するなら). It does not take だ: 寒いだら and 山口さんだら are wrong.",
+        "なら follows a noun directly (山口さんなら, 日本料理なら), a な-adjective stem, an い-adjective (寒いなら) or a verb's dictionary form (行くなら, 運転するなら). It does not take だ: 寒いだなら is wrong. Do not mix it up with たら either: 寒いだら and 山口さんだら are wrong.",
         "Unlike と, ば and たら, なら does not say A happens first. 駅へ行くなら、このバスが便利です gives advice for a plan the listener has; the bus comes before arriving. With a noun, なら answers a question about that thing: if it's Mr Yamaguchi you want, he's in the library.",
         "The contrast example uses と for a habit that always follows (朝起きると、まずコーヒーを飲みます); なら cannot express a regular sequence like this. A common mistake is to use なら when A must happen before B: 駅に着いたら、電話してください asks for a call after arriving, while 駅に着くなら would ask for one before you get there."
       ],
@@ -6445,7 +6445,7 @@
       ],
       "body": [
         "Attach おく to the て form: 買っておきます, 調べておいてください. In casual speech ておく becomes とく and でおく becomes どく: 予約しとく, 読んどく.",
-        "The main use is preparation: before a party, a class or a trip. It also means to leave something as it is on purpose: 窓は開けておいてください (please leave the window open). The verb is a transitive action someone does, so 開いておく is wrong; use 開けておく.",
+        "The main use is preparation: before a party, a class or a trip. It also means to leave something as it is on purpose: 窓は開けておいてください (please leave the window open). The verb must be an action someone does on purpose (寝ておく and 休んでおく are fine too), so 窓が開いておく is wrong; use 窓を開けておく.",
         "The contrast example uses てある: お皿が並べてあります describes the state someone left, from the point of view of the result, with が. ておく describes the person's action, with を. A common mistake is to add おく to the ます stem: 買いおきます is wrong; say 買っておきます."
       ],
       "examples": [
@@ -6760,7 +6760,7 @@
           "id": "n4-te-iku-kuru-6",
           "text": "山口さんは今、図書館で勉強しています。",
           "reading": "やまぐちさんはいま、としょかんでべんきょうしています。",
-          "translation": "Ms Yamaguchi is studying in the library now.",
+          "translation": "Mr Yamaguchi is studying in the library now.",
           "focus": "います",
           "distractors": [
             "あります",
@@ -7323,7 +7323,7 @@
       ],
       "body": [
         "ようだ attaches to the plain form of verbs and い-adjectives (来たようだ, 寒いようだ), to nouns with の (風邪のようだ) and to な-adjectives with な (静かなようだ). みたいだ means the same but is casual and attaches more simply: plain verbs and い-adjectives as before, and nouns and な-adjective stems directly, with no の or な (留守みたいだ, 静かみたいだ).",
-        "Both express the speaker’s own conclusion from evidence: 外は寒いようです because people come in shivering. Both also compare: 日本人のように話す (speaks like a Japanese person), 姉みたいな先生 (a teacher like my sister). Before a noun use ような or みたいな, before a verb ように or みたいに. Use ようです in polite or written Japanese and みたいだ in conversation.",
+        "Both express the speaker’s own conclusion from evidence: 外は寒いようです because people come in shivering. Both also compare: 日本人のように話す (speaks like a Japanese person), 姉みたいな先生 (a teacher like my sister). Before a noun use ような or みたいな, before a verb ように or みたいに. Use ようだ in writing and formal speech, and みたいだ (polite みたいです) in conversation.",
         "The contrast example uses the appearance そうだ with a verb stem (落ちそう), which says that something looks about to happen right now. ようだ and みたいだ draw a conclusion; they do not attach to the ます stem.",
         "A common mistake is to mix the two attachment patterns: ×風邪ようです and ×留守のみたいです are both wrong; say 風邪のようです and 留守みたいです."
       ],
@@ -7523,7 +7523,7 @@
       "body": [
         "かもしれない attaches to the plain form of verbs and い-adjectives (遅れるかもしれない, 忘れたかもしれない, 寒いかもしれない) and directly to nouns and な-adjective stems, without だ (雨かもしれない, 暇かもしれない). The polite form is かもしれません. In casual speech it is often cut to かも.",
         "It says something is possible but not certain; you are about half sure. It often goes with もしかしたら (perhaps). It is weaker than でしょう / だろう, which says you think something is probably true.",
-        "The contrast example uses でしょう, which states a probable fact with more confidence, like a weather forecast. Both attach the same way, but でしょう does not go with もしかしたら.",
+        "The contrast example uses でしょう, which states a probable fact with more confidence, like a weather forecast. Both attach the same way, but in a statement でしょう does not go with もしかしたら.",
         "A common mistake is to put だ or a polite verb before it (×雨だかもしれません, ×忘れましたかもしれません); say 雨かもしれません and 忘れたかもしれません."
       ],
       "examples": [
@@ -8258,7 +8258,7 @@
           "id": "n4-yasui-nikui-6",
           "text": "いつか日本で働きたいです。",
           "reading": "いつかにほんではたらきたいです。",
-          "translation": "I'd like to work in Japan someday.",
+          "translation": "I’d like to work in Japan someday.",
           "focus": "働きたい",
           "distractors": [
             "働くたい",
@@ -8587,7 +8587,7 @@
       "body": [
         "う-verbs change the final u to the a-row and add れる: 書く → 書かれる, 踏む → 踏まれる, 読む → 読まれる, 歌う → 歌われる (う becomes わ). る-verbs add られる: ほめる → ほめられる, 建てる → 建てられる. する becomes される and 来る becomes 来られる. The passive is a る-verb: られます, られました, られて.",
         "In the direct passive the affected person or thing is the subject and the doer takes に: 弟は先生にほめられました. Japanese also has a passive with an object, for things that happen to your body or belongings: 足を踏まれました, 母に日記を読まれました. A third kind, the suffering passive, works even with intransitive verbs and shows the speaker was troubled: 雨に降られました (I got caught in the rain). Buildings and works often take the passive without a doer: この寺は六百年前に建てられました.",
-        "The contrast example uses the potential form 食べられる (can eat), which for る-verbs looks the same as the passive. The potential marks the object with が and the subject is the one who can do it; the meaning tells them apart.",
+        "The contrast example uses the potential form 食べられる (can eat), which for る-verbs looks the same as the passive. The potential usually marks the object with が (を is also heard) and the subject is the one who can do it; the meaning tells them apart.",
         "A common mistake is to mark the doer with が or で (×先生がほめられました for was praised by the teacher); in the passive the doer takes に."
       ],
       "examples": [
@@ -8689,7 +8689,7 @@
       ],
       "body": [
         "う-verbs change the final u to the a-row and add せる: 待つ → 待たせる, 立つ → 立たせる, 行く → 行かせる. る-verbs add させる: 食べる → 食べさせる. する becomes させる and 来る becomes 来させる. The causative is a る-verb: させます, させました, させて.",
-        "The causer is the topic or subject. When the verb has no object, the person made to act takes を: 先生は学生を立たせました. When the verb already has an object with を, the person takes に so that を is not used twice: 母は弟に野菜を食べさせました. Whether it means make or let depends on context: 子どもには好きなことをさせたい (I want to let my child do what she likes). 待たせる (keep someone waiting) is very common: お待たせしました.",
+        "The causer is the topic or subject. When the verb has no object, the person made to act takes を (に is also used, often for let): 先生は学生を立たせました. When the verb already has an object with を, the person takes に so that を is not used twice: 母は弟に野菜を食べさせました. Whether it means make or let depends on context: 子どもには好きなことをさせたい (I want to let my child do what she likes). 待たせる (keep someone waiting) is very common: お待たせしました.",
         "The contrast example uses the passive 笑われる (be laughed at), which has a similar shape but the opposite direction: the subject receives the action. Causative せる, passive れる.",
         "A common mistake is to use を twice (×娘を犬の散歩をさせる); when there is already an object, the person takes に."
       ],
@@ -8970,7 +8970,7 @@
       ],
       "body": [
         "ところ (point, moment) follows a plain verb, and the verb form chooses the moment: 出かけるところです (I am about to go out), 料理をしているところです (she is in the middle of cooking), 着いたところです (I have just arrived). The past ところでした often means I was just about to: 電話するところでした.",
-        "Time words make the moment clear: これから and もうすぐ go with the dictionary form, たった今 and ちょうど今 with the た form. ところだ is about the moment in the action, so it is used for things happening right now or a moment ago.",
+        "Time words make the moment clear: これから and もうすぐ go with the dictionary form, たった今 with the た form, and ちょうど今 (right now) fits any of the three (ちょうど今電話するところでした). ところだ is about the moment in the action, so it is used for things happening right now or a moment ago.",
         "The contrast example uses たばかり (just did), which can cover a longer time felt as recent: 先月引っ越したばかりです. With 先月, ところ is wrong, because たところ only means a moment ago.",
         "A common mistake is to use the wrong verb form for the moment (×これから出かけたところです); about to takes the dictionary form."
       ],
@@ -9440,7 +9440,7 @@
       ],
       "body": [
         "わけではない attaches like わけだ: plain verbs and い-adjectives directly (食べるわけではない), な-adjectives and nouns with な (嫌いなわけではない). In speech it becomes わけじゃない; politely わけではありません. With という in front (というわけではない) it softens a whole statement. With 全員, みんな or いつも it gives a partial negation: not all, not always.",
-        "It corrects a likely assumption rather than simply saying no: 嫌いなわけではないが、あまり食べない means I do not dislike it, I just do not eat much. A は often follows when a reason comes next with が or けど.",
+        "It corrects a likely assumption rather than simply saying no: 嫌いなわけではないが、あまり食べない means I do not dislike it, I just do not eat much. A が or けど clause with the real reason often follows.",
         "The contrast example uses わけだ, the plain conclusion (so that is why). わけだ accepts the conclusion; わけではない rejects it. A common mistake is to confuse わけではない with わけがない: わけがない means there is no way, a much stronger denial."
       ],
       "examples": [
@@ -9533,7 +9533,7 @@
         "N + の + はずがない"
       ],
       "body": [
-        "Both attach to the plain form; な-adjectives and nouns take な (簡単なわけがない, 休みのはずがない uses の with nouns). In speech the が often drops: 分かるわけない. Politely: わけがありません, はずがありません.",
+        "Both attach to the plain form; な-adjectives take な (簡単なわけがない); nouns take な before わけ (休みなわけがない) but の before はず (休みのはずがない). In speech the が often drops: 分かるわけない. Politely: わけがありません, はずがありません.",
         "The two are close. はずがない reasons from facts or expectations (I locked it, so it cannot be open); わけがない sounds more emotional and subjective (no way he would lie). In most sentences either one works, so the exercises never offer one as a wrong answer for the other.",
         "The contrast example uses わけではない, a soft partial denial (it is not that I cannot play the piano). A common mistake is to use わけではない when you mean impossible: わけではない only corrects an assumption, it does not say something cannot happen."
       ],
@@ -10557,7 +10557,7 @@
       "body": [
         "に対して marks the person or thing an attitude or action is aimed at: 客に対して丁寧だ, 質問に対して答える, 意見に対して反対する. Before a noun it becomes に対する or に対しての: 親に対する感謝. With も: 目上の人に対しても (even toward superiors).",
         "After a plain clause with の (な-adjectives and nouns use な: 活発なのに対して) it contrasts two facts: my older brother is lively, whereas my younger brother is quiet.",
-        "The contrast example uses について, which gives a topic (a presentation about the plans) rather than a target. A common mistake is to use にとって for an attitude toward someone: say 子どもに対して優しい, not 子どもにとって優しい."
+        "The contrast example uses について, which gives a topic (discussing the travel plans) rather than a target. A common mistake is to use にとって for an attitude toward someone: say 子どもに対して優しい, not 子どもにとって優しい."
       ],
       "examples": [
         {
@@ -10924,7 +10924,7 @@
       ],
       "body": [
         "最中 (さいちゅう) means the very middle of an activity. It follows V-ている (食事をしている最中に) or a noun with の (会議の最中に). The second clause usually reports an interruption: the phone rang, an earthquake hit, a visitor came. As a predicate, 最中だ means I am right in the middle of it: 今考えている最中だ.",
-        "Compared with ているときに or 間に, 最中に stresses that the action was at its peak and the interruption was badly timed.",
+        "Compared with ているときに or 間に, 最中に stresses that the action was in full swing and the interruption was badly timed.",
         "The contrast example uses ながら: 音楽を聞きながら勉強する, one person doing two things at once. ながら is two simultaneous actions by the same person; 最中に is one action interrupted by an event. A common mistake is the dictionary form before 最中: say 浴びている最中に, not 浴びる最中に."
       ],
       "examples": [
@@ -11195,7 +11195,7 @@
       "body": [
         "ため or ために after a cause means because of, due to: 台風のため, 事故があったために, 体が弱いため, 工事中のため. It is more formal than から or ので and is typical of announcements, news and written explanations. The second clause states a result; it is not a request or invitation.",
         "The same ため also expresses purpose (N4). When ため follows a past form or a state (あった, 弱い, 中だ), it is a cause; when it follows the dictionary form of a deliberate action with the same subject, it is a purpose.",
-        "The contrast example uses purpose ために: 留学するために、お金をためている (I am saving to study abroad). A common mistake is to end a ため sentence with a request; say 雨なので、傘を持って行ってください, not 雨のため、持って行ってください."
+        "The contrast example uses purpose ために: 留学するために、お金をためている (I am saving to study abroad). A common mistake is to end a ため sentence with a request; say 雨なので、傘を持って行ってください, not 雨のため、傘を持って行ってください."
       ],
       "examples": [
         {
@@ -12555,7 +12555,7 @@
           "focus": "思った",
           "distractors": [
             "思って",
-            "思い",
+            "思わ",
             "思おう"
           ]
         },
@@ -13507,9 +13507,9 @@
           "translation": "I read this whole book in one night.",
           "focus": "きった",
           "distractors": [
-            "きって",
+            "きりた",
             "きり",
-            "きれ"
+            "きいた"
           ],
           "noOrder": true
         },
@@ -13590,7 +13590,7 @@
       ],
       "body": [
         "All four attach to the ます stem: 降り出す, 書き始める, 話し続ける, 読み終わる. 始める is the neutral begin; 出す is a sudden or uncontrolled start, so it often comes with 急に (急に雨が降り出した, 笑い出した). 続ける means keep on doing, also over a long time (十年間通い続けている). 終わる (or 終える) means finish doing.",
-        "Use the transitive forms 始める and 続ける in these compounds even when the subject is rain or a feeling: 書き始めた, not 書き始まった; 話し続けた, not 話し続いた.",
+        "Use the transitive forms 始める and 続ける in these compounds even when the subject is rain or a feeling: 書き始めた, not 書き始まった; 話し続けた, not 話し続いた. One exception: with natural events 続く is also standard: 雨が降り続いている is as common as 降り続けている.",
         "The contrast example uses ている for an ongoing state: 朝からずっと雨が降っている. ている follows the て form and simply says the action is in progress; 続ける follows the stem and stresses that it goes on and on."
       ],
       "examples": [
@@ -13923,9 +13923,9 @@
         },
         {
           "id": "n3-ni-chigai-nai-5",
-          "text": "山口さんは今ごろ、空港に着いたに違いない。",
-          "reading": "やまぐちさんはいまごろ、くうこうについたにちがいない。",
-          "translation": "Yamaguchi must have reached the airport by now.",
+          "text": "山口さんはもう空港に着いたに違いない。",
+          "reading": "やまぐちさんはもうくうこうについたにちがいない。",
+          "translation": "Yamaguchi must have already reached the airport.",
           "focus": "着いた",
           "distractors": [
             "着いて",
@@ -14141,7 +14141,7 @@
         "V-dict / V-た ほど 〜ない"
       ],
       "body": [
-        "ほど follows the thing you compare with (去年ほど, 父ほど) or a clause (思ったほど, 店の人が言うほど), and the predicate must be negative: 暑くない, 難しくなかった, 見ない. The meaning is A is less than B, but often only slightly. 思ったほど〜ない is a very common way to say it wasn't as … as I expected.",
+        "ほど follows the thing you compare with (去年ほど, 父ほど) or a clause (思ったほど, 店の人が言うほど), and the predicate must be negative: 暑くない, 難しくなかった, 見ない. The meaning is A is less than B. 思ったほど〜ない is a very common way to say it wasn't as … as I expected.",
         "The contrast example uses より with an affirmative predicate: 今日は昨日より寒い. より compares in either direction; ほど in this pattern needs a negative.",
         "A common mistake is ほど with a positive adjective to mean more than: 昨日ほど寒い does not mean colder than yesterday. Use より for that."
       ],
@@ -14771,7 +14771,7 @@
         "N + である + 以上(は) / からには"
       ],
       "body": [
-        "Both patterns attach to the plain form of verbs and adjectives (引き受けた以上, 約束したからには). With nouns and な-adjectives use である (学生である以上, 日本人であるからには). The first half states a fact or a commitment the speaker accepts; the second half says what must follow from it: a resolve (最後までやる), an obligation (従うべきだ, なければならない), or a firm conclusion (もう取り消せない).",
+        "Both patterns attach to the plain form of verbs and adjectives (引き受けた以上, 約束したからには). With nouns and な-adjectives use である (学生である以上, 日本人であるからには); before からには, だ is also common in speech (プロだからには). The first half states a fact or a commitment the speaker accepts; the second half says what must follow from it: a resolve (最後までやる), an obligation (従うべきだ, なければならない), or a firm conclusion (もう取り消せない).",
         "以上(は) sounds a little more formal and written; からには is common in speech too. They are near-synonyms, so the exercises never offer one as the wrong answer for the other. The contrast example uses plain から for an everyday reason (雨が降っているから、傘を持っていこう): からには would sound too heavy there, because nothing is being committed to. A common mistake is to finish the sentence with a neutral statement of fact; after 以上 or からには the speaker always takes a stance."
       ],
       "examples": [
@@ -15042,7 +15042,7 @@
       ],
       "body": [
         "おそれがある attaches to the dictionary form of a verb (上陸するおそれがある) or to a noun with の (絶滅のおそれがある). The thing that might happen is always undesirable: disasters, side effects, damage, extinction. The tone is objective and formal, as in weather warnings, medicine labels and reports. おそれ is written 恐れ or 虞 in some texts; kana is common.",
-        "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A common mistake is to use the た form (あふれたおそれ) or to warn about something pleasant: おそれがある looks ahead to a bad event."
+        "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A warning about the future takes the dictionary form; the た form appears only for something that may already have happened, as in news reports (情報が流出したおそれがある). A common mistake is to warn about something pleasant: おそれがある always points to a bad event."
       ],
       "examples": [
         {
@@ -15088,7 +15088,7 @@
           "translation": "There is a danger that the river will overflow because of the heavy rain.",
           "focus": "あふれる",
           "distractors": [
-            "あふれた",
+            "あふれ",
             "あふれて",
             "あふれよう"
           ]
@@ -15266,7 +15266,7 @@
           "distractors": [
             "なるおそれだ",
             "なりかねる",
-            "なりっこない"
+            "なるかねない"
           ]
         },
         {
@@ -17671,7 +17671,7 @@
           "id": "n2-nai-koto-wa-nai-6",
           "text": "まだ時間があるから、急ぐことはないよ。",
           "reading": "まだじかんがあるから、いそぐことはないよ。",
-          "translation": "There's still time, so there's no need to hurry.",
+          "translation": "There’s still time, so there’s no need to hurry.",
           "focus": "ことはない",
           "distractors": [
             "ないことはない",
@@ -17716,7 +17716,7 @@
           "focus": "がない",
           "distractors": [
             "がある",
-            "でない",
+            "がなくて",
             "がなく"
           ]
         },
@@ -18197,7 +18197,7 @@
           "focus": "沿って",
           "distractors": [
             "沿いて",
-            "沿えて",
+            "沿んで",
             "沿くて"
           ]
         },
@@ -18222,7 +18222,7 @@
           "distractors": [
             "を沿って",
             "に沿う",
-            "に沿えて"
+            "に沿いて"
           ]
         },
         {
@@ -18859,7 +18859,7 @@
           "focus": "である",
           "distractors": [
             "だ",
-            "の",
+            "で",
             "に"
           ]
         },
@@ -19052,7 +19052,7 @@
           "translation": "It may be spring, but the cold days continue.",
           "focus": "とはいう",
           "distractors": [
-            "とはいえる",
+            "とはいわ",
             "にいう",
             "とはいい"
           ]
@@ -19424,8 +19424,8 @@
         },
         {
           "id": "n2-o-hajime-5",
-          "text": "今回の会議は、環境問題を中心に話し合われた。",
-          "reading": "こんかいのかいぎは、かんきょうもんだいをちゅうしんにはなしあわれた。",
+          "text": "今回の会議では、環境問題を中心に話し合われた。",
+          "reading": "こんかいのかいぎでは、かんきょうもんだいをちゅうしんにはなしあわれた。",
           "translation": "This meeting focused on environmental issues.",
           "focus": "中心に",
           "distractors": [
@@ -19455,7 +19455,7 @@
           "distractors": [
             "をはじめ",
             "を中心に",
-            "ほど"
+            "だけに"
           ],
           "noOrder": true
         }
@@ -19934,7 +19934,7 @@
       "body": [
         "The first verb is in the volitional form (降ろう, しよう, 行こう); the second is the same verb plus まい, the negative volitional (降るまい, しまい, 行くまい). For る-verbs and する the まい form is often made from the stem: 食べまい, しまい (するまい is also heard). The main clause states something that does not change: 雨が降ろうが降るまいが、試合は行われる.",
         "With a question word only the first half is used: 何と言われようが (no matter what I am told). The variant (よ)うと〜まいと has the same meaning. The tone is firm and a little stiff, suitable for writing and determined speech.",
-        "The contrast example uses たとえ〜ても, the everyday way to say \"even if\". A common mistake is to use the plain negative in the second half: 降ろうが降らないが is wrong; the pair must be volitional and まい."
+        "The contrast example uses たとえ〜ても, the everyday way to say \"even if\". A common mistake is to use the plain negative in the second half: 降ろうが降らないが is wrong; the pair must be volitional and まい (the negative volitional 降らなかろうが is also accepted)."
       ],
       "examples": [
         {
@@ -20568,7 +20568,7 @@
         "V-plain (かの)ごとく"
       ],
       "body": [
-        "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by か の: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
+        "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by かの: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
         "N ごとき without の, as in 私ごとき or 君ごとき, means \"the likes of\": humble about oneself, contemptuous about others. The style is literary: novels, speeches, formal reports.",
         "The contrast example uses まるで〜ようだ, the everyday way to say \"as if\". A common mistake is to mix the forms: ごとき must be followed by a noun and ごとく by a verb or adjective, just like ような and ように."
       ],
@@ -20642,7 +20642,7 @@
           "translation": "It was as if I were dreaming.",
           "focus": "ようだった",
           "distractors": [
-            "ごとくだった",
+            "ごときだった",
             "らしかった",
             "そうだった"
           ]
@@ -20934,7 +20934,7 @@
           "id": "n1-zukume-3",
           "text": "結婚式はごちそうずくめで、食べきれなかった。",
           "reading": "けっこんしきはごちそうずくめで、たべきれなかった。",
-          "translation": "The wedding was one feast after another, and we could not eat it all.",
+          "translation": "The wedding served one delicious dish after another, and we could not eat it all.",
           "focus": "ずくめで",
           "distractors": [
             "ずくめに",
@@ -21071,7 +21071,7 @@
       ],
       "body": [
         "すら follows a noun, sometimes after a particle (子どもですら, 彼にすら). It is a written, stronger version of さえ in its \"even\" sense, and mostly appears with negative or surprising statements: 立ち上がる力すら残っていなかった.",
-        "だに is an older particle. Today it lives in a handful of expressions with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. It is not used freely with other nouns.",
+        "だに is an older particle. Today it lives in a handful of expressions, most of them with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. Without a negative it appears after a verb in 考えるだに恐ろしい (frightening even to think of). It is not used freely with other nouns.",
         "The contrast example uses さえ〜ば, \"if only\": 時間さえあれば. In modern Japanese すら and だに have no such conditional use. A common mistake is to use すら in a positive \"if only\" sentence."
       ],
       "examples": [
@@ -21321,7 +21321,7 @@
       ],
       "body": [
         "ところで here follows the た form: 急いだところで, 説明したところで, 頼んだところで. The main clause says the action is pointless or the effect small: 間に合わない, 納得しないだろう, 大きな影響はない. いくら, どんなに and 今さら often come before it.",
-        "It expresses the speaker’s judgment, often resigned. It does not describe a fact that actually happened.",
+        "It expresses the speaker’s judgment, often resigned. It usually does not describe a fact that actually happened, though in narration the main clause can be past (いくら説明したところで、無駄だった).",
         "The contrast example uses たところ, which reports what happened after doing something (相談したところ、引き受けてくださった). Without で it is a neutral sequence; with で it becomes \"even if, no use\". A common mistake is to follow たところで with a positive result."
       ],
       "examples": [
@@ -21730,7 +21730,7 @@
       "body": [
         "やまない is the negative of 止む (to stop). After the て form of verbs of feeling it means \"never stop\": 願ってやまない, 祈ってやみません, 愛してやまなかった, 尊敬してやまない. It often closes speeches and letters: 皆様のご健康を祈ってやみません.",
         "The subject is usually the speaker or a person whose feelings are described with admiration. The register is formal and somewhat literary.",
-        "The contrast example uses てたまらない, which follows adjectives and expresses a strong, immediate feeling (うれしくてたまらない); てやまない follows verbs and expresses a lasting wish or devotion. A common mistake is to use てやまない with adjectives or with ordinary actions."
+        "The contrast example uses てたまらない, which mostly follows adjectives and たい forms (会いたくてたまらない) and expresses a strong, immediate feeling (うれしくてたまらない); てやまない follows verbs and expresses a lasting wish or devotion. A common mistake is to use てやまない with adjectives or with ordinary actions."
       ],
       "examples": [
         {
@@ -22130,7 +22130,7 @@
       ],
       "body": [
         "といったらない follows a noun, very often an adjective turned into a noun with さ: 心細さ, 美しさ, 悔しさ, 汚さ. It ends the sentence, and the past is といったらなかった. The quality can be good or bad.",
-        "The meaning is \"there is nothing to compare it with\". In speech it shortens to ったらない: 彼の部屋の汚さったらない. The full form is common in essays and narration.",
+        "The meaning is \"there is nothing to compare it with\". In speech it shortens to ったらない: 彼の部屋の汚さったらない. In casual speech an い-adjective can also come directly before it (うるさいったらない), but the さ-noun is the standard form. The full form is common in essays and narration.",
         "The contrast example uses ほど (これ以上ないほどおいしい), which modifies an adjective in the middle of a sentence; といったらない closes the sentence after a noun. A common mistake is to put a verb in the past directly before といったらない instead of a noun of quality."
       ],
       "examples": [
@@ -22225,8 +22225,8 @@
         },
         {
           "id": "n1-toomoikiya-2",
-          "text": "雨はやんだかと思いきや、また激しく降り出した。",
-          "reading": "あめはやんだかとおもいきや、またはげしくふりだした。",
+          "text": "雨がやんだかと思いきや、また激しく降り出した。",
+          "reading": "あめがやんだかとおもいきや、またはげしくふりだした。",
           "translation": "Just when I thought the rain had stopped, it started pouring again.",
           "focus": "思いきや",
           "distractors": [
@@ -22267,7 +22267,7 @@
           "translation": "No sooner had he come home than he went out again.",
           "focus": "と思ったら",
           "distractors": [
-            "といえども",
+            "とあれば",
             "とあって",
             "と相まって"
           ]
@@ -22548,8 +22548,8 @@
         "V-ない stem + んばかりに / んばかりの N / んばかりだ (する → せんばかり)"
       ],
       "body": [
-        "とばかりに follows a quotation or a plain-form utterance (早くしろ, 遊んでくれ) and describes someone else's gesture that silently says it: as if to say. The speaker reads the meaning from the behaviour, so it is not used for one's own actions.",
-        "んばかり is the old negative-volitional ん after the ない stem (泣き出さ, 割れ, 怒鳴ら; する becomes せ): the state is so strong that the action looks about to happen. It takes の before a noun (割れんばかりの拍手), に before a verb, or だ at the end. Both are written and literary; set phrases such as あふれんばかりの and 割れんばかりの are common.",
+        "とばかりに follows a quotation, with or without 「」, often a casual command or request (早くしろ, 遊んでくれ), and describes someone else's gesture that silently says it: as if to say. The speaker reads the meaning from the behaviour, so it is not used for one's own actions.",
+        "んばかり is the old volitional ん (classical む) after the ない stem (泣き出さ, 割れ, 怒鳴ら; する becomes せ): the state is so strong that the action looks about to happen. It takes の before a noun (割れんばかりの拍手), に before a verb, or だ at the end. Both are written and literary; set phrases such as あふれんばかりの and 割れんばかりの are common.",
         "The contrast example uses ばかりに (just because, with a bad result: 一言多かったばかりに、怒らせてしまった). It follows a plain-form clause of cause and has nothing of as if. A common mistake is to write the dictionary form before んばかり (割れるんばかり): it needs the ない stem."
       ],
       "examples": [
@@ -22926,7 +22926,7 @@
       "body": [
         "ならでは follows a noun and is almost always followed by の and another noun (職人ならではの技, 地元ならではの味); at the end of a sentence it takes だ or です. The meaning is positive: the thing is typical of X and cannot be found elsewhere. It is common in advertising, reviews and written commentary.",
         "Because it praises, it is unnatural with plainly negative qualities. The older pattern Nならでは〜ない (only X can) survives in fixed writing.",
-        "The contrast example uses らしい meaning typical of (春らしい暖かい日). らしい is an adjective that attaches directly to the noun and says that something has the usual character of X; ならでは says that only X has it. A common mistake is to drop the の: 職人ならでは技 is wrong."
+        "The contrast example uses らしい meaning typical of (夏らしい天気). らしい is an adjective that attaches directly to the noun and says that something has the usual character of X; ならでは says that only X has it. A common mistake is to drop the の: 職人ならでは技 is wrong."
       ],
       "examples": [
         {
@@ -23297,7 +23297,7 @@
         "N1 から N2 に至るまで"
       ],
       "body": [
-        "に至って follows a dictionary-form verb or a noun that names a serious stage (死者が出る, ここ). The main clause, often with ようやく or はじめて, reports a reaction that came only then, implying it was late. に至っては picks the most extreme member of a group (弟に至っては): as for X, it is even worse.",
+        "に至って follows a dictionary-form verb or a noun that names a serious stage (死者が出る, ここ). The main clause, often with ようやく or はじめて, reports a reaction that came only then, implying it was late. に至っては picks the most extreme member of a group (弟に至っては): as for X, it is even worse. After ここ or another stage it keeps the stage meaning: ここに至っては, now that things have come to this.",
         "から〜に至るまで lists the two ends of a range, the second usually the most unexpected or detailed one (服装から言葉遣いに至るまで). It is stronger than から〜まで and is formal.",
         "The contrast example uses にわたって (工事は三か月にわたって続いた): it states the extent of a time or area over which something continues. に至るまで lists the ends of a range of items to stress thoroughness, and に至って marks a stage that was reached. A common mistake is に至るまで with a plain duration (三か月に至るまで続いた)."
       ],
@@ -23433,7 +23433,7 @@
           "id": "n1-nikakotsukete-4",
           "text": "誕生日にかこつけて、娘に高い鞄をねだられた。",
           "reading": "たんじょうびにかこつけて、むすめにたかいかばんをねだられた。",
-          "translation": "Using her birthday as an excuse, my daughter talked me into an expensive bag.",
+          "translation": "Using her birthday as an excuse, my daughter pestered me for an expensive bag.",
           "focus": "かこつけて",
           "distractors": [
             "即して",
@@ -23659,7 +23659,7 @@
       "body": [
         "に足る follows a dictionary-form verb or a noun of evaluation (信頼, 注目, 評価する, 納得させる) and says that something is good or important enough to deserve it. It mostly stands before a noun (信頼に足る人物) or ends in ものだ. The negative に足らない / に足りない says it is not worth it; 取るに足らない is a fixed phrase for trivial.",
         "It is a formal written expression. に値する (deserving of) is very close and also formal, typically with a noun of praise.",
-        "The contrast example uses に値する (この本は一読に値する). に値する usually follows a noun such as 一読, 称賛 or 注目 and is almost always positive; に足る prefers a verb and often appears in the negative. A common mistake is the ない form of the verb before it (信頼しないに足る): only the dictionary form or a noun fits."
+        "The contrast example uses に値する (この本は一読に値する). に値する usually follows a noun such as 一読, 称賛 or 注目 and is almost always positive; に足る takes a verb or a noun of evaluation (信頼に足る) and often appears in the negative. A common mistake is the ない form of the verb before it (信頼しないに足る): only the dictionary form or a noun fits."
       ],
       "examples": [
         {
@@ -23742,7 +23742,7 @@
       "title": "にひきかえ: in contrast to, unlike",
       "summary": "N + にひきかえ contrasts two people or things that are opposite, usually with a judgement that one is better: unlike his brother, he is hardworking.",
       "pattern": [
-        "N / plain form + の + にひきかえ、(the opposite)"
+        "N / (plain form + の) + にひきかえ、(the opposite)"
       ],
       "body": [
         "にひきかえ follows a noun or a clause turned into a noun with の (練習しているのにひきかえ). It sets up two things of the same kind, a brother and a sister, last summer and this one, and says the second is the opposite of the first. The sentence carries the speaker's evaluation, often praise of one and criticism of the other.",
@@ -24932,7 +24932,7 @@
       ],
       "body": [
         "を禁じ得ない follows a noun of emotion (涙, 怒り, 驚き, 同情, 寂しさ) and literally means cannot forbid. The cause is usually stated first with に or には (彼の対応には, 突然の訃報に). The past is 禁じ得なかった. It is used for the speaker's own feelings, in speeches, editorials and formal writing.",
-        "Because 得る is read え here (禁じ得ない, きんじえない), the form belongs to written style; in speech people say つい泣いてしまった or 怒らずにはいられない.",
+        "得る is read え here (禁じ得ない, きんじえない). The form belongs to written style; in speech people say つい泣いてしまった or 怒らずにはいられない.",
         "The contrast example uses ずにはいられない (抗議せずにはいられなかった): it follows the ない stem of a verb and means one cannot keep from doing it. を禁じ得ない needs an emotion noun with を. A common mistake is to attach を禁じ得ない to a verb (笑うを禁じ得ない)."
       ],
       "examples": [

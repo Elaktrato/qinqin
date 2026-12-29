@@ -51,3 +51,9 @@ CC BY-SA 4.0 (`LICENSE`).
 The level names are Laute und Schreibung, Stufe A1 · Erste Sätze, Stufe A2 · Spanisch im Alltag and Stufe B1 ·
 Zusammenhängend sprechen, and the pack's name is Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1), as for the
 Portuguese pack.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the Spanish of Spain, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/es-grammar-*.md` in the project files).
+
+Reviewed together with `es-grammar` (see its REVIEW.md): the same Spanish fixes were applied here, plus German wording (quotation marks for „ich bin am Lesen“, the *si* clause summary, *miles de*, *cinco y veinte*, *-zco*). Both packs still share every example.

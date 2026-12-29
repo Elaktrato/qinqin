@@ -1009,7 +1009,7 @@
     ],
     "body": [
      "For more and less, put más or menos before an adjective, a noun or an adverb, and que before the second thing: El AVE es más rápido que el coche (The AVE is faster than the car), Tengo menos tiempo que tú (I have less time than you), Vivo más lejos que Ana. After a verb, más que and menos que go together: Mi hermano trabaja más que yo. After que, use the subject pronouns yo and tú: más alto que yo, never que mí.",
-     "For as... as there are three forms. With an adjective or adverb it is tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. With a noun it is tanto... como, and tanto agrees with the noun: tanto dinero, tanta gente, tantos amigos, tantas horas como. With a verb it is tanto como after the verb: Mi padre trabaja tanto como mi madre. Two mistakes come from English: tan gente como (say tanta gente como) and tan... que, which means so... that (es tan caro que no lo compro).",
+     "For as... as there are three forms. With an adjective or adverb it is tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. With a noun it is tanto... como, and tanto agrees with the noun: tanto dinero, tanta gente, tantos amigos, tantas horas como. With a verb it is tanto como after the verb: Mi padre trabaja tanto como mi madre. Two mistakes are typical: tan gente como (say tanta gente como) and tan... que, which means so... that (es tan caro que no lo compro).",
      "Four comparatives are irregular: bueno and bien → mejor (better), malo and mal → peor (worse), and for age mayor (older) and menor (younger): Este restaurante es mejor que el otro, Mi hermana es mayor que yo. For size, say más grande and más pequeño: Mi piso es más grande que el de Ana. Mejor is already a comparative, so más mejor is always wrong. For quality say mejor (este coche es mejor), not más bueno; más bueno is heard only for a kind person or tasty food (este pan está más bueno), and mejor is always safe.",
      "With numbers, more than and less than are más de and menos de: Hay más de veinte personas, Cuesta menos de diez euros. German speakers translate mehr als zwanzig as más que veinte, and also say tan... que for so... wie; in Spanish it is más de veinte and tan... como. Superlatives (el más caro) are the next lesson."
     ],
@@ -1943,7 +1943,7 @@
      "Hace + a length of time means ago: Llegué a Madrid hace tres años (I arrived in Madrid three years ago), Hace un rato vi a Pablo. It can also go first: Hace tres años llegué a Madrid. As a short answer: ¿Cuándo llegaste? — Hace dos meses.",
      "For something that started in the past and is still true now, Spanish uses the present tense, where English uses I have been or I have lived. Desde (since) goes with a point in time: Vivo en este piso desde 2020, desde enero, desde el lunes. Desde hace (for) goes with a length of time: Estudio español desde hace seis meses (I've been learning Spanish for six months). The usual question is ¿Cuánto tiempo hace que vives aquí? (How long have you been living here?) or ¿Desde cuándo vives aquí?, and one answer is Hace seis años que vivo aquí.",
      "For a period that is over, use durante or just the length of time: Viví en Berlín durante dos años, or Viví dos años en Berlín. From... to is de... a: Trabajé en un banco de 2015 a 2019. To tell a story in order, use al año siguiente (the following year), dos años después or dos años más tarde (two years later): Se casaron en 2010 y dos años después tuvieron una hija. Por dos años for duration is common in Latin America; in Spain say durante dos años.",
-     "German speakers, thinking of seit, put the verb in the past: Viví aquí desde hace dos años when they still live there. If it is still true, the verb is in the present: Vivo aquí desde hace dos años. English speakers say He vivido aquí por dos años, following I have lived here for two years; say Vivo aquí desde hace dos años. Llevar + gerund (llevo dos años viviendo aquí) comes at B1."
+     "Some learners put the verb in the past: Viví aquí desde hace dos años when they still live there. If it is still true, the verb is in the present: Vivo aquí desde hace dos años, just as German says Ich wohne seit zwei Jahren hier. English speakers say He vivido aquí por dos años, following I have lived here for two years; say Vivo aquí desde hace dos años. Llevar + gerund (llevo dos años viviendo aquí) comes at B1."
     ],
     "examples": [
      {
@@ -2121,7 +2121,7 @@
        "he iba",
        "hay ido"
       ],
-      "noOrder": false,
+      "noOrder": true,
       "contrast": false,
       "kinds": [
        "similar",

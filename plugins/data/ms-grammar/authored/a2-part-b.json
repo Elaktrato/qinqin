@@ -335,7 +335,7 @@
      "Pernah (ever, once, have ... before) goes before the verb and talks about experience: Saya pernah tinggal di Pulau Pinang (I once lived in Penang), Awak pernah makan durian? (Have you ever eaten durian?). The short answers are Pernah (Yes, I have) and Belum pernah (Not yet) or Tidak pernah (Never). Tidak pernah (never) closes the matter, while belum pernah (have never ... yet) suggests it may still happen, so it sounds more open: Saya belum pernah naik kapal terbang (I haven't been on a plane yet).",
      "Baru (just) before a verb means that something happened a moment ago: Saya baru sampai (I've just arrived). After a noun the same word means new, kereta baru (a new car), so its place tells you which meaning is meant. Masih (still) says that a state or action is continuing: Dia masih tidur (She's still asleep), Saya masih ingat (I still remember).",
      "Lagi comes after the word it belongs to and has three common jobs. With amounts it means more: satu lagi (one more), Nak lagi? (Do you want more?). With actions it means again: Datang lagi! (Come again!), and sekali lagi or, in speech, lagi sekali (once more) is how you ask someone to repeat. In speech it can also mean still, much like masih: Dia ada lagi di pejabat (He is still at the office), so the context decides between again and still. In negative sentences it adds yet or any more: Dia belum balik lagi (He hasn't come back yet), Dia sudah tidak bekerja di situ lagi (She no longer works there). That last pattern, sudah tidak ... lagi, is the usual way to say no longer.",
-     "Tadi (earlier, just now) refers to an earlier time on the same day and goes after a time word: pagi tadi (this morning, already past), malam tadi (last night). Nanti (later, by and by) points forward: petang nanti (this afternoon, still to come), Nanti saya telefon (I'll call later). So pagi tadi and petang nanti show at once whether the time is past or still ahead, which Malay verbs never do."
+     "Tadi (earlier, just now) refers to an earlier time today, or to the night just past, and goes after a time word: pagi tadi (this morning, already past), malam tadi (last night). Nanti (later, by and by) points forward: petang nanti (this afternoon, still to come), Nanti saya telefon (I'll call later). So pagi tadi and petang nanti show at once whether the time is past or still ahead, which Malay verbs never do."
     ],
     "examples": [
      {
@@ -502,7 +502,7 @@
     ],
     "body": [
      "Juga (also, too) goes right after the word it adds to: Adik saya juga suka bermain badminton (My younger brother likes playing badminton too, as well as someone else). Moving it moves the meaning: At the end of the sentence, Saya suka nasi lemak juga usually puts the addition on nasi lemak (I like nasi lemak too, as well as other food). After a verb, juga can also mean after all or anyway: Dia datang juga (He came after all).",
-     "Pun (too, also, even) also follows its word, but it is livelier than juga and common in speech: Saya pun nak ikut (I want to come along too). Its second meaning is even: Budak kecil pun tahu (Even a small child knows). In a negative sentence, a small amount with pun means not even: Dia tidak makan sesuap pun (He didn't eat even a mouthful), Satu sen pun saya tidak ada (I haven't got a single cent). Pun is written as a separate word, except in a small set of fixed linking words where it is joined: walaupun and meskipun (although), sekalipun (even if), ataupun (or), lagipun (besides), bagaimanapun (however) and the literary adapun (as for), which you will meet in formal texts.",
+     "Pun (too, also, even) also follows its word, but it is livelier than juga and common in speech: Saya pun nak ikut (I want to come along too). Its second meaning is even: Budak kecil pun tahu (Even a small child knows). In a negative sentence, a small amount with pun means not even: Dia tidak makan sesuap pun (He didn't eat even a mouthful), Satu sen pun saya tidak ada (I haven't got a single cent). Pun is written as a separate word, except in a fixed set of linking words where it is joined. The ones you will meet most are walaupun and meskipun (although), sekalipun (even if), ataupun (or), mahupun (or, nor), lagipun (besides), bagaimanapun (however) and the literary adapun (as for), which you will meet in formal texts.",
      "For only, Malay has words on both sides. Hanya (only) and its everyday partner cuma (only, just) go before the word they limit: Harganya cuma lima ringgit (It's only five ringgit). Sahaja (only, just) goes after it: Saya ada sepuluh ringgit sahaja (I've only got ten ringgit). In speech sahaja becomes saja, and in casual talk je: Air kosong je (Just plain water). You will often hear hanya and sahaja together, Hanya dia sahaja yang datang (Only he came); it is common in speech, but school grammar and Dewan Bahasa dan Pustaka treat it as redundant, so in writing use only one of them. What you cannot do is swap the positions: sahaja never comes before the word, and hanya never after it."
     ],
     "examples": [
@@ -529,7 +529,7 @@
       "translation": "Even a small child knows the answer.",
       "focus": "pun",
       "distractors": [
-       "juga",
+       "ataupun",
        "walaupun",
        "kerana"
       ],
@@ -580,9 +580,9 @@
       "translation": "This ticket costs only five ringgit.",
       "focus": "cuma",
       "distractors": [
-       "sahaja",
+       "lagipun",
        "walaupun",
-       "sekalipun"
+       "ataupun"
       ],
       "contrast": true,
       "noOrder": false,
@@ -879,7 +879,7 @@
       "translation": "How do I get to the LRT station from here?",
       "focus": "Camne",
       "distractors": [
-       "Dah",
+       "Je",
        "Tu",
        "Kat"
       ],
@@ -1132,7 +1132,7 @@
     "id": "a2-adverbs",
     "level": "a2",
     "title": "How: adverbs with dengan and secara",
-    "summary": "Malay has no -ly. To say how something is done, put dengan before an adjective (dengan cepat), use secara for the way or method (secara rasmi), or double the adjective (perlahan-lahan). The phrase goes after the verb and its object.",
+    "summary": "Malay has no -ly. To say how something is done, put dengan before an adjective (dengan cepat), use secara for the way or method (secara rasmi), or double the adjective (perlahan-lahan). A dengan phrase goes after the verb and its object; a doubled adjective may also come before the verb.",
     "pattern": [
      "verb (+ object) + dengan + adjective: menjawab dengan betul",
      "secara + adjective: secara rasmi, secara langsung, secara percuma",
@@ -1141,7 +1141,7 @@
     "body": [
      "Malay makes an adverb of manner by putting dengan (with) before an adjective: dengan cepat (quickly), dengan baik (well), dengan teliti (carefully). The phrase comes after the verb and after its object, if there is one: Dia menjawab soalan itu dengan betul (She answered the question correctly), Pelajar itu membaca arahan dengan teliti (The student read the instructions carefully). This is the safest pattern in writing. Many adjectives can also stand alone after the verb, especially in speech: Cakap kuat sikit (Speak a bit louder), Dia lari laju (He runs fast).",
      "Secara (in a ... way, by way of) describes the method or the official character of an action rather than its speed or quality. It is common in formal Malay, the news and at work: secara rasmi (officially), secara langsung (live, directly), secara percuma (free of charge), secara sukarela (voluntarily). Pameran itu dibuka secara rasmi oleh menteri (The exhibition was officially opened by the minister). As a rough guide, dengan answers how well or how fast, and secara answers in what manner or through what channel.",
-     "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan and secara usually stay after the verb."
+     "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan usually stay after the verb. Secara phrases mostly do too, but news writing often puts them before it: Menteri itu secara rasmi membuka pameran (The minister officially opened the exhibition)."
     ],
     "examples": [
      {
@@ -1389,7 +1389,7 @@
        "sekira-kira"
       ],
       "contrast": false,
-      "noOrder": false,
+      "noOrder": true,
       "kinds": [
        "similar",
        "clearly-wrong"
@@ -1915,7 +1915,7 @@
        "namakah"
       ],
       "contrast": true,
-      "noOrder": false,
+      "noOrder": true,
       "kinds": [
        "similar",
        "clearly-wrong"
@@ -1976,7 +1976,7 @@
       "distractors": [
        "Jemput",
        "Payah",
-       "Usah"
+       "Kata"
       ],
       "contrast": false,
       "noOrder": false,
@@ -2078,7 +2078,7 @@
       "distractors": [
        "Jemput",
        "Payah",
-       "Usah"
+       "Kata"
       ],
       "contrast": false,
       "noOrder": false,

@@ -1240,3 +1240,6 @@ openrussian-de	альфо́нс|noun	add	-	Gigolo	the usual German word, after t
 openrussian-de	альфо́нс|noun	label	Gigolo	abwertend	альфо́нс is disparaging (неодобр.); a labelled meaning never comes first (#855)
 openrussian-en	карати́ст|noun	replace	karate	karate practitioner (karateka)	the person, not the sport; plain English first, since few English speakers know karateka; anyone who does karate, not only fighters (#855)
 openrussian-de	мо|other	replace	Abkürzung z.B. für муниципальный оокруг	Abkürzung МО, z. B. für Московская область (Oblast Moskau), Министерство обороны (Verteidigungsministerium), муниципальное образование / муниципальный округ (Gemeinde, Stadtbezirk)	typo оокруг; z. B. with a space; the common expansions of МО come first, the original one is kept last (#855)
+openrussian-en	сто́ить|verb	replace	should be	be worth doing (сто́ит + infinitive)	the 2026-12-29 deck review: сто́ит + infinitive means "it is worth doing", not "should be"
+openrussian-en	жени́х|noun	replace	fiance	fiancé	the 2026-12-29 deck review: the accent of the English word
+openrussian-en	неве́ста|noun	replace	fiancee	fiancée	the 2026-12-29 deck review: the accent of the English word

@@ -1,0 +1,978 @@
+[
+	{
+		"id": "a2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Computer per principianti\nOgni martedì, 18.30–20.00, per sei settimane\nImpariamo a scrivere e-mail, a cercare informazioni su Internet e a fare videochiamate con la famiglia. Non serve avere un computer: usiamo quelli del centro.\nCosto: 50 euro",
+			"Primo soccorso per genitori\nSabato 7 marzo, 9.00–13.00, Centro civico di Ferrara\nCosa fare quando un bambino cade, si brucia o si fa male. Con una dottoressa dell'ospedale.\nGratis, ma ci sono solo 20 posti: prenotate presto!",
+			"Ceramica per principianti\nGiovedì sera, 19.00–21.00\nFacciamo con le mani tazze, piatti e piccoli vasi. Il materiale è compreso nel prezzo: 90 euro per otto lezioni. Portate vestiti vecchi.",
+			"Ceramica: laboratorio avanzato\nSolo per chi ha già fatto un corso di ceramica.\nGiovedì mattina, 10.00–12.00\nImpariamo a lavorare al tornio e a dipingere i pezzi. 120 euro per otto lezioni.",
+			"Cucito facile\nUna gonna da sistemare? Manca un bottone alla giacca? Impara a sistemare i tuoi vestiti da solo.\nLunedì, 17.00–19.00\nLe macchine da cucire le abbiamo noi.",
+			"Arabo per principianti\nMercoledì, 20.00–21.30, con l'insegnante Samira Haddad\nLe lettere, i numeri e le frasi più utili per viaggiare in Marocco, Tunisia o Egitto.\nLibro compreso, 70 euro per dieci lezioni.",
+			"Chitarra per adulti\nSabato pomeriggio, 15.00–16.30\nImpariamo insieme canzoni italiane famose. Non serve saper leggere la musica.\nOgni studente porta la sua chitarra. Gruppi di sei persone, 60 euro al mese."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0001-1",
+				"stem": "Daniela vuole fare con le sue mani una tazza per la mamma. Non ha mai fatto un corso così e la mattina lavora.",
+				"answer": 2,
+				"explanation": {
+					"en": "The beginners' ceramics course is on Thursday evening and makes cups (\"tazze\"). The advanced workshop is in the morning and only for people who have already done a course.",
+					"de": "Der Keramikkurs für Anfänger ist am Donnerstagabend, dort macht man Tassen („tazze“). Die Werkstatt für Fortgeschrittene ist vormittags und nur für Leute, die schon einen Kurs gemacht haben."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-2",
+				"stem": "Il nonno di Kevin non ha mai usato un computer, ma vorrebbe vedere e sentire i nipoti che abitano all'estero.",
+				"answer": 0,
+				"explanation": {
+					"en": "The course \"Computer per principianti\" teaches how to make video calls with the family (\"fare videochiamate con la famiglia\"), and the centre has the computers.",
+					"de": "Der Kurs „Computer per principianti“ zeigt, wie man Videoanrufe mit der Familie macht („fare videochiamate con la famiglia“), und die Computer stellt das Zentrum."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-3",
+				"stem": "L'anno prossimo Ilaria andrà in Marocco e vuole leggere i cartelli e dire qualche frase. È libera solo la sera tardi.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Arabic course for beginners is on Wednesday at 20.00 and teaches letters and useful phrases for travelling to Morocco.",
+					"de": "Der Arabischkurs für Anfänger ist am Mittwoch um 20.00 Uhr und lehrt Buchstaben und nützliche Sätze für eine Reise nach Marokko."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-4",
+				"stem": "Tommaso ha una figlia di due anni e vuole sapere cosa fare se lei si fa male. Non vuole spendere soldi.",
+				"answer": 1,
+				"explanation": {
+					"en": "The first-aid course for parents explains what to do when a child gets hurt, and it is free (\"Gratis\").",
+					"de": "Der Erste-Hilfe-Kurs für Eltern erklärt, was man tun muss, wenn sich ein Kind verletzt, und er ist kostenlos („Gratis“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-5",
+				"stem": "I jeans nuovi di Rosaria sono troppo lunghi. Lei vuole sistemarli da sola, ma non ha una macchina da cucire.",
+				"answer": 4,
+				"explanation": {
+					"en": "\"Cucito facile\" teaches how to fix your own clothes, and the course has the sewing machines (\"le macchine da cucire le abbiamo noi\").",
+					"de": "„Cucito facile“ zeigt, wie man die eigene Kleidung repariert, und der Kurs hat die Nähmaschinen („le macchine da cucire le abbiamo noi“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Trieste, zona stazione\nMonolocale arredato di 30 m², terzo piano senza ascensore. 480 euro al mese, spese comprese. Libero dal 1° febbraio.\nNon si accettano animali. Tel. 347 221 0954",
+			"Bilocale vicino all'università\nSecondo piano con ascensore, una camera da letto e un balcone grande. 620 euro più spese. Ideale per una coppia. Animali piccoli accettati. Libero da subito, senza mobili.",
+			"Affittasi posto auto\nGarage sotto il palazzo di via Carducci 12. 70 euro al mese. Si entra 24 ore su 24 con il telecomando. Contratto minimo di sei mesi.",
+			"Appartamento per l'estate a Grado\nA 200 metri dalla spiaggia, quattro letti, aria condizionata. Si affitta solo a luglio e ad agosto, 700 euro a settimana. Scrivere a casamare.grado@email.it",
+			"Cerco una persona per dividere con me un trilocale a Opicina, a quindici minuti di autobus dal centro. Camera grande, 350 euro. Lavoro in ospedale, non fumo e cerco una persona tranquilla. Erjon",
+			"Trilocale a Muggia con piccolo giardino\nPiano terra, due camere da letto, cucina grande. 750 euro al mese. Comodo per famiglie: scuola e supermercato a cinque minuti a piedi.",
+			"Camera in famiglia per studenti stranieri\nColazione e cena comprese, 520 euro al mese. La famiglia Zanetti abita in centro e parla con voi in italiano ogni giorno: perfetto per imparare la lingua!"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0002-1",
+				"stem": "Nicoletta e suo marito hanno due bambini piccoli. Cercano una casa con due camere da letto e un posto fuori dove i figli possono giocare.",
+				"answer": 5,
+				"explanation": {
+					"en": "The flat in Muggia has two bedrooms and a small garden (\"piccolo giardino\"). The flat near the university has only one bedroom and a balcony.",
+					"de": "Die Wohnung in Muggia hat zwei Schlafzimmer und einen kleinen Garten („piccolo giardino“). Die Wohnung bei der Uni hat nur ein Schlafzimmer und einen Balkon."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-2",
+				"stem": "A febbraio Luca comincia un lavoro a Trieste. Vuole vivere da solo, non ha mobili e viaggia spesso in treno.",
+				"answer": 0,
+				"explanation": {
+					"en": "The studio near the station is furnished (\"arredato\") and free from 1 February. The flat near the university has no furniture.",
+					"de": "Die Einzimmerwohnung am Bahnhof ist möbliert („arredato“) und ab dem 1. Februar frei. Die Wohnung bei der Uni hat keine Möbel."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-3",
+				"stem": "Mei Lin è appena arrivata in Italia per studiare. Non sa cucinare e vuole parlare italiano anche a casa.",
+				"answer": 6,
+				"explanation": {
+					"en": "The room with the Zanetti family includes breakfast and dinner, and the family speaks Italian with the students every day.",
+					"de": "Das Zimmer bei Familie Zanetti hat Frühstück und Abendessen inklusive, und die Familie spricht jeden Tag Italienisch mit den Studenten."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-4",
+				"stem": "Gianni ha comprato una macchina nuova e non sa dove lasciarla di notte.",
+				"answer": 2,
+				"explanation": {
+					"en": "The ad \"Affittasi posto auto\" offers a parking space in a garage, open 24 hours a day.",
+					"de": "Die Anzeige „Affittasi posto auto“ bietet einen Stellplatz in einer Garage an, rund um die Uhr zugänglich."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-5",
+				"stem": "Rania e il suo ragazzo hanno un piccolo cane. Vogliono abitare insieme vicino all'università, dove lei studia.",
+				"answer": 1,
+				"explanation": {
+					"en": "The flat near the university is ideal for a couple and accepts small animals (\"Animali piccoli accettati\"). The studio at the station does not accept animals.",
+					"de": "Die Wohnung bei der Uni ist ideal für ein Paar und erlaubt kleine Tiere („Animali piccoli accettati“). Die Einzimmerwohnung am Bahnhof nimmt keine Tiere."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Vendo pianoforte verticale, marrone, usato ma in buono stato. 600 euro. Dovete venire a prenderlo voi: è al terzo piano senza ascensore! Ostuni, chiamare dopo le 19. Andrea",
+			"Vendo tenda da campeggio per quattro persone, usata solo due volte, facile da montare. 80 euro. Regalo anche due sacchi a pelo. Si può vedere a Brindisi il sabato.",
+			"Vendo macchina fotografica Canon con borsa e caricabatterie. Funziona benissimo, ma è un po' vecchia: l'ho comprata nel 2015. 150 euro, non tratto. Scrivete a Lorena.",
+			"Regalo tastiera elettronica per bambini: suona ancora, ma due tasti non funzionano. Perfetta per giocare. Solo ritiro a mano a Brindisi, zona Casale.",
+			"Vendo passeggino blu e seggiolino per la macchina, per bambini fino a 3 anni. Usati per un solo figlio e puliti. Tutto 90 euro, si vendono anche separati.",
+			"Vendo acquario da 60 litri con luce e filtro, senza pesci. 40 euro. Ho cambiato casa e non ho più spazio. Mesagne, telefonare la mattina al 338 470 1166.",
+			"Vendo macchina da cucire elettrica, quasi nuova, con istruzioni in italiano e in inglese. 110 euro. Se volete, vi faccio vedere come funziona. Francavilla Fontana."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0003-1",
+				"stem": "Paola suona da molti anni e vuole uno strumento vero per la casa nuova. Suo fratello ha un furgone e può aiutarla a portarlo.",
+				"answer": 0,
+				"explanation": {
+					"en": "The upright piano is a real instrument, but buyers must collect it themselves, so the brother's van helps. The keyboard is a broken toy for children.",
+					"de": "Das Klavier ist ein richtiges Instrument, aber man muss es selbst abholen, deshalb hilft der Transporter des Bruders. Das Keyboard ist ein kaputtes Kinderspielzeug."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-2",
+				"stem": "Ad agosto Hamid, sua moglie e i loro due figli vogliono dormire all'aperto in montagna.",
+				"answer": 1,
+				"explanation": {
+					"en": "The tent is for four people (\"per quattro persone\"), so it is right for a family of four sleeping outdoors.",
+					"de": "Das Zelt ist für vier Personen („per quattro persone“), also passend für eine vierköpfige Familie, die draußen schläft."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-3",
+				"stem": "Sabina aspetta un bambino e cerca cose usate per portarlo in giro a piedi e in macchina.",
+				"answer": 4,
+				"explanation": {
+					"en": "The ad offers a pushchair (\"passeggino\") and a car seat (\"seggiolino per la macchina\") for children up to 3.",
+					"de": "Die Anzeige bietet einen Kinderwagen („passeggino“) und einen Autositz („seggiolino per la macchina“) für Kinder bis 3 Jahre."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-4",
+				"stem": "Il figlio di Marco vuole tenere dei pesci rossi in camera. Marco ha già comprato i pesci.",
+				"answer": 5,
+				"explanation": {
+					"en": "The aquarium has a light and a filter but no fish (\"senza pesci\"), which is fine because Marco already has them.",
+					"de": "Das Aquarium hat Licht und Filter, aber keine Fische („senza pesci“); das passt, weil Marco sie schon hat."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-5",
+				"stem": "Jasmine non vuole spendere niente: cerca un piccolo strumento per far giocare il suo bambino di tre anni.",
+				"answer": 3,
+				"explanation": {
+					"en": "The children's keyboard is given away for free (\"Regalo\") and is \"perfetta per giocare\". The piano costs 600 euros.",
+					"de": "Das Kinderkeyboard wird verschenkt („Regalo“) und ist „perfetta per giocare“. Das Klavier kostet 600 Euro."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Trattoria Il Carro\nCucina piemontese: carne e pasta fatta in casa. A pranzo, dal lunedì al sabato, menù del giorno a 14 euro con primo, secondo, acqua e caffè. Chiuso la domenica.",
+			"Sapori del Perù\nPiatti di pesce e di pollo come a Lima, preparati dalla cuoca Rosa Quispe. Aperto solo la sera, dalle 19 alle 23. Il giovedì musica andina dal vivo.",
+			"Pizzeria Due Forni\nPizze anche senza glutine, cotte in un forno separato. Consegna a domicilio gratis in tutta Torino, tutte le sere dalle 18.30 alle 22.30. Ordini al telefono o sul sito.",
+			"Pizzeria La Lanterna\nPizza al taglio da portare via, a pranzo dalle 11 alle 15. Anche pizze senza glutine, ma solo su ordinazione il giorno prima. Non facciamo consegne a casa.",
+			"Osteria Verdecampo\nCucina vegana: niente carne, niente pesce, niente latte e niente uova. Aperta a pranzo e a cena tutti i giorni, anche la domenica. Meglio prenotare.",
+			"Bistrot del Giardino\nColazioni e brunch dalle 8 alle 14. Tavoli all'aperto sotto gli alberi. Il sabato e la domenica c'è un angolo con giochi per i bambini. Chiuso il lunedì.",
+			"Ristorante Le Colline\nSala grande fino a 80 persone per cene con i colleghi, feste di laurea e pranzi di famiglia. Menù da scegliere insieme. Parcheggio privato e gratuito."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0004-1",
+				"stem": "Ottavia non può mangiare glutine. Stasera è stanca e vuole mangiare una pizza sul divano di casa.",
+				"answer": 2,
+				"explanation": {
+					"en": "Pizzeria Due Forni makes gluten-free pizza and delivers it home in the evening. La Lanterna does not deliver and is open only at lunchtime.",
+					"de": "Die Pizzeria Due Forni macht glutenfreie Pizza und liefert sie abends nach Hause. La Lanterna liefert nicht und hat nur mittags offen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-2",
+				"stem": "Domenica Fabio invita a cena una collega che non mangia carne, pesce, formaggi e uova.",
+				"answer": 4,
+				"explanation": {
+					"en": "Osteria Verdecampo is vegan (no meat, fish, milk or eggs) and is open for dinner on Sundays too (\"anche la domenica\").",
+					"de": "Die Osteria Verdecampo ist vegan (kein Fleisch, Fisch, keine Milch, keine Eier) und hat auch sonntags abends offen („anche la domenica“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-3",
+				"stem": "Giovedì Joel vuole mangiare un piatto del suo paese, il Perù, e ascoltare musica dal vivo. Finisce di lavorare alle 20.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sapori del Perù\" serves Peruvian food in the evening until 23, and on Thursdays there is live music (\"Il giovedì musica andina dal vivo\").",
+					"de": "„Sapori del Perù“ serviert abends bis 23 Uhr peruanisches Essen, und donnerstags gibt es Livemusik („Il giovedì musica andina dal vivo“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-4",
+				"stem": "Il martedì Sergio ha un'ora di pausa a mezzogiorno. Vuole un pranzo completo, con il caffè, a poco prezzo.",
+				"answer": 0,
+				"explanation": {
+					"en": "Trattoria Il Carro has a lunch menu from Monday to Saturday for 14 euros with two courses, water and coffee. La Lanterna only sells pizza slices to take away.",
+					"de": "Die Trattoria Il Carro hat von Montag bis Samstag ein Mittagsmenü für 14 Euro mit zwei Gängen, Wasser und Kaffee. La Lanterna verkauft nur Pizzastücke zum Mitnehmen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-5",
+				"stem": "Ludovica deve organizzare una cena per i 50 colleghi del suo ufficio.",
+				"answer": 6,
+				"explanation": {
+					"en": "Ristorante Le Colline has a big room for up to 80 people, for example for dinners with colleagues (\"cene con i colleghi\").",
+					"de": "Das Ristorante Le Colline hat einen großen Saal für bis zu 80 Personen, zum Beispiel für Abendessen mit Kollegen („cene con i colleghi“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Circolo degli scacchi di Perugia\nOgni venerdì dalle 21 a mezzanotte, nella sala dietro il bar Centrale. Giocatori di tutti i livelli, anche principianti. Il primo venerdì del mese c'è un piccolo torneo. 20 euro all'anno.",
+			"Gruppo di cammino \"Passo dopo passo\"\nPasseggiate facili di un'ora nel parco, il martedì e il giovedì alle 9. Per persone con più di 60 anni. Organizza il Comune: è gratis e non serve iscriversi.",
+			"Ciclisti della domenica\nGiri in bici di 50–80 km sulle colline umbre. Partenza alle 7.30 da piazza Italia. Servono una bici da corsa e il casco. Solo per chi è già allenato.",
+			"Amici delle stelle\nOgni lunedì sera, 21.00–23.00, sul terrazzo del centro civico di via Pellas guardiamo il cielo con i nostri telescopi e impariamo i nomi delle stelle e dei pianeti. Se ci sono nuvole, facciamo lezione in sala. 25 euro all'anno.",
+			"Orti di quartiere in via Pinturicchio\nAbbiamo dieci piccoli orti per chi vuole far crescere la sua verdura. 30 euro all'anno, acqua compresa. Gli attrezzi sono di tutti. Chiamate Gualtiero al 333 908 1270.",
+			"Club dei giochi da tavolo\nOgni sabato dalle 15 alle 19 nella biblioteca di San Sisto. Più di 200 giochi per famiglie e ragazzi dai 10 anni in su. Si entra gratis.",
+			"Club di fotografia Obiettivo\nUna domenica al mese usciamo insieme a fare foto in città e in campagna. Il mercoledì sera guardiamo e commentiamo le foto. 40 euro all'anno. Serve una macchina fotografica."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0005-1",
+				"stem": "Viorica vuole imparare a riconoscere le stelle e i pianeti. Il lunedì sera è libera.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Amici delle stelle\" meets on Monday evenings to look at the sky and learn the names of the stars and planets.",
+					"de": "„Amici delle stelle“ trifft sich montagabends, um den Himmel zu beobachten und die Namen der Sterne und Planeten zu lernen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-2",
+				"stem": "Kofi abita in un appartamento senza balcone, ma vorrebbe mangiare pomodori e insalata che ha fatto crescere lui.",
+				"answer": 4,
+				"explanation": {
+					"en": "The neighbourhood gardens (\"orti\") are for people who want to grow their own vegetables.",
+					"de": "Die Gemeinschaftsgärten („orti“) sind für Leute, die ihr eigenes Gemüse anbauen wollen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-3",
+				"stem": "Il nonno di Elisa ha 72 anni e il medico gli ha detto di muoversi un po' ogni settimana, senza fare troppa fatica.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Passo dopo passo\" offers easy one-hour walks for people over 60. The cycling group is only for people who are already fit.",
+					"de": "„Passo dopo passo“ bietet leichte einstündige Spaziergänge für Menschen über 60. Die Radgruppe ist nur für Leute, die schon trainiert sind."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-4",
+				"stem": "Il sabato pomeriggio Cristina vuole stare con suo figlio di 12 anni, lontano dagli schermi e senza spendere.",
+				"answer": 5,
+				"explanation": {
+					"en": "The board-game club meets on Saturday afternoons, is for families and children from 10, and entry is free (\"Si entra gratis\").",
+					"de": "Der Brettspielclub trifft sich samstagnachmittags, ist für Familien und Kinder ab 10 Jahren, und der Eintritt ist frei („Si entra gratis“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-5",
+				"stem": "Rocco gioca a scacchi solo sul computer e vorrebbe giocare con persone vere. Lavora tutti i giorni fino alle 19, anche il sabato.",
+				"answer": 0,
+				"explanation": {
+					"en": "The chess club meets on Friday from 21 to midnight, after Rocco's work, and welcomes players of all levels.",
+					"de": "Der Schachclub trifft sich freitags von 21 Uhr bis Mitternacht, nach Roccos Arbeit, und nimmt Spieler aller Niveaus auf."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ambulatorio veterinario Zampa Felice\nDott.ssa Chiara Riva\nVisite per cani e gatti dal lunedì al venerdì, 15–19. Il sabato mattina solo per urgenze. Vaccini su appuntamento.",
+			"Dott. Omar Kassem, veterinario\nCuro conigli, uccellini, tartarughe e altri piccoli animali (non cani e gatti). Martedì e giovedì, 9–13. Si prenota per telefono: 035 412 7789.",
+			"Studio di fisioterapia Movimento\nMal di schiena? Problemi al ginocchio dopo lo sport? Esercizi con un fisioterapista esperto, anche il sabato. Prima visita 40 euro. Parcheggio davanti allo studio.",
+			"Laboratorio analisi San Marco\nPrelievi del sangue senza prenotazione, dal lunedì al sabato dalle 7.00 alle 9.30. Venite senza fare colazione. I risultati si leggono su Internet dopo due giorni.",
+			"Dott.ssa Teresa Lombardi, medico della pelle\nControlli della pelle dopo l'estate, problemi di capelli e unghie. Riceve solo su appuntamento il mercoledì pomeriggio, in via Tasso 15.",
+			"Guardia medica di Bergamo\nQuando il tuo medico è chiuso: di notte dalle 20 alle 8, il sabato e la domenica tutto il giorno. Telefono 035 999 111. La visita è gratis.",
+			"Centro Orecchio Sano\nNon senti bene la televisione o il telefono? Facciamo un test gratis in 20 minuti, senza appuntamento. Aperto dal lunedì al venerdì, 9.00–12.30."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0006-1",
+				"stem": "Il medico ha detto a Bruno di fare esercizi per il ginocchio con un esperto. Bruno lavora dal lunedì al venerdì.",
+				"answer": 2,
+				"explanation": {
+					"en": "The physiotherapy studio helps with knee problems through exercises with an expert, and it is open on Saturdays too.",
+					"de": "Die Physiotherapiepraxis hilft bei Knieproblemen mit Übungen mit einem Fachmann und hat auch samstags offen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-2",
+				"stem": "Il medico ha chiesto a Ines di fare un esame del sangue. Ines non vuole telefonare per prenotare e comincia a lavorare alle 10.",
+				"answer": 3,
+				"explanation": {
+					"en": "The San Marco laboratory takes blood without an appointment (\"senza prenotazione\") from 7.00 to 9.30, before Ines starts work.",
+					"de": "Das Labor San Marco nimmt ohne Termin („senza prenotazione“) Blut ab, von 7.00 bis 9.30 Uhr, bevor Ines zur Arbeit muss."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-3",
+				"stem": "Il coniglio di Lorenzo non mangia da ieri. Oggi è giovedì mattina.",
+				"answer": 1,
+				"explanation": {
+					"en": "Dr Kassem treats rabbits (\"conigli\") on Thursday mornings. The other vet treats only dogs and cats, in the afternoon.",
+					"de": "Dr. Kassem behandelt Kaninchen („conigli“) am Donnerstagvormittag. Die andere Tierärztin behandelt nur Hunde und Katzen, nachmittags."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-4",
+				"stem": "È domenica pomeriggio, la figlia di Grazia ha la febbre alta e il loro medico non lavora.",
+				"answer": 5,
+				"explanation": {
+					"en": "The \"guardia medica\" is there when your own doctor is closed, all day on Saturday and Sunday.",
+					"de": "Die „guardia medica“ ist da, wenn der eigene Arzt geschlossen hat, samstags und sonntags den ganzen Tag."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-5",
+				"stem": "Da qualche mese il nonno di Arben mette la televisione sempre molto alta.",
+				"answer": 6,
+				"explanation": {
+					"en": "Centro Orecchio Sano is for people who cannot hear the TV well (\"Non senti bene la televisione\") and offers a free hearing test.",
+					"de": "Das Centro Orecchio Sano ist für Leute, die den Fernseher schlecht hören („Non senti bene la televisione“), und bietet einen kostenlosen Hörtest."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"In barca alle Isole Egadi\nPartenza da Trapani alle 9, ritorno alle 18. Pranzo di pesce sulla barca e due fermate per fare il bagno. 75 euro, bambini sotto i 10 anni gratis.",
+			"Sull'Etna in jeep\nMezza giornata, partenza alle 14 da Catania. Saliamo in jeep fino a 2000 metri e facciamo solo una breve passeggiata. Portate una giacca: in alto fa freddo!",
+			"Escursione sull'Etna a piedi\nGiornata intera: sei ore di cammino fino a 2900 metri. Solo per persone allenate, dai 16 anni in su. Guida in italiano e in inglese. Partenza alle 7.",
+			"Palermo di sera\nPasseggiata nel centro storico e cena con cibo di strada in quattro posti diversi. Venerdì e sabato, dalle 20 alle 23. 35 euro, bevande comprese.",
+			"Le saline in bicicletta\nGita in bici elettrica tra Trapani e Marsala: 25 km in pianura, con fermata ai mulini a vento. Noleggio della bici e casco compresi. Martedì e giovedì mattina.",
+			"Siracusa e Ortigia in un giorno\nPullman da Catania alle 8. Visita del teatro greco e del centro storico con una guida. Pranzo libero, ritorno alle 19. 45 euro a persona.",
+			"Cucina in campagna\nUna mattina in una masseria vicino a Ragusa: prepariamo insieme la pasta fresca e i cannoli, poi pranziamo con la famiglia del contadino. Trasporto da Ragusa compreso."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0007-1",
+				"stem": "Valentina vuole vedere il vulcano da vicino con i suoi genitori anziani, che non possono camminare a lungo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The jeep trip goes up the Etna by car and has only a short walk (\"una breve passeggiata\"). The other Etna trip is six hours on foot.",
+					"de": "Die Jeeptour fährt mit dem Auto auf den Ätna, mit nur einem kurzen Spaziergang („una breve passeggiata“). Die andere Ätnatour dauert sechs Stunden zu Fuß."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-2",
+				"stem": "Marius vuole fare una gita in bicicletta, ma non ha una bici e non è molto sportivo.",
+				"answer": 4,
+				"explanation": {
+					"en": "The salt-pan trip is on flat ground (\"in pianura\") with electric bikes, and the bike hire is included.",
+					"de": "Die Tour zu den Salinen ist flach („in pianura“) und mit E-Bikes, und das Leihrad ist inklusive."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-3",
+				"stem": "Gaia e Diego arrivano a Palermo venerdì pomeriggio e la sera vogliono assaggiare le specialità della città.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Palermo di sera\" is on Friday and Saturday evenings and includes a dinner of street food in four places.",
+					"de": "„Palermo di sera“ findet freitags und samstags abends statt, mit einem Abendessen aus Streetfood an vier Orten."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-4",
+				"stem": "La famiglia Ruggiero, con due figli di 6 e 8 anni, vuole passare una giornata al mare senza spendere troppo per i bambini.",
+				"answer": 0,
+				"explanation": {
+					"en": "On the boat trip children under 10 travel free (\"bambini sotto i 10 anni gratis\"), and there are two stops for swimming.",
+					"de": "Bei der Bootsfahrt fahren Kinder unter 10 Jahren kostenlos mit („bambini sotto i 10 anni gratis“), und es gibt zwei Badestopps."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-5",
+				"stem": "Akiko ama la storia antica e vuole visitare una città vicino a Catania, ma non ha la macchina.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Syracuse trip leaves Catania by coach and visits the Greek theatre with a guide.",
+					"de": "Der Ausflug nach Syrakus fährt mit dem Bus ab Catania und besucht mit einem Führer das griechische Theater."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ferramenta Bortolin\nViti, colori per le pareti e piccoli attrezzi per la casa. Facciamo copie delle chiavi in cinque minuti. Dal lunedì al sabato, 8.30–12.30 e 15.00–19.00.",
+			"Ottica Visus\nOcchiali da vista e da sole, lenti a contatto. Per tutto il mese di ottobre il controllo della vista è gratis. Chiuso il lunedì mattina.",
+			"Negozio dell'usato Seconda Vita\nVestiti, libri, piatti e piccoli mobili a prezzi bassi. Portateci le cose che non usate più: le vendiamo noi e vi diamo la metà del prezzo.",
+			"Erboristeria Camomilla\nTisane, miele, creme e saponi naturali. Vi diamo consigli per dormire meglio e per il mal di gola. Aperto anche la domenica mattina.",
+			"Alimentari dal mondo da Aziz\nSpezie, riso basmati, farina di ceci e tanti prodotti dal Marocco, dall'India e dal Senegal. Aperto tutti i giorni dalle 9 alle 22.",
+			"Cartoleria Arcobaleno\nQuaderni, penne e zaini per la scuola. Fotocopie e stampe anche dalla chiavetta USB o dall'email. Dal 1° al 15 settembre sconto del 20% su tutti gli zaini.",
+			"Sport Outlet Verona\nScarpe e vestiti per correre, nuotare e andare in montagna, anche per bambini. Saldi fino al 28 febbraio: tutto al 30% in meno."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0008-1",
+				"stem": "Federico ha una sola chiave di casa e ne vuole una anche per sua sorella, che abita con lui.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Bortolin hardware shop makes copies of keys (\"copie delle chiavi\") in five minutes.",
+					"de": "Die Eisenwarenhandlung Bortolin macht Schlüsselkopien („copie delle chiavi“) in fünf Minuten."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-2",
+				"stem": "Nell'armadio di Luana ci sono molti vestiti che non mette più. Lei vuole guadagnare qualche soldo.",
+				"answer": 2,
+				"explanation": {
+					"en": "Seconda Vita sells the things you no longer use and gives you half the price (\"la metà del prezzo\").",
+					"de": "Seconda Vita verkauft Sachen, die man nicht mehr braucht, und gibt einem die Hälfte des Preises („la metà del prezzo“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-3",
+				"stem": "Stasera alle 21 Ravi vuole cucinare un piatto indiano, ma in casa non ha le spezie.",
+				"answer": 4,
+				"explanation": {
+					"en": "Aziz's shop sells spices and products from India and is open every day until 22.",
+					"de": "Der Laden von Aziz verkauft Gewürze und Produkte aus Indien und hat jeden Tag bis 22 Uhr offen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-4",
+				"stem": "Il 10 settembre Simona deve stampare dei documenti che ha sul computer e comprare uno zaino per suo figlio.",
+				"answer": 5,
+				"explanation": {
+					"en": "The stationery shop prints from a USB stick or e-mail and has a 20% discount on school bags until 15 September.",
+					"de": "Das Schreibwarengeschäft druckt vom USB-Stick oder aus der E-Mail und gibt bis zum 15. September 20 % Rabatt auf Schulranzen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-5",
+				"stem": "A ottobre Edoardo non riesce più a leggere bene il giornale. Non vuole pagare per un controllo.",
+				"answer": 1,
+				"explanation": {
+					"en": "Ottica Visus offers a free eye test (\"il controllo della vista è gratis\") all through October.",
+					"de": "Ottica Visus bietet den ganzen Oktober einen kostenlosen Sehtest an („il controllo della vista è gratis“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cercasi studente per volantini\nPortare pubblicità nelle cassette della posta del quartiere Arcella, il sabato mattina per 4 ore. 10 euro all'ora. Serve una bicicletta.",
+			"Lezioni private di matematica\nFamiglia cerca uno studente universitario bravo in matematica per aiutare il figlio di 15 anni. Due pomeriggi alla settimana, a casa nostra, vicino al Prato della Valle.",
+			"Hostess e steward per la fiera\nTre giorni, dal 12 al 14 marzo, 9–18. Accogliere i visitatori e dare informazioni. È necessario parlare bene inglese e tedesco. 90 euro al giorno.",
+			"Dog sitter cercasi\nSignora anziana cerca una persona per portare fuori il suo cane due volte al giorno, alle 7 e alle 19. Abito in centro, in via Roma.",
+			"Aiuto in magazzino\nNegozio online cerca studenti per preparare i pacchi. Dal lunedì al venerdì, dalle 6 alle 9 di mattina. Contratto di tre mesi, si può cominciare subito.",
+			"Traduzioni dal cinese\nPiccola agenzia di viaggi cerca uno studente di madrelingua cinese per tradurre testi brevi in italiano. Si lavora da casa, quando si vuole. Pagamento per ogni pagina.",
+			"Studenti al museo\nIl Museo civico cerca studenti per accogliere i visitatori e vendere i biglietti la domenica, 10–18. 9 euro all'ora. Domanda online entro il 30 ottobre."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0009-1",
+				"stem": "Carolina parla bene inglese e tedesco. A metà marzo non ha lezioni per tre giorni e vuole guadagnare molto in poco tempo.",
+				"answer": 2,
+				"explanation": {
+					"en": "The trade-fair job lasts three days in mid-March (12–14), needs good English and German and pays 90 euros a day.",
+					"de": "Der Messejob dauert drei Tage Mitte März (12.–14.), verlangt gutes Englisch und Deutsch und zahlt 90 Euro am Tag."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-2",
+				"stem": "Juan ama gli animali e abita a cinque minuti dal centro. Ha lezione dalle 9 alle 17.",
+				"answer": 3,
+				"explanation": {
+					"en": "The dog-sitting job is at 7 and 19, before and after Juan's lessons, and the lady lives in the centre.",
+					"de": "Der Hundesitter-Job ist um 7 und um 19 Uhr, vor und nach Juans Unterricht, und die Dame wohnt im Zentrum."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-3",
+				"stem": "Li Wei è cinese e studia a Padova. Vuole lavorare dal suo computer, quando ha tempo.",
+				"answer": 5,
+				"explanation": {
+					"en": "The translation job needs a native Chinese speaker and can be done from home, whenever you want (\"quando si vuole\").",
+					"de": "Der Übersetzungsjob sucht einen chinesischen Muttersprachler und man arbeitet von zu Hause, wann man will („quando si vuole“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-4",
+				"stem": "Matilde vuole lavorare solo la mattina presto, dal lunedì al venerdì, prima delle lezioni, che cominciano alle 10.",
+				"answer": 4,
+				"explanation": {
+					"en": "The warehouse job is from Monday to Friday from 6 to 9 in the morning, so it ends before 10. The dog-sitting job is every day and also at 19.",
+					"de": "Der Lagerjob ist von Montag bis Freitag von 6 bis 9 Uhr morgens, also vor 10 Uhr zu Ende. Der Hundesitter-Job ist jeden Tag und auch um 19 Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-5",
+				"stem": "Nikola studia fisica ed è bravissimo con i numeri. Molti pomeriggi è libero.",
+				"answer": 1,
+				"explanation": {
+					"en": "The family looks for a university student who is good at maths (\"bravo in matematica\") for two afternoons a week.",
+					"de": "Die Familie sucht einen Studenten, der gut in Mathe ist („bravo in matematica“), für zwei Nachmittage pro Woche."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Sagra del pane a Villasalto\nSabato 16 e domenica 17 maggio. Pane e dolci fatti nei forni del paese, musica sarda la sera. Ingresso libero. Autobus speciale da Cagliari ogni ora.",
+			"Fiera del libro usato\nPiazza Garibaldi, domenica 17 maggio, 9–19. Libri a 1, 2 o 3 euro. Potete portare anche i vostri vecchi libri e cambiarli con altri.",
+			"Concerto all'alba\nDomenica 17 maggio alle 5.30 sulla spiaggia del Poetto: musica classica davanti al mare, mentre arriva la luce del giorno. Gratis. Portate un asciugamano per sedervi.",
+			"Corsa colorata per famiglie\nSabato 16 maggio alle 10, 3 km nel parco di Monte Urpinu. Non è una gara: si cammina o si corre e ogni chilometro vi tirano addosso colori in polvere. 8 euro, bambini gratis.",
+			"Festa del Giappone al Castello\nSabato 16 maggio, 17–22: tè, origami e cucina giapponese con l'associazione Sakura. Si parla giapponese e italiano. Ingresso 5 euro.",
+			"Serata di tango sul lungomare\nVenerdì 15 maggio, dalle 21 all'una. Alle 20 lezione per principianti, anche senza partner. Ingresso 10 euro con una bibita.",
+			"Festa dello sport in piazza\nDomenica 17 maggio, 10–18. Le società sportive della città presentano i loro corsi: potete provare gratis basket, judo, scherma e pallavolo. Per ragazzi dai 6 ai 16 anni."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0010-1",
+				"stem": "Kenji è giapponese e abita a Cagliari da un anno. Sabato pomeriggio vuole conoscere altre persone del suo paese.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Japan festival is on Saturday from 17 to 22, with the Japanese association Sakura: \"Si parla giapponese e italiano\".",
+					"de": "Das Japanfest ist am Samstag von 17 bis 22 Uhr, mit dem japanischen Verein Sakura: „Si parla giapponese e italiano“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-2",
+				"stem": "Arianna si alza sempre molto presto. Domenica vuole ascoltare musica in riva al mare prima di colazione.",
+				"answer": 2,
+				"explanation": {
+					"en": "The dawn concert is on Sunday at 5.30 on the beach (\"sulla spiaggia del Poetto\").",
+					"de": "Das Konzert bei Sonnenaufgang ist am Sonntag um 5.30 Uhr am Strand („sulla spiaggia del Poetto“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-3",
+				"stem": "Il figlio di Dario ha 10 anni e non sa quale sport scegliere: vuole provarne alcuni prima di iscriversi a un corso.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the sports festival children from 6 to 16 can try several sports for free before choosing a course.",
+					"de": "Beim Sportfest können Kinder von 6 bis 16 Jahren mehrere Sportarten kostenlos ausprobieren, bevor sie einen Kurs wählen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-4",
+				"stem": "Emanuela e Pietro non hanno la macchina, ma domenica vogliono uscire dalla città e assaggiare cose tipiche.",
+				"answer": 0,
+				"explanation": {
+					"en": "The bread festival in Villasalto is outside Cagliari, has local bread and sweets, and a special bus runs from Cagliari every hour.",
+					"de": "Das Brotfest in Villasalto ist außerhalb von Cagliari, bietet Brot und Süßes aus dem Ort, und ein Sonderbus fährt stündlich ab Cagliari."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-5",
+				"stem": "Sabato mattina la famiglia Contu vuole fare qualcosa di allegro all'aperto con i bambini, ma non una vera gara.",
+				"answer": 3,
+				"explanation": {
+					"en": "The colour run is on Saturday at 10 in a park, for families, and it is \"non è una gara\" (not a race).",
+					"de": "Der Farbenlauf ist am Samstag um 10 Uhr in einem Park, für Familien, und „non è una gara“ (kein Wettkampf)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Babysitter inglese\nMi chiamo Holly, sono di Manchester e studio all'università di Ancona. Leggo storie e gioco in inglese con bambini dai 3 anni, solo la sera dopo le 20.",
+			"Ludoteca Il Trenino\nGiochi, libri e laboratori per bambini dai 3 ai 10 anni. I genitori restano nella ludoteca con i figli. Dal martedì al sabato, 16–19. 3 euro all'ingresso.",
+			"Campo estivo in fattoria\nDal 22 giugno al 31 luglio, dalle 8 alle 16, per bambini dai 7 ai 12 anni. Animali, orto e giochi all'aperto. Pranzo compreso. Pulmino da Ancona centro.",
+			"Prescuola nelle scuole primarie del Comune\nPer gli alunni con genitori che lavorano: i bambini possono arrivare alle 7.30 e giocare con un educatore fino all'inizio delle lezioni, alle 8.30. 25 euro al mese.",
+			"Mamma di giorno\nMi chiamo Halima, ho due figli e accolgo a casa mia al massimo 4 bambini da 1 a 3 anni, dal lunedì al venerdì, 8–14. Casa con giardino, quartiere Pinocchio.",
+			"Nonni a ore\nI pensionati della nostra associazione vanno a prendere i vostri figli a scuola e li accompagnano a casa, in palestra o a lezione di musica. Gratis, solo per famiglie del quartiere Adriatico.",
+			"Aiuto di notte con i neonati\nSono Lucia, infermiera con molta esperienza. Vengo a casa vostra la notte per aiutare le famiglie con bambini dei primi mesi, così i genitori possono dormire. Prezzi al telefono."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0011-1",
+				"stem": "Martina ricomincia a lavorare la mattina. Suo figlio ha 14 mesi e lei preferisce un piccolo gruppo a un grande asilo nido.",
+				"answer": 4,
+				"explanation": {
+					"en": "Halima looks after at most 4 children from 1 to 3 years in the morning (8–14), from Monday to Friday.",
+					"de": "Halima betreut höchstens 4 Kinder von 1 bis 3 Jahren vormittags (8–14 Uhr), von Montag bis Freitag."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-2",
+				"stem": "A luglio Fausto e sua moglie lavorano tutto il giorno. La loro figlia di 9 anni ama le mucche e le galline.",
+				"answer": 2,
+				"explanation": {
+					"en": "The farm summer camp runs in July from 8 to 16 for children from 7 to 12, with animals.",
+					"de": "Das Sommercamp auf dem Bauernhof läuft im Juli von 8 bis 16 Uhr für Kinder von 7 bis 12 Jahren, mit Tieren."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-3",
+				"stem": "La piccola Sofia ha due mesi e la notte non dorme. I suoi genitori sono stanchissimi e cercano aiuto.",
+				"answer": 6,
+				"explanation": {
+					"en": "Lucia, a nurse, comes at night to help families with babies in their first months, so the parents can sleep.",
+					"de": "Lucia, eine Krankenschwester, kommt nachts und hilft Familien mit Babys in den ersten Monaten, damit die Eltern schlafen können."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-4",
+				"stem": "Il lavoro di Ewa comincia alle 7.45, ma la scuola elementare di suo figlio apre solo alle 8.30.",
+				"answer": 3,
+				"explanation": {
+					"en": "The before-school service in the town's primary schools lets children arrive at 7.30, before lessons start at 8.30.",
+					"de": "Die Frühbetreuung an den Grundschulen der Stadt lässt die Kinder ab 7.30 Uhr kommen, vor Unterrichtsbeginn um 8.30 Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-5",
+				"stem": "Rashid abita nel quartiere Adriatico ed esce dal lavoro alle 18. Tre volte alla settimana sua figlia deve andare in palestra alle 17, dopo la scuola.",
+				"answer": 5,
+				"explanation": {
+					"en": "\"Nonni a ore\" takes children from school to the gym (\"in palestra\") for free, for families in the Adriatico area. The English babysitter works only after 20.",
+					"de": "„Nonni a ore“ bringt Kinder kostenlos von der Schule zum Sport („in palestra“), für Familien aus dem Viertel Adriatico. Die englische Babysitterin arbeitet erst ab 20 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Assistenza computer a domicilio\nComputer lento? Virus? Schermo rotto? Veniamo a casa vostra entro 24 ore, anche la sera e il sabato. Prima visita 30 euro. Tel. 0432 501 822",
+			"Elettrodomestici Fabbri\nRipariamo lavatrici, lavastoviglie e frigoriferi di tutte le marche. Se non riusciamo a risolvere il problema, non pagate niente, neanche la visita.",
+			"Orologeria Vanni\nCambio della pila in cinque minuti, cinturini nuovi in pelle o in metallo, riparazione di orologi antichi. Chiuso il lunedì. Via Mercatovecchio 3, Udine.",
+			"Mobili come nuovi\nUna vecchia sedia della nonna? Un tavolo rovinato? Ripariamo e puliamo mobili di legno di ogni età. Mandate una foto su WhatsApp: vi diciamo il prezzo gratis.",
+			"Fabbro 24 ore\nLa porta è chiusa e le chiavi sono rimaste dentro? Apriamo qualsiasi porta, giorno e notte, anche la domenica e nei giorni di festa. Arriviamo in 30 minuti.",
+			"Il vostro pianoforte non suona bene?\nMaestro Ettore Zuliani, 30 anni di esperienza, viene a casa vostra in tutta la provincia di Udine e lo sistema. Solo su appuntamento.",
+			"Valigie e ombrelli\nUna ruota della valigia si è rotta? L'ombrello non si apre più? Laboratorio in via Roma 8, Udine. Lavori pronti in due giorni, prezzi bassi."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0012-1",
+				"stem": "Domenica sera Gabriele torna a casa, ma le chiavi sono rimaste in ufficio.",
+				"answer": 4,
+				"explanation": {
+					"en": "The 24-hour locksmith opens any door day and night, also on Sundays (\"anche la domenica\").",
+					"de": "Der Schlüsseldienst öffnet rund um die Uhr jede Tür, auch sonntags („anche la domenica“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-2",
+				"stem": "Da ieri la lavatrice di Teodora non funziona. Lei ha paura di pagare per niente.",
+				"answer": 1,
+				"explanation": {
+					"en": "Fabbri repairs washing machines, and if they cannot solve the problem you pay nothing (\"non pagate niente\").",
+					"de": "Fabbri repariert Waschmaschinen, und wenn sie das Problem nicht lösen können, zahlt man nichts („non pagate niente“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-3",
+				"stem": "Al ritorno dalle vacanze Ahmed vede che una ruota della sua valigia è rotta.",
+				"answer": 6,
+				"explanation": {
+					"en": "The workshop \"Valigie e ombrelli\" repairs suitcase wheels in two days.",
+					"de": "Die Werkstatt „Valigie e ombrelli“ repariert Kofferrollen in zwei Tagen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-4",
+				"stem": "Il computer di Nadia è diventato lentissimo. Lei lavora tutto il giorno e non può portarlo in un negozio.",
+				"answer": 0,
+				"explanation": {
+					"en": "The computer service comes to your home (\"Veniamo a casa vostra\") within 24 hours, also in the evening.",
+					"de": "Der Computerservice kommt innerhalb von 24 Stunden zu Ihnen nach Hause („Veniamo a casa vostra“), auch abends."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-5",
+				"stem": "Beatrice ha in cantina un vecchio armadio di legno. Prima di decidere, vuole sapere quanto costa farlo tornare bello.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Mobili come nuovi\" repairs old wooden furniture and tells you the price for free if you send a photo.",
+					"de": "„Mobili come nuovi“ repariert alte Holzmöbel und nennt kostenlos den Preis, wenn man ein Foto schickt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Mercatino di Natale in piazza del Ferrarese\nDal 1° al 23 dicembre, 10–21. Decorazioni per l'albero fatte a mano, dolci tipici e cioccolata calda. Ogni domenica pomeriggio arriva Babbo Natale per i bambini.",
+			"Mercato contadino a km 0\nOgni sabato mattina, 8–13, nel parcheggio dello stadio. Frutta, verdura, formaggi e olio direttamente da chi li produce nella provincia di Bari.",
+			"Scambio di giochi per bambini\nDomenica 8 marzo, 10–13, nel cortile della scuola Mazzini. I bambini portano giochi e libri che non usano più e li cambiano con quelli degli altri. Non si usano soldi!",
+			"Mercato dei fiori e delle piante\nOgni mercoledì mattina al porto vecchio. Piante per il balcone, basilico, rosmarino e semi. I venditori vi spiegano come curare le piante a casa.",
+			"Mercato dell'antiquariato\nIl secondo fine settimana di ogni mese, nella Città Vecchia. Mobili, quadri, monete e oggetti antichi. Più di 120 venditori da tutta la Puglia.",
+			"Mercato degli artigiani\nOgni primo sabato del mese, dalle 15 alle 22. Borse di pelle, gioielli e ceramiche fatte a mano. Gli artigiani lavorano davanti a voi.",
+			"Mercato delle bici usate\nUna domenica al mese, in piazza Umberto. Comprate o vendete la vostra bicicletta usata. Un meccanico controlla gratis ogni bici prima della vendita."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0013-1",
+				"stem": "A metà dicembre Raffaella cerca decorazioni per l'albero e vuole portare suo nipote a conoscere Babbo Natale.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Christmas market runs until 23 December, sells handmade tree decorations, and Father Christmas comes every Sunday.",
+					"de": "Der Weihnachtsmarkt läuft bis zum 23. Dezember, verkauft handgemachten Baumschmuck, und jeden Sonntag kommt der Weihnachtsmann."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-2",
+				"stem": "I figli di Stefania hanno troppi giochi in camera. Lei vuole cambiarli con altri, ma senza spendere.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the toy swap children exchange toys they no longer use, and no money is used (\"Non si usano soldi\").",
+					"de": "Beim Spielzeugtausch tauschen Kinder Spielsachen, die sie nicht mehr brauchen, und es wird kein Geld benutzt („Non si usano soldi“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-3",
+				"stem": "Malik ha un balcone vuoto e vuole metterci basilico e rosmarino, ma non sa come farli crescere.",
+				"answer": 3,
+				"explanation": {
+					"en": "The flower and plant market sells basil and rosemary, and the sellers explain how to look after the plants.",
+					"de": "Der Blumen- und Pflanzenmarkt verkauft Basilikum und Rosmarin, und die Verkäufer erklären, wie man die Pflanzen pflegt."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-4",
+				"stem": "Ana vuole vendere la sua vecchia bicicletta e comprarne una più grande, controllata da un esperto.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the second-hand bike market you can buy and sell bikes, and a mechanic checks each bike for free.",
+					"de": "Auf dem Gebrauchtradmarkt kann man Räder kaufen und verkaufen, und ein Mechaniker prüft jedes Rad kostenlos."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-5",
+				"stem": "Il primo sabato di ottobre Igor vuole comprare una borsa di pelle e vedere come la fanno.",
+				"answer": 5,
+				"explanation": {
+					"en": "The craft market is on the first Saturday of the month, sells leather bags and the craftspeople work in front of you.",
+					"de": "Der Handwerkermarkt ist am ersten Samstag im Monat, verkauft Ledertaschen, und die Handwerker arbeiten vor den Augen der Besucher."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museo della Radio e della Televisione\nVecchie radio, televisori e telefoni dal 1920 a oggi. Il sabato i ragazzi possono registrare un piccolo programma radio in uno studio vero. Biglietto 6 euro, ridotto 3.",
+			"Museo del Mare, Camogli\nBarche antiche, reti e storie dei pescatori di una volta. Ogni domenica alle 11 visita guidata in inglese e in tedesco. Chiuso il lunedì.",
+			"Museo del Cioccolato\nScoprite come si fa il cioccolato, dalla pianta alla tavoletta. Alla fine della visita c'è un assaggio gratis. Il venerdì sera laboratorio per adulti: si preparano cioccolatini, 25 euro.",
+			"Museo del Treno\nLocomotive a vapore e un grande plastico con 200 trenini che si muovono. Aperto solo il sabato e la domenica, 10–18. Gratis per i bambini sotto i 12 anni.",
+			"Museo della Moda, Genova\nAbiti e scarpe dal Settecento a oggi. Nuova mostra \"Cappelli famosi\" fino al 30 aprile. Il giovedì il museo è aperto fino alle 22.",
+			"Museo dell'Olio, Imperia\nIn un vecchio mulino si scopre come si fa l'olio d'oliva. Visita con assaggio, 8 euro. Solo su prenotazione e per gruppi di almeno 10 persone.",
+			"Museo delle Marionette\nPiù di 500 marionette da tutto il mondo. Ogni domenica alle 16 c'è uno spettacolo per bambini dai 4 anni. Il martedì il museo è chiuso."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0014-1",
+				"stem": "Hannes e Ulla sono in vacanza in Liguria e non parlano italiano. Domenica mattina vogliono conoscere la vita dei pescatori di un tempo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Museo del Mare tells the stories of old fishermen and has a guided tour in English and German on Sunday at 11.",
+					"de": "Das Museo del Mare erzählt von den Fischern von früher und hat sonntags um 11 Uhr eine Führung auf Englisch und Deutsch."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-2",
+				"stem": "Ornella lavora fino alle 19 e le piacciono i vestiti di altri tempi.",
+				"answer": 4,
+				"explanation": {
+					"en": "The fashion museum shows old clothes and is open until 22 on Thursdays, after Ornella's work.",
+					"de": "Das Modemuseum zeigt alte Kleidung und hat donnerstags bis 22 Uhr offen, nach Ornellas Arbeit."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-3",
+				"stem": "Venerdì sera Kwame vuole imparare a preparare qualcosa di dolce con le sue mani.",
+				"answer": 2,
+				"explanation": {
+					"en": "The chocolate museum has a workshop for adults on Friday evenings where people make chocolates.",
+					"de": "Das Schokoladenmuseum hat freitagabends einen Workshop für Erwachsene, in dem man Pralinen macht."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-4",
+				"stem": "Domenica pomeriggio Patrizia vuole portare sua nipote di 5 anni a vedere uno spettacolo.",
+				"answer": 6,
+				"explanation": {
+					"en": "The puppet museum has a show for children from 4 every Sunday at 16.",
+					"de": "Das Marionettenmuseum hat jeden Sonntag um 16 Uhr eine Vorstellung für Kinder ab 4 Jahren."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-5",
+				"stem": "Da grande il figlio di Giacomo vuole parlare alla radio. Il sabato sono liberi tutti e due.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the radio and TV museum young people can record a small radio programme on Saturdays.",
+					"de": "Im Radio- und Fernsehmuseum können Jugendliche samstags eine kleine Radiosendung aufnehmen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Hotel Benaco, Riva del Garda\nCamere con vista sul lago, piscina sul tetto e ricca colazione a buffet. Hotel solo per adulti: non accettiamo bambini sotto i 14 anni. Animali non ammessi.",
+			"Campeggio Gli Ulivi, Garda\nPosti per tende e camper a 300 metri dal lago. Bungalow per 4 persone con cucina. Gli animali sono i benvenuti. Aperto da aprile a ottobre.",
+			"Agriturismo La Quercia, vicino a Perugia\nCamere in una vecchia casa di pietra, cena con i prodotti della fattoria e corsi di cucina umbra. Si prenota per almeno tre notti.",
+			"Hotel Aeroporto Express, Verona\nA cinque minuti dall'aeroporto, con navetta gratis 24 ore su 24. La reception è sempre aperta. Camere da 69 euro, colazione dalle 4 di mattina.",
+			"Rifugio Malga Alta, 1800 metri\nSi arriva solo a piedi: due ore di cammino dal parcheggio. Letti in camere da sei persone, cena tipica di montagna. Aperto da giugno a settembre.",
+			"Hotel Terme Salute, Abano\nPiscine di acqua calda, sauna e massaggi. Offerta \"Weekend di relax\" per due persone: due notti con cena, 280 euro. Accappatoio in camera.",
+			"B&B Casa Rosa, Perugia centro\nQuattro camere in un palazzo antico, a due passi da corso Vannucci. C'è l'ascensore e una camera al piano terra per chi non può fare le scale."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0015-1",
+				"stem": "L'aereo di Marek parte alle 6 di mattina. Lui arriva a Verona in treno la sera prima e cerca un posto per dormire.",
+				"answer": 3,
+				"explanation": {
+					"en": "Hotel Aeroporto Express is five minutes from the airport, with a free shuttle 24 hours a day.",
+					"de": "Das Hotel Aeroporto Express liegt fünf Minuten vom Flughafen, mit kostenlosem Shuttle rund um die Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-2",
+				"stem": "La famiglia Ionescu viaggia con il cane e vuole cucinare da sola durante la vacanza al lago.",
+				"answer": 1,
+				"explanation": {
+					"en": "The campsite has bungalows with a kitchen and animals are welcome. Hotel Benaco accepts no animals and no children under 14.",
+					"de": "Der Campingplatz hat Bungalows mit Küche, und Tiere sind willkommen. Das Hotel Benaco nimmt keine Tiere und keine Kinder unter 14."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-3",
+				"stem": "Ignazio e i suoi amici amano camminare. Ad agosto vogliono passare una notte in montagna, lontano dalle strade.",
+				"answer": 4,
+				"explanation": {
+					"en": "The mountain hut is reached only on foot (\"Si arriva solo a piedi\") and is open in summer.",
+					"de": "Die Berghütte ist nur zu Fuß erreichbar („Si arriva solo a piedi“) und im Sommer geöffnet."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-4",
+				"stem": "Per il loro anniversario Irene vuole regalare a suo marito due giorni di riposo con piscine calde.",
+				"answer": 5,
+				"explanation": {
+					"en": "Hotel Terme Salute has warm-water pools and a \"Weekend di relax\" offer for two people, two nights.",
+					"de": "Das Hotel Terme Salute hat Warmwasserbecken und ein Angebot „Weekend di relax“ für zwei Personen, zwei Nächte."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-5",
+				"stem": "La nonna di Livia non può fare le scale. Livia e la nonna vogliono dormire due notti nel centro di Perugia.",
+				"answer": 6,
+				"explanation": {
+					"en": "B&B Casa Rosa is in the centre of Perugia and has a lift and a ground-floor room. The farm stay needs at least three nights.",
+					"de": "Das B&B Casa Rosa liegt im Zentrum von Perugia und hat einen Aufzug und ein Zimmer im Erdgeschoss. Das Agriturismo verlangt mindestens drei Nächte."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Giochi per tutti a Natale\nDomenica 13 dicembre, in piazza Garibaldi, raccogliamo giochi e libri in buono stato per i bambini delle famiglie con pochi soldi. Cerchiamo volontari per turni di tre ore. Anche ragazzi dai 16 anni, insieme a un genitore.",
+			"Amici a quattro zampe\nIl canile comunale cerca persone per portare a passeggio i cani il sabato e la domenica mattina. Bisogna avere almeno 18 anni e venire due volte al mese.",
+			"Leggere insieme\nCerchiamo persone per leggere ad alta voce libri e giornali agli anziani della casa di riposo Villa Serena, il martedì o il giovedì pomeriggio. Basta un'ora alla settimana.",
+			"Italiano per tutte\nCerchiamo volontarie e volontari per insegnare l'italiano a donne straniere, il lunedì e il mercoledì mattina, mentre i loro figli giocano nella stanza vicina. Non serve essere insegnanti.",
+			"Puliamo la spiaggia!\nDomenica 12 aprile, dalle 9 alle 12, a Marina di Pisa. Guanti e sacchi li portiamo noi. Alla fine c'è la focaccia per tutti. Venite anche con i bambini.",
+			"Compiti online\nCerchiamo volontari per aiutare ragazzi delle scuole medie con la matematica e l'inglese, in videochiamata, da casa. Un'ora alla settimana, la sera dalle 20 alle 21.",
+			"Benvenuti a Pisa\nIl Comune cerca volontari con almeno due lingue straniere per dare informazioni ai turisti alla stazione e in centro, il sabato e la domenica, da giugno a settembre."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0016-1",
+				"stem": "Viola ha 16 anni e vuole fare volontariato un giorno insieme a suo padre, per aiutare i bambini delle famiglie che hanno pochi soldi.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Christmas toy collection is for children of families with little money, and teenagers from 16 can help with a parent (\"insieme a un genitore\"). The dog shelter needs people of at least 18.",
+					"de": "Die Spielzeugsammlung zu Weihnachten ist für Kinder aus Familien mit wenig Geld, und Jugendliche ab 16 dürfen mit einem Elternteil helfen („insieme a un genitore“). Das Tierheim sucht Leute ab 18."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-2",
+				"stem": "Wanda è in pensione e ha le mattine libere. Le piace aiutare le donne che arrivano da altri paesi a parlare la nostra lingua.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Italiano per tutte\" needs volunteers to teach Italian to foreign women in the morning; you do not need to be a teacher.",
+					"de": "„Italiano per tutte“ sucht Freiwillige, die ausländischen Frauen vormittags Italienisch beibringen; man muss keine Lehrkraft sein."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-3",
+				"stem": "Il giovedì pomeriggio Stefano è libero, ha una bella voce e vuole passare un po' di tempo con persone anziane.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Leggere insieme\" looks for people to read aloud to old people on Tuesday or Thursday afternoons.",
+					"de": "„Leggere insieme“ sucht Leute, die alten Menschen am Dienstag- oder Donnerstagnachmittag vorlesen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-4",
+				"stem": "Mario è bravo in inglese, ma ha poco tempo e la sera non può uscire perché ha una bambina piccola.",
+				"answer": 5,
+				"explanation": {
+					"en": "\"Compiti online\" is done from home by video call, one hour a week in the evening, helping with English and maths.",
+					"de": "„Compiti online“ macht man von zu Hause per Videoanruf, eine Stunde pro Woche am Abend, mit Hilfe in Englisch und Mathe."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-5",
+				"stem": "Ximena è peruviana e parla spagnolo, inglese e italiano. D'estate è libera il sabato e la domenica.",
+				"answer": 6,
+				"explanation": {
+					"en": "\"Benvenuti a Pisa\" needs volunteers who speak at least two foreign languages, at weekends from June to September.",
+					"de": "„Benvenuti a Pisa“ sucht Freiwillige mit mindestens zwei Fremdsprachen, am Wochenende von Juni bis September."
+				}
+			}
+		]
+	}
+]

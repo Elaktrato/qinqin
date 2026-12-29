@@ -1,0 +1,1634 @@
+[
+	{
+		"id": "b2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello, this is Wendell from Larchmont Framing on Kestrel Road, with a message for Ms Onyekachi. Your two prints are framed and ready, but I'm afraid the glass on the larger one cracked while we were fitting it. We've ordered a replacement, which should arrive by Thursday. You're welcome to collect the small one now and the other one next week, or wait and take both together – whichever suits you. There'll be no extra charge for the new glass, of course. We're open until half five on weekdays and until one on Saturdays. Bye for now."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0001-1",
+				"stem": "What went wrong with the larger print?",
+				"choices": [
+					"The glass broke while it was being framed.",
+					"It was sent to the wrong customer.",
+					"The frame was made in the wrong size for the print."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Wendell says “the glass on the larger one cracked while we were fitting it”.",
+					"de": "Wendell sagt: „the glass on the larger one cracked while we were fitting it“ – das Glas ist beim Einrahmen gesprungen.",
+					"hr": "Wendell kaže: „the glass on the larger one cracked while we were fitting it“ – staklo je puklo pri uokvirivanju."
+				}
+			},
+			{
+				"id": "b2-short-text-0001-2",
+				"stem": "What does Wendell say about the cost?",
+				"choices": [
+					"She pays nothing extra for the new glass.",
+					"The small print will be cheaper if she waits.",
+					"Ms Onyekachi must pay for the glass on Thursday."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says “There'll be no extra charge for the new glass”, so she pays nothing more.",
+					"de": "Er sagt: „There'll be no extra charge for the new glass“ – das neue Glas kostet nichts extra.",
+					"hr": "Kaže: „There'll be no extra charge for the new glass“ – novo staklo ne plaća se posebno."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Yaw,\nWhile I'm at the conference, could you look after my sourdough starter? It's the glass jar with the blue lid at the back of the fridge. Please don't throw it away – it isn't off, it's supposed to smell like that!\nOn Saturday morning, take it out, pour half of it away and add 50 g of flour and 50 ml of lukewarm water. Stir it well and leave it on the worktop for a couple of hours before you put it back. There's nothing to do on the other days.\nI'm back on Tuesday night.\nThanks a million,\nImogen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0002-1",
+				"stem": "After adding the flour and water, Yaw should",
+				"choices": [
+					"leave it on the worktop for a while.",
+					"pour half of the mixture away.",
+					"put the jar straight back in the fridge."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Imogen writes: “leave it on the worktop for a couple of hours before you put it back”. Half is poured away before the flour is added.",
+					"de": "Imogen schreibt: „leave it on the worktop for a couple of hours before you put it back“. Die Hälfte wird schon vor dem Mehl weggegossen.",
+					"hr": "Imogen piše: „leave it on the worktop for a couple of hours before you put it back“. Polovica se baca prije dodavanja brašna."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "To: All staff, Byford House\nSubject: Fire wardens needed\n\nHi all,\nSince Lachlan and Eilidh moved to the Glasgow office, we're two fire wardens short on the second floor. If you're usually in the building at least three days a week, please think about volunteering. It involves a half-day course on Wednesday 18 March (paid, during working hours) and checking that everyone has left during alarms and drills. You'll also be given a high-visibility vest, which we'd ask you to keep at your desk.\nPlease let me know by the end of next week.\nThanks,\nPriyanka (Facilities)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0003-1",
+				"stem": "Who is Priyanka asking to volunteer?",
+				"choices": [
+					"people who have already done a half-day fire course",
+					"people in the building three or more days a week",
+					"people moving to the Glasgow office"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The email says: “If you're usually in the building at least three days a week, please think about volunteering.”",
+					"de": "In der E-Mail steht: „If you're usually in the building at least three days a week, please think about volunteering.“",
+					"hr": "U e-mailu piše: „If you're usually in the building at least three days a week, please think about volunteering.“"
+				}
+			},
+			{
+				"id": "b2-short-text-0003-2",
+				"stem": "What should fire wardens keep at their desk?",
+				"choices": [
+					"the instructions for the alarm",
+					"a list of staff on their floor",
+					"a special vest"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Wardens get “a high-visibility vest, which we'd ask you to keep at your desk”.",
+					"de": "Die Brandschutzhelfer bekommen „a high-visibility vest, which we'd ask you to keep at your desk“ – eine Warnweste.",
+					"hr": "Protupožarni redari dobivaju „a high-visibility vest, which we'd ask you to keep at your desk“ – reflektirajući prsluk."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Halloran's Watch & Clock Repairs\n\nBattery changes – please note\nOur battery tester is away for repair until Monday 9 February. Until then we can still take in watches for new batteries, but we'll need to keep them overnight. Strap fitting and clock repairs are not affected.\nIf your watch is water-resistant, we will have to send it to our workshop in Blackburn after the battery change so that the seal can be tested. This takes about ten days.\nSorry for any inconvenience.\nFerdie Halloran"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0004-1",
+				"stem": "What happens to a water-resistant watch?",
+				"choices": [
+					"It can't be taken in before 9 February.",
+					"It is ready the next morning.",
+					"It is sent away to be checked."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says water-resistant watches go “to our workshop in Blackburn … so that the seal can be tested”, which takes about ten days.",
+					"de": "Auf dem Schild steht, dass wasserdichte Uhren „to our workshop in Blackburn“ geschickt werden, um die Dichtung zu prüfen (etwa zehn Tage).",
+					"hr": "Na natpisu piše da se vodootporni satovi šalju „to our workshop in Blackburn“ radi provjere brtve, što traje desetak dana."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Skyward Trampoline Park, Halifax\n\nOpening hours\nMonday–Friday: 12 noon – 9 pm\nSaturday and Sunday: 9 am – 7 pm\n\nFirst visit?\nEveryone new to the park must watch a short safety video (10 minutes, free) at reception before jumping, even if you have been to other trampoline parks. The video is shown every half hour.\nChildren under 8 must be with an adult who has watched the video.\nGrip socks must be worn on all trampolines. Bring your own or buy a pair at reception for £3. Ordinary socks may be worn in the soft play area only."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0005-1",
+				"stem": "An experienced jumper who has never been to Skyward must",
+				"choices": [
+					"watch a short film before jumping.",
+					"buy a pair of grip socks at reception.",
+					"show proof of visits to other parks."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Everyone new “must watch a short safety video … even if you have been to other trampoline parks”. Grip socks can also be brought from home.",
+					"de": "Alle Neuen „must watch a short safety video … even if you have been to other trampoline parks“. Rutschfeste Socken darf man auch selbst mitbringen.",
+					"hr": "Svi novi „must watch a short safety video … even if you have been to other trampoline parks“. Čarape protiv klizanja mogu se donijeti i od kuće."
+				}
+			},
+			{
+				"id": "b2-short-text-0005-2",
+				"stem": "Where can you wear ordinary socks?",
+				"choices": [
+					"only together with an adult",
+					"on any trampoline after the video",
+					"only in the soft play area"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says: “Ordinary socks may be worn in the soft play area only.”",
+					"de": "Im Aushang steht: „Ordinary socks may be worn in the soft play area only.“",
+					"hr": "U obavijesti piše: „Ordinary socks may be worn in the soft play area only.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Flat-pack furniture? Leave it to me!\n\nWardrobes, beds, desks, shelves – I'll put together anything that comes in a box, usually in half the time the instructions say. I bring my own tools and take all the cardboard away for recycling. £25 an hour, with a minimum of one hour. I can also fix shelves and mirrors to walls, but I don't do any electrical work.\nWeekday evenings and Saturdays, anywhere within ten miles of Corby.\nCall or text Ikenna: 07700 900317"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0006-1",
+				"stem": "What does Ikenna say he won't do?",
+				"choices": [
+					"take away the packaging",
+					"fix shelves and mirrors to walls",
+					"work on anything electrical"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He writes “I don't do any electrical work”; he does fix mirrors and takes the cardboard away.",
+					"de": "Er schreibt: „I don't do any electrical work“. Spiegel hängt er auf, und den Karton nimmt er mit.",
+					"hr": "Piše: „I don't do any electrical work“. Ogledala postavlja, a karton odnosi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fenmoor District Council\n\nDear Mrs Grewal,\nYour garden waste subscription ends on 31 March. To keep your brown bin emptied every two weeks, please renew online by 20 March. The price for 2026–27 is £48, or £40 if you agree to receive all our letters by email.\nIf you don't renew, we will collect the bin from your address after 1 April – there is no need to contact us.\nIf you would like a second brown bin, you can add one for £30 when you renew."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0007-1",
+				"stem": "How can Mrs Grewal pay less for the subscription?",
+				"choices": [
+					"by renewing online before 20 March",
+					"by ordering a second bin",
+					"by getting letters by email"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The price is “£40 if you agree to receive all our letters by email” instead of £48.",
+					"de": "Der Preis ist „£40 if you agree to receive all our letters by email“ statt 48 Pfund.",
+					"hr": "Cijena je „£40 if you agree to receive all our letters by email“ umjesto 48 funti."
+				}
+			},
+			{
+				"id": "b2-short-text-0007-2",
+				"stem": "What will happen if Mrs Grewal doesn't renew?",
+				"choices": [
+					"The council will take the bin away.",
+					"Her bin will be emptied less often.",
+					"She will have to phone the council."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says “we will collect the bin from your address after 1 April”, and there is “no need to contact us”.",
+					"de": "Im Brief steht: „we will collect the bin from your address after 1 April“ – die Tonne wird abgeholt, ein Anruf ist nicht nötig.",
+					"hr": "U pismu piše: „we will collect the bin from your address after 1 April“ – kantu odnose, ne treba zvati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Leroy, no problem about the ladder! It's in the garage, hanging on the left wall behind the lawnmower. The garage isn't locked, but you have to lift the door quite hard because it sticks. Take the long aluminium one – the wooden stepladder next to it has a broken step, so please don't use that. Keep it as long as you need, but could you bring it back before the 14th? My brother's borrowing it then to paint his hallway.\nCheers,\nAled"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0008-1",
+				"stem": "Why does Leroy have to return the ladder before the 14th?",
+				"choices": [
+					"Another person needs it from then.",
+					"The garage will be locked from then.",
+					"Aled wants to paint his own hallway."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Aled writes: “My brother's borrowing it then to paint his hallway.” It is the brother's hallway, not Aled's.",
+					"de": "Aled schreibt: „My brother's borrowing it then to paint his hallway.“ Es ist der Flur des Bruders, nicht Aleds.",
+					"hr": "Aled piše: „My brother's borrowing it then to paint his hallway.“ Riječ je o hodniku njegova brata, ne Aledovu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear parents and carers of Year 11,\nThe mock exams start on Monday 30 November and run for two weeks. Students should arrive by 8.40 each morning, as exams in the sports hall begin at 9 sharp and nobody can go in once the first paper has started. Please make sure your child brings a clear pencil case and a scientific calculator. Phones must be handed in at the door and will be given back at the end of the school day.\nA full timetable will be emailed to you on Friday. On days without exams, lessons continue as usual.\nMrs Onwuachi-Hart, Head of Year 11"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0009-1",
+				"stem": "What happens to students' phones?",
+				"choices": [
+					"They are kept until the end of the day.",
+					"They must be left at home.",
+					"They are given back after each exam paper."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Phones “must be handed in at the door and will be given back at the end of the school day”.",
+					"de": "Handys „must be handed in at the door and will be given back at the end of the school day“ – also erst nach Schulschluss.",
+					"hr": "Mobiteli se „must be handed in at the door and will be given back at the end of the school day“ – vraćaju se tek na kraju dana."
+				}
+			},
+			{
+				"id": "b2-short-text-0009-2",
+				"stem": "What will parents receive on Friday?",
+				"choices": [
+					"the dates and times of all the exams",
+					"information about lessons on exam days",
+					"a list of what students should bring"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says: “A full timetable will be emailed to you on Friday.”",
+					"de": "Im Brief steht: „A full timetable will be emailed to you on Friday.“ – der vollständige Prüfungsplan.",
+					"hr": "U pismu piše: „A full timetable will be emailed to you on Friday.“ – cijeli raspored ispita."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lost property – last chance!\n\nOur lost property box in the main corridor is overflowing again. Anything still in it on Friday 23 October will be washed and given to the second-hand uniform shop, which is run by the Parents' Association.\nItems with a name inside are always returned to the child's class, so please label jumpers, coats and water bottles. Glasses, keys and mobile phones are kept in the school office, not in the box, and are never given away.\n\nThank you,\nNorthcote Primary School office"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0010-1",
+				"stem": "What will happen to an unnamed coat that is still in the box after 23 October?",
+				"choices": [
+					"It will go to the second-hand uniform shop.",
+					"It will be taken to the school office.",
+					"It will be returned to the child's own class."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Anything still in the box “will be washed and given to the second-hand uniform shop”. Only named items go back to the class.",
+					"de": "Alles, was dann noch in der Kiste ist, „will be washed and given to the second-hand uniform shop“. Nur Sachen mit Namen kommen in die Klasse zurück.",
+					"hr": "Sve što ostane u kutiji „will be washed and given to the second-hand uniform shop“. Samo stvari s imenom vraćaju se u razred."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Subject: New printers on floors 3 and 4\n\nHi everyone,\nThe new printers arrive on Monday. From then on, nothing will print until you tap your staff card on the printer, so that documents aren't left lying around. If you've forgotten your card, you can type in your six-digit staff number instead, but this only works for black-and-white printing. Colour printing will also need your manager's approval in future, so please plan ahead for client presentations.\nThe old printers will be collected on Tuesday morning.\nBest wishes,\nRafferty, IT Support"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0011-1",
+				"stem": "Why will staff have to tap their card on the printer?",
+				"choices": [
+					"so that the old printers can be collected",
+					"so that papers are not left at the printer",
+					"so that managers can count colour copies"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Rafferty explains that printing waits for the card “so that documents aren't left lying around”.",
+					"de": "Rafferty erklärt, dass erst nach dem Antippen gedruckt wird, „so that documents aren't left lying around“.",
+					"hr": "Rafferty objašnjava da se ispisuje tek nakon prislanjanja kartice „so that documents aren't left lying around“."
+				}
+			},
+			{
+				"id": "b2-short-text-0011-2",
+				"stem": "What can you do if you've left your staff card at home?",
+				"choices": [
+					"print in black and white",
+					"print in colour with approval",
+					"print only on floor 3"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "You can type in your staff number, “but this only works for black-and-white printing”.",
+					"de": "Man kann die Personalnummer eingeben, „but this only works for black-and-white printing“.",
+					"hr": "Može se upisati broj zaposlenika, „but this only works for black-and-white printing“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mrs Szymańska, it's Hywel from Pantglas Building Services. Bad news on the kitchen tiles, I'm afraid – the ones you chose won't arrive until the end of next week, because the supplier has run out. So we'll do things the other way round: the lads will come on Monday as planned and fit the worktops and the sink, and I'll come back for the tiling once they're in. That means you'll have running water in the kitchen again by Tuesday evening. If you'd rather pick a different tile that's in stock, the showroom has two similar ones. Just let me know by Friday."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0012-1",
+				"stem": "What will the builders do on Monday?",
+				"choices": [
+					"show Mrs Szymańska two other tiles",
+					"start putting up the tiles",
+					"put in the worktops and the sink"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Hywel says “the lads will come on Monday as planned and fit the worktops and the sink”. The tiling comes later.",
+					"de": "Hywel sagt: „the lads will come on Monday as planned and fit the worktops and the sink“. Die Fliesen kommen später.",
+					"hr": "Hywel kaže: „the lads will come on Monday as planned and fit the worktops and the sink“. Pločice dolaze kasnije."
+				}
+			},
+			{
+				"id": "b2-short-text-0012-2",
+				"stem": "By when should Mrs Szymańska say if she wants different tiles?",
+				"choices": [
+					"by Tuesday evening",
+					"by the end of next week",
+					"by Friday"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Hywel ends: “Just let me know by Friday.” Tuesday evening is when the water will be back.",
+					"de": "Hywel sagt am Ende: „Just let me know by Friday.“ Dienstagabend gibt es wieder Wasser.",
+					"hr": "Hywel na kraju kaže: „Just let me know by Friday.“ U utorak navečer vraća se voda."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Avonmere Court – notice to residents\n\nWindow cleaning: Thursday 7 May\nThe cleaners will use a raised platform on the car park side of the building from 8 am. Please move any cars out of bays 1–20 by 7.30 am. You may park on Avon Lane for the day without a permit.\nIf you have plants or furniture on your balcony, please move them away from the railings.\nThe windows on the garden side will be cleaned from inside the building on Friday, so please let the cleaners into your flat if you're at home."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0013-1",
+				"stem": "Where can people from bays 1–20 park on 7 May?",
+				"choices": [
+					"on Avon Lane, with a special permit",
+					"on Avon Lane, with no permit needed",
+					"in the bays on the garden side"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice says: “You may park on Avon Lane for the day without a permit.”",
+					"de": "Im Aushang steht: „You may park on Avon Lane for the day without a permit.“",
+					"hr": "U obavijesti piše: „You may park on Avon Lane for the day without a permit.“"
+				}
+			},
+			{
+				"id": "b2-short-text-0013-2",
+				"stem": "How will the windows on the garden side be cleaned?",
+				"choices": [
+					"from the raised platform on Thursday",
+					"from inside the flats the next day",
+					"from the balconies early in the morning"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They “will be cleaned from inside the building on Friday”; the platform is only used on the car park side.",
+					"de": "Im Aushang steht, dass sie „will be cleaned from inside the building on Friday“ – also von innen, am Freitag; die Plattform gibt es nur auf der Parkplatzseite.",
+					"hr": "U obavijesti piše da će se prozori čistiti iznutra: „will be cleaned from inside the building on Friday“; platforma je samo sa strane parkirališta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Rowanbank Medical Practice: Hi Mr Doherty, you can have a free flu vaccination this autumn. Our walk-in clinic is on Saturday 3 October, 9 am – 1 pm, in the practice hall, and no appointment is needed. Please wear a top with short sleeves. If you can't come that day, reply FLU and a nurse will call you to book a weekday appointment. If you've already had your vaccination at a pharmacy, please reply DONE so that we can update your records."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0014-1",
+				"stem": "What should Mr Doherty do if a pharmacy has already vaccinated him?",
+				"choices": [
+					"bring proof to the clinic on 3 October",
+					"reply so his records can be updated",
+					"wait for a nurse to phone him"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: “reply DONE so that we can update your records”.",
+					"de": "In der Nachricht steht: „reply DONE so that we can update your records“.",
+					"hr": "U poruci piše: „reply DONE so that we can update your records“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Notice to members\n\nThe sauna and steam room are closed from Monday 16 to Sunday 29 November while new heaters are fitted. We're sorry about this. To make up for it, every member may bring one guest free of charge during this period – just sign them in at reception. Guests must be over 18 and can use the gym and the pool, but not the classes.\nThe changing rooms next to the sauna stay open, but please note that their showers will be cold on Tuesday 17 November."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0015-1",
+				"stem": "What is the club offering during the closure?",
+				"choices": [
+					"free entry for members' guests",
+					"a lower membership price in November",
+					"free classes for all members"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Every member “may bring one guest free of charge during this period”.",
+					"de": "Jedes Mitglied „may bring one guest free of charge during this period“.",
+					"hr": "Svaki član „may bring one guest free of charge during this period“."
+				}
+			},
+			{
+				"id": "b2-short-text-0015-2",
+				"stem": "A guest who comes during this time",
+				"choices": [
+					"must book online first.",
+					"has to be an adult.",
+					"may take part in classes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice says “Guests must be over 18” and they cannot join the classes.",
+					"de": "Im Aushang steht: „Guests must be over 18“, und an Kursen dürfen sie nicht teilnehmen.",
+					"hr": "U obavijesti piše: „Guests must be over 18“, a na tečajeve ne smiju."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear final-year students,\nYour dissertations must be uploaded to the student portal by 4 pm on Friday 8 May. Late work will lose five marks for each day it is late. You no longer need to hand in printed copies, but please make sure your file is a PDF and that your student number, not your name, is on the title page, as all work is marked anonymously.\nIf you have a medical reason for needing more time, talk to your personal tutor before the deadline, not after it.\nDr Funmilayo Ogundipe\nDepartment of Geography"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0016-1",
+				"stem": "What must students put on the title page?",
+				"choices": [
+					"their name and date of birth",
+					"their student number",
+					"their tutor's name"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The email asks that “your student number, not your name, is on the title page”.",
+					"de": "In der E-Mail steht: „your student number, not your name, is on the title page“.",
+					"hr": "U e-mailu piše: „your student number, not your name, is on the title page“."
+				}
+			},
+			{
+				"id": "b2-short-text-0016-2",
+				"stem": "A student who is ill and needs more time should",
+				"choices": [
+					"write to Dr Ogundipe after the deadline.",
+					"speak to their tutor before 8 May.",
+					"hand in a printed copy instead."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Students should “talk to your personal tutor before the deadline, not after it”.",
+					"de": "Man soll „talk to your personal tutor before the deadline, not after it“ – also vor dem 8. Mai.",
+					"hr": "Treba „talk to your personal tutor before the deadline, not after it“ – dakle prije 8. svibnja."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Mr Venkataraman,\nThank you for letting us know that your flight lands at 7 am on Saturday 13 June. Unfortunately, we can't offer early check-in that day, as the hotel is fully booked, but your room will be ready from 2 pm. You're welcome to leave your luggage with the porter when you arrive and to use the showers in our spa, which opens at 9. Breakfast isn't included in your rate, but you can have it in the restaurant for £14.\nKind regards,\nSaoirse Kavanagh\nFront Office, The Abbeystead Hotel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0017-1",
+				"stem": "What can Mr Venkataraman do before his room is ready?",
+				"choices": [
+					"have breakfast at no cost",
+					"check in at nine o'clock",
+					"have a shower in the spa"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Saoirse writes that he can “use the showers in our spa, which opens at 9”. Breakfast costs £14, and the room is ready only at 2 pm.",
+					"de": "Saoirse schreibt, er kann „use the showers in our spa, which opens at 9“. Das Frühstück kostet 14 Pfund, das Zimmer ist erst um 14 Uhr fertig.",
+					"hr": "Saoirse piše da može „use the showers in our spa, which opens at 9“. Doručak stoji 14 funti, a soba je spremna tek u 14 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Chinonso,\nThanks for booking a table for twelve at Tamarind House on Friday 27 November at 7.30 pm. For groups of ten or more, we ask for a deposit of £10 per person, which comes off the final bill. Please pay it by Monday 23 November using the link below, or we'll have to give the table to someone else.\nIf anyone in your group has a food allergy, please tell us now rather than on the night, because our chef prepares some of the sauces in the morning.\nA 12.5% service charge is added to bills for large groups.\nSee you soon!\nRosa, Tamarind House"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0018-1",
+				"stem": "What happens to the deposit?",
+				"choices": [
+					"It is used for the service charge.",
+					"It is paid back if someone cancels.",
+					"It is taken off the bill at the end."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The deposit is £10 per person, “which comes off the final bill”.",
+					"de": "Die Anzahlung von 10 Pfund pro Person „comes off the final bill“ – sie wird von der Rechnung abgezogen.",
+					"hr": "Polog od 10 funti po osobi „comes off the final bill“ – oduzima se od konačnog računa."
+				}
+			},
+			{
+				"id": "b2-short-text-0018-2",
+				"stem": "Why should allergies be mentioned before the evening?",
+				"choices": [
+					"Large groups all eat the same menu.",
+					"The deposit depends on what people order.",
+					"Some food is made earlier in the day."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The restaurant says to tell them now “because our chef prepares some of the sauces in the morning”.",
+					"de": "Das Restaurant möchte es vorher wissen, „because our chef prepares some of the sauces in the morning“.",
+					"hr": "Restoran to želi znati unaprijed „because our chef prepares some of the sauces in the morning“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello, it's Bindiya from Stitch Perfect Alterations. Just to let you know your suit trousers are ready – they've been shortened and taken in at the waist, as you asked. The jacket's a different story: once we'd moved the buttons, the sleeves looked a bit long, so I'd like you to come in and try it on before we change them. It only takes ten minutes. We're closed on Mondays, but any other day between ten and six is fine. You can pay for everything at the end."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0019-1",
+				"stem": "Why does Bindiya want the customer to come in?",
+				"choices": [
+					"to choose different buttons for the jacket",
+					"to check the sleeves of the jacket",
+					"to try on the shortened trousers"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bindiya says the sleeves “looked a bit long, so I'd like you to come in and try it on before we change them”.",
+					"de": "Bindiya sagt: „the sleeves looked a bit long, so I'd like you to come in and try it on before we change them“.",
+					"hr": "Bindiya kaže da su rukavi predugi: „looked a bit long, so I'd like you to come in and try it on before we change them“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dominic,\nThe plumber's coming tomorrow between 8 and 10 to look at the leak under the bath. He'll probably have to turn off the water upstairs for most of the morning, so if you want a shower before school, use the one downstairs or have one tonight.\nPlease let him in if I've already left – I start work at 7.30. He knows to go straight upstairs.\nAnd don't let Pickle out of the kitchen while the front door's open!\nMum x"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0020-1",
+				"stem": "Why might Dominic have to open the door to the plumber?",
+				"choices": [
+					"His mum may have gone to work.",
+					"The plumber doesn't know the way upstairs.",
+					"The front door is usually locked."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Mum writes: “Please let him in if I've already left – I start work at 7.30.” The plumber already knows to go upstairs.",
+					"de": "Mama schreibt: „Please let him in if I've already left – I start work at 7.30.“ Der Klempner kennt den Weg nach oben.",
+					"hr": "Mama piše: „Please let him in if I've already left – I start work at 7.30.“ Vodoinstalater zna put gore."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi, it's Marguerite from number 41. Sorry to bother you, but a delivery lorry has just left twenty bags of compost on your drive by mistake. They're mine! I'm at work until six, so I can't move them before then. The driver said he could come back tomorrow morning and put them on my side, but I'd rather do it myself tonight, if that's OK. Could you leave your car on the road this evening so that I can get to them? Thanks so much."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0021-1",
+				"stem": "What does Marguerite ask her neighbour to do?",
+				"choices": [
+					"ask the driver to come back",
+					"carry the bags across to her drive",
+					"park in the road this evening"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She asks: “Could you leave your car on the road this evening so that I can get to them?”",
+					"de": "Sie fragt: „Could you leave your car on the road this evening so that I can get to them?“",
+					"hr": "Ona pita: „Could you leave your car on the road this evening so that I can get to them?“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kingsfold Marina – water and electricity\n\nBecause of the dry weather, please follow these rules from Saturday 1 August until further notice:\n• Fill your water tank from the taps by the boats only. Hoses may not be used to wash boats.\n• Each boat may fill its tank once a day, before 10 am or after 6 pm.\n• Electricity: boats in areas A–C plug into the green sockets; boats in areas D and E use the blue ones. Please unplug your cable whenever you leave the marina for more than a day.\n\nThank you,\nThe Marina Office"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0022-1",
+				"stem": "The owner of a boat in area D should plug into",
+				"choices": [
+					"the green sockets.",
+					"the blue sockets.",
+					"any socket after 6 pm."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Boats “in areas D and E use the blue ones”. The green sockets are for areas A–C.",
+					"de": "Boote „in areas D and E use the blue ones“. Die grünen Steckdosen sind für die Bereiche A–C.",
+					"hr": "Brodovi „in areas D and E use the blue ones“. Zelene utičnice su za područja A–C."
+				}
+			},
+			{
+				"id": "b2-short-text-0022-2",
+				"stem": "What is not allowed while these rules apply?",
+				"choices": [
+					"filling a tank in the evening",
+					"filling a tank early in the morning",
+					"washing a boat with a hose"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says: “Hoses may not be used to wash boats.” Tanks may be filled before 10 am or after 6 pm.",
+					"de": "Im Aushang steht: „Hoses may not be used to wash boats.“ Tanks dürfen vor 10 Uhr oder nach 18 Uhr gefüllt werden.",
+					"hr": "U obavijesti piše: „Hoses may not be used to wash boats.“ Spremnici se smiju puniti prije 10 ili nakon 18 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Parking space to rent\n\nPrivate space in a locked underground car park, a three-minute walk from Didcot Parkway station – ideal if you commute to London or Oxford. £95 a month, paid in advance, for at least three months.\nThe space is fairly narrow, so it suits a small or medium-sized car better than a van or a large four-by-four. There's no charging point for electric cars, I'm afraid. You'll get a remote control for the gate (£20 deposit).\nText Cerys on 07700 900544."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0023-1",
+				"stem": "Who would this parking space suit?",
+				"choices": [
+					"someone who needs a space for one month",
+					"someone with a van who works near the station",
+					"someone with a small car who takes the train"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The space suits “a small or medium-sized car better than a van”, it is near the station, and the minimum is three months.",
+					"de": "Der Platz passt eher für „a small or medium-sized car“ als für einen Transporter, und man muss mindestens drei Monate mieten.",
+					"hr": "Mjesto više odgovara za „a small or medium-sized car“ nego za kombi, a najam je najmanje tri mjeseca."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear customer,\nWe're sorry to tell you that the 2.30 pm performance of 'The Lighthouse Keeper's Daughter' on Saturday 21 March has been cancelled, as repairs to the stage lift won't be finished in time. The evening performance at 7.30 will go ahead as planned.\nYou can move your seats to the evening show or to any performance until 4 April at no extra cost, or ask for a full refund. Please reply by 14 March. If we haven't heard from you by then, we will refund your card automatically.\nBox Office, Wensley Playhouse"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0024-1",
+				"stem": "What happens if a customer doesn't reply by 14 March?",
+				"choices": [
+					"Their seats are moved to 7.30 pm.",
+					"They get their money back.",
+					"They can choose a show until 4 April."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The email says: “If we haven't heard from you by then, we will refund your card automatically.”",
+					"de": "In der E-Mail steht: „If we haven't heard from you by then, we will refund your card automatically.“",
+					"hr": "U e-mailu piše: „If we haven't heard from you by then, we will refund your card automatically.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Wojtek,\nGreat news – Castleford Logistics would like to interview you for the planning assistant job on Wednesday 14 January at 11 am. It'll be at their Normanton site, not the head office, so please allow extra time: the site is on an industrial estate and the nearest bus stop is a 15-minute walk away.\nBring your passport or another photo ID, as they need to check that you have the right to work in the UK. There'll be a short spreadsheet test after the interview, lasting about 20 minutes.\nCould you confirm by tomorrow lunchtime?\nBest wishes,\nFunke, Brightpath Recruitment"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0025-1",
+				"stem": "Why should Wojtek allow extra time to get there?",
+				"choices": [
+					"The site is a long walk from the bus stop.",
+					"He has to do a test before the interview.",
+					"He must go to the head office first to sign in."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Funke says to allow extra time because “the nearest bus stop is a 15-minute walk away”. The test is after the interview.",
+					"de": "Funke sagt, er soll mehr Zeit einplanen, weil „the nearest bus stop is a 15-minute walk away“. Der Test ist erst nach dem Gespräch.",
+					"hr": "Funke kaže da treba više vremena jer „the nearest bus stop is a 15-minute walk away“. Test je tek nakon razgovora."
+				}
+			},
+			{
+				"id": "b2-short-text-0025-2",
+				"stem": "Why does Wojtek need to bring photo ID?",
+				"choices": [
+					"to show that he may work in the UK",
+					"to be allowed to do the test",
+					"to get into the industrial estate"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ID is needed because “they need to check that you have the right to work in the UK”.",
+					"de": "Der Ausweis ist nötig, weil „they need to check that you have the right to work in the UK“.",
+					"hr": "Isprava je potrebna jer „they need to check that you have the right to work in the UK“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Bronagh,\nJust a reminder that I can only hand Clodagh over to the people on her collection list. If your dad is picking her up on Thursday, please add him through the app by Wednesday evening and tell him our password. I'll ask him for it at the door, even if I've met him before – it's the same rule for everyone.\nAlso, could you send in a spare set of clothes this week? We'll be painting outside, and things are bound to get messy!\nThanks,\nMaxine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0026-1",
+				"stem": "What will Bronagh's dad have to do on Thursday?",
+				"choices": [
+					"bring Clodagh's spare clothes",
+					"give Maxine the password",
+					"add his name in the app"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Maxine writes: “I'll ask him for it at the door” – he must say the password. Bronagh adds him in the app.",
+					"de": "Maxine schreibt: „I'll ask him for it at the door“ – er muss das Passwort nennen. In die App trägt ihn Bronagh ein.",
+					"hr": "Maxine piše: „I'll ask him for it at the door“ – on mora reći lozinku. U aplikaciju ga upisuje Bronagh."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Late at the Harbourgate Gallery\nThursday 4 June, 6–9.30 pm\n\nThe gallery stays open late for our new exhibition, 'Paper Cities'. Entry is free, but the 7 pm talk by the artist, Lakshmi Varadarajan, costs £5 and must be booked online, as there are only 40 seats. Our café will serve drinks and light snacks until 9.\nPlease note: the lift to the top floor is out of order, so the rooms on that floor can only be reached by the stairs."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0027-1",
+				"stem": "What do visitors need to book in advance?",
+				"choices": [
+					"a table in the café",
+					"a ticket to see the exhibition",
+					"a seat at the artist's talk"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The talk “costs £5 and must be booked online”, while entry to the exhibition is free.",
+					"de": "Der Vortrag „costs £5 and must be booked online“; der Eintritt zur Ausstellung ist frei.",
+					"hr": "Predavanje „costs £5 and must be booked online“, a ulaz na izložbu je besplatan."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Electric vehicle charging\n\nThese four bays are only for electric cars while they are charging.\nMaximum stay: 90 minutes, Monday to Saturday, 8 am – 8 pm. At other times there is no time limit.\nCars that stay longer, or that are parked here without charging, will be fined £70.\nPay at the charger with a bank card or through the app – you don't need to be shopping in the store.\nIf a charger isn't working, call the number on its screen, not the store."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0028-1",
+				"stem": "A driver charges her car here on a Sunday afternoon. How long can she stay?",
+				"choices": [
+					"for a maximum of 90 minutes",
+					"until 8 pm",
+					"as long as her car is charging"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The 90-minute limit is only “Monday to Saturday, 8 am – 8 pm”; at other times there is no time limit while the car is charging.",
+					"de": "Die 90 Minuten gelten nur „Monday to Saturday, 8 am – 8 pm“; zu anderen Zeiten gibt es keine Höchstdauer, solange das Auto lädt.",
+					"hr": "Ograničenje od 90 minuta vrijedi samo „Monday to Saturday, 8 am – 8 pm“; u drugo vrijeme nema vremenskog ograničenja dok se auto puni."
+				}
+			},
+			{
+				"id": "b2-short-text-0028-2",
+				"stem": "What should drivers do if a charger is broken?",
+				"choices": [
+					"pay through the app instead",
+					"phone the number shown on it",
+					"tell the staff in the store"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: “call the number on its screen, not the store”.",
+					"de": "Auf dem Schild steht: „call the number on its screen, not the store“.",
+					"hr": "Na natpisu piše: „call the number on its screen, not the store“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Zubair, sorry to ask at short notice – would you mind swapping slots with me at Thursday's team meeting? I'm down to present at 9.30 and you're on at 11, but my train from the Leeds site doesn't get in until 10.15. My slides are finished, so it's just the timing. If 11 doesn't work for you either, I'll ask Nerys to move me to the afternoon instead. Let me know either way so that I can update the agenda. Thanks! Caoimhe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0029-1",
+				"stem": "Why does Caoimhe want to swap slots?",
+				"choices": [
+					"She has to leave the meeting before 11.",
+					"Her slides aren't ready yet.",
+					"She'll arrive too late for 9.30."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Caoimhe's train “doesn't get in until 10.15”, so she can't present at 9.30; her slides are finished.",
+					"de": "Caoimhes Zug „doesn't get in until 10.15“, deshalb schafft sie 9.30 Uhr nicht; die Folien sind fertig.",
+					"hr": "Vlak kojim dolazi Caoimhe „doesn't get in until 10.15“, pa ne stiže u 9.30; slajdovi su gotovi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wolds Astronomy Society\nObserving evening – change of plan\n\nThe forecast for Thursday 12 February is cloudy, so we're moving our telescope evening on Bratton Hill to Thursday 19 February, at the same time (7 pm). If that night is cloudy too, we'll meet in the village hall instead for a talk on the winter sky.\nPlease dress warmly, as it gets very cold on the hill after dark, and bring a torch with a red light: white light makes it harder for everyone's eyes to get used to the dark."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0030-1",
+				"stem": "What will happen if the sky is cloudy on 19 February?",
+				"choices": [
+					"Members will listen to a talk indoors.",
+					"Members will meet on the hill an hour later.",
+					"The evening will be moved again."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If that night is cloudy, “we'll meet in the village hall instead for a talk on the winter sky”.",
+					"de": "Wenn es dann bewölkt ist, „we'll meet in the village hall instead for a talk on the winter sky“.",
+					"hr": "Ako i tada bude oblačno, „we'll meet in the village hall instead for a talk on the winter sky“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi, this is Ravinder from Keyline Locksmiths, returning your call about the back door. I can come out tomorrow afternoon, any time after two. From what you said, it sounds as if the lock itself is fine and it's the handle that's worn, which is a cheaper job – about £45, including the part. If it does turn out to be the lock, it'd be nearer £90, but I'll tell you before I do anything. Could you measure the gap between the handle and the keyhole and text it to me, so that I bring the right size?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0031-1",
+				"stem": "What does Ravinder think is probably wrong?",
+				"choices": [
+					"The lock is broken.",
+					"The keyhole is too small.",
+					"The handle is worn."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says “it sounds as if the lock itself is fine and it's the handle that's worn”.",
+					"de": "Er sagt: „it sounds as if the lock itself is fine and it's the handle that's worn“.",
+					"hr": "Kaže: „it sounds as if the lock itself is fine and it's the handle that's worn“."
+				}
+			},
+			{
+				"id": "b2-short-text-0031-2",
+				"stem": "What does Ravinder ask the customer to do?",
+				"choices": [
+					"be at home before two",
+					"send him a measurement",
+					"pay for the part in advance"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He asks: “Could you measure the gap … and text it to me”.",
+					"de": "Er bittet: „Could you measure the gap … and text it to me“ – also eine Maßangabe schicken.",
+					"hr": "Moli: „Could you measure the gap … and text it to me“ – dakle poslati mjeru."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello,\nI'm sure you didn't mean to, but your car is parked across the dropped kerb outside number 6, and I can't get my van out of the drive. I've got an appointment in town at 2 pm today, so I need to leave by 1.15. I've knocked on a few doors but couldn't find you.\nIf you see this before then, please move the car – I'm at number 6. In future, there's usually plenty of space by the park at the end of the road.\nThanks,\nHugh"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0032-1",
+				"stem": "Why does Hugh need the car moved by 1.15?",
+				"choices": [
+					"His van is being collected from the drive.",
+					"He must drive to an appointment.",
+					"The space is needed for the park."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Hugh writes: “I've got an appointment in town at 2 pm today, so I need to leave by 1.15.”",
+					"de": "Hugh schreibt: „I've got an appointment in town at 2 pm today, so I need to leave by 1.15.“",
+					"hr": "Hugh piše: „I've got an appointment in town at 2 pm today, so I need to leave by 1.15.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Crumb & Crust Bakery, Fennel Street\n\nFrom Tuesday 1 September our opening hours are changing:\nTuesday–Saturday: 7.30 am – 2 pm\nSunday: 8 am – 12 noon\nMonday: closed\n\nWe're baking smaller amounts so that less goes to waste, which means popular loaves may sell out early. To make sure you get yours, order by 4 pm the day before on our website and collect it from the side window – even before we open.\nCelebration cakes need three days' notice."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0033-1",
+				"stem": "How can customers be sure of getting a particular loaf?",
+				"choices": [
+					"by ordering it by 4 pm the day before",
+					"by giving the bakery three days' notice",
+					"by arriving just before 7.30 am"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says: “To make sure you get yours, order by 4 pm the day before on our website”. Three days' notice is for cakes.",
+					"de": "Im Aushang steht: „To make sure you get yours, order by 4 pm the day before on our website“. Drei Tage Vorlauf gelten für Torten.",
+					"hr": "U obavijesti piše: „To make sure you get yours, order by 4 pm the day before on our website“. Tri dana unaprijed vrijedi za torte."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Reminder: school photographs\n\nIndividual and class photos will be taken on Tuesday 22 September. Children should come in full school uniform. PE kit can be brought in a bag and put on after the photos.\nIf you would like brothers and sisters at Thornleigh Primary to be photographed together, please fill in the slip below and return it by Friday 18 September. Family photos are taken before school, from 8.15 am, in the library.\nYou will receive a proof to look at before you decide whether to buy."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0034-1",
+				"stem": "When and where are photos of brothers and sisters taken?",
+				"choices": [
+					"in the library before lessons begin",
+					"in the library after the children change",
+					"in class together with the class photos"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says: “Family photos are taken before school, from 8.15 am, in the library.”",
+					"de": "Im Brief steht: „Family photos are taken before school, from 8.15 am, in the library.“",
+					"hr": "U pismu piše: „Family photos are taken before school, from 8.15 am, in the library.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Mr Rasheed,\nYour home insurance with Larkspur renews automatically on 1 July. Your new price for the year is £286, up from £241, mainly because the cost of building repairs has risen in your area. If you're happy with this, you don't need to do anything.\nIf you'd like a lower price, you could choose to pay the first £250 of any claim yourself instead of the first £100. This would save you about £30.\nTo cancel, please call us at least seven days before the renewal date. We can't accept cancellations by email."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0035-1",
+				"stem": "Why has the price gone up?",
+				"choices": [
+					"Repairs to buildings cost more where he lives.",
+					"He chose to pay less of each claim himself.",
+					"He made a claim during the last year."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says the price rose “mainly because the cost of building repairs has risen in your area”.",
+					"de": "Im Brief steht, der Preis ist gestiegen, „mainly because the cost of building repairs has risen in your area“.",
+					"hr": "U pismu piše da je cijena porasla „mainly because the cost of building repairs has risen in your area“."
+				}
+			},
+			{
+				"id": "b2-short-text-0035-2",
+				"stem": "How could Mr Rasheed make his insurance cheaper?",
+				"choices": [
+					"by calling seven days before 1 July",
+					"by paying a bigger part of any claim himself",
+					"by cancelling the policy by email before 1 July"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He could “pay the first £250 of any claim yourself instead of the first £100”, which saves about £30. Calling is only needed to cancel.",
+					"de": "Er könnte „pay the first £250 of any claim yourself instead of the first £100“ – das spart etwa 30 Pfund. Anrufen muss man nur zum Kündigen.",
+					"hr": "Mogao bi „pay the first £250 of any claim yourself instead of the first £100“ – tako štedi oko 30 funti. Zvati treba samo za otkaz."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Morning Emeka! I'm running about 20 minutes behind – there's a queue for petrol in Cockermouth. Don't wait for me at the café; start walking and I'll catch you up. Gwilym says the first car park is already full, so I'll leave the car at the one by the bridge and come up the lake path. Can you text me when you reach the waterfall? There's no signal after that, so if I haven't caught up with you by then, I'll meet you at the top."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0036-1",
+				"stem": "Where is Emeka's friend going to park?",
+				"choices": [
+					"next to the café",
+					"in the first car park",
+					"by the bridge"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The friend writes: “I'll leave the car at the one by the bridge”, because the first car park is full.",
+					"de": "In der Nachricht steht: „I'll leave the car at the one by the bridge“, weil der erste Parkplatz voll ist.",
+					"hr": "U poruci piše: „I'll leave the car at the one by the bridge“ jer je prvo parkiralište puno."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Man with a van – small moves and collections\n\nStudent moves, single items from shops or online sellers, rubbish to the tip. Long-wheelbase van, so large furniture and fridge-freezers are no problem.\nI'll help you carry things, but for anything heavier than a washing machine, or for more than two flights of stairs without a lift, you'll need to provide a second person.\n£35 for the first hour, then £15 per half hour. Fully insured. Based in Chippenham, available seven days a week.\nDelroy – 07700 900128"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0037-1",
+				"stem": "When does a customer have to find an extra helper?",
+				"choices": [
+					"when old furniture has to go to the tip",
+					"when there are many stairs but no lift",
+					"when the job takes longer than one hour"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Delroy needs a second person “for more than two flights of stairs without a lift” or for very heavy things.",
+					"de": "Delroy braucht eine zweite Person „for more than two flights of stairs without a lift“ oder für sehr schwere Sachen.",
+					"hr": "Delroy treba drugu osobu „for more than two flights of stairs without a lift“ ili za vrlo teške stvari."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coach C – Quiet Coach\n\nPlease help us keep this coach quiet:\n• No phone calls. If you need to make one, please step into the area between the coaches.\n• Switch phones and laptops to silent, and keep the volume on your headphones low.\n• Keep conversations short and quiet.\n\nBikes and large cases should go in Coach A.\nReserved seats are marked with a ticket on the headrest. If a seat has no ticket, you may sit in it."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0038-1",
+				"stem": "Where should passengers in Coach C go to make a phone call?",
+				"choices": [
+					"to Coach A at the front",
+					"to the space between the coaches",
+					"to a seat that has no ticket on it"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: “If you need to make one, please step into the area between the coaches.” Coach A is for bikes and cases.",
+					"de": "Auf dem Schild steht: „If you need to make one, please step into the area between the coaches.“ Wagen A ist für Fahrräder und Koffer.",
+					"hr": "Na natpisu piše: „If you need to make one, please step into the area between the coaches.“ Vagon A je za bicikle i kofere."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi parents,\nThe order form for the new under-12s training kit closes on Sunday 15 March. Each child needs a training top (£18) and shorts (£12); socks are optional. Players who joined before Christmas can keep their old tops for matches, as the colours haven't changed, but everyone needs the new training kit.\nPlease order through the club shop website. The kit will be handed out at training on 9 April. If you'd like a name printed on the back, it's £3 extra, but it adds a week to the delivery.\nCoach Iwan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0039-1",
+				"stem": "What happens if parents ask for a name on the back?",
+				"choices": [
+					"The kit takes longer to arrive.",
+					"The socks are included for free.",
+					"The old top can be used for training."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A printed name “is £3 extra, but it adds a week to the delivery”.",
+					"de": "Ein Name kostet 3 Pfund extra „but it adds a week to the delivery“ – die Lieferung dauert länger.",
+					"hr": "Ime na leđima stoji 3 funte više, „but it adds a week to the delivery“ – isporuka kasni tjedan dana."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi, it's Wen from Hadley Floors, calling about fitting your stair carpet next Wednesday. Could you make sure the old carpet is up before I come? If you'd rather we took it up, that's fine, but it adds about an hour and £30 to the job. Also, the new carpet's slightly thicker than the old one, so the door at the bottom of the stairs might need a few millimetres taken off. I can do that on the day at no charge. I'll be there at eight. Thanks."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0040-1",
+				"stem": "What will Wen do without charging extra?",
+				"choices": [
+					"take up the old stair carpet",
+					"cut a little off the bottom door",
+					"start an hour earlier than planned"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Wen says the door “might need a few millimetres taken off. I can do that on the day at no charge.” Removing the old carpet costs £30.",
+					"de": "Wen sagt über die Tür: „might need a few millimetres taken off. I can do that on the day at no charge.“ Den alten Teppich zu entfernen kostet 30 Pfund.",
+					"hr": "Wen kaže da su vrata možda previsoka: „might need a few millimetres taken off. I can do that on the day at no charge.“ Skidanje starog tepiha stoji 30 funti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coldwell Appliances: Your new fridge-freezer will be delivered on Monday 26 October between 10.40 am and 12.40 pm. We'll text you when the driver is 30 minutes away.\nIf you've asked us to take your old fridge away, please make sure it is empty, switched off and defrosted the night before.\nPlease measure your doorways in advance: the new fridge-freezer is 70 cm wide. Our team can't carry it up more than one flight of stairs."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0041-1",
+				"stem": "What should the customer do with the old fridge the night before?",
+				"choices": [
+					"measure it to check its width",
+					"carry it down to the ground floor",
+					"switch it off and let the ice melt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The old fridge must be “empty, switched off and defrosted the night before”.",
+					"de": "Der alte Kühlschrank muss „empty, switched off and defrosted the night before“ sein – leer, aus und abgetaut.",
+					"hr": "Stari hladnjak mora biti „empty, switched off and defrosted the night before“ – prazan, isključen i odmrznut."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi team,\nOn Tuesday we've got four visitors from our Osaka office. Reception will have their badges ready, but if you bring a visitor into the building, you must sign them in yourself and stay with them while they're in the lab area. That's a safety rule, not just good manners.\nLunch is booked for 1 pm in the boardroom. If you're joining us, please let me know by Friday if you have any special dietary needs.\nThanks,\nNneka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0042-1",
+				"stem": "What must staff do when they bring a visitor in?",
+				"choices": [
+					"sign the visitor in personally",
+					"book a table in the boardroom",
+					"take the visitor to the boardroom for lunch"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nneka writes: “you must sign them in yourself and stay with them while they're in the lab area”. Reception prepares the badges.",
+					"de": "Nneka schreibt: „you must sign them in yourself and stay with them while they're in the lab area“. Die Ausweise bereitet der Empfang vor.",
+					"hr": "Nneka piše: „you must sign them in yourself and stay with them while they're in the lab area“. Iskaznice priprema recepcija."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The Loom Workspace – members' update\n\nOn Saturday 6 June we're upgrading the wifi, so the network will be off from 8 am until about midday. After that, there will be one network for members, 'Loom-Members', and the guest network will be removed. Visitors can get a day code from the front desk, which works until midnight.\nYour password for the new network will be emailed to you on Friday 5 June. Please don't share it, as each password is linked to one membership."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0043-1",
+				"stem": "How will visitors get online after the upgrade?",
+				"choices": [
+					"with a front-desk code",
+					"with a member's password",
+					"through the guest network"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The update says: “Visitors can get a day code from the front desk”. The guest network will be removed.",
+					"de": "Im Text steht: „Visitors can get a day code from the front desk“. Das Gästenetz wird abgeschaltet.",
+					"hr": "U obavijesti piše: „Visitors can get a day code from the front desk“. Mreža za goste se ukida."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The Locked Vault – booking information\n\nRooms are for 3–6 players. Please arrive 15 minutes before your start time for the safety briefing. If you are more than 10 minutes late, your game will be shorter, as the next group is booked straight after you.\nUnder-16s must play with an adult, and the 'Clockmaker' room is for over-12s only because of its low lighting.\nBookings can be moved free of charge up to 48 hours before the game."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0044-1",
+				"stem": "What happens if a group arrives 20 minutes late?",
+				"choices": [
+					"They must wait for the next group.",
+					"They have to book a different day.",
+					"They have less time in the room."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rules say: “If you are more than 10 minutes late, your game will be shorter”.",
+					"de": "In den Regeln steht: „If you are more than 10 minutes late, your game will be shorter“.",
+					"hr": "U pravilima piše: „If you are more than 10 minutes late, your game will be shorter“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Aoibheann and Euan,\nI'd like to carry out the six-monthly check of the flat on Thursday 10 December at 10 am. You don't need to be in, as I'll use my key, but if you'd prefer to be there, I can come at 5.30 pm instead.\nWhile I'm there, I'll test the smoke alarms, so don't worry about the noise if you're at home.\nIf anything needs repairing, please send me a list beforehand so that I can bring the right tools.\nBest wishes,\nKirsty Lindsay"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0045-1",
+				"stem": "When could Kirsty come if the tenants want to be there?",
+				"choices": [
+					"after they send her a list",
+					"later on the same day",
+					"at 10 am on another day"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kirsty writes: “if you'd prefer to be there, I can come at 5.30 pm instead” – on the same Thursday.",
+					"de": "Kirsty schreibt: „if you'd prefer to be there, I can come at 5.30 pm instead“ – am selben Donnerstag.",
+					"hr": "Kirsty piše: „if you'd prefer to be there, I can come at 5.30 pm instead“ – istog četvrtka."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wharfedale Kayak Hire – before you go out\n\n• Everyone must wear the life jacket we give you, fastened at all times.\n• Only paddle upstream, towards the old mill. The water below the footbridge is dangerous.\n• Boats must be back by 5 pm. Late returns cost £10 for every 15 minutes.\n• Children under 10 must share a double kayak with an adult.\n• Phones and car keys can be left in the lockers by the office (£1, returned when you open the locker).\n\nThank you, and enjoy the river!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0046-1",
+				"stem": "How much extra do you pay if you bring a boat back at 5.30 pm?",
+				"choices": [
+					"£20",
+					"£10",
+					"£30"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Late returns cost “£10 for every 15 minutes”; 30 minutes late is two lots of 15 minutes, so £20.",
+					"de": "Verspätung kostet „£10 for every 15 minutes“; 30 Minuten sind zweimal 15 Minuten, also 20 Pfund.",
+					"hr": "Kašnjenje stoji „£10 for every 15 minutes“; 30 minuta su dva puta po 15 minuta, dakle 20 funti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Ms Mbatha,\nThank you for reporting the pothole on Gorse Hill Road (reference GH-40712). Our inspector has visited the site, and the repair is planned for the week beginning 16 February. We'll put temporary cones around the hole until then.\nIf it becomes much bigger, or if a vehicle is damaged, please report it again using the same reference number rather than starting a new report.\nHighways Team, Ellesmere Borough Council"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0047-1",
+				"stem": "What should Ms Mbatha do if the hole gets worse?",
+				"choices": [
+					"wait until 16 February",
+					"start a completely new report about it",
+					"report it again with the same number"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The council asks her to “report it again using the same reference number rather than starting a new report”.",
+					"de": "Die Stadt bittet sie: „report it again using the same reference number rather than starting a new report“.",
+					"hr": "Općina je moli da „report it again using the same reference number rather than starting a new report“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The Electra Cinema\nTonight's screening – please read\n\nBecause of a problem with the projector in Screen 2, tonight's 8.15 showing of 'Northern Lights Express' will start at 8.45 instead. Your tickets are still valid, and the bar will give everyone with a ticket for this film a free soft drink.\nIf you can't stay that late, please ask at the box office for a voucher for any other film this month.\nScreen 1 is not affected.\nWe're sorry for the delay."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0048-1",
+				"stem": "What can people who can't wait until 8.45 get?",
+				"choices": [
+					"a free drink at the bar",
+					"a voucher for another film",
+					"a seat in Screen 1 instead"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Those who can't stay should “ask at the box office for a voucher for any other film this month”. The free drink is for everyone.",
+					"de": "Wer nicht bleiben kann, soll „ask at the box office for a voucher for any other film this month“. Das Getränk bekommen alle.",
+					"hr": "Tko ne može ostati, neka „ask at the box office for a voucher for any other film this month“. Besplatno piće dobivaju svi."
+				}
+			}
+		]
+	}
+]

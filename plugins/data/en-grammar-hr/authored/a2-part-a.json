@@ -357,7 +357,7 @@
 						"translation": "Jesi li ikad upoznao neku poznatu osobu?",
 						"focus": "Have",
 						"distractors": [
-							"Did",
+							"Do",
 							"Are",
 							"Has"
 						],
@@ -605,7 +605,7 @@
 				],
 				"body": [
 					"Hrvatski kaže Živim ovdje već tri godine ili Živim ovdje od 2021., u prezentu. Engleski to ne dopušta: I live here three years i I live here since 2021 su pogrešni. Za stanje koje je počelo u prošlosti i još traje trebaš present perfect: I've lived here for three years (Živim ovdje već tri godine). Prezent I live here kaže samo gdje živiš sada; vezu od tada do danas u engleskom izražava glagolsko vrijeme. To je jedna od najčešćih pogrešaka hrvatskih govornika, pa je vrijedi dobro uvježbati.",
-					"Za trajanje engleski ima dva prijedloga. For stoji ispred razdoblja, dakle trajanja: for three years (već tri godine), for two weeks (dva tjedna), for ages (cijelu vječnost). Since stoji ispred trenutka kad je nešto počelo, kao hrvatski od ili otkad: since 2021 (od 2021.), since Monday (od ponedjeljka), since last June (od prošlog lipnja), since I was a child (otkad sam bio dijete). Pitaj se: koliko dugo? Onda for. Otkad? Onda since. Pitanje o trajanju glasi How long have you ...?: How long have you known her? (Koliko je dugo poznaješ?), a ne How long do you know her? I nemoj od prevoditi s from: from 2021 traži i kraj, kao u from 2021 to 2023 (od 2021. do 2023.).",
+					"Za trajanje engleski ima dva prijedloga. For stoji ispred razdoblja, dakle trajanja: for three years (već tri godine), for two weeks (dva tjedna), for ages (cijelu vječnost). Since stoji ispred trenutka kad je nešto počelo, kao hrvatski od ili otkad: since 2021 (od 2021.), since Monday (od ponedjeljka), since last June (od prošlog lipnja), since I was a child (otkad sam bio dijete). Pitaj se: koliko dugo? Onda for. Otkad? Onda since. Pitanje o trajanju glasi How long have you ...?: How long have you known her? (Koliko je dugo poznaješ?), a ne How long do you know her? I nemoj od prevoditi s from: from 2021 obično traži i kraj, kao u from 2021 to 2023 (od 2021. do 2023.).",
 					"Ago je nešto drugo: stoji iza vremenskog izraza i kaže kada se dogodilo nešto završeno, računajući unatrag od danas, kao hrvatski prije. Zato ide uz past simple: I met him ten years ago (Upoznao sam ga prije deset godina). Usporedi: I've known him for ten years (Poznajem ga deset godina) opisuje stanje do danas; I met him ten years ago navodi trenutak kad je to počelo. For radi i u niječnoj rečenici: I haven't seen Mark for ages (Marka nisam vidio cijelu vječnost)."
 				],
 				"examples": [
@@ -888,7 +888,7 @@
 				"id": "a2-will",
 				"level": "a2",
 				"title": "will i shall: I'll help you, Shall I ...?",
-				"summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi.",
+				"summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi. Will ne znači željeti; za to engleski ima want.",
 				"pattern": [
 					"will ('ll) + osnovni oblik; niječno won't + osnovni oblik",
 					"I'll take the green one. I think she'll win. He won't eat his vegetables.",

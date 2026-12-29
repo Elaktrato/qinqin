@@ -157,7 +157,7 @@
         ],
         "body": [
           "Each suffix adds a fixed meaning to many words. 观 (guān) is an outlook: 价值观, 人生观, 世界观. 鬼 (guǐ) labels a person by a bad habit, mostly in speech: 胆小鬼 (coward), 酒鬼 (drunkard), 小气鬼 (miser). 界 (jiè) is a professional or public circle: 教育界, 新闻界, 商界. 坛 (tán) is a field of art or sport: 文坛 (the literary world), 影坛, 体坛.",
-          "然 (rán) forms words of manner: 显然 (obviously), 果然, 偶然. 为 (wéi) joins a one-syllable adverb to make a written degree adverb used before a two-syllable word: 极为, 广为, 深为, 尤为. 制 (zhì) names a system: 会员制 (membership system), 责任制, 八小时工作制.",
+          "然 (rán) forms words of manner: 显然 (obviously), 果然, 偶然. 为 (wéi) joins a one-syllable adverb to make a written adverb of degree or extent used before a two-syllable word: 极为, 广为, 深为, 尤为. 制 (zhì) names a system: 会员制 (membership system), 责任制, 八小时工作制.",
           "The contrast example uses 化 (huà), the suffix for a process of becoming: 城市化 (urbanisation). 化 turns a noun into a change; 制 names a fixed system. A common mistake is to use 界 for any group of people: 界 is for professions and public fields (教育界), not for a family or a class of pupils."
         ],
         "examples": [
@@ -757,10 +757,10 @@
             "id": "hsk79-pronoun-wo-7",
             "text": "欢迎贵公司派代表参加。",
             "reading": "huānyíng guì gōngsī pài dàibiǎo cānjiā.",
-            "translation": "We welcome your company to send a representative.",
+            "translation": "We would welcome a representative from your company to attend.",
             "focus": "贵",
             "distractors": [
-              "他",
+              "尊",
               "们",
               "很"
             ],
@@ -1088,7 +1088,7 @@
             "translation": "The company plans to hire a number of technical staff.",
             "focus": "若干",
             "distractors": [
-              "多少",
+              "众多",
               "一些",
               "每"
             ],
@@ -3579,8 +3579,8 @@
             "translation": "Members need not book and may go straight in.",
             "focus": "无须",
             "distractors": [
-              "无从",
-              "不见得",
+              "无可",
+              "无非",
               "绝不"
             ],
             "contrast": false,
@@ -4282,7 +4282,7 @@
             "id": "hsk79-modal-rhetorical-7",
             "text": "她情愿自己吃苦，也要让孩子上好学校。",
             "reading": "tā qíngyuàn zìjǐ chīkǔ, yě yào ràng háizi shàng hǎo xuéxiào.",
-            "translation": "She would rather go through hardship herself, as long as her child gets into a good school.",
+            "translation": "She would rather go through hardship herself, so that her child can go to a good school.",
             "focus": "情愿",
             "distractors": [
               "何必",
@@ -4575,7 +4575,7 @@
         "body": [
           "当着 (dāngzhe) means 'in front of, in the presence of', usually with 的面: 当着大家的面道歉, 别当着孩子的面吵架. It stresses that others see or hear the action.",
           "就 (jiù) as a preposition means 'on, concerning' and introduces the topic of a discussion or statement before the verb: 双方就合作问题进行了讨论, 专家就这一现象发表了看法. 就……来看 means 'judging by': 就目前情况来看.",
-          "The contrast example uses 关于 (guānyú), 'about', which can also form a modifier with 的 before a noun: 一本关于中国历史的书. Prepositional 就 only introduces a topic before the verb and cannot form such a 的 phrase. A common mistake is to confuse 当着 with 对着: 对着 means 'facing, aimed at' (对着镜子), 当着 means 'in the presence of'."
+          "The contrast example uses 关于 (guānyú), 'about', which can also form a modifier with 的 before a noun: 一本关于中国历史的书. Prepositional 就 introduces a topic before the verb and rarely forms such a 的 phrase. A common mistake is to confuse 当着 with 对着: 对着 means 'facing, aimed at' (对着镜子), 当着 means 'in the presence of'."
         ],
         "examples": [
           {

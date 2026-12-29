@@ -167,5 +167,369 @@
   "explanation": {
    "en": "-기 십상이다 means something very easily happens, the same as -기 쉽다. 자기 어렵다 says the opposite."
   }
+ },
+ {
+  "id": "topik2-similar-meaning-0011",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "꼼꼼한 민지 씨가 친구와의 약속 시간을 __잊어버렸을 리가 없다__.",
+  "choices": [
+   "잊어버렸을 게 분명하다",
+   "잊어버렸을 턱이 없다",
+   "잊어버린 척했다",
+   "잊어버렸을지도 모른다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-(으)ㄹ 리가 없다 and -(으)ㄹ 턱이 없다 both say something is impossible. -(으)ㄹ 게 분명하다 says the opposite (she surely forgot), and -(으)ㄹ지도 모른다 leaves it possible."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0012",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "동생은 숙제를 하라는 엄마의 말을 듣고도 소파에 누워 __자는 척했다__.",
+  "choices": [
+   "자고 말았다",
+   "자려고 했다",
+   "자고 싶어 했다",
+   "자는 체했다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-는 척하다 and -는 체하다 both mean pretending. 자고 말았다 would mean he really fell asleep, and 자려고 했다 only an intention."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0013",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "공연이 늦게 끝나 마지막 버스를 놓치는 바람에 택시를 __탈 수밖에 없었다__.",
+  "choices": [
+   "타지 않을 수 없었다",
+   "타면 안 되었다",
+   "타지 않아도 괜찮았다",
+   "탈 뻔했다"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-(으)ㄹ 수밖에 없다 and the double negative -지 않을 수 없다 both mean there was no other choice. 타지 않아도 괜찮았다 says the opposite, and 탈 뻔했다 that it almost happened."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0014",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "지금처럼 연습을 게을리하면 다음 주 대회에서 우리 팀이 __질 게 뻔하다__.",
+  "choices": [
+   "질 리가 전혀 없다",
+   "질 것이 분명하다",
+   "지면 안 된다",
+   "질 뻔했다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-(으)ㄹ 게 뻔하다 means the result is obvious, like -(으)ㄹ 것이 분명하다. 질 리가 전혀 없다 says losing is impossible, the opposite."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0015",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "마감이 다가오자 그는 일주일 동안 사무실에서 __살다시피 했다__.",
+  "choices": [
+   "살 뻔했다",
+   "살고 싶어 했다",
+   "살기로 했다",
+   "거의 살았다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-다시피 하다 means 'practically, almost as if' (he nearly lived at the office), like 거의 살았다. 살 뻔했다 means something almost happened but did not, which is a different idea."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0016",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "우리 집 강아지는 초인종 소리를 __듣기만 하면__ 현관으로 달려 나간다.",
+  "choices": [
+   "듣다가",
+   "들을 때마다",
+   "듣지 않으려고",
+   "듣더라도"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-기만 하면 means 'whenever … (without fail)', the same as -(으)ㄹ 때마다. -다가 means an action is interrupted, and -지 않으려고 gives a purpose."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0017",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "늦잠을 자서 아침을 __먹는 둥 마는 둥 하고__ 급하게 집을 나섰다.",
+  "choices": [
+   "제대로 먹지 않고",
+   "먹은 다음에",
+   "먹으면서",
+   "든든하게 다 먹고 나서"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-는 둥 마는 둥 하다 means doing something only half-heartedly, i.e. not eating properly. 든든하게 다 먹고 나서 (after eating a full meal) says the opposite."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0018",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "토론 시간에는 상대방의 의견을 비판만 __할 게 아니라__ 더 나은 대안도 함께 제시해야 한다.",
+  "choices": [
+   "하기 위해서",
+   "하는 김에",
+   "하지 말고",
+   "한 덕분에"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-(으)ㄹ 게 아니라 means 'instead of only doing A (do B)', like -지 말고. -는 김에 (while at it) would encourage the criticism."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0019",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "밖에 나와 보니 생각보다 추워서 두꺼운 외투를 __입고 올걸 그랬다__.",
+  "choices": [
+   "입고 오기로 했다",
+   "입고 올 뻔했다",
+   "입고 와서 정말 다행이다",
+   "입고 왔으면 좋았겠다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄹ걸 그랬다 expresses regret about something one did not do, like -았/었으면 좋았겠다. 입고 와서 정말 다행이다 would mean the speaker did wear the coat."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0020",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "옆집 앞에 이삿짐 트럭이 서 있는 걸 보니 새 이웃이 __이사 오나 보다__.",
+  "choices": [
+   "이사 올 리가 없다",
+   "이사 오기로 했다",
+   "이사 온 적이 한 번 있다",
+   "이사 오는 모양이다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-나 보다 and -는 모양이다 both draw a guess from what one sees (the moving truck). 이사 오기로 했다 states a decided fact, not a guess."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-na-boda"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0021",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "저는 다른 사람들보다 결정을 __빨리 내리는 편이다__.",
+  "choices": [
+   "빨리 내리는 경향이 있다",
+   "빨리 내릴 뻔했다",
+   "빨리 내린 적이 한 번도 없다",
+   "빨리 내려야 한다"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-는 편이다 says one tends to be or do something compared with others, like -는 경향이 있다. 빨리 내린 적이 한 번도 없다 says the opposite."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-pyeonida"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0022",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "같은 일을 하더라도 그 일이 즐거운지 괴로운지는 __생각하기 나름이다__.",
+  "choices": [
+   "아무리 생각해도 알 수 없다",
+   "누구나 똑같이 생각하게 된다",
+   "어떻게 생각하느냐에 달려 있다",
+   "미리 생각해 볼 필요가 전혀 없다"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-기 나름이다 means the outcome depends on how one does something, the same as -느냐에 달려 있다. 누구나 똑같이 생각하게 된다 says everyone feels the same, which removes that dependence."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0023",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "야간 버스에서 옆자리 승객이 코를 __골아 대는__ 바람에 한숨도 못 잤다.",
+  "choices": [
+   "골다가 그친",
+   "골 뻔한",
+   "계속 고는",
+   "골지 않는"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-아/어 대다 means doing something repeatedly or excessively, i.e. 계속 골다. 골다가 그친 would mean the snoring stopped, which would not keep someone awake all night."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0024",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "어릴 때는 방학마다 시골 할머니 댁에 __가곤 했다__.",
+  "choices": [
+   "가기로 했다",
+   "자주 갔다",
+   "가고 싶었다",
+   "갈 뻔했다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-곤 하다 describes a habit that was repeated in the past, the same as 자주 갔다. 가고 싶었다 only states a wish, not what really happened."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0025",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "부족한 저를 끝까지 믿고 응원해 주셔서 그저 __감사할 따름입니다__.",
+  "choices": [
+   "감사할 뿐입니다",
+   "감사할 리가 없습니다",
+   "감사하기로 했습니다",
+   "감사한 척합니다"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-(으)ㄹ 따름이다 means 'nothing but', the same as -(으)ㄹ 뿐이다. 감사한 척합니다 would mean the speaker only pretends to be grateful."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0026",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "이 노트북은 화면이 크고 __선명한 반면에__ 무게가 무거워서 들고 다니기 불편하다.",
+  "choices": [
+   "선명하도록",
+   "선명하기 때문에",
+   "선명할수록",
+   "선명하지만"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄴ 반면에 contrasts a good point with a bad one, like -지만. 선명하기 때문에 would make the clear screen the reason it is heavy."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0027",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "하늘이 맑아서 비가 안 __올 줄 알았는데__ 오후에 갑자기 소나기가 쏟아졌다.",
+  "choices": [
+   "오는지 확인해 보려고 했는데",
+   "오는 바람에",
+   "오도록 했는데",
+   "올 거라고 생각했는데"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄹ 줄 알았다 means 'I thought/expected that', the same as -(으)ㄹ 거라고 생각했다; the expectation (no rain) turned out wrong. The other choices express a cause, a purpose and an attempt to check."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0028",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "비자를 연장하려면 체류 기간이 끝나기 전에 서류를 __내지 않으면 안 된다__.",
+  "choices": [
+   "낼 수도 있다",
+   "반드시 내야 한다",
+   "내기가 매우 어렵다",
+   "내지 않아도 된다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-지 않으면 안 되다 is a double negative meaning something must be done, like 반드시 -아/어야 하다. 내지 않아도 된다 says it is not necessary, the opposite."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0029",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "창밖을 보니 밤사이에 눈이 많이 __내린 듯하다__.",
+  "choices": [
+   "내릴 리가 없다",
+   "내리기를 바란다",
+   "내린 것 같다",
+   "내린 척한다"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-(으)ㄴ 듯하다 is a written way of making a guess, the same as -(으)ㄴ 것 같다. 내리기를 바란다 states a wish, not a guess from what one sees."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0030",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "민수 씨가 오늘 몸이 안 좋아서 회식에 __못 온대요__.",
+  "choices": [
+   "못 온다고 해요",
+   "못 올 뻔했어요",
+   "못 오게 했어요",
+   "못 오는 척해요"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-ㄴ대요 is the short form of -ㄴ다고 해요, passing on what someone else said. 못 오게 했어요 would mean someone stopped him from coming, and 못 오는 척해요 that he is pretending."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-daeyo"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0031",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "새해부터는 건강을 위해 매일 30분씩 __걷기로 했다__.",
+  "choices": [
+   "걷는 척했다",
+   "걸을 뻔했다",
+   "걷겠다고 마음먹었다",
+   "걸어 본 적이 몇 번 있다"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-기로 하다 states a decision, the same as -겠다고 마음먹다. 걸어 본 적이 몇 번 있다 only reports a past experience."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-giro-hada"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0032",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "새로 나온 한정판 운동화는 판매가 __시작되기가 무섭게__ 다 팔렸다.",
+  "choices": [
+   "시작되자마자",
+   "시작되기 전에",
+   "시작되는 대신",
+   "시작되더라도"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-기가 무섭게 means 'the moment …', the same as -자마자. 시작되기 전에 would put the selling out before the sale began."
+  }
  }
 ]

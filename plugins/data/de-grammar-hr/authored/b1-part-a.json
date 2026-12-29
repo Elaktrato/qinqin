@@ -12,7 +12,7 @@
         "pattern": ["pravilni: mach-en → ich machte, du machtest, wir machten", "nepravilni: gehen → ging, kommen → kam, schreiben → schrieb", "ich/er/sie/es: bez nastavka (ich ging, er ging)"],
         "body": [
           "Preterit (Präteritum) je jednostavno prošlo vrijeme: samo jedan glagolski oblik, bez pomoćnog glagola. Njemački ga koristi prije svega u pisanom jeziku, kad se nešto pripovijeda: u pričama, romanima, izvještajima i novinama. U razgovoru se za većinu glagola koristi perfekt, a preterit samo za sein, haben, modalne glagole i nekoliko čestih glagola (war, hatte, konnte, musste, gab, wusste). Za hrvatskog govornika to je novo jer hrvatski u svakodnevnom govoru za prošlost koristi gotovo samo perfekt. Po uporabi njemački preterit pomalo podsjeća na hrvatski aorist i imperfekt, koji se danas također javljaju uglavnom u pisanom pripovijedanju, ali na hrvatski ga obično prevodiš perfektom.",
-          "Pravilni (slabi) glagoli dobivaju -te- između osnove i nastavka: machen → ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten. Ako osnova završava na -t ili -d, umeće se -e-: arbeiten → arbeitete, reden → redete. Nepravilni (jaki) glagoli mijenjaju samoglasnik osnove i nemaju -te-: gehen → ging, kommen → kam, fahren → fuhr, schreiben → schrieb, sehen → sah. Mješoviti glagoli mijenjaju samoglasnik i dobivaju -te: denken → dachte, bringen → brachte, wissen → wusste. Važno je zapamtiti da prvo i treće lice jednine nemaju nastavak: ich ging, er ging, ich kam, sie kam.",
+          "Pravilni (slabi) glagoli dobivaju -te- između osnove i nastavka: machen → ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten. Ako osnova završava na -t ili -d ili na neke skupine suglasnika s n ili m (öffnen, regnen, rechnen, atmen; ali lernen → lernte), umeće se -e-: arbeiten → arbeitete, reden → redete, öffnen → öffnete. Nepravilni (jaki) glagoli mijenjaju samoglasnik osnove i nemaju -te-: gehen → ging, kommen → kam, fahren → fuhr, schreiben → schrieb, sehen → sah. Mješoviti glagoli mijenjaju samoglasnik i dobivaju -te: denken → dachte, bringen → brachte, wissen → wusste. Važno je zapamtiti da prvo i treće lice jednine nemaju nastavak: ich ging, er ging, ich kam, sie kam.",
           "Tipične pogreške su oblici poput kommte, fahrte ili schreibte: nepravilni glagol nikad ne dobiva -te. Zato preterit nepravilnih glagola uči zajedno s infinitivom i participom II (gehen, ging, gegangen). Druga pogreška je dodavanje -e u prvom licu (ich ginge), što je zapravo konjunktiv II.",
           "U kontrastnom primjeru vidiš perfekt (Was hast du am Wochenende gemacht?). U pitanju u razgovoru Nijemac gotovo uvijek koristi perfekt, a ne preterit machtest. Zapamti: pričaš li prijatelju, uzmi perfekt; pišeš li priču ili izvještaj, uzmi preterit."
         ],
@@ -99,7 +99,7 @@
         "pattern": ["hatte / war + ... + Partizip II (na kraju)", "ich hatte gegessen / ich war gegangen"],
         "body": [
           "Pluskvamperfekt (Plusquamperfekt) je prošlost u prošlosti. Kad pričaš o nečemu što se dogodilo u prošlosti, a želiš reći da se neka druga radnja dogodila još ranije, za tu raniju radnju koristiš pluskvamperfekt: Als wir ankamen, hatte der Film schon begonnen. Prvo je počeo film, tek onda smo stigli. Hrvatski ima sličan oblik (film je bio počeo), ali ga danas rijetko koristi i obično kaže samo perfekt s riječima poput već ili prije toga, dok njemački redoslijed radnji jasno pokazuje glagolskim oblikom.",
-          "Oblik je vrlo jednostavan ako znaš perfekt: umjesto prezenta pomoćnog glagola (habe, bin) uzimaš preterit (hatte, war), a particip II ostaje isti i stoji na kraju rečenice. Ich habe gegessen postaje ich hatte gegessen, er ist gegangen postaje er war gegangen. Za izbor između haben i sein vrijede ista pravila kao u perfektu: glagoli kretanja i promjene stanja (gehen, fahren, kommen, einschlafen) te sein i bleiben idu sa sein, svi ostali s haben.",
+          "Oblik je vrlo jednostavan ako znaš perfekt: umjesto prezenta pomoćnog glagola (habe, bin) uzimaš preterit (hatte, war), a particip II ostaje isti i stoji na kraju rečenice. Ich habe gegessen postaje ich hatte gegessen, er ist gegangen postaje er war gegangen. Za izbor između haben i sein vrijede ista pravila kao u perfektu: glagoli kretanja i promjene stanja (gehen, fahren, kommen, einschlafen) te sein i bleiben idu sa sein, većina ostalih s haben.",
           "Pluskvamperfekt se često pojavljuje s veznikom nachdem (Nachdem sie gegessen hatte, rief sie ihre Schwester an) i s riječima schon, vorher, bereits. Tipična pogreška je miješanje s pasivom: war gegangen je pluskvamperfekt, a wurde gebaut je pasiv u preteritu. Pazi i da ne pomiješaš pomoćni glagol: Luka war gegangen, ne Luka hatte gegangen.",
           "U kontrastnom primjeru (Zuerst duschte er, dann frühstückte er) dvije radnje slijede jedna za drugom, redom kojim se i pričaju. Tada nije potreban pluskvamperfekt: obje stoje u preteritu. Pluskvamperfekt uzimaš samo kad ranija radnja dolazi u priči kasnije ili kad želiš naglasiti da je nešto već bilo gotovo."
         ],
@@ -582,7 +582,7 @@
         "body": [
           "Kad govoriš zašto netko nešto radi, odnosno s kojim ciljem, njemački ima dvije mogućnosti. Ako je subjekt glavne rečenice ujedno i onaj koji ostvaruje cilj, koristiš um ... zu s infinitivom: Ich lerne Deutsch, um in Deutschland zu arbeiten (ja učim, ja ću raditi). Um stoji na početku skupine, zu i infinitiv na kraju, a ostali dijelovi između njih. Kod razdvojnih glagola zu je u sredini: um früh aufzustehen.",
           "Ako su subjekti različiti, moraš uzeti veznik damit i cijelu zavisnu rečenicu s glagolom na kraju: Ich spare Geld, damit meine Kinder studieren können (ja štedim, djeca će studirati). Damit možeš koristiti i kad su subjekti isti (Ich lerne, damit ich die Prüfung bestehe), ali um ... zu je tada kraće i prirodnije. Hrvatski u oba slučaja kaže da ili kako bi, pa pazi na subjekt.",
-          "Tipične pogreške hrvatskog govornika su für umjesto um (für in Deutschland zu arbeiten, po uzoru na razgovorno hrvatsko za raditi) i izostavljanje zu. Für stoji samo ispred imenice ili zamjenice, nikad ispred infinitiva. Pazi i na to da damit kao veznik šalje glagol na kraj, a damit kao prilog (s tim, time) ne šalje glagol na kraj (Damit bin ich zufrieden).",
+          "Tipične pogreške hrvatskog govornika su für umjesto um (für in Deutschland zu arbeiten, po uzoru na razgovorno hrvatsko za raditi) i izostavljanje um (Ich lerne Deutsch, in Deutschland zu arbeiten). Für stoji samo ispred imenice ili zamjenice, nikad ispred infinitiva. Pazi i na to da damit kao veznik šalje glagol na kraj, a damit kao prilog (s tim, time) ne šalje glagol na kraj (Damit bin ich zufrieden).",
           "U kontrastnom primjeru Ich brauche das Geld für eine neue Wohnung cilj je izražen imenicom, a ne glagolom. Tada nije potrebna rečenica nego samo prijedlog für + akuzativ. Usporedi: für eine neue Wohnung, ali um eine neue Wohnung zu kaufen."
         ],
         "examples": [
@@ -611,7 +611,8 @@
             "focus": "um",
             "distractors": ["damit", "dass", "für"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-um-zu-damit-4",
@@ -695,7 +696,8 @@
             "focus": "hilft sie",
             "distractors": ["sie hilft", "hilft", "sie"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-obwohl-4",
@@ -761,7 +763,8 @@
             "focus": "wenn",
             "distractors": ["als", "wann", "ob"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-als-wenn-past-3",
@@ -779,7 +782,8 @@
             "focus": "wenn",
             "distractors": ["als", "wann", "ob"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-als-wenn-past-5",
@@ -854,7 +858,8 @@
             "focus": "Seit",
             "distractors": ["Vor", "Bis", "Nach"],
             "contrast": false,
-            "kinds": ["clearly-wrong"]
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-bevor-nachdem-5",
@@ -962,10 +967,10 @@
         "level": "b1",
         "title": "Genitiv: des Mannes, der Frau; wegen, trotz, während",
         "summary": "Genitiv izražava pripadnost (das Auto meines Vaters) i dolazi nakon prijedloga wegen, trotz i während. Muški i srednji rod: des / eines + imenica na -s ili -es; ženski rod i množina: der.",
-        "pattern": ["m./s.: des / eines / meines + Nomen-(e)s", "ž./mn.: der / einer / meiner + Nomen", "wegen / trotz / während + Genitiv"],
+        "pattern": ["m./s.: des / eines / meines + Nomen-(e)s", "ž./mn.: der / meiner + Nomen (ž. i einer)", "wegen / trotz / während + Genitiv"],
         "body": [
-          "Genitiv odgovara na pitanje wessen? (čiji?) i pokazuje kome nešto pripada. Kao i u hrvatskom, genitiv stoji iza imenice koju opisuje: das Auto meines Vaters (auto mog oca), die Farbe der Tür (boja vrata), das Ende des Tages (kraj dana). Pazi samo kad hrvatski koristi posvojni pridjev (očev auto): njemački tada ima genitiv iza imenice, das Auto meines Vaters, a samo vlastito ime stoji ispred, s -s i bez apostrofa (Annas Auto). U govoru se genitiv pripadnosti često zamjenjuje s von + dativ, a u pisanom jeziku genitiv je standard.",
-          "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (einer, meiner), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
+          "Genitiv odgovara na pitanje wessen? (čiji?) i pokazuje kome nešto pripada. Kao i u hrvatskom, genitiv stoji iza imenice koju opisuje: das Auto meines Vaters (auto mog oca), die Farbe der Tür (boja vrata), das Ende des Tages (kraj dana). Pazi samo kad hrvatski koristi posvojni pridjev (očev auto): njemački tada ima genitiv iza imenice, das Auto meines Vaters, a samo vlastito ime stoji ispred, s -s i u pravilu bez apostrofa (Annas Auto); ime na -s, -x ili -z dobiva samo apostrof: Hans' Auto. U govoru se genitiv pripadnosti često zamjenjuje s von + dativ, a u pisanom jeziku genitiv je standard.",
+          "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (meiner; u ženskom rodu i einer), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
           "Prijedlozi wegen (zbog), trotz (unatoč) i während (tijekom) traže genitiv: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. U razgovoru čuješ i wegen dem Regen, ali u pisanom jeziku i na ispitu piši genitiv. Pazi i na razliku: trotz je prijedlog s imenicom, a obwohl je veznik s rečenicom.",
           "U kontrastnom primjeru Das ist das Fahrrad von meinem Bruder pripadnost je izražena prijedlogom von s dativom, kako se najčešće govori u svakodnevnom jeziku. Oba su oblika ispravna, ali ih ne smiješ miješati: von meinem Bruder ili meines Bruders, nikad von meines Bruders."
         ],
@@ -977,7 +982,8 @@
             "focus": "meines Vaters",
             "distractors": ["meinem Vater", "meines Vater", "meiner Vaters"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-genitive-2",
@@ -1031,7 +1037,8 @@
             "focus": "von meinem Bruder",
             "distractors": ["von meines Bruders", "von mein Bruder", "von meinen Bruder"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           }
         ],
         "words": ["der", "wegen", "trotz", "während", "von"]
