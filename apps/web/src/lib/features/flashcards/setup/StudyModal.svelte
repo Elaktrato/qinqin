@@ -227,6 +227,25 @@
 			{/if}
 			{#if note !== null}<p class="line muted">{note}</p>{/if}
 
+			<!-- Decide in one glance (design review 2026-12-29): how much, then Start; what goes into it and the other
+			     ways to study come after. -->
+			<div class="part">
+				<InlineChoice label={t('study.start.length')} bind:value={length} options={lengthOptions} />
+			</div>
+
+			<div class="actions">
+				<Button
+					variant="primary"
+					wide
+					bind:element={startButton}
+					data-start
+					disabled={!canStart}
+					onclick={start}
+				>
+					{t('study.start.start', { count: startCount })}
+				</Button>
+			</div>
+
 			<section class="part" aria-labelledby="study-mix">
 				<SectionHeading id="study-mix" text={t('study.start.mixIn')} level={3} />
 				{#each chips as chip (chip.id)}
@@ -265,22 +284,7 @@
 				</p>{/if}
 			<UnreadableRowsNotice {workspaceId} />
 
-			<section class="part" aria-labelledby="study-length">
-				<SectionHeading id="study-length" text={t('study.start.length')} level={3} />
-				<InlineChoice label={t('study.start.length')} hideLabel bind:value={length} options={lengthOptions} />
-			</section>
-
-			<div class="actions">
-				<Button
-					variant="primary"
-					wide
-					bind:element={startButton}
-					data-start
-					disabled={!canStart}
-					onclick={start}
-				>
-					{t('study.start.start', { count: startCount })}
-				</Button>
+			<div class="actions more">
 				<button
 					type="button"
 					class="quiet"
