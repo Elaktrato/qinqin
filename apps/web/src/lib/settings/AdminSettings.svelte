@@ -36,6 +36,7 @@
 	import AiServerAdmin from '#lib/admin/AiServerAdmin.svelte';
 	import LanguageManager from '#lib/settings/LanguageManager.svelte';
 	import PackManager from '#lib/settings/PackManager.svelte';
+	import DictionaryDefaultOrder from '#lib/settings/DictionaryDefaultOrder.svelte';
 	import SpeechAdmin from '#lib/admin/SpeechAdmin.svelte';
 	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
 
@@ -98,6 +99,7 @@
 			<BrandingAdmin />
 		{:else if section === 'packs'}
 			<PackManager />
+			<DictionaryDefaultOrder />
 		{:else if section === 'languages'}
 			<LanguageManager />
 		{:else if section === 'ai'}

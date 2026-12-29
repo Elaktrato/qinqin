@@ -3,6 +3,12 @@
 Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.15.0's are in
 [`v0.15.0.md`](v0.15.0.md).
 
+## New
+
+- A server admin can set a default dictionary order per study language (Server admin → Packs → Default dictionary
+  order). Everyone who has not put their dictionaries in their own order sees it, and Setup's meaning choice starts on
+  it; Settings → Dictionaries has **Use the default order** to go back to it after reordering.
+
 ## Fixes
 
 - An entry's example sentences show the translations in your interface language first: a French learner reading

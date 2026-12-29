@@ -3341,6 +3341,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PUT /api/admin/dictionaries/default-order",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PUT /api/admin/groups/{id}/defaults",
 			"access": "admin",
 			"token": null,

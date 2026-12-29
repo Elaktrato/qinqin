@@ -1935,6 +1935,7 @@ interface DictionaryBody {
 	scope: string;
 	groupId?: number;
 	groupName?: string;
+	defaultRank?: number;
 }
 ```
 

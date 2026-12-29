@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "꺼짐",
 	"settings.dictionaryList.position": "{position}번",
 	"settings.dictionaryList.title": "{language} 사전",
+	"settings.dictionaryList.useDefault": "기본 순서 사용",
 	"settings.features.drills.hint": "{workspace} 워크스페이스의 ‘연습’에 각 연습 문제를 표시하거나 숨겨요(항상 이 워크스페이스에만 적용). 숨겨도 아무것도 삭제되지 않아요.",
 	"settings.features.drills.title": "연습 문제",
 	"settings.features.hint": "덱, 리더, 일기, 문법, 문자, 통계는 앱의 일부예요. 하나를 끄면 해당 페이지, 메뉴 링크, 위젯이 숨겨져요. 아무것도 삭제되지 않으며, 다른 기기에서 한 복습, 읽기, 일기는 통계와 목표에 계속 반영돼요. 통계를 꺼도 연속 학습, XP, 하루 목표, 주간 요약은 학습 화면에 그대로 표시돼요.",

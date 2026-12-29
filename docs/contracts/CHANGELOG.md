@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The server's default dictionary order (contract 329)
+
+- **`GET /api/dictionaries`**: a server dictionary the administrator placed in its language's default order carries
+  `defaultRank` (1 first), and those come first in the list (by rank), then the rest in install order.
+- **`PUT /api/admin/dictionaries/default-order`** (admin): `{language, order}` sets one study language's default order
+  (its installed server dictionaries' ids; empty clears it) and answers the dictionary list; another language's, a group
+  or personal dictionary, an unknown id or one twice is 400 `bad_request`. Audited `settings_changed` (field
+  `dictionaryDefaultOrder`).
+- **`settings/dictionary-prefs.json`** (the web rule): without a `dictionaryOrder` of its own, a workspace's order is
+  the placed dictionaries by `defaultRank`, then the rest with the interface language's first, then English, then the
+  others. Setup's meaning choice starts on the meaning language of the first dictionary of that order.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

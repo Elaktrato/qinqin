@@ -246,6 +246,7 @@ export interface ApiAnswers {
 	'PUT /api/admin/defaults': DefaultsOut;
 	'POST /api/admin/defaults/apply': ExistingResult;
 	'POST /api/admin/dictionaries': DictionaryBody;
+	'PUT /api/admin/dictionaries/default-order': DictionaryBody[];
 	'GET /api/admin/dictionaries/scoped': {
 		dictionaries: AdminScoped[];
 	};
@@ -1534,6 +1535,10 @@ export interface ApiBodies {
 	'POST /api/admin/defaults/apply': {
 		fields: string[];
 		preview: boolean;
+	};
+	'PUT /api/admin/dictionaries/default-order': {
+		language: string;
+		order: number[];
 	};
 	'DELETE /api/admin/dictionaries/{id}': AdminProof;
 	'POST /api/admin/groups': {
@@ -3545,6 +3550,7 @@ export interface DictionaryBody {
 	scope: string;
 	groupId?: number;
 	groupName?: string;
+	defaultRank?: number;
 }
 
 export interface DictionaryCheck {

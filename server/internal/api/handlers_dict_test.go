@@ -276,3 +276,43 @@ func TestDictionaryRoutes(t *testing.T) {
 		}
 	}
 }
+
+// TestDictionaryDefaultOrder: an admin's default order per language puts
+// the placed server dictionaries first in GET /api/dictionaries, with
+// their defaultRank; only an admin may set it.
+func TestDictionaryDefaultOrder(t *testing.T) {
+	ts, sqlDB, _ := newServerWithDir(t)
+	admin := registerUser(t, ts.URL, "admin", "")
+	bob := registerUser(t, ts.URL, "bob", admin)
+	for _, row := range []string{
+		`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, updated_at, language, gloss_language) VALUES (1, 'cedict', 'CC-CEDICT', '1', 'l', 'a', 't', 'zh', 'en')`,
+		`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, updated_at, language, gloss_language) VALUES (2, 'handedict', 'HanDeDict', '1', 'l', 'a', 't', 'zh', 'de')`,
+	} {
+		if _, err := sqlDB.Exec(row); err != nil {
+			t.Fatal(err)
+		}
+	}
+	body := map[string]any{"language": "zh", "order": []int64{2}}
+	if resp := doJSON(t, http.MethodPut, ts.URL, "/api/admin/dictionaries/default-order", bob, body); resp.StatusCode != http.StatusForbidden {
+		t.Errorf("PUT as non-admin: status = %d, want 403", resp.StatusCode)
+	}
+	if resp := doJSON(t, http.MethodPut, ts.URL, "/api/admin/dictionaries/default-order", admin, map[string]any{"language": "zh", "order": []int64{7}}); resp.StatusCode != http.StatusBadRequest {
+		t.Errorf("PUT naming an unknown dictionary: status = %d, want 400", resp.StatusCode)
+	}
+	resp := doJSON(t, http.MethodPut, ts.URL, "/api/admin/dictionaries/default-order", admin, body)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("PUT: status = %d", resp.StatusCode)
+	}
+	type ranked struct {
+		ID          int64 `json:"id"`
+		DefaultRank int   `json:"defaultRank"`
+	}
+	var list []ranked
+	decodeJSON(t, resp, &list)
+	if want := []ranked{{2, 1}, {1, 0}}; len(list) != 2 || list[0] != want[0] || list[1] != want[1] {
+		t.Errorf("answer = %+v, want %+v", list, want)
+	}
+	if got := listDictionaries(t, ts.URL); len(got) != 2 || got[0].ID != 2 {
+		t.Errorf("GET /api/dictionaries = %+v, want HanDeDict first", got)
+	}
+}
