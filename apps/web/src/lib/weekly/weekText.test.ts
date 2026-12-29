@@ -257,9 +257,9 @@ describe('summaryLines', () => {
 		});
 	});
 
-	it('compact: reviews, new cards, study time with reading, days active and streak', () => {
+	it('compact: reviews, new cards, study time with reading and days active (Home shows the streak in its head)', () => {
 		const lines = summaryLines(summary({ inProgress: true }), [drill], { value: 1, previous: 0 }, true);
-		expect(lines.map((l) => l.id)).toEqual(['reviews', 'newCards', 'time', 'daysActive', 'streak']);
+		expect(lines.map((l) => l.id)).toEqual(['reviews', 'newCards', 'time', 'daysActive']);
 		expect(lines[2]).toMatchObject({
 			term: 'Study time',
 			value: '12 min',

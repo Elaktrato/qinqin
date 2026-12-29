@@ -88,8 +88,7 @@ describe('WeeklySummaryWidget', () => {
 			'Reviews',
 			'New cards',
 			'Study time',
-			'Days active',
-			'Streak'
+			'Days active'
 		]);
 		expect(screen.getByRole('heading', { name: 'This week' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'See the week' }).getAttribute('href')).toBe('/stats/week');
