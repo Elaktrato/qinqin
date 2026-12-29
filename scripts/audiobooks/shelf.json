@@ -892,8 +892,7 @@
 			"authorDied": 1910,
 			"librivox": 210,
 			"archive": "childhood_russian_librivox",
-			"libru": "https://az.lib.ru/t/tolstoj_lew_nikolaewich/text_0010.shtml",
-			"edition": "Lib.ru: Классика",
+			"edition": "Викитека",
 			"sections": [
 				{
 					"n": 1,
@@ -925,7 +924,8 @@
 					"start": "V",
 					"end": "VI"
 				}
-			]
+			],
+			"wikisource": "https://ru.wikisource.org/wiki/Детство_(Толстой)"
 		},
 		{
 			"id": "ru-dostoevsky-belye-nochi",
@@ -936,8 +936,7 @@
 			"authorDied": 1881,
 			"librivox": 557,
 			"archive": "white_nights_librivox",
-			"libru": "https://az.lib.ru/d/dostoewskij_f_m/text_0230.shtml",
-			"edition": "Lib.ru: Классика",
+			"edition": "Викитека",
 			"sections": [
 				{
 					"n": 1,
@@ -963,7 +962,8 @@
 					"start": "УТРО",
 					"end": "text:*** END"
 				}
-			]
+			],
+			"wikisource": "https://ru.wikisource.org/wiki/Белые_ночи_(Достоевский)"
 		},
 		{
 			"id": "zh-luxun-ah-q",
@@ -1139,20 +1139,44 @@
 				{
 					"n": 1,
 					"title": "変心（一）",
-					"start": "変心（一）",
-					"end": "変心（二）"
+					"start": "変心 （一）",
+					"end": "変心 （二）"
 				},
 				{
 					"n": 2,
 					"title": "変心（二）",
-					"start": "変心（二）",
-					"end": "行進（一）"
+					"start": "変心 （二）",
+					"end": "行進 （一）"
 				},
 				{
 					"n": 3,
 					"title": "行進（一）",
-					"start": "行進（一）",
-					"end": "行進（二）"
+					"start": "行進 （一）",
+					"end": "行進 （二）"
+				},
+				{
+					"n": 4,
+					"title": "行進（二）",
+					"start": "行進 （二）",
+					"end": "行進 （三）"
+				},
+				{
+					"n": 5,
+					"title": "行進（三）",
+					"start": "行進 （三）",
+					"end": "行進 （四）"
+				},
+				{
+					"n": 6,
+					"title": "行進（四）",
+					"start": "行進 （四）",
+					"end": "行進 （五）"
+				},
+				{
+					"n": 7,
+					"title": "行進（五）",
+					"start": "行進 （五）",
+					"end": "怪力 （一）"
 				}
 			]
 		}
