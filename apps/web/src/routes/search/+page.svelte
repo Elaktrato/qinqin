@@ -278,7 +278,8 @@
 				{
 					kind: serverKind(f) || undefined,
 					scheme: f.scheme || undefined,
-					level: f.level || undefined
+					level: f.level || undefined,
+					dicts: glossOrder
 				},
 				(l, text, opts) => session.offlineDictionaries.search(l, text, opts)
 			);

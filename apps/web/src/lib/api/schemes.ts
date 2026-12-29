@@ -33,12 +33,16 @@ export function forgetSchemes(
 /**
  * getSchemeEntries queries GET /api/schemes/{id}/entries. With a level
  * name the API serves only that level's members: words plus the
- * characters derived from them. Entries are listing rows, so the review
- * runner still fetches a full entry by id for its sentences and glosses.
+ * characters derived from them. `unit: 'word'` asks for a words deck's
+ * members (`direct=1`): the entries the pack lists, its one-character words
+ * (好) included, without the characters of its longer words. Entries are
+ * listing rows, so the review runner still fetches a full entry by id for
+ * its sentences and glosses.
  */
-export function getSchemeEntries(schemeId: number, level?: string): Promise<EntryBase[]> {
+export function getSchemeEntries(schemeId: number, level?: string, unit?: string): Promise<EntryBase[]> {
 	const params = new URLSearchParams();
 	if (level !== undefined) params.set('level', level);
+	if (level !== undefined && unit === 'word') params.set('direct', '1');
 	const query = params.toString();
 	return api<EntryBase[], 'GET /api/schemes/{id}/entries'>(
 		`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`

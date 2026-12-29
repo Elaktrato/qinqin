@@ -421,6 +421,7 @@
 	"reader.library.added": "\"{title}\" ditambah.",
 	"reader.library.audioSub": "Audio · {name}",
 	"reader.library.bookSub": "Bab {chapter} daripada {count} · {author}",
+	"reader.library.bookSubNoAuthor": "Bab {chapter} daripada {count}",
 	"reader.library.booksIn": "{count, plural, other {# buku dalam}}",
 	"reader.library.chapters": "{count, plural, other {# bab}}",
 	"reader.library.continue": "Teruskan",

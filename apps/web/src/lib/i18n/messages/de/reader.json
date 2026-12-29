@@ -421,6 +421,7 @@
 	"reader.library.added": "„{title}“ hinzugefügt.",
 	"reader.library.audioSub": "Audio · {name}",
 	"reader.library.bookSub": "Kapitel {chapter} von {count} · {author}",
+	"reader.library.bookSubNoAuthor": "Kapitel {chapter} von {count}",
 	"reader.library.booksIn": "{count, plural, one {# Buch in} other {# Bücher in}}",
 	"reader.library.chapters": "{count, plural, one {# Kapitel} other {# Kapitel}}",
 	"reader.library.continue": "Weiterlesen",

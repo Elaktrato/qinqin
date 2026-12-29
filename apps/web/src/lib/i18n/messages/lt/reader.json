@@ -421,6 +421,7 @@
 	"reader.library.added": "Pridėta: „{title}“.",
 	"reader.library.audioSub": "Garso įrašas · {name}",
 	"reader.library.bookSub": "Skyrius {chapter} iš {count} · {author}",
+	"reader.library.bookSubNoAuthor": "Skyrius {chapter} iš {count}",
 	"reader.library.booksIn": "{count, plural, one {# knyga darbo srityje} few {# knygos darbo srityje} many {# knygos darbo srityje} other {# knygų darbo srityje}}",
 	"reader.library.chapters": "{count, plural, one {# skyrius} few {# skyriai} many {# skyriaus} other {# skyrių}}",
 	"reader.library.continue": "Tęsti",

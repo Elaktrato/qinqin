@@ -421,6 +421,7 @@
 	"reader.library.added": "『{title}』を追加しました。",
 	"reader.library.audioSub": "音声・{name}",
 	"reader.library.bookSub": "第{chapter}章／全{count}章・{author}",
+	"reader.library.bookSubNoAuthor": "第{chapter}章／全{count}章",
 	"reader.library.booksIn": "{count, plural, other {本#冊：}}",
 	"reader.library.chapters": "{count, plural, other {#章}}",
 	"reader.library.continue": "続きを読む",

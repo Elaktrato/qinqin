@@ -421,6 +421,7 @@
 	"reader.library.added": "‘{title}’ 추가됨.",
 	"reader.library.audioSub": "오디오 · {name}",
 	"reader.library.bookSub": "{count}장 중 {chapter}장 · {author}",
+	"reader.library.bookSubNoAuthor": "{count}장 중 {chapter}장",
 	"reader.library.booksIn": "{count, plural, other {책 #권:}}",
 	"reader.library.chapters": "{count, plural, other {#개 장}}",
 	"reader.library.continue": "이어 읽기",

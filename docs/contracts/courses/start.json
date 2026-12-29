@@ -1,0 +1,192 @@
+{
+ "version": 1,
+ "rule": "courses/start",
+ "note": "Where a learner who already studies with cards could start a course (#224 placement, from card history): the first section with words of which the learner knows less than share (80%), once at least one section with words before it is known that well; null when the first section with words is below it. Every section known: the last section with words. known and total count the words of the sections with words before the suggested one. A word is known by the shared predicate (frequency/known.json: a mark, or a card at KNOWN_THRESHOLD); here the known entry ids are given. A client offers it beside starting at the beginning; taking it records a placement event of the section (README \"Progress events\"). Web: apps/web/src/lib/features/courses/startFromCards.test.ts.",
+ "share": 0.8,
+ "course": {
+  "sections": [
+   {
+    "id": "start",
+    "units": [
+     {
+      "words": []
+     }
+    ]
+   },
+   {
+    "id": "one",
+    "units": [
+     {
+      "words": [
+       {
+        "entryId": 1
+       },
+       {
+        "entryId": 2
+       },
+       {
+        "entryId": 3
+       },
+       {
+        "entryId": 4
+       },
+       {
+        "entryId": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "two",
+    "units": [
+     {
+      "words": [
+       {
+        "entryId": 6
+       },
+       {
+        "entryId": 7
+       }
+      ]
+     },
+     {
+      "words": [
+       {
+        "entryId": 8
+       },
+       {
+        "entryId": 9
+       },
+       {
+        "entryId": 10
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "three",
+    "units": [
+     {
+      "words": [
+       {
+        "entryId": 11
+       },
+       {
+        "entryId": 12
+       },
+       {
+        "entryId": 13
+       },
+       {
+        "entryId": 14
+       },
+       {
+        "entryId": 15
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "a new learner starts at the beginning",
+   "known": [],
+   "expect": null
+  },
+  {
+   "name": "most of the first section is not enough: 3 of 5 known (60%)",
+   "known": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "expect": null
+  },
+  {
+   "name": "4 of 5 (80%) of the first section: start at the second; the section without words before it is skipped too",
+   "known": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "expect": {
+    "section": "two",
+    "known": 4,
+    "total": 5
+   }
+  },
+  {
+   "name": "the first two sections known: start at the third",
+   "known": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "expect": {
+    "section": "three",
+    "known": 9,
+    "total": 10
+   }
+  },
+  {
+   "name": "a later section known well counts only once the sections before it are",
+   "known": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "expect": {
+    "section": "two",
+    "known": 4,
+    "total": 5
+   }
+  },
+  {
+   "name": "every section known: start at the last, which has the final exam",
+   "known": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "expect": {
+    "section": "three",
+    "known": 10,
+    "total": 10
+   }
+  }
+ ]
+}

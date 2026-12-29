@@ -179,11 +179,9 @@
 				name: book.video.name
 			});
 		const chapter = savedChapter(book.position, book.chapterCount) + 1;
-		return t('reader.library.bookSub', {
-			chapter,
-			count: book.chapterCount,
-			author: book.author || t('reader.library.unknownAuthor')
-		});
+		// A pasted text has no author: its row names none rather than "Unknown author".
+		if (!book.author) return t('reader.library.bookSubNoAuthor', { chapter, count: book.chapterCount });
+		return t('reader.library.bookSub', { chapter, count: book.chapterCount, author: book.author });
 	}
 </script>
 

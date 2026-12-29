@@ -220,6 +220,13 @@ func TestSchemeImportAndBadges(t *testing.T) {
 			}
 		}
 	}
+	// DirectEntryIDs keeps only the listed members, in pack order.
+	for level, want := range map[string][]int64{"1": {fe.nihao, fe.xiexie}, "2": {fe.yinhang}} {
+		got, err := levels.DirectEntryIDs(ctx, sqlDB, s.ID, level)
+		if err != nil || !slices.Equal(got, want) {
+			t.Errorf("DirectEntryIDs(%q) = %v (err %v), want %v", level, got, err, want)
+		}
+	}
 	// Unknown levels and schemes are ErrNotFound.
 	for _, tc := range []struct {
 		scheme int64

@@ -405,6 +405,7 @@
 	"reader.library.added": "Dodano: „{title}“.",
 	"reader.library.audioSub": "Zvuk · {name}",
 	"reader.library.bookSub": "Poglavlje {chapter} od {count} · {author}",
+	"reader.library.bookSubNoAuthor": "Poglavlje {chapter} od {count}",
 	"reader.library.booksIn": "{count, plural, one {# knjiga u radnom prostoru} few {# knjige u radnom prostoru} other {# knjiga u radnom prostoru}}",
 	"reader.library.chapters": "{count, plural, one {# poglavlje} few {# poglavlja} other {# poglavlja}}",
 	"reader.library.continue": "Nastavi čitati",

@@ -18,18 +18,30 @@
 	import { courseState } from './progress';
 	import { lessonLabel, titleText } from './roadmap';
 	import { courseHref } from './route';
+	import { courseEvent, recordCourseEvent } from './progress';
+	import { suggestedStart, type StartSuggestion } from './startFromCards';
+	import { placementFirst } from './tests';
+	import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
+	import { isKnownEntry } from '#lib/studycore/known.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 
 	const session = useSession();
 
 	interface Shown {
 		course: Course | null;
 		model: CourseHomeModel | null;
+		/** Where a learner who already knows words from their cards could start (start.json); null when nowhere. */
+		suggestion: StartSuggestion | null;
 	}
 	const current = session.workspaces.current;
 	const shown = new WidgetLoad<Shown>(session, 'course-continue', current?.id ?? null);
 	const workspace = $derived(session.workspaces.current);
 	const course = $derived(shown.value?.course ?? null);
 	const model = $derived(shown.value?.model ?? null);
+	const suggestion = $derived(shown.value?.suggestion ?? null);
+	let saving = $state(false);
+	let saveError = $state('');
 
 	async function load(ws: { id: number; language: string } | null): Promise<void> {
 		if (ws === null) {
@@ -40,9 +52,16 @@
 			ws.id,
 			async () => {
 				const found = await shownWorkspaceCourse(session, ws);
-				if (found === null) return { course: null, model: null };
+				if (found === null) return { course: null, model: null, suggestion: null };
 				const history = await loadStudyHistory(session.study, ws.id);
-				return { course: found, model: courseHome(found, courseState(found, history)) };
+				const model = courseHome(found, courseState(found, history));
+				let suggestion: StartSuggestion | null = null;
+				// Only before the course is started, and only a course with placement (a levelled one).
+				if (model.status === 'start' && placementFirst(found.sections) !== null) {
+					const index = historyKnownIndex(history, contextForData(session.zone, history, ws.id).clock);
+					suggestion = suggestedStart(found, (id) => isKnownEntry(id, index));
+				}
+				return { course: found, model, suggestion };
 			},
 			() => ''
 		);
@@ -80,6 +99,22 @@
 		return section === undefined ? '' : titleText(section.title, getLanguage());
 	}
 
+	/** Start at the suggested section: a placement into it, which skips every section before it. */
+	async function startAt(c: Course, section: string): Promise<void> {
+		const ws = workspace;
+		if (ws === null || saving) return;
+		saving = true;
+		saveError = '';
+		try {
+			await recordCourseEvent(session, courseEvent(ws.id, { kind: 'placement', course: c.id, section }));
+			await load({ id: ws.id, language: ws.language });
+		} catch (err) {
+			saveError = errorText(err, t('courses.summary.saveFailed'));
+		} finally {
+			saving = false;
+		}
+	}
+
 	function nextLabel(c: Course, m: CourseHomeModel): string {
 		if (m.next === null) return '';
 		if (m.next.lesson === NEXT_TEST) return t('courses.roadmap.takeTest');
@@ -104,6 +139,21 @@
 				<Button variant="primary" href={courseHref({ view: 'roadmap', course: course.id })}>
 					{t('widgets.course.whatNext')}
 				</Button>
+			{:else if model.next !== null && model.status === 'start' && suggestion !== null}
+				<p class="where">
+					{t('widgets.course.fromCards', {
+						known: formatNumber(suggestion.known),
+						total: formatNumber(suggestion.total),
+						section: sectionTitle(course, suggestion.section)
+					})}
+				</p>
+				<div class="choices">
+					<Button variant="primary" disabled={saving} onclick={() => startAt(course, suggestion.section)}>
+						{t('courses.placement.startAt', { section: sectionTitle(course, suggestion.section) })}
+					</Button>
+					<Button variant="plain" href={model.next.href}>{t('widgets.course.fromBeginning')}</Button>
+				</div>
+				{#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
 			{:else if model.next !== null}
 				<p class="where">
 					{model.status === 'start'
@@ -136,6 +186,15 @@
 		display: grid;
 		gap: var(--space-2);
 		justify-items: start;
+	}
+	.choices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+	.error {
+		margin: 0;
+		color: var(--readable-bad);
 	}
 	.where,
 	.progress {

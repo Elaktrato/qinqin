@@ -10,6 +10,7 @@
     "levelStep": 10,
     "unlisted": 80
   },
+  "splitWords": ["中的", "去国"],
   "compounds": "parts",
   "partFunctionWords": ["的", "了", "着", "得", "吗", "呢", "吧", "啊", "呀", "嘛"],
   "functionPos": [],

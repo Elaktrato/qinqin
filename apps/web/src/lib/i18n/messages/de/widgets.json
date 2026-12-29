@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {# Karte ließ sich nicht zuordnen, daher ist die Zahl womöglich zu niedrig.} other {# Karten ließen sich nicht zuordnen, daher ist die Zahl womöglich zu niedrig.}}",
 	"widgets.course.description": "Die nächste Lektion deines Kurses, mit einem Tippen erreichbar, und wie weit du schon bist.",
 	"widgets.course.done": "Du hast den Kurs abgeschlossen.",
+	"widgets.course.fromBeginning": "Am Anfang beginnen",
+	"widgets.course.fromCards": "Deine Karten kennen schon {known} der {total} Wörter vor {section}.",
 	"widgets.course.progress": "{done} von {units} Einheiten fertig · {met} von {words} Wörtern kennengelernt",
 	"widgets.course.roadmap": "Lernpfad",
 	"widgets.course.start": "Fang ganz vorne an, eine kurze Lektion nach der anderen.",

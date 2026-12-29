@@ -177,6 +177,7 @@
 	"reader.import.withEncoding": "{format} is one of reader.import.format.*, {encoding} a character encoding name such as Shift_JIS or GB18030.",
 	"reader.library.audioSub": "Second line of a video text made for an audio file (a podcast, .mp3, .m4a, ...) in the Reader's library, instead of reader.library.videoSub. {name} is the file's name, e.g. ep01.mp3.",
 	"reader.library.bookSub": "A book row's sub line: the chapter it opens, of all chapters, then the author.",
+	"reader.library.bookSubNoAuthor": "A book row's sub line for a book without an author (a pasted text): the chapter it opens, of all chapters.",
 	"reader.library.booksIn": "Followed by the workspace's name and language (\"2 books in 日本語 (Japanese)\").",
 	"reader.library.continue": "Section heading over the books of this workspace: continue reading.",
 	"reader.library.deleteText": "The delete confirm sheet's one line of why.",

@@ -411,6 +411,7 @@
 	"reader.library.added": "已新增《{title}》。",
 	"reader.library.audioSub": "音訊 · {name}",
 	"reader.library.bookSub": "第 {chapter} / {count} 章 · {author}",
+	"reader.library.bookSubNoAuthor": "第 {chapter} / {count} 章",
 	"reader.library.booksIn": "{count, plural, other {# 本書：}}",
 	"reader.library.chapters": "{count, plural, other {# 章}}",
 	"reader.library.continue": "繼續閱讀",
