@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Setup (#368; the Setup, Setup2, Setup3 and Setup4 boards): first open to first study in five steps. Each
+	// Setup (#368; the Setup, Setup2, Setup3 and Setup4 boards): first open to first study in three steps (five before the design review of 2026-12-29: the goal, the study modes and the look now share the last screen, and the theme families are left to Settings). Each
 	// Continue writes its step (setup.ts stepWrites, setupRun.ts) and moves the address on, so a reload — the new app
 	// language reloads the app — lands on the next step. It writes what the starter flow writes: a workspace per
 	// language, the interface language, the levels declared known, the daily goal, the reminder, then the study modes
@@ -255,9 +255,7 @@
 	const TITLES: Record<number, [MessageKey, MessageKey]> = {
 		1: ['app.setup.languages.title', 'app.setup.languages.sub'],
 		2: ['app.setup.start.title', 'app.setup.start.sub'],
-		3: ['app.setup.goal.title', 'app.setup.goal.sub'],
-		4: ['app.setup.modes.title', 'app.setup.modes.sub'],
-		5: ['app.setup.look.title', 'app.setup.look.sub']
+		3: ['app.setup.goal.title', 'app.setup.goal.sub']
 	};
 	const PACE_LABEL: Record<(typeof PACES)[number]['id'], MessageKey> = {
 		light: 'app.setup.goal.light',
@@ -321,10 +319,10 @@
 		if (step === 2 && !session.dictionaries.loaded) void session.dictionaries.ready();
 	});
 
-	// Step 5: every choice is previewed, and leaving the step (Back, Continue, another page) drops the preview:
+	// Step 3's light or dark: every choice is previewed, and leaving the step (Back, Continue, another page) drops the preview:
 	// saved, it is the appearance itself.
 	$effect(() => {
-		if (step !== 5 || !themeAllowed) return;
+		if (step !== 3 || !themeAllowed) return;
 		const shown = applyChange(app.theme.appearance, lookChoice);
 		// The store reads its own preview while painting: untracked, or this effect would depend on what it writes.
 		untrack(() => app.theme.setPreview(shown));
@@ -407,7 +405,8 @@
 						check: list.filter((s) => s.choice === 'check').map((s) => s.workspace)
 					})
 				);
-			} else if (step === 3) {
+			} else {
+				// One screen, three writes in their old order: the goal and reminder, the study modes, light or dark.
 				await runWrites(
 					stepWrites({
 						step: 3,
@@ -417,8 +416,6 @@
 					}),
 					deps
 				);
-				await goto(setupHref({ ...setup, step: 4 }));
-			} else if (step === 4) {
 				// Only a change of an area is written, so the account's switches must be known (not every one read as on).
 				if (session.features.status !== 'ready') await session.features.load();
 				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
@@ -439,8 +436,6 @@
 					}),
 					deps
 				);
-				await goto(setupHref({ ...setup, step: 5 }));
-			} else {
 				const change = themeAllowed ? lookChoice : null;
 				await runWrites(stepWrites({ step: 5, change }), deps);
 				const end = endTarget(setup);
@@ -555,7 +550,7 @@
 					{/if}
 				</section>
 			{/each}
-		{:else if step === 3}
+		{:else}
 			<RadioList
 				label={t('app.setup.goal.title')}
 				bind:value={pace}
@@ -574,16 +569,22 @@
 					/>
 				</section>
 			{/if}
-		{:else if step === 4}
-			<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
-		{:else}
-			<SetupLook
-				{looks}
-				bind:mode={() => themeMode, (v) => (modeChosen = v)}
-				bind:look={() => look, (v) => (lookChosen = v)}
-				allowed={themeAllowed}
-				loaded={app.theme.themesLoaded}
-			/>
+			<section aria-labelledby="setup-modes">
+				<SectionHeading id="setup-modes" text={t('app.setup.modes.title')} />
+				<p class="hint">{t('app.setup.modes.sub')}</p>
+				<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
+			</section>
+			<section aria-labelledby="setup-look">
+				<SectionHeading id="setup-look" text={t('app.setup.look.title')} />
+				<SetupLook
+					{looks}
+					modeOnly
+					bind:mode={() => themeMode, (v) => (modeChosen = v)}
+					bind:look={() => look, (v) => (lookChosen = v)}
+					allowed={themeAllowed}
+					loaded={app.theme.themesLoaded}
+				/>
+			</section>
 		{/if}
 
 		{#if error}<p class="error" role="alert">{error}</p>{/if}

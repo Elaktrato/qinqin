@@ -42,14 +42,12 @@ test('with registration open, a newcomer creates an account, sets it up in five 
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'How much a day?' })).toBeVisible();
 	await page.getByRole('radio', { name: 'Light · 10 min' }).click();
-	await page.getByRole('button', { name: 'Continue' }).click();
-	// Step 4: the default goals (Learn words, Reading and grammar), the Reader switched off by hand.
-	await expect(page.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeVisible();
+	// The same last screen: the default goals (Learn words, Reading and grammar), the Reader switched off by hand,
+	// then Dark.
+	await expect(page.getByRole('heading', { level: 2, name: 'How do you want to study?' })).toBeVisible();
 	await page.getByRole('button', { name: 'Choose each one' }).click();
 	await page.getByRole('switch', { name: /^Reader/ }).click();
-	await page.getByRole('button', { name: 'Continue' }).click();
-	// Step 5: the look, Dark.
-	await expect(page.getByRole('heading', { level: 1, name: 'Pick a look' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 2, name: 'Pick a look' })).toBeVisible();
 	await page.getByRole('radio', { name: 'Dark' }).click();
 	await page.getByRole('button', { name: 'Start studying' }).click();
 

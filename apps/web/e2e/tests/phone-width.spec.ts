@@ -141,11 +141,10 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 		'home, setup, decks and study',
 		(_ids, learner) => [
 			'/',
-			// Setup (#368): step 1 (the language tiles and the app language), step 4 (the study goals) and step 5 (the
-			// look: the theme tiles).
+			// Setup (#368): step 1 (the language tiles and the app language) and step 3 (the goal, the study goals
+			// and light or dark).
 			'/setup',
-			`/setup?step=4&ws=${learner.workspaces.zh}`,
-			`/setup?step=5&ws=${learner.workspaces.zh}`,
+			`/setup?step=3&ws=${learner.workspaces.zh}`,
 			'/flashcards',
 			'/flashcards/cards',
 			// Ready-made decks (#360).
