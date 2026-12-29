@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "a1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогая бабушка!\nПривет из Казани! Мы с братом Ильёй уже три дня [1]. Город очень красивый и зелёный. Утром мы долго гуляем [2] центре, а днём обедаем в маленьком кафе. Вчера мы [3] в Кремле и видели мечеть Кул-Шариф. Сегодня мы идём в [4], там есть выставка про старую Казань. Погода хорошая, но вечером холодно, [5] я всегда беру свитер. В воскресенье мы едем домой.\nЦелую, твоя Даша"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"сюда",
+					"здесь",
+					"туда"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The question is where? (a place, no movement), so \"здесь\" is right. \"сюда\" and \"туда\" answer where to?",
+					"de": "Gefragt ist wo? (Ort, keine Bewegung), daher „здесь“. „сюда“ und „туда“ antworten auf wohin?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-here-there"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"на",
+					"в",
+					"о"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Inside a part of town we say \"в центре\". \"о\" means \"about\".",
+					"de": "Für einen Stadtteil sagt man „в центре“. „о“ bedeutet „über“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-v-or-na"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"был",
+					"была",
+					"были"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"мы\", so the past tense is plural: \"мы были\".",
+					"de": "Das Subjekt ist „мы“, daher steht die Vergangenheit im Plural: „мы были“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-past"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"музее",
+					"музея",
+					"музей"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a verb of motion, в + accusative answers where to?: \"идём в музей\". \"в музее\" answers where?",
+					"de": "Nach einem Bewegungsverb steht в + Akkusativ (wohin?): „идём в музей“. „в музее“ antwortet auf wo?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-direction"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"потому что",
+					"поэтому",
+					"но"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The cold evening is the reason, so the result follows with \"поэтому\" (therefore). \"потому что\" would make the sweater the reason for the cold.",
+					"de": "Der kalte Abend ist der Grund, die Folge kommt mit „поэтому“ (deshalb). Mit „потому что“ wäre der Pullover der Grund für die Kälte."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-conjunctions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет всем!\n[1] зовут Арман. Я из Казахстана, но сейчас [2] в Новосибирске. Я работаю в банке, а моя жена Айгерим — учительница. У нас есть [3] сына, Нурлан и Ерлан. Мальчики учатся в школе и уже хорошо говорят по-русски. А я [4] русский язык только два года. Каждый день я читаю новости и [5] фильмы по-русски. Говорю я пока медленно, но мне очень интересно. Пишите мне, я хочу найти новых друзей в этом городе!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"Мне",
+					"Меня",
+					"Я"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The fixed phrase is \"Меня зовут ...\" with the accusative pronoun.",
+					"de": "Die feste Wendung lautet „Меня зовут ...“ mit dem Akkusativ des Pronomens."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-pronoun-objects"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"живёт",
+					"живут",
+					"живу"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"я\": \"я живу\". \"живёт\" is for он/она, \"живут\" for они.",
+					"de": "Das Subjekt ist „я“: „я живу“. „живёт“ gehört zu он/она, „живут“ zu они."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"два",
+					"две",
+					"пять"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"сын\" is masculine, and after \"два\" comes the genitive singular: \"два сына\". \"две\" is feminine; \"пять\" needs \"сыновей\".",
+					"de": "„сын“ ist maskulin, nach „два“ steht der Genitiv Singular: „два сына“. „две“ ist feminin; „пять“ verlangt „сыновей“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-numbers"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"учу",
+					"учит",
+					"учат"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"я\" the verb is \"учу\": \"я учу русский язык\".",
+					"de": "Zu „я“ gehört „учу“: „я учу русский язык“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"смотрю",
+					"смотрит",
+					"смотреть"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"и\" joins two verbs of the same subject \"я\": \"читаю и смотрю\". The infinitive \"смотреть\" does not fit here.",
+					"de": "„и“ verbindet zwei Verben mit demselben Subjekt „я“: „читаю и смотрю“. Der Infinitiv „смотреть“ passt hier nicht."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-2"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Суббота, 14 марта\nДень [1] тихий и спокойный. На улице шёл дождь, и я никуда не ходила. Утром я [2] новую книгу. Книга очень интересная, [3] написала моя подруга Лейла. Это её первый роман! Днём мне позвонила мама, и мы долго говорили [4]: он скоро едет в командировку в Пермь. Вечером я смотрела старый фильм [5], а потом мы пили чай с пирогом. Завтра я хочу пойти в бассейн."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"была",
+					"было",
+					"был"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"день\" is masculine, so the past tense is \"был\": \"День был тихий\".",
+					"de": "„день“ ist maskulin, daher „был“: „День был тихий“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-past"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"читали",
+					"читала",
+					"читало"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"я\", and the writer is a woman (\"не ходила\"): \"я читала\".",
+					"de": "Das Subjekt ist „я“, und die Schreiberin ist eine Frau („не ходила“): „я читала“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-past"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"её",
+					"его",
+					"их"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The pronoun stands for \"книга\", a feminine noun, so the object form is \"её\".",
+					"de": "Das Pronomen ersetzt „книга“ (feminin), daher die Objektform „её“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-pronoun-objects"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"о папе",
+					"о папу",
+					"о папа"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"говорить о\" comes the prepositional case: \"о папе\".",
+					"de": "Nach „говорить о“ steht der Präpositiv: „о папе“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-about"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"с сестрой",
+					"с сестру",
+					"с сестра"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"с\" (with) takes the instrumental: \"с сестрой\".",
+					"de": "„с“ (mit) verlangt den Instrumental: „с сестрой“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-with"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуйте, Галина Петровна!\nЭто Ваши соседи из квартиры 12. Мы с мужем завтра [1] в Самару к сыну и вернёмся только в следующее воскресенье. У нас к Вам просьба. Вы [2] брать нашу почту? Наш почтовый ящик висит [3] первом этаже, номер 12. Мы хотим дать Вам [4] от ящика сегодня вечером. Если у Вас [5] времени, ничего страшного, мы попросим Зою с пятого этажа.\nБольшое спасибо!\nТамара и Олег Литвиненко"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"едем",
+					"едет",
+					"едут"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"мы с мужем\" (my husband and I), so the verb is \"едем\".",
+					"de": "Das Subjekt ist „мы с мужем“ (mein Mann und ich), daher „едем“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"может",
+					"могут",
+					"можете"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With the polite \"Вы\" the verb is \"можете\": \"Вы можете брать ...?\"",
+					"de": "Zum höflichen „Вы“ gehört „можете“: „Вы можете брать ...?“"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-modal"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"на",
+					"в",
+					"о"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Floors take на: \"на первом этаже\". \"в этаже\" is not said today.",
+					"de": "Bei Stockwerken steht на: „на первом этаже“. „в этаже“ sagt man heute nicht."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-v-or-na"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"ключ",
+					"ключа",
+					"ключом"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"ключ\" is the object of \"дать\"; a masculine thing does not change in the accusative: \"дать ключ\".",
+					"de": "„ключ“ ist das Objekt von „дать“; ein maskulines Ding bleibt im Akkusativ gleich: „дать ключ“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-things"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"нет",
+					"не",
+					"ни"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Not having something is \"у Вас нет\" + genitive: \"нет времени\". \"не\" negates a verb or a word, not having.",
+					"de": "Etwas nicht haben heißt „у Вас нет“ + Genitiv: „нет времени“. „не“ verneint ein Verb oder Wort, nicht das Haben."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-net-gen"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Тимур!\nКак у тебя дела? У меня большая новость: с понедельника я [1] ходить на курсы плавания в бассейн «Дельфин». Бассейн находится [2] Гагарина, недалеко от моего дома. Я буду брать с собой [3]: она тоже хочет научиться плавать. Занятия начинаются рано, в восемь [4] утра, но мне это нравится. Тренер Арсен — очень добрый человек, он говорит, что я быстро учусь. Приходи в субботу посмотреть, я буду ждать [5]!\nТвой Рустам"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"будет",
+					"будут",
+					"буду"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The future is \"буду\" + infinitive, and the subject is \"я\": \"я буду ходить\".",
+					"de": "Das Futur bildet man mit „буду“ + Infinitiv, Subjekt ist „я“: „я буду ходить“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-future-budu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"на улицу",
+					"на улица",
+					"на улице"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"находится\" answers where?, so на + prepositional: \"на улице Гагарина\". \"на улицу\" answers where to?",
+					"de": "„находится“ antwortet auf wo?, daher на + Präpositiv: „на улице Гагарина“. „на улицу“ antwortet auf wohin?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-location"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"сестра",
+					"сестру",
+					"сестрой"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"сестра\" is the object of \"брать\"; -а becomes -у in the accusative: \"сестру\".",
+					"de": "„сестра“ ist das Objekt von „брать“; -а wird im Akkusativ zu -у: „сестру“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-things"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"часа",
+					"часов",
+					"час"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"восемь\" (5 and up) comes the genitive plural: \"в восемь часов\". \"часа\" goes with 2, 3, 4.",
+					"de": "Nach „восемь“ (ab 5) steht der Genitiv Plural: „в восемь часов“. „часа“ steht nach 2, 3, 4."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"ты",
+					"тебя",
+					"твой"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"ждать\" needs an object: the object form of \"ты\" is \"тебя\".",
+					"de": "„ждать“ braucht ein Objekt: Die Objektform von „ты“ ist „тебя“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-pronoun-objects"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Моя семья\nМеня зовут Нино, я из Тбилиси, но сейчас учусь в Москве. Моя семья [1]: у меня есть два брата и сестра. Старший брат Леван — врач, [2] работает в детской больнице. Сестра Тамар ещё ходит в школу. [3] родители живут в Тбилиси, в старом доме около реки. Мама [4] по-русски очень хорошо, она раньше работала в Москве, а папа знает только несколько слов. Каждый вечер я [5] маме длинные сообщения, а по воскресеньям мы говорим по видео."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"большой",
+					"большая",
+					"большое"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"семья\" is feminine, so the adjective ends in -ая: \"семья большая\".",
+					"de": "„семья“ ist feminin, daher endet das Adjektiv auf -ая: „семья большая“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"он",
+					"она",
+					"оно"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The pronoun stands for \"брат Леван\", a man: \"он работает\".",
+					"de": "Das Pronomen steht für „брат Леван“, einen Mann: „он работает“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"Наша",
+					"Наш",
+					"Наши"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"родители\" is plural, so the possessive is \"наши\".",
+					"de": "„родители“ steht im Plural, daher „наши“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"говорят",
+					"говоришь",
+					"говорит"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"мама\" (she): \"мама говорит\".",
+					"de": "Das Subjekt ist „мама“ (sie): „мама говорит“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"пишу",
+					"пишет",
+					"пишут"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"я\" the verb писать has the form \"пишу\".",
+					"de": "Zu „я“ lautet писать „пишу“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Вика!\nЯ уже пять дней в Сочи! Здесь солнечно, и море очень [1]. Наша гостиница маленькая, но [2] чистые и светлые, а на завтрак всегда есть фрукты. Каждое утро я [3] в море, а Марк читает на пляже. Днём жарко, поэтому мы отдыхаем в номере. Вечером мы ходим в [4]: там играет музыка и продают мороженое. Мне здесь очень [5], я не хочу домой! В пятницу привезу тебе подарок.\nЦелую, Оля"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"тёплый",
+					"тёплая",
+					"тёплое"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"море\" is neuter, so the adjective ends in -ое: \"море тёплое\".",
+					"de": "„море“ ist ein Neutrum, daher endet das Adjektiv auf -ое: „море тёплое“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"комната",
+					"комнат",
+					"комнаты"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The adjectives \"чистые и светлые\" are plural, so the noun is plural too: \"комнаты\".",
+					"de": "Die Adjektive „чистые и светлые“ stehen im Plural, also auch das Nomen: „комнаты“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-plural"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"плавает",
+					"плаваю",
+					"плавать"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"я\": \"я плаваю\". \"плавает\" is the form for он/она.",
+					"de": "Das Subjekt ist „я“: „я плаваю“. „плавает“ ist die Form für он/она."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"парке",
+					"парк",
+					"парка"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"ходим\" is movement (where to?), so в + accusative: \"в парк\". \"в парке\" answers where?",
+					"de": "„ходим“ ist eine Bewegung (wohin?), daher в + Akkusativ: „в парк“. „в парке“ antwortet auf wo?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-direction"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"нравятся",
+					"нравится",
+					"нравлюсь"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With \"мне\" and no plural noun, the verb is singular: \"мне здесь нравится\".",
+					"de": "Mit „мне“ und ohne Pluralnomen steht das Verb im Singular: „мне здесь нравится“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-nravitsya"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Саша, привет!\nВ субботу [1] будет свободный день, и я приглашаю тебя на пикник! Ко мне приезжает сестра из Омска, я хочу вас познакомить. Мы будем [2] чай, есть пирог и играть в мяч. Встречаемся в двенадцать часов в парке «Ривьера», у большого фонтана. Ты [3], где это? Это рядом с рекой. Можешь прийти [4], я буду рада. Напиши, пожалуйста, придёшь или нет, [5] мне нужно знать, сколько будет человек.\nЖду ответа!\nМадина"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"я",
+					"у меня",
+					"мне"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To say that someone has something we use \"у меня\": \"у меня будет свободный день\".",
+					"de": "Für „jemand hat etwas“ sagt man „у меня“: „у меня будет свободный день“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-u-menya-est"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"пьём",
+					"пить",
+					"пили"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"будем\" comes the infinitive: \"будем пить\".",
+					"de": "Nach „будем“ steht der Infinitiv: „будем пить“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-future-budu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"знает",
+					"знаешь",
+					"знаю"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"ты\": \"ты знаешь\".",
+					"de": "Das Subjekt ist „ты“: „ты знаешь“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"с друг",
+					"с другом",
+					"с друга"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"с\" (with) takes the instrumental: \"с другом\".",
+					"de": "„с“ (mit) verlangt den Instrumental: „с другом“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-with"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"поэтому",
+					"но",
+					"потому что"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The second part gives the reason for the request, so \"потому что\" (because) is right.",
+					"de": "Der zweite Teil nennt den Grund für die Bitte, daher „потому что“ (weil)."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-conjunctions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуйте, дорогая семья Соколовых!\nМеня зовут Лаура, мне двадцать [1]. Я студентка, я [2] в университете в Мадриде. Я немного говорю [3], но пока делаю много ошибок. В июне я буду жить у Вас в Петербурге целый месяц. Я очень хочу [4] город, музеи и белые ночи. Скажите, пожалуйста, у Вас [5] кошка или собака? Я очень люблю животных. До встречи в июне!\nВаша Лаура"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"года",
+					"год",
+					"лет"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"двадцать\" (a number ending in 0) comes \"лет\": \"двадцать лет\".",
+					"de": "Nach „двадцать“ (Zahl auf 0) steht „лет“: „двадцать лет“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-numbers"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"учится",
+					"учиться",
+					"учусь"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"я\": \"я учусь\". \"учится\" is for он/она, \"учиться\" is the infinitive.",
+					"de": "Das Subjekt ist „я“: „я учусь“. „учится“ ist für он/она, „учиться“ der Infinitiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-reflexive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"русский",
+					"русская",
+					"по-русски"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"говорить\" goes with the adverb: \"говорю по-русски\".",
+					"de": "„говорить“ steht mit dem Adverb: „говорю по-русски“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adverbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"увижу",
+					"увидеть",
+					"увидела"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"хочу\" comes the infinitive: \"хочу увидеть\".",
+					"de": "Nach „хочу“ steht der Infinitiv: „хочу увидеть“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-modal"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"есть",
+					"нет",
+					"не"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a question about having something we say \"у Вас есть ...?\". \"нет\" would need the genitive \"кошки\".",
+					"de": "In der Frage nach dem Haben sagt man „у Вас есть ...?“. Mit „нет“ müsste der Genitiv „кошки“ stehen."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-u-menya-est"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Мой выходной\nМеня зовут Айдар, мне тридцать лет, я инженер. Всю неделю я работаю, а в воскресенье я [1] в футбол с друзьями. Мы играем [2] недалеко от дома, там есть хорошее поле. Мой друг Вадим — [3] вратарь, он почти всегда ловит мяч. После игры мы все вместе [4] чай в кафе и долго разговариваем. Вы спросите: [5] я так люблю футбол? Потому что это весело, и после игры я всегда чувствую себя хорошо."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"играю",
+					"играет",
+					"играют"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"я\": \"я играю\".",
+					"de": "Das Subjekt ist „я“: „я играю“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"в парке",
+					"в парк",
+					"в парка"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"играем\" answers where? (no movement), so в + prepositional: \"в парке\".",
+					"de": "„играем“ antwortet auf wo? (keine Bewegung), daher в + Präpositiv: „в парке“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-location"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"хорошо",
+					"хороший",
+					"хорошая"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before the noun \"вратарь\" (masculine) we need an adjective: \"хороший вратарь\". \"хорошо\" is an adverb.",
+					"de": "Vor dem Nomen „вратарь“ (maskulin) steht ein Adjektiv: „хороший вратарь“. „хорошо“ ist ein Adverb."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adverbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"пьём",
+					"пьёт",
+					"пьют"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"мы\": \"мы пьём\".",
+					"de": "Das Subjekt ist „мы“: „мы пьём“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"где",
+					"кто",
+					"почему"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The answer starts with \"Потому что\", so the question asks why: \"почему\".",
+					"de": "Die Antwort beginnt mit „Потому что“, also fragt man nach dem Grund: „почему“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-questions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Мама, привет!\nУ меня всё хорошо, не волнуйся. Общежитие старое, но [1] комната светлая и тёплая. Я живу [2], она тоже учится на первом курсе. Олеся из Уфы, она очень [3] и много смеётся. Сегодня суббота, поэтому я [4] в университет, а отдыхаю дома. Вчера мы с Олесей [5] суп и пекли блины, получилось вкусно! Завтра мы хотим пойти в театр.\nЦелую, твоя Ксюша"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"мой",
+					"моё",
+					"моя"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"комната\" is feminine, so the possessive is \"моя\".",
+					"de": "„комната“ ist feminin, daher „моя“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"с Олеся",
+					"с Олесю",
+					"с Олесей"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"с\" (with) takes the instrumental; -я becomes -ей: \"с Олесей\".",
+					"de": "„с“ (mit) verlangt den Instrumental; -я wird zu -ей: „с Олесей“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-with"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"весёлая",
+					"весёлый",
+					"весёлое"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Олеся is a woman, so the adjective ends in -ая: \"она весёлая\".",
+					"de": "Олеся ist eine Frau, daher endet das Adjektiv auf -ая: „она весёлая“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"нет иду",
+					"не иду",
+					"ни иду"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A verb is negated with \"не\": \"я не иду\". \"нет\" is not used before a verb.",
+					"de": "Ein Verb verneint man mit „не“: „я не иду“. „нет“ steht nicht vor einem Verb."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-negation"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"готовили",
+					"готовила",
+					"готовил"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"мы с Олесей\" (Olesya and I), so the past tense is plural: \"готовили\".",
+					"de": "Das Subjekt ist „мы с Олесей“ (Olesja und ich), daher Plural: „готовили“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-past"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Карина, привет!\nСегодня я [1] до восьми вечера, поэтому у меня к тебе просьба: забери, пожалуйста, мою [2] на почте. Почта работает до семи, паспорт не нужен. Код я написала на листке, он лежит [3] у компьютера. А в субботу мы с тобой идём на [4], там футбол, не забудь! Шарфы нашей команды лежат [5], на полке в коридоре.\nДо вечера!\nЗарема"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"работает",
+					"работать",
+					"работаю"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"я\", so the verb is \"работаю\".",
+					"de": "Das Subjekt ist „я“, daher „работаю“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"посылка",
+					"посылкой",
+					"посылку"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"посылка\" is the object of \"забери\"; -а becomes -у: \"мою посылку\".",
+					"de": "„посылка“ ist das Objekt von „забери“; -а wird zu -у: „мою посылку“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-things"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"на стол",
+					"на столе",
+					"на стола"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"лежит\" answers where?, so на + prepositional: \"на столе\". \"на стол\" answers where to?",
+					"de": "„лежит“ antwortet auf wo?, daher на + Präpositiv: „на столе“. „на стол“ antwortet auf wohin?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-location"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"стадион",
+					"стадионе",
+					"стадиона"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"идём\" is movement (where to?), so на + accusative: \"на стадион\".",
+					"de": "„идём“ ist eine Bewegung (wohin?), daher на + Akkusativ: „на стадион“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-acc-direction"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"туда",
+					"сюда",
+					"там"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"лежат\" answers where?, so \"там\" (there). \"туда\" and \"сюда\" answer where to?",
+					"de": "„лежат“ antwortet auf wo?, daher „там“ (dort). „туда“ und „сюда“ antworten auf wohin?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-here-there"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуйте, Анна Викторовна!\nПишет Вам Ваш бывший ученик Давид Петросян. Как Вы [1]? Как наша школа? Я уже не живу в Ереване: теперь я живу и работаю [2]. Я программист в большой компании, [3] коллеги очень дружные и весёлые. На уроках Вы часто рассказывали нам [4], и вот я здесь! Летом я хочу [5] в Ереван и обязательно приду в школу. Передайте привет всем учителям.\nС уважением,\nДавид"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"живёт",
+					"живут",
+					"живёте"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With the polite \"Вы\" the verb is \"живёте\": \"Как Вы живёте?\"",
+					"de": "Zum höflichen „Вы“ gehört „живёте“: „Как Вы живёте?“"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"в Москву",
+					"в Москве",
+					"в Москва"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"живу\" answers where?, so в + prepositional: \"в Москве\". \"в Москву\" answers where to?",
+					"de": "„живу“ antwortet auf wo?, daher в + Präpositiv: „в Москве“. „в Москву“ antwortet auf wohin?"
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-location"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"мои",
+					"мой",
+					"моя"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"коллеги\" is plural (\"дружные\"), so the possessive is \"мои\".",
+					"de": "„коллеги“ steht im Plural („дружные“), daher „мои“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"о Москву",
+					"о Москве",
+					"о Москва"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"рассказывать о\" comes the prepositional: \"о Москве\".",
+					"de": "Nach „рассказывать о“ steht der Präpositiv: „о Москве“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-prep-about"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"приехать",
+					"приеду",
+					"приехал"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"хочу\" comes the infinitive: \"хочу приехать\".",
+					"de": "Nach „хочу“ steht der Infinitiv: „хочу приехать“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-modal"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Наша новая квартира\nНеделю назад мы с мужем наконец [1] квартиру! Дом стоит [2] тихой улице, рядом есть школа и магазин. Квартира небольшая: две [3] и кухня. Кухня новая, а окна [4], поэтому утром здесь много солнца. Наш сын Тимофей очень рад: теперь у [5] есть своя комната. В субботу мы с ним будем красить стены в его комнате, а потом он повесит на стену свои рисунки."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"купили",
+					"купил",
+					"купила"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"мы с мужем\" (my husband and I), so the past tense is plural: \"купили\".",
+					"de": "Das Subjekt ist „мы с мужем“ (mein Mann und ich), daher Plural: „купили“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-past"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"на",
+					"в",
+					"о"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"улица\" we use \"на\": \"на тихой улице\".",
+					"de": "Bei „улица“ steht „на“: „на тихой улице“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-v-or-na"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"комнат",
+					"комнаты",
+					"комната"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"две\" comes the genitive singular: \"две комнаты\".",
+					"de": "Nach „две“ steht der Genitiv Singular: „две комнаты“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-numbers"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"большой",
+					"большие",
+					"большая"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"окна\" is plural, so the adjective is plural too: \"окна большие\".",
+					"de": "„окна“ steht im Plural, daher auch das Adjektiv: „окна большие“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"он",
+					"его",
+					"него"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"у\" the pronoun \"он\" becomes \"него\": \"у него есть\".",
+					"de": "Nach „у“ wird „он“ zu „него“: „у него есть“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-u-menya-est"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Света, привет!\nТы [1] пойти в цирк? В городском цирке новая программа, начало в 18:30. Мой брат [2] уже видел и говорит, что очень смешно. Представления есть в четверг и в [3]. Мне больше нравится пятница, потому что в четверг я работаю допоздна. Билеты [4] двести пятьдесят рублей, это недорого. Если хочешь, возьмём с собой твою дочку, ей там точно понравится. Напиши мне, пожалуйста, я [5] ответ!\nГульназ"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"хочет",
+					"хочу",
+					"хочешь"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"ты\": \"ты хочешь\".",
+					"de": "Das Subjekt ist „ты“: „ты хочешь“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-modal"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"её",
+					"его",
+					"их"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The pronoun stands for \"программа\" (feminine), so the object form is \"её\".",
+					"de": "Das Pronomen steht für „программа“ (feminin), daher die Objektform „её“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-pronoun-objects"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"пятница",
+					"пятницу",
+					"пятнице"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Days take в + accusative: \"в пятницу\", like \"в четверг\".",
+					"de": "Wochentage stehen mit в + Akkusativ: „в пятницу“, wie „в четверг“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"стоят",
+					"стоит",
+					"стою"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject \"билеты\" is plural: \"билеты стоят\".",
+					"de": "Das Subjekt „билеты“ steht im Plural: „билеты стоят“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"ждёт",
+					"жду",
+					"ждут"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With \"я\" the verb ждать has the form \"жду\".",
+					"de": "Zu „я“ lautet ждать „жду“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Ханна!\nТы спрашиваешь, как проходит мой день. Я [1] в семь часов. Потом я [2] и завтракаю: обычно это каша и кофе. Я работаю [3] почте, работа начинается в девять. Там я весь день принимаю письма и посылки. Домой я прихожу в шесть. Вечером я [4] ужин, а потом смотрю сериалы или читаю. В выходные я часто езжу к родителям в деревню. А как проходит [5] день? Пиши!\nТвоя Зарина"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"встаёт",
+					"встаю",
+					"встают"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"я\": вставать has the form \"встаю\".",
+					"de": "Das Subjekt ist „я“: вставать lautet „встаю“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-stems"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"умываюсь",
+					"умывается",
+					"умываться"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"я\", so the -ся verb ends in -юсь: \"я умываюсь\".",
+					"de": "Das Subjekt ist „я“, daher endet das Verb auf -юсь: „я умываюсь“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-reflexive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"в",
+					"о",
+					"на"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"почта\" is one of the fixed на-words: \"на почте\".",
+					"de": "„почта“ gehört zu den festen на-Wörtern: „на почте“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-v-or-na"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"готовит",
+					"готовят",
+					"готовлю"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"я\": готовить has the form \"готовлю\".",
+					"de": "Das Subjekt ist „я“: готовить lautet „готовлю“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"твой",
+					"твоя",
+					"твоё"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"день\" is masculine, so the possessive is \"твой\".",
+					"de": "„день“ ist maskulin, daher „твой“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-possessives"
+				}
+			}
+		]
+	}
+]

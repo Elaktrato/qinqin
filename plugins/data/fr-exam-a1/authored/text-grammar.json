@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "a1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Mamie,\nNous sommes [1] Biarritz pour une semaine. Il [2] beau et chaud tous les jours. Le matin, Léo et moi, nous allons à la plage, et l'après-midi, nous [3] du vélo. L'hôtel est petit, [4] notre chambre est très jolie. Hier soir, nous [5] mangé des crêpes dans un petit restaurant près de la mer. On rentre à Lyon vendredi 14 août.\nGros bisous,\nInès"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"en",
+					"au",
+					"à"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before the name of a town we use \"à\": \"à Biarritz\". \"en\" and \"au\" go with countries.",
+					"de": "Vor einem Städtenamen steht „à“: „à Biarritz“. „en“ und „au“ stehen bei Ländern."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"fait",
+					"est",
+					"a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The weather is described with \"il fait\": \"Il fait beau et chaud\".",
+					"de": "Das Wetter beschreibt man mit „il fait“: „Il fait beau et chaud“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-faire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"faites",
+					"faisons",
+					"font"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"nous\", so faire is \"nous faisons\": \"nous faisons du vélo\". \"faites\" goes with vous.",
+					"de": "Das Subjekt ist „nous“, also heißt es „nous faisons du vélo“. „faites“ gehört zu vous."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-faire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"donc",
+					"mais",
+					"ou"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"mais\" links two contrasting ideas: the hotel is small, but the room is pretty.",
+					"de": "„mais“ verbindet zwei Gegensätze: Das Hotel ist klein, aber das Zimmer ist hübsch."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-connectors-basic"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"sommes",
+					"avons",
+					"avez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Manger forms the passé composé with avoir, and the subject is nous: \"nous avons mangé\".",
+					"de": "Manger bildet das passé composé mit avoir, Subjekt ist nous: „nous avons mangé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Gaspard,\nJe m'appelle Ana et j'[1] vingt-huit ans. Je suis portugaise, mais j'habite [2] France, à Nantes. Je suis médecin et je travaille dans [3] grand hôpital. Le week-end, j'aime [4] dans le parc avec mon chien, et le soir, je regarde des films français. Je voudrais parler français avec toi, et toi, tu peux parler portugais avec [5] ! Tu es d'accord ?\nÀ bientôt,\nAna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"as",
+					"a",
+					"ai"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Age is given with avoir, and with je it is \"j'ai\": \"j'ai vingt-huit ans\".",
+					"de": "Das Alter sagt man mit avoir, bei je heißt es „j'ai“: „j'ai vingt-huit ans“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"au",
+					"en",
+					"à"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "France is a feminine country, so we say \"en France\". \"au\" is for masculine countries.",
+					"de": "Frankreich ist ein weibliches Land, deshalb „en France“. „au“ steht bei männlichen Ländern."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"une",
+					"des",
+					"un"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"hôpital\" is masculine and singular: \"un grand hôpital\".",
+					"de": "„hôpital“ ist männlich und Singular: „un grand hôpital“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-gender-nouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"marche",
+					"marcher",
+					"marché"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"aimer\" the second verb is in the infinitive: \"j'aime marcher\".",
+					"de": "Nach „aimer“ steht das zweite Verb im Infinitiv: „j'aime marcher“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-likes"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"moi",
+					"me",
+					"je"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a preposition like \"avec\" we use the stressed pronoun: \"avec moi\".",
+					"de": "Nach einer Präposition wie „avec“ steht das betonte Pronomen: „avec moi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-stressed-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Madame Le Goff,\nDimanche 5 juillet, nous [1] prendre un café dans le jardin avec des amis de la rue. Est-ce que vous [2] venir avec votre mari, à seize heures ? Vous allez voir [3] cuisine : elle est finie ! Notre fils Malo n'est pas là ce week-end : il est [4] ses grands-parents, à Rennes. Si vous ne pouvez pas venir, [5]-moi au 06 12 34 56 78. À dimanche !\nSylvie Riou"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"allons",
+					"vont",
+					"allez"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The near future is aller + infinitive, and the subject is nous: \"nous allons prendre\".",
+					"de": "Die nahe Zukunft ist aller + Infinitiv, Subjekt ist nous: „nous allons prendre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-aller-futur-proche"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"pouvez",
+					"pouvons",
+					"peut"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"vous\", so pouvoir is \"vous pouvez\".",
+					"de": "Das Subjekt ist „vous“, also heißt es „vous pouvez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-modal-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"nos",
+					"nous",
+					"notre"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Cuisine\" is one thing that belongs to us: \"notre cuisine\". \"Nos\" is plural, \"nous\" is a pronoun.",
+					"de": "„Cuisine“ ist ein Ding, das uns gehört: „notre cuisine“. „Nos“ ist Plural, „nous“ ein Pronomen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"chez",
+					"à",
+					"en"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To say \"at someone's home\" we use \"chez\": \"chez ses grands-parents\".",
+					"de": "Für „bei jemandem (zu Hause)“ benutzt man „chez“: „chez ses grands-parents“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"appelons",
+					"appeler",
+					"appelez"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sylvie says vous to her neighbour, so the imperative is the vous form: \"appelez-moi\".",
+					"de": "Sylvie siezt ihre Nachbarin, also steht der Imperativ in der vous-Form: „appelez-moi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-imperative"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mardi 10 février\nQuelle journée ! Ce matin, j'ai [1] le bus pendant vingt minutes sous la pluie. Au bureau, nous [2] beaucoup de travail cette semaine. À midi, j'ai mangé [3] soupe et une salade avec Yasmina. Ce soir, je suis très fatiguée, alors je vais [4] coucher tôt. Demain, je ne travaille [5] : je reste à la maison et je dors !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"attendu",
+					"attendre",
+					"attends"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the passé composé, avoir is followed by the participle: attendre → \"j'ai attendu\".",
+					"de": "Im passé composé folgt auf avoir das Partizip: attendre → „j'ai attendu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"sommes",
+					"ont",
+					"avons"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"avoir beaucoup de travail\" with the subject nous: \"nous avons\".",
+					"de": "„avoir beaucoup de travail“ mit dem Subjekt nous: „nous avons“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"de la",
+					"du",
+					"des"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"soupe\" is feminine and uncountable here: \"de la soupe\".",
+					"de": "„soupe“ ist weiblich und hier nicht zählbar: „de la soupe“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-partitive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"te",
+					"me",
+					"se"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A reflexive verb takes the pronoun of its subject: \"je vais me coucher\".",
+					"de": "Ein reflexives Verb nimmt das Pronomen seines Subjekts: „je vais me coucher“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"non",
+					"pas",
+					"pas de"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The negation is \"ne ... pas\" around the verb: \"je ne travaille pas\". \"pas de\" needs a noun after it.",
+					"de": "Die Verneinung ist „ne ... pas“ um das Verb: „je ne travaille pas“. „pas de“ braucht ein Nomen danach."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-negation"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon appartement à Montpellier\nJ'habite à Montpellier, près de la gare. Mon appartement n'est pas très grand, mais il est clair et la cuisine est [1]. Dans ma rue, il [2] a une boulangerie et un petit marché le samedi matin. J'ai aussi une [3] voisine : elle s'appelle Thi Lan et elle est vietnamienne. Le dimanche, nous [4] le café ensemble sur mon balcon. Voici une photo de [5] salon. Vous aimez ?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"joli",
+					"jolis",
+					"jolie"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The adjective agrees with \"la cuisine\", which is feminine singular: \"jolie\".",
+					"de": "Das Adjektiv richtet sich nach „la cuisine“ (weiblich, Singular): „jolie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-adjective-agreement"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"y",
+					"est",
+					"là"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"there is\" in French is \"il y a\": \"il y a une boulangerie\".",
+					"de": "„es gibt“ heißt auf Französisch „il y a“: „il y a une boulangerie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-il-y-a"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"nouvelle",
+					"nouveau",
+					"nouvel"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"voisine\" is feminine, so the adjective before it is \"nouvelle\". \"nouvel\" is for masculine nouns beginning with a vowel.",
+					"de": "„voisine“ ist weiblich, also „nouvelle“. „nouvel“ steht vor männlichen Nomen mit Vokal."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-adjective-position"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"prenons",
+					"prends",
+					"prennent"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is nous: prendre → \"nous prenons\".",
+					"de": "Das Subjekt ist nous: prendre → „nous prenons“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"ma",
+					"mon",
+					"mes"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"salon\" is masculine singular, so \"mon salon\".",
+					"de": "„salon“ ist männlich und Singular, also „mon salon“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Clara,\nSamedi 13 juin, on fête la fin de nos examens ! Je fais un pique-nique [1] moi, dans le jardin, à partir de dix-neuf heures. Tu [2] venir avec ton copain Théo ? Mon frère Yanis [3] des pizzas, et ma sœur prépare un gâteau au chocolat. Apporte [4] boissons, si tu veux. Réponds-moi avant jeudi, [5] je dois faire les courses vendredi.\nBisous,\nMaïwenn"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"à",
+					"chez",
+					"en"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"at my place\" is \"chez moi\".",
+					"de": "„bei mir (zu Hause)“ heißt „chez moi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"peux",
+					"peut",
+					"pouvez"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With tu, pouvoir is \"tu peux\". \"peut\" is the il/elle form.",
+					"de": "Mit tu heißt es „tu peux“. „peut“ ist die Form für il/elle."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-modal-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"fait",
+					"font",
+					"faites"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject \"mon frère Yanis\" is one person (il): \"il fait\".",
+					"de": "Das Subjekt „mon frère Yanis“ ist eine Person (il): „il fait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-faire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"du",
+					"des",
+					"de la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"boissons\" is plural, so \"des boissons\". \"du\" and \"de la\" go with a singular noun.",
+					"de": "„boissons“ ist Plural, also „des boissons“. „du“ und „de la“ stehen vor einem Nomen im Singular."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-partitive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"donc",
+					"ou",
+					"parce que"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The second part gives the reason: \"parce que je dois faire les courses\".",
+					"de": "Der zweite Teil nennt den Grund: „parce que je dois faire les courses“ (weil ...)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-connectors-basic"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nMe voici [1] Japon, à Kyoto ! Il fait beau et les gens sont très gentils. Les rues de la vieille ville sont [2] et très propres. Hier, j'ai [3] un joli cadeau pour vous au marché. Demain, je [4] le train pour Tokyo, et je reste là-bas trois jours. Je reviens [5] bureau le lundi 6 avril.\nÀ bientôt !\nMathieu"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"en",
+					"à",
+					"au"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Japon is a masculine country: \"au Japon\".",
+					"de": "Japon ist ein männliches Land: „au Japon“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"petits",
+					"petite",
+					"petites"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The adjective agrees with \"les rues\", feminine plural: \"petites\".",
+					"de": "Das Adjektiv richtet sich nach „les rues“ (weiblich, Plural): „petites“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-adjective-agreement"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"acheter",
+					"acheté",
+					"achète"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"j'ai\" comes the participle: \"j'ai acheté\".",
+					"de": "Nach „j'ai“ steht das Partizip: „j'ai acheté“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"prend",
+					"prends",
+					"prenons"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With je, prendre is \"je prends\". \"prend\" is the il/elle form.",
+					"de": "Mit je heißt es „je prends“. „prend“ ist die Form für il/elle."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"à la",
+					"au",
+					"aux"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"bureau\" is masculine singular, and à + le becomes \"au\": \"au bureau\".",
+					"de": "„bureau“ ist männlich und Singular, à + le wird zu „au“: „au bureau“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-contractions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou Manon,\nTu [1] quoi samedi ? Papa et Maman [2] venir à Toulouse pour le week-end ! Ils restent chez moi jusqu'à dimanche soir. Ils arrivent [3] gare samedi à midi. On peut déjeuner ensemble au restaurant ? Moi, je finis le travail à onze heures. [4] est-ce qu'on se voit ? Devant le restaurant de la place du Capitole ? [5]-moi vite !\nJulie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"fait",
+					"faites",
+					"fais"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With tu, faire is \"tu fais\".",
+					"de": "Mit tu heißt es „tu fais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-faire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"vont",
+					"va",
+					"allons"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The near future: aller + infinitive. \"Papa et Maman\" is ils, so \"ils vont venir\".",
+					"de": "Nahe Zukunft: aller + Infinitiv. „Papa et Maman“ ist ils, also „ils vont venir“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-aller-futur-proche"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"au",
+					"à l'",
+					"à la"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"gare\" is feminine and begins with a consonant: \"à la gare\".",
+					"de": "„gare“ ist weiblich und beginnt mit einem Konsonanten: „à la gare“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-contractions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"Quand",
+					"Comment",
+					"Où"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The answer \"Devant le restaurant\" is a place, so the question is \"Où\".",
+					"de": "Die Antwort „Devant le restaurant“ ist ein Ort, also fragt man mit „Où“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-question-words"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"Dit",
+					"Dis",
+					"Dire"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The imperative for tu of dire is \"dis\": \"Dis-moi vite !\".",
+					"de": "Der Imperativ von dire für tu ist „dis“: „Dis-moi vite !“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-imperative"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut tout le monde !\nJe m'appelle Caio, je viens du Brésil et je suis étudiant à Lille. J'[1] l'économie à l'université. Mes cours [2] à huit heures, et le mardi, je suis libre l'après-midi. Le soir, je [3] souvent mes devoirs avant le dîner. Le week-end, je joue au football avec [4] amis de l'université. Ma famille habite à Recife. J'appelle ma mère [5] dimanche, par vidéo, et nous parlons pendant une heure."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"étudie",
+					"étudies",
+					"étudient"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, an -er verb ends in -e: \"j'étudie\".",
+					"de": "Bei je endet ein Verb auf -er mit -e: „j'étudie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-er"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"commence",
+					"commençons",
+					"commencent"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mes cours\" is plural (ils): \"ils commencent\". \"commençons\" is the nous form.",
+					"de": "„Mes cours“ ist Plural (ils): „ils commencent“. „commençons“ ist die nous-Form."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-er"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"finis",
+					"finit",
+					"finissent"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, finir is \"je finis\".",
+					"de": "Mit je heißt es „je finis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-ir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"mon",
+					"mes",
+					"ma"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"amis\" is plural, so \"mes amis\".",
+					"de": "„amis“ ist Plural, also „mes amis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"au",
+					"le",
+					"en"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"le dimanche\" means every Sunday.",
+					"de": "„le dimanche“ bedeutet „jeden Sonntag, sonntags“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-days-dates"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Madame Ferreira,\nJe m'appelle Lukas et je vais [1] chez vous du 6 au 20 septembre, pendant mon cours de français à Bordeaux. J'ai dix-neuf ans et je suis allemand : je [2] de Brême. Je ne mange [3] viande, mais j'aime beaucoup le poisson et les légumes. Est-ce que [4] maison est loin de l'école ? Mon train arrive [5] 15 h 40 à la gare Saint-Jean.\nCordialement,\nLukas Becker"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"habite",
+					"habité",
+					"habiter"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"je vais\" the verb is in the infinitive: \"je vais habiter\".",
+					"de": "Nach „je vais“ steht der Infinitiv: „je vais habiter“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-aller-futur-proche"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"viens",
+					"vient",
+					"venez"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, venir is \"je viens\".",
+					"de": "Mit je heißt es „je viens“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"pas de",
+					"pas la",
+					"pas du"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a negation, \"du, de la, des\" become \"de\": \"je ne mange pas de viande\".",
+					"de": "Nach einer Verneinung wird „du, de la, des“ zu „de“: „je ne mange pas de viande“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-negation"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"vos",
+					"votre",
+					"vous"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lukas says vous, and \"maison\" is singular: \"votre maison\".",
+					"de": "Lukas siezt, und „maison“ ist Singular: „votre maison“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"en",
+					"à",
+					"au"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A clock time takes \"à\": \"à 15 h 40\".",
+					"de": "Vor einer Uhrzeit steht „à“: „à 15 h 40“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-time"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Kenza,\nCe soir, je [1] au travail jusqu'à vingt heures, mais demain matin, je suis libre ! Tu viens prendre le petit déjeuner chez moi ? Je n'ai pas [2] lait : tu peux acheter une bouteille, s'il te plaît ? Moi, j'achète [3] croissants à la boulangerie. Prends le bus 12 et descends devant [4] poste, ma maison est à côté. On [5] à neuf heures, d'accord ? Et apporte les photos de ton voyage au Maroc !\nBisous,\nÉlodie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"suis",
+					"es",
+					"sommes"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, être is \"je suis\".",
+					"de": "Mit je heißt es „je suis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-etre"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"du",
+					"des",
+					"de"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a negation, du/de la/des become \"de\": \"je n'ai pas de lait\".",
+					"de": "Nach einer Verneinung werden du/de la/des zu „de“: „je n'ai pas de lait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-negation"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"du",
+					"des",
+					"de la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"croissants\" is plural, so \"des croissants\".",
+					"de": "„croissants“ ist Plural, also „des croissants“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-indefinite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"la",
+					"le",
+					"l'"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"poste\" (post office) is feminine and begins with a consonant: \"la poste\".",
+					"de": "„poste“ (Post) ist weiblich und beginnt mit einem Konsonanten: „la poste“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-definite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"manges",
+					"mange",
+					"mangent"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"on\" takes the same form as il/elle: \"on mange\".",
+					"de": "„on“ hat dieselbe Form wie il/elle: „on mange“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-er"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Antoine,\nJe passe une semaine dans les Pyrénées, à Luchon, avec ma cousine Rozenn. [1] hôtel est super, et la vue sur les montagnes est très belle. Tous les jours, nous faisons [2] sport : nous marchons trois ou quatre heures en montagne. Rozenn marche très vite, mais moi, je [3] mon temps. Le soir, nous mangeons [4] soupe dans un petit restaurant. [5] photos sont pour toi ! Et toi, ça va à Paris ?\nGwen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"Ce",
+					"Cette",
+					"Cet"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"hôtel\" is masculine and begins with a mute h, so \"cet hôtel\".",
+					"de": "„hôtel“ ist männlich und beginnt mit stummem h, also „cet hôtel“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-demonstratives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"de la",
+					"de le",
+					"du"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Sport\" is masculine, and de + le becomes \"du\": \"faire du sport\".",
+					"de": "„Sport“ ist männlich, und de + le wird zu „du“: „faire du sport“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-faire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"prends",
+					"prend",
+					"prenons"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, prendre is \"je prends\": \"je prends mon temps\".",
+					"de": "Mit je heißt es „je prends“: „je prends mon temps“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-irregular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"un",
+					"une",
+					"des"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"soupe\" is feminine singular: \"une soupe\".",
+					"de": "„soupe“ ist weiblich und Singular: „une soupe“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-indefinite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"Ces",
+					"Cette",
+					"Cet"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"photos\" is plural, so \"ces photos\".",
+					"de": "„photos“ ist Plural, also „ces photos“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-demonstratives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Karim,\nGrande nouvelle : j'ai [1] un nouvel appartement ! J'habite maintenant [2] Grenoble, près du parc. Les voisins sont très [3] et l'appartement est grand et clair. Je travaille du lundi au jeudi, et je [4] tous les jours à dix-huit heures. Le vendredi et le week-end, je suis libre : viens me voir ! Et toi, [5] ça va à l'école ? Tu as beaucoup de devoirs ?\nÀ bientôt,\nThomas"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"trouvé",
+					"trouver",
+					"trouve"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"j'ai\" comes the participle: \"j'ai trouvé\".",
+					"de": "Nach „j'ai“ steht das Partizip: „j'ai trouvé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"en",
+					"au",
+					"à"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a town we use \"à\": \"à Grenoble\".",
+					"de": "Vor einer Stadt steht „à“: „à Grenoble“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"gentil",
+					"gentille",
+					"gentils"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les voisins\" is masculine plural, so \"gentils\".",
+					"de": "„Les voisins“ ist männlich Plural, also „gentils“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-adjective-agreement"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"finis",
+					"finit",
+					"finir"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With je, finir is \"je finis\". \"finir\" is the infinitive.",
+					"de": "Mit je heißt es „je finis“. „finir“ ist der Infinitiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-ir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"pourquoi",
+					"combien",
+					"comment"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Comment ça va ?\" asks how someone is.",
+					"de": "„Comment ça va ?“ fragt, wie es jemandem geht."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-question-words"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon dimanche\nLe dimanche, c'est mon jour préféré. Je [1] lève à neuf heures, et nous prenons le petit-déjeuner à dix heures [2] quart, tous ensemble. Ma fille Lucie [3] onze ans et elle adore les crêpes ! Après, mon mari et moi, nous [4] promenons au bord de la Loire. L'après-midi, les enfants [5] à des jeux de société avec leurs cousins, et moi, je lis un livre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"te",
+					"se",
+					"me"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With je, the reflexive pronoun is \"me\": \"je me lève\".",
+					"de": "Bei je ist das Reflexivpronomen „me“: „je me lève“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"et",
+					"de",
+					"à"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A quarter past is \"et quart\": \"dix heures et quart\".",
+					"de": "Viertel nach heißt „et quart“: „dix heures et quart“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"est",
+					"as",
+					"a"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Age is given with avoir: \"elle a onze ans\".",
+					"de": "Das Alter sagt man mit avoir: „elle a onze ans“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"vous",
+					"nous",
+					"se"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With nous, the reflexive pronoun is also \"nous\": \"nous nous promenons\".",
+					"de": "Bei nous ist das Reflexivpronomen auch „nous“: „nous nous promenons“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"jouent",
+					"joue",
+					"jouons"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"les enfants\" is plural (ils): \"ils jouent\".",
+					"de": "„les enfants“ ist Plural (ils): „ils jouent“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-er"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers Papi et Mamie,\nMerci pour ce week-end ! Nous [1] passé deux jours super chez vous, à Quimper. Les enfants [2] beaucoup aimé la promenade sur la plage et le gâteau de Mamie. Petite question : est-ce que [3] montre est chez vous ? Je ne la trouve pas ! En mai, venez à Paris : il y a [4] chambre pour vous dans notre nouvel appartement.\nGrosses bises de [5] quatre !\nGaëlle"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"sommes",
+					"avons",
+					"ont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Passer forms the passé composé with avoir, and the subject is nous: \"nous avons passé\".",
+					"de": "Passer bildet das passé composé hier mit avoir, Subjekt ist nous: „nous avons passé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"a",
+					"ont",
+					"sont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Aimer takes avoir, and \"les enfants\" is plural: \"ils ont aimé\".",
+					"de": "Aimer bildet das passé composé mit avoir, „les enfants“ ist Plural: „ils ont aimé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-passe-compose-avoir"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"mon",
+					"ma",
+					"mes"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"montre\" is feminine singular and begins with a consonant: \"ma montre\".",
+					"de": "„montre“ ist weiblich, Singular und beginnt mit einem Konsonanten: „ma montre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"une",
+					"un",
+					"des"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"chambre\" is feminine singular: \"une chambre\".",
+					"de": "„chambre“ ist weiblich und Singular: „une chambre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-indefinite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"on",
+					"ils",
+					"nous"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the preposition \"de\" we use the stressed pronoun: \"de nous quatre\".",
+					"de": "Nach der Präposition „de“ steht das betonte Pronomen: „de nous quatre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-stressed-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ma passion : la cuisine\nJ'adore [1] pour ma famille et mes amis. Le week-end, je fais souvent un couscous, comme ma grand-mère Fatima. Le vendredi soir, j'achète [2] légumes au supermarché près de chez moi, un kilo [3] tomates et un poulet. Mes amis [4] toujours le dessert, et nous mangeons tous ensemble. C'est mon moment préféré de la semaine ! Et vous, quel plat est-ce que vous [5] ?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"cuisiner",
+					"cuisine",
+					"cuisiné"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"adorer\" the second verb is in the infinitive: \"j'adore cuisiner\".",
+					"de": "Nach „adorer“ steht das zweite Verb im Infinitiv: „j'adore cuisiner“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-likes"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"des",
+					"du",
+					"de la"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"légumes\" is plural, so \"des légumes\".",
+					"de": "„légumes“ ist Plural, also „des légumes“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-partitive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"des",
+					"du",
+					"de"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a quantity we use only \"de\": \"un kilo de tomates\".",
+					"de": "Nach einer Mengenangabe steht nur „de“: „un kilo de tomates“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-partitive"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"achète",
+					"achètent",
+					"achetons"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mes amis\" is plural (ils): \"ils achètent\".",
+					"de": "„Mes amis“ ist Plural (ils): „ils achètent“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-present-er"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"préférer",
+					"préfère",
+					"préférez"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With vous, préférer is \"vous préférez\".",
+					"de": "Mit vous heißt es „vous préférez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-likes"
+				}
+			}
+		]
+	}
+]

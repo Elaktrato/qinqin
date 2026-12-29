@@ -162,6 +162,16 @@ export const PROJECT_PACKS = [
 	'de-exam-a2',
 	'de-exam-b1',
 	'de-exam-b2',
+	'es-exam-a1',
+	'es-exam-a2',
+	'fr-exam-a1',
+	'fr-exam-a2',
+	'it-exam-a1',
+	'it-exam-a2',
+	'en-exam-a1',
+	'en-exam-a2',
+	'ru-exam-a1',
+	'ru-exam-a2',
 	'ko-exam-topik1',
 	'ko-exam-topik2',
 	'ru-course',
@@ -525,7 +535,9 @@ export const RUSSIAN_PACKS = {
 	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' },
-	'ru-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'ru-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -613,7 +625,9 @@ export const SPANISH_PACKS = {
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'es-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'es-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
@@ -718,7 +732,9 @@ export const ENGLISH_PACKS = {
 	'en-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'en-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'en-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----
@@ -739,7 +755,9 @@ export const FRENCH_PACKS = {
 	'fr-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
@@ -755,7 +773,9 @@ export const ITALIAN_PACKS = {
 	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'it-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */

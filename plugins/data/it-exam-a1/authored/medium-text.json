@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Piscina Delfino – Bari\nNotizie di marzo\n\nCari amici della piscina,\nda lunedì 2 marzo la piscina apre alle sette di mattina, non più alle otto. Così potete nuotare prima del lavoro. La sera la piscina chiude alle dieci, come sempre.\n\nIl nuovo corso per bambini comincia sabato 7 marzo. Le lezioni sono il sabato mattina, dalle nove alle dieci. L'insegnante si chiama Giulia Ferrante. Il corso costa quaranta euro al mese.\n\nAttenzione: il bar della piscina è chiuso per due settimane, perché cambiamo la cucina. Potete portare una bottiglia d'acqua da casa.\n\nDomenica 22 marzo c'è la festa della piscina, con giochi in acqua e musica. La festa è gratis per gli amici della piscina e le loro famiglie.\n\nA presto!\nIl direttore, Nicola Lattanzio"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0001-1",
+				"stem": "Da lunedì 2 marzo la piscina apre …",
+				"choices": [
+					"alle sette.",
+					"alle otto.",
+					"alle dieci."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The newsletter says the pool opens \"alle sette di mattina, non più alle otto\". Ten o'clock is when it closes in the evening.",
+					"de": "Im Rundbrief steht, dass das Schwimmbad „alle sette di mattina, non più alle otto“ öffnet. Um zehn Uhr schließt es am Abend."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-2",
+				"stem": "Il corso per bambini è …",
+				"choices": [
+					"la domenica mattina.",
+					"il sabato mattina.",
+					"il lunedì mattina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le lezioni sono il sabato mattina.\" Sunday is the day of the party, and Monday 2 March is when the new opening time starts.",
+					"de": "„Le lezioni sono il sabato mattina.“ Am Sonntag ist das Fest, und ab Montag, dem 2. März, gilt die neue Öffnungszeit."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-3",
+				"stem": "Perché il bar è chiuso?",
+				"choices": [
+					"Perché c'è la festa.",
+					"Perché la piscina apre presto.",
+					"Perché cambiano la cucina."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The bar is closed for two weeks \"perché cambiamo la cucina\" (because they are changing the kitchen).",
+					"de": "Die Bar ist zwei Wochen geschlossen, „perché cambiamo la cucina“ (weil die Küche erneuert wird)."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-4",
+				"stem": "Chi può andare alla festa gratis?",
+				"choices": [
+					"Solo i bambini del corso.",
+					"Gli amici della piscina e le famiglie.",
+					"Solo le persone che nuotano la mattina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La festa è gratis per gli amici della piscina e le loro famiglie\": not only the children of the course.",
+					"de": "„La festa è gratis per gli amici della piscina e le loro famiglie“: nicht nur für die Kinder aus dem Kurs."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola primaria \"Dante Alighieri\" – Verona\n\nCari genitori,\nmercoledì 15 aprile la classe terza B va in gita a Venezia. Partiamo con il treno alle otto e un quarto dalla stazione di Verona Porta Nuova. I bambini devono essere alla stazione alle otto meno dieci. Torniamo a Verona alle sei e mezza di sera.\n\nA Venezia facciamo un giro in barca sul Canal Grande e poi mangiamo i panini in un giardino vicino.\n\nLa gita costa dodici euro: il biglietto del treno e la barca. Per favore, date i soldi alla maestra Rossi prima di venerdì 10 aprile.\n\nOgni bambino porta un panino, una bottiglia d'acqua e una giacca, perché sulla barca c'è spesso vento. Per favore, i bambini non devono portare soldi o cellulari.\n\nGrazie e cordiali saluti,\nla maestra Elena Rossi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0002-1",
+				"stem": "A che ora devono essere alla stazione i bambini?",
+				"choices": [
+					"Alle otto e un quarto.",
+					"Alle otto meno dieci.",
+					"Alle sei e mezza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"I bambini devono essere alla stazione alle otto meno dieci.\" The train leaves at a quarter past eight.",
+					"de": "„I bambini devono essere alla stazione alle otto meno dieci.“ Der Zug fährt erst um Viertel nach acht ab."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-2",
+				"stem": "A Venezia i bambini …",
+				"choices": [
+					"fanno un giro in barca.",
+					"mangiano al ristorante.",
+					"comprano i panini."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"A Venezia facciamo un giro in barca.\" They bring their sandwiches from home and eat them in a garden, not in a restaurant.",
+					"de": "„A Venezia facciamo un giro in barca.“ Die Brote bringen sie von zu Hause mit und essen sie in einem Garten, nicht im Restaurant."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-3",
+				"stem": "I dodici euro sono per …",
+				"choices": [
+					"il panino e l'acqua.",
+					"la barca e il ristorante.",
+					"il treno e la barca."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La gita costa dodici euro: il biglietto del treno e la barca.\" The children bring the sandwich and the water from home.",
+					"de": "„La gita costa dodici euro: il biglietto del treno e la barca.“ Brot und Wasser bringen die Kinder von zu Hause mit."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-4",
+				"stem": "Perché i bambini portano una giacca?",
+				"choices": [
+					"Perché la sera fa freddo.",
+					"Perché sulla barca c'è vento.",
+					"Perché ad aprile piove."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says to bring a jacket \"perché sulla barca c'è spesso vento\" (it is often windy on the boat). Cold evenings and rain are not mentioned.",
+					"de": "Im Brief steht, die Kinder sollen eine Jacke mitbringen, „perché sulla barca c'è spesso vento“ (weil es auf dem Boot oft windig ist). Kalte Abende und Regen werden nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Torino, 5 ottobre 2026\n\nGentili signore e signori di via Nizza 48,\nvi scrivo per alcune notizie importanti sul palazzo.\n\nDa lunedì 12 a venerdì 23 ottobre ci sono lavori sull'ascensore. In queste due settimane l'ascensore non funziona. Mi dispiace molto, soprattutto per le persone anziane del quarto e del quinto piano. Il signor Bianchi del primo piano può aiutare a portare la spesa: il suo numero è 340 228 9154.\n\nA ottobre arriva anche un portone nuovo. Le chiavi nuove sono pronte da lunedì 26 ottobre: potete prenderle nel mio ufficio al piano terra, dalle nove a mezzogiorno.\n\nRicordo a tutti: le biciclette vanno in cortile, non vicino alle scale.\n\nPer domande potete telefonare o scrivere a casa.nizza48@esempio.it.\n\nCordiali saluti,\nLaura Grasso, proprietaria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0003-1",
+				"stem": "L'ascensore non funziona …",
+				"choices": [
+					"solo lunedì 12 ottobre.",
+					"da lunedì 26 ottobre.",
+					"per due settimane."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"In queste due settimane l'ascensore non funziona\", from 12 to 23 October. The 26th is the day the new keys are ready.",
+					"de": "„In queste due settimane l'ascensore non funziona“, vom 12. bis 23. Oktober. Am 26. sind die neuen Schlüssel fertig."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-2",
+				"stem": "Il signor Bianchi …",
+				"choices": [
+					"abita al quinto piano.",
+					"può aiutare con la spesa.",
+					"dà le chiavi nuove."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il signor Bianchi del primo piano può aiutare a portare la spesa.\" He lives on the first floor, and the keys are in Ms Grasso's office.",
+					"de": "„Il signor Bianchi del primo piano può aiutare a portare la spesa.“ Er wohnt im ersten Stock, die Schlüssel gibt es im Büro von Frau Grasso."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-3",
+				"stem": "Dove sono le chiavi nuove?",
+				"choices": [
+					"Nell'ufficio al piano terra.",
+					"Dal signor Bianchi.",
+					"Vicino alle scale."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Potete prenderle nel mio ufficio al piano terra\": the keys are in the owner's office on the ground floor.",
+					"de": "„Potete prenderle nel mio ufficio al piano terra“: Die Schlüssel gibt es im Büro der Besitzerin im Erdgeschoss."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-4",
+				"stem": "Dove devono stare le biciclette?",
+				"choices": [
+					"Al primo piano.",
+					"Vicino alle scale.",
+					"In cortile."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le biciclette vanno in cortile, non vicino alle scale.\"",
+					"de": "„Le biciclette vanno in cortile, non vicino alle scale“: die Fahrräder gehören in den Hof, nicht an die Treppe."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ditta Rinaldi Trasporti – Bologna\nInformazioni per l'estate\n\nCare colleghe e cari colleghi,\necco alcune informazioni per luglio e agosto.\n\nOrario: in estate lavoriamo dalle sette e mezza alle tre e mezza del pomeriggio, dal lunedì al venerdì. Il sabato l'ufficio è chiuso.\n\nVacanze: la ditta chiude dal 10 al 21 agosto. Chi vuole altri giorni di vacanza deve scrivere una email a Sara Mancini prima del 30 giugno.\n\nBar: il bar della ditta è aperto anche in estate, ma solo fino alle due. A luglio c'è un menù nuovo, con più insalate e frutta.\n\nParcheggio: a luglio ci sono lavori nel parcheggio grande. Per tre settimane potete lasciare la macchina nel parcheggio della banca, in via Emilia.\n\nBuona estate a tutti!\nMarco Rinaldi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0004-1",
+				"stem": "In estate il lavoro finisce …",
+				"choices": [
+					"alle sette e mezza.",
+					"alle tre e mezza.",
+					"alle due."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Lavoriamo dalle sette e mezza alle tre e mezza del pomeriggio.\" Two o'clock is when the company bar closes.",
+					"de": "„Lavoriamo dalle sette e mezza alle tre e mezza del pomeriggio.“ Um zwei Uhr schließt die Bar der Firma."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-2",
+				"stem": "Chi vuole più giorni di vacanza …",
+				"choices": [
+					"scrive a Sara Mancini.",
+					"parla con Marco Rinaldi.",
+					"lavora il sabato."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Chi vuole altri giorni di vacanza deve scrivere una email a Sara Mancini.\" Marco Rinaldi only signs the letter.",
+					"de": "„Chi vuole altri giorni di vacanza deve scrivere una email a Sara Mancini.“ Marco Rinaldi hat den Brief nur unterschrieben."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-3",
+				"stem": "Che cosa c'è di nuovo al bar della ditta a luglio?",
+				"choices": [
+					"Un orario fino alle tre.",
+					"Un menù con più insalate.",
+					"Un menù solo di pesce."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"A luglio c'è un menù nuovo, con più insalate e frutta.\" The bar is open only until two.",
+					"de": "„A luglio c'è un menù nuovo, con più insalate e frutta.“ Die Bar ist nur bis zwei Uhr offen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-4",
+				"stem": "Dove possono lasciare la macchina a luglio?",
+				"choices": [
+					"Nel parcheggio grande.",
+					"Davanti al bar.",
+					"Nel parcheggio della banca."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In July there is work in the big car park, so \"potete lasciare la macchina nel parcheggio della banca\".",
+					"de": "Im Juli wird auf dem großen Parkplatz gearbeitet, darum „potete lasciare la macchina nel parcheggio della banca“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Ravenna\nInformazioni per i cittadini\n\nSabato 19 settembre apre il nuovo centro sportivo di via dei Pini. Il centro ha una piscina, una palestra e un campo da calcio. Vicino all'entrata c'è anche un piccolo bar.\n\nIl centro è aperto dal lunedì al sabato dalle otto alle ventidue. La domenica apre alle nove e chiude alle venti.\n\nPer entrare serve una carta del centro. La carta costa venti euro all'anno per gli adulti ed è gratis per i bambini sotto i dieci anni. Potete fare la carta all'ufficio sport del Comune, in piazza del Popolo, il martedì e il giovedì mattina.\n\nIl giorno dell'apertura tutti possono entrare gratis e provare gli sport. Alle undici il sindaco saluta i cittadini e alle quattro del pomeriggio c'è una partita di calcio tra i ragazzi delle scuole.\n\nComune di Ravenna – Ufficio sport"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0005-1",
+				"stem": "Il nuovo centro sportivo ha …",
+				"choices": [
+					"due piscine e un campo da calcio.",
+					"una palestra e due bar.",
+					"una piscina e una palestra."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il centro ha una piscina, una palestra e un campo da calcio\", and one small bar.",
+					"de": "„Il centro ha una piscina, una palestra e un campo da calcio“ und eine kleine Bar."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-2",
+				"stem": "La domenica il centro chiude …",
+				"choices": [
+					"alle ventidue.",
+					"alle nove.",
+					"alle venti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La domenica apre alle nove e chiude alle venti.\" From Monday to Saturday it closes at 22.",
+					"de": "„La domenica apre alle nove e chiude alle venti.“ Von Montag bis Samstag schließt es um 22 Uhr."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-3",
+				"stem": "Dove si fa la carta del centro?",
+				"choices": [
+					"All'ufficio sport in piazza del Popolo.",
+					"Al bar vicino all'entrata.",
+					"Al centro sportivo, il giorno dell'apertura."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Potete fare la carta all'ufficio sport del Comune, in piazza del Popolo.\" On opening day you can enter without a card.",
+					"de": "„Potete fare la carta all'ufficio sport del Comune, in piazza del Popolo.“ Am Eröffnungstag kommt man ohne Karte hinein."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-4",
+				"stem": "Sabato 19 settembre alle quattro del pomeriggio …",
+				"choices": [
+					"c'è una partita di calcio.",
+					"il sindaco saluta i cittadini.",
+					"il centro sportivo chiude."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Alle quattro del pomeriggio c'è una partita di calcio.\" The mayor speaks at eleven.",
+					"de": "„Alle quattro del pomeriggio c'è una partita di calcio.“ Der Bürgermeister spricht um elf Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Persone del nostro quartiere\n\nYoussef El Amrani ha trentotto anni e abita a Perugia da quindici anni. Viene da Fès, in Marocco. Ogni mattina Youssef si alza alle tre, perché il suo forno in via dei Priori apre alle sei. Nel forno lavorano anche sua moglie Fatima e un giovane, Matteo.\n\nYoussef fa il pane italiano, ma anche un pane rotondo del Marocco e dolci con miele e mandorle. Il pane preferito dei clienti è quello con le olive.\n\nIl pomeriggio il forno è chiuso. Youssef dorme un po' e poi va a prendere le figlie a scuola. Le sue figlie si chiamano Amina e Sara e hanno nove e dodici anni.\n\n«Mi piace Perugia», dice Youssef. «La gente è simpatica e le bambine qui sono contente. Il sabato andiamo spesso al lago Trasimeno.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0006-1",
+				"stem": "Youssef si alza alle tre perché …",
+				"choices": [
+					"va al lago Trasimeno.",
+					"il forno apre alle sei.",
+					"lavora il pomeriggio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He gets up at three \"perché il suo forno in via dei Priori apre alle sei\". In the afternoon the bakery is closed.",
+					"de": "Er steht um drei auf, „perché il suo forno in via dei Priori apre alle sei“. Am Nachmittag ist die Bäckerei geschlossen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-2",
+				"stem": "Chi lavora nel forno con Youssef?",
+				"choices": [
+					"La moglie Fatima e Matteo.",
+					"Le figlie Amina e Sara.",
+					"La moglie Fatima e le figlie."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Nel forno lavorano anche sua moglie Fatima e un giovane, Matteo.\" His daughters go to school.",
+					"de": "„Nel forno lavorano anche sua moglie Fatima e un giovane, Matteo.“ Seine Töchter gehen zur Schule."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-3",
+				"stem": "Il pane preferito dei clienti è …",
+				"choices": [
+					"il pane rotondo del Marocco.",
+					"il pane con il miele.",
+					"il pane con le olive."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il pane preferito dei clienti è quello con le olive.\" Honey is in his cakes, not in the bread.",
+					"de": "„Il pane preferito dei clienti è quello con le olive.“ Honig ist in seinen Süßigkeiten, nicht im Brot."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-4",
+				"stem": "Che cosa fa Youssef il pomeriggio?",
+				"choices": [
+					"Lavora nel forno.",
+					"Dorme e va a prendere le figlie.",
+					"Fa i dolci con il miele."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il pomeriggio il forno è chiuso. Youssef dorme un po' e poi va a prendere le figlie a scuola.\"",
+					"de": "„Il pomeriggio il forno è chiuso. Youssef dorme un po' e poi va a prendere le figlie a scuola“: Er schläft und holt seine Töchter ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Li Mei\nUn fine settimana a Napoli\n\nVenerdì sera io e la mia amica Carla prendiamo il treno da Milano. Il viaggio è lungo, quasi cinque ore, ma leggiamo e dormiamo un po'. Arriviamo a Napoli alle undici di sera.\n\nIl nostro albergo è piccolo ma molto pulito, ed è vicino alla stazione. Sabato mattina andiamo al museo archeologico. Poi mangiamo una pizza margherita: costa solo sei euro ed è buonissima! Il pomeriggio camminiamo sul lungomare e guardiamo il Vesuvio.\n\nDomenica fa brutto tempo e piove tutto il giorno. Allora stiamo in un bar a bere caffè e a mangiare sfogliatelle, i dolci tipici di Napoli. Carla ne compra dieci per la sua famiglia!\n\nTorniamo a Milano domenica sera. Napoli mi piace moltissimo: voglio tornare in estate, per andare al mare."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0007-1",
+				"stem": "Mei e Carla arrivano a Napoli …",
+				"choices": [
+					"venerdì alle undici di sera.",
+					"sabato mattina.",
+					"domenica sera."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Venerdì sera … Arriviamo a Napoli alle undici di sera.\" On Sunday evening they go back to Milan.",
+					"de": "„Venerdì sera … Arriviamo a Napoli alle undici di sera.“ Am Sonntagabend fahren sie zurück nach Mailand."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-2",
+				"stem": "Com'è l'albergo?",
+				"choices": [
+					"Grande e vicino al mare.",
+					"Piccolo e pulito.",
+					"Piccolo ma lontano dalla stazione."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il nostro albergo è piccolo ma molto pulito, ed è vicino alla stazione.\"",
+					"de": "„Il nostro albergo è piccolo ma molto pulito, ed è vicino alla stazione“: klein, sauber und nah am Bahnhof."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-3",
+				"stem": "Che cosa fanno domenica?",
+				"choices": [
+					"Vanno al museo archeologico.",
+					"Camminano sul lungomare.",
+					"Stanno in un bar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Sunday it rains, \"allora stiamo in un bar\". The museum and the seafront walk are on Saturday.",
+					"de": "Am Sonntag regnet es, „allora stiamo in un bar“. Museum und Spaziergang am Meer sind am Samstag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-4",
+				"stem": "Carla compra dieci sfogliatelle …",
+				"choices": [
+					"per la sua famiglia.",
+					"per Mei.",
+					"per il viaggio in treno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Carla ne compra dieci per la sua famiglia!\"",
+					"de": "„Carla ne compra dieci per la sua famiglia!“: Carla kauft zehn Stück für ihre Familie."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il mio nuovo lavoro\n\nCiao a tutti! Mi chiamo Maricel Santos, sono filippina e abito a Trento con mio marito. Da lunedì 1 giugno ho un lavoro nuovo: lavoro nella cucina dell'hotel Belvedere, vicino al lago.\n\nLavoro dal martedì alla domenica, dalle due del pomeriggio alle dieci di sera. Il lunedì è il mio giorno libero. La cucina è grande e i colleghi sono molto simpatici. La cuoca, Antonella, è di Trento e mi insegna tanti piatti italiani. Io ho preparato per tutti un piatto filippino con riso e pollo.\n\nLa mattina sono libera, quindi studio italiano. Due volte alla settimana, il mercoledì e il venerdì mattina, vado a una scuola di lingue vicino a casa.\n\nVado al lavoro in autobus: ci vogliono venti minuti. Con i primi soldi voglio comprare una bicicletta!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0008-1",
+				"stem": "Qual è il giorno libero di Maricel?",
+				"choices": [
+					"La domenica.",
+					"Il lunedì.",
+					"Il mercoledì."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il lunedì è il mio giorno libero.\" She works from Tuesday to Sunday.",
+					"de": "„Il lunedì è il mio giorno libero.“ Sie arbeitet von Dienstag bis Sonntag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-2",
+				"stem": "Antonella …",
+				"choices": [
+					"è la cuoca dell'hotel.",
+					"è l'insegnante di italiano di Maricel.",
+					"abita con Maricel."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La cuoca, Antonella, è di Trento\": she is the cook in the hotel kitchen. Maricel lives with her husband.",
+					"de": "„La cuoca, Antonella, è di Trento“: Sie ist die Köchin im Hotel. Maricel wohnt mit ihrem Mann zusammen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-3",
+				"stem": "Quando va a scuola di italiano Maricel?",
+				"choices": [
+					"Il lunedì e il venerdì.",
+					"Il martedì e la domenica.",
+					"Il mercoledì e il venerdì."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Due volte alla settimana, il mercoledì e il venerdì mattina, vado a una scuola di lingue.\"",
+					"de": "„Due volte alla settimana, il mercoledì e il venerdì mattina, vado a una scuola di lingue“: mittwochs und freitags."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-4",
+				"stem": "Come va al lavoro Maricel?",
+				"choices": [
+					"In autobus.",
+					"In bicicletta.",
+					"In macchina con il marito."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vado al lavoro in autobus.\" She only wants to buy a bike later.",
+					"de": "„Vado al lavoro in autobus.“ Ein Fahrrad will sie erst später kaufen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola di italiano Arcobaleno – Firenze\nNotizie di ottobre\n\nCari studenti,\nbenvenuti al nuovo corso! Ecco alcune informazioni importanti.\n\nLe lezioni del corso A1 sono il lunedì e il giovedì, dalle sei alle otto di sera, nell'aula 3 al secondo piano. L'insegnante è Chiara Bellandi. Il libro del corso costa ventidue euro: potete comprarlo nell'ufficio al piano terra.\n\nOgni venerdì alle cinque c'è il caffè delle lingue al bar della scuola. Qui potete parlare italiano con studenti italiani dell'università. È gratis!\n\nSabato 17 ottobre facciamo una passeggiata in città con l'insegnante Paolo. Visitiamo il Ponte Vecchio e il mercato di San Lorenzo. Ci vediamo alle dieci davanti alla scuola. Per favore, scrivete il vostro nome sulla lista in ufficio prima di giovedì 15 ottobre.\n\nBuono studio!\nLa direttrice, Simonetta Gori"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0009-1",
+				"stem": "Le lezioni del corso A1 sono …",
+				"choices": [
+					"il venerdì alle cinque.",
+					"il sabato alle dieci.",
+					"il lunedì e il giovedì sera."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le lezioni del corso A1 sono il lunedì e il giovedì, dalle sei alle otto di sera.\" Friday at five is the language café.",
+					"de": "„Le lezioni del corso A1 sono il lunedì e il giovedì, dalle sei alle otto di sera.“ Freitag um fünf ist das Sprachcafé."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-2",
+				"stem": "Dove si compra il libro?",
+				"choices": [
+					"Al bar della scuola.",
+					"Nell'aula 3.",
+					"Nell'ufficio al piano terra."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Potete comprarlo nell'ufficio al piano terra.\" Room 3 is where the lessons are.",
+					"de": "„Potete comprarlo nell'ufficio al piano terra.“ In Raum 3 findet der Unterricht statt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-3",
+				"stem": "Il venerdì al caffè delle lingue gli studenti …",
+				"choices": [
+					"parlano italiano con studenti italiani.",
+					"comprano il libro del corso.",
+					"fanno lezione con Chiara."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At the language café \"potete parlare italiano con studenti italiani dell'università\".",
+					"de": "Im Sprachcafé „potete parlare italiano con studenti italiani dell'università“: Man spricht mit italienischen Studierenden."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-4",
+				"stem": "Per la passeggiata di sabato gli studenti devono …",
+				"choices": [
+					"comprare un biglietto.",
+					"scrivere il nome sulla lista.",
+					"telefonare a Paolo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Scrivete il vostro nome sulla lista in ufficio prima di giovedì 15 ottobre.\"",
+					"de": "„Scrivete il vostro nome sulla lista in ufficio prima di giovedì 15 ottobre“: Man trägt seinen Namen in die Liste ein."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coro Voci del Salento – Lecce\nLettera di aprile\n\nCari amici del coro,\nla primavera è qui e abbiamo tante novità.\n\nCantiamo insieme sempre il mercoledì sera alle nove, ma da aprile cambiamo sala: non siamo più nella scuola di via Trinchese, ma nella sala grande della biblioteca, in piazza Sant'Oronzo.\n\nSabato 13 giugno cantiamo al concerto della città, nel teatro Paisiello. Per il concerto tutti portano una camicia bianca e pantaloni neri.\n\nE una bella notizia: arrivano tre persone nuove, due signore e un ragazzo di diciannove anni. Adesso il coro ha trentadue cantanti!\n\nChi non può venire il mercoledì, per favore manda un messaggio a Rocco, il nostro maestro, al numero 347 551 0283. Il coro costa cinquanta euro all'anno: potete pagare a Rosaria prima di cantare.\n\nUn caro saluto e buona musica!\nIl presidente, Antonio De Giorgi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0010-1",
+				"stem": "Da aprile il coro canta …",
+				"choices": [
+					"nella scuola di via Trinchese.",
+					"nella sala della biblioteca.",
+					"nel teatro Paisiello."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From April \"non siamo più nella scuola di via Trinchese, ma nella sala grande della biblioteca\". The theatre is only for the concert.",
+					"de": "Ab April „non siamo più nella scuola di via Trinchese, ma nella sala grande della biblioteca“. Im Theater ist nur das Konzert."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-2",
+				"stem": "Per il concerto i cantanti portano …",
+				"choices": [
+					"una camicia nera e pantaloni bianchi.",
+					"una maglietta bianca e una gonna nera.",
+					"una camicia bianca e pantaloni neri."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Per il concerto tutti portano una camicia bianca e pantaloni neri\": the shirt is white and the trousers are black, not the other way round.",
+					"de": "„Per il concerto tutti portano una camicia bianca e pantaloni neri“: das Hemd ist weiß und die Hose schwarz, nicht umgekehrt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-3",
+				"stem": "Quante persone cantano adesso nel coro?",
+				"choices": [
+					"Tre.",
+					"Diciannove.",
+					"Trentadue."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Adesso il coro ha trentadue cantanti!\" Three is the number of new singers, nineteen the age of the young man.",
+					"de": "„Adesso il coro ha trentadue cantanti!“ Drei sind die neuen Mitglieder, neunzehn ist das Alter des jungen Mannes."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-4",
+				"stem": "Chi non può venire il mercoledì …",
+				"choices": [
+					"paga a Rosaria.",
+					"manda un messaggio a Rocco.",
+					"parla con il presidente."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Chi non può venire il mercoledì, per favore manda un messaggio a Rocco.\" Rosaria is the person you pay.",
+					"de": "„Chi non può venire il mercoledì, per favore manda un messaggio a Rocco.“ Bei Rosaria bezahlt man."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola dell'infanzia Girasole – Padova\n\nGentili genitori,\necco le informazioni per il mese di luglio.\n\nA luglio la scuola è aperta dal lunedì al venerdì, ma con un orario più corto: dalle otto a mezzogiorno e mezzo. Il pranzo è alle dodici. Il pomeriggio la scuola è chiusa. Ad agosto la scuola è chiusa e riapre lunedì 7 settembre.\n\nFa molto caldo, quindi ogni bambino deve avere nello zaino un cappello, una maglietta in più e una bottiglia d'acqua con il suo nome. Il martedì e il giovedì facciamo giochi con l'acqua in giardino: per favore, mettete nello zaino anche un costume.\n\nVenerdì 26 giugno alle cinque c'è la festa di fine anno in giardino. I bambini cantano due canzoni per le famiglie. Ogni famiglia porta qualcosa da mangiare: una torta, frutta o panini.\n\nGrazie e buona estate!\nLe maestre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0011-1",
+				"stem": "A luglio la scuola chiude …",
+				"choices": [
+					"a mezzogiorno e mezzo.",
+					"alle dodici.",
+					"alle otto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In July the school is open \"dalle otto a mezzogiorno e mezzo\". Twelve o'clock is lunch time.",
+					"de": "Im Juli ist der Kindergarten „dalle otto a mezzogiorno e mezzo“ offen. Um zwölf Uhr gibt es Mittagessen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-2",
+				"stem": "Quando riapre la scuola dopo l'estate?",
+				"choices": [
+					"Venerdì 26 giugno.",
+					"Il primo agosto.",
+					"Lunedì 7 settembre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ad agosto la scuola è chiusa e riapre lunedì 7 settembre.\" 26 June is the end-of-year party.",
+					"de": "„Ad agosto la scuola è chiusa e riapre lunedì 7 settembre.“ Am 26. Juni ist das Abschlussfest."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-3",
+				"stem": "Il martedì e il giovedì i bambini …",
+				"choices": [
+					"giocano con l'acqua in giardino.",
+					"cantano due canzoni.",
+					"portano una torta."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il martedì e il giovedì facciamo giochi con l'acqua in giardino.\" The songs are for the party.",
+					"de": "„Il martedì e il giovedì facciamo giochi con l'acqua in giardino.“ Die Lieder sind für das Fest."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-4",
+				"stem": "Alla festa le famiglie …",
+				"choices": [
+					"cantano due canzoni.",
+					"giocano con l'acqua.",
+					"portano qualcosa da mangiare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ogni famiglia porta qualcosa da mangiare.\" The children, not the families, sing the songs.",
+					"de": "„Ogni famiglia porta qualcosa da mangiare.“ Die Lieder singen die Kinder, nicht die Familien."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Ferrara\n\nCari cittadini,\nda martedì 5 maggio in corso Porta Mare 34 c'è un nuovo servizio del Comune: «Bici in Comune». Qui potete comprare una bicicletta usata.\n\n«Bici in Comune» è aperto dal martedì al sabato, dalle nove all'una e dalle tre alle sette. Il lunedì è chiuso.\n\nUna bicicletta usata costa da ottanta a centocinquanta euro. Gli studenti dell'università pagano meno: possono avere una bicicletta per tutto l'anno a sessanta euro.\n\nLa domenica mattina c'è una gita in bicicletta fuori città, per tutti e anche per i bambini dai dieci anni. La gita è gratis: dovete solo telefonare al numero 0532 418 260 prima di venerdì.\n\nVolete andare al mare con la vostra bicicletta? Non serve la macchina: potete prendere il treno e portare la bicicletta. Gli autobus per il mare, invece, non portano biciclette.\n\nIl Comune di Ferrara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0012-1",
+				"stem": "Alla gita della domenica possono andare …",
+				"choices": [
+					"solo gli studenti dell'università.",
+					"anche i bambini dai dieci anni.",
+					"solo le persone con la macchina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The Sunday ride is \"per tutti e anche per i bambini dai dieci anni\". The students are only mentioned for the cheaper price.",
+					"de": "Die Fahrt am Sonntag ist „per tutti e anche per i bambini dai dieci anni“. Die Studierenden werden nur beim günstigeren Preis genannt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-2",
+				"stem": "Il lunedì «Bici in Comune» …",
+				"choices": [
+					"è aperto dalle nove all'una.",
+					"è aperto dalle tre alle sette.",
+					"è chiuso."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il lunedì è chiuso.\" From nine to one and from three to seven are the hours from Tuesday to Saturday.",
+					"de": "„Il lunedì è chiuso.“ Von neun bis eins und von drei bis sieben sind die Öffnungszeiten von Dienstag bis Samstag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-3",
+				"stem": "Per uno studente dell'università, una bicicletta per tutto l'anno costa …",
+				"choices": [
+					"sessanta euro.",
+					"ottanta euro.",
+					"centocinquanta euro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Students \"possono avere una bicicletta per tutto l'anno a sessanta euro\". 80 to 150 euros is the price of a used bike.",
+					"de": "Studierende „possono avere una bicicletta per tutto l'anno a sessanta euro“. 80 bis 150 Euro kostet ein gebrauchtes Fahrrad."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-4",
+				"stem": "Per andare al mare con la bicicletta, il Comune dice di …",
+				"choices": [
+					"prendere la macchina.",
+					"prendere l'autobus.",
+					"prendere il treno."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Potete prendere il treno e portare la bicicletta.\" The buses to the sea do not take bikes, and a car is not needed.",
+					"de": "„Potete prendere il treno e portare la bicicletta.“ Die Busse zum Meer nehmen keine Fahrräder mit, und ein Auto braucht man nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Adriatica Software – Ancona\nNotizie per i colleghi, ottobre 2026\n\nCari colleghi,\nda lunedì 2 novembre il nostro ufficio non è più in via Marconi. Il nuovo ufficio è in corso Garibaldi 15, al terzo piano, vicino alla stazione degli autobus.\n\nIl nuovo ufficio è più grande: c'è una cucina con il frigorifero e la macchina del caffè, e c'è una sala con un tavolo lungo e dodici sedie.\n\nChi viene in macchina può parcheggiare nel garage sotto il palazzo. Il garage costa trenta euro al mese, ma la ditta paga quindici euro.\n\nVenerdì 30 ottobre l'ufficio è chiuso, perché portiamo i computer e i tavoli in corso Garibaldi. Per favore, giovedì sera mettete le vostre cose nelle scatole con il vostro nome.\n\nMartedì 10 novembre alle sei facciamo una piccola festa nel nuovo ufficio. Venite anche con le vostre famiglie!\n\nIl direttore, Fabio Pieroni"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0013-1",
+				"stem": "Il nuovo ufficio è …",
+				"choices": [
+					"in via Marconi.",
+					"in corso Garibaldi.",
+					"vicino alla stazione dei treni."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il nuovo ufficio è in corso Garibaldi 15.\" Via Marconi is the old address, and it is near the bus station, not the railway station.",
+					"de": "„Il nuovo ufficio è in corso Garibaldi 15.“ Via Marconi ist die alte Adresse, und es liegt am Busbahnhof, nicht am Bahnhof."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-2",
+				"stem": "Nella cucina del nuovo ufficio c'è …",
+				"choices": [
+					"la macchina del caffè.",
+					"un tavolo con dodici sedie.",
+					"un garage."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"C'è una cucina con il frigorifero e la macchina del caffè.\" The table with twelve chairs is in another room.",
+					"de": "„C'è una cucina con il frigorifero e la macchina del caffè.“ Der Tisch mit zwölf Stühlen steht in einem anderen Raum."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-3",
+				"stem": "Chi viene in macchina …",
+				"choices": [
+					"parcheggia sotto il palazzo.",
+					"parcheggia alla stazione degli autobus.",
+					"non paga niente per il garage."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Chi viene in macchina può parcheggiare nel garage sotto il palazzo.\" The company pays only fifteen of the thirty euros.",
+					"de": "„Chi viene in macchina può parcheggiare nel garage sotto il palazzo.“ Die Firma zahlt nur fünfzehn der dreißig Euro."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-4",
+				"stem": "Perché l'ufficio è chiuso venerdì 30 ottobre?",
+				"choices": [
+					"Perché c'è una festa.",
+					"Perché portano i computer nel nuovo ufficio.",
+					"Perché è un giorno di vacanza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is closed \"perché portiamo i computer e i tavoli in corso Garibaldi\". The party is on 10 November.",
+					"de": "Es ist geschlossen, „perché portiamo i computer e i tavoli in corso Garibaldi“. Das Fest ist am 10. November."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gruppo Escursionisti Sardi – Cagliari\nNotizie di giugno\n\nCari amici del gruppo,\ndomenica 7 giugno facciamo una gita in montagna, sul Monte Linas. La camminata è di quattro ore ed è facile, quindi possono venire anche i ragazzi dai dodici anni.\n\nPartiamo alle sei e mezza di mattina in autobus dal parcheggio dello stadio. L'autobus costa quindici euro, per i ragazzi dieci euro. Torniamo a Cagliari verso le sette di sera.\n\nPortate scarpe da montagna, un cappello, una giacca per la pioggia e due bottiglie d'acqua. Per il pranzo ognuno porta il suo. Alla fine della camminata beviamo un caffè tutti insieme in un piccolo bar del paese.\n\nChi vuole venire deve telefonare a Efisio Melis prima di giovedì 4 giugno, al numero 328 640 1177. Se piove molto, facciamo la gita la domenica dopo, il 14 giugno.\n\nA presto in montagna!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0014-1",
+				"stem": "Alla gita possono venire …",
+				"choices": [
+					"solo gli adulti.",
+					"i bambini dai quattro anni.",
+					"anche i ragazzi dai dodici anni."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Possono venire anche i ragazzi dai dodici anni.\" Four is the number of hours of the walk.",
+					"de": "„Possono venire anche i ragazzi dai dodici anni.“ Vier ist die Zahl der Stunden der Wanderung."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-2",
+				"stem": "Quanto costa l'autobus per un ragazzo?",
+				"choices": [
+					"Dieci euro.",
+					"Quindici euro.",
+					"Dodici euro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"L'autobus costa quindici euro, per i ragazzi dieci euro.\" Fifteen euros is the adult price.",
+					"de": "„L'autobus costa quindici euro, per i ragazzi dieci euro.“ Fünfzehn Euro zahlen die Erwachsenen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-3",
+				"stem": "Per il pranzo …",
+				"choices": [
+					"tutti mangiano al bar del paese.",
+					"ognuno porta il suo.",
+					"il gruppo paga dieci euro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Per il pranzo ognuno porta il suo.\" At the bar they only have a coffee at the end.",
+					"de": "„Per il pranzo ognuno porta il suo.“ In der Bar trinken sie am Ende nur einen Kaffee."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-4",
+				"stem": "Se piove molto …",
+				"choices": [
+					"la gita è giovedì 4 giugno.",
+					"la gita è domenica 14 giugno.",
+					"la gita è domenica 7 giugno, ma più corta."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Se piove molto, facciamo la gita la domenica dopo, il 14 giugno.\" 4 June is only the last day to phone.",
+					"de": "„Se piove molto, facciamo la gita la domenica dopo, il 14 giugno“: Bei starkem Regen ist der Ausflug eine Woche später. Der 4. Juni ist nur der letzte Tag für den Anruf."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Diego\nSette giorni in Sicilia\n\nCiao a tutti! Sono Diego, vengo da Lima, in Perù, e studio all'università di Roma. Ad agosto io e mio fratello Jorge facciamo una vacanza in Sicilia.\n\nPrendiamo il treno di notte da Roma a Palermo: partiamo alle nove di sera e arriviamo alle dieci di mattina. In treno dormiamo bene!\n\nA Palermo stiamo tre giorni. Il mercato di Ballarò mi piace tantissimo: c'è tanta frutta, tanto pesce e la gente parla forte. Jorge invece preferisce il mare di Mondello.\n\nPoi andiamo a Cefalù in autobus. Qui abbiamo una camera in una casa vicino alla spiaggia. La signora della casa, Rosalia, la mattina ci porta il caffè e i cornetti.\n\nL'ultimo giorno facciamo un giro in bicicletta. Fa molto caldo, trentasei gradi! Beviamo tanta acqua e mangiamo granite al limone.\n\nL'anno prossimo voglio vedere Catania e l'Etna."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0015-1",
+				"stem": "Il treno da Roma arriva a Palermo …",
+				"choices": [
+					"alle nove di sera.",
+					"alle dieci di mattina.",
+					"alle nove di mattina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Partiamo alle nove di sera e arriviamo alle dieci di mattina.\"",
+					"de": "„Partiamo alle nove di sera e arriviamo alle dieci di mattina“: Abfahrt um neun Uhr abends, Ankunft um zehn Uhr morgens."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-2",
+				"stem": "A Jorge piace di più …",
+				"choices": [
+					"il mercato di Ballarò.",
+					"la città di Cefalù.",
+					"il mare di Mondello."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Jorge invece preferisce il mare di Mondello.\" The market is what Diego likes.",
+					"de": "„Jorge invece preferisce il mare di Mondello.“ Der Markt gefällt Diego."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-3",
+				"stem": "Rosalia …",
+				"choices": [
+					"porta la colazione la mattina.",
+					"vende pesce al mercato.",
+					"fa un giro in bicicletta con Diego."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Rosalia, la mattina ci porta il caffè e i cornetti\": she brings them breakfast.",
+					"de": "„Rosalia, la mattina ci porta il caffè e i cornetti“: Sie bringt ihnen das Frühstück."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-4",
+				"stem": "Che cosa vuole vedere Diego l'anno prossimo?",
+				"choices": [
+					"Palermo e Mondello.",
+					"Catania e l'Etna.",
+					"Cefalù e la spiaggia."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"L'anno prossimo voglio vedere Catania e l'Etna.\" He sees the other places on this holiday.",
+					"de": "„L'anno prossimo voglio vedere Catania e l'Etna.“ Die anderen Orte sieht er schon in diesem Urlaub."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Studio medico dott.ssa Ana Popescu – Udine\n\nGentili signore e signori,\nda lunedì 14 settembre lo studio ha un orario nuovo:\nlunedì, mercoledì e venerdì: dalle nove a mezzogiorno;\nmartedì e giovedì: dalle tre alle sette del pomeriggio.\nIl sabato e la domenica lo studio è chiuso.\n\nPer vedere la dottoressa dovete prendere un appuntamento. Potete telefonare al numero 0432 507 118, dalle otto alle nove di mattina, o scrivere una email.\n\nDa ottobre lavora con noi anche un'infermiera nuova, la signora Rachida Bennani. È nello studio il martedì e il giovedì pomeriggio.\n\nDal 21 dicembre al 3 gennaio la dottoressa è in vacanza. In questi giorni potete andare dal dottor Zanetti, in via Roma 12. Il suo studio è aperto tutte le mattine dalle otto alle dodici.\n\nCordiali saluti,\nAna Popescu"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0016-1",
+				"stem": "Il martedì lo studio è aperto …",
+				"choices": [
+					"dalle nove a mezzogiorno.",
+					"dalle otto alle nove.",
+					"dalle tre alle sette."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Martedì e giovedì: dalle tre alle sette del pomeriggio.\" From eight to nine you can only phone.",
+					"de": "„Martedì e giovedì: dalle tre alle sette del pomeriggio.“ Von acht bis neun kann man nur anrufen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-2",
+				"stem": "Per prendere un appuntamento si può …",
+				"choices": [
+					"telefonare dalle otto alle nove.",
+					"andare in via Roma 12.",
+					"andare allo studio il sabato."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Potete telefonare al numero 0432 507 118, dalle otto alle nove di mattina.\" On Saturday the surgery is closed.",
+					"de": "„Potete telefonare al numero 0432 507 118, dalle otto alle nove di mattina.“ Samstags ist die Praxis geschlossen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-3",
+				"stem": "La signora Bennani …",
+				"choices": [
+					"è una dottoressa in vacanza.",
+					"è la nuova infermiera.",
+					"lavora in via Roma 12."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Da ottobre lavora con noi anche un'infermiera nuova, la signora Rachida Bennani.\"",
+					"de": "„Da ottobre lavora con noi anche un'infermiera nuova, la signora Rachida Bennani“: Sie ist die neue Krankenschwester."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-4",
+				"stem": "A fine dicembre si può andare …",
+				"choices": [
+					"dalla signora Bennani.",
+					"in ospedale.",
+					"dal dottor Zanetti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "From 21 December the doctor is on holiday, so \"potete andare dal dottor Zanetti, in via Roma 12\".",
+					"de": "Ab dem 21. Dezember ist die Ärztin im Urlaub, darum „potete andare dal dottor Zanetti, in via Roma 12“."
+				}
+			}
+		]
+	}
+]
