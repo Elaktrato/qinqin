@@ -126,13 +126,8 @@
 	}
 </script>
 
-<PageHead title={t('flashcards.list.title')} back="/study">
-	{#snippet actions()}
-		{#if !empty}<Button variant="plain" href={flashcardsHref({ view: 'anki' })}>
-				{t('flashcards.list.import')}
-			</Button>{/if}
-	{/snippet}
-</PageHead>
+<!-- No Import in the bar: "Bring cards from Anki" below is the same door. -->
+<PageHead title={t('flashcards.list.title')} back="/study" />
 
 {#if store.status === 'loading'}
 	<Skeleton count={5} />
@@ -184,10 +179,12 @@
 						due={!vacation && deck.numbers.due > 0}
 						counts={deck.numbers.states}
 						total={deck.numbers.words}
-						sub={t('flashcards.list.meta', {
-							words: t('flashcards.deck.words', { count: deck.numbers.words }),
-							cards: t('flashcards.deck.cards', { count: deck.numbers.cards })
-						})}
+						sub={deck.numbers.cards === deck.numbers.words
+							? t('flashcards.deck.words', { count: deck.numbers.words })
+							: t('flashcards.list.meta', {
+									words: t('flashcards.deck.words', { count: deck.numbers.words }),
+									cards: t('flashcards.deck.cards', { count: deck.numbers.cards })
+								})}
 					/>
 				</li>
 			{/each}

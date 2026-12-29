@@ -49,7 +49,7 @@ describe('FeaturePage', () => {
 	});
 
 	it('the switched-off state is the library StateNote: muted text with a recognisable text link (#106, #355)', () => {
-		expect(source).toMatch(/<StateNote kind="off"/);
+		expect(source).toMatch(/<StateNote\s+kind="off"/);
 		const css = stateSource.slice(stateSource.indexOf('<style>'));
 		expect(css).toMatch(/\.text\s*\{[^}]*color:\s*var\(--readable-muted\)/);
 		expect(css).toMatch(/\.text :global\(a\)\s*\{[^}]*text-decoration:\s*underline/);
