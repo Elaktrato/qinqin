@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Nepavyko pašalinti šio sakinio.",
 	"entry.sentences.shareLabel": "Bendrinti šį sakinį",
 	"entry.sentences.shared": "bendrinamas",
+	"entry.sentences.showMore": "{count, plural, one {Rodyti dar # pavyzdį} few {Rodyti dar # pavyzdžius} many {Rodyti dar # pavyzdžio} other {Rodyti dar # pavyzdžių}}",
 	"entry.sentences.source": "Iš knygos „{title}“, skyrius {n}",
 	"entry.sentences.sourceAt": "Iš „{title}“, {time}",
 	"entry.sentences.sourceGone": "knyga pašalinta",

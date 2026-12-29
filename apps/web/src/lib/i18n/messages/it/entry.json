@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Impossibile rimuovere questa frase.",
 	"entry.sentences.shareLabel": "Condividi questa frase",
 	"entry.sentences.shared": "condivisa",
+	"entry.sentences.showMore": "{count, plural, one {Mostra un altro esempio} many {Mostra altri # di esempi} other {Mostra altri # esempi}}",
 	"entry.sentences.source": "Da «{title}», capitolo {n}",
 	"entry.sentences.sourceAt": "Da «{title}», {time}",
 	"entry.sentences.sourceGone": "il libro è stato rimosso",

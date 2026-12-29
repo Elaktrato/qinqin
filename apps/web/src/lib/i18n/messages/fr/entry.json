@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Impossible de retirer cette phrase.",
 	"entry.sentences.shareLabel": "Partager cette phrase",
 	"entry.sentences.shared": "partagée",
+	"entry.sentences.showMore": "{count, plural, one {Afficher # autre exemple} many {Afficher # d’autres exemples} other {Afficher # autres exemples}}",
 	"entry.sentences.source": "Source : {title}, chapitre {n}",
 	"entry.sentences.sourceAt": "Source : {title}, {time}",
 	"entry.sentences.sourceGone": "le livre a été supprimé",
