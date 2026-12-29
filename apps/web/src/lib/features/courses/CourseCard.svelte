@@ -1,7 +1,8 @@
 <script lang="ts">
 	// One course on the courses overview (overview.ts): its picture — or, until it has one, its mark in large type on
 	// a tinted band —, its title, its one line and where the learner is. The whole card is one link to the roadmap,
-	// named by the title (a heading, so a screen reader can jump between courses) and described by the rest. Until the
+	// named by all the text it shows (the title first, a heading so a screen reader can jump between courses), so a
+	// spoken command that names any of it finds the link (WCAG 2.5.3). Until the
 	// learner's place is known (loading, or offline with nothing held) the card names no action.
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -9,7 +10,6 @@
 
 	let { card }: { card: CourseCardModel } = $props();
 
-	const uid = $props.id();
 	const action = $derived(
 		card.status === 'continue'
 			? t('courses.overview.continue')
@@ -21,14 +21,7 @@
 	);
 </script>
 
-<a
-	class="card"
-	class:base={card.kind === 'base'}
-	href={card.href}
-	aria-labelledby="{uid}-title"
-	aria-describedby="{uid}-more"
-	data-testid="course-card"
->
+<a class="card" class:base={card.kind === 'base'} href={card.href} data-testid="course-card">
 	<span class="art" aria-hidden="true">
 		{#if card.picture !== null}
 			<img src={card.picture} alt="" loading="lazy" />
@@ -37,8 +30,8 @@
 		{/if}
 	</span>
 	<div class="body">
-		<h3 class="title" id="{uid}-title">{card.title}</h3>
-		<span class="more" id="{uid}-more">
+		<h3 class="title">{card.title}</h3>
+		<span class="more">
 			{#if card.about}<span class="about">{card.about}</span>{/if}
 			{#if card.units !== null && card.status === 'continue'}
 				<span class="progress">

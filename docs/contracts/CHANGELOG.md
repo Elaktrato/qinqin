@@ -19,6 +19,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Sentence starts** (`lemma/README.md`, word mode): at the start of a sentence the lower-case spelling ranks before
   the written one (`Ich` → `ich` before the noun `Ich`, `Dort` → `dort` before `Dorn`).
 
+## Anki text import: column names in more languages (contract 334)
+
+- **`anki-import/`** (`csv.json`, `fields.json`, `README.md`): `writtenNames` and `readingNames` gain the word and
+  pronunciation names of German, Croatian, Spanish, French, Italian, Portuguese, Russian, Korean, Lithuanian and Malay (`wort`, `palabra`, `слово`, `aussprache`, `ipa`...). In a text
+  export without `#columns`, a first row of such names, or of meaning words and language names (`Wort;Bedeutung`,
+  `Deutsch\tKroatisch`), is the header when it has two non-empty cells or more, each a name of one same language;
+  `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
+  before. The answers' shape is unchanged.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
