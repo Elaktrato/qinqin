@@ -276,8 +276,10 @@
 			{#each creditParts(data.view.pack.attribution) as part, i (i)}{#if 'href' in part}<a
 						href={part.href}
 						rel="noopener noreferrer"
-						target="_blank">{part.label}</a
-					>{:else}{part.text}{/if}{/each}
+						target="_blank"
+					>
+						{part.label}
+					</a>{:else}{part.text}{/if}{/each}
 		</footer>
 
 		<div class="dock">

@@ -140,9 +140,10 @@
 									</span>{:else}{@const measures = measureNote(gloss)}{#if measures}<span
 											class="measures"
 											lang={getLanguage()}
-											>{t('practice.measureWords.title')}:
-											<span lang={studyLang('zh')}>{measures.join(' · ')}</span></span
-										>{:else}{shownGloss(variety?.text ?? gloss)}{/if}{/if}
+										>
+											{t('practice.measureWords.title')}:
+											<span lang={studyLang('zh')}>{measures.join(' · ')}</span>
+										</span>{:else}{shownGloss(variety?.text ?? gloss)}{/if}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}
 										lang={session.workspaces.current?.language}

@@ -47,9 +47,10 @@
 							</span>{:else}{@const measures = measureNote(gloss.text)}{#if measures}<span
 									class="measures"
 									lang={getLanguage()}
-									>{t('practice.measureWords.title')}:
-									<span lang={studyLang('zh')}>{measures.join(' · ')}</span></span
-								>{:else}{shownGloss(gloss.text)}{/if}{/if}
+								>
+									{t('practice.measureWords.title')}:
+									<span lang={studyLang('zh')}>{measures.join(' · ')}</span>
+								</span>{:else}{shownGloss(gloss.text)}{/if}{/if}
 					</li>
 				{/each}
 			</ol>

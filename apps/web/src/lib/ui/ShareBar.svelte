@@ -48,7 +48,9 @@
 						<title>{slice.label}: {slice.text}</title>
 					</circle>
 				{:else}
-					<path class="slice c{slice.tone}" style:fill={slice.colour} d={slice.d}><title>{slice.label}: {slice.text}</title></path>
+					<path class="slice c{slice.tone}" style:fill={slice.colour} d={slice.d}>
+						<title>{slice.label}: {slice.text}</title>
+					</path>
 				{/if}
 			{/each}
 		</svg>
