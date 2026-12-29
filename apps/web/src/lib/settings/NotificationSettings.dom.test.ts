@@ -142,7 +142,7 @@ describe('NotificationSettings', () => {
 	it('the People switches (#365) say what is pushed; the bell gets everything', async () => {
 		const { save } = setup();
 		await ready();
-		expect(screen.getByText(/also show in the bell inside the app/)).toBeTruthy();
+		expect(screen.getByText(/always show in the bell/)).toBeTruthy();
 		await fireEvent.click(screen.getByRole('switch', { name: 'Cheers' }));
 		await waitFor(() => expect(save).toHaveBeenCalledWith({ people: { cheers: false } }));
 		expect(screen.getByRole('switch', { name: 'Friend requests' }).getAttribute('aria-checked')).toBe('true');

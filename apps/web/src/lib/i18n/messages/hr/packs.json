@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Paket nije moguće deinstalirati.",
 	"packs.installed": "Instalirano: {name} – {summary}.",
 	"packs.installedDone": "gotovo",
-	"packs.intro": "Rječnici, popisi čestotnosti, popisi razina, rečenice i lekcije gramatike instalirani na ovom poslužitelju. Licence se prikazuju onako kako ih paket navodi; qinqin ih ne provjerava. ZIP Yomitan rječnika može se učitati takav kakav jest: ostaje vlastita kopija ovog poslužitelja.",
+	"packs.intro": "Podaci koje svi na ovom poslužitelju mogu koristiti. Licence se prikazuju kako ih paket navodi; qinqin ih ne provjerava. Yomitan rječnik u zipu može se učitati takav kakav jest.",
 	"packs.languages.cards": "{count, plural, one {# kartica} few {# kartice} other {# kartica}}",
 	"packs.languages.failed": "Instalacija jezika {language} prekinuta je na pola; razlog piše u zapisniku poslužitelja. Pokušajte ponovno.",
 	"packs.languages.install": "Instaliraj",

@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "パックをアンインストールできませんでした。",
 	"packs.installed": "{name}をインストールしました：{summary}。",
 	"packs.installedDone": "完了",
-	"packs.intro": "このサーバーにインストールされた辞書・頻度リスト・級別リスト・例文・文法レッスンです。ライセンスは各パックの記載どおりに表示され、qinqinは内容を確認しません。Yomitan辞書のzipはそのままアップロードでき、このサーバー専用のコピーとして保存されます。",
+	"packs.intro": "このサーバーの全員が使えるデータです。ライセンスは各パックの記載どおりに表示され、qinqin は確認しません。Yomitan 辞書の zip はそのままアップロードできます。",
 	"packs.languages.cards": "{count, plural, other {カード#枚}}",
 	"packs.languages.failed": "{language}のインストールが途中で止まりました。理由はサーバーのログにあります。もう一度お試しください。",
 	"packs.languages.install": "インストール",

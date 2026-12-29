@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Nepavyko pašalinti paketo.",
 	"packs.installed": "Įdiegtas paketas „{name}“: {summary}.",
 	"packs.installedDone": "baigta",
-	"packs.intro": "Šiame serveryje įdiegti žodynai, dažnumo sąrašai, lygių sąrašai, sakiniai ir gramatikos pamokos. Licencijos rodomos taip, kaip jas nurodo kiekvienas paketas; qinqin jų netikrina. Yomitan žodyno zip failą galima įkelti tokį, koks jis yra: jis lieka šio serverio kopija.",
+	"packs.intro": "Duomenys, kuriuos gali naudoti visi šio serverio žmonės. Licencijos rodomos taip, kaip nurodo kiekvienas paketas; qinqin jų netikrina. Yomitan žodyno zip galima įkelti tokį, koks yra.",
 	"packs.languages.cards": "{count, plural, one {# kortelė} few {# kortelės} many {# kortelės} other {# kortelių}}",
 	"packs.languages.failed": "Įdiegimas sustojo pusiaukelėje (kalba: {language}); priežastis nurodyta serverio žurnale. Bandykite dar kartą.",
 	"packs.languages.install": "Įdiegti",

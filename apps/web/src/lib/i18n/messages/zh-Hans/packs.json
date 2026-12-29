@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "无法卸载数据包。",
 	"packs.installed": "已安装 {name}：{summary}。",
 	"packs.installedDone": "完成",
-	"packs.intro": "安装在此服务器上的词典、词频表、分级词表、例句和语法课。许可协议按各数据包自己的声明显示；qinqin 不会核查。Yomitan 词典 zip 可以原样上传：它仍是此服务器自己的副本。",
+	"packs.intro": "此服务器上所有人都能使用的数据。许可证按各数据包的声明显示，qinqin 不做核查。Yomitan 词典 zip 可直接上传。",
 	"packs.languages.cards": "{count, plural, other {# 张卡片}}",
 	"packs.languages.failed": "{language}的安装中途停止；原因见服务器日志。请重试。",
 	"packs.languages.install": "安装",
