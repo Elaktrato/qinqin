@@ -55,7 +55,8 @@ func TestRealChineseSentences(t *testing.T) {
 		{"你会说汉语吗？", "你(nǐ)｜会(huì)｜说(shuō)｜汉语(hàn yǔ)｜吗(ma)*"},
 		{"今天天气很好。", "今天(jīn tiān)｜天气(tiān qì)｜很(hěn)｜好(hǎo)"},
 		{"我想去中国学习。", "我(wǒ)｜想(xiǎng)｜去(qù)｜中国(zhōng guó)｜学习(xué xí)"},
-		{"这本书多少钱？", "这(zhè)｜本(běn)｜书(shū)｜多少(duō shǎo)｜钱(qián)"},
+		// 多少 "how much" is duōshao (HSK 3.0, HSK 1; dict/cedict-first.tsv), not duōshǎo "somewhat".
+		{"这本书多少钱？", "这(zhè)｜本(běn)｜书(shū)｜多少(duō shao)｜钱(qián)"},
 		{"我的家在北京。", "我(wǒ)｜的(de)*｜家(jiā)｜在(zài)｜北京(běi jīng)"},
 		{"你叫什么名字？", "你(nǐ)｜叫(jiào)｜什么(shén me)｜名字(míng zi)"},
 		{"老师在教室里。", "老师(lǎo shī)｜在(zài)｜教室(jiào shì)｜里(lǐ)"},
