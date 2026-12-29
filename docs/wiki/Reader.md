@@ -198,8 +198,10 @@ grammar points. A grammar point that an installed lesson teaches links to that l
 when a translated pack is installed). Everything is written in the explanation language of the
 [journal settings](Journal-and-AI). Only the sentence, its language, that language and the titles of the installed
 grammar lessons are sent. The answer is saved on the server, so opening the same sentence again shows it at once and
-costs nothing; **Ask again** writes a new one. Saved explanations are deleted with your account and are not part of
-a personal export. It is hidden when the AI features are off.
+costs nothing; **Ask again** writes a new one. Saved explanations belong to your account, not a workspace: deleting a
+workspace keeps them, deleting your account deletes them, and up to 10,000 are kept (a new one past that replaces the
+oldest). They are in the [personal export](Your-data) for information; a restore keeps the server's. It is hidden
+when the AI features are off.
 
 ## Read next
 

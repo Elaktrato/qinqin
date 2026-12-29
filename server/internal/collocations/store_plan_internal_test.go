@@ -13,7 +13,7 @@ import (
 func TestRowsWhereUsesTheWordIndexes(t *testing.T) {
 	db := dbtest.Open(t)
 	for col, index := range map[string]string{"word": "idx_collocations_word", "word_key": "idx_collocations_word_key"} {
-		rows, err := db.QueryContext(context.Background(), "EXPLAIN QUERY PLAN "+rowsWhereSQL(col), "p", "w")
+		rows, err := db.QueryContext(context.Background(), "EXPLAIN QUERY PLAN "+rowsWhereSQL(col), "p", "w", MaxWordRows)
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -32,6 +32,7 @@ const (
 // Limits of a collocations-tsv file (docs/contracts/collocations/README.md).
 const (
 	MaxRows        = 1_000_000
+	MaxWordRows    = 1000 // phrases of one word: the largest real list (de machen) has under 400
 	MaxFileBytes   = 64 << 20
 	MaxWordBytes   = 100
 	MaxPhraseBytes = 200
@@ -63,6 +64,7 @@ func ParseRows(r io.Reader) ([]Row, error) {
 	var (
 		out   []Row
 		seen  = map[key]bool{}
+		per   = map[string]int{}
 		total int
 	)
 	sc := bufio.NewScanner(r)
@@ -97,6 +99,10 @@ func ParseRows(r io.Reader) ([]Row, error) {
 		if len(out) == MaxRows {
 			return nil, fmt.Errorf("line %d: more than %d rows", line, MaxRows)
 		}
+		if per[row.Word] == MaxWordRows {
+			return nil, fmt.Errorf("line %d: more than %d phrases of %q", line, MaxWordRows, row.Word)
+		}
+		per[row.Word]++
 		seen[k] = true
 		out = append(out, row)
 	}
