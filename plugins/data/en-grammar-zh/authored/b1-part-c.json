@@ -1,0 +1,1430 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 19,
+      "label": "stop doing 还是 stop to do？",
+      "lesson": {
+        "id": "b1-ing-or-to-meaning",
+        "level": "b1",
+        "title": "动词后接 -ing 还是 to：stop doing 还是 stop to do？",
+        "summary": "在 remember、forget、stop、try、regret 和 go on 后面，接 -ing 还是接 to，意思不一样：remember doing 是记得做过的事，remember to do 是记着要去做的事；stop doing 是停止做某事，stop to do 是停下来去做某事。",
+        "pattern": [
+          "remember/forget doing（记得/忘记做过）· remember/forget to do（记着/忘了要去做）",
+          "stop doing（停止做）· stop to do（停下来去做）· try doing（试试看）· try to do（努力设法做）",
+          "regret doing（后悔做过）· regret to say（遗憾地告知）· like doing · would like to do"
+        ],
+        "body": [
+          "大多数动词后面要么接 -ing，要么接 to + 动词原形；有些动词（begin，开始；start，开始）两种都可以，意思不变。但有几个常用动词，接法不同，意思就不同。记忆方法：-ing 往回看，指已经发生或正在发生的事；to 往前看，指还要去做的事。I remember locking the door（我记得锁过门）是对过去的回忆。Remember to lock the door（记得锁门）是一件还没做的任务。forget 也一样：I'll never forget seeing the sea for the first time（我永远不会忘记第一次看到大海的情景），对比 I forgot to buy milk（我忘了买牛奶）。forget doing 几乎只和 never 连用；日常生活中你多半用 forget to do。中文的“记得”“忘了”两种意思都能表达，英语则靠形式区分：“记得做过”用 -ing，“记得要做”用 to。",
+          "stop 的两种意思差别特别大。stop doing 是停止做某事：My dad stopped smoking（我爸爸戒烟了）。stop to do 是停下来，去做另一件事；这里的 to 表示目的，相当于“为了”：We stopped to have lunch（我们停下来吃午饭）。中文“停止抽烟”和“停下来抽烟”里的“抽烟”形式完全一样，学习者又习惯在动词后面接 to do，所以想说“不再抽烟”时容易说成 he stopped to smoke，可这句话的意思是他停下来去抽一支烟。表示“不再做”时，stop 后面一定用 -ing。try 也有两种意思，而中文都说“试”：try to do（努力、设法）用于困难、可能做不成的事：I tried to open the window, but it was stuck（我努力想把窗户打开，可它卡住了）。try doing 则是试一试某个办法，看看有没有用：Try turning it off and on again（试试关掉再重新打开）。",
+          "regret doing 是后悔做过（或没做）某事：I regret not studying harder（我后悔当初没有更用功）。regret to say、regret to tell 或 regret to inform 是正式说法，用来宣布坏消息：We regret to inform you that your flight has been cancelled（我们很遗憾地通知您，您的航班已被取消）。go on doing 是继续做同一件事（She went on talking，她继续说了下去），go on to do 则是接着去做另一件新的事（He went on to become a doctor，他后来成了医生）。最后：I like cooking（我喜欢做饭）说的是你平时喜欢做什么，而 I'd like to book a table（我想订张桌子）是礼貌地提出愿望，would like 后面总是接 to。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ing-or-to-meaning-1",
+            "text": "I clearly remember locking the door when we left.",
+            "translation": "我清楚地记得，我们离开时我锁了门。",
+            "focus": "locking",
+            "distractors": [
+              "to lock",
+              "lock"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-2",
+            "text": "Please remember to post this letter on your way to work.",
+            "translation": "请记得在上班路上把这封信寄出去。",
+            "focus": "to post",
+            "distractors": [
+              "posting",
+              "post"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-3",
+            "text": "We were hungry, so we stopped to have lunch at a pub.",
+            "translation": "我们饿了，所以停下来在一家酒馆吃了午饭。",
+            "focus": "to have",
+            "distractors": [
+              "having",
+              "have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-4",
+            "text": "My dad stopped smoking ten years ago.",
+            "translation": "我爸爸十年前就戒烟了。",
+            "focus": "smoking",
+            "distractors": [
+              "to smoke",
+              "smoke"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-5",
+            "text": "I tried to open the window, but it was stuck.",
+            "translation": "我努力想把窗户打开，可是窗户卡住了。",
+            "focus": "to open",
+            "distractors": [
+              "to opening",
+              "open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-6",
+            "text": "We regret to inform you that your flight has been cancelled.",
+            "translation": "我们很遗憾地通知您，您的航班已被取消。",
+            "focus": "to inform",
+            "distractors": [
+              "informing",
+              "inform"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-7",
+            "text": "I regret not studying harder at school.",
+            "translation": "我后悔上学时没有更用功。",
+            "focus": "studying",
+            "distractors": [
+              "to study",
+              "study"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-8",
+            "text": "I'd like to book a table for four, please.",
+            "translation": "我想订一张四人桌，谢谢。",
+            "focus": "to book",
+            "distractors": [
+              "booking",
+              "book"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "remember",
+          "forget",
+          "stop",
+          "try",
+          "regret",
+          "like"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "冠词：life, the life, a life",
+      "lesson": {
+        "id": "b1-articles",
+        "level": "b1",
+        "title": "冠词：life、the life、a life，什么时候不用冠词？",
+        "summary": "泛指时，英语不用冠词：Life is short, Dogs are loyal, I like music。只有特指时才用 the。go to bed、have breakfast、play tennis 以及 Britain、Mount Everest 等很多地名也不用冠词。",
+        "pattern": [
+          "泛指，不用冠词：Life is short. Dogs need exercise. I like music.",
+          "特指，用 the：the music in this film, the dogs next door",
+          "go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps，但 Britain"
+        ],
+        "body": [
+          "中文没有冠词，所以用 a、an 还是 the，对中国学生来说一直是个难点。好消息是：泛指的时候，英语常常什么冠词都不用，和中文一样。“人生很短暂”是 Life is short，不是 The life is short。“我喜欢音乐”是 I like music。规则是：泛指一个不可数名词（life，人生；music，音乐；love，爱；money，钱），或者用复数泛指一整类（dogs，狗；children，孩子）时，不用冠词：Dogs need a lot of exercise（狗需要大量运动）。只有指某个具体的、从句子或情境中能看出来的东西时，才用 the：The music in this film is wonderful（这部电影的音乐很棒），the dogs next door（隔壁的狗）。所以要问问自己：我说的是这类东西本身，还是特定的这一个？刚学会“英语爱用冠词”的人常常加得太多，泛指时也说 the life 或 the nature（大自然）。",
+          "有些场所要看你去那里做什么。school（学校）、university（大学）、hospital（医院）、prison（监狱）、church（教堂）、bed（床）和 work（工作）用于它们本来的用途时，不加 the：go to school（去上学，作为学生）、go to bed（上床睡觉）、go to work（去上班）、be in hospital（住院，作为病人）。如果只是去那里，比如去探望或去修东西，就要用 the：I went to the school to talk to his teacher（我去学校找他的老师谈话）。美式英语说 in the hospital，英式英语说 in hospital。三餐和体育运动也不用冠词：have breakfast（吃早饭）、have lunch（吃午饭）、have dinner（吃晚饭）、play tennis（打网球）、play football（踢足球）。冠词主要在前面有形容词时出现：We had a big breakfast（我们早饭吃得很丰盛）。",
+          "地名可以简单分类。大多数国家、城市、大洲、单座山峰和湖泊不用冠词：Britain（英国）、England（英格兰）、France（法国）、London（伦敦）、Europe（欧洲）、Mount Everest（珠穆朗玛峰）、Lake Geneva（日内瓦湖）。名称里有 Kingdom（王国）、States（州）或 Republic（共和国）的国家，复数形式的国名（the UK，英国；the United States，美国；the Netherlands，荷兰），还有河流（the Thames，泰晤士河）、海洋（the Atlantic，大西洋）和山脉（the Alps，阿尔卑斯山脉；the Pyrenees，比利牛斯山脉），都要用 the。中文地名前没有冠词，这里没法借助母语，最好把地名和冠词一起记：Mount Everest、Lake Geneva 不加 the，the Alps、the Thames 要加 the。常见错误是出于小心说成 the Mount Everest，或者漏掉 the，说成 Alps。"
+        ],
+        "examples": [
+          {
+            "id": "b1-articles-1",
+            "text": "Life is too short to worry about small things.",
+            "translation": "人生太短暂，不值得为小事烦恼。",
+            "focus": "Life",
+            "distractors": [
+              "The life",
+              "A life"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-2",
+            "text": "The music in this film is wonderful.",
+            "translation": "这部电影的音乐很棒。",
+            "focus": "The music",
+            "distractors": [
+              "Music",
+              "A music"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-3",
+            "text": "In general, dogs need more exercise than cats.",
+            "translation": "一般来说，狗比猫需要更多运动。",
+            "focus": "dogs",
+            "distractors": [
+              "the dogs",
+              "a dog"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-4",
+            "text": "It's late, so I'm going to bed.",
+            "translation": "很晚了，我要去睡觉了。",
+            "focus": "to bed",
+            "distractors": [
+              "to the bed",
+              "in bed"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-5",
+            "text": "We usually have breakfast at about seven.",
+            "translation": "我们通常七点左右吃早饭。",
+            "focus": "breakfast",
+            "distractors": [
+              "the breakfast",
+              "a breakfast"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-6",
+            "text": "My sister plays tennis every Saturday.",
+            "translation": "我姐姐每个星期六都打网球。",
+            "focus": "tennis",
+            "distractors": [
+              "the tennis",
+              "a tennis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-7",
+            "text": "We spent a week walking in the Alps.",
+            "translation": "我们在阿尔卑斯山徒步了一个星期。",
+            "focus": "the Alps",
+            "distractors": [
+              "Alps",
+              "an Alps"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "珠穆朗玛峰是世界上最高的山。",
+            "focus": "Mount Everest",
+            "distractors": [
+              "The Mount Everest",
+              "A Mount Everest"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "life",
+          "music",
+          "dog",
+          "school",
+          "hospital",
+          "bed",
+          "breakfast",
+          "tennis"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "转折：although, however, despite",
+      "lesson": {
+        "id": "b1-contrast",
+        "level": "b1",
+        "title": "表达转折：although、however、despite",
+        "summary": "although 和 even though 引导从句，despite 和 in spite of 后面接名词或 -ing 形式，however 连接两个句子。注意：although 从句后面的主句不能再用 but，尽管中文常说“虽然……但是……”。",
+        "pattern": [
+          "although / even though + 句子：Although it was raining, we went out.",
+          "despite / in spite of + 名词或 -ing：Despite the rain... · despite feeling ill",
+          "句子。However, 句子。· but, yet · whereas, while（对比）· 绝不用 although ... but"
+        ],
+        "body": [
+          "although（虽然、尽管）和 even though（尽管；语气更强）引导一个带主语和谓语的从句：Although it was raining, we went for a walk（虽然在下雨，我们还是去散步了）。从句也可以放在后面：We went for a walk although it was raining。注意英语句子一定要有主语：it was raining，而中文只说“在下雨”。despite 和 in spite of（尽管、不顾）意思相同，但后面不接句子，而是接名词或 -ing 形式：Despite the rain（尽管下雨），She went to work despite feeling ill（她尽管觉得不舒服，还是去上班了）。注意形式：despite 不带 of，in spite of 带 of。没有 despite of 这种说法。",
+          "however（然而、不过）连接两个独立的句子。它通常放在第二个句子的开头，前面是句号或分号，后面加逗号：The hotel was lovely. However, it was very expensive（那家酒店很棒。不过，价格非常贵）。however 不是连词，不能像中文“然而”那样只用逗号把两句连起来。口语中更简单的说法是 but（但是）：It was a cold day, but the sun was shining（那天很冷，但是阳光灿烂）。yet（可是）稍微书面一些，强调出乎意料：He's very rich, yet he's never happy（他很有钱，可从来都不快乐）。whereas 和 while（而）用来对比两件本来就不同的事：My brother loves football, whereas I prefer swimming（我哥哥很喜欢足球，而我更喜欢游泳）。",
+          "中国学生最常见的错误，是把 although 和 but 连在一起用，因为中文很自然地说“虽然公寓很小，但是很舒服”。英语里表示转折只用一个词：Although the flat is small, it's very comfortable（虽然这套公寓很小，但很舒服），或者：The flat is small, but it's very comfortable。两个一起用就错了。另外，不要把 despite 和 although 弄混：带动词的完整句子要用 although（although it rained），名词要用 despite（despite the rain）。如果 despite 后面还是想接句子，可以用 despite the fact that（尽管……这一事实）：despite the fact that it rained。"
+        ],
+        "examples": [
+          {
+            "id": "b1-contrast-1",
+            "text": "Although it was raining, we went for a walk.",
+            "translation": "虽然在下雨，我们还是去散步了。",
+            "focus": "Although",
+            "distractors": [
+              "Despite",
+              "However"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-2",
+            "text": "Despite the rain, we went for a walk.",
+            "translation": "尽管下着雨，我们还是去散步了。",
+            "focus": "Despite",
+            "distractors": [
+              "Although",
+              "Even though"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-3",
+            "text": "She went to work despite feeling ill.",
+            "translation": "她尽管觉得不舒服，还是去上班了。",
+            "focus": "despite",
+            "distractors": [
+              "despite of",
+              "in spite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-4",
+            "text": "The hotel was lovely. However, it was very expensive.",
+            "translation": "那家酒店很棒。不过，价格非常贵。",
+            "focus": "However",
+            "distractors": [
+              "Even though",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-5",
+            "text": "Even though he's lived here for years, he still gets lost.",
+            "translation": "尽管他在这里住了好多年，却还是会迷路。",
+            "focus": "Even though",
+            "distractors": [
+              "Even",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-6",
+            "text": "Although the flat is small, it's very comfortable.",
+            "translation": "虽然这套公寓很小，但很舒服。",
+            "focus": "it's",
+            "distractors": [
+              "but it's",
+              "however it's"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-7",
+            "text": "My brother loves football, whereas I prefer swimming.",
+            "translation": "我哥哥很喜欢足球，而我更喜欢游泳。",
+            "focus": "whereas",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-8",
+            "text": "It was a cold day, but the sun was shining.",
+            "translation": "那天很冷，但是阳光灿烂。",
+            "focus": "but",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "although",
+          "however",
+          "despite",
+          "spite",
+          "whereas",
+          "yet"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "目的与结果：so that, in order to, so...that",
+      "lesson": {
+        "id": "b1-purpose-result",
+        "level": "b1",
+        "title": "目的与结果：to、in order to、so that 和 so ... that",
+        "summary": "表示目的（为了什么）用 to、in order to、so as to 或 so that，但绝不用 for + to。名词前面用 for：for a coffee。表示结果用 so + 形容词 + that、such a + 形容词 + 名词 + that、so 或 as a result。",
+        "pattern": [
+          "目的：to / in order to / so as to + 动词原形 · so that + can/could/will/would · for + 名词",
+          "结果：so + 形容词 + that · such (a) + 形容词 + 名词 + that",
+          "句与句之间的结果：so · therefore · as a result"
+        ],
+        "body": [
+          "说明做某事的目的时，英语通常只用 to + 动词原形，相当于中文的“去”或“为了”：I went to the shop to buy some bread（我去商店买了些面包）。in order to 和 so as to（为了）意思一样，但更正式。否定形式是 in order not to 和 so as not to，not 放在 to 前面：We spoke quietly in order not to wake the baby（我们小声说话，免得吵醒宝宝）。中文的“为了”容易让人想到 for，于是说成 for to buy 或 for buying。这是错的：表示一个行为的目的时，for 只放在名词前面，比如 Let's stop for a coffee（我们停下来喝杯咖啡吧），但要说 I stopped to buy a coffee。for + -ing 只用来说明一样东西的用途：a knife for cutting bread（切面包的刀）。",
+          "so that（以便、好让）主要用在两种情况：表示目的的部分换了另一个人做主语，或者需要用情态动词。后面接完整的句子，说现在通常用 can 或 will，说过去用 could 或 would：I left early so that I could catch the train（我早早出门，好赶上火车）。I'll write it down so that I don't forget（我把它写下来，免得忘了）。so that 后面的主语不能省略：要说 so that I could，不说 so that could，尽管中文只说“好赶上火车”。口语中 that 常常省略：I left early so I could catch the train。",
+          "表示结果（如此……以至于）有两个固定句型。so 单独放在形容词或副词前面：It was so cold that the lake froze（天冷得湖都结冰了）。such 放在名词前面，如果是单数可数名词，还要加 a：It was such a nice day that we had lunch in the garden（那天天气好极了，我们就在花园里吃了午饭）。两个句子之间用 so（所以）表示结果：The road was closed, so we had to take the motorway（那条路封了，所以我们只好走高速公路）。注意：英语里 because 和 so 不能像“因为……所以……”那样同时使用，不说 Because the road was closed, so we...。therefore（因此）和 as a result（结果）更正式：The trains were cancelled. As a result, many people were late for work。"
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-result-1",
+            "text": "I went to the shop to buy some bread.",
+            "translation": "我去商店买了些面包。",
+            "focus": "to buy",
+            "distractors": [
+              "for buying",
+              "for to buy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-2",
+            "text": "I left early so that I could catch the train.",
+            "translation": "我早早出门，好赶上火车。",
+            "focus": "so that",
+            "distractors": [
+              "for",
+              "in order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-3",
+            "text": "Let's stop for a coffee.",
+            "translation": "我们停下来喝杯咖啡吧。",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "for to"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-4",
+            "text": "We spoke quietly in order not to wake the baby.",
+            "translation": "我们小声说话，免得吵醒宝宝。",
+            "focus": "in order not to",
+            "distractors": [
+              "for not to",
+              "so that not to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-5",
+            "text": "It was so cold that the lake froze.",
+            "translation": "天冷得湖都结冰了。",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-6",
+            "text": "It was such a nice day that we had lunch in the garden.",
+            "translation": "那天天气好极了，我们就在花园里吃了午饭。",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "such"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-7",
+            "text": "The trains were cancelled. As a result, many people were late for work.",
+            "translation": "火车停运了。结果，很多人上班迟到了。",
+            "focus": "As a result",
+            "distractors": [
+              "So that",
+              "In order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-8",
+            "text": "The road was closed, so we had to take the motorway.",
+            "translation": "那条路封了，所以我们只好走高速公路。",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "in order"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "order",
+          "so",
+          "such",
+          "therefore",
+          "result",
+          "for"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "be used to 和 get used to",
+      "lesson": {
+        "id": "b1-be-used-to",
+        "level": "b1",
+        "title": "be used to 和 get used to：习惯于某事",
+        "summary": "I'm used to getting up early 意思是“我习惯早起”；get used to 意思是“逐渐习惯”。后面接名词或 -ing 形式。used to + 动词原形则完全不同，表示过去的习惯：I used to smoke。",
+        "pattern": [
+          "be used to + 名词 / -ing：I'm used to the noise. I'm used to getting up early.",
+          "get used to + 名词 / -ing：You'll soon get used to it.",
+          "过去：used to + 动词原形（习惯和状态）· would + 动词原形（只用于动作）"
+        ],
+        "body": [
+          "be used to（习惯于）表示某事对你来说已经很熟悉，不再困难：I'm used to getting up early（我习惯早起）。She isn't used to the British weather yet（她还不习惯英国的天气）。get used to（逐渐习惯）表示变得习惯的过程：It took me months to get used to driving on the left（我花了好几个月才习惯靠左行驶）。You'll soon get used to it（你很快就会习惯的）。中文一个“习惯”既能表示状态，也能表示过程，英语则用 be 和 get 来区分。这两个说法可以用于各种时态，因为 be 和 get 照常变化：I was used to, I've got used to, I'll get used to。",
+          "be used to 和 get used to 里的 to 是介词，不是不定式的一部分。所以后面接名词、代词或 -ing 形式，绝不接动词原形：要说 I'm used to getting up early，不说 I'm used to get up early。这正是最常见的错误，因为 to 后面通常是动词原形。有个检验方法：如果能用 it 替换后面的动词（I'm used to it），这个 to 就是介词，动词要用 -ing。疑问句也一样：Are you used to working at night?（你习惯晚上工作吗？）",
+          "不带 be 的 used to + 动词原形（以前常常）完全是另一回事。它讲的是过去有、现在已经没有的习惯和状态：We used to live in Manchester, but now we live in Leeds（我们以前住在曼彻斯特，但现在住在利兹）。I used to have long hair（我以前留长发）。中文靠“以前”这类词来表达，英语则必须用 used to 这个形式；肯定句里要写 used to，不要写成 use to。在叙述和回忆中，反复发生的动作也可以用 would：Every summer we would go to the seaside（每年夏天我们都会去海边）。但 would 只能用于动作，不能用于 have、live、be、like 这类表示状态的动词。所以 I used to have long hair 不能说成 I would have long hair。"
+        ],
+        "examples": [
+          {
+            "id": "b1-be-used-to-1",
+            "text": "I'm used to getting up early.",
+            "translation": "我习惯早起。",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "got"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-2",
+            "text": "It took me months to get used to driving on the left.",
+            "translation": "我花了好几个月才习惯靠左行驶。",
+            "focus": "get used to",
+            "distractors": [
+              "be used to",
+              "use to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-3",
+            "text": "We used to live in Manchester, but now we live in Leeds.",
+            "translation": "我们以前住在曼彻斯特，但现在住在利兹。",
+            "focus": "used to live",
+            "distractors": [
+              "are used to living",
+              "use to live"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-4",
+            "text": "She isn't used to the British weather yet.",
+            "translation": "她还不习惯英国的天气。",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "using to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-5",
+            "text": "Don't worry, you'll soon get used to it.",
+            "translation": "别担心，你很快就会习惯的。",
+            "focus": "get used",
+            "distractors": [
+              "get use",
+              "used",
+              "use"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-6",
+            "text": "Every summer we would go to the seaside with our grandparents.",
+            "translation": "每年夏天，我们都会和爷爷奶奶一起去海边。",
+            "focus": "would go",
+            "distractors": [
+              "are used to go",
+              "would going"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-7",
+            "text": "I used to have long hair when I was a student.",
+            "translation": "我当学生的时候留着长发。",
+            "focus": "used to",
+            "distractors": [
+              "would",
+              "was used to"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-8",
+            "text": "Are you used to working at night?",
+            "translation": "你习惯晚上工作吗？",
+            "focus": "working",
+            "distractors": [
+              "work",
+              "worked"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "used",
+          "get",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "请人做事：I had my hair cut",
+      "lesson": {
+        "id": "b1-have-done",
+        "level": "b1",
+        "title": "请别人做某事：I had my hair cut",
+        "summary": "别人替你做的事，用 have 或 get + 宾语 + 过去分词来表达：I had my hair cut（我去剪了头发）。同一个句型也能表示不愉快的遭遇：He had his phone stolen。不要用 let。",
+        "pattern": [
+          "have / get + 宾语 + 过去分词：I had my hair cut. We're having the kitchen painted.",
+          "不愉快的遭遇：He had his phone stolen.",
+          "让某人做某事：get somebody to do · have somebody do"
+        ],
+        "body": [
+          "如果某件事不是你自己做的，而是请理发师、修车厂或工人做的，英语用 have + 宾语 + 过去分词（动词的第三种形式，past participle）：I had my hair cut yesterday（我昨天去剪了头发）。口语中 get 同样常用：She got her car repaired（她把车送去修了）。have 可以用于各种时态，也可以用进行时表示安排好的事：We're having the kitchen painted next week（我们下周请人来粉刷厨房）。疑问句和否定句用 do、did 或相应时态的助动词：How often do you have your car serviced?（你多久给车做一次保养？）",
+          "中文说“我剪头发了”，并不说明是谁剪的，所以中国学生常常直接说 I cut my hair，可这句话听起来是你自己动手剪的。中文的“让”“叫”也容易让人说成 I let my hair cut，但 let 是“允许”的意思，这里不能用。还要注意词序：宾语放在 have 和过去分词之间。I had cut my hair 是过去完成时，意思是你之前自己剪过头发。下面的对比可以看出区别：I painted the flat myself（公寓是我自己粉刷的），对比 I had it painted（我是请人粉刷的）。另一个常用的句子：You should get your eyes tested（你应该去查查视力）。",
+          "同一个句型也可以表示发生在你身上、你并不希望发生的事：He had his phone stolen on the bus（他在公交车上被偷了手机）。She had her bag searched at the airport（她的包在机场被搜查了）。中文这里常用“被”字句，英语却用 have + 宾语 + 过去分词。另外还有两个相关句型，表示让别人去做某事：get somebody to do something（说动某人做某事）带 to，例如 I got my brother to help me（我说动了哥哥来帮我）；have somebody do something 不带 to，主要在酒店和商店里听到：I'll have someone bring your bags up（我让人把您的行李送上去）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-have-done-1",
+            "text": "I had my hair cut yesterday.",
+            "translation": "我昨天去剪了头发。",
+            "focus": "had",
+            "distractors": [
+              "let",
+              "made"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-2",
+            "text": "We're having the kitchen painted next week.",
+            "translation": "我们下周请人来粉刷厨房。",
+            "focus": "painted",
+            "distractors": [
+              "paint",
+              "to paint"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-3",
+            "text": "She's getting her car repaired at the garage.",
+            "translation": "她的车正在修车厂修理。",
+            "focus": "repaired",
+            "distractors": [
+              "repair",
+              "to repair"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-4",
+            "text": "He had his phone stolen on the bus.",
+            "translation": "他在公交车上被偷了手机。",
+            "focus": "stolen",
+            "distractors": [
+              "stole",
+              "steal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-5",
+            "text": "I didn't paint the flat myself. I had it painted.",
+            "translation": "公寓不是我自己粉刷的。我是请人刷的。",
+            "focus": "had it painted",
+            "distractors": [
+              "let it paint",
+              "had painted it"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-6",
+            "text": "You should get your eyes tested.",
+            "translation": "你应该去查查视力。",
+            "focus": "tested",
+            "distractors": [
+              "test",
+              "testing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-7",
+            "text": "I got my brother to help me move house.",
+            "translation": "我说动了哥哥来帮我搬家。",
+            "focus": "to help",
+            "distractors": [
+              "help",
+              "helped"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-8",
+            "text": "How often do you have your car serviced?",
+            "translation": "你多久给车做一次保养？",
+            "focus": "serviced",
+            "distractors": [
+              "service",
+              "to service"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "get",
+          "cut",
+          "repair",
+          "steal",
+          "service"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "更多短语动词：look forward to, get on with",
+      "lesson": {
+        "id": "b1-phrasal-verbs",
+        "level": "b1",
+        "title": "三部分的短语动词：look forward to、get on with",
+        "summary": "有些短语动词由三部分组成：look forward to、get on with、run out of、put up with、come up with。宾语从不放在中间，而是放在最后，和 look after、deal with 一样。look forward to 后面接 -ing 形式：I look forward to hearing from you。",
+        "pattern": [
+          "动词 + 小品词 + 介词 + 宾语：run out of milk, put up with the noise",
+          "look forward to + -ing：I look forward to hearing from you.",
+          "不可拆开：look after the children（不说 look the children after）"
+        ],
+        "body": [
+          "短语动词（phrasal verb）是动词加上 up、out、on 这样的小品词，合在一起表示新的意思。有些甚至由三部分组成：动词、小品词和介词。最常用的有：look forward to（期待、盼望）、get on with（和某人相处得好）、run out of（用完、没有了）、put up with（忍受）和 come up with（想出）。意思很少能从各部分猜出来，所以要整体记忆：We've run out of milk（我们的牛奶喝完了）。I can't put up with this noise any longer（我再也受不了这噪音了）。She came up with a brilliant idea（她想出了一个绝妙的主意）。",
+          "这类三部分的短语动词，宾语从不放在中间，总是放在最后；中间只能插入 well 这样的副词（get on well with）：Do you get on with your neighbours?（你和邻居相处得好吗？）只带一个介词的动词，比如 look after（照看）和 deal with（处理、负责），也是这样：Could you look after the children on Saturday?（星期六你能帮忙照看孩子吗？），不说 look the children after。也不要漏掉任何一部分：run out milk 或 put up this noise 都是错的，而单独的 put up 意思是挂起来或搭起来。",
+          "look forward to 特别容易出错。这里的 to 是介词，所以后面接名词或 -ing 形式：I look forward to hearing from you（期待您的回复），很多正式信件和邮件都这样结尾。很多学习者会写成 look forward to hear，因为 to 后面通常接动词原形。关于语体：短语动词在英语口语里非常普通，常常比一个单独的动词更自然。在正式文本中，人们常用源自拉丁语的动词代替：口语说 find out（发现、得知），报告里说 discover；put up with 对应 tolerate。日常生活中 I've just found out（我刚得知）比 I've just discovered 更自然。"
+        ],
+        "examples": [
+          {
+            "id": "b1-phrasal-verbs-1",
+            "text": "I look forward to hearing from you.",
+            "translation": "期待您的回复。",
+            "focus": "hearing",
+            "distractors": [
+              "hear",
+              "to hear"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-2",
+            "text": "Do you get on with your neighbours?",
+            "translation": "你和邻居相处得好吗？",
+            "focus": "get on with",
+            "distractors": [
+              "get on",
+              "get with"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-3",
+            "text": "We've run out of milk.",
+            "translation": "我们的牛奶喝完了。",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "of"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-4",
+            "text": "I can't put up with this noise any longer.",
+            "translation": "我再也受不了这噪音了。",
+            "focus": "put up with",
+            "distractors": [
+              "put with",
+              "put up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-5",
+            "text": "She came up with a brilliant idea.",
+            "translation": "她想出了一个绝妙的主意。",
+            "focus": "came up with",
+            "distractors": [
+              "came up of",
+              "came up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-6",
+            "text": "Could you look after the children on Saturday?",
+            "translation": "星期六你能帮忙照看孩子吗？",
+            "focus": "look after the children",
+            "distractors": [
+              "look the children after",
+              "look after of the children"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-7",
+            "text": "Who deals with complaints in your company?",
+            "translation": "你们公司谁负责处理投诉？",
+            "focus": "deals with",
+            "distractors": [
+              "deals",
+              "deals of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-8",
+            "text": "I've just found out that the shop closes at six.",
+            "translation": "我刚得知那家店六点关门。",
+            "focus": "found out",
+            "distractors": [
+              "discovered out",
+              "found up"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "look",
+          "forward",
+          "run",
+          "put",
+          "come",
+          "deal",
+          "find"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "so, such 和 such a",
+      "lesson": {
+        "id": "b1-so-such",
+        "level": "b1",
+        "title": "so、such 和 such a：这么冷，这么长的一天",
+        "summary": "so 放在后面没有名词的形容词或副词前面（so cold, so quickly）。such 放在复数名词或不可数名词前面（such nice people），such a 放在单数可数名词前面（such a long day）。中文的“这么”在这三种情况下都可以用。",
+        "pattern": [
+          "so + 形容词 / 副词：so cold, so well · so much / so many + 名词",
+          "such +（形容词 +）复数或不可数名词：such nice people, such good weather",
+          "such a +（形容词 +）单数可数名词：such a long day, such a mess"
+        ],
+        "body": [
+          "so 和 such 都可以译成“这么”“那么”，但用的位置不同。so 放在后面不跟名词的形容词或副词前面：It's so cold today!（今天真冷！）You speak English so well（你英语说得真好）。Don't drive so fast!（别开那么快！）如果后面有名词，就要用 such，即使中间还有形容词：They're such nice people（他们人真好）。We've had such good weather this week（这个星期天气一直这么好）。在复数名词和 weather（天气）、advice（建议）、music 这类不可数名词前面，such 不加 a。",
+          "单数可数名词前面要用 such a，而且 a 放在 such 后面：It was such a long day（这一天真漫长）。I've never seen such a mess!（我从没见过这么乱的场面！）中文说“这么长的一天”，“这么”直接修饰“长”，于是学习者容易说成 a so long day；“这么一天”又容易说成 so a day。两种都是错的。记住顺序：such a + 形容词 + 名词。",
+          "名词前面还可以用 so much 和 so many（这么多）：不可数名词用 so much，如 so much work（这么多工作）；复数名词用 so many，如 so many people（这么多人）：There were so many people at the party（聚会上人真多）。在英语口语里，so 和 such 主要用来加强语气，表达兴奋或恼火，常常带感叹号。后面加上 that，就表示结果（so tired that, such a nice day that）；这部分在“目的与结果”一课里讲。"
+        ],
+        "examples": [
+          {
+            "id": "b1-so-such-1",
+            "text": "It's so cold today!",
+            "translation": "今天真冷！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-2",
+            "text": "They're such nice people.",
+            "translation": "他们人真好。",
+            "focus": "such",
+            "distractors": [
+              "so",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-3",
+            "text": "It was such a long day.",
+            "translation": "这一天真漫长。",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "a so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-4",
+            "text": "We've had such good weather this week.",
+            "translation": "这个星期天气一直这么好。",
+            "focus": "such",
+            "distractors": [
+              "such a",
+              "so"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-5",
+            "text": "You speak English so well!",
+            "translation": "你英语说得真好！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-6",
+            "text": "There were so many people at the party.",
+            "translation": "聚会上人真多。",
+            "focus": "so many",
+            "distractors": [
+              "so much",
+              "such many"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-7",
+            "text": "I've never seen such a mess!",
+            "translation": "我从没见过这么乱的场面！",
+            "focus": "such a",
+            "distractors": [
+              "so a",
+              "so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-8",
+            "text": "Don't drive so fast!",
+            "translation": "别开那么快！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "so much"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "such",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "-ing 作名词：Swimming is good for you",
+      "lesson": {
+        "id": "b1-gerund-subject",
+        "level": "b1",
+        "title": "-ing 形式作名词：Swimming is good for you",
+        "summary": "-ing 形式可以像名词一样使用：作主语（Swimming is good for you），放在介词后面（before leaving, good at cooking, by reading），以及用在 It's no use、It's worth、There's no point in 和 I can't help 等固定说法后面。",
+        "pattern": [
+          "-ing 作主语：Swimming is good for you. Smoking is bad for you.",
+          "介词 + -ing：before leaving, without saying, good at cooking, instead of waiting, by reading",
+          "It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+        ],
+        "body": [
+          "动词的 -ing 形式（动名词，gerund）在英语中可以像名词一样使用。中文的动词不用变化就能直接作主语（“游泳对身体好”），英语却必须把动词变成 -ing 形式：Swimming is good for your back（游泳对背部有好处）。Smoking is bad for you（吸烟有害健康）。用动词原形是错的：不能说 Swim is good。泛指时前面也不加冠词：不说 The swimming is good，而说 Swimming is good。-ing 形式也可以作宾语：I love cooking（我很喜欢做饭）。",
+          "在英语里，介词后面总是接 -ing 形式，从不接动词原形，也不接 to：before leaving（离开之前）、after eating（吃完饭后）、without saying goodbye（没有道别）、instead of waiting（而不是等待）、good at cooking（擅长做饭）、interested in learning（对学习感兴趣）。中文“没说再见就走了”里的“说”不用变化，所以学习者容易写成 without say 或 without to say。英语要说：He left without saying goodbye（他没说再见就走了）。表示通过什么方式达到目的，用 by + -ing，相当于中文的“通过”：You can improve your English by reading a lot（你可以通过多读来提高英语水平）。这里不要用 with。",
+          "有些固定说法后面也要用 -ing 形式。It's no use crying（哭也没用）。It's worth seeing（值得一看）；也可以说 The museum is worth seeing（这个博物馆值得一看）。There's no point in waiting（等下去也没意义）。I can't help laughing（我忍不住要笑）。这些说法要整体记住，因为中文在这些地方用的都是不变化的动词，很容易照搬成动词原形或 to。"
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-subject-1",
+            "text": "Swimming is good for your back.",
+            "translation": "游泳对背部有好处。",
+            "focus": "Swimming",
+            "distractors": [
+              "Swim",
+              "Swims"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-2",
+            "text": "Before leaving, please turn off the lights.",
+            "translation": "离开前请把灯关掉。",
+            "focus": "leaving",
+            "distractors": [
+              "leave",
+              "to leave"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-3",
+            "text": "He left without saying goodbye.",
+            "translation": "他没说再见就走了。",
+            "focus": "saying",
+            "distractors": [
+              "say",
+              "to say"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-4",
+            "text": "I'm not very good at cooking.",
+            "translation": "我不太会做饭。",
+            "focus": "cooking",
+            "distractors": [
+              "cook",
+              "to cook"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-5",
+            "text": "It's no use crying about it now.",
+            "translation": "现在为这事哭也没用了。",
+            "focus": "crying",
+            "distractors": [
+              "cry",
+              "cried"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-6",
+            "text": "The museum is really worth seeing.",
+            "translation": "这个博物馆真的值得一看。",
+            "focus": "seeing",
+            "distractors": [
+              "to see",
+              "see"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-7",
+            "text": "There's no point in waiting any longer.",
+            "translation": "再等下去也没意义了。",
+            "focus": "waiting",
+            "distractors": [
+              "to wait",
+              "wait"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-8",
+            "text": "You can improve your English by reading a lot.",
+            "translation": "你可以通过多读来提高英语水平。",
+            "focus": "by reading",
+            "distractors": [
+              "with reading",
+              "by read"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "swim",
+          "smoke",
+          "without",
+          "instead",
+          "worth",
+          "point",
+          "use",
+          "help"
+        ]
+      }
+    }
+  ]
+}

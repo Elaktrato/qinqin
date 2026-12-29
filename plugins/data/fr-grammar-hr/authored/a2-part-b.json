@@ -1,0 +1,2495 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Niječnica: jamais, rien, personne, plus",
+			"lesson": {
+				"id": "a2-negation-more",
+				"level": "a2",
+				"title": "Još o niječnici: ne... jamais, ne... rien, ne... personne, ne... plus",
+				"summary": "Uz ne... pas postoje i ne... jamais (nikad), ne... rien (ništa), ne... personne (nitko) i ne... plus (više ne). Ne stoji ispred glagola, a druga riječ iza njega; rien i personne mogu i započeti rečenicu: Personne n'est venu.",
+				"pattern": [
+					"ne + glagol + jamais / rien / plus: je ne fume plus, il ne mange rien",
+					"je n'ai jamais vu, je n'ai rien dit · ali je n'ai vu personne",
+					"Rien ne marche. Personne n'est venu. · plus de, jamais de + imenica"
+				],
+				"body": [
+					"Ne... pas je samo jedan od cijele obitelji niječnih izraza koji rade na isti način: ne (n' ispred samoglasnika) stoji ispred glagola, a druga riječ iza njega. Ne... jamais znači nikad: Il ne boit jamais d'alcool. Ne... rien znači ništa: Je ne comprends rien. Ne... personne znači nitko, nikoga: Je ne connais personne ici. Ne... plus znači više ne: Elle n'habite plus à Lyon. Druga riječ zamjenjuje pas i nikad mu se ne pridružuje, pa je je ne fume pas plus pogrešno kad želiš reći „više ne pušim“. Zamjenice u službi objekta ostaju između ne i glagola, kao i s pas: Je ne le vois jamais.",
+					"U passé composéu jamais, rien i plus stoje između pomoćnog glagola i participa, točno kao pas: Je n'ai jamais mangé d'escargots; Il n'a rien dit; Nous ne sommes plus retournés là-bas. Iznimka je personne: dolazi iza participa, ondje gdje bi stajao imenski objekt: Je n'ai vu personne; Elle n'a invité personne. Iza jamais i plus, kao i iza pas, un, une, du, de la i des prelaze u de: Je n'ai plus de pain; Il ne mange jamais de viande.",
+					"Rien i personne mogu biti i subjekt. Tada započinju rečenicu, ne i dalje stoji ispred glagola, a pas nema: Rien ne change; Personne n'a téléphoné. Te se riječi mogu i kombinirati, uvijek bez pas: Je ne vois plus rien (Više ništa ne vidim); On ne dit jamais rien (Nitko nikad ništa ne kaže). Same za sebe služe kao odgovor na pitanje: Qui est là ? Personne. Qu'est-ce que tu veux ? Rien. U svakodnevnom govoru ne se vrlo često izostavlja (J'ai rien vu, Je fume plus), pa niječno značenje nosi druga riječ. U pisanju ga ipak piši. Ne... que izgleda slično, ali znači samo; o njemu govori posebna lekcija ove razine.",
+					"Ovdje ti hrvatski pomaže: i mi kažemo Nitko nije došao i Ništa ne vidim, s dvije niječne riječi, pa ti ne... personne i ne... rien neće biti čudni. Pazi samo na to da personne, rien, jamais i plus zauzimaju mjesto riječi pas, pa se pas ne dodaje: Je n'ai vu personne, a nikako je n'ai pas vu personne. Pazi na mjesto riječi personne u passé composéu (je n'ai vu personne, a ne je n'ai personne vu) i ne zaboravi ne kad su rien ili personne subjekt. Ne zaboravi ni de iza jamais i plus: Je ne bois plus de café."
+				],
+				"examples": [
+					{
+						"id": "a2-negation-more-1",
+						"text": "Je ne fume plus depuis deux ans.",
+						"translation": "Ne pušim već dvije godine.",
+						"focus": "plus",
+						"distractors": [
+							"personne",
+							"non",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-2",
+						"text": "Il n'y a rien dans le frigo.",
+						"translation": "U hladnjaku nema ničega.",
+						"focus": "rien",
+						"distractors": [
+							"pas",
+							"aucun",
+							"nul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-3",
+						"text": "Je n'ai vu personne au bureau ce matin.",
+						"translation": "Jutros u uredu nisam vidio nikoga.",
+						"focus": "personne",
+						"distractors": [
+							"rien",
+							"pas",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-4",
+						"text": "Nous n'avons jamais mangé d'escargots.",
+						"translation": "Nikad nismo jeli puževe.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"toujours",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-5",
+						"text": "Personne n'a répondu à mon message.",
+						"translation": "Nitko nije odgovorio na moju poruku.",
+						"focus": "Personne",
+						"distractors": [
+							"Personnes",
+							"Jamais",
+							"Pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-6",
+						"text": "Rien ne change dans ce village.",
+						"translation": "U ovom se selu ništa ne mijenja.",
+						"focus": "Rien",
+						"distractors": [
+							"Jamais",
+							"Pas",
+							"Plus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-7",
+						"text": "Elle ne boit plus de café le soir.",
+						"translation": "Navečer više ne pije kavu.",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-8",
+						"text": "Je ne vois plus rien sans mes lunettes.",
+						"translation": "Bez naočala više ništa ne vidim.",
+						"focus": "plus rien",
+						"distractors": [
+							"rien plus",
+							"plus pas",
+							"jamais pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jamais",
+					"rien",
+					"personne",
+					"plus",
+					"ne"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Depuis, il y a, pendant, dans",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Izrazi za vrijeme: depuis, il y a, pendant, dans, en",
+				"summary": "Depuis + prezent kaže koliko nešto već traje (j'habite ici depuis trois ans); il y a znači prije; pendant izriče trajanje. Hrvatsko za ima dva parnjaka: dans (za, računajući od sada) i en (vrijeme potrebno da se nešto obavi).",
+				"pattern": [
+					"depuis + prezent: J'habite ici depuis trois ans. (i još uvijek živim)",
+					"il y a + prošlo vrijeme: Je suis arrivé il y a trois ans. · pendant: J'ai dormi pendant dix heures.",
+					"dans + ono što tek dolazi: Le train part dans dix minutes. · en: J'ai lu le livre en deux jours."
+				],
+				"body": [
+					"Depuis znači od ili već kad je radnja počela u prošlosti i još traje. Francuski tada koristi prezent jer je radnja istinita i sada, baš kao hrvatski: J'habite à Paris depuis trois ans (U Parizu živim već tri godine); Il pleut depuis lundi (Kiša pada od ponedjeljka). Depuis uzima i trajanje (depuis trois ans) i početnu točku (depuis lundi, depuis 2020). Ako trajanje želiš staviti na početak, reci Ça fait trois ans que j'habite à Paris ili Il y a trois ans que j'habite à Paris. Pitanje glasi Depuis combien de temps... ? (koliko dugo već) ili Depuis quand... ? (otkad).",
+					"Il y a s vremenskim razdobljem znači prije i ide uz prošlo vrijeme: Je suis arrivé il y a trois ans (Stigao sam prije tri godine); Elle a téléphoné il y a une heure. Pendant izriče trajanje radnje koja je završena ili planirana i promatra je kao cjelinu: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. Uz vremensko razdoblje pendant se često izostavlja: J'ai attendu deux heures. Uz partir, venir i aller planirani boravak izriče se s pour, kao hrvatsko na: Je pars pour deux semaines (Idem na dva tjedna).",
+					"Za budućnost dans znači za, računajući od sada: Le film commence dans dix minutes; Je reviens dans une heure. En kaže koliko treba da se nešto obavi: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Hrvatski u oba slučaja kaže za, a francuski ih razlikuje: Je fais le trajet en vingt minutes (put prijeđem za dvadeset minuta) prema Je pars dans vingt minutes (krećem za dvadeset minuta). En se koristi i uz mjesece, godine i većinu godišnjih doba (en mai, en 2025, en été), o čemu govori jedna od kasnijih lekcija ove razine.",
+					"S depuis se hrvatski i francuski slažu: prezent, a ne prošlo vrijeme. J'habite ici depuis trois ans, a ne j'ai habité ici depuis trois ans, što francuski govornik ne bi rekao. Najveća je zamka hrvatsko za: kad znači od sada, to je dans (dans dix minutes), a kad kaže koliko je nešto trajalo dok nije obavljeno, to je en (en deux jours); nikad en dix minutes kad misliš „za deset minuta od sada“. Pour za trajanje koristi samo uz partir, venir i aller."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "J'apprends le français depuis six mois.",
+						"translation": "Francuski učim već šest mjeseci.",
+						"focus": "depuis",
+						"distractors": [
+							"il y a",
+							"avant",
+							"vers"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Je suis arrivé à Paris il y a trois ans.",
+						"translation": "U Pariz sam stigao prije tri godine.",
+						"focus": "il y a",
+						"distractors": [
+							"dans",
+							"pendant",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Nous avons attendu le bus pendant quarante minutes.",
+						"translation": "Na autobus smo čekali četrdeset minuta.",
+						"focus": "pendant",
+						"distractors": [
+							"depuis",
+							"dans",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "Le film commence dans dix minutes.",
+						"translation": "Film počinje za deset minuta.",
+						"focus": "dans",
+						"distractors": [
+							"en",
+							"depuis",
+							"il y a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "J'ai lu ce livre en deux jours.",
+						"translation": "Ovu sam knjigu pročitao za dva dana.",
+						"focus": "en",
+						"distractors": [
+							"dans",
+							"depuis",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "Il pleut depuis lundi.",
+						"translation": "Kiša pada od ponedjeljka.",
+						"focus": "depuis",
+						"distractors": [
+							"pendant",
+							"il y a",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Ça fait une heure que je t'attends !",
+						"translation": "Čekam te već sat vremena!",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-8",
+						"text": "Je pars en vacances pour deux semaines.",
+						"translation": "Idem na odmor na dva tjedna.",
+						"focus": "pour",
+						"distractors": [
+							"depuis",
+							"il y a",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"depuis",
+					"pendant",
+					"dans",
+					"pour",
+					"en"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Venir de, être en train de",
+			"lesson": {
+				"id": "a2-venir-de",
+				"level": "a2",
+				"title": "Venir de + infinitiv (bliska prošlost) i être en train de",
+				"summary": "Venir de + infinitiv kaže da se nešto upravo dogodilo: Je viens de manger (Upravo sam jeo). Être en train de + infinitiv naglašava da je radnja u tijeku: Je suis en train de travailler (Upravo radim). Zajedno s aller + infinitiv smještaju radnju blizu sadašnjeg trenutka.",
+				"pattern": [
+					"venir (prezent) + de + infinitiv: Je viens de manger. (Upravo sam jeo.)",
+					"être en train de + infinitiv: Il est en train de travailler. (Upravo radi.)",
+					"prošlost: je venais de... / j'étais en train de... quand... · aller + infinitiv: uskoro"
+				],
+				"body": [
+					"Bliska prošlost tvori se od glagola venir u prezentu, de (d' ispred samoglasnika) i infinitiva: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. Znači upravo, maločas: Le train vient de partir (Vlak je upravo otišao). Zamjenice u službi objekta stoje ispred infinitiva: Je viens de le voir; Elle vient de me l'expliquer. To je zrcalna slika konstrukcije aller + infinitiv, bliske budućnosti: je vais manger (sad ću jesti), je viens de manger (upravo sam jeo).",
+					"U pripovijedanju o prošlosti venir prelazi u imperfekt (imparfait): je venais de, nous venions de. Tada znači bio sam upravo, tek što sam i često postavlja okvir za ono što se zatim dogodilo: Nous venions de nous coucher quand le téléphone a sonné. Bez de, venir zadržava svoje obično značenje, doći: Il vient manger ce soir znači Večeras dolazi na večeru, a Il vient de manger znači Upravo je jeo. Jedna mala riječ mijenja cijelu rečenicu, zato dobro slušaj.",
+					"Être en train de + infinitiv kaže da radnja traje upravo sada, u ovom trenutku: Ne le dérange pas, il est en train de travailler. Francuski prezent, kao i hrvatski, sam po sebi izriče i radnju koja upravo traje (je travaille znači i radim općenito i radim upravo sada), pa en train de koristi samo kad želiš naglasiti da je nešto u tijeku, često da objasniš zašto netko ne može raditi nešto drugo. U prošlosti dolazi u imperfektu, a često ga prekida passé composé: J'étais en train de cuisiner quand tu as appelé.",
+					"Hrvatski upravo izriče posebnom riječju, pa je lako potražiti francusku riječ i reći j'ai juste mangé, što znači samo sam jeo. Koristi venir de; u govoru ćeš čuti i je viens juste de, što dodaje naglasak. Ne miješaj venir de s običnim venir: bez de to je dolazak, a ne bliska prošlost. A en train de ti ne treba svaki put kad je radnja u tijeku, jer to već kaže prezent, baš kao u hrvatskom; konstrukcija je suis travailler ne postoji."
+				],
+				"examples": [
+					{
+						"id": "a2-venir-de-1",
+						"text": "Je viens de finir mon travail.",
+						"translation": "Upravo sam završio posao.",
+						"focus": "viens",
+						"distractors": [
+							"vais",
+							"suis",
+							"venu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-2",
+						"text": "Le train vient de partir, on l'a raté.",
+						"translation": "Vlak je upravo otišao, propustili smo ga.",
+						"focus": "de",
+						"distractors": [
+							"que",
+							"en",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-3",
+						"text": "Mes parents viennent d'arriver à la gare.",
+						"translation": "Moji su roditelji upravo stigli na kolodvor.",
+						"focus": "viennent",
+						"distractors": [
+							"vient",
+							"venons",
+							"venez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-4",
+						"text": "Nous venions de nous coucher quand le téléphone a sonné.",
+						"translation": "Tek što smo legli, zazvonio je telefon.",
+						"focus": "venions",
+						"distractors": [
+							"sommes venus",
+							"venons",
+							"viendrons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-5",
+						"text": "Ne le dérange pas, il est en train de travailler.",
+						"translation": "Ne ometaj ga, upravo radi.",
+						"focus": "en train de",
+						"distractors": [
+							"en train à",
+							"au train de",
+							"dans le train de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-6",
+						"text": "Nous étions en train de dîner quand tu as appelé.",
+						"translation": "Upravo smo večerali kad si nazvao.",
+						"focus": "étions",
+						"distractors": [
+							"sommes",
+							"avons été",
+							"avions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-7",
+						"text": "Elle vient de me l'expliquer.",
+						"translation": "Upravo mi je to objasnila.",
+						"focus": "me",
+						"distractors": [
+							"moi",
+							"je",
+							"m'a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-8",
+						"text": "Qu'est-ce que tu es en train de lire ?",
+						"translation": "Što to upravo čitaš?",
+						"focus": "tu es",
+						"distractors": [
+							"tu as",
+							"tu est",
+							"tu sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"être",
+					"train"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Quel i lequel",
+			"lesson": {
+				"id": "a2-quel-lequel",
+				"level": "a2",
+				"title": "Koji? Quel, quelle i lequel, laquelle",
+				"summary": "Quel (koji, što) stoji uz imenicu i slaže se s njom: quel train, quelle heure, quels livres, quelles robes. Stoji i ispred être (Quelle est ton adresse ?) i u uskličnim rečenicama (Quel dommage !). Lequel, laquelle, lesquels, lesquelles zamjenjuju quel + imenicu: koji (od njih).",
+				"pattern": [
+					"quel, quelle, quels, quelles + imenica: Quel train ? Quelle heure ? Quels livres ?",
+					"quel + être + imenica: Quelle est ton adresse ? · usklik: Quelle belle journée !",
+					"lequel, laquelle, lesquels, lesquelles: koji (od njih) · auquel, duquel"
+				],
+				"body": [
+					"Quel pita koji ili što o imenici i slaže se s njom u rodu i broju, kao hrvatski koji, koja, koje: quel train, quelle heure, quels films, quelles chaussures. Sva četiri oblika izgovaraju se jednako, /kɛl/, osim povezivanja (liaison) ispred samoglasnika u množini: quels amis /kɛlz‿ami/. Quel može stajati na početku (Quel film tu veux voir ?), u opuštenom govoru ostati iza glagola (Tu veux voir quel film ?) ili ići s inverzijom (Quel film veux-tu voir ?). S prijedlogom, prijedlog dolazi prvi, kao i u hrvatskom: À quelle heure ? De quel côté ? Dans quelle ville ?",
+					"Ispred être quel stoji sam i slaže se s imenicom koja slijedi: Quel est ton numéro ? Quelle est la date d'aujourd'hui ? Quels sont tes horaires ? Tako francuski pita kako glasi tvoja adresa, kako se zoveš, u čemu je problem: Quelle est ton adresse ? (nikad qu'est ton adresse). Quel uvodi i usklike, bez člana: Quel dommage ! (Šteta!), Quelle chance ! (Kakva sreća!), Quelle belle journée ! (Kakav lijep dan!).",
+					"Lequel zamjenjuje quel + imenicu kad je imenica već poznata: koji od njih. Sastoji se od le, la, les spojenog s quel, a oba se dijela slažu: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? Iza à i de član se stapa kao i inače: auquel, auxquels, auxquelles (ali à laquelle), duquel, desquels, desquelles (ali de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
+					"Hrvatsko pitanje „Što je...?“ (Što je problem?) ne prevodi se s que: qu'est-ce que est ton nom je pogrešno; reci Quel est ton nom ? ili, prirodnije, Comment tu t'appelles ? U hrvatskom je dovoljno reći Koji želiš?, ali u francuskom quel bez imenice ne ide: Quel veux-tu ? mora biti Lequel veux-tu ? U usklicima nema člana: Quelle surprise !, a ne quelle une surprise."
+				],
+				"examples": [
+					{
+						"id": "a2-quel-lequel-1",
+						"text": "Quelle heure est-il ?",
+						"translation": "Koliko je sati?",
+						"focus": "Quelle",
+						"distractors": [
+							"Quel",
+							"Quelles",
+							"Qu'elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-2",
+						"text": "Quel est ton numéro de téléphone ?",
+						"translation": "Koji je tvoj broj telefona?",
+						"focus": "Quel",
+						"distractors": [
+							"Qu'est",
+							"Quelle",
+							"Que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-3",
+						"text": "Quels films est-ce que tu aimes ?",
+						"translation": "Koje filmove voliš?",
+						"focus": "Quels",
+						"distractors": [
+							"Quelles",
+							"Quel",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-4",
+						"text": "Tu préfères quelle robe, la bleue ou la rouge ?",
+						"translation": "Koju haljinu više voliš, plavu ili crvenu?",
+						"focus": "quelle",
+						"distractors": [
+							"quel",
+							"laquelle",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-5",
+						"text": "J'ai deux vélos. Lequel veux-tu ?",
+						"translation": "Imam dva bicikla. Koji želiš?",
+						"focus": "Lequel",
+						"distractors": [
+							"Quel",
+							"Laquelle",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-6",
+						"text": "Parmi ces chaussures, lesquelles te plaisent ?",
+						"translation": "Koje ti se od ovih cipela sviđaju?",
+						"focus": "lesquelles",
+						"distractors": [
+							"lesquels",
+							"quelles",
+							"laquelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-7",
+						"text": "Quelle belle journée !",
+						"translation": "Kakav lijep dan!",
+						"focus": "Quelle",
+						"distractors": [
+							"Quelle une",
+							"Quel",
+							"Comme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-8",
+						"text": "Il y a trois musées ici. Auquel veux-tu aller ?",
+						"translation": "Ovdje su tri muzeja. U koji želiš ići?",
+						"focus": "Auquel",
+						"distractors": [
+							"Lequel",
+							"À lequel",
+							"Duquel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quel",
+					"lequel"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Quelque chose, quelqu'un, chaque, tout",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Neodređene riječi: quelque chose, quelqu'un, chaque, chacun, tout, tous",
+				"summary": "Quelque chose (nešto) i quelqu'un (netko) traže de ispred pridjeva: quelque chose de bon. Chaque (svaki) stoji uz imenicu u jednini, chacun stoji sam. Tout se slaže: tout le temps, toute la journée, tous les jours, toutes les semaines.",
+				"pattern": [
+					"quelque chose, quelqu'un · quelque chose de bon, quelqu'un d'intéressant",
+					"chaque + imenica u jednini: chaque jour · chacun, chacune: svatko, svaki (glagol u jednini)",
+					"tout le, toute la, tous les, toutes les + imenica · tout (sve) · tous /tus/ (svi oni)"
+				],
+				"body": [
+					"Quelque chose znači nešto, a u pitanju i išta: Tu veux quelque chose ? Quelqu'un znači netko, a u pitanju i itko: Quelqu'un a appelé ? Obje su riječi muškog roda i jednine, a pridjev se uz njih veže s de: quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. Njihovi su niječni parnjaci riječi iz lekcije o niječnici: ne... rien i ne... personne. Tu as vu quelqu'un ? Non, je n'ai vu personne.",
+					"Chaque znači svaki. Stoji ispred imenice u jednini i nikad se ne mijenja, ni po rodu, za razliku od hrvatskog svaki, svaka, svako: chaque jour, chaque semaine, chaque élève. Nema množine, pa chaques ne postoji. Kad se imenica izostavi, koristi zamjenicu chacun, odnosno chacune za imenicu ženskog roda: Chacun apporte quelque chose (Svatko donosi nešto); Les chambres ont chacune une salle de bains. Glagol uz chacun je u jednini.",
+					"Tout se slaže s imenicom, a iza njega dolazi član: tout le temps, toute la journée, tous les jours, toutes les semaines. Tous les jours i chaque jour oba znače svaki dan; toute la journée znači cijeli dan. Tout le monde znači svi i traži glagol u jednini: Tout le monde est là. Sam, tout znači sve: J'ai tout compris. Tous i toutes mogu biti i zamjenice sa značenjem svi (oni): Mes amis sont tous venus. Zamjenica tous izgovara se /tus/, sa s, a tous ispred imenice /tu/: tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
+					"Hrvatski kaže nešto zanimljivo, netko simpatičan, s pridjevom odmah iza, pa se lako zaboravi de: nešto zanimljivo je quelque chose d'intéressant, a ne quelque chose intéressant. Hrvatsko svi traži množinu, ali tout le monde traži jedninu (tout le monde sont je pogrešno). Svaki dan je tous les jours, s imenicom u množini, ili chaque jour, s jedninom. Pazi i na član iza tout: hrvatsko cijeli dan nema člana, a francusko toute la journée ga mora imati."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tu veux boire quelque chose ?",
+						"translation": "Želiš li nešto popiti?",
+						"focus": "quelque chose",
+						"distractors": [
+							"quelque choses",
+							"quelqu'un",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "J'ai rencontré quelqu'un de très sympathique.",
+						"translation": "Upoznao sam nekoga jako simpatičnog.",
+						"focus": "de",
+						"distractors": [
+							"d'un",
+							"qui",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Chaque matin, je prends le bus à sept heures.",
+						"translation": "Svako jutro idem autobusom u sedam.",
+						"focus": "Chaque",
+						"distractors": [
+							"Chaques",
+							"Chacun",
+							"Tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Chacun apporte quelque chose à manger.",
+						"translation": "Svatko donosi nešto za jelo.",
+						"focus": "Chacun",
+						"distractors": [
+							"Chaque",
+							"Chacuns",
+							"Tous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Il a plu toute la journée.",
+						"translation": "Kiša je padala cijeli dan.",
+						"focus": "toute",
+						"distractors": [
+							"tout",
+							"toutes",
+							"tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Je vais à la piscine tous les samedis.",
+						"translation": "Svake subote idem na bazen.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Mes amis sont tous venus à ma fête.",
+						"translation": "Svi su moji prijatelji došli na moju zabavu.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Tout le monde est content.",
+						"translation": "Svi su zadovoljni.",
+						"focus": "est",
+						"distractors": [
+							"sont",
+							"êtes",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque",
+					"chacun",
+					"tout"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Posvojne zamjenice: le mien, le tien...",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Posvojne zamjenice: le mien, la tienne, les leurs",
+				"summary": "Posvojna zamjenica zamjenjuje posvojnu riječ i imenicu: ta voiture postaje la tienne (tvoja). Član i zamjenica slažu se s posjedovanom stvari, a ne s vlasnikom: Paul cherche sa veste, c'est la sienne. Le nôtre i le vôtre pišu se s cirkumfleksom.",
+				"pattern": [
+					"le mien, la mienne, les miens, les miennes · le tien... · le sien...",
+					"le nôtre, la nôtre, les nôtres · le vôtre... · le leur, la leur, les leurs",
+					"slaže se s posjedovanom stvari: ta voiture → la tienne · au mien, du tien, des leurs"
+				],
+				"body": [
+					"Posvojne zamjenice zamjenjuju posvojnu riječ i imenicu (mon vélo, ta voiture) kako se imenica ne bi ponavljala: Ce n'est pas mon vélo, c'est le tien (tvoj je). Svaka se sastoji od člana i posvojne riječi: le mien, la mienne, les miens, les miennes (moj); le tien, la tienne, les tiens, les tiennes (tvoj, za tu); le sien, la sienne, les siens, les siennes (njegov, njezin). Za više vlasnika: le nôtre, la nôtre, les nôtres (naš); le vôtre, la vôtre, les vôtres (vaš, za vous); le leur, la leur, les leurs (njihov). Hrvatski ovdje koristi istu riječ kao ispred imenice (Moj bicikl je crven, a tvoj?), a francuski ima poseban oblik s članom: mon vélo, ali le mien.",
+					"Kao i kod mon, ma, mes, oblik se slaže s posjedovanom stvari, a ne s vlasnikom. Paul cherche sa veste. C'est la sienne ? ima la sienne jer je veste ženskog roda, iako je Paul muškarac; Marie a perdu son sac, et Paul a perdu le sien ima le sien za oboje. Dakle le sien i la sienne znače i njegov i njezin, a samo kontekst kaže koje. Le nôtre i le vôtre imaju cirkumfleks i zatvoreno o, /lə notʁ/, dok notre i votre ispred imenice nemaju ni jedno ni drugo, nego otvoreno o, /nɔtʁ/.",
+					"Član se stapa s à i de na uobičajen način: au mien, aux tiens, du sien, des leurs. Je pense à mes vacances, et toi, tu penses aux tiennes; Ils ont parlé des leurs. Kad samo kažeš čije je nešto, francuski često radije koristi être à + naglašenu zamjenicu: Ce stylo est à moi (Ova je olovka moja); C'est à qui ? C'est à elle. Le mien se koristi kad izdvajaš jednu stvar od više njih ili uspoređuješ: Ton jardin est plus grand que le mien.",
+					"Hrvatski njegov i njezin biraju se prema vlasniku, pa je lako reći le sien za Paulovu jaknu (la veste) ili la sienne za Marijinu torbu (le sac); neka odluči imenica. Ni hrvatsko svoj nema francuskog parnjaka: sa veste i la sienne mogu značiti i svoju i njegovu jaknu. Ne zaboravi član (c'est mien je u suvremenom francuskom pogrešno) ni cirkumfleks u nôtre i vôtre."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "Ce n'est pas ma clé, c'est la tienne.",
+						"translation": "To nije moj ključ, nego tvoj.",
+						"focus": "la tienne",
+						"distractors": [
+							"le tien",
+							"la tien",
+							"les tiennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Mon vélo est rouge, et le tien ?",
+						"translation": "Moj je bicikl crven, a tvoj?",
+						"focus": "le tien",
+						"distractors": [
+							"la tienne",
+							"le tienne",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Marie a oublié son parapluie, alors je lui prête le mien.",
+						"translation": "Marie je zaboravila kišobran, pa joj posuđujem svoj.",
+						"focus": "le mien",
+						"distractors": [
+							"la mienne",
+							"mon",
+							"les miens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Paul cherche sa veste. C'est la sienne ?",
+						"translation": "Paul traži svoju jaknu. Je li ovo njegova?",
+						"focus": "la sienne",
+						"distractors": [
+							"le sien",
+							"la sien",
+							"sa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nos enfants jouent avec les vôtres.",
+						"translation": "Naša se djeca igraju s vašom.",
+						"focus": "les vôtres",
+						"distractors": [
+							"les votres",
+							"vos",
+							"les vôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Leur maison est plus grande que la nôtre.",
+						"translation": "Njihova je kuća veća od naše.",
+						"focus": "la nôtre",
+						"distractors": [
+							"la notre",
+							"notre",
+							"le nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "J'ai parlé de mes vacances, ils ont parlé des leurs.",
+						"translation": "Ja sam pričao o svojim praznicima, a oni o svojima.",
+						"focus": "des leurs",
+						"distractors": [
+							"de les leurs",
+							"de leurs",
+							"des leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-8",
+						"text": "Ce stylo est à moi, pas à toi.",
+						"translation": "Ova je olovka moja, a ne tvoja.",
+						"focus": "à moi",
+						"distractors": [
+							"à me",
+							"à mien",
+							"de moi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mien",
+					"tien",
+					"sien",
+					"nôtre",
+					"vôtre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Celui, celle, ceux, celles",
+			"lesson": {
+				"id": "a2-demonstrative-pronouns",
+				"level": "a2",
+				"title": "Pokazne zamjenice: celui, celle, ceux, celles (-ci, -là)",
+				"summary": "Celui, celle, ceux, celles znače onaj, ona, oni, one i zamjenjuju već spomenutu imenicu. Nikad ne stoje same: iza njih dolazi -ci ili -là (celle-ci, ova), de (celui de Marc, Markov) ili qui odnosno que (ceux qui veulent). Ça stoji za stvari koje ne imenuješ.",
+				"pattern": [
+					"celui (m. r.), celle (ž. r.), ceux (m. r. mn.), celles (ž. r. mn.)",
+					"+ -ci / -là: celui-ci, celle-là · + de: celui de Marc · + qui / que: celle que je préfère",
+					"ça, cela za ideju ili stvar koju ne imenuješ: Ça coûte combien ?"
+				],
+				"body": [
+					"Celui i njegovi oblici zamjenjuju već poznatu imenicu kako se ne bi ponavljala i slažu se s njom: celui za muški rod jednine, celle za ženski rod jednine, ceux za muški rod množine, celles za ženski rod množine. Ceux se izgovara /sø/. Za razliku od hrvatskog ovaj ili onaj, ne mogu stajati sami na kraju rečenice: iza njih uvijek mora nešto doći, -ci ili -là, de ili odnosna zamjenica.",
+					"S -ci i -là znače ovaj i onaj: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Strogo uzevši, -ci je bliže, a -là dalje, ali u svakodnevnom govoru -là se koristi za oboje, a -ci se javlja uglavnom kad se dvije stvari suprotstavljaju. S de kažu čije je nešto, gdje hrvatski ima posvojni pridjev (Markov) ili genitiv: Ce n'est pas mon livre, c'est celui de Marc (Markova je). Kažu i koji: Je préfère le train de huit heures à celui de dix heures.",
+					"Ispred qui, que, où i dont znače onaj koji, ona koja, oni koji: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. Za stvar ili ideju bez imenice francuski u govoru koristi ça, a u pisanju cela: Ça ne me plaît pas; Cela dépend. Ceci (ovo) rijedak je i uglavnom pisan. Ça nikad ne zamjenjuje osobu ili imenovanu imenicu kad misliš ovaj ili onaj.",
+					"Hrvatski govornik lako kaže samo je préfère celui, kao što bi rekao više volim ovaj, ali u francuskom celui traži -ci ili -là. Markov nije c'est le de Marc, nego celui de Marc. Ne koristi ça za već spomenutu imenicu kad misliš ovaj: Tu veux quelle pomme ? Celle-ci (a ne ça). Celui-ci, celui-là, celui de Marc i celui qui odgovaraju hrvatskom ovaj, onaj, Markov i onaj koji; ceux qui znači oni koji. Zamjenica preuzima rod imenice koju zamjenjuje, kao i u hrvatskom."
+				],
+				"examples": [
+					{
+						"id": "a2-demonstrative-pronouns-1",
+						"text": "Quelle veste préfères-tu ? Celle-ci ou celle-là ?",
+						"translation": "Koju jaknu više voliš? Ovu ili onu?",
+						"focus": "celle-là",
+						"distractors": [
+							"celui-là",
+							"celles-là",
+							"cela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-2",
+						"text": "Ce n'est pas mon livre, c'est celui de Marc.",
+						"translation": "To nije moja knjiga, nego Markova.",
+						"focus": "celui",
+						"distractors": [
+							"celle",
+							"ce",
+							"ceux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-3",
+						"text": "Ces gâteaux sont bons, mais je préfère ceux de ma grand-mère.",
+						"translation": "Ovi su kolači dobri, ali više volim one moje bake.",
+						"focus": "ceux",
+						"distractors": [
+							"celles",
+							"ceux-ci",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-4",
+						"text": "Parmi les chambres, celle qui donne sur la mer est la plus chère.",
+						"translation": "Od svih soba najskuplja je ona s pogledom na more.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-5",
+						"text": "Tu connais cette chanson ? C'est celle que j'écoute tout le temps.",
+						"translation": "Znaš li ovu pjesmu? To je ona koju stalno slušam.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"cette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-6",
+						"text": "Ceux qui veulent venir peuvent s'inscrire ici.",
+						"translation": "Oni koji žele doći mogu se prijaviti ovdje.",
+						"focus": "Ceux",
+						"distractors": [
+							"Celui",
+							"Ces",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-7",
+						"text": "Ça ne me plaît pas du tout.",
+						"translation": "To mi se uopće ne sviđa.",
+						"focus": "Ça",
+						"distractors": [
+							"Celui",
+							"Ce",
+							"Celle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-8",
+						"text": "Mes clés ? Ce sont celles-ci, sur la table.",
+						"translation": "Moji ključevi? To su ovi, na stolu.",
+						"focus": "celles-ci",
+						"distractors": [
+							"ceux-ci",
+							"celle-ci",
+							"ces-ci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"celui",
+					"ça",
+					"cela"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Kondicional: uljudnost i želje",
+			"lesson": {
+				"id": "a2-conditionnel-politeness",
+				"level": "a2",
+				"title": "Conditionnel présent za uljudnost i želje: je voudrais, tu pourrais",
+				"summary": "Kondicional ublažava molbe i izriče želje i savjete: Je voudrais un café; Pourriez-vous m'aider ? J'aimerais voyager; Tu devrais te reposer. Tvori se od osnove futura i nastavaka imperfekta: -ais, -ais, -ait, -ions, -iez, -aient.",
+				"pattern": [
+					"osnova futura + nastavci imperfekta: -ais, -ais, -ait, -ions, -iez, -aient",
+					"je voudrais, j'aimerais, tu pourrais, vous pourriez, tu devrais, il faudrait",
+					"Je voudrais un café. Pourriez-vous m'aider ? Tu devrais te reposer."
+				],
+				"body": [
+					"Conditionnel présent spaja dvije stvari koje već znaš: osnovu futura (futur simple) i nastavke imperfekta (imparfait). Parler daje je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient; finir daje je finirais, prendre je prendrais. Svaki glagol koji je nepravilan u futuru ovdje je nepravilan na isti način: vouloir daje je voudrais, pouvoir je pourrais, devoir je devrais, avoir j'aurais, être je serais, faire je ferais, aller j'irais, venir je viendrais, falloir il faudrait.",
+					"Na ovoj razini najčešće služi za uljudnost, posve kao hrvatski kondicional. Je voudrais (htio bih) uobičajen je način da nešto zatražiš u trgovini ili kafiću, gdje je veux zvuči grubo: Je voudrais deux croissants, s'il vous plaît. Pourriez-vous... ? i Tu pourrais... ? (biste li mogli, bi li mogao) ublažavaju molbu: Pourriez-vous parler plus lentement ? Vous auriez... ? pita imate li nešto: Vous auriez une table pour quatre ?",
+					"Kondicional izriče i želje i savjete. J'aimerais i je voudrais kažu što bi volio: J'aimerais visiter le Japon un jour; Ça me ferait plaisir. Tu devrais i vous devriez daju savjet (trebao bi, trebali biste): Tu devrais te reposer. Il faudrait znači trebalo bi. On pourrait je blag prijedlog (mogli bismo): On pourrait aller au cinéma. Rečenice sa si (kad bih bio bogat, ...) dolaze na sljedećoj razini.",
+					"Je voudrais /vudʁɛ/ i futur je voudrai /vudʁe/ razlikuju se u njegovanom izgovoru, ali mnogi ih u Francuskoj izgovaraju jednako; u pisanju kondicional uz je završava na -s: je voudrais, j'aimerais. Hrvatski kondicional ima dvije riječi (bih volio, bi mogao), pa je lako potražiti posebnu riječ za bih; u francuskom je nema, sve nosi nastavak. Ono čime hrvatski ublažava molbe i savjete (htio bih, biste li mogli, trebao bi) francuski izriče kondicionalom glagola vouloir, pouvoir i devoir."
+				],
+				"examples": [
+					{
+						"id": "a2-conditionnel-politeness-1",
+						"text": "Je voudrais deux croissants, s'il vous plaît.",
+						"translation": "Htio bih dva kroasana, molim vas.",
+						"focus": "voudrais",
+						"distractors": [
+							"vouldrais",
+							"vouderais",
+							"voudrai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-2",
+						"text": "Pourriez-vous parler plus lentement ?",
+						"translation": "Biste li mogli govoriti sporije?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pouvriez",
+							"Pourraient",
+							"Pourrais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-3",
+						"text": "J'aimerais visiter le Japon un jour.",
+						"translation": "Volio bih jednog dana posjetiti Japan.",
+						"focus": "aimerais",
+						"distractors": [
+							"aimrais",
+							"aimerait",
+							"aimeriez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-4",
+						"text": "Tu devrais te reposer un peu.",
+						"translation": "Trebao bi se malo odmoriti.",
+						"focus": "devrais",
+						"distractors": [
+							"devrait",
+							"doivrais",
+							"deverais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-5",
+						"text": "Vous auriez une table pour quatre ?",
+						"translation": "Biste li imali stol za četvero?",
+						"focus": "auriez",
+						"distractors": [
+							"avriez",
+							"auraient",
+							"aurait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-6",
+						"text": "On pourrait aller au cinéma ce soir.",
+						"translation": "Mogli bismo večeras u kino.",
+						"focus": "pourrait",
+						"distractors": [
+							"pourraient",
+							"pouvrait",
+							"pourrions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-7",
+						"text": "Ça me ferait très plaisir de te revoir.",
+						"translation": "Jako bi me razveselilo da te opet vidim.",
+						"focus": "ferait",
+						"distractors": [
+							"faisrait",
+							"faierait",
+							"ferais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-8",
+						"text": "Il faudrait réserver avant vendredi.",
+						"translation": "Trebalo bi rezervirati prije petka.",
+						"focus": "faudrait",
+						"distractors": [
+							"faudrais",
+							"falloirait",
+							"faudraient"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"aimer",
+					"devoir",
+					"falloir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Il faut, devoir, avoir besoin de",
+			"lesson": {
+				"id": "a2-il-faut",
+				"level": "a2",
+				"title": "Obveza i potreba: il faut, devoir, avoir besoin de",
+				"summary": "Il faut + infinitiv izriče opću obvezu (Il faut réserver); devoir kaže da određena osoba mora (Je dois partir); avoir besoin de kaže što ti treba (J'ai besoin d'aide). Il ne faut pas znači ne smije se; ne moraš kaže se ne pas être obligé de.",
+				"pattern": [
+					"il faut + infinitiv: Il faut réserver. · il faut + imenica: Il faut quatre œufs.",
+					"devoir + infinitiv: je dois, tu dois, il doit, nous devons, vous devez, ils doivent",
+					"avoir besoin de: J'ai besoin d'aide. · il ne faut pas = ne smije se · pas obligé de = ne moraš"
+				],
+				"body": [
+					"Falloir postoji samo s bezličnim il: il faut, il fallait, il a fallu, il faudra, il faudrait. Il faut + infinitiv kaže što je općenito potrebno, ne govoreći tko to mora učiniti, slično hrvatskom treba: Il faut réserver pour ce restaurant; Il faut parler plus fort. S imenicom il faut znači treba, potrebno je: Il faut quatre œufs pour cette recette; Il faut trois heures pour aller à Marseille. Da bi u cijeloj rečenici imenovao osobu, francuski koristi il faut que sa subjunktivom (subjonctif), koji dolazi na sljedećoj razini.",
+					"Devoir je osoban i nepravilan glagol: je dois, tu dois, il doit, nous devons, vous devez, ils doivent; passé composé j'ai dû. S infinitivom znači morati: Je dois partir, mon train est à huit heures. Izriče i čvrstu pretpostavku, kao hrvatsko mora da je ili sigurno: Elle doit être fatiguée (Sigurno je umorna). S imenicom devoir znači dugovati: Je te dois dix euros.",
+					"Avoir besoin de kaže što ti treba, ispred imenice ili infinitiva: J'ai besoin d'un nouveau téléphone; Nous avons besoin de dormir. Ispred imenice u općem značenju iza de nema člana: J'ai besoin d'aide, d'argent, de temps. Pazi na niječne oblike: il ne faut pas i tu ne dois pas znače ne smiješ, zabranjeno je (Il ne faut pas toucher les tableaux). Ne moraš kaže se tu n'es pas obligé de, ce n'est pas la peine de ili pas besoin de: Tu n'es pas obligé de venir.",
+					"Najveća je zamka niječni oblik. Hrvatsko ne treba često znači nema potrebe (Ne treba dolaziti), a francusko il ne faut pas venir znači ne smiješ doći. Isto tako tu ne dois pas znači ne smiješ, a ne ne moraš; za ne moraš reci tu n'es pas obligé de. Il faut nikad ne mijenja subjekt: je faut i nous faut ne postoje; reci je dois ili il faut que je (kasnije). Za trebati nemoj posezati za glagolom nécessiter, koji je službenog tona i rijetko odgovara; koristi avoir besoin de ili il faut."
+				],
+				"examples": [
+					{
+						"id": "a2-il-faut-1",
+						"text": "Il faut réserver pour ce restaurant.",
+						"translation": "Za ovaj restoran treba rezervirati.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"fallu",
+							"faudre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-2",
+						"text": "Je dois partir, mon train est à huit heures.",
+						"translation": "Moram ići, vlak mi je u osam.",
+						"focus": "dois",
+						"distractors": [
+							"doit",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-3",
+						"text": "Nous devons finir ce projet avant lundi.",
+						"translation": "Ovaj projekt moramo završiti prije ponedjeljka.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"devez",
+							"doivent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-4",
+						"text": "Il ne faut pas toucher les tableaux.",
+						"translation": "Slike se ne smiju dirati.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"faudre",
+							"fallu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-5",
+						"text": "Tu n'es pas obligé de venir si tu es fatigué.",
+						"translation": "Ne moraš doći ako si umoran.",
+						"focus": "obligé",
+						"distractors": [
+							"besoin",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-6",
+						"text": "J'ai besoin d'un nouveau téléphone.",
+						"translation": "Treba mi novi mobitel.",
+						"focus": "besoin",
+						"distractors": [
+							"besoins",
+							"bésoin",
+							"nécessaire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-7",
+						"text": "Pour cette recette, il faut quatre œufs.",
+						"translation": "Za ovaj recept trebaju četiri jaja.",
+						"focus": "il faut",
+						"distractors": [
+							"il faut des",
+							"il besoin",
+							"il est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-8",
+						"text": "Elle doit être fatiguée après ce voyage.",
+						"translation": "Sigurno je umorna nakon tog putovanja.",
+						"focus": "doit",
+						"distractors": [
+							"faut",
+							"dois",
+							"devoit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"devoir",
+					"besoin",
+					"obligé"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Il est + pridjev + de; c'est ili il est",
+			"lesson": {
+				"id": "a2-cest-il-est",
+				"level": "a2",
+				"title": "Bezlični izrazi i c'est ili il est",
+				"summary": "Hrvatsko važno je + infinitiv u francuskom glasi il est (u govoru c'est) + pridjev + de + infinitiv: Il est important de boire. C'est + sam pridjev koristi se za ideju, c'est s članom ispred imenice (c'est un médecin), il est bez člana (il est médecin).",
+				"pattern": [
+					"il est + pridjev + de + infinitiv: Il est important de dormir. (u govoru: c'est important de...)",
+					"c'est + sam pridjev: C'est difficile. · imenica + être + pridjev + à: Ce texte est facile à lire.",
+					"c'est + član + imenica: C'est un médecin. · il / elle est + imenica bez člana: Il est médecin."
+				],
+				"body": [
+					"Kad kažeš da je nešto važno, teško ili moguće učiniti, francuski koristi il est + pridjev + de + infinitiv: Il est important de boire beaucoup d'eau; Il est difficile de trouver un appartement. Il je ovdje bezlično i ne znači on; hrvatski pritom nema subjekta (važno je, teško je), ali francuska ga rečenica uvijek mora imati. U svakodnevnom govoru c'est zamjenjuje il est, s istim de: C'est difficile de trouver un appartement à Paris. Kad pridjev stoji sam i odnosi se na nešto već rečeno, koristi c'est: Trouver un appartement ? C'est difficile. Pridjev iza c'est uvijek je u muškom rodu jednine, na što god se odnosio: La mer ? C'est beau !",
+					"Kad je ono što je lako ili teško subjekt rečenice, infinitiv dobiva à: Ce texte est facile à comprendre; C'est facile à faire (to, nešto već spomenuto, lako je napraviti). Usporedi Il est facile de comprendre ce texte (de, objekt slijedi) i Ce texte est facile à comprendre (à, objekt je postao subjekt). Uobičajeni su pridjevi facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant.",
+					"Za osobe i stvari izbor ovisi o onome što slijedi. Il est i elle est uzimaju pridjev ili imenicu koja označava zanimanje, nacionalnost ili vjeru, bez člana: Il est médecin; Elle est italienne. C'est (u množini ce sont) uzima imenicu s bilo kakvom odrednicom (članom, posvojnom ili pokaznom riječju), ime ili naglašenu zamjenicu: C'est un très bon médecin; C'est mon voisin; C'est Paul; C'est moi. Čim imenica ima član ili pridjev, prelaziš na c'est: Il est médecin, ali C'est un médecin i C'est un bon médecin.",
+					"Il est médecin ti je lako, jer i hrvatski kaže On je liječnik bez ikakva člana. Teže je ono drugo: hrvatski nema članova, pa se lako kaže c'est bon médecin; s pridjevom uz imenicu treba c'est un bon médecin. Ne izostavljaj ni bezlično il ili c': „važno je piti puno vode“ na francuskom je il est important de boire beaucoup d'eau, nikad samo est important de boire. I kad infinitiv ima objekt iza sebe, prijedlog je de, pa je c'est difficile à trouver un appartement pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a2-cest-il-est-1",
+						"text": "Il est important de boire beaucoup d'eau.",
+						"translation": "Važno je piti puno vode.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-2",
+						"text": "Il est médecin dans un hôpital de Lyon.",
+						"translation": "On je liječnik u jednoj bolnici u Lyonu.",
+						"focus": "Il est",
+						"distractors": [
+							"Il est un",
+							"C'est",
+							"Il c'est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-3",
+						"text": "C'est un très bon médecin.",
+						"translation": "On je jako dobar liječnik.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-4",
+						"text": "Ce texte est facile à comprendre.",
+						"translation": "Ovaj je tekst lako razumjeti.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-5",
+						"text": "Tu as vu la mer ce matin ? C'est beau !",
+						"translation": "Jesi li jutros vidio more? Prekrasno je!",
+						"focus": "beau",
+						"distractors": [
+							"belle",
+							"bel",
+							"beaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-6",
+						"text": "C'est difficile de trouver un appartement à Paris.",
+						"translation": "Teško je naći stan u Parizu.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-7",
+						"text": "Elle est italienne, elle vient de Turin.",
+						"translation": "Ona je Talijanka, dolazi iz Torina.",
+						"focus": "Elle est",
+						"distractors": [
+							"C'est",
+							"Elle est une",
+							"Elle c'est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Tko je to? To je moj susjed.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Ce sont",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"ce",
+					"important",
+					"difficile",
+					"facile"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Glagoli + à ili de + infinitiv",
+			"lesson": {
+				"id": "a2-verbs-preposition",
+				"level": "a2",
+				"title": "Glagoli s à ili de ispred infinitiva: commencer à, essayer de",
+				"summary": "Kad jedan glagol slijedi iza drugoga, drugi je u infinitivu. Neki ga glagoli uzimaju izravno (je veux partir), neki s à (j'apprends à nager), a neki s de (j'essaie de dormir). Prijedlog pripada prvom glagolu: uči ga zajedno s njim.",
+				"pattern": [
+					"glagol + infinitiv: aimer, vouloir, pouvoir, devoir, aller, préférer, savoir, espérer",
+					"+ à: commencer à, apprendre à, continuer à, réussir à, aider quelqu'un à, hésiter à",
+					"+ de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de"
+				],
+				"body": [
+					"U francuskom je glagol koji slijedi iza drugog glagola u infinitivu, kao i u hrvatskom, ali veza među njima ovisi o prvom glagolu. Prva skupina uzima infinitiv izravno: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. Druga skupina dodaje à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. Treća, veća skupina dodaje de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
+					"De ispred samoglasnika ili nijemog h postaje d' (Il a décidé d'acheter, Elle a refusé d'habiter là), a à se nikad ne skraćuje. Zamjenice u službi objekta stoje između prijedloga i infinitiva: J'ai oublié de le faire; Il commence à la comprendre. U niječnom infinitivu ne pas dolazi zajedno ispred njega: J'ai décidé de ne pas partir. Neki glagoli prihvaćaju oboje: continuer à i continuer de oba su česta, dok je commencer de rijedak i književan uz uobičajeno commencer à.",
+					"Mnogi glagoli kojima nekome kažemo da nešto učini imaju à ispred osobe i de ispred infinitiva: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. Osoba je ovdje neizravni objekt, kao hrvatski dativ (reći nekome, savjetovati nekome): J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Aider je obrnut: aider quelqu'un à faire, s osobom kao izravnim objektom, iako hrvatski kaže pomoći nekome, s dativom: J'aide ma mère à préparer le repas.",
+					"Nikakvo pravilo ne kaže koji prijedlog dolazi, zato svaki glagol uči zajedno s njim, kako ga daje rječnik: essayer de, commencer à. Hrvatski ti ovdje ne pomaže, jer se infinitiv uvijek veže izravno (pokušati spavati, naučiti plivati, prestati pušiti), pa hrvatski govornik lako izostavi prijedlog: to je essayer de dormir, apprendre à nager, arrêter de fumer. Obrnuto, vouloir nema ništa, pa je je veux de partir pogrešno. Isto tako J'ai fini de manger (Završio sam s jelom) i Il a arrêté de fumer (Prestao je pušiti) moraju imati de."
+				],
+				"examples": [
+					{
+						"id": "a2-verbs-preposition-1",
+						"text": "J'essaie de dormir un peu.",
+						"translation": "Pokušavam malo odspavati.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-2",
+						"text": "Les enfants apprennent à nager cet été.",
+						"translation": "Djeca ovog ljeta uče plivati.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-3",
+						"text": "Nous avons décidé de vendre la voiture.",
+						"translation": "Odlučili smo prodati auto.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-4",
+						"text": "Il a commencé à pleuvoir vers midi.",
+						"translation": "Oko podneva počela je padati kiša.",
+						"focus": "à",
+						"distractors": [
+							"pour",
+							"en",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-5",
+						"text": "N'oublie pas de fermer la porte à clé.",
+						"translation": "Ne zaboravi zaključati vrata.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-6",
+						"text": "Ce soir, elle préfère rester à la maison.",
+						"translation": "Večeras radije ostaje kod kuće.",
+						"focus": "rester",
+						"distractors": [
+							"de rester",
+							"à rester",
+							"pour rester"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-7",
+						"text": "Mon père a arrêté de fumer il y a un an.",
+						"translation": "Moj je otac prestao pušiti prije godinu dana.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-8",
+						"text": "J'aide ma mère à préparer le repas.",
+						"translation": "Pomažem majci pripremiti jelo.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essayer",
+					"apprendre",
+					"décider",
+					"commencer",
+					"oublier",
+					"arrêter",
+					"aider",
+					"conseiller"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Prijedlozi za vrijeme i mjesto",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Prijedlozi za vrijeme i mjesto: avant, après, en, sur, sous, devant",
+				"summary": "Avant i après smještaju stvari u vremenu (avant le dîner, après le travail); ispred infinitiva reci avant de partir i après avoir mangé. En stoji uz mjesece, godine i većinu godišnjih doba. Sur, sous, devant, derrière, entre i à côté de smještaju stvari u prostoru.",
+				"pattern": [
+					"vrijeme: avant (le dîner), après (le travail), pendant (les vacances), en (mai, 2025, été)",
+					"mjesto: sur, sous, devant, derrière, dans, entre, à côté de, en face de, près de",
+					"avant de + infinitiv: avant de partir · après + avoir / être + particip: après avoir mangé"
+				],
+				"body": [
+					"Avant (prije) i après (poslije, nakon) uzimaju imenicu ili vrijeme: avant midi, avant le dîner, après le travail, après les vacances. Ispred infinitiva avant traži de: Lave-toi les mains avant de manger. Iza après dolazi prošli infinitiv, to jest avoir ili être i particip: Après avoir mangé, nous sommes allés nous promener; Après être arrivée, elle a appelé sa mère. Obje rečenice moraju imati isti subjekt. Hrvatski pritom često ima zavisnu rečenicu (prije nego što jedeš, nakon što smo jeli), a francuski infinitiv. Pendant (tijekom, za vrijeme) uzima imenicu: pendant les vacances, pendant le film.",
+					"En stoji uz mjesece, godine i tri godišnja doba: en mai, en 2025, en été, en automne, en hiver. Iznimka je proljeće: au printemps. Uz mjesec možeš reći i au mois de mai. Dani ne uzimaju prijedlog, za razliku od hrvatskog u ponedjeljak: Je viens lundi (ovaj ponedjeljak); le lundi znači ponedjeljkom. En semaine znači radnim danom, a le week-end vikendom.",
+					"Za mjesto sur znači na, a sous ispod: Le livre est sur la table; Le chat dort sous la table. Devant je ispred, a derrière iza: devant la maison, derrière l'église. Entre je između: entre la banque et la poste. Nekoliko ih se gradi s de, koji se stapa s članom kao i inače: à côté de (pokraj), en face de (nasuprot), près de (blizu), loin de (daleko od): La pharmacie est à côté de la boulangerie; Il habite près du parc. Dans znači u, unutra: dans la boîte, dans la cuisine.",
+					"Neke se uporabe ne poklapaju s hrvatskim. Na fotografiji je sur la photo, kao i u hrvatskom, ali na ulici je dans la rue; u vlaku je dans le train, kao u hrvatskom; autom je en voiture, a biciklom i pješice à vélo i à pied. Hrvatsko prije jela i nakon jela lako prijeđe u avant manger ili après manger; francuski traži avant de manger i après avoir mangé. Hrvatski već razlikuje prije (vrijeme) i ispred (mjesto), a francuski isto tako avant i devant: prije podneva je avant midi, nikad devant midi."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Lave-toi les mains avant de manger.",
+						"translation": "Operi ruke prije jela.",
+						"focus": "avant de",
+						"distractors": [
+							"avant",
+							"avant que",
+							"après de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Après avoir mangé, nous sommes allés nous promener.",
+						"translation": "Nakon što smo jeli, otišli smo u šetnju.",
+						"focus": "avoir",
+						"distractors": [
+							"être",
+							"avons",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Mes grands-parents partent en vacances en septembre.",
+						"translation": "Moji baka i djed idu na odmor u rujnu.",
+						"focus": "en septembre",
+						"distractors": [
+							"au septembre",
+							"dans septembre",
+							"à septembre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Au printemps, le jardin est plein de fleurs.",
+						"translation": "U proljeće je vrt pun cvijeća.",
+						"focus": "Au",
+						"distractors": [
+							"En",
+							"Dans",
+							"À le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Le chat dort sous la table.",
+						"translation": "Mačka spava ispod stola.",
+						"focus": "sous",
+						"distractors": [
+							"sou",
+							"dessous",
+							"en dessous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Il y a une voiture garée devant la maison.",
+						"translation": "Ispred kuće je parkiran auto.",
+						"focus": "devant",
+						"distractors": [
+							"dedans",
+							"devant de",
+							"au devant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Tu es très beau sur cette photo.",
+						"translation": "Jako si lijep na ovoj fotografiji.",
+						"focus": "sur",
+						"distractors": [
+							"par",
+							"en",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "La pharmacie est à côté de la boulangerie.",
+						"translation": "Ljekarna je pokraj pekarnice.",
+						"focus": "à côté de",
+						"distractors": [
+							"à côté",
+							"à côté du",
+							"au côté de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avant",
+					"après",
+					"pendant",
+					"sur",
+					"sous",
+					"devant",
+					"derrière",
+					"entre",
+					"côté"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Slaganje participa uz avoir",
+			"lesson": {
+				"id": "a2-participle-agreement",
+				"level": "a2",
+				"title": "Slaganje participa uz avoir: les fleurs que j'ai achetées",
+				"summary": "Uz avoir particip se ne slaže sa subjektom. Slaže se s izravnim objektom kad taj objekt stoji ispred glagola: kao zamjenica (Ces fleurs, je les ai achetées) ili preko que (la robe que j'ai mise).",
+				"pattern": [
+					"avoir + particip, objekt iza: nema slaganja: Elle a acheté des fleurs.",
+					"zamjenica izravnog objekta ispred: Ces fleurs ? Je les ai achetées. · Ta lettre ? Je l'ai lue.",
+					"que + avoir: la robe que j'ai mise · Quelles villes as-tu visitées ? · ne uz lui, leur, en"
+				],
+				"body": [
+					"Već znaš da se uz être particip slaže sa subjektom (elle est partie). Uz avoir se sa subjektom nikad ne slaže: Elle a mangé; Elles ont acheté des chaussures. Postoji samo jedan slučaj u kojem se slaže: kad izravni objekt glagola stoji ispred njega. Particip tada dobiva -e za objekt ženskog roda, -s za muški rod množine i -es za ženski rod množine, kao pridjev.",
+					"Izravni objekt dolazi ispred u tri česte situacije. Prvo, kad je zamjenica, le, la, l', les, me, te, nous ili vous: Ces fleurs, je les ai achetées au marché; Ta lettre ? Je l'ai lue hier soir; Paul nous a invités à dîner. Drugo, u odnosnoj rečenici s que, gdje se particip slaže s imenicom koju que zamjenjuje: La robe que j'ai mise hier; Les photos que tu as prises. Treće, u pitanju s quel + imenica: Quelles villes as-tu visitées ?",
+					"Računaju se samo izravni objekti (u hrvatskom bi to uglavnom bio akuzativ). Nema slaganja s neizravnim zamjenicama lui i leur ni s en: Mes cousines ? Je leur ai téléphoné; Des pommes ? J'en ai mangé. Ako objekt slijedi iza glagola, ništa se ne slaže: Elle a acheté des chaussures rouges. Najčešće se slaganje vidi samo u pismu, jer se achetée i acheté izgovaraju jednako. Čuje se kod participa koji završavaju na suglasnik: mis, mise /mi, miz/; pris, prise; fait, faite; écrit, écrite; ouvert, ouverte.",
+					"U svakodnevnom govoru mnogi Francuzi izostavljaju izgovoreno slaganje (la robe que j'ai mis), ali ga njegovani govor i sav pisani francuski čuvaju. Za hrvatskog govornika najveća je zamka slaganje sa subjektom, jer hrvatski glagolski pridjev radni uvijek prati subjekt (ona je kupila, one su kupile). Elle a achetée je pogrešno, jer uz avoir subjekt nikad nije važan. Prije nego što dodaš nastavak, postavi si dva pitanja: Ima li izravnog objekta? Stoji li ispred glagola? Slaganje traže samo dva potvrdna odgovora."
+				],
+				"examples": [
+					{
+						"id": "a2-participle-agreement-1",
+						"text": "Ces fleurs, je les ai achetées au marché.",
+						"translation": "Ovo sam cvijeće kupio na tržnici.",
+						"focus": "achetées",
+						"distractors": [
+							"acheté",
+							"achetés",
+							"achetée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-2",
+						"text": "La robe que j'ai mise hier était trop chaude.",
+						"translation": "Haljina koju sam jučer nosila bila je pretopla.",
+						"focus": "mise",
+						"distractors": [
+							"mis",
+							"mises",
+							"mit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-3",
+						"text": "Elle a acheté des chaussures rouges.",
+						"translation": "Kupila je crvene cipele.",
+						"focus": "acheté",
+						"distractors": [
+							"achetée",
+							"achetées",
+							"achetés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-4",
+						"text": "Ta lettre ? Je l'ai lue hier soir.",
+						"translation": "Tvoje pismo? Pročitao sam ga sinoć.",
+						"focus": "lue",
+						"distractors": [
+							"lu",
+							"lues",
+							"lus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-5",
+						"text": "Quelles villes as-tu visitées en Espagne ?",
+						"translation": "Koje si gradove posjetio u Španjolskoj?",
+						"focus": "visitées",
+						"distractors": [
+							"visité",
+							"visités",
+							"visitée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-6",
+						"text": "Mes cousines ? Je leur ai téléphoné ce matin.",
+						"translation": "Moje sestrične? Nazvao sam ih jutros.",
+						"focus": "téléphoné",
+						"distractors": [
+							"téléphonées",
+							"téléphonée",
+							"téléphonés"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-7",
+						"text": "Les photos que tu as prises sont superbes.",
+						"translation": "Fotografije koje si snimio prekrasne su.",
+						"focus": "prises",
+						"distractors": [
+							"pris",
+							"prise",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-8",
+						"text": "Paul nous a invités à dîner samedi.",
+						"translation": "Paul nas je pozvao na večeru u subotu.",
+						"focus": "invités",
+						"distractors": [
+							"invité",
+							"invitée",
+							"invitait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"acheter",
+					"mettre",
+					"prendre",
+					"lire"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Si + prezent: stvarni uvjeti",
+			"lesson": {
+				"id": "a2-si-present",
+				"level": "a2",
+				"title": "Si + prezent: stvarni uvjeti (si tu veux, on y va)",
+				"summary": "Za stvaran ili vjerojatan uvjet si (ako) uzima prezent, a druga je rečenica u prezentu, futuru, s aller + infinitiv ili u imperativu: S'il pleut, nous resterons à la maison. Iza si nikad ne dolazi futur. Si se skraćuje u s' samo ispred il i ils.",
+				"pattern": [
+					"si + prezent, prezent: Si tu veux, on y va.",
+					"si + prezent, futur: S'il pleut demain, nous resterons à la maison.",
+					"si + prezent, imperativ: Si tu as le temps, appelle-moi. · s'il, s'ils, ali si elle, si on"
+				],
+				"body": [
+					"Rečenica sa si (ako) opisuje uvjet i njegovu posljedicu. Kad je uvjet stvaran ili vjerojatan, rečenica sa si je u prezentu: Si tu veux, on va au cinéma; Si vous avez des questions, écrivez-moi. Posljedica može biti u prezentu (opća ili neposredna posljedica), u futuru ili s aller + infinitiv (posljedica koja tek dolazi) ili u imperativu (uputa): Si tu finis tes devoirs, tu pourras jouer; Si elle arrive en retard, elle va rater le début du film.",
+					"Jedino čvrsto pravilo glasi da futur i kondicional u ovakvoj rečenici nikad ne dolaze izravno iza si: S'il pleut demain, nous resterons à la maison, a ne s'il pleuvra. Hrvatski iza ako ima prezent (ako dođeš) ili futur II (ako budeš imao vremena); ondje gdje bi ti se omaknuo futur ili budem, francuski uvijek traži prezent. Rečenice o nestvarnim situacijama (si j'étais riche, je voyagerais) koriste imperfekt i kondicional i dolaze na sljedećoj razini.",
+					"Si se skraćuje u s' samo ispred il i ils: s'il, s'ils. Ispred svakog drugog samoglasnika ostaje nepromijenjen: si elle, si on, si un ami, si Anne. Rečenice mogu stajati bilo kojim redom. Kad rečenica sa si dolazi prva, odvaja ih zarez: Si j'ai un problème, je t'appelle. Kad dolazi druga, zareza obično nema: Je t'appelle si j'ai un problème.",
+					"Ne miješaj ovaj si sa si u neupravnim pitanjima, koji znači hrvatsko li i može imati bilo koje vrijeme: Je ne sais pas s'il viendra (Ne znam hoće li doći). Tipične su pogreške si + futur (si tu viendras), si ils umjesto s'ils i s'elle umjesto si elle. Si uzima prezent i zadržava uobičajeni red riječi, subjekt pa glagol: Si tu veux, on y va."
+				],
+				"examples": [
+					{
+						"id": "a2-si-present-1",
+						"text": "Si tu veux, on va au cinéma ce soir.",
+						"translation": "Ako želiš, idemo večeras u kino.",
+						"focus": "veux",
+						"distractors": [
+							"voudras",
+							"voudrais",
+							"veut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-2",
+						"text": "S'il pleut demain, nous resterons à la maison.",
+						"translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuvra",
+							"pleuvrait",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-3",
+						"text": "Si vous avez des questions, écrivez-moi.",
+						"translation": "Ako imate pitanja, pišite mi.",
+						"focus": "écrivez",
+						"distractors": [
+							"écrivé",
+							"écrivons",
+							"écriviez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-4",
+						"text": "Si elle arrive en retard, elle va rater le début du film.",
+						"translation": "Ako zakasni, propustit će početak filma.",
+						"focus": "arrive",
+						"distractors": [
+							"arrivera",
+							"arriverait",
+							"arrivée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-5",
+						"text": "S'ils ont faim, ils peuvent manger avant nous.",
+						"translation": "Ako su gladni, mogu jesti prije nas.",
+						"focus": "S'ils",
+						"distractors": [
+							"Si ils",
+							"Si'ls",
+							"Ce ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-6",
+						"text": "Si on part maintenant, on arrivera avant midi.",
+						"translation": "Ako krenemo sada, stići ćemo prije podneva.",
+						"focus": "part",
+						"distractors": [
+							"partira",
+							"partait",
+							"partirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-7",
+						"text": "Je t'appelle si j'ai un problème.",
+						"translation": "Nazvat ću te ako budem imao problema.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"comme si",
+							"s'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-8",
+						"text": "Si tu finis tes devoirs, tu pourras jouer.",
+						"translation": "Ako završiš zadaću, moći ćeš se igrati.",
+						"focus": "pourras",
+						"distractors": [
+							"pourriez",
+							"pouvras",
+							"pourra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"vouloir",
+					"pleuvoir",
+					"pouvoir"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Ne... que: samo",
+			"lesson": {
+				"id": "a2-ne-que",
+				"level": "a2",
+				"title": "Ne... que: kako reći samo",
+				"summary": "Ne... que znači samo: Je n'ai que dix euros. To nije prava niječnica: ne stoji ispred glagola, que neposredno ispred riječi koju ograničava, a članovi ostaju kakvi jesu (Je ne bois que de l'eau). Ne... pas que znači ne samo.",
+				"pattern": [
+					"ne + glagol + que + ono što se ograničava: Je n'ai que dix euros. (= seulement)",
+					"que stoji neposredno ispred riječi koju ograničava: Il ne travaille que le matin.",
+					"članovi ostaju: Je ne bois que de l'eau. · ne... pas que = ne samo · ne... plus que"
+				],
+				"body": [
+					"Ne... que izgleda kao niječnica, ali znači samo: Je n'ai que dix euros (Imam samo deset eura); Il ne travaille que le matin (Radi samo ujutro). Ne (n') stoji ispred glagola, kao u niječnici, a que neposredno ispred riječi ili izraza koji se ograničava, što može biti prilično daleko od glagola: Je ne l'ai dit qu'à toi (Rekao sam to samo tebi); Nous n'avons visité qu'un musée à Rome. Que ispred samoglasnika postaje qu'.",
+					"Budući da rečenica zapravo nije niječna, članovi ne prelaze u de: Il ne mange que des légumes; Je ne bois que de l'eau. Usporedi Je ne bois pas de vin (prava niječnica, de) i Je ne bois que du vin (samo vino, du ostaje). U passé composéu que obično dolazi iza participa, jer ograničena riječ stoji iza njega: Je n'ai mangé qu'une pomme.",
+					"Ne... que se kombinira s drugim riječima. Ne... plus que znači ostalo je još samo, ne više od: Il ne reste plus que deux places. Ne... pas que znači ne samo: Ce n'est pas qu'une question d'argent. Prilog seulement ima isto značenje i može se koristiti umjesto njega, bez ne: J'ai seulement cinq minutes. U govoru se ne, kao i u drugim niječnicama, često izostavlja (J'ai que dix euros), pa tada sam que iza glagola znači samo; u pisanju piši ne.",
+					"Hrvatsko samo nema niječnice, pa ti je ne ovdje neobičan, a kako si navikao na dvostruku niječnicu (nitko nije, ništa ne), lako dodaš i pas. No je n'ai pas que dix euros znači imam više od deset eura, a ne imam samo deset. Ne miješaj ne sa seulement (je n'ai seulement dix euros je pogrešno) i ne mijenjaj des u de iza que. Shvati ne... que kao samo iz dva dijela i stavi que ondje gdje bi u hrvatskom stajalo samo, ispred riječi koju ograničava: Je n'ai que dix euros (Imam samo deset eura)."
+				],
+				"examples": [
+					{
+						"id": "a2-ne-que-1",
+						"text": "Je n'ai que dix euros sur moi.",
+						"translation": "Kod sebe imam samo deset eura.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"rien",
+							"seulement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-2",
+						"text": "Il ne travaille que le matin.",
+						"translation": "Radi samo ujutro.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"seul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-3",
+						"text": "Je ne bois que de l'eau pendant les repas.",
+						"translation": "Uz obroke pijem samo vodu.",
+						"focus": "de l'eau",
+						"distractors": [
+							"d'eau",
+							"des eau",
+							"du eau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-4",
+						"text": "Nous n'avons visité qu'un musée à Rome.",
+						"translation": "U Rimu smo posjetili samo jedan muzej.",
+						"focus": "qu'un",
+						"distractors": [
+							"que un",
+							"qu'une",
+							"seulement un"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-5",
+						"text": "Il ne reste plus que deux places.",
+						"translation": "Ostala su još samo dva mjesta.",
+						"focus": "plus que",
+						"distractors": [
+							"plus pas",
+							"que plus",
+							"rien que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-6",
+						"text": "Ce n'est pas qu'une question d'argent.",
+						"translation": "Nije to samo pitanje novca.",
+						"focus": "pas qu'une",
+						"distractors": [
+							"que pas une",
+							"pas que une",
+							"qu'une pas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-7",
+						"text": "Je ne l'ai dit qu'à toi.",
+						"translation": "Rekao sam to samo tebi.",
+						"focus": "qu'à",
+						"distractors": [
+							"que à",
+							"à que",
+							"qu'aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-8",
+						"text": "J'ai seulement cinq minutes, désolé.",
+						"translation": "Imam samo pet minuta, oprosti.",
+						"focus": "seulement",
+						"distractors": [
+							"seul",
+							"ne",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"que",
+					"seulement",
+					"rester"
+				]
+			}
+		}
+	]
+}

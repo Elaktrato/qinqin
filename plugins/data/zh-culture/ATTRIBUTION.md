@@ -21,10 +21,11 @@ today). Simplified characters, pinyin with tone marks, explanations in English. 
 
 ## What the pack holds
 
-`course.json` only. The words each unit lists are written forms; each server looks them up in its installed
-dictionary (CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names
-(`hsk3-prefix-lao`, `hsk4-yexu-kongpa`, `hsk3-ba-place-recipient`, `hsk4-verbal-measures`, `hsk3-separable-verbs`,
+`course.json` only. The words each unit lists are written forms; each server looks them up in its installed dictionary
+(CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names (`hsk3-prefix-lao`,
+`hsk4-yexu-kongpa`, `hsk3-ba-place-recipient`, `hsk4-verbal-measures`, `hsk3-separable-verbs`,
 `hsk3-fixed-formats-scope`, `hsk3-bei-passive`, `hsk3-frequency-adverbs`, `hsk4-ge-renhe`,
-`hsk3-comparison-geng-bubi`, `hsk4-particles-deng-zhe-zhi`, `hsk3-fixed-phrases-time-degree`) are those of the
-bundled `zh-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its
-units); edit the generator, not the JSON, when it is at hand.
+`hsk3-comparison-geng-bubi`, `hsk4-particles-deng-zhe-zhi`, `hsk3-fixed-phrases-time-degree`) are those of the bundled
+`zh-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its units); edit
+the generator, not the JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja` and `zh-grammar-ko`, the same lessons explained in German, Croatian, Japanese and Korean, which a German, Croatian, Japanese or Korean interface shows when it is installed.
+This entry was added to the JSON by hand; add it to the generator too.

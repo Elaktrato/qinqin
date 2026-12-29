@@ -1,0 +1,11 @@
+{
+  "of": "ms",
+  "heading": "# Malay grammar explained in German — coverage",
+  "source": "Malay grammar explained in German, for German speakers: the lessons of ms-grammar under the same ids, with the same Malay examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as German-speaking teachers of Malay, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Laute und Schreibung",
+    "a1": "Stufe A1 · Erste Sätze",
+    "a2": "Stufe A2 · Malaiisch im Alltag",
+    "b1": "Stufe B1 · Zusammenhängend sprechen"
+  }
+}

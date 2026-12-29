@@ -1,0 +1,1528 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "第1条件文：If it rains, we will stay at home",
+      "lesson": {
+        "id": "a2-first-conditional",
+        "level": "a2",
+        "title": "第1条件文（first conditional）：If it rains, we'll stay at home",
+        "summary": "未来に実際に起こりうることを話す形です。ifの節は現在形、もう一方の節はwill＋動詞の原形です。ifの節にはwillを使いません。unlessは「～しなければ」という意味です。必ず起こることにはwhen、起こるかもしれないことにはifを使います。",
+        "pattern": [
+          "If＋現在形, will＋原形：If it rains, we'll stay at home.",
+          "will＋原形＋if＋現在形：We'll stay at home if it rains.",
+          "unless＝if not：You won't pass unless you study."
+        ],
+        "body": [
+          "第1条件文は、未来に本当に起こりうることと、その結果を話すときに使います：If it rains tomorrow, we'll stay at home（明日雨が降ったら、家にいます）。文は二つの部分からできています。条件を表すifの節では現在形（present simple）を使います：if it rains、if I see him、if you don't hurry。日本語の「雨が降ったら」には主語がありませんが、英語では必ずitを入れてif it rainsと言います（if rainsは誤り）。結果を表す主節ではwill＋動詞の原形を使い、ふつうは'llと短くします：we'll stay、I'll tell him（彼に伝えます）、you'll miss the bus（バスに乗り遅れます）。否定はwon'tです：If you don't hurry, you won't catch the train（急がないと、電車に間に合いませんよ）。",
+          "いちばん多い間違いは、ifの節にwillを入れることです。条件が未来のことでも、ifの節は現在形です。If I see Tom, I'll tell him（トムに会ったら伝えておきます）が正しく、If I will see Tomとは言いません。日本語の「会ったら」は過去のような形なので、If I saw Tomとしてしまう人もいますが、これも間違いです。反対に、主節にはwillが必要です。日本語では「伝えます」のように今の形で未来のことを言えますが、英語ではI'll tell himと言います。wouldもこの文には入りません。wouldは起こりそうにないことや想像の状況に使う形で、後のレッスンで学びます。",
+          "二つの部分はどちらが先でもかまいません。ifの節が先なら、間にコンマを打ちます：If the shop is closed, I'll go to the supermarket（お店が閉まっていたら、スーパーに行きます）。ifの節が後ろなら、ふつうコンマは打ちません：I'll go to the supermarket if the shop is closed。疑問文も作れます：What will you do if the shop is closed?（お店が閉まっていたら、どうしますか？）",
+          "unlessはif notと同じで、「～しない限り」「～しなければ」という意味です：You won't pass the exam unless you study harder（もっとしっかり勉強しないと、試験に受かりませんよ）。unlessの後ろは肯定の文にします。unless you studyが正しく、unless you don't studyとは言いません。もう一つ注意したいのは、日本語の「～たら」が英語の二つの語にあたることです。起こるかどうか分からないことにはifを使います：If I have time, I'll come（時間があったら行きます）。必ず起こり、いつかだけが決まっていないことにはwhenを使います：When I get home, I'll call you（家に着いたら電話します）。whenの後ろにもwillは使いません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-first-conditional-1",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "明日雨が降ったら、家にいます。",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rained",
+              "rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-2",
+            "text": "If I see Tom, I'll tell him.",
+            "translation": "トムに会ったら伝えておきます。",
+            "focus": "see",
+            "distractors": [
+              "will see",
+              "saw",
+              "sees"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-3",
+            "text": "If you don't hurry, you'll miss the bus.",
+            "translation": "急がないと、バスに乗り遅れますよ。",
+            "focus": "you'll miss",
+            "distractors": [
+              "you would miss",
+              "you missed",
+              "you will missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-4",
+            "text": "You won't pass the exam unless you study harder.",
+            "translation": "もっとしっかり勉強しないと、試験に受かりませんよ。",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-5",
+            "text": "What will you do if the shop is closed?",
+            "translation": "お店が閉まっていたら、どうしますか？",
+            "focus": "is",
+            "distractors": [
+              "will be",
+              "would be",
+              "be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-6",
+            "text": "She'll be really happy if you send her a card.",
+            "translation": "カードを送ってあげたら、彼女はきっとすごく喜びますよ。",
+            "focus": "send",
+            "distractors": [
+              "will send",
+              "sent",
+              "sends"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-7",
+            "text": "I'll call you when I get home.",
+            "translation": "家に着いたら電話します。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "gets"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "unless",
+          "will",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "関係詞節：The man who lives next door",
+      "lesson": {
+        "id": "a2-relative-clauses",
+        "level": "a2",
+        "title": "関係詞節：the man who lives next door, the book I bought",
+        "summary": "制限用法の関係詞節は、どの人や物のことかを示します。人にはwho、物にはwhich、両方にthat、場所にはwhere、持ち主にはwhoseを使います。関係代名詞が目的語なら省略できます（the book I bought）。コンマは打たず、代名詞もくり返しません。",
+        "pattern": [
+          "人＋who / that：the man who lives next door；物＋which / that：the bus that goes to the station",
+          "場所＋where：the café where we met；持ち主＋whose：a friend whose sister is a pilot",
+          "目的語：the book (that) I bought（the book I bought itは誤り）"
+        ],
+        "body": [
+          "関係詞節は、名詞をくわしく説明する節です。このレッスンでは制限用法（defining relative clause）を扱います。どの人、どの物のことかを特定する節で、これがないと文の意味がはっきりしません：The man who lives next door is a doctor（隣に住んでいる男性は医者です）。日本語では「隣に住んでいる男性」のように説明が名詞の前に来て、つなぎの言葉もいりません。英語では説明が名詞の後ろに来て、関係詞でつなぎます。人にはwho、物や動物にはwhichを使い、thatはどちらにも使えて、話し言葉でとてもよく使われます：the bus that goes to the station（駅へ行くバス）。場所には関係副詞のwhereを使います：the café where we first met（私たちが初めて会ったカフェ）。whoseは持ち主を表します：a friend whose sister is a pilot（お姉さんがパイロットをしている友達）。whoseを、who isの短縮形who'sと混同しないでください。",
+          "名詞の後ろにwhatを置いて関係詞節を作るのは、よくある間違いです。whatには「何」のほかに「～すること、～するもの」という意味もあるので、the film what we sawと言いたくなりますが、これは誤りです。正しくはthe film that we saw、またはthe film which we sawです。whatは前の名詞（先行詞）を自分の中に含む関係代名詞なので、前に名詞がないときだけ使い、そのときは「～すること、～するもの」という意味になります：What you said is true（あなたが言ったことは本当です）。",
+          "関係代名詞が関係詞節の主語なら、省略できません：Do you know anyone who speaks Japanese?（日本語を話す人を誰か知っていますか？）関係代名詞が目的語で、後ろにIやweなど別の主語が続くときは省略でき、イギリス人は会話でよく省略します：the book I bought yesterday（私が昨日買った本）、the film we saw（私たちが見た映画）。日本語の「私が買った本」と同じく、名詞と説明の間に何も入らない形です。大切なのは、関係代名詞がすでに目的語の役目をしているので、itやhimでもう一度くり返してはいけないことです。the man who I metが正しく、the man who I met himとは言いません。the film we sawが正しく、the film we saw itとは言いません。",
+          "制限用法の関係詞節の前には、コンマを打ちません：The woman who lives upstairs is a nurse（上の階に住んでいる女性は看護師です）。英語でコンマを打つと、その節は付け足しの情報という意味になり、そのときはthatが使えなくなります。この種類の文では、コンマは打たないと覚えてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-relative-clauses-1",
+            "text": "The man who lives next door is a doctor.",
+            "translation": "隣に住んでいる男性は医者です。",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what",
+              "whose"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-2",
+            "text": "Is this the bus that goes to the station?",
+            "translation": "これは駅へ行くバスですか？",
+            "focus": "that",
+            "distractors": [
+              "what",
+              "who",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-3",
+            "text": "That's the café where we first met.",
+            "translation": "あれが、私たちが初めて会ったカフェです。",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "who",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-4",
+            "text": "I've got a friend whose sister is a pilot.",
+            "translation": "お姉さんがパイロットをしている友達がいます。",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "which"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-5",
+            "text": "The film we saw last night was brilliant.",
+            "translation": "昨夜見た映画は最高でした。",
+            "focus": "we saw",
+            "distractors": [
+              "we saw it",
+              "what we saw",
+              "which we saw it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-6",
+            "text": "Do you know anyone who speaks Japanese?",
+            "translation": "日本語を話す人を誰か知っていますか？",
+            "focus": "who speaks",
+            "distractors": [
+              "speaks",
+              "who speak",
+              "which speaks"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-7",
+            "text": "Here's the key which opens the back door.",
+            "translation": "これが裏口のドアを開ける鍵です。",
+            "focus": "which",
+            "distractors": [
+              "who",
+              "where",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "that",
+          "where",
+          "whose"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "used to：I used to play football",
+      "lesson": {
+        "id": "a2-used-to",
+        "level": "a2",
+        "title": "used to：I used to play football（以前は～していた）",
+        "summary": "used to＋原形は、過去の習慣や状態で、今はもう違うことを表します：I used to smoke。疑問文と否定文はdidで作ります：Did you use to...? I didn't use to... 現在の習慣にused toは使えず、現在形を使い、よくusuallyを添えます。",
+        "pattern": [
+          "used to＋原形：I used to smoke. There used to be a cinema here.",
+          "疑問文と否定文：Did you use to live here? We didn't use to have a car.",
+          "現在：I usually get up at seven（I use toは誤り）"
+        ],
+        "body": [
+          "used to＋動詞の原形は、以前は習慣的にそうだったけれど、今はもう違う、ということを表します：I used to smoke, but I stopped five years ago（以前はたばこを吸っていましたが、5年前にやめました）。日本語では「以前は」「昔は」と「～していた」を組み合わせて言いますが、英語ではused toだけでその意味になります。くり返した行動にも（I used to play football、昔はサッカーをしていました。イギリス英語のfootballはサッカーのことです）、状態にも（She used to be very shy、彼女は以前はとても内気でした）使えます。thereと一緒にも使えます：There used to be a cinema in our street（以前はうちの通りに映画館がありました）。発音は/ˈjuːs tə/で、sは濁りません。動詞useのようなzの音ではないので、カタカナの「ユーズド」で覚えないようにしましょう。",
+          "疑問文と否定文はdidを使って作ります。didがすでに過去を表しているので、その後ろはdのないuseになります：Did you use to live in Manchester?（以前マンチェスターに住んでいたのですか？）、We didn't use to have a car（以前は車を持っていませんでした）。Did you used toと書かれているのもよく見かけますが、授業やきちんとした英語ではuseが正しい形です。これらの文はすべて、過去形（past simple）でも言えます：I played football when I was young（若い頃サッカーをしていました）。used toは、もう終わった習慣だということをより強く表すだけです。",
+          "used toは過去にしかありません。現在の習慣には現在形を使い、よくusually（ふつうは、たいてい）を添えます：These days I usually get up at seven（最近はたいてい7時に起きます）。I use to get up at sevenは誤りです。また、used toをbe used to＋-ing（～に慣れている：I'm used to getting up early）と混同しないでください。これは別の構文で、後のレッスンで学びます。ですから、I was used to smokeは二重に間違っています。"
+        ],
+        "examples": [
+          {
+            "id": "a2-used-to-1",
+            "text": "I used to smoke, but I stopped five years ago.",
+            "translation": "以前はたばこを吸っていましたが、5年前にやめました。",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "was used to",
+              "usually"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-2",
+            "text": "Did you use to live in Manchester?",
+            "translation": "以前マンチェスターに住んでいたのですか？",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "using",
+              "uses"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-3",
+            "text": "We didn't use to have a car.",
+            "translation": "以前は車を持っていませんでした。",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "uses",
+              "using"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-4",
+            "text": "There used to be a cinema in our street.",
+            "translation": "以前はうちの通りに映画館がありました。",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "used to being"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-5",
+            "text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+            "translation": "子どもの頃、毎年夏は祖父母の農場で過ごしていました。",
+            "focus": "used to spend",
+            "distractors": [
+              "use to spend",
+              "was used to spend",
+              "used to spending"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-6",
+            "text": "These days I usually get up at seven.",
+            "translation": "最近はたいてい7時に起きます。",
+            "focus": "usually",
+            "distractors": [
+              "use to",
+              "used to",
+              "am used to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-7",
+            "text": "She used to be very shy, but now she loves parties.",
+            "translation": "彼女は以前はとても内気でしたが、今はパーティーが大好きです。",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "is used to be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "use",
+          "usually",
+          "smoke"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "句動詞：get up, turn on",
+      "lesson": {
+        "id": "a2-phrasal-verbs",
+        "level": "a2",
+        "title": "句動詞（phrasal verbs）：get up, turn on, look after",
+        "summary": "句動詞は、動詞にup、on、offなどの小さな語（不変化詞）がついて新しい意味になったものです：get up、look for、give up。目的語が名詞なら不変化詞の前にも後ろにも置けますが、代名詞は必ず間に入れます：turn it on。分けられないものもあります：look after the children。",
+        "pattern": [
+          "動詞＋不変化詞：get up, give up, find out, look for, look after",
+          "分けられる：turn the light on / turn on the light、ただし代名詞はturn it onだけ",
+          "分けられない：look after the children, look for them"
+        ],
+        "body": [
+          "句動詞は、動詞とup、down、on、off、out、forなどの小さな語（不変化詞。学校文法の副詞や前置詞にあたります）が組み合わさったものです。合わさると、一つひとつの語からは想像できない意味になることがよくあります：give up（あきらめる、やめる）、find out（調べて知る）、look after（世話をする）、pick up（迎えに行く）。句動詞はイギリスの日常英語のいたるところで使われ、硬い一語の動詞よりずっとよく耳にします：He gave up smoking（彼はたばこをやめました）、Can you find out when the train leaves?（電車が何時に出るか、調べてもらえますか？）。単語として、必ず例文と一緒に覚えましょう。カタカナ語の「ギブアップ」のように、なじみのあるものもあります。ほかにもget up（起きる）、turn on（つける）、put on（着る、身につける）、take off（脱ぐ）などがあります。",
+          "目的語をとる句動詞の多くは、分けることができます。目的語が名詞なら、不変化詞の前にも後ろにも置けます。Turn the light onとturn on the light（電気をつけて）はどちらも正しく、Take your shoes offとTake off your shoes（靴を脱いで）も同じです。ところが、目的語がit、them、him、youなどの代名詞なら、必ず動詞と不変化詞の間に入れます。Turn it onが正しく、turn on itとは言いません。Put it on（それを着て）が正しく、put on itとは言いません。I'll pick you up（迎えに行くね）が正しく、I'll pick up youとは言いません。これが句動詞でいちばん多い間違いです。また、日本語では「つけて」のように目的語を言わないことが多いですが、英語ではitを省かずにTurn it onと言います。",
+          "分けられない句動詞もあります。その場合、目的語は代名詞でも必ず不変化詞の後ろに来ます。look after（～の世話をする）やlook for（～を探す）がそうです：My grandmother looks after the children（祖母が子どもたちの面倒を見ています）、I'm looking for my glasses（眼鏡を探しています）、Can you help me look for them?（探すのを手伝ってくれる？）。ここでの不変化詞は、実は前置詞です。分けられるかどうかは辞書で確かめましょう。for、after、intoがつくものは、ほとんどが分けられません。目的語をとらないことが多い句動詞もあります：get up（起きる）、wake up（目を覚ます）、go out（出かける）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-phrasal-verbs-1",
+            "text": "The TV is too loud. Can you turn it down?",
+            "translation": "テレビの音が大きすぎるよ。小さくしてくれる？",
+            "focus": "turn it down",
+            "distractors": [
+              "turn down it",
+              "it turn down",
+              "turn it under"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-2",
+            "text": "I've lost my glasses. Can you help me look for them?",
+            "translation": "眼鏡をなくしちゃった。探すのを手伝ってくれる？",
+            "focus": "for",
+            "distractors": [
+              "up",
+              "out",
+              "on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-3",
+            "text": "Here's your coat. Put it on, it's freezing outside.",
+            "translation": "はい、コート。着てね、外はすごく寒いから。",
+            "focus": "Put it on",
+            "distractors": [
+              "Put on it",
+              "Puts it on",
+              "On put it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-4",
+            "text": "My grandmother looks after the children on Fridays.",
+            "translation": "金曜日は祖母が子どもたちの面倒を見てくれます。",
+            "focus": "looks after the children",
+            "distractors": [
+              "looks the children after",
+              "looks after of the children"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-5",
+            "text": "He gave up smoking last year.",
+            "translation": "彼は去年たばこをやめました。",
+            "focus": "gave up",
+            "distractors": [
+              "gave off",
+              "gave out",
+              "gave in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-6",
+            "text": "Can you find out when the next train leaves?",
+            "translation": "次の電車が何時に出るか、調べてもらえますか？",
+            "focus": "find out",
+            "distractors": [
+              "find up",
+              "found out",
+              "find off"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-7",
+            "text": "I'll pick you up at the station at eight.",
+            "translation": "8時に駅まで迎えに行くね。",
+            "focus": "pick you up",
+            "distractors": [
+              "pick up you",
+              "you pick up",
+              "pick you on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-8",
+            "text": "Take your shoes off before you come in, please.",
+            "translation": "入る前に靴を脱いでください。",
+            "focus": "off",
+            "distractors": [
+              "of",
+              "out",
+              "down"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "get",
+          "turn",
+          "put",
+          "look",
+          "give",
+          "find",
+          "pick",
+          "take"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "移動の前置詞：into, out of, across",
+      "lesson": {
+        "id": "a2-prepositions-movement",
+        "level": "a2",
+        "title": "移動を表す前置詞：into, out of, across, through, past",
+        "summary": "移動の前置詞は方向を表します：to、into、out of、onto、across、through、along、past、up、down、over、towards。go homeとcome homeにはtoをつけません。都市や国にはarrive in、建物や場所にはarrive atを使い、arrive toとは言いません。",
+        "pattern": [
+          "to（～へ）、into（～の中へ）、out of（～の中から外へ）、onto（～の上へ）",
+          "across（～を横切って）、through（～を通り抜けて）、along（～に沿って）、past（～を通り過ぎて）、towards（～のほうへ）",
+          "go home（toなし）；arrive in London, arrive at the hotel；get on / off the bus, get in / out of the car"
+        ],
+        "body": [
+          "移動の前置詞は、どこへ、またはどの道を通って動くかを表します。toは「～へ」です：go to school（学校へ行く）、fly to Spain（飛行機でスペインへ行く）。intoは「～の中へ」です：He jumped into the pool（彼はプールに飛び込みました）。out ofはその反対で「～の中から外へ」です：She took her phone out of her bag（彼女はかばんから携帯を取り出しました）。ontoは「～の上へ」です：The cat jumped onto the sofa（猫がソファに飛び乗りました）。acrossは「こちら側から向こう側へ、～を横切って」です：walk across the bridge（橋を歩いて渡る）。throughは「～を通り抜けて」です：The train goes through a tunnel（電車がトンネルを通り抜けます）。alongは「～に沿って」です：walk along the river（川沿いを歩く）。pastは「～のそばを通り過ぎて」です：go past the church（教会の前を通り過ぎる）。passの過去形passedと書き間違えないようにしましょう。そのほかにup（上へ）、down（下へ）、over（～を越えて）、towards（～のほうへ）があります。",
+          "日本語では、方向を「飛び込む」「取り出す」「渡る」「通り過ぎる」のように動詞で表すことが多く、助詞の「に」は場所にも方向にも使われます。英語では、jumpやwalk、goのような簡単な動詞に前置詞をつけて方向を表します。場所にはinとon、移動にはintoとontoを使います。ただし、get、put、jumpなどの動詞の後では、日常会話で移動にもinやonを使います：get in the car（車に乗る）、put it in the fridge（冷蔵庫に入れて）。homeは特別で、go、come、getの後ではhomeに前置詞をつけません：I'm going home（家に帰ります）、What time did you get home?（何時に家に帰ったの？）。日本語の「家に帰る」の「に」につられて、I'm going to homeと言わないでください。方向を表すのにat homeを使うのも誤りです。at homeは「家で、家にいて」という、いる場所を表す言い方です。",
+          "arrive（着く）には、go toのように方向を考えたくなっても、toは使いません。日本語の「～に着く」につられてarrive toとしやすいので注意しましょう。都市や国にはarrive inを使います：What time did you arrive in London?（何時にロンドンに着いたのですか？）建物、駅、空港などの場所にはarrive atを使います：We arrived at the hotel just before midnight（私たちは夜中の12時少し前にホテルに着きました）。乗り物によって使い分けます。中で立ったり歩いたりできるもの（バス、電車、飛行機、船）と、上にまたがって乗るもの（自転車）には、get onとget off（乗る、降りる）を使います：Get off the bus at the next stop（次の停留所でバスを降りてください）。車やタクシーは中に座るだけなので、get inとget out ofを使います：Get in the car, we're late!（車に乗って、遅れてるよ！）"
+        ],
+        "examples": [
+          {
+            "id": "a2-prepositions-movement-1",
+            "text": "He jumped into the pool.",
+            "translation": "彼はプールに飛び込みました。",
+            "focus": "into",
+            "distractors": [
+              "onto",
+              "to",
+              "in to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-2",
+            "text": "She took her phone out of her bag.",
+            "translation": "彼女はかばんから携帯を取り出しました。",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "off",
+              "from out"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-3",
+            "text": "I'm tired. I'm going home.",
+            "translation": "疲れました。家に帰ります。",
+            "focus": "going home",
+            "distractors": [
+              "going to home",
+              "going at home",
+              "going in home"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-4",
+            "text": "What time did you arrive in London?",
+            "translation": "何時にロンドンに着いたのですか？",
+            "focus": "in",
+            "distractors": [
+              "to",
+              "on",
+              "onto"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-5",
+            "text": "We arrived at the hotel just before midnight.",
+            "translation": "私たちは夜中の12時少し前にホテルに着きました。",
+            "focus": "at",
+            "distractors": [
+              "to",
+              "on",
+              "into"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-6",
+            "text": "Get off the bus at the next stop.",
+            "translation": "次の停留所でバスを降りてください。",
+            "focus": "off",
+            "distractors": [
+              "out",
+              "down",
+              "away"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-7",
+            "text": "Get in the car, we're late!",
+            "translation": "車に乗って、遅れてるよ！",
+            "focus": "in",
+            "distractors": [
+              "on",
+              "onto",
+              "up"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-8",
+            "text": "Walk across the bridge and go past the church.",
+            "translation": "橋を渡って、教会の前を通り過ぎてください。",
+            "focus": "past",
+            "distractors": [
+              "passed",
+              "pass",
+              "over"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "into",
+          "across",
+          "through",
+          "along",
+          "past",
+          "arrive",
+          "home"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "all, every, eachとboth",
+      "lesson": {
+        "id": "a2-all-every-each",
+        "level": "a2",
+        "title": "all, every, eachとboth：すべての、どの～も、それぞれ、両方",
+        "summary": "everyは単数（every day、every child）、allは複数か不可算名詞（all children、all day＝一日中）と使います。eachは一人ひとり、一つひとつを強調します（each of them）。bothは「両方、二人とも」です。allとbothはbe動詞の後、一般動詞の前に置きます：They are all here、We both like jazz。",
+        "pattern": [
+          "every / each＋単数：every child, each room has；all＋複数：all the shops are",
+          "each of / both of / all of＋the, my, them：each of the students, both of them",
+          "位置：They are all here. We both like jazz."
+        ],
+        "body": [
+          "everyとallは、どちらも「すべての、どの～も」という意味ですが、一緒に使う形が違います。everyは単数の名詞と単数の動詞と一緒に使います（「2週間ごと」を表すevery two weeksのように、数があるときだけ複数が続きます）：Every child in the class has got a tablet（クラスのどの子もタブレットを持っています）。日本語には単数と複数の区別がないので、「すべての子ども」をevery childrenとしてしまいがちですが、everyの後は必ず単数で、動詞もhasになります。allは複数の名詞か不可算名詞と使います：All the shops are closed on Sunday（日曜日はすべての店が閉まっています）。every childrenやall childという形はありません。時を表す言い方に注意しましょう。every dayは「毎日」、all dayは「一日中」です：Yesterday I was in bed all day with a cold（昨日は風邪で一日中寝ていました）。同じようにall morning（午前中ずっと）、all week（一週間ずっと）と言います。",
+          "each（それぞれの）はeveryに似ていますが、グループの一人ひとり、一つひとつを強調し、小さなグループによく使います：Each room has its own bathroom（それぞれの部屋に専用のバスルームがあります）。eachも単数と使います。the、my、theseや代名詞の前ではofが必要です：each of the students（生徒一人ひとり）、each of them（一人ひとり、それぞれ）。everyはこの形にはなりません。every of themは誤りで、every one of themか、単にeach of themと言います。",
+          "bothは「両方、二人とも」という意味で、いつもちょうど二つ（二人）を指します：I've got two sisters, and both of them live in Leeds（私には姉妹が二人いて、二人ともリーズに住んでいます）。both ofはthem、us、the、myの前に置きますが、theとmyの前ではofを省くこともできます：both my sisters。三つ以上ならallを使います。allとbothは主語の後に置くこともできます。そのときはbe動詞や助動詞の後、一般動詞の前に来ます：They are all here（彼らはみんな来ています）、We both like jazz（私たちは二人ともジャズが好きです）。We like both jazzのようにbothを動詞の後ろに置くのはよくある間違いで、英語ではbothはlikeの前に来ます。"
+        ],
+        "examples": [
+          {
+            "id": "a2-all-every-each-1",
+            "text": "Every child in the class has got a tablet.",
+            "translation": "クラスのどの子もタブレットを持っています。",
+            "focus": "Every child",
+            "distractors": [
+              "All child",
+              "Every children",
+              "All the child"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-2",
+            "text": "All the shops are closed on Sunday.",
+            "translation": "日曜日はすべての店が閉まっています。",
+            "focus": "All",
+            "distractors": [
+              "Every",
+              "Each"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-3",
+            "text": "Yesterday I was in bed all day with a cold.",
+            "translation": "昨日は風邪で一日中寝ていました。",
+            "focus": "all day",
+            "distractors": [
+              "every day",
+              "all the days",
+              "whole day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-4",
+            "text": "The teacher spoke to each of the students.",
+            "translation": "先生は生徒一人ひとりと話しました。",
+            "focus": "each of",
+            "distractors": [
+              "every of",
+              "each",
+              "every"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-5",
+            "text": "We both like jazz.",
+            "translation": "私たちは二人ともジャズが好きです。",
+            "focus": "We both like",
+            "distractors": [
+              "Both we like",
+              "We like both"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-6",
+            "text": "They are all here now, so we can start.",
+            "translation": "もうみんな来ているので、始められます。",
+            "focus": "all",
+            "distractors": [
+              "every",
+              "each of",
+              "whole"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-7",
+            "text": "I've got two sisters, and both of them live in Leeds.",
+            "translation": "私には姉妹が二人いて、二人ともリーズに住んでいます。",
+            "focus": "both of them",
+            "distractors": [
+              "both them",
+              "all of them",
+              "them both of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-8",
+            "text": "Each room has its own bathroom.",
+            "translation": "それぞれの部屋に専用のバスルームがあります。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "all",
+          "every",
+          "each",
+          "both"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "時を表す節：before, after, when, until, while",
+      "lesson": {
+        "id": "a2-time-clauses",
+        "level": "a2",
+        "title": "時を表す節：before, after, when, until, while, as soon as",
+        "summary": "before、after、when、while、until、as soon asの後では、未来のことでもwillを使わず、現在形を使います：after I finish。untilは「～まで（ずっと）」、byは「～までに」です。duringは名詞と、whileは文（主語＋動詞）と使います。",
+        "pattern": [
+          "when / before / after / until / as soon as＋現在形、主節にwill",
+          "until five（5時までずっと）/ by five（遅くとも5時までに）",
+          "during＋名詞：during the film；while＋文：while you were out"
+        ],
+        "body": [
+          "時を表す節は、before（～する前に）、after（～した後で）、when（～するとき、～したら）、while（～している間）、untilまたはtill（～するまで）、as soon as（～したらすぐに）で始まります。未来のことを話すときも、この節ではwillを使わずに現在形を使います。ifの後と同じです：I'll call you as soon as I get to the airport（空港に着いたらすぐ電話します）、After we finish dinner, we'll watch a film（夕食が済んだら映画を見ます）、Brush your teeth before you go to bed（寝る前に歯を磨きなさい）。日本語では「食べ終わった後で」「着いたら」のように過去のような形を使うので、after we finishedとしやすいですが、未来の話なら現在形です。willは主節だけに使います。ifと同じく、時を表す節は前にも後ろにも置けて、前に置くときはコンマを打ちます。",
+          "untilとbyの違いは、日本語の「まで」と「までに」の違いにあたります。until（またはtill）は、ある時点までずっと続くことを表します：I'll be here until five（5時までここにいます）、Wait here until I come back（私が戻るまでここで待っていて）。byは「遅くとも～までに」という意味です：Please send me the report by Friday（金曜日までに報告書を送ってください）。「までに」と言える場面ならbyが正しく、Send it until Fridayは間違いです。",
+          "duringとwhileは、どちらも「～の間」という意味ですが、duringは前置詞で、名詞と一緒に使います：I fell asleep during the film（映画の途中で寝てしまいました）。whileは接続詞で、主語と動詞のある文をつなぎます：Somebody called while you were out（あなたが出かけている間に、誰かから電話がありました）。ですから、while the filmやduring you were outは誤りです。「映画の間」のように「名詞＋の間」ならduring、「出かけている間」のように文が来るならwhileと覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a2-time-clauses-1",
+            "text": "I'll call you as soon as I get to the airport.",
+            "translation": "空港に着いたらすぐ電話します。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "am getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-2",
+            "text": "Wait here until I come back.",
+            "translation": "私が戻るまでここで待っていて。",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "during",
+              "while"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-3",
+            "text": "Please send me the report by Friday.",
+            "translation": "金曜日までに報告書を送ってください。",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "during"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-4",
+            "text": "I fell asleep during the film.",
+            "translation": "映画の途中で寝てしまいました。",
+            "focus": "during",
+            "distractors": [
+              "while",
+              "for",
+              "when"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-5",
+            "text": "Somebody called while you were out.",
+            "translation": "あなたが出かけている間に、誰かから電話がありましたよ。",
+            "focus": "while",
+            "distractors": [
+              "during",
+              "until",
+              "by"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-6",
+            "text": "Brush your teeth before you go to bed.",
+            "translation": "寝る前に歯を磨きなさい。",
+            "focus": "go",
+            "distractors": [
+              "will go",
+              "went",
+              "goes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-7",
+            "text": "After we finish dinner, we'll watch a film.",
+            "translation": "夕食が済んだら、映画を見ます。",
+            "focus": "finish",
+            "distractors": [
+              "will finish",
+              "finished",
+              "finishes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "before",
+          "after",
+          "until",
+          "while",
+          "during",
+          "soon"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "a few, a little, few, littleの違い",
+      "lesson": {
+        "id": "a2-few-little",
+        "level": "a2",
+        "title": "a few, a little, few, little：少しある、ほとんどない",
+        "summary": "a fewは複数の名詞、a littleは不可算名詞と使い、どちらも「少しある」という前向きな意味です。aのないfewとlittleは「ほとんどない、足りない」という否定的な意味になります。会話ではa bit ofもよく使います。quite a fewは「かなり多くの」です。",
+        "pattern": [
+          "a few＋複数（いくつか）：a few questions；a little＋不可算名詞（少し）：a little milk",
+          "aのないfew / little＝ほとんどない：very few people, very little time",
+          "a bit of＋不可算名詞（話し言葉）：a bit of Spanish；quite a few＝かなり多くの"
+        ],
+        "body": [
+          "fewとlittleは、どちらも少ない数や量を表します。fewは数えられる名詞（可算名詞）の複数形と、littleは数えられない名詞（不可算名詞）と一緒に使います：a few questions（いくつかの質問）、a few minutes（数分）、一方でa little milk（少しのミルク）、a little time（少しの時間）。manyとmuchの区別と同じです。日本語ではどちらも「少し」と言えるので、名詞が数えられるかどうかを考えて選びましょう。「いくつか」「何人か」「数～」と言えるならa few、量が「少し」ならa littleです。",
+          "小さな冠詞aが意味を変えます。a fewとa littleは前向きな表現で、多くはないけれど、あるにはあるという意味です：Don't worry, we've still got a few minutes（大丈夫、まだ数分あります）。aのないfewとlittleは否定的で、「ほとんどない、足りない」という意味です。日本語の「少ししかない」に近い感じです：Very few people came to the party（パーティーにはほんの数人しか来ませんでした）、We've got very little time, so let's hurry（時間がほとんどないので、急ぎましょう）。日本語には冠詞がないのでaを落としがちですが、ここではaのあるなしで文の感じが逆になります。fewやlittleだけだと少し硬く聞こえるので、会話ではたいていveryをつけるか、not manyやnot muchと言います。",
+          "話し言葉では、イギリス人はa littleの代わりにa bit ofをとてもよく使います：I speak a bit of Spanish（スペイン語を少し話します）、Can I have a bit of cake?（ケーキを少しもらってもいい？）。このofは必要で、a bit Spanishは誤りです。quite a fewは、見た目とは違って「かなり多くの」という意味です：There are quite a few good restaurants near here（この近くにはいいレストランがかなりたくさんあります）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-few-little-1",
+            "text": "Can I ask you a few questions?",
+            "translation": "いくつか質問してもいいですか？",
+            "focus": "a few",
+            "distractors": [
+              "a little",
+              "few",
+              "a bit"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-2",
+            "text": "Would you like a little milk in your tea?",
+            "translation": "紅茶にミルクを少し入れますか？",
+            "focus": "a little",
+            "distractors": [
+              "a few",
+              "little",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-3",
+            "text": "Very few people came to the party.",
+            "translation": "パーティーにはほんの数人しか来ませんでした。",
+            "focus": "few",
+            "distractors": [
+              "little",
+              "a few",
+              "less"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-4",
+            "text": "We've got very little time, so let's hurry.",
+            "translation": "時間がほとんどないので、急ぎましょう。",
+            "focus": "little",
+            "distractors": [
+              "few",
+              "a little",
+              "less"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-5",
+            "text": "I speak a bit of Spanish.",
+            "translation": "スペイン語を少し話します。",
+            "focus": "a bit of",
+            "distractors": [
+              "a bit",
+              "a few",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-6",
+            "text": "There are quite a few good restaurants near here.",
+            "translation": "この近くにはいいレストランがかなりたくさんあります。",
+            "focus": "quite a few",
+            "distractors": [
+              "quite a little",
+              "quite few",
+              "quite little"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-7",
+            "text": "Don't worry, we've still got a few minutes before the train leaves.",
+            "translation": "大丈夫、電車が出るまでまだ数分あります。",
+            "focus": "a few",
+            "distractors": [
+              "few",
+              "a little",
+              "little"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "few",
+          "little",
+          "bit",
+          "quite"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "代名詞one：the red one, the new ones",
+      "lesson": {
+        "id": "a2-one-ones",
+        "level": "a2",
+        "title": "oneとones：the red one, the brown ones",
+        "summary": "oneとonesは、可算名詞をくり返さないために使います。特に形容詞の後や、this、that、whichの後で使います：I prefer the brown ones。不可算名詞にはoneを使いません：I like white wine more than red。",
+        "pattern": [
+          "the / a＋形容詞＋one（単数）/ ones（複数）：a new one, the brown ones",
+          "this one, that one, which one：Which one is yours?",
+          "不可算名詞にはoneなし：white wine or red（red oneは誤り）"
+        ],
+        "body": [
+          "日本語では「黒い靴は好きじゃない。茶色いのがいい」のように、「の」を使えば名詞をくり返さずに言えます。英語でこの「の」にあたるのが、one（単数）とones（複数）です。英語の可算名詞では、the、a、thisなどの後に形容詞だけを置くことはふつうできません。そこで名詞の代わりにoneかonesを入れます：I don't like the black shoes. I prefer the brown ones（黒い靴は好きじゃありません。茶色いのがいいです）。My old phone was slow, so I bought a new one（前の携帯は遅かったので、新しいのを買いました）。「新しいの」はa new oneで、a newだけでは言えません。oneを忘れるのがよくある間違いです。",
+          "oneはthis、that、whichの後にも使います：Do you want this cake or that one?（このケーキにする？それともあっちの？）、There are three bags here. Which one is yours?（ここにかばんが三つあります。どれがあなたのですか？）複数ではtheseやthoseの後のonesはふつう省きますが、which onesはよく使います。aの後のoneは形容詞と一緒に使います（a clean one、きれいなの）。形容詞がなければ、aをつけずにoneだけで言います：Have you got a pen? Yes, I've got one（ペン持ってる？うん、持ってるよ）。",
+          "oneが代わりになるのは可算名詞だけです。wine、milk、bread、musicのような不可算名詞では、形容詞だけを残します：I like white wine more than red（赤ワインより白ワインのほうが好きです）。ワインは数えないので、red oneは誤りです。形容詞のない数の後にも、ふつうoneはつけません：I've got two（二つ持っています）。my oneの代わりには、ふつうmineと言います：It's mine（それは私のです）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-one-ones-1",
+            "text": "I don't like the black shoes. I prefer the brown ones.",
+            "translation": "黒い靴は好きじゃありません。茶色いのがいいです。",
+            "focus": "brown ones",
+            "distractors": [
+              "brown",
+              "brown one",
+              "brown them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-2",
+            "text": "These cups are dirty. Can you get me a clean one?",
+            "translation": "このカップ、どれも汚れているよ。きれいなのを取ってくれる？",
+            "focus": "a clean one",
+            "distractors": [
+              "a clean",
+              "clean one",
+              "a clean it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-3",
+            "text": "There are three bags here. Which one is yours?",
+            "translation": "ここにかばんが三つあります。どれがあなたのですか？",
+            "focus": "one",
+            "distractors": [
+              "ones",
+              "it",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-4",
+            "text": "I like white wine more than red.",
+            "translation": "赤ワインより白ワインのほうが好きです。",
+            "focus": "than red",
+            "distractors": [
+              "than red one",
+              "than red ones"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-5",
+            "text": "My old phone was slow, so I bought a new one.",
+            "translation": "前の携帯は遅かったので、新しいのを買いました。",
+            "focus": "a new one",
+            "distractors": [
+              "a new",
+              "new one",
+              "a new ones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-6",
+            "text": "Do you want this cake or that one?",
+            "translation": "このケーキにする？それともあっちの？",
+            "focus": "that one",
+            "distractors": [
+              "that ones",
+              "those one",
+              "that it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-7",
+            "text": "These apples are nice, but the green ones are sweeter.",
+            "translation": "このりんごはおいしいけれど、緑のほうが甘いです。",
+            "focus": "green ones",
+            "distractors": [
+              "green",
+              "green one",
+              "green apple"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "one"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "boredかboringか？",
+      "lesson": {
+        "id": "a2-adjectives-ed-ing",
+        "level": "a2",
+        "title": "-edと-ingの形容詞：boredかboringか？",
+        "summary": "-edの形容詞は人がどう感じているか（I'm bored、退屈しています）、-ingの形容詞はその気持ちを引き起こすもの（The film is boring、その映画は退屈です）を表します。形容詞をいくつか並べるときは、意見、大きさ、新旧、色、材料の順です。",
+        "pattern": [
+          "-ed：人がどう感じているか：bored, interested, tired, excited, surprised",
+          "-ing：その気持ちを引き起こすもの：boring, interesting, tiring, exciting, surprising",
+          "順番は意見、大きさ、新旧、色、材料：a nice little old wooden box"
+        ],
+        "body": [
+          "気持ちを表す動詞の多くには、二つの形容詞があります。-edで終わる形容詞は、人がどう感じているかを表します：I'm bored（退屈しています）、We were very surprised（私たちはとても驚きました）、The kids are so excited（子どもたちはすごくわくわくしています）。-ingで終わる形容詞は、その気持ちを引き起こす物や人を表します：The film was boring（その映画は退屈でした）、It was a long, tiring journey（長くて疲れる旅でした）。ほかにもinterestedとinteresting（興味がある、おもしろい）、tiredとtiring（疲れている、疲れさせる）、excitedとexciting（わくわくしている、わくわくさせる）などの組があります。",
+          "日本語では「私は退屈だ」と「この映画は退屈だ」のように、同じ言葉で気持ちと物の性質の両方を言えます。そのため、I'm boredのつもりでI'm boringと言ってしまいがちです。しかしI'm boringは「私はつまらない人間です」という意味になり、自分のことをそう言いたい人はいないでしょう。同じように、Are you interested in history?（歴史に興味がありますか？）が正しく、Are you interesting in historyとは言いません。覚え方：人の気持ちには-edを使います。人について-ingを使うと、その人が周りの人にどう感じさせるかを表します。",
+          "名詞の前に形容詞をいくつか並べるとき、英語では順番が決まっています。まず意見（nice、beautiful、lovely）、次に大きさ（big、little）、新旧（old、new）、色（red、black）、材料（wooden、glass）の順です：a nice little old wooden box（すてきな小さい古い木の箱）、He bought a beautiful old wooden table（彼はきれいな古い木のテーブルを買いました）。英語を母語とする人はこれを意識せずに並べますが、順番が違うとすぐに不自然に聞こえます。日常会話で形容詞を二つか三つより多く並べることは、あまりありません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adjectives-ed-ing-1",
+            "text": "The film was so boring that I fell asleep.",
+            "translation": "その映画はとても退屈だったので、寝てしまいました。",
+            "focus": "boring",
+            "distractors": [
+              "bored",
+              "boredom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-2",
+            "text": "I'm so bored. Shall we go for a walk?",
+            "translation": "すごく退屈。散歩に行かない？",
+            "focus": "bored",
+            "distractors": [
+              "boring",
+              "boredom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-3",
+            "text": "Are you interested in history?",
+            "translation": "歴史に興味がありますか？",
+            "focus": "interested",
+            "distractors": [
+              "interesting",
+              "interest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-4",
+            "text": "It was a long, tiring journey.",
+            "translation": "長くて疲れる旅でした。",
+            "focus": "tiring",
+            "distractors": [
+              "tired",
+              "tiredly"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-5",
+            "text": "We were very surprised to see him.",
+            "translation": "彼に会って、私たちはとても驚きました。",
+            "focus": "surprised",
+            "distractors": [
+              "surprising",
+              "surprise"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-6",
+            "text": "The kids are so excited about the holiday.",
+            "translation": "子どもたちは休暇をとても楽しみにしています。",
+            "focus": "excited",
+            "distractors": [
+              "exciting",
+              "excite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-7",
+            "text": "He bought a beautiful old wooden table.",
+            "translation": "彼はきれいな古い木のテーブルを買いました。",
+            "focus": "beautiful old wooden",
+            "distractors": [
+              "wooden old beautiful",
+              "old beautiful wooden",
+              "beautiful wooden old"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bored",
+          "boring",
+          "interested",
+          "interesting",
+          "tired",
+          "excited",
+          "surprised"
+        ]
+      }
+    }
+  ]
+}

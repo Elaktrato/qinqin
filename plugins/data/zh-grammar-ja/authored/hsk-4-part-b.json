@@ -1,0 +1,4197 @@
+{
+ "level": {
+  "id": "hsk-4"
+ },
+ "rows": [
+  {
+   "row": 25,
+   "label": "固定短语 (来得及/来不及, 有的是, 说不定, 不怎么, 就是说/这就是说)",
+   "lesson": {
+    "id": "hsk4-fixed-phrases",
+    "level": "hsk-4",
+    "title": "慣用表現：来得及/来不及、有的是、说不定、不怎么、就是说",
+    "summary": "日常会話でよく使う五つの決まった言い方です。「間に合う・間に合わない」「いくらでもある」「もしかすると」「あまり…ない」「つまり」を表します。",
+    "pattern": [
+     "来得及 / 来不及 + 動詞",
+     "名詞 + 有的是; 说不定 + 節",
+     "不怎么 + 動詞 / 形容詞; ……，(这)就是说……"
+    ],
+    "body": [
+     "来得及（láidejí）は「まだ間に合う、…する時間がある」、来不及（láibují）は「もう間に合わない」という意味です：现在出发还来得及、快跑，要来不及了。どちらも後ろに動詞を置けますが（来不及吃早饭）、名詞は置けません。有的是（yǒudeshì）は名詞の後ろに置き、「それがいくらでもある」という意味になります：时间有的是。说不定（shuōbudìng）は「もしかすると…かもしれない、…ということも十分ありうる」という意味で、節や動詞の前に置きます：说不定会下雨。",
+     "不怎么（bù zěnme）は否定をやわらげ、「あまり…ない、それほど…ない」を表します。我不怎么喜欢吃辣的 は 我不喜欢 より穏やかな言い方です。就是说 または 这就是说（つまり、ということは）は、直前に述べたことを言い換えたり、そこから導かれる結果を述べたりします：商店九点关门，就是说我们还有一个小时。",
+     "対比の例文は、乗り物について 赶不上 を使っています：我们赶不上火车了。来不及 は名詞の目的語をとれないので、来不及火车 は誤りです。日本語では「電車に間に合わない」と言えますが、中国語で電車やバスに間に合わないと言うときは 赶不上 を使います。よくある間違いは 说不定 と 不一定 の混同です。说不定会下雨 は「雨が降るかもしれない（降りそうだ）」と肯定寄り、不一定会下雨 は「雨が降るとは限らない」と否定寄りです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-fixed-phrases-1",
+      "text": "现在出发还来得及。",
+      "reading": "xiànzài chūfā hái láidejí.",
+      "translation": "今出発すれば、まだ間に合うよ。",
+      "focus": "来得及",
+      "distractors": [
+       "有的是",
+       "不怎么",
+       "来过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-2",
+      "text": "快跑，要来不及了！",
+      "reading": "kuài pǎo, yào láibují le!",
+      "translation": "走って！もう間に合わなくなるよ！",
+      "focus": "来不及",
+      "distractors": [
+       "来得及",
+       "说不定",
+       "不怎么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-3",
+      "text": "别着急，时间有的是。",
+      "reading": "bié zháojí, shíjiān yǒudeshì.",
+      "translation": "焦らないで。時間はいくらでもあるから。",
+      "focus": "有的是",
+      "distractors": [
+       "不怎么",
+       "就是说",
+       "有点儿"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-4",
+      "text": "天这么阴，说不定会下雨。",
+      "reading": "tiān zhème yīn, shuōbudìng huì xià yǔ.",
+      "translation": "空がこんなに暗いから、雨が降るかもしれない。",
+      "focus": "说不定",
+      "distractors": [
+       "有的是",
+       "来得及",
+       "怎么说"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-5",
+      "text": "我不怎么喜欢吃辣的。",
+      "reading": "wǒ bù zěnme xǐhuan chī là de.",
+      "translation": "辛いものはあまり好きじゃない。",
+      "focus": "不怎么",
+      "distractors": [
+       "有的是",
+       "来不及",
+       "不什么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-6",
+      "text": "商店九点关门，就是说我们还有一个小时。",
+      "reading": "shāngdiàn jiǔ diǎn guānmén, jiùshì shuō wǒmen hái yǒu yí ge xiǎoshí.",
+      "translation": "店は九時に閉まるから、つまりまだ一時間あるということだ。",
+      "focus": "就是说",
+      "distractors": [
+       "不怎么",
+       "有的是",
+       "来得及"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-7",
+      "text": "票卖完了，这就是说我们只能明天来。",
+      "reading": "piào mài wán le, zhè jiùshì shuō wǒmen zhǐ néng míngtiān lái.",
+      "translation": "チケットが売り切れたということは、明日来るしかないね。",
+      "focus": "这就是说",
+      "distractors": [
+       "有的是",
+       "不怎么",
+       "来得及"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-fixed-phrases-8",
+      "text": "我们赶不上火车了。",
+      "reading": "wǒmen gǎn bu shàng huǒchē le.",
+      "translation": "もう電車には間に合わない。",
+      "focus": "赶不上",
+      "distractors": [
+       "来不及",
+       "有的是",
+       "不怎么"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "来得及",
+     "来不及",
+     "有的是",
+     "说不定",
+     "不怎么",
+     "就是说"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "固定格式: 一+量词+比+一+量词, 在……方面, 够……的, 拿……来说, 为了……而……",
+   "lesson": {
+    "id": "hsk4-frames-degree-scope",
+    "level": "hsk-4",
+    "title": "程度・範囲・目的の枠組み：一天比一天、在……方面、够……的、拿……来说、为了……而……",
+    "summary": "五つの決まった枠組みです。少しずつ進む変化（一天比一天）、分野（在……方面）、程度の強さ（够……的）、例示（拿……来说）、目的（为了……而……）を表します。",
+    "pattern": [
+     "一 + 量詞 + 比 + 一 + 量詞 + 形容詞",
+     "在 + 名詞 + 方面; 够 + 形容詞 + 的; 拿 + 名詞 + 来说",
+     "为了 + 目的 + 而 + 動詞"
+    ],
+    "body": [
+     "一 + 量詞（日本語の助数詞にあたる語）+ 比 + 一 + 量詞 は、物事が一段ずつ変化していくこと、または一つ一つが前のものを上回ることを表します：天气一天比一天冷了、一个比一个高。在……方面 は、述べる内容がどの分野についてのものかを示します（「…の面では」）：在学习方面，他很努力。够……的 は話し言葉で程度が高いことを表し、よく 真 と一緒に使います：今天真够冷的、这条路够长的。",
+     "拿……来说 は例を挙げるときに使います：拿我来说（私を例にとると）、拿北京来说。为了……而…… は目的と行為を結びつける、やや書き言葉的な言い方です：他为了理想而努力。而 は目的と動詞の間に置きます。",
+     "対比の例文は 因为 を使っています：因为身体不舒服，他今天没来上班。因为 は原因を、为了 は目的を表します。体調が悪いことは目的ではないので、为了身体不舒服 は誤りです。日本語の「…ために」は原因（雨のために中止）にも目的（健康のために運動する）にも使えるので、特に気をつけましょう。よくある間違いは、够……的 の 的 を落とすこと（今天真够冷 は途中で切れたように聞こえます）や、来 を抜いて 拿……说 とすることです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-frames-degree-scope-1",
+      "text": "天气一天比一天冷了。",
+      "reading": "tiānqì yì tiān bǐ yì tiān lěng le.",
+      "translation": "天気が日に日に寒くなってきた。",
+      "focus": "比",
+      "distractors": [
+       "跟",
+       "和",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-2",
+      "text": "在学习方面，他很努力。",
+      "reading": "zài xuéxí fāngmiàn, tā hěn nǔlì.",
+      "translation": "勉強の面では、彼はとても努力している。",
+      "focus": "方面",
+      "distractors": [
+       "方法",
+       "地方",
+       "面前"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-frames-degree-scope-3",
+      "text": "今天真够冷的。",
+      "reading": "jīntiān zhēn gòu lěng de.",
+      "translation": "今日はほんとうに寒いなあ。",
+      "focus": "够",
+      "distractors": [
+       "太",
+       "被",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-4",
+      "text": "这条路够长的。",
+      "reading": "zhè tiáo lù gòu cháng de.",
+      "translation": "この道はずいぶん長いね。",
+      "focus": "的",
+      "distractors": [
+       "得",
+       "地",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-5",
+      "text": "拿我来说，我每天都跑步。",
+      "reading": "ná wǒ lái shuō, wǒ měi tiān dōu pǎobù.",
+      "translation": "私の場合で言えば、毎日ジョギングをしている。",
+      "focus": "拿",
+      "distractors": [
+       "把",
+       "被",
+       "给"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-6",
+      "text": "拿北京来说，冬天非常冷。",
+      "reading": "ná Běijīng lái shuō, dōngtiān fēicháng lěng.",
+      "translation": "北京を例にとると、冬はとても寒い。",
+      "focus": "来说",
+      "distractors": [
+       "说来",
+       "来说话",
+       "起来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-7",
+      "text": "他为了理想而努力。",
+      "reading": "tā wèile lǐxiǎng ér nǔlì.",
+      "translation": "彼は理想のために努力している。",
+      "focus": "而",
+      "distractors": [
+       "和",
+       "被",
+       "吧"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-degree-scope-8",
+      "text": "因为身体不舒服，他今天没来上班。",
+      "reading": "yīnwèi shēntǐ bù shūfu, tā jīntiān méi lái shàngbān.",
+      "translation": "体調が悪かったので、彼は今日仕事に来なかった。",
+      "focus": "因为",
+      "distractors": [
+       "为了",
+       "所以",
+       "而"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "方面",
+     "够",
+     "的",
+     "拿",
+     "而"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "固定格式: 再也不/没……, 怎么都/也+不/没……, 说什么/怎么（着）也得X, X也得X，不X也得X",
+   "lesson": {
+    "id": "hsk4-frames-emphatic",
+    "level": "hsk-4",
+    "title": "強調の枠組み：再也不/没、怎么都不、说什么也得、X也得X，不X也得X",
+    "summary": "発言を極端なところまで押し上げる四つの枠組みです。「二度と…ない」「どうやっても…ない」「何が何でも…しなければ」「いやでも応でも…しなければ」を表します。",
+    "pattern": [
+     "再也 + 不 / 没 + 動詞",
+     "怎么 + 都 / 也 + 不 / 没 + 動詞",
+     "说什么 / 怎么(着) + 也得 + 動詞; V也得V，不V也得V"
+    ],
+    "body": [
+     "再也不 + 動詞 は、それがもう二度と起こらないことを表します：我再也不喝酒了。再也没 + 動詞 は、それ以来一度も起きていないことを表します：他走了以后，再也没回来过。怎么都 または 怎么也 + 否定 は、どんなに努力しても結果が得られないことを表します：这个门怎么都打不开、我怎么也没想到他会来。",
+     "说什么也得 と 怎么（着）也得 は、何が何でもそうしなければならないことを表します：你说什么也得来、我怎么着也得把作业写完。V也得V，不V也得V（V は動詞）は、望むと望まないとにかかわらず、その行為が避けられないことを表します：这药你吃也得吃，不吃也得吃。",
+     "対比の例文は、過去に繰り返された出来事に 又 を使っています：小李又忘了带钥匙。再 はこれから先を見ており（再也不 =「これからはもう二度と…ない」）、又 はすでにもう一度起きてしまったことを振り返ります。そのため、普通の平叙文で 再忘了 とするのは誤りです。日本語ではどちらも「また」と訳せるので、区別に注意しましょう。よくある間違いは 再不也 や 也再不 という語順です。正しくは必ず 再 + 也 + 不 または 没 の順です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-frames-emphatic-1",
+      "text": "我再也不喝酒了。",
+      "reading": "wǒ zài yě bù hē jiǔ le.",
+      "translation": "もう二度とお酒は飲まない。",
+      "focus": "再",
+      "distractors": [
+       "又",
+       "还",
+       "才"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-2",
+      "text": "他走了以后，再也没回来过。",
+      "reading": "tā zǒu le yǐhòu, zài yě méi huílai guo.",
+      "translation": "彼は出て行ってから、二度と戻ってこなかった。",
+      "focus": "没",
+      "distractors": [
+       "不",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-3",
+      "text": "这个门怎么都打不开。",
+      "reading": "zhège mén zěnme dōu dǎ bu kāi.",
+      "translation": "このドアはどうやっても開かない。",
+      "focus": "都",
+      "distractors": [
+       "才",
+       "被",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-4",
+      "text": "我怎么也没想到他会来。",
+      "reading": "wǒ zěnme yě méi xiǎngdào tā huì lái.",
+      "translation": "彼が来るなんて、まったく思いもしなかった。",
+      "focus": "怎么",
+      "distractors": [
+       "为什么",
+       "多少",
+       "哪个"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-5",
+      "text": "你说什么也得来！",
+      "reading": "nǐ shuō shénme yě děi lái!",
+      "translation": "何が何でも来てよ！",
+      "focus": "什么",
+      "distractors": [
+       "为什么",
+       "哪儿",
+       "多少"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-6",
+      "text": "我怎么着也得把作业写完。",
+      "reading": "wǒ zěnmezhe yě děi bǎ zuòyè xiě wán.",
+      "translation": "何があっても、宿題は最後までやらなきゃ。",
+      "focus": "着",
+      "distractors": [
+       "了",
+       "过",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-emphatic-7",
+      "text": "这药你吃也得吃，不吃也得吃。",
+      "reading": "zhè yào nǐ chī yě děi chī, bù chī yě děi chī.",
+      "translation": "この薬は、いやでも応でも飲まなきゃだめよ。",
+      "focus": "不",
+      "distractors": [
+       "别",
+       "很",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-frames-emphatic-8",
+      "text": "小李又忘了带钥匙。",
+      "reading": "Xiǎo Lǐ yòu wàng le dài yàoshi.",
+      "translation": "小李はまた鍵を忘れた。",
+      "focus": "又",
+      "distractors": [
+       "再",
+       "才",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "没",
+     "不"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "固定格式: 动词+一X是一X, （没）有什么（好）X的, X是X，Y是Y, X就是了, X是X",
+   "lesson": {
+    "id": "hsk4-frames-acceptance",
+    "level": "hsk-4",
+    "title": "受け入れの枠組み：能V一X是一X、有什么好V的、X是X，Y是Y、X就是了、X是X",
+    "summary": "話し言葉の五つの枠組みです。できる範囲で最善を尽くす、取るに足らないと退ける、二つの物事を切り離す、「それで済むことだ」と言う、といった気持ちを表します。",
+    "pattern": [
+     "能 + 動詞 + 一X + 是 + 一X; (没)有什么(好) + 動詞 + 的",
+     "X是X，Y是Y; X是X",
+     "……，動詞 + 就是了"
+    ],
+    "body": [
+     "能 + 動詞 + 一X是一X は「少しでもできればそれだけ得だ」、つまりわずかでも意味があるのだから、できるだけやろうという意味です：钱不多，能省一块是一块。(没)有什么(好) + 動詞 + 的 は「…するほどのことは何もない」という意味です：这有什么好哭的（何を泣くことがあるの）、这种小事没什么好说的。",
+     "X是X，Y是Y は二つの物事を切り離します：生意是生意，朋友是朋友（商売と友情は別の話）。X是X を単独で使うと、名詞を繰り返して「…はやはり…だ」と言います：孩子到底是孩子（子どもはやっぱり子どもだ）。文末の X就是了 は「Xすればいい、それだけのことだ」という意味で、相手を安心させるときによく使います：你别生气，我去就是了、有问题你问我就是了。",
+     "対比の例文は「…しやすい」という意味の 好 + 動詞 を使っています：这个问题很好回答。有什么好V的 の 好 は「…する価値がある」、很好回答 の 好 は「…しやすい」という意味です。よくある間違いは、有什么好V的 の最後の 的 を落とすことです（有什么好哭 はやや不自然に聞こえます）。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-frames-acceptance-1",
+      "text": "钱不多，能省一块是一块。",
+      "reading": "qián bù duō, néng shěng yí kuài shì yí kuài.",
+      "translation": "お金は少ないから、一元でも節約できればそれだけ助かる。",
+      "focus": "是",
+      "distractors": [
+       "比",
+       "和",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-2",
+      "text": "这有什么好哭的？",
+      "reading": "zhè yǒu shénme hǎo kū de?",
+      "translation": "何を泣くことがあるの？",
+      "focus": "好",
+      "distractors": [
+       "很",
+       "太",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-3",
+      "text": "这种小事没什么好说的。",
+      "reading": "zhè zhǒng xiǎo shì méi shénme hǎo shuō de.",
+      "translation": "こんな小さなことは、話すほどのことでもない。",
+      "focus": "没",
+      "distractors": [
+       "不",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-4",
+      "text": "生意是生意，朋友是朋友。",
+      "reading": "shēngyi shì shēngyi, péngyou shì péngyou.",
+      "translation": "商売は商売、友達は友達だ。",
+      "focus": "是朋友",
+      "distractors": [
+       "比朋友",
+       "和朋友",
+       "跟朋友"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-5",
+      "text": "孩子到底是孩子，玩儿起来什么都忘了。",
+      "reading": "háizi dàodǐ shì háizi, wánr qǐlai shénme dōu wàng le.",
+      "translation": "子どもはやっぱり子どもだね。遊び始めると何もかも忘れてしまう。",
+      "focus": "是",
+      "distractors": [
+       "就",
+       "在",
+       "有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-6",
+      "text": "你别生气，我去就是了。",
+      "reading": "nǐ bié shēngqì, wǒ qù jiùshì le.",
+      "translation": "怒らないで。僕が行けばいいんでしょ。",
+      "focus": "就是",
+      "distractors": [
+       "只是",
+       "还是",
+       "就要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-7",
+      "text": "有问题你问我就是了。",
+      "reading": "yǒu wèntí nǐ wèn wǒ jiùshì le.",
+      "translation": "わからないことがあったら、私に聞けばいいよ。",
+      "focus": "了",
+      "distractors": [
+       "的",
+       "过",
+       "着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-acceptance-8",
+      "text": "这个问题很好回答。",
+      "reading": "zhège wèntí hěn hǎo huídá.",
+      "translation": "この質問は答えやすい。",
+      "focus": "好",
+      "distractors": [
+       "得",
+       "地",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "是"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "固定格式: 还X呢, 你X你的吧, 让/叫你X你就X, X就X（点儿）吧",
+   "lesson": {
+    "id": "hsk4-frames-colloquial",
+    "level": "hsk-4",
+    "title": "口語の枠組み：还X呢、你V你的吧、让你V你就V、X就X点儿吧",
+    "summary": "話し言葉の四つの枠組みです。肩書きに見合わない人をからかう、相手に自分のことを続けるよう促す、言われたとおりにしなさいと言う、欠点を受け入れる、という場面で使います。",
+    "pattern": [
+     "还 + 名詞 + 呢",
+     "你 + 動詞 + 你的(+ 名詞) + 吧; 让 / 叫 + 你 + 動詞 + 你就 + 動詞",
+     "形容詞 + 就 + 形容詞 + (点儿) + 吧"
+    ],
+    "body": [
+     "还 + 名詞 + 呢 は、肩書きに見合わない人をからかう言い方です：还大学生呢，连这个字都不认识（それでも大学生なの）。你V你的吧 は、相手に自分のことをそのまま続けるよう促します：你忙你的吧，不用管我。",
+     "让你V你就V または 叫你V你就V は「言われたとおりに、文句を言わずにしなさい」という意味です：让你走你就走、叫你吃你就吃吧。X就X（点儿）吧 は欠点を受け入れる言い方です：贵就贵点儿吧（少し高くても、まあいい）、远就远吧。",
+     "対比の例文は「まだ」という意味の 还 + 動詞 + 呢 を使っています：外面还下着雨呢。これは時間についての普通の叙述です。からかう枠組みでは 还 の後ろに名詞が来ます（还老师呢）。よくある間違いは 的 を抜いた 你忙你吧 です。この枠組みには 你的 が必要です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-frames-colloquial-1",
+      "text": "还大学生呢，连这个字都不认识。",
+      "reading": "hái dàxuéshēng ne, lián zhège zì dōu bú rènshi.",
+      "translation": "それでも大学生？この字も読めないなんて。",
+      "focus": "呢",
+      "distractors": [
+       "吗",
+       "吧",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-2",
+      "text": "还老师呢，自己都写错了。",
+      "reading": "hái lǎoshī ne, zìjǐ dōu xiě cuò le.",
+      "translation": "それでも先生？自分で書き間違えてるじゃない。",
+      "focus": "还",
+      "distractors": [
+       "也",
+       "很",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-3",
+      "text": "你忙你的吧，不用管我。",
+      "reading": "nǐ máng nǐ de ba, bú yòng guǎn wǒ.",
+      "translation": "自分の仕事を続けて。私のことは気にしなくていいから。",
+      "focus": "的",
+      "distractors": [
+       "得",
+       "地",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-4",
+      "text": "让你走你就走，别问那么多。",
+      "reading": "ràng nǐ zǒu nǐ jiù zǒu, bié wèn nàme duō.",
+      "translation": "行けと言われたら行けばいい。あれこれ聞かないで。",
+      "focus": "就",
+      "distractors": [
+       "被",
+       "都",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-5",
+      "text": "叫你吃你就吃吧。",
+      "reading": "jiào nǐ chī nǐ jiù chī ba.",
+      "translation": "食べろと言われたんだから、食べなさい。",
+      "focus": "叫",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-6",
+      "text": "贵就贵点儿吧，质量好就行。",
+      "reading": "guì jiù guì diǎnr ba, zhìliàng hǎo jiù xíng.",
+      "translation": "少し高いのはまあいいよ。品質がよければそれでいい。",
+      "focus": "点儿",
+      "distractors": [
+       "的",
+       "过",
+       "着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-7",
+      "text": "远就远吧，我们坐车去。",
+      "reading": "yuǎn jiù yuǎn ba, wǒmen zuò chē qù.",
+      "translation": "遠いけど、まあいいか。車で行こう。",
+      "focus": "吧",
+      "distractors": [
+       "吗",
+       "呢",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-frames-colloquial-8",
+      "text": "外面还下着雨呢。",
+      "reading": "wàimian hái xià zhe yǔ ne.",
+      "translation": "外はまだ雨が降ってるよ。",
+      "focus": "还",
+      "distractors": [
+       "再",
+       "才",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "还",
+     "呢",
+     "就"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "程度补语2 (Adj / 心理动词 + 死了, + 得厉害)",
+   "lesson": {
+    "id": "hsk4-degree-sile-lihai",
+    "level": "hsk-4",
+    "title": "程度補語 死了 と 得厉害：ものすごく、ひどく",
+    "summary": "形容詞や感情を表す動詞の後ろに置く 死了 と 得厉害 は、程度が極端であることを表します：热死了、疼得厉害。",
+    "pattern": [
+     "形容詞 / 感情動詞 + 死了",
+     "感情動詞 + 死 + 目的語 + 了",
+     "形容詞 / 動詞 + 得 + 厉害"
+    ],
+    "body": [
+     "形容詞や感情を表す動詞の後ろの 死了（sǐ le）は、「ものすごく」を表す話し言葉です：今天热死了、我饿死了、他高兴死了。誰かが死んだという意味ではありません。日本語の「暑くて死にそう」「おなかがすいて死にそう」に近い感覚です。目的語をとる感情動詞では、目的語を 死 と 了 の間に置きます：我想死你了。",
+     "程度補語の 厉害（lìhai）の前には 得 が必要です：他的头疼得厉害、这几天我忙得厉害。主に痛み、心配、忙しさなど、好ましくないことを表します。死了 は 得厉害 よりくだけた言い方です。",
+     "対比の例文は 极了 を使っています：这道菜好吃极了。极了 は中立的で、書き言葉にも良いことにも使えます。死了 はくだけた言い方で、たいてい不満を表します。よくある間違いは、死了 の前に 得 を加えること（疼得死了）や、厉害 の前の 得 を落とすこと（疼厉害）です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-degree-sile-lihai-1",
+      "text": "今天热死了。",
+      "reading": "jīntiān rè sǐ le.",
+      "translation": "今日は暑くてたまらない。",
+      "focus": "死",
+      "distractors": [
+       "完",
+       "很",
+       "起"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-2",
+      "text": "我饿死了，快吃饭吧。",
+      "reading": "wǒ è sǐ le, kuài chī fàn ba.",
+      "translation": "おなかがすいて死にそう。早くご飯にしよう。",
+      "focus": "了",
+      "distractors": [
+       "过",
+       "着",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-3",
+      "text": "考试通过了，他高兴死了。",
+      "reading": "kǎoshì tōngguò le, tā gāoxìng sǐ le.",
+      "translation": "試験に受かって、彼はうれしくてたまらなかった。",
+      "focus": "死",
+      "distractors": [
+       "完",
+       "好",
+       "掉"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-4",
+      "text": "他的头疼得厉害。",
+      "reading": "tā de tóu téng de lìhai.",
+      "translation": "彼は頭がひどく痛んでいる。",
+      "focus": "厉害",
+      "distractors": [
+       "死了",
+       "非常",
+       "多么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-5",
+      "text": "这几天我忙得厉害。",
+      "reading": "zhè jǐ tiān wǒ máng de lìhai.",
+      "translation": "ここ数日、ものすごく忙しい。",
+      "focus": "得",
+      "distractors": [
+       "的",
+       "地",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-6",
+      "text": "我想死你了！",
+      "reading": "wǒ xiǎng sǐ nǐ le!",
+      "translation": "会いたくてたまらなかったよ！",
+      "focus": "死",
+      "distractors": [
+       "完",
+       "掉",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-degree-sile-lihai-7",
+      "text": "这道菜好吃极了。",
+      "reading": "zhè dào cài hǎochī jí le.",
+      "translation": "この料理は最高においしい。",
+      "focus": "极",
+      "distractors": [
+       "很",
+       "厉害",
+       "太"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 28,
+   "label": "可能补语2 (V + 得了 / 不了)",
+   "lesson": {
+    "id": "hsk4-potential-liao",
+    "level": "hsk-4",
+    "title": "可能補語 得了 / 不了：できる・できない",
+    "summary": "V得了 と V不了（liǎo）は、その動作がそもそも実現できるかどうか、あるいは量が多すぎてやりきれないかどうかを表します。",
+    "pattern": [
+     "動詞 + 得了 (+ 目的語)",
+     "動詞 + 不了 (+ 目的語)"
+    ],
+    "body": [
+     "得 や 不 の後ろで liǎo と読む 了 は可能補語です。V不了 は、ある事が実現できないことを表します：明天的会他来不了了、这件事我永远忘不了。食べる・飲むの動詞では、量が多すぎて食べきれない・飲みきれないという意味にもなります：这么多菜，我们吃不了。外面雨这么大，飞机起飞得了吗 は、そもそも実現できるのかを尋ねています。V得了 は肯定形で、疑問文やその答えによく使います：你一个人搬得了这张桌子吗、这点儿小事我做得了。",
+     "この補語は le ではなく liǎo と読みます：来不了（lái bu liǎo）。その後ろにさらに文末の 了（le）が続くこともあります：他来不了了。",
+     "対比の例文は、結果補語 完 の可能形を使っています：作业太多，今天写不完。写不完 は「量が多すぎて終わらない」、写不了 はより広く「することができない」という意味です。よくある間違いは、不 を動詞の前に置くことです。不来了 は「来ないことにした」という意志の表明で、「来られない」という意味ではありません。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-potential-liao-1",
+      "text": "外面雨这么大，飞机起飞得了吗？",
+      "reading": "wàimian yǔ zhème dà, fēijī qǐfēi de liǎo ma?",
+      "translation": "外はこんなにひどい雨だけど、飛行機は離陸できるの？",
+      "focus": "得",
+      "distractors": [
+       "的",
+       "地",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-potential-liao-2",
+      "text": "你一个人搬得了这张桌子吗？",
+      "reading": "nǐ yí ge rén bān de liǎo zhè zhāng zhuōzi ma?",
+      "translation": "一人でこの机を運べる？",
+      "focus": "得了",
+      "distractors": [
+       "了得",
+       "的了",
+       "得过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-potential-liao-3",
+      "text": "明天的会他来不了了。",
+      "reading": "míngtiān de huì tā lái bu liǎo le.",
+      "translation": "彼は明日の会議に来られなくなった。",
+      "focus": "不了",
+      "distractors": [
+       "没了",
+       "不上",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-potential-liao-4",
+      "text": "这点儿小事我做得了。",
+      "reading": "zhè diǎnr xiǎo shì wǒ zuò de liǎo.",
+      "translation": "これくらいのことなら、私にもできる。",
+      "focus": "了",
+      "distractors": [
+       "着",
+       "的",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-potential-liao-5",
+      "text": "这件事我永远忘不了。",
+      "reading": "zhè jiàn shì wǒ yǒngyuǎn wàng bu liǎo.",
+      "translation": "このことは一生忘れられない。",
+      "focus": "不了",
+      "distractors": [
+       "不完",
+       "不起",
+       "没了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-potential-liao-6",
+      "text": "他病了，参加不了比赛。",
+      "reading": "tā bìng le, cānjiā bu liǎo bǐsài.",
+      "translation": "彼は病気になって、試合に出られない。",
+      "focus": "不",
+      "distractors": [
+       "没",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-potential-liao-7",
+      "text": "作业太多，今天写不完。",
+      "reading": "zuòyè tài duō, jīntiān xiě bu wán.",
+      "translation": "宿題が多すぎて、今日中には終わらない。",
+      "focus": "完",
+      "distractors": [
+       "起",
+       "着",
+       "在"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "得了",
+     "不了"
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "反问句2: 难道……吗？",
+   "lesson": {
+    "id": "hsk4-rhetorical-nandao",
+    "level": "hsk-4",
+    "title": "难道……吗？ による反語",
+    "summary": "难道 は疑問文を詰問に変えます。話し手は反対の答えを予想しており、驚きや非難の気持ちを表します。",
+    "pattern": [
+     "难道 + 節 + 吗？",
+     "主語 + 难道 + 動詞句 + 吗？"
+    ],
+    "body": [
+     "难道（nándào）は反語の疑問文を始めます。話し手は情報を求めているのではなく、その反対のことを強く主張しています。难道你没看见墙上的通知吗 は「壁のお知らせを見たはずでしょう」という意味です。日本語の「まさか…ではないでしょうね」「…とでも言うのですか」に近い言い方です。难道 は主語の前にも後ろにも置けます。文末にはふつう 吗 が来ますが、省かれることもあります：这么简单的题，难道你也不会？",
+     "难道 を使った否定の疑問文は肯定を意味し（你难道不想家吗 =「家が恋しいに決まっている」）、肯定の疑問文は否定を意味します（难道我说错了吗 =「私は何も間違ったことは言っていない」）。",
+     "対比の例文は 到底 を使っています：他到底来不来？到底 は本当の疑問文で答えを迫ります。难道 は答えを期待していません。到底 は 吗 と一緒に使えず、难道 は 来不来 のような反復疑問文（肯定と否定を並べる疑問文）と一緒に使えません。よくある間違いは、难道 の疑問文に本当の質問のように答えてしまうことです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-rhetorical-nandao-1",
+      "text": "难道你没看见墙上的通知吗？",
+      "reading": "nándào nǐ méi kànjiàn qiáng shang de tōngzhī ma?",
+      "translation": "まさか、壁のお知らせを見なかったわけじゃないでしょう？",
+      "focus": "难道",
+      "distractors": [
+       "到底",
+       "一定",
+       "已经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-rhetorical-nandao-2",
+      "text": "他难道没告诉你吗？",
+      "reading": "tā nándào méi gàosu nǐ ma?",
+      "translation": "まさか彼、あなたに言ってなかったの？",
+      "focus": "吗",
+      "distractors": [
+       "了",
+       "的",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-rhetorical-nandao-3",
+      "text": "这么简单的题，难道你也不会？",
+      "reading": "zhème jiǎndān de tí, nándào nǐ yě bú huì?",
+      "translation": "こんなに簡単な問題なのに、まさかあなたまで解けないの？",
+      "focus": "难道",
+      "distractors": [
+       "究竟",
+       "到底",
+       "已经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-rhetorical-nandao-4",
+      "text": "难道我说错了吗？",
+      "reading": "nándào wǒ shuō cuò le ma?",
+      "translation": "私が何か間違ったことでも言ったっていうの？",
+      "focus": "了",
+      "distractors": [
+       "着",
+       "呢",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-rhetorical-nandao-5",
+      "text": "你难道不想家吗？",
+      "reading": "nǐ nándào bù xiǎng jiā ma?",
+      "translation": "まさか、家が恋しくないなんてことはないでしょう？",
+      "focus": "不",
+      "distractors": [
+       "别",
+       "很",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-rhetorical-nandao-6",
+      "text": "他到底来不来？",
+      "reading": "tā dàodǐ lái bu lái?",
+      "translation": "彼はいったい来るの、来ないの？",
+      "focus": "到底",
+      "distractors": [
+       "难道",
+       "已经",
+       "一定"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "难道",
+     "吗"
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "反问句2: 疑问代词反问句 (谁, 哪儿, 什么, 怎么)",
+   "lesson": {
+    "id": "hsk4-rhetorical-wh",
+    "level": "hsk-4",
+    "title": "疑問詞を使った反語：谁说、哪儿知道、有什么、怎么能",
+    "summary": "反語で使う疑問詞は何も尋ねていません。谁说我不去？は「行くに決まっている」、我哪儿知道？は「知るわけがない」という意味です。",
+    "pattern": [
+     "谁 + 说 / 知道 + ……？",
+     "主語 + 哪儿 / 怎么 + 能 / 知道 + ……？",
+     "有什么 + 形容詞 + 的？; 動詞 + 什么？"
+    ],
+    "body": [
+     "谁、哪儿、什么、怎么 は、反対のことを述べる反語の疑問文を作れます。谁说我不去 は「もちろん行く」という意味です。我哪儿知道他的电话 は「彼の電話番号なんて知らない」という意味です。跑三公里有什么难的 は「少しも難しくない」、我怎么能不管他呢 は「彼の面倒を見ないわけにはいかない」という意味です。日本語の「誰が行かないなんて言った？」「私が知るわけないでしょう」と同じ発想です。",
+     "動詞 + 什么 は、相手にその行為をやめるよう言う表現です：你急什么（何を急いでいるの、落ち着いて）、你笑什么。語気、特に文末の 呢 によって、答えを求めていないことがわかります。",
+     "対比の例文は 谁 を使った本当の疑問文です：刚才谁给你打电话了？話し手は相手の名前を知りたがっています。どちらになるかは文脈で決まります。说 や 知道 と一緒に強い語気で言えば 谁 は反語で、事実を尋ねていれば本当の疑問文です。よくある間違いは、哪儿 を動詞の後ろに置くことです。反語の 哪儿 は動詞の前に置き（我哪儿知道）、動詞の後ろの 哪儿 は実際の場所を尋ねます。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-rhetorical-wh-1",
+      "text": "谁说我不去？",
+      "reading": "shéi shuō wǒ bú qù?",
+      "translation": "誰が行かないなんて言った？",
+      "focus": "谁",
+      "distractors": [
+       "哪儿",
+       "什么",
+       "几"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-rhetorical-wh-2",
+      "text": "我哪儿知道他的电话？",
+      "reading": "wǒ nǎr zhīdào tā de diànhuà?",
+      "translation": "彼の電話番号なんて、私が知るわけないでしょう？",
+      "focus": "哪儿",
+      "distractors": [
+       "谁",
+       "什么",
+       "几"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-rhetorical-wh-3",
+      "text": "跑三公里有什么难的？",
+      "reading": "pǎo sān gōnglǐ yǒu shénme nán de?",
+      "translation": "三キロ走るぐらい、何が難しいの？",
+      "focus": "什么",
+      "distractors": [
+       "谁",
+       "怎么",
+       "几"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-rhetorical-wh-4",
+      "text": "我怎么能不管他呢？",
+      "reading": "wǒ zěnme néng bù guǎn tā ne?",
+      "translation": "彼のことを放っておけるわけがないでしょう？",
+      "focus": "怎么",
+      "distractors": [
+       "什么",
+       "谁",
+       "多少"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-rhetorical-wh-5",
+      "text": "你急什么？",
+      "reading": "nǐ jí shénme?",
+      "translation": "何をそんなに焦ってるの？",
+      "focus": "什么",
+      "distractors": [
+       "怎么",
+       "哪儿",
+       "几"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-rhetorical-wh-6",
+      "text": "刚才谁给你打电话了？",
+      "reading": "gāngcái shéi gěi nǐ dǎ diànhuà le?",
+      "translation": "さっき誰から電話があったの？",
+      "focus": "谁",
+      "distractors": [
+       "什么",
+       "哪儿",
+       "几"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "把字句2: 把 + O + V(一/了)V, 把 + O + V + 了",
+   "lesson": {
+    "id": "hsk4-ba-reduplicated-le",
+    "level": "hsk-4",
+    "title": "把 と動詞の重ね型（擦一擦、洗了洗）、動詞 + 了（把药吃了）",
+    "summary": "把 構文では動詞を裸のままにできません。さっと済ませる動作なら動詞を重ね（把桌子擦一擦）、完了した動作なら 了 を付けます（把牛奶喝了）。",
+    "pattern": [
+     "主語 + 把 + 目的語 + 動詞 + (一 / 了) + 動詞",
+     "主語 + 把 + 目的語 + 動詞 + 了"
+    ],
+    "body": [
+     "把 は目的語を動詞の前に出し、その目的語に何をするかを述べます。中国語の普通の語順は「主語 + 動詞 + 目的語」ですが、把 構文では目的語が動詞の前に来るので、日本語の「…を…する」に近い語順になります。ただし動詞の後ろには必ず何かを伴います。動詞の重ね型は「ちょっと…する、軽く…する」を表します：你把桌子擦一擦、我们把房间打扫打扫吧。一音節の動詞では間に 一 を入れ（擦一擦、读一读）、完了した動作には 了 を使います（妈妈把菜洗了洗）。",
+     "把 + 目的語 の後ろの 動詞 + 了 は、その物が処理済みであること、多くは使い切ったりなくなったりしたことを表します：我把那杯牛奶喝了、快把药吃了、他把旧手机卖了。日本語の「…てしまう」に近い感覚です。",
+     "対比の例文は 被 を使っています：我的手机被弟弟弄坏了。把 では動作をする人が主語になり（弟弟把手机弄坏了）、被 では影響を受ける物が主語になります。よくある間違いは、把 の後ろに裸の動詞を置くことです。我把饭吃 は誤りで、我把饭吃了 と言います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-ba-reduplicated-le-1",
+      "text": "你把桌子擦一擦。",
+      "reading": "nǐ bǎ zhuōzi cā yi cā.",
+      "translation": "テーブルをちょっと拭いて。",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "在",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-2",
+      "text": "妈妈把菜洗了洗。",
+      "reading": "māma bǎ cài xǐ le xǐ.",
+      "translation": "母は野菜をさっと洗った。",
+      "focus": "了",
+      "distractors": [
+       "过",
+       "着",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-3",
+      "text": "我们把房间打扫打扫吧。",
+      "reading": "wǒmen bǎ fángjiān dǎsǎo dǎsǎo ba.",
+      "translation": "部屋をちょっと掃除しよう。",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "对",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-4",
+      "text": "你再把这个句子读一读。",
+      "reading": "nǐ zài bǎ zhège jùzi dú yi dú.",
+      "translation": "この文をもう一度読んでみて。",
+      "focus": "一",
+      "distractors": [
+       "不",
+       "过",
+       "着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-5",
+      "text": "我把那杯牛奶喝了。",
+      "reading": "wǒ bǎ nà bēi niúnǎi hē le.",
+      "translation": "あのコップの牛乳は飲んでしまった。",
+      "focus": "了",
+      "distractors": [
+       "过",
+       "着",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-6",
+      "text": "快把药吃了！",
+      "reading": "kuài bǎ yào chī le!",
+      "translation": "早く薬を飲んじゃいなさい！",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "比",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-reduplicated-le-7",
+      "text": "我的手机被弟弟弄坏了。",
+      "reading": "wǒ de shǒujī bèi dìdi nòng huài le.",
+      "translation": "携帯を弟に壊された。",
+      "focus": "被",
+      "distractors": [
+       "把",
+       "对",
+       "从"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "把字句2: 把 + O + V + 动量/时量补语, 把 + O + 状语 + V",
+   "lesson": {
+    "id": "hsk4-ba-measure-adverbial",
+    "level": "hsk-4",
+    "title": "把 と動詞の後ろの回数・時間（读了两遍）、動詞の前の連用修飾語（都、轻轻地、往……一放）",
+    "summary": "把 + 目的語 の後では、動詞の後ろに回数や時間の長さを置いたり、動詞の前に 都、轻轻地、往桌子上 のような連用修飾語を置いたりできます。",
+    "pattern": [
+     "主語 + 把 + 目的語 + 動詞 + 了 + 数 + 遍 / 次 / 時間",
+     "主語 + 把 + 目的語 + 連用修飾語 + 動詞 (+ その他)"
+    ],
+    "body": [
+     "把 構文は回数や時間の長さで終わることもできます：老师把课文读了两遍、他把这个问题想了很久、他把车修了一下午。この場合も回数は必ず動詞の後ろに置き、前には置きません。日本語の「二回読んだ」のように動詞の前に置かないよう注意しましょう。",
+     "目的語と動詞の間に連用修飾語を置くこともできます：你把门轻轻地关上、你把这些水果都吃了吧、他把书往桌子上一放，就走了。ここに置く 都 は目的語をまとめて指す（果物を全部）ので、目的語の後ろに来ます。",
+     "対比の例文は 把 を使わずに 过 を使っています：这部电影我看过三次。过 で過去の経験の回数を言う文は 把 構文にはなりません。代わりに目的語を主題として文頭に出します。よくある間違いは、回数を動詞の前に置くこと（把课文两遍读了）です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-ba-measure-adverbial-1",
+      "text": "老师把课文读了两遍。",
+      "reading": "lǎoshī bǎ kèwén dú le liǎng biàn.",
+      "translation": "先生は本文を二回読んだ。",
+      "focus": "遍",
+      "distractors": [
+       "本",
+       "个",
+       "张"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-2",
+      "text": "他把这个问题想了很久。",
+      "reading": "tā bǎ zhège wèntí xiǎng le hěn jiǔ.",
+      "translation": "彼はこの問題について長い間考えた。",
+      "focus": "久",
+      "distractors": [
+       "长",
+       "远",
+       "慢"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-3",
+      "text": "他把车修了一下午。",
+      "reading": "tā bǎ chē xiū le yí xiàwǔ.",
+      "translation": "彼は午後いっぱいかけて車を修理した。",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "对",
+       "向"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-4",
+      "text": "你把门轻轻地关上。",
+      "reading": "nǐ bǎ mén qīngqīng de guān shang.",
+      "translation": "ドアをそっと閉めて。",
+      "focus": "地",
+      "distractors": [
+       "得",
+       "了",
+       "着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-5",
+      "text": "你把这些水果都吃了吧。",
+      "reading": "nǐ bǎ zhèxiē shuǐguǒ dōu chī le ba.",
+      "translation": "この果物、全部食べちゃって。",
+      "focus": "都",
+      "distractors": [
+       "才",
+       "很",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-6",
+      "text": "他把书往桌子上一放，就走了。",
+      "reading": "tā bǎ shū wǎng zhuōzi shang yí fàng, jiù zǒu le.",
+      "translation": "彼は本を机の上にぽんと置くと、行ってしまった。",
+      "focus": "往",
+      "distractors": [
+       "从",
+       "对",
+       "离"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-ba-measure-adverbial-7",
+      "text": "这部电影我看过三次。",
+      "reading": "zhè bù diànyǐng wǒ kàn guo sān cì.",
+      "translation": "この映画は三回見たことがある。",
+      "focus": "过",
+      "distractors": [
+       "着",
+       "得",
+       "地"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "被动句2 (主语 + 叫/让 + 宾语 + V + 其他成分)",
+   "lesson": {
+    "id": "hsk4-passive-jiao-rang",
+    "level": "hsk-4",
+    "title": "叫 と 让 による口語の受け身",
+    "summary": "話し言葉では 叫 と 让 が 被 と同じように働きます。影響を受ける物が主語になり、動作をする人は 叫/让 の後ろに来て、動詞には結果や 了 が必要です。",
+    "pattern": [
+     "主語 + 叫 / 让 + 動作主 + 動詞 + 結果 / 了",
+     "主語 + 叫 / 让 + 動作主 + 给 + 動詞 + 了"
+    ],
+    "body": [
+     "叫（jiào）と 让（ràng）は日常会話で受け身を作り、たいてい望ましくない出来事に使います：那本小说叫同学借走了、我的作业让小狗弄脏了、我的手机让妹妹拿去玩了。日本語の「…に…された」という迷惑の受け身に近い使い方です。強調のために動詞の前に 给 を置くこともできます：钱包叫小偷给偷了。",
+     "被 と違い、叫 と 让 では必ず動作主（同学、小狗、妹妹）を言わなければなりません。また、動詞の後ろにも何かが必要です。結果（打破、弄脏）、方向（借走）、回数（批评了一顿）などです。",
+     "対比の例文は動作主のない 被 を使っています：我的电脑被修好了。被 は動作主を省けますが、叫 と 让 は省けないので、电脑叫修好了 は誤りです。よくある間違いは裸の動詞です。杯子叫他打 は不完全で、杯子叫他打破了 と言います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-passive-jiao-rang-1",
+      "text": "那本小说叫同学借走了。",
+      "reading": "nà běn xiǎoshuō jiào tóngxué jiè zǒu le.",
+      "translation": "あの小説はクラスメートに借りていかれた。",
+      "focus": "叫",
+      "distractors": [
+       "把",
+       "对",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-2",
+      "text": "我的作业让小狗弄脏了。",
+      "reading": "wǒ de zuòyè ràng xiǎo gǒu nòng zāng le.",
+      "translation": "宿題を子犬に汚された。",
+      "focus": "让",
+      "distractors": [
+       "把",
+       "向",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-3",
+      "text": "杯子叫他打破了。",
+      "reading": "bēizi jiào tā dǎ pò le.",
+      "translation": "コップは彼に割られた。",
+      "focus": "了",
+      "distractors": [
+       "着",
+       "得",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-4",
+      "text": "我的手机让妹妹拿去玩了。",
+      "reading": "wǒ de shǒujī ràng mèimei ná qu wánr le.",
+      "translation": "携帯を妹に持っていかれて、遊びに使われてしまった。",
+      "focus": "让",
+      "distractors": [
+       "把",
+       "从",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-5",
+      "text": "钱包叫小偷给偷了。",
+      "reading": "qiánbāo jiào xiǎotōu gěi tōu le.",
+      "translation": "財布を泥棒に盗まれた。",
+      "focus": "给",
+      "distractors": [
+       "把",
+       "被",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-6",
+      "text": "他让老板批评了一顿。",
+      "reading": "tā ràng lǎobǎn pīpíng le yí dùn.",
+      "translation": "彼は社長にこっぴどく叱られた。",
+      "focus": "一顿",
+      "distractors": [
+       "一趟",
+       "一块",
+       "一张"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-passive-jiao-rang-7",
+      "text": "我的电脑被修好了。",
+      "reading": "wǒ de diànnǎo bèi xiū hǎo le.",
+      "translation": "私のパソコンは修理してもらった。",
+      "focus": "被",
+      "distractors": [
+       "叫",
+       "让",
+       "把"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "叫",
+     "让"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "兼语句2: 表扬/批评 + O1 + V + O2, 收/选 + O1 + 做/当/为 + O2",
+   "lesson": {
+    "id": "hsk4-pivot-praise-choose",
+    "level": "hsk-4",
+    "title": "兼語文：行いをほめる・叱る、人を役割に選ぶ",
+    "summary": "表扬/批评 + 人 + その人がしたこと は、ほめたり叱ったりする理由を表します。选/收 + 人 + 做/当/为 + 役割 は、その人の役割を表します。",
+    "pattern": [
+     "主語 + 表扬 / 批评 + 人 + 動詞句",
+     "主語 + 选 / 收 + 人 + 做 / 当 / 为 + 役割"
+    ],
+    "body": [
+     "兼語文とは、一人の人が前の動詞の目的語であると同時に、後ろの部分の主語にもなる文のことです。表扬（ほめる）と 批评（叱る、注意する）では、後ろの部分がその人のしたことを表します：老师表扬小明帮助同学、妈妈批评弟弟不吃早饭。批评 は日本語の「批評」とは違い、人の行いを叱ったりとがめたりする意味でよく使います。",
+     "选（選ぶ、選出する）と 收（受け入れる）では、後ろの動詞 做、当 または 为（wéi、より改まった言い方）が役割を表します：我们选他当班长、王老师收我做学生、大家选她为代表、公司选小李做经理。",
+     "対比の例文は、以前学んだ兼語文の 请 を使っています：他请我去他家吃饭。请 はまだ起きていないことを人に頼んだり誘ったりする動詞で、表扬 と 批评 はすでに起きたことについて述べます。よくある間違いは、役割に 是 を使うこと（选他是班长）です。当、做 または 为 を使います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-pivot-praise-choose-1",
+      "text": "老师表扬小明帮助同学。",
+      "reading": "lǎoshī biǎoyáng Xiǎo Míng bāngzhù tóngxué.",
+      "translation": "先生は、小明がクラスメートを助けたことをほめた。",
+      "focus": "表扬",
+      "distractors": [
+       "表示",
+       "表演",
+       "参加"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-2",
+      "text": "妈妈批评弟弟不吃早饭。",
+      "reading": "māma pīpíng dìdi bù chī zǎofàn.",
+      "translation": "母は、朝ご飯を食べない弟を叱った。",
+      "focus": "批评",
+      "distractors": [
+       "比较",
+       "评价",
+       "便宜"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-3",
+      "text": "我们选他当班长。",
+      "reading": "wǒmen xuǎn tā dāng bānzhǎng.",
+      "translation": "私たちは彼をクラス委員長に選んだ。",
+      "focus": "当",
+      "distractors": [
+       "是",
+       "在",
+       "给"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-4",
+      "text": "王老师收我做学生。",
+      "reading": "Wáng lǎoshī shōu wǒ zuò xuésheng.",
+      "translation": "王先生は私を教え子として受け入れてくれた。",
+      "focus": "收",
+      "distractors": [
+       "把",
+       "被",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-5",
+      "text": "大家选她为代表。",
+      "reading": "dàjiā xuǎn tā wéi dàibiǎo.",
+      "translation": "みんなは彼女を代表に選んだ。",
+      "focus": "为",
+      "distractors": [
+       "是",
+       "在",
+       "向"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-6",
+      "text": "公司选小李做经理。",
+      "reading": "gōngsī xuǎn Xiǎo Lǐ zuò jīnglǐ.",
+      "translation": "会社は小李をマネージャーに選んだ。",
+      "focus": "选",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-praise-choose-7",
+      "text": "他请我去他家吃饭。",
+      "reading": "tā qǐng wǒ qù tā jiā chī fàn.",
+      "translation": "彼は私を家での食事に招いてくれた。",
+      "focus": "请",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "兼语句2: 使/让 + 人称代词 + 动词短语 (致使)",
+   "lesson": {
+    "id": "hsk4-pivot-causative",
+    "level": "hsk-4",
+    "title": "使役の兼語文：使 / 让 + 人 + 結果（这个消息使我很难过）",
+    "summary": "使 と 让 は、物事や出来事が人にある気持ちを抱かせたり、ある行動をとらせたりすることを表します：这个消息使我很难过。",
+    "pattern": [
+     "物事 / 出来事 + 使 / 让 + 人 + 形容詞 / 動詞句"
+    ],
+    "body": [
+     "使役の 使 や 让 の主語は物事や出来事であることが多く、間に置かれた人がその結果を感じたり行ったりします：这个消息使我很难过、他的话让我想起了小时候、这首歌让我很想家。人 は「誰でも、人というもの」を表すことができます：长时间看手机让人很累。日本語では「この知らせが私を悲しませた」より「この知らせを聞いて悲しくなった」と言うほうが自然ですが、中国語ではこのような物事を主語にした使役文がごく普通に使われます。",
+     "使（shǐ）はより改まった書き言葉的な語で、让 は日常語です。否定語はふつう 让 の前に置きます：你别让我失望。",
+     "対比の例文は、受け身の標識としての 让 を使っています：我的伞让风吹走了。ここでは主語（傘）が動作を受けていますが、使役文では主語が気持ちを引き起こします。使 には受け身の用法がないので、伞使风吹走了 は誤りです。よくある間違いは、間に所有の形を入れること（让我的很想家）です。間に入るのは人、つまり 我 です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-pivot-causative-1",
+      "text": "这个消息使我很难过。",
+      "reading": "zhège xiāoxi shǐ wǒ hěn nánguò.",
+      "translation": "この知らせを聞いて、私はとても悲しくなった。",
+      "focus": "使",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-causative-2",
+      "text": "他的话让我想起了小时候。",
+      "reading": "tā de huà ràng wǒ xiǎng qǐ le xiǎoshíhou.",
+      "translation": "彼の言葉で、子どもの頃を思い出した。",
+      "focus": "让",
+      "distractors": [
+       "被",
+       "把",
+       "向"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-causative-3",
+      "text": "这首歌让我很想家。",
+      "reading": "zhè shǒu gē ràng wǒ hěn xiǎng jiā.",
+      "translation": "この歌を聞くと、家がとても恋しくなる。",
+      "focus": "我",
+      "distractors": [
+       "我的",
+       "把我",
+       "被我"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-causative-4",
+      "text": "长时间看手机让人很累。",
+      "reading": "cháng shíjiān kàn shǒujī ràng rén hěn lèi.",
+      "translation": "長時間スマホを見ていると、とても疲れる。",
+      "focus": "让",
+      "distractors": [
+       "被",
+       "比",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-causative-5",
+      "text": "你别让我失望。",
+      "reading": "nǐ bié ràng wǒ shīwàng.",
+      "translation": "がっかりさせないでね。",
+      "focus": "别",
+      "distractors": [
+       "被",
+       "把",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-pivot-causative-6",
+      "text": "我的伞让风吹走了。",
+      "reading": "wǒ de sǎn ràng fēng chuī zǒu le.",
+      "translation": "傘が風に飛ばされた。",
+      "focus": "让",
+      "distractors": [
+       "使",
+       "把",
+       "对"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "使",
+     "让"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "比较句3 (A 不如 B (+ Adj), 跟……相比)",
+   "lesson": {
+    "id": "hsk4-comparison-buru",
+    "level": "hsk-4",
+    "title": "不如 と 跟……相比 による比較",
+    "summary": "A不如B は「AはBに及ばない」（またはAはBほど…ではない）という意味です。跟/和……相比 は、何と比べるのかを示します。",
+    "pattern": [
+     "A + 不如 + B (+ 形容詞)",
+     "跟 / 和 + B + 相比，A + ……"
+    ],
+    "body": [
+     "A不如B（bùrú）は「AはBに及ばない」という意味です：我的汉语不如他。形容詞を伴うと「AはBほど…ではない」となります：坐公共汽车不如坐地铁快。後の選択肢を勧めることもできます：一个人去不如大家一起去（みんなで一緒に行くほうがいい）。日本語の「…するより…したほうがいい」に当たる使い方です。",
+     "跟……相比 または 和……相比（xiāngbǐ）は、比べる相手を文頭に出し、その後に評価が続きます：跟去年相比，今年的游客多了很多、和城市相比，农村的空气好多了。",
+     "対比の例文は 没有……那么 を使っています：这个房间没有那个房间那么大。没有 には形容詞が必要ですが（没有……大）、不如 は形容詞なしでも使えます。よくある間違いは、比 と 不如 を混ぜること（A比不如B）や、不如 B の後に 很 を加えること（不如他很好）です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-comparison-buru-1",
+      "text": "我的汉语不如他。",
+      "reading": "wǒ de Hànyǔ bùrú tā.",
+      "translation": "私の中国語は彼に及ばない。",
+      "focus": "不如",
+      "distractors": [
+       "没比",
+       "比不",
+       "如不"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-comparison-buru-2",
+      "text": "坐公共汽车不如坐地铁快。",
+      "reading": "zuò gōnggòng qìchē bùrú zuò dìtiě kuài.",
+      "translation": "バスは地下鉄ほど速くない。",
+      "focus": "如",
+      "distractors": [
+       "和",
+       "跟",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-comparison-buru-3",
+      "text": "一个人去不如大家一起去。",
+      "reading": "yí ge rén qù bùrú dàjiā yìqǐ qù.",
+      "translation": "一人で行くより、みんなで一緒に行くほうがいい。",
+      "focus": "不如",
+      "distractors": [
+       "没有",
+       "比不",
+       "如不"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-comparison-buru-4",
+      "text": "跟去年相比，今年的游客多了很多。",
+      "reading": "gēn qùnián xiāngbǐ, jīnnián de yóukè duō le hěn duō.",
+      "translation": "去年と比べて、今年は観光客がずっと増えた。",
+      "focus": "相比",
+      "distractors": [
+       "比如",
+       "相同",
+       "比赛"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-comparison-buru-5",
+      "text": "和城市相比，农村的空气好多了。",
+      "reading": "hé chéngshì xiāngbǐ, nóngcūn de kōngqì hǎo duō le.",
+      "translation": "都市と比べると、農村の空気はずっといい。",
+      "focus": "和",
+      "distractors": [
+       "把",
+       "被",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-comparison-buru-6",
+      "text": "这个房间没有那个房间那么大。",
+      "reading": "zhège fángjiān méiyǒu nàge fángjiān nàme dà.",
+      "translation": "この部屋はあの部屋ほど広くない。",
+      "focus": "没有",
+      "distractors": [
+       "不是",
+       "没比",
+       "不比"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不如",
+     "相比"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "双重否定句 (不得不, 不能不, 没有……不……, 不是不……)",
+   "lesson": {
+    "id": "hsk4-double-negation",
+    "level": "hsk-4",
+    "title": "強調の二重否定：不得不、不能不、没有……不……、不是不……",
+    "summary": "否定を二つ重ねると強い肯定になります。不得不（…せざるを得ない）、不能不（…しなければならない）、没有一个人不……（誰もが）、不是不……（…ないわけではない）です。",
+    "pattern": [
+     "主語 + 不得不 / 不能不 / 不会不 + 動詞",
+     "没有 + (一个)人 + 不 + 動詞",
+     "不是不 + 動詞，是 / 而是 ……"
+    ],
+    "body": [
+     "二重否定は肯定を表し、普通の肯定形より強い言い方になります。日本語の「…せざるを得ない」「…しないわけにはいかない」と同じ仕組みです。不得不（bùdébù）は「…するしかない」という意味です：我们不得不回家。不能不 は「…しなければならない、…しないわけにはいかない」：你不能不参加。不会不 は「きっと…するはずだ」：他不会不知道这件事。",
+     "没有 + (一个)人 + 不 + 動詞 は「誰もが…する」という意味です：没有人不知道这件事、我们班没有一个人不喜欢他。不是不 + 動詞 は、本当の理由を述べて断りをやわらげます：我不是不想去，是没有时间。もっと上のレベルでは 非……不可（…しなければならない）も学びます。",
+     "対比の例文は否定が一つだけです：他已经三天没来上课了。没 が一つなら過去の出来事を打ち消すだけで、強調ではありません。よくある間違いは、不得不 を 没得不 にしてしまうことや、二重否定を否定として読んでしまうことです。不能不去 は「行かなければならない」という意味です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-double-negation-1",
+      "text": "雨太大了，我们不得不回家。",
+      "reading": "yǔ tài dà le, wǒmen bùdébù huí jiā.",
+      "translation": "雨がひどすぎて、私たちは家に帰らざるを得なかった。",
+      "focus": "不得不",
+      "distractors": [
+       "不得了",
+       "没得不",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-2",
+      "text": "这么重要的会，你不能不参加。",
+      "reading": "zhème zhòngyào de huì, nǐ bù néng bù cānjiā.",
+      "translation": "こんなに大事な会議なんだから、出ないわけにはいかないよ。",
+      "focus": "不能不",
+      "distractors": [
+       "不得了",
+       "没能不",
+       "不能没"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-3",
+      "text": "我们班没有一个人不喜欢他。",
+      "reading": "wǒmen bān méiyǒu yí ge rén bù xǐhuan tā.",
+      "translation": "うちのクラスで彼を好きじゃない人は一人もいない。",
+      "focus": "没有",
+      "distractors": [
+       "别",
+       "不要",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-4",
+      "text": "他不会不知道这件事。",
+      "reading": "tā bú huì bù zhīdào zhè jiàn shì.",
+      "translation": "彼がこのことを知らないはずがない。",
+      "focus": "会",
+      "distractors": [
+       "在",
+       "被",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-5",
+      "text": "我不是不想去，是没有时间。",
+      "reading": "wǒ bú shì bù xiǎng qù, shì méiyǒu shíjiān.",
+      "translation": "行きたくないわけじゃなくて、時間がないんだ。",
+      "focus": "没有",
+      "distractors": [
+       "不有",
+       "没是",
+       "别"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-6",
+      "text": "在这个城市，没有人不认识他。",
+      "reading": "zài zhège chéngshì, méiyǒu rén bú rènshi tā.",
+      "translation": "この町で彼を知らない人はいない。",
+      "focus": "不",
+      "distractors": [
+       "没",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-double-negation-7",
+      "text": "他已经三天没来上课了。",
+      "reading": "tā yǐjīng sān tiān méi lái shàngkè le.",
+      "translation": "彼はもう三日も授業に来ていない。",
+      "focus": "没",
+      "distractors": [
+       "别",
+       "很",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不得不",
+     "不能不",
+     "没有",
+     "不"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "并列复句 (不是……，而是……, 既……又/也……, 一方面……，另一方面……)",
+   "lesson": {
+    "id": "hsk4-coordinate-clauses",
+    "level": "hsk-4",
+    "title": "並列の複文：不是……而是……、既……又/也……、一方面……另一方面……",
+    "summary": "二つの事実を並べる三つの枠組みです。「AではなくB」「AでもありBでもある」「一方ではA、他方ではB」を表します。",
+    "pattern": [
+     "不是 + A，而是 + B",
+     "既 + A + 又 / 也 + B",
+     "一方面 + A，另一方面 + B"
+    ],
+    "body": [
+     "不是……而是…… は一方を否定して正しい方を示します：这不是我的错，而是他的错、我来中国不是为了旅游，而是为了学习。既……又…… または 既……也…… は、同じ主語の二つの性質や役割を結びつけます：她既聪明又努力、他既是我的老师，也是我的朋友。既（jì）と 又 または 也 は、それぞれ動詞や形容詞の前に置きます。",
+     "一方面……另一方面…… は一つの状況の二つの側面を示し、両者が反対の方向に引っ張り合うこともよくあります：一方面我想出国，另一方面又不想离开家人。",
+     "対比の例文は 不是……就是…… を使っています：这几天不是刮风，就是下雨。不是A就是B は「AかBのどちらか」（どちらもありうる）、不是A而是B は「AではなくB」（Bだけが正しい）という意味です。よくある間違いは、既 の代わりに 既然 を使うことです。既然 は「…である以上」という意味で理由を導く語であり、並列には使えません。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-coordinate-clauses-1",
+      "text": "这不是我的错，而是他的错。",
+      "reading": "zhè bú shì wǒ de cuò, ér shì tā de cuò.",
+      "translation": "これは私のせいではなく、彼のせいだ。",
+      "focus": "而",
+      "distractors": [
+       "和",
+       "被",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-2",
+      "text": "我来中国不是为了旅游，而是为了学习。",
+      "reading": "wǒ lái Zhōngguó bú shì wèile lǚyóu, ér shì wèile xuéxí.",
+      "translation": "私が中国に来たのは旅行のためではなく、勉強のためだ。",
+      "focus": "不是",
+      "distractors": [
+       "没是",
+       "不要",
+       "没有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-3",
+      "text": "她既聪明又努力。",
+      "reading": "tā jì cōngming yòu nǔlì.",
+      "translation": "彼女は頭がいいうえに、努力家でもある。",
+      "focus": "既",
+      "distractors": [
+       "既然",
+       "就",
+       "而"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-4",
+      "text": "这个公园既大又漂亮。",
+      "reading": "zhège gōngyuán jì dà yòu piàoliang.",
+      "translation": "この公園は広いし、きれいでもある。",
+      "focus": "又",
+      "distractors": [
+       "和",
+       "就",
+       "才"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-5",
+      "text": "一方面我想出国，另一方面又不想离开家人。",
+      "reading": "yì fāngmiàn wǒ xiǎng chūguó, lìng yì fāngmiàn yòu bù xiǎng líkāi jiārén.",
+      "translation": "外国に行きたい気持ちがある一方で、家族と離れたくない気持ちもある。",
+      "focus": "另",
+      "distractors": [
+       "别",
+       "其他",
+       "还"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-6",
+      "text": "他既是我的老师，也是我的朋友。",
+      "reading": "tā jì shì wǒ de lǎoshī, yě shì wǒ de péngyou.",
+      "translation": "彼は私の先生であり、友人でもある。",
+      "focus": "既",
+      "distractors": [
+       "既然",
+       "而",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-coordinate-clauses-7",
+      "text": "这几天不是刮风，就是下雨。",
+      "reading": "zhè jǐ tiān bú shì guā fēng, jiù shì xià yǔ.",
+      "translation": "ここ数日、風が吹いているか雨が降っているかのどちらかだ。",
+      "focus": "就",
+      "distractors": [
+       "和",
+       "被",
+       "把"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不是",
+     "既",
+     "也"
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "承接复句 (首先……，其次……, 首先……，然后……, ……，于是……)",
+   "lesson": {
+    "id": "hsk4-sequence-clauses",
+    "level": "hsk-4",
+    "title": "順序の複文：首先……其次……、首先……然后……、……于是……",
+    "summary": "首先 は要点や手順の列挙を始め、其次 は二番目の要点を、然后 は次の手順を、于是 はその結果起きたことを示します。",
+    "pattern": [
+     "首先 + A，其次 + B",
+     "首先 + A，然后 + B",
+     "A，于是 + B"
+    ],
+    "body": [
+     "首先（shǒuxiān）は「まず、最初に」という意味です。首先……其次…… は要点を重要な順に並べます：首先要找到问题，其次要想办法。首先……然后…… は時間の流れに沿って手順を並べます：首先打开电脑，然后输入密码、我们首先去了长城，然后去了故宫。",
+     "于是（yúshì）は、最初の出来事を受けて、次に誰かがしたことを表します：天黑了，于是我们回家了、他看到妈妈很累，于是主动去做饭。過去の出来事を語るときに使い、命令文には使いません。",
+     "対比の例文は 以后 を使っています：吃完饭以后，我们去散步吧。以后 は動詞句の後ろに付きますが（吃完饭以后）、然后 は次の節の頭に来るもので動詞句の後ろには付けられないため、吃完饭然后，…… は誤りです。日本語の「…した後で」が 以后、「それから」が 然后 に当たると考えるとわかりやすいでしょう。よくある間違いは、時間的な次の手順に 其次 を使うことです。次にすることを言うときは 然后 を使います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-sequence-clauses-1",
+      "text": "首先要找到问题，其次要想办法。",
+      "reading": "shǒuxiān yào zhǎodào wèntí, qícì yào xiǎng bànfǎ.",
+      "translation": "まず問題を見つけ、次に解決策を考える必要がある。",
+      "focus": "其次",
+      "distractors": [
+       "然而",
+       "其他",
+       "其中"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-sequence-clauses-2",
+      "text": "首先打开电脑，然后输入密码。",
+      "reading": "shǒuxiān dǎkāi diànnǎo, ránhòu shūrù mìmǎ.",
+      "translation": "まずパソコンの電源を入れて、それからパスワードを入力します。",
+      "focus": "首先",
+      "distractors": [
+       "先后",
+       "首都",
+       "先生"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-sequence-clauses-3",
+      "text": "我们首先去了长城，然后去了故宫。",
+      "reading": "wǒmen shǒuxiān qù le Chángchéng, ránhòu qù le Gùgōng.",
+      "translation": "私たちはまず万里の長城に行き、それから故宮に行った。",
+      "focus": "然后",
+      "distractors": [
+       "然而",
+       "虽然",
+       "如果"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-sequence-clauses-4",
+      "text": "天黑了，于是我们回家了。",
+      "reading": "tiān hēi le, yúshì wǒmen huí jiā le.",
+      "translation": "暗くなったので、私たちは家に帰った。",
+      "focus": "于是",
+      "distractors": [
+       "而是",
+       "如果",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-sequence-clauses-5",
+      "text": "他看到妈妈很累，于是主动去做饭。",
+      "reading": "tā kàndào māma hěn lèi, yúshì zhǔdòng qù zuò fàn.",
+      "translation": "彼は母がとても疲れているのを見て、自分から進んでご飯を作りに行った。",
+      "focus": "于是",
+      "distractors": [
+       "由于",
+       "虽然",
+       "除了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-sequence-clauses-6",
+      "text": "吃完饭以后，我们去散步吧。",
+      "reading": "chī wán fàn yǐhòu, wǒmen qù sànbù ba.",
+      "translation": "ご飯を食べ終わったら、散歩に行こう。",
+      "focus": "以后",
+      "distractors": [
+       "然后",
+       "后来",
+       "首先"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "首先",
+     "其次",
+     "然后",
+     "于是"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "递进复句: 不仅/不光……，还/而且……, ……，并且……",
+   "lesson": {
+    "id": "hsk4-progressive-bujin",
+    "level": "hsk-4",
+    "title": "累加：不仅/不光……还/而且……、……并且……",
+    "summary": "不仅 または 不光 が一つ目の事実を示し、还 または 而且 がさらに別の事実を加えます。并且 は、さらなる行為をやや改まった言い方で付け加えます。",
+    "pattern": [
+     "不仅 / 不光 + A，还 / 而且 + B",
+     "A，并且 + B"
+    ],
+    "body": [
+     "不仅（bùjǐn）と 不光（bùguāng、より話し言葉的）は「…だけでなく」という意味です。後ろの節では、動詞の前に 还 を置くか、節の頭に 而且 を置いて、さらに付け加えます：他不仅会说汉语，还会说日语、这个手机不光便宜，而且很好用、他不仅学习好，而且经常帮助同学。",
+     "并且（bìngqiě）は「そのうえ、さらに」という意味です。主に書き言葉や改まった話し言葉で、さらなる行為や事実をつなぎます：他通过了考试，并且拿了第一名、请你检查一下，并且把结果告诉我。",
+     "対比の例文は、不是 の後ろの 而是 を使っています：他不是医生，而是护士。而是 は一つ目の事実を置き換え（AではなくB）、而且 はそれに付け加えます（Aで、しかもB）。よくある間違いは、不仅 と 而是 を組み合わせることです（不仅……而是 は誤り）。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-progressive-bujin-1",
+      "text": "他不仅会说汉语，还会说日语。",
+      "reading": "tā bùjǐn huì shuō Hànyǔ, hái huì shuō Rìyǔ.",
+      "translation": "彼は中国語だけでなく、日本語も話せる。",
+      "focus": "还",
+      "distractors": [
+       "却",
+       "才",
+       "就"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-bujin-2",
+      "text": "这个手机不光便宜，而且很好用。",
+      "reading": "zhège shǒujī bùguāng piányi, érqiě hěn hǎoyòng.",
+      "translation": "この携帯は安いだけでなく、とても使いやすい。",
+      "focus": "不光",
+      "distractors": [
+       "不管",
+       "不过",
+       "不如"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-bujin-3",
+      "text": "他不仅学习好，而且经常帮助同学。",
+      "reading": "tā bùjǐn xuéxí hǎo, érqiě jīngcháng bāngzhù tóngxué.",
+      "translation": "彼は成績がいいだけでなく、よくクラスメートを助けている。",
+      "focus": "而且",
+      "distractors": [
+       "然而",
+       "所以",
+       "而是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-bujin-4",
+      "text": "他通过了考试，并且拿了第一名。",
+      "reading": "tā tōngguò le kǎoshì, bìngqiě ná le dì-yī míng.",
+      "translation": "彼は試験に合格し、しかも一番になった。",
+      "focus": "并且",
+      "distractors": [
+       "并不",
+       "而是",
+       "否则"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-bujin-5",
+      "text": "请你检查一下，并且把结果告诉我。",
+      "reading": "qǐng nǐ jiǎnchá yíxià, bìngqiě bǎ jiéguǒ gàosu wǒ.",
+      "translation": "確認して、その結果を私に知らせてください。",
+      "focus": "并且",
+      "distractors": [
+       "可是",
+       "却",
+       "而是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-bujin-6",
+      "text": "他不是医生，而是护士。",
+      "reading": "tā bú shì yīshēng, ér shì hùshi.",
+      "translation": "彼は医者ではなく、看護師だ。",
+      "focus": "而是",
+      "distractors": [
+       "而且",
+       "并且",
+       "可是"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不光",
+     "还",
+     "而且",
+     "并且"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "递进复句: ……，甚至……, 连……也/都……，……更……",
+   "lesson": {
+    "id": "hsk4-progressive-shenzhi-lian",
+    "level": "hsk-4",
+    "title": "さらに一歩進める：……甚至……、连……也/都……、……更……",
+    "summary": "甚至 は極端な例を付け加え、连……也/都…… は最もありそうにない例を取り上げます。その後に続く 更 は、ほかはなおさらだと言います。",
+    "pattern": [
+     "A，甚至 + B",
+     "连 + 名詞 + 也 / 都 + 動詞",
+     "连 + 名詞 + 也 / 都 + 動詞，主語 + 更 + ……"
+    ],
+    "body": [
+     "甚至（shènzhì）は「…さえ、…すら」という意味で、最も極端な事実を付け加えます：他很忙，甚至周末也要工作、这个问题很难，甚至老师都不会。连……也…… または 连……都…… は、最も意外な例を示します：连小孩子都知道这个道理、他连饭都没吃，就去上班了。日本語の「…さえ」「…でも」に当たります。",
+     "连 の節の後に 更 を含む節が続くと、ほかはなおさらだと言います：这个字连中国人也不认识，我更不认识了。更别说 は「…は言うまでもない」という意味です：他连走路都很困难，更别说跑步了。",
+     "対比の例文は 即使……也…… を使っています：即使很累，他也坚持学习。即使 は仮定の状況（たとえ…でも）を示し、甚至 は実際の、より極端な事実を付け加えます。よくある間違いは、连 の後の 也 や 都 を落とすことです（连小孩子知道 は誤り）。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-progressive-shenzhi-lian-1",
+      "text": "他很忙，甚至周末也要工作。",
+      "reading": "tā hěn máng, shènzhì zhōumò yě yào gōngzuò.",
+      "translation": "彼はとても忙しくて、週末さえ働かなければならない。",
+      "focus": "甚至",
+      "distractors": [
+       "而是",
+       "只有",
+       "不如"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-2",
+      "text": "这个问题很难，甚至老师都不会。",
+      "reading": "zhège wèntí hěn nán, shènzhì lǎoshī dōu bú huì.",
+      "translation": "この問題はとても難しくて、先生でさえ解けない。",
+      "focus": "都",
+      "distractors": [
+       "才",
+       "被",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-3",
+      "text": "连小孩子都知道这个道理。",
+      "reading": "lián xiǎo háizi dōu zhīdào zhège dàolǐ.",
+      "translation": "そんなことは小さな子どもでも知っている。",
+      "focus": "连",
+      "distractors": [
+       "把",
+       "被",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-4",
+      "text": "他连饭都没吃，就去上班了。",
+      "reading": "tā lián fàn dōu méi chī, jiù qù shàngbān le.",
+      "translation": "彼はご飯も食べずに仕事に行った。",
+      "focus": "都",
+      "distractors": [
+       "才",
+       "很",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-5",
+      "text": "这个字连中国人也不认识，我更不认识了。",
+      "reading": "zhège zì lián Zhōngguórén yě bú rènshi, wǒ gèng bú rènshi le.",
+      "translation": "この字は中国人でさえ読めないのだから、私に読めるはずがない。",
+      "focus": "更",
+      "distractors": [
+       "最",
+       "很",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-6",
+      "text": "他连走路都很困难，更别说跑步了。",
+      "reading": "tā lián zǒulù dōu hěn kùnnan, gèng bié shuō pǎobù le.",
+      "translation": "彼は歩くのさえ大変なのだから、走るなんてとても無理だ。",
+      "focus": "别说",
+      "distractors": [
+       "不说",
+       "没说",
+       "说别"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-progressive-shenzhi-lian-7",
+      "text": "即使很累，他也坚持学习。",
+      "reading": "jíshǐ hěn lèi, tā yě jiānchí xuéxí.",
+      "translation": "たとえ疲れていても、彼は勉強を続ける。",
+      "focus": "即使",
+      "distractors": [
+       "甚至",
+       "所以",
+       "而且"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "甚至",
+     "连",
+     "都",
+     "更"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "选择复句 (不是……，就是……)",
+   "lesson": {
+    "id": "hsk4-choice-bushi-jiushi",
+    "level": "hsk-4",
+    "title": "「AでなければB」：不是……就是……",
+    "summary": "不是A就是B は「AかBのどちらかだ」という意味で、ほかのことは何も起こらないと不満を言うときにもよく使います。",
+    "pattern": [
+     "不是 + A，就是 + B"
+    ],
+    "body": [
+     "不是……就是…… は二つの可能性を挙げ、そのどちらかが正しいと述べます：他的生日不是五号，就是六号。また、習慣を描写するのにも使い、多少の不満が込められることがよくあります：他一有空，不是睡觉就是玩手机、她不是跑步，就是游泳，从来不休息。",
+     "二つの部分はふつう対になっていて、二つの動詞、二つの場所、二つの時間などが来ます：他不是在公司，就是在路上、我们不是吃面条，就是吃饺子。話し言葉では読点（，）がよく省かれます。",
+     "対比の例文は、疑問文の 还是 を使っています：我们周六去还是周日去？还是 は聞き手に選ばせる言い方で、不是……就是…… はどちらか一方だと述べる言い方です。よくある間違いは、就是 の代わりに 而是 を使うことです。不是A而是B は「AではなくB」で、意味が違います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-choice-bushi-jiushi-1",
+      "text": "他一有空，不是睡觉就是玩手机。",
+      "reading": "tā yì yǒu kòng, bú shì shuìjiào jiù shì wán shǒujī.",
+      "translation": "彼は暇さえあれば、寝ているかスマホをいじっているかだ。",
+      "focus": "就是",
+      "distractors": [
+       "但是",
+       "就要",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-choice-bushi-jiushi-2",
+      "text": "我们不是吃面条，就是吃饺子。",
+      "reading": "wǒmen bú shì chī miàntiáo, jiù shì chī jiǎozi.",
+      "translation": "うちで食べるのは、麺でなければ餃子だ。",
+      "focus": "不是",
+      "distractors": [
+       "没是",
+       "不要",
+       "别"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-choice-bushi-jiushi-3",
+      "text": "他不是在公司，就是在路上。",
+      "reading": "tā bú shì zài gōngsī, jiù shì zài lù shang.",
+      "translation": "彼は会社にいるか、そうでなければ移動中だ。",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "都",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-choice-bushi-jiushi-4",
+      "text": "她不是跑步，就是游泳，从来不休息。",
+      "reading": "tā bú shì pǎobù, jiù shì yóuyǒng, cónglái bù xiūxi.",
+      "translation": "彼女はジョギングしているか泳いでいるかで、ちっとも休まない。",
+      "focus": "就是",
+      "distractors": [
+       "就要",
+       "可是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-choice-bushi-jiushi-5",
+      "text": "他的生日不是五号，就是六号。",
+      "reading": "tā de shēngrì bú shì wǔ hào, jiù shì liù hào.",
+      "translation": "彼の誕生日は五日か六日のどちらかだ。",
+      "focus": "不是",
+      "distractors": [
+       "只是",
+       "没是",
+       "不要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-choice-bushi-jiushi-6",
+      "text": "我们周六去还是周日去？",
+      "reading": "wǒmen zhōuliù qù háishi zhōurì qù?",
+      "translation": "土曜日に行く？それとも日曜日に行く？",
+      "focus": "还是",
+      "distractors": [
+       "或者",
+       "就是",
+       "而是"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不是",
+     "就是"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "转折复句 (尽管……，但是/可是……, ……，然而……, ……，不过……, X是X，就是/不过……)",
+   "lesson": {
+    "id": "hsk4-adversative-clauses",
+    "level": "hsk-4",
+    "title": "逆接の複文：尽管……但是/可是……、然而、不过、X是X，就是……",
+    "summary": "尽管 は事実を認め、但是/可是 でそれに反する内容に転じます。然而 は書き言葉の「しかし」、不过 は軽い「でも」です。X是X，就是…… は同意したうえで欠点を付け加えます。",
+    "pattern": [
+     "尽管 + A，但是 / 可是 + B",
+     "A，然而 / 不过 + B",
+     "X是X，就是 / 不过 + 欠点"
+    ],
+    "body": [
+     "尽管（jǐnguǎn）は「…ではあるが」という意味で、実際の事実を認めます。後ろの節は 但是 または 可是 で転じ、よく 还是 も伴います：尽管下着大雨，但是他还是来了、尽管很累，可是她没有休息。然而（rán'ér）は改まった「しかしながら」です：他很努力，然而成绩并不好。不过（búguò）は軽い話し言葉の「でも」です：这个房间很干净，不过有点儿小。",
+     "X是X，就是……（または 不过……）は形容詞を繰り返して同意を示し、そのあとで欠点を挙げます：这个房子好是好，就是离公司太远、菜好吃是好吃，不过太辣了。日本語の「いいことはいいんだけど…」とよく似た言い方です。",
+     "対比の例文は 虽然 を使っています：虽然他很年轻，但是经验很丰富。虽然 と 尽管 はどちらも「…けれども」という意味ですが、尽管 のほうが少し強く、書き言葉的に響きます。よくある間違いは、尽管 の代わりに 不管 を使うことです。不管 は「…にかかわらず」という意味で、疑問詞や二つの選択肢が必要です（不管下不下雨）。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-adversative-clauses-1",
+      "text": "尽管下着大雨，但是他还是来了。",
+      "reading": "jǐnguǎn xià zhe dà yǔ, dànshì tā háishi lái le.",
+      "translation": "大雨が降っていたにもかかわらず、彼はやはり来た。",
+      "focus": "尽管",
+      "distractors": [
+       "不管",
+       "因为",
+       "如果"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-2",
+      "text": "尽管很累，可是她没有休息。",
+      "reading": "jǐnguǎn hěn lèi, kěshì tā méiyǒu xiūxi.",
+      "translation": "とても疲れていたが、彼女は休まなかった。",
+      "focus": "可是",
+      "distractors": [
+       "所以",
+       "而且",
+       "因此"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-3",
+      "text": "他很努力，然而成绩并不好。",
+      "reading": "tā hěn nǔlì, rán'ér chéngjì bìng bù hǎo.",
+      "translation": "彼はとても努力している。しかしながら、成績は決してよくない。",
+      "focus": "然而",
+      "distractors": [
+       "既然",
+       "而是",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-4",
+      "text": "这个房间很干净，不过有点儿小。",
+      "reading": "zhège fángjiān hěn gānjìng, búguò yǒudiǎnr xiǎo.",
+      "translation": "この部屋はきれいだけど、ちょっと狭い。",
+      "focus": "不过",
+      "distractors": [
+       "如果",
+       "于是",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-5",
+      "text": "这个房子好是好，就是离公司太远。",
+      "reading": "zhège fángzi hǎo shì hǎo, jiùshì lí gōngsī tài yuǎn.",
+      "translation": "この家はいいことはいいんだけど、会社から遠すぎる。",
+      "focus": "就是",
+      "distractors": [
+       "于是",
+       "而是",
+       "所以"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-6",
+      "text": "菜好吃是好吃，不过太辣了。",
+      "reading": "cài hǎochī shì hǎochī, búguò tài là le.",
+      "translation": "料理はおいしいことはおいしいけど、辛すぎる。",
+      "focus": "是",
+      "distractors": [
+       "也",
+       "很",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-adversative-clauses-7",
+      "text": "虽然他很年轻，但是经验很丰富。",
+      "reading": "suīrán tā hěn niánqīng, dànshì jīngyàn hěn fēngfù.",
+      "translation": "彼は若いけれど、経験は豊富だ。",
+      "focus": "虽然",
+      "distractors": [
+       "不管",
+       "因为",
+       "如果"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "尽管",
+     "可是",
+     "然而",
+     "不过",
+     "是",
+     "就是"
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "假设复句 (……，否则……, 要是……，就……, 要是……，（就）……，否则……)",
+   "lesson": {
+    "id": "hsk4-conditional-yaoshi-fouze",
+    "level": "hsk-4",
+    "title": "仮定と「さもないと」：要是……就……、……否则……",
+    "summary": "要是 は仮定の状況を示し、就 がその結果を導きます。否则（さもないと）は、前の部分が実行されなかった場合に起こることを述べます。",
+    "pattern": [
+     "要是 + A，就 + B",
+     "A，否则 + B",
+     "要是 + A，(就) + B，否则 + C"
+    ],
+    "body": [
+     "要是（yàoshi）は話し言葉の「もし」で、就 が結果を導きます：要是周末天气好，我们就去公园走走、要是你累了，就先回去休息吧。否则（fǒuzé）は「さもないと、そうでなければ」という意味です。前の節ですべきことを述べ、後ろの節でそれをしなかった場合にどうなるかを述べます：快走吧，否则要迟到了、你最好早点儿睡，否则明天起不来。",
+     "この二つは組み合わせることもできます：要是喜欢就买吧，否则别浪费钱（気に入ったなら買えばいいし、そうでないならお金を無駄にしないで）。不然 は 否则 と同じ意味の話し言葉です。",
+     "対比の例文は 只要……就…… を使っています：只要多练习，你就能说好。只要 は「…さえすれば」という意味で、それだけで十分な条件を示します。要是 は状況を仮定するだけです。よくある間違いは、肯定の仮定の前に 否则 を置くこと（「雨が降ったら」のつもりで 否则下雨 と言う）です。否则 は常に「そうでなければ」という意味です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-1",
+      "text": "快走吧，否则要迟到了。",
+      "reading": "kuài zǒu ba, fǒuzé yào chídào le.",
+      "translation": "早く行こう。さもないと遅刻するよ。",
+      "focus": "否则",
+      "distractors": [
+       "然而",
+       "于是",
+       "而是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-2",
+      "text": "你最好早点儿睡，否则明天起不来。",
+      "reading": "nǐ zuìhǎo zǎo diǎnr shuì, fǒuzé míngtiān qǐ bu lái.",
+      "translation": "早めに寝たほうがいいよ。そうしないと明日起きられないよ。",
+      "focus": "否则",
+      "distractors": [
+       "然而",
+       "而是",
+       "于是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-3",
+      "text": "要是周末天气好，我们就去公园走走。",
+      "reading": "yàoshi zhōumò tiānqì hǎo, wǒmen jiù qù gōngyuán zǒuzou.",
+      "translation": "週末天気がよかったら、公園へ散歩に行こう。",
+      "focus": "要是",
+      "distractors": [
+       "虽然",
+       "即使",
+       "尽管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-4",
+      "text": "要是你累了，就先回去休息吧。",
+      "reading": "yàoshi nǐ lèi le, jiù xiān huíqu xiūxi ba.",
+      "translation": "疲れたなら、先に帰って休んで。",
+      "focus": "就",
+      "distractors": [
+       "都",
+       "却",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-5",
+      "text": "要是喜欢就买吧，否则别浪费钱。",
+      "reading": "yàoshi xǐhuan jiù mǎi ba, fǒuzé bié làngfèi qián.",
+      "translation": "気に入ったなら買えばいい。そうでないなら、お金を無駄にしないで。",
+      "focus": "要是",
+      "distractors": [
+       "虽然",
+       "尽管",
+       "不管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-conditional-yaoshi-fouze-6",
+      "text": "只要多练习，你就能说好。",
+      "reading": "zhǐyào duō liànxí, nǐ jiù néng shuō hǎo.",
+      "translation": "たくさん練習しさえすれば、上手に話せるようになるよ。",
+      "focus": "只要",
+      "distractors": [
+       "只有",
+       "虽然",
+       "尽管"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "要是",
+     "就",
+     "否则"
+    ]
+   }
+  },
+  {
+   "row": 41,
+   "label": "条件复句 (不管……，都/也……, 无论……，都/也……)",
+   "lesson": {
+    "id": "hsk4-condition-buguan-wulun",
+    "level": "hsk-4",
+    "title": "「…にかかわらず」：不管……都/也……、无论……都/也……",
+    "summary": "不管 と 无论 は、どの場合でも結果が変わらないことを表します。前の節には疑問詞か二つの選択肢が入り、後ろの節には 都 または 也 が続きます。",
+    "pattern": [
+     "不管 / 无论 + 疑問詞 / A不A / 多 + 形容詞，主語 + 都 / 也 + 動詞"
+    ],
+    "body": [
+     "不管（bùguǎn、話し言葉）と 无论（wúlùn、より改まった言い方）は「…にかかわらず、どんなに…でも」という意味です。前の節には必ず開かれた選択肢が入ります。疑問詞（怎么样、谁）、A不A の形（去不去）、多 + 形容詞（多难、多忙）などです。後ろの節では動詞の前に 都 または 也 を置きます：不管天气怎么样，他都去跑步、无论谁来，我都不开门。日本語の「誰が来ても」「どんなに忙しくても」と同じく、あらゆる場合を含む言い方です。",
+     "前の節はあらゆる場合を含むので、単なる事実を入れることはできません。无论工作多忙 は正しく、无论工作很忙 は誤りです。",
+     "対比の例文は、実際の事実について 尽管 を使っています：尽管工作很忙，他还是每天锻炼。尽管 は一つの事実（很忙）を認め、不管 と 无论 はあらゆる可能性（多忙）を含みます。よくある間違いは、後ろの節の 都 や 也 を落とすことです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-condition-buguan-wulun-1",
+      "text": "不管天气怎么样，他都去跑步。",
+      "reading": "bùguǎn tiānqì zěnmeyàng, tā dōu qù pǎobù.",
+      "translation": "天気がどうであろうと、彼はジョギングに行く。",
+      "focus": "不管",
+      "distractors": [
+       "尽管",
+       "虽然",
+       "如果"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-condition-buguan-wulun-2",
+      "text": "无论多难，我们也要坚持下去。",
+      "reading": "wúlùn duō nán, wǒmen yě yào jiānchí xiàqu.",
+      "translation": "どんなに難しくても、私たちはやり続けなければならない。",
+      "focus": "无论",
+      "distractors": [
+       "虽然",
+       "因为",
+       "尽管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-condition-buguan-wulun-3",
+      "text": "无论谁来，我都不开门。",
+      "reading": "wúlùn shéi lái, wǒ dōu bù kāi mén.",
+      "translation": "誰が来ても、私はドアを開けない。",
+      "focus": "都",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-condition-buguan-wulun-4",
+      "text": "不管你去不去，我都要去。",
+      "reading": "bùguǎn nǐ qù bu qù, wǒ dōu yào qù.",
+      "translation": "あなたが行っても行かなくても、私は行く。",
+      "focus": "去不去",
+      "distractors": [
+       "去",
+       "不去",
+       "去了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-condition-buguan-wulun-5",
+      "text": "无论工作多忙，他每天都给妈妈打电话。",
+      "reading": "wúlùn gōngzuò duō máng, tā měi tiān dōu gěi māma dǎ diànhuà.",
+      "translation": "仕事がどんなに忙しくても、彼は毎日母親に電話をかける。",
+      "focus": "多",
+      "distractors": [
+       "很",
+       "太",
+       "非常"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-condition-buguan-wulun-6",
+      "text": "尽管工作很忙，他还是每天锻炼。",
+      "reading": "jǐnguǎn gōngzuò hěn máng, tā háishi měi tiān duànliàn.",
+      "translation": "仕事は忙しいけれど、彼はそれでも毎日運動している。",
+      "focus": "尽管",
+      "distractors": [
+       "无论",
+       "不管",
+       "只有"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不管",
+     "都",
+     "无论"
+    ]
+   }
+  },
+  {
+   "row": 42,
+   "label": "因果复句 (既然……，就……, （由于）……，因此……)",
+   "lesson": {
+    "id": "hsk4-cause-jiran-yinci",
+    "level": "hsk-4",
+    "title": "原因と結論：既然……就……、由于……因此……",
+    "summary": "既然 はわかっている事実から出発し、就 で結論や提案を導きます。由于……因此…… は原因と結果をより改まった形で述べます。",
+    "pattern": [
+     "既然 + 既知の事実，(主語) + 就 + 提案 / 結論",
+     "(由于) + 原因，因此 + 結果"
+    ],
+    "body": [
+     "既然（jìrán）は「…である以上、…なのだから」という意味です。話し手は双方が知っている事実を受け入れて結論を導き、それは 吧 を伴う提案であることがよくあります：既然你不舒服，就早点儿回家吧、既然大家都同意，我们就这么办。就 は後ろの節の動詞の前に置きます。",
+     "由于（yóuyú）は原因を、因此（yīncǐ）は結果を示します。どちらも 因为……所以…… より改まった響きです：由于很多人生病了，因此今天的会取消了。どちらか一方だけでも使えます：他每天练习，因此进步很快、由于身体原因，他不能参加这次比赛。",
+     "対比の例文は 因为……所以…… を使っています：因为昨晚没睡好，所以我今天很困。これは日常的な組み合わせで、由于……因此…… はその改まった言い方に当たります。既然 は、単なる結果ではなく助言につながる点が違います。よくある間違いは、因此 を前に置くこと（因此天气不好）です。因此 は常に結果の節の頭に来ます。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-cause-jiran-yinci-1",
+      "text": "既然你不舒服，就早点儿回家吧。",
+      "reading": "jìrán nǐ bù shūfu, jiù zǎo diǎnr huí jiā ba.",
+      "translation": "具合が悪いんだったら、早めに家に帰りなよ。",
+      "focus": "既然",
+      "distractors": [
+       "虽然",
+       "既",
+       "尽管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-cause-jiran-yinci-2",
+      "text": "既然大家都同意，我们就这么办。",
+      "reading": "jìrán dàjiā dōu tóngyì, wǒmen jiù zhème bàn.",
+      "translation": "みんなが賛成しているのだから、そうしよう。",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-cause-jiran-yinci-3",
+      "text": "由于很多人生病了，因此今天的会取消了。",
+      "reading": "yóuyú hěn duō rén shēngbìng le, yīncǐ jīntiān de huì qǔxiāo le.",
+      "translation": "多くの人が病気になったため、今日の会議は中止になった。",
+      "focus": "由于",
+      "distractors": [
+       "虽然",
+       "即使",
+       "于是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-cause-jiran-yinci-4",
+      "text": "他每天练习，因此进步很快。",
+      "reading": "tā měi tiān liànxí, yīncǐ jìnbù hěn kuài.",
+      "translation": "彼は毎日練習しているので、上達が速い。",
+      "focus": "因此",
+      "distractors": [
+       "而是",
+       "既然",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-cause-jiran-yinci-5",
+      "text": "由于身体原因，他不能参加这次比赛。",
+      "reading": "yóuyú shēntǐ yuányīn, tā bù néng cānjiā zhè cì bǐsài.",
+      "translation": "健康上の理由により、彼は今回の試合に参加できない。",
+      "focus": "由于",
+      "distractors": [
+       "关于",
+       "对于",
+       "为了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-cause-jiran-yinci-6",
+      "text": "因为昨晚没睡好，所以我今天很困。",
+      "reading": "yīnwèi zuówǎn méi shuì hǎo, suǒyǐ wǒ jīntiān hěn kùn.",
+      "translation": "昨夜よく眠れなかったので、今日は眠い。",
+      "focus": "所以",
+      "distractors": [
+       "但是",
+       "虽然",
+       "而是"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "既然",
+     "就",
+     "由于",
+     "因此"
+    ]
+   }
+  },
+  {
+   "row": 43,
+   "label": "目的复句 (……，好……)",
+   "lesson": {
+    "id": "hsk4-purpose-hao",
+    "level": "hsk-4",
+    "title": "目的の 好：……，好 + 動詞（…しやすいように）",
+    "summary": "後ろの節で動詞の前に置く 好 は、「…できるように、…しやすいように」という意味です：你把电话号码给我，我好联系你。",
+    "pattern": [
+     "動作，(主語) + 好 + 動詞"
+    ],
+    "body": [
+     "後ろの節の動詞句の頭に置く 好（hǎo）は、前の動作の目的を表します。前の動作をすることで、後ろの動作が可能に、あるいは容易になるということです：你把电话号码给我，我好联系你、早点儿睡吧，明天好早起、请留下电话，我们好通知您、把门开着，好让空气进来。",
+     "後ろの節に主語がある場合は、好 の前に置きます。この 好 は話し言葉で、很 や 不 を付けることはできません。",
+     "対比の例文は 为了 を使っています：为了身体健康，他每天早上跑步。为了 は前の節の頭に置いて目的を示し、好 は後ろの節で動詞の直前に置きます。よくある間違いは、「…するために」の意味で文を 好 で始めることです。その場合は 为了 を使います。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-purpose-hao-1",
+      "text": "你把电话号码给我，我好联系你。",
+      "reading": "nǐ bǎ diànhuà hàomǎ gěi wǒ, wǒ hǎo liánxì nǐ.",
+      "translation": "連絡できるように、電話番号を教えて。",
+      "focus": "好",
+      "distractors": [
+       "很",
+       "太",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-purpose-hao-2",
+      "text": "早点儿睡吧，明天好早起。",
+      "reading": "zǎo diǎnr shuì ba, míngtiān hǎo zǎo qǐ.",
+      "translation": "明日早起きできるように、早めに寝なさい。",
+      "focus": "好",
+      "distractors": [
+       "被",
+       "真",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-purpose-hao-3",
+      "text": "请留下电话，我们好通知您。",
+      "reading": "qǐng liúxià diànhuà, wǒmen hǎo tōngzhī nín.",
+      "translation": "ご連絡できるよう、お電話番号をお残しください。",
+      "focus": "我们",
+      "distractors": [
+       "我们的",
+       "对我们",
+       "被我们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-purpose-hao-4",
+      "text": "把门开着，好让空气进来。",
+      "reading": "bǎ mén kāi zhe, hǎo ràng kōngqì jìnlai.",
+      "translation": "空気が入るように、ドアを開けておいて。",
+      "focus": "让",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-purpose-hao-5",
+      "text": "为了身体健康，他每天早上跑步。",
+      "reading": "wèile shēntǐ jiànkāng, tā měi tiān zǎoshang pǎobù.",
+      "translation": "健康のために、彼は毎朝ジョギングしている。",
+      "focus": "为了",
+      "distractors": [
+       "好",
+       "对于",
+       "关于"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-purpose-hao-6",
+      "text": "你走慢点儿，我好跟上你。",
+      "reading": "nǐ zǒu màn diǎnr, wǒ hǎo gēn shang nǐ.",
+      "translation": "ついていけるように、もう少しゆっくり歩いて。",
+      "focus": "好",
+      "distractors": [
+       "很",
+       "最",
+       "比"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "好"
+    ]
+   }
+  },
+  {
+   "row": 44,
+   "label": "让步复句 (即使……，也……, 就是……，也……)",
+   "lesson": {
+    "id": "hsk4-concession-jishi-jiushi",
+    "level": "hsk-4",
+    "title": "「たとえ…でも」：即使……也……、就是……也……",
+    "summary": "即使 と話し言葉の 就是 は、極端なものも含めて仮定の状況を示し、也 で結果が変わらないことを表します。",
+    "pattern": [
+     "即使 / 就是 + 仮定，主語 + 也 + 動詞"
+    ],
+    "body": [
+     "即使（jíshǐ）と、それに対応する話し言葉の 就是（jiùshì）は「たとえ…でも」という意味です。前の節で何か（しばしば極端なこと）を仮定し、後ろの節では動詞の前に 也 を置いて、結果が変わらないことを述べます：即使你不同意，我也要试一试、就是下再大的雨，比赛也不会取消、就是你请我，我也不去。",
+     "主語が明らかなときは省けます：即使考得不好，也不要放弃。即使 は 是 + 名詞 の前に置くこともできます：即使是周末，他也很早起床。",
+     "対比の例文は、実際の事実について 虽然 を使っています：虽然他病了，可是还是坚持来上课。虽然 は本当のことを認め、即使 と 就是 は事実でないかもしれないことを仮定します。日本語でいえば、虽然 は「…けれども」、即使 は「たとえ…ても」に当たります。よくある間違いは、即使 を 但是 と組み合わせることです。即使 と組むのは 也 です。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-concession-jishi-jiushi-1",
+      "text": "即使你不同意，我也要试一试。",
+      "reading": "jíshǐ nǐ bù tóngyì, wǒ yě yào shì yi shì.",
+      "translation": "たとえあなたが反対でも、私はやってみるつもりだ。",
+      "focus": "即使",
+      "distractors": [
+       "只有",
+       "所以",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-concession-jishi-jiushi-2",
+      "text": "就是下再大的雨，比赛也不会取消。",
+      "reading": "jiùshì xià zài dà de yǔ, bǐsài yě bú huì qǔxiāo.",
+      "translation": "たとえどんなに大雨が降っても、試合は中止にならない。",
+      "focus": "也",
+      "distractors": [
+       "才",
+       "却",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-concession-jishi-jiushi-3",
+      "text": "就是你请我，我也不去。",
+      "reading": "jiùshì nǐ qǐng wǒ, wǒ yě bú qù.",
+      "translation": "たとえあなたに誘われても、私は行かない。",
+      "focus": "就是",
+      "distractors": [
+       "就要",
+       "只是",
+       "还是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-concession-jishi-jiushi-4",
+      "text": "即使考得不好，也不要放弃。",
+      "reading": "jíshǐ kǎo de bù hǎo, yě bú yào fàngqì.",
+      "translation": "たとえ試験の出来が悪くても、あきらめないで。",
+      "focus": "也",
+      "distractors": [
+       "才",
+       "却",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-concession-jishi-jiushi-5",
+      "text": "即使是周末，他也很早起床。",
+      "reading": "jíshǐ shì zhōumò, tā yě hěn zǎo qǐchuáng.",
+      "translation": "たとえ週末でも、彼は早起きする。",
+      "focus": "即使",
+      "distractors": [
+       "不管",
+       "所以",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-concession-jishi-jiushi-6",
+      "text": "虽然他病了，可是还是坚持来上课。",
+      "reading": "suīrán tā bìng le, kěshì háishi jiānchí lái shàngkè.",
+      "translation": "彼は病気だったけれど、それでも頑張って授業に来た。",
+      "focus": "虽然",
+      "distractors": [
+       "即使",
+       "就是",
+       "既然"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "即使",
+     "也",
+     "就是"
+    ]
+   }
+  },
+  {
+   "row": 45,
+   "label": "紧缩复句 (无标记, 不……也……)",
+   "lesson": {
+    "id": "hsk4-contracted-sentences",
+    "level": "hsk-4",
+    "title": "緊縮文：区切りなしに二つの節を続ける（没钱买不了房子、你不说我也知道）",
+    "summary": "緊縮文は二つの節を一息に言う文で、読点を置かず、接続詞もないことがよくあります。不……也…… は「…しなくても、やはり…」という意味です。",
+    "pattern": [
+     "A + B（読点なし、接続詞なし）",
+     "不 + 動詞1 + 也 + 動詞2"
+    ],
+    "body": [
+     "緊縮文（紧缩复句）では、二つの節が区切りなしにつながります。標識が何もない場合、二つの節の関係（「もし」「…とき」「だから」など）は意味から判断します：没钱买不了房子（お金がなければ家は買えない）、洗完手再吃水果吧、不见不散（会うまでは帰らない、必ず会おう）。",
+     "不……也…… は「…しなくても、やはり…」という意味です：你不提醒我也记得、不用问也知道他是谁。也 が読点なしで二つの部分をつないでいます。",
+     "対比の例文は、如果 と読点を使った完全な形です：如果你不去，我也不去。如果 と区切りを取り去ると、緊縮形の 你不去我也不去 になります。よくある間違いは、不见不散 のような決まった緊縮表現の中に読点を入れることです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-contracted-sentences-1",
+      "text": "你不提醒我也记得。",
+      "reading": "nǐ bù tíxǐng wǒ yě jìde.",
+      "translation": "言われなくても覚えているよ。",
+      "focus": "也",
+      "distractors": [
+       "很",
+       "被",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-contracted-sentences-2",
+      "text": "不用问也知道他是谁。",
+      "reading": "bú yòng wèn yě zhīdào tā shì shéi.",
+      "translation": "聞くまでもなく、彼が誰かはわかる。",
+      "focus": "也",
+      "distractors": [
+       "才",
+       "被",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-contracted-sentences-3",
+      "text": "不见不散！",
+      "reading": "bú jiàn bú sàn!",
+      "translation": "会えるまで待ってるからね！",
+      "focus": "散",
+      "distractors": [
+       "开",
+       "是",
+       "有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-contracted-sentences-4",
+      "text": "洗完手再吃水果吧。",
+      "reading": "xǐ wán shǒu zài chī shuǐguǒ ba.",
+      "translation": "手を洗ってから果物を食べようね。",
+      "focus": "再",
+      "distractors": [
+       "又",
+       "还",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-contracted-sentences-5",
+      "text": "没钱买不了房子。",
+      "reading": "méi qián mǎi bu liǎo fángzi.",
+      "translation": "お金がなければ家は買えない。",
+      "focus": "没",
+      "distractors": [
+       "不",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-contracted-sentences-6",
+      "text": "如果你不去，我也不去。",
+      "reading": "rúguǒ nǐ bú qù, wǒ yě bú qù.",
+      "translation": "あなたが行かないなら、私も行かない。",
+      "focus": "如果",
+      "distractors": [
+       "而且",
+       "于是",
+       "否则"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 46,
+   "label": "概数3 (数词 + 来 + 量词, 大约, 左右, 前后)",
+   "lesson": {
+    "id": "hsk4-approx-numbers",
+    "level": "hsk-4",
+    "title": "概数：十来个、大约、左右、前后",
+    "summary": "切りのいい数の後ろの 来、数の前の 大约、数の後ろの 左右、時点の後ろの 前后 は、いずれも「…くらい、およそ」を表します。",
+    "pattern": [
+     "切りのいい数 + 来 + 量詞 (+ 名詞)",
+     "大约 + 数 + 量詞",
+     "数 + 量詞 + 左右; 時点 / 出来事 + 前后"
+    ],
+    "body": [
+     "十、二十、一百 のような切りのいい数の後ろ、量詞の前に置く 来（lái）は「…くらい、…ほど」という意味です：他三十来岁、我等了他十来分钟。大约（dàyuē）は数の前に置きます：他大约八点到。",
+     "左右（zuǒyòu）は数と量詞の後ろに置きます：这个西瓜五公斤左右。前后（qiánhòu）は時点や出来事の後ろに置き、「その頃」という意味になります：春节前后，火车票很难买。前后 は重さの後ろには置けず、五公斤前后 は誤りです。日本語では「五キロ前後」と言えますが、概数を表す中国語の 前后 は時点や出来事にしか使わないので注意しましょう。",
+     "対比の例文は 多 を使っています：他买了二十多本书。多 は「…あまり」（二十数冊）、来 は「…くらい」（少し多いことも少ないこともある）という意味です。よくある間違いは、左右 を数の前に置いたり、大约 を数の後ろに置いたりすることです。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-approx-numbers-1",
+      "text": "他三十来岁，个子很高。",
+      "reading": "tā sānshí lái suì, gèzi hěn gāo.",
+      "translation": "彼は三十歳くらいで、背が高い。",
+      "focus": "来",
+      "distractors": [
+       "左右",
+       "前后",
+       "个"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-approx-numbers-2",
+      "text": "我等了他十来分钟。",
+      "reading": "wǒ děng le tā shí lái fēnzhōng.",
+      "translation": "私は彼を十分ほど待った。",
+      "focus": "来",
+      "distractors": [
+       "左右",
+       "大约",
+       "前后"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-approx-numbers-3",
+      "text": "他大约八点到。",
+      "reading": "tā dàyuē bā diǎn dào.",
+      "translation": "彼は八時ごろに着く。",
+      "focus": "大约",
+      "distractors": [
+       "左右",
+       "前后",
+       "一共"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-approx-numbers-4",
+      "text": "这个西瓜五公斤左右。",
+      "reading": "zhège xīguā wǔ gōngjīn zuǒyòu.",
+      "translation": "このスイカは五キロくらいだ。",
+      "focus": "左右",
+      "distractors": [
+       "大约",
+       "来",
+       "前后"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-approx-numbers-5",
+      "text": "春节前后，火车票很难买。",
+      "reading": "Chūnjié qiánhòu, huǒchē piào hěn nán mǎi.",
+      "translation": "春節の前後は、列車の切符がなかなか買えない。",
+      "focus": "前后",
+      "distractors": [
+       "大约",
+       "多少",
+       "来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-approx-numbers-6",
+      "text": "他买了二十多本书。",
+      "reading": "tā mǎi le èrshí duō běn shū.",
+      "translation": "彼は本を二十冊あまり買った。",
+      "focus": "多",
+      "distractors": [
+       "左右",
+       "大约",
+       "前后"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 46,
+   "label": "数的表示法 (小数, 分数, 百分数, 倍数)",
+   "lesson": {
+    "id": "hsk4-decimals-fractions",
+    "level": "hsk-4",
+    "title": "小数・分数・百分率・倍数：点、分之、百分之、倍",
+    "summary": "小数は 点 を使い、分数は分母を先に言って 分之 でつなぎ、百分率は 百分之、倍数は 倍 を使います。",
+    "pattern": [
+     "数 + 点 + 各位の数字（12.5 = 十二点五）",
+     "B + 分之 + A（A/B）; 百分之 + 数",
+     "是……的 + 数 + 倍; 增加了 + 数 + 倍"
+    ],
+    "body": [
+     "小数は 点（diǎn）で読み、小数点以下の数字は一つずつ読みます：十二点五（12.5）、零点五（0.5）。分数は全体を先に言います：三分之一 は「三分の一」（三つに分けたうちの一つ）です。日本語の「三分の一」と同じ順序です。百分率は百を分母とする分数です：百分之六十（60％）。",
+     "倍（bèi）は倍数を数えます：今年的收入是去年的两倍（去年の二倍）。增加了一倍 は「一倍分増えた」、つまり二倍になったという意味です。日本語の「一倍」は「同じ量」の意味なので、混同しないよう注意しましょう。",
+     "対比の例文は 半 を使っています：这部电影有两个半小时。半 は「半分」です。整数の後ろでは量詞の後に置き（两个半小时）、単独では量詞の前に置きます（半个小时）。二分之一 は書き言葉での分数の形です。よくある間違いは、分数を逆にすること（三分の一 のつもりで 一分之三 と言う）です。必ず分母が先に来ます。"
+    ],
+    "examples": [
+     {
+      "id": "hsk4-decimals-fractions-1",
+      "text": "他跑一百米用了十二点五秒。",
+      "reading": "tā pǎo yìbǎi mǐ yòng le shí'èr diǎn wǔ miǎo.",
+      "translation": "彼は百メートルを12.5秒で走った。",
+      "focus": "点",
+      "distractors": [
+       "分",
+       "个",
+       "和"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-decimals-fractions-2",
+      "text": "这本书我已经看了四分之三。",
+      "reading": "zhè běn shū wǒ yǐjīng kàn le sì fēn zhī sān.",
+      "translation": "この本はもう四分の三まで読んだ。",
+      "focus": "之",
+      "distractors": [
+       "的",
+       "个",
+       "和"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk4-decimals-fractions-3",
+      "text": "我们班百分之六十是女生。",
+      "reading": "wǒmen bān bǎi fēn zhī liùshí shì nǚshēng.",
+      "translation": "うちのクラスは六十パーセントが女子だ。",
+      "focus": "分",
+      "distractors": [
+       "个",
+       "点",
+       "次"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-decimals-fractions-4",
+      "text": "今年的收入是去年的两倍。",
+      "reading": "jīnnián de shōurù shì qùnián de liǎng bèi.",
+      "translation": "今年の収入は去年の二倍だ。",
+      "focus": "倍",
+      "distractors": [
+       "次",
+       "遍",
+       "点"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-decimals-fractions-5",
+      "text": "他的工资比以前增加了一倍。",
+      "reading": "tā de gōngzī bǐ yǐqián zēngjiā le yí bèi.",
+      "translation": "彼の給料は以前の二倍になった。",
+      "focus": "倍",
+      "distractors": [
+       "张",
+       "本",
+       "遍"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-decimals-fractions-6",
+      "text": "这瓶水只有零点五升。",
+      "reading": "zhè píng shuǐ zhǐ yǒu líng diǎn wǔ shēng.",
+      "translation": "この瓶の水はたった0.5リットルしかない。",
+      "focus": "零",
+      "distractors": [
+       "半",
+       "没",
+       "个"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk4-decimals-fractions-7",
+      "text": "这部电影有两个半小时。",
+      "reading": "zhè bù diànyǐng yǒu liǎng ge bàn xiǎoshí.",
+      "translation": "この映画は二時間半ある。",
+      "focus": "半",
+      "distractors": [
+       "点",
+       "分之",
+       "倍"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

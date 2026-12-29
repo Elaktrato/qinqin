@@ -1,0 +1,2310 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 15,
+      "label": "Imati: turėti",
+      "lesson": {
+        "id": "a1-turi",
+        "level": "a1",
+        "title": "Imati: turėti (turiu, turi)",
+        "summary": "Turėti znači imati. U prezentu ima -i: turiu, turi, turi, turime, turite, turi. Ono što imaš izravni je objekt u akuzativu: Turiu brolį. Za neku količinu nečega, na primjer vremena ili novca, obično dolazi genitiv, kao i u hrvatskome: Ar turi laiko?",
+        "pattern": [
+          "turiu, turi, turi · turime, turite, turi",
+          "turėti + akuzativ: Turiu brolį. (Imam brata.)",
+          "turėti + genitiv za dio ili količinu: Ar turi laiko? (Imaš li vremena?)"
+        ],
+        "body": [
+          "Turėti (imati) svakodnevni je glagol za posjedovanje i radi kao hrvatsko imati: vlasnik je subjekt, a ono što ima objekt. Njegova su tri glavna oblika turėti, turi, turėjo, pa pripada glagolima s -i u prezentu, kao tikėti (vjerovati): aš turiu (imam), tu turi (imaš), jis ili ji turi (on ili ona ima), mes turime (imamo), jūs turite (imate), jie ili jos turi (oni ili one imaju). Kao kod svakog litavskog glagola, treće lice turi vrijedi i za jedninu i za množinu, a zamjenica se, kao u hrvatskome, često izostavlja jer nastavak već kaže tko radi: Turiu automobilį (imam automobil).",
+          "Ono što imaš izravni je objekt, pa stoji u akuzativu, koji poznaješ iz lekcije o izravnom objektu: Turiu brolį (imam brata), Jie turi namą (oni imaju kuću), Ji turi katę (ona ima mačku), Turiu klausimą (imam pitanje). Dvije su česte riječi nepravilne i treba ih naučiti napamet: sesuo (sestra) ima akuzativ seserį, a šuo (pas) ima šunį: Turiu seserį (imam sestru), Ar turite šunį? (imate li psa?).",
+          "Kad imaš dio nečega, a ne jednu cijelu stvar, litavski obično stavlja genitiv. To je isti dijelni genitiv kao u hrvatskome imaš li vremena? ili imam novca: Ar turi laiko? (imaš li vremena?), Turiu pinigų (imam novca), Ar turite duonos? (imate li kruha?), Ar turite vaikų? (imate li djece?). Genitiv ima svoje lekcije kasnije; zasad nauči laiko (vremena), pinigų (novca), duonos (kruha) i vaikų (djece) onako kako stoje u ovim izrazima.",
+          "U niječnoj rečenici objekt uvijek prelazi u genitiv, kao u hrvatskome nemam vremena: Neturiu laiko (nemam vremena), Neturiu brolio (nemam brata). Sljedeća lekcija objašnjava to pravilo. Jedno upozorenje: turėti s infinitivom znači morati, kao u Turiu eiti (moram ići). Ta uporaba dolazi u kasnijoj lekciji, pa zasad turėti upotrebljavaj s imenicom."
+        ],
+        "examples": [
+          {
+            "id": "a1-turi-1",
+            "text": "Aš turiu brolį.",
+            "translation": "Imam brata.",
+            "focus": "turiu",
+            "distractors": [
+              "turi",
+              "turime",
+              "turėti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-2",
+            "text": "Ar tu turi šunį?",
+            "translation": "Imaš li psa?",
+            "focus": "turi",
+            "distractors": [
+              "turiu",
+              "turite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-3",
+            "text": "Mes turime butą Vilniuje.",
+            "translation": "Imamo stan u Vilniusu.",
+            "focus": "turime",
+            "distractors": [
+              "turite",
+              "turiu",
+              "turi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-4",
+            "text": "Ar jūs turite vaikų?",
+            "translation": "Imate li djece?",
+            "focus": "turite",
+            "distractors": [
+              "turime",
+              "turi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-5",
+            "text": "Ji turi katę.",
+            "translation": "Ona ima mačku.",
+            "focus": "katę",
+            "distractors": [
+              "katė",
+              "kate"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-6",
+            "text": "Jie turi automobilį.",
+            "translation": "Oni imaju automobil.",
+            "focus": "automobilį",
+            "distractors": [
+              "automobilis",
+              "automobilio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-turi-7",
+            "text": "Ar turi laiko?",
+            "translation": "Imaš li vremena?",
+            "focus": "laiko",
+            "distractors": [
+              "laikas",
+              "laike"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "turėti"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Iza niječnog glagola: genitiv",
+      "lesson": {
+        "id": "a1-neg-genitive",
+        "level": "a1",
+        "title": "Iza niječnog glagola: genitiv",
+        "summary": "Kad se zaniječe glagol s izravnim objektom, objekt iz akuzativa prelazi u genitiv: Turiu automobilį postaje Neturiu automobilio, Matau knygą postaje Nematau knygos. I nėra (nema) traži genitiv, kao hrvatsko nema: Čia nėra kavos.",
+        "pattern": [
+          "Matau knygą. → Nematau knygos.",
+          "nėra + genitiv: Čia nėra kavos. (Ovdje nema kave.)",
+          "-as → -o, -ys i uglavnom -is → -io, -us → -aus, -a → -os, -ė → -ės, množina → -ų"
+        ],
+        "body": [
+          "Kad zaniječeš glagol, njegov izravni objekt mijenja padež. U potvrdnoj rečenici objekt je u akuzativu, kao u Matau knygą (vidim knjigu) ili Geriu kavą (pijem kavu). Stavi ne ispred glagola i objekt prelazi u genitiv: Nematau knygos (ne vidim knjigu), Negeriu kavos (ne pijem kavu). U hrvatskome genitiv redovito dolazi uz nemati (nemam vremena), a uz ostale glagole danas obično ostaje akuzativ (ne vidim knjigu). U litavskome genitiv vrijedi za izravni objekt svakog zanijekanog glagola, i to nije pitanje stila: Nematau knygą u standardnom litavskom jednostavno je pogrešno.",
+          "Za to trebaš nastavke genitiva jednine, a oni su pravilni. Imenice muškog roda na -as dobivaju -o: laikas (vrijeme) daje laiko, pienas (mlijeko) daje pieno. Većina imenica na -is i imenice na -ys dobivaju -io: brolis (brat) daje brolio, kambarys (soba) daje kambario. Imenice na -us dobivaju -aus: sūnus (sin) daje sūnaus. Imenice ženskog roda na -a dobivaju -os: knyga (knjiga) daje knygos, kava (kava) daje kavos. Imenice na -ė dobivaju -ės: katė (mačka) daje katės. Imenice u množini dobivaju -ų: Neturiu pinigų (nemam novca), Nematau vaikų (ne vidim djecu).",
+          "Nėra (nema, nije tu), nastao spajanjem ne i yra, radi isto. Čia yra kava znači ovdje je kava, a niječno je Čia nėra kavos (ovdje nema kave), s genitivom kao u hrvatskome. Čak i osoba koje jednostavno nema ide iza nėra u genitiv, točno kao u hrvatskome: Mamos nėra namie (mame nema kod kuće), Jono šiandien nėra (Jonasa danas nema). U opuštenom govoru možeš čuti Mama nėra namie, ali genitiv je standardni oblik i njega upotrebljavaj. Isto vrijedi u prošlom i budućem vremenu: Nebuvo laiko (nije bilo vremena), Nebus pamokos (neće biti nastave).",
+          "Neke stvari zadržavaju svoj padež. Subjekt i iza niječnog glagola ostaje u nominativu: Brolis nedirba (brat ne radi). Kad nesu ili nėra povezuje osobu s opisom, i opis ostaje u nominativu, kao u hrvatskome nisam student: Aš nesu studentas (nisam student), Jis nėra gydytojas (on nije liječnik). I prijedlozi zadržavaju svoje padeže: Neinu į mokyklą (ne idem u školu) i dalje ima į s akuzativom. U genitiv ide samo izravni objekt i ono čega nema iza nėra."
+        ],
+        "examples": [
+          {
+            "id": "a1-neg-genitive-1",
+            "text": "Neturiu laiko.",
+            "translation": "Nemam vremena.",
+            "focus": "laiko",
+            "distractors": [
+              "laiką",
+              "laikas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-2",
+            "text": "Nematau knygos.",
+            "translation": "Ne vidim knjigu.",
+            "focus": "knygos",
+            "distractors": [
+              "knygą",
+              "knyga"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-3",
+            "text": "Čia nėra kavos.",
+            "translation": "Ovdje nema kave.",
+            "focus": "kavos",
+            "distractors": [
+              "kavai",
+              "kavą"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-4",
+            "text": "Jis negeria pieno.",
+            "translation": "On ne pije mlijeko.",
+            "focus": "pieno",
+            "distractors": [
+              "pieną",
+              "pienas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-5",
+            "text": "Mes neturime automobilio.",
+            "translation": "Nemamo automobila.",
+            "focus": "automobilio",
+            "distractors": [
+              "automobilį",
+              "automobilis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-6",
+            "text": "Mamos nėra namie.",
+            "translation": "Mame nema kod kuće.",
+            "focus": "Mamos",
+            "distractors": [
+              "Mamai",
+              "Mamą"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-neg-genitive-7",
+            "text": "Aš nesu studentas.",
+            "translation": "Nisam student.",
+            "focus": "studentas",
+            "distractors": [
+              "studento",
+              "studentą"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Gdje? Lokativ",
+      "lesson": {
+        "id": "a1-locative",
+        "level": "a1",
+        "title": "Gdje? Lokativ (mieste, Vilniuje)",
+        "summary": "Da kažeš gdje se netko ili nešto nalazi, litavski upotrebljava lokativ, ali bez prijedloga: mieste (u gradu), Vilniuje (u Vilniusu), mokykloje (u školi), namuose (kod kuće). Esu Kaune znači u Kaunasu sam.",
+        "pattern": [
+          "-as → -e: miestas → mieste · -is, -ys → -yje · -ius → -iuje: Vilnius → Vilniuje · -us → -uje: turgus → turguje",
+          "-a → -oje: mokykla → mokykloje · -ė → -ėje: upė → upėje",
+          "množina -ai → -uose: namai (dom) → namuose"
+        ],
+        "body": [
+          "Hrvatski ima lokativ, ali uvijek s prijedlogom: u gradu, u školi, na tržnici. Litavski lokativ stoji sam, bez prijedloga, a nastavak obavlja posao hrvatskog u ili na. Lokativ odgovara na pitanje kur? (gdje?): Gyvenu mieste (živim u gradu), Esu Kaune (u Kaunasu sam), Dirbu mokykloje (radim u školi). Lokativ je za boravak negdje, ne za odlazak nekamo; odlazak ima svoju lekciju, s į i akuzativom.",
+          "Imenice muškog roda na -as mijenjaju taj završetak u -e: miestas (grad) postaje mieste, Kaunas postaje Kaune, darbas (posao) postaje darbe, parkas (park) postaje parke. Imenice na -is i -ys dobivaju -yje: viešbutis (hotel) postaje viešbutyje, kambarys (soba) postaje kambaryje, Panevėžys postaje Panevėžyje. Imenice na -ius dobivaju -iuje: Vilnius postaje Vilniuje. Imenice na -us dobivaju -uje: turgus (tržnica) postaje turguje.",
+          "Imenice ženskog roda na -a dobivaju -oje: mokykla (škola) postaje mokykloje, Lietuva (Litva) postaje Lietuvoje, Klaipėda postaje Klaipėdoje. Imenice na -ė dobivaju -ėje: upė (rijeka) postaje upėje, parduotuvė (trgovina) postaje parduotuvėje, kavinė (kafić) postaje kavinėje, gatvė (ulica) postaje gatvėje.",
+          "Neke imenice dolaze samo u množini, a muške množine na -ai dobivaju -uose: namai (dom, kuća) daje namuose (kod kuće), Trakai daje Trakuose, Šiauliai daje Šiauliuose. Za kod kuće čut ćeš i namie, što znači isto: Esu namie ili Esu namuose (kod kuće sam). Za ono što stoji na nečemu litavski ne uzima lokativ, nego ant (na) s genitivom: ant stalo (na stolu), jer bi stale značilo u stolu, unutar njega. Tu te hrvatsko na stolu, s lokativom, lako zavede. Pitaj s kur: Kur tu gyveni? Gyvenu Vilniuje (Gdje živiš? Živim u Vilniusu)."
+        ],
+        "examples": [
+          {
+            "id": "a1-locative-1",
+            "text": "Esu Kaune.",
+            "translation": "U Kaunasu sam.",
+            "focus": "Kaune",
+            "distractors": [
+              "Kaunas",
+              "Kauną",
+              "Kauno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-2",
+            "text": "Mes gyvename Vilniuje.",
+            "translation": "Živimo u Vilniusu.",
+            "focus": "Vilniuje",
+            "distractors": [
+              "Vilnius",
+              "Vilnių",
+              "Vilniaus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-3",
+            "text": "Brolis dirba mokykloje.",
+            "translation": "Moj brat radi u školi.",
+            "focus": "mokykloje",
+            "distractors": [
+              "mokykla",
+              "mokyklą",
+              "mokykle"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-4",
+            "text": "Ar tu esi parduotuvėje?",
+            "translation": "Jesi li u trgovini?",
+            "focus": "parduotuvėje",
+            "distractors": [
+              "parduotuvė",
+              "parduotuvę",
+              "parduotuvoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-5",
+            "text": "Mama yra namuose.",
+            "translation": "Mama je kod kuće.",
+            "focus": "namuose",
+            "distractors": [
+              "namai",
+              "namus",
+              "namų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-6",
+            "text": "Tėtis dirba turguje.",
+            "translation": "Tata radi na tržnici.",
+            "focus": "turguje",
+            "distractors": [
+              "turgus",
+              "turgų",
+              "turge"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-7",
+            "text": "Ar viešbutyje yra kavinė?",
+            "translation": "Ima li u hotelu kafić?",
+            "focus": "viešbutyje",
+            "distractors": [
+              "viešbutis",
+              "viešbutį",
+              "viešbute"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-locative-8",
+            "text": "Knyga yra ant stalo.",
+            "translation": "Knjiga je na stolu.",
+            "focus": "ant stalo",
+            "distractors": [
+              "ant stale",
+              "ant stalas",
+              "ant stalą"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Kamo? į + akuzativ",
+      "lesson": {
+        "id": "a1-direction",
+        "level": "a1",
+        "title": "Kamo? į + akuzativ i namo",
+        "summary": "Za kretanje prema nekom mjestu litavski upotrebljava į (u, na) s akuzativom, kao hrvatsko u + akuzativ: Einu į mokyklą (idem u školu), Važiuoju į Vilnių (idem u Vilnius). Kući kao cilj jedna je riječ, namo: Einu namo (idem kući).",
+        "pattern": [
+          "į + akuzativ: į mokyklą, į Vilnių, į parduotuvę, į turgų",
+          "Kur esi? Mokykloje. · Kur eini? Į mokyklą.",
+          "namo (kao cilj, bez į): Einu namo. · pas + osoba: Einu pas draugą."
+        ],
+        "body": [
+          "Litavski, kao i hrvatski, razlikuje boravak negdje od odlaska nekamo. Boravak je lokativ bez prijedloga: Esu mokykloje (u školi sam). Odlazak je prijedlog į (u, na) s akuzativom: Einu į mokyklą (idem u školu), isto kao hrvatsko u školu. Razlika je u pitanju: hrvatski ima gdje i kamo, a litavski za oboje ima isto kur, pa glagol pokazuje što se misli: Kur tu esi? (gdje si?), ali Kur tu eini? (kamo ideš?).",
+          "Nastavci akuzativa isti su kao u lekciji o izravnom objektu. Imenice muškog roda na -as dobivaju -ą: į Kauną (u Kaunas), į darbą (na posao), į parką (u park). Imenice na -is i -ys dobivaju -į: į viešbutį (u hotel), į kambarį (u sobu). Imenice na -us i -ius dobivaju -ų: į turgų (na tržnicu), į Vilnių (u Vilnius). Imenice ženskog roda na -a dobivaju -ą, a imenice na -ė dobivaju -ę: į Lietuvą (u Litvu), į parduotuvę (u trgovinu), į kavinę (u kafić). Imenice u množini na -ai dobivaju -us: į Trakus (u Trakai). Gdje hrvatski kaže na (na posao, na tržnicu), litavski i dalje ima į.",
+          "Uz į idu glagoli kretanja: eiti (ići pješice: einu, eini, eina), važiuoti (ići autom, autobusom ili vlakom: važiuoju, važiuoji, važiuoja), bėgti (trčati), grįžti (vratiti se). Hrvatsko ići pokriva i hodanje i vožnju (idem u Zagreb autobusom), a litavski ih razlikuje, pa glagol biraj prema tome kako putuješ: Einu į parduotuvę (idem pješice u trgovinu), ali Važiuoju į Kauną (idem u Kaunas, autom ili autobusom).",
+          "Kuća je poseban slučaj. Kao cilj to je prilog namo (kući), bez į, kao hrvatsko idem kući: Einu namo (idem kući), Grįžtame namo (vraćamo se kući). Ne miješaj ga s namuose ili namie, koji kažu gdje si: Esu namuose (kod kuće sam). Kad ideš k osobi, a ne na neko mjesto, litavski upotrebljava pas (k nekome) s akuzativom: Einu pas draugą (idem k prijatelju), Važiuoju pas mamą (idem k mami). Į draugą ovdje bi bilo pogrešno. Pazi: litavsko pas prijedlog je i nema veze s hrvatskom imenicom pas."
+        ],
+        "examples": [
+          {
+            "id": "a1-direction-1",
+            "text": "Einu į mokyklą.",
+            "translation": "Idem u školu.",
+            "focus": "mokyklą",
+            "distractors": [
+              "mokykloje",
+              "mokykla",
+              "mokyklos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-2",
+            "text": "Rytoj važiuoju į Vilnių.",
+            "translation": "Sutra idem u Vilnius.",
+            "focus": "Vilnių",
+            "distractors": [
+              "Vilniui",
+              "Vilnius",
+              "Vilniaus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-3",
+            "text": "Mama eina į parduotuvę.",
+            "translation": "Mama ide u trgovinu.",
+            "focus": "parduotuvę",
+            "distractors": [
+              "parduotuvėje",
+              "parduotuvė",
+              "parduotuvės"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-4",
+            "text": "Ar jūs važiuojate į Kauną?",
+            "translation": "Idete li u Kaunas?",
+            "focus": "Kauną",
+            "distractors": [
+              "Kaunui",
+              "Kaunas",
+              "Kauno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-5",
+            "text": "Po darbo einame į kavinę.",
+            "translation": "Nakon posla idemo u kafić.",
+            "focus": "kavinę",
+            "distractors": [
+              "kavinėje",
+              "kavinė"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-6",
+            "text": "Vaikai bėga į parką.",
+            "translation": "Djeca trče u park.",
+            "focus": "parką",
+            "distractors": [
+              "parkui",
+              "parkas",
+              "parko"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-7",
+            "text": "Vakare grįžtu namo.",
+            "translation": "Navečer se vraćam kući.",
+            "focus": "namo",
+            "distractors": [
+              "į namo",
+              "namuose",
+              "namie"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-direction-8",
+            "text": "Šiandien einu pas draugą.",
+            "translation": "Danas idem k prijatelju.",
+            "focus": "pas draugą",
+            "distractors": [
+              "į draugą",
+              "draugą",
+              "pas draugo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "į",
+          "namo",
+          "pas"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Odakle? iš + genitiv",
+      "lesson": {
+        "id": "a1-from",
+        "level": "a1",
+        "title": "Odakle? iš + genitiv",
+        "summary": "Iš (iz) traži genitiv, kao hrvatsko iz: iš Lietuvos (iz Litve), iš Vilniaus (iz Vilniusa), iš darbo (s posla). Iš kur jūs esate? pita odakle je netko.",
+        "pattern": [
+          "iš + genitiv: iš Lietuvos, iš Vilniaus, iš darbo, iš namų",
+          "Iš kur jūs esate? Aš esu iš Anglijos.",
+          "-as → -o, -ys i uglavnom -is → -io, -ius → -iaus, -us → -aus, -a → -os, -ė → -ės"
+        ],
+        "body": [
+          "Treće pitanje o mjestu je iš kur? (odakle?). Odgovor ima iš (iz) i genitiv, baš kao hrvatsko iz: Esu iš Lietuvos (iz Litve sam), Grįžtu iš darbo (vraćam se s posla), Išeinu iš kambario (izlazim iz sobe). Gdje hrvatski kaže s (s posla, s tržnice), litavski i dalje ima iš. Tako tri pitanja o mjestu imaju tri obrasca: kur? u značenju gdje traži lokativ, kur? u značenju kamo traži į i akuzativ, a iš kur? traži iš i genitiv.",
+          "Nastavci genitiva isti su kao iza niječnog glagola. Imenice muškog roda na -as dobivaju -o: Kaunas daje iš Kauno, darbas (posao) daje iš darbo. Većina imenica na -is i imenice na -ys dobivaju -io: kambarys (soba) daje iš kambario, a viešbutis (hotel) daje iš viešbučio, jer t ispred io postaje č. Imenice na -ius dobivaju -iaus: Vilnius daje iš Vilniaus. Imenice na -us dobivaju -aus: turgus (tržnica) daje iš turgaus. Imenice ženskog roda na -a dobivaju -os: Lietuva daje iš Lietuvos, mokykla (škola) daje iš mokyklos; imenice na -ė dobivaju -ės: parduotuvė (trgovina) daje iš parduotuvės. Imenice u množini dobivaju -ų: namai (dom) daje iš namų (iz kuće).",
+          "Da kažeš odakle si, upotrijebi būti (biti) s iš: Aš esu iš Airijos (ja sam iz Irske), Mes esame iš Kanados (mi smo iz Kanade). U kratkom odgovoru glagol se obično izostavlja: Iš kur jūs? Iš Škotijos (Odakle ste? Iz Škotske). Većina imena zemalja su imenice ženskog roda na -a ili -ija, pa im genitiv završava na -os: Anglija (Engleska) daje iš Anglijos, Vokietija (Njemačka) daje iš Vokietijos, Amerika daje iš Amerikos, a Kroatija (Hrvatska) daje iš Kroatijos. Imena gradova zadržavaju svoj tip: Londonas daje iš Londono, Paryžius (Pariz) daje iš Paryžiaus.",
+          "Iš je za mjesta i za izlazak iz nečega. Za početnu točku u vremenu, kao od ponedjeljka, litavski upotrebljava nuo (od): nuo pirmadienio. Nuo ima svoju lekciju s ostalim prijedlozima koji traže genitiv. Zapamti i par namo (kući, kao cilj) i iš namų (iz kuće): Grįžtu namo (vraćam se kući), Išeinu iš namų (izlazim iz kuće)."
+        ],
+        "examples": [
+          {
+            "id": "a1-from-1",
+            "text": "Aš esu iš Lietuvos.",
+            "translation": "Iz Litve sam.",
+            "focus": "Lietuvos",
+            "distractors": [
+              "Lietuvą",
+              "Lietuvoje",
+              "Lietuva"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-2",
+            "text": "Iš kur jūs esate?",
+            "translation": "Odakle ste?",
+            "focus": "Iš",
+            "distractors": [
+              "Į",
+              "Ant"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-3",
+            "text": "Brolis grįžta iš darbo.",
+            "translation": "Moj brat se vraća s posla.",
+            "focus": "darbo",
+            "distractors": [
+              "darbą",
+              "darbe",
+              "darbas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-4",
+            "text": "Mano draugė yra iš Vilniaus.",
+            "translation": "Moja prijateljica je iz Vilniusa.",
+            "focus": "Vilniaus",
+            "distractors": [
+              "Vilnių",
+              "Vilniuje",
+              "Vilnius"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-5",
+            "text": "Vaikai išeina iš mokyklos.",
+            "translation": "Djeca izlaze iz škole.",
+            "focus": "mokyklos",
+            "distractors": [
+              "mokyklą",
+              "mokykloje",
+              "mokykla"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-6",
+            "text": "Ji atvažiuoja iš Anglijos.",
+            "translation": "Ona dolazi iz Engleske.",
+            "focus": "Anglijos",
+            "distractors": [
+              "Angliją",
+              "Anglijoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-from-7",
+            "text": "Kasdien išeinu iš namų anksti.",
+            "translation": "Svaki dan rano izlazim iz kuće.",
+            "focus": "namų",
+            "distractors": [
+              "namai",
+              "namus",
+              "namuose"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "iš"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Brojevi 0–20 s imenicama",
+      "lesson": {
+        "id": "a1-numbers",
+        "level": "a1",
+        "title": "Brojevi 0–20 s imenicama",
+        "summary": "Brojevi od 1 do 9 slažu se s imenicom: vienas brolis, viena knyga, du broliai, dvi knygos, trys knygos. Od 10 do 20 imenica prelazi u genitiv množine: dešimt knygų, penkiolika vaikų, dvidešimt minučių. Granica je dakle drugdje nego u hrvatskome, gdje genitiv množine dolazi već od pet.",
+        "pattern": [
+          "1–9 + nominativ: vienas brolis, viena knyga, du broliai, dvi knygos, trys knygos",
+          "10–20 + genitiv množine: dešimt knygų, dvylika vaikų, dvidešimt minučių",
+          "0 nulis · 11 vienuolika · 12 dvylika · 15 penkiolika · 20 dvidešimt"
+        ],
+        "body": [
+          "Brojevi od nule do deset su nulis (0), vienas (1), du (2), trys (3), keturi (4), penki (5), šeši (6), septyni (7), aštuoni (8), devyni (9) i dešimt (10). Mnogi zvuče slično hrvatskima, na primjer du, trys, keturi, penki i dešimt. Od 11 do 19 završavaju na -lika: vienuolika (11), dvylika (12), trylika (13), keturiolika (14), penkiolika (15), šešiolika (16), septyniolika (17), aštuoniolika (18), devyniolika (19). Dvadeset je dvidešimt, doslovno dvije desetice.",
+          "Brojevi od jedan do devet ponašaju se kao pridjevi: slažu se s imenicom u rodu, a imenica zadržava svoj obični padež. Vienas (jedan) ima ženski oblik viena i ide s jedninom, kao hrvatsko jedan brat, jedna knjiga: vienas brolis, viena knyga. Od dva nadalje imenica je u množini, a većina brojeva ima ženski oblik: du broliai, ali dvi knygos (dva brata, dvije knjige), keturi broliai, ali keturios knygos (četiri), a tako i penki i penkios (pet), šeši i šešios (šest), septyni i septynios (sedam), aštuoni i aštuonios (osam), devyni i devynios (devet). Trys (tri) je isti za oba roda: trys broliai, trys knygos. Pazi na razliku prema hrvatskome: du broliai je obični nominativ množine, bez posebnog oblika kao u dva brata, a od pet do devet hrvatski ima genitiv (pet knjiga), dok litavski i dalje ima nominativ: penkios knygos.",
+          "Dešimt, brojevi na -lika i dvidešimt drukčiji su: ne mijenjaju se po rodu, a imenica iza njih ide u genitiv množine, koji završava na -ų: dešimt knygų (deset knjiga), vienuolika vaikų (jedanaestero djece), penkiolika studentų (petnaest studenata), dvidešimt minučių (dvadeset minuta). Tu se litavski i hrvatski slažu. I nulis traži genitiv množine: nulis laipsnių (nula stupnjeva). Genitiv množine ima svoju lekciju kasnije; zasad nauči oblike koje trebaš uz njihove brojeve.",
+          "U ovoj lekciji brojevi stoje u subjektu ili iza yra (ima, nalazi se), pa od jedan do devet zadržavaju nominativ: Klasėje yra trys studentai (u razredu su tri studenta). Kad je brojena imenica objekt, i broj od jedan do devet i imenica dobivaju akuzativ, kao u Turiu du brolius (imam dva brata); padeži brojeva dolaze na sljedećoj razini. Dešimt do dvidešimt ostaju isti: Turiu dešimt knygų (imam deset knjiga). Da pitaš koliko, upotrijebi kiek (koliko) s genitivom množine, kao hrvatsko koliko: Kiek vaikų? (koliko djece?)."
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-1",
+            "text": "Ant stalo yra dvi knygos.",
+            "translation": "Na stolu su dvije knjige.",
+            "focus": "dvi",
+            "distractors": [
+              "du",
+              "dviem"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-2",
+            "text": "Klasėje yra trys studentai.",
+            "translation": "U razredu su tri studenta.",
+            "focus": "studentai",
+            "distractors": [
+              "studentų",
+              "studentas",
+              "studentus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-3",
+            "text": "Name gyvena keturios šeimos.",
+            "translation": "U zgradi žive četiri obitelji.",
+            "focus": "keturios",
+            "distractors": [
+              "keturi",
+              "keturių"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-4",
+            "text": "Parke žaidžia septyni vaikai.",
+            "translation": "U parku se igra sedmero djece.",
+            "focus": "septyni",
+            "distractors": [
+              "septynios",
+              "septynių"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-5",
+            "text": "Kambaryje yra viena lova.",
+            "translation": "U sobi je jedan krevet.",
+            "focus": "viena",
+            "distractors": [
+              "vienas",
+              "vienos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-6",
+            "text": "Čia yra dešimt knygų.",
+            "translation": "Ovdje ima deset knjiga.",
+            "focus": "knygų",
+            "distractors": [
+              "knygos",
+              "knyga",
+              "knygas"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-7",
+            "text": "Mūsų grupėje yra penkiolika studentų.",
+            "translation": "U našoj grupi ima petnaest studenata.",
+            "focus": "studentų",
+            "distractors": [
+              "studentai",
+              "studentas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-8",
+            "text": "Pamoka trunka dvidešimt minučių.",
+            "translation": "Nastavni sat traje dvadeset minuta.",
+            "focus": "minučių",
+            "distractors": [
+              "minutės",
+              "minutes",
+              "minutė"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Sat i dani u tjednu",
+      "lesson": {
+        "id": "a1-time",
+        "level": "a1",
+        "title": "Vrijeme na satu i dani u tjednu",
+        "summary": "Na Kelinta valanda? (koliko je sati?) odgovara se rednim brojem ženskog roda: Pirma valanda (jedan sat), Antra valanda (dva sata). Za vrijeme događaja dolazi akuzativ bez prijedloga: septintą valandą (u sedam sati), pirmadienį (u ponedjeljak). Šiandien, rytoj i vakar znače danas, sutra i jučer.",
+        "pattern": [
+          "Kelinta valanda? Dabar trečia valanda.",
+          "Kelintą valandą? Septintą valandą. (u sedam sati)",
+          "Kada? Pirmadienį, šeštadienį · šiandien, rytoj, vakar"
+        ],
+        "body": [
+          "Za vrijeme pitaš Kelinta valanda? (koliko je sati?, doslovno koji je sat po redu?). Odgovor ima valanda (sat), imenicu ženskog roda, s rednim brojem ženskog roda ispred: pirma (prva) valanda je jedan sat, antra valanda dva sata, a zatim trečia, ketvirta, penkta, šešta, septinta, aštunta, devinta, dešimta, vienuolikta i dvylikta valanda. Dakle Dabar penkta valanda znači sada je pet sati. U voznim redovima Litavci, kao i Hrvati, upotrebljavaju 24 sata, pa je 17.00 septyniolikta valanda. Pola ide s pusė (pola) i sljedećim satom u genitivu: pusė trijų je pola tri, dakle 2.30, isto kao u hrvatskome.",
+          "Da kažeš u koliko se sati nešto događa, obje riječi stavi u akuzativ. Hrvatski ovdje ima u + akuzativ (u devet sati), a litavski samo akuzativ, bez prijedloga: Pamoka prasideda devintą valandą (nastava počinje u devet), Susitinkame septintą valandą (nalazimo se u sedam). Pitanje je Kelintą valandą? (u koliko sati?) ili jednostavno Kada? (kada?).",
+          "Dani u tjednu su imenice muškog roda izvedene od rednih brojeva, sa završetkom -dienis od diena (dan), slično hrvatskom četvrtak i petak: pirmadienis (ponedjeljak), antradienis (utorak), trečiadienis (srijeda), ketvirtadienis (četvrtak), penktadienis (petak), šeštadienis (subota) i sekmadienis (nedjelja). Pišu se malim slovom, kao u hrvatskome. Za u ponedjeljak dolazi akuzativ na -į, opet bez prijedloga: Pirmadienį dirbu (u ponedjeljak radim), Šeštadienį važiuojame į Trakus (u subotu idemo u Trakai). Da imenuješ dan, upotrijebi nominativ: Šiandien yra penktadienis (danas je petak). Za naviku: kiekvieną pirmadienį znači svaki ponedjeljak, a vrlo je često i pirmadieniais (ponedjeljkom).",
+          "Neke riječi za vrijeme nikad se ne mijenjaju: šiandien (danas), rytoj (sutra), vakar (jučer), poryt (prekosutra) i užvakar (prekjučer). Pazi: vakar podsjeća na hrvatsko večer, ali znači jučer; večer je vakaras, a navečer vakare. Dijelovi dana rade slično: ryte (ujutro), dieną (danju), vakare (navečer), naktį (noću). Cijeli izraz za vrijeme stoga može glasiti rytoj vakare, septintą valandą (sutra navečer u sedam)."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-1",
+            "text": "Dabar trečia valanda.",
+            "translation": "Sada su tri sata.",
+            "focus": "trečia",
+            "distractors": [
+              "trys",
+              "trečią",
+              "trečias"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-2",
+            "text": "Kelinta valanda?",
+            "translation": "Koliko je sati?",
+            "focus": "Kelinta",
+            "distractors": [
+              "Kelintą",
+              "Kada"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-3",
+            "text": "Pamoka prasideda devintą valandą.",
+            "translation": "Nastava počinje u devet.",
+            "focus": "devintą",
+            "distractors": [
+              "devinta",
+              "devyni",
+              "devynios"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-4",
+            "text": "Pirmadienį einu į baseiną.",
+            "translation": "U ponedjeljak idem na bazen.",
+            "focus": "Pirmadienį",
+            "distractors": [
+              "Pirmadienis",
+              "Pirmadienio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-5",
+            "text": "Susitinkame sekmadienį vakare.",
+            "translation": "Nalazimo se u nedjelju navečer.",
+            "focus": "sekmadienį",
+            "distractors": [
+              "sekmadienis",
+              "sekmadieniui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-6",
+            "text": "Rytoj neinu į darbą.",
+            "translation": "Sutra ne idem na posao.",
+            "focus": "Rytoj",
+            "distractors": [
+              "Vakar",
+              "Užvakar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-7",
+            "text": "Šiandien yra šeštadienis.",
+            "translation": "Danas je subota.",
+            "focus": "šeštadienis",
+            "distractors": [
+              "šeštadienį",
+              "šeštadienio"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "valanda",
+          "šiandien",
+          "rytoj",
+          "vakar"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Prošlo vrijeme",
+      "lesson": {
+        "id": "a1-past",
+        "level": "a1",
+        "title": "Prošlo vrijeme: dirbo, tikėjo, skaitė",
+        "summary": "Prošlo vrijeme ima dva tipa, a pokazuje ih treći oblik glagola u rječniku: dirbo, tikėjo (nastavci -au, -ai, -o) i skaitė (nastavci -iau, -ei, -ė). Jedan oblik, treće lice, vrijedi za on, ona, ono i oni.",
+        "pattern": [
+          "dirbo: dirbau, dirbai, dirbo · dirbome, dirbote, dirbo",
+          "skaitė: skaičiau, skaitei, skaitė · skaitėme, skaitėte, skaitė",
+          "t → č i d → dž ispred -iau: matė → mačiau, rodė → rodžiau"
+        ],
+        "body": [
+          "Litavski ima jedno jednostavno prošlo vrijeme za ono što se dogodilo: Vakar dirbau (jučer sam radio), Ji skaitė knygą (čitala je knjigu). Za razliku od hrvatskog perfekta, to je jedna riječ, bez pomoćnog glagola biti, i ne mijenja se po rodu: dirbau znači i radio sam i radila sam. Tvori se od trećeg od tri glavna oblika koja daje rječnik, na primjer dirbti, dirba, dirbo (raditi) ili skaityti, skaito, skaitė (čitati). Taj treći oblik već je prošlo vrijeme za on, ona, ono i oni, a završava na -o ili na -ė, što pokazuje koje nastavke glagol uzima.",
+          "Glagoli kojima prošlo vrijeme završava na -o dobivaju -au, -ai, -o, -ome, -ote: dirbau (radio sam), dirbai (radio si), dirbo (radio je, radila je, radili su), dirbome (radili smo), dirbote (radili ste). Ovamo pripada i tikėti, tiki, tikėjo (vjerovati): tikėjau, tikėjai, tikėjo. Tako i mnogi česti glagoli: gyventi, gyveno (živjeti), kalbėti, kalbėjo (govoriti), eiti, ėjo (ići) i būti, buvo (biti: buvau, buvai, buvo). Tip prezenta i tip prošlog vremena dvije su odvojene činjenice o glagolu: tikėti ima -i u prezentu, ali -o u prošlom vremenu.",
+          "Glagoli kojima prošlo vrijeme završava na -ė dobivaju -iau, -ei, -ė, -ėme, -ėte: skaičiau (čitao sam), skaitei (čitao si), skaitė (čitao je, čitala je, čitali su), skaitėme (čitali smo), skaitėte (čitali ste). Slovo i u -iau umekšava suglasnik ispred sebe, a t i d tada mijenjaju pisanje: t postaje č, a d postaje dž, koji se izgovaraju otprilike kao hrvatski č i dž. Tako skaitė daje skaičiau, matė (vidio je) daje mačiau, a rodė (pokazao je) daje rodžiau. Drugi česti glagoli ovog tipa su valgyti, valgė (jesti: valgiau) i rašyti, rašė (pisati: rašiau).",
+          "Kao u prezentu, treće lice ima jedan oblik za jedninu i množinu: jis dirbo, ji dirbo, jie dirbo (on je radio, ona je radila, oni su radili). Nijekanje radi kao u prezentu: ne se spaja s glagolom, a objekt prelazi u genitiv: Vakar nedirbau (jučer nisam radio), Neskaičiau tos knygos (nisam čitao tu knjigu), Nebuvau namie (nisam bio kod kuće). Uz svaki novi glagol nauči i prošlo vrijeme, jer se iz infinitiva ne može uvijek pogoditi."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-1",
+            "text": "Vakar aš dirbau namie.",
+            "translation": "Jučer sam radio kod kuće.",
+            "focus": "dirbau",
+            "distractors": [
+              "dirbo",
+              "dirbiau",
+              "dirbu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-2",
+            "text": "Vakar ji skaitė knygą.",
+            "translation": "Jučer je čitala knjigu.",
+            "focus": "skaitė",
+            "distractors": [
+              "skaito",
+              "skaitėjo",
+              "skaitau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-3",
+            "text": "Pernai mes gyvenome Kaune.",
+            "translation": "Prošle godine živjeli smo u Kaunasu.",
+            "focus": "gyvenome",
+            "distractors": [
+              "gyvenėme",
+              "gyvename",
+              "gyveno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-4",
+            "text": "Ar tu vakar matei Joną?",
+            "translation": "Jesi li jučer vidio Jonasa?",
+            "focus": "matei",
+            "distractors": [
+              "mačiai",
+              "matai",
+              "matė"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-5",
+            "text": "Vakar aš mačiau tavo brolį parke.",
+            "translation": "Jučer sam vidio tvog brata u parku.",
+            "focus": "mačiau",
+            "distractors": [
+              "matiau",
+              "matau",
+              "matėjau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-6",
+            "text": "Vakar mes valgėme picą.",
+            "translation": "Jučer smo jeli pizzu.",
+            "focus": "valgėme",
+            "distractors": [
+              "valgome",
+              "valgiau",
+              "valgėjome"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-7",
+            "text": "Praeitą savaitę jie buvo Vilniuje.",
+            "translation": "Prošli tjedan bili su u Vilniusu.",
+            "focus": "buvo",
+            "distractors": [
+              "buvau",
+              "buvote",
+              "yra"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-8",
+            "text": "Vakar kalbėjau su mokytoju.",
+            "translation": "Jučer sam razgovarao s učiteljem.",
+            "focus": "kalbėjau",
+            "distractors": [
+              "kalbėjiau",
+              "kalbėiau",
+              "kalbu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dirbti",
+          "tikėti",
+          "skaityti"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Buduće vrijeme",
+      "lesson": {
+        "id": "a1-future",
+        "level": "a1",
+        "title": "Buduće vrijeme: dirbsiu, dirbs",
+        "summary": "Buduće vrijeme tvori se od infinitiva: makni -ti, dodaj s i nastavke -iu, -i, bez nastavka, -ime, -ite: dirbsiu, dirbsi, dirbs, dirbsime, dirbsite. Rytoj dirbsiu znači sutra ću raditi. Būti daje būsiu, būsi, bus, būsime, būsite.",
+        "pattern": [
+          "dirbti → dirb + s: dirbsiu, dirbsi, dirbs · dirbsime, dirbsite, dirbs",
+          "skaityti → skaitysiu, skaitys · būti → būsiu, bus, būsime",
+          "Rytoj dirbsiu. (Sutra ću raditi.)"
+        ],
+        "body": [
+          "Litavsko buduće vrijeme najlakše je za tvorbu, jer nastaje izravno iz infinitiva. Za razliku od hrvatskog futura (radit ću), to je jedna riječ, bez pomoćnog glagola. Makni -ti i dodaj s i nastavke: dirbti (raditi) daje dirbsiu (radit ću), dirbsi (radit ćeš), dirbs (radit će on, ona, ono, oni), dirbsime (radit ćemo), dirbsite (radit ćete). Treće lice iza s nema nikakav nastavak, i kao uvijek vrijedi za jedninu i množinu: jis dirbs, jie dirbs.",
+          "Tako je kod gotovo svakog glagola, kakav god mu bio prezent ili prošlo vrijeme: skaityti (čitati) daje skaitysiu, skaitysi, skaitys; tikėti (vjerovati) daje tikėsiu, tikės; kalbėti (govoriti) daje kalbėsiu, kalbės; važiuoti (ići vozilom) daje važiuosiu, važiuos; eiti (ići) daje eisiu, eis. Ako osnova sama završava na s, š, z ili ž, dodatni s stapa se s njom: nešti (nositi) daje nešiu, neš, a vežti (voziti nekoga ili nešto) daje vešiu, veš.",
+          "Būti (biti) zadržava dugo ū u svim oblicima osim trećeg lica, koje ima kratko u: būsiu (bit ću), būsi, bus, būsime, būsite. Bus je vrlo čest: Rytoj bus šalta (sutra će biti hladno), Ten bus daug žmonių (ondje će biti mnogo ljudi). Njegov niječni oblik nebus traži genitiv, kao nėra, a to je isto kao u hrvatskome: Rytoj nebus pamokos (sutra neće biti nastave).",
+          "Buduće vrijeme upotrebljavaj za planove, obećanja i predviđanja: Vasarą važiuosime į Palangą (ljeti ćemo ići u Palangu), Aš tau paskambinsiu (nazvat ću te). Kao u hrvatskome, i prezent može izraziti dogovoreni plan u bliskoj budućnosti, osobito s glagolom kretanja: Rytoj važiuoju į Kauną (sutra idem u Kaunas). Nijekanje radi kao u drugim vremenima: Rytoj nedirbsiu (sutra neću raditi)."
+        ],
+        "examples": [
+          {
+            "id": "a1-future-1",
+            "text": "Rytoj aš dirbsiu namie.",
+            "translation": "Sutra ću raditi kod kuće.",
+            "focus": "dirbsiu",
+            "distractors": [
+              "dirbsi",
+              "dirbau",
+              "dirbs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-2",
+            "text": "Ką tu veiksi šeštadienį?",
+            "translation": "Što ćeš raditi u subotu?",
+            "focus": "veiksi",
+            "distractors": [
+              "veiks",
+              "veiksiu",
+              "veiksite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-3",
+            "text": "Vakare vaikai skaitys knygas.",
+            "translation": "Navečer će djeca čitati knjige.",
+            "focus": "skaitys",
+            "distractors": [
+              "skaitysiu",
+              "skaitysime",
+              "skaityti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-4",
+            "text": "Vasarą mes važiuosime į Palangą.",
+            "translation": "Ljeti ćemo ići u Palangu.",
+            "focus": "važiuosime",
+            "distractors": [
+              "važiuosite",
+              "važiuoti",
+              "važiuos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-5",
+            "text": "Ar jūs vakare būsite namie?",
+            "translation": "Hoćete li večeras biti kod kuće?",
+            "focus": "būsite",
+            "distractors": [
+              "busite",
+              "būsime",
+              "bus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-6",
+            "text": "Aš tau paskambinsiu.",
+            "translation": "Nazvat ću te.",
+            "focus": "paskambinsiu",
+            "distractors": [
+              "paskambinsi",
+              "paskambino",
+              "paskambins"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-7",
+            "text": "Rytoj bus šalta.",
+            "translation": "Sutra će biti hladno.",
+            "focus": "bus",
+            "distractors": [
+              "būs",
+              "yra",
+              "buvo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-future-8",
+            "text": "Rytoj nebus pamokos.",
+            "translation": "Sutra neće biti nastave.",
+            "focus": "pamokos",
+            "distractors": [
+              "pamokai",
+              "pamoką"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Noriu, galiu, moku, mėgstu + infinitiv",
+      "lesson": {
+        "id": "a1-want-can",
+        "level": "a1",
+        "title": "Noriu, galiu, moku, mėgstu + infinitiv",
+        "summary": "Četiri glagola često dolaze s infinitivom: norėti (htjeti), galėti (moći), mokėti (znati, umjeti) i mėgti (voljeti nešto raditi). Noriu valgyti znači želim jesti; Moku plaukti znači znam plivati.",
+        "pattern": [
+          "noriu, nori, nori · galiu, gali, gali · moku, moki, moka · mėgstu, mėgsti, mėgsta",
+          "glagol + infinitiv: Noriu valgyti. Galiu ateiti. Moku plaukti. Mėgstu skaityti.",
+          "norėti + genitiv: Noriu kavos. (Htio bih kave.)"
+        ],
+        "body": [
+          "Neke glagole slijedi drugi glagol u infinitivu, obliku na -ti, kao u hrvatskome želim jesti. Četiri najkorisnija su norėti (htjeti, željeti), galėti (moći), mokėti (znati, umjeti) i mėgti (voljeti, rado raditi). Samo se prvi glagol mijenja po licu, a infinitiv ostaje isti: Noriu valgyti (želim jesti), Ar gali ateiti? (možeš li doći?), Moku plaukti (znam plivati), Mėgstu skaityti (volim čitati).",
+          "Norėti i galėti imaju -i u prezentu: noriu, nori, nori, norime, norite, nori i galiu, gali, gali, galime, galite, gali. Mokėti ima -a: moku, moki, moka, mokame, mokate, moka. Mėgti u prezentu dobiva st: mėgstu, mėgsti, mėgsta, mėgstame, mėgstate, mėgsta; prošlo vrijeme mu je mėgo. Nijekanje se kao i obično spaja s glagolom: nenoriu (ne želim), negaliu (ne mogu), nemoku (ne znam).",
+          "Litavski razlikuje moći i znati jednako kao hrvatski. Galėti je hrvatsko moći, biti u stanju ili smjeti u danom trenutku: Šiandien negaliu ateiti (danas ne mogu doći), Ar galiu paklausti? (mogu li nešto pitati?). Mokėti je hrvatsko znati u smislu naučene vještine: Moku vairuoti (znam voziti), Ji moka groti gitara (ona zna svirati gitaru). Tako Nemoku plaukti znači da nikad nisi naučio plivati, a Dabar negaliu plaukti da sada ne možeš plivati, možda zato što je voda prehladna. Mokėti može imati i jezik kao objekt: Moku lietuvių kalbą (znam litavski).",
+          "Mėgti znači voljeti nešto raditi redovito, kao naviku ili ukus, kao hrvatsko voljeti: Mėgstu gaminti (volim kuhati), Jis mėgsta futbolą (on voli nogomet). Drugi način da kažeš da ti se nešto sviđa, man patinka, ima svoju lekciju. Kad norėti ima imenicu umjesto glagola, imenica obično ide u genitiv, kao u hrvatskome htio bih kave: Noriu kavos (htio bih kave), Ko nori? (što želiš?)."
+        ],
+        "examples": [
+          {
+            "id": "a1-want-can-1",
+            "text": "Noriu valgyti.",
+            "translation": "Želim jesti.",
+            "focus": "valgyti",
+            "distractors": [
+              "valgau",
+              "valgo",
+              "valgys"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-2",
+            "text": "Ar tu gali man padėti?",
+            "translation": "Možeš li mi pomoći?",
+            "focus": "gali",
+            "distractors": [
+              "galiu",
+              "galite",
+              "galėti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-3",
+            "text": "Mano sesuo moka plaukti.",
+            "translation": "Moja sestra zna plivati.",
+            "focus": "moka",
+            "distractors": [
+              "moki",
+              "mokame"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-4",
+            "text": "Jis mėgsta skaityti.",
+            "translation": "On voli čitati.",
+            "focus": "mėgsta",
+            "distractors": [
+              "mėgstu",
+              "mėgstame",
+              "mėgti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-5",
+            "text": "Šiandien negaliu ateiti.",
+            "translation": "Danas ne mogu doći.",
+            "focus": "ateiti",
+            "distractors": [
+              "ateinu",
+              "ateis",
+              "atėjau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-6",
+            "text": "Mes norime eiti į kiną.",
+            "translation": "Želimo ići u kino.",
+            "focus": "norime",
+            "distractors": [
+              "norite",
+              "noriu",
+              "nori"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-7",
+            "text": "Noriu kavos.",
+            "translation": "Htio bih kave.",
+            "focus": "kavos",
+            "distractors": [
+              "kava",
+              "kavoje"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-want-can-8",
+            "text": "Moku lietuvių kalbą.",
+            "translation": "Znam litavski.",
+            "focus": "kalbą",
+            "distractors": [
+              "kalba",
+              "kalboje"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "norėti",
+          "galėti",
+          "mokėti",
+          "mėgti"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Reikia, galima, negalima + dativ",
+      "lesson": {
+        "id": "a1-reikia",
+        "level": "a1",
+        "title": "Reikia, galima, negalima + dativ",
+        "summary": "Reikia (treba), galima (smije se, može se) i negalima (ne smije se) nemaju subjekt i nikad se ne mijenjaju po licu. Osoba ide u dativ, kao u hrvatskome treba mi: Man reikia eiti (moram ići). Ar čia galima rūkyti? Ne, negalima.",
+        "pattern": [
+          "man, tau, jam, jai, mums, jums, jiems, joms + reikia + infinitiv",
+          "Man reikia eiti. · Man reikia laiko. (genitiv)",
+          "Ar čia galima rūkyti? Ne, negalima."
+        ],
+        "body": [
+          "Reikia znači treba, potrebno je. Nikad se ne mijenja po licu, jer ta litavska rečenica nema subjekt. Osoba kojoj nešto treba ide u dativ, padež koji odgovara na pitanje komu?: Man reikia eiti (moram ići, doslovno meni treba ići), Tau reikia pailsėti (trebaš se odmoriti), Mums reikia pasikalbėti (trebamo porazgovarati). Dativni oblici osobnih zamjenica su man (meni), tau (tebi), jam (njemu), jai (njoj), mums (nama), jums (vama, za više osoba i iz poštovanja), jiems (njima, muški rod) i joms (njima, ženski rod). I imenice imaju dativne nastavke, kao broliui (bratu) i mamai (mami); dativ ima svoju lekciju na sljedećoj razini.",
+          "Uz reikia može doći infinitiv, kao gore, ili imenica za ono što treba. Ta imenica ide u genitiv, kao u hrvatskome treba mi vremena: Man reikia laiko (treba mi vremena), Jai reikia pagalbos (treba joj pomoć), Ko tau reikia? (što ti treba?). U opuštenom govoru čut ćeš i akuzativ, kao u Man reikia pagalbą, ali standardni oblik je genitiv. U prošlom vremenu reikia postaje reikėjo, a u budućem reikės: Vakar man reikėjo dirbti (jučer sam morao raditi), Rytoj mums reikės automobilio (sutra će nam trebati automobil). Bez osobe izražava opće pravilo: Reikia gerti daug vandens (treba piti mnogo vode).",
+          "Galima znači smije se, može se, a negalima ne smije se. Tipične su za natpise i pravila: Čia negalima rūkyti (ovdje se ne smije pušiti), Čia galima statyti automobilį (ovdje se smije parkirati). Ar galima? (smijem li?, može?) uljudan je način da tražiš dopuštenje, na primjer prije nego što sjedneš ili uđeš, a kratki odgovor je Galima ili Negalima. Može se dodati i osoba u dativu: Ar vaikams čia galima žaisti? (smiju li se djeca ovdje igrati?).",
+          "Tipična pogreška je nominativ. Hrvatski može reći i trebam i treba mi, a litavski ima samo drugi obrazac: Aš reikia je pogrešno, kao i Aš galima. Osobu drži u dativu, a glagol u njegovu jednom stalnom obliku. Ne miješaj galima s galiu i gali od galėti (moći), koji imaju subjekt u nominativu: Aš galiu ateiti (mogu doći)."
+        ],
+        "examples": [
+          {
+            "id": "a1-reikia-1",
+            "text": "Man reikia eiti.",
+            "translation": "Moram ići.",
+            "focus": "Man",
+            "distractors": [
+              "Aš",
+              "Mane",
+              "Mano"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-2",
+            "text": "Tau reikia pailsėti.",
+            "translation": "Trebaš se odmoriti.",
+            "focus": "Tau",
+            "distractors": [
+              "Tu",
+              "Tave",
+              "Tavo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-3",
+            "text": "Ar čia galima rūkyti?",
+            "translation": "Smije li se ovdje pušiti?",
+            "focus": "galima",
+            "distractors": [
+              "galimai",
+              "galėti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-4",
+            "text": "Čia negalima stovėti.",
+            "translation": "Ovdje se ne smije stajati.",
+            "focus": "negalima",
+            "distractors": [
+              "ne galima",
+              "negalimas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-5",
+            "text": "Rytoj mums reikės automobilio.",
+            "translation": "Sutra će nam trebati automobil.",
+            "focus": "mums",
+            "distractors": [
+              "mes",
+              "mus",
+              "mūsų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-6",
+            "text": "Ko jums reikia?",
+            "translation": "Što vam treba?",
+            "focus": "jums",
+            "distractors": [
+              "jūs",
+              "jus",
+              "jūsų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-7",
+            "text": "Jai reikia pagalbos.",
+            "translation": "Treba joj pomoć.",
+            "focus": "pagalbos",
+            "distractors": [
+              "pagalba",
+              "pagalbai"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reikia-8",
+            "text": "Aš galiu ateiti rytoj.",
+            "translation": "Mogu doći sutra.",
+            "focus": "galiu",
+            "distractors": [
+              "galima",
+              "gali",
+              "galite"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "reikėti",
+          "galima",
+          "negalima"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Glagoli sa -si",
+      "lesson": {
+        "id": "a1-reflexive",
+        "level": "a1",
+        "title": "Glagoli sa -si: praustis, mokytis",
+        "summary": "Povratni glagoli u infinitivu završavaju na -tis, a -si dodaju iza nastavka za lice: prausiuosi, prausiesi, prausiasi. Ono što je u hrvatskome posebna riječ se, u litavskome je dio glagola. Uz ne ili prefiks si se seli naprijed: nesimoko (ne uči), apsirengia (obuče se).",
+        "pattern": [
+          "praustis: prausiuosi, prausiesi, prausiasi · prausiamės, prausiatės, prausiasi",
+          "mokytis: mokausi, mokaisi, mokosi · mokomės, mokotės, mokosi",
+          "ne + si + glagol: nesimoko · prefiks + si + glagol: apsirengia"
+        ],
+        "body": [
+          "Mnogi litavski glagoli imaju povratni oblik koji završava na -tis umjesto -ti. Povratni nastavak radi kao hrvatsko se, samo što nije posebna riječ, nego je srastao s glagolom: prausti (umivati nekoga) i praustis (umivati se), rengti (oblačiti nekoga) i rengtis (oblačiti se). Mnogi su povratni i u hrvatskome: juoktis (smijati se), jaustis (osjećati se), vadintis (zvati se). Neki nisu: mokytis (učiti) i keltis (ustajati) u hrvatskome nemaju se.",
+          "U prezentu se povratni nastavak dodaje iza običnog nastavka. Uzmi praustis, kojemu obični glagol prausti ima prezent prausia: aš prausiuosi (umivam se), tu prausiesi (umivaš se), jis prausiasi (on se umiva), mes prausiamės (umivamo se), jūs prausiatės (umivate se), jie prausiasi (oni se umivaju). Pravilo glasi: -iu postaje -iuosi, -i postaje -iesi, treće lice dodaje -si, a -me i -te postaju -mės i -tės. Iza -au i -ai dodaje se samo -si, pa mokytis, prezent mokosi, daje mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, a keltis daje keliuosi, keliesi, keliasi.",
+          "Povratna čestica mijenja mjesto kad nešto stoji ispred glagola. Uz ne, si dolazi između ne i glagola, a kraj glagola ga gubi: mokosi (uči), ali nesimoko (ne uči), keliuosi (ustajem), ali nesikeliu (ne ustajem). Isto se događa s prefiksom: rengiasi (oblači se), ali apsirengia (obuče se, potpuno se odjene), od apsirengti. Kao u hrvatskome oblačiti se i obući se, prefiks ovdje daje svršeni glagol. Dakle si stoji ili iza prefiksa ili na samom kraju, nikad na oba mjesta.",
+          "Neki povratni glagoli ne traže akuzativni objekt. Mokytis traži genitiv za ono što učiš, a hrvatski ovdje ima akuzativ: Mokausi lietuvių kalbos (učim litavski). Vadintis traži ime u nominativu, kao hrvatsko zvati se: Kaip vadinasi ši gatvė? (kako se zove ova ulica?). Praustis već sadrži se, pa kad umivaš nekoga drugoga, upotrebljavaš običan glagol s akuzativnim objektom: Mama prausia vaiką (mama umiva dijete). Povratne glagole uči s njihova tri glavna oblika, kako ih navode rječnici: mokytis, mokosi, mokėsi."
+        ],
+        "examples": [
+          {
+            "id": "a1-reflexive-1",
+            "text": "Aš prausiuosi kas rytą.",
+            "translation": "Svako jutro se umivam.",
+            "focus": "prausiuosi",
+            "distractors": [
+              "prausiesi",
+              "prausiasi",
+              "prausuosi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-2",
+            "text": "Kur tu mokaisi?",
+            "translation": "Gdje se školuješ?",
+            "focus": "mokaisi",
+            "distractors": [
+              "mokausi",
+              "mokosi",
+              "mokiesi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-3",
+            "text": "Mes mokomės lietuvių kalbos.",
+            "translation": "Učimo litavski.",
+            "focus": "mokomės",
+            "distractors": [
+              "mokotės",
+              "mokamės",
+              "mokosi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-4",
+            "text": "Kada jūs keliatės?",
+            "translation": "Kada ustajete?",
+            "focus": "keliatės",
+            "distractors": [
+              "keliamės",
+              "keliasi",
+              "kelatės"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-5",
+            "text": "Vaikai greitai apsirengia.",
+            "translation": "Djeca se brzo obuku.",
+            "focus": "apsirengia",
+            "distractors": [
+              "apsirengiasi",
+              "aprengiasi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-6",
+            "text": "Kaip vadinasi ši gatvė?",
+            "translation": "Kako se zove ova ulica?",
+            "focus": "vadinasi",
+            "distractors": [
+              "vadina",
+              "vadinuosi",
+              "vadiniesi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-7",
+            "text": "Mano brolis nesimoko, jis dirba.",
+            "translation": "Moj brat ne studira, on radi.",
+            "focus": "nesimoko",
+            "distractors": [
+              "nemokosi",
+              "nesimokosi"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-reflexive-8",
+            "text": "Mama prausia vaiką.",
+            "translation": "Mama umiva dijete.",
+            "focus": "prausia",
+            "distractors": [
+              "prausiasi",
+              "prausiuosi"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "praustis",
+          "mokytis",
+          "keltis",
+          "vadintis"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Sviđati se: man patinka",
+      "lesson": {
+        "id": "a1-patinka",
+        "level": "a1",
+        "title": "Sviđati se: man patinka",
+        "summary": "Za sviđanje litavski obično kaže man patinka, točno kao hrvatsko sviđa mi se. Onaj kome se nešto sviđa stoji u dativu, a ono što se sviđa subjekt je u nominativu: Man patinka kava. Jai patinka šokti. Patinka ostaje isti i za više stvari.",
+        "pattern": [
+          "dativ + patinka + nominativ: Man patinka kava.",
+          "dativ + patinka + infinitiv: Jai patinka šokti.",
+          "Man patinka obuoliai. · Man nepatinka lietus."
+        ],
+        "body": [
+          "Najčešći način da kažeš da ti se nešto sviđa je glagol patikti (sviđati se). Obrazac je isti kao u hrvatskome: osoba kojoj se nešto sviđa ide u dativ, padež koji poznaješ s reikia, a ono što se sviđa subjekt je u nominativu: Man patinka kava (sviđa mi se kava), Ar tau patinka Vilnius? (sviđa li ti se Vilnius?), Jam patinka muzika (njemu se sviđa glazba). Jedna je razlika to što patikti nema se. Dativni oblici su man, tau, jam, jai, mums, jums, jiems, joms (meni, tebi, njemu, njoj, nama, vama, njima); s imenicom: Broliui patinka futbolas (bratu se sviđa nogomet).",
+          "Patinka je treće lice prezenta, pa vrijedi i za jednu stvar i za više njih. Tu se litavski razlikuje od hrvatskoga, gdje se glagol mijenja (sviđa mi se, sviđaju mi se): Man patinka šis miestas (sviđa mi se ovaj grad) i Man patinka obuoliai (sviđaju mi se jabuke), Vaikams patinka ledai (djeca vole sladoled). Može imati i infinitiv: Jai patinka šokti (ona voli plesati), Mums patinka keliauti (volimo putovati). U prošlom vremenu je patiko: Ar tau patiko filmas? (je li ti se svidio film?), a u budućem patiks.",
+          "Budući da je ono što ti se sviđa subjekt, i u niječnoj rečenici ostaje u nominativu, kao u hrvatskome: Man nepatinka lietus (ne sviđa mi se kiša), Jam nepatiko filmas (njemu se nije svidio film). U genitiv ide samo zanijekani izravni objekt, a ovdje ga nema. Kad se sviđa osoba, patikti se mijenja prema toj osobi, opet kao u hrvatskome: Tu man patinki (sviđaš mi se), Ar aš tau patinku? (sviđam li ti se?).",
+          "Mėgti (voljeti) također izražava sviđanje, ali radi kao hrvatsko voljeti, sa subjektom i objektom u akuzativu: Aš mėgstu kavą (volim kavu). Patinka je svakodnevni izbor, osobito za prve dojmove i za ono u čemu upravo uživaš, a mėgti više opisuje trajne ukuse i navike. Oba su ispravna, ali ne miješaj njihove obrasce: Aš patinka kava i Man mėgstu kavą su pogrešni."
+        ],
+        "examples": [
+          {
+            "id": "a1-patinka-1",
+            "text": "Man patinka kava.",
+            "translation": "Sviđa mi se kava.",
+            "focus": "Man",
+            "distractors": [
+              "Aš",
+              "Mane",
+              "Mano"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-2",
+            "text": "Jai patinka šokti.",
+            "translation": "Ona voli plesati.",
+            "focus": "Jai",
+            "distractors": [
+              "Ji",
+              "Ją"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-3",
+            "text": "Ar tau patinka Vilnius?",
+            "translation": "Sviđa li ti se Vilnius?",
+            "focus": "Vilnius",
+            "distractors": [
+              "Vilnių",
+              "Vilniaus",
+              "Vilniui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-4",
+            "text": "Vaikams patinka ledai.",
+            "translation": "Djeca vole sladoled.",
+            "focus": "ledai",
+            "distractors": [
+              "ledus",
+              "ledų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-5",
+            "text": "Mums patinka keliauti.",
+            "translation": "Volimo putovati.",
+            "focus": "keliauti",
+            "distractors": [
+              "keliaujame",
+              "keliauja"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-6",
+            "text": "Tu man labai patinki.",
+            "translation": "Jako mi se sviđaš.",
+            "focus": "patinki",
+            "distractors": [
+              "patinka",
+              "patinku"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-7",
+            "text": "Man nepatinka lietus.",
+            "translation": "Ne sviđa mi se kiša.",
+            "focus": "lietus",
+            "distractors": [
+              "lietaus",
+              "lietų"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-patinka-8",
+            "text": "Aš mėgstu kavą.",
+            "translation": "Volim kavu.",
+            "focus": "kavą",
+            "distractors": [
+              "kava",
+              "kavos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "patikti"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Prilozi: gerai, greitai, lietuviškai",
+      "lesson": {
+        "id": "a1-adverbs",
+        "level": "a1",
+        "title": "Prilozi: gerai, greitai, lietuviškai",
+        "summary": "Većina priloga tvori se od pridjeva nastavkom -ai: geras → gerai, greitas → greitai, a gražus → gražiai. Hrvatski za to uzima oblik srednjeg roda (dobar → dobro). Pridjevi na -iškas daju priloge za jezike: kalbėti lietuviškai, angliškai.",
+        "pattern": [
+          "-as → -ai: geras → gerai, greitas → greitai, lėtas → lėtai",
+          "-us → -iai: gražus → gražiai, garsus → garsiai, tylus → tyliai",
+          "kalbėti lietuviškai, angliškai, vokiškai, rusiškai"
+        ],
+        "body": [
+          "Pridjev opisuje imenicu, a prilog glagol: kaže kako se nešto radi. U hrvatskome prilog obično izgleda kao srednji rod pridjeva (dobro, brzo), a u litavskome većina priloga ima nastavak -ai. Pridjevi na -as odbacuju taj završetak i dobivaju -ai: geras (dobar) daje gerai (dobro), greitas (brz) daje greitai (brzo), lėtas (spor) daje lėtai (sporo), blogas (loš) daje blogai (loše), lengvas (lagan) daje lengvai (lako). Prilozi nikad ne mijenjaju nastavak: jis dirba gerai, ji dirba gerai, jie dirba gerai (on radi dobro, ona radi dobro, oni rade dobro). Prilog često stoji ispred glagola, ali može doći i iza njega.",
+          "Pridjevi na -us dobivaju -iai: gražus (lijep) daje gražiai (lijepo), garsus (glasan) daje garsiai (glasno), tylus (tih) daje tyliai (tiho), sunkus (težak) daje sunkiai (teško). Pridjev drži za imenicu, a prilog za glagol: Ji gera mokytoja (ona je dobra učiteljica), ali Ji gerai moko (ona dobro poučava); Jis greitas vairuotojas (on je brz vozač), ali Jis greitai vairuoja (on brzo vozi). Jis kalba geras je pogrešno. Gerai je i svakodnevni odgovor na Kaip sekasi? (kako ide?): Gerai, ačiū (dobro, hvala).",
+          "Pridjevi na -iškas, od kojih su mnogi izvedeni od imena naroda, daju priloge na -iškai, a njima kažeš na kojem jeziku: lietuviškai (litavski, na litavskom), angliškai (engleski), vokiškai (njemački), rusiškai (ruski), prancūziškai (francuski), ispaniškai (španjolski), kroatiškai (hrvatski). Litavski tu ima prilog, baš kao hrvatski u izrazu govoriti engleski. Ti prilozi idu s kalbėti (govoriti), rašyti (pisati) i suprasti (razumjeti): Ar kalbate angliškai? (govorite li engleski?), Truputį kalbu lietuviškai (malo govorim litavski), Nesuprantu vokiškai (ne razumijem njemački)."
+        ],
+        "examples": [
+          {
+            "id": "a1-adverbs-1",
+            "text": "Tu labai gerai kalbi lietuviškai.",
+            "translation": "Jako dobro govoriš litavski.",
+            "focus": "gerai",
+            "distractors": [
+              "geras",
+              "gera",
+              "geri"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-2",
+            "text": "Jis vairuoja greitai.",
+            "translation": "On brzo vozi.",
+            "focus": "greitai",
+            "distractors": [
+              "greitas",
+              "greita",
+              "greito"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-3",
+            "text": "Ji gražiai dainuoja.",
+            "translation": "Ona lijepo pjeva.",
+            "focus": "gražiai",
+            "distractors": [
+              "graži",
+              "gražus",
+              "gražai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-4",
+            "text": "Ar jūs kalbate angliškai?",
+            "translation": "Govorite li engleski?",
+            "focus": "angliškai",
+            "distractors": [
+              "angliškas",
+              "angliškų",
+              "angliška"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-5",
+            "text": "Bibliotekoje reikia kalbėti tyliai.",
+            "translation": "U knjižnici treba govoriti tiho.",
+            "focus": "tyliai",
+            "distractors": [
+              "tylus",
+              "tyli",
+              "tylai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-6",
+            "text": "Nesuprantu vokiškai.",
+            "translation": "Ne razumijem njemački.",
+            "focus": "vokiškai",
+            "distractors": [
+              "vokiškas",
+              "vokiška"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adverbs-7",
+            "text": "Jis geras mokytojas.",
+            "translation": "On je dobar učitelj.",
+            "focus": "geras",
+            "distractors": [
+              "gerai",
+              "gero"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gerai",
+          "greitai",
+          "lietuviškai"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Povezivanje rečenica: ir, o, bet, nes, todėl",
+      "lesson": {
+        "id": "a1-conjunctions",
+        "level": "a1",
+        "title": "Povezivanje rečenica: ir, o, bet, nes, todėl",
+        "summary": "Ir znači i; o je i sa suprotnošću, kao hrvatsko a; bet znači ali; nes znači jer, a todėl znači zato. Zarez stavi ispred o, bet, nes i todėl kad povezuju dvije rečenice, ali ne ispred jednog ir.",
+        "pattern": [
+          "A ir B · A, o B · A, bet B",
+          "A, nes B (jer) · A, todėl B (zato)",
+          "Aš dirbu, o tu mokaisi. Sergu, todėl nedirbu."
+        ],
+        "body": [
+          "Ir (i) povezuje riječi i rečenice koje jednostavno idu zajedno: brolis ir sesuo (brat i sestra), Aš dirbu ir mokausi (radim i učim). Može značiti i također: Ir aš! (i ja!). Ispred jednog ir nema zareza, čak ni između dviju cijelih rečenica, kao ni ispred hrvatskog i: Lyja ir pučia vėjas (pada kiša i puše vjetar).",
+          "O odgovara hrvatskom a. Upotrebljavaš ga kad dvije osobe ili stvari stavljaš jednu uz drugu i uspoređuješ: Aš dirbu, o tu mokaisi (ja radim, a ti učiš), Brolis gyvena Kaune, o sesuo Vilniuje (brat živi u Kaunasu, a sestra u Vilniusu). Daje i obrazac ne ovo, nego ono, gdje hrvatski kaže nego: Jis ne gydytojas, o mokytojas (on nije liječnik, nego učitelj). Na početku pitanja o znači a što je s: O tu? (a ti?). Pazi, litavsko o nije hrvatski prijedlog o. Bet (ali) je za neočekivan obrat ili prigovor: Noriu eiti, bet neturiu laiko (želim ići, ali nemam vremena). Ugrubo, o uspoređuje dvije činjenice, a bet kaže da drugo ide protiv onoga što bi očekivao nakon prvoga, isto kao a i ali u hrvatskome.",
+          "Nes (jer) daje razlog i dolazi iza glavne rečenice: Šiandien nedirbu, nes sergu (danas ne radim jer sam bolestan). Todėl (zato, stoga) daje posljedicu i dolazi ispred nje: Sergu, todėl šiandien nedirbu (bolestan sam, zato danas ne radim). Obje kažu isto, s dviju suprotnih strana. Da pitaš zašto, upotrijebi kodėl (zašto).",
+          "Litavski je pravopis za ove riječi strog. Zarez stavi ispred o, bet i nes, i ispred todėl kad počinje drugi dio rečenice: Lyja, todėl liekame namie (pada kiša, zato ostajemo kod kuće). Ispred jednog ir zareza nema. Ispred o i bet hrvatski piše zarez isto kao ispred a i ali, pa tu nema iznenađenja. Pazi na nes: hrvatski ispred jer obično ne piše zarez, a litavski ispred nes piše. Zarez dolazi i ispred kad (da) i kuris (koji), koje ćeš upoznati kasnije. Litavsko kad lažni je prijatelj: znači da, a hrvatsko kad litavski je kada."
+        ],
+        "examples": [
+          {
+            "id": "a1-conjunctions-1",
+            "text": "Aš dirbu, o tu mokaisi.",
+            "translation": "Ja radim, a ti učiš.",
+            "focus": "o tu",
+            "distractors": [
+              "kodėl tu",
+              "nei tu",
+              "o tau"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-2",
+            "text": "Noriu eiti, bet neturiu laiko.",
+            "translation": "Želim ići, ali nemam vremena.",
+            "focus": "bet",
+            "distractors": [
+              "kodėl",
+              "nei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-3",
+            "text": "Šiandien nedirbu, nes sergu.",
+            "translation": "Danas ne radim jer sam bolestan.",
+            "focus": "nes",
+            "distractors": [
+              "todėl",
+              "kodėl"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-4",
+            "text": "Sergu, todėl šiandien nedirbu.",
+            "translation": "Bolestan sam, zato danas ne radim.",
+            "focus": "todėl",
+            "distractors": [
+              "nes",
+              "kodėl"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-5",
+            "text": "Brolis gyvena Kaune, o sesuo Vilniuje.",
+            "translation": "Moj brat živi u Kaunasu, a sestra u Vilniusu.",
+            "focus": "o sesuo",
+            "distractors": [
+              "kodėl sesuo",
+              "nei sesuo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-6",
+            "text": "Turiu brolį ir seserį.",
+            "translation": "Imam brata i sestru.",
+            "focus": "ir",
+            "distractors": [
+              "o",
+              "nes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-7",
+            "text": "Jis ne gydytojas, o mokytojas.",
+            "translation": "On nije liječnik, nego učitelj.",
+            "focus": "o mokytojas",
+            "distractors": [
+              "kodėl mokytojas",
+              "ir mokytojas"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-8",
+            "text": "Lyja ir pučia vėjas.",
+            "translation": "Pada kiša i puše vjetar.",
+            "focus": "ir",
+            "distractors": [
+              "kodėl",
+              "todėl"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ir",
+          "o",
+          "bet",
+          "nes",
+          "todėl"
+        ]
+      }
+    }
+  ]
+}

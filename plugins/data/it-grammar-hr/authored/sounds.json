@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Sedam samoglasnika i naglasni znak",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Sedam samoglasnika: zatvoreno i otvoreno e i o te naglasni znak",
+				"summary": "Talijanski piše pet slova za samoglasnike, a izgovara sedam samoglasnika: e i o mogu biti zatvoreni (/e/, /o/) ili otvoreni (/ɛ/, /ɔ/), kao u pésca (pecanje) i pèsca (breskva). Naglasni znak stoji samo na naglašenom završnom samoglasniku, kao gravis ili akut: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: zatvoreno /e/ (sera) ili otvoreno /ɛ/ (bene); o: zatvoreno /o/ (sole) ili otvoreno /ɔ/ (nove)",
+					"svaki je samoglasnik čist i pun, naglašen ili nenaglašen: pomodoro /pomoˈdɔro/, bez klizanja i bez slabljenja",
+					"znak na naglašenom završnom samoglasniku: à ì ò ù, è (otvoreno), é (zatvoreno): città, caffè, perché; è (je) ≠ e (i)"
+				],
+				"body": [
+					"Talijanski ima pet slova za samoglasnike i sedam samoglasničkih glasova. Izgovor u ovoj aplikaciji zapisan je u IPA-i između kosih crta, a znak ˈ stoji neposredno ispred naglašenog sloga. /a/, /i/ i /u/ gotovo su isti kao hrvatski a, i, u: casa (kuća) /ˈkasa/. Novost su e i o, koji imaju po dva glasa. Zatvoreno /e/ izgovara se s jezikom malo višim nego hrvatsko e, primičući se prema i, kao u sera (večer) /ˈsera/, a otvoreno /ɛ/ s ustima otvorenijima nego za hrvatsko e, primičući se prema a, kao u bene (dobro) /ˈbɛne/. Isto vrijedi za o: zatvoreno /o/, s usnama zaobljenijima, bliže u, kao u sole (sunce) /ˈsole/, i otvoreno /ɔ/, s ustima otvorenijima, bliže a, kao u nove (devet) /ˈnɔve/. Hrvatsko e i o stoje otprilike između tih dvaju glasova, pa se ni s jednim od njih ne poklapaju točno. Razlika postoji samo u naglašenim slogovima; nenaglašeno e ili o uvijek je zatvoreno. Neke parove razlikuje samo ona: pésca (pecanje) /ˈpeska/ i pèsca (breskva) /ˈpɛska/, vénti (dvadeset) /ˈventi/ i vènti (vjetrovi) /ˈvɛnti/. Obično pismo to ne pokazuje; rječnici je označavaju znakovima é/è i ó/ò. Naglašeni samoglasnik u otvorenom slogu koji nije posljednji u riječi malo je i duži (casa); zapis izgovora tu duljinu ne bilježi. Za razliku od hrvatskog, duljina samoglasnika u talijanskom ne razlikuje riječi.",
+					"Standard potječe iz Toskane, a najbolje ga čuva središnja Italija. Na sjeveru i jugu mnoge riječi imaju drugo e ili o (Milanac često izgovara perché s otvorenim e, a bene sa zatvorenim), a tako govore i mnogi obrazovani govornici. To je regionalno, a ne pogrešno, i rijetko dovodi do nesporazuma. Standardni samoglasnik uči uz svaku čestu riječ: otvoren je u è, bene, sette, bello, nove, otto, buono, a zatvoren u perché, sera, sole, nome, molto. Korisno pravilo: u naglašenim dvoglasima ie i uo samoglasnik je gotovo uvijek otvoren: piede (stopalo) /ˈpjɛde/, buono (dobar) /ˈbwɔno/.",
+					"Ovdje ti hrvatski pomaže: kao i u hrvatskom, svaki talijanski samoglasnik izgovara se čisto i punim glasom, bez klizanja u drugi glas, a nenaglašeni samoglasnici ne slabe ni ne nestaju. Tako pomodoro (rajčica) /pomoˈdɔro/ ima četiri jasna samoglasnika, a završni samoglasnik nosi gramatiku: amico, amica, amici, amiche. Ne daj da završno e oslabi: bene završava punim /e/. Ono na što trebaš paziti jest razlika između otvorenog i zatvorenog e i o, koju hrvatski nema.",
+					"Naglasni znak pojavljuje se samo na naglašenom završnom samoglasniku riječi od dva ili više slogova, na jednosložnim riječima koje završavaju s dva slova za samoglasnike i naglašene su na drugom (può, già, più, giù; ali qui i qua ga nemaju, a mai, poi, lui, naglašeni na prvom, ne trebaju ga) te na nekoliko jednosložnih riječi da se razlikuju od svojih parnjaka: è (je) i e (i), sì (da) i si, là (ondje) i la, dà (daje) i da, né i ne, tè (čaj) i te. Na a, i, o i u uvijek je gravis: città, lunedì, però, virtù. Na e pokazuje glas: gravis na otvorenom e (è, caffè, cioè), akut na zatvorenom e (perché, poiché, benché, né, ventitré). Pisati perchè ili caffé česta je pogreška, i među Talijanima. Veliko slovo je È, a ne E s apostrofom."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "Idem u grad.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "Zašto ne?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "Kava je gotova.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "Ona je Talijanka.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Marco i Anna su ovdje.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "Ova je breskva slatka.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "Moj djed voli pecanje.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "Devet je sati.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Gdje pada naglasak",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Gdje pada naglasak: parole piane, sdrucciole i tronche",
+				"summary": "Većina talijanskih riječi naglašena je na predzadnjem slogu (parlo), mnoge na slogu prije njega (tavolo, parlano), a neke na zadnjem, koji tada nosi naglasni znak (città). Unutar riječi talijanski ne piše naglasni znak, pa naglasak uči zajedno s riječju.",
+				"pattern": [
+					"piana, naglasak na predzadnjem slogu (većina riječi): parlo, amico, ragazza",
+					"sdrucciola, na trećem slogu od kraja: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, na zadnjem slogu, uvijek s naglasnim znakom: città, perché, lunedì; unutar riječi bez njega: tavolo, ne tàvolo"
+				],
+				"body": [
+					"Talijanski nema jednog pravila za naglasak, ali ima snažnu sklonost. Većina riječi su parole piane, naglašene na predzadnjem slogu: parlo (govorim) /ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/. Mnoge česte riječi su parole sdrucciole, naglašene na trećem slogu od kraja: tavolo (stol) /ˈtavolo/, telefono /teˈlɛfono/, macchina (automobil) /ˈmakkina/, piccolo /ˈpikkolo/. Parole tronche naglašene su na zadnjem slogu i uvijek nose naglasni znak: città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/. U glagolima oblik za loro zadržava naglasak jednine, pa se naglasak pomiče jedan slog dalje od kraja: parla /ˈparla/, ali parlano /ˈparlano/, abita, ali abitano /ˈabitano/, a telefona, ali telefonano /teˈlɛfonano/, naglašeno na četvrtom slogu od kraja.",
+					"Talijanski ne piše naglasni znak unutar riječi: tavolo, telefono i macchina pišu se bez znaka, a gdje pada naglasak učiš zajedno s riječju, kao i Talijani. Rječnici ga pokazuju, a pisac može dodati naglasni znak da razlikuje dvije riječi kad kontekst to ne čini: àncora (sidro) /ˈankora/ i ancora (opet, još) /anˈkora/, prìncipi (prinčevi) i princìpi (načela). U svakodnevnom pisanju i one ostaju neoznačene. Naglasni znak na naglašenom završnom samoglasniku, naprotiv, dio je pravopisa i ne smije se izostaviti: citta je pogreška, città je riječ.",
+					"Hrvatski govornici imaju dvije zamke. Prva: u hrvatskom naglasak gotovo nikad ne pada na zadnji slog, pa riječi poput città, perché, caffè, lunedì treba svjesno naglasiti na kraju: či-TA, per-KE, lu-ne-DI. Druga: hrvatski rado vuče naglasak prema početku riječi, a mnoge talijanske riječi znamo u hrvatskom obliku s drugim naglaskom. Telefono nije naglašen kao hrvatski telefon: izgovara se te-LE-fo-no. Milano je mi-LA-no, a ne MI-la-no, a Napoli je NA-po-li. Najčešća pogreška je oblik za loro u glagolima: parlano, abitano, lavorano naglašeni su kao parlo, abito, lavoro, nikad parLAno ili abiTAno. Naglasak može promijeniti riječ: papa (papa) /ˈpapa/ i papà (tata) /paˈpa/, parlo (govorim) i parlò (govorio je, prošlo vrijeme koje se koristi uglavnom u pisanju), ancora i àncora. Talijanski naglasak nema hrvatske tonove (uzlazni i silazni); budući da nenaglašeni samoglasnici zadržavaju puni glas, naglasak se ostvaruje dužim, glasnijim i višim naglašenim samoglasnikom, a ne gutanjem ostalih."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "Govorim talijanski.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "Stol je slobodan.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "Oni govore engleski.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "Živim u malom gradu.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "Telefon zvoni.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "U ponedjeljak radim.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "Želiš li još kruha?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "Gdje stanuju?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c i g: tvrdo i meko",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c i g: tvrdo i meko, ch i gh te nečujno i",
+				"summary": "c i g su tvrdi (/k/, /ɡ/) ispred a, o, u, a meki (/t͡ʃ/, /d͡ʒ/) ispred e i i: casa, cena, gatto, gelato. Slovo h ih čuva tvrdima ispred e i i (chi, ghiaccio); i koje se ne izgovara čini ih mekima ispred a, o, u (ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u ili suglasnik → tvrdo /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande",
+					"c, g + e, i → meko /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → tvrdo: chi, che, ghiaccio; ci, gi + a, o, u → meko, i se ne čuje: ciao, giallo, giorno"
+				],
+				"body": [
+					"Slova c i g imaju po dva glasa, a odlučuje slovo iza njih. Ispred a, o, u i ispred suglasnika tvrdi su: c je /k/ kao u casa (kuća) /ˈkasa/, cosa, classe, a g je /ɡ/ kao u gatto (mačka) /ˈɡatto/, gola, grande. Ispred e i i meki su: c je /t͡ʃ/, blizu hrvatskog č, kao u cena (večera) /ˈt͡ʃena/ i cinema /ˈt͡ʃinema/, a g je /d͡ʒ/, blizu hrvatskog dž, kao u gelato /d͡ʒeˈlato/ i giro /ˈd͡ʒiro/. Talijanski glas nije posve jednak ni č ni ć: zvuči mekše od hrvatskog č, ali tvrđe od ć (isto vrijedi za dž i đ), pa ćeš dobro proći s č i dž ako ih ne izgovaraš pretvrdo. Ista slova mogu različito zvučati u oblicima jedne riječi: amico /aˈmiko/, ali amici /aˈmit͡ʃi/.",
+					"Dva pravopisna trika mijenjaju pravilo. Da c i g ostanu tvrdi ispred e ili i, talijanski iza njih piše h: chi (tko) /ki/, che /ke/, chiave (ključ) /ˈkjave/, ghiaccio (led) /ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/. Slovo h ne daje nikakav glas. Da c i g budu meki ispred a, o ili u, talijanski piše i koje se ne izgovara: ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo (žut) /ˈd͡ʒallo/, giorno (dan) /ˈd͡ʒorno/, giugno. Ciao ima dva sloga, a ne tri, i giorno ima dva. U pravilu se i čuje samo kad je naglašeno: farmacia (ljekarna) /farmaˈt͡ʃia/, bugia (laž) /buˈd͡ʒia/.",
+					"Hrvatski govornik mora zaboraviti hrvatsku vrijednost slova c: talijansko c nikad nije hrvatsko c (/t͡s/). Ispred a, o, u ono je k, a ispred e i i č, pa cena nije „cena“ nego „čena“, a cinema „činema“. Ni ch nije hrvatsko h: uvijek je /k/, pa je Chianti /ˈkjanti/, a Michele /miˈkɛle/. Isto tako g ispred e i i nije hrvatsko g nego dž: gelato počinje kao „džem“. Udvojeni se glasovi drže duže: faccia (lice) /ˈfatt͡ʃa/, oggi (danas) /ˈɔdd͡ʒi/.",
+					"Dvije regionalne osobine vrijedi poznavati, ali ne i oponašati. U Toskani se c između samoglasnika često izgovara s dahom, pa la casa zvuči gotovo kao la hasa, a u Rimu i velikom dijelu središnje Italije jednostruko meko c između samoglasnika postaje š: la cena zvuči kao la šena. Obje su regionalne; standard čuva /k/ i /t͡ʃ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "Kuća je žuta.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "Večera je gotova.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "Bok, kako si?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "Tko je?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "Mačka spava.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "Jedan sladoled, molim.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "Koji je danas dan?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "Led je hladan.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn i sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn i sc: tri glasa napisana s dva slova",
+				"summary": "gli je jedan glas, /ʎ/, hrvatsko lj (figlio), gn je /ɲ/, hrvatsko nj (bagno), a sc ispred e ili i je /ʃ/, blizu hrvatskog š (pesce, sciarpa). Ispred a, o, u i h, sc ostaje /sk/ (scuola, schiena). Između samoglasnika sva su tri uvijek duga.",
+				"pattern": [
+					"gli /ʎ/ (lj): gli, figlio, famiglia; gl + a, e, o, u je /ɡl/: gloria, inglese",
+					"gn /ɲ/ (nj): bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/ (š): pesce, sci; sci + a, o, u → /ʃ/, i se ne čuje: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli označava jedan glas, /ʎ/: to je hrvatsko lj iz riječi ljubav ili polje, pa ga već znaš izgovoriti. Čuješ ga u članu i zamjenici gli /ʎi/, u figlio (sin) /ˈfiʎʎo/, famiglia (obitelj) /faˈmiʎʎa/ i aglio (češnjak) /ˈaʎʎo/. Ispred drugog samoglasnika i je samo pravopis: figlio ima dva sloga, fi-glio, i izgovara se otprilike „filjo“, nikako „fi-gli-o“. Bez i, gl je obično g plus l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, a nekoliko učenih riječi zadržava /ɡl/ i ispred i, primjerice glicine (glicinija).",
+					"gn je /ɲ/, hrvatsko nj iz riječi konj ili njiva: bagno (kupaonica) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (planina) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Nikad ne izgovaraj g pa n, kao u hrvatskom „signal“ ili „magnet“. sc ispred e ili i je /ʃ/, blizu hrvatskog š (talijansko je malo mekše i izgovara se sa zaobljenim usnama): pesce (riba) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (izaći) /uʃˈʃire/. Ispred a, o, u pravopis dodaje nečujno i: sciarpa (šal) /ˈʃarpa/, lasciare /laʃˈʃare/. Inače je sc s plus k: scuola /ˈskwɔla/, scala, a s h ispred e i i: schiena (leđa) /ˈskjɛna/, scherzo (šala) /ˈskert͡so/.",
+					"Talijansko sch nije š: schiena počinje sa sk. Bruschetta, koju znaš s jelovnika, izgovara se /bruˈsketta/, sa sk, a ne „brušeta“. Hrvatskim govornicima pomaže to što lj, nj i š već postoje u njihovu jeziku; treba samo naučiti talijanski pravopis za njih: famiglia nije fa-mig-lia, a lasagne završava s /ɲe/, „lazanje“.",
+					"Između dvaju samoglasnika ta su tri glasa uvijek duga, drže se trenutak duže od ostalih jednostrukih suglasnika, iako se pišu jednom skupinom slova. Hrvatski takve duge suglasnike nema, pa ih moraš svjesno produljiti. Zapis izgovora piše ih udvojeno: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. U dijelovima sjevera izgovaraju se kratko; to je regionalno."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "Moj sin ima deset godina.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "Prijatelji stižu.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "Kupaonica je slobodna.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "Planina je visoka.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "Riba je svježa.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "Idem u školu.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "Imam crveni šal.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "Bole me leđa.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Udvojeni suglasnici",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Udvojeni suglasnici: drže se duže i mijenjaju riječ",
+				"summary": "Udvojeni suglasnik izgovara se dugo i mijenja riječ: caro (drag) i carro (kola), sete (žeđ) i sette (sedam), nono (deveti) i nonno (djed). Zadrži suglasnik trenutak, a samoglasnik ispred njega neka bude kratak.",
+				"pattern": [
+					"udvojeni se suglasnik drži duže: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"mijenja riječ: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"samoglasnik ispred udvojenog suglasnika je kratak, ispred jednostrukog duži: casa, cassa"
+				],
+				"body": [
+					"Većina talijanskih suglasnika može biti jednostruka ili udvojena, a udvojeni se zaista izgovara dugo. Kod p, t, k, b, d, g zatvor se drži trenutak prije otpuštanja: sette (sedam) /ˈsɛtte/, otprilike kao dva t u „pet tisuća“ izgovorenom bez stanke. Kod l, m, n, r, s, f, v glas se drži: palla (lopta) /ˈpalla/, mamma, nonno (djed) /ˈnɔnno/, rosso, caffè. Naglašeni samoglasnik ispred udvojenog suglasnika je kratak, a ispred jednostrukog malo duži, pa se casa (kuća) i cassa (blagajna) razlikuju na dva načina. Zapis izgovora piše udvojeni suglasnik dvaput: /ˈpalla/.",
+					"Duljina nije ukras: ona razlikuje riječi. Pala (lopata) i palla (lopta), caro (drag, skup) i carro (kola), sete (žeđ) i sette (sedam), nono (deveti) i nonno (djed), fato (sudbina) i fatto (učinjen, činjenica), camino (kamin) i cammino (hodam), papa (papa) i pappa (kašica). Neki su parovi neugodni: anno (godina) izgovoren s kratkim n daje riječ koju ne želiš reći za stolom, pa kad pitaš nekoga za godine, izgovori dugo n.",
+					"Hrvatski udvojene suglasnike u pravilu ne piše i ne izgovara, pa ćeš ih isprva skraćivati, a talijanska ih riječ traži. Pazi i na to da je u talijanskom duljina na suglasniku, ne na samoglasniku kao u hrvatskom: čitaj udvojeno slovo kao zadržan glas. Slušaj ga i u početku pretjeruj: tut-ta, pal-la, non-no. Neki su glasovi između samoglasnika uvijek dugi iako se pišu jednom: gli, gn i sc (figlio, bagno, pesce) te z (azione). Govornici u dijelovima sjevera ponešto skraćuju udvojene suglasnike; to je regionalno, a razlika između parova ostaje."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "Moj djed je simpatičan.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "Deveti je dan.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "Jako je skupo.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "Jako smo žedni.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "Tjedan ima sedam dana.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "Obavili smo kupnju.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "Hodam svaki dan.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "Pojeli smo cijelu tortu.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s i z: bezvučno i zvučno",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s i z: bezvučno i zvučno, standardno i regionalno",
+				"summary": "s je bezvučno /s/ (sole, rosso, scuola), osim ispred zvučnog suglasnika, gdje je /z/ (sbaglio); između samoglasnika norma se razlikuje po Italiji (casa, rosa). z je /t͡s/, hrvatsko c, ili /d͡z/ (zio, zero), a između samoglasnika uvijek je dugo (pizza).",
+				"pattern": [
+					"s /s/: na početku ispred samoglasnika, udvojeno, ispred bezvučnog suglasnika, iza suglasnika: sole, rosso, scuola, penso",
+					"s /z/ ispred b, d, g, l, m, n, r, v: sbaglio, smettere, sveglia; između samoglasnika: casa /s/, rosa /z/, vidi regije",
+					"z /t͡s/ (zio, grazie) ili /d͡z/ (zero, mezzo); između samoglasnika uvijek dugo: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"Slovo s ima dva glasa, bezvučno /s/, hrvatsko s, i zvučno /z/, hrvatsko z. Bezvučno je na početku riječi ispred samoglasnika (sole /ˈsole/, sera), kad je udvojeno (rosso, passo), uz bezvučni suglasnik (scuola, spesa, studio) i iza suglasnika (penso /ˈpɛnso/, borsa /ˈborsa/). Zvučno je ispred zvučnih suglasnika b, d, g, l, m, n, r, v, i to i na početku riječi: sbaglio (pogreška) /ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia (budilica) /ˈzveʎʎa/. To ti je poznato: i hrvatsko „s bratom“ izgovaraš sa z; ali u talijanskom s postaje zvučno i ispred l, m, n, r, v, a piše se i dalje s. Važno za hrvatskog govornika: glas /z/ talijanski uvijek piše s, nikad z, jer slovo z znači /t͡s/ ili /d͡z/.",
+					"Jednostruko s između samoglasnika točka je u kojoj se Italija ne slaže. Tradicionalna norma, iz Toskane, odlučuje od riječi do riječi: bezvučno u casa /ˈkasa/, cosa, così, mese, naso te u nastavcima -oso i -ese (famoso, inglese), zvučno u rosa /ˈrɔza/, chiesa, viso, musica. Na sjeveru je gotovo svako takvo s zvučno (casa zvuči kao „kaza“), a u središtu i na jugu većina ih je bezvučna (rosa sa /s/). Oboje se čuje na nacionalnoj televiziji i oboje je prihvaćeno; zapis izgovora slijedi tradicionalnu normu. Važno je da se s i ss razlikuju: rosa (ruža) ima kratko s, rossa (crvena) dugo.",
+					"I slovo z ima dva glasa: bezvučno /t͡s/, hrvatsko c, i zvučno /d͡z/, njegov zvučni parnjak, koji hrvatski ima samo u spoju riječi (kao u „otac bi“), a ne kao zaseban glas: zamisli c izgovoren s glasom, kao d i z stopljeni u jedan glas. Nemoj čitati talijansko z kao hrvatsko z. Nema jednostavnog pravila, pa ga uči s riječju: /t͡s/ u zio (ujak, stric) /ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione i u svim riječima na -zione; /d͡z/ u zero /ˈd͡zɛro/, zaino, zona, mezzo (pola) /ˈmɛdd͡zo/. Na početku riječi većina današnjih govornika izgovara /d͡z/, osim u nekoliko riječi kao zio, zucca i zitto. Između samoglasnika z je uvijek dugo, bez obzira na to piše li se zz ili z: pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/.",
+					"Dvije regionalne navike: u velikom dijelu središta i juga s iza n, l ili r postaje c (pentso umjesto penso, intsalata umjesto insalata), a na sjeveru z između samoglasnika može biti kratko. Obje su regionalne; standard zadržava /s/ iza suglasnika i dugo z."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "Sunce je vruće.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "Crvena ruža.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "Napravili smo pogrešku.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "Kuća je nova.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "Moj ujak živi u Rimu.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "Jednu pizzu, molim.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "Danas je nula stupnjeva.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "Dečko je visok.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Titrajno r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Titrajno r: r između samoglasnika, rr i r u skupovima suglasnika",
+				"summary": "Talijansko r izgovara se vrhom jezika, kao hrvatsko r: jedan ili dva brza udarca za jednostruko r (caro), duže titranje za rr (carro), kratak udarac u skupovima suglasnika (treno). Uvijek se izgovara, i ispred suglasnika i na kraju riječi: porta, per.",
+				"pattern": [
+					"jednostruko r: jedan ili dva brza udarca vrha jezika: caro, mare, Roma",
+					"rr: duže titranje koje mijenja riječ: carro, ferro, terra; caro ≠ carro",
+					"r u skupovima i ispred suglasnika, uvijek se izgovara: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"Talijansko r je titrajni glas koji se izgovara vrhom jezika, koji udara o greben odmah iza gornjih zuba, baš kao hrvatsko r. Ovdje se možeš osloniti na svoj jezik. Jednostruko r je kratko, jedan ili dva brza udarca: caro (drag) /ˈkaro/, mare (more) /ˈmare/, Roma /ˈroma/. Novo je udvojeno rr, duže titranje od nekoliko udaraca: carro (kola) /ˈkarro/, ferro (željezo) /ˈfɛrro/, terra (zemlja) /ˈtɛrra/. Budući da duljina mijenja riječ, caro i carro moraju zvučati različito. Zapis izgovora piše jednostruko r kao /r/, a udvojeno kao /rr/.",
+					"U skupovima suglasnika r je jedan brzi udarac, bez umetnutog samoglasnika: treno (vlak) /ˈtrɛno/, tre, prendo, grazie. Ispred suglasnika i na kraju riječi uvijek se izgovara: porta (vrata) /ˈpɔrta/, parlare, per. I to radiš kao u hrvatskom (prst, vrt, bar). Jedina razlika: hrvatsko r može biti nositelj sloga (krv, trg), a talijansko ne; u talijanskim riječima r uvijek stoji uz samoglasnik. Ako si naučio engleski, nemoj prenositi englesko r ni gubiti r ispred suglasnika: per ne smije završiti nejasnim samoglasnikom.",
+					"Neki Talijani izgovaraju r u stražnjem dijelu usta, erre moscia, koje se čuje u dijelovima Pijemonta, oko Parme i u nekim obiteljima posvuda. To je regionalno ili osobno, nije standardno; savršeno se razumije, ali neka ti cilj bude r vrhom jezika, koje već imaš."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "Rim je lijep.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "Vlak polazi.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "More je mirno.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "Ovo je vino skupo.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "Kola sijena.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "Hvala na svemu.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "Vrata su otvorena.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "Željezo je tvrdo.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Nečujno h; qu i cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nečujno h (ho, ha, hanno) te qu i cu za /kw/",
+				"summary": "h se nikad ne izgovara: u ho, hai, ha, hanno samo ih razlikuje od o, ai, a, anno. qu je /kw/ (quando, quattro); nekoliko riječi isti glas piše cu (cuore, scuola), a dugo /kkw/ piše se cqu (acqua).",
+				"pattern": [
+					"h se ne čuje: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha (ima) ≠ a (u, na, k), hanno (imaju) ≠ anno (godina)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/ u cuore, cuoco, scuola",
+					"dugo /kkw/ piše se cqu: acqua, acquistare; qual è bez apostrofa"
+				],
+				"body": [
+					"Slovo h u talijanskom se nikad ne izgovara. Ima tri zadaće. U ch i gh čuva c i g tvrdima (chi, ghiaccio). U četiri oblika glagola avere razlikuje riječi u pismu: ho (imam) /ɔ/, hai /ai/, ha /a/ i hanno /ˈanno/ zvuče kao o (ili), ai (prijedlog a sa članom), a (u, na, k) i anno (godina); h ne dodaje nikakav glas (u standardu ho ima otvoreno o, a o (ili) zatvoreno). I pojavljuje se u uzvicima (ah, oh, eh, ahi) te u posuđenicama kao hotel /oˈtɛl/ i hobby, gdje ga većina Talijana također ne izgovara. Hrvatski govornik izgovara svako h, a h u hanno ili ho odmah zvuči strano: ho je samo otvoreno o, bez ikakva hrvatskog h.",
+					"U pisanju su ha i a klasična zamka, i za talijansku djecu. Ha je glagol (Lei ha un cane, ona ima psa), a je prijedlog (Vado a Roma, idem u Rim). Ako riječ možeš zamijeniti oblikom aveva, piši ha; ako ne možeš, piši a. Isto vrijedi za hanno (imaju) i anno (godina), ho (imam) i o (ili).",
+					"Iza q uvijek dolazi u, a qu je /kw/: k iza kojeg slijedi kratko, nenaglašeno u, gotovo kao „ku“ stopljeno u jedan slog: quando (kada) /ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/. Pazi: nije hrvatsko kv kao u „kvadrat“ ili „kvaliteta“. Usne se zaokruže kao za u, a zubi ne dodiruju usnu, pa je quello „kuello“, a ne „kvelo“. Tko zna španjolski ili francuski, gdje je qu često samo /k/ (que, qui), neka izgovori i u: qui je /kwi/, a ne /ki/. Nekoliko čestih riječi isti /kw/ piše s cu, uglavnom ispred uo: cuore (srce) /ˈkwɔre/, cuoco (kuhar), scuola, cuocere. Quore i squola klasične su pogreške. Dugo /kkw/ piše se cqu: acqua (voda) /ˈakkwa/, acquistare, nacque; samo soqquadro ima qq. Ne piši aqua, latinski oblik, ni akva po uzoru na hrvatsko „akvarij“.",
+					"Qual è se piše bez apostrofa: qual je skraćeni oblik koji stoji i ispred suglasnika (qual buon vento), a ne elizija. Qual'è jedna je od najčešćih pogrešaka u talijanskom pisanju."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "Gladan sam.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "Ona ima psa.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "Idem u Rim.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "Imaju dvoje djece.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "Kada stižeš?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "Srce kuca.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "Pijem puno vode.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "Kako ti je ime?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Povezivanje, elizija, raddoppiamento i intonacija",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Povezivanje i elizija, raddoppiamento sintattico i intonacija pitanja",
+				"summary": "U govoru talijanski spaja riječi: nenaglašeni samoglasnik otpada ispred drugog samoglasnika (l'amico, c'è), a iza riječi kao a, che, è sljedeći se suglasnik udvaja iako se piše jednostruko (a casa /akˈkasa/). Pitanje na koje se odgovara s da ili ne zadržava riječi izjave i raste na kraju.",
+				"pattern": [
+					"elizija: l'amico, un'amica, c'è, dov'è; krnjenje: un po' (s apostrofom), qual è (bez njega)",
+					"raddoppiamento: iza a, da, e, è, che, chi, ma, o, tre, ho, ha i naglašenih završetaka: a casa /akˈkasa/",
+					"pitanje da/ne = izjava + uzlazni kraj: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"Talijanski se govori u tekućem nizu: riječ koja završava samoglasnikom nastavlja se bez stanke na sljedeću. Ispred samoglasnika mnoge kratke riječi gube svoj nenaglašeni samoglasnik, a pismo to pokazuje apostrofom: l'amico /laˈmiko/ (a ne lo amico; hrvatski nema člana, pa zapamti da član lo, la ispred samoglasnika postaje l'), un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/. Govor elidira i više nego pismo, ali najprije nauči pisane oblike. Un po' (malo) je drugačiji slučaj: to je skraćeno od poco, a apostrof označava izostavljeni slog, pa piši po', a ne pò. Qual è nema apostrofa uopće.",
+					"U standardnom izgovoru prvi se suglasnik riječi udvaja iza određenih riječi, iako ga pismo ostavlja jednostrukim: to je raddoppiamento sintattico. Dolazi iza a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche i iza svake riječi naglašene na zadnjem slogu (città, perché, caffè). Tako se a casa izgovara /akˈkasa/, che cosa /kekˈkɔsa/, è vero /ɛvˈvero/, a perché no s dugim n. Neke složenice to pokazuju i u pismu: davvero (da vero), soprattutto, appena, chissà. Pojava pripada Toskani, Rimu i jugu; većina govornika sa sjevera to ne radi, i to je također prihvaćeno. Zapis izgovora u ovoj lekciji to pokazuje; drugdje bilježi svaku riječ kako se izgovara sama.",
+					"Pitanje na koje se odgovara s da ili ne ima iste riječi i isti red riječi kao izjava; mijenja se samo melodija. Parli italiano. pada na kraju; Parli italiano? raste na zadnjem naglašenom slogu. Talijanski nema upitne čestice kao hrvatsko li (Govoriš li…?) ni promjene reda riječi: ne traži ih, jer je Marco parla italiano? pitanje takvo kakvo jest. To ti je poznato iz razgovornog hrvatskog („Govoriš talijanski?“), ali u talijanskom je to jedini, sasvim standardan način: sav posao obavlja glas. Pitanja s upitnom riječju (dove, quando, che cosa) obično počinju visoko i padaju. Dodaci na kraju rastu: Sei di Roma, vero? Melodija pitanja jako se razlikuje po regijama (u Napulju ili Bariju pitanje može na kraju padati), i Talijani po njoj prepoznaju odakle je tko."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "Poznaješ li Marcova prijatelja?",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "Postoji problem.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "Gdje je kolodvor?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "Idem kući.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "Što radiš?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "Stvarno je dobro.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Govoriš li talijanski?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Govoriš talijanski.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

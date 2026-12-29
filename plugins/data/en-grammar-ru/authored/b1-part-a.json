@@ -1,0 +1,1502 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "I have been waiting for an hour",
+      "lesson": {
+        "id": "b1-perfect-continuous",
+        "level": "b1",
+        "title": "Present Perfect Continuous: I have been waiting",
+        "summary": "have/has been + -ing описывает действие, которое началось в прошлом и длится до сих пор или только что закончилось и оставило след. С for, since и How long...? это время стоит там, где по-русски говорят «уже» или «с» с настоящим временем.",
+        "pattern": [
+          "have/has + been + форма на -ing: I've been waiting, she's been working",
+          "for + срок (for an hour), since + момент (since ten o'clock); How long have you been...?",
+          "сколько сделано: I've written ten emails; как долго: I've been writing emails all morning"
+        ],
+        "body": [
+          "Present Perfect Continuous (длительная форма Present Perfect) образуется из have или has, затем been и формы на -ing: I have been waiting, кратко I've been waiting (я жду, я уже давно жду); she has been working, кратко she's been working (она работает). Это время нужно для действия, которое началось в прошлом и продолжается до сих пор. Именно здесь русскоговорящие ошибаются чаще всего: по-русски говорят «я жду с десяти часов» в настоящем времени, а в английском так нельзя. I'm waiting since ten o'clock и I wait since ten o'clock неправильно; правильно I've been waiting since ten o'clock. Если отрезок времени тянется до настоящего момента, в английском нужна форма Perfect.",
+          "Русскому «с» и «уже ... (сколько времени)» соответствуют два слова. For стоит перед сроком, то есть длительностью: for twenty minutes, for two years, for ages (целую вечность). Since (с, с тех пор как) стоит перед моментом, с которого всё началось: since ten o'clock, since 2019, since Monday, since I was a child. Поэтому правильно We've been living in Bristol for two years (Мы живём в Бристоле уже два года), а не since two years и не from two years. Подходящий вопрос – How long...? (как долго, сколько времени): How long have you been learning English? (Сколько ты уже учишь английский?). How long do you learn English? неправильно, это дословный перевод с русского.",
+          "Эта форма подходит и тогда, когда действие только что закончилось, а его результат ещё виден или ощущается: I'm hot. I've been running. (Мне жарко, я бегал.), My hands are dirty because I've been working in the garden (У меня грязные руки, потому что я работал в саду). Здесь важен сам процесс, а не готовый результат. Если же нужно сказать, сколько или сколько раз вы что-то сделали, берут простой Present Perfect: I've written ten emails this morning (Сегодня утром я написал десять писем), но I've been writing emails all morning (Я всё утро пишу письма). Итак, если названо число или количество, нужен have + причастие, а если длительность (all morning, for hours), нужна длительная форма. Русский совершенный вид («написал») здесь помогает, но не заменяет правило: решает не вид, а то, говорите вы о результате или о длительности.",
+          "Глаголы состояния (stative verbs), например know (знать), like (нравиться), belong (принадлежать), believe (верить), own (владеть) и understand (понимать), длительной формы не образуют, и здесь тоже. Правильно I've known Sarah for ten years (Я знаю Сару десять лет), и ни в коем случае не I've been knowing Sarah, а тем более не I know Sarah since ten years."
+        ],
+        "examples": [
+          {
+            "id": "b1-perfect-continuous-1",
+            "text": "I've been waiting for the bus since ten o'clock.",
+            "translation": "Я жду автобус с десяти часов.",
+            "focus": "I've been waiting",
+            "distractors": [
+              "I'm waiting",
+              "I wait",
+              "I was waiting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-2",
+            "text": "How long have you been learning English?",
+            "translation": "Сколько ты уже учишь английский?",
+            "focus": "have you been learning",
+            "distractors": [
+              "do you learn",
+              "you have been learning",
+              "have you learning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-3",
+            "text": "We've been living in Bristol for two years.",
+            "translation": "Мы живём в Бристоле уже два года.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "from",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-4",
+            "text": "She's been working at the hospital since 2019.",
+            "translation": "Она работает в больнице с 2019 года.",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-5",
+            "text": "It's been raining since lunchtime, so the grass is wet.",
+            "translation": "Дождь идёт с обеда, поэтому трава мокрая.",
+            "focus": "It's been raining",
+            "distractors": [
+              "It's raining",
+              "It rains",
+              "It was raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-6",
+            "text": "I've written ten emails this morning.",
+            "translation": "Сегодня утром я написал десять писем.",
+            "focus": "written",
+            "distractors": [
+              "been writing",
+              "wrote",
+              "writing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-7",
+            "text": "How many cups of coffee have you drunk today?",
+            "translation": "Сколько чашек кофе ты сегодня выпил?",
+            "focus": "have you drunk",
+            "distractors": [
+              "have you been drinking",
+              "do you drink",
+              "have you drank"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-8",
+            "text": "I've known Sarah for ten years.",
+            "translation": "Я знаю Сару десять лет.",
+            "focus": "I've known",
+            "distractors": [
+              "I know",
+              "I've been knowing",
+              "I'm knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wait",
+          "since",
+          "for",
+          "how",
+          "long",
+          "rain",
+          "know"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Past Perfect: I had already left",
+      "lesson": {
+        "id": "b1-past-perfect",
+        "level": "b1",
+        "title": "Past Perfect: I had already left",
+        "summary": "had + причастие прошедшего времени (Past Perfect) показывает, что что-то произошло раньше другого момента в прошлом: When we arrived, the film had started. Если события идут по порядку, хватает Past Simple.",
+        "pattern": [
+          "had + причастие прошедшего времени: I had left, she had already eaten, they hadn't seen it",
+          "When we arrived, the film had already started. By the time..., before, after, already",
+          "had been + -ing (достаточно узнавать): She was tired because she had been working all day."
+        ],
+        "body": [
+          "Past Perfect (предпрошедшее время) образуется из had и причастия прошедшего времени (past participle): I had left (я ушёл, я уже ушёл), she had eaten (она поела), кратко I'd left, she'd eaten; отрицание hadn't, вопрос Had you...? Had одинаково для всех лиц. В русском такого отдельного времени нет: и более раннее, и более позднее действие стоят в одном прошедшем времени, а порядок показывают слова вроде «уже» или сам смысл. В английском, если вы уже рассказываете о прошлом и оглядываетесь на что-то ещё более раннее, нужен Past Perfect: When we got to the cinema, the film had already started (Когда мы пришли в кино, фильм уже начался). Сначала начался фильм, потом пришли мы. Had стоит со всеми глаголами, в том числе с been: Had you ever been to London before you moved there? (Ты когда-нибудь бывал в Лондоне до того, как туда переехал?).",
+          "Сравните: When we got to the cinema, the film started (Когда мы пришли, фильм начался, то есть как раз в этот момент) и the film had started (он уже шёл). Частые спутники этого времени – already (уже), by the time (к тому времени как, когда), before (до того как) и after (после того как): By the time the police arrived, the thieves had escaped (Когда приехала полиция, воры уже сбежали); I didn't recognise him because he had grown a beard (Я его не узнал, потому что он отрастил бороду).",
+          "Если вы просто перечисляете действия в том порядке, в каком они происходили, Past Perfect не нужен, хватает Past Simple: I got up, had a shower and left the house (Я встал, принял душ и вышел из дома). И Past Perfect не означает «давно прошедшее». Нельзя сказать I had gone to Spain last summer только потому, что это было давно; без второго, более позднего момента в прошлом говорят просто I went to Spain last summer.",
+          "Есть ещё Past Perfect Continuous, had been + -ing, для действия, которое длилось до какого-то момента в прошлом: She was tired because she had been working all day (Она устала, потому что работала весь день); I had been waiting for an hour when the bus finally came (Я ждал уже час, когда наконец пришёл автобус). Эту форму достаточно узнавать и понимать."
+        ],
+        "examples": [
+          {
+            "id": "b1-past-perfect-1",
+            "text": "When we got to the cinema, the film had already started.",
+            "translation": "Когда мы пришли в кино, фильм уже начался.",
+            "focus": "had",
+            "distractors": [
+              "has",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-2",
+            "text": "I got up, had a shower and left the house.",
+            "translation": "Я встал, принял душ и вышел из дома.",
+            "focus": "left",
+            "distractors": [
+              "had left",
+              "have left",
+              "leave"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-3",
+            "text": "By the time the police arrived, the thieves had escaped.",
+            "translation": "Когда приехала полиция, воры уже сбежали.",
+            "focus": "had escaped",
+            "distractors": [
+              "have escaped",
+              "has escaped",
+              "escape"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-4",
+            "text": "I didn't recognise him because he had grown a beard.",
+            "translation": "Я его не узнал, потому что он отрастил бороду.",
+            "focus": "had grown",
+            "distractors": [
+              "had grew",
+              "have grown",
+              "grows"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-5",
+            "text": "I wasn't hungry because I had already eaten.",
+            "translation": "Я не был голоден, потому что уже поел.",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eating"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-6",
+            "text": "Had you ever been to London before you moved there?",
+            "translation": "Ты когда-нибудь бывал в Лондоне до того, как туда переехал?",
+            "focus": "Had",
+            "distractors": [
+              "Have",
+              "Did",
+              "Were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-7",
+            "text": "She was tired because she had been working all day.",
+            "translation": "Она устала, потому что работала весь день.",
+            "focus": "had been working",
+            "distractors": [
+              "has been working",
+              "have been working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-8",
+            "text": "I went to Spain last summer.",
+            "translation": "Прошлым летом я ездил в Испанию.",
+            "focus": "went",
+            "distractors": [
+              "had gone",
+              "have gone",
+              "had been"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "already",
+          "before",
+          "after",
+          "time",
+          "arrive",
+          "start",
+          "escape"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "will be doing и will have done",
+      "lesson": {
+        "id": "b1-future-forms",
+        "level": "b1",
+        "title": "Future Continuous и Future Perfect: I'll be flying, I'll have finished",
+        "summary": "will be + -ing (Future Continuous) описывает то, что будет происходить в определённый момент в будущем; им же вежливо спрашивают о планах. will have + причастие (Future Perfect) говорит, что будет готово к какому-то моменту в будущем, обычно с by.",
+        "pattern": [
+          "will be + форма на -ing: This time tomorrow I'll be flying. Will you be using the car?",
+          "will have + причастие прошедшего времени: By June I'll have finished my course.",
+          "by + момент (к, не позже) и until + момент (до, всё это время)"
+        ],
+        "body": [
+          "Future Continuous образуется из will be и формы на -ing: I'll be flying (я буду лететь), we'll be having dinner (мы будем ужинать). Это время описывает действие, которое будет происходить в определённый момент в будущем: This time tomorrow I'll be lying on a beach (Завтра в это время я буду лежать на пляже); Don't phone at eight, we'll be having dinner (Не звони в восемь, мы будем ужинать). Здесь русское будущее время несовершенного вида («буду лежать», «будем ужинать») хорошо подсказывает английскую форму. Она подходит и для более долгих периодов: In ten years' time we'll be living in the countryside (Через десять лет мы будем жить за городом).",
+          "Очень часто Future Continuous служит вежливым вопросом о планах: Will you be using the car this evening? (Тебе нужна сегодня вечером машина?). Вопрос звучит нейтрально, потому что спрашивает только о том, что и так запланировано. Will you use the car? может прозвучать как просьба или требование. Так спрашивают и продавцы, и официанты: Will you be paying by card? (Вы будете платить картой?).",
+          "Future Perfect образуется из will have и причастия прошедшего времени: I'll have finished (я закончу, я уже закончу). Это время говорит, что что-то будет завершено до какого-то момента в будущем или самое позднее к нему: By June I'll have finished my course (К июню я закончу курс); The film will have started by the time we get there (Когда мы туда доберёмся, фильм уже начнётся). По-русски здесь обычно хватает будущего времени совершенного вида, а в английском для этого есть отдельная форма. Почти всегда рядом стоит by + момент (к, не позже): by Friday, by the end of the year, by the time we get there.",
+          "Осторожно с «до» и «к». By значит «к», то есть когда что-то будет готово: I'll have saved enough money by the end of the year. Until (или till) значит «до», то есть как долго что-то продолжается: I'll be working until six (Я работаю до шести). Русское «до конца года» иногда значит «к концу года», поэтому так легко ошибиться: I'll have saved enough money until the end of the year неправильно."
+        ],
+        "examples": [
+          {
+            "id": "b1-future-forms-1",
+            "text": "This time tomorrow I'll be lying on a beach.",
+            "translation": "Завтра в это время я буду лежать на пляже.",
+            "focus": "I'll be lying",
+            "distractors": [
+              "I lie",
+              "I'll lying",
+              "I'll be lie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-2",
+            "text": "Don't phone at eight – we'll be having dinner.",
+            "translation": "Не звони в восемь, мы будем ужинать.",
+            "focus": "be having",
+            "distractors": [
+              "having",
+              "be have",
+              "been having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-3",
+            "text": "Will you be using the car this evening?",
+            "translation": "Тебе нужна сегодня вечером машина?",
+            "focus": "Will you be using",
+            "distractors": [
+              "Will you using",
+              "Do you use",
+              "Will you be use"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-4",
+            "text": "By June I'll have finished my course.",
+            "translation": "К июню я закончу курс.",
+            "focus": "have finished",
+            "distractors": [
+              "has finished",
+              "finished",
+              "have finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-5",
+            "text": "The film will have started by the time we get there.",
+            "translation": "Когда мы туда доберёмся, фильм уже начнётся.",
+            "focus": "will have started",
+            "distractors": [
+              "has started",
+              "had started",
+              "will has started"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-6",
+            "text": "I'll have saved enough money by the end of the year.",
+            "translation": "К концу года я накоплю достаточно денег.",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-7",
+            "text": "I'll be working until six, so let's meet at seven.",
+            "translation": "Я работаю до шести, так что давай встретимся в семь.",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-8",
+            "text": "In ten years' time, we'll be living in the countryside.",
+            "translation": "Через десять лет мы будем жить за городом.",
+            "focus": "we'll be living",
+            "distractors": [
+              "we live",
+              "we'll living",
+              "we're living"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tomorrow",
+          "by",
+          "until",
+          "finish",
+          "use"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "If I had more time, I would...",
+      "lesson": {
+        "id": "b1-second-conditional",
+        "level": "b1",
+        "title": "Second Conditional: If I had more time, I would...",
+        "summary": "if + Past Simple, затем would + начальная форма глагола: так говорят о ситуациях, которые сейчас нереальны или маловероятны. If I won the lottery, I'd travel. В части с if would не ставится; для советов говорят If I were you...",
+        "pattern": [
+          "If + Past Simple, would + начальная форма: If I had more time, I would learn the piano.",
+          "If I were you, I'd... (на вашем месте я бы...); could/might вместо would",
+          "вероятно: If it rains, we'll stay. маловероятно: If I won, I'd buy..."
+        ],
+        "body": [
+          "Second Conditional (условное предложение второго типа) говорит о ситуациях, которые в настоящем нереальны или в будущем маловероятны. В нём две части: часть с if (если) с Past Simple и главная часть с would (бы) и начальной формой глагола без to: If I won the lottery, I'd buy a house by the sea (Если бы я выиграл в лотерею, я бы купил дом у моря). I'd – краткая форма от I would. Хотя глагол в части с if выглядит как прошедшее время (won, had, knew), речь идёт о настоящем или будущем: If she had more time, she would learn to play the piano (Если бы у неё было больше времени, она бы научилась играть на пианино; но времени у неё нет). В русском происходит то же самое: «было» в «если бы у неё было» совпадает с формой прошедшего времени, но относится к настоящему.",
+          "Главная ошибка русскоговорящих: would в части с if, потому что по-русски «бы» стоит в обеих частях. If I would have more time неправильно. Правило строгое: в условных предложениях would ставится в главную часть, а не после if; только в вежливых оборотах вроде if you would like (если хотите) оно стоит там. Поэтому I'd help you if I knew the answer (Я бы тебе помог, если бы знал ответ), а не if I would know. Части можно ставить в любом порядке; если часть с if стоит впереди, после неё обычно ставят запятую. Вместо would в главной части может стоять could (мог бы) или might (возможно, ... бы): If we lived nearer, we could visit you more often (Если бы мы жили ближе, мы могли бы чаще к вам приезжать).",
+          "Для советов говорят If I were you, I'd... (на вашем месте я бы...): If I were you, I'd take the job (На твоём месте я бы согласился на эту работу). Were здесь стоит для всех лиц, в том числе после I, he, she и it; в разговорной речи можно услышать и If I was you, но учите were. Как выбрать между First и Second Conditional? По вероятности. If it rains tomorrow, we'll stay at home (Если завтра пойдёт дождь, мы останемся дома) вполне возможно, значит if + Present Simple и will. If I won the lottery, I'd travel почти невероятно, значит if + Past Simple и would."
+        ],
+        "examples": [
+          {
+            "id": "b1-second-conditional-1",
+            "text": "If I won the lottery, I'd buy a house by the sea.",
+            "translation": "Если бы я выиграл в лотерею, я бы купил дом у моря.",
+            "focus": "won",
+            "distractors": [
+              "would win",
+              "win",
+              "will win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-2",
+            "text": "If I were you, I'd take the job.",
+            "translation": "На твоём месте я бы согласился на эту работу.",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "would be",
+              "will be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-3",
+            "text": "If she had more time, she would learn to play the piano.",
+            "translation": "Если бы у неё было больше времени, она бы научилась играть на пианино.",
+            "focus": "had",
+            "distractors": [
+              "would have",
+              "has",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-4",
+            "text": "If we lived nearer, we could visit you more often.",
+            "translation": "Если бы мы жили ближе, мы могли бы чаще к вам приезжать.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-5",
+            "text": "What would you do if you lost your job?",
+            "translation": "Что бы ты делал, если бы потерял работу?",
+            "focus": "would you do",
+            "distractors": [
+              "will you do",
+              "do you do",
+              "you would do"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-6",
+            "text": "I'd help you if I knew the answer.",
+            "translation": "Я бы тебе помог, если бы знал ответ.",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-7",
+            "text": "They'd be happier if they didn't work so much.",
+            "translation": "Они были бы счастливее, если бы не работали так много.",
+            "focus": "didn't work",
+            "distractors": [
+              "wouldn't work",
+              "don't work",
+              "won't work"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-8",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "Если завтра пойдёт дождь, мы останемся дома.",
+            "focus": "we'll stay",
+            "distractors": [
+              "we'd stay",
+              "we stayed",
+              "we would have stayed"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "lottery",
+          "win"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "If I had known, I would have come",
+      "lesson": {
+        "id": "b1-third-conditional",
+        "level": "b1",
+        "title": "Third Conditional: If I had known, I would have come",
+        "summary": "if + Past Perfect, затем would have + причастие: так говорят о прошлом, которое могло бы сложиться иначе, часто с сожалением. If I had left earlier, I wouldn't have missed the train. В части с if would have не бывает.",
+        "pattern": [
+          "If + had + причастие, would have + причастие: If I had known, I would have come.",
+          "could have / might have вместо would have: She might have passed if she had studied.",
+          "в речи: If I'd known, I'd have come (I'd = I had в части с if, I would в главной)"
+        ],
+        "body": [
+          "Third Conditional (условное предложение третьего типа) говорит о прошлом, причём о том, чего не случилось: мы представляем, что всё могло пойти иначе. Поэтому он часто выражает сожаление или упрёк. В части с if стоит Past Perfect (had + причастие прошедшего времени), в главной части would have + причастие: If I had left earlier, I wouldn't have missed the train (Если бы я вышел раньше, я бы не опоздал на поезд). На самом деле я вышел поздно и опоздал. По-русски для настоящего и для прошлого служит одна и та же форма с «бы»: «если бы я знал, я бы пришёл» может значить и сейчас, и тогда. В английском это разные конструкции, и для прошлого нужен Third Conditional.",
+          "Как и во Second Conditional, would не ставится в часть с if. Русское «если бы он мне не позвонил» подталкивает к If he wouldn't have called me, но это неправильно. Правильно If he hadn't called me, I would have forgotten (Если бы он мне не позвонил, я бы забыл). В главной части вместо would have может стоять could have (мог бы) или might have (возможно, ... бы): We could have gone to the beach if it hadn't rained (Мы могли бы пойти на пляж, если бы не было дождя); She might have passed the exam if she had studied harder (Возможно, она сдала бы экзамен, если бы больше занималась).",
+          "В разговорной речи почти всё сокращают: If I'd known you were coming, I'd have baked a cake (Если бы я знал, что ты придёшь, я бы испёк торт). Первое I'd значит I had, второе I would; что имеется в виду, подсказывает следующее слово: после I had идёт причастие (known), после I would идёт have. Сравните со Second Conditional, который говорит о настоящем: If I had more money, I would travel more (Если бы у меня было больше денег, я бы больше путешествовал; но денег нет) и If I had had more money, I would have travelled more (Если бы тогда у меня было больше денег, я бы больше путешествовал). По-русски оба предложения звучат почти одинаково, а по-английски нет."
+        ],
+        "examples": [
+          {
+            "id": "b1-third-conditional-1",
+            "text": "If I had left earlier, I wouldn't have missed the train.",
+            "translation": "Если бы я вышел раньше, я бы не опоздал на поезд.",
+            "focus": "had left",
+            "distractors": [
+              "would have left",
+              "have left",
+              "left"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-2",
+            "text": "If you'd told me, I would have helped you.",
+            "translation": "Если бы ты мне сказал, я бы тебе помог.",
+            "focus": "would have helped",
+            "distractors": [
+              "will have helped",
+              "had helped",
+              "would helped"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-3",
+            "text": "We could have gone to the beach if it hadn't rained.",
+            "translation": "Мы могли бы пойти на пляж, если бы не было дождя.",
+            "focus": "hadn't rained",
+            "distractors": [
+              "wouldn't have rained",
+              "didn't rain",
+              "hasn't rained"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-4",
+            "text": "If I'd known you were coming, I'd have baked a cake.",
+            "translation": "Если бы я знал, что ты придёшь, я бы испёк торт.",
+            "focus": "I'd known",
+            "distractors": [
+              "I would have known",
+              "I'd know",
+              "I've known"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-5",
+            "text": "She might have passed the exam if she had studied harder.",
+            "translation": "Возможно, она сдала бы экзамен, если бы больше занималась.",
+            "focus": "might have passed",
+            "distractors": [
+              "might had passed",
+              "might passed",
+              "may passed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-6",
+            "text": "If he hadn't called me, I would have forgotten.",
+            "translation": "Если бы он мне не позвонил, я бы забыл.",
+            "focus": "hadn't",
+            "distractors": [
+              "wouldn't have",
+              "didn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-7",
+            "text": "What would you have done if you had lost your passport?",
+            "translation": "Что бы ты сделал, если бы потерял паспорт?",
+            "focus": "would you have done",
+            "distractors": [
+              "will you have done",
+              "did you do",
+              "had you done"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-8",
+            "text": "If I had more money, I would travel more.",
+            "translation": "Если бы у меня было больше денег, я бы больше путешествовал.",
+            "focus": "would travel",
+            "distractors": [
+              "will travel",
+              "travel",
+              "would travelled"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "know",
+          "miss"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "unless, in case и Zero Conditional",
+      "lesson": {
+        "id": "b1-zero-conditional-unless",
+        "level": "b1",
+        "title": "Zero Conditional, unless и in case",
+        "summary": "Zero Conditional (Present Simple в обеих частях) описывает общие истины: If you heat ice, it melts. Unless значит «если не», in case – «на случай, если», as long as и provided that – «при условии, что».",
+        "pattern": [
+          "If/When + Present Simple, Present Simple: If you heat ice, it melts.",
+          "unless = if not: I won't go unless you come. in case = на всякий случай: in case it rains",
+          "as long as / provided (that) = при условии, что: as long as you bring it back"
+        ],
+        "body": [
+          "Zero Conditional (условное предложение нулевого типа) описывает общие истины, законы природы и то, что происходит всегда: если случается одно, за ним следует другое. В обеих частях стоит Present Simple: If you heat ice, it melts (Если нагреть лёд, он тает). Вместо if здесь можно сказать when (когда, всякий раз когда), смысл не изменится: When you mix red and yellow, you get orange (Если смешать красный и жёлтый, получится оранжевый). В русском в таких фразах тоже обычно настоящее время (или инфинитив: «если нагреть лёд»), так что трудностей здесь нет. Отличие от First Conditional в том, что речь идёт не о конкретной ситуации, а о том, что верно всегда.",
+          "Unless значит if not (если не, если только не): I won't go unless you come with me (Я не пойду, если ты не пойдёшь со мной). После unless глагол стоит в утвердительной форме, потому что «не» уже заключено в unless: You can't come in unless you have a ticket (Без билета вы не войдёте). Как и после if, после unless о будущем говорят в Present Simple, а не с will, хотя по-русски здесь будущее время.",
+          "In case (на случай, если; на всякий случай) не синоним if, хотя по-русски оба иногда переводят как «если». In case называет меру предосторожности: что-то делают уже сейчас, чтобы быть готовым, если что-то случится. Take an umbrella in case it rains (Возьми зонт на случай дождя) значит: возьми его в любом случае, прямо сейчас. If, наоборот, значит «только если это случится». I'll call you if I hear anything (Я тебе позвоню, если что-нибудь услышу) значит: позвоню только тогда. Обратите внимание и на форму: in case + предложение (in case it rains), но in case of + существительное (in case of fire, в случае пожара), и никогда не in case of it rains. И осторожно с русским «в случае, если»: оно обычно значит просто if, а не in case.",
+          "As long as и provided (that) значат «при условии, что», «если только»: вы называете условие, которое должно быть выполнено. You can borrow my bike as long as you bring it back tomorrow (Можешь взять мой велосипед, если только вернёшь его завтра); We'll do the walk provided that the weather is good (Мы пойдём в поход при условии, что будет хорошая погода). Provided that звучит немного официальнее, as long as в повседневной речи встречается чаще. После них тоже стоит Present Simple."
+        ],
+        "examples": [
+          {
+            "id": "b1-zero-conditional-unless-1",
+            "text": "If you heat ice, it melts.",
+            "translation": "Если нагреть лёд, он тает.",
+            "focus": "melts",
+            "distractors": [
+              "melted",
+              "would melt",
+              "melting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-2",
+            "text": "When you mix red and yellow, you get orange.",
+            "translation": "Если смешать красный и жёлтый, получится оранжевый.",
+            "focus": "get",
+            "distractors": [
+              "got",
+              "would get",
+              "getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-3",
+            "text": "I won't go unless you come with me.",
+            "translation": "Я не пойду, если ты не пойдёшь со мной.",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-4",
+            "text": "You can't come in unless you have a ticket.",
+            "translation": "Без билета вы не войдёте.",
+            "focus": "unless",
+            "distractors": [
+              "without",
+              "except",
+              "in case"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-5",
+            "text": "Take an umbrella in case it rains.",
+            "translation": "Возьми зонт на случай дождя.",
+            "focus": "in case",
+            "distractors": [
+              "in case of",
+              "unless",
+              "so that"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-6",
+            "text": "I'll call you if I hear anything.",
+            "translation": "Я тебе позвоню, если что-нибудь услышу.",
+            "focus": "if",
+            "distractors": [
+              "in case",
+              "in case of",
+              "as long"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-7",
+            "text": "You can borrow my bike as long as you bring it back tomorrow.",
+            "translation": "Можешь взять мой велосипед, если только вернёшь его завтра.",
+            "focus": "as long as",
+            "distractors": [
+              "unless",
+              "in case",
+              "as soon"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-8",
+            "text": "We'll do the walk provided that the weather is good.",
+            "translation": "Мы пойдём в поход при условии, что будет хорошая погода.",
+            "focus": "provided that",
+            "distractors": [
+              "unless",
+              "in case",
+              "in case of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "unless",
+          "case",
+          "provided",
+          "long",
+          "heat",
+          "melt",
+          "umbrella"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Страдательный залог: It was built in 1900",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "Страдательный залог: It was built in 1900",
+        "summary": "Страдательный залог образуется из be + причастие прошедшего времени: English is spoken here, The bridge was built in 1900. Его берут, когда исполнитель неизвестен, понятен или не важен; by называет его, только если это важно.",
+        "pattern": [
+          "am/is/are + причастие: English is spoken here. was/were + причастие: It was built in 1900.",
+          "by + исполнитель, только если он важен: This picture was painted by my grandmother.",
+          "вопросы: Where was it made? Are these vegetables grown locally?"
+        ],
+        "body": [
+          "Страдательный залог (the passive) образуется из формы глагола be и причастия прошедшего времени (past participle): English is spoken here (Здесь говорят по-английски), The bridge was built in 1900 (Мост был построен в 1900 году). Это похоже на русское «был построен», только в русском в настоящем времени «быть» пропадает, а в английском be нужен всегда: в настоящем am, is или are, в прошедшем was или were. Время показывает именно be: в действительном залоге People speak English here (Present Simple), в страдательном English is spoken here, тоже Present Simple; They built the bridge in 1900 (Past Simple) превращается в The bridge was built in 1900. Причастие всегда остаётся тем же. Там, где по-русски говорят без подлежащего («здесь говорят по-английски», «машину украли»), в английском обычно нужен страдательный залог.",
+          "Когда его брать? Когда важнее, что происходит, а не кто это делает: потому что исполнитель неизвестен (My car was stolen last night, у меня ночью угнали машину), потому что он и так понятен (Breakfast is served from seven to ten, завтрак подают с семи до десяти; ясно, что подаёт гостиница) или потому что он не важен. Если исполнителя всё же нужно назвать, ставят by: This picture was painted by my grandmother (Эту картину написала моя бабушка). По-русски исполнитель стоит в творительном падеже без предлога («написана бабушкой»), а в английском перед ним обязательно by, не from и не with. Если в центре внимания сам исполнитель, естественнее действительный залог: My grandmother painted this picture.",
+          "В вопросе форму be ставят перед подлежащим, без do: Where was your jacket made? (Где сшита твоя куртка?), Are these vegetables grown locally? (Эти овощи выращены где-то здесь, в округе?). В отрицании not стоит после be: It wasn't built in 1900. Страдательный залог в других временах и с модальными глаголами разбирается в следующем уроке."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "English is spoken all over the world.",
+            "translation": "По-английски говорят во всём мире.",
+            "focus": "is spoken",
+            "distractors": [
+              "speaks",
+              "is speaking",
+              "spoke"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "The bridge was built in 1900.",
+            "translation": "Мост был построен в 1900 году.",
+            "focus": "was built",
+            "distractors": [
+              "built",
+              "is built",
+              "was build"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Where was your jacket made?",
+            "translation": "Где сшита твоя куртка?",
+            "focus": "was",
+            "distractors": [
+              "did",
+              "has",
+              "were"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "This picture was painted by my grandmother.",
+            "translation": "Эта картина написана моей бабушкой.",
+            "focus": "by",
+            "distractors": [
+              "from",
+              "of",
+              "through"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "My grandmother painted this picture.",
+            "translation": "Эту картину написала моя бабушка.",
+            "focus": "painted",
+            "distractors": [
+              "was painted",
+              "is painted",
+              "painting"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "My car was stolen last night.",
+            "translation": "У меня ночью угнали машину.",
+            "focus": "was stolen",
+            "distractors": [
+              "stole",
+              "was stealing",
+              "is stolen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Breakfast is served from seven to ten.",
+            "translation": "Завтрак подают с семи до десяти.",
+            "focus": "is served",
+            "distractors": [
+              "serves",
+              "is serving",
+              "was serve"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Are these vegetables grown locally?",
+            "translation": "Эти овощи выращены где-то здесь, в округе?",
+            "focus": "grown",
+            "distractors": [
+              "grow",
+              "growed",
+              "grew"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "build",
+          "speak",
+          "by",
+          "make",
+          "steal",
+          "serve"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Страдательный залог: другие времена",
+      "lesson": {
+        "id": "b1-passive-forms",
+        "level": "b1",
+        "title": "Страдательный залог в других временах и с модальными глаголами",
+        "summary": "Страдательный залог есть во всех временах: has been sold, is being repaired, will be finished, must be done, can be seen. При двух дополнениях подлежащим обычно становится человек: I was given a prize. В разговорной речи бывает и get: got stolen. И: I was born, а не I born.",
+        "pattern": [
+          "has been sold, is being repaired, will be finished, must be done, can be seen",
+          "два дополнения: They gave me a prize. превращается в I was given a prize.",
+          "в речи: My bike got stolen. рождение: I was born in 1990."
+        ],
+        "body": [
+          "В страдательном залоге время всегда показывает be, а за ним идёт причастие прошедшего времени. Так получается любое время: Present Perfect has/have been + причастие (Our house has been sold, наш дом продан), Present Continuous am/is/are being + причастие (My car is being repaired, мою машину сейчас ремонтируют), будущее will be + причастие (The work will be finished by Friday, работа будет закончена к пятнице). После модальных глаголов be стоит в начальной форме: must be signed (должно быть подписано), can be seen (можно увидеть, видно), should be done (следует сделать). Не путайте похожие формы: is being repaired с being, has been sold с been; is been repaired или has being sold не бывает.",
+          "У глаголов с двумя дополнениями, например give (давать), send (посылать), offer (предлагать), show (показывать) и tell (говорить, рассказывать), есть особенность: подлежащим страдательного предложения обычно становится человек. They gave me a prize превращается в I was given a prize (Мне дали приз, я получил приз). По-русски так нельзя: человек остаётся в дательном падеже («мне дали», «ей предложили»), и отсюда ошибка To me was given a prize. В английском I was given... совершенно обычно, так же как She was offered the job (Ей предложили эту работу). A prize was given to me возможно, но звучит официальнее.",
+          "В разговорной речи вместо be часто слышно get, особенно когда случилось что-то неожиданное или неприятное: My bike got stolen (У меня украли велосипед), He got hurt (Он ушибся). В письменных текстах лучше брать be. И форма, в которой русскоговорящие часто ошибаются: о своём рождении или о рождении другого человека по-английски говорят страдательным залогом в прошедшем времени, I was born in 1990 (Я родился в 1990 году). Русское «родился» звучит как обычный глагол, и поэтому хочется сказать I born, но так нельзя; I am born тоже неправильно, потому что рождение уже произошло. Поэтому и спрашивают Where were you born? (Где ты родился?)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-forms-1",
+            "text": "Our house has been sold.",
+            "translation": "Наш дом продан.",
+            "focus": "has been sold",
+            "distractors": [
+              "is been sold",
+              "has being sold",
+              "have been sold"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-2",
+            "text": "My car is being repaired at the moment.",
+            "translation": "Мою машину сейчас ремонтируют.",
+            "focus": "is being repaired",
+            "distractors": [
+              "is repairing",
+              "is been repaired",
+              "being repaired"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-3",
+            "text": "The work will be finished by Friday.",
+            "translation": "Работа будет закончена к пятнице.",
+            "focus": "will be finished",
+            "distractors": [
+              "will finished",
+              "will being finished",
+              "will be finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-4",
+            "text": "This form must be signed by both parents.",
+            "translation": "Эту форму должны подписать оба родителя.",
+            "focus": "must be signed",
+            "distractors": [
+              "must signed",
+              "must sign",
+              "must be sign"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-5",
+            "text": "The castle can be seen from the motorway.",
+            "translation": "Замок видно с автострады.",
+            "focus": "can be seen",
+            "distractors": [
+              "can see",
+              "can be see",
+              "can seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-6",
+            "text": "I was given a prize for my essay.",
+            "translation": "Я получил приз за своё сочинение.",
+            "focus": "was given",
+            "distractors": [
+              "was gave",
+              "was give",
+              "is given"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-7",
+            "text": "My bike got stolen outside the station.",
+            "translation": "У меня украли велосипед возле вокзала.",
+            "focus": "got stolen",
+            "distractors": [
+              "got stole",
+              "got stealing",
+              "was steal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-8",
+            "text": "I was born in 1990.",
+            "translation": "Я родился в 1990 году.",
+            "focus": "was born",
+            "distractors": [
+              "am born",
+              "have been born",
+              "born"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sell",
+          "repair",
+          "give",
+          "born",
+          "get",
+          "must"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Косвенная речь: She said she was tired",
+      "lesson": {
+        "id": "b1-reported-statements",
+        "level": "b1",
+        "title": "Косвенная речь: She said she was tired",
+        "summary": "В косвенной речи после глагола в прошедшем времени время сдвигается на ступень назад: am превращается в was, will – в would, have done – в had done, can – в could. Say употребляется без человека, tell – с человеком: She said that..., She told me that...",
+        "pattern": [
+          "She said (that) she was tired. She told me (that) she was tired.",
+          "am/is превращается в was, will – в would, can – в could, have done/did – в had done",
+          "today превращается в that day, tomorrow – в the next day, here – в there, this – в that"
+        ],
+        "body": [
+          "Косвенной речью (reported speech) передают, что кто-то сказал. Два главных глагола – say и tell, оба значат «сказать», но строятся по-разному. Say стоит без человека: She said (that) she was tired (Она сказала, что устала). Tell здесь всегда требует человека, которому говорят: She told me (that) she was tired (Она сказала мне, что устала). She said me и She told that неправильно; русское «сказала мне» легко подталкивает к said me. Если с say всё же нужно назвать человека, ставят to: She said to me..., но так говорят реже. That (что) после say и tell можно опустить, в разговоре его обычно опускают.",
+          "В русском время в косвенной речи остаётся таким же, как в прямой: «Я устала» превращается в «она сказала, что устала», а «я уезжаю» – в «он сказал, что уезжает». В английском действует согласование времён (backshift): если глагол речи стоит в прошедшем времени (said, told), время пересказанного сдвигается на ступень в прошлое. I'm tired превращается в she said she was tired, I will call you – в she said she would call me, I can't come – в he said he couldn't come, а I have lost my keys и I lost my keys – в he said he had lost his keys (Он сказал, что потерял ключи). Поэтому He told me he is leaving the next morning неправильно: утро, о котором шла речь, уже в прошлом. Если сказанное всё ещё верно, время можно оставить, особенно для общих истин: The teacher told us that the Earth goes round the Sun (Учительница сказала нам, что Земля вращается вокруг Солнца).",
+          "Раз время и место изменились, меняются и слова, которые на них указывают, так же как в русском: today (сегодня) превращается в that day (в тот день), tomorrow (завтра) – в the next day или the following day (на следующий день), next week – в the following week (на следующей неделе), yesterday – в the day before (накануне), here (здесь) – в there (там), this (этот) – в that (тот), now (сейчас) – в then (тогда). Так фраза Джека I'm starting a new job next week через месяц превращается в Jack said he was starting a new job the following week."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-statements-1",
+            "text": "She said that she was tired.",
+            "translation": "Она сказала, что устала.",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "say",
+              "said me"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-2",
+            "text": "He told me he was leaving the next morning.",
+            "translation": "Он сказал мне, что на следующее утро уезжает.",
+            "focus": "was",
+            "distractors": [
+              "is",
+              "were",
+              "has"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-3",
+            "text": "Anna said she would call me, but she never did.",
+            "translation": "Анна сказала, что позвонит мне, но так и не позвонила.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "shall",
+              "can"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-4",
+            "text": "Tom said he had lost his keys the day before.",
+            "translation": "Том сказал, что накануне потерял ключи.",
+            "focus": "had lost",
+            "distractors": [
+              "has lost",
+              "have lost",
+              "loses"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-5",
+            "text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+            "translation": "На прошлой неделе Марк сказал мне, что не сможет прийти на вечеринку, но в итоге пришёл.",
+            "focus": "couldn't",
+            "distractors": [
+              "can't",
+              "won't",
+              "doesn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-6",
+            "text": "The teacher told us that the Earth goes round the Sun.",
+            "translation": "Учительница сказала нам, что Земля вращается вокруг Солнца.",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "going",
+              "gone"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-7",
+            "text": "Last year Jack said he was starting a new job the following week.",
+            "translation": "В прошлом году Джек сказал, что на следующей неделе начинает работать на новом месте.",
+            "focus": "the following week",
+            "distractors": [
+              "next week",
+              "last week"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-8",
+            "text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+            "translation": "Вчера Люси сказала мне, что переезжает в Эдинбург.",
+            "focus": "told me",
+            "distractors": [
+              "said me",
+              "told to me"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "tell",
+          "that",
+          "next",
+          "following"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "of": "ms",
+  "heading": "# Malay grammar explained in Chinese — coverage",
+  "source": "Malay grammar explained in Chinese, for Chinese speakers (Simplified characters): the lessons of ms-grammar under the same ids, with the same Malay examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Chinese-speaking teachers of Malay, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "语音与拼写",
+    "a1": "A1 级 · 第一句话",
+    "a2": "A2 级 · 日常马来语",
+    "b1": "B1 级 · 连贯表达"
+  }
+}

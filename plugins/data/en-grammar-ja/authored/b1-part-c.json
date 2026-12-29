@@ -1,0 +1,1430 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 19,
+      "label": "stop doingかstop to doか",
+      "lesson": {
+        "id": "b1-ing-or-to-meaning",
+        "level": "b1",
+        "title": "-ingとtoで意味が変わる動詞：stop doingかstop to doか",
+        "summary": "remember、forget、stop、try、regret、go onのあとは、-ingが続くかtoが続くかで意味が変わります。remember doingは「したことを覚えている」、remember to doは「忘れずに～する」です。stop doingは「～するのをやめる」、stop to doは「（途中で）止まって～する」です。",
+        "pattern": [
+          "remember/forget doing（したことを覚えている／忘れる） · remember/forget to do（これからすることを覚えておく／忘れる）",
+          "stop doing（やめる） · stop to do（～するために止まる） · try doing（試しにやってみる） · try to do（～しようと努力する）",
+          "regret doing（したことを後悔する） · regret to say（残念ながら伝える） · like doing · would like to do"
+        ],
+        "body": [
+          "ほとんどの動詞は、あとに-ingか、to＋動詞の原形（不定詞）のどちらか一方をとります。begin（始める）やstart（始める）のように、どちらでも意味が変わらない動詞もあります。ところが、いくつかの大切な動詞では、形によって意味が変わります。覚え方の目安は、-ingはすでに起きたことや今起きていることを指し、toはこれから先にすることを指す、ということです。I remember locking the door（ドアに鍵をかけたことを覚えています）は過去の記憶です。Remember to lock the door（忘れずにドアに鍵をかけてください）は、これからするべきことです。forgetも同じです。I'll never forget seeing the sea for the first time（初めて海を見たときのことは決して忘れません）に対して、I forgot to buy milk（牛乳を買うのを忘れました）です。forget doingはほぼneverと一緒にしか使われず、日常で必要なのはたいていforget to doです。日本語の「～したことを覚えている」と「忘れずに～する」の違いが、そのまま-ingとtoの違いにあたります。",
+          "stopでは違いが特に大きくなります。stop doingは「～するのをやめる」という意味です。My dad stopped smoking（父はタバコをやめました）。stop to doは「別のことをするために立ち止まる、手を止める」という意味で、このtoは「～するために」を表します。We stopped to have lunch（途中で止まって、昼ごはんを食べました）。「タバコをやめた」のつもりでstopped to smokeと言うと、「タバコを吸うために立ち止まった」という意味になってしまうので注意しましょう。tryにも二つの意味があります。try to doは「～しようと努力する」で、うまくいかないかもしれない難しいことに使います。I tried to open the window, but it was stuck（窓を開けようとしましたが、引っかかって開きませんでした）。一方、try doingは「試しに～してみる」で、効果があるかどうか実験してみることです。Try turning it off and on again（一度電源を切って、入れ直してみてください）。日本語の「～しようとする」と「～してみる」の違いと考えるとわかりやすいでしょう。",
+          "regret doingは「したことを後悔する」です。I regret not studying harder（もっと勉強しなかったことを後悔しています）。regret to say、regret to tell、regret to informは、悪い知らせを伝えるときの改まった言い方です。We regret to inform you that your flight has been cancelled（誠に残念ながら、お客様のフライトが欠航となったことをお知らせいたします）。go on doingは「～し続ける」（She went on talking、彼女は話し続けました）、go on to doは「その後、新たに～する」（He went on to become a doctor、彼はその後医者になりました）です。最後に、I like cooking（料理をするのが好きです）はふだん好きなことを表しますが、I'd like to book a table（テーブルを予約したいのですが）は丁寧な希望で、would likeのあとには必ずtoが来ます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ing-or-to-meaning-1",
+            "text": "I clearly remember locking the door when we left.",
+            "translation": "出かけるとき、ドアに鍵をかけたことははっきり覚えています。",
+            "focus": "locking",
+            "distractors": [
+              "to lock",
+              "lock"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-2",
+            "text": "Please remember to post this letter on your way to work.",
+            "translation": "仕事に行く途中で、忘れずにこの手紙を出してくださいね。",
+            "focus": "to post",
+            "distractors": [
+              "posting",
+              "post"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-3",
+            "text": "We were hungry, so we stopped to have lunch at a pub.",
+            "translation": "お腹がすいたので、途中でパブに寄って昼ごはんを食べました。",
+            "focus": "to have",
+            "distractors": [
+              "having",
+              "have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-4",
+            "text": "My dad stopped smoking ten years ago.",
+            "translation": "父は10年前にタバコをやめました。",
+            "focus": "smoking",
+            "distractors": [
+              "to smoke",
+              "smoke"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-5",
+            "text": "I tried to open the window, but it was stuck.",
+            "translation": "窓を開けようとしましたが、引っかかって開きませんでした。",
+            "focus": "to open",
+            "distractors": [
+              "to opening",
+              "open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-6",
+            "text": "We regret to inform you that your flight has been cancelled.",
+            "translation": "誠に残念ながら、お客様のフライトが欠航となったことをお知らせいたします。",
+            "focus": "to inform",
+            "distractors": [
+              "informing",
+              "inform"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-7",
+            "text": "I regret not studying harder at school.",
+            "translation": "学校でもっと勉強しなかったことを後悔しています。",
+            "focus": "studying",
+            "distractors": [
+              "to study",
+              "study"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-8",
+            "text": "I'd like to book a table for four, please.",
+            "translation": "4名でテーブルを予約したいのですが。",
+            "focus": "to book",
+            "distractors": [
+              "booking",
+              "book"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "remember",
+          "forget",
+          "stop",
+          "try",
+          "regret",
+          "like"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "冠詞：life、the life、a life",
+      "lesson": {
+        "id": "b1-articles",
+        "level": "b1",
+        "title": "冠詞：life、the life、a life（冠詞をつけないのはどんなとき？）",
+        "summary": "英語では、不可算名詞や複数形で一般的な話をするときは冠詞をつけません。Life is short、Dogs are loyal、I like musicのように言います。theは特定のものにだけつけます。go to bed、have breakfast、play tennisや、BritainやMount Everestなど多くの地名にも冠詞はつきません。",
+        "pattern": [
+          "一般的な話は冠詞なし：Life is short. Dogs need exercise. I like music.",
+          "特定のものにはthe：the music in this film, the dogs next door",
+          "go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, ただしBritain"
+        ],
+        "body": [
+          "日本語には冠詞がないので、a、an、theの使い分けは日本語話者にとって大きな課題です。英語を学ぶうちに「名詞には何か冠詞が必要だ」と思い込み、一般的な話でもtheをつけてしまう人がよくいます。「人生は短い」はLife is shortで、The life is shortではありません。「音楽が好きだ」はI like musicです。ルールはこうです。不可算名詞（数えられない名詞）、たとえばlife（人生）、music（音楽）、love（愛）、money（お金）について一般的に話すとき、または複数形でグループ全体、たとえばdogs（犬）、children（子どもたち）について話すときは、冠詞をつけません。Dogs need a lot of exercise（犬にはたくさんの運動が必要です）。日本語の「犬は」には単数と複数の区別がありませんが、英語で犬全般のことを言うときは、ふつう冠詞なしの複数形dogsを使います。the dogsとすると、特定の犬たちの話になってしまいます。theをつけるのは、文や状況からどれのことかがはっきりしている特定のものを指すときです。The music in this film is wonderful（この映画の音楽はすばらしいです）、the dogs next door（隣の家の犬たち）。「それ全般のことか、それともこの特定のものか」と自分に問いかけてみましょう。",
+          "場所によっては、そこへ行く目的で冠詞が決まります。school（学校）、university（大学）、hospital（病院）、prison（刑務所）、church（教会）、bed（ベッド）、work（仕事、職場）は、本来の目的で使うときはtheをつけません。go to school（生徒として学校に行く）、go to bed（寝る）、go to work（仕事に行く）、be in hospital（患者として入院している）。訪問者や修理の人としてその建物に行くだけなら、theをつけます。I went to the school to talk to his teacher（彼の先生と話すためにその学校へ行きました）。アメリカ英語ではin the hospitalと言いますが、イギリス英語ではin hospitalです。食事やスポーツにも冠詞はつきません。have breakfast（朝食をとる）、have lunch、have dinner、play tennis（テニスをする）、play football（サッカーをする）。冠詞がつくのは、主に前に形容詞があるときです。We had a big breakfast（朝食をたっぷり食べました）。",
+          "地名は簡単な分け方で覚えられます。冠詞がつかないのは、ほとんどの国、都市、大陸、一つ一つの山や湖です。Britain（イギリス）、England、France、London、Europe、Mount Everest、Lake Geneva（レマン湖）。Mount Fuji（富士山）も同じで、theはつきません。theがつくのは、Kingdom、States、Republicを名前に含む国と複数形の国（the UK、the United States、オランダのthe Netherlands）、川（the Thames、テムズ川）、海と大洋（the Atlantic、大西洋）、山脈（the Alps、アルプス山脈；the Pyrenees、ピレネー山脈）です。日本語には手がかりになる冠詞がないので、地名は冠詞と一緒に覚えるのがいちばんです。Mount EverestとLake Genevaはtheなし、the Alpsはtheありです。気をつけすぎてthe Mount Everestと言ったり、Alpsのtheを忘れたりするのがよくある間違いです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-articles-1",
+            "text": "Life is too short to worry about small things.",
+            "translation": "小さなことでくよくよするには、人生は短すぎます。",
+            "focus": "Life",
+            "distractors": [
+              "The life",
+              "A life"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-2",
+            "text": "The music in this film is wonderful.",
+            "translation": "この映画の音楽はすばらしいです。",
+            "focus": "The music",
+            "distractors": [
+              "Music",
+              "A music"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-3",
+            "text": "In general, dogs need more exercise than cats.",
+            "translation": "一般に、犬は猫よりも多くの運動が必要です。",
+            "focus": "dogs",
+            "distractors": [
+              "the dogs",
+              "a dog"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-4",
+            "text": "It's late, so I'm going to bed.",
+            "translation": "もう遅いので、寝ます。",
+            "focus": "to bed",
+            "distractors": [
+              "to the bed",
+              "in bed"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-5",
+            "text": "We usually have breakfast at about seven.",
+            "translation": "私たちはたいてい7時ごろに朝食をとります。",
+            "focus": "breakfast",
+            "distractors": [
+              "the breakfast",
+              "a breakfast"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-6",
+            "text": "My sister plays tennis every Saturday.",
+            "translation": "姉は毎週土曜日にテニスをします。",
+            "focus": "tennis",
+            "distractors": [
+              "the tennis",
+              "a tennis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-7",
+            "text": "We spent a week walking in the Alps.",
+            "translation": "私たちはアルプスで1週間ハイキングをしました。",
+            "focus": "the Alps",
+            "distractors": [
+              "Alps",
+              "an Alps"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "エベレストは世界でいちばん高い山です。",
+            "focus": "Mount Everest",
+            "distractors": [
+              "The Mount Everest",
+              "A Mount Everest"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "life",
+          "music",
+          "dog",
+          "school",
+          "hospital",
+          "bed",
+          "breakfast",
+          "tennis"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "although、however、despite",
+      "lesson": {
+        "id": "b1-contrast",
+        "level": "b1",
+        "title": "逆接の表し方：although、however、despite",
+        "summary": "althoughとeven thoughは節（主語と動詞のあるまとまり）を導き、despiteとin spite ofは名詞か-ing形の前に置きます。howeverは二つの文をつなぎます。大事なこと：althoughを使った文では、主節にbutをつけません。",
+        "pattern": [
+          "although / even though＋節：Although it was raining, we went out.",
+          "despite / in spite of＋名詞または-ing：Despite the rain... · despite feeling ill",
+          "文。However, 文。 · but, yet · whereas, while（対比） · although ... butは使わない"
+        ],
+        "body": [
+          "although（～だけれども）とeven though（～なのに。althoughより少し強い言い方）は、主語と動詞のある節を導きます。Although it was raining, we went for a walk（雨が降っていましたが、私たちは散歩に出かけました）。この節はうしろに置くこともできます。We went for a walk although it was raining。even thoughは実際に起きたことに使います。まだ起きていない仮定の「たとえ～でも」はeven ifなので、混同しないようにしましょう。日本語では「雨が」を主語にして「雨が降っていた」と言いますが、英語では天気を表すitを主語にしてit was rainingと言います。itを省いてwas rainingだけにすることはできません。despiteとin spite of（～にもかかわらず）は同じ意味ですが、あとに節は来ず、名詞か-ing形が来ます。Despite the rain（雨にもかかわらず）、She went to work despite feeling ill（彼女は具合が悪かったのに仕事に行きました）。日本語の「～にもかかわらず」は「雨にもかかわらず」とも「雨が降っていたにもかかわらず」とも言えますが、英語では名詞ならdespite、節ならalthoughと、形で使い分けます。形にも注意しましょう。despiteにはofをつけず、in spite ofにはofをつけます。despite ofという形はありません。",
+          "however（しかし、ただし）は、独立した二つの文をつなぎます。ふつうは二つ目の文の初めに、ピリオドやセミコロンのあとに置き、うしろにコンマをつけます。The hotel was lovely. However, it was very expensive（ホテルはすてきでした。しかし、とても高かったです）。会話ではもっと簡単にbut（でも）を使います。It was a cold day, but the sun was shining（寒い日でしたが、日が照っていました）。yet（それでも）は少し改まった響きで、意外さを強めます。He's very rich, yet he's never happy（彼は大金持ちなのに、少しも幸せではありません）。whereasとwhile（～する一方で）は、単に違う二つのことを対比します。My brother loves football, whereas I prefer swimming（兄はサッカーが大好きですが、私は水泳のほうが好きです）。",
+          "よくある間違いは、althoughとbutを一緒に使うことです。日本語の話し言葉では「狭いけど、でも快適」のように逆接の言葉を重ねることがありますが、英語では逆接の言葉は一つだけです。Although the flat is small, it's very comfortable（部屋は狭いですが、とても住み心地がいいです）、またはThe flat is small, but it's very comfortable。両方を一緒に使うのは間違いです。ちなみにflatはイギリス英語で集合住宅の一戸のことで、日本語の「マンション」「アパート」にあたります。英語のmansionは大邸宅のことです。また、despiteとalthoughを混同しないようにしましょう。動詞のある節にはalthough（although it rained）、名詞にはdespite（despite the rain）です。despiteのあとにどうしても節を続けたいときは、despite the fact that（～という事実にもかかわらず）を使います。despite the fact that it rained。"
+        ],
+        "examples": [
+          {
+            "id": "b1-contrast-1",
+            "text": "Although it was raining, we went for a walk.",
+            "translation": "雨が降っていましたが、私たちは散歩に出かけました。",
+            "focus": "Although",
+            "distractors": [
+              "Despite",
+              "However"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-2",
+            "text": "Despite the rain, we went for a walk.",
+            "translation": "雨にもかかわらず、私たちは散歩に出かけました。",
+            "focus": "Despite",
+            "distractors": [
+              "Although",
+              "Even though"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-3",
+            "text": "She went to work despite feeling ill.",
+            "translation": "彼女は具合が悪かったのに、仕事に行きました。",
+            "focus": "despite",
+            "distractors": [
+              "despite of",
+              "in spite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-4",
+            "text": "The hotel was lovely. However, it was very expensive.",
+            "translation": "ホテルはすてきでした。しかし、とても高かったです。",
+            "focus": "However",
+            "distractors": [
+              "Even though",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-5",
+            "text": "Even though he's lived here for years, he still gets lost.",
+            "translation": "彼はもう何年もここに住んでいるのに、いまだに道に迷います。",
+            "focus": "Even though",
+            "distractors": [
+              "Even",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-6",
+            "text": "Although the flat is small, it's very comfortable.",
+            "translation": "部屋は狭いですが、とても住み心地がいいです。",
+            "focus": "it's",
+            "distractors": [
+              "but it's",
+              "however it's"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-7",
+            "text": "My brother loves football, whereas I prefer swimming.",
+            "translation": "兄はサッカーが大好きですが、私は水泳のほうが好きです。",
+            "focus": "whereas",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-8",
+            "text": "It was a cold day, but the sun was shining.",
+            "translation": "寒い日でしたが、日が照っていました。",
+            "focus": "but",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "although",
+          "however",
+          "despite",
+          "spite",
+          "whereas",
+          "yet"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "so that、in order to、so...that",
+      "lesson": {
+        "id": "b1-purpose-result",
+        "level": "b1",
+        "title": "目的と結果：to、in order to、so that、so ... that",
+        "summary": "目的（何のために？）はto、in order to、so as to、so thatで表し、for＋toは決して使いません。名詞の前ならforです（for a coffee）。結果はso＋形容詞＋that、such a＋形容詞＋名詞＋that、so、as a resultで表します。",
+        "pattern": [
+          "目的：to / in order to / so as to＋原形 · so that＋can/could/will/would · for＋名詞",
+          "結果：so＋形容詞＋that · such (a)＋形容詞＋名詞＋that",
+          "文と文をつなぐ結果：so · therefore · as a result"
+        ],
+        "body": [
+          "何のためにするのかを言うときは、英語ではたいていto＋原形だけで十分です（不定詞の副詞的用法で、「～するために」の意味）。I went to the shop to buy some bread（パンを買いに店へ行きました）。in order toとso as to（～するために）も同じ意味ですが、より改まった響きです。否定はin order not to、so as not toです。We spoke quietly in order not to wake the baby（赤ちゃんを起こさないように小声で話しました）。日本語の「～するために」の「ため」につられて、for to buyやfor buyingと言ってしまう人がいますが、これは間違いです。動作の目的を表すforは、名詞の前にだけ置きます。Let's stop for a coffee（ちょっとひと休みして、コーヒーでも飲みましょう）。動詞が続くならI stopped to buy a coffeeです。for＋-ingは、物が何のためにあるかを表すときだけ使います。a knife for cutting bread（パン切り用のナイフ）。",
+          "so that（～するように、～できるように）は、特に目的を表す部分の主語が主節と違うときや、助動詞が必要なときに使います。あとには節が続き、現在のことならcanやwill、過去のことならcouldやwouldを使うのがふつうです。I left early so that I could catch the train（電車に間に合うように早めに出ました）。I'll write it down so that I don't forget（忘れないように書き留めておきます）。日本語の「～ように」と考えるとわかりやすいでしょう。会話ではよくthatが省略されます。I left early so I could catch the train。",
+          "結果（とても～なので～、その結果～）を表すには、決まった形が二つあります。soは、名詞が続かない形容詞や副詞の前に置きます。It was so cold that the lake froze（とても寒かったので湖が凍りました）。suchは名詞の前に置き、数えられる名詞の単数形ならaをつけます。It was such a nice day that we had lunch in the garden（とても天気のいい日だったので、庭で昼ごはんを食べました）。二つの文の間で結果を表すにはso（だから、それで）を使います。The road was closed, so we had to take the motorway（道路が通行止めだったので、高速道路を使わなければなりませんでした）。motorwayはイギリス英語で高速道路のことです。therefore（したがって）とas a result（その結果）は、より改まった言い方です。The trains were cancelled. As a result, many people were late for work。"
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-result-1",
+            "text": "I went to the shop to buy some bread.",
+            "translation": "パンを買いに店へ行きました。",
+            "focus": "to buy",
+            "distractors": [
+              "for buying",
+              "for to buy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-2",
+            "text": "I left early so that I could catch the train.",
+            "translation": "電車に間に合うように、早めに出ました。",
+            "focus": "so that",
+            "distractors": [
+              "for",
+              "in order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-3",
+            "text": "Let's stop for a coffee.",
+            "translation": "ちょっとひと休みして、コーヒーでも飲みましょう。",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "for to"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-4",
+            "text": "We spoke quietly in order not to wake the baby.",
+            "translation": "赤ちゃんを起こさないように、小声で話しました。",
+            "focus": "in order not to",
+            "distractors": [
+              "for not to",
+              "so that not to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-5",
+            "text": "It was so cold that the lake froze.",
+            "translation": "とても寒かったので、湖が凍りました。",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-6",
+            "text": "It was such a nice day that we had lunch in the garden.",
+            "translation": "とても天気のいい日だったので、庭で昼ごはんを食べました。",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "such"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-7",
+            "text": "The trains were cancelled. As a result, many people were late for work.",
+            "translation": "電車が運休になりました。その結果、多くの人が仕事に遅刻しました。",
+            "focus": "As a result",
+            "distractors": [
+              "So that",
+              "In order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-8",
+            "text": "The road was closed, so we had to take the motorway.",
+            "translation": "道路が通行止めだったので、高速道路を使わなければなりませんでした。",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "in order"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "order",
+          "so",
+          "such",
+          "therefore",
+          "result",
+          "for"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "be used toとget used to",
+      "lesson": {
+        "id": "b1-be-used-to",
+        "level": "b1",
+        "title": "be used toとget used to：～に慣れている",
+        "summary": "I'm used to getting up earlyは「早起きには慣れています」、get used toは「～に慣れる」という意味です。あとには名詞か-ing形が来ます。まったく別の表現がused to＋原形で、I used to smoke（以前はタバコを吸っていました）のように昔の習慣を表します。",
+        "pattern": [
+          "be used to＋名詞／-ing：I'm used to the noise. I'm used to getting up early.",
+          "get used to＋名詞／-ing：You'll soon get used to it.",
+          "昔のこと：used to＋原形（習慣と状態） · would＋原形（動作だけ）"
+        ],
+        "body": [
+          "be used to（～に慣れている）は、何かがなじみのものになって、もう苦にならないことを表します。I'm used to getting up early（早起きには慣れています）。She isn't used to the British weather yet（彼女はまだイギリスの天気に慣れていません）。get used to（～に慣れる）は、そこにたどり着くまでの変化を表します。It took me months to get used to driving on the left（左側通行での運転に慣れるのに何か月もかかりました）。You'll soon get used to it（すぐに慣れますよ）。beとgetはふつうに活用するので、どちらの表現もあらゆる時制で使えます。I was used to、I've got used to、I'll get used to。日本語の「慣れている」と「慣れる」の違いが、ちょうどbe used toとget used toの違いにあたります。",
+          "be used toとget used toのtoは前置詞で、不定詞のtoではありません。そのため、あとには名詞、代名詞、または-ing形（動名詞）が来て、原形は来ません。I'm used to getting up earlyが正しく、I'm used to get up earlyは間違いです。学校で「toのあとは原形」と覚えた人ほど、ここで間違えやすいので注意しましょう。見分けるコツは、動詞の代わりにitを入れてみることです。I'm used to itと言えるなら、toは前置詞なので、動詞は-ing形にします。疑問文でも同じです。Are you used to working at night?（夜働くのには慣れていますか？）",
+          "まったく別の表現が、beのつかないused to＋原形（以前は～していた、よく～したものだ）です。過去にはあったけれど今はもうない習慣や状態を表します。We used to live in Manchester, but now we live in Leeds（以前はマンチェスターに住んでいましたが、今はリーズに住んでいます）。I used to have long hair（昔は髪が長かったです）。思い出話の中で繰り返した動作には、wouldも使えます。Every summer we would go to the seaside（毎年夏になると海辺に出かけたものです）。ただし、wouldが使えるのは動作だけで、have、live、be、likeのような状態には使えません。I used to have long hairをI would have long hairとは言えません。"
+        ],
+        "examples": [
+          {
+            "id": "b1-be-used-to-1",
+            "text": "I'm used to getting up early.",
+            "translation": "早起きには慣れています。",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "got"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-2",
+            "text": "It took me months to get used to driving on the left.",
+            "translation": "左側通行での運転に慣れるのに、何か月もかかりました。",
+            "focus": "get used to",
+            "distractors": [
+              "be used to",
+              "use to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-3",
+            "text": "We used to live in Manchester, but now we live in Leeds.",
+            "translation": "以前はマンチェスターに住んでいましたが、今はリーズに住んでいます。",
+            "focus": "used to live",
+            "distractors": [
+              "are used to living",
+              "use to live"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-4",
+            "text": "She isn't used to the British weather yet.",
+            "translation": "彼女はまだイギリスの天気に慣れていません。",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "using to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-5",
+            "text": "Don't worry, you'll soon get used to it.",
+            "translation": "心配しないでください。すぐに慣れますよ。",
+            "focus": "get used",
+            "distractors": [
+              "get use",
+              "used",
+              "use"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-6",
+            "text": "Every summer we would go to the seaside with our grandparents.",
+            "translation": "毎年夏になると、祖父母と一緒に海辺へ出かけたものです。",
+            "focus": "would go",
+            "distractors": [
+              "are used to go",
+              "would going"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-7",
+            "text": "I used to have long hair when I was a student.",
+            "translation": "学生のころは、髪が長かったです。",
+            "focus": "used to",
+            "distractors": [
+              "would",
+              "was used to"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-8",
+            "text": "Are you used to working at night?",
+            "translation": "夜働くのには慣れていますか？",
+            "focus": "working",
+            "distractors": [
+              "work",
+              "worked"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "used",
+          "get",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "I had my hair cut",
+      "lesson": {
+        "id": "b1-have-done",
+        "level": "b1",
+        "title": "人に～してもらう：I had my hair cut",
+        "summary": "ほかの人にしてもらうことは、have／get＋目的語＋過去分詞で表します。I had my hair cut（髪を切ってもらいました）。同じ形で、望まないいやな出来事も表します。He had his phone stolen（携帯を盗まれました）。「～させる」につられてletやmakeを使わないようにしましょう。",
+        "pattern": [
+          "have / get＋目的語＋過去分詞：I had my hair cut. We're having the kitchen painted.",
+          "いやな出来事：He had his phone stolen.",
+          "人に～してもらう、させる：get somebody to do · have somebody do"
+        ],
+        "body": [
+          "自分でするのではなく、美容師や修理工場、職人などにしてもらうときは、英語ではhave＋目的語＋過去分詞（動詞の三つ目の形、past participle）を使います。I had my hair cut yesterday（昨日、髪を切ってもらいました）。会話ではgetも同じくらいよく使います。She got her car repaired（彼女は車を修理してもらいました）。haveはどの時制でも使え、予定には進行形も使えます。We're having the kitchen painted next week（来週、キッチンのペンキを塗ってもらいます）。疑問文や否定文は、do、did、またはその時制の助動詞で作ります。How often do you have your car serviced?（車の点検には、どのくらいの頻度で出していますか？）",
+          "日本語では「髪を切った」と言えば美容院で切ってもらったことを指すのがふつうですが、英語でI cut my hairと言うと、自分で切ったという意味になります。人にしてもらったなら、I had my hair cutと言いましょう。また、「～させる」「～してもらう」につられてI let cut my hairやI made my hair cutとするのも間違いです。letは「許す、～させておく」、makeは「（無理に）～させる」という意味で、どちらもここには合いません。語順にも注意が必要です。目的語はhaveと過去分詞の間に入ります。I had cut my hairは過去完了形で、（それより前に）自分で髪を切っていたという意味になります。比べてみましょう。I painted the flat myself（部屋のペンキは自分で塗りました）に対して、I had it painted（ペンキを塗ってもらいました）です。よく使う文をもう一つ挙げます。You should get your eyes tested（目の検査を受けたほうがいいですよ）。",
+          "同じ形は、自分が望んでいないのに起きたいやな出来事にも使います。He had his phone stolen on the bus（彼はバスで携帯を盗まれました）。She had her bag searched at the airport（彼女は空港でかばんを調べられました）。日本語の「盗まれた」「調べられた」のような、被害を表す受け身（迷惑の受け身）にあたる言い方です。このほかに、人に何かをさせる関連した形が二つあります。get somebody to do something（人に頼んだり説得したりして～してもらう）はtoを使います。I got my brother to help me（兄に頼んで手伝ってもらいました）。have somebody do somethingはtoを使わず、特にホテルや店でよく耳にします。I'll have someone bring your bags up（係の者にお荷物をお部屋まで運ばせます）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-have-done-1",
+            "text": "I had my hair cut yesterday.",
+            "translation": "昨日、髪を切ってもらいました。",
+            "focus": "had",
+            "distractors": [
+              "let",
+              "made"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-2",
+            "text": "We're having the kitchen painted next week.",
+            "translation": "来週、キッチンのペンキを塗ってもらう予定です。",
+            "focus": "painted",
+            "distractors": [
+              "paint",
+              "to paint"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-3",
+            "text": "She's getting her car repaired at the garage.",
+            "translation": "彼女は今、修理工場で車を直してもらっています。",
+            "focus": "repaired",
+            "distractors": [
+              "repair",
+              "to repair"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-4",
+            "text": "He had his phone stolen on the bus.",
+            "translation": "彼はバスで携帯を盗まれました。",
+            "focus": "stolen",
+            "distractors": [
+              "stole",
+              "steal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-5",
+            "text": "I didn't paint the flat myself. I had it painted.",
+            "translation": "部屋のペンキは自分で塗ったのではありません。塗ってもらったのです。",
+            "focus": "had it painted",
+            "distractors": [
+              "let it paint",
+              "had painted it"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-6",
+            "text": "You should get your eyes tested.",
+            "translation": "目の検査を受けたほうがいいですよ。",
+            "focus": "tested",
+            "distractors": [
+              "test",
+              "testing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-7",
+            "text": "I got my brother to help me move house.",
+            "translation": "兄に頼んで、引っ越しを手伝ってもらいました。",
+            "focus": "to help",
+            "distractors": [
+              "help",
+              "helped"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-8",
+            "text": "How often do you have your car serviced?",
+            "translation": "車の点検には、どのくらいの頻度で出していますか？",
+            "focus": "serviced",
+            "distractors": [
+              "service",
+              "to service"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "get",
+          "cut",
+          "repair",
+          "steal",
+          "service"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "句動詞の続き：look forward to、get on with",
+      "lesson": {
+        "id": "b1-phrasal-verbs",
+        "level": "b1",
+        "title": "3語からなる句動詞：look forward to、get on with",
+        "summary": "句動詞の中には、look forward to、get on with、run out of、put up with、come up withのように3つの部分からなるものがあります。目的語は部分の間に入らず、必ず最後に来ます。look afterやdeal withも同じです。look forward toのあとは-ing形です（I look forward to hearing from you）。",
+        "pattern": [
+          "動詞＋副詞＋前置詞＋目的語：run out of milk, put up with the noise",
+          "look forward to＋-ing：I look forward to hearing from you.",
+          "分けられない：look after the children（look the children afterは不可）"
+        ],
+        "body": [
+          "句動詞（phrasal verb）とは、動詞にup、out、onのような小さな語がついて、全体で新しい意味になるものです。中には、動詞、副詞、前置詞の3つの部分からなるものもあります。よく使うのは、look forward to（～を楽しみにする）、get on with（～とうまくやっていく）、run out of（～を切らす、～がなくなる）、put up with（～をがまんする）、come up with（～を思いつく）です。意味は部分から推測しにくいので、まとめて覚えましょう。We've run out of milk（牛乳を切らしてしまいました）。I can't put up with this noise any longer（この騒音にはもうがまんできません）。She came up with a brilliant idea（彼女はすばらしいアイデアを思いつきました）。",
+          "この3語の句動詞では、目的語は部分の間に入らず、必ず最後に来ます。間に入れられるのはwellのような副詞だけです（get on well with）。Do you get on with your neighbours?（近所の人とはうまくやっていますか？）前置詞が一つだけのlook after（～の世話をする）やdeal with（～を扱う、～を担当する）も同じです。Could you look after the children on Saturday?（土曜日に子どもたちの面倒を見てもらえますか？）look the children afterとは言いません。部分を省くのもだめです。run out milkやput up this noiseは間違いで、put upだけだと「掛ける、組み立てる」という意味になってしまいます。日本語では「を」「に」などの助詞が名詞のあとにつきますが、英語の前置詞は目的語の前に来ることも意識しましょう。",
+          "特に注意したいのがlook forward toです。このtoは前置詞なので、あとには名詞か-ing形が来ます。I look forward to hearing from you（ご連絡をお待ちしております）は、改まった手紙やメールの結びによく使われます。学校で習った「to＋原形」の感覚でlook forward to hearとしてしまう間違いがとても多いので、気をつけましょう。文体についても一言。句動詞は話し言葉ではごく普通で、一語の動詞より自然なこともよくあります。改まった文章では、代わりにラテン語に由来する動詞がよく使われます。会話ではfind out（わかる、知る）、報告書ではdiscover、put up withに対してtolerateという具合です。日本語で、話すときは「わかった」、書類では「判明した」と言うのに少し似ています。日常ではI've just found out（たった今知りました）のほうが、I've just discoveredより自然です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-phrasal-verbs-1",
+            "text": "I look forward to hearing from you.",
+            "translation": "ご連絡をお待ちしております。",
+            "focus": "hearing",
+            "distractors": [
+              "hear",
+              "to hear"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-2",
+            "text": "Do you get on with your neighbours?",
+            "translation": "近所の人とはうまくやっていますか？",
+            "focus": "get on with",
+            "distractors": [
+              "get on",
+              "get with"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-3",
+            "text": "We've run out of milk.",
+            "translation": "牛乳を切らしてしまいました。",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "of"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-4",
+            "text": "I can't put up with this noise any longer.",
+            "translation": "この騒音にはもうがまんできません。",
+            "focus": "put up with",
+            "distractors": [
+              "put with",
+              "put up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-5",
+            "text": "She came up with a brilliant idea.",
+            "translation": "彼女はすばらしいアイデアを思いつきました。",
+            "focus": "came up with",
+            "distractors": [
+              "came up of",
+              "came up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-6",
+            "text": "Could you look after the children on Saturday?",
+            "translation": "土曜日に子どもたちの面倒を見てもらえますか？",
+            "focus": "look after the children",
+            "distractors": [
+              "look the children after",
+              "look after of the children"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-7",
+            "text": "Who deals with complaints in your company?",
+            "translation": "あなたの会社では、苦情の対応は誰が担当していますか？",
+            "focus": "deals with",
+            "distractors": [
+              "deals",
+              "deals of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-8",
+            "text": "I've just found out that the shop closes at six.",
+            "translation": "その店が6時に閉まることを、たった今知りました。",
+            "focus": "found out",
+            "distractors": [
+              "discovered out",
+              "found up"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "look",
+          "forward",
+          "run",
+          "put",
+          "come",
+          "deal",
+          "find"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "so、such、such a",
+      "lesson": {
+        "id": "b1-so-such",
+        "level": "b1",
+        "title": "so、such、such a：so cold、such a day",
+        "summary": "soは名詞が続かない形容詞か副詞の前に置きます（so cold、so quickly）。suchは複数形の名詞か不可算名詞の前に置き（such nice people）、such aは可算名詞の単数形の前に置きます（such a long day）。「こんなに長い一日」はsuch a long dayです。",
+        "pattern": [
+          "so＋形容詞／副詞：so cold, so well · so much / so many＋名詞",
+          "such＋（形容詞＋）複数形または不可算名詞：such nice people, such good weather",
+          "such a＋（形容詞＋）単数形：such a long day, such a mess"
+        ],
+        "body": [
+          "soもsuchも「とても、こんなに、そんなに」という意味ですが、置く場所が違います。soは、あとに名詞が続かない形容詞や副詞の前に置きます。It's so cold today!（今日はとても寒い！）You speak English so well（英語がとても上手ですね）。Don't drive so fast!（そんなにスピードを出さないで！）一方、名詞が続くときは、間に形容詞があってもsuchを使います。They're such nice people（本当にいい人たちです）。We've had such good weather this week（今週はとてもいい天気が続きました）。複数形や、weather（天気）、advice（助言）、musicのような不可算名詞の前では、suchにaをつけません。日本語の「こんなに」は「こんなに寒い」とも「こんなにいい人たち」とも言えるので、目印になりません。あとに名詞が続くかどうかで判断しましょう。",
+          "可算名詞の単数形の前ではsuch aを使い、aはsuchのうしろに置きます。It was such a long day（本当に長い一日でした）。I've never seen such a mess!（こんなにひどい散らかりようは見たことがない！）「こんなに長い一日」を語順どおりに英語にしようとして、a so long dayやso a dayとしてしまう間違いがよくありますが、どちらも誤りです。such a＋形容詞＋名詞という順番を覚えましょう。",
+          "名詞の前にはso muchとso many（とてもたくさんの）も使えます。不可算名詞にはso much work（とてもたくさんの仕事）、複数形にはso many people（とてもたくさんの人）です。There were so many people at the party（パーティーにはとてもたくさんの人がいました）。話し言葉では、soとsuchは主に感動やいらだちを強める言葉として、よく感嘆符と一緒に使われます。うしろにthatが来ると結果を表します（so tired that、such a nice day that）。詳しくは「目的と結果」の課で扱っています。"
+        ],
+        "examples": [
+          {
+            "id": "b1-so-such-1",
+            "text": "It's so cold today!",
+            "translation": "今日はとても寒い！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-2",
+            "text": "They're such nice people.",
+            "translation": "本当にいい人たちです。",
+            "focus": "such",
+            "distractors": [
+              "so",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-3",
+            "text": "It was such a long day.",
+            "translation": "本当に長い一日でした。",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "a so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-4",
+            "text": "We've had such good weather this week.",
+            "translation": "今週はとてもいい天気が続きました。",
+            "focus": "such",
+            "distractors": [
+              "such a",
+              "so"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-5",
+            "text": "You speak English so well!",
+            "translation": "英語がとても上手ですね！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-6",
+            "text": "There were so many people at the party.",
+            "translation": "パーティーにはとてもたくさんの人がいました。",
+            "focus": "so many",
+            "distractors": [
+              "so much",
+              "such many"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-7",
+            "text": "I've never seen such a mess!",
+            "translation": "こんなにひどい散らかりようは見たことがない！",
+            "focus": "such a",
+            "distractors": [
+              "so a",
+              "so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-8",
+            "text": "Don't drive so fast!",
+            "translation": "そんなにスピードを出さないで！",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "so much"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "such",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Swimming is good for you：名詞としての-ing",
+      "lesson": {
+        "id": "b1-gerund-subject",
+        "level": "b1",
+        "title": "名詞として使う-ing形（動名詞）：Swimming is good for you",
+        "summary": "-ing形は名詞のように使えます。主語として（Swimming is good for you）、前置詞のあとで（before leaving、good at cooking、by reading）、そしてIt's no use、It's worth、There's no point in、I can't helpのような決まった表現のあとで使います。",
+        "pattern": [
+          "主語になる-ing：Swimming is good for you. Smoking is bad for you.",
+          "前置詞＋-ing：before leaving, without saying, good at cooking, instead of waiting, by reading",
+          "It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+        ],
+        "body": [
+          "動詞の-ing形（動名詞）は、英語では名詞のように使えます。日本語の「泳ぐこと」「タバコを吸うこと」のようなものです。まず、文の主語になります。Swimming is good for your back（水泳は腰にいいです）。Smoking is bad for you（喫煙は体に悪いです）。一般的な話をするときは、前に冠詞をつけません。The swimming is goodではなく、Swimming is goodです。また、ここに原形は使えず、Swim is goodは間違いです。-ing形は目的語にもなります。I love cooking（料理をするのが大好きです）。",
+          "英語では、前置詞のあとに動詞を置くときは必ず-ing形にし、原形やto＋原形は使いません。before leaving（出かける前に）、after eating（食べたあとで）、without saying goodbye（さよならも言わずに）、instead of waiting（待つ代わりに）、good at cooking（料理が得意だ）、interested in learning（学ぶことに興味がある）。日本語では「～する前に」「～せずに」と動詞にそのままつなげるので、before leaveやwithout to sayのような形を使ってしまいがちです。英語ではHe left without saying goodbye（彼はさよならも言わずに帰ってしまいました）です。何かをどうやって達成するかは、by＋-ingで表します。You can improve your English by reading a lot（たくさん読むことで英語を上達させられます）。日本語の「～することで」の「で」につられて、withを使わないようにしましょう。",
+          "いくつかの決まった表現も-ing形をとります。It's no use crying（泣いてもむだです）。It's worth seeing（見る価値があります）。The museum is worth seeing（その博物館は一見の価値があります）のようにも使います。There's no point in waiting（待っても意味がありません）。I can't help laughing（笑わずにはいられません）。日本語ではどれも「～しても」「～する価値」「～せずにはいられない」のように形がばらばらなので、英語にするときにtoや原形を使いたくなります。まとまりとして覚えてしまいましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-subject-1",
+            "text": "Swimming is good for your back.",
+            "translation": "水泳は腰にいいです。",
+            "focus": "Swimming",
+            "distractors": [
+              "Swim",
+              "Swims"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-2",
+            "text": "Before leaving, please turn off the lights.",
+            "translation": "出かける前に、電気を消してください。",
+            "focus": "leaving",
+            "distractors": [
+              "leave",
+              "to leave"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-3",
+            "text": "He left without saying goodbye.",
+            "translation": "彼はさよならも言わずに帰ってしまいました。",
+            "focus": "saying",
+            "distractors": [
+              "say",
+              "to say"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-4",
+            "text": "I'm not very good at cooking.",
+            "translation": "私は料理があまり得意ではありません。",
+            "focus": "cooking",
+            "distractors": [
+              "cook",
+              "to cook"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-5",
+            "text": "It's no use crying about it now.",
+            "translation": "今さら泣いてもしかたがありません。",
+            "focus": "crying",
+            "distractors": [
+              "cry",
+              "cried"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-6",
+            "text": "The museum is really worth seeing.",
+            "translation": "その博物館は本当に見る価値があります。",
+            "focus": "seeing",
+            "distractors": [
+              "to see",
+              "see"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-7",
+            "text": "There's no point in waiting any longer.",
+            "translation": "これ以上待っても意味がありません。",
+            "focus": "waiting",
+            "distractors": [
+              "to wait",
+              "wait"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-8",
+            "text": "You can improve your English by reading a lot.",
+            "translation": "たくさん読むことで、英語を上達させることができます。",
+            "focus": "by reading",
+            "distractors": [
+              "with reading",
+              "by read"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "swim",
+          "smoke",
+          "without",
+          "instead",
+          "worth",
+          "point",
+          "use",
+          "help"
+        ]
+      }
+    }
+  ]
+}

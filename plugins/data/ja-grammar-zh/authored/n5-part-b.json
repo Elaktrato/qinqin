@@ -1,0 +1,2590 @@
+{
+ "level": {
+  "id": "n5"
+ },
+ "rows": [
+  {
+   "row": 21,
+   "label": "ませんか / ましょう / ましょうか (invitations and offers)",
+   "lesson": {
+    "id": "n5-mashou",
+    "level": "n5",
+    "title": "ませんか、ましょう、ましょうか：邀请与提议",
+    "summary": "把ます换成ませんか，表示礼貌地邀请对方；换成ましょう，表示“我们……吧”；换成ましょうか，用来提议或主动提出帮忙。",
+    "pattern": [
+     "V-ます词干 + ませんか",
+     "V-ます词干 + ましょう",
+     "V-ます词干 + ましょうか"
+    ],
+    "body": [
+     "这三种说法都接在ます词干（即ます前面的部分）后面：行きます → 行きませんか、行きましょう、行きましょうか。する则变为しませんか、しましょう。ませんか形式上是否定疑问句，实际上是一种委婉、礼貌的邀请，相当于“要不要……？”“我们……怎么样？”。ましょう相当于“我们……吧”，用于估计对方会同意的场合。ましょうか相当于“我们……好吗？”；如果只是说话人自己去做，就相当于“我来……吧？”：持ちましょうか是主动提出帮对方拿东西。",
+     "句中有疑问词时，要用ましょうか，不用ませんか：何を食べましょうか意思是“我们吃什么呢？”。何后面接ませんか听起来不对，因为这等于用一个含糊的否定去邀请对方。",
+     "对比例句用的是普通的ますか，只是询问事实或计划（明天你做什么），并不是在邀请谁。常见错误是把ましょう接在辞书形后面，如帰るましょう；ましょう一定接在ます词干后面：帰りましょう。"
+    ],
+    "examples": [
+     {
+      "id": "n5-mashou-1",
+      "text": "日曜日に一緒にテニスをしませんか。",
+      "reading": "にちようびにいっしょにテニスをしませんか。",
+      "translation": "星期天要不要一起打网球？",
+      "focus": "ませんか",
+      "distractors": [
+       "です",
+       "ませ",
+       "でしょう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mashou-2",
+      "text": "さあ、食べましょう。",
+      "reading": "さあ、たべましょう。",
+      "translation": "来，我们吃吧。",
+      "focus": "ましょう",
+      "distractors": [
+       "ませ",
+       "です",
+       "でしょう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-3",
+      "text": "荷物を持ちましょうか。",
+      "reading": "にもつをもちましょうか。",
+      "translation": "我帮你拿行李吧？",
+      "focus": "ましょうか",
+      "distractors": [
+       "です",
+       "でしょうか",
+       "ませ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-4",
+      "text": "駅の前で会いましょう。",
+      "reading": "えきのまえであいましょう。",
+      "translation": "我们在车站前面见吧。",
+      "focus": "会い",
+      "distractors": [
+       "会う",
+       "会って",
+       "会わ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-5",
+      "text": "昼ご飯は何を食べましょうか。",
+      "reading": "ひるごはんはなにをたべましょうか。",
+      "translation": "午饭我们吃什么呢？",
+      "focus": "ましょうか",
+      "distractors": [
+       "です",
+       "でしょうか",
+       "るましょうか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-6",
+      "text": "明日は何をしますか。",
+      "reading": "あしたはなにをしますか。",
+      "translation": "你明天打算做什么？",
+      "focus": "ますか",
+      "distractors": [
+       "ましたか",
+       "ですか",
+       "でしょうか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ませんか",
+     "ましょう",
+     "ましょうか"
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "たい (want to do)",
+   "lesson": {
+    "id": "n5-tai",
+    "level": "n5",
+    "title": "たい：想做某事",
+    "summary": "在ます词干后加たい，表示想做某事；たい的变化和い形容词一样：たくない、たかった。",
+    "pattern": [
+     "V-ます词干 + たいです",
+     "V-ます词干 + たくないです / たかったです"
+    ],
+    "body": [
+     "去掉ます，加上たい：行きます → 行きたい，食べます → 食べたい，します → したい。再加上です就成了敬体。たい按い形容词变化，所以否定是たくない，过去是たかった，绝不能说たいでした。宾语既可以用を也可以用が表示：水を飲みたい和水が飲みたい都可以。",
+     "たい表达的是说话人自己的愿望，或在疑问句中询问听话人的愿望：何が食べたいですか。要说第三者想做什么，需要用别的形式。这一点和汉语不同：汉语“他想去”很自然，日语却不能简单地用たい来说。所以在这个阶段，たい只用于“我”和“你”。",
+     "对比例句用的是ほしい，表示想要某样东西，而不是想做某个动作：新しい靴がほしいです。たい不能接在名词后面。汉语的“想要”既能接动作也能接东西，日语则分开：想做什么用たい，想要什么用ほしい。常见错误是把たい接在辞书形后面，如寝るたい；たい一定接在ます词干后面：寝たい。"
+    ],
+    "examples": [
+     {
+      "id": "n5-tai-1",
+      "text": "私は日本へ行きたいです。",
+      "reading": "わたしはにほんへいきたいです。",
+      "translation": "我想去日本。",
+      "focus": "たい",
+      "distractors": [
+       "たく",
+       "ない",
+       "て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-2",
+      "text": "何が食べたいですか。",
+      "reading": "なにがたべたいですか。",
+      "translation": "你想吃什么？",
+      "focus": "たい",
+      "distractors": [
+       "たく",
+       "て",
+       "る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-3",
+      "text": "今日は何もしたくないです。",
+      "reading": "きょうはなにもしたくないです。",
+      "translation": "今天我什么都不想做。",
+      "focus": "たくない",
+      "distractors": [
+       "たいない",
+       "たない",
+       "ませんない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-4",
+      "text": "子どものとき、先生になりたかったです。",
+      "reading": "こどものとき、せんせいになりたかったです。",
+      "translation": "小时候我想当老师。",
+      "focus": "たかった",
+      "distractors": [
+       "たいでした",
+       "たくて",
+       "たいだった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-5",
+      "text": "週末は家で寝たいです。",
+      "reading": "しゅうまつはいえでねたいです。",
+      "translation": "周末我想在家睡觉。",
+      "focus": "寝たい",
+      "distractors": [
+       "寝るたい",
+       "寝りたい",
+       "寝て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-6",
+      "text": "新しい靴がほしいです。",
+      "reading": "あたらしいくつがほしいです。",
+      "translation": "我想要一双新鞋。",
+      "focus": "ほしい",
+      "distractors": [
+       "たい",
+       "ほしく",
+       "ほしいな"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "たい"
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "てください (requests)",
+   "lesson": {
+    "id": "n5-tekudasai",
+    "level": "n5",
+    "title": "てください：请做……",
+    "summary": "在动词て形后加ください，用来礼貌地请对方做某事。",
+    "pattern": [
+     "V-て + ください",
+     "N を ください（请给我 N）"
+    ],
+    "body": [
+     "先变成て形，再加ください：書く → 書いてください，待つ → 待ってください，読む → 読んでください，話す → 話してください。て形的音变和过去式た形相同：く、ぐ结尾变成いて、いで；う、つ、る结尾变成って；ぬ、ぶ、む结尾变成んで；す结尾变成して。一段动词直接去掉る：見てください。",
+     "てください是礼貌的请求或指示，老师、店员和告示牌上都很常用。不过它的语气比较直接，对陌生人说时常在前面加上すみませんが或ちょっと来缓和。",
+     "对比例句是名词加をください，用来要东西：その水をください意思是“请给我那杯水”。常见错误是在ください前用ます词干或辞书形，如書きください、書くください；动词在这里一定要用て形。"
+    ],
+    "examples": [
+     {
+      "id": "n5-tekudasai-1",
+      "text": "ここに名前を書いてください。",
+      "reading": "ここになまえをかいてください。",
+      "translation": "请在这里写上你的名字。",
+      "focus": "書いて",
+      "distractors": [
+       "書き",
+       "書く",
+       "書いた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tekudasai-2",
+      "text": "もう一度言ってください。",
+      "reading": "もういちどいってください。",
+      "translation": "请再说一遍。",
+      "focus": "言って",
+      "distractors": [
+       "言いて",
+       "言て",
+       "言う"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-3",
+      "text": "ゆっくり話してください。",
+      "reading": "ゆっくりはなしてください。",
+      "translation": "请说慢一点。",
+      "focus": "話して",
+      "distractors": [
+       "話しって",
+       "話す",
+       "話いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-4",
+      "text": "ちょっと待ってください。",
+      "reading": "ちょっとまってください。",
+      "translation": "请稍等一下。",
+      "focus": "待って",
+      "distractors": [
+       "待ちて",
+       "待て",
+       "待った"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-5",
+      "text": "この本を読んでください。",
+      "reading": "このほんをよんでください。",
+      "translation": "请读这本书。",
+      "focus": "読んで",
+      "distractors": [
+       "読みて",
+       "読んて",
+       "読って"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-6",
+      "text": "その水をください。",
+      "reading": "そのみずをください。",
+      "translation": "请给我那杯水。",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "で",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "て form linking actions (〜て、〜て、〜)",
+   "lesson": {
+    "id": "n5-te-linking",
+    "level": "n5",
+    "title": "て形：先做……再做……",
+    "summary": "用て形把几个动作按发生的先后顺序连起来；整个句子的时态和礼貌程度由最后一个动词表示。",
+    "pattern": [
+     "V1-て、V2-て、V3-ます / ました",
+     "A-くて、A（形容词）"
+    ],
+    "body": [
+     "除最后一个动词外，其余动词都用て形：起きて、顔を洗います。只有最后一个动词表示时态和礼貌程度，所以会って、食べました的意思是“见了面，然后吃了饭”，两个动作都是过去发生的。一般连接两三个动作，分句的顺序就是事情发生的顺序。汉语靠“先……然后……”或直接并列来表示先后，日语则把前面的动词变成て形。",
+     "て形的音变和请求句中的一样：乗る → 乗って，帰る → 帰って（帰る是五段动词），行く是例外，变成行って，而不是行いて。",
+     "对比例句连接的是两个い形容词：広くて、明るいです。い形容词去掉い加くて；な形容词和名词加で。常见错误是在逗号前用ます形或辞书形，如起きるて；要用普通的て形，由最后一个动词来结束句子。"
+    ],
+    "examples": [
+     {
+      "id": "n5-te-linking-1",
+      "text": "朝起きて、顔を洗います。",
+      "reading": "あさおきて、かおをあらいます。",
+      "translation": "我早上起床后洗脸。",
+      "focus": "起きて",
+      "distractors": [
+       "起きって",
+       "起きるて",
+       "起きいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-2",
+      "text": "昨日は友だちと会って、昼ご飯を食べました。",
+      "reading": "きのうはともだちとあって、ひるごはんをたべました。",
+      "translation": "昨天我和朋友见了面，一起吃了午饭。",
+      "focus": "会って",
+      "distractors": [
+       "会いて",
+       "会て",
+       "会うで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-3",
+      "text": "電車に乗って、会社へ行きます。",
+      "reading": "でんしゃにのって、かいしゃへいきます。",
+      "translation": "我坐电车去公司。",
+      "focus": "乗って",
+      "distractors": [
+       "乗りて",
+       "乗て",
+       "乗んで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-4",
+      "text": "家に帰って、シャワーをあびました。",
+      "reading": "いえにかえって、シャワーをあびました。",
+      "translation": "我回到家，洗了个澡。",
+      "focus": "帰って",
+      "distractors": [
+       "帰て",
+       "帰りて",
+       "帰いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-5",
+      "text": "本を買って、カフェに行って、コーヒーを飲みました。",
+      "reading": "ほんをかって、カフェにいって、コーヒーをのみました。",
+      "translation": "我买了一本书，去了咖啡馆，喝了咖啡。",
+      "focus": "行って",
+      "distractors": [
+       "行いて",
+       "行きて",
+       "行んで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-6",
+      "text": "この部屋は広くて、明るいです。",
+      "reading": "このへやはひろくて、あかるいです。",
+      "translation": "这个房间又宽敞又明亮。",
+      "focus": "くて",
+      "distractors": [
+       "いて",
+       "くで",
+       "かった"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "ている (action in progress, resulting state)",
+   "lesson": {
+    "id": "n5-teiru",
+    "level": "n5",
+    "title": "ている：正在做，以及持续的状态",
+    "summary": "V-ている表示正在进行的动作、持续的习惯或工作，或者变化之后留下的状态，比如住在某地、已婚。",
+    "pattern": [
+     "V-て + います",
+     "V-て + いません"
+    ],
+    "body": [
+     "先变成て形，再加います：降っています、しています、働いています、住んでいます。用于动作动词时，表示“正在……”：雨が降っています、電話をしています。也可以表示持续的情况：銀行で働いています意思是“在银行工作”。",
+     "用于表示变化的动词时，表示变化的结果仍然保持着：住んでいます是“住在（某地）”（搬过去后一直住在那里），結婚しています是“已婚”。結婚しました只是叙述结婚这件事，即“结婚了”。汉语说“他结婚了”可以指现在已婚，日语要表达现在的状态则用結婚しています。",
+     "对比例句用的是普通的ます，表示将来的一次性动作：明日、友だちの家へ行きます。ます讲的是一个完整的动作，常指将来；ている着眼于正在进行的动作或仍然存在的状态。常见错误是把いる接在辞书形或ます词干后面，如するています；它一定接在て形后面。"
+    ],
+    "examples": [
+     {
+      "id": "n5-teiru-1",
+      "text": "今、雨が降っています。",
+      "reading": "いま、あめがふっています。",
+      "translation": "现在正在下雨。",
+      "focus": "降っています",
+      "distractors": [
+       "降りています",
+       "降るています",
+       "降っていです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-2",
+      "text": "山口さんは電話をしています。",
+      "reading": "やまぐちさんはでんわをしています。",
+      "translation": "山口先生正在打电话。",
+      "focus": "しています",
+      "distractors": [
+       "するています",
+       "していです",
+       "したいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-3",
+      "text": "姉は銀行で働いています。",
+      "reading": "あねはぎんこうではたらいています。",
+      "translation": "我姐姐在银行工作。",
+      "focus": "働いて",
+      "distractors": [
+       "働きて",
+       "働って",
+       "働くて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-4",
+      "text": "私は東京に住んでいます。",
+      "reading": "わたしはとうきょうにすんでいます。",
+      "translation": "我住在东京。",
+      "focus": "住んで",
+      "distractors": [
+       "住みて",
+       "住って",
+       "住むて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-5",
+      "text": "中島さんは結婚しています。",
+      "reading": "なかじまさんはけっこんしています。",
+      "translation": "中岛女士已经结婚了。",
+      "focus": "しています",
+      "distractors": [
+       "するています",
+       "しっています",
+       "しいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-6",
+      "text": "明日、友だちの家へ行きます。",
+      "reading": "あした、ともだちのいえへいきます。",
+      "translation": "明天我要去朋友家。",
+      "focus": "行きます",
+      "distractors": [
+       "行きました",
+       "行きています",
+       "行くます"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "てもいい / てはいけない (permission and prohibition)",
+   "lesson": {
+    "id": "n5-temoii",
+    "level": "n5",
+    "title": "てもいい和てはいけない：可以与不许",
+    "summary": "V-てもいいです表示允许或请求许可；V-てはいけません表示禁止。",
+    "pattern": [
+     "V-て + もいいです(か)",
+     "V-て + はいけません"
+    ],
+    "body": [
+     "两个句型都以て形为基础。加もいい表示许可：撮ってもいいですか，“可以拍照吗？”；開けてもいいですよ，“你可以打开。”加はいけません表示禁止：食べてはいけません，“不许吃”。助词很关键：表示许可用も，表示禁止用は。",
+     "てはいけません语气很强，听起来像是规定，多出自老师、父母之口或见于告示牌。要礼貌地拒绝别人请求许可时，人们常说すみません、ちょっと，而不是直接说いけません。",
+     "对比例句用的是てください，是请对方做某事，而不是允许对方做：静かにしてください，“请安静”。常见错误是把助词搞混，如てもいけません、てはいいです；てもいい和てはいけない是固定搭配，要成对记住。"
+    ],
+    "examples": [
+     {
+      "id": "n5-temoii-1",
+      "text": "ここで写真を撮ってもいいですか。",
+      "reading": "ここでしゃしんをとってもいいですか。",
+      "translation": "这里可以拍照吗？",
+      "focus": "てもいい",
+      "distractors": [
+       "てがいい",
+       "てをいい",
+       "てにいい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-temoii-2",
+      "text": "窓を開けてもいいですよ。",
+      "reading": "まどをあけてもいいですよ。",
+      "translation": "你可以开窗哦。",
+      "focus": "も",
+      "distractors": [
+       "が",
+       "を",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-3",
+      "text": "教室で食べてはいけません。",
+      "reading": "きょうしつでたべてはいけません。",
+      "translation": "不许在教室里吃东西。",
+      "focus": "てはいけません",
+      "distractors": [
+       "てがいけません",
+       "てはいいません",
+       "てもいいません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-4",
+      "text": "ここに車を止めてはいけません。",
+      "reading": "ここにくるまをとめてはいけません。",
+      "translation": "这里不许停车。",
+      "focus": "は",
+      "distractors": [
+       "が",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-temoii-5",
+      "text": "鉛筆で書いてもいいですか。",
+      "reading": "えんぴつでかいてもいいですか。",
+      "translation": "可以用铅笔写吗？",
+      "focus": "書いても",
+      "distractors": [
+       "書きても",
+       "書くても",
+       "書いたも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-6",
+      "text": "静かにしてください。",
+      "reading": "しずかにしてください。",
+      "translation": "请安静。",
+      "focus": "てください",
+      "distractors": [
+       "てはください",
+       "てがください",
+       "てもください"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "てもいい"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "ないでください and the ない form",
+   "lesson": {
+    "id": "n5-naide",
+    "level": "n5",
+    "title": "ない形和ないでください：请不要……",
+    "summary": "ない形是动词的简体否定形式；在它后面加でください，就是请对方不要做某事。",
+    "pattern": [
+     "V-ない",
+     "V-ない + でください"
+    ],
+    "body": [
+     "五段动词把词尾的う段假名换成あ段，再加ない：飲む → 飲まない，撮る → 撮らない。以う结尾的动词，う要变成わ：吸う → 吸わない。一段动词去掉る：忘れる → 忘れない。不规则动词是する → しない和来る → 来ない（こない）。ない形单独使用时是简体的、随便的否定说法：お酒を飲まない。",
+     "加上でください就成了礼貌的否定请求：吸わないでください，“请不要吸烟”。它是てください的否定形式。",
+     "对比例句用的是肯定请求閉めてください，以显示两者成对：てください是“请做……”，ないでください是“请不要……”。常见错误是用ます词干构成ない形，如吸いない、飲みない；五段动词要把元音换成a。"
+    ],
+    "examples": [
+     {
+      "id": "n5-naide-1",
+      "text": "ここでたばこを吸わないでください。",
+      "reading": "ここでたばこをすわないでください。",
+      "translation": "请不要在这里吸烟。",
+      "focus": "吸わない",
+      "distractors": [
+       "吸いない",
+       "吸あない",
+       "吸うない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-naide-2",
+      "text": "心配しないでください。",
+      "reading": "しんぱいしないでください。",
+      "translation": "请不要担心。",
+      "focus": "しない",
+      "distractors": [
+       "すない",
+       "しなく",
+       "しません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-3",
+      "text": "写真を撮らないでください。",
+      "reading": "しゃしんをとらないでください。",
+      "translation": "请不要拍照。",
+      "focus": "ないで",
+      "distractors": [
+       "なくて",
+       "ないて",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-4",
+      "text": "私はお酒を飲まない。",
+      "reading": "わたしはおさけをのまない。",
+      "translation": "我不喝酒。",
+      "focus": "飲まない",
+      "distractors": [
+       "飲みない",
+       "飲むない",
+       "飲まなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-5",
+      "text": "宿題を忘れないでください。",
+      "reading": "しゅくだいをわすれないでください。",
+      "translation": "请不要忘了作业。",
+      "focus": "忘れない",
+      "distractors": [
+       "忘れらない",
+       "忘るない",
+       "忘れまない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-6",
+      "text": "窓を閉めてください。",
+      "reading": "まどをしめてください。",
+      "translation": "请关上窗户。",
+      "focus": "閉めて",
+      "distractors": [
+       "閉めない",
+       "閉めって",
+       "閉める"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 28,
+   "label": "Dictionary form + ことができる (can do)",
+   "lesson": {
+    "id": "n5-kotogadekiru",
+    "level": "n5",
+    "title": "辞书形 + ことができる：能做某事",
+    "summary": "辞书形 + ことができます表示某人会做某事，或者某事是可能的、被允许的。",
+    "pattern": [
+     "V-辞书形 + ことができます",
+     "V-辞书形 + ことができません"
+    ],
+    "body": [
+     "用辞书形，也就是词典里列出的形式：書く、泳ぐ、借りる、運転する。后面加ことができます：漢字を書くことができます。こと把动作变成名词，が则表示它是“能做到”的那件事。否定是ことができません，疑问是ことができますか。",
+     "它既可以表示技能（我哥哥会开车），也可以表示可能或许可（在这里可以借十本书）。汉语要分别用“会”“能”“可以”，日语都可以用ことができる。这种说法稍显正式；口语中人们常用更短的可能动词，后面会学到。",
+     "对比例句是名词直接加ができます：英語ができます意思是“会说英语”“英语好”。名词不需要こと。常见错误是在こと前用ます词干或て形，如書きことができます；こと一定接在辞书形后面。"
+    ],
+    "examples": [
+     {
+      "id": "n5-kotogadekiru-1",
+      "text": "私は漢字を書くことができます。",
+      "reading": "わたしはかんじをかくことができます。",
+      "translation": "我会写汉字。",
+      "focus": "書く",
+      "distractors": [
+       "書き",
+       "書いて",
+       "書きます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-2",
+      "text": "兄は車を運転することができます。",
+      "reading": "あにはくるまをうんてんすることができます。",
+      "translation": "我哥哥会开车。",
+      "focus": "こと",
+      "distractors": [
+       "もの",
+       "ところ",
+       "ため"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-3",
+      "text": "この図書館では本を十冊借りることができます。",
+      "reading": "このとしょかんではほんをじゅっさつかりることができます。",
+      "translation": "在这个图书馆可以借十本书。",
+      "focus": "できます",
+      "distractors": [
+       "します",
+       "います",
+       "なります"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-4",
+      "text": "妹はまだ泳ぐことができません。",
+      "reading": "いもうとはまだおよぐことができません。",
+      "translation": "我妹妹还不会游泳。",
+      "focus": "泳ぐ",
+      "distractors": [
+       "泳ぎ",
+       "泳いで",
+       "泳げ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-5",
+      "text": "カードで払うことができますか。",
+      "reading": "カードではらうことができますか。",
+      "translation": "可以刷卡吗？",
+      "focus": "払う",
+      "distractors": [
+       "払い",
+       "払って",
+       "払わ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-6",
+      "text": "山口さんは英語ができます。",
+      "reading": "やまぐちさんはえいごができます。",
+      "translation": "山口先生会说英语。",
+      "focus": "できます",
+      "distractors": [
+       "します",
+       "います",
+       "です"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "たことがある (experience)",
+   "lesson": {
+    "id": "n5-takotogaaru",
+    "level": "n5",
+    "title": "たことがある：曾经做过",
+    "summary": "V-た + ことがあります表示至少有过一次某种经历；ことがありません表示从来没有过。",
+    "pattern": [
+     "V-た + ことがあります",
+     "V-た + ことがありません"
+    ],
+    "body": [
+     "用简体过去式た形，再加ことがあります，相当于汉语的“……过”：登ったことがあります，“我爬过”。疑问句食べたことがありますか是问“你吃过……吗？”。否定ことがありません常和一度も连用，意思是“从来没有……过”。",
+     "这个句型讲的是人生经历，而不是某个有具体时间的事件。它不能和昨日这样的具体时间连用；那种情况要用简单的敬体过去式ました。",
+     "对比例句昨日、映画を見ました是带具体时间的简单过去。常见错误是用辞书形，如見ることがあります；那表示“有时会做”，是另一个句型。表示经历一定要用た形。"
+    ],
+    "examples": [
+     {
+      "id": "n5-takotogaaru-1",
+      "text": "私は富士山に登ったことがあります。",
+      "reading": "わたしはふじさんにのぼったことがあります。",
+      "translation": "我爬过富士山。",
+      "focus": "登った",
+      "distractors": [
+       "登って",
+       "登り",
+       "登るた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-2",
+      "text": "すしを食べたことがありますか。",
+      "reading": "すしをたべたことがありますか。",
+      "translation": "你吃过寿司吗？",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "できます",
+       "します"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-3",
+      "text": "私は一度も海外へ行ったことがありません。",
+      "reading": "わたしはいちどもかいがいへいったことがありません。",
+      "translation": "我一次也没出过国。",
+      "focus": "ありません",
+      "distractors": [
+       "あります",
+       "いません",
+       "しません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-4",
+      "text": "日本の歌を歌ったことがあります。",
+      "reading": "にほんのうたをうたったことがあります。",
+      "translation": "我唱过日本歌。",
+      "focus": "歌った",
+      "distractors": [
+       "歌って",
+       "歌いた",
+       "歌うた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-5",
+      "text": "馬に乗ったことがあります。",
+      "reading": "うまにのったことがあります。",
+      "translation": "我骑过马。",
+      "focus": "ことが",
+      "distractors": [
+       "ことを",
+       "ことに",
+       "ものを"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-6",
+      "text": "昨日、映画を見ました。",
+      "reading": "きのう、えいがをみました。",
+      "translation": "昨天我看了一部电影。",
+      "focus": "見ました",
+      "distractors": [
+       "見たことがあります",
+       "見ます",
+       "見るました"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "たり〜たりする (listing actions)",
+   "lesson": {
+    "id": "n5-tari",
+    "level": "n5",
+    "title": "たり〜たりする：做做这个，做做那个",
+    "summary": "V-たり、V-たりします列举几个有代表性的动作，没有固定顺序；句末用する，由它表示时态。",
+    "pattern": [
+     "V1-たり、V2-たり + します / しました",
+     "V-たり + します（只举一个例子）"
+    ],
+    "body": [
+     "先变成简体过去式た形，再加り：読んだり、見たり、泳いだり、行ったり。把几个动作并列，最后用します、しました或する的其他形式结束：本を読んだり、映画を見たりします。这些动作只是举例，暗示还有别的事情，顺序也无关紧要，有点像汉语“看看书、看看电影什么的”。",
+     "只用一个たり也很常见：買い物に行ったりします意思是“会去买买东西什么的”。句末的する不能省略，否则句子就没说完。",
+     "对比例句用的是て形：朝ご飯を食べて、学校へ行きました。て形按发生的先后排列动作；たり只是挑出几个例子，不讲顺序。常见错误是用ます词干构成たり，如読みたり；たり一定由た形构成。"
+    ],
+    "examples": [
+     {
+      "id": "n5-tari-1",
+      "text": "週末は掃除をしたり、洗濯をしたりします。",
+      "reading": "しゅうまつはそうじをしたり、せんたくをしたりします。",
+      "translation": "周末我会打扫打扫卫生、洗洗衣服什么的。",
+      "focus": "したりします",
+      "distractors": [
+       "したります",
+       "するたりします",
+       "したりいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-2",
+      "text": "休みの日は本を読んだり、映画を見たりします。",
+      "reading": "やすみのひはほんをよんだり、えいがをみたりします。",
+      "translation": "休息日我会看看书、看看电影什么的。",
+      "focus": "読んだり",
+      "distractors": [
+       "読みたり",
+       "読んたり",
+       "読むたり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-3",
+      "text": "昨日は友だちと歌ったり、おどったりしました。",
+      "reading": "きのうはともだちとうたったり、おどったりしました。",
+      "translation": "昨天我和朋友唱唱歌、跳跳舞。",
+      "focus": "おどったり",
+      "distractors": [
+       "おどりたり",
+       "おどいたり",
+       "おどるたり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-4",
+      "text": "夏休みに海で泳いだり、山に登ったりしたいです。",
+      "reading": "なつやすみにうみでおよいだり、やまにのぼったりしたいです。",
+      "translation": "暑假我想去海里游游泳、爬爬山什么的。",
+      "focus": "泳いだり",
+      "distractors": [
+       "泳ぎたり",
+       "泳いたり",
+       "泳ったり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-5",
+      "text": "日曜日は買い物に行ったりします。",
+      "reading": "にちようびはかいものにいったりします。",
+      "translation": "星期天我会去买买东西什么的。",
+      "focus": "たり",
+      "distractors": [
+       "たら",
+       "て",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tari-6",
+      "text": "朝ご飯を食べて、学校へ行きました。",
+      "reading": "あさごはんをたべて、がっこうへいきました。",
+      "translation": "我吃了早饭，然后去了学校。",
+      "focus": "食べて",
+      "distractors": [
+       "食べたり",
+       "食べって",
+       "食べるて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "たり"
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "Counters: つ, 人, 枚, 本, 冊, 回",
+   "lesson": {
+    "id": "n5-counters",
+    "level": "n5",
+    "title": "助数词：つ、人、枚、本、冊、回",
+    "summary": "日语计数时用“数字 + 助数词”，助数词随所数的事物而变：つ用于一般事物，人用于人，枚用于扁平的东西，本用于细长的东西，冊用于书本，回用于次数。",
+    "pattern": [
+     "N を + 数字 + 助数词 + V",
+     "数字 + 助数词 + です"
+    ],
+    "body": [
+     "日语的助数词相当于汉语的量词，但通常不像汉语那样放在名词前面（“三个苹果”），而且很多助数词的读音会随数字变化。つ用于一般事物，配合日语固有的数词，只数到十：ひとつ、ふたつ、みっつ。人用于数人，有特殊读法：一人 ひとり，二人 ふたり，四个人则读よにん。枚用于邮票、票、衬衫等扁平的东西；本用于瓶子、笔、伞等细长的东西，有いっぽん、さんぼん这样的音变；冊用于书和本子；回用于次数。",
+     "数字和助数词通常放在名词及其助词之后，紧挨着动词：切手を五枚買いました。和です连用时，助数词部分作谓语：家族は四人です。",
+     "对比例句中的人是普通名词：あの人，“那个人”，读作ひと。只有在数字后面，人才是助数词，读作にん或り。常见错误是用错助数词，比如数书时用本；汉语说“一本书”，日语的本却用于细长的东西，书要用冊。"
+    ],
+    "examples": [
+     {
+      "id": "n5-counters-1",
+      "text": "りんごを三つください。",
+      "reading": "りんごをみっつください。",
+      "translation": "请给我三个苹果。",
+      "focus": "三つ",
+      "distractors": [
+       "三本",
+       "三枚",
+       "三人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-2",
+      "text": "私の家族は四人です。",
+      "reading": "わたしのかぞくはよにんです。",
+      "translation": "我家有四口人。",
+      "focus": "四人",
+      "distractors": [
+       "四つ",
+       "四枚",
+       "四冊"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-3",
+      "text": "切手を五枚買いました。",
+      "reading": "きってをごまいかいました。",
+      "translation": "我买了五张邮票。",
+      "focus": "枚",
+      "distractors": [
+       "本",
+       "冊",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-4",
+      "text": "ビールを三本お願いします。",
+      "reading": "ビールをさんぼんおねがいします。",
+      "translation": "请来三瓶啤酒。",
+      "focus": "本",
+      "distractors": [
+       "枚",
+       "冊",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-5",
+      "text": "毎月、本を三冊読みます。",
+      "reading": "まいつき、ほんをさんさつよみます。",
+      "translation": "我每个月看三本书。",
+      "focus": "冊",
+      "distractors": [
+       "本",
+       "枚",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-6",
+      "text": "この映画は二回見ました。",
+      "reading": "このえいがはにかいみました。",
+      "translation": "这部电影我看了两遍。",
+      "focus": "回",
+      "distractors": [
+       "枚",
+       "本",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-7",
+      "text": "子どもが二人います。",
+      "reading": "こどもがふたりいます。",
+      "translation": "我有两个孩子。",
+      "focus": "二人",
+      "distractors": [
+       "二つ",
+       "二枚",
+       "二本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-8",
+      "text": "あの人は先生です。",
+      "reading": "あのひとはせんせいです。",
+      "translation": "那个人是老师。",
+      "focus": "人",
+      "distractors": [
+       "つ",
+       "枚",
+       "冊"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "から (because)",
+   "lesson": {
+    "id": "n5-kara-because",
+    "level": "n5",
+    "title": "から：因为……所以……",
+    "summary": "以から结尾的分句表示后面分句的原因：原因から、结果。",
+    "pattern": [
+     "原因（ます / です 或简体）+ から、结果",
+     "N / な-A + だから、结果"
+    ],
+    "body": [
+     "から放在表示原因的分句末尾，后面接结果：雨ですから、タクシーで行きます。汉语用“因为……所以……”前后呼应，日语只在原因分句末尾加一个から。在敬体中，原因分句常以です或ます结尾再接から：忙しいですから、痛いですから。在简体中，い形容词和动词直接接から，名词和な形容词则接だから：静かだから。",
+     "から说明原因时清楚而直接，常用在请求或建议前面：寒いですから、窓を閉めてください。",
+     "对比例句中的から接在名词后，和まで搭配：東京から大阪まで，“从东京到大阪”。只接在名词后的から表示“从”；接在分句后则表示“因为”。常见错误是在い形容词后加だ，如寒いだから，或在から前加な，如静かなから；正确的说法是寒いから和静かだから。"
+    ],
+    "examples": [
+     {
+      "id": "n5-kara-because-1",
+      "text": "雨ですから、タクシーで行きます。",
+      "reading": "あめですから、タクシーでいきます。",
+      "translation": "下雨了，所以我打车去。",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "ほど",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-2",
+      "text": "今日は忙しいですから、行きません。",
+      "reading": "きょうはいそがしいですから、いきません。",
+      "translation": "今天很忙，所以我不去了。",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "を",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-3",
+      "text": "頭が痛いですから、薬を飲みます。",
+      "reading": "あたまがいたいですから、くすりをのみます。",
+      "translation": "我头疼，所以要吃点药。",
+      "focus": "から",
+      "distractors": [
+       "に",
+       "でも",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-4",
+      "text": "寒いですから、窓を閉めてください。",
+      "reading": "さむいですから、まどをしめてください。",
+      "translation": "天冷，所以请把窗户关上。",
+      "focus": "ですから",
+      "distractors": [
+       "だから",
+       "でから",
+       "くから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-5",
+      "text": "この町は静かだから、好きです。",
+      "reading": "このまちはしずかだから、すきです。",
+      "translation": "这个小镇很安静，所以我很喜欢。",
+      "focus": "だから",
+      "distractors": [
+       "なから",
+       "でから",
+       "いから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-6",
+      "text": "東京から大阪まで新幹線で行きます。",
+      "reading": "とうきょうからおおさかまでしんかんせんでいきます。",
+      "translation": "我坐新干线从东京去大阪。",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "に",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "から"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "が and けど (but)",
+   "lesson": {
+    "id": "n5-ga-kedo",
+    "level": "n5",
+    "title": "が和けど：但是",
+    "summary": "分句末尾的が或けど表示“但是”；が中性而礼貌，けど较柔和，多用于口语。",
+    "pattern": [
+     "分句 + が、分句",
+     "分句 + けど、分句",
+     "N / な-A + だけど（简体）"
+    ],
+    "body": [
+     "在第一个分句后加が或けど，再接一个语义上形成转折的分句：高いですが、便利です；難しいけど、おもしろいです。两者都可以接在敬体或简体后面。在简体中，名词和な形容词要接だけど：好きだけど。",
+     "が还可以在请求或提问前作开场白，使语气缓和：すみませんが、ちょっと手伝ってください。这里的が并没有“但是”的意思，只是礼貌地引出下文，有点像汉语的“不好意思，……”。",
+     "对比例句中的が是表示主语的助词：庭に鳥がいます。接在名词后的が表示主语；接在分句后则表示“但是”。常见错误是在名词或な形容词后漏掉だ，如好きけど；要说好きだけど或好きですけど。"
+    ],
+    "examples": [
+     {
+      "id": "n5-ga-kedo-1",
+      "text": "このかばんは高いですが、とても便利です。",
+      "reading": "このかばんはたかいですが、とてもべんりです。",
+      "translation": "这个包很贵，但是非常好用。",
+      "focus": "が",
+      "distractors": [
+       "まで",
+       "を",
+       "と"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-2",
+      "text": "日本語は難しいけど、おもしろいです。",
+      "reading": "にほんごはむずかしいけど、おもしろいです。",
+      "translation": "日语很难，但是很有意思。",
+      "focus": "けど",
+      "distractors": [
+       "まで",
+       "より",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-3",
+      "text": "行きたいですが、時間がありません。",
+      "reading": "いきたいですが、じかんがありません。",
+      "translation": "我想去，但是没有时间。",
+      "focus": "ですが",
+      "distractors": [
+       "ですから",
+       "ですを",
+       "ですまで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-4",
+      "text": "すみませんが、ちょっと手伝ってください。",
+      "reading": "すみませんが、ちょっとてつだってください。",
+      "translation": "不好意思，请帮我一下。",
+      "focus": "が",
+      "distractors": [
+       "から",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-5",
+      "text": "肉は好きだけど、魚は好きじゃないです。",
+      "reading": "にくはすきだけど、さかなはすきじゃないです。",
+      "translation": "我喜欢吃肉，但不喜欢吃鱼。",
+      "focus": "だけど",
+      "distractors": [
+       "なけど",
+       "けど",
+       "だから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-6",
+      "text": "庭に鳥がいます。",
+      "reading": "にわにとりがいます。",
+      "translation": "院子里有一只鸟。",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "で",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "が",
+     "けど"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "より and のほうが (comparison of two)",
+   "lesson": {
+    "id": "n5-yori-nohouga",
+    "level": "n5",
+    "title": "より和のほうが：两者比较",
+    "summary": "A は B より + 形容词表示A比B更……；A のほうが标出两者中程度更高的一方；どちら用来问两者中的哪一个。",
+    "pattern": [
+     "A は B より 形容词 です",
+     "A のほうが B より 形容词 です",
+     "A と B と、どちらが〜ですか"
+    ],
+    "body": [
+     "より相当于汉语的“比”，但位置不同：汉语说“东京比大阪大”，“比”放在比较对象前面；日语的より放在比较对象后面：東京は大阪より大きいです。日语形容词本身没有比较级，由より来表达比较。のほうが标出“更……”的一方：電車のほうがバスより速いです。两部分的顺序可以互换：バスより電車のほうが速いです同样自然。",
+     "询问两者中哪一个时，用A と B と、どちらが〜ですか，回答用A のほうが〜です。どちら只用于两者之间；三者或以上的情况见いちばん。",
+     "对比例句用的是ほど加否定：私ほど背が高くないです，“没有我高”。ほど必须和否定谓语搭配，而より用于肯定谓语。常见错误是在より后面加が，如より が；より不接が（可以说よりも），が要放在のほう后面。"
+    ],
+    "examples": [
+     {
+      "id": "n5-yori-nohouga-1",
+      "text": "東京は大阪より大きいです。",
+      "reading": "とうきょうはおおさかよりおおきいです。",
+      "translation": "东京比大阪大。",
+      "focus": "より",
+      "distractors": [
+       "から",
+       "ほう",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-2",
+      "text": "電車のほうがバスより速いです。",
+      "reading": "でんしゃのほうがバスよりはやいです。",
+      "translation": "电车比公交车快。",
+      "focus": "のほうが",
+      "distractors": [
+       "のほうを",
+       "よりが",
+       "のほうに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-yori-nohouga-3",
+      "text": "肉と魚と、どちらが好きですか。",
+      "reading": "にくとさかなと、どちらがすきですか。",
+      "translation": "肉和鱼，你更喜欢哪个？",
+      "focus": "どちら",
+      "distractors": [
+       "誰",
+       "どこ",
+       "いつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-yori-nohouga-4",
+      "text": "魚のほうが好きです。",
+      "reading": "さかなのほうがすきです。",
+      "translation": "我更喜欢鱼。",
+      "focus": "ほう",
+      "distractors": [
+       "より",
+       "ため",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-5",
+      "text": "今日は昨日より寒いです。",
+      "reading": "きょうはきのうよりさむいです。",
+      "translation": "今天比昨天冷。",
+      "focus": "より",
+      "distractors": [
+       "ほど",
+       "と",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-6",
+      "text": "弟は私ほど背が高くないです。",
+      "reading": "おとうとはわたしほどせがたかくないです。",
+      "translation": "我弟弟没有我高。",
+      "focus": "ほど",
+      "distractors": [
+       "のほう",
+       "から",
+       "まで"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "より"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "いちばん and の中で (the most)",
+   "lesson": {
+    "id": "n5-ichiban",
+    "level": "n5",
+    "title": "いちばん和の中で：……中最……",
+    "summary": "いちばん放在形容词或动词前，表示“最”；比较的范围用の中で或で表示。",
+    "pattern": [
+     "N の中で A がいちばん 形容词 です",
+     "地点 で いちばん 形容词 N",
+     "N の中で 何 / 誰 / どこ がいちばん〜ですか"
+    ],
+    "body": [
+     "いちばん本义是“第一”，用作“最”：いちばん高い，“最高”；いちばん好き，“最喜欢”。范围放在前面：一组事物或人用の中で（家族の中で、季節の中で），地点或团体名称用で（日本で、クラスで）。",
+     "提问时要用和范围相符的疑问词：事物用何，人用誰，地点用どこ，时间用いつ。どちら只用于两者择一，所以果物の中で何がいちばん好きですか要用何。",
+     "对比例句用より比较两者：姉は私より料理が上手です。より比较两者；いちばん是从三个或以上之中挑出一个。常见错误是对三个或以上的范围用どちら；应该用何、誰或どこ。"
+    ],
+    "examples": [
+     {
+      "id": "n5-ichiban-1",
+      "text": "家族の中で父がいちばん早く起きます。",
+      "reading": "かぞくのなかでちちがいちばんはやくおきます。",
+      "translation": "我们家爸爸起得最早。",
+      "focus": "いちばん",
+      "distractors": [
+       "まで",
+       "ほう",
+       "もっと"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-2",
+      "text": "果物の中で何がいちばん好きですか。",
+      "reading": "くだもののなかでなにがいちばんすきですか。",
+      "translation": "水果里你最喜欢什么？",
+      "focus": "何",
+      "distractors": [
+       "どちら",
+       "誰",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-3",
+      "text": "日本でいちばん高い山は富士山です。",
+      "reading": "にほんでいちばんたかいやまはふじさんです。",
+      "translation": "日本最高的山是富士山。",
+      "focus": "日本で",
+      "distractors": [
+       "日本を",
+       "日本が",
+       "日本へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-4",
+      "text": "季節の中で秋がいちばん好きです。",
+      "reading": "きせつのなかであきがいちばんすきです。",
+      "translation": "四个季节里我最喜欢秋天。",
+      "focus": "の中で",
+      "distractors": [
+       "の中に",
+       "の中を",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-5",
+      "text": "三人の中で誰がいちばん若いですか。",
+      "reading": "さんにんのなかでだれがいちばんわかいですか。",
+      "translation": "三个人里谁最年轻？",
+      "focus": "いちばん",
+      "distractors": [
+       "もっと",
+       "ほど",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-6",
+      "text": "姉は私より料理が上手です。",
+      "reading": "あねはわたしよりりょうりがじょうずです。",
+      "translation": "我姐姐做饭比我拿手。",
+      "focus": "より",
+      "distractors": [
+       "いちばん",
+       "まで",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "もう and まだ (already, yet, still)",
+   "lesson": {
+    "id": "n5-mou-mada",
+    "level": "n5",
+    "title": "もう和まだ：已经、还没、还",
+    "summary": "もう表示“已经”，和否定连用表示“不再”；まだ表示“还”，和ていません连用表示“还没”。",
+    "pattern": [
+     "もう + V-ました",
+     "まだ + V-ていません",
+     "まだ + V-ています / です"
+    ],
+    "body": [
+     "もう和过去式动词连用表示“已经”：もう食べましたか，“你吃过了吗？”。和否定连用表示“已经不……了”“没有了”。まだ和肯定连用表示“还”：まだ寝ています。まだ和否定连用表示“还没”，动词要用ていません：まだ食べていません。简短的回答是いいえ、まだです。",
+     "两者常以问答的形式出现：问もう〜ましたか，答はい、もう〜ました或いいえ、まだ〜ていません。",
+     "对比例句用的是敬体过去否定ませんでした，指已经过去的某个时间：昨日は朝ご飯を食べませんでした。ませんでした表示那时没有发生；まだ〜ていません表示还没发生，但之后还可能发生。汉语“没吃”和“还没吃”都用“没”，日语却要区分这两种形式。常见错误是用まだ食べませんでした回答もう的问题；表示“还没”要说まだ食べていません。"
+    ],
+    "examples": [
+     {
+      "id": "n5-mou-mada-1",
+      "text": "もう昼ご飯を食べましたか。",
+      "reading": "もうひるごはんをたべましたか。",
+      "translation": "你吃过午饭了吗？",
+      "focus": "もう",
+      "distractors": [
+       "まだ",
+       "あまり",
+       "ぜんぜん"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-2",
+      "text": "いいえ、まだ食べていません。",
+      "reading": "いいえ、まだたべていません。",
+      "translation": "不，我还没吃。",
+      "focus": "ていません",
+      "distractors": [
+       "ました",
+       "てありません",
+       "ていです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mou-mada-3",
+      "text": "宿題はもう終わりました。",
+      "reading": "しゅくだいはもうおわりました。",
+      "translation": "作业已经做完了。",
+      "focus": "もう",
+      "distractors": [
+       "まだ",
+       "あまり",
+       "いちばん"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-4",
+      "text": "父はまだ寝ています。",
+      "reading": "ちちはまだねています。",
+      "translation": "我爸爸还在睡觉。",
+      "focus": "まだ",
+      "distractors": [
+       "あまり",
+       "とても",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-5",
+      "text": "いいえ、まだです。",
+      "reading": "いいえ、まだです。",
+      "translation": "不，还没有。",
+      "focus": "まだ",
+      "distractors": [
+       "もう",
+       "とても",
+       "いつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mou-mada-6",
+      "text": "昨日は朝ご飯を食べませんでした。",
+      "reading": "きのうはあさごはんをたべませんでした。",
+      "translation": "昨天我没吃早饭。",
+      "focus": "ませんでした",
+      "distractors": [
+       "ません",
+       "ないでした",
+       "ませんだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "もう",
+     "まだ"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "ね and よ (sentence-final particles)",
+   "lesson": {
+    "id": "n5-ne-yo",
+    "level": "n5",
+    "title": "ね和よ：寻求共鸣与告知新信息",
+    "summary": "句末的ね用于双方都知道的事，寻求对方认同；よ用于告诉对方他可能不知道的事。",
+    "pattern": [
+     "句子 + ね",
+     "句子 + よ"
+    ],
+    "body": [
+     "ね相当于汉语的“……啊”“……吧，是不是”：今日は暑いですね，“今天真热啊”。说话人预期对方也有同感。谈论天气、食物、共同经历等闲聊中很常用。",
+     "よ用来提供新信息或温和地提醒，相当于“……哦”“告诉你”：この映画はとてもおもしろいですよ；あ、電車が来ましたよ。よ用多了会显得强加于人，所以只在对方确实需要这个信息时才用。",
+     "对比例句用的是疑问助词か：その本はおもしろいですか。か是询问信息，ね是寻求认同，よ是提供信息。常见错误是对方也能清楚看到或感受到的事实用よ，比如两人正一起经历的天气；这时应该用ね。"
+    ],
+    "examples": [
+     {
+      "id": "n5-ne-yo-1",
+      "text": "今日は暑いですね。",
+      "reading": "きょうはあついですね。",
+      "translation": "今天好热啊。",
+      "focus": "ね",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-2",
+      "text": "この映画はとてもおもしろいですよ。",
+      "reading": "このえいがはとてもおもしろいですよ。",
+      "translation": "这部电影非常有意思哦。",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "は"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-3",
+      "text": "あ、電車が来ましたよ。",
+      "reading": "あ、でんしゃがきましたよ。",
+      "translation": "啊，电车来了！",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-4",
+      "text": "いい天気ですね。",
+      "reading": "いいてんきですね。",
+      "translation": "天气真好啊。",
+      "focus": "ね",
+      "distractors": [
+       "ねよ",
+       "へ",
+       "は"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-5",
+      "text": "明日のテストは九時からですよ。",
+      "reading": "あしたのテストはくじからですよ。",
+      "translation": "明天的考试九点开始哦。",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-6",
+      "text": "その本はおもしろいですか。",
+      "reading": "そのほんはおもしろいですか。",
+      "translation": "那本书有意思吗？",
+      "focus": "か",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ね",
+     "よ"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "Time: 時, 分, 曜日, and when に is used",
+   "lesson": {
+    "id": "n5-time",
+    "level": "n5",
+    "title": "时间的说法：時、分、曜日和助词に",
+    "summary": "钟点用時和分表示（半表示“半”），星期几以曜日结尾；固定的时间点后面加に，而明日、昨日这类词不加に。",
+    "pattern": [
+     "数字 + 時 + 数字 + 分 / 半",
+     "〜曜日",
+     "固定时间 + に + V；昨日 / 明日 / 毎朝 + V（不加に）"
+    ],
+    "body": [
+     "钟点是“数字 + 時”，相当于汉语的“点”：三時 さんじ，七時 しちじ，九時 くじ，四点读よじ。分钟是“数字 + 分”，读ふん或ぷん：十五分 じゅうごふん，十分 じゅっぷん。半表示“……点半”。星期是月曜日（星期一）到日曜日（星期日），问星期几用何曜日。",
+     "钟点、星期几或日期表示事情发生的时间时，要加に：七時に起きます、土曜日に買い物に行きます。今日、明日、昨日、来週这类以现在为基准的词，以及毎朝这样的词，不加に：昨日、友だちが来ました。汉语的时间词一般直接放在动词前，不必加介词，日语则要区分加不加に。",
+     "对比例句用から和まで表示时间段：十二時から一時まで。に表示一个时间点；から和まで表示一段时间的起点和终点。常见错误是在相对时间词后加に，如昨日に；这里不加に。"
+    ],
+    "examples": [
+     {
+      "id": "n5-time-1",
+      "text": "毎朝七時に起きます。",
+      "reading": "まいあさしちじにおきます。",
+      "translation": "我每天早上七点起床。",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-2",
+      "text": "今、三時十分です。",
+      "reading": "いま、さんじじゅっぷんです。",
+      "translation": "现在三点十分。",
+      "focus": "分",
+      "distractors": [
+       "時",
+       "日",
+       "回"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-3",
+      "text": "映画は二時半からです。",
+      "reading": "えいがはにじはんからです。",
+      "translation": "电影两点半开始。",
+      "focus": "半",
+      "distractors": [
+       "分",
+       "回",
+       "枚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-4",
+      "text": "土曜日に買い物に行きます。",
+      "reading": "どようびにかいものにいきます。",
+      "translation": "我星期六去买东西。",
+      "focus": "土曜日に",
+      "distractors": [
+       "土曜日で",
+       "土曜日を",
+       "土曜日が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-5",
+      "text": "昨日、友だちが来ました。",
+      "reading": "きのう、ともだちがきました。",
+      "translation": "昨天朋友来我家了。",
+      "focus": "昨日",
+      "distractors": [
+       "昨日に",
+       "昨日を",
+       "昨日で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-6",
+      "text": "今日は水曜日です。",
+      "reading": "きょうはすいようびです。",
+      "translation": "今天星期三。",
+      "focus": "曜日",
+      "distractors": [
+       "時",
+       "回",
+       "枚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-7",
+      "text": "昼休みは十二時から一時までです。",
+      "reading": "ひるやすみはじゅうにじからいちじまでです。",
+      "translation": "午休时间是十二点到一点。",
+      "focus": "まで",
+      "distractors": [
+       "に",
+       "で",
+       "を"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "くなる / になる (becoming)",
+   "lesson": {
+    "id": "n5-naru",
+    "level": "n5",
+    "title": "くなる和になる：变得……、成为……",
+    "summary": "なる表示“变成”：い形容词把い换成く再接なる，な形容词和名词加に。",
+    "pattern": [
+     "A(い) → 〜く + なります",
+     "A(な) / N + に + なります"
+    ],
+    "body": [
+     "い形容词去掉い加く：寒い → 寒くなりました，“天冷了”。な形容词或名词加に：きれいになりました、医者になりました、春になりました。过去式なりました常用来描述已经发生且仍然持续的变化，很像汉语句末的“了”。",
+     "なる常和たい连用表示目标：上手になりたいです，“我想变得熟练”。いい是不规则的，变为よくなる。",
+     "对比例句用的是する，表示“使……变成”：音を小さくしてください，“请把声音调小”。なる是自然发生的变化；する是有人造成的变化，其宾语用を。常见错误是把きれい当成い形容词，如きれいくなる；它是な形容词，要说きれいになる。"
+    ],
+    "examples": [
+     {
+      "id": "n5-naru-1",
+      "text": "春になりました。",
+      "reading": "はるになりました。",
+      "translation": "春天来了。",
+      "focus": "に",
+      "distractors": [
+       "が",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-2",
+      "text": "最近、寒くなりました。",
+      "reading": "さいきん、さむくなりました。",
+      "translation": "最近天冷了。",
+      "focus": "寒く",
+      "distractors": [
+       "寒い",
+       "寒いに",
+       "寒に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-3",
+      "text": "弟は医者になりました。",
+      "reading": "おとうとはいしゃになりました。",
+      "translation": "我弟弟当上了医生。",
+      "focus": "になりました",
+      "distractors": [
+       "くなりました",
+       "がなりました",
+       "をなりました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-4",
+      "text": "部屋がきれいになりました。",
+      "reading": "へやがきれいになりました。",
+      "translation": "房间变干净了。",
+      "focus": "きれいに",
+      "distractors": [
+       "きれく",
+       "きれいく",
+       "きれいな"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-5",
+      "text": "日本語が上手になりたいです。",
+      "reading": "にほんごがじょうずになりたいです。",
+      "translation": "我想把日语学好。",
+      "focus": "上手に",
+      "distractors": [
+       "上手な",
+       "上手で",
+       "上手が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-6",
+      "text": "音を小さくしてください。",
+      "reading": "おとをちいさくしてください。",
+      "translation": "请把声音调小一点。",
+      "focus": "して",
+      "distractors": [
+       "なって",
+       "あって",
+       "いて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "前に and てから / たあとで (before and after)",
+   "lesson": {
+    "id": "n5-mae-ato",
+    "level": "n5",
+    "title": "前に、てから和たあとで：之前与之后",
+    "summary": "V-辞书形 + 前に表示“做……之前”；V-て + から和V-た + あとで表示“做……之后”；接名词时说N の前に和N のあとで。",
+    "pattern": [
+     "V-辞书形 / N の + 前に",
+     "V-て + から",
+     "V-た / N の + あとで"
+    ],
+    "body": [
+     "前に前面一律用辞书形，即使句子说的是过去的事：寝る前に歯をみがきます。接名词时加の：ご飯の前に。てから连接两个动作，强调前一个动作完成之后才开始后一个：宿題をしてから、テレビを見ます。あとで接在た形或N の后面：映画を見たあとで、仕事のあとで。汉语“睡觉前”“看完后”里的动词不变形，日语则“之前”用辞书形，“之后”用て形或た形。",
+     "てから和たあとで意思相近；てから强调先做完前一个动作，常把它当作后一个动作的准备步骤；あとで只是表示一件事发生在另一件事之后。",
+     "对比例句中的前に表示地点：家の前に公園があります，“我家前面有个公园”。和地点名词以及ある、いる一起用时，前表示“在……前面”。常见错误是在前に前用た形，如寝た前に，或在あとで前用辞书形，如見るあとで；正确的是寝る前に和見たあとで。"
+    ],
+    "examples": [
+     {
+      "id": "n5-mae-ato-1",
+      "text": "寝る前に歯をみがきます。",
+      "reading": "ねるまえにはをみがきます。",
+      "translation": "我睡觉前刷牙。",
+      "focus": "寝る",
+      "distractors": [
+       "寝た",
+       "寝て",
+       "寝たり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-2",
+      "text": "ご飯の前に手を洗いましょう。",
+      "reading": "ごはんのまえにてをあらいましょう。",
+      "translation": "吃饭前先洗手吧。",
+      "focus": "の前に",
+      "distractors": [
+       "に前に",
+       "が前に",
+       "で前に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-3",
+      "text": "宿題をしてから、テレビを見ます。",
+      "reading": "しゅくだいをしてから、テレビをみます。",
+      "translation": "我做完作业再看电视。",
+      "focus": "してから",
+      "distractors": [
+       "するてから",
+       "したてから",
+       "しまから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-4",
+      "text": "授業が終わってから、友だちと話しました。",
+      "reading": "じゅぎょうがおわってから、ともだちとはなしました。",
+      "translation": "下课以后，我和朋友聊了天。",
+      "focus": "終わって",
+      "distractors": [
+       "終わりて",
+       "終わて",
+       "終わいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-5",
+      "text": "映画を見たあとで、ご飯を食べました。",
+      "reading": "えいがをみたあとで、ごはんをたべました。",
+      "translation": "看完电影以后，我们吃了饭。",
+      "focus": "見た",
+      "distractors": [
+       "見る",
+       "見て",
+       "見ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-6",
+      "text": "仕事のあとで、ジムに行きます。",
+      "reading": "しごとのあとで、ジムにいきます。",
+      "translation": "下班后我去健身房。",
+      "focus": "のあとで",
+      "distractors": [
+       "のまえで",
+       "にあとで",
+       "があとで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-7",
+      "text": "家の前に公園があります。",
+      "reading": "いえのまえにこうえんがあります。",
+      "translation": "我家前面有个公园。",
+      "focus": "前に",
+      "distractors": [
+       "前で",
+       "前を",
+       "前へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

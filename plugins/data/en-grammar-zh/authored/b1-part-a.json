@@ -1,0 +1,1502 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "现在完成进行时：I have been waiting for an hour",
+      "lesson": {
+        "id": "b1-perfect-continuous",
+        "level": "b1",
+        "title": "现在完成进行时：I have been waiting",
+        "summary": "have/has been + -ing 表示从过去开始、一直持续到现在的动作，或刚刚结束、还留下痕迹的动作。汉语说“我等了一个小时了”，动词不变；英语要用这个时态，常和 for、since、How long...? 连用。",
+        "pattern": [
+          "have/has + been + 动词-ing：I've been waiting, she's been working",
+          "for + 时长（for an hour），since + 时间点（since ten o'clock）；How long have you been...?",
+          "完成了多少：I've written ten emails；持续多久：I've been writing emails all morning"
+        ],
+        "body": [
+          "现在完成进行时（present perfect continuous）由 have 或 has 加 been，再加动词的 -ing 形式构成：I have been waiting，缩写为 I've been waiting（我一直在等）；she has been working，缩写为 she's been working（她一直在工作）。它表示一个动作从过去开始，一直持续到现在。汉语用“一直”“已经……了”来表达，比如“我从十点就一直在等”“我等了一个小时了”，动词本身不变；英语却必须靠动词形式来表达，而且要用完成时。所以 I'm waiting since ten o'clock 或 I wait since ten o'clock 都是错的，正确的是 I've been waiting since ten o'clock。只要一段时间延续到现在，英语就要用完成时。",
+          "汉语用“住了两年了”说时长，用“从十点起”说起点；英语也要分开，用 for 和 since 两个词。for 后面接一段时间（时长）：for twenty minutes，for two years，for ages（很久很久）。since 后面接动作开始的时间点：since ten o'clock，since 2019，since Monday，since I was a child。所以“我们在布里斯托尔住了两年了”是 We've been living in Bristol for two years，不是 since two years，也不是 from two years。对应的问句是 How long...?（多久）：How long have you been learning English?（你学英语多久了？）。不要因为汉语动词不变，就说成 How long do you learn English?。",
+          "这个形式也可以用于刚刚结束、但结果还看得到或感觉得到的动作：I'm hot. I've been running.（我好热，我刚才一直在跑步。），My hands are dirty because I've been working in the garden（我的手很脏，因为我一直在花园里干活）。这里强调的是动作本身，而不是完成的结果。如果你想说完成了多少、做了几次，就用一般的现在完成时：I've written ten emails this morning（我今天上午写了十封邮件），而 I've been writing emails all morning 是“我一上午都在写邮件”。也就是说：有数字或数量，用 have + 过去分词；说持续多久（all morning，for hours），用进行形式。汉语两句都可以用“写了”，英语却要分开。",
+          "状态动词（stative verbs）如 know（认识，知道）、like（喜欢）、belong（属于）、believe（相信）、own（拥有）和 understand（理解）没有进行形式，在这里也一样。要说 I've known Sarah for ten years（我认识萨拉十年了），不能说 I've been knowing Sarah，更不能说 I know Sarah since ten years。"
+        ],
+        "examples": [
+          {
+            "id": "b1-perfect-continuous-1",
+            "text": "I've been waiting for the bus since ten o'clock.",
+            "translation": "我从十点就一直在等公交车。",
+            "focus": "I've been waiting",
+            "distractors": [
+              "I'm waiting",
+              "I wait",
+              "I was waiting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-2",
+            "text": "How long have you been learning English?",
+            "translation": "你学英语多久了？",
+            "focus": "have you been learning",
+            "distractors": [
+              "do you learn",
+              "you have been learning",
+              "have you learning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-3",
+            "text": "We've been living in Bristol for two years.",
+            "translation": "我们在布里斯托尔住了两年了。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "from",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-4",
+            "text": "She's been working at the hospital since 2019.",
+            "translation": "她从 2019 年起就一直在医院工作。",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-5",
+            "text": "It's been raining since lunchtime, so the grass is wet.",
+            "translation": "从中午起一直在下雨，所以草地是湿的。",
+            "focus": "It's been raining",
+            "distractors": [
+              "It's raining",
+              "It rains",
+              "It was raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-6",
+            "text": "I've written ten emails this morning.",
+            "translation": "我今天上午写了十封邮件。",
+            "focus": "written",
+            "distractors": [
+              "been writing",
+              "wrote",
+              "writing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-7",
+            "text": "How many cups of coffee have you drunk today?",
+            "translation": "你今天喝了几杯咖啡？",
+            "focus": "have you drunk",
+            "distractors": [
+              "have you been drinking",
+              "do you drink",
+              "have you drank"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-8",
+            "text": "I've known Sarah for ten years.",
+            "translation": "我认识萨拉十年了。",
+            "focus": "I've known",
+            "distractors": [
+              "I know",
+              "I've been knowing",
+              "I'm knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wait",
+          "since",
+          "for",
+          "how",
+          "long",
+          "rain",
+          "know"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "过去完成时：I had already left",
+      "lesson": {
+        "id": "b1-past-perfect",
+        "level": "b1",
+        "title": "过去完成时：I had already left",
+        "summary": "had + 过去分词（过去完成时）表示某事发生在过去另一个时间点之前：When we arrived, the film had started。如果只是按顺序讲几个动作，用一般过去时就够了。",
+        "pattern": [
+          "had + 过去分词：I had left, she had already eaten, they hadn't seen it",
+          "When we arrived, the film had already started. By the time..., before, after, already",
+          "had been + -ing（能认出即可）：She was tired because she had been working all day."
+        ],
+        "body": [
+          "过去完成时（past perfect）由 had 加过去分词（past participle，即动词的第三种形式）构成：I had left（我已经离开了），she had eaten（她已经吃过了），缩写为 I'd left，she'd eaten；否定是 hadn't，疑问是 Had you...?。had 对所有人称都一样，没有 has 和 have 的区别。当你已经在用过去时讲故事，又要回头说更早发生的事，就用它：When we got to the cinema, the film had already started（我们到电影院的时候，电影已经开始了）。先是电影开始，然后我们才到。汉语用“已经”“早就”来表示先后，动词本身不变；英语里“已经”（already）代替不了时态，必须写出 had：the film had already started，不能只说 the film already started 或 has started。Had you ever been to London before you moved there?（你搬去伦敦之前去过那里吗？）里的“去过”也要用 had been。",
+          "比较：When we got to the cinema, the film started（我们到的时候，电影开始了，也就是正好在那一刻）和 the film had started（电影已经在放了）。常见的搭配词有 already（已经）、by the time（到……的时候）、before（在……之前）和 after（在……之后）：By the time the police arrived, the thieves had escaped（警察赶到的时候，小偷已经逃走了）；I didn't recognise him because he had grown a beard（我没认出他来，因为他留了胡子）。注意 grow 的过去分词是 grown，不是 grew。",
+          "如果你只是按照发生的顺序讲几个动作，就不需要过去完成时，用一般过去时就够了：I got up, had a shower and left the house（我起床，洗了个澡，然后出了门）。过去完成时也不是让事情听起来“更过去”的形式。有的学生觉得事情已经过去很久，或者看到汉语里的“过”，就说 I had gone to Spain last summer；如果没有另一个更晚的过去时间点，就直接说 I went to Spain last summer（我去年夏天去了西班牙）。",
+          "另外还有过去完成进行时（past perfect continuous），即 had been + -ing，表示一个动作一直持续到过去的某个时间点：She was tired because she had been working all day（她很累，因为她工作了一整天）；I had been waiting for an hour when the bus finally came（公交车终于来的时候，我已经等了一个小时了）。这个形式你能认出来、看得懂就可以了。"
+        ],
+        "examples": [
+          {
+            "id": "b1-past-perfect-1",
+            "text": "When we got to the cinema, the film had already started.",
+            "translation": "我们到电影院的时候，电影已经开始了。",
+            "focus": "had",
+            "distractors": [
+              "has",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-2",
+            "text": "I got up, had a shower and left the house.",
+            "translation": "我起床，洗了个澡，然后出了门。",
+            "focus": "left",
+            "distractors": [
+              "had left",
+              "have left",
+              "leave"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-3",
+            "text": "By the time the police arrived, the thieves had escaped.",
+            "translation": "警察赶到的时候，小偷已经逃走了。",
+            "focus": "had escaped",
+            "distractors": [
+              "have escaped",
+              "has escaped",
+              "escape"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-4",
+            "text": "I didn't recognise him because he had grown a beard.",
+            "translation": "我没认出他来，因为他留了胡子。",
+            "focus": "had grown",
+            "distractors": [
+              "had grew",
+              "have grown",
+              "grows"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-5",
+            "text": "I wasn't hungry because I had already eaten.",
+            "translation": "我不饿，因为我已经吃过了。",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eating"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-6",
+            "text": "Had you ever been to London before you moved there?",
+            "translation": "你搬去伦敦之前去过那里吗？",
+            "focus": "Had",
+            "distractors": [
+              "Have",
+              "Did",
+              "Were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-7",
+            "text": "She was tired because she had been working all day.",
+            "translation": "她很累，因为她工作了一整天。",
+            "focus": "had been working",
+            "distractors": [
+              "has been working",
+              "have been working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-8",
+            "text": "I went to Spain last summer.",
+            "translation": "我去年夏天去了西班牙。",
+            "focus": "went",
+            "distractors": [
+              "had gone",
+              "have gone",
+              "had been"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "already",
+          "before",
+          "after",
+          "time",
+          "arrive",
+          "start",
+          "escape"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "will be doing 和 will have done",
+      "lesson": {
+        "id": "b1-future-forms",
+        "level": "b1",
+        "title": "将来进行时和将来完成时：I'll be flying, I'll have finished",
+        "summary": "will be + -ing（将来进行时）表示将来某个时间点正在进行的动作，也用来礼貌地询问别人的计划。will have + 过去分词（将来完成时）表示到将来某个时间点已经完成的事，常和 by 连用。",
+        "pattern": [
+          "will be + 动词-ing：This time tomorrow I'll be flying. Will you be using the car?",
+          "will have + 过去分词：By June I'll have finished my course.",
+          "by + 时间点（最迟到）对比 until + 时间点（一直到）"
+        ],
+        "body": [
+          "将来进行时（future continuous）由 will be 加动词的 -ing 形式构成：I'll be flying（那时我正在飞机上），we'll be having dinner（那时我们正在吃晚饭）。它表示将来某个时间点正在进行的动作：This time tomorrow I'll be lying on a beach（明天这个时候，我正躺在海滩上呢）；Don't phone at eight – we'll be having dinner（八点别打电话，那时我们正在吃晚饭）。汉语用“那时”“正在”“呢”就够了，动词不变；英语则要用 will be + -ing，不能说 I'll lying 或 I'll be lie。它也可以用于较长的一段时间：In ten years' time, we'll be living in the countryside（十年后，我们会住在乡下）。",
+          "将来进行时很常用来礼貌地询问别人的计划：Will you be using the car this evening?（你今晚要用车吗？）这个问法听起来很中性，因为它只是想知道对方本来的安排。而 Will you use the car? 可能听起来像请求或要求。店员和服务员也这样问：Will you be paying by card?（您刷卡吗？）。",
+          "将来完成时（future perfect）由 will have 加过去分词构成：I'll have finished（到时我就完成了）。它表示某件事在将来某个时间点之前、或最迟到那时已经完成：By June I'll have finished my course（到六月我就会学完这门课程了）；The film will have started by the time we get there（等我们到那儿的时候，电影已经开始了）。它几乎总是和 by + 时间点（最迟在……之前）一起用：by Friday，by the end of the year，by the time we get there。注意 will 后面永远是 have，不是 has。",
+          "注意“到”：汉语“到年底”“到六点”都用“到”，英语却分成两个词。by 表示“最迟到……”，说的是事情什么时候完成：I'll have saved enough money by the end of the year（到年底我就会攒够钱了）。until（或 till）表示“一直到……”，说的是动作持续多久：I'll be working until six（我要一直工作到六点）。I'll have saved enough money until the end of the year 是错的。小窍门：能说成“在……之前完成”的，用 by；能说成“一直……到”的，用 until。"
+        ],
+        "examples": [
+          {
+            "id": "b1-future-forms-1",
+            "text": "This time tomorrow I'll be lying on a beach.",
+            "translation": "明天这个时候，我正躺在海滩上呢。",
+            "focus": "I'll be lying",
+            "distractors": [
+              "I lie",
+              "I'll lying",
+              "I'll be lie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-2",
+            "text": "Don't phone at eight – we'll be having dinner.",
+            "translation": "八点别打电话，那时我们正在吃晚饭。",
+            "focus": "be having",
+            "distractors": [
+              "having",
+              "be have",
+              "been having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-3",
+            "text": "Will you be using the car this evening?",
+            "translation": "你今晚要用车吗？",
+            "focus": "Will you be using",
+            "distractors": [
+              "Will you using",
+              "Do you use",
+              "Will you be use"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-4",
+            "text": "By June I'll have finished my course.",
+            "translation": "到六月我就会学完这门课程了。",
+            "focus": "have finished",
+            "distractors": [
+              "has finished",
+              "finished",
+              "have finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-5",
+            "text": "The film will have started by the time we get there.",
+            "translation": "等我们到那儿的时候，电影已经开始了。",
+            "focus": "will have started",
+            "distractors": [
+              "has started",
+              "had started",
+              "will has started"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-6",
+            "text": "I'll have saved enough money by the end of the year.",
+            "translation": "到年底我就会攒够钱了。",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-7",
+            "text": "I'll be working until six, so let's meet at seven.",
+            "translation": "我要工作到六点，所以我们七点见吧。",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-8",
+            "text": "In ten years' time, we'll be living in the countryside.",
+            "translation": "十年后，我们会住在乡下。",
+            "focus": "we'll be living",
+            "distractors": [
+              "we live",
+              "we'll living",
+              "we're living"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tomorrow",
+          "by",
+          "until",
+          "finish",
+          "use"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "第二类条件句：If I had more time, I would...",
+      "lesson": {
+        "id": "b1-second-conditional",
+        "level": "b1",
+        "title": "第二类条件句：If I had more time, I would...",
+        "summary": "if + 一般过去时，主句用 would + 动词原形：用来谈现在不真实或不太可能的情况。If I won the lottery, I'd travel。if 从句里不用 would；给建议时说 If I were you...。",
+        "pattern": [
+          "If + 一般过去时，would + 动词原形：If I had more time, I would learn the piano.",
+          "If I were you, I'd...（如果我是你，我会……）；也可用 could/might 代替 would",
+          "可能发生：If it rains, we'll stay. 不太可能：If I won, I'd buy..."
+        ],
+        "body": [
+          "第二类条件句（second conditional）谈的是现在不真实、或将来不太可能发生的情况。它有两部分：if 从句（如果，要是）用一般过去时，主句用 would（会）加动词原形：If I won the lottery, I'd buy a house by the sea（如果我中了彩票，我会在海边买一栋房子）。I'd 是 I would 的缩写。虽然 if 从句里的动词看起来是过去时（won，had，knew），说的却是现在或将来：If she had more time, she would learn to play the piano（如果她有更多时间，她会学弹钢琴；可实际上她没有）。",
+          "汉语的“如果……就……”里动词不变，“如果我中了彩票”是真有可能还是纯属假设，全靠语境。英语却用动词形式表明“这只是假设”，所以中国学生常犯两种错误：一是 if 从句里不变形，说成 If I win the lottery, I'd buy...；二是在 if 从句里也用 would，说成 If I would have more time。规则很严格：条件句里 would 放在主句，不放在 if 后面；只有在 if you would like（如果你愿意）这样的礼貌说法里才例外。所以是 I'd help you if I knew the answer（如果我知道答案，我就会帮你），不是 if I would know。两部分的顺序可以互换；if 从句在前时，后面通常加逗号。主句里也可以用 could（能）或 might（也许会）代替 would：If we lived nearer, we could visit you more often（如果我们住得近一点，就能常去看你们了）。",
+          "给建议时说 If I were you, I'd...（如果我是你，我会……）：If I were you, I'd take the job（如果我是你，我会接受这份工作）。这里 were 用于所有人称，I、he、she、it 后面也一样；口语里你也会听到 If I was you，但要学 were。怎么在第一类和第二类条件句之间选择？看可能性。If it rains tomorrow, we'll stay at home（如果明天下雨，我们就待在家里）完全可能发生，所以用 if + 一般现在时和 will。If I won the lottery, I'd travel 几乎不会发生，所以用 if + 一般过去时和 would。"
+        ],
+        "examples": [
+          {
+            "id": "b1-second-conditional-1",
+            "text": "If I won the lottery, I'd buy a house by the sea.",
+            "translation": "如果我中了彩票，我会在海边买一栋房子。",
+            "focus": "won",
+            "distractors": [
+              "would win",
+              "win",
+              "will win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-2",
+            "text": "If I were you, I'd take the job.",
+            "translation": "如果我是你，我会接受这份工作。",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "would be",
+              "will be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-3",
+            "text": "If she had more time, she would learn to play the piano.",
+            "translation": "如果她有更多时间，她会学弹钢琴。",
+            "focus": "had",
+            "distractors": [
+              "would have",
+              "has",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-4",
+            "text": "If we lived nearer, we could visit you more often.",
+            "translation": "如果我们住得近一点，就能常去看你们了。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-5",
+            "text": "What would you do if you lost your job?",
+            "translation": "如果你丢了工作，你会怎么办？",
+            "focus": "would you do",
+            "distractors": [
+              "will you do",
+              "do you do",
+              "you would do"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-6",
+            "text": "I'd help you if I knew the answer.",
+            "translation": "如果我知道答案，我就会帮你。",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-7",
+            "text": "They'd be happier if they didn't work so much.",
+            "translation": "要是他们工作得少一点，就会更快乐。",
+            "focus": "didn't work",
+            "distractors": [
+              "wouldn't work",
+              "don't work",
+              "won't work"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-8",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "如果明天下雨，我们就待在家里。",
+            "focus": "we'll stay",
+            "distractors": [
+              "we'd stay",
+              "we stayed",
+              "we would have stayed"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "lottery",
+          "win"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "第三类条件句：If I had known, I would have come",
+      "lesson": {
+        "id": "b1-third-conditional",
+        "level": "b1",
+        "title": "第三类条件句：If I had known, I would have come",
+        "summary": "if + 过去完成时，主句用 would have + 过去分词：用来谈过去本可以不同的事，常带有后悔。If I had left earlier, I wouldn't have missed the train。if 从句里从不用 would have。",
+        "pattern": [
+          "If + had + 过去分词，would have + 过去分词：If I had known, I would have come.",
+          "用 could have / might have 代替 would have：She might have passed if she had studied.",
+          "口语：If I'd known, I'd have come（if 从句里 I'd = I had，主句里 I'd = I would）"
+        ],
+        "body": [
+          "第三类条件句（third conditional）谈的是过去，而且是没有发生的事：你想象当时如果情况不同会怎样。所以它常常表达后悔或责备。if 从句用过去完成时（had + 过去分词），主句用 would have + 过去分词：If I had left earlier, I wouldn't have missed the train（如果我早点出发，就不会错过火车了）。实际上我出发晚了，错过了火车。汉语只用“如果……就……了”“早知道……”来表达，动词照样不变；英语却要靠动词形式表明这是过去没有发生的事。注意 would have 后面是过去分词：would have helped，would have gone，不是 would helped 或 would have went。",
+          "和第二类条件句一样，would 不放在 if 从句里。不要说 If he wouldn't have called me，正确的是 If he hadn't called me, I would have forgotten（要不是他给我打了电话，我早就忘了）。主句里也可以用 could have（本来可以）或 might have（也许会）代替 would have：We could have gone to the beach if it hadn't rained（如果没下雨，我们本来可以去海边的）；She might have passed the exam if she had studied harder（如果她当时更努力学习，也许就通过考试了）。",
+          "口语里几乎都用缩写：If I'd known you were coming, I'd have baked a cake（如果我早知道你要来，我就会烤个蛋糕了）。第一个 I'd 是 I had，第二个 I'd 是 I would。看后面的词就知道是哪一个：I had 后面是过去分词（known），I would 后面是 have。和谈论现在的第二类条件句比较一下：If I had more money, I would travel more（如果我有更多钱，我会多去旅行；可我没有）对比 If I had had more money, I would have travelled more（如果我当时有更多钱，我就会多去旅行了）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-third-conditional-1",
+            "text": "If I had left earlier, I wouldn't have missed the train.",
+            "translation": "如果我早点出发，就不会错过火车了。",
+            "focus": "had left",
+            "distractors": [
+              "would have left",
+              "have left",
+              "left"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-2",
+            "text": "If you'd told me, I would have helped you.",
+            "translation": "如果你早告诉我，我就会帮你了。",
+            "focus": "would have helped",
+            "distractors": [
+              "will have helped",
+              "had helped",
+              "would helped"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-3",
+            "text": "We could have gone to the beach if it hadn't rained.",
+            "translation": "如果没下雨，我们本来可以去海边的。",
+            "focus": "hadn't rained",
+            "distractors": [
+              "wouldn't have rained",
+              "didn't rain",
+              "hasn't rained"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-4",
+            "text": "If I'd known you were coming, I'd have baked a cake.",
+            "translation": "如果我早知道你要来，我就会烤个蛋糕了。",
+            "focus": "I'd known",
+            "distractors": [
+              "I would have known",
+              "I'd know",
+              "I've known"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-5",
+            "text": "She might have passed the exam if she had studied harder.",
+            "translation": "如果她当时更努力学习，也许就通过考试了。",
+            "focus": "might have passed",
+            "distractors": [
+              "might had passed",
+              "might passed",
+              "may passed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-6",
+            "text": "If he hadn't called me, I would have forgotten.",
+            "translation": "要不是他给我打了电话，我早就忘了。",
+            "focus": "hadn't",
+            "distractors": [
+              "wouldn't have",
+              "didn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-7",
+            "text": "What would you have done if you had lost your passport?",
+            "translation": "如果你当时丢了护照，你会怎么办？",
+            "focus": "would you have done",
+            "distractors": [
+              "will you have done",
+              "did you do",
+              "had you done"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-8",
+            "text": "If I had more money, I would travel more.",
+            "translation": "如果我有更多钱，我会多去旅行。",
+            "focus": "would travel",
+            "distractors": [
+              "will travel",
+              "travel",
+              "would travelled"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "know",
+          "miss"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "unless、in case 和零条件句",
+      "lesson": {
+        "id": "b1-zero-conditional-unless",
+        "level": "b1",
+        "title": "零条件句、unless 和 in case",
+        "summary": "if + 一般现在时，主句也用一般现在时（零条件句），表示普遍事实：If you heat ice, it melts。unless 意为“除非”，in case 意为“以防”（预防措施），as long as 和 provided that 意为“只要，前提是”。",
+        "pattern": [
+          "If/When + 一般现在时，一般现在时：If you heat ice, it melts.",
+          "unless = if not：I won't go unless you come. in case = 以防：in case it rains",
+          "as long as / provided (that) = 只要，前提是：as long as you bring it back"
+        ],
+        "body": [
+          "零条件句（zero conditional）描述普遍事实、自然规律和总是这样发生的事：一件事发生，另一件事就随之发生。两部分都用一般现在时：If you heat ice, it melts（如果把冰加热，它就会融化）。这里的 if 也可以换成 when（每当），意思不变：When you mix red and yellow, you get orange（把红色和黄色混在一起，就会得到橙色）。这和汉语的“一……就……”“只要……就……”很像，所以结构不难；要注意两点：第三人称单数的 -s（it melts，不是 it melt）；主语 it 也不能省，汉语可以说“冰一加热就化”，英语却必须说 it melts。它和第一类条件句的区别在于：它说的不是某个具体情况，而是永远成立的事。",
+          "unless 的意思是 if not（如果不，除非）：I won't go unless you come with me（除非你跟我一起去，否则我不去）。unless 本身已经含有“不”的意思，所以后面的动词用肯定形式：You can't come in unless you have a ticket（没有票你就不能进来），不要说 unless you don't have a ticket。另外别把 unless（除非）和 except（除了）弄混：两个汉语词都以“除”开头，英语却是完全不同的词。和 if 一样，unless 后面谈将来时也用一般现在时，不用 will。",
+          "in case（以防，万一）不是 if 的同义词。汉语的“万一”既能表示预防（带把伞，万一下雨呢），也能表示条件（万一下雨，我们就不去了），英语却要分开。in case 表示预防措施：现在就做某事，好为可能发生的情况做准备。Take an umbrella in case it rains（带把伞，以防下雨）的意思是：不管下不下雨，现在就带上。if 则表示：情况发生了才做。I'll call you if I hear anything（如果我听到什么消息，就给你打电话）的意思是：只有听到消息才打。还要注意形式：in case 后面接句子（in case it rains），in case of 后面接名词（in case of fire，如遇火灾），不能说 in case of it rains。",
+          "as long as 和 provided (that) 的意思是“只要，前提是”：你说出一个必须满足的条件。You can borrow my bike as long as you bring it back tomorrow（只要你明天还回来，就可以借我的自行车）；We'll do the walk provided that the weather is good（只要天气好，我们就去徒步）。provided that 稍微正式一些，as long as 在日常生活中更常用。它们后面也用一般现在时。"
+        ],
+        "examples": [
+          {
+            "id": "b1-zero-conditional-unless-1",
+            "text": "If you heat ice, it melts.",
+            "translation": "如果把冰加热，它就会融化。",
+            "focus": "melts",
+            "distractors": [
+              "melted",
+              "would melt",
+              "melting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-2",
+            "text": "When you mix red and yellow, you get orange.",
+            "translation": "把红色和黄色混在一起，就会得到橙色。",
+            "focus": "get",
+            "distractors": [
+              "got",
+              "would get",
+              "getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-3",
+            "text": "I won't go unless you come with me.",
+            "translation": "除非你跟我一起去，否则我不去。",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-4",
+            "text": "You can't come in unless you have a ticket.",
+            "translation": "没有票你就不能进来。",
+            "focus": "unless",
+            "distractors": [
+              "without",
+              "except",
+              "in case"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-5",
+            "text": "Take an umbrella in case it rains.",
+            "translation": "带把伞，以防下雨。",
+            "focus": "in case",
+            "distractors": [
+              "in case of",
+              "unless",
+              "so that"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-6",
+            "text": "I'll call you if I hear anything.",
+            "translation": "如果我听到什么消息，就给你打电话。",
+            "focus": "if",
+            "distractors": [
+              "in case",
+              "in case of",
+              "as long"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-7",
+            "text": "You can borrow my bike as long as you bring it back tomorrow.",
+            "translation": "只要你明天还回来，就可以借我的自行车。",
+            "focus": "as long as",
+            "distractors": [
+              "unless",
+              "in case",
+              "as soon"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-8",
+            "text": "We'll do the walk provided that the weather is good.",
+            "translation": "只要天气好，我们就去徒步。",
+            "focus": "provided that",
+            "distractors": [
+              "unless",
+              "in case",
+              "in case of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "unless",
+          "case",
+          "provided",
+          "long",
+          "heat",
+          "melt",
+          "umbrella"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "被动语态：It was built in 1900",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "被动语态：It was built in 1900",
+        "summary": "被动语态由 be + 过去分词构成：English is spoken here，The bridge was built in 1900。当动作的执行者不知道、显而易见或不重要时用它；只有在执行者重要时才用 by 说出来。",
+        "pattern": [
+          "am/is/are + 过去分词：English is spoken here. was/were + 过去分词：It was built in 1900.",
+          "by + 执行者，只在重要时说出：This picture was painted by my grandmother.",
+          "疑问句：Where was it made? Are these vegetables grown locally?"
+        ],
+        "body": [
+          "被动语态（the passive）由 be 的某种形式加过去分词（past participle）构成：English is spoken here（这里说英语），The bridge was built in 1900（这座桥建于 1900 年）。汉语常常不用“被”字，直接说“桥建于 1900 年”“这里说英语”，所以中国学生容易漏掉 be，说成 The bridge built in 1900，或者用主动形式说成 English speaks here。在英语里，主语是动作的承受者时，一般就要用 be + 过去分词。时态体现在 be 上：主动句 People speak English here 是一般现在时，被动句 English is spoken here 也是一般现在时；They built the bridge in 1900（一般过去时）变成 The bridge was built in 1900。过去分词始终不变：要用 built，不能用 build。",
+          "什么时候用被动语态？当“发生了什么”比“谁做的”更重要的时候：可能是因为不知道是谁做的，比如 My car was stolen last night（我的车昨晚被偷了）；可能是因为显而易见，比如 Breakfast is served from seven to ten（早餐供应时间是七点到十点，当然是酒店提供）；也可能是因为不重要。汉语的“被”多用于不如意的事，英语的被动语态却没有这种限制，好事、中性的事都可以用。如果想说出动作的执行者，就用 by（相当于“由”“被”）：This picture was painted by my grandmother（这幅画是我奶奶画的），不要用 from 或 of。如果重点在执行者身上，用主动语态更自然：My grandmother painted this picture。",
+          "疑问句把 be 的形式放到主语前面，不用 do：Where was your jacket made?（你的夹克是在哪里生产的？），Are these vegetables grown locally?（这些蔬菜是本地种的吗？）。不要说 Where did your jacket made?。否定句在 be 后面加 not：It wasn't built in 1900。其他时态和情态动词的被动语态在下一课讲。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "English is spoken all over the world.",
+            "translation": "世界各地都讲英语。",
+            "focus": "is spoken",
+            "distractors": [
+              "speaks",
+              "is speaking",
+              "spoke"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "The bridge was built in 1900.",
+            "translation": "这座桥建于 1900 年。",
+            "focus": "was built",
+            "distractors": [
+              "built",
+              "is built",
+              "was build"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Where was your jacket made?",
+            "translation": "你的夹克是在哪里生产的？",
+            "focus": "was",
+            "distractors": [
+              "did",
+              "has",
+              "were"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "This picture was painted by my grandmother.",
+            "translation": "这幅画是我奶奶画的。",
+            "focus": "by",
+            "distractors": [
+              "from",
+              "of",
+              "through"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "My grandmother painted this picture.",
+            "translation": "我奶奶画了这幅画。",
+            "focus": "painted",
+            "distractors": [
+              "was painted",
+              "is painted",
+              "painting"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "My car was stolen last night.",
+            "translation": "我的车昨晚被偷了。",
+            "focus": "was stolen",
+            "distractors": [
+              "stole",
+              "was stealing",
+              "is stolen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Breakfast is served from seven to ten.",
+            "translation": "早餐供应时间是七点到十点。",
+            "focus": "is served",
+            "distractors": [
+              "serves",
+              "is serving",
+              "was serve"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Are these vegetables grown locally?",
+            "translation": "这些蔬菜是本地种的吗？",
+            "focus": "grown",
+            "distractors": [
+              "grow",
+              "growed",
+              "grew"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "build",
+          "speak",
+          "by",
+          "make",
+          "steal",
+          "serve"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "其他时态和情态动词的被动语态",
+      "lesson": {
+        "id": "b1-passive-forms",
+        "level": "b1",
+        "title": "被动语态：其他时态和情态动词",
+        "summary": "被动语态可以用于各种时态：has been sold，is being repaired，will be finished，must be done，can be seen。有两个宾语时，通常由人做主语：I was given a prize。口语里也用 get：got stolen。还有：要说 I was born，不能说 I am born。",
+        "pattern": [
+          "has been sold, is being repaired, will be finished, must be done, can be seen",
+          "两个宾语：They gave me a prize. 变成 I was given a prize.",
+          "口语：My bike got stolen. 出生：I was born in 1990."
+        ],
+        "body": [
+          "在被动语态里，时态总是体现在 be 上，后面跟过去分词。这样就能构成各种时态：现在完成时用 has/have been + 过去分词，如 Our house has been sold（我们的房子已经卖掉了）；现在进行时用 am/is/are being + 过去分词，如 My car is being repaired（我的车正在修）；将来时用 will be + 过去分词，如 The work will be finished by Friday（这项工作周五前会完成）。情态动词后面用 be 的原形：must be signed（必须签字），can be seen（看得见），should be done（应该做）。注意细节：is being repaired 用 being，has been sold 用 been；没有 is been repaired 或 has being sold 这种说法。",
+          "give（给）、send（寄，发送）、offer（提供）、show（给……看）和 tell（告诉）这类带两个宾语的动词有个特点：被动句里通常由人来做主语。They gave me a prize 变成 I was given a prize（我得了一个奖）。汉语“我被授予了一个奖”听起来很正式，平常会说“我得了奖”；英语的 I was given... 却非常普通，She was offered the job（有人给她提供了这份工作）也一样。A prize was given to me 也可以，但听起来更正式。注意 given 是过去分词，不要说 was gave 或 was give。",
+          "口语里常用 get 代替 be，尤其是意外或不愉快的事：My bike got stolen（我的自行车被偷了），He got hurt（他受伤了）。这一点和汉语的“被”有点像，“被”也多用于不如意的事。书面语里最好用 be。还有一个中国学生常出错的地方：谈到自己或别人的出生，英语用过去时的被动语态：I was born in 1990（我是 1990 年出生的）。汉语“我 1990 年出生”里没有被动标记，所以容易说成 I born in 1990 或 I am born in 1990，这都是错的。出生是过去的事，所以问句也是 Where were you born?（你是在哪里出生的？）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-forms-1",
+            "text": "Our house has been sold.",
+            "translation": "我们的房子已经卖掉了。",
+            "focus": "has been sold",
+            "distractors": [
+              "is been sold",
+              "has being sold",
+              "have been sold"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-2",
+            "text": "My car is being repaired at the moment.",
+            "translation": "我的车现在正在修。",
+            "focus": "is being repaired",
+            "distractors": [
+              "is repairing",
+              "is been repaired",
+              "being repaired"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-3",
+            "text": "The work will be finished by Friday.",
+            "translation": "这项工作周五前会完成。",
+            "focus": "will be finished",
+            "distractors": [
+              "will finished",
+              "will being finished",
+              "will be finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-4",
+            "text": "This form must be signed by both parents.",
+            "translation": "这张表必须由父母双方签字。",
+            "focus": "must be signed",
+            "distractors": [
+              "must signed",
+              "must sign",
+              "must be sign"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-5",
+            "text": "The castle can be seen from the motorway.",
+            "translation": "从高速公路上就能看到那座城堡。",
+            "focus": "can be seen",
+            "distractors": [
+              "can see",
+              "can be see",
+              "can seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-6",
+            "text": "I was given a prize for my essay.",
+            "translation": "我凭这篇文章得了一个奖。",
+            "focus": "was given",
+            "distractors": [
+              "was gave",
+              "was give",
+              "is given"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-7",
+            "text": "My bike got stolen outside the station.",
+            "translation": "我的自行车在车站外面被偷了。",
+            "focus": "got stolen",
+            "distractors": [
+              "got stole",
+              "got stealing",
+              "was steal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-8",
+            "text": "I was born in 1990.",
+            "translation": "我是 1990 年出生的。",
+            "focus": "was born",
+            "distractors": [
+              "am born",
+              "have been born",
+              "born"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sell",
+          "repair",
+          "give",
+          "born",
+          "get",
+          "must"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "间接引语：She said she was tired",
+      "lesson": {
+        "id": "b1-reported-statements",
+        "level": "b1",
+        "title": "间接引语：She said she was tired",
+        "summary": "间接引语里，如果引述动词是过去时，时态要往过去退一步：am 变成 was，will 变成 would，have done 变成 had done，can 变成 could。say 后面不直接接人，tell 要接人：She said that...，She told me that...。",
+        "pattern": [
+          "She said (that) she was tired. She told me (that) she was tired.",
+          "am/is 变成 was，will 变成 would，can 变成 could，have done/did 变成 had done",
+          "today 变成 that day，tomorrow 变成 the next day，here 变成 there，this 变成 that"
+        ],
+        "body": [
+          "间接引语（reported speech）用来转述别人说过的话。最重要的两个动词是 say 和 tell，都可以译成“说”，但用法不同。say 后面不直接接人：She said (that) she was tired（她说她累了）。tell 在这里总要接听话的人，相当于“告诉某人”：She told me (that) she was tired（她告诉我她累了）。She said me 和 She told that 都是错的。汉语“她说”“她跟我说”“她告诉我”都很自然，英语却不能把人直接放在 said 后面，说成 said me；如果一定要在 say 后面提到人，要加 to：She said to me...，不过这种用法比较少。say 和 tell 后面的 that 可以省略，口语里通常都省略。",
+          "汉语转述时动词不变：“我累了”转述出来还是“她说她累了”。英语却要移动时态：如果引述动词是过去时（said，told），被转述的话就往过去退一步（backshift，时态后移）。I'm tired 变成 she said she was tired，I will call you 变成 she said she would call me，I can't come 变成 he said he couldn't come，I have lost my keys 和 I lost my keys 都变成 he said he had lost his keys（他说他把钥匙丢了）。注意 she said she was tired 里的 was 并不表示她现在已经不累了，它只是跟着 said 往后退了一步。如果说的内容现在仍然成立，尤其是普遍真理，时态可以不变：The teacher told us that the Earth goes round the Sun（老师告诉我们，地球绕着太阳转）。",
+          "因为时间和地点变了，表示时间和地点的词也要跟着变，这一点和汉语转述很像：today（今天）变成 that day（那天），tomorrow（明天）变成 the next day 或 the following day（第二天），next week（下周）变成 the following week（接下来的那一周），yesterday（昨天）变成 the day before（前一天），here（这里）变成 there（那里），this（这个）变成 that（那个），now（现在）变成 then（那时）。所以杰克说的 I'm starting a new job next week，一个月后转述就是 Jack said he was starting a new job the following week。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-statements-1",
+            "text": "She said that she was tired.",
+            "translation": "她说她累了。",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "say",
+              "said me"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-2",
+            "text": "He told me he was leaving the next morning.",
+            "translation": "他告诉我，他第二天早上要走。",
+            "focus": "was",
+            "distractors": [
+              "is",
+              "were",
+              "has"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-3",
+            "text": "Anna said she would call me, but she never did.",
+            "translation": "安娜说她会给我打电话，可她一直没打。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "shall",
+              "can"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-4",
+            "text": "Tom said he had lost his keys the day before.",
+            "translation": "汤姆说他前一天把钥匙丢了。",
+            "focus": "had lost",
+            "distractors": [
+              "has lost",
+              "have lost",
+              "loses"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-5",
+            "text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+            "translation": "上周马克告诉我他来不了聚会，但最后他还是来了。",
+            "focus": "couldn't",
+            "distractors": [
+              "can't",
+              "won't",
+              "doesn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-6",
+            "text": "The teacher told us that the Earth goes round the Sun.",
+            "translation": "老师告诉我们，地球绕着太阳转。",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "going",
+              "gone"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-7",
+            "text": "Last year Jack said he was starting a new job the following week.",
+            "translation": "去年杰克说，他再过一周就要开始一份新工作。",
+            "focus": "the following week",
+            "distractors": [
+              "next week",
+              "last week"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-8",
+            "text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+            "translation": "昨天露西告诉我，她要搬到爱丁堡去。",
+            "focus": "told me",
+            "distractors": [
+              "said me",
+              "told to me"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "tell",
+          "that",
+          "next",
+          "following"
+        ]
+      }
+    }
+  ]
+}

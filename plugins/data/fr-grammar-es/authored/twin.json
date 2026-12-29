@@ -1,0 +1,11 @@
+{
+	"of": "fr",
+	"heading": "# French grammar explained in Spanish — coverage",
+	"source": "French grammar explained in Spanish, for Spanish speakers: the lessons of fr-grammar under the same ids, with the same examples. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\nregional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\nFrance Education International text is reproduced: the selection and order of grammar points per level are\nqinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\nwritten by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\nperson (REVIEW.md).",
+	"levels": {
+		"sounds": "Sonidos y ortografía",
+		"a1": "Nivel A1 · Primeras frases",
+		"a2": "Nivel A2 · El francés de cada día",
+		"b1": "Nivel B1 · Hablar con soltura"
+	}
+}

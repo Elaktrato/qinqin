@@ -1,0 +1,11 @@
+{
+  "of": "de",
+  "heading": "# German grammar explained in Russian — coverage",
+  "source": "German grammar explained in Russian, for Russian speakers: the lessons of de-grammar-hr under the same ids, with the same German examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Russian-speaking teachers of German, not yet by a person (REVIEW.md).",
+  "levels": {
+    "a1": "Уровень A1 · Первые предложения",
+    "a2": "Уровень A2 · Немецкий в повседневной жизни",
+    "b1": "Уровень B1 · Связная речь",
+    "b2": "Уровень B2 · Нюансы и стиль"
+  }
+}

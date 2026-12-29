@@ -1,0 +1,1709 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "用 -nya 和 ke- 把动词、形容词变成名词",
+      "lesson": {
+        "id": "b1-nya-nominal",
+        "level": "b1",
+        "title": "用 -nya 和 ke-...-an 构成名词：tingginya、Cantiknya!、kedatangan",
+        "summary": "-nya 加在形容词或动词后面，可以把它变成名词：tingginya（它的高度，有多高）、adanya（……的存在）。同一个 -nya 还能构成感叹句（Cantiknya!）。ke-...-an 则构成词典里固定的名词：kedatangan（到来）。",
+        "pattern": [
+          "形容词 + -nya：tingginya、dalamnya、mahalnya（它的高度、它的深度、多么贵）",
+          "感叹：Cantiknya! Sedapnya nasi lemak ini!",
+          "动词 + -nya：dengan adanya（随着……的存在）；对比 ke-...-an：kedatangan、kenaikan"
+        ],
+        "body": [
+          "你已经学过 -nya 表示“他的、她的、它的”：keretanya（他的车）。它还有第二个用法：放在形容词或动词后面，把它变成名词，有点像中文的“……度”或“……的……”。Tinggi（高）变成 tingginya（它的高度，有多高）：Berapa tingginya menara itu?（那座塔有多高？）Dalam（深）变成 dalamnya（它的深度）：Kolam itu dalamnya tiga meter（那个水池深三米，字面意思是“那个水池，它的深度是三米”）。这种先说话题、再说尺寸的句型在说大小、价格和距离时非常常见，和中文“那座桥长两公里”的说法很接近：Jambatan itu panjangnya dua kilometer（那座桥长两公里），panjang 是“长”。",
+          "同样的形式带着感情说出来，就是日常的感叹句：Cantiknya!（真漂亮！）、Sedapnya!（真好吃！）、Mahalnya!（真贵！）。感叹的对象放在后面：Sedapnya nasi lemak ini!（这椰浆饭真好吃！nasi lemak 是用椰浆煮的米饭），Panasnya hari ini!（今天真热！），panas 是“热”，hari ini 是“今天”。中文把“真”“好”放在形容词前面，马来语则在形容词后面加 -nya，并把它放在句首。在马来西亚这种说法整天都能听到，写信息或写故事时也可以用。文学语言会在前面加 alangkah（多么）：Alangkah indahnya（多么美好），indah 是“美好、美丽”；不过口语里人们只用单独的 -nya。",
+          "-nya 放在动词后面，表示事件本身，即某件事发生这一事实：datangnya（他的到来，……的到来）、hilangnya（……的丢失、消失），来自 hilang（丢失，不见了）。最常用的是 adanya，来自 ada（有，存在）：Dengan adanya internet（有了互联网，字面意思是“随着互联网的存在”）。它常见于新闻和书面语，和 dengan（随着、有了）、sejak（自从）、setelah（……之后）连用：Dengan tibanya musim hujan（随着雨季的到来），tiba 是“到达”。",
+          "很多这样的动词和形容词还有 ke-...-an 形式的名词：kedatangan（到来、来访）、kepulangan（回家、归来）、kenaikan（上涨、上升）、kehilangan（损失、丢失）、ketinggian（高度）。ke-...-an 名词是词典里的正式词：它可以带所属者，也可以带 itu（那）这样的指示词，适合用在标题、正式通知和报告里：Kedatangan tetamu disambut dengan kompang（人们敲着 kompang 手鼓迎接宾客的到来），Kenaikan harga minyak diumumkan semalam（昨天宣布了油价上涨）。-nya 形式更生动，只和某一件事或某一样东西相连；只有 -nya 形式能构成感叹句，所以要说 Cantiknya!，不能说 Kecantikan!"
+        ],
+        "examples": [
+          {
+            "id": "b1-nya-nominal-1",
+            "text": "Berapa tingginya menara itu?",
+            "translation": "那座塔有多高？",
+            "focus": "tingginya",
+            "distractors": [
+              "tinggian",
+              "bertinggi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-2",
+            "text": "Kolam itu dalamnya tiga meter.",
+            "translation": "那个水池深三米。",
+            "focus": "dalamnya",
+            "distractors": [
+              "kedalaman",
+              "berdalam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-3",
+            "text": "Cantiknya pemandangan di Cameron Highlands!",
+            "translation": "金马伦高原的风景真美啊！",
+            "focus": "Cantiknya",
+            "distractors": [
+              "Kecantikan",
+              "Bercantik"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-4",
+            "text": "Sedapnya nasi lemak ini!",
+            "translation": "这椰浆饭真好吃！",
+            "focus": "Sedapnya",
+            "distractors": [
+              "Kesedapan",
+              "Bersedap"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-5",
+            "text": "Mahalnya harga durian tahun ini!",
+            "translation": "今年的榴莲真贵啊！",
+            "focus": "Mahalnya",
+            "distractors": [
+              "Kemahalan",
+              "Termahal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-6",
+            "text": "Dengan adanya MRT, perjalanan ke pejabat lebih cepat.",
+            "translation": "有了 MRT 地铁，去办公室更快了。",
+            "focus": "adanya",
+            "distractors": [
+              "berada",
+              "keadaan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-7",
+            "text": "Kedatangan tetamu disambut dengan kompang.",
+            "translation": "人们敲着 kompang 手鼓迎接宾客的到来。",
+            "focus": "Kedatangan",
+            "distractors": [
+              "Datangan",
+              "Pendatang"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-8",
+            "text": "Kenaikan harga minyak diumumkan semalam.",
+            "translation": "昨天宣布了油价上涨。",
+            "focus": "Kenaikan",
+            "distractors": [
+              "Naikan",
+              "Bernaik"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tinggi",
+          "dalam",
+          "cantik",
+          "sedap",
+          "mahal",
+          "ada",
+          "datang",
+          "pulang",
+          "naik",
+          "hilang"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "把重要的词放在前面",
+      "lesson": {
+        "id": "b1-fronting",
+        "level": "b1",
+        "title": "把重要的词放在前面：Besar rumahnya、Dialah yang ...、Yang penting ...",
+        "summary": "马来语常把最重要的部分放在句首。你可以把谓语提前（Pandai betul budak itu），用 -lah 和 yang 突出焦点（Dialah yang menang），用 yang 短语开头（Yang saya perlukan ialah rehat），或者先说话题，再加以评论。",
+        "pattern": [
+          "谓语在前：Besar sungguh rumahnya. Pandai betul budak itu.",
+          "焦点：Dialah yang menang. / Yang penting, kita selamat.",
+          "话题加评论（口语）：Ali tu, rumahnya besar."
+        ],
+        "body": [
+          "马来语的中性语序是先主语后谓语：Rumahnya besar（他的房子很大），Budak itu pandai（那个孩子很聪明）。马来语形容词前不需要“很”或“是”。想强调这个性质时，就把它移到句首：Besar sungguh rumahnya!（他的房子真大！），Pandai betul budak itu!（那孩子真聪明！），sungguh 和 betul 都是“真、确实”。这种说法在口语和生动的书面语里非常常见，通常带一个加强语气的词，或者带着感情说出来。故事里动词也可以这样提前，并加 -lah：Pergilah dia（于是他走了）。",
+          "要把某个人或某样东西挑出来，说“就是他”，就在这个词后面加 -lah，再接 yang（……的那个）：Dialah yang memecahkan pinggan itu（打破盘子的就是他），Sayalah yang salah（错的是我），salah 是“错”。这相当于中文的“就是……”或“……的是……”。它可以回答 Siapa yang datang?（谁来了？）这样的问题：Alilah yang datang（来的是阿里）。和 ini（这）、itu（那）连用时表示指点：Inilah rumah saya（这就是我的家）。在随便的口语里常常省略 -lah：Ali yang datang。",
+          "yang 短语也可以放在句首当主语，相当于中文的“我现在需要的是……”：Yang saya perlukan sekarang ialah rehat（我现在需要的是休息），perlu 是“需要”，rehat 是“休息”。固定的开头语 Yang penting（重要的是）到处都能听到：Yang penting, semua orang selamat（最重要的是大家都平安）。在说明性的句子里，标准语法用系词 ialah 连接主语和名词短语，用 adalah 连接主语和形容词或以介词（如 untuk）开头的短语：Tujuan program ini adalah untuk membantu pelajar（这个项目的目的是帮助学生），tujuan 是“目的”，untuk 是“为了”。ialah 和 adalah 看起来像中文的“是”，但并不是每个“是”都要用它们。你常会听到 Apa yang saya perlukan ...，但这是模仿英语 what 句型的说法；严谨的书面语只用 Yang 开头。",
+          "马来西亚人在谈话中常先说出话题，停顿一下，再对它加以说明：Kereta itu, dah rosak（那辆车啊，已经坏了），Buku tu, saya dah baca（那本书，我已经看过了），dah 是 sudah（已经）的口语形式，tu 是 itu 的口语形式。这和中文“那本书我看过了”的说法非常像，所以对你来说很自然。句子后面的 -nya 可以指回这个话题：Ali tu, rumahnya besar（阿里啊，他的房子很大）。这是口语风格；书面语要说 Rumah Ali besar（阿里的房子很大，注意语序和中文相反）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-fronting-1",
+            "text": "Besar sungguh rumahnya.",
+            "translation": "他的房子真大。",
+            "focus": "Besar",
+            "distractors": [
+              "Kebesaran",
+              "Berbesar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-2",
+            "text": "Pandai betul budak itu.",
+            "translation": "那孩子真聪明。",
+            "focus": "Pandai",
+            "distractors": [
+              "Kepandaian",
+              "Berpandai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-3",
+            "text": "Dialah yang memecahkan pinggan itu.",
+            "translation": "打破盘子的就是他。",
+            "focus": "Dialah",
+            "distractors": [
+              "Dianya",
+              "Diakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-4",
+            "text": "Inilah rumah saya.",
+            "translation": "这就是我的家。",
+            "focus": "Inilah",
+            "distractors": [
+              "Ininya",
+              "Ini yang"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-5",
+            "text": "Yang saya perlukan sekarang ialah rehat.",
+            "translation": "我现在需要的是休息。",
+            "focus": "Yang",
+            "distractors": [
+              "Apa",
+              "Bila",
+              "Dia"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-6",
+            "text": "Yang penting, semua orang selamat.",
+            "translation": "最重要的是大家都平安。",
+            "focus": "Yang penting",
+            "distractors": [
+              "Penting",
+              "Kepentingan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-7",
+            "text": "Tujuan program ini adalah untuk membantu pelajar.",
+            "translation": "这个项目的目的是帮助学生。",
+            "focus": "adalah",
+            "distractors": [
+              "ada",
+              "berada"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-8",
+            "text": "Ali tu, rumahnya besar.",
+            "translation": "阿里啊，他的房子很大。（口语）",
+            "focus": "rumahnya",
+            "distractors": [
+              "rumahlah",
+              "rumahkah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "besar",
+          "pandai",
+          "penting",
+          "yang",
+          "ialah",
+          "adalah",
+          "lah"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "正式书面语中的疑问句",
+      "lesson": {
+        "id": "b1-formal-questions",
+        "level": "b1",
+        "title": "正式书面语中的疑问句：Apakah、Siapakah、Adakah、Bukankah",
+        "summary": "正式马来语在句首的词上加 -kah 来表示疑问：Apakah、Siapakah、Bilakah、Bagaimanakah。是非问句以 Adakah 开头，Bukankah 则期待对方同意。口语通常省略 -kah，疑问词也常留在答案所在的位置。",
+        "pattern": [
+          "Apakah / Siapakah / Bilakah / Bagaimanakah / Mengapakah + 问句？",
+          "是非问句：Adakah anda sudah makan? 期待肯定回答：Bukankah ...?",
+          "口语：Awak nak pergi mana? 正式：Ke manakah anda hendak pergi?"
+        ],
+        "body": [
+          "在正式马来语中，语气词 -kah 加在问句开头的词上。最常见的是疑问词：Apakah maksud perkataan ini?（这个词是什么意思？）此外还有 Siapakah（谁）、Bilakah（什么时候）、Mengapakah 或 Kenapakah（为什么）、Bagaimanakah（怎么、怎样）、Berapakah（多少）。在介词后面，-kah 加在 mana（哪里）上：Di manakah（在哪里）、Ke manakah（去哪里）、Dari manakah（从哪里来）。这些形式常见于试卷、新闻、通知和演讲。-kah 也可以加在你放到句首要提问的其他词上：Benarkah dia sudah berhenti?（他真的辞职了吗？）benar 是“真的、对的”。",
+          "正式马来语的是非问句以 Adakah（ada + -kah）开头：Adakah anda sudah makan?（你吃过饭了吗？）Adakah dia pelajar di sini?（她是这里的学生吗？）口语里同样的问题说成 Awak dah makan?，用升调；或者在句末加 ke，作用有点像中文的“吗”：Dah makan ke? 这里要小心：印度尼西亚语的是非问句也用 Apakah，但在马来西亚马来语里 Apakah 是问“什么”，是非问句要用 Adakah。",
+          "Bukankah（不是……吗）提出的问题期待肯定回答：Bukankah saya sudah memberitahu anda semalam?（我昨天不是已经告诉过你了吗？）bukan 是“不是”，memberitahu 是“告诉”。Tidakkah 用法相同，用于动词和形容词：Tidakkah anda malu?（你不觉得羞愧吗？）这和中文的反问句“不是……吗”“难道不……吗”很像。作家也用 -kah 构成不需要回答的反问句：Siapakah yang tidak mahu hidup senang?（谁不想过舒服的日子呢？）mahu 是“想要”，senang 是“舒服、轻松”。",
+          "语序随语体变化。日常口语里没有 -kah，疑问词常常留在答案所在的位置，和中文一样：Awak nak pergi mana?（你要去哪儿？）Dia datang bila?（他什么时候来？）nak 是 hendak（想要、要）的口语形式。正式书面语则把疑问词放在句首，加上 -kah；如果问的是主语，后面常接 yang：Ke manakah anda hendak pergi? Siapakah yang menulis surat ini?（这封信是谁写的？）"
+        ],
+        "examples": [
+          {
+            "id": "b1-formal-questions-1",
+            "text": "Apakah maksud perkataan ini?",
+            "translation": "这个词是什么意思？",
+            "focus": "Apakah",
+            "distractors": [
+              "Adakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-2",
+            "text": "Siapakah yang menulis surat ini?",
+            "translation": "这封信是谁写的？",
+            "focus": "Siapakah",
+            "distractors": [
+              "Adakah",
+              "Bilakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-3",
+            "text": "Adakah anda sudah makan?",
+            "translation": "你吃过饭了吗？",
+            "focus": "Adakah",
+            "distractors": [
+              "Apakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-4",
+            "text": "Bilakah mesyuarat itu akan diadakan?",
+            "translation": "会议什么时候举行？",
+            "focus": "Bilakah",
+            "distractors": [
+              "Siapakah",
+              "Berapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-5",
+            "text": "Bagaimanakah cara menggunakan mesin ini?",
+            "translation": "这台机器怎么用？",
+            "focus": "Bagaimanakah",
+            "distractors": [
+              "Bilakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-6",
+            "text": "Bukankah saya sudah memberitahu anda semalam?",
+            "translation": "我昨天不是已经告诉过你了吗？",
+            "focus": "Bukankah",
+            "distractors": [
+              "Bukanlah",
+              "Siapakah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-7",
+            "text": "Mengapakah harga barang terus naik?",
+            "translation": "物价为什么一直上涨？",
+            "focus": "Mengapakah",
+            "distractors": [
+              "Siapakah",
+              "Berapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-8",
+            "text": "Awak nak pergi mana?",
+            "translation": "你要去哪儿？（口语）",
+            "focus": "mana",
+            "distractors": [
+              "apa",
+              "siapa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "apa",
+          "siapa",
+          "bila",
+          "bagaimana",
+          "mengapa",
+          "mana",
+          "adakah",
+          "bukan",
+          "-kah"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "标准语和日常用语：baku、pasar、rojak",
+      "lesson": {
+        "id": "b1-register",
+        "level": "b1",
+        "title": "标准语和日常用语：bahasa baku、bahasa pasar 和 bahasa rojak",
+        "summary": "马来西亚人在 bahasa baku（学校、新闻和书信用的标准马来语）和随意的口语之间切换，口语从一般的口语马来语到 bahasa pasar，再到夹杂英语的 bahasa rojak。要知道什么场合用哪一种；给陌生人写信和电子邮件要用标准语。",
+        "pattern": [
+          "Baku：Saya tidak tahu. 口语：Saya tak tahu. Rojak：Saya busy, nanti I call.",
+          "书信：Tuan/Puan, ... Dengan hormatnya ... Sekian, terima kasih. Yang benar,",
+          "beliau（他、她，尊敬）、anda（您，对公众）、tuan、puan（先生、女士）"
+        ],
+        "body": [
+          "Bahasa baku（标准马来语）是学校、考试、新闻、公文和演讲用的马来语：用完整的词，如 tidak（不）、sudah（已经）、hendak（想要）和 sahaja（只），用标准语法和标准词汇。1988 年起，学校还曾教授 sebutan baku（标准发音），每个词都按拼写来读，例如 saya 的结尾读成清楚的 a；这种发音在 2000 年被取消。今天半岛中部和南部的大多数人把词尾的 a 读成一个短而含糊的元音，类似轻声“的”（de）里的元音，新闻播音员只是说得更清楚而已。",
+          "日常口语马来语会把词缩短，并加上语气词：tak（不）、dah（已经）、nak（想要）、je（只）、tu 和 ni（那、这）、kat（在），句末还有 lah、kan 和 ke：Tak tahulah（我不知道啦）。这些句末词有点像中文的“啦、吧、吗”。Bahasa pasar（市场马来语）是各族群在商店和市场里交流时形成的简化马来语，有 Saya punya kereta（代替 kereta saya，我的车）和 Ini berapa?（这个多少钱？）这样的说法。Saya punya kereta 的语序正好和中文“我的车”一样，但标准语要说 kereta saya。Bahasa rojak（混杂语，得名于一种什锦沙拉 rojak）在马来语和英语之间来回切换，常用 I 和 you 代替 saya 和 awak：Jom lunch sama-sama, I belanja（一起吃午饭吧，我请客），jom 是“走吧、一起来”，belanja 是“请客”。在城市里朋友之间这样说很正常，但官方不提倡，正式书面语里绝对不能用。",
+          "正式马来语对人有专门的称呼。Beliau 是尊敬的“他、她”，用于长辈、领导，以及任何你怀着敬意写到的人。Anda（您、你）在标志、广告和表格中用来称呼公众。在书信和服务场合，顾客和官员被称为 tuan（先生）和 puan（女士），并且直接用称号代替“你”：Kereta tuan sudah siap（先生，您的车好了，字面意思是“先生的车好了”）。",
+          "马来西亚的正式书信以 Tuan/Puan,（先生/女士）或 Tuan, 开头，接着是用大写字母写的一行事由，第一句常以 Dengan hormatnya（谨此、敬启者）开始，后面接 saya merujuk perkara di atas（兹就上述事项）。信的结尾是 Sekian, terima kasih（以上，谢谢），然后是 Yang benar,（相当于“谨上”）和签名；语气较亲切的信用 Yang ikhlas,（诚挚的）。工作邮件轻松一些，但仍然用标准语：开头写 Salam sejahtera Encik Ali,（阿里先生您好），结尾写 Terima kasih。给不太熟的人写东西用 baku，和朋友家人说话用口语马来语，只有周围的人都这样说时才用 pasar 或 rojak。"
+        ],
+        "examples": [
+          {
+            "id": "b1-register-1",
+            "text": "Sekian, terima kasih.",
+            "translation": "以上，谢谢。（正式书信结尾）",
+            "focus": "Sekian",
+            "distractors": [
+              "Sekali",
+              "Semua"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-2",
+            "text": "Dengan hormatnya, saya merujuk perkara di atas.",
+            "translation": "敬启者，我谨就上述事项致函。",
+            "focus": "hormatnya",
+            "distractors": [
+              "menghormati",
+              "kehormatan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-3",
+            "text": "Yang benar, Siti Aminah binti Yusof",
+            "translation": "Siti Aminah binti Yusof 谨上",
+            "focus": "benar",
+            "distractors": [
+              "betul",
+              "bagus"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-4",
+            "text": "Kereta tuan sudah siap dibaiki.",
+            "translation": "先生，您的车已经修好了。",
+            "focus": "tuan",
+            "distractors": [
+              "kau",
+              "aku"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-5",
+            "text": "Saya tidak dapat hadir kerana demam.",
+            "translation": "我因发烧无法出席。（正式书信）",
+            "focus": "tidak",
+            "distractors": [
+              "tak",
+              "bukan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-6",
+            "text": "Tak tahulah, nanti saya tanya dia.",
+            "translation": "不知道啦，等一下我问问他。（口语）",
+            "focus": "Tak",
+            "distractors": [
+              "Bukan",
+              "Jangan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-7",
+            "text": "Jom lunch sama-sama, I belanja.",
+            "translation": "一起吃午饭吧，我请客。（bahasa rojak）",
+            "focus": "belanja",
+            "distractors": [
+              "bayaran",
+              "dibelanja"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "baku",
+          "pasar",
+          "rojak",
+          "tidak",
+          "tak",
+          "beliau",
+          "anda",
+          "tuan",
+          "puan",
+          "hormat",
+          "benar"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "称号与敬称",
+      "lesson": {
+        "id": "b1-honorifics",
+        "level": "b1",
+        "title": "称号与敬称：Datuk、Tan Sri、Yang Berhormat、Tuan Haji、Cikgu",
+        "summary": "马来西亚人很重视称号。勋衔带来 Tan Sri、Datuk、Dato' Seri 等称号（妻子：Puan Sri、Datin、Datin Seri）；议员称 Yang Berhormat；朝觐过的人称 Haji 和 Hajah；老师称 Cikgu。Beliau 用来指受尊敬的人，王室还有专门的用语。",
+        "pattern": [
+          "Tun、Tan Sri、Datuk、Dato' Seri + 名字；妻子：Toh Puan、Puan Sri、Datin、Datin Seri",
+          "Yang Berhormat（YB）称议员；Tuan Haji、Puan Hajah；Cikgu Rahman",
+          "王室用语：santap（吃）、beradu（睡）、bersemayam（驻跸、居住）、patik（我，对统治者）"
+        ],
+        "body": [
+          "联邦和各州颁授的勋衔附带称号，和名字连用，也用来称呼本人。最高的是 Tun（妻子称 Toh Puan）和 Tan Sri（妻子称 Puan Sri）。最常见的是 Datuk，大多数州的勋衔写作 Dato'（撇号表示词尾的喉塞音）；Datuk 或 Dato' 的妻子称 Datin。Dato' Seri 级别更高，他的妻子称 Datin Seri。本人获得勋衔的女性通常也称 Datuk 或 Dato'。称号和名字一起说，如 Datuk Ahmad Zaki；直接对本人说话时也可以单用称号：Terima kasih, Datuk（谢谢您，拿督）。中文报道通常把这些称号音译为“敦”“丹斯里”“拿督”“拿汀”。",
+          "国会和州议会的议员称 Yang Berhormat（尊敬的），缩写 YB：Yang Berhormat Menteri akan berucap（尊敬的部长将发表讲话），menteri 是“部长”，berucap 是“讲话、致辞”。去麦加朝觐过的穆斯林男子称 Haji，女子称 Hajah，前面常加 Tuan 或 Puan：Tuan Haji Ismail、Puan Hajah Aminah。老师称 Cikgu（老师），可以单用，也可以加名字：Cikgu, saya tak faham（老师，我不懂），Cikgu Rahman。这和中文用“老师”或“王老师”称呼老师一样，只是马来语的名字放在称号后面。一般成年人称 Encik（先生）、Puan（太太，也是对成年女性的礼貌称呼）和 Cik（小姐）。",
+          "谈到或写到受尊敬的人时，马来语有一个表示尊敬的代词：beliau（他、她）。它用于长辈、老师、领导和任何有称号的人：Beliau dilahirkan di Alor Setar（他出生于亚罗士打）。Dia（他、她）是中性的，日常谈话中用没有问题，但在演讲或关于部长、祖父母的文章里，人们期待用 beliau。和中文口语的 tā 一样，dia 和 beliau 都不分男女。绝不要用 beliau 指自己、小孩或东西。",
+          "王室有自己的一套词汇，叫 bahasa istana（宫廷语言），你会在新闻和王室场合中遇到。统治者“吃”说 santap 或 bersantap，“睡”说 beradu，“居住、临朝”说 bersemayam，“出行”说 berangkat，“去世”说 mangkat。这有点像中国古代皇帝专用的词，如“驾崩”。称呼统治者用 Tuanku（陛下、殿下），提到他们用 baginda（他、她，专指王室成员）。平民对统治者说话时自称 patik（我，谦称，类似“小民”），并以 Ampun Tuanku（陛下恕罪）开头。你很少需要说这种语言，但应该能认出来。"
+        ],
+        "examples": [
+          {
+            "id": "b1-honorifics-1",
+            "text": "Datuk Lim hadir bersama isterinya, Datin Mary.",
+            "translation": "Datuk Lim 和夫人 Datin Mary 一同出席。",
+            "focus": "Datin",
+            "distractors": [
+              "Puan Sri",
+              "Toh Puan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-2",
+            "text": "Tan Sri Rahman datang bersama isterinya, Puan Sri Aminah.",
+            "translation": "Tan Sri Rahman 和夫人 Puan Sri Aminah 一同前来。",
+            "focus": "Puan Sri",
+            "distractors": [
+              "Datin",
+              "Toh Puan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-3",
+            "text": "Yang Berhormat Menteri akan berucap sebentar lagi.",
+            "translation": "尊敬的部长马上就要致辞。",
+            "focus": "Berhormat",
+            "distractors": [
+              "Terhormat",
+              "Berhormati"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-4",
+            "text": "Tuan Haji Ismail baru pulang dari Mekah.",
+            "translation": "Tuan Haji Ismail 刚从麦加回来。",
+            "focus": "Haji",
+            "distractors": [
+              "Hajah",
+              "Datin"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-5",
+            "text": "Cikgu, saya tak faham soalan ini.",
+            "translation": "老师，这道题我不懂。",
+            "focus": "Cikgu",
+            "distractors": [
+              "Guru",
+              "Pengajar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-6",
+            "text": "Beliau dilahirkan di Alor Setar pada tahun 1925.",
+            "translation": "他 1925 年出生在亚罗士打。",
+            "focus": "Beliau",
+            "distractors": [
+              "Ianya",
+              "Beliaunya"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-7",
+            "text": "Ampun Tuanku, patik ingin bertanya.",
+            "translation": "陛下恕罪，小民想提一个问题。",
+            "focus": "patik",
+            "distractors": [
+              "aku",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "datuk",
+          "haji",
+          "cikgu",
+          "beliau",
+          "santap",
+          "beradu",
+          "mangkat",
+          "patik",
+          "tuanku",
+          "baginda"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "大数、小数和百分比",
+      "lesson": {
+        "id": "b1-big-numbers",
+        "level": "b1",
+        "title": "大数、小数和百分比：juta、bilion、perpuluhan、peratus",
+        "summary": "ribu（千）以上是 juta（百万）、bilion（十亿，即一千个 juta）和 trilion（万亿）。小数用小数点书写，读作 perpuluhan；“百分之……”用 peratus；分数说 satu per tiga、separuh 和 suku。这是新闻、价格和统计的语言。",
+        "pattern": [
+          "seribu、sejuta、satu bilion（= 1,000 juta，十亿）、satu trilion（= 1,000 bilion，万亿）",
+          "2.5 = dua perpuluhan lima；15% = lima belas peratus；RM3.50 = tiga ringgit lima puluh sen",
+          "satu per tiga（1/3）、dua per lima（2/5）、separuh（一半）、suku（四分之一）、tiga suku（3/4）"
+        ],
+        "body": [
+          "大数以 ribu（千）、juta（百万）、bilion（十亿）和 trilion（万亿）为单位。马来西亚和英语一样用短级差制：satu bilion 是一千个 juta，RM1 bilion 等于 RM1,000 juta。对中国学习者来说，最大的难点是中文以“万”为单位，而马来语没有“万”：一万是 sepuluh ribu（十个千），十万是 seratus ribu（一百个千），一百万才是 sejuta。“一千”用前缀 se-（一）：seribu；“一百万”说 sejuta 和 satu juta 都很常见；bilion 和 trilion 前一般说 satu：satu bilion。数字从大到小排列：2,500 是 dua ribu lima ratus，1,250,000 是 satu juta dua ratus lima puluh ribu（或 sejuta ...）。重叠形式表示“成千上万、数以百万计”：beribu-ribu orang（成千上万的人）、berjuta-juta ringgit（数以百万计的林吉特）。",
+          "马来西亚写数字和英语一样：千位之间用逗号，小数用小数点（1,500.75）。小数点叫 titik，正式场合和新闻中读小数用 perpuluhan（小数），小数点后的数字逐个读出，和中文“三点七五”一样：3.75 读作 tiga perpuluhan tujuh lima，RM2.5 bilion 读作 dua perpuluhan lima bilion ringgit。随便的口语里也能听到 tiga titik tujuh lima。印度尼西亚语用逗号表示小数点，读作 koma，在这里不要用。“百分之……”用 peratus 表示：lima belas peratus（百分之十五）；中文先说“百分之”，马来语则把 peratus 放在数字后面。名词“百分比”是 peratusan。Persen 是印度尼西亚语。",
+          "分数（pecahan）用 per 来读：satu per tiga（三分之一）、dua per lima（五分之二）。注意顺序和中文相反：马来语先说分子再说分母，中文先说分母。某物的一半说 separuh：separuh daripada pelajar itu（那些学生中的一半），daripada 是“……中的、从”；在时间和计量中也说 setengah：sejam setengah（一个半小时）。四分之一是 suku，四分之三是 tiga suku：suku tahun pertama（第一季度）。",
+          "说钱时，单位放在数字后面：RM50 读作 lima puluh ringgit，RM3.50 读作 tiga ringgit lima puluh sen，就像中文的“三块五毛”。标准马来语把年份当作完整的数字来读：1957 读作 seribu sembilan ratus lima puluh tujuh，2025 读作 dua ribu dua puluh lima，不像中文那样逐个读出“一九五七年”。看新闻标题时注意单位：RM1.2 bilion 就是 RM1,200 juta（十二亿林吉特）；不要把 bilion 读成 juta。"
+        ],
+        "examples": [
+          {
+            "id": "b1-big-numbers-1",
+            "text": "Harga minyak naik lima peratus.",
+            "translation": "油价上涨了百分之五。",
+            "focus": "peratus",
+            "distractors": [
+              "persen",
+              "perpuluhan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-2",
+            "text": "Angka 3.75 dibaca tiga perpuluhan tujuh lima.",
+            "translation": "数字 3.75 读作 tiga perpuluhan tujuh lima。",
+            "focus": "perpuluhan",
+            "distractors": [
+              "koma",
+              "peratus"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-3",
+            "text": "Separuh daripada pelajar itu datang dari Sabah.",
+            "translation": "那些学生中有一半来自沙巴。",
+            "focus": "Separuh",
+            "distractors": [
+              "Separa",
+              "Sesuku"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-4",
+            "text": "Satu per tiga daripada kek itu sudah habis dimakan.",
+            "translation": "蛋糕已经被吃掉了三分之一。",
+            "focus": "per",
+            "distractors": [
+              "dari",
+              "bagi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-5",
+            "text": "Kerajaan memperuntukkan RM1.2 bilion untuk projek itu.",
+            "translation": "政府为该项目拨款 12 亿林吉特。",
+            "focus": "bilion",
+            "distractors": [
+              "bilionan",
+              "berbilion"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-6",
+            "text": "Kira-kira tiga suku rakyat Malaysia tinggal di bandar.",
+            "translation": "大约四分之三的马来西亚人住在城镇里。",
+            "focus": "suku",
+            "distractors": [
+              "separa",
+              "sukuan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-7",
+            "text": "Harga kopi itu tiga ringgit lima puluh sen.",
+            "translation": "那杯咖啡三林吉特五十仙。",
+            "focus": "sen",
+            "distractors": [
+              "peratus",
+              "perpuluhan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-8",
+            "text": "Kemerdekaan dicapai pada tahun seribu sembilan ratus lima puluh tujuh.",
+            "translation": "1957 年取得了独立。",
+            "focus": "seribu",
+            "distractors": [
+              "beribu",
+              "sejuta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ribu",
+          "juta",
+          "bilion",
+          "trilion",
+          "perpuluhan",
+          "peratus",
+          "pecahan",
+          "separuh",
+          "suku",
+          "titik"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "讲故事：lalu、kemudian、akhirnya",
+      "lesson": {
+        "id": "b1-sequence",
+        "level": "b1",
+        "title": "讲故事：mula-mula、kemudian、lalu、tiba-tiba、akhirnya",
+        "summary": "故事和操作说明靠表示先后顺序的词向前推进：pada suatu hari、mula-mula、kemudian、lalu、selepas itu、sejurus kemudian、tiba-tiba 和 akhirnya。书面叙述还用 telah 表示过去，用 pun 推动情节：Dia pun pergi。",
+        "pattern": [
+          "Pada suatu hari ... Mula-mula ... Kemudian ... Akhirnya ...",
+          "Dia membuka pintu lalu keluar. Sejurus kemudian, tiba-tiba ...",
+          "Dia pun pergi.（于是他走了）/ Ali telah pergi ke pasar."
+        ],
+        "body": [
+          "故事常以 Pada suatu hari（有一天）开头，suatu 是“某个、一个”。Pada mulanya（起初）用来交代背景，通常暗示后来情况变了：Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya（起初我不喜欢榴莲，但现在我非常爱吃）。Mula-mula（首先、第一步）是一连串步骤中的第一步，用在故事和操作说明里：Mula-mula, basuh beras itu（首先，把米洗干净）。可以这样区分：pada mulanya 像中文的“起初（后来却……）”，mula-mula 像“首先、先”。",
+          "要往下说，用 kemudian（然后、之后）或 selepas itu（在那之后）：Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk（先把米洗干净，然后放进锅里）。Lalu（接着就）在一个句子里连接同一个人紧接着做的两个动作，是典型的书面语：Dia membuka pintu lalu keluar（她打开门走了出去）。Sejurus（一会儿）构成 sejurus kemudian（片刻之后）。Tiba-tiba（突然）引出意外的事：Ketika kami sedang makan malam, tiba-tiba lampu padam（我们正在吃晚饭时，灯突然灭了）。故事以 akhirnya（最后、终于）结束，常和 juga（终究）连用：Akhirnya mereka sampai juga（他们最后终于到了）。",
+          "有两个小词给叙述带来节奏。Telah 在书面语中表示已完成的过去动作：Ali telah pergi ke pasar（阿里去了市场）。马来语和中文一样，动词本身不变，但 telah 和“了”并不完全对应：一旦故事明显发生在过去，作者就不再用 telah，只用不带标记的动词，所以不要在每个动词前都加 telah。Pun 放在主语后面，意思是“于是、就”，表示由前面的事引出的结果：Mendengar berita itu, dia pun menangis（听到这个消息，她就哭了起来），Mereka pun bertolak（于是他们出发了）。这里的 pun 不是“也”的意思，而是把故事推向下一步。古老的故事用 maka（于是、就）起同样的作用：Maka pergilah dia（于是他就走了）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-sequence-1",
+            "text": "Pada suatu hari, seekor kancil berjalan di tepi sungai.",
+            "translation": "有一天，一只鼷鹿在河边走着。",
+            "focus": "suatu",
+            "distractors": [
+              "sesuatu",
+              "suatunya"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-2",
+            "text": "Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk.",
+            "translation": "先把米洗干净，然后放进锅里。",
+            "focus": "kemudian",
+            "distractors": [
+              "tiba-tiba",
+              "pada mulanya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-3",
+            "text": "Dia membuka pintu lalu keluar.",
+            "translation": "她打开门走了出去。",
+            "focus": "lalu",
+            "distractors": [
+              "pada mulanya",
+              "tiba-tiba"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-4",
+            "text": "Sejurus kemudian, hujan pun turun.",
+            "translation": "片刻之后，雨就下了起来。",
+            "focus": "Sejurus",
+            "distractors": [
+              "Sejuta",
+              "Selalu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-5",
+            "text": "Ketika kami sedang makan malam, tiba-tiba lampu padam.",
+            "translation": "我们正在吃晚饭时，灯突然灭了。",
+            "focus": "tiba-tiba",
+            "distractors": [
+              "pada mulanya",
+              "mula-mula"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-6",
+            "text": "Selepas berjalan selama tiga jam, akhirnya mereka sampai juga di puncak.",
+            "translation": "走了三个小时之后，他们终于到达了山顶。",
+            "focus": "akhirnya",
+            "distractors": [
+              "mula-mula",
+              "pada mulanya"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-7",
+            "text": "Mendengar berita itu, dia pun menangis.",
+            "translation": "听到这个消息，她就哭了起来。",
+            "focus": "pun",
+            "distractors": [
+              "punya",
+              "tapi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-8",
+            "text": "Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya.",
+            "translation": "起初我不喜欢榴莲，但现在我非常爱吃。",
+            "focus": "Pada mulanya",
+            "distractors": [
+              "Akhirnya",
+              "Tiba-tiba"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suatu",
+          "mula",
+          "kemudian",
+          "lalu",
+          "selepas",
+          "tiba-tiba",
+          "akhirnya",
+          "telah",
+          "pun",
+          "maka"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "马来西亚马来语和印尼语的语法对照",
+      "lesson": {
+        "id": "b1-ms-id",
+        "level": "b1",
+        "title": "马来西亚马来语和印尼语的语法对照",
+        "summary": "马来西亚马来语和印尼语很接近，但有些语法不同：daripada 和 dari、boleh 和 bisa、tengah 和 lagi、-kan 和雅加达口语的 -in、人称代词，以及 pun 这样的小词。你会在电影和网上遇到印尼语；要认得它，但说和写都用马来西亚的形式。",
+        "pattern": [
+          "马来西亚：surat daripada ibu、pulang dari Ipoh、lebih besar daripada",
+          "马来西亚：boleh、tengah makan、ambilkan、Saya pun；印尼：bisa、lagi makan、ambilin",
+          "马来西亚 awak、kau、saya；印尼 kamu；雅加达 lu、gue"
+        ],
+        "body": [
+          "Daripada 和 dari 都表示“从”，这是学习者最先注意到的区别。在马来西亚标准马来语中，dari 用于地点和时间：pulang dari Kota Bharu（从哥打巴鲁回来）、dari pagi（从早上起）。Daripada 用于人和来源、比较以及材料：surat daripada ibu（妈妈寄来的信）、lebih besar daripada（比……大）、dibuat daripada kayu（用木头做的）。中文这几种情况分别用“从”“比”“用”，马来语却都用 daripada，要特别记住。印尼语，尤其是日常用语，大多数情况都用 dari（surat dari ibu、lebih besar dari），所以你在印尼语文本里会看到这种用法，但马来西亚老师会判它为错。",
+          "一些常用词会影响语法。马来西亚的 boleh 表示“能、会”和“可以”：Adik saya boleh berenang（我弟弟会游泳）。印尼语用 bisa 表示“能、会”，boleh 只表示许可；而在马来西亚，bisa 的意思是“毒液”。表示正在进行的动作，马来西亚人书面用 sedang，口语用 tengah，相当于中文的“正在”：Saya tengah makan（我正在吃饭）。印尼口语用 lagi（Aku lagi makan），但在马来西亚 lagi 表示“再、更、还”（makan lagi，再吃一点）。表示“我也是”，马来西亚口语常用 pun：Saya pun 或 Saya pun sama，也可以说 Saya juga，这在马来西亚同样正确；印尼口语几乎总是说 juga（Aku juga）。",
+          "人称代词的感觉不同。马来西亚人和朋友、同辈说话用 awak（你），和亲密的朋友用 kau 或 engkau，kamu 主要用来称呼小孩和年轻人，或者出现在歌曲和较旧的文字里。在印尼，kamu 是普通的随意说法“你”，雅加达口语还有 gue（我）和 lu 或 elo（你）。雅加达俚语还用 -in 代替 -kan 和 -i：bikinin（给……做）、ambilin（给……拿）。马来西亚马来语保留 -kan：Tolong ambilkan buku itu（请把那本书递给我）。口语词也不同：马来西亚说 tak 和 dah，印尼说 nggak 和 udah。表示许多人一起做某事的 ber-...-an 动词，如 berdatangan（纷纷到来），两种语言都有（见 ber-...-an 一课），但印尼书面语用这个格式的动词更多；要学马来西亚词典收录的词，不要自己造新词。问“哪一个”时，马来西亚口语常加 satu：Yang mana satu?（哪一个？）印尼人则只说 Yang mana?",
+          "这些都不说明印尼语是错的：它是一门独立的标准语言。但你对马来西亚人说话或写东西时，要用马来西亚的形式；另一种形式听起来像外国话，在考试中还会被判为错误。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ms-id-1",
+            "text": "Saya menerima surat daripada ibu saya.",
+            "translation": "我收到了妈妈寄来的信。",
+            "focus": "daripada",
+            "distractors": [
+              "dari",
+              "oleh"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-2",
+            "text": "Dia baru pulang dari Kota Bharu.",
+            "translation": "他刚从哥打巴鲁回来。",
+            "focus": "dari",
+            "distractors": [
+              "daripada",
+              "oleh"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-3",
+            "text": "Adik saya boleh berenang.",
+            "translation": "我弟弟会游泳。",
+            "focus": "boleh",
+            "distractors": [
+              "bisa",
+              "mampukan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-4",
+            "text": "Saya tengah makan, nanti saya telefon awak.",
+            "translation": "我正在吃饭，等一下给你打电话。（口语）",
+            "focus": "tengah",
+            "distractors": [
+              "lagi",
+              "sambil"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-5",
+            "text": "Awak dah siap ke?",
+            "translation": "你准备好了吗？（口语）",
+            "focus": "dah",
+            "distractors": [
+              "udah",
+              "nggak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-6",
+            "text": "Tolong ambilkan buku itu.",
+            "translation": "请把那本书递给我。",
+            "focus": "ambilkan",
+            "distractors": [
+              "ambilin",
+              "mengambilin"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-7",
+            "text": "Kasut ini lebih mahal daripada kasut itu.",
+            "translation": "这双鞋比那双贵。",
+            "focus": "daripada",
+            "distractors": [
+              "dari",
+              "dengan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "daripada",
+          "dari",
+          "boleh",
+          "bisa",
+          "tengah",
+          "lagi",
+          "awak",
+          "kamu",
+          "pun",
+          "sedang"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "带词缀的重叠",
+      "lesson": {
+        "id": "b1-affixed-doubling",
+        "level": "b1",
+        "title": "带词缀的重叠：bermain-main、kemerah-merahan、tolong-menolong、sebesar-besarnya",
+        "summary": "重叠和词缀结合会产生新的意思：ber- 或 meN- 加重叠词根，表示随意或反复的动作（berjalan-jalan）；ke-...-an 表示“带点……”（kemerah-merahan）；词根加 meN- 词根表示互相做某事（tolong-menolong）；se-...-nya 表示“尽可能……”。",
+        "pattern": [
+          "ber-X-X：berjalan-jalan、bermain-main、berlari-lari（随意地、为了好玩、一再地）",
+          "ke-X-X-an：kemerah-merahan、kebarat-baratan（带点……、有点像……）",
+          "X-meN-X：tolong-menolong、surat-menyurat（互相）；se-X-X-nya：sebesar-besarnya"
+        ],
+        "body": [
+          "前缀 ber- 或 meN- 加上重叠的词根，表示随意地、没有固定目的地或反复地做某事：berjalan-jalan（出去逛逛、散步）来自 jalan（走），bermain-main（闹着玩、不认真）来自 main（玩），berlari-lari（跑来跑去）来自 lari（跑），melompat-lompat（蹦蹦跳跳）。这和中文“走走”“跑来跑去”的说法很像。前缀只加在前一半上：ber + lari-lari 得到 berlari-lari。比较 berjalan（走路、旅行）和 berjalan-jalan（出去玩、逛逛）：Kami berjalan-jalan di Melaka（我们在马六甲到处逛了逛）。Jangan bermain-main! 的意思是“别闹了！”",
+          "ke-...-an 包住重叠的形容词或名词，表示“带点……、略呈……、有点像……”：kemerah-merahan（微红、略带红色）来自 merah（红），kebiru-biruan（带点蓝色）、keputih-putihan（发白）。和名词连用时常表示“举止像……”，有时带批评的意味：kebarat-baratan（西化）来自 barat（西方），kebudak-budakan（孩子气）来自 budak（孩子）。Langit kemerah-merahan 的意思是天空泛红，而不是完全红了。",
+          "在“词根 + meN- 词根”的格式中，两个或更多的人互相做某事：tolong-menolong（互相帮助）来自 tolong（帮助），hormat-menghormati（互相尊重）、kunjung-mengunjungi（互相拜访）。只有后一半加前缀，鼻音按通常的规则变化（tolong 变成 menolong；hormat 变成 menghormat-，这里还要加 -i：menghormati）。中文用“互相”这个单独的词，马来语则用重叠加前缀来表达。有些已经变成表示一种活动的名词：surat-menyurat（通信）来自 surat（信）。",
+          "se- 加重叠形容词再加 -nya，表示“尽可能……、最大程度地”：sebesar-besarnya（尽可能多地、最大限度地）来自 besar（大），secepat-cepatnya（尽快）、sebaik-baiknya（尽量好好地）。有几个已经固定下来，常用在说明和通知里：selewat-lewatnya（最迟）来自 lewat（晚），sekurang-kurangnya（至少）、selama-lamanya（永远）。Sila hantar borang ini selewat-lewatnya pada hari Jumaat 的意思是“请最迟在星期五交这份表格”。"
+        ],
+        "examples": [
+          {
+            "id": "b1-affixed-doubling-1",
+            "text": "Kanak-kanak itu berlari-lari di padang.",
+            "translation": "孩子们在操场上跑来跑去。",
+            "focus": "berlari-lari",
+            "distractors": [
+              "lari-berlari",
+              "berlarian-lari"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-2",
+            "text": "Jangan bermain-main semasa guru sedang bercakap.",
+            "translation": "老师讲话的时候不要闹着玩。",
+            "focus": "bermain-main",
+            "distractors": [
+              "main-bermain",
+              "bermain-mainan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-3",
+            "text": "Langit kelihatan kemerah-merahan ketika matahari terbenam.",
+            "translation": "太阳下山时，天空泛着微红。",
+            "focus": "kemerah-merahan",
+            "distractors": [
+              "merah-kemerahan",
+              "memerah-merah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-4",
+            "text": "Penduduk kampung itu suka tolong-menolong.",
+            "translation": "那个村子的村民喜欢互相帮助。",
+            "focus": "tolong-menolong",
+            "distractors": [
+              "menolong-tolong",
+              "bertolong-tolong"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-5",
+            "text": "Gaya hidupnya agak kebarat-baratan.",
+            "translation": "他的生活方式比较西化。",
+            "focus": "kebarat-baratan",
+            "distractors": [
+              "barat-membarat",
+              "berbarat-barat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-6",
+            "text": "Sila hantar borang ini selewat-lewatnya pada hari Jumaat.",
+            "translation": "请最迟在星期五交这份表格。",
+            "focus": "selewat-lewatnya",
+            "distractors": [
+              "lewat-melewat",
+              "kelewat-lewatan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-7",
+            "text": "Kami masih berhubung melalui surat-menyurat.",
+            "translation": "我们仍然通过书信保持联系。",
+            "focus": "surat-menyurat",
+            "distractors": [
+              "menyurat-surat",
+              "bersurat-surat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-8",
+            "text": "Kami berjalan-jalan di Melaka pada hujung minggu.",
+            "translation": "我们周末在马六甲到处逛了逛。",
+            "focus": "berjalan-jalan",
+            "distractors": [
+              "jalan-berjalan",
+              "berjalan-jalanan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "main",
+          "lari",
+          "jalan",
+          "merah",
+          "barat",
+          "tolong",
+          "hormat",
+          "surat",
+          "besar",
+          "lewat"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "谚语和固定说法",
+      "lesson": {
+        "id": "b1-peribahasa",
+        "level": "b1",
+        "title": "谚语和固定说法：peribahasa 和 simpulan bahasa",
+        "summary": "Peribahasa（谚语、俗语）和 simpulan bahasa（简短的惯用语）是马来西亚日常马来语的一部分，从学校作文到演讲和聊天都会用。它们的意思不是字面意思的简单相加，措辞也是固定的：每一条都要整体记住。",
+        "pattern": [
+          "Peribahasa：bagai aur dengan tebing；seperti katak di bawah tempurung",
+          "Peribahasa：sambil menyelam minum air（一举两得）",
+          "Simpulan bahasa：buah tangan、panjang tangan、kaki bangku、besar kepala"
+        ],
+        "body": [
+          "Peribahasa（谚语、俗语）指马来西亚人在学校里学、在演讲、作文和谈话中使用的传统说法，作用很像中文的成语和俗语。很多是用 bagai 或 seperti（像）构成的比喻：bagai aur dengan tebing（像竹子和河岸），aur 是一种竹子，tebing 是“河岸”，用来形容两个人或两个群体互相依靠、互相帮助，就像竹子护住河岸、河岸托住竹子一样。Seperti katak di bawah tempurung（像椰壳下的青蛙），katak 是“青蛙”，tempurung 是“椰壳”，形容目光短浅、见识少的人，相当于中文的“井底之蛙”。Sambil menyelam minum air（潜水的时候顺便喝水），sambil 是“一边……”，menyelam 是“潜水”，minum 是“喝”，意思是一次做成两件事，相当于“一举两得”。",
+          "Simpulan bahasa（惯用语，字面意思是“语言的结”）是简短的固定短语，通常由两个词组成，意思无法从字面猜出来。Buah tangan（字面意思是“手的果实”）是拜访别人时带去的礼物，或旅行带回来的纪念品。Panjang tangan（手长）指手脚不干净、爱偷东西。Kaki bangku（板凳腿）指踢足球很差的人。Besar kepala（头大）指固执、不听劝告；不要和 besar hati（心大）混淆，后者的意思是高兴、自豪。注意中文的“头大”是“发愁”，“心大”是“想得开、粗心”，和马来语的意思完全不同。你还会听到：ringan tulang（骨头轻，勤快肯帮忙）、mulut murai（喜鹊嘴，话多的人）、kaki ayam（鸡脚，光脚）。",
+          "这两类说法都是固定的：不能换词，所以永远是 tempurung，不能换成别的容器。Simpulan bahasa 在句子里像普通词一样使用：Dia memang panjang tangan（他确实手脚不干净）。Peribahasa 前面常加 seperti kata peribahasa（正如俗话所说）或 ibarat（就好比），也可以直接放在句末作评论。说话时用得恰当，会显得亲切又聪明；在作文和考试中，马来西亚学生被要求使用谚语，但一篇文章用一两条就够了。"
+        ],
+        "examples": [
+          {
+            "id": "b1-peribahasa-1",
+            "text": "Hubungan dua beradik itu bagai aur dengan tebing.",
+            "translation": "那对兄弟姐妹像竹子和河岸一样，互相扶持。",
+            "focus": "tebing",
+            "distractors": [
+              "sungai",
+              "pokok"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-2",
+            "text": "Jangan jadi seperti katak di bawah tempurung; keluarlah melihat dunia.",
+            "translation": "不要做椰壳下的青蛙，出去看看世界吧。",
+            "focus": "tempurung",
+            "distractors": [
+              "tempayan",
+              "daun"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-3",
+            "text": "Dia ke Pulau Pinang untuk bermesyuarat dan melawat neneknya, sambil menyelam minum air.",
+            "translation": "他去槟城开会，顺便看望奶奶，真是一举两得。",
+            "focus": "minum",
+            "distractors": [
+              "makan",
+              "mandi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-4",
+            "text": "Jangan lupa bawa buah tangan apabila melawat rumah nenek.",
+            "translation": "去奶奶家的时候别忘了带礼物。",
+            "focus": "buah tangan",
+            "distractors": [
+              "buah kaki",
+              "buah kepala"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-5",
+            "text": "Hati-hati dengan budak itu, dia panjang tangan.",
+            "translation": "小心那个男孩，他手脚不干净。",
+            "focus": "tangan",
+            "distractors": [
+              "kaki",
+              "kepala"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-6",
+            "text": "Saya kaki bangku, jadi saya jaga gol sahaja.",
+            "translation": "我踢球很差，所以只当守门员。",
+            "focus": "bangku",
+            "distractors": [
+              "kerusi",
+              "meja"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-7",
+            "text": "Budak itu besar kepala, tidak mahu mendengar nasihat.",
+            "translation": "那个男孩很固执，不听劝告。",
+            "focus": "kepala",
+            "distractors": [
+              "tangan",
+              "hati"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "peribahasa",
+          "aur",
+          "tebing",
+          "katak",
+          "tempurung",
+          "selam",
+          "buah",
+          "tangan",
+          "bangku",
+          "kepala"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "正式的第三人称：ia、beliau 和 ianya",
+      "lesson": {
+        "id": "b1-ia-beliau",
+        "level": "b1",
+        "title": "正式的第三人称：ia、beliau、mereka，以及为什么不用 ianya",
+        "summary": "在书面语中，ia 表示“它”（在正式文体中也可以表示“他、她”），只能作主语；beliau 是表示尊敬的“他、她”；mereka 是“他们”，只用于人。Ianya 很常见，但不规范：要写 ia。",
+        "pattern": [
+          "ia（只作主语）：Ia penting. Projek ini penting kerana ia ...",
+          "beliau：尊敬的“他、她”；mereka：他们（指人）；-nya：他、她、它，他的、它的",
+          "避免用 ianya：写 Ia mudah，不写 Ianya mudah"
+        ],
+        "body": [
+          "口语中，dia（他、她）可以指人，也常指动物；指东西时，马来西亚人通常重复名词或干脆省略。书面语需要一个“它”，这就是 ia：Projek ini penting kerana ia akan membuka banyak peluang pekerjaan（这个项目很重要，因为它将创造许多就业机会）。在正式或较旧的书面语中，ia 也可以表示“他、她”，但现代作者指人时更喜欢用 dia 或 beliau。要记住一条规则：ia 只能作主语。作宾语或表示所属时要用 -nya（指人时也可以用 dia）：Saya mencari dompet saya tetapi tidak menjumpainya（我找了钱包，但没找到），不能说 menjumpai ia。中文的“它”可以放在动词后面（“没找到它”），所以中国学习者特别容易说错。",
+          "Beliau（他、她）是表示尊敬的第三人称，用于长辈、老师、领导、任何有称号的人，以及已故的受尊敬的人。它可以作主语、宾语和表示所属：Beliau ialah bekas Perdana Menteri（他是前任首相），gaji beliau（他的薪水）。用 dia 并不失礼，但在新闻、演讲以及写这些人的文章里，人们期待用 beliau。绝不要用它指自己、小孩、动物或东西。",
+          "Ianya（ia 加 -nya）在马来西亚的书面语和口语中随处可见，常出现在英语用 it is 的地方：Ianya mudah。但学校以及 Dewan Bahasa dan Pustaka（马来西亚的国家语言机构）所教的标准语法不接受这种说法：要写 Ia mudah（这很容易），或者换个说法。在考试中，ianya 会被判为错误。",
+          "Mereka（他们）只用于人：Mereka sudah sampai（他们已经到了）。指几样东西时不要用 mereka，可以重复名词，或者用 semuanya（全部、都）或 ia：Buku-buku ini mahal, tetapi semuanya berguna（这些书很贵，但都很有用）。中文的“它们”可以指东西，马来语却不用 mereka 指东西。表示所属时，指人可以用 -nya，也可以用完整的代词（keretanya，口语也说 kereta dia，他的车），而 kereta mereka 是“他们的车”。注意代词放在名词后面，和中文“他的车”的顺序相反。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ia-beliau-1",
+            "text": "Projek ini penting kerana ia akan membuka banyak peluang pekerjaan.",
+            "translation": "这个项目很重要，因为它将创造许多就业机会。",
+            "focus": "ia",
+            "distractors": [
+              "ianya",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-2",
+            "text": "Menara Kuala Lumpur dibuka pada tahun 1996. Ia setinggi 421 meter.",
+            "translation": "吉隆坡塔于 1996 年开放。它高 421 米。",
+            "focus": "Ia",
+            "distractors": [
+              "Ianya",
+              "Mereka"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-3",
+            "text": "Beliau ialah bekas Perdana Menteri Malaysia.",
+            "translation": "他是马来西亚前任首相。",
+            "focus": "Beliau",
+            "distractors": [
+              "Ianya",
+              "Beliaunya"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-4",
+            "text": "Mereka sudah sampai di lapangan terbang.",
+            "translation": "他们已经到达机场了。",
+            "focus": "Mereka",
+            "distractors": [
+              "Ianya",
+              "Ia-ia"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-5",
+            "text": "Saya mencari dompet saya tetapi tidak menjumpainya.",
+            "translation": "我找了钱包，但没找到。",
+            "focus": "menjumpainya",
+            "distractors": [
+              "menjumpai ia",
+              "menjumpai ianya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-6",
+            "text": "Datuk Ismail menderma sebahagian daripada gaji beliau kepada rumah anak yatim.",
+            "translation": "Datuk Ismail 把自己的一部分薪水捐给孤儿院。",
+            "focus": "beliau",
+            "distractors": [
+              "ia",
+              "ianya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-7",
+            "text": "Buku-buku ini mahal, tetapi semuanya berguna.",
+            "translation": "这些书很贵，但都很有用。",
+            "focus": "semuanya",
+            "distractors": [
+              "mereka",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ia",
+          "beliau",
+          "mereka",
+          "dia",
+          "nya",
+          "semua"
+        ]
+      }
+    }
+  ]
+}

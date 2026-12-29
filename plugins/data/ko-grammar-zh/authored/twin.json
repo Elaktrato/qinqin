@@ -1,0 +1,11 @@
+{
+	"of": "ko",
+	"heading": "# Korean grammar explained in Chinese — coverage",
+	"source": "Korean grammar explained in Chinese (Simplified), for Chinese speakers. The Korean taught is the standard language of South Korea (표준어), examples in the polite 해요체 unless a lesson\nteaches another speech level. No TOPIK material or published grammar list is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, pronunciations,\ntranslations and exercises were written by an AI model (Claude, Anthropic); see REVIEW.md for the review state.",
+	"levels": {
+		"level-1": "第1级 · 第一批句子",
+		"level-2": "第2级 · 日常韩语",
+		"level-3": "第3级 · 连贯表达",
+		"level-4": "第4级 · 语气与间接引语"
+	}
+}

@@ -1,0 +1,1449 @@
+{
+ "level": {
+  "id": "level-1"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "Polite present: -아요/어요/해요",
+   "lesson": {
+    "id": "l1-haeyo",
+    "level": "level-1",
+    "title": "Pristojni stil: -아요, -어요, 해요",
+    "summary": "U svakodnevnom pristojnom korejskom glagol ili pridjev završava na -아요, -어요 ili 해요. Uzmeš osnovu (glagol bez -다) i nastavak biraš prema njezinu posljednjem samoglasniku: uz ㅏ ili ㅗ dolazi -아요, uz svaki drugi samoglasnik -어요, a 하다 postaje 해요.",
+    "pattern": [
+     "osnova s ㅏ/ㅗ + 아요: 가다 → 가요, 보다 → 봐요",
+     "ostale osnove + 어요: 먹다 → 먹어요, 마시다 → 마셔요",
+     "하다 → 해요: 공부하다 → 공부해요"
+    ],
+    "body": [
+     "Korejski glagoli i pridjevi u rječniku stoje s nastavkom -다: 가다 (ići), 먹다 (jesti), 좋다 (biti dobar). Kad makneš -다, dobiješ osnovu. U pristojnom stilu, kojim se ljudi obraćaju nepoznatima, kolegama i svima starijima, na osnovu dolazi -아요 ili -어요. Pogledaj posljednji samoglasnik osnove: ako je ㅏ ili ㅗ, dodaješ -아요 (좋다 → 좋아요, 앉다 → 앉아요), a uz svaki drugi samoglasnik -어요 (먹다 → 먹어요, 읽다 → 읽어요). Svaki glagol na 하다 postaje 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
+     "Kad osnova završava samoglasnikom, dva se samoglasnika obično stapaju: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. Isti oblik služi za izjavu, pitanje i poticaj; mijenja se samo intonacija: 가요. (Idem.) 가요? (Idete li?). Kao ni hrvatski prezent, ni ovaj oblik ne razlikuje ono što radiš inače od onoga što radiš upravo sada, pa 먹어요 znači i „jedem (obično)“ i „jedem (upravo sada)“. Subjekt se, kao i u hrvatskom, često izostavlja kad je jasan iz konteksta."
+    ],
+    "examples": [
+     {
+      "id": "l1-haeyo-1",
+      "text": "저는 매일 커피를 마셔요.",
+      "translation": "Svaki dan pijem kavu.",
+      "focus": "마셔요",
+      "distractors": [
+       "마시아요",
+       "마셔다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-2",
+      "text": "동생이 책을 읽어요.",
+      "reading": "동생이 채글 일거요.",
+      "translation": "Mlađi brat čita knjigu.",
+      "focus": "읽어요",
+      "distractors": [
+       "읽아요",
+       "읽어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-3",
+      "text": "오늘 날씨가 좋아요.",
+      "reading": "오늘 날씨가 조아요.",
+      "translation": "Danas je lijepo vrijeme.",
+      "focus": "좋아요",
+      "distractors": [
+       "좋어요",
+       "좋해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-4",
+      "text": "우리는 도서관에서 공부해요.",
+      "reading": "우리는 도서과네서 공부해요.",
+      "translation": "Učimo u knjižnici.",
+      "focus": "공부해요",
+      "distractors": [
+       "공부하어요",
+       "공부하아요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-5",
+      "text": "친구가 학교에 가요.",
+      "reading": "친구가 학꾜에 가요.",
+      "translation": "Prijatelj ide u školu.",
+      "focus": "가요",
+      "distractors": [
+       "가아요",
+       "가어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-6",
+      "text": "언니가 한국어를 배워요.",
+      "reading": "언니가 한구거를 배워요.",
+      "translation": "Starija sestra uči korejski.",
+      "focus": "배워요",
+      "distractors": [
+       "배우아요",
+       "배우요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "The copula: 이에요/예요",
+   "lesson": {
+    "id": "l1-ieyo",
+    "level": "level-1",
+    "title": "Što nešto jest: 이에요 i 예요",
+    "summary": "Za „A je B“ korejski stavlja 이에요 ili 예요 iza imenice B: iza suglasnika 이에요 (학생이에요), iza samoglasnika 예요 (의사예요). To je pristojni oblik od 이다 i piše se spojeno s imenicom.",
+    "pattern": [
+     "imenica na suglasnik + 이에요: 학생이에요, 책이에요",
+     "imenica na samoglasnik + 예요: 의사예요, 커피예요",
+     "pitanje: 학생이에요? 뭐예요?"
+    ],
+    "body": [
+     "이다 (biti) povezuje imenicu s onim što ona jest i piše se spojeno s imenicom, kao nastavak. U pristojnom stilu glasi 이에요 iza imenice koja završava suglasnikom (선생님이에요, 한국 사람이에요), a 예요 iza imenice koja završava samoglasnikom (친구예요, 가수예요). S upitnikom i uzlaznom intonacijom isti oblik postaje pitanje: 이거 뭐예요? (Što je ovo?).",
+     "Dvije česte pogreške: 이에요 se ne koristi uz pridjeve, koji imaju vlastite nastavke (예뻐요, a ne 예쁘이에요), i ne znači „ima“ u smislu „postoji“; za to služi 있어요. Pazi i na to da se završni suglasnik u izgovoru prenosi na 이: 책이에요 (izgovara se 채기에요), 집이에요 (izgovara se 지비에요). Piši 이에요 i 예요, nikada 이예요 (학생이에요, a ne 학생이예요). Niječni oblik je 아니에요 (sljedeća lekcija)."
+    ],
+    "examples": [
+     {
+      "id": "l1-ieyo-1",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "Ja sam student.",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생예요",
+       "학생이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-2",
+      "text": "제 언니는 의사예요.",
+      "translation": "Moja starija sestra je liječnica.",
+      "focus": "의사예요",
+      "distractors": [
+       "의사이에요",
+       "의사이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-3",
+      "text": "이거 뭐예요?",
+      "translation": "Što je ovo?",
+      "focus": "뭐예요",
+      "distractors": [
+       "뭐이에요",
+       "뭐있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-4",
+      "text": "여기가 우리 집이에요.",
+      "reading": "여기가 우리 지비에요.",
+      "translation": "Ovo je naša kuća.",
+      "focus": "집이에요",
+      "distractors": [
+       "집예요",
+       "집있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-5",
+      "text": "그 사람은 가수예요.",
+      "reading": "그 사라믄 가수예요.",
+      "translation": "Taj čovjek je pjevač.",
+      "focus": "가수예요",
+      "distractors": [
+       "가수이에요",
+       "가수있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "Negative copula: 아니에요",
+   "lesson": {
+    "id": "l1-anieyo",
+    "level": "level-1",
+    "title": "Što nešto nije: 이/가 아니에요",
+    "summary": "Niječni oblik od 이에요 posebna je riječ, 아니에요 (od 아니다). Imenica ispred nje dobiva česticu subjekta: 이 iza suglasnika, 가 iza samoglasnika: 학생이 아니에요, 의사가 아니에요.",
+    "pattern": [
+     "imenica (suglasnik) + 이 아니에요: 학생이 아니에요",
+     "imenica (samoglasnik) + 가 아니에요: 커피가 아니에요",
+     "아니요 = ne (kao odgovor)"
+    ],
+    "body": [
+     "이에요 ne može jednostavno dobiti 안. Kad želiš reći da nešto nije nešto drugo, iza imenice stavljaš 아니에요, a imenicu označiš sa 이 ili 가: 저는 학생이 아니에요 (Nisam student), 이건 커피가 아니에요 (Ovo nije kava). Za razliku od 이에요, 아니에요 je zasebna riječ i ispred nje stoji razmak.",
+     "Ne miješaj 아니에요 s 아니요, riječju „ne“ kojom odgovaraš na pitanje. I hrvatski tu razlikuje dvije riječi: „ne“ kao odgovor i „nisam, nije“ kao niječni oblik glagola biti. Tipičan razgovor: 학생이에요? – 아니요, 학생이 아니에요. 회사원이에요. (Jeste li student? – Ne, nisam student. Uredski sam službenik.) U govoru se čestica često izostavlja: 학생 아니에요."
+    ],
+    "examples": [
+     {
+      "id": "l1-anieyo-1",
+      "text": "저는 학생이 아니에요.",
+      "reading": "저는 학쌩이 아니에요.",
+      "translation": "Nisam student.",
+      "focus": "아니에요",
+      "distractors": [
+       "아니요",
+       "안이에요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-2",
+      "text": "이건 커피가 아니에요.",
+      "translation": "Ovo nije kava.",
+      "focus": "커피가",
+      "distractors": [
+       "커피이",
+       "커피를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-3",
+      "text": "그 사람은 의사가 아니에요.",
+      "reading": "그 사라믄 의사가 아니에요.",
+      "translation": "Taj čovjek nije liječnik.",
+      "focus": "의사가",
+      "distractors": [
+       "의사이",
+       "의사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-4",
+      "text": "여기는 제 방이 아니에요.",
+      "translation": "Ovo nije moja soba.",
+      "focus": "방이",
+      "distractors": [
+       "방가",
+       "방을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-5",
+      "text": "아니요, 한국 사람이 아니에요.",
+      "reading": "아니요, 한국 싸라미 아니에요.",
+      "translation": "Ne, nisam Korejac.",
+      "focus": "아니요",
+      "distractors": [
+       "아니오",
+       "안요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "아니다"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "Topic particle 은/는",
+   "lesson": {
+    "id": "l1-topic",
+    "level": "level-1",
+    "title": "Tema: 은 i 는",
+    "summary": "은 ili 는 iza imenice označava ono o čemu rečenica govori: „što se tiče X“. 은 dolazi iza suglasnika, 는 iza samoglasnika: 저는, 오늘은. Služi i za suprotstavljanje: 고기는 안 먹어요 (meso ne jedem).",
+    "pattern": [
+     "imenica (suglasnik) + 은: 이름은, 오늘은",
+     "imenica (samoglasnik) + 는: 저는, 친구는",
+     "suprotstavljanje: 고기는 안 먹어요, 생선은 먹어요"
+    ],
+    "body": [
+     "Korejska rečenica često počinje temom, koju označava 은 iza suglasnika ili 는 iza samoglasnika. 저는 마리아예요 znači „Što se mene tiče, ja sam Marija“; tako se uobičajeno predstavljaš. Tema je nešto već poznato ili ono o čemu se upravo govori, a ostatak rečenice kaže nešto o njoj: 서울은 커요 (Seul je velik), 오늘은 바빠요 (Danas sam zauzet).",
+     "Druga je uporaba suprotstavljanje. 는/은 može stajati uz bilo koji dio rečenice, ne samo uz subjekt, i tako ga odvaja od nečeg drugog: 고기는 안 먹어요. 생선은 먹어요. (Meso ne jedem. Ribu jedem.) Hrvatski to postiže redom riječi i naglaskom, stavljajući na početak ono što se suprotstavlja, a korejski za to ima česticu. O razlici između 은/는 i čestice subjekta 이/가 govori sljedeća lekcija; kao pravilo za snalaženje: 은/는 uvodi ili suprotstavlja temu, a 이/가 ističe novu informaciju."
+    ],
+    "examples": [
+     {
+      "id": "l1-topic-1",
+      "text": "저는 마리아예요.",
+      "translation": "Ja sam Marija.",
+      "focus": "저는",
+      "distractors": [
+       "저은",
+       "저가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-2",
+      "text": "오늘은 날씨가 추워요.",
+      "reading": "오느른 날씨가 추워요.",
+      "translation": "Danas je hladno.",
+      "focus": "오늘은",
+      "distractors": [
+       "오늘는",
+       "오늘이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-3",
+      "text": "서울은 정말 커요.",
+      "reading": "서우른 정말 커요.",
+      "translation": "Seul je stvarno velik.",
+      "focus": "서울은",
+      "distractors": [
+       "서울는",
+       "서울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-4",
+      "text": "고기는 안 먹어요.",
+      "reading": "고기는 안 머거요.",
+      "translation": "Meso ne jedem.",
+      "focus": "고기는",
+      "distractors": [
+       "고기은",
+       "고기가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-5",
+      "text": "제 이름은 민수예요.",
+      "reading": "제 이르믄 민수예요.",
+      "translation": "Ime mi je Minsu.",
+      "focus": "이름은",
+      "distractors": [
+       "이름는",
+       "이름을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "Subject particle 이/가",
+   "lesson": {
+    "id": "l1-subject",
+    "level": "level-1",
+    "title": "Subjekt: 이 i 가",
+    "summary": "이 ili 가 označava subjekt: 이 iza suglasnika, 가 iza samoglasnika. Ističe novu informaciju ili odgovara na pitanje „tko?“ ili „što?“. 나, 너 i 저 ispred 가 mijenjaju oblik: 내가, 네가, 제가.",
+    "pattern": [
+     "imenica (suglasnik) + 이: 책이, 사람이",
+     "imenica (samoglasnik) + 가: 친구가, 날씨가",
+     "저 + 가 → 제가, 나 + 가 → 내가, 누구 + 가 → 누가"
+    ],
+    "body": [
+     "이 i 가 označavaju tko ili što nešto radi ili je u nekom stanju: 친구가 와요 (Dolazi prijatelj), 비가 와요 (Pada kiša, doslovno „kiša dolazi“). Hrvatski subjekt prepoznaješ po nominativu, a korejski po čestici. 이/가 se koristi za novu informaciju, za odgovor na upitnu riječ te uz 있다/없다 i pridjeve koji opisuju stanje: 누가 왔어요? – 민수가 왔어요. (Tko je došao? – Došao je Minsu.) 시간이 없어요. (Nemam vremena, doslovno „vremena nema“.)",
+     "Neke zamjenice ispred 가 mijenjaju oblik: 저 (ja, skromno) postaje 제가, 나 (ja) postaje 내가, 너 (ti) postaje 네가, što se često izgovara 니가, a 누구 (tko) postaje 누가. Usporedba s 은/는: 저는 학생이에요 uvodi mene kao temu, dok 제가 학생이에요 odgovara na pitanje „tko je od vas student?“: ja sam taj, otprilike kao hrvatsko „Student sam ja.“"
+    ],
+    "examples": [
+     {
+      "id": "l1-subject-1",
+      "text": "친구가 집에 와요.",
+      "reading": "친구가 지베 와요.",
+      "translation": "Prijatelj mi dolazi u goste.",
+      "focus": "친구가",
+      "distractors": [
+       "친구이",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-2",
+      "text": "시간이 없어요.",
+      "reading": "시가니 업써요.",
+      "translation": "Nemam vremena.",
+      "focus": "시간이",
+      "distractors": [
+       "시간가",
+       "시간을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-3",
+      "text": "누가 왔어요?",
+      "reading": "누가 와써요?",
+      "translation": "Tko je došao?",
+      "focus": "누가",
+      "distractors": [
+       "누구가",
+       "누구이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-4",
+      "text": "제가 할게요.",
+      "reading": "제가 할께요.",
+      "translation": "Ja ću to napraviti.",
+      "focus": "제가",
+      "distractors": [
+       "저가",
+       "나가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-5",
+      "text": "비가 와요.",
+      "translation": "Pada kiša.",
+      "focus": "비가",
+      "distractors": [
+       "비이",
+       "비를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-6",
+      "text": "저는 학생이에요. 제가 아니라 민수가 선생님이에요.",
+      "reading": "저는 학쌩이에요. 제가 아니라 민수가 선생니미에요.",
+      "translation": "Ja sam student. Učitelj je Minsu, a ne ja.",
+      "focus": "민수가",
+      "distractors": [
+       "민수는",
+       "민수이"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "Object particle 을/를",
+   "lesson": {
+    "id": "l1-object",
+    "level": "level-1",
+    "title": "Objekt: 을 i 를",
+    "summary": "을 ili 를 označava objekt, ono na što glagol djeluje: 을 iza suglasnika, 를 iza samoglasnika. Korejski stavlja glagol na kraj, pa objekt stoji ispred njega: 밥을 먹어요 (jedem rižu).",
+    "pattern": [
+     "imenica (suglasnik) + 을: 밥을, 책을",
+     "imenica (samoglasnik) + 를: 커피를, 영화를",
+     "red riječi: subjekt – objekt – glagol"
+    ],
+    "body": [
+     "Red riječi u korejskom je subjekt, objekt, glagol: 저는 사과를 먹어요 (Jedem jabuku). Objekt dobiva 을 iza suglasnika (물을 마셔요, pijem vodu), a 를 iza samoglasnika (영화를 봐요, gledam film). Budući da čestice pokazuju ulogu riječi, red subjekta i objekta može se promijeniti bez promjene značenja: 사과를 저는 먹어요 neobično je, ali razumljivo. To ti je poznato iz hrvatskog, gdje akuzativ pokazuje što je objekt pa je red riječi slobodan; 을/를 ima sličnu ulogu kao akuzativni nastavak.",
+     "Uz neke glagole dolazi 을/를 ondje gdje hrvatski koristi prijedlog ili drugi padež: 친구를 만나요 (nalazim se s prijateljem), 버스를 타요 (vozim se autobusom). U opuštenom govoru čestica se često izostavlja: 밥 먹었어요? (Jeste li jeli?). Iza samoglasnika 를 se u govoru ponekad skraćuje na ㄹ: 날 (= 나를, mene)."
+    ],
+    "examples": [
+     {
+      "id": "l1-object-1",
+      "text": "저는 사과를 먹어요.",
+      "reading": "저는 사과를 머거요.",
+      "translation": "Jedem jabuku.",
+      "focus": "사과를",
+      "distractors": [
+       "사과을",
+       "사과가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-2",
+      "text": "물을 마셔요.",
+      "reading": "무를 마셔요.",
+      "translation": "Pijem vodu.",
+      "focus": "물을",
+      "distractors": [
+       "물를",
+       "물이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-3",
+      "text": "주말에 영화를 봐요.",
+      "reading": "주마레 영화를 봐요.",
+      "translation": "Za vikend gledam film.",
+      "focus": "영화를",
+      "distractors": [
+       "영화을",
+       "영화가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-4",
+      "text": "내일 친구를 만나요.",
+      "translation": "Sutra se nalazim s prijateljem.",
+      "focus": "친구를",
+      "distractors": [
+       "친구에",
+       "친구가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-5",
+      "text": "매일 버스를 타요.",
+      "translation": "Svaki dan se vozim autobusom.",
+      "focus": "버스를",
+      "distractors": [
+       "버스에서",
+       "버스가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "있어요/없어요",
+   "lesson": {
+    "id": "l1-itda",
+    "level": "level-1",
+    "title": "Ima, imam: 있어요 i 없어요",
+    "summary": "있다 znači „biti negdje, postojati“, ali i „imati“; suprotno mu je 없다. Ono što postoji ili što imaš dobiva 이/가: 시간이 있어요 (imam vremena), 돈이 없어요 (nemam novca).",
+    "pattern": [
+     "N이/가 있어요: ima N, imam N",
+     "N이/가 없어요: nema N, nemam N",
+     "mjesto에 있어요: nalazi se negdje"
+    ],
+    "body": [
+     "있어요 i 없어요 pokrivaju hrvatsko „ima“ (postoji), „imati“ i „biti negdje“. 고양이가 있어요 može značiti „Tu je mačka“ ili „Imam mačku“, slično kao što i hrvatski za „postoji“ i „posjeduje“ koristi isti glagol (ima vremena – imam vremena). Pazi ipak: u hrvatskom je ono što imaš u akuzativu (imam mačku), a u korejskom dobiva 이 ili 가, jer doslovno kaže „mačka postoji“. Vlasnik, ako ga se spomene, obično dobiva 은/는: 저는 동생이 있어요 (Imam mlađeg brata ili sestru). Za mjesto gdje se nešto nalazi dodaješ mjesto s 에: 화장실이 어디에 있어요? (Gdje je zahod?).",
+     "Za „nema“ ne koristiš 아니에요, nego 없어요. Na ovim dvjema riječima temelje se mnoge korisne riječi: 재미있어요 (zabavno je) i 재미없어요 (dosadno je), 맛있어요 (ukusno je) i 맛없어요 (neukusno je). Izgovor: 있어요 (izgovara se 이써요), 없어요 (izgovara se 업써요), 맛있어요 (izgovara se 마시써요)."
+    ],
+    "examples": [
+     {
+      "id": "l1-itda-1",
+      "text": "저는 동생이 있어요.",
+      "reading": "저는 동생이 이써요.",
+      "translation": "Imam mlađeg brata.",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "있다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-2",
+      "text": "오늘은 시간이 없어요.",
+      "reading": "오느른 시가니 업써요.",
+      "translation": "Danas nemam vremena.",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "안 있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-3",
+      "text": "화장실이 어디에 있어요?",
+      "reading": "화장시리 어디에 이써요?",
+      "translation": "Gdje je zahod?",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-4",
+      "text": "이 식당은 정말 맛있어요.",
+      "reading": "이 식땅은 정말 마시써요.",
+      "translation": "Hrana u ovom restoranu stvarno je ukusna.",
+      "focus": "맛있어요",
+      "distractors": [
+       "맛이에요",
+       "맛있어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-5",
+      "text": "집에 고양이가 없어요.",
+      "reading": "지베 고양이가 업써요.",
+      "translation": "Kod kuće nema mačke.",
+      "focus": "고양이가",
+      "distractors": [
+       "고양이를",
+       "고양이에"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "없다"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Place and destination: 에",
+   "lesson": {
+    "id": "l1-e-place",
+    "level": "level-1",
+    "title": "Gdje se nešto nalazi i kamo ideš: 에",
+    "summary": "에 iza mjesta kaže gdje se nešto nalazi (uz 있다/없다) i kamo ideš (uz 가다, 오다): 집에 있어요 (kod kuće sam), 학교에 가요 (idem u školu). Isti je iza suglasnika i iza samoglasnika.",
+    "pattern": [
+     "mjesto + 에 있어요/없어요: (ne) nalazi se negdje",
+     "mjesto + 에 가요/와요: ići/doći nekamo",
+     "어디에 가요? = kamo idete?"
+    ],
+    "body": [
+     "에 označava mjesto u dvije situacije: gdje se netko ili nešto nalazi, uz 있다 i 없다 (책이 가방에 있어요, knjiga je u torbi), i cilj kretanja, uz glagole kao 가다 (ići), 오다 (doći), 다니다 (pohađati) i 도착하다 (stići): 내일 부산에 가요 (Sutra idem u Busan). 에 se ne mijenja iza suglasnika ni iza samoglasnika. Hrvatski ovdje razlikuje gdje i kamo i za to koristi dva padeža (u školi – u školu), a korejski za oboje ima isti 에.",
+     "Kad se na nekom mjestu nešto radi, korejski umjesto toga koristi 에서 (lekcija o 에서): 도서관에 가요 (idem u knjižnicu), ali 도서관에서 공부해요 (učim u knjižnici). Riječi za položaj spajaju se s 에 i stoje iza imenice, dok hrvatski prijedlog stoji ispred nje: 책상 위에 (na stolu), 집 앞에 (ispred kuće), 가방 안에 (u torbi). U govoru se 어디에 često svodi na 어디: 어디 가요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-e-place-1",
+      "text": "저는 지금 집에 있어요.",
+      "reading": "저는 지금 지베 이써요.",
+      "translation": "Sada sam kod kuće.",
+      "focus": "집에",
+      "distractors": [
+       "집에서",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-2",
+      "text": "내일 부산에 가요.",
+      "reading": "내일 부사네 가요.",
+      "translation": "Sutra idem u Busan.",
+      "focus": "부산에",
+      "distractors": [
+       "부산에서",
+       "부산이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-3",
+      "text": "책이 가방 안에 있어요.",
+      "reading": "채기 가방 아네 이써요.",
+      "translation": "Knjiga je u torbi.",
+      "focus": "안에",
+      "distractors": [
+       "안에서",
+       "안을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-4",
+      "text": "동생은 대학교에 다녀요.",
+      "reading": "동생은 대학꾜에 다녀요.",
+      "translation": "Mlađi brat ide na fakultet.",
+      "focus": "대학교에",
+      "distractors": [
+       "대학교가",
+       "대학교에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-5",
+      "text": "도서관에 가요. 거기에서 공부해요.",
+      "reading": "도서과네 가요. 거기에서 공부해요.",
+      "translation": "Idem u knjižnicu. Tamo učim.",
+      "focus": "도서관에",
+      "distractors": [
+       "도서관에서",
+       "도서관을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Place of action: 에서",
+   "lesson": {
+    "id": "l1-eseo",
+    "level": "level-1",
+    "title": "Gdje se nešto događa: 에서",
+    "summary": "에서 iza mjesta kaže gdje se odvija radnja: 식당에서 먹어요 (jedem u restoranu). Znači i „iz, od“ nekog mjesta: 한국에서 왔어요 (došao sam iz Koreje).",
+    "pattern": [
+     "mjesto + 에서 + radnja: 집에서 쉬어요",
+     "mjesto + 에서 왔어요: doći iz nekog mjesta",
+     "에 (biti negdje, ići nekamo) ↔ 에서 (raditi nešto negdje, doći odnekud)"
+    ],
+    "body": [
+     "에서 koristiš za mjesto na kojem nešto radiš: 회사에서 일해요 (radim u tvrtki), 카페에서 친구를 만나요 (nalazim se s prijateljem u kafiću). Usporedi s 에, koji ide uz to da se negdje nalaziš ili nekamo ideš: 집에 있어요 (kod kuće sam), ali 집에서 쉬어요 (odmaram se kod kuće). Hrvatski u oba slučaja kaže „kod kuće“, pa ovdje odlučuje glagol: je li riječ o tome da si negdje ili da nešto radiš.",
+     "Drugo je značenje polazište, „iz, od“: 어디에서 왔어요? (Odakle ste? Doslovno: „Odakle ste došli?“), 독일에서 왔어요 (Iz Njemačke sam). Uz 까지 dobivaš raspon: 서울에서 부산까지 (od Seula do Busana). U govoru se 에서 iza 여기, 거기, 저기 i 어디 često skraćuje na 서: 어디서 왔어요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-eseo-1",
+      "text": "저는 회사에서 일해요.",
+      "translation": "Radim u tvrtki.",
+      "focus": "회사에서",
+      "distractors": [
+       "회사에",
+       "회사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-2",
+      "text": "주말에 집에서 쉬어요.",
+      "reading": "주마레 지베서 쉬어요.",
+      "translation": "Vikendom se odmaram kod kuće.",
+      "focus": "집에서",
+      "distractors": [
+       "집에",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-3",
+      "text": "독일에서 왔어요.",
+      "reading": "도기레서 와써요.",
+      "translation": "Iz Njemačke sam.",
+      "focus": "독일에서",
+      "distractors": [
+       "독일에",
+       "독일을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-4",
+      "text": "카페에서 친구를 만나요.",
+      "translation": "Nalazim se s prijateljem u kafiću.",
+      "focus": "카페에서",
+      "distractors": [
+       "카페에",
+       "카페가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-5",
+      "text": "서울에서 부산까지 기차로 가요.",
+      "reading": "서우레서 부산까지 기차로 가요.",
+      "translation": "Od Seula do Busana idem vlakom.",
+      "focus": "서울에서",
+      "distractors": [
+       "서울에",
+       "서울로"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "에서"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Time: 에",
+   "lesson": {
+    "id": "l1-e-time",
+    "level": "level-1",
+    "title": "Kada se nešto događa: 에 iza vremena",
+    "summary": "에 iza riječi za vrijeme kaže kada: 세 시에 (u tri sata), 월요일에 (u ponedjeljak), 아침에 (ujutro). Nekoliko riječi za vrijeme ne dobiva 에: 오늘, 내일, 어제, 지금, 매일.",
+    "pattern": [
+     "vrijeme + 에: 일곱 시에, 주말에, 2025년에",
+     "bez 에: 오늘, 어제, 내일, 지금, 매일, 언제",
+     "vrijeme에 + mjesto에 가요: 세 시에 학교에 가요"
+    ],
+    "body": [
+     "Isti 에 koji označava mjesto označava i trenutak u vremenu, slično hrvatskom „u“, koje također stoji i uz mjesto i uz vrijeme: 아홉 시에 일어나요 (ustajem u devet), 토요일에 만나요 (vidimo se u subotu), 겨울에 추워요 (zimi je hladno). Riječ za vrijeme obično stoji blizu početka rečenice, ispred mjesta: 저는 아침 여덟 시에 회사에 가요.",
+     "Riječi koje već same pokazuju vrijeme u odnosu na sada ne dobivaju 에: 오늘 (danas), 내일 (sutra), 어제 (jučer), 지금 (sada), 매일 (svaki dan), 언제 (kada). Kaže se 내일 만나요, a ne 내일에 만나요, baš kao što ni u hrvatskom ne kažeš „u sutra“. Uz 저녁 (večer) i 아침 (jutro) moguće je oboje, ali uobičajeno je s 에: 저녁에 운동해요."
+    ],
+    "examples": [
+     {
+      "id": "l1-e-time-1",
+      "text": "저는 아홉 시에 일어나요.",
+      "reading": "저는 아홉 씨에 이러나요.",
+      "translation": "Ustajem u devet.",
+      "focus": "시에",
+      "distractors": [
+       "시에서",
+       "시를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-2",
+      "text": "토요일에 만나요.",
+      "reading": "토요이레 만나요.",
+      "translation": "Vidimo se u subotu.",
+      "focus": "토요일에",
+      "distractors": [
+       "토요일에서",
+       "토요일이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-3",
+      "text": "내일 영화를 봐요.",
+      "translation": "Sutra gledam film.",
+      "focus": "내일",
+      "distractors": [
+       "내일에",
+       "내일에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-4",
+      "text": "저녁에 운동해요.",
+      "reading": "저녀게 운동해요.",
+      "translation": "Navečer vježbam.",
+      "focus": "저녁에",
+      "distractors": [
+       "저녁에서",
+       "저녁을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-5",
+      "text": "겨울에 한국은 추워요.",
+      "reading": "겨우레 한구근 추워요.",
+      "translation": "Zimi je u Koreji hladno.",
+      "focus": "겨울에",
+      "distractors": [
+       "겨울에서",
+       "겨울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-6",
+      "text": "지금 바빠요.",
+      "translation": "Sada sam zauzet.",
+      "focus": "지금",
+      "distractors": [
+       "지금에",
+       "지금에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Also: 도",
+   "lesson": {
+    "id": "l1-do",
+    "level": "level-1",
+    "title": "I, također: 도",
+    "summary": "도 iza imenice znači „i, također“, a u niječnoj rečenici „ni“. Zamjenjuje 이/가, 은/는 i 을/를: 저도 학생이에요 (i ja sam student), 커피도 마셔요 (pijem i kavu).",
+    "pattern": [
+     "imenica + 도 (umjesto 이/가, 은/는, 을/를): 저도, 물도",
+     "uz druge čestice: 집에서도, 친구에게도",
+     "uz nijekanje: 저도 안 가요 = ni ja ne idem"
+    ],
+    "body": [
+     "도 dodaje imenicu nečemu što je već rečeno: 민수는 학생이에요. 저도 학생이에요. (Minsu je student. I ja sam student.) 도 zamjenjuje čestice 이/가, 은/는 i 을/를; nikada ne kažeš 저는도 ili 커피를도. Imenica može biti subjekt, objekt ili bilo što drugo: 빵도 사요 (kupujem i kruh), 주말에도 일해요 (radim i vikendom). Primijeti da hrvatsko „i“ stoji ispred riječi, a korejski 도 iza nje.",
+     "Druge čestice, kao 에, 에서 i 에게, ostaju, a 도 dolazi iza njih: 학교에서도 (i u školi), 동생에게도 (i mlađem bratu ili sestri). Uz niječni glagol 도 odgovara hrvatskom „ni“: 저도 안 먹어요 (ni ja to ne jedem). Uz riječ koja znači jedan ili malo i niječni glagol znači „ni jedan, nimalo“: 하나도 없어요 (nema ni jednoga)."
+    ],
+    "examples": [
+     {
+      "id": "l1-do-1",
+      "text": "저도 학생이에요.",
+      "reading": "저도 학쌩이에요.",
+      "translation": "I ja sam student.",
+      "focus": "저도",
+      "distractors": [
+       "저는도",
+       "제가도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-2",
+      "text": "빵도 사요.",
+      "translation": "Kupujem i kruh.",
+      "focus": "빵도",
+      "distractors": [
+       "빵을도",
+       "빵만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-3",
+      "text": "주말에도 일해요.",
+      "reading": "주마레도 일해요.",
+      "translation": "Radim i vikendom.",
+      "focus": "주말에도",
+      "distractors": [
+       "주말도에",
+       "주말에를"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-4",
+      "text": "저도 고기를 안 먹어요.",
+      "reading": "저도 고기를 안 머거요.",
+      "translation": "Ni ja ne jedem meso.",
+      "focus": "저도",
+      "distractors": [
+       "저만",
+       "저를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-5",
+      "text": "돈이 하나도 없어요.",
+      "reading": "도니 하나도 업써요.",
+      "translation": "Nemam ni centa.",
+      "focus": "하나도",
+      "distractors": [
+       "하나를",
+       "하나만"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Only: 만",
+   "lesson": {
+    "id": "l1-man",
+    "level": "level-1",
+    "title": "Samo: 만",
+    "summary": "만 iza imenice znači „samo“. Kao i 도, zamjenjuje 이/가 i 을/를, a druge čestice ostaju ispred njega: 물만 마셔요 (pijem samo vodu), 주말에만 (samo vikendom).",
+    "pattern": [
+     "imenica + 만: 물만, 저만",
+     "čestica + 만: 집에서만, 친구에게만",
+     "iza može doći 은/는 ili 이/가: 저만은, 이것만이 (rijetko)"
+    ],
+    "body": [
+     "만 ograničava izjavu na jednu stvar: 저는 물만 마셔요 (pijem samo vodu), 동생만 왔어요 (došao je samo mlađi brat). Zamjenjuje 이/가 i 을/를, pa je 물만 „samo vodu“ kao objekt, a 동생만 „samo brat“ kao subjekt. Čestice za mjesto i osobu ostaju, a 만 dolazi iza njih: 주말에만 쉬어요 (odmaram se samo vikendom), 엄마에게만 말했어요 (rekao sam samo mami).",
+     "Za „samo“ u smislu „ne više od toga, manje nego što bi htio“ korejski umjesto toga koristi 밖에 s niječnim glagolom (kasnija lekcija): 천 원밖에 없어요 (imam samo 1000 wona). Usporedi: 천 원만 주세요 (dajte mi samo 1000 wona)."
+    ],
+    "examples": [
+     {
+      "id": "l1-man-1",
+      "text": "저는 물만 마셔요.",
+      "translation": "Pijem samo vodu.",
+      "focus": "물만",
+      "distractors": [
+       "물을만",
+       "물도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-2",
+      "text": "동생만 왔어요.",
+      "reading": "동생만 와써요.",
+      "translation": "Došao je samo mlađi brat.",
+      "focus": "동생만",
+      "distractors": [
+       "동생이만",
+       "동생도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-3",
+      "text": "주말에만 쉬어요.",
+      "reading": "주마레만 쉬어요.",
+      "translation": "Odmaram se samo vikendom.",
+      "focus": "주말에만",
+      "distractors": [
+       "주말만에",
+       "주말에도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-4",
+      "text": "엄마에게만 말했어요.",
+      "reading": "엄마에게만 말해써요.",
+      "translation": "Rekao sam samo mami.",
+      "focus": "엄마에게만",
+      "distractors": [
+       "엄마만에게",
+       "엄마를만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-5",
+      "text": "천 원만 주세요.",
+      "reading": "처눤만 주세요.",
+      "translation": "Dajte mi samo 1000 wona, molim Vas.",
+      "focus": "원만",
+      "distractors": [
+       "원을만",
+       "원밖에"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "And/with nouns: 와/과, 하고, (이)랑",
+   "lesson": {
+    "id": "l1-and-with",
+    "level": "level-1",
+    "title": "I, s: 와/과, 하고, (이)랑",
+    "summary": "Tri čestice povezuju imenice kao „i“ ili znače „s“: 와/과 (pisano, formalno: 와 iza samoglasnika, 과 iza suglasnika), 하고 (govorno, uz svaku imenicu) i 랑/이랑 (opušteno: 랑 iza samoglasnika, 이랑 iza suglasnika).",
+    "pattern": [
+     "A와/과 B: 빵과 우유, 커피와 차",
+     "A하고 B: 빵하고 우유",
+     "A(이)랑 B: 빵이랑 우유; 친구랑 같이 = s prijateljem"
+    ],
+    "body": [
+     "Kad nabrajaš dvije imenice, jednu od ovih čestica staviš iza prve: 빵과 우유 (kruh i mlijeko), 커피와 차 (kava i čaj). 와/과 je uobičajen izbor u pisanom jeziku i formalnom govoru; 하고 je neutralan i vrlo čest u govoru (사과하고 배); 랑/이랑 zvuči prijateljski i opušteno (떡볶이랑 김밥). Iza suglasnika dolaze 과 i 이랑, iza samoglasnika 와 i 랑; 하고 se nikada ne mijenja.",
+     "Iste čestice znače i „s“ (nekim), često uz 같이 ili 함께 (zajedno): 친구하고 같이 영화를 봐요 (gledam film s prijateljem), 가족과 함께 살아요 (živim s obitelji). Ne koristi ih za povezivanje glagola ili rečenica, kao što hrvatski čini s „i“; za to služi -고 (kasnija lekcija): 먹고 마셔요."
+    ],
+    "examples": [
+     {
+      "id": "l1-and-with-1",
+      "text": "빵과 우유를 사요.",
+      "translation": "Kupujem kruh i mlijeko.",
+      "focus": "빵과",
+      "distractors": [
+       "빵와",
+       "빵고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-2",
+      "text": "커피와 차가 있어요.",
+      "reading": "커피와 차가 이써요.",
+      "translation": "Ima kave i čaja.",
+      "focus": "커피와",
+      "distractors": [
+       "커피과",
+       "커피고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-3",
+      "text": "친구하고 같이 영화를 봐요.",
+      "reading": "친구하고 가치 영화를 봐요.",
+      "translation": "Gledam film s prijateljem.",
+      "focus": "친구하고",
+      "distractors": [
+       "친구고",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-4",
+      "text": "떡볶이랑 김밥 주세요.",
+      "reading": "떡뽀끼랑 김밥 쭈세요.",
+      "translation": "Tteokbokki i gimbap, molim.",
+      "focus": "떡볶이랑",
+      "distractors": [
+       "떡볶이이랑",
+       "떡볶이과"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-5",
+      "text": "가족과 함께 살아요.",
+      "reading": "가족꽈 함께 사라요.",
+      "translation": "Živim s obitelji.",
+      "focus": "가족과",
+      "distractors": [
+       "가족와",
+       "가족랑"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-6",
+      "text": "동생이랑 같이 가요.",
+      "reading": "동생이랑 가치 가요.",
+      "translation": "Idem s mlađim bratom.",
+      "focus": "동생이랑",
+      "distractors": [
+       "동생랑",
+       "동생와"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "하고"
+    ]
+   }
+  }
+ ]
+}

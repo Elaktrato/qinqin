@@ -1,0 +1,1477 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "L’insistance : I do like it",
+      "lesson": {
+        "id": "b2-emphasis",
+        "level": "b2",
+        "title": "L’insistance en anglais : I do like it, the very same day, the manager himself",
+        "summary": "Avec do, does ou did accentué devant la base verbale, vous renforcez une phrase affirmative : I do like it. S’y ajoutent the very (même, précisément), les pronoms en -self (the manager himself), ever dans les questions (Why ever...?) et at all ou whatsoever après une négation.",
+        "pattern": [
+          "do / does / did (accentué) + base verbale : I do like it. She did call.",
+          "the very + nom ; nom + himself, herself... : the very same day, the manager himself",
+          "Why ever...? ; not ... at all ; no + nom + whatsoever"
+        ],
+        "body": [
+          "En français, vous insistez avec des mots comme « vraiment », « bien » ou « si » : « J’aime vraiment ton appartement », « Elle a bien appelé ». L’anglais a pour cela un outil à lui, l’emphatic do (le do d’insistance). Dans une phrase affirmative au present simple ou au prétérit (past simple), vous placez do, does ou did devant la base verbale (le verbe sans to) et vous l’accentuez à l’oral : I do like your new flat (ton nouvel appartement me plaît vraiment), He does work hard (il travaille vraiment beaucoup), She did call (elle a bien appelé). Le verbe principal reste toujours à la base verbale, comme dans les questions et les négations : She did call, et non she did called ; he does work, et non he does works. L’emphatic do sert surtout à contredire quelqu’un, à affirmer avec force ou à nuancer : I don't eat much meat, but I do like chicken (je ne mange pas beaucoup de viande, mais le poulet, j’aime bien).",
+          "Si la phrase contient déjà un auxiliaire, pas besoin de do : vous accentuez simplement l’auxiliaire, qui n’est alors pas contracté. À You haven't finished yet (tu n’as pas encore fini), vous répondez I have finished (mais si, j’ai fini), avec l’accent sur have. Là où le français répond « si » à une phrase négative, l’anglais n’a pas de mot équivalent : il accentue l’auxiliaire. De même : I can swim (si, je sais nager), It is true (c’est bien vrai). À l’écrit, l’insistance ne se voit pas ; on met parfois l’auxiliaire en italique.",
+          "Autres moyens : the very devant un nom signifie « même, précisément » : on the very day we moved house (le jour même où nous avons déménagé), the very same day (le jour même). Un pronom en -self juste après un nom ou en fin de phrase signifie « lui-même, en personne » : The manager himself came to apologise (le directeur est venu s’excuser en personne), I made it myself (je l’ai fait moi-même). Le pronom s’accorde avec la personne : himself, herself, itself, themselves. Ever après un mot interrogatif exprime l’étonnement ou l’agacement, comme « mais pourquoi donc » : Why ever did you tell her? (mais pourquoi donc le lui as-tu dit ?). Après une négation, at all (du tout) et, plus fort et plutôt soutenu, whatsoever (aucun, absolument aucun) renforcent : I didn't enjoy it at all (ça ne m’a pas plu du tout), There is no reason whatsoever to worry (il n’y a absolument aucune raison de s’inquiéter). Whatsoever se place après no ou any + nom (no reason whatsoever, not any reason whatsoever) ou après nothing, none."
+        ],
+        "examples": [
+          {
+            "id": "b2-emphasis-1",
+            "text": "I do like your new flat.",
+            "translation": "Ton nouvel appartement me plaît vraiment.",
+            "focus": "do like",
+            "distractors": [
+              "does like",
+              "am like",
+              "like do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-2",
+            "text": "She did call – she left a message.",
+            "translation": "Elle a bien appelé : elle a laissé un message.",
+            "focus": "did call",
+            "distractors": [
+              "did called",
+              "does called",
+              "has call"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-3",
+            "text": "A: You haven't finished yet. B: I have finished – look!",
+            "translation": "A : Tu n’as pas encore fini. B : Mais si, j’ai fini, regarde !",
+            "focus": "have finished",
+            "distractors": [
+              "do finished",
+              "did finished",
+              "do finish"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-4",
+            "text": "I don't eat much meat, but I do like chicken.",
+            "translation": "Je ne mange pas beaucoup de viande, mais le poulet, j’aime bien.",
+            "focus": "do like",
+            "distractors": [
+              "like do",
+              "am liking",
+              "do likes"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-5",
+            "text": "It happened on the very day we moved house.",
+            "translation": "C’est arrivé le jour même où nous avons déménagé.",
+            "focus": "very",
+            "distractors": [
+              "much",
+              "most",
+              "too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-6",
+            "text": "The manager himself came to apologise.",
+            "translation": "Le directeur est venu s’excuser en personne.",
+            "focus": "himself",
+            "distractors": [
+              "him",
+              "his",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-7",
+            "text": "Why ever did you tell her?",
+            "translation": "Mais pourquoi donc le lui as-tu dit ?",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "always",
+              "once"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-8",
+            "text": "There is no reason whatsoever to worry.",
+            "translation": "Il n’y a absolument aucune raison de s’inquiéter.",
+            "focus": "whatsoever",
+            "distractors": [
+              "something",
+              "somewhat",
+              "whoever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "very",
+          "himself",
+          "myself",
+          "ever",
+          "whatsoever"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "The tiger, the rich : les articles pour généraliser",
+      "lesson": {
+        "id": "b2-articles-generic",
+        "level": "b2",
+        "title": "Les articles pour parler en général : the tiger, the rich, history, twice a day",
+        "summary": "Pour généraliser : pluriel sans article (Tigers are...) ou, plus soutenu, the + singulier (The tiger is...). The + adjectif désigne un groupe de personnes, verbe au pluriel (the rich are). Les noms abstraits n’ont pas d’article, sauf s’ils sont précisés. A/an veut dire « par » : twice a day.",
+        "pattern": [
+          "pluriel sans article ou the + singulier : Tigers are in danger. The tiger is in danger.",
+          "the + adjectif (groupe) + verbe au pluriel : The rich are getting richer.",
+          "history (en général), the history of Croatia (précisé) ; twice a day, 70 miles an hour"
+        ],
+        "body": [
+          "Quand vous parlez d’une espèce ou d’une catégorie entière, l’anglais emploie le plus souvent le pluriel sans article : Tigers are beautiful animals (les tigres sont de beaux animaux). C’est le piège principal pour un francophone : le français dit « les tigres », mais The tigers are beautiful animals parlerait de certains tigres précis. Dans un style plus soutenu, par exemple dans un texte documentaire, the + singulier représente toute l’espèce : The tiger is in danger of extinction (le tigre est menacé d’extinction). Même chose pour les inventions et les instruments de musique : Who invented the telephone? (qui a inventé le téléphone ?), She plays the piano (elle joue du piano). Ici, le français vous aide, puisqu’il dit aussi « le tigre », « le téléphone », « jouer du piano ». L’anglais britannique dit play the piano ; en anglais américain, on entend aussi play piano. Le singulier sans aucun article est une faute : Tiger is in danger est impossible, car un nom dénombrable au singulier a besoin d’un déterminant (a, the, my...), sauf dans des expressions figées comme by car ou go to bed.",
+          "The + adjectif désigne un groupe de personnes : the rich (les riches), the poor (les pauvres), the unemployed (les chômeurs), the elderly (les personnes âgées). Contrairement au français, l’adjectif ne prend pas de s du pluriel, mais le verbe est au pluriel : The rich are getting richer (les riches sont de plus en plus riches). Pour une seule personne, il faut un nom : an unemployed man, et non an unemployed. Beaucoup de nationalités en -sh, -ch et -ese fonctionnent de la même façon : the British (les Britanniques), the French, the Japanese, donc The British drink a lot of tea.",
+          "Les notions abstraites et les matières scolaires prises au sens général n’ont pas d’article, alors que le français en met un : History was my favourite subject (l’histoire était ma matière préférée), Life is short (la vie est courte), nature (la nature). The life is short est donc une faute typique des francophones. Si la notion est précisée par un complément, souvent avec of, the revient : the history of Croatia (l’histoire de la Croatie), the life of Mozart. Les choses uniques et les superlatifs prennent the : the sun, the world, the highest mountain (la plus haute montagne). A/an a deux emplois particuliers. Il désigne une œuvre d’un artiste, comme en français : a Picasso (un Picasso, un tableau de Picasso). Et il signifie « par » : twice a day (deux fois par jour), three times a week, seventy miles an hour (soixante-dix miles à l’heure ; au Royaume-Uni, les vitesses s’indiquent en miles, abrégé mph). Devant hour, on met an parce que le h est muet. « Par jour » se dit a day (per day existe aussi, plus administratif) ; the day est faux ici."
+        ],
+        "examples": [
+          {
+            "id": "b2-articles-generic-1",
+            "text": "The tiger is in danger of extinction.",
+            "translation": "Le tigre est menacé d’extinction.",
+            "focus": "The tiger",
+            "distractors": [
+              "Tiger",
+              "A tigers",
+              "The tigers"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-2",
+            "text": "Who invented the telephone?",
+            "translation": "Qui a inventé le téléphone ?",
+            "focus": "the telephone",
+            "distractors": [
+              "telephone",
+              "a telephones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-3",
+            "text": "The rich are getting richer.",
+            "translation": "Les riches sont de plus en plus riches.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "gets"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-4",
+            "text": "The British drink a lot of tea.",
+            "translation": "Les Britanniques boivent beaucoup de thé.",
+            "focus": "The British",
+            "distractors": [
+              "British",
+              "The Britishes",
+              "The Briton"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-5",
+            "text": "History was my favourite subject at school.",
+            "translation": "L’histoire était ma matière préférée à l’école.",
+            "focus": "History",
+            "distractors": [
+              "The history",
+              "A history"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-6",
+            "text": "She is writing a book about the history of Croatia.",
+            "translation": "Elle écrit un livre sur l’histoire de la Croatie.",
+            "focus": "the history",
+            "distractors": [
+              "history",
+              "the histories"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-7",
+            "text": "Take one tablet three times a day.",
+            "translation": "Prenez un comprimé trois fois par jour.",
+            "focus": "a day",
+            "distractors": [
+              "the day",
+              "in day",
+              "per the day"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "L’Everest est la plus haute montagne du monde.",
+            "focus": "the highest",
+            "distractors": [
+              "highest",
+              "a highest",
+              "the most high"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tiger",
+          "telephone",
+          "piano",
+          "rich",
+          "unemployed",
+          "British",
+          "history",
+          "day",
+          "hour"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Quoi que, qui que, où que : whatever, whoever, wherever",
+      "lesson": {
+        "id": "b2-whatever",
+        "level": "b2",
+        "title": "Quoi que, qui que, où que : whatever, whoever, wherever, however",
+        "summary": "Whatever, whoever, whichever, wherever et whenever signifient quoi que, qui que, quel que, où que, chaque fois que. However + adjectif veut dire « si... que » : However hard I try... No matter what/who/how a le même sens. Une question ordinaire prend what, who, where ; whatever? marque l’étonnement.",
+        "pattern": [
+          "Whatever / Whoever / Wherever / Whenever / Whichever + proposition, principale : Whatever you do, don't panic.",
+          "However + adjectif/adverbe + proposition : However hard I try, I can't...",
+          "No matter what / who / how + proposition : No matter what happens, I'll be there."
+        ],
+        "body": [
+          "Ajouté à un mot interrogatif, -ever signifie « n’importe quel, peu importe » : whatever (quoi que, tout ce que), whoever (qui que, quiconque), whichever (quel que soit celui que, n’importe lequel), wherever (où que, partout où), whenever (n’importe quand, quel que soit le moment où). Cette proposition se place souvent en tête, séparée de la principale par une virgule : Whatever you do, don't panic (quoi que tu fasses, ne panique pas), Whoever wins, we'll celebrate (peu importe qui gagne, on fêtera ça). Attention : là où le français met un subjonctif (« quoi que tu fasses »), l’anglais garde le présent ordinaire. La proposition peut aussi être elle-même complément : Take whichever you like (prends celui que tu veux). Whichever s’emploie pour un choix limité, whatever pour un choix ouvert. Whenever veut aussi dire « chaque fois que » : Whenever I visit my gran, she makes a cake (chaque fois que je rends visite à ma grand-mère, elle fait un gâteau).",
+          "However (si... que, avoir beau) se place juste devant un adjectif ou un adverbe : However hard I try, I can't remember his name (j’ai beau faire des efforts, je n’arrive pas à me rappeler son nom) ; However tired you are, ... (si fatigué que tu sois). Ne le confondez pas avec however en début de phrase suivi d’une virgule, qui signifie « cependant ». À la place des mots en -ever, vous pouvez dire no matter (peu importe) + mot interrogatif : No matter what happens, I'll be there (quoi qu’il arrive, je serai là), no matter who, no matter how hard. Après no matter, on met seulement le mot interrogatif simple, jamais la forme en -ever : no matter what, et non no matter whatever.",
+          "Une question ordinaire prend le mot interrogatif simple : What time does the film start? (à quelle heure commence le film ?), Who told you? Une question avec Whatever, Whoever, Wherever ou However exprime l’étonnement, l’inquiétude ou l’impatience, un peu comme « mais qu’est-ce que... donc » en français : Whatever is that noise? (mais qu’est-ce que c’est que ce bruit ?), Wherever have you been? (mais où étais-tu donc passé ?). Ces questions sont familières et se comprennent surtout grâce à la situation. Pour une question neutre, jamais de -ever. Une faute fréquente consiste à traduire « quoi que » par le seul what : What you do, don't panic est faux, on dit Whatever you do."
+        ],
+        "examples": [
+          {
+            "id": "b2-whatever-1",
+            "text": "Whatever you do, don't panic.",
+            "translation": "Quoi que tu fasses, ne panique pas.",
+            "focus": "Whatever",
+            "distractors": [
+              "What",
+              "Which",
+              "However"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-2",
+            "text": "Take whichever you like – they're all the same price.",
+            "translation": "Prends celui que tu veux : ils sont tous au même prix.",
+            "focus": "whichever",
+            "distractors": [
+              "however",
+              "whoever",
+              "wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-3",
+            "text": "Whenever I visit my gran, she makes a cake.",
+            "translation": "Chaque fois que je rends visite à ma grand-mère, elle fait un gâteau.",
+            "focus": "Whenever",
+            "distractors": [
+              "Whatever",
+              "Whoever",
+              "Whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-4",
+            "text": "However hard I try, I can't remember his name.",
+            "translation": "J’ai beau faire des efforts, je n’arrive pas à me rappeler son nom.",
+            "focus": "However",
+            "distractors": [
+              "Whatever",
+              "How",
+              "No matter"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-5",
+            "text": "Whoever wins, we'll celebrate tonight.",
+            "translation": "Peu importe qui gagne, on fêtera ça ce soir.",
+            "focus": "Whoever",
+            "distractors": [
+              "Who",
+              "Whom",
+              "Wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-6",
+            "text": "No matter what happens, I'll be there.",
+            "translation": "Quoi qu’il arrive, je serai là.",
+            "focus": "what",
+            "distractors": [
+              "whatever",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-7",
+            "text": "We can sit wherever you like.",
+            "translation": "On peut s’asseoir où tu veux.",
+            "focus": "wherever",
+            "distractors": [
+              "whatever",
+              "whoever",
+              "whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-8",
+            "text": "What time does the film start?",
+            "translation": "À quelle heure commence le film ?",
+            "focus": "What",
+            "distractors": [
+              "Whenever",
+              "Whichever"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whatever",
+          "whoever",
+          "whichever",
+          "wherever",
+          "whenever",
+          "however",
+          "matter"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Suggérer que : I suggest that he should go",
+      "lesson": {
+        "id": "b2-subjunctive",
+        "level": "b2",
+        "title": "Après suggest et insist : I suggest that he should go",
+        "summary": "Après suggest, recommend, insist, demand et it's essential/important that, l’anglais britannique emploie surtout should + base verbale, et dans un style soutenu la base verbale seule (that he go). Suggest admet aussi -ing ou une proposition en that, jamais suggest somebody to do.",
+        "pattern": [
+          "suggest / recommend / insist / demand + that + sujet + should + base verbale",
+          "soutenu, surtout américain : that + sujet + base verbale : that he go, that it be paid",
+          "suggest + -ing : She suggested going. Et non : She suggested me to go."
+        ],
+        "body": [
+          "Quand vous proposez, recommandez, exigez ou insistez pour que quelqu’un fasse quelque chose, l’anglais emploie une proposition en that avec une forme verbale particulière. C’est le cas après suggest (suggérer, proposer), recommend (recommander), insist (insister), demand (exiger) et après it's essential/important/vital that (il est indispensable, important que). En anglais britannique, la tournure la plus courante est should + base verbale : I suggest that he should see a doctor (je propose qu’il aille voir un médecin), They insisted that I should stay for dinner (ils ont insisté pour que je reste dîner). Ce should ne veut pas dire « devrait » ici : il marque seulement le souhait ou l’exigence, là où le français emploie le subjonctif (« qu’il aille », « que je reste »). Dans la langue courante, vous pouvez omettre that.",
+          "Plus soutenue est la base verbale seule, sans should : c’est le subjunctive (le subjonctif anglais). Elle est normale en anglais américain et fréquente en anglais britannique dans les textes soutenus : She suggested that we take a taxi, The landlord demands that the rent be paid on time (le propriétaire exige que le loyer soit payé à temps). L’idée est la même que le subjonctif français, mais la forme est simplement la base verbale, identique à toutes les personnes, même avec he, she, it : that he go, et non that he goes ; et be à toutes les personnes : that it be paid. Dans l’anglais britannique de tous les jours, vous entendrez aussi le présent ordinaire (I suggest that he sees a doctor) ; dans cette leçon, vous vous entraînez aux formes avec should et avec la base verbale. Dans des textes très soutenus ou anciens, vous rencontrerez lest (de peur que) : lest we forget (de peur que nous n’oubliions) ; vous n’avez pas besoin de l’employer vous-même.",
+          "C’est avec suggest qu’on trouve la faute typique. En français, on dit « il m’a suggéré de postuler », mais suggest ne se construit pas avec une personne + infinitif en to : He suggested me to apply est faux. On dit avec une proposition en that, He suggested that I apply / should apply for the job, ou, souvent quand tout le monde participe, suggest + -ing : My sister suggested going to the cinema (ma sœur a proposé d’aller au cinéma). Suggest to go n’existe pas non plus. Recommend se comporte comme suggest ; avec recommend, on entend toutefois aussi recommend somebody to do. Insist a pour autre construction on + -ing : He insisted on paying (il a tenu à payer)."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjunctive-1",
+            "text": "I suggest that he should see a doctor.",
+            "translation": "Je propose qu’il aille voir un médecin.",
+            "focus": "should see",
+            "distractors": [
+              "to see",
+              "should to see",
+              "should sees"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-2",
+            "text": "The doctor recommended that she should rest for a week.",
+            "translation": "Le médecin lui a recommandé de se reposer pendant une semaine.",
+            "focus": "should rest",
+            "distractors": [
+              "to rest",
+              "should rests",
+              "should resting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-3",
+            "text": "My sister suggested going to the cinema.",
+            "translation": "Ma sœur a proposé d’aller au cinéma.",
+            "focus": "going",
+            "distractors": [
+              "to go",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-4",
+            "text": "She suggested that we take a taxi.",
+            "translation": "Elle a proposé que nous prenions un taxi.",
+            "focus": "take",
+            "distractors": [
+              "to take",
+              "taking",
+              "takes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-5",
+            "text": "It's essential that everyone should arrive on time.",
+            "translation": "Il est indispensable que tout le monde arrive à l’heure.",
+            "focus": "should arrive",
+            "distractors": [
+              "should arrives",
+              "to arrive",
+              "arriving"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-6",
+            "text": "They insisted that I should stay for dinner.",
+            "translation": "Ils ont insisté pour que je reste dîner.",
+            "focus": "should stay",
+            "distractors": [
+              "to stay",
+              "should staying",
+              "staying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-7",
+            "text": "He suggested that I apply for the job.",
+            "translation": "Il m’a suggéré de postuler pour le poste.",
+            "focus": "that I apply",
+            "distractors": [
+              "me to apply",
+              "me apply",
+              "to me apply"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-8",
+            "text": "The landlord demands that the rent be paid on the first of the month.",
+            "translation": "Le propriétaire exige que le loyer soit payé le premier du mois.",
+            "focus": "be paid",
+            "distractors": [
+              "to be paid",
+              "been paid",
+              "being paid"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suggest",
+          "recommend",
+          "insist",
+          "demand",
+          "essential",
+          "important",
+          "should"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "I think so, I hope not : substitution et ellipse",
+      "lesson": {
+        "id": "b2-substitution",
+        "level": "b2",
+        "title": "Les réponses courtes : I think so, I hope not, so can I, I'd love to",
+        "summary": "Pour ne pas répéter une phrase, vous dites I think so, I hope so (oui) ou I hope not, I'm afraid not (non) ; avec think, surtout I don't think so. Après un auxiliaire, on supprime ce qui se répète (so can I ; but I will), et d’un infinitif, il ne reste que to (I'd love to).",
+        "pattern": [
+          "think, hope, expect, suppose, be afraid + so / not : I hope so. I hope not. I'm afraid not.",
+          "auxiliaire sans répétition : She can swim and so can I. I haven't finished, but I will.",
+          "to pour tout un infinitif : Would you like to come? I'd love to."
+        ],
+        "body": [
+          "L’anglais n’aime pas se répéter. Pour répondre à une question après think (penser, croire), hope (espérer), expect (s’attendre à, supposer), suppose (supposer) et be afraid (craindre ; ici, I'm afraid veut dire « malheureusement »), vous mettez so à la place de toute une phrase affirmative : Is the shop still open? I think so (je pense que oui). Pour la négation, vous prenez not : Will it rain tomorrow? I hope not (j’espère que non) ; Have you passed? I'm afraid not (malheureusement non). Avec think, on met presque toujours la négation sur le verbe : I don't think so (je ne pense pas) ; I think not sonne soutenu ou catégorique. Avec expect et suppose, les deux sont courants : I don't suppose so ou I suppose not. Avec hope et be afraid, seul not est possible : I hope not, et non I don't hope so. Le français dit « je pense que oui », « j’espère que non », d’où les fautes I think yes, I hope no ; on dit aussi à tort I think it. La bonne forme est toujours so ou not.",
+          "Après un auxiliaire aussi, vous supprimez ce qui a déjà été dit. So + auxiliaire + sujet veut dire « moi aussi » (avec l’ordre des mots inversé) : She can swim and so can I (elle sait nager, et moi aussi) ; I'm tired. So am I. Le français dit toujours « moi aussi », mais l’anglais reprend l’auxiliaire de la phrase. Pour un verbe sans auxiliaire, vous prenez do : She likes jazz and so do I. De même, en fin de phrase, seul l’auxiliaire reste : I haven't finished yet, but I will soon (je n’ai pas encore fini, mais ça ne va pas tarder) ; en anglais britannique, on entend aussi but I will do soon. Do so (le faire) remplace toute une action, surtout à l’écrit : He asked me to close the window, and I did so at once (et je l’ai fait aussitôt).",
+          "Un infinitif déjà mentionné se réduit à to : Would you like to come with us? I'd love to (avec plaisir). De même : I don't want to, I'm trying to, You don't have to. Le to ne doit pas disparaître : I'd love seul est faux. Le français dit simplement « j’aimerais bien » ou « je veux bien » sans rien ajouter, c’est pourquoi on oublie facilement ce to. Ne l’écrivez pas too (aussi). Ces formes courtes ne sont pas du relâchement, mais de l’anglais tout à fait normal et correct, même dans un registre soutenu."
+        ],
+        "examples": [
+          {
+            "id": "b2-substitution-1",
+            "text": "A: Will it rain tomorrow? B: I hope not.",
+            "translation": "A : Il va pleuvoir demain ? B : J’espère que non.",
+            "focus": "not",
+            "distractors": [
+              "no",
+              "don't",
+              "so not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-2",
+            "text": "A: Is the shop still open? B: I think so.",
+            "translation": "A : Le magasin est encore ouvert ? B : Je pense que oui.",
+            "focus": "so",
+            "distractors": [
+              "it",
+              "yes",
+              "that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-3",
+            "text": "A: Is Mark coming tonight? B: I don't think so.",
+            "translation": "A : Mark vient ce soir ? B : Je ne pense pas.",
+            "focus": "don't think so",
+            "distractors": [
+              "think not so",
+              "don't think it",
+              "don't think"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-4",
+            "text": "A: Have you passed? B: I'm afraid not.",
+            "translation": "A : Tu as réussi ? B : Malheureusement non.",
+            "focus": "afraid not",
+            "distractors": [
+              "afraid no",
+              "afraid don't",
+              "afraid not so"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-5",
+            "text": "She can swim and so can I.",
+            "translation": "Elle sait nager, et moi aussi.",
+            "focus": "so can I",
+            "distractors": [
+              "so do I",
+              "also can I",
+              "so I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-6",
+            "text": "I haven't finished yet, but I will soon.",
+            "translation": "Je n’ai pas encore fini, mais ça ne va pas tarder.",
+            "focus": "will",
+            "distractors": [
+              "do",
+              "have",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-7",
+            "text": "A: Would you like to come with us? B: I'd love to.",
+            "translation": "A : Tu veux venir avec nous ? B : Avec plaisir.",
+            "focus": "love to",
+            "distractors": [
+              "love so",
+              "love do",
+              "love too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-8",
+            "text": "He asked me to close the window, and I did so at once.",
+            "translation": "Il m’a demandé de fermer la fenêtre, et je l’ai fait aussitôt.",
+            "focus": "did so",
+            "distractors": [
+              "did it so",
+              "made so",
+              "did that so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "hope",
+          "expect",
+          "suppose",
+          "afraid",
+          "so",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Les connecteurs soutenus : provided that, nevertheless, whereas",
+      "lesson": {
+        "id": "b2-linkers-formal",
+        "level": "b2",
+        "title": "Les connecteurs soutenus : provided that, nevertheless, whereas, owing to",
+        "summary": "Les connecteurs soutenus expriment condition (provided that, as long as, otherwise), opposition (nevertheless, whereas, while), ajout (moreover, furthermore, besides) et cause, conséquence (owing to, due to, consequently, hence). Attention à la nature du mot : owing to + nom, whereas + proposition.",
+        "pattern": [
+          "proposition + provided that / as long as / whereas + proposition : You can go provided that...",
+          "Phrase. Nevertheless / Moreover / Consequently, + phrase.",
+          "owing to / due to / besides + nom ou -ing : owing to bad weather"
+        ],
+        "body": [
+          "Les linkers (connecteurs) donnent de la cohérence à un texte ; les plus soutenus s’emploient surtout dans les lettres, les rapports et les dissertations. Pour une condition, il y a provided that ou providing that (à condition que, pourvu que), as long as (tant que, du moment que) et on condition that, très soutenu (à la condition que) : You can borrow my car provided that you bring it back by six (tu peux emprunter ma voiture, à condition de la ramener avant six heures). Comme après if, on met ensuite le présent, et non will ; et pas de subjonctif comme après « à condition que ». Otherwise (sinon, autrement) introduit la conséquence si une chose ne se fait pas : Hurry up, otherwise we'll miss the train (dépêche-toi, sinon on va rater le train).",
+          "Pour l’opposition, nevertheless et nonetheless (néanmoins, pourtant) se placent surtout en tête d’une nouvelle phrase, suivis d’une virgule, plus rarement dans la phrase ou à la fin (We enjoyed our stay nevertheless) : The hotel was expensive. Nevertheless, we enjoyed our stay (néanmoins, le séjour nous a plu). Ils ne relient pas deux propositions comme although (bien que). Whereas et while (alors que, tandis que) opposent deux choses dans une même phrase : My brother loves football, whereas I prefer tennis. On the other hand (d’un autre côté) présente l’autre aspect d’un argument. Pour un ajout, il y a moreover, furthermore et in addition (de plus, en outre), surtout en début de phrase avec une virgule : Moreover, it's far from the station. Besides (en plus de, outre) se place devant un nom ou une forme en -ing : Besides being cheap, the café is very friendly. En tête de phrase avec une virgule, Besides veut aussi dire « d’ailleurs, en plus », plutôt familier : Besides, it's too late. Ne le confondez pas avec beside (à côté de).",
+          "Pour la cause et la conséquence : owing to et due to (en raison de, à cause de) sont des prépositions, suivies d’un nom et non d’une proposition : The flight was cancelled owing to bad weather (le vol a été annulé en raison du mauvais temps). Devant une proposition complète, il faut because. Consequently et as a result (par conséquent, en conséquence) introduisent la conséquence, souvent après un point-virgule ou un point ; hence (d’où) est très soutenu et se place souvent devant un nom, exactement comme en français : hence the name (d’où le nom). Ponctuation : après un adverbe comme nevertheless, moreover ou consequently en début de phrase, on met généralement une virgule. Pour relier deux phrases complètes avec nevertheless, moreover ou consequently, il faut un point ou un point-virgule, jamais une simple virgule. Dans la langue courante, ces mots sonnent raides ; on dit plutôt but, also, so ou still."
+        ],
+        "examples": [
+          {
+            "id": "b2-linkers-formal-1",
+            "text": "You can borrow my car provided that you bring it back by six.",
+            "translation": "Tu peux emprunter ma voiture, à condition de la ramener avant six heures.",
+            "focus": "provided that",
+            "distractors": [
+              "despite",
+              "owing to",
+              "whereas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-2",
+            "text": "Hurry up, otherwise we'll miss the train.",
+            "translation": "Dépêche-toi, sinon on va rater le train.",
+            "focus": "otherwise",
+            "distractors": [
+              "provided",
+              "whereas",
+              "nevertheless"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-3",
+            "text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+            "translation": "L’hôtel était cher. Néanmoins, le séjour nous a plu.",
+            "focus": "Nevertheless",
+            "distractors": [
+              "Although",
+              "Despite",
+              "Whereas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-4",
+            "text": "My brother loves football, whereas I prefer tennis.",
+            "translation": "Mon frère adore le football, alors que moi, je préfère le tennis.",
+            "focus": "whereas",
+            "distractors": [
+              "moreover",
+              "despite",
+              "therefore"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-5",
+            "text": "The flat is too small. Moreover, it's far from the station.",
+            "translation": "L’appartement est trop petit. De plus, il est loin de la gare.",
+            "focus": "Moreover",
+            "distractors": [
+              "Whereas",
+              "Otherwise",
+              "Despite"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-6",
+            "text": "The flight was cancelled owing to bad weather.",
+            "translation": "Le vol a été annulé en raison du mauvais temps.",
+            "focus": "owing to",
+            "distractors": [
+              "because",
+              "although",
+              "owing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-7",
+            "text": "The roads were icy; consequently, many schools were closed.",
+            "translation": "Les routes étaient verglacées ; par conséquent, beaucoup d’écoles ont été fermées.",
+            "focus": "consequently",
+            "distractors": [
+              "despite",
+              "whereas",
+              "although"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-8",
+            "text": "Besides being cheap, the café is very friendly.",
+            "translation": "En plus d’être bon marché, le café est très sympathique.",
+            "focus": "Besides",
+            "distractors": [
+              "Beside",
+              "Except",
+              "Moreover"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "provided",
+          "otherwise",
+          "nevertheless",
+          "whereas",
+          "moreover",
+          "furthermore",
+          "besides",
+          "owing",
+          "consequently",
+          "hence"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "She is being silly : verbes d’état au sens d’action",
+      "lesson": {
+        "id": "b2-stative-dynamic",
+        "level": "b2",
+        "title": "État ou action : I think / I'm thinking, she is being silly",
+        "summary": "Certains verbes sont des verbes d’état (pas de forme en -ing) dans un sens et des verbes d’action dans un autre : think (penser / réfléchir), have (posséder / manger, vivre), see (comprendre / voir quelqu’un), taste, smell, be (She's being silly = elle fait l’idiote).",
+        "pattern": [
+          "état, forme simple seulement : I think you're right. They have a house. I see what you mean.",
+          "action, forme progressive possible : I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+          "be + being + adjectif = se comporter ainsi en ce moment : Why is Tom being so rude?"
+        ],
+        "body": [
+          "Les stative verbs (verbes d’état) décrivent un état, une opinion ou une possession et ne se mettent normalement pas à la forme progressive (continuous, be + -ing) : I think you're right (je pense que tu as raison), et non I'm thinking you're right. Certains de ces verbes ont cependant un deuxième sens, qui désigne une action, et la forme progressive devient alors possible. C’est donc la forme qui montre le sens voulu. À la forme simple, think veut surtout dire « penser, croire » (une opinion) ; à la forme progressive, « réfléchir » : I'm thinking about what to do (je réfléchis à ce que je dois faire). Pour une chose que vous faites régulièrement, think about (penser à) se met pourtant aussi à la forme simple : I often think about my childhood (je pense souvent à mon enfance). Have veut dire « posséder, avoir » et ne s’emploie alors qu’à la forme simple : They have a lovely house (ils ont une jolie maison). Dans les expressions figées où il signifie manger, boire ou vivre quelque chose, souvent là où le français dit « prendre », have est un verbe d’action : We're having lunch (nous sommes en train de déjeuner), I'm having a shower (je prends ma douche), Are you having a good time? (tu t’amuses bien ?)",
+          "See veut dire « voir » ou « comprendre » et reste alors à la forme simple : I see what you mean (je vois ce que tu veux dire). À la forme progressive, il signifie « voir quelqu’un, avoir rendez-vous », souvent pour un projet : I'm seeing Anna tonight (je vois Anna ce soir). Taste et smell, à la forme simple, décrivent comment est une chose : This soup tastes wonderful (cette soupe est délicieuse). À la forme progressive, ils signifient « goûter » ou « sentir, renifler », donc une action volontaire : The chef is tasting the sauce (le chef goûte la sauce). Look fonctionne de la même façon : You look tired (tu as l’air fatigué) s’oppose à I'm looking at the photos (je regarde les photos). Avec feel (se sentir), les deux formes ont presque le même sens : I feel ill et I'm feeling ill (je me sens malade) sont toutes deux correctes.",
+          "Be est par ailleurs un pur verbe d’état : She is silly veut dire qu’elle est sotte (par nature). Avec la forme progressive being + adjectif, vous dites que quelqu’un se comporte ainsi en ce moment, souvent de façon passagère ou volontaire : She's being silly (elle fait l’idiote), Why is Tom being so rude today? (pourquoi Tom se montre-t-il si impoli aujourd’hui ?). Cela ne marche qu’avec des qualités qu’on peut contrôler (rude, silly, careful, nice), pas avec tall ou ill. Comme le français n’a pas de forme progressive (« être en train de » n’est pas toujours possible), posez-vous la question : s’agit-il d’une opinion ou d’un état, ou d’une chose qu’on est en train de faire ?"
+        ],
+        "examples": [
+          {
+            "id": "b2-stative-dynamic-1",
+            "text": "I think you're right.",
+            "translation": "Je pense que tu as raison.",
+            "focus": "think",
+            "distractors": [
+              "am thinking",
+              "thinking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-2",
+            "text": "I'm thinking about what to do, so please be quiet.",
+            "translation": "Je réfléchis à ce que je dois faire, alors tais-toi, s’il te plaît.",
+            "focus": "I'm thinking",
+            "distractors": [
+              "I think",
+              "I thinking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-3",
+            "text": "We're having lunch at the moment – can I call you back?",
+            "translation": "Nous sommes en train de déjeuner : je peux te rappeler ?",
+            "focus": "We're having",
+            "distractors": [
+              "We have",
+              "We're have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-4",
+            "text": "They have a lovely house in the country.",
+            "translation": "Ils ont une jolie maison à la campagne.",
+            "focus": "have",
+            "distractors": [
+              "are having",
+              "having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-5",
+            "text": "I'm seeing Anna tonight.",
+            "translation": "Je vois Anna ce soir.",
+            "focus": "I'm seeing",
+            "distractors": [
+              "I see",
+              "I'm see"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-6",
+            "text": "I see what you mean.",
+            "translation": "Je vois ce que tu veux dire.",
+            "focus": "see",
+            "distractors": [
+              "am seeing",
+              "seeing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-7",
+            "text": "Why is Tom being so rude today?",
+            "translation": "Pourquoi Tom se montre-t-il si impoli aujourd’hui ?",
+            "focus": "being",
+            "distractors": [
+              "be",
+              "been"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-8",
+            "text": "This soup tastes wonderful.",
+            "translation": "Cette soupe est délicieuse.",
+            "focus": "tastes",
+            "distractors": [
+              "is tasting",
+              "taste"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "have",
+          "see",
+          "taste",
+          "smell",
+          "look",
+          "feel",
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Les quantificateurs : none of, each of, a number of",
+      "lesson": {
+        "id": "b2-quantifiers",
+        "level": "b2",
+        "title": "Les quantificateurs : none of, each of, a number of, most people",
+        "summary": "Each of et every + singulier prennent un verbe au singulier. A number of (un certain nombre de) prend un verbe au pluriel, the number of (le nombre de) un verbe au singulier. Most people sans the ni of ; the whole day et non all the day ; not any ou no, mais jamais les deux.",
+        "pattern": [
+          "each of / every + verbe au singulier ; neither of + deux, none of + trois ou plus",
+          "a number of + pluriel + verbe au pluriel ; the number of + pluriel + verbe au singulier",
+          "most people (et non the most people) ; the whole day ; There isn't any... = There's no..."
+        ],
+        "body": [
+          "Each, every one, neither, either, none et all se construisent avec of devant un nom précédé d’un article ou d’un possessif, ou devant un pronom : each of the rooms (chacune des chambres), none of my friends (aucun de mes amis), all of us (nous tous). Avec all, of peut aussi disparaître devant un nom : all the rooms, all my friends. Sans déterminant, of disparaît : each room, every student. Each of et every one of prennent un verbe au singulier, comme « chacun » en français : Each of the rooms has its own bathroom (chaque chambre a sa propre salle de bains). Avec none of, neither of et either of + pluriel, le verbe au pluriel est aussi courant à l’oral (None of us are ready ; plus soutenu : None of us is ready) ; les deux sont corrects. Neither (aucun des deux) et either (l’un ou l’autre) renvoient à exactement deux éléments, none (aucun) à trois ou plus. Every et each veulent dire tous deux « chaque » ; each insiste sur l’individu, every sur l’ensemble du groupe, et every ne s’emploie jamais seul ni avec of : each of them ou every one of them, mais pas every of them. Après every, on met le singulier : every student, et non every students ; sauf pour une fréquence, où l’on met un nombre + pluriel : every two weeks (toutes les deux semaines).",
+          "A number of people (un certain nombre de personnes) désigne les personnes elles-mêmes, d’où le pluriel : A number of people have complained. The number of tourists (le nombre de touristes) désigne le chiffre, d’où le singulier : The number of tourists has doubled. Ici, le français fonctionne de la même façon. Most (la plupart) s’emploie sans the quand vous parlez en général : Most people enjoy a day at the seaside (la plupart des gens). Le français « la plupart des gens » pousse à dire the most people ou most of people, alors que the most n’existe que comme superlatif (le plus). Most of ne s’emploie que devant un déterminant ou un pronom : most of my friends, most of them. Half of fonctionne de même : half of the class, mais aussi, plus court, half the class.",
+          "Whole (entier) se place entre l’article et le nom : the whole day (toute la journée), my whole life. Avec all, l’ordre est différent : all day (toute la journée), all the time (tout le temps) ; all the day est faux, même si le français dit « toute la journée ». Pour « pas de, aucun », il existe deux possibilités : no + nom avec un verbe affirmatif (There's no milk left) ou not any (There isn't any milk left). Le français combine « ne » et « plus » ou « aucun », mais l’anglais n’admet qu’un seul mot négatif : There isn't no milk est une double négation, fautive en anglais standard."
+        ],
+        "examples": [
+          {
+            "id": "b2-quantifiers-1",
+            "text": "Each of the rooms has its own bathroom.",
+            "translation": "Chaque chambre a sa propre salle de bains.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-2",
+            "text": "A number of people have complained.",
+            "translation": "Un certain nombre de personnes se sont plaintes.",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-3",
+            "text": "The number of tourists has doubled.",
+            "translation": "Le nombre de touristes a doublé.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-4",
+            "text": "Every student gets a certificate.",
+            "translation": "Chaque élève reçoit un diplôme.",
+            "focus": "Every student",
+            "distractors": [
+              "Every students",
+              "Each students",
+              "All student"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-5",
+            "text": "Most people enjoy a day at the seaside.",
+            "translation": "La plupart des gens apprécient une journée au bord de la mer.",
+            "focus": "Most people",
+            "distractors": [
+              "The most people",
+              "Most of people",
+              "The most of people"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-6",
+            "text": "Neither of my parents speaks French.",
+            "translation": "Ni mon père ni ma mère ne parlent français.",
+            "focus": "Neither of",
+            "distractors": [
+              "Neither",
+              "Not of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-7",
+            "text": "I spent the whole day in the garden.",
+            "translation": "J’ai passé toute la journée dans le jardin.",
+            "focus": "the whole day",
+            "distractors": [
+              "the all day",
+              "whole the day",
+              "all the whole day"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-8",
+            "text": "There isn't any milk left.",
+            "translation": "Il n’y a plus de lait.",
+            "focus": "isn't any",
+            "distractors": [
+              "isn't no",
+              "is any"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "none",
+          "neither",
+          "either",
+          "each",
+          "every",
+          "number",
+          "most",
+          "whole",
+          "half"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "The team are ou the team is ?",
+      "lesson": {
+        "id": "b2-collective-nouns",
+        "level": "b2",
+        "title": "Les noms collectifs : the team are ou the team is ?",
+        "summary": "En anglais britannique, les noms collectifs comme team, family, government et staff peuvent prendre un verbe au pluriel quand on pense aux membres, et au singulier pour le groupe comme un tout. Police et people sont toujours au pluriel. L’anglais américain met surtout le singulier.",
+        "pattern": [
+          "groupe comme un tout : The company was founded in 1950. Every family has its own traditions.",
+          "les membres (britannique) : The team are in the changing room. They're getting changed.",
+          "toujours au pluriel : The police are... People are... Une personne : a police officer"
+        ],
+        "body": [
+          "Les collective nouns (noms collectifs) désignent un groupe de personnes : team (équipe), family (famille), government (gouvernement), staff (personnel), company (entreprise), committee (comité). En français, ils prennent toujours le singulier : « l’équipe joue bien ». En anglais britannique, vous avez le choix. Si vous pensez au groupe comme à un tout, vous mettez le singulier et it : The company was founded in 1950 (l’entreprise a été fondée en 1950), Every family has its own traditions (chaque famille a ses propres traditions). Si vous pensez aux personnes qui font quelque chose, vous mettez souvent le pluriel et they : The team are in the changing room. They're getting changed (l’équipe est au vestiaire ; les joueurs se changent), My family are all coming for Christmas. L’essentiel est de garder la même forme dans toute la phrase.",
+          "L’anglais américain met presque toujours le singulier (The team is winning), et en anglais britannique aussi, le singulier n’est jamais faux quand le groupe est vu comme un tout. En sport, les Britanniques emploient pourtant surtout le pluriel, même avec les noms de pays et de clubs, parce qu’ils pensent aux joueurs : England are winning (l’Angleterre mène), Arsenal have scored. Ne vous laissez pas troubler : England is a country est tout à fait normal.",
+          "Police (police) et people (gens, personnes) sont toujours au pluriel : The police are looking for the driver (la police recherche le conducteur), People are very friendly here. Le français « la police recherche » pousse à dire the police is, ce qui est faux. Pour une seule personne, on dit a police officer (un policier), et non a police ; a person, et non a people (qui veut dire « un peuple »). Même chose pour staff : une seule personne est a member of staff (un membre du personnel), et non a staff, et staffs n’existe pas dans ce sens. Data (données) et media (médias) sont à l’origine des pluriels latins ; aujourd’hui, ils prennent surtout le singulier (The data shows...), et dans un style scientifique aussi le pluriel, comme « les données » en français. Les deux sont corrects."
+        ],
+        "examples": [
+          {
+            "id": "b2-collective-nouns-1",
+            "text": "The police are looking for the driver.",
+            "translation": "La police recherche le conducteur.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-2",
+            "text": "People are very friendly here.",
+            "translation": "Les gens sont très sympathiques ici.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-3",
+            "text": "A police officer stopped me on the motorway.",
+            "translation": "Un policier m’a arrêté sur l’autoroute.",
+            "focus": "police officer",
+            "distractors": [
+              "police",
+              "polices"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-4",
+            "text": "The team are in the changing room. They're getting changed.",
+            "translation": "L’équipe est au vestiaire. Les joueurs sont en train de se changer.",
+            "focus": "They're",
+            "distractors": [
+              "It's",
+              "He's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-5",
+            "text": "The company was founded in 1950 by two brothers.",
+            "translation": "L’entreprise a été fondée en 1950 par deux frères.",
+            "focus": "was",
+            "distractors": [
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-6",
+            "text": "Every family has its own traditions.",
+            "translation": "Chaque famille a ses propres traditions.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-7",
+            "text": "Two members of staff are off sick today.",
+            "translation": "Deux membres du personnel sont en arrêt maladie aujourd’hui.",
+            "focus": "members of staff",
+            "distractors": [
+              "staffs",
+              "staff's",
+              "stuffs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "team",
+          "family",
+          "government",
+          "staff",
+          "company",
+          "police",
+          "people",
+          "data",
+          "media"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "of": "ms",
+  "heading": "# Malay grammar explained in Croatian — coverage",
+  "source": "Malay grammar explained in Croatian, for Croatian speakers: the lessons of ms-grammar under the same ids, with the same Malay examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Croatian-speaking teachers of Malay, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Glasovi i pravopis",
+    "a1": "Razina A1 · Prve rečenice",
+    "a2": "Razina A2 · Malajski u svakodnevici",
+    "b1": "Razina B1 · Povezani govor"
+  }
+}

@@ -21,6 +21,12 @@
    "questions": 0
   }
  },
+ "grammarLanguages": {
+  "lt-grammar": {
+   "de": "lt-grammar-de",
+   "hr": "lt-grammar-hr"
+  }
+ },
  "sections": [
   {
    "id": "tr-arrive",

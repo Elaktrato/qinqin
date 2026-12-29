@@ -1,0 +1,2419 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Die sieben Fälle im Überblick",
+      "lesson": {
+        "id": "a2-cases",
+        "level": "a2",
+        "title": "Die sieben Fälle im Überblick (draugas, draugo, draugui...)",
+        "summary": "Ein litauisches Substantiv zeigt mit seiner Endung, welche Rolle es im Satz spielt. Es gibt sieben Fälle, jeder mit eigenem Fragewort: kas?, ko?, kam?, ką?, kuo?, kur? oder kame? und dazu den Vokativ für die Anrede.",
+        "pattern": [
+          "kas? draugas, knyga / ko? draugo, knygos / kam? draugui, knygai",
+          "ką? draugą, knygą / kuo? draugu, knyga",
+          "kur? drauge, knygoje / Vokativ: drauge!, knyga!"
+        ],
+        "body": [
+          "Im Deutschen zeigt vor allem der Artikel den Fall: der Freund, den Freund, dem Freund, des Freundes. Das Litauische hat keine Artikel, dafür ändert sich die Endung des Substantivs selbst, und zwar viel deutlicher als im Deutschen. Weil die Endung zeigt, wer was tut, ist die Wortstellung freier. Einiges kennst du schon: den Nominativ für das Subjekt (Draugas dirba, mein Freund arbeitet), den Akkusativ für das direkte Objekt (Matau draugą, ich sehe meinen Freund) und den Lokativ für den Ort (Gyvenu mieste, ich wohne in der Stadt). Den Genitiv hast du nach einem verneinten Verb gesehen (Neturiu laiko, ich habe keine Zeit) und den Dativ in Man patinka (es gefällt mir). Diese Lektion stellt alle sieben Fälle nebeneinander und ergänzt zwei, die das Deutsche nicht hat: den Instrumental und den Vokativ. Jeder Fall hat einen litauischen Namen und ein Fragewort. Litauische Lehrer und Grammatiktabellen arbeiten immer mit diesen Fragen, ähnlich wie du es aus der Schule kennst (wer?, wessen?, wem?, wen?); lerne sie deshalb gleich mit den Endungen.",
+          "Der Nominativ, vardininkas, antwortet auf kas? (wer?, was?): draugas (Freund), knyga (Buch). Der Genitiv, kilmininkas, antwortet auf ko? (wessen?, von wem?, wovon?): draugo, knygos; er zeigt den Besitzer und steht nach vielen Präpositionen, nach Mengenwörtern und nach verneinten Verben. Der Dativ, naudininkas, antwortet auf kam? (wem?, für wen?): draugui, knygai; das ist wie im Deutschen die Person, der man etwas gibt oder sagt. Der Akkusativ, galininkas, antwortet auf ką? (wen?, was?): draugą, knygą. Der Instrumental, įnagininkas, antwortet auf kuo? (womit?, wodurch?): draugu, knyga; er steht für das Werkzeug, das Verkehrsmittel und, nach su, für die Begleitung, also für vieles, wofür das Deutsche mit braucht. Der Lokativ, vietininkas, antwortet auf kur? oder kame? (wo?, worin?): drauge, knygoje; das Deutsche sagt hier in mit Dativ. Der Vokativ, šauksmininkas, ist die Form, mit der man jemanden anredet oder ruft: Drauge! (Freund!).",
+          "Ein männliches Substantiv auf -as hat im Singular die Endungen -as, -o, -ui, -ą, -u, -e, -e: draugas, draugo, draugui, draugą, draugu, drauge, drauge. Ein weibliches Substantiv auf -a hat -a, -os, -ai, -ą, -a, -oje, -a: knyga, knygos, knygai, knygą, knyga, knygoje, knyga. Einige Formen sehen geschrieben gleich aus. Lokativ und Vokativ eines Substantivs auf -as heißen beide drauge, und bei einem Substantiv auf -a sind Nominativ, Instrumental und Vokativ alle knyga. Beim Sprechen unterscheidet sie manchmal die Betonung, meist aber der Rest des Satzes. Substantive auf -is, -ys, -us und -ė haben eigene Endungen; du lernst sie in den Lektionen zu den einzelnen Fällen. Für den Anfang reichen die Fragewörter und diese zwei Musterwörter.",
+          "Eine gute Gewohnheit: Stell bei jedem Substantiv, bei dem du unsicher bist, die Fallfrage. In Parašiau laišką draugui (Ich habe meinem Freund einen Brief geschrieben) fragst du kam parašiau? (wem habe ich geschrieben?), und die Antwort draugui ist der Dativ. In Važiuoju su draugu (Ich fahre mit einem Freund) fragst du su kuo? (mit wem?) und landest beim Instrumental. Wörterbücher geben ein Substantiv im Nominativ und im Genitiv Singular an (draugas, draugo; knyga, knygos), denn diese zwei Formen zeigen, nach welchem Muster das Wort geht, so wie deutsche Wörterbücher den Genitiv und den Plural angeben."
+        ],
+        "examples": [
+          {
+            "id": "a2-cases-1",
+            "text": "Tai mano draugas.",
+            "translation": "Das ist mein Freund.",
+            "focus": "draugas",
+            "distractors": [
+              "drauge",
+              "draugą",
+              "draugu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-2",
+            "text": "Tai mano draugo namas.",
+            "translation": "Das ist das Haus meines Freundes.",
+            "focus": "draugo",
+            "distractors": [
+              "draugas",
+              "draugą",
+              "draugu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-3",
+            "text": "Parašiau draugui laišką.",
+            "translation": "Ich habe meinem Freund einen Brief geschrieben.",
+            "focus": "draugui",
+            "distractors": [
+              "draugas",
+              "draugą",
+              "draugu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-4",
+            "text": "Vakar sutikau draugą.",
+            "translation": "Gestern habe ich meinen Freund getroffen.",
+            "focus": "draugą",
+            "distractors": [
+              "draugas",
+              "draugui",
+              "draugo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-5",
+            "text": "Važiuoju į Kauną su draugu.",
+            "translation": "Ich fahre mit einem Freund nach Kaunas.",
+            "focus": "draugu",
+            "distractors": [
+              "draugą",
+              "draugas",
+              "draugui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-6",
+            "text": "Knyga guli ant stalo.",
+            "translation": "Das Buch liegt auf dem Tisch.",
+            "focus": "stalo",
+            "distractors": [
+              "stalas",
+              "stalą",
+              "stalu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-7",
+            "text": "Mano brolis gyvena mieste.",
+            "translation": "Mein Bruder wohnt in der Stadt.",
+            "focus": "mieste",
+            "distractors": [
+              "miestas",
+              "miestą",
+              "miesto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-cases-8",
+            "text": "Drauge, ateik čia!",
+            "translation": "Freund, komm her!",
+            "focus": "Drauge",
+            "distractors": [
+              "Draugas",
+              "Draugą",
+              "Draugui"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Genitiv: Besitz und Zugehörigkeit",
+      "lesson": {
+        "id": "a2-gen-of",
+        "level": "a2",
+        "title": "Genitiv: Besitz und Zugehörigkeit (brolio knyga, Lietuvos sostinė)",
+        "summary": "Wem etwas gehört oder wozu es gehört, sagst du mit dem Genitiv vor dem Substantiv: brolio knyga (das Buch meines Bruders), Lietuvos sostinė (die Hauptstadt Litauens). Die Frage lautet kieno? (wessen?).",
+        "pattern": [
+          "Besitzer im Genitiv + Substantiv: brolio knyga, mamos rankinė",
+          "-as → -o, männlich -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+          "Kieno tai knyga? Petro."
+        ],
+        "body": [
+          "Das Deutsche kennt den Genitiv auch, stellt ihn aber meist hinter das Substantiv: das Buch meines Bruders, die Hauptstadt Litauens. Das Litauische stellt den Besitzer im Genitiv davor, so wie im Deutschen nur bei Namen: Peters Buch. Also brolio knyga (wörtlich: des Bruders Buch), Lietuvos sostinė (Litauens Hauptstadt). Ein Wort für von gibt es dabei nicht; die Genitivendung leistet alles. In der Alltagssprache ist diese Reihenfolge fest: erst der Genitiv, dann das Substantiv. So heißt mamos rankinė Mamas Handtasche, kambario langas das Fenster des Zimmers und Vilniaus universitetas die Universität Vilnius. Nur der Besitzer steht im Genitiv; das Substantiv danach steht in dem Fall, den der Satz verlangt: In Atidaryk kambario langą (Mach das Fenster des Zimmers auf) steht langą im Akkusativ, kambario bleibt Genitiv.",
+          "Die Endungen des Genitiv Singular lernst du am besten paarweise. Männlich -as wird zu -o: Petras ergibt Petro, namas (Haus) ergibt namo. Männlich -is und -ys werden zu -io: brolis (Bruder) ergibt brolio, kambarys (Zimmer) ergibt kambario. Männlich -us wird zu -aus: sūnus (Sohn) ergibt sūnaus. Weiblich -a wird zu -os: mama ergibt mamos, Lietuva ergibt Lietuvos. Weiblich -ė wird zu -ės: upė (Fluss) ergibt upės. Im Wörterbuch steht bei jedem Substantiv der Genitiv dabei, du kannst also immer nachsehen.",
+          "Das Fragewort für den Besitzer ist kieno? (wessen?); ko? ist die allgemeine Fallfrage des Genitivs: Kieno čia telefonas? (Wessen Handy ist das?) Die Antwort ist einfach der Genitiv: Petro (von Petras), mamos (Mamas). Der Genitiv kann auch allein nach dem Verb stehen, wo das Deutsche gehören oder von sagt: Ši knyga yra Petro (Dieses Buch gehört Petras). Die Possessivwörter mano (mein), tavo (dein), jo (sein), jos (ihr) und die anderen, die du schon kennst, sind eigentlich alte Genitive der Personalpronomen. Darum ändern sie nie ihre Endung, ganz anders als das deutsche mein, meinen, meinem.",
+          "Wo das Deutsche ein zusammengesetztes Wort bildet, nimmt das Litauische oft den Genitiv: obuolių sultys (Apfelsaft, wörtlich Saft der Äpfel), vištienos sriuba (Hühnersuppe). Auch viele Namen von Orten und Einrichtungen sind so gebaut: Kauno pilis (die Burg Kaunas), Lietuvos bankas (die Bank von Litauen). Wenn du zwei Substantive hintereinander siehst, ist das erste sehr oft ein Genitiv, der das zweite näher bestimmt, wie das erste Glied eines deutschen Kompositums."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-of-1",
+            "text": "Tai mano brolio knyga.",
+            "translation": "Das ist das Buch meines Bruders.",
+            "focus": "brolio",
+            "distractors": [
+              "brolis",
+              "brolį",
+              "broliu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-2",
+            "text": "Vilnius yra Lietuvos sostinė.",
+            "translation": "Vilnius ist die Hauptstadt Litauens.",
+            "focus": "Lietuvos",
+            "distractors": [
+              "Lietuva",
+              "Lietuvą",
+              "Lietuvoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-3",
+            "text": "Kieno čia telefonas?",
+            "translation": "Wessen Handy ist das?",
+            "focus": "Kieno",
+            "distractors": [
+              "Kurį",
+              "Kuo",
+              "Ką"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-4",
+            "text": "Čia mamos rankinė.",
+            "translation": "Das ist Mamas Handtasche.",
+            "focus": "mamos",
+            "distractors": [
+              "mama",
+              "mamą",
+              "mamoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-5",
+            "text": "Mano sūnaus mokytoja labai griežta.",
+            "translation": "Die Lehrerin meines Sohnes ist sehr streng.",
+            "focus": "sūnaus",
+            "distractors": [
+              "sūnus",
+              "sūnuje",
+              "sūnumi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-6",
+            "text": "Jie gyvena prie upės kranto.",
+            "translation": "Sie wohnen am Ufer des Flusses.",
+            "focus": "upės",
+            "distractors": [
+              "upė",
+              "upę",
+              "upėje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-7",
+            "text": "Atidaryk kambario langą.",
+            "translation": "Mach das Fenster des Zimmers auf.",
+            "focus": "kambario",
+            "distractors": [
+              "kambarys",
+              "kambarį",
+              "kambariu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-8",
+            "text": "Ši knyga yra Petro.",
+            "translation": "Dieses Buch gehört Petras.",
+            "focus": "Petro",
+            "distractors": [
+              "Petras",
+              "Petrą",
+              "Petru"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kieno"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Präpositionen mit Genitiv",
+      "lesson": {
+        "id": "a2-gen-prepositions",
+        "level": "a2",
+        "title": "Präpositionen mit Genitiv: be, iki, nuo, prie, už, dėl, vietoj",
+        "summary": "Viele Präpositionen verlangen den Genitiv: be (ohne), iki (bis), nuo (von, seit), prie (an, bei), už (hinter), dėl (wegen), vietoj (statt). Prieš (vor) steht mit dem Akkusativ, und mit dem Akkusativ bedeutet už für.",
+        "pattern": [
+          "be cukraus, iki penktadienio, nuo ryto, prie lango",
+          "už namo (hinter), dėl lietaus, vietoj kavos",
+          "aber: prieš pamoką, ačiū už dovaną (Akkusativ)"
+        ],
+        "body": [
+          "Wie im Deutschen verlangt jede litauische Präposition einen bestimmten Fall, und eine große Gruppe steht mit dem Genitiv. Der deutsche Fall hilft dir dabei selten weiter. Be heißt ohne, steht aber anders als ohne mit dem Genitiv: kava be cukraus (Kaffee ohne Zucker). Iki heißt bis: iki pirmadienio (bis Montag), iki stoties (bis zum Bahnhof). Nuo heißt von oder seit, und während das Deutsche hier den Dativ nimmt, braucht nuo den Genitiv: nuo ryto (seit dem Morgen), nuo pirmadienio iki penktadienio (von Montag bis Freitag). Prie heißt an, bei oder neben und bezeichnet die Nähe zu etwas: prie lango (am Fenster), Laukiu prie kavinės (Ich warte vor dem Café). Bei zwei Wörtern stimmt der Fall mit dem gepflegten Deutsch überein: dėl heißt wegen (auch: in Bezug auf eine Sache), dėl lietaus (wegen des Regens), und vietoj, auch vietoje geschrieben, heißt statt: vietoj kavos (statt Kaffee).",
+          "Bei už musst du aufpassen, denn der Fall ändert hier die Bedeutung. Mit dem Genitiv heißt už hinter oder auf der anderen Seite von: už namo (hinter dem Haus), už upės (jenseits des Flusses). Mit dem Akkusativ heißt es für, als Gegenleistung für oder zugunsten von: Ačiū už dovaną (Danke für das Geschenk), Sumokėjau už bilietą (Ich habe für das Ticket bezahlt). Das erinnert an die deutschen Wechselpräpositionen, bei denen der Fall zwischen wo? und wohin? unterscheidet; bei už sind die beiden Bedeutungen aber völlig verschieden, und die Endung zeigt sofort, welche gemeint ist.",
+          "Prieš ist eine häufige Falle. Es heißt vor oder gegen und steht mit dem Akkusativ, nicht mit dem Genitiv: prieš pamoką (vor dem Unterricht), prieš namą (vor dem Haus), prieš vėją (gegen den Wind). Deutschsprachige denken bei vor leicht an den Dativ (vor der Stunde), doch das Litauische hat hier den Akkusativ. Merk dir prieš zusammen mit už + Akkusativ als die Ausnahmen dieser Lektion. Einige weitere Alltagspräpositionen stehen ebenfalls mit dem Genitiv: šalia (neben), tarp (zwischen), virš (über), po im Sinn von nach (po darbo, nach der Arbeit) und das schon bekannte iš (aus, von).",
+          "Die meisten dieser Präpositionen stehen direkt vor ihrem Substantiv und ändern sich nie. Das Substantiv danach steht im Genitiv, ganz gleich, wie der deutsche Satz gebaut ist: Dirbu nuo pirmadienio iki penktadienio (Ich arbeite von Montag bis Freitag) enthält zwei Genitive, pirmadienio und penktadienio. Wenn du die Genitivendung eines Substantivs aus dem Wörterbuch kennst, kennst du also schon seine Form nach all diesen Wörtern."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-prepositions-1",
+            "text": "Geriu kavą be cukraus.",
+            "translation": "Ich trinke Kaffee ohne Zucker.",
+            "focus": "cukraus",
+            "distractors": [
+              "cukrų",
+              "cukrus",
+              "cukrumi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-2",
+            "text": "Dirbu nuo pirmadienio iki penktadienio.",
+            "translation": "Ich arbeite von Montag bis Freitag.",
+            "focus": "penktadienio",
+            "distractors": [
+              "penktadienį",
+              "penktadienis",
+              "penktadienyje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-3",
+            "text": "Laukiu tavęs prie kavinės.",
+            "translation": "Ich warte vor dem Café auf dich.",
+            "focus": "kavinės",
+            "distractors": [
+              "kavinę",
+              "kavinė",
+              "kavinėje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-4",
+            "text": "Automobilis stovi už namo.",
+            "translation": "Das Auto steht hinter dem Haus.",
+            "focus": "namo",
+            "distractors": [
+              "namą",
+              "namas",
+              "name"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-5",
+            "text": "Dėl lietaus likome namie.",
+            "translation": "Wegen des Regens sind wir zu Hause geblieben.",
+            "focus": "lietaus",
+            "distractors": [
+              "lietų",
+              "lietus",
+              "lietumi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-6",
+            "text": "Vietoj kavos išgersiu arbatos.",
+            "translation": "Statt Kaffee trinke ich einen Tee.",
+            "focus": "kavos",
+            "distractors": [
+              "kavą",
+              "kava",
+              "kavai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-7",
+            "text": "Prieš pamoką visada kartoju žodžius.",
+            "translation": "Vor dem Unterricht wiederhole ich immer die Wörter.",
+            "focus": "pamoką",
+            "distractors": [
+              "pamokos",
+              "pamoka",
+              "pamokoje"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-8",
+            "text": "Ačiū už dovaną!",
+            "translation": "Danke für das Geschenk!",
+            "focus": "dovaną",
+            "distractors": [
+              "dovanos",
+              "dovana",
+              "dovanai"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "iki",
+          "nuo",
+          "prie",
+          "prieš",
+          "už",
+          "dėl",
+          "vietoj"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Genitiv Plural und Mengen",
+      "lesson": {
+        "id": "a2-gen-plural",
+        "level": "a2",
+        "title": "Genitiv Plural und Mengen (daug vaikų, keletas knygų)",
+        "summary": "Der Genitiv Plural endet immer auf -ų: vaikų, knygų, brolių, upių. Er steht nach Mengenwörtern wie daug (viel, viele), mažai (wenig), kiek (wie viel, wie viele) und keletas (einige). Ein Substantiv, das man nicht zählen kann, bleibt im Singular: daug laiko.",
+        "pattern": [
+          "daug / mažai / kiek / keletas + Genitiv Plural: daug vaikų",
+          "vaikas → vaikų, knyga → knygų, brolis → brolių, upė → upių",
+          "nicht zählbar: daug laiko, šiek tiek cukraus"
+        ],
+        "body": [
+          "Der Genitiv Plural ist die freundlichste Form im Litauischen: Jedes Substantiv endet auf -ų. Männliche Substantive auf -as hängen es an den Stamm: vaikas (Kind) ergibt vaikų, miestas (Stadt) ergibt miestų. Weibliche auf -a ebenso: knyga (Buch) ergibt knygų. Die meisten Substantive auf -is, -ys und -ė behalten davor ein i: brolis (Bruder) ergibt brolių, obuolys (Apfel) ergibt obuolių, upė (Fluss) ergibt upių; einige weibliche Wörter auf -is tun das nicht, etwa naktis (Nacht), naktų. Steht dieses i nach t oder d, werden daraus wie in anderen Formen č (wie deutsch tsch) und dž (wie dsch): katė (Katze) ergibt kačių, medis (Baum) ergibt medžių, kėdė (Stuhl) ergibt kėdžių. Ein paar häufige unregelmäßige Plurale lernst du am besten sofort: žmogus (Mensch) hat den Plural žmonės und den Genitiv žmonių; pinigai (Geld) gibt es nur im Plural, der Genitiv ist pinigų.",
+          "Mengenwörter verlangen den Genitiv: daug (viel, viele), mažai (wenig, wenige), nedaug (nicht viele), kiek (wie viel, wie viele), keletas (einige, ein paar), šiek tiek (ein bisschen), dauguma (die meisten). Bei einem zählbaren Substantiv steht der Genitiv Plural: daug vaikų (viele Kinder), mažai pinigų (wenig Geld), Kiek knygų perskaitei? (Wie viele Bücher hast du gelesen?), keletas žodžių (ein paar Wörter). Das Deutsche sagt hier einfach viele Kinder, das Litauische eher so etwas wie eine Menge von Kindern. Das Mengenwort selbst ändert sich nicht, und ist daug oder keletas das Subjekt, steht das Verb in der 3. Person, die im Singular und Plural ohnehin gleich lautet: Parke auga keletas medžių (Im Park wachsen einige Bäume).",
+          "Ein Substantiv, das man nicht zählen kann, etwa laikas (Zeit), cukrus (Zucker), vanduo (Wasser) oder pienas (Milch), steht im Genitiv Singular: daug laiko (viel Zeit), šiek tiek cukraus (ein bisschen Zucker), mažai pieno (wenig Milch). Das Deutsche macht denselben Unterschied mit viel und viele: Sagst du auf Deutsch viel ohne Endung (viel Zeit, viel Milch), steht das litauische Substantiv meist im Singular; sagst du viele, steht es im Plural. Eine Ausnahme ist pinigai: Das Wort gibt es nur im Plural, darum heißt es mažai pinigų (wenig Geld) und daug pinigų (viel Geld).",
+          "Verwechsle keletas nicht mit keli und kelios, die ebenfalls einige oder ein paar bedeuten. Keletas ist ein Substantiv und verlangt den Genitiv Plural. Keli (männlich) und kelios (weiblich) verhalten sich dagegen wie Adjektive und richten sich im Fall nach ihrem Substantiv: keli vaikai (ein paar Kinder), Turiu kelis klausimus (Ich habe ein paar Fragen), kelios knygos. Beides ist häufig und bedeutet fast dasselbe."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-plural-1",
+            "text": "Mūsų klasėje yra daug vaikų.",
+            "translation": "In unserer Klasse sind viele Kinder.",
+            "focus": "vaikų",
+            "distractors": [
+              "vaikai",
+              "vaikus",
+              "vaikams"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-2",
+            "text": "Turiu mažai pinigų.",
+            "translation": "Ich habe wenig Geld.",
+            "focus": "pinigų",
+            "distractors": [
+              "pinigai",
+              "pinigus",
+              "pinigams"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-3",
+            "text": "Kiek knygų perskaitei?",
+            "translation": "Wie viele Bücher hast du gelesen?",
+            "focus": "knygų",
+            "distractors": [
+              "knygoms",
+              "knygas",
+              "knygai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-4",
+            "text": "Parke auga keletas medžių.",
+            "translation": "Im Park wachsen einige Bäume.",
+            "focus": "medžių",
+            "distractors": [
+              "medžiai",
+              "medžius",
+              "medis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-5",
+            "text": "Turguje nupirkau daug obuolių.",
+            "translation": "Auf dem Markt habe ich viele Äpfel gekauft.",
+            "focus": "obuolių",
+            "distractors": [
+              "obuoliai",
+              "obuolius",
+              "obuolys"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-6",
+            "text": "Gatvėje buvo daug žmonių.",
+            "translation": "Auf der Straße waren viele Leute.",
+            "focus": "žmonių",
+            "distractors": [
+              "žmonės",
+              "žmones",
+              "žmogus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-7",
+            "text": "Man reikia daug laiko.",
+            "translation": "Ich brauche viel Zeit.",
+            "focus": "laiko",
+            "distractors": [
+              "laikų",
+              "laikas",
+              "laiką"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-8",
+            "text": "Turiu kelis klausimus.",
+            "translation": "Ich habe ein paar Fragen.",
+            "focus": "klausimus",
+            "distractors": [
+              "klausimų",
+              "klausimai",
+              "klausimas"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "daug",
+          "mažai",
+          "kiek",
+          "keletas",
+          "nedaug"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Zahlen über 20 und ihre Fälle",
+      "lesson": {
+        "id": "a2-number-cases",
+        "level": "a2",
+        "title": "Zahlen über 20 und ihre Fälle (dvidešimt vienas studentas, šimtas eurų)",
+        "summary": "Bei einer zusammengesetzten Zahl bestimmt das letzte Wort das Substantiv: dvidešimt vienas studentas, dvidešimt penki vaikai, aber dvidešimt studentų. Runde Zehner, 10 bis 19, šimtas (100) und tūkstantis (1000) verlangen den Genitiv Plural: šimtas eurų.",
+        "pattern": [
+          "21: dvidešimt vienas studentas / dvidešimt viena knyga",
+          "22-29: dvidešimt du broliai, dvidešimt penkios knygos",
+          "20, 30, 100, 1000: trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
+        ],
+        "body": [
+          "Die Zehner von 40 bis 90 werden mit -asdešimt aus den Einern gebildet: keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) und trisdešimt (30) sind kürzer und haben kein -as-. Dann kommen šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) und milijonas (eine Million). Anders als im Deutschen sagt man eine zusammengesetzte Zahl in der geschriebenen Reihenfolge, der größte Teil zuerst, und ohne und: dvidešimt vienas (wörtlich zwanzig eins, also einundzwanzig), šimtas dvidešimt trys (123).",
+          "Für das Substantiv gilt eine einfache Regel: Schau nur auf das letzte Wort der Zahl. Ist es vienas oder viena (eins), steht das Substantiv im Singular, auch bei 21 oder 101, wo das Deutsche den Plural nimmt: dvidešimt vienas studentas (21 Studenten), šimtas viena knyga (101 Bücher). Ist es 2 bis 9, steht das Substantiv wie unter zehn im Nominativ Plural, und die Zahl richtet sich im Geschlecht nach ihm: dvidešimt du broliai (22 Brüder), trisdešimt penkios knygos (35 Bücher), dvidešimt keturi mokiniai (24 Schüler). Endet die Zahl auf 10 bis 19 oder auf einen runden Zehner, steht das Substantiv im Genitiv Plural: dvidešimt kėdžių (20 Stühle), trisdešimt šeimų (30 Familien), šimtas penkiolika eurų (115 Euro).",
+          "Šimtas, tūkstantis und milijonas sind eigentlich Substantive, ähnlich wie das deutsche Hundert und Tausend (Hunderte von Menschen). Deshalb folgt das Gezählte im Genitiv Plural: šimtas eurų (100 Euro), tūkstantis darbuotojų (1000 Mitarbeiter). Sie haben auch einen eigenen Plural, der sich nach der Zahl davor richtet: du šimtai (200), penki šimtai (500), trys tūkstančiai (3000), dešimt tūkstančių (10.000), und das gezählte Substantiv steht weiterhin im Genitiv Plural: du šimtai tūkstančių žmonių (200.000 Menschen).",
+          "Ist die ganze Wortgruppe Objekt eines Verbs, kommt eine Zahl, die auf 1 bis 9 endet, mit ihrem Substantiv in den Akkusativ; der Genitiv nach runden Zahlen bleibt, wie er ist. In Bilietas kainuoja dvidešimt penkis eurus (Das Ticket kostet 25 Euro) steht penkis eurus im Akkusativ, Bilietas kainuoja dvidešimt eurų (20 Euro) behält dagegen eurų. Kainuoti (kosten) steht mit dem Akkusativ, wie kosten im Deutschen, und du hörst diese Formen bei jedem Einkauf."
+        ],
+        "examples": [
+          {
+            "id": "a2-number-cases-1",
+            "text": "Mūsų grupėje yra dvidešimt vienas studentas.",
+            "translation": "In unserer Gruppe sind einundzwanzig Studenten.",
+            "focus": "studentas",
+            "distractors": [
+              "studentų",
+              "studentai",
+              "studentą"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-2",
+            "text": "Šiame name gyvena trisdešimt šeimų.",
+            "translation": "In diesem Haus wohnen dreißig Familien.",
+            "focus": "šeimų",
+            "distractors": [
+              "šeimos",
+              "šeimas",
+              "šeima"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-3",
+            "text": "Bilietas kainuoja dvidešimt penkis eurus.",
+            "translation": "Das Ticket kostet fünfundzwanzig Euro.",
+            "focus": "eurus",
+            "distractors": [
+              "eurų",
+              "eurai",
+              "euras"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-4",
+            "text": "Iki Kauno yra šimtas kilometrų.",
+            "translation": "Bis Kaunas sind es hundert Kilometer.",
+            "focus": "kilometrų",
+            "distractors": [
+              "kilometrai",
+              "kilometrus",
+              "kilometras"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-5",
+            "text": "Mieste gyvena du šimtai tūkstančių žmonių.",
+            "translation": "In der Stadt leben zweihunderttausend Menschen.",
+            "focus": "šimtai",
+            "distractors": [
+              "šimtas",
+              "šimtų",
+              "šimtus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-6",
+            "text": "Gamykloje dirba tūkstantis darbuotojų.",
+            "translation": "In der Fabrik arbeiten tausend Beschäftigte.",
+            "focus": "darbuotojų",
+            "distractors": [
+              "darbuotojai",
+              "darbuotojas",
+              "darbuotojus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-7",
+            "text": "Klasėje sėdi dvidešimt keturi mokiniai.",
+            "translation": "Im Klassenzimmer sitzen vierundzwanzig Schüler.",
+            "focus": "mokiniai",
+            "distractors": [
+              "mokinių",
+              "mokinys",
+              "mokinius"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-number-cases-8",
+            "text": "Salėje yra dvidešimt kėdžių.",
+            "translation": "Im Saal stehen zwanzig Stühle.",
+            "focus": "kėdžių",
+            "distractors": [
+              "kėdės",
+              "kėdė",
+              "kėdes"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "šimtas",
+          "tūkstantis",
+          "dvidešimt",
+          "trisdešimt"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Dativ: wem?",
+      "lesson": {
+        "id": "a2-dative",
+        "level": "a2",
+        "title": "Dativ: wem? (duoti draugui, rašyti mamai)",
+        "summary": "Der Dativ antwortet auf kam? (wem?, für wen?): die Person, der man etwas gibt, schreibt, sagt oder zeigt. Endungen: -as und -us → -ui, -is und -ys → -iui, -a → -ai, -ė → -ei. Manche Verben wie padėti (helfen) stehen immer mit dem Dativ.",
+        "pattern": [
+          "duoti, rašyti, sakyti, rodyti + kam? + ką?",
+          "draugas → draugui, brolis → broliui, sūnus → sūnui",
+          "mama → mamai, kaimynė → kaimynei"
+        ],
+        "body": [
+          "Der Dativ ist der Fall des Empfängers, und hier hast du als Deutschsprachiger einen Vorteil: Er funktioniert fast genau wie im Deutschen. Verben wie duoti (geben), rašyti (schreiben), sakyti (sagen), rodyti (zeigen), siųsti (schicken), pirkti (kaufen) und dovanoti (schenken) haben oft zwei Objekte: die Sache im Akkusativ und die Person im Dativ. Duok draugui obuolį (Gib deinem Freund einen Apfel): kam? draugui, ką? obuolį. Wie im Deutschen steht dabei keine Präposition; der Dativ zeigt sich aber nicht am Artikel, sondern an der Endung des Substantivs.",
+          "Die Endungen im Singular: Männlich -as wird zu -ui (draugas, draugui), -us ebenfalls zu -ui (sūnus, sūnui), -is und -ys werden zu -iui (brolis, broliui; mokinys, Schüler, mokiniui). Weiblich -a wird zu -ai (mama, mamai), -ė zu -ei (kaimynė, Nachbarin, kaimynei). Im Plural heißen die Endungen -ams, -oms und -ėms (draugams, mamoms, kaimynėms); die Fälle im Plural bekommen eine eigene Lektion.",
+          "Einige Verben stehen mit dem Dativ, und die musst du einzeln lernen. Bei padėti (helfen) ist es wie im Deutschen: Padėk kaimynei (Hilf der Nachbarin). Bei patikti (gefallen) auch, das kennst du aus Man patinka (es gefällt mir). Vorsicht bei skambinti (anrufen): Im Deutschen rufst du jemanden an (Akkusativ), im Litauischen steht die Person im Dativ, wörtlich etwa: ich rufe meinem Bruder an. Skambinu broliui (Ich rufe meinen Bruder an). Bei diesen Verben ist der Akkusativ falsch; Padėk kaimynę und Skambinu brolį sind typische Fehler.",
+          "Nimm den Dativ nicht, wenn die Person das direkte Objekt ist. Aplankyti (besuchen), pažinti (kennen, bei Personen) und matyti (sehen) stehen wie im Deutschen mit dem Akkusativ, laukti (warten auf) mit dem Genitiv: Aplankiau senelį (Ich habe meinen Großvater besucht), nicht seneliui. Die Fallfrage hilft: Ist die Person die Antwort auf ką? (wen?), nimm den Akkusativ; antwortet sie auf kam? (wem?), nimm den Dativ."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-1",
+            "text": "Duok draugui obuolį.",
+            "translation": "Gib deinem Freund einen Apfel.",
+            "focus": "draugui",
+            "distractors": [
+              "draugą",
+              "draugu",
+              "draugas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-2",
+            "text": "Vakar parašiau laišką mamai.",
+            "translation": "Gestern habe ich meiner Mama einen Brief geschrieben.",
+            "focus": "mamai",
+            "distractors": [
+              "mamą",
+              "mamos",
+              "mama"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-3",
+            "text": "Kiekvieną vakarą skambinu broliui.",
+            "translation": "Jeden Abend rufe ich meinen Bruder an.",
+            "focus": "broliui",
+            "distractors": [
+              "brolį",
+              "brolio",
+              "brolis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-4",
+            "text": "Padėk kaimynei nešti krepšius.",
+            "translation": "Hilf der Nachbarin, die Taschen zu tragen.",
+            "focus": "kaimynei",
+            "distractors": [
+              "kaimynę",
+              "kaimynės",
+              "kaimynė"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-5",
+            "text": "Ką padovanosi sūnui gimtadienio proga?",
+            "translation": "Was schenkst du deinem Sohn zum Geburtstag?",
+            "focus": "sūnui",
+            "distractors": [
+              "sūnuje",
+              "sūnumi",
+              "sūnus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-6",
+            "text": "Mokytojas parodė mokiniui klaidą.",
+            "translation": "Der Lehrer hat dem Schüler seinen Fehler gezeigt.",
+            "focus": "mokiniui",
+            "distractors": [
+              "mokinį",
+              "mokiniu",
+              "mokinys"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-7",
+            "text": "Aplankiau senelį ligoninėje.",
+            "translation": "Ich habe meinen Großvater im Krankenhaus besucht.",
+            "focus": "senelį",
+            "distractors": [
+              "seneliui",
+              "senelio",
+              "senelis"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "duoti",
+          "padėti",
+          "skambinti",
+          "rašyti"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Befinden und Alter: man šalta",
+      "lesson": {
+        "id": "a2-dative-feel",
+        "level": "a2",
+        "title": "Befinden und Alter: man šalta, man dvidešimt metų",
+        "summary": "Wie es jemandem geht, sagt das Litauische mit der Person im Dativ und einer Form auf -a oder -u, ganz wie das deutsche mir ist kalt: Man šalta (Mir ist kalt), Jam nuobodu (Ihm ist langweilig). Das Alter geht genauso: Man dvidešimt metų (Ich bin zwanzig), Kiek tau metų? (Wie alt bist du?).",
+        "pattern": [
+          "Man šalta. Jai liūdna. Broliui nuobodu.",
+          "Kiek tau metų? Man dvidešimt metų.",
+          "1-9 Jahre: Dukrai septyneri metai."
+        ],
+        "body": [
+          "Hier hilft dir das Deutsche: Man šalta ist wörtlich mir kalt, also mir ist kalt. Die Person steht im Dativ (man, mir; tau, dir; jam, ihm; jai, ihr; broliui, meinem Bruder), und es gibt kein esu und kein Subjekt, nicht einmal ein es. Das Wort für das Gefühl ist eine besondere sächliche Form des Adjektivs, die sich nach keinem Substantiv richtet; litauische Substantive sind nie sächlich, aber diese Adjektivform gibt es. Bei Adjektiven auf -as endet sie auf -a: šalta (kalt), karšta (heiß), šilta (warm), liūdna (traurig), linksma (fröhlich), gera (gut, angenehm). Bei Adjektiven auf -us endet sie auf -u: smagu (lustig, schön), nuobodu (langweilig), baisu (unheimlich). Man šilta (Mir ist warm), Jai liūdna (Sie ist traurig), Broliui nuobodu (Meinem Bruder ist langweilig). Nicht jedes Gefühl geht im Deutschen so: Jai liūdna heißt sie ist traurig (nicht ihr ist traurig), das Litauische bleibt aber beim Dativ. Man bloga heißt mir ist schlecht, Man gaila heißt es tut mir leid.",
+          "Ohne Person beschreiben dieselben Formen das Wetter oder eine Lage: Šiandien šalta (Heute ist es kalt), Čia smagu (Hier ist es schön). Für Vergangenheit und Zukunft kommt buvo oder bus dazu: Man buvo šalta (Mir war kalt), Rytoj bus karšta (Morgen wird es heiß). Aš šalta oder Aš esu šaltas ist in diesem Sinn falsch, so wie ich bin kalt im Deutschen etwas anderes bedeutet: aš esu šaltas beschreibt einen kalten Menschen, nicht jemanden, der friert. Beachte, dass das sächliche šalta genauso aussieht wie das weibliche Adjektiv šalta, etwa in Sriuba šalta (Die Suppe ist kalt), wo es sich nach sriuba (Suppe) richtet. Gesprochen unterscheiden sie sich in der Betonung; geschrieben zeigt der Satz, was gemeint ist.",
+          "Das Alter folgt demselben Muster, mit metai (Jahre), einem Substantiv, das es nur im Plural gibt. Du fragst Kiek tau metų? (Wie alt bist du?, wörtlich wie viele Jahre dir?) oder höflich Kiek Jums metų? (Wie alt sind Sie?) und antwortest Man dvidešimt metų (Ich bin zwanzig), Seneliui aštuoniasdešimt metų (Opa ist achtzig). Wo das Deutsche ich bin sagt, steht im Litauischen also der Dativ. Nach 10 bis 20 und den runden Zehnern steht metų im Genitiv Plural, wie bei jedem Substantiv.",
+          "Für eins bis neun haben Substantive, die es nur im Plural gibt, wie metai besondere Sammelzahlwörter: vieneri, dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri. Du sagst also Dukrai septyneri metai (Meine Tochter ist sieben), Jam dveji metai (Er ist zwei) und in zusammengesetzten Zahlen Man dvidešimt penkeri metai (Ich bin fünfundzwanzig). Bei metai, und nur bei diesem Wort, hörst und liest du auch die gewöhnlichen Zahlwörter, etwa in prieš tris metus (vor drei Jahren), und Sprachratgeber lassen sie gelten. Die Sammelzahlwörter sind aber immer richtig; gewöhne dir also diese an."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-feel-1",
+            "text": "Man šalta, uždaryk langą.",
+            "translation": "Mir ist kalt, mach das Fenster zu.",
+            "focus": "Man",
+            "distractors": [
+              "Aš",
+              "Mane",
+              "Mano"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-2",
+            "text": "Broliui nuobodu namuose.",
+            "translation": "Meinem Bruder ist zu Hause langweilig.",
+            "focus": "Broliui",
+            "distractors": [
+              "Brolis",
+              "Brolį",
+              "Brolio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-3",
+            "text": "Kiek tau metų?",
+            "translation": "Wie alt bist du?",
+            "focus": "tau",
+            "distractors": [
+              "tu",
+              "tave",
+              "tavo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-4",
+            "text": "Man dvidešimt metų.",
+            "translation": "Ich bin zwanzig.",
+            "focus": "metų",
+            "distractors": [
+              "metai",
+              "metus"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-5",
+            "text": "Mano dukrai septyneri metai.",
+            "translation": "Meine Tochter ist sieben.",
+            "focus": "septyneri",
+            "distractors": [
+              "septynerius",
+              "septynių",
+              "septynios"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-6",
+            "text": "Šiandien man labai liūdna.",
+            "translation": "Heute bin ich sehr traurig.",
+            "focus": "liūdna",
+            "distractors": [
+              "liūdnas",
+              "liūdni"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-7",
+            "text": "Seneliui buvo karšta.",
+            "translation": "Dem Opa war heiß.",
+            "focus": "Seneliui",
+            "distractors": [
+              "Senelis",
+              "Senelį",
+              "Senelio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-8",
+            "text": "Ši sriuba jau šalta.",
+            "translation": "Diese Suppe ist schon kalt.",
+            "focus": "šalta",
+            "distractors": [
+              "šaltas",
+              "šalti",
+              "šaltą"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "šalta",
+          "karšta",
+          "liūdna",
+          "nuobodu",
+          "metai"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Instrumental: womit?",
+      "lesson": {
+        "id": "a2-instrumental",
+        "level": "a2",
+        "title": "Instrumental: womit? (autobusu, pieštuku, su draugu)",
+        "summary": "Der Instrumental antwortet auf kuo? (womit?, wodurch?): das Werkzeug und das Verkehrsmittel, ohne Präposition: rašyti pieštuku, važiuoti autobusu. Mit su bedeutet er zusammen mit: su draugu, kava su pienu.",
+        "pattern": [
+          "Werkzeug oder Verkehrsmittel, ohne Präposition: rašau pieštuku, važiuoju autobusu",
+          "su + Instrumental: su draugu, su mama, kava su pienu",
+          "-as → -u, -is/-ys → -iu, -us → -umi, -a → -a, -ė → -e"
+        ],
+        "body": [
+          "Den Instrumental gibt es im Deutschen nicht. Er ist der Fall des Mittels: womit man etwas tut oder womit man fährt. Die Frage lautet kuo? (womit?, wodurch?). Rašyti pieštuku heißt mit dem Bleistift schreiben, mokėti kortele mit Karte zahlen, valgyti šaukštu mit dem Löffel essen, važiuoti autobusu mit dem Bus fahren, traukiniu mit dem Zug, dviračiu mit dem Fahrrad. Wo das Deutsche mit sagt, steht hier keine Präposition: Die Endung allein bedeutet mit oder durch. Zu Fuß ist ein Adverb, pėsčiomis.",
+          "Die Endungen im Singular: Männlich -as wird zu -u (autobusas, autobusu; draugas, draugu), -is und -ys werden zu -iu (brolis, broliu; traukinys, Zug, traukiniu), -us wird zu -umi (sūnus, sūnumi). Weiblich -a bleibt -a (mama ergibt mama, mašina, Auto, ergibt mašina), und -ė wird zu -e (kortelė, Karte, ergibt kortele). Weil ein weibliches Substantiv auf -a im Nominativ und im Instrumental gleich aussieht, steht in Važiuoju mašina (Ich fahre mit dem Auto) mašina im Instrumental, obwohl es wie die Wörterbuchform aussieht.",
+          "Mit der Präposition su bedeutet der Instrumental zusammen mit: Einu į kiną su draugu (Ich gehe mit einem Freund ins Kino), Kalbėjau su mama (Ich habe mit meiner Mama gesprochen), kava su pienu (Kaffee mit Milch). Die Frage ist dann su kuo? (mit wem?, womit?). Hier liegt die typische Falle für Deutschsprachige: Das Deutsche sagt für Werkzeug und Begleitung beide Male mit, das Litauische unterscheidet. Beim Werkzeug steht kein su. Rašau pieštuku heißt Ich schreibe mit dem Bleistift; su pieštuku hieße dagegen, dass du einen Bleistift bei dir hast. Setz vor ein Werkzeug also kein su.",
+          "Einige Verben stehen ebenfalls mit dem Instrumental; du lernst sie nach und nach, etwa domėtis (sich interessieren für): domiuosi muzika (Ich interessiere mich für Musik), und die Verben des Seins und Werdens, die eine eigene Lektion haben. Die Endungen im Plural, -ais, -omis und -ėmis, kommen in der Lektion über die Fälle im Plural."
+        ],
+        "examples": [
+          {
+            "id": "a2-instrumental-1",
+            "text": "Į darbą važiuoju autobusu.",
+            "translation": "Ich fahre mit dem Bus zur Arbeit.",
+            "focus": "autobusu",
+            "distractors": [
+              "autobusą",
+              "autobusui",
+              "autobusas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-2",
+            "text": "Vaikas rašo pieštuku.",
+            "translation": "Das Kind schreibt mit einem Bleistift.",
+            "focus": "pieštuku",
+            "distractors": [
+              "pieštuką",
+              "pieštuko",
+              "pieštukas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-3",
+            "text": "Šeštadienį eisiu į kiną su draugu.",
+            "translation": "Am Samstag gehe ich mit einem Freund ins Kino.",
+            "focus": "draugu",
+            "distractors": [
+              "draugą",
+              "draugas",
+              "draugui"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-4",
+            "text": "Ar galiu mokėti kortele?",
+            "translation": "Kann ich mit Karte zahlen?",
+            "focus": "kortele",
+            "distractors": [
+              "kortelę",
+              "kortelės",
+              "kortelėje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-5",
+            "text": "Geriu kavą su pienu.",
+            "translation": "Ich trinke Kaffee mit Milch.",
+            "focus": "pienu",
+            "distractors": [
+              "pieną",
+              "pieno",
+              "pienas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-6",
+            "text": "Jie atvažiavo traukiniu.",
+            "translation": "Sie sind mit dem Zug gekommen.",
+            "focus": "traukiniu",
+            "distractors": [
+              "traukinį",
+              "traukinio",
+              "traukinys"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-7",
+            "text": "Tėvas atėjo su sūnumi.",
+            "translation": "Der Vater kam mit seinem Sohn.",
+            "focus": "sūnumi",
+            "distractors": [
+              "sūnų",
+              "sūnus",
+              "sūnui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instrumental-8",
+            "text": "Kuo tu važiuoji į darbą?",
+            "translation": "Womit fährst du zur Arbeit?",
+            "focus": "Kuo",
+            "distractors": [
+              "Ką",
+              "Kas",
+              "Kieno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "su"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Instrumental: sein und werden",
+      "lesson": {
+        "id": "a2-instr-be",
+        "level": "a2",
+        "title": "Instrumental: sein und werden (dirbti gydytoju, tapti aktore)",
+        "summary": "Nach dirbti (arbeiten als) und tapti (werden) steht ein Beruf oder eine Rolle im Instrumental: dirba vairuotoju, tapo direktoriumi. Mit yra, für das, was jemand ist, nimmst du den Nominativ: Tėvas yra inžinierius. Bei anderen Formen von būti hört man beide Fälle.",
+        "pattern": [
+          "dirbti + Instrumental: dirba mokytoju, dirba slaugytoja",
+          "tapti + Instrumental: tapo direktoriumi, nori tapti aktore",
+          "yra + Nominativ: Mano tėvas yra inžinierius."
+        ],
+        "body": [
+          "Wenn du sagst, als was jemand arbeitet, nimmt das Litauische dirbti (arbeiten) mit dem Beruf im Instrumental: Brolis dirba vairuotoju (Mein Bruder arbeitet als Fahrer), Vasarą dirbau padavėju (Im Sommer habe ich als Kellner gearbeitet). Das Deutsche braucht als, das Litauische nur die Endung. Auch tapti (werden; tampa, tapo) steht immer mit dem Instrumental, während das Deutsche nach werden den Nominativ hat: Jis tapo direktoriumi (Er wurde Direktor), Ji nori tapti aktore (Sie will Schauspielerin werden). Genauso einige Verben des Wählens und Ernennens, etwa išrinkti (wählen): Jį išrinko klasės seniūnu (Er wurde zum Klassensprecher gewählt).",
+          "Die Endungen sind die aus der Lektion über den Instrumental: -as wird zu -u (padavėjas, padavėju), -ius zu -iumi (direktorius, direktoriumi), -a bleibt -a (slaugytoja, Krankenpflegerin), -ė wird zu -e (aktorė, aktore). Bei einem weiblichen Beruf auf -a sieht der Instrumental aus wie der Nominativ; in Ji dirba mokytoja (Sie arbeitet als Lehrerin) sieht man ihn also nicht, es ist aber der Instrumental. Das Fragewort ist kuo?: Kuo tu dirbi? (Was machst du beruflich?, wörtlich als was arbeitest du?), Kuo nori būti? (Was willst du werden?).",
+          "Bei būti (sein) ist die Wahl freier. Im Präsens, wenn du sagst, was jemand ist, nimmst du am üblichsten und sichersten den Nominativ, wie im Deutschen und ebenfalls ohne Artikel: Mano tėvas yra inžinierius (Mein Vater ist Ingenieur), Ji yra gydytoja (Sie ist Ärztin). In Vergangenheit, Zukunft und nach einem Infinitiv sind beide Fälle üblich. Der Nominativ stellt einfach fest, was jemand ist oder war: Senelis buvo mokytojas (Opa war Lehrer). Der Instrumental stellt es als Rolle für eine gewisse Zeit oder als Ziel dar: Kai užaugsiu, būsiu gydytoju (Wenn ich groß bin, werde ich Arzt), Noriu būti lakūnu (Ich will Pilot werden). Beides ist richtig; Sprachratgeber bevorzugen den Nominativ für dauerhafte Eigenschaften und den Instrumental für eine Rolle oder einen vorübergehenden Zustand.",
+          "Eine praktische Regel für Lernende: Nach dirbti und tapti immer der Instrumental; nach yra und esu der Nominativ; bei den anderen Formen von būti beides, wobei der Instrumental mehr nach Rolle klingt. Setz einen Beruf nach dirbti nicht in den Nominativ, wie es das deutsche als nahelegt, und nicht in den Akkusativ: dirba mokytojas und dirba mokytoją sind beide falsch."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-be-1",
+            "text": "Mano brolis dirba vairuotoju.",
+            "translation": "Mein Bruder arbeitet als Fahrer.",
+            "focus": "vairuotoju",
+            "distractors": [
+              "vairuotoją",
+              "vairuotojo",
+              "vairuotojas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-2",
+            "text": "Mano sesuo dirba slaugytoja ligoninėje.",
+            "translation": "Meine Schwester arbeitet als Krankenpflegerin im Krankenhaus.",
+            "focus": "slaugytoja",
+            "distractors": [
+              "slaugytoją",
+              "slaugytojas",
+              "slaugytojoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-3",
+            "text": "Po metų jis tapo direktoriumi.",
+            "translation": "Ein Jahr später wurde er Direktor.",
+            "focus": "direktoriumi",
+            "distractors": [
+              "direktorius",
+              "direktorių",
+              "direktoriaus"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-4",
+            "text": "Ji nori tapti aktore.",
+            "translation": "Sie will Schauspielerin werden.",
+            "focus": "aktore",
+            "distractors": [
+              "aktorė",
+              "aktorę",
+              "aktorės"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-5",
+            "text": "Vasarą dirbau padavėju kavinėje.",
+            "translation": "Im Sommer habe ich als Kellner in einem Café gearbeitet.",
+            "focus": "padavėju",
+            "distractors": [
+              "padavėją",
+              "padavėjas",
+              "padavėje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-6",
+            "text": "Kuo tu nori būti, kai užaugsi?",
+            "translation": "Was willst du werden, wenn du groß bist?",
+            "focus": "Kuo",
+            "distractors": [
+              "Ką",
+              "Kam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-7",
+            "text": "Jį išrinko klasės seniūnu.",
+            "translation": "Er wurde zum Klassensprecher gewählt.",
+            "focus": "seniūnu",
+            "distractors": [
+              "seniūną",
+              "seniūno",
+              "seniūnui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-be-8",
+            "text": "Mano tėvas yra inžinierius.",
+            "translation": "Mein Vater ist Ingenieur.",
+            "focus": "inžinierius",
+            "distractors": [
+              "inžinieriaus",
+              "inžinierių",
+              "inžinieriui"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tapti",
+          "dirbti"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Anrede: der Vokativ",
+      "lesson": {
+        "id": "a2-vocative",
+        "level": "a2",
+        "title": "Anrede: der Vokativ (Jonai!, Petrai!, broli!, Egle!)",
+        "summary": "Wenn du jemanden rufst oder ansprichst, steht der Name oder das Substantiv im Vokativ: Namen auf -as enden auf -ai (Jonai!), andere Substantive auf -as auf -e (drauge!, tėve!), -is auf -i (broli!), -us auf -au (sūnau!), -ė auf -e (Egle!), während -a bleibt (Ona!).",
+        "pattern": [
+          "Namen auf -as: Jonas → Jonai!, Petras → Petrai!; andere Substantive auf -as: drauge!, tėve!",
+          "-is → -i (broli!), -ys → -y (Kazy!), -us → -au (sūnau!), -jas → -jau (mokytojau!)",
+          "-a → -a (Ona!, mama!), -ė → -e (Egle!); pone, ponia"
+        ],
+        "body": [
+          "Das Litauische hat eine eigene Form für das Rufen und Anreden, den Vokativ. Im Deutschen bleibt ein Name in der Anrede unverändert (Jonas, komm her!), im Litauischen ändert er sich. Der Vokativ ist ständig zu hören, in Grüßen, Fragen und Bitten: Labas, Petrai! (Hallo, Petras!), Jonai, ateik čia! (Jonas, komm her!). Die bloße Wörterbuchform, Jonas, ateik, ist ein Fehler, der Litauern sofort auffällt. Der Vokativ wird wie im Deutschen durch Komma abgetrennt, egal wo er im Satz steht.",
+          "Männliche Substantive haben die meisten Formen. Namen auf -as bekommen -ai: Jonas, Jonai; Petras, Petrai; Tomas, Tomai; Familiennamen ebenso: pone Kazlauskai (Herr Kazlauskas). Gewöhnliche Substantive auf -as bekommen -e: draugas, drauge (Freund); tėvas, tėve (Vater); ponas, pone (Herr). Substantive auf -jas, meist Personenbezeichnungen, bekommen -jau: mokytojas, mokytojau (Lehrer). Substantive und Namen auf -is bekommen -i: brolis, broli (Bruder); Kęstutis, Kęstuti. Namen auf -ys bekommen -y (ein langes i): Kazys, Kazy. Substantive auf -us bekommen -au: sūnus, sūnau (Sohn); Paulius, Pauliau. In Liedern und in vertrauter Rede hörst du auch brolau, der standardsprachliche Vokativ von brolis ist aber broli.",
+          "Weibliche Substantive sind einfacher. Wörter auf -a behalten ihre Schreibung: Ona, Rūta, mama, ponia (Frau, als Anrede), auch wenn sich bei manchen Namen die Betonung verschiebt. Wörter auf -ė werden zu -e: Eglė ergibt Egle, močiutė (Oma) ergibt močiute, und Kazlauskienė ergibt ponia Kazlauskiene. Verkleinerungsformen, die Litauer in der Familie sehr gern benutzen, folgen denselben Regeln: mamytė ergibt mamyte, und Namen auf -ukas verlieren meist die Endung: Jonukas, Jonuk.",
+          "In der höflichen Anrede nimmst du pone mit dem Familiennamen eines Mannes und ponia mit dem einer Frau, so wie Herr und Frau im Deutschen; der Name steht dabei auch im Vokativ: Laba diena, pone Petraiti (Guten Tag, Herr Petraitis), Ponia Kazlauskiene, prašom užeiti (Frau Kazlauskienė, kommen Sie bitte herein). In Briefen beginnen Gerbiamas pone (Sehr geehrter Herr) und Gerbiama ponia (Sehr geehrte Frau) ein förmliches Schreiben. Denk an die Teilung bei den Wörtern auf -as: Ein Vorname oder Familienname bekommt -ai, ein gewöhnliches Substantiv -e."
+        ],
+        "examples": [
+          {
+            "id": "a2-vocative-1",
+            "text": "Jonai, ateik čia!",
+            "translation": "Jonas, komm her!",
+            "focus": "Jonai",
+            "distractors": [
+              "Jonas",
+              "Jonui",
+              "Joną"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-2",
+            "text": "Labas, Petrai!",
+            "translation": "Hallo, Petras!",
+            "focus": "Petrai",
+            "distractors": [
+              "Petras",
+              "Petro",
+              "Petrą"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-3",
+            "text": "Ona, ar tu namie?",
+            "translation": "Ona, bist du zu Hause?",
+            "focus": "Ona",
+            "distractors": [
+              "Onai",
+              "Oną",
+              "Onos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-4",
+            "text": "Tėve, kur mama?",
+            "translation": "Vater, wo ist Mama?",
+            "focus": "Tėve",
+            "distractors": [
+              "Tėvas",
+              "Tėvą",
+              "Tėvui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-5",
+            "text": "Broli, padėk man.",
+            "translation": "Bruder, hilf mir.",
+            "focus": "Broli",
+            "distractors": [
+              "Brolis",
+              "Brole",
+              "Brolį"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-6",
+            "text": "Egle, ačiū už dovaną!",
+            "translation": "Danke für das Geschenk, Eglė!",
+            "focus": "Egle",
+            "distractors": [
+              "Eglė",
+              "Eglę",
+              "Eglei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-7",
+            "text": "Labas, drauge!",
+            "translation": "Hallo, Freund!",
+            "focus": "drauge",
+            "distractors": [
+              "draugas",
+              "draugui",
+              "draugą"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-vocative-8",
+            "text": "Mokytojau, ar galiu išeiti?",
+            "translation": "Herr Lehrer, darf ich gehen?",
+            "focus": "Mokytojau",
+            "distractors": [
+              "Mokytojas",
+              "Mokytoje",
+              "Mokytoją"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Personalpronomen in allen Fällen",
+      "lesson": {
+        "id": "a2-pronoun-cases",
+        "level": "a2",
+        "title": "Personalpronomen in allen Fällen (manęs, man, mane, manimi, manyje)",
+        "summary": "Personalpronomen werden wie Substantive dekliniert: aš, manęs, man, mane, manimi, manyje; tu, tavęs, tau, tave; jis, jo, jam, jį; ji, jos, jai, ją. Lerne sie als Reihen, denn sie gehören zu den häufigsten Wörtern überhaupt.",
+        "pattern": [
+          "aš: manęs, man, mane, manimi, manyje / tu: tavęs, tau, tave, tavimi, tavyje",
+          "jis: jo, jam, jį, juo, jame / ji: jos, jai, ją, ja, joje",
+          "mes: mūsų, mums, mus, mumis / jūs: jūsų, jums, jus, jumis / jie: jų, jiems, juos, jais"
+        ],
+        "body": [
+          "Wie im Deutschen (ich, mich, mir) hat jedes Personalpronomen eine Form für jeden Fall, nur sind es im Litauischen mehr Fälle. Für aš (ich) lauten die Formen manęs (Genitiv), man (Dativ), mane (Akkusativ), manimi (Instrumental) und manyje (Lokativ); tu (du) geht genauso: tavęs, tau, tave, tavimi, tavyje. Aš tave myliu (Ich liebe dich) hat tave im Akkusativ, Duok man (Gib mir) hat man im Dativ, beides wie im Deutschen. Ar manęs lauki? (Wartest du auf mich?) hat dagegen manęs, denn laukti (warten auf) verlangt den Genitiv und keine Präposition. Gesprochen werden manimi und tavimi oft zu manim und tavim verkürzt: Eik su manim (Komm mit mir).",
+          "Jis (er) und ji (sie) folgen den Mustern der Substantive: jis, jo, jam, jį, juo, jame und ji, jos, jai, ją, ja, joje. Vakar mačiau ją (Gestern habe ich sie gesehen), Paskambink jam (Ruf ihn an, mit jam im Dativ, weil skambinti den Dativ verlangt). Im Plural hat mes (wir) mūsų, mums, mus, mumis, mumyse; jūs (ihr, und höflich Sie) hat jūsų, jums, jus, jumis, jumyse. Anders als das Deutsche unterscheidet das Litauische im Plural der dritten Person die Geschlechter: jie (sie, männlich oder gemischt) hat jų, jiems, juos, jais, juose, und jos (sie, weiblich) hat jų, joms, jas, jomis, jose. Das höfliche Jūs wird in Briefen in allen Formen großgeschrieben, ähnlich wie das deutsche Sie: Dėkojame Jums (Wir danken Ihnen).",
+          "Halte zwei Genitive auseinander. Mano, tavo, jo, jos, mūsų, jūsų und jų sind die Possessivwörter (mein, dein, sein...). Bei jis, ji, mes, jūs und jie sind das zugleich die Genitive der Personalpronomen. Bei aš und tu lautet der Genitiv des Pronomens dagegen manęs und tavęs, und mano und tavo heißen nur mein und dein. Darum steht in Jis manęs nemato (Er sieht mich nicht) wegen des verneinten Verbs manęs, in Tai mano knyga (Das ist mein Buch) dagegen mano.",
+          "Nach Präpositionen steht das Pronomen in deren Fall: su manimi (mit mir), be tavęs (ohne dich), apie juos (über sie, mit apie und dem Akkusativ), pas mus (bei uns). Weil die Endung den Fall zeigt, können Pronomen frei wandern: Aš tave myliu und Myliu tave sind beide natürlich, und aš selbst fällt oft weg, wenn die Verbendung die Person schon zeigt."
+        ],
+        "examples": [
+          {
+            "id": "a2-pronoun-cases-1",
+            "text": "Ar tu manęs lauki?",
+            "translation": "Wartest du auf mich?",
+            "focus": "manęs",
+            "distractors": [
+              "manimi",
+              "mano",
+              "man"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-2",
+            "text": "Duok man vandens.",
+            "translation": "Gib mir etwas Wasser.",
+            "focus": "man",
+            "distractors": [
+              "mane",
+              "manęs",
+              "aš"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-3",
+            "text": "Aš tave myliu.",
+            "translation": "Ich liebe dich.",
+            "focus": "tave",
+            "distractors": [
+              "tau",
+              "tavęs",
+              "tu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-4",
+            "text": "Ar gali jam paskambinti?",
+            "translation": "Kannst du ihn anrufen?",
+            "focus": "jam",
+            "distractors": [
+              "jį",
+              "jame",
+              "jo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-5",
+            "text": "Vakar mačiau ją parduotuvėje.",
+            "translation": "Gestern habe ich sie im Laden gesehen.",
+            "focus": "ją",
+            "distractors": [
+              "jai",
+              "ji",
+              "ja"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-6",
+            "text": "Eik kartu su mumis.",
+            "translation": "Komm mit uns.",
+            "focus": "mumis",
+            "distractors": [
+              "mus",
+              "mums",
+              "mes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-7",
+            "text": "Kalbėjome apie juos visą vakarą.",
+            "translation": "Wir haben den ganzen Abend über sie gesprochen.",
+            "focus": "juos",
+            "distractors": [
+              "jiems",
+              "jie",
+              "jais"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-8",
+            "text": "Jie mūsų nematė.",
+            "translation": "Sie haben uns nicht gesehen.",
+            "focus": "mūsų",
+            "distractors": [
+              "mus",
+              "mums",
+              "mes"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Adjektive in den Fällen des Singulars",
+      "lesson": {
+        "id": "a2-adj-cases",
+        "level": "a2",
+        "title": "Adjektive in den Fällen des Singulars (gero, geram, gerą, geru, gerame)",
+        "summary": "Ein Adjektiv steht im selben Fall, Geschlecht und Numerus wie sein Substantiv. Männlich geras: gero, geram, gerą, geru, gerame. Weiblich gera: geros, gerai, gerą, gera, geroje. Adjektive auf -us bekommen ein i: gražiam, gražią, gražioje.",
+        "pattern": [
+          "m: geras, gero, geram, gerą, geru, gerame",
+          "w: gera, geros, gerai, gerą, gera, geroje",
+          "-us: gražus, gražaus, gražiam, gražų / graži, gražios, gražiai, gražią"
+        ],
+        "body": [
+          "Geras (gut) und gera kennst du aus dem Nominativ. Ändert das Substantiv seinen Fall, ändert sich das Adjektiv davor mit, sodass beide immer zusammenpassen: geras draugas, gero draugo, geram draugui, gerą draugą, geru draugu, gerame drauge. Das ist einfacher als im Deutschen: Es gibt keinen Artikel, und die Endung hängt nicht davon ab, ob der, ein oder gar nichts davorsteht (ein guter Freund, der gute Freund). Die meisten männlichen Endungen sind die bekannten Endungen der Substantive, -o, -ą und -u; nur Dativ und Lokativ sind eigene Adjektivendungen: -am und -ame, wie in senam draugui (einem alten Freund) und naujame name (in einem neuen Haus).",
+          "Die weiblichen Formen von gera lauten geros, gerai, gerą, gera, geroje, meist wie beim Substantiv knyga: geros knygos, gerai knygai, gerą knygą, gera knyga, geroje knygoje. Ein Adjektiv auf -is, -ė wie didelis, didelė (groß) geht genauso, mit i oder ė vor der Endung: didelio, dideliam, didelį, dideliu, dideliame; didelės, didelei, didelę, didele, didelėje. Also Sesuo dirba didelėje ligoninėje (Meine Schwester arbeitet in einem großen Krankenhaus).",
+          "Adjektive auf -us wie gražus (schön) und brangus (teuer) bekommen in den meisten Fällen ein i im Stamm. Die männlichen Formen sind gražus, gražaus, gražiam, gražų, gražiu, gražiame, die weiblichen graži, gražios, gražiai, gražią, gražia, gražioje. Achte auf die Akkusative: gražų bei einem männlichen Substantiv, gražią bei einem weiblichen: Nusipirkau gražią suknelę (Ich habe mir ein schönes Kleid gekauft). Das Geschlecht richtet sich dabei nach dem litauischen Wort, nicht nach dem deutschen: suknelė ist weiblich, auch wenn das Kleid im Deutschen sächlich ist.",
+          "Die Fälle selbst funktionieren wie bei den Substantiven: der Akkusativ für das Objekt (Skaitau gerą knygą), der Genitiv nach einem verneinten Verb oder einer Präposition mit Genitiv (Neturiu šilto palto, Ich habe keinen warmen Mantel), der Instrumental für das Verkehrsmittel und nach su (nauju autobusu, su gražia mergina). Possessivwörter wie mano und tavo ändern sich nie, anders als mein, meinem, meinen; nur Adjektiv und Substantiv brauchen also die Endung: mano naujame name (in meinem neuen Haus)."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-cases-1",
+            "text": "Gyvename naujame name.",
+            "translation": "Wir wohnen in einem neuen Haus.",
+            "focus": "naujame",
+            "distractors": [
+              "naujas",
+              "naujo",
+              "naujoje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-2",
+            "text": "Nusipirkau gražią suknelę.",
+            "translation": "Ich habe mir ein schönes Kleid gekauft.",
+            "focus": "gražią",
+            "distractors": [
+              "gražų",
+              "graži",
+              "gražios"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-3",
+            "text": "Skaitau labai gerą knygą.",
+            "translation": "Ich lese ein sehr gutes Buch.",
+            "focus": "gerą",
+            "distractors": [
+              "gera",
+              "geros",
+              "geram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-4",
+            "text": "Paskambinau senam draugui.",
+            "translation": "Ich habe einen alten Freund angerufen.",
+            "focus": "senam",
+            "distractors": [
+              "senas",
+              "seno",
+              "senu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-5",
+            "text": "Mano sesuo dirba didelėje ligoninėje.",
+            "translation": "Meine Schwester arbeitet in einem großen Krankenhaus.",
+            "focus": "didelėje",
+            "distractors": [
+              "dideliame",
+              "didelė",
+              "didelės"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-6",
+            "text": "Neturiu šilto palto.",
+            "translation": "Ich habe keinen warmen Mantel.",
+            "focus": "šilto",
+            "distractors": [
+              "šiltas",
+              "šiltą",
+              "šilta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-7",
+            "text": "Važiuojame nauju autobusu.",
+            "translation": "Wir fahren mit einem neuen Bus.",
+            "focus": "nauju",
+            "distractors": [
+              "naują",
+              "naujo",
+              "naujame"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-8",
+            "text": "Jis kalba su gražia mergina.",
+            "translation": "Er spricht mit einem hübschen Mädchen.",
+            "focus": "gražia",
+            "distractors": [
+              "gražią",
+              "graži",
+              "gražios"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Fälle im Plural: Substantive",
+      "lesson": {
+        "id": "a2-locative-plural",
+        "level": "a2",
+        "title": "Fälle im Plural: Substantive (vaikų, vaikams, vaikus, vaikais, vaikuose)",
+        "summary": "Im Plural gehen Substantive auf -as so: vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose; Substantive auf -a so: knygos, knygų, knygoms, knygas, knygomis, knygose; Substantive auf -ė so: upės, upių, upėms, upes, upėmis, upėse.",
+        "pattern": [
+          "-as: vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose",
+          "-a: knygos, knygų, knygoms, knygas, knygomis, knygose",
+          "-ė: upės, upių, upėms, upes, upėmis, upėse"
+        ],
+        "body": [
+          "Die Fälle im Plural beantworten dieselben Fragen wie im Singular und stehen an genau denselben Stellen; nur die Endungen sind andere. Im Deutschen ändert sich im Plural kaum etwas (die Kinder, den Kindern), im Litauischen hat jeder Fall seine eigene Endung. Männliche Substantive auf -as wie vaikas (Kind) gehen im Plural so: vaikai (Nominativ), vaikų (Genitiv), vaikams (Dativ), vaikus (Akkusativ), vaikais (Instrumental), vaikuose (Lokativ). Substantive auf -is und -ys behalten ein i: broliai, brolių, broliams, brolius, broliais, broliuose. Also hat Vaikams patinka ledai (Kinder mögen Eis) den Dativ, wie das deutsche den Kindern gefällt; ledai steht dabei im Plural, wo das Deutsche Eis im Singular sagt. Mačiau tavo brolius (Ich habe deine Brüder gesehen) hat den Akkusativ, und Kalbėjome su kaimynais (Wir haben mit den Nachbarn gesprochen) hat den Instrumental nach su.",
+          "Weibliche Substantive auf -a wie knyga (Buch) haben knygos, knygų, knygoms, knygas, knygomis, knygose, und Substantive auf -ė wie upė (Fluss) haben upės, upių, upėms, upes, upėmis, upėse. Achte auf den Akkusativ: -as bei den Wörtern auf -a, -es bei den Wörtern auf -ė. Knygas sieht aus wie ein männlicher Nominativ Singular, aber der Satz macht es klar: Skaitau knygas (Ich lese Bücher).",
+          "Der Lokativ Plural antwortet auf kur? für viele Orte zugleich: miestuose (in den Städten), knygose (in den Büchern), upėse (in den Flüssen). Ein Wort, das du schon kennst, namuose (zu Hause), ist der Lokativ Plural von namai (Zuhause), einem Wort, das es in dieser Bedeutung nur im Plural gibt. Der Genitiv Plural endet immer auf -ų, wie du in der Lektion über Mengen gesehen hast, und der Dativ Plural ist bei patikti und reikėti sehr häufig: Vaikams reikia miego (Kinder brauchen Schlaf, wörtlich den Kindern ist Schlaf nötig).",
+          "Wie im Singular zeigt dir die Wörterbuchform das Muster. Die männlichen Endungen im Plural sind -ai, -ų, -ams, -us, -ais, -uose; die weiblichen auf -a sind -os, -ų, -oms, -as, -omis, -ose; die weiblichen auf -ė sind -ės, -ių, -ėms, -es, -ėmis, -ėse. Lerne die drei Reihen nebeneinander, dann fallen dir die passenden Adjektivendungen später leicht."
+        ],
+        "examples": [
+          {
+            "id": "a2-locative-plural-1",
+            "text": "Vaikams patinka ledai.",
+            "translation": "Kinder mögen Eis.",
+            "focus": "Vaikams",
+            "distractors": [
+              "Vaikai",
+              "Vaikus",
+              "Vaikų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-2",
+            "text": "Rašau laiškus draugams.",
+            "translation": "Ich schreibe meinen Freunden Briefe.",
+            "focus": "draugams",
+            "distractors": [
+              "draugai",
+              "draugus",
+              "draugų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-3",
+            "text": "Vakar mačiau tavo brolius parke.",
+            "translation": "Gestern habe ich deine Brüder im Park gesehen.",
+            "focus": "brolius",
+            "distractors": [
+              "broliai",
+              "broliams",
+              "broliais"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-4",
+            "text": "Lietuvos miestuose yra daug parkų.",
+            "translation": "In litauischen Städten gibt es viele Parks.",
+            "focus": "miestuose",
+            "distractors": [
+              "miestai",
+              "miestus",
+              "miestams"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-5",
+            "text": "Mes kalbėjome su kaimynais.",
+            "translation": "Wir haben mit den Nachbarn gesprochen.",
+            "focus": "kaimynais",
+            "distractors": [
+              "kaimynus",
+              "kaimynams",
+              "kaimynai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-6",
+            "text": "Šiose knygose yra daug paveikslėlių.",
+            "translation": "In diesen Büchern sind viele Bilder.",
+            "focus": "knygose",
+            "distractors": [
+              "knygos",
+              "knygas",
+              "knygomis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-7",
+            "text": "Nupirkau gėlių mokytojoms.",
+            "translation": "Ich habe Blumen für die Lehrerinnen gekauft.",
+            "focus": "mokytojoms",
+            "distractors": [
+              "mokytojos",
+              "mokytojas",
+              "mokytojų"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-locative-plural-8",
+            "text": "Lietuvos upėse gyvena daug žuvų.",
+            "translation": "In den Flüssen Litauens leben viele Fische.",
+            "focus": "upėse",
+            "distractors": [
+              "upėmis",
+              "upes",
+              "upių"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Savo: der, die, das eigene",
+      "lesson": {
+        "id": "a2-savo",
+        "level": "a2",
+        "title": "Savo: der, die, das eigene (Jis myli savo žmoną)",
+        "summary": "Ist der Besitzer das Subjekt des Satzes, nimmt das Litauische savo statt mano, tavo, jo und der anderen: Aš skambinu savo mamai, Jis myli savo žmoną. Savo ändert sich nie und steht nie im Subjekt selbst.",
+        "pattern": [
+          "Besitzer = Subjekt → savo: Aš myliu savo mamą. Jis myli savo žmoną.",
+          "Jis myli savo žmoną (seine eigene) / jo žmoną (die eines anderen)",
+          "nie im Subjekt: Mano brolis gyvena Kaune."
+        ],
+        "body": [
+          "Savo heißt eigen und ersetzt das Possessivwort, sobald der Besitzer das Subjekt desselben Satzes ist. Jis myli savo žmoną heißt Er liebt seine Frau, also seine eigene. Sagst du Jis myli jo žmoną, meint jo einen anderen Mann: Er liebt dessen Frau. Das Deutsche sagt in beiden Fällen meist sein; nur mit dessen kann man klarstellen, dass ein anderer gemeint ist. Im Litauischen ändert die Wahl zwischen savo und jo die Bedeutung vollständig.",
+          "Savo gilt für jede Person. Wie das deutsche sich zeigt es auf das Subjekt zurück, steht aber anders als sich auch bei ich, du, wir und ihr: Aš dažnai skambinu savo mamai (Ich rufe oft meine Mama an), Ar padarei savo namų darbus? (Hast du deine Hausaufgaben gemacht?), Mes važiuojame pas savo senelius (Wir fahren zu unseren Großeltern), Vaikai tvarko savo kambarį (Die Kinder räumen ihr Zimmer auf). Bei aš, tu, mes und jūs hörst du in solchen Sätzen auch mano, tavo, mūsų oder jūsų, in lockerer Rede oder zur Betonung; savo ist aber der Standard und klingt am natürlichsten, gewöhne es dir also an, sobald das Subjekt der Besitzer ist. Bei einem Subjekt in der dritten Person ist der Unterschied am wichtigsten, weil jo, jos oder jų dann auf jemand anderen zeigen.",
+          "Wie mano und tavo ändert sich savo nie nach Geschlecht, Zahl oder Fall: savo brolis, savo sesers, savo vaikams. Für Deutschsprachige ist das eine Erleichterung, denn es gibt kein seine, seinem, seinen. Und savo kann nicht Teil des Subjekts selbst sein, denn das Subjekt kann sich nicht selbst besitzen. Also heißt es Mano brolis gyvena Kaune (Mein Bruder wohnt in Kaunas), nie savo brolis, und Ten stovi Jonas ir jo žmona (Dort stehen Jonas und seine Frau), weil jo žmona zum Subjekt gehört.",
+          "Zur Entscheidung frag dich: Wem gehört die Sache, und wer handelt? Ist es dieselbe Person, nimm savo: Petras parodė mums savo naują namą (Petras hat uns sein neues Haus gezeigt). Sind es verschiedene, nimm das gewöhnliche Possessivwort: Petras parodė mums jo namą hieße, dass es das Haus eines anderen ist. Savo steht auch bei Infinitiven und in allgemeinen Aussagen: Reikia mylėti savo tėvus (Man soll seine Eltern lieben)."
+        ],
+        "examples": [
+          {
+            "id": "a2-savo-1",
+            "text": "Jis myli savo žmoną.",
+            "translation": "Er liebt seine Frau.",
+            "focus": "savo",
+            "distractors": [
+              "save",
+              "sau",
+              "savęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-2",
+            "text": "Aš dažnai skambinu savo mamai.",
+            "translation": "Ich rufe oft meine Mama an.",
+            "focus": "savo",
+            "distractors": [
+              "manęs",
+              "save",
+              "savęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-3",
+            "text": "Ar jau padarei savo namų darbus?",
+            "translation": "Hast du deine Hausaufgaben schon gemacht?",
+            "focus": "savo",
+            "distractors": [
+              "tavęs",
+              "save",
+              "savimi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-4",
+            "text": "Petras parodė mums savo naują namą.",
+            "translation": "Petras hat uns sein neues Haus gezeigt.",
+            "focus": "savo",
+            "distractors": [
+              "save",
+              "sau",
+              "savęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-5",
+            "text": "Mes važiuojame pas savo senelius.",
+            "translation": "Wir fahren zu unseren Großeltern.",
+            "focus": "savo",
+            "distractors": [
+              "mus",
+              "save",
+              "sau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-6",
+            "text": "Vaikai tvarko savo kambarį.",
+            "translation": "Die Kinder räumen ihr Zimmer auf.",
+            "focus": "savo",
+            "distractors": [
+              "save",
+              "savimi",
+              "savęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-7",
+            "text": "Mano brolis gyvena Kaune.",
+            "translation": "Mein Bruder wohnt in Kaunas.",
+            "focus": "Mano",
+            "distractors": [
+              "Savo",
+              "Save",
+              "Sau"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-savo-8",
+            "text": "Ten stovi Jonas ir jo žmona.",
+            "translation": "Dort stehen Jonas und seine Frau.",
+            "focus": "jo",
+            "distractors": [
+              "savo",
+              "savęs",
+              "jį"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "savo"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Aufforderungen: der Imperativ",
+      "lesson": {
+        "id": "a2-imperative",
+        "level": "a2",
+        "title": "Aufforderungen: der Imperativ (dirbk, dirbkite, dirbkime)",
+        "summary": "Für den Imperativ nimmst du den Infinitiv, streichst -ti und hängst -k für tu, -kite für jūs und -kime für lass uns an: dirbti → dirbk, dirbkite, dirbkime. Ne- davor verneint: nedirbk. Prašau oder prašom macht eine Bitte höflich.",
+        "pattern": [
+          "Infinitiv - ti + k / kite / kime: rašyti → rašyk, rašykite, rašykime",
+          "eiti → eik, imti → imk, bėgti → bėk; ne- davor: nerašyk",
+          "reflexiv: sėstis → sėskis, sėskitės; Prašau, sėskitės."
+        ],
+        "body": [
+          "Der Imperativ ist eine der leichtesten litauischen Formen, denn er kommt direkt vom Infinitiv. Streich -ti und häng -k an für eine Person, die du mit tu ansprichst: dirbti (arbeiten) ergibt dirbk, rašyti (schreiben) ergibt rašyk, eiti (gehen) ergibt eik, imti (nehmen) ergibt imk, duoti (geben) ergibt duok, kalbėti (sprechen) ergibt kalbėk. Häng -kite an für mehrere Personen oder für jemanden, den du mit Jūs ansprichst: dirbkite, rašykite, eikite. Diese eine Form deckt also das deutsche ihr und Sie ab (schreibt!, schreiben Sie!). Häng -kime an für lass uns oder gehen wir: dirbkime (lass uns arbeiten), eikime (gehen wir). In der Alltagssprache fällt das e am Ende oft weg: eikit, dirbkim; schriftlich nimmst du die vollen Formen.",
+          "Endet der Stamm auf g oder k, verschmilzt das g oder k mit dem k der Endung zu einem einzigen k: bėgti (laufen) ergibt bėk, nicht bėgk; degti (brennen) ergibt dek; sekti (folgen) ergibt sek. Reflexive Verben behalten ihr -si am Ende, bei tu als -is, bei den Pluralformen als -ės, ähnlich wie das deutsche setz dich!: sėstis (sich setzen) ergibt sėskis und sėskitės, praustis (sich waschen) ergibt prauskis und prauskitės. Vorsilben bleiben vorn: paskambinti (anrufen) ergibt paskambinkite. Anders als bei deutschen trennbaren Verben (ruf an!) wird dabei nichts abgetrennt.",
+          "Um etwas zu verbieten, setzt du wie bei jedem Verb ne- davor, in einem Wort: nedirbk (arbeite nicht), nerašyk, nekalbėk taip garsiai (sprich nicht so laut), Vaikai, nebėgiokite koridoriuje (Kinder, rennt nicht im Flur herum). Bei einem reflexiven Verb rückt -si, wie du es schon gelernt hast, hinter ne- vor den Stamm: jaudinkis wird zu nesijaudink (mach dir keine Sorgen).",
+          "Ein bloßer Imperativ mit tu passt unter Freunden und in der Familie, so wie das deutsche Du. Mit Fremden und im Geschäft nimmst du die Form auf -kite und machst sie mit prašau oder prašom (bitte) weicher: Prašau, sėskitės (Bitte setzen Sie sich), Prašom užeiti (Kommen Sie bitte herein, hier mit dem Infinitiv, der nach prašom ebenfalls üblich ist). Schilder und Anleitungen benutzen oft statt des Imperativs den bloßen Infinitiv, genau wie das Deutsche: Nerūkyti (Nicht rauchen)."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-1",
+            "text": "Rašyk man dažniau!",
+            "translation": "Schreib mir öfter!",
+            "focus": "Rašyk",
+            "distractors": [
+              "Rašau",
+              "Rašiau",
+              "Rašytk"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-2",
+            "text": "Eik namo, jau vėlu.",
+            "translation": "Geh nach Hause, es ist schon spät.",
+            "focus": "Eik",
+            "distractors": [
+              "Eitk",
+              "Eikis",
+              "Eitas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-3",
+            "text": "Imk obuolį, jie labai skanūs.",
+            "translation": "Nimm einen Apfel, die sind sehr lecker.",
+            "focus": "Imk",
+            "distractors": [
+              "Imtk",
+              "Imkis",
+              "Imtas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-4",
+            "text": "Paskambinkite man rytoj.",
+            "translation": "Rufen Sie mich morgen an.",
+            "focus": "Paskambinkite",
+            "distractors": [
+              "Paskambino",
+              "Paskambinsiu",
+              "Paskambinau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-5",
+            "text": "Eikime į kiną!",
+            "translation": "Lass uns ins Kino gehen!",
+            "focus": "Eikime",
+            "distractors": [
+              "Eitkime",
+              "Eikimės"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-6",
+            "text": "Vaikai, nebėgiokite koridoriuje!",
+            "translation": "Kinder, rennt nicht im Flur herum!",
+            "focus": "nebėgiokite",
+            "distractors": [
+              "nebėgiotkite",
+              "nebėgiojo",
+              "nebėgios"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-7",
+            "text": "Bėk greičiau!",
+            "translation": "Lauf schneller!",
+            "focus": "Bėk",
+            "distractors": [
+              "Bėgk",
+              "Bėgkite"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-8",
+            "text": "Prašau, sėskitės.",
+            "translation": "Bitte setzen Sie sich.",
+            "focus": "sėskitės",
+            "distractors": [
+              "sėdate",
+              "sėdėjote",
+              "sėdo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

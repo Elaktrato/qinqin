@@ -1,0 +1,2590 @@
+{
+ "level": {
+  "id": "n5"
+ },
+ "rows": [
+  {
+   "row": 21,
+   "label": "ませんか / ましょう / ましょうか (invitations and offers)",
+   "lesson": {
+    "id": "n5-mashou",
+    "level": "n5",
+    "title": "ませんか, ましょう, ましょうか: poziv i ponuda",
+    "summary": "Kad ます zamijeniš s ませんか, pristojno nekoga pozivaš, s ましょう kažeš „hajdemo“, a s ましょうか nešto predlažeš ili nudiš pomoć.",
+    "pattern": [
+     "ます-osnova glagola + ませんか",
+     "ます-osnova glagola + ましょう",
+     "ます-osnova glagola + ましょうか"
+    ],
+    "body": [
+     "Sva tri nastavka dodaju se na ます-osnovu, tj. na dio glagola ispred ます: od 行きます nastaje 行きませんか, 行きましょう, 行きましょうか. Od する nastaje しませんか, しましょう. ませんか je niječno pitanje, ali djeluje kao blag, pristojan poziv, slično hrvatskom „Biste li htjeli…?“ ili „Što kažete da…?“. ましょう znači „hajdemo“ i koristi se kad očekuješ da će se sugovornik složiti. ましょうか znači „hoćemo li…?“, a kad radnju obavlja samo govornik, „da (ja)…?“: 持ちましょうか nudi da nešto poneseš umjesto sugovornika.",
+     "Uz upitnu riječ koristi ましょうか, a ne ませんか: 何を食べましょうか znači „Što ćemo jesti?“. ませんか iza 何 zvuči pogrešno jer bi sugovornika pozivalo na nešto neodređeno, i to niječno.",
+     "U kontrastnom primjeru stoji obično ますか, koje samo pita o činjenici ili planu (što radiš sutra) i nikoga ne poziva. Česta je greška dodati ましょう na rječnički oblik, kao u 帰るましょう; ono uvijek dolazi iza ます-osnove: 帰りましょう."
+    ],
+    "examples": [
+     {
+      "id": "n5-mashou-1",
+      "text": "日曜日に一緒にテニスをしませんか。",
+      "reading": "にちようびにいっしょにテニスをしませんか。",
+      "translation": "Biste li u nedjelju igrali tenis sa mnom?",
+      "focus": "ませんか",
+      "distractors": [
+       "です",
+       "ませ",
+       "でしょう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mashou-2",
+      "text": "さあ、食べましょう。",
+      "reading": "さあ、たべましょう。",
+      "translation": "Hajde, jedimo.",
+      "focus": "ましょう",
+      "distractors": [
+       "ませ",
+       "です",
+       "でしょう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-3",
+      "text": "荷物を持ちましょうか。",
+      "reading": "にもつをもちましょうか。",
+      "translation": "Da Vam ponesem torbu?",
+      "focus": "ましょうか",
+      "distractors": [
+       "です",
+       "でしょうか",
+       "ませ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-4",
+      "text": "駅の前で会いましょう。",
+      "reading": "えきのまえであいましょう。",
+      "translation": "Nađimo se ispred kolodvora.",
+      "focus": "会い",
+      "distractors": [
+       "会う",
+       "会って",
+       "会わ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-5",
+      "text": "昼ご飯は何を食べましょうか。",
+      "reading": "ひるごはんはなにをたべましょうか。",
+      "translation": "Što ćemo jesti za ručak?",
+      "focus": "ましょうか",
+      "distractors": [
+       "です",
+       "でしょうか",
+       "るましょうか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashou-6",
+      "text": "明日は何をしますか。",
+      "reading": "あしたはなにをしますか。",
+      "translation": "Što radite sutra?",
+      "focus": "ますか",
+      "distractors": [
+       "ましたか",
+       "ですか",
+       "でしょうか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ませんか",
+     "ましょう",
+     "ましょうか"
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "たい (want to do)",
+   "lesson": {
+    "id": "n5-tai",
+    "level": "n5",
+    "title": "たい: želim nešto učiniti",
+    "summary": "Dodaj たい na ます-osnovu i reći ćeš što želiš učiniti; たい se mijenja kao い-pridjev: たくない, たかった.",
+    "pattern": [
+     "ます-osnova glagola + たいです",
+     "ます-osnova glagola + たくないです / たかったです"
+    ],
+    "body": [
+     "Makni ます i dodaj たい: 行きます postaje 行きたい, 食べます postaje 食べたい, します postaje したい. Za pristojan govor dodaj です. たい se ponaša kao い-pridjev, pa mu je niječni oblik たくない, a prošli たかった, nikad たいでした. Objekt možeš označiti s を ili s が: i 水を飲みたい i 水が飲みたい su ispravni.",
+     "たい izriče želju samoga govornika, a u pitanju pita za želju sugovornika: 何が食べたいですか. Za želju treće osobe trebaju drugi oblici, pa na ovoj razini たい koristi samo za sebe i za onoga s kim razgovaraš.",
+     "U kontrastnom primjeru stoji ほしい, koji se koristi kad želiš neku stvar, a ne radnju: 新しい靴がほしいです. U hrvatskom „želim“ stoji i uz stvar i uz radnju, a japanski ih razlikuje: たい nikad ne dolazi iza imenice. Česta je greška staviti たい iza rječničkog oblika, kao u 寝るたい; たい uvijek dolazi iza ます-osnove: 寝たい."
+    ],
+    "examples": [
+     {
+      "id": "n5-tai-1",
+      "text": "私は日本へ行きたいです。",
+      "reading": "わたしはにほんへいきたいです。",
+      "translation": "Želim ići u Japan.",
+      "focus": "たい",
+      "distractors": [
+       "たく",
+       "ない",
+       "て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-2",
+      "text": "何が食べたいですか。",
+      "reading": "なにがたべたいですか。",
+      "translation": "Što želite jesti?",
+      "focus": "たい",
+      "distractors": [
+       "たく",
+       "て",
+       "る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-3",
+      "text": "今日は何もしたくないです。",
+      "reading": "きょうはなにもしたくないです。",
+      "translation": "Danas ne želim ništa raditi.",
+      "focus": "たくない",
+      "distractors": [
+       "たいない",
+       "たない",
+       "ませんない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-4",
+      "text": "子どものとき、先生になりたかったです。",
+      "reading": "こどものとき、せんせいになりたかったです。",
+      "translation": "Kad sam bio dijete, htio sam postati učitelj.",
+      "focus": "たかった",
+      "distractors": [
+       "たいでした",
+       "たくて",
+       "たいだった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-5",
+      "text": "週末は家で寝たいです。",
+      "reading": "しゅうまつはいえでねたいです。",
+      "translation": "Za vikend želim spavati kod kuće.",
+      "focus": "寝たい",
+      "distractors": [
+       "寝るたい",
+       "寝りたい",
+       "寝て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tai-6",
+      "text": "新しい靴がほしいです。",
+      "reading": "あたらしいくつがほしいです。",
+      "translation": "Želim nove cipele.",
+      "focus": "ほしい",
+      "distractors": [
+       "たい",
+       "ほしく",
+       "ほしいな"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "たい"
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "てください (requests)",
+   "lesson": {
+    "id": "n5-tekudasai",
+    "level": "n5",
+    "title": "てください: molba da netko nešto učini",
+    "summary": "Stavi て-oblik glagola ispred ください i pristojno ćeš zamoliti nekoga da nešto učini.",
+    "pattern": [
+     "glagol-て + ください",
+     "imenica を ください (dajte mi tu stvar)"
+    ],
+    "body": [
+     "Napravi て-oblik i dodaj ください: 書く postaje 書いてください, 待つ postaje 待ってください, 読む postaje 読んでください, 話す postaje 話してください. て-oblik prolazi iste glasovne promjene kao prošli oblik た: いて i いで za く i ぐ, って za う, つ i る, んで za ぬ, ぶ i む, して za す. Ichidan glagoli samo odbace る: 見てください.",
+     "てください je pristojna molba ili uputa, česta kod učitelja, prodavača i na natpisima. Ipak je izravna, pa se prema neznancu često ublaži sa すみませんが ili ちょっと.",
+     "U kontrastnom primjeru stoji imenica s をください, čime tražiš neku stvar: その水をください znači „Dajte mi tu vodu, molim“. Česta je greška staviti ます-osnovu ili rječnički oblik ispred ください, kao u 書きください ili 書くください; glagol ovdje uvijek dolazi u て-obliku."
+    ],
+    "examples": [
+     {
+      "id": "n5-tekudasai-1",
+      "text": "ここに名前を書いてください。",
+      "reading": "ここになまえをかいてください。",
+      "translation": "Molim Vas, ovdje napišite svoje ime.",
+      "focus": "書いて",
+      "distractors": [
+       "書き",
+       "書く",
+       "書いた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tekudasai-2",
+      "text": "もう一度言ってください。",
+      "reading": "もういちどいってください。",
+      "translation": "Molim Vas, recite to još jednom.",
+      "focus": "言って",
+      "distractors": [
+       "言いて",
+       "言て",
+       "言う"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-3",
+      "text": "ゆっくり話してください。",
+      "reading": "ゆっくりはなしてください。",
+      "translation": "Molim Vas, govorite polako.",
+      "focus": "話して",
+      "distractors": [
+       "話しって",
+       "話す",
+       "話いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-4",
+      "text": "ちょっと待ってください。",
+      "reading": "ちょっとまってください。",
+      "translation": "Pričekajte malo, molim Vas.",
+      "focus": "待って",
+      "distractors": [
+       "待ちて",
+       "待て",
+       "待った"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-5",
+      "text": "この本を読んでください。",
+      "reading": "このほんをよんでください。",
+      "translation": "Molim Vas, pročitajte ovu knjigu.",
+      "focus": "読んで",
+      "distractors": [
+       "読みて",
+       "読んて",
+       "読って"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tekudasai-6",
+      "text": "その水をください。",
+      "reading": "そのみずをください。",
+      "translation": "Dajte mi tu vodu, molim.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "で",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "て form linking actions (〜て、〜て、〜)",
+   "lesson": {
+    "id": "n5-te-linking",
+    "level": "n5",
+    "title": "て-oblik: jedna radnja, pa druga",
+    "summary": "て-oblik povezuje radnje redom kojim se događaju; posljednji glagol nosi vrijeme i pristojnost cijele rečenice.",
+    "pattern": [
+     "glagol1-て、glagol2-て、glagol3-ます / ました",
+     "pridjev-くて、pridjev (pridjevi)"
+    ],
+    "body": [
+     "Sve glagole osim posljednjeg stavi u て-oblik: 起きて、顔を洗います. Za razliku od hrvatskog, gdje svaki glagol ima svoje vrijeme, ovdje samo posljednji glagol pokazuje vrijeme i pristojnost, pa 会って、食べました znači „sreli smo se i (onda) jeli“, oboje u prošlosti. Uobičajeno je povezati dvije ili tri radnje; redoslijed dijelova rečenice redoslijed je događaja.",
+     "て-oblik ima iste glasovne promjene kao kod molbi: 乗る daje 乗って, 帰る daje 帰って (帰る je godan glagol), a 行く je nepravilan i daje 行って, a ne 行いて.",
+     "U kontrastnom primjeru povezana su dva い-pridjeva: 広くて、明るいです. い-pridjev odbacuje い i dobiva くて; な-pridjev ili imenica dobiva で. Česta je greška ispred zareza napisati ます-oblik ili rječnički oblik, kao u 起きるて; koristi obični て-oblik, a rečenicu neka završi posljednji glagol."
+    ],
+    "examples": [
+     {
+      "id": "n5-te-linking-1",
+      "text": "朝起きて、顔を洗います。",
+      "reading": "あさおきて、かおをあらいます。",
+      "translation": "Ujutro ustanem i umijem se.",
+      "focus": "起きて",
+      "distractors": [
+       "起きって",
+       "起きるて",
+       "起きいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-2",
+      "text": "昨日は友だちと会って、昼ご飯を食べました。",
+      "reading": "きのうはともだちとあって、ひるごはんをたべました。",
+      "translation": "Jučer sam se našao s prijateljem i zajedno smo ručali.",
+      "focus": "会って",
+      "distractors": [
+       "会いて",
+       "会て",
+       "会うで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-3",
+      "text": "電車に乗って、会社へ行きます。",
+      "reading": "でんしゃにのって、かいしゃへいきます。",
+      "translation": "Sjednem u vlak i odem na posao.",
+      "focus": "乗って",
+      "distractors": [
+       "乗りて",
+       "乗て",
+       "乗んで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-4",
+      "text": "家に帰って、シャワーをあびました。",
+      "reading": "いえにかえって、シャワーをあびました。",
+      "translation": "Došao sam kući i istuširao se.",
+      "focus": "帰って",
+      "distractors": [
+       "帰て",
+       "帰りて",
+       "帰いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-5",
+      "text": "本を買って、カフェに行って、コーヒーを飲みました。",
+      "reading": "ほんをかって、カフェにいって、コーヒーをのみました。",
+      "translation": "Kupio sam knjigu, otišao u kafić i popio kavu.",
+      "focus": "行って",
+      "distractors": [
+       "行いて",
+       "行きて",
+       "行んで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-te-linking-6",
+      "text": "この部屋は広くて、明るいです。",
+      "reading": "このへやはひろくて、あかるいです。",
+      "translation": "Ova je soba prostrana i svijetla.",
+      "focus": "くて",
+      "distractors": [
+       "いて",
+       "くで",
+       "かった"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "ている (action in progress, resulting state)",
+   "lesson": {
+    "id": "n5-teiru",
+    "level": "n5",
+    "title": "ている: radnja u tijeku i stanje koje traje",
+    "summary": "Glagol-ている opisuje radnju u tijeku, naviku ili posao koji traje, ili stanje koje ostaje nakon promjene, npr. kad negdje živiš ili si u braku.",
+    "pattern": [
+     "glagol-て + います",
+     "glagol-て + いません"
+    ],
+    "body": [
+     "Napravi て-oblik i dodaj います: 降っています, しています, 働いています, 住んでいます. Uz glagole radnje znači da se nešto upravo sada događa: 雨が降っています, 電話をしています. Opisuje i situaciju koja traje: 銀行で働いています znači „radi u banci“. Hrvatski ovdje jednostavno koristi prezent nesvršenog glagola (pada kiša, radi u banci), a japanski treba ている.",
+     "Uz glagole promjene opisuje rezultat koji još vrijedi: 住んでいます znači „živi“ (doselio se i još je ondje), 結婚しています znači „oženjen je“ ili „udana je“. 結婚しました samo javlja događaj: „oženio se“, „udala se“.",
+     "U kontrastnom primjeru stoji jednostavno ます za jednu buduću radnju: 明日、友だちの家へ行きます. ます govori o radnji kao cjelini, često u budućnosti; ている gleda na radnju koja traje ili na stanje koje ostaje. Česta je greška dodati いる na rječnički oblik ili na ます-osnovu, kao u するています; いる uvijek dolazi iza て-oblika."
+    ],
+    "examples": [
+     {
+      "id": "n5-teiru-1",
+      "text": "今、雨が降っています。",
+      "reading": "いま、あめがふっています。",
+      "translation": "Sada pada kiša.",
+      "focus": "降っています",
+      "distractors": [
+       "降りています",
+       "降るています",
+       "降っていです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-2",
+      "text": "山口さんは電話をしています。",
+      "reading": "やまぐちさんはでんわをしています。",
+      "translation": "Gospodin Yamaguchi upravo telefonira.",
+      "focus": "しています",
+      "distractors": [
+       "するています",
+       "していです",
+       "したいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-3",
+      "text": "姉は銀行で働いています。",
+      "reading": "あねはぎんこうではたらいています。",
+      "translation": "Moja starija sestra radi u banci.",
+      "focus": "働いて",
+      "distractors": [
+       "働きて",
+       "働って",
+       "働くて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-4",
+      "text": "私は東京に住んでいます。",
+      "reading": "わたしはとうきょうにすんでいます。",
+      "translation": "Živim u Tokiju.",
+      "focus": "住んで",
+      "distractors": [
+       "住みて",
+       "住って",
+       "住むて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-5",
+      "text": "中島さんは結婚しています。",
+      "reading": "なかじまさんはけっこんしています。",
+      "translation": "Gospođa Nakajima je udana.",
+      "focus": "しています",
+      "distractors": [
+       "するています",
+       "しっています",
+       "しいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-teiru-6",
+      "text": "明日、友だちの家へ行きます。",
+      "reading": "あした、ともだちのいえへいきます。",
+      "translation": "Sutra idem prijatelju kući.",
+      "focus": "行きます",
+      "distractors": [
+       "行きました",
+       "行きています",
+       "行くます"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "てもいい / てはいけない (permission and prohibition)",
+   "lesson": {
+    "id": "n5-temoii",
+    "level": "n5",
+    "title": "てもいい i てはいけない: smiješ i ne smiješ",
+    "summary": "Glagol-てもいいです daje ili traži dopuštenje; glagol-てはいけません zabranjuje radnju.",
+    "pattern": [
+     "glagol-て + もいいです(か)",
+     "glagol-て + はいけません"
+    ],
+    "body": [
+     "Oba obrasca polaze od て-oblika. Za dopuštenje dodaj もいい: 撮ってもいいですか, „smijem li fotografirati?“; 開けてもいいですよ, „slobodno otvori“. Za zabranu dodaj はいけません: 食べてはいけません, „ne smiješ jesti“. Čestica je važna: も za dopuštenje, は za zabranu.",
+     "てはいけません je jak izraz i zvuči kao pravilo; tipičan je za učitelje, roditelje i natpise. Kad pristojno odbijaš nečiju molbu za dopuštenje, ljudi često kažu すみません、ちょっと umjesto golog いけません.",
+     "U kontrastnom primjeru stoji てください, kojim sugovornika moliš da nešto učini, a ne dopuštaš mu nešto: 静かにしてください, „budite tiho, molim“. Česta je greška pomiješati čestice, kao u てもいけません ili てはいいです; てもいい i てはいけない pamti kao stalne parove."
+    ],
+    "examples": [
+     {
+      "id": "n5-temoii-1",
+      "text": "ここで写真を撮ってもいいですか。",
+      "reading": "ここでしゃしんをとってもいいですか。",
+      "translation": "Smijem li ovdje fotografirati?",
+      "focus": "てもいい",
+      "distractors": [
+       "てがいい",
+       "てをいい",
+       "てにいい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-temoii-2",
+      "text": "窓を開けてもいいですよ。",
+      "reading": "まどをあけてもいいですよ。",
+      "translation": "Slobodno otvorite prozor.",
+      "focus": "も",
+      "distractors": [
+       "が",
+       "を",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-3",
+      "text": "教室で食べてはいけません。",
+      "reading": "きょうしつでたべてはいけません。",
+      "translation": "U učionici ne smijete jesti.",
+      "focus": "てはいけません",
+      "distractors": [
+       "てがいけません",
+       "てはいいません",
+       "てもいいません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-4",
+      "text": "ここに車を止めてはいけません。",
+      "reading": "ここにくるまをとめてはいけません。",
+      "translation": "Ovdje ne smijete parkirati.",
+      "focus": "は",
+      "distractors": [
+       "が",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-temoii-5",
+      "text": "鉛筆で書いてもいいですか。",
+      "reading": "えんぴつでかいてもいいですか。",
+      "translation": "Smijem li pisati olovkom?",
+      "focus": "書いても",
+      "distractors": [
+       "書きても",
+       "書くても",
+       "書いたも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-temoii-6",
+      "text": "静かにしてください。",
+      "reading": "しずかにしてください。",
+      "translation": "Budite tiho, molim Vas.",
+      "focus": "てください",
+      "distractors": [
+       "てはください",
+       "てがください",
+       "てもください"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "てもいい"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "ないでください and the ない form",
+   "lesson": {
+    "id": "n5-naide",
+    "level": "n5",
+    "title": "ない-oblik i ないでください: molim, nemoj",
+    "summary": "ない-oblik je obični niječni oblik glagola; dodaš li mu でください, moliš nekoga da nešto ne čini.",
+    "pattern": [
+     "glagol-ない",
+     "glagol-ない + でください"
+    ],
+    "body": [
+     "Godan glagoli mijenjaju posljednji slog na -u u slog na -a i dodaju ない: 飲む postaje 飲まない, 撮る postaje 撮らない. Glagol koji završava na う dobiva わ: 吸う postaje 吸わない. Ichidan glagoli odbace る: 忘れる postaje 忘れない. Nepravilni su する, koji daje しない, i 来る, koji daje 来ない (こない). Sam za sebe ない-oblik je obični, neformalni niječni oblik: お酒を飲まない.",
+     "Dodaj でください i dobit ćeš pristojnu niječnu molbu: 吸わないでください, „molim Vas, nemojte pušiti“. To je niječni par obrasca てください.",
+     "U kontrastnom primjeru stoji 閉めてください, potvrdna molba, da se vidi par: てください za „molim, učini“, ないでください za „molim, nemoj“. Česta je greška graditi ない-oblik od ます-osnove, kao u 吸いない ili 飲みない; kod godan glagola samoglasnik se mijenja u a."
+    ],
+    "examples": [
+     {
+      "id": "n5-naide-1",
+      "text": "ここでたばこを吸わないでください。",
+      "reading": "ここでたばこをすわないでください。",
+      "translation": "Molim Vas, nemojte ovdje pušiti.",
+      "focus": "吸わない",
+      "distractors": [
+       "吸いない",
+       "吸あない",
+       "吸うない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-naide-2",
+      "text": "心配しないでください。",
+      "reading": "しんぱいしないでください。",
+      "translation": "Molim Vas, ne brinite.",
+      "focus": "しない",
+      "distractors": [
+       "すない",
+       "しなく",
+       "しません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-3",
+      "text": "写真を撮らないでください。",
+      "reading": "しゃしんをとらないでください。",
+      "translation": "Molim Vas, nemojte fotografirati.",
+      "focus": "ないで",
+      "distractors": [
+       "なくて",
+       "ないて",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-4",
+      "text": "私はお酒を飲まない。",
+      "reading": "わたしはおさけをのまない。",
+      "translation": "Ne pijem alkohol.",
+      "focus": "飲まない",
+      "distractors": [
+       "飲みない",
+       "飲むない",
+       "飲まなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-5",
+      "text": "宿題を忘れないでください。",
+      "reading": "しゅくだいをわすれないでください。",
+      "translation": "Nemojte zaboraviti zadaću, molim.",
+      "focus": "忘れない",
+      "distractors": [
+       "忘れらない",
+       "忘るない",
+       "忘れまない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naide-6",
+      "text": "窓を閉めてください。",
+      "reading": "まどをしめてください。",
+      "translation": "Molim Vas, zatvorite prozor.",
+      "focus": "閉めて",
+      "distractors": [
+       "閉めない",
+       "閉めって",
+       "閉める"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 28,
+   "label": "Dictionary form + ことができる (can do)",
+   "lesson": {
+    "id": "n5-kotogadekiru",
+    "level": "n5",
+    "title": "ことができる: moći nešto učiniti",
+    "summary": "Rječnički oblik + ことができます kaže da netko nešto može ili zna učiniti, odnosno da je nešto moguće ili dopušteno.",
+    "pattern": [
+     "glagol (rječnički oblik) + ことができます",
+     "glagol (rječnički oblik) + ことができません"
+    ],
+    "body": [
+     "Koristi rječnički oblik, onaj koji glagol ima u rječniku: 書く, 泳ぐ, 借りる, 運転する. Dodaj ことができます: 漢字を書くことができます. こと pretvara radnju u imenicu, a が je označava kao ono što je moguće. Niječni oblik je ことができません, a pitanje ことができますか.",
+     "Obrazac pokriva i vještinu (moj brat zna voziti) i mogućnost ili dopuštenje (ovdje možeš posuditi deset knjiga), pa japanski tu ne razlikuje hrvatsko „znati“ i „moći“. Pomalo je formalan; u razgovoru se češće koriste kraći potencijalni glagoli, koji dolaze kasnije.",
+     "U kontrastnom primjeru imenica stoji izravno uz ができます: 英語ができます znači „zna engleski“, „dobar je u engleskom“. Imenici ne treba こと. Česta je greška staviti ます-osnovu ili て-oblik ispred こと, kao u 書きことができます; こと uvijek dolazi iza rječničkog oblika."
+    ],
+    "examples": [
+     {
+      "id": "n5-kotogadekiru-1",
+      "text": "私は漢字を書くことができます。",
+      "reading": "わたしはかんじをかくことができます。",
+      "translation": "Znam pisati kanji znakove.",
+      "focus": "書く",
+      "distractors": [
+       "書き",
+       "書いて",
+       "書きます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-2",
+      "text": "兄は車を運転することができます。",
+      "reading": "あにはくるまをうんてんすることができます。",
+      "translation": "Moj stariji brat zna voziti auto.",
+      "focus": "こと",
+      "distractors": [
+       "もの",
+       "ところ",
+       "ため"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-3",
+      "text": "この図書館では本を十冊借りることができます。",
+      "reading": "このとしょかんではほんをじゅっさつかりることができます。",
+      "translation": "U ovoj knjižnici možete posuditi deset knjiga.",
+      "focus": "できます",
+      "distractors": [
+       "します",
+       "います",
+       "なります"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-4",
+      "text": "妹はまだ泳ぐことができません。",
+      "reading": "いもうとはまだおよぐことができません。",
+      "translation": "Moja mlađa sestra još ne zna plivati.",
+      "focus": "泳ぐ",
+      "distractors": [
+       "泳ぎ",
+       "泳いで",
+       "泳げ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-5",
+      "text": "カードで払うことができますか。",
+      "reading": "カードではらうことができますか。",
+      "translation": "Mogu li platiti karticom?",
+      "focus": "払う",
+      "distractors": [
+       "払い",
+       "払って",
+       "払わ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kotogadekiru-6",
+      "text": "山口さんは英語ができます。",
+      "reading": "やまぐちさんはえいごができます。",
+      "translation": "Gospodin Yamaguchi zna engleski.",
+      "focus": "できます",
+      "distractors": [
+       "します",
+       "います",
+       "です"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "たことがある (experience)",
+   "lesson": {
+    "id": "n5-takotogaaru",
+    "level": "n5",
+    "title": "たことがある: već sam to nekad učinio",
+    "summary": "Glagol-た + ことがあります kaže da si nešto barem jednom iskusio; ことがありません kaže da nikad nisi.",
+    "pattern": [
+     "glagol-た + ことがあります",
+     "glagol-た + ことがありません"
+    ],
+    "body": [
+     "Uzmi obični prošli oblik た i dodaj ことがあります: 登ったことがあります, „popeo sam se na nju (već sam bio gore)“. Pitanje 食べたことがありますか znači „jeste li ikad jeli…?“. Niječni oblik ことがありません, često uz 一度も, znači „nikad nisam“. U hrvatskom se to obično izražava riječima „ikad“, „već“ i „nikad“.",
+     "Obrazac govori o životnom iskustvu, a ne o jednom događaju s datumom. Ne spaja se s određenim vremenom poput 昨日; za to koristi jednostavni pristojni prošli oblik ました.",
+     "U kontrastnom primjeru stoji 昨日、映画を見ました, jednostavna prošlost s datumom. Česta je greška upotrijebiti rječnički oblik, kao u 見ることがあります; to znači „ponekad gledam“ i drugi je obrazac. Iskustvo uvijek traži た-oblik."
+    ],
+    "examples": [
+     {
+      "id": "n5-takotogaaru-1",
+      "text": "私は富士山に登ったことがあります。",
+      "reading": "わたしはふじさんにのぼったことがあります。",
+      "translation": "Već sam se penjao na planinu Fuji.",
+      "focus": "登った",
+      "distractors": [
+       "登って",
+       "登り",
+       "登るた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-2",
+      "text": "すしを食べたことがありますか。",
+      "reading": "すしをたべたことがありますか。",
+      "translation": "Jeste li ikad jeli sushi?",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "できます",
+       "します"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-3",
+      "text": "私は一度も海外へ行ったことがありません。",
+      "reading": "わたしはいちどもかいがいへいったことがありません。",
+      "translation": "Nikad nisam bio u inozemstvu.",
+      "focus": "ありません",
+      "distractors": [
+       "あります",
+       "いません",
+       "しません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-4",
+      "text": "日本の歌を歌ったことがあります。",
+      "reading": "にほんのうたをうたったことがあります。",
+      "translation": "Već sam pjevao japansku pjesmu.",
+      "focus": "歌った",
+      "distractors": [
+       "歌って",
+       "歌いた",
+       "歌うた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-5",
+      "text": "馬に乗ったことがあります。",
+      "reading": "うまにのったことがあります。",
+      "translation": "Već sam jahao konja.",
+      "focus": "ことが",
+      "distractors": [
+       "ことを",
+       "ことに",
+       "ものを"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-takotogaaru-6",
+      "text": "昨日、映画を見ました。",
+      "reading": "きのう、えいがをみました。",
+      "translation": "Jučer sam gledao film.",
+      "focus": "見ました",
+      "distractors": [
+       "見たことがあります",
+       "見ます",
+       "見るました"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "たり〜たりする (listing actions)",
+   "lesson": {
+    "id": "n5-tari",
+    "level": "n5",
+    "title": "たり〜たりする: radim A, B i slično",
+    "summary": "Glagol-たり、glagol-たりします nabraja nekoliko radnji kao primjere, bez određenog redoslijeda; niz završava glagolom する, koji nosi vrijeme.",
+    "pattern": [
+     "glagol1-たり、glagol2-たり + します / しました",
+     "glagol-たり + します (jedan primjer)"
+    ],
+    "body": [
+     "Napravi obični prošli oblik た i dodaj り: 読んだり, 見たり, 泳いだり, 行ったり. Radnje poredaj jednu do druge i završi sa します, しました ili drugim oblikom glagola する: 本を読んだり、映画を見たりします. Radnje su samo primjeri, pa niz daje naslutiti da ima i drugih (kao hrvatsko „i slično“), a redoslijed nije važan.",
+     "Čest je i samo jedan たり: 買い物に行ったりします znači „idem, među ostalim, u kupnju“. する na kraju je obavezan; bez njega je rečenica nedovršena.",
+     "U kontrastnom primjeru stoji て-oblik: 朝ご飯を食べて、学校へ行きました. て nabraja radnje redom kojim se događaju; たり izdvaja primjere bez redoslijeda. Česta je greška graditi たり od ます-osnove, kao u 読みたり; uvijek nastaje od た-oblika."
+    ],
+    "examples": [
+     {
+      "id": "n5-tari-1",
+      "text": "週末は掃除をしたり、洗濯をしたりします。",
+      "reading": "しゅうまつはそうじをしたり、せんたくをしたりします。",
+      "translation": "Vikendom čistim, perem rublje i slično.",
+      "focus": "したりします",
+      "distractors": [
+       "したります",
+       "するたりします",
+       "したりいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-2",
+      "text": "休みの日は本を読んだり、映画を見たりします。",
+      "reading": "やすみのひはほんをよんだり、えいがをみたりします。",
+      "translation": "Slobodnim danima čitam knjige, gledam filmove i slično.",
+      "focus": "読んだり",
+      "distractors": [
+       "読みたり",
+       "読んたり",
+       "読むたり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-3",
+      "text": "昨日は友だちと歌ったり、おどったりしました。",
+      "reading": "きのうはともだちとうたったり、おどったりしました。",
+      "translation": "Jučer sam s prijateljima pjevao i plesao.",
+      "focus": "おどったり",
+      "distractors": [
+       "おどりたり",
+       "おどいたり",
+       "おどるたり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-4",
+      "text": "夏休みに海で泳いだり、山に登ったりしたいです。",
+      "reading": "なつやすみにうみでおよいだり、やまにのぼったりしたいです。",
+      "translation": "Za ljetnih praznika želim plivati u moru, penjati se na planine i slično.",
+      "focus": "泳いだり",
+      "distractors": [
+       "泳ぎたり",
+       "泳いたり",
+       "泳ったり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-tari-5",
+      "text": "日曜日は買い物に行ったりします。",
+      "reading": "にちようびはかいものにいったりします。",
+      "translation": "Nedjeljom, među ostalim, idem u kupnju.",
+      "focus": "たり",
+      "distractors": [
+       "たら",
+       "て",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-tari-6",
+      "text": "朝ご飯を食べて、学校へ行きました。",
+      "reading": "あさごはんをたべて、がっこうへいきました。",
+      "translation": "Doručkovao sam i otišao u školu.",
+      "focus": "食べて",
+      "distractors": [
+       "食べたり",
+       "食べって",
+       "食べるて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "たり"
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "Counters: つ, 人, 枚, 本, 冊, 回",
+   "lesson": {
+    "id": "n5-counters",
+    "level": "n5",
+    "title": "Klasifikatori: つ, 人, 枚, 本, 冊 i 回",
+    "summary": "Japanski broji brojem i klasifikatorom koji ovisi o vrsti stvari: つ za stvari općenito, 人 za ljude, 枚 za plosnate stvari, 本 za duguljaste stvari, 冊 za knjige, 回 za broj puta.",
+    "pattern": [
+     "imenica を + broj + klasifikator + glagol",
+     "broj + klasifikator + です"
+    ],
+    "body": [
+     "つ broji stvari općenito, do deset, s izvornim japanskim brojevima: ひとつ, ふたつ, みっつ. 人 broji ljude, s posebnim oblicima 一人 ひとり, 二人 ふたり, a zatim よにん za četiri osobe. 枚 broji plosnate stvari poput poštanskih maraka, karata i košulja; 本 broji duguljaste stvari poput boca, olovaka i kišobrana, uz glasovne promjene kao いっぽん i さんぼん; 冊 broji knjige i bilježnice; 回 broji koliko se puta nešto dogodilo. Slično je hrvatskom „tri komada“ ili „dvije boce piva“, samo što je u japanskom klasifikator obavezan.",
+     "Broj i klasifikator obično dolaze iza imenice i njezine čestice, neposredno ispred glagola: 切手を五枚買いました. Uz です klasifikator je predikat: 家族は四人です.",
+     "U kontrastnom primjeru 人 je obična imenica, あの人, „ona osoba“, i čita se ひと. Samo iza broja 人 je klasifikator i čita se にん ili り. Česta je greška upotrijebiti krivi klasifikator, npr. 本 za knjige (iako sama riječ 本 znači „knjiga“); knjige traže 冊."
+    ],
+    "examples": [
+     {
+      "id": "n5-counters-1",
+      "text": "りんごを三つください。",
+      "reading": "りんごをみっつください。",
+      "translation": "Tri jabuke, molim.",
+      "focus": "三つ",
+      "distractors": [
+       "三本",
+       "三枚",
+       "三人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-2",
+      "text": "私の家族は四人です。",
+      "reading": "わたしのかぞくはよにんです。",
+      "translation": "U mojoj obitelji nas je četvero.",
+      "focus": "四人",
+      "distractors": [
+       "四つ",
+       "四枚",
+       "四冊"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-3",
+      "text": "切手を五枚買いました。",
+      "reading": "きってをごまいかいました。",
+      "translation": "Kupio sam pet poštanskih maraka.",
+      "focus": "枚",
+      "distractors": [
+       "本",
+       "冊",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-4",
+      "text": "ビールを三本お願いします。",
+      "reading": "ビールをさんぼんおねがいします。",
+      "translation": "Tri boce piva, molim.",
+      "focus": "本",
+      "distractors": [
+       "枚",
+       "冊",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-5",
+      "text": "毎月、本を三冊読みます。",
+      "reading": "まいつき、ほんをさんさつよみます。",
+      "translation": "Svaki mjesec pročitam tri knjige.",
+      "focus": "冊",
+      "distractors": [
+       "本",
+       "枚",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-6",
+      "text": "この映画は二回見ました。",
+      "reading": "このえいがはにかいみました。",
+      "translation": "Ovaj sam film gledao dvaput.",
+      "focus": "回",
+      "distractors": [
+       "枚",
+       "本",
+       "人"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-7",
+      "text": "子どもが二人います。",
+      "reading": "こどもがふたりいます。",
+      "translation": "Imam dvoje djece.",
+      "focus": "二人",
+      "distractors": [
+       "二つ",
+       "二枚",
+       "二本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-counters-8",
+      "text": "あの人は先生です。",
+      "reading": "あのひとはせんせいです。",
+      "translation": "Ona osoba je učitelj.",
+      "focus": "人",
+      "distractors": [
+       "つ",
+       "枚",
+       "冊"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "から (because)",
+   "lesson": {
+    "id": "n5-kara-because",
+    "level": "n5",
+    "title": "から: jer, pa",
+    "summary": "Dio rečenice koji završava na から daje razlog za dio koji slijedi: razlog から, posljedica.",
+    "pattern": [
+     "razlog (ます / です ili obični oblik) + から、posljedica",
+     "imenica / な-pridjev + だから、posljedica"
+    ],
+    "body": [
+     "から dolazi na kraj dijela koji izriče razlog, a posljedica slijedi iza njega: 雨ですから、タクシーで行きます. Za razliku od hrvatskog „jer“, koji stoji na početku razloga, から stoji na njegovu kraju. U pristojnom govoru razlog često završava na です ili ます ispred から: 忙しいですから, 痛いですから. U običnom govoru い-pridjevi i glagoli dobivaju から izravno, a imenice i な-pridjevi だから: 静かだから.",
+     "から izriče razlog jasno i izravno. Često stoji ispred molbe ili poticaja: 寒いですから、窓を閉めてください.",
+     "U kontrastnom primjeru から stoji iza imenice, uz まで: 東京から大阪まで, „od Tokija do Osake“. Iza same imenice から znači „od“; iza rečenice znači „jer“. Česta je greška staviti だ iza い-pridjeva, kao u 寒いだから, ili な ispred から, kao u 静かなから; ispravno je 寒いから i 静かだから."
+    ],
+    "examples": [
+     {
+      "id": "n5-kara-because-1",
+      "text": "雨ですから、タクシーで行きます。",
+      "reading": "あめですから、タクシーでいきます。",
+      "translation": "Pada kiša, pa ću ići taksijem.",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "ほど",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-2",
+      "text": "今日は忙しいですから、行きません。",
+      "reading": "きょうはいそがしいですから、いきません。",
+      "translation": "Danas sam zauzet, pa neću ići.",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "を",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-3",
+      "text": "頭が痛いですから、薬を飲みます。",
+      "reading": "あたまがいたいですから、くすりをのみます。",
+      "translation": "Boli me glava, pa ću popiti lijek.",
+      "focus": "から",
+      "distractors": [
+       "に",
+       "でも",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-4",
+      "text": "寒いですから、窓を閉めてください。",
+      "reading": "さむいですから、まどをしめてください。",
+      "translation": "Hladno je, pa zatvorite prozor, molim Vas.",
+      "focus": "ですから",
+      "distractors": [
+       "だから",
+       "でから",
+       "くから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-5",
+      "text": "この町は静かだから、好きです。",
+      "reading": "このまちはしずかだから、すきです。",
+      "translation": "Ovaj je grad tih, pa mi se sviđa.",
+      "focus": "だから",
+      "distractors": [
+       "なから",
+       "でから",
+       "いから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-because-6",
+      "text": "東京から大阪まで新幹線で行きます。",
+      "reading": "とうきょうからおおさかまでしんかんせんでいきます。",
+      "translation": "Od Tokija do Osake idem shinkansenom.",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "に",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "から"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "が and けど (but)",
+   "lesson": {
+    "id": "n5-ga-kedo",
+    "level": "n5",
+    "title": "が i けど: ali",
+    "summary": "が ili けど na kraju dijela rečenice znači „ali“; が je neutralan i pristojan, けど mekši i razgovorniji.",
+    "pattern": [
+     "rečenica + が、rečenica",
+     "rečenica + けど、rečenica",
+     "imenica / な-pridjev + だけど (obični oblik)"
+    ],
+    "body": [
+     "Stavi が ili けど iza prvog dijela rečenice i nastavi suprotnim: 高いですが、便利です; 難しいけど、おもしろいです. Za razliku od hrvatskog „ali“, koje otvara drugi dio, が i けど zatvaraju prvi. Oba dolaze iza pristojnih i iza običnih oblika. U običnom govoru imenice i な-pridjevi dobivaju だけど: 好きだけど.",
+     "が služi i da ublaži uvod prije molbe ili pitanja: すみませんが、ちょっと手伝ってください. Tu ne znači „ali“, nego samo pristojno uvodi ono što slijedi.",
+     "U kontrastnom primjeru が je čestica subjekta: 庭に鳥がいます. Iza imenice が označava subjekt; iza rečenice znači „ali“. Česta je greška izostaviti だ iza imenice ili な-pridjeva, kao u 好きけど; ispravno je 好きだけど ili 好きですけど."
+    ],
+    "examples": [
+     {
+      "id": "n5-ga-kedo-1",
+      "text": "このかばんは高いですが、とても便利です。",
+      "reading": "このかばんはたかいですが、とてもべんりです。",
+      "translation": "Ova je torba skupa, ali vrlo praktična.",
+      "focus": "が",
+      "distractors": [
+       "まで",
+       "を",
+       "と"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-2",
+      "text": "日本語は難しいけど、おもしろいです。",
+      "reading": "にほんごはむずかしいけど、おもしろいです。",
+      "translation": "Japanski je težak, ali zanimljiv.",
+      "focus": "けど",
+      "distractors": [
+       "まで",
+       "より",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-3",
+      "text": "行きたいですが、時間がありません。",
+      "reading": "いきたいですが、じかんがありません。",
+      "translation": "Htio bih ići, ali nemam vremena.",
+      "focus": "ですが",
+      "distractors": [
+       "ですから",
+       "ですを",
+       "ですまで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-4",
+      "text": "すみませんが、ちょっと手伝ってください。",
+      "reading": "すみませんが、ちょっとてつだってください。",
+      "translation": "Oprostite, pomozite mi malo, molim Vas.",
+      "focus": "が",
+      "distractors": [
+       "から",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-5",
+      "text": "肉は好きだけど、魚は好きじゃないです。",
+      "reading": "にくはすきだけど、さかなはすきじゃないです。",
+      "translation": "Meso volim, ali ribu ne volim.",
+      "focus": "だけど",
+      "distractors": [
+       "なけど",
+       "けど",
+       "だから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-kedo-6",
+      "text": "庭に鳥がいます。",
+      "reading": "にわにとりがいます。",
+      "translation": "U vrtu je ptica.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "で",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "が",
+     "けど"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "より and のほうが (comparison of two)",
+   "lesson": {
+    "id": "n5-yori-nohouga",
+    "level": "n5",
+    "title": "より i のほうが: uspoređivanje dviju stvari",
+    "summary": "A は B より + pridjev kaže da A ima to svojstvo u većoj mjeri nego B; A のほうが označava onoga tko pobjeđuje u usporedbi; どちら pita koje od dvoje.",
+    "pattern": [
+     "A は B より A(pridjev) です",
+     "A のほうが B より A(pridjev) です",
+     "A と B と、どちらが〜ですか"
+    ],
+    "body": [
+     "より znači „nego“, „od“ i stoji iza onoga s čim uspoređuješ: 東京は大阪より大きいです, „Tokio je veći od Osake“. Za razliku od hrvatskog (velik, veći), japanski pridjevi nemaju komparativ; taj posao obavlja より. のほうが označava stranu koja je „više“: 電車のほうがバスより速いです. Dijelovi mogu stajati bilo kojim redom: バスより電車のほうが速いです jednako je prirodno.",
+     "Kad pitaš koje od dvoje, koristi A と B と、どちらが〜ですか, a odgovaraš s A のほうが〜です. どちら je za dvije stvari; za tri ili više vidi いちばん.",
+     "U kontrastnom primjeru stoji ほど s niječnim oblikom: 私ほど背が高くないです, „nije visok kao ja“. ほど traži niječni predikat, a より ide uz potvrdni. Česta je greška staviti が iza より, kao u より が; より ne dobiva が (よりも je ispravno), a が dolazi iza のほう."
+    ],
+    "examples": [
+     {
+      "id": "n5-yori-nohouga-1",
+      "text": "東京は大阪より大きいです。",
+      "reading": "とうきょうはおおさかよりおおきいです。",
+      "translation": "Tokio je veći od Osake.",
+      "focus": "より",
+      "distractors": [
+       "から",
+       "ほう",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-2",
+      "text": "電車のほうがバスより速いです。",
+      "reading": "でんしゃのほうがバスよりはやいです。",
+      "translation": "Vlak je brži od autobusa.",
+      "focus": "のほうが",
+      "distractors": [
+       "のほうを",
+       "よりが",
+       "のほうに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-yori-nohouga-3",
+      "text": "肉と魚と、どちらが好きですか。",
+      "reading": "にくとさかなと、どちらがすきですか。",
+      "translation": "Što više volite, meso ili ribu?",
+      "focus": "どちら",
+      "distractors": [
+       "誰",
+       "どこ",
+       "いつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-yori-nohouga-4",
+      "text": "魚のほうが好きです。",
+      "reading": "さかなのほうがすきです。",
+      "translation": "Više volim ribu.",
+      "focus": "ほう",
+      "distractors": [
+       "より",
+       "ため",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-5",
+      "text": "今日は昨日より寒いです。",
+      "reading": "きょうはきのうよりさむいです。",
+      "translation": "Danas je hladnije nego jučer.",
+      "focus": "より",
+      "distractors": [
+       "ほど",
+       "と",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-yori-nohouga-6",
+      "text": "弟は私ほど背が高くないです。",
+      "reading": "おとうとはわたしほどせがたかくないです。",
+      "translation": "Moj mlađi brat nije visok kao ja.",
+      "focus": "ほど",
+      "distractors": [
+       "のほう",
+       "から",
+       "まで"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "より"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "いちばん and の中で (the most)",
+   "lesson": {
+    "id": "n5-ichiban",
+    "level": "n5",
+    "title": "いちばん i の中で: najviše od svih",
+    "summary": "いちばん ispred pridjeva ili glagola znači „naj-“; skupina se navodi s の中で ili で.",
+    "pattern": [
+     "imenica の中で A がいちばん A(pridjev) です",
+     "mjesto で いちばん A(pridjev) imenica",
+     "imenica の中で 何 / 誰 / どこ がいちばん〜ですか"
+    ],
+    "body": [
+     "いちばん znači „broj jedan“ i služi kao hrvatski superlativ s naj-: いちばん高い, „najviši“; いちばん好き, „najviše volim“. Skupina dolazi prva, s の中で za skup stvari ili ljudi (家族の中で, 季節の中で) i s で za mjesto ili naziv skupine (日本で, クラスで).",
+     "U pitanjima koristi upitnu riječ koja odgovara skupini: 何 za stvari, 誰 za ljude, どこ za mjesta, いつ za vrijeme. どちら je samo za izbor između dvoje, pa u 果物の中で何がいちばん好きですか stoji 何.",
+     "U kontrastnom primjeru stoji より za usporedbu dvoje: 姉は私より料理が上手です. より uspoređuje dvoje; いちばん izdvaja jedno od troje ili više. Česta je greška uz skupinu od troje ili više upotrijebiti どちら; koristi 何, 誰 ili どこ."
+    ],
+    "examples": [
+     {
+      "id": "n5-ichiban-1",
+      "text": "家族の中で父がいちばん早く起きます。",
+      "reading": "かぞくのなかでちちがいちばんはやくおきます。",
+      "translation": "U mojoj obitelji otac ustaje najranije.",
+      "focus": "いちばん",
+      "distractors": [
+       "まで",
+       "ほう",
+       "もっと"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-2",
+      "text": "果物の中で何がいちばん好きですか。",
+      "reading": "くだもののなかでなにがいちばんすきですか。",
+      "translation": "Koje voće najviše volite?",
+      "focus": "何",
+      "distractors": [
+       "どちら",
+       "誰",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-3",
+      "text": "日本でいちばん高い山は富士山です。",
+      "reading": "にほんでいちばんたかいやまはふじさんです。",
+      "translation": "Najviša planina u Japanu je Fuji.",
+      "focus": "日本で",
+      "distractors": [
+       "日本を",
+       "日本が",
+       "日本へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-4",
+      "text": "季節の中で秋がいちばん好きです。",
+      "reading": "きせつのなかであきがいちばんすきです。",
+      "translation": "Od svih godišnjih doba najviše volim jesen.",
+      "focus": "の中で",
+      "distractors": [
+       "の中に",
+       "の中を",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-5",
+      "text": "三人の中で誰がいちばん若いですか。",
+      "reading": "さんにんのなかでだれがいちばんわかいですか。",
+      "translation": "Tko je najmlađi od njih troje?",
+      "focus": "いちばん",
+      "distractors": [
+       "もっと",
+       "ほど",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ichiban-6",
+      "text": "姉は私より料理が上手です。",
+      "reading": "あねはわたしよりりょうりがじょうずです。",
+      "translation": "Moja starija sestra kuha bolje od mene.",
+      "focus": "より",
+      "distractors": [
+       "いちばん",
+       "まで",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "もう and まだ (already, yet, still)",
+   "lesson": {
+    "id": "n5-mou-mada",
+    "level": "n5",
+    "title": "もう i まだ: već, još ne, još uvijek",
+    "summary": "もう znači „već“, a uz niječni oblik „više ne“; まだ znači „još (uvijek)“, a uz ていません „još ne“.",
+    "pattern": [
+     "もう + glagol-ました",
+     "まだ + glagol-ていません",
+     "まだ + glagol-ています / です"
+    ],
+    "body": [
+     "もう uz prošli oblik glagola znači „već“: もう食べましたか, „jeste li već jeli?“. Uz niječni oblik znači „više ne“. まだ uz potvrdni oblik znači „još (uvijek)“: まだ寝ています. まだ uz niječni oblik znači „još ne“, a glagol dolazi u obliku ていません: まだ食べていません. Kratki odgovor glasi いいえ、まだです.",
+     "Par se često javlja kao pitanje i odgovor: もう〜ましたか, はい、もう〜ました ili いいえ、まだ〜ていません.",
+     "U kontrastnom primjeru stoji pristojni niječni prošli oblik ませんでした za završeno razdoblje: 昨日は朝ご飯を食べませんでした. ませんでした kaže da se nešto tada nije dogodilo; まだ〜ていません kaže da se još nije dogodilo, ali se još može dogoditi. Hrvatski u oba slučaja kaže „nisam jeo“, pa je tu razliku lako previdjeti. Česta je greška na pitanje s もう odgovoriti まだ食べませんでした; za „još ne“ reci まだ食べていません."
+    ],
+    "examples": [
+     {
+      "id": "n5-mou-mada-1",
+      "text": "もう昼ご飯を食べましたか。",
+      "reading": "もうひるごはんをたべましたか。",
+      "translation": "Jeste li već ručali?",
+      "focus": "もう",
+      "distractors": [
+       "まだ",
+       "あまり",
+       "ぜんぜん"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-2",
+      "text": "いいえ、まだ食べていません。",
+      "reading": "いいえ、まだたべていません。",
+      "translation": "Ne, još nisam jeo.",
+      "focus": "ていません",
+      "distractors": [
+       "ました",
+       "てありません",
+       "ていです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mou-mada-3",
+      "text": "宿題はもう終わりました。",
+      "reading": "しゅくだいはもうおわりました。",
+      "translation": "Zadaću sam već završio.",
+      "focus": "もう",
+      "distractors": [
+       "まだ",
+       "あまり",
+       "いちばん"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-4",
+      "text": "父はまだ寝ています。",
+      "reading": "ちちはまだねています。",
+      "translation": "Moj otac još spava.",
+      "focus": "まだ",
+      "distractors": [
+       "あまり",
+       "とても",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mou-mada-5",
+      "text": "いいえ、まだです。",
+      "reading": "いいえ、まだです。",
+      "translation": "Ne, još ne.",
+      "focus": "まだ",
+      "distractors": [
+       "もう",
+       "とても",
+       "いつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mou-mada-6",
+      "text": "昨日は朝ご飯を食べませんでした。",
+      "reading": "きのうはあさごはんをたべませんでした。",
+      "translation": "Jučer nisam doručkovao.",
+      "focus": "ませんでした",
+      "distractors": [
+       "ません",
+       "ないでした",
+       "ませんだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "もう",
+     "まだ"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "ね and よ (sentence-final particles)",
+   "lesson": {
+    "id": "n5-ne-yo",
+    "level": "n5",
+    "title": "ね i よ: zajednički dojam i nova informacija",
+    "summary": "ね na kraju rečenice traži slaganje oko nečega što oboje znate; よ sugovorniku govori nešto što možda ne zna.",
+    "pattern": [
+     "rečenica + ね",
+     "rečenica + よ"
+    ],
+    "body": [
+     "ね djeluje kao hrvatsko „zar ne?“ ili „je li tako?“: 今日は暑いですね, „danas je vruće, zar ne?“. Govornik očekuje da sugovornik osjeća isto. Čest je u čavrljanju o vremenu, hrani i zajedničkim doživljajima.",
+     "よ dodaje novu informaciju ili blago upozorenje, kao „znaš“ ili „da znaš“: この映画はとてもおもしろいですよ; あ、電車が来ましたよ. Previše よ može zvučati nametljivo, pa se koristi kad sugovorniku informacija stvarno treba.",
+     "U kontrastnom primjeru stoji か, upitna čestica: その本はおもしろいですか. か traži informaciju, ね traži slaganje, a よ daje informaciju. Česta je greška upotrijebiti よ za nešto što sugovornik jednako vidi ili osjeća, npr. za vrijeme koje oboje doživljavate; tu pristaje ね."
+    ],
+    "examples": [
+     {
+      "id": "n5-ne-yo-1",
+      "text": "今日は暑いですね。",
+      "reading": "きょうはあついですね。",
+      "translation": "Danas je vruće, zar ne?",
+      "focus": "ね",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-2",
+      "text": "この映画はとてもおもしろいですよ。",
+      "reading": "このえいがはとてもおもしろいですよ。",
+      "translation": "Ovaj je film jako zanimljiv, znate.",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "は"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-3",
+      "text": "あ、電車が来ましたよ。",
+      "reading": "あ、でんしゃがきましたよ。",
+      "translation": "O, stigao je vlak!",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-4",
+      "text": "いい天気ですね。",
+      "reading": "いいてんきですね。",
+      "translation": "Lijepo je vrijeme, zar ne?",
+      "focus": "ね",
+      "distractors": [
+       "ねよ",
+       "へ",
+       "は"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-5",
+      "text": "明日のテストは九時からですよ。",
+      "reading": "あしたのテストはくじからですよ。",
+      "translation": "Sutrašnji ispit počinje u devet, da znate.",
+      "focus": "よ",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ne-yo-6",
+      "text": "その本はおもしろいですか。",
+      "reading": "そのほんはおもしろいですか。",
+      "translation": "Je li ta knjiga zanimljiva?",
+      "focus": "か",
+      "distractors": [
+       "ねよ",
+       "を",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ね",
+     "よ"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "Time: 時, 分, 曜日, and when に is used",
+   "lesson": {
+    "id": "n5-time",
+    "level": "n5",
+    "title": "Vrijeme na satu: 時, 分, 曜日 i čestica に",
+    "summary": "Vrijeme na satu izriče se sa 時 i 分 (半 za „i pol“), dani u tjednu završavaju na 曜日, a određene vremenske točke dobivaju に, dok riječi poput 明日 i 昨日 ne dobivaju.",
+    "pattern": [
+     "broj + 時 + broj + 分 / 半",
+     "〜曜日",
+     "određeno vrijeme + に + glagol; 昨日 / 明日 / 毎朝 + glagol (bez に)"
+    ],
+    "body": [
+     "Sati su broj + 時: 三時 さんじ, 七時 しちじ, 九時 くじ, a četiri sata je よじ. Minute su broj + 分, što se čita ふん ili ぷん: 十五分 じゅうごふん, 十分 じゅっぷん. 半 znači „i pol“. Dani su od 月曜日 do 日曜日, a 何曜日 pita koji je dan.",
+     "Vrijeme na satu, dan u tjednu ili datum dobivaju に kad kažu kada se nešto događa: 七時に起きます, 土曜日に買い物に行きます. Riječi čije se značenje određuje prema sadašnjem trenutku, poput 今日, 明日, 昨日 i 来週, kao i riječi poput 毎朝, ne dobivaju に: 昨日、友だちが来ました. Slično je u hrvatskom: kažeš „u sedam“ i „u subotu“, ali samo „jučer“ i „sutra“, bez prijedloga.",
+     "U kontrastnom primjeru stoje から i まで za vremenski raspon: 十二時から一時まで. に označava jednu točku u vremenu; から i まで označavaju gdje razdoblje počinje i gdje završava. Česta je greška dodati に riječima relativnog vremena, kao u 昨日に; izostavi ga."
+    ],
+    "examples": [
+     {
+      "id": "n5-time-1",
+      "text": "毎朝七時に起きます。",
+      "reading": "まいあさしちじにおきます。",
+      "translation": "Svako jutro ustajem u sedam.",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-2",
+      "text": "今、三時十分です。",
+      "reading": "いま、さんじじゅっぷんです。",
+      "translation": "Sada je tri i deset.",
+      "focus": "分",
+      "distractors": [
+       "時",
+       "日",
+       "回"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-3",
+      "text": "映画は二時半からです。",
+      "reading": "えいがはにじはんからです。",
+      "translation": "Film počinje u dva i pol.",
+      "focus": "半",
+      "distractors": [
+       "分",
+       "回",
+       "枚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-4",
+      "text": "土曜日に買い物に行きます。",
+      "reading": "どようびにかいものにいきます。",
+      "translation": "U subotu idem u kupnju.",
+      "focus": "土曜日に",
+      "distractors": [
+       "土曜日で",
+       "土曜日を",
+       "土曜日が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-5",
+      "text": "昨日、友だちが来ました。",
+      "reading": "きのう、ともだちがきました。",
+      "translation": "Jučer mi je došao prijatelj.",
+      "focus": "昨日",
+      "distractors": [
+       "昨日に",
+       "昨日を",
+       "昨日で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-6",
+      "text": "今日は水曜日です。",
+      "reading": "きょうはすいようびです。",
+      "translation": "Danas je srijeda.",
+      "focus": "曜日",
+      "distractors": [
+       "時",
+       "回",
+       "枚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-time-7",
+      "text": "昼休みは十二時から一時までです。",
+      "reading": "ひるやすみはじゅうにじからいちじまでです。",
+      "translation": "Stanka za ručak je od dvanaest do trinaest sati.",
+      "focus": "まで",
+      "distractors": [
+       "に",
+       "で",
+       "を"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "くなる / になる (becoming)",
+   "lesson": {
+    "id": "n5-naru",
+    "level": "n5",
+    "title": "くなる i になる: postati",
+    "summary": "なる znači „postati“: い-pridjevi ispred njega mijenjaju い u く, a な-pridjevi i imenice dobivaju に.",
+    "pattern": [
+     "pridjev(い) → 〜く + なります",
+     "pridjev(な) / imenica + に + なります"
+    ],
+    "body": [
+     "Kod い-pridjeva odbaci い i dodaj く: 寒い postaje 寒くなりました, „zahladnjelo je“. Kod な-pridjeva ili imenice dodaj に: きれいになりました, 医者になりました, 春になりました. Prošli oblik なりました često opisuje promjenu koja se dogodila i još traje. Hrvatski takve promjene često izriče jednim glagolom (zahladnjelo je), a japanski pridjevom ili imenicom i glagolom なる.",
+     "なる se često spaja sa たい kad govoriš o ciljevima: 上手になりたいです, „želim postati dobar u tome“. いい je nepravilan i postaje よくなる.",
+     "U kontrastnom primjeru stoji する, „učiniti nešto takvim“: 音を小さくしてください, „stišajte zvuk, molim“. なる je promjena koja se događa; する je promjena koju netko izaziva, a njezin objekt dobiva を. Česta je greška smatrati きれい い-pridjevom, kao u きれいくなる; to je な-pridjev, pa se kaže きれいになる."
+    ],
+    "examples": [
+     {
+      "id": "n5-naru-1",
+      "text": "春になりました。",
+      "reading": "はるになりました。",
+      "translation": "Došlo je proljeće.",
+      "focus": "に",
+      "distractors": [
+       "が",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-2",
+      "text": "最近、寒くなりました。",
+      "reading": "さいきん、さむくなりました。",
+      "translation": "U posljednje vrijeme zahladnjelo je.",
+      "focus": "寒く",
+      "distractors": [
+       "寒い",
+       "寒いに",
+       "寒に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-3",
+      "text": "弟は医者になりました。",
+      "reading": "おとうとはいしゃになりました。",
+      "translation": "Moj mlađi brat postao je liječnik.",
+      "focus": "になりました",
+      "distractors": [
+       "くなりました",
+       "がなりました",
+       "をなりました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-4",
+      "text": "部屋がきれいになりました。",
+      "reading": "へやがきれいになりました。",
+      "translation": "Soba je sada čista.",
+      "focus": "きれいに",
+      "distractors": [
+       "きれく",
+       "きれいく",
+       "きれいな"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-5",
+      "text": "日本語が上手になりたいです。",
+      "reading": "にほんごがじょうずになりたいです。",
+      "translation": "Želim postati dobar u japanskom.",
+      "focus": "上手に",
+      "distractors": [
+       "上手な",
+       "上手で",
+       "上手が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-naru-6",
+      "text": "音を小さくしてください。",
+      "reading": "おとをちいさくしてください。",
+      "translation": "Molim Vas, stišajte zvuk.",
+      "focus": "して",
+      "distractors": [
+       "なって",
+       "あって",
+       "いて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "前に and てから / たあとで (before and after)",
+   "lesson": {
+    "id": "n5-mae-ato",
+    "level": "n5",
+    "title": "前に, てから i たあとで: prije i poslije",
+    "summary": "Glagol u rječničkom obliku + 前に znači „prije nego što“; glagol-て + から i glagol-た + あとで znače „nakon što“; uz imenice se kaže imenica の前に i imenica のあとで.",
+    "pattern": [
+     "glagol (rječnički oblik) / imenica の + 前に",
+     "glagol-て + から",
+     "glagol-た / imenica の + あとで"
+    ],
+    "body": [
+     "前に dolazi iza rječničkog oblika čak i kad je rečenica u prošlosti: 寝る前に歯をみがきます. Iza imenice dodaj の: ご飯の前に. てから povezuje dvije radnje i naglašava da je prva završena prije nego što druga počne: 宿題をしてから、テレビを見ます. あとで dolazi iza た-oblika ili iza imenice s の: 映画を見たあとで, 仕事のあとで.",
+     "てから i たあとで imaju blisko značenje; てから naglašava da se prva radnja obavi prva, često kao korak prije druge, a あとで samo smješta jedan događaj iza drugoga.",
+     "U kontrastnom primjeru 前に označava mjesto: 家の前に公園があります, „ispred moje kuće“. Uz imenicu mjesta i glagol ある ili いる 前 znači „ispred“; hrvatski tu razlikuje „prije“ i „ispred“, a japanski za oboje ima 前. Česta je greška staviti た-oblik ispred 前に, kao u 寝た前に, ili rječnički oblik ispred あとで, kao u 見るあとで; ispravno je 寝る前に i 見たあとで."
+    ],
+    "examples": [
+     {
+      "id": "n5-mae-ato-1",
+      "text": "寝る前に歯をみがきます。",
+      "reading": "ねるまえにはをみがきます。",
+      "translation": "Prije spavanja perem zube.",
+      "focus": "寝る",
+      "distractors": [
+       "寝た",
+       "寝て",
+       "寝たり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-2",
+      "text": "ご飯の前に手を洗いましょう。",
+      "reading": "ごはんのまえにてをあらいましょう。",
+      "translation": "Operimo ruke prije jela.",
+      "focus": "の前に",
+      "distractors": [
+       "に前に",
+       "が前に",
+       "で前に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-3",
+      "text": "宿題をしてから、テレビを見ます。",
+      "reading": "しゅくだいをしてから、テレビをみます。",
+      "translation": "Kad napišem zadaću, gledam televiziju.",
+      "focus": "してから",
+      "distractors": [
+       "するてから",
+       "したてから",
+       "しまから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-4",
+      "text": "授業が終わってから、友だちと話しました。",
+      "reading": "じゅぎょうがおわってから、ともだちとはなしました。",
+      "translation": "Nakon što je nastava završila, razgovarao sam s prijateljima.",
+      "focus": "終わって",
+      "distractors": [
+       "終わりて",
+       "終わて",
+       "終わいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-5",
+      "text": "映画を見たあとで、ご飯を食べました。",
+      "reading": "えいがをみたあとで、ごはんをたべました。",
+      "translation": "Nakon što smo pogledali film, jeli smo.",
+      "focus": "見た",
+      "distractors": [
+       "見る",
+       "見て",
+       "見ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-6",
+      "text": "仕事のあとで、ジムに行きます。",
+      "reading": "しごとのあとで、ジムにいきます。",
+      "translation": "Poslije posla idem u teretanu.",
+      "focus": "のあとで",
+      "distractors": [
+       "のまえで",
+       "にあとで",
+       "があとで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mae-ato-7",
+      "text": "家の前に公園があります。",
+      "reading": "いえのまえにこうえんがあります。",
+      "translation": "Ispred moje kuće je park.",
+      "focus": "前に",
+      "distractors": [
+       "前で",
+       "前を",
+       "前へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

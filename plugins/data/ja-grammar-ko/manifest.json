@@ -1,0 +1,13 @@
+{
+  "id": "ja-grammar-ko",
+  "name": "일본어 문법(한국어 해설·N5~N1)",
+  "version": "1.0",
+  "type": "grammar",
+  "language": "ja",
+  "glossLanguage": "ko",
+  "translationOf": "ja-grammar",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Japanese grammar lessons explained in Korean, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The lessons and Japanese examples are those of ja-grammar; the Korean text was written by an AI model and reviewed in four rounds by agents acting as Korean-speaking teachers of Japanese, not by a person (REVIEW.md). The selection and order of grammar points per level are qinqin's own (the JLPT publishes no grammar list). Levels are estimates.",
+  "format": "json",
+  "notice": "Japanese grammar lessons with explanations in Korean, for Korean speakers, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe JLPT publishes no grammar list. The choice of grammar points per level and their order are qinqin's own, not taken from JLPT preparation books or other published lists; the explanations, example sentences, readings, translations and exercise answers are written for qinqin.\n\nAn AI model (Claude, by Anthropic) wrote the lessons. The Korean explanations and translations were reviewed in four rounds by agents acting as Korean-speaking teachers of Japanese, not by a person (REVIEW.md), so an explanation or a translation can be wrong; corrections are welcome. The levels are qinqin's estimates (\"≈ N5\" to \"≈ N1\"), not official JLPT levels. Each lesson teaches the same point as the lesson of the same name in the English-explained pack ja-grammar."
+}

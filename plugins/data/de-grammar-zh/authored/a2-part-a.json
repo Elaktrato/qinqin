@@ -1,0 +1,1962 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "第三格：dem, der, einem, den ...-n（复数）",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "第三格（与格）：dem, der, einem, den ...-n",
+        "summary": "第三格回答 wem?（给谁？对谁？）的问题。冠词要变：阳性和中性用 dem/einem，阴性用 der/einer，复数用 den，复数名词还要加 -n。",
+        "pattern": [
+          "阳性/中性：dem / einem / meinem · 阴性：der / einer / meiner",
+          "复数：den + 名词 + -n（den Kindern, den Freunden）"
+        ],
+        "body": [
+          "第三格（Dativ，又叫与格）是间接宾语的格：你把东西给谁、帮助谁、给谁看东西，这个人就用第三格。它的疑问词是 wem?（给谁？对谁？）。一些动词和介词后面也要用第三格，后面几课会讲。汉语没有格的变化，“我给孩子一个球”里的“孩子”不管做什么成分，形式都一样。德语却靠冠词表示格，所以名词做第三格时，冠词必须跟着变。",
+          "形式如下：阳性和中性用 dem 和 einem（der Mann 变成 dem Mann，das Kind 变成 dem Kind），阴性用 der 和 einer（die Frau 变成 der Frau）。kein 和物主冠词的词尾也一样：keinem, meinem, deinem, unserem，以及 keiner, meiner, ihrer。复数的冠词是 den，名词还要加 -n：die Kinder 变成 den Kindern，die Freunde 变成 den Freunden。如果复数本身已经以 -n 或 -s 结尾，就不再加：den Frauen, den Autos。",
+          "一个常见的陷阱：阴性第三格的 der 和阳性第一格（主格）的 der 长得一模一样，所以很容易把名词误认为阳性。要记住：der Frau 不是阳性，而是阴性名词的第三格。另一个常见错误是忘了复数的 -n（说成 den Kinder，应该是 den Kindern）。",
+          "对比例句 Ich frage den Lehrer 里用的是第四格（宾格），因为 fragen 要求第四格宾语（我问谁？）。汉语“问老师”和“帮助孩子”结构一样，德语却不一样。比较 den Lehrer（第四格，阳性单数）和 den Gästen（第三格复数）：两个都以 den 开头，但第三格复数的名词要加 -n，而阳性单数的第三格应该是 dem。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "我在帮这个孩子。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "我们坐有轨电车去。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "这辆自行车是我一个朋友的。",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "安娜带孩子们参观这座城市。",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "我在和一位女同事说话。",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "客人们觉得饭菜很好吃。",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "我问老师。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "支配第三格的动词（helfen, gefallen, gehören, danken, schmecken）",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "支配第三格的动词：helfen, gefallen, gehören, danken, schmecken",
+        "summary": "有些动词的宾语用第三格，不用第四格：Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm。这些动词要连同它们支配的格一起记。",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem（mir, dir, ihm ...）"
+        ],
+        "body": [
+          "大多数德语动词的宾语用第四格（宾格）。但有一小组非常常用的动词，宾语要用第三格（与格）：helfen（帮助）、danken（感谢）、gratulieren（祝贺）、antworten（回答）、gefallen（使喜欢）、gehören（属于）和 schmecken（对某人来说好吃）。记的时候连格一起记：jemandem helfen, jemandem danken。",
+          "在汉语里，“帮助你”“感谢你”“回答你”和“看你”“问你”结构完全一样，看不出区别。所以中国学生很自然会说 Ich helfe dich 或 Ich danke dich。德语必须说 Ich helfe dir, Ich danke dir。",
+          "gefallen 和 schmecken 的结构是反过来的：被喜欢的东西是主语，喜欢它的人用第三格。Der Film gefällt mir 字面意思是“这部电影让我喜欢”，也就是“我喜欢这部电影”。动词和电影一致（gefällt），不和人一致。Das Essen schmeckt mir 的意思是“我觉得饭菜好吃”，有点像汉语的“这饭合我的胃口”。复数：Die Schuhe gefallen mir（这双鞋我很喜欢）。gehören 也一样：Die Tasche gehört mir（这个包是我的）。",
+          "第三格人称代词是 mir, dir, ihm, ihr, ihm, uns, euch, ihnen，以及尊称 Ihnen。对比例句 Ich rufe dich morgen an 里，动词 anrufen（打电话给某人）要求第四格（dich）。虽然汉语说“给你打电话”，德语却用第四格。比较 Ich helfe dir（第三格）和 Ich rufe dich an（第四格）。besuchen（拜访）、fragen（问）和 sehen（看见）也要求第四格。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "我在帮我妈妈。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "我喜欢这部电影。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "这个包是你的吗？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "我们感谢您的帮助。",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "你觉得这汤好喝吗？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "祝你生日快乐！（字面意思：我祝贺你过生日。）",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "我明天给你打电话。",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "带第三格和第四格的动词（geben, schenken, zeigen）及宾语顺序",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "第三格和第四格同时出现：geben, schenken, zeigen 和宾语的顺序",
+        "summary": "geben、schenken、zeigen、bringen 和 erklären 带两个宾语：人用第三格，物用第四格。两个都是名词时，第三格在前，第四格在后。第四格是代词时，放在第三格前面。",
+        "pattern": [
+          "Ich gebe + 第三格（dem Mann）+ 第四格（das Buch）",
+          "Ich gebe + es / ihn / sie + 第三格（dir, dem Mann）"
+        ],
+        "body": [
+          "geben（给）、schenken（送礼物）、zeigen（给……看）、bringen（带来，拿来）、erklären（解释）和 schicken（寄，发送）这类动词有两个宾语，和汉语的“给某人某物”一样：接受东西的人用第三格（与格），东西用第四格（宾格）。Ich schenke meiner Schwester ein Buch 的意思是“我送妹妹一本书”。问人用 wem?（给谁？），问物用 was?（什么？）。",
+          "宾语的顺序有规则。两个宾语都是名词时，一般第三格在前，第四格在后，正好和汉语“我给孩子一个球”的顺序相同：Ich gebe dem Kind den Ball。其中一个宾语是代词时，代词放在名词前面：Kannst du mir das Foto zeigen? 两个都是代词时，第四格放在第三格前面：Ich gebe es dir, Ich zeige ihn dir。汉语说“我把它给你”时也把“它”提到前面，可以借此来记。德语不需要“送给你”里的“给”或“把”这样的词，谁是接受者，完全由第三格的形式（dir, meinem Bruder）表示。",
+          "对比例句 Ich gebe es meinem Bruder 里，东西是代词 es（第四格），所以它放在第三格 meinem Bruder 前面。比较 Ich gebe meinem Bruder das Geld（两个名词，第三格在前）和 Ich gebe es meinem Bruder（第四格代词在前）。典型错误是像两个名词那样，把代词放在第三格后面：Ich gebe meinem Bruder es 是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "我送妹妹一本书。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "我把它给我哥哥。",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "你能给我看看那张照片吗？",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "你把花送给谁？",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "佩特拉带客人们参观她的公寓。",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "服务员给我们拿来账单。",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "支配第四格的介词（für, ohne, durch, gegen, um）",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "支配第四格的介词：für, ohne, durch, gegen, um",
+        "summary": "für（为了，给）、ohne（没有）、durch（穿过）、gegen（反对，撞到）和 um（围绕，在……点钟）后面总是用第四格：für meinen Vater, ohne den Hund。",
+        "pattern": [
+          "für / ohne / durch / gegen / um + 第四格",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "有五个常用介词后面总是用第四格（Akkusativ，又叫宾格）：für（为了，给）、ohne（没有，不带）、durch（穿过，通过）、gegen（反对；撞到，指撞上某物）和 um（围绕；um acht Uhr，在八点）。可以把它们当成一组来记，比如用自造的词 FUDGO：für, um, durch, gegen, ohne。",
+          "第四格里只有阳性看得出变化：der Vater 变成 den Vater，ein Freund 变成 einen Freund，mein Bruder 变成 meinen Bruder。阴性、中性和复数和第一格（主格）一样：für die Mutter, für das Kind, für die Kinder。汉语介词后面的名词从来不变，“为我爸爸”“没有狗”里的名词都是原形，所以中国学生最容易在阳性上忘记词尾：für mein Vater 是错的，für meinen Vater 才对。",
+          "几点词义上的说明：ohne 后面常常不用冠词：Kaffee ohne Zucker（不加糖的咖啡）。um 也表示空间上的“围着”：Die Kinder laufen um das Haus。gegen 表示“反对”，也表示撞到某物：gegen einen Baum fahren（开车撞到树上）。",
+          "对比例句里用的是 mit，它支配第三格（与格）：mit ihrem Bruder。比较意思相反的 mit 和 ohne：mit meinem Freund（第三格），ohne meinen Freund（第四格）。它们意思相反，支配的格也不同，要分开记。"
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "这份礼物是给我爸爸的。",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "我们不带狗去散步。",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "我们开车穿过隧道。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "公共汽车撞到了一棵树上。",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "孩子们围着房子跑。",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "安娜和她哥哥去看电影。",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "支配第三格的介词（mit, bei, von, zu, aus, nach, seit, gegenüber）",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "支配第三格的介词：mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "aus、bei、mit、nach、seit、von、zu 和 gegenüber 后面总是用第三格，即使表示移动也一样：zum Arzt, aus der Schweiz, mit dem Bus。",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + 第三格",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "有八个常用介词后面总是用第三格（Dativ，又叫与格）：aus（从……来，从……里出来）、bei（在某人家，在……附近）、mit（和……一起；乘坐交通工具）、nach（在……之后；去城市和大多数国家）、seit（自从，已经……了）、von（从，……的）、zu（到，去）和 gegenüber（在……对面）。即使说的是移动，也还是用第三格：Ich gehe zum Arzt（我去看医生），Ich komme aus der Schweiz。不要因为有人去某个地方，就改用第四格。",
+          "有些介词会和冠词合并：zu dem 变成 zum，zu der 变成 zur，bei dem 变成 beim，von dem 变成 vom。Ich gehe zum Arzt, Sie fährt zur Arbeit。gegenüber 也可以放在名词后面，和代词连用时总是放在后面：mir gegenüber（在我对面）。",
+          "seit 表示从过去开始、现在还在继续的事，要用现在时：Seit einem Jahr lerne ich Deutsch。汉语说“我学德语学了一年了”，里面有“了”，中国学生就容易用现在完成时。但“了”不等于现在完成时：Ich habe seit einem Jahr Deutsch gelernt 在这里是错的。事情还在继续时，德语用 seit 加现在时。",
+          "mit 后面的形式最容易出错：mit der Straßenbahn, mit dem Bus, mit meinen Freunden。对比例句用的是 ohne，它是支配第四格（宾格）的介词：ohne meinen Freund。比较 mit meinem Freund（第三格）和 ohne meinen Freund（第四格）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "马尔科来自瑞士。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "我和父母住在一起。",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "下课以后我们回家。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "我学德语已经一年了。",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "我今天去看医生。",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "药店在火车站对面。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "我不带男朋友来。",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "双向介词：wo? + 第三格，wohin? + 第四格（in, an, auf, unter, über, vor, hinter, neben, zwischen）",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "双向介词：wo? 和 wohin?",
+        "summary": "in、an、auf、unter、über、vor、hinter、neben、zwischen 这九个介词，问 wo?（在哪儿？）时用第三格，问 wohin?（去哪儿？）时用第四格。这有点像汉语“在桌子上”和“放到桌子上”的区别。",
+        "pattern": [
+          "wo? → 介词 + 第三格：auf dem Tisch, im Garten",
+          "wohin? → 介词 + 第四格：auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "in、an、auf、unter、über、vor、hinter、neben 和 zwischen 叫作双向介词（Wechselpräpositionen）。东西在某个地方，问 wo?（在哪儿？）时，用第三格（与格）：Das Buch liegt auf dem Tisch。东西移向某个地方，问 wohin?（去哪儿？到哪儿？）时，用第四格（宾格）：Ich lege das Buch auf den Tisch。",
+          "汉语有时用不同的词区分这两种情况：“书在桌子上”和“把书放到桌子上”。但汉语也常说“把书放在桌子上”，这里虽然用“在”，说的却是移动，德语要用第四格：Ich lege das Buch auf den Tisch。所以不要看汉语用不用“在”。德语介词不变，靠格来区分，而且九个介词都是这样：unter dem Tisch（在桌子底下，表示位置），unter den Tisch（到桌子底下，表示移动）。每次都问问自己：有没有移动到一个新的地方？有移动就用第四格。",
+          "有些形式会和冠词合并：in dem 变成 im，in das 变成 ins，an dem 变成 am，an das 变成 ans。所以要说 Wir gehen ins Kino（去哪儿？），但 Wir sind im Kino（在哪儿？）。",
+          "对比例句 Wir fahren morgen zur Oma 里的介词是 zu，虽然有移动（去哪儿？），它也总是支配第三格。wo/wohin 的规则只适用于本课的九个介词。zu、nach 和 aus 不管问什么都用第三格，für、durch 和 um 不管问什么都用第四格。"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "书在桌子上。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "我把书放到桌子上。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "我们今天晚上去看电影。",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "孩子们在花园里玩。",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "你把这幅画挂到墙上好吗？",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "猫在床底下睡觉。",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "我们明天去奶奶家。",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "表示位置的动词：stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "表示位置的动词：stellen 和 stehen，legen 和 liegen，setzen 和 sitzen，hängen",
+        "summary": "这几对动词把动作（stellen、legen、setzen + 第四格，wohin?）和状态（stehen、liegen、sitzen + 第三格，wo?）分开。hängen 两种都能用。",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + 第四格",
+          "stehen / liegen / sitzen / hängen + wo? + 第三格"
+        ],
+        "body": [
+          "德语要说出东西是怎么放着的：立着（stehen）、平躺着（liegen）、坐着（sitzen）还是挂着（hängen）。汉语一般说“放”和“在”就够了：“瓶子在冰箱里”“手机在桌子上”。德语却要按位置选动词：冰箱里的瓶子是立着的（steht），桌上的手机是躺着的（liegt），墙上的画是挂着的（hängt）。汉语“墙上挂着一幅画”“桌上放着一本书”的说法和这个思路有点像。",
+          "每种位置都有两个动词。动作动词表示有人把东西放到某处：stellen（竖着放）、legen（平放）、setzen（让某人坐下）、hängen（挂上）。它和 wohin? 及第四格（宾格）连用：Ich stelle die Flasche in den Kühlschrank。状态动词表示东西已经在哪儿：stehen, liegen, sitzen, hängen。它和 wo? 及第三格（与格）连用：Die Flasche steht im Kühlschrank。动作动词是规则动词（stellte, gestellt），状态动词是不规则动词（stand, gestanden）。人自己坐下用 sich setzen：Ana setzt sich auf den Stuhl，然后就是 Ana sitzt auf dem Stuhl。",
+          "典型错误是说 Ich liege das Handy auf den Tisch，应该是 Ich lege das Handy auf den Tisch。一个有用的规则：动作动词（legen, setzen, stellen）有第四格宾语，介词后面也用第四格（wohin?）；状态动词（liegen, sitzen, stehen）没有宾语，介词后面用第三格（wo?）。另外，liegen 和 sitzen 里是 i，legen 和 setzen 里是 e。",
+          "对比例句 Ich hänge die Lampe über den Tisch 里，hängen 表示动作和状态时现在时形式相同。区别要看宾语和格：über den Tisch（第四格，我把它挂到哪儿？）和 an der Wand（第三格，它挂在哪儿？）。在现在完成时里两者不同：ich habe gehängt（动作）和 es hat gehangen（状态）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "我把瓶子放进冰箱。",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "瓶子在冰箱里。",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "请把手机放在桌子上！",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "手机在沙发上。",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "安娜在椅子上坐下。",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "卢卡坐在窗边。",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "画挂在墙上。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "我把灯挂在桌子上方。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "带第四格反身代词的动词（sich freuen, sich waschen, sich interessieren）",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "反身动词：ich freue mich, du interessierst dich",
+        "summary": "反身动词带一个随人称变化的反身代词：mich, dich, sich, uns, euch, sich，意思接近汉语的“自己”。很多在汉语里是普通动词的，德语里却是反身动词。",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "反身动词（reflexives Verb）带一个指回主语的代词，有点像汉语的“自己”：sich freuen（高兴，盼望）、sich waschen（洗漱，洗身子）、sich interessieren für（对……感兴趣）、sich treffen（见面）、sich beeilen（赶紧）、sich setzen（坐下）。词典里列的是带 sich 的形式，但在句子里代词随人称变化：mich, dich, sich, uns, euch, sich。sich 只用于第三人称（er, sie, es，复数 sie，以及 Marko、die Kinder 这样的名词）和尊称 Sie。Ich freue sich 是初学者的常见错误。",
+          "很多德语反身动词，在汉语里只是普通动词，不用说“自己”：“赶紧”“坐下”“见面”“记得”，德语却是 sich beeilen, sich setzen, sich treffen, sich erinnern。还有 sich verspäten（迟到）、sich bedanken（道谢）。所以每个动词都要连同 sich 一起记。",
+          "在主句里，反身代词紧跟在动词后面：Ich freue mich auf das Wochenende。在疑问句里或主语后置时，它放在人称代词主语后面：Interessierst du dich für Fußball? Morgen treffen wir uns。很多反身动词有固定搭配的介词：sich freuen auf（盼望）、sich interessieren für（对……感兴趣）、sich erinnern an（记得，想起）。记的时候连介词一起记。",
+          "对比例句 Die Kinder lachen über den Witz 里，lachen（笑）不是反身动词，所以没有 sich。学了几个反身动词以后，很容易给别的动词也加上 sich，但 lachen、spielen（玩）和 zurückkommen（回来）都不是反身动词。lachen über 就是“对……发笑”。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "我很期待周末。",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "你对足球感兴趣吗？",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "我们八点见面。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "马尔科每天早上都洗漱。",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "你们得赶紧了！",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "请坐！",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "孩子们听了笑话哈哈大笑。",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "第三格反身代词（Ich wasche mir die Hände.）",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "第三格反身代词：Ich wasche mir die Hände",
+        "summary": "反身动词另有一个第四格宾语时，反身代词就变成第三格：ich wasche mich，但 ich wasche mir die Hände。只有 ich（mir）和 du（dir）看得出区别。",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "第三格：mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "洗自己的时候，代词用第四格（宾格）：Ich wasche mich。洗身体的某个部位，或者给自己做某件事的时候，那个身体部位或东西（die Hände, eine Jacke）是第四格宾语，反身代词就变成第三格（与格）：Ich wasche mir die Hände, Ich kaufe mir eine Jacke。这些动词不能带两个第四格宾语，所以“自己”变成了第三格（给自己，为自己）。",
+          "第三格反身代词是 mir, dir, sich, uns, euch, sich。它们和第四格只在 ich（mich 和 mir）和 du（dich 和 dir）上不同。er, sie, es, wir, ihr, sie 和 Sie 的形式一样，不用担心。常用说法：sich die Zähne putzen（刷牙）、sich die Haare kämmen（梳头）、sich etwas kaufen（给自己买东西）、sich etwas wünschen（想要某样东西）、sich etwas ansehen（看一看某样东西）。",
+          "注意身体部位的说法。汉语直接说“我洗手”“刷牙”，不说“我的”，也不需要别的词。德语却要用第三格代词加定冠词：Ich wasche mir die Hände。所以不能照汉语只说 Ich wasche Hände。最常用的是 mir die Hände；Ich wasche meine Hände 不算错，但没那么常用。汉语说“给自己买一件夹克”的地方，德语用第三格：Ich kaufe mir eine Jacke。",
+          "对比例句 Ich wasche mich jeden Abend 里没有别的宾语，所以反身代词用第四格（mich）。比较 Ich wasche mich（我洗漱，洗身子）和 Ich wasche mir die Hände（我洗手）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "我在洗手。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "你在刷牙吗？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "我给自己买一件新夹克。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "梳梳头吧！",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "安娜想要一辆自行车（作为礼物）。",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "我们在看这部电影。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "我每天晚上都洗漱。",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "weil 引导的从句：动词放到句末",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "weil 从句：动词放到句末",
+        "summary": "weil（因为）引导从句，从句里变位动词放到句末：Ich bleibe zu Hause, weil ich krank bin。",
+        "pattern": [
+          "主句, weil + 主语 + ... + 动词（句末）.",
+          "Weil + ... + 动词, 动词 + 主语 + ..."
+        ],
+        "body": [
+          "weil 的意思是“因为”，用来说明原因。weil 后面是一个从句（Nebensatz），从句里变位动词要一直放到最后：Ich bleibe zu Hause, weil ich krank bin。汉语“因为我病了”的语序和普通句子一样，所以中国学生容易说 weil ich bin krank。随便的口语里有时能听到这种说法，但在标准德语和考试里是错的。",
+          "从句总是用逗号隔开，所以 weil 在主句后面时，前面要加逗号。从句里如果有不止一个动词，变位动词放在最后，不定式或过去分词放在它前面：weil ich arbeiten muss, weil sie schlecht geschlafen hat。可分动词在从句里不分开：weil er morgen anruft。",
+          "weil 从句也可以放在前面。这时整个从句占句子的第一位，所以逗号后面紧跟主句的动词，然后才是主语：Weil es regnet, nehmen wir den Bus。这就是动词第二位的规则：weil 从句算作第一位。汉语常说“因为……所以……”，德语主句不用再加“所以”这样的词，直接以变位动词开头。汉语习惯先说原因，德语则常把 weil 从句放在后面。",
+          "对比例句用的是 denn，它也表示“因为”，但连接的是两个主句。denn 后面是正常语序，动词在第二位：Ich bleibe zu Hause, denn ich bin krank。比较 weil ich krank bin（动词在句末）和 denn ich bin krank（动词在第二位）。denn 引导的分句不能放在句首。"
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "我待在家里，因为我病了。",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "马尔科学德语，因为他在维也纳工作。",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "因为下雨，我们坐公共汽车去。",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "我不来了，因为我得工作。",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "莲娜很累，因为她没睡好。",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "我待在家里，因为我生病了。",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "dass 引导的从句",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "dass 从句",
+        "summary": "dass 用在表示想法和说话的动词后面（glauben, wissen, sagen, hoffen），引导一个从句。变位动词放到句末：Ich weiß, dass du recht hast。",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + 动词（句末）.",
+          "Es ist schön / wichtig, dass + ... + 动词."
+        ],
+        "body": [
+          "dass 是连词，引出“我觉得他会来”里“他会来”这样的后半句。汉语这里不用任何连接词，德语一般要用 dass。它用在 glauben（相信，认为）、denken（想，认为）、wissen（知道）、sagen（说）、hoffen（希望）和 finden（觉得）这类动词后面，以及 Es ist schön, dass ...（……真好）或 Es ist wichtig, dass ...（……很重要）这类说法后面。和 weil 一样，dass 前面要加逗号，变位动词放到句末：Ich glaube, dass Luka heute kommt。典型错误是保留普通语序：dass du hast recht。动词要放在最后：dass du recht hast。",
+          "德语也可以不用 dass，这和汉语的说法很接近，但这时后半句保持主句语序：Ich glaube, Luka kommt heute。用 dass 时动词放在句末；不用 dass 时动词在第二位。两种不要混在一起。",
+          "和 möchten、wollen 连用时，汉语说“我想让你来”，德语不能逐字翻译这个“让”：主语不同时要用 dass：Ich möchte, dass du kommst。主语相同时用不定式：Ich möchte kommen，不说 Ich möchte, dass ich komme。",
+          "对比例句 Ich weiß das nicht 里，das 只有一个 s：它是代词（那个，这个）或冠词，不是连词。双 s 的 dass 只是连词，后面总是跟一个完整的从句。一个检验方法：如果能用 dieses 或 welches 替换，就写 das。比较 Ich weiß das（这个我知道）和 Ich weiß, dass er kommt（我知道他会来）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "我觉得卢卡今天会来。",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "我知道你说得对。",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "你们来了真好。",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "佩特拉说她没有时间。",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "我们希望天气会好。",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "这个我不知道。",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn：表示条件和反复发生的事",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "wenn：条件和反复发生的事",
+        "summary": "wenn 的意思是“如果”（条件）或“每当”（反复发生的事）。它引导从句，所以动词放到句末：Wenn ich Zeit habe, rufe ich dich an。",
+        "pattern": [
+          "Wenn + ... + 动词, 动词 + 主语 + ...",
+          "主句, wenn + ... + 动词."
+        ],
+        "body": [
+          "wenn 主要有两个意思。第一个是条件，相当于“如果”：Wenn ich Zeit habe, rufe ich dich an（如果我有时间，我就给你打电话）。第二个是反复发生或总是如此的事，相当于“每当”“……的时候”：Immer wenn ich müde bin, trinke ich Kaffee。即使说的是将来，wenn 后面一般也用现在时：wenn ich morgen Zeit habe（如果我明天有时间）。汉语动词本来就没有时态变化，所以这一点对中国学生不难。",
+          "wenn 引导从句，所以变位动词放到句末：wenn du Fragen hast。wenn 从句在前时，主句以动词开头：Wenn es regnet, bleiben wir zu Hause。典型错误是按汉语“我们就待在家里”的语序，在逗号后面说 wir bleiben。德语里整个 wenn 从句占第一位，所以动词必须紧跟在后面。说过去发生过一次的事，德语用 als，不用 wenn；B1 会学到。",
+          "对比例句 Wann beginnt der Kurs? 里的 wann 是疑问词（什么时候？），用来问时间。汉语的“……的时候”和“什么时候”分得很清楚，德语也一样：wann 用于提问（也用于间接疑问句：Ich weiß nicht, wann er kommt），wenn 是表示条件和反复发生的连词。学过英语的人要注意：wenn 看起来像英语的 when，但问“什么时候”要用 wann。"
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "如果我有时间，我就给你打电话。",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "下雨的时候，我们就待在家里。",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "如果你有问题，可以给我打电话。",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "每次我累了，就喝咖啡。",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "如果天气好，我们就去游泳。",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "课程什么时候开始？",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "用 ob 和疑问词引导的间接疑问句（Weißt du, ob/wo ...）",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "用 ob 和疑问词引导的间接疑问句",
+        "summary": "间接疑问句以疑问词（wo, wann, warum, wie viel）开头，间接的一般疑问句则用 ob（是否）开头。动词放到句末：Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + 疑问词 + ... + 动词（句末）.",
+          "Weißt du, ob + ... + 动词（句末）?"
+        ],
+        "body": [
+          "间接疑问句是放在另一个句子里的问题，常常用来让提问更礼貌：Kannst du mir sagen, wann der Zug kommt? 它也用在 Ich weiß nicht（我不知道）或 Ich frage mich（我想知道，我纳闷）这类说法后面。如果直接问句有疑问词（wo, wann, warum, wie, wie viel, wer, was），间接疑问句就用同一个词开头。如果直接问句是一般疑问句（Ist der Supermarkt offen?），间接疑问句就用 ob（是否）开头：Weißt du, ob der Supermarkt heute offen ist? 汉语这里说“开不开门”或“是不是开着”，德语则必须用 ob。",
+          "间接疑问句是从句，所以变位动词放到句末，疑问词或 ob 前面要加逗号：Ich weiß nicht, wo Marko wohnt。可分动词不分开：warum sie nicht anruft。句末的标点取决于主句：Weißt du ... 后面用问号，Ich weiß nicht ... 后面用句号。",
+          "汉语的问句和间接问句语序一样：“马尔科住在哪儿？”“我不知道马尔科住在哪儿。”德语却要改语序，把动词移到最后。两个典型错误：保留直接问句的语序（Ich weiß nicht, wo wohnt Marko），以及学过英语的人把 if 译成 wenn。间接的一般疑问句里，“是否”永远是 ob。对比例句 Wo wohnt Marko? 是直接问句：动词紧跟在疑问词后面，在第二位。比较 Wo wohnt Marko? 和 Ich weiß nicht, wo Marko wohnt。"
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "你知道超市今天开不开门吗？",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "我不知道马尔科住在哪儿。",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "你能告诉我火车什么时候到吗？",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "我纳闷她为什么不打电话。",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "您知道这个多少钱吗？",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "马尔科住在哪儿？",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "比较级和最高级（schneller, am schnellsten; gut, besser, am besten）",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "比较级和最高级：schneller, am schnellsten",
+        "summary": "比较级加 -er（schneller），最高级用 am ... -sten（am schnellsten）。短形容词常常要变音（alt, älter），还有一些是不规则的（gut, besser, am besten）。",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "构成比较级时，在形容词后面加 -er：schnell, schneller（更快），billig, billiger（更便宜）。不带名词（在动词后面）的最高级形式是 am ... -sten：am schnellsten（最快），am billigsten。短形容词以 -t、-d、-s、-sch、-z 或 -ß 结尾时，一般要加一个 e：alt, am ältesten，heiß, am heißesten。例外是 groß, am größten。很多短形容词要变音：alt, älter，lang, länger，groß, größer，jung, jünger，warm, wärmer。汉语用“更”和“最”，形容词本身不变；德语却要改词形。",
+          "不规则形式要背下来：gut, besser, am besten（好，更好，最好），viel, mehr, am meisten（多，更多，最多），gern, lieber, am liebsten，hoch, höher, am höchsten。gern 和 lieber 用来说喜欢做什么：Ich trinke lieber Tee als Kaffee（比起咖啡，我更喜欢喝茶）。比较级后面用 als 引出比较的对象；下一课会讲。",
+          "对比例句 Ich habe mehr Zeit als du 里，mehr 是 viel 的比较级，只用于数量（更多的时间，更多的钱）。因为汉语的“更”可以加在任何形容词前面，中国学生容易把“更快”“更有意思”说成 mehr schnell 或 mehr interessant。德语里即使是长形容词，也只加 -er：interessanter, komplizierter。"
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "火车比公共汽车快。",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "夏天白天更长。",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "我姐姐比我大。",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "我哥哥跑得最快。",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "比起咖啡，我更喜欢喝茶。",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "这里的饭菜比家里的好吃。",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "我的时间比你多。",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "用 als 和 so ... wie 表示比较",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "比较：als 和 so ... wie",
+        "summary": "比较级后面用 als（比）：größer als ich。表示相同用 so ... wie（和……一样）：so alt wie Ivana。nicht so ... wie 的意思是“不如……”。",
+        "pattern": [
+          "比较级 + als：größer als, besser als",
+          "(nicht) so / genauso + 形容词 + wie"
+        ],
+        "body": [
+          "两样东西不同时，比较级后面用 als，相当于汉语的“比”：Mein Bruder ist größer als ich（我哥哥比我高）。注意语序：汉语把比较对象放在形容词前面（比我高），德语放在后面（größer als ich）。als 后面的格和句子前半部分相同，通常是第一格（主格）：größer als ich，不说 größer als mich。两样东西相同时，用 so ... wie（和……一样）：Ana ist so alt wie Ivana。genauso ... wie 强调完全一样：genauso gut wie（和……一样好）。",
+          "nicht so ... wie 表示程度不如对方，相当于汉语的“不如”或“没有……那么”：Der Kaffee ist nicht so gut wie gestern（咖啡没有昨天的好）。注意顺序：so 在形容词前面，wie 在形容词后面。随便的口语里可能听到 größer wie，但在标准德语里，比较级后面只能用 als。",
+          "对比例句 Ana ist so alt wie Ivana 表示相同程度的比较。要记住的规则：比较级（-er）配 als，形容词原形和 so 或 genauso 配 wie。als 和 wie 很容易混：als 是“比”，so ... wie 是“和……一样”。比较 älter als Ivana（比伊万娜大）和 so alt wie Ivana（和伊万娜一样大）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "我哥哥比我高。",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "安娜和伊万娜一样大。",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "咖啡没有昨天的好。",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "今天比昨天冷。",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "这次考试比那次测验容易。",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "卢卡的德语说得和佩特拉一样好。",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

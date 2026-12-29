@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in French — coverage",
+  "source": "English grammar explained in French, for French speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as French-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Sons et prononciation",
+    "a1": "Niveau A1 · Premières phrases",
+    "a2": "Niveau A2 · L’anglais de tous les jours",
+    "b1": "Niveau B1 · Parler avec aisance",
+    "b2": "Niveau B2 · Nuances"
+  }
+}

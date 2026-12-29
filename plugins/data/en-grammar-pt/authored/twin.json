@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in European Portuguese — coverage",
+  "source": "English grammar explained in European Portuguese, for Portuguese speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as European Portuguese-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Sons e pronúncia",
+    "a1": "Nível A1 · Primeiras frases",
+    "a2": "Nível A2 · O inglês do dia a dia",
+    "b1": "Nível B1 · Falar com fluência",
+    "b2": "Nível B2 · Nuances"
+  }
+}

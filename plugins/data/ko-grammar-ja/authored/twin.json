@@ -1,0 +1,11 @@
+{
+	"of": "ko",
+	"heading": "# Korean grammar explained in Japanese — coverage",
+	"source": "Korean grammar explained in Japanese, for Japanese speakers. The Korean taught is the standard language of South Korea (표준어), examples in the polite 해요체 unless a lesson\nteaches another speech level. No TOPIK material or published grammar list is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, pronunciations,\ntranslations and exercises were written by an AI model (Claude, Anthropic); see REVIEW.md for the review state.",
+	"levels": {
+		"level-1": "レベル1 · はじめての文",
+		"level-2": "レベル2 · 日常の韓国語",
+		"level-3": "レベル3 · つながる話し方",
+		"level-4": "レベル4 · ニュアンスと間接話法"
+	}
+}

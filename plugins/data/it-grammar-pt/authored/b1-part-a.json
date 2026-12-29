@@ -1,0 +1,2193 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Trapassato prossimo: o passado antes do passado",
+			"lesson": {
+				"id": "b1-trapassato-prossimo",
+				"level": "b1",
+				"title": "Trapassato prossimo: o passado antes do passado",
+				"summary": "O trapassato prossimo (avevo finito, ero uscita) coloca um acontecimento passado antes de outro: quando siamo arrivati, il treno era già partito. Corresponde ao mais-que-perfeito composto (tinha acabado), mas o auxiliar é avere ou essere, como no passato prossimo.",
+				"pattern": [
+					"imperfetto de avere ou essere + particípio: avevo finito, eri partita, erano usciti",
+					"Quando siamo arrivati, il treno era già partito. (primeiro partito, depois arrivati)",
+					"già, mai, ancora, appena entre as duas partes: non avevo mai visto il mare"
+				],
+				"body": [
+					"O trapassato prossimo é o passato prossimo recuado um passo no tempo. Pega-se no mesmo auxiliar que se usaria no passato prossimo, põe-se no imperfetto e junta-se o particípio: avevo, avevi, aveva, avevamo, avevate, avevano + finito; ero, eri, era, eravamo, eravate, erano + partito. Tudo o que se sabe do passato prossimo continua válido: a maior parte dos verbos de movimento para um lugar ou de mudança de estado, e todos os verbos reflexos, levam essere, e com essere o particípio concorda com o sujeito (le ragazze erano già uscite, mi ero addormentata). Com avere, o particípio só concorda com um pronome colocado antes dele: l'avevo già vista.",
+					"Usa-se para um acontecimento que já tinha terminado num momento passado de que se está a falar, exatamente como o mais-que-perfeito português. Quando siamo arrivati alla stazione, il treno era già partito: primeiro o comboio partiu, depois chegámos. Compare-se com Quando siamo arrivati, il treno è partito, em que o comboio parte depois de chegarmos, no momento em que chegamos. O trapassato dá também a causa de uma situação passada (Ero stanchissima perché la notte prima non avevo dormito), a primeira vez que algo aconteceu (Non avevo mai visto il mare prima di quel viaggio) e o que alguém disse ou percebeu sobre um facto anterior (Marta mi ha detto che aveva perso le chiavi). Neste ponto quem fala português pode confiar no instinto: onde diria «tinha feito», o italiano diz avevo fatto.",
+					"Os advérbios curtos ficam entre o auxiliar e o particípio, como no passato prossimo: avevo già mangiato, non era ancora tornato, non l'avevo mai sentito, ero appena uscito (tinha acabado de sair). Em romances e livros de história aparece ainda o trapassato remoto, ebbi finito, fu partito, usado apenas em orações temporais (depois de «appena», «dopo che», «quando») com um passato remoto na oração principal: Dopo che ebbe finito, uscì. Basta reconhecê-lo; ninguém o usa a falar. O português tem também um mais-que-perfeito simples (acabara, saíra), próprio da escrita, mas o italiano não tem nenhuma forma simples equivalente: o trapassato prossimo é sempre composto.",
+					"A diferença principal está no auxiliar. O português usa «ter» com todos os verbos (tinha nadado, tinha saído, tinha gostado); o italiano escolhe: avevo nuotato e avevo camminato, mas mi era piaciuto e era costato molto. Escolhe-se o auxiliar como no passato prossimo, sem esquecer a concordância com essere. Também não se deve ficar no passato prossimo quando a ordem dos acontecimentos importa, como às vezes se faz a falar português («percebi que me esqueci da carteira»): Mi sono accorto che avevo dimenticato il portafoglio. E atenção a um falso amigo: o passato prossimo (ho fatto) corresponde, no uso, ao pretérito perfeito simples (fiz), não ao pretérito perfeito composto (tenho feito), que exprime repetição até ao presente."
+				],
+				"examples": [
+					{
+						"id": "b1-trapassato-prossimo-1",
+						"text": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"translation": "Quando chegámos à estação, o comboio já tinha partido.",
+						"focus": "era",
+						"distractors": [
+							"aveva",
+							"ha",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-2",
+						"text": "Ero stanchissima perché la notte prima non avevo dormito.",
+						"translation": "Estava exausta porque na noite anterior não tinha dormido.",
+						"focus": "avevo dormito",
+						"distractors": [
+							"ero dormita",
+							"avevo dormita",
+							"avevo dormire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-3",
+						"text": "Marta mi ha detto che aveva perso le chiavi di casa.",
+						"translation": "A Marta disse-me que tinha perdido as chaves de casa.",
+						"focus": "aveva perso",
+						"distractors": [
+							"era persa",
+							"aveva perdere",
+							"avevo persa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-4",
+						"text": "Non avevo mai visto il mare prima di quel viaggio.",
+						"reading": "/non aˈvevo ˈmai ˈvisto il ˈmare ˈprima di kwel ˈvjadd͡ʒo/",
+						"translation": "Nunca tinha visto o mar antes daquela viagem.",
+						"focus": "avevo",
+						"distractors": [
+							"ero",
+							"abbia",
+							"avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-5",
+						"text": "Le ragazze erano già uscite quando ho chiamato.",
+						"translation": "As raparigas já tinham saído quando liguei.",
+						"focus": "uscite",
+						"distractors": [
+							"uscito",
+							"uscita",
+							"usciti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-6",
+						"text": "Mi sono accorto che avevo dimenticato il portafoglio a casa.",
+						"translation": "Dei conta de que tinha deixado a carteira em casa.",
+						"focus": "avevo dimenticato",
+						"distractors": [
+							"ero dimenticato",
+							"avevo dimenticata",
+							"avevo dimenticare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-7",
+						"text": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"translation": "Já tinha lido aquele livro, por isso não o comprei.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"ancora",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passato remoto: reconhecê-lo e saber quando se usa",
+			"lesson": {
+				"id": "b1-passato-remoto",
+				"level": "b1",
+				"title": "Passato remoto: reconhecê-lo nos livros e no sul",
+				"summary": "O passato remoto (parlò, fu, nacque) narra acontecimentos concluídos na história, nos romances e nos contos de fadas. Na conversa do dia a dia a maioria dos italianos usa o passato prossimo; no sul também se usa o passato remoto a falar.",
+				"pattern": [
+					"-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono",
+					"-ere: credei (credetti), credé (credette), crederono (credettero) / -ire: partii, partì, partirono",
+					"irregulares nas pessoas 1, 3 e 6: ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+				],
+				"body": [
+					"O passato remoto é o tempo das histórias escritas. Os verbos regulares juntam -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, muitos também -etti, -ette, -ettero: credetti, credette) e -ii, -isti, -ì, -immo, -iste, -irono (-ire). Muitos verbos frequentes são irregulares, mas quase sempre nas mesmas três pessoas, io, lui/lei e loro, enquanto as outras são regulares: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Aprendendo a forma de io, o resto vem por arrasto: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere é irregular em todas as pessoas: fui, fosti, fu, fummo, foste, furono.",
+					"Onde aparece: na história (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), nas biografias, nos jornais quando contam o passado e em todos os romances e contos de fadas (C'era una volta un re... Il principe salì sul cavallo e partì). Repare-se que o imperfetto mantém a sua função de fundo e descrição, tal como o imperfeito português: C'era una volta (era uma vez), era un periodo difficile. Só os acontecimentos mudam de tempo.",
+					"Na fala, o quadro é regional. No norte, o passato remoto praticamente desapareceu da conversa: ieri ho visto un film. Na Toscana usam-se os dois, o passato remoto para acontecimentos sentidos como distantes. Em grande parte do sul, na Sicília, na Calábria ou na Apúlia, muita gente usa o passato remoto para qualquer acontecimento concluído, até com ieri: Ieri andai al mare. É uso regional. Para quem fala português a tentação é grande, porque em português o pretérito perfeito simples (vi, fui, fiz) é o tempo normal da conversa; mas em italiano as histórias do dia a dia contam-se com o passato prossimo, e o passato remoto fica para a escrita, a história e a leitura.",
+					"Atenção ao acento tónico. Na forma regular de loro recai na vogal antes de -rono: parlàrono, arrivàrono, finìrono, credérono, e não como no presente pàrlano. As formas irregulares de loro acentuam o radical: èbbero, fécero, dìssero. As formas em -ò, -é, -ì têm acento gráfico, e é só esse acento que distingue o sentido: parlo é «falo», parlò é «falou». Formas irregulares como fu (essere), fece (fare) ou ebbe (avere) têm de se aprender como vocabulário. Cuidado com fui: em italiano vem só de essere (fui contento, «fiquei contente», «estive contente»), nunca de andare, cujo passato remoto é andai. Na conversa italiana, ero, avevo e sono stato fazem o trabalho que em português fazem «era», «tinha» e «fui» ou «estive»; as formas fui e ebbi ficam para a escrita."
+				],
+				"examples": [
+					{
+						"id": "b1-passato-remoto-1",
+						"text": "Dante nacque a Firenze nel 1265.",
+						"translation": "Dante nasceu em Florença em 1265.",
+						"focus": "nacque",
+						"distractors": [
+							"naque",
+							"nascè",
+							"nascì"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-2",
+						"text": "Il principe salì sul cavallo e partì.",
+						"translation": "O príncipe montou no cavalo e partiu.",
+						"focus": "partì",
+						"distractors": [
+							"partò",
+							"partiò",
+							"partette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-3",
+						"text": "Quando lo vide, capì subito che qualcosa non andava.",
+						"translation": "Quando o viu, percebeu logo que alguma coisa não estava bem.",
+						"focus": "vide",
+						"distractors": [
+							"vedì",
+							"vise",
+							"vedò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-4",
+						"text": "Gli invitati arrivarono tardi e mangiarono in silenzio.",
+						"reading": "/ʎi inviˈtati arriˈvarono ˈtardi e manˈd͡ʒarono in siˈlɛnt͡sjo/",
+						"translation": "Os convidados chegaram tarde e comeram em silêncio.",
+						"focus": "arrivarono",
+						"distractors": [
+							"arrivorono",
+							"arrivarano",
+							"arrivettero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-5",
+						"text": "Nel 1946 gli italiani scelsero la repubblica.",
+						"translation": "Em 1946 os italianos escolheram a república.",
+						"focus": "scelsero",
+						"distractors": [
+							"scegliettero",
+							"scelserono",
+							"sceglirono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-6",
+						"text": "Ieri sera ho visto un film bellissimo.",
+						"translation": "Ontem à noite vi um filme lindíssimo.",
+						"focus": "ho visto",
+						"distractors": [
+							"ho vista",
+							"ho vedere",
+							"sono visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-7",
+						"text": "Fu un periodo difficile, ma ebbero il coraggio di ricominciare.",
+						"translation": "Foi um período difícil, mas tiveram a coragem de recomeçar.",
+						"focus": "ebbero",
+						"distractors": [
+							"ebberono",
+							"averono",
+							"abbero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-8",
+						"text": "Mi dissero che era tutto pronto.",
+						"translation": "Disseram-me que estava tudo pronto.",
+						"focus": "dissero",
+						"distractors": [
+							"dicerono",
+							"disserono",
+							"dicettero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gerúndio: stare + gerúndio no passado e o gerúndio sozinho",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "O gerúndio: stavo facendo, stavo per e sbagliando s'impara",
+				"summary": "Stavo facendo é uma ação em curso no passado, interrompida por outra; stavo per fare é estar prestes a fazer. Sozinho, o gerúndio diz como (sbagliando s'impara), quando ou porquê (essendo stanco). Onde o português diz «estar a fazer», o italiano usa o gerúndio.",
+				"pattern": [
+					"imperfetto de stare + gerúndio: stavo uscendo quando ha squillato il telefono",
+					"stare per + infinitivo: stavamo per partire (estávamos para partir)",
+					"gerúndio sozinho, mesmo sujeito: imparo guardando film / tornando a casa, ho incontrato Luca"
+				],
+				"body": [
+					"O gerúndio termina em -ando nos verbos em -are e em -endo nos outros: parlando, leggendo, partendo, finendo. Alguns usam o radical antigo, o do imperfetto: facendo, dicendo, bevendo. Para o que está a acontecer agora já se conhece sto facendo: é a forma italiana do nosso «estou a fazer», e no italiano padrão não se faz com «a» + infinitivo. No passado, a mesma construção vai para o imperfetto, para uma ação em curso quando aconteceu outra coisa: Stavo uscendo di casa quando ha squillato il telefono. Não pode ir para o passato prossimo: para um período já terminado o italiano usa o passato prossimo simples, Ieri ho studiato tutto il pomeriggio, nunca sono stato studiando. Atenção, porque em português se diz sem problema «estive a estudar a tarde toda»; em italiano essa construção não existe. Verbos de estado como sapere, avere ou essere não levam stare + gerúndio.",
+					"Stare per + infinitivo significa estar prestes a, como o português «estar para»: Stavamo per partire quando ha cominciato a piovere; Sto per uscire, ti richiamo dopo. Em Roma e em boa parte do centro de Itália ouve-se stare a + infinitivo para uma ação em curso, sto a mangià em vez de sto mangiando. Parece a construção portuguesa, mas em italiano é regional: a forma padrão é stare + gerúndio.",
+					"Sozinho, o gerúndio substitui uma oração inteira, e o seu sujeito é o do verbo principal. Diz como se faz alguma coisa: Ho imparato l'italiano guardando film in lingua originale, e o provérbio Sbagliando s'impara (é a errar que se aprende). Diz quando: Tornando a casa, ho incontrato Luca. E dá uma causa: Essendo stanco, sono rimasto a casa. O português também conhece este uso (estando cansado, fiquei em casa), embora no dia a dia prefira muitas vezes «ao voltar», «a ver», «como estava». Os pronomes ligam-se ao fim do gerúndio, como na ênclise portuguesa, mas escritos numa só palavra, sem hífen: Ascoltandolo parlare, ho capito che era nervoso. Com stare podem ir antes ou no fim: lo stavo guardando ou stavo guardandolo.",
+					"Os erros típicos de quem fala português vêm do «estar a»: sto a mangiare em vez de sto mangiando, sono stato studiando em vez de ho studiato. Atenção também ao sujeito: L'ho visto uscendo quer dizer que era eu quem estava a sair quando o vi; se era ele que saía, diz-se l'ho visto uscire, com o infinitivo, como em «vi-o sair». Onde o português usa o infinitivo, o italiano também o usa: mi piace nuotare (gosto de nadar), prima di partire (antes de partir), grazie di essere venuto (obrigado por teres vindo). E sto andando não serve para o futuro: «vou amanhã» é vado domani. Tal como em português, o gerúndio dispensa conjunção: Sbagliando s'impara."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Stavo uscendo di casa quando ha squillato il telefono.",
+						"translation": "Estava a sair de casa quando o telefone tocou.",
+						"focus": "Stavo uscendo",
+						"distractors": [
+							"Sono stato uscendo",
+							"Stavo uscito",
+							"Sto uscendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Sbagliando s'impara.",
+						"translation": "É a errar que se aprende.",
+						"focus": "Sbagliando",
+						"distractors": [
+							"Sbagliato",
+							"Sbagliare",
+							"Sbaglando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Ho imparato l'italiano guardando film in lingua originale.",
+						"translation": "Aprendi italiano a ver filmes em versão original.",
+						"focus": "guardando",
+						"distractors": [
+							"guardare",
+							"guardato",
+							"guardendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Ieri ho studiato tutto il pomeriggio.",
+						"translation": "Ontem estudei a tarde toda.",
+						"focus": "ho studiato",
+						"distractors": [
+							"sono stato studiando",
+							"stavo studiato",
+							"ho stato studiando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "Essendo stanco, sono rimasto a casa.",
+						"translation": "Como estava cansado, fiquei em casa.",
+						"focus": "Essendo",
+						"distractors": [
+							"Essente",
+							"Essere",
+							"Essuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Tornando a casa, ho incontrato Luca.",
+						"reading": "/torˈnando a ˈkasa ɔ iŋkonˈtrato ˈluka/",
+						"translation": "A caminho de casa, encontrei o Luca.",
+						"focus": "Tornando",
+						"distractors": [
+							"Tornare",
+							"Tornendo",
+							"Tornante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Stavamo per partire quando ha cominciato a piovere.",
+						"translation": "Estávamos para partir quando começou a chover.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"che"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-8",
+						"text": "Ascoltandolo parlare, ho capito che era nervoso.",
+						"translation": "Ao ouvi-lo falar, percebi que estava nervoso.",
+						"focus": "Ascoltandolo",
+						"distractors": [
+							"Lo ascoltando",
+							"Ascoltandogli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Futuro anteriore: depois de, e probabilidade no passado",
+			"lesson": {
+				"id": "b1-futuro-anteriore",
+				"level": "b1",
+				"title": "Futuro anteriore: quando avrai finito e sarà uscito",
+				"summary": "O futuro anteriore (avrò finito, sarà uscito) indica uma ação futura concluída antes de outra, quando avrai finito, e uma suposição sobre o passado: non risponde, sarà già uscito. Corresponde ao futuro composto português (terei acabado, terá saído).",
+				"pattern": [
+					"futuro de avere ou essere + particípio: avrò finito, sarai arrivata, saranno usciti",
+					"quando, appena, dopo che + futuro anteriore, depois futuro: appena sarò arrivata, ti scriverò",
+					"suposição: sarà a casa (agora) / sarà uscito (no passado) / avrà avuto ottant'anni"
+				],
+				"body": [
+					"O futuro anteriore constrói-se como o passato prossimo, com o auxiliar no futuro: avrò, avrai, avrà, avremo, avrete, avranno + finito; sarò, sarai, sarà, saremo, sarete, saranno + partito, com a concordância que se conhece de essere. A primeira função é uma ação futura que estará concluída antes de outra, também futura, geralmente depois de «quando», «appena» (assim que) e «dopo che»: Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò. Com «entro» indica um prazo: Entro venerdì avremo finito il lavoro. Aqui o português segue outro caminho: depois de «quando» e «assim que» usa o futuro do conjuntivo (quando acabares, assim que tiver chegado), um tempo que o italiano não tem. O italiano usa o indicativo, futuro ou futuro anteriore, e nunca o congiuntivo.",
+					"Na fala descontraída muitos italianos simplificam e dizem «quando finisci, chiamami» ou «appena arrivo, ti scrivo», com o presente. É normal e correto; o futuro anteriore é a versão cuidada e a que se encontra por escrito. Também se ouve o passato prossimo, «quando hai finito, chiamami»; é frequente a falar, mas por escrito deve manter-se o futuro anteriore.",
+					"A segunda função é muito comum na conversa: uma suposição sobre o passado. Tal como o futuro faz uma suposição sobre o presente (Sarà a casa, a quest'ora: deve estar em casa), o futuro anteriore supõe algo que já aconteceu: Non risponde al telefono: sarà già uscito (já deve ter saído); Quando l'ho conosciuto, avrà avuto più di ottant'anni. É também a forma de perguntar a si próprio em voz alta: Dove avrò messo gli occhiali? O português conhece este uso (estará em casa, já terá saído), mas sobretudo na escrita, e a falar prefere «deve estar», «deve ter saído»; em italiano é corrente na conversa. Deve essere uscito diz praticamente o mesmo, e as duas formas são frequentes a falar.",
+					"Quem fala português procura o futuro do conjuntivo e acaba às vezes no congiuntivo (quando tu finisca, errado) ou no presente; a falar, «quando finisci» passa, mas por escrito deve usar-se «quando avrai finito». Também se tende a traduzir «deve ter saído» sempre com dovere e a esquecer sarà uscito, que é pelo menos tão frequente: não convém evitá-lo. Em ambos os casos mantém-se o auxiliar do passato prossimo: sarà uscito, avrà mangiato, enquanto o português usa sempre «ter» (terá saído, terá comido)."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-anteriore-1",
+						"text": "Quando avrai finito i compiti, potrai uscire.",
+						"translation": "Quando acabares os trabalhos de casa, podes sair.",
+						"focus": "avrai finito",
+						"distractors": [
+							"sarai finito",
+							"avrai finita",
+							"avrai finire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-2",
+						"text": "Non risponde al telefono: sarà già uscito.",
+						"translation": "Não atende o telefone: já deve ter saído.",
+						"focus": "sarà",
+						"distractors": [
+							"avrà",
+							"sia",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-3",
+						"text": "Dove avrò messo gli occhiali?",
+						"translation": "Onde é que eu terei posto os óculos?",
+						"focus": "avrò messo",
+						"distractors": [
+							"sarò messo",
+							"avrò mettuto",
+							"avrò messi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-4",
+						"text": "Appena sarò arrivata a Roma, ti scriverò.",
+						"translation": "Assim que chegar a Roma, escrevo-te.",
+						"focus": "sarò arrivata",
+						"distractors": [
+							"avrò arrivata",
+							"avrò arrivato",
+							"sarò arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-5",
+						"text": "Sarà a casa, a quest'ora.",
+						"reading": "/saˈra a ˈkasa a kwesˈtora/",
+						"translation": "A esta hora, deve estar em casa.",
+						"focus": "Sarà",
+						"distractors": [
+							"Sia",
+							"Sarrà",
+							"Avrà"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-6",
+						"text": "Quando l'ho conosciuto, avrà avuto più di ottant'anni.",
+						"translation": "Quando o conheci, devia ter mais de oitenta anos.",
+						"focus": "avrà avuto",
+						"distractors": [
+							"sarà avuto",
+							"avrà stato",
+							"avrà avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-7",
+						"text": "Entro venerdì avremo finito il lavoro.",
+						"translation": "Até sexta-feira teremos acabado o trabalho.",
+						"focus": "avremo finito",
+						"distractors": [
+							"saremo finiti",
+							"avremo finire",
+							"avessimo finito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Condizionale passato: arrependimentos e futuro no passado",
+			"lesson": {
+				"id": "b1-condizionale-passato",
+				"level": "b1",
+				"title": "Condizionale passato: avrei voluto e ha detto che sarebbe venuto",
+				"summary": "O condizionale passato (avrei fatto, sarei venuto) diz o que teria acontecido ou devia ter acontecido. O italiano usa-o também para o futuro visto do passado: ha detto che sarebbe venuto, onde o português diz «disse que viria» ou «que vinha».",
+				"pattern": [
+					"condizionale de avere ou essere + particípio: avrei voluto, saresti venuta, avrebbero vinto",
+					"arrependimento e censura: avrei voluto, avrei potuto, avresti dovuto dirmelo",
+					"futuro no passado: Marco ha detto che sarebbe venuto (e não verrebbe)"
+				],
+				"body": [
+					"Põe-se o auxiliar no condizionale e junta-se o particípio: avrei, avresti, avrebbe, avremmo, avreste, avrebbero + fatto; sarei, saresti, sarebbe, saremmo, sareste, sarebbero + venuto, com a concordância habitual. Diz o que teria acontecido mas não aconteceu, como o condicional composto português (teria aceitado): Al tuo posto, avrei accettato subito; Sarei venuto volentieri, ma avevo la febbre. Com os verbos modais exprime arrependimentos e censuras: Avrei voluto studiare medicina (teria gostado de); Avrei potuto aiutarti (podia ter-te ajudado); Avresti dovuto dirmelo prima! (devias ter-me dito).",
+					"A segunda função surpreende toda a gente que aprende italiano: é o futuro visto a partir de um momento passado. Marco ha detto che sarebbe venuto alla festa; Ero sicura che avrebbero vinto loro. O português diz «disse que viria» ou, a falar, «disse que vinha», com o condicional simples ou o imperfeito; o italiano padrão exige o condizionale passato, mesmo que a festa ainda não tenha acontecido: Ieri mi ha detto che domani sarebbe passato. A falar também se ouve o imperfetto, ha detto che veniva, que é informal mas frequente, tal como em português.",
+					"Os jornais usam-no para uma informação não confirmada: Secondo i giornali, il ladro sarebbe fuggito in Svizzera. A imprensa portuguesa faz o mesmo com «terá fugido» ou «teria fugido»: o verbo mantém o jornalista à distância da afirmação. As orações com «se» que o acompanham (se avessi saputo, sarei venuto) vêm mais tarde, com o congiuntivo trapassato.",
+					"Quem fala português decalca «devias ter dito» e produz dovresti avere detto, que em italiano é só uma suposição (dovresti averlo già ricevuto, já o deverias ter recebido); para uma censura, o italiano põe o próprio modal no passado: avresti dovuto dire, avrei potuto fare. O auxiliar é normalmente o do infinitivo: avrei dovuto studiare, mas sarei dovuto partire. O erro mais frequente de todos os alunos, e muito natural para quem pensa «disse que viria», é ha detto che verrebbe: é preciso treinar sarebbe venuto até sair sozinho. Escolhe-se avere ou essere como no passato prossimo, ao passo que o português usa sempre «ter»: avrei camminato, mas mi sarebbe piaciuto (teria gostado)."
+				],
+				"examples": [
+					{
+						"id": "b1-condizionale-passato-1",
+						"text": "Avrei voluto studiare medicina, ma non ho superato il test d'ingresso.",
+						"translation": "Teria gostado de estudar Medicina, mas não passei no exame de admissão.",
+						"focus": "Avrei voluto",
+						"distractors": [
+							"Vorrei avuto",
+							"Avrei volere",
+							"Sarei voluto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-2",
+						"text": "Avresti dovuto dirmelo prima!",
+						"translation": "Devias ter-me dito antes!",
+						"focus": "Avresti dovuto",
+						"distractors": [
+							"Dovresti avere",
+							"Avresti dovere",
+							"Saresti dovuto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-3",
+						"text": "Sarei venuto volentieri, ma avevo la febbre.",
+						"translation": "Teria vindo com todo o gosto, mas estava com febre.",
+						"focus": "Sarei venuto",
+						"distractors": [
+							"Avrei venuto",
+							"Verrei stato",
+							"Sarei venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-4",
+						"text": "Marco ha detto che sarebbe venuto alla festa.",
+						"reading": "/ˈmarko a ˈdetto ke saˈrɛbbe veˈnuto alla ˈfɛsta/",
+						"translation": "O Marco disse que viria à festa.",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"avrebbe venuto",
+							"sarebbe venire"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-5",
+						"text": "Ero sicura che avrebbero vinto loro.",
+						"translation": "Tinha a certeza de que seriam eles a ganhar.",
+						"focus": "avrebbero vinto",
+						"distractors": [
+							"vincerebbero",
+							"sarebbero vinti",
+							"avrebbero vincere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-6",
+						"text": "Al tuo posto, avrei accettato subito.",
+						"translation": "No teu lugar, teria aceitado logo.",
+						"focus": "avrei accettato",
+						"distractors": [
+							"avrei accettare",
+							"sarei accettato",
+							"accetterei avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-7",
+						"text": "Secondo i giornali, il ladro sarebbe fuggito in Svizzera.",
+						"translation": "Segundo os jornais, o ladrão terá fugido para a Suíça.",
+						"focus": "sarebbe fuggito",
+						"distractors": [
+							"avrebbe fuggito",
+							"sarebbe fuggire",
+							"sarebbe fuggita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Congiuntivo presente: formas",
+			"lesson": {
+				"id": "b1-subjunctive-present-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente: as formas",
+				"summary": "O congiuntivo presente troca as vogais: os verbos em -are levam -i (parli), os em -ere e -ire levam -a (prenda, parta, finisca). Os irregulares partem da forma io do presente: faccio, faccia; vengo, venga. É o mesmo mecanismo do presente do conjuntivo português.",
+				"pattern": [
+					"parlare: parli, parli, parli, parliamo, parliate, parlino",
+					"prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano / finire: finisca, finiscano",
+					"essere sia, avere abbia, andare vada, fare faccia, stare stia, dare dia, sapere sappia"
+				],
+				"body": [
+					"O congiuntivo é um modo que o italiano usa depois de verbos de opinião, vontade e sentimento e depois de certas conjunções; as lições seguintes mostram onde. Primeiro, as formas. Nos verbos regulares pega-se no radical e troca-se a vogal do presente: os verbos em -are levam -i, os outros levam -a. É o mesmo princípio do português (fale, coma, parta), só que nos verbos em -are a vogal é -i e não -e. Parlare: che io parli, che tu parli, che lui parli, che noi parliamo, che voi parliate, che loro parlino. Prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano. Partire: parta, partiamo, partiate, partano. Os verbos em -isc- mantêm -isc- onde o presente o tem: finisca, finiamo, finiate, finiscano.",
+					"Três coisas tornam o esquema fácil. As três pessoas do singular são iguais (em português a segunda distingue-se: fales), por isso junta-se o sujeito quando não está claro: è meglio che tu prenda un taxi. A forma de noi é igual à do presente (che andiamo, che parliamo). A forma de voi termina sempre em -iate. A ortografia segue o som, como em português ficar, fique, ou pagar, pague: cercare dá cerchi, pagare dá paghi, paghino; mangiare dá mangi e studiare dá studi, com um só i.",
+					"A maior parte dos verbos irregulares forma o congiuntivo a partir da forma io do presente, exatamente como em português (faço, faça; venho, venha; digo, diga): faccio, che faccia; vengo, venga; dico, dica; esco, esca; bevo, beva; posso, possa; voglio, voglia; devo, debba; piaccio, piaccia; rimango, rimanga. As formas de noi e voi vêm do radical de noi no presente: facciamo, facciate; veniamo, veniate. Seis verbos têm de se decorar: essere (sia, siamo, siate, siano), avere (abbia, abbiamo, abbiate, abbiano), andare (vada, andiamo, andiate, vadano), stare (stia), dare (dia) e sapere (sappia). São quase os mesmos que em português fogem à regra: seja, vá, esteja, dê, saiba.",
+					"Não há que desanimar se se ouvir italianos dizer che io vadi, che lui abbi ou che tu venghi: são formas populares, erradas no italiano padrão, e os professores corrigem-nas. Quem fala português usa o conjuntivo todos os dias e não estranha o modo; o risco está noutro lado: usá-lo onde o português usa o indicativo, e vice-versa. Penso che Luca parli bene il tedesco diz-se em português «acho que o Luca fala», com o indicativo, como mostram as próximas lições. Convém aprender as formas com «che» à frente, che io sia, che tu abbia, como um bloco."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-present-forms-1",
+						"text": "Penso che Luca parli bene il tedesco.",
+						"translation": "Acho que o Luca fala bem alemão.",
+						"focus": "parli",
+						"distractors": [
+							"parle",
+							"parlia",
+							"parlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-2",
+						"text": "È meglio che tu prenda un taxi.",
+						"translation": "É melhor apanhares um táxi.",
+						"focus": "prenda",
+						"distractors": [
+							"prende",
+							"prendia",
+							"prendessi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-3",
+						"text": "Voglio che i bambini finiscano i compiti prima di cena.",
+						"translation": "Quero que as crianças acabem os trabalhos de casa antes do jantar.",
+						"focus": "finiscano",
+						"distractors": [
+							"finino",
+							"finiscono",
+							"finischino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-4",
+						"text": "Spero che tu abbia ragione.",
+						"reading": "/ˈspɛro ke tu ˈabbja raˈd͡ʒone/",
+						"translation": "Espero que tenhas razão.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"abbii"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-5",
+						"text": "Bisogna che andiamo subito.",
+						"translation": "Precisamos de ir já.",
+						"focus": "andiamo",
+						"distractors": [
+							"vadiamo",
+							"andiammo",
+							"andassimo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-6",
+						"text": "Non credo che sia una buona idea.",
+						"translation": "Não acho que seja boa ideia.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"esse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-7",
+						"text": "Il professore vuole che facciate attenzione.",
+						"translation": "O professor quer que prestem atenção.",
+						"focus": "facciate",
+						"distractors": [
+							"faciate",
+							"facete",
+							"faccete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-8",
+						"text": "Mi sembra strano che non paghino mai il conto.",
+						"translation": "Parece-me estranho que nunca paguem a conta.",
+						"focus": "paghino",
+						"distractors": [
+							"pagino",
+							"paghano",
+							"pagini"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Congiuntivo: opiniões e crenças",
+			"lesson": {
+				"id": "b1-subjunctive-opinion",
+				"level": "b1",
+				"title": "Congiuntivo depois de opiniões: penso che, credo che, mi sembra che",
+				"summary": "Os verbos que exprimem opinião ou crença levam o congiuntivo: penso che abbia ragione, mi sembra che sia tardi, onde o português usa o indicativo (acho que tem razão). Secondo me leva o indicativo, e com o mesmo sujeito o italiano prefere penso di + infinitivo.",
+				"pattern": [
+					"penso, credo, immagino, suppongo che + congiuntivo: credo che sia vero",
+					"mi sembra, mi pare, ho l'impressione, non sono sicuro che + congiuntivo",
+					"secondo me, per me + indicativo / mesmo sujeito: penso di avere ragione"
+				],
+				"body": [
+					"Quando se apresenta uma coisa como opinião, crença ou impressão, e não como facto, o italiano põe o verbo depois de «che» no congiuntivo: Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità. O mesmo vale para as perguntas sobre a opinião de alguém, Credi che domani piova?, e para a dúvida: Non sono sicuro che Paolo venga stasera; Dubito che sia vero.",
+					"«Secondo me» e «per me» também dão uma opinião, mas não são verbos e não introduzem «che»: o verbo fica no indicativo, como em português depois de «na minha opinião». Secondo me, questo ristorante è troppo caro. Se se começar com penso che, passa-se ao congiuntivo: Penso che questo ristorante sia troppo caro. Para um acontecimento futuro, o futuro também é padrão depois de penso che e credo che: Credo che domani pioverà é tão correto como Credo che domani piova.",
+					"Quando o sujeito é o mesmo nas duas partes, o italiano prefere «di» + infinitivo: Penso di avere ragione (acho que tenho razão), Credo di aver capito, Mi sembra di conoscerlo. Penso che io abbia ragione é pesado e pouco usado. Mi sembra di + infinitivo funciona quando a pessoa de mi é o sujeito do segundo verbo: mi sembra di sognare (parece-me que estou a sonhar). Repare-se que o português diz «acho que tenho razão», com «que» e indicativo, mesmo com o mesmo sujeito; em italiano isso daria penso che ho ragione, duplamente errado.",
+					"Esta é a armadilha número um para quem fala português: «acho que», «penso que», «creio que» e «parece-me que» levam o indicativo (acho que ele tem razão), e por isso sai penso che ha ragione. Também se ouve isso na conversa informal italiana, mas por escrito, no trabalho e em qualquer exame conta como erro; a lição sobre indicativo ou congiuntivo volta a este ponto. Na negação e na dúvida as duas línguas coincidem: non credo che sia vero, «não acho que seja verdade»; dubito che, «duvido que». O erro inverso também é frequente: depois de aprender a regra, há quem ponha «secondo me» e «sono sicuro che» com o congiuntivo. O que decide é o verbo de opinião, não a ideia de opinião."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-opinion-1",
+						"text": "Penso che Giulia abbia ragione.",
+						"translation": "Acho que a Giulia tem razão.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-2",
+						"text": "Secondo me, questo ristorante è troppo caro.",
+						"translation": "Na minha opinião, este restaurante é demasiado caro.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"essere",
+							"sii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-3",
+						"text": "Mi sembra che il treno sia in ritardo.",
+						"translation": "Parece-me que o comboio está atrasado.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"siano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-4",
+						"text": "Credi che domani piova?",
+						"reading": "/ˈkredi ke doˈmani ˈpjɔva/",
+						"translation": "Achas que amanhã vai chover?",
+						"focus": "piova",
+						"distractors": [
+							"piovi",
+							"piovia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-5",
+						"text": "Non sono sicuro che Paolo venga stasera.",
+						"translation": "Não tenho a certeza de que o Paolo venha hoje à noite.",
+						"focus": "venga",
+						"distractors": [
+							"vienga",
+							"venghi",
+							"vena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-6",
+						"text": "Penso di avere ragione.",
+						"translation": "Acho que tenho razão.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"per",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-7",
+						"text": "Immagino che siate stanchi dopo il viaggio.",
+						"translation": "Imagino que estejam cansados depois da viagem.",
+						"focus": "siate",
+						"distractors": [
+							"sieste",
+							"sate",
+							"siato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-8",
+						"text": "Ho l'impressione che non ci dica la verità.",
+						"translation": "Tenho a impressão de que ele não nos está a dizer a verdade.",
+						"focus": "dica",
+						"distractors": [
+							"dichi",
+							"dicia",
+							"disca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Congiuntivo: desejos, pedidos e sentimentos",
+			"lesson": {
+				"id": "b1-subjunctive-will-emotion",
+				"level": "b1",
+				"title": "Congiuntivo depois de vontade e sentimentos: voglio che, spero che, sono contento che",
+				"summary": "Depois de verbos de querer, esperar, recear e sentir, um segundo sujeito leva che + congiuntivo: voglio che tu venga, sono contenta che tu sia qui. Com o mesmo sujeito usa-se o infinitivo: voglio venire, spero di vederti. Aqui o português funciona quase da mesma maneira.",
+				"pattern": [
+					"voglio, preferisco, spero, ho paura che + congiuntivo: voglio che tu venga",
+					"sono contento, mi dispiace, mi fa piacere, non vedo l'ora che + congiuntivo",
+					"mesmo sujeito: voglio venire, spero di vederti, sono contento di essere qui"
+				],
+				"body": [
+					"Querer e preferir levam che + congiuntivo quando quem quer e quem age são pessoas diferentes, tal como em português (quero que venhas): Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. O mesmo vale para esperar e recear (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) e para os sentimentos sobre o que outra pessoa faz ou o que acontece: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
+					"Quando o sujeito é o mesmo, não há «che» nem congiuntivo, só o infinitivo. Volere, preferire e desiderare levam-no diretamente: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura e os sentimentos levam «di»: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Atenção a sperare: em português diz-se «espero ver-te», sem preposição, mas em italiano o «di» é obrigatório. Voglio che io venga não é italiano, tal como «quero que eu venha» não é português.",
+					"Para pedir ou mandar alguém fazer alguma coisa, o italiano usa normalmente «a» + pessoa + «di» + infinitivo: Ti chiedo di aspettare; Gli ho detto di stare zitto. O português prefere muitas vezes o conjuntivo («peço-te que esperes») ou «para» + infinitivo («disse-lhe para estar calado»); em italiano chiedere che + congiuntivo existe, mas pertence aos pedidos formais: Chiedo che la riunione sia rinviata. Depois de spero che pode usar-se também o futuro para algo claramente futuro, o que o português não faz: Spero che domani farà bel tempo.",
+					"Como a estrutura é a mesma nas duas línguas, quem fala português raramente erra o «che» com congiuntivo. Os erros estão nos pormenores: spero vederti em vez de spero di vederti, decalcado de «espero ver-te»; ti chiedo che aspetti, decalcado de «peço-te que esperes», em vez de ti chiedo di aspettare; e, por influência da conversa italiana descontraída, voglio che vieni com o indicativo, que está errado: Voglio che tu venga."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-will-emotion-1",
+						"text": "Voglio che tu venga con me.",
+						"translation": "Quero que venhas comigo.",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vienga",
+							"venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-2",
+						"text": "Voglio venire con te.",
+						"translation": "Quero ir contigo.",
+						"focus": "venire",
+						"distractors": [
+							"vengo",
+							"venuto",
+							"di venire"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-3",
+						"text": "Spero che vi piaccia la torta.",
+						"reading": "/ˈspɛro ke vi ˈpjatt͡ʃa la ˈtorta/",
+						"translation": "Espero que gostem do bolo.",
+						"focus": "piaccia",
+						"distractors": [
+							"piacia",
+							"piaccie",
+							"piacca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-4",
+						"text": "Sono contenta che tu sia qui.",
+						"translation": "Estou contente por estares aqui.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"essa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-5",
+						"text": "Mi dispiace che tu non possa venire alla festa.",
+						"translation": "Tenho pena de que não possas vir à festa.",
+						"focus": "possa",
+						"distractors": [
+							"potia",
+							"posse",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-6",
+						"text": "Ho paura che il negozio chiuda prima delle sette.",
+						"translation": "Tenho medo de que a loja feche antes das sete.",
+						"focus": "chiuda",
+						"distractors": [
+							"chiudi",
+							"chiudia",
+							"chiusa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-7",
+						"text": "Spero di vederti presto.",
+						"translation": "Espero ver-te em breve.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-8",
+						"text": "I miei genitori preferiscono che io torni a casa prima di mezzanotte.",
+						"translation": "Os meus pais preferem que eu volte para casa antes da meia-noite.",
+						"focus": "torni",
+						"distractors": [
+							"torna",
+							"tornia",
+							"tornare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Congiuntivo depois de expressões impessoais",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Congiuntivo depois de bisogna che, è importante che, è meglio che",
+				"summary": "As expressões impessoais de necessidade, importância, possibilidade e juízo levam che + congiuntivo quando nomeiam um sujeito: bisogna che tu dorma di più. Sem sujeito levam o infinitivo simples: è importante dormire. O italiano não tem infinitivo pessoal.",
+				"pattern": [
+					"bisogna, occorre, è necessario, è importante, è meglio che + congiuntivo",
+					"è possibile, è probabile, può darsi, è un peccato, è strano, basta che + congiuntivo",
+					"sem sujeito: è importante dormire (sem di) / certeza: è vero che + indicativo"
+				],
+				"body": [
+					"Muitas frases começam com uma expressão impessoal: bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi (pode ser, talvez), è un peccato (é pena), è strano, è normale, basta (desde que). Quando se aplicam a uma pessoa concreta, segue-se che + congiuntivo, como em português (é preciso que durmas): Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima.",
+					"Quando a frase é geral e não nomeia ninguém, usa-se o infinitivo, e com estas expressões não há preposição antes dele, tal como em português (é importante dormir bem): È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto. È importante di dormire é erro. Com è + adjetivo também se pode indicar a pessoa com um pronome indireto e manter o infinitivo (Mi è impossibile venire, é-me impossível vir), mas che + congiuntivo é a escolha corrente.",
+					"As expressões de certeza funcionam ao contrário e levam o indicativo, porque apresentam um facto: è vero che, è chiaro che, è evidente che, è certo che. È vero che Marco si è trasferito a Milano. Quando são negadas ou postas em dúvida, passam ao congiuntivo: Non è vero che sia partito. Neste ponto o português funciona da mesma maneira («é verdade que partiu», «não é verdade que tenha partido»), e pode confiar-se no instinto. A lição sobre indicativo ou congiuntivo tem mais pares destes.",
+					"A grande tentação de quem fala português é o infinitivo pessoal: «é importante dormires», «é melhor partirem cedo». O italiano não tem infinitivo flexionado; quando há um sujeito, diz È importante che tu dorma, È meglio che partiate presto. Também não se pode ficar no indicativo depois de è importante che: è importante che dormi está errado. Bisogna che merece atenção: significa «é preciso que» e leva o congiuntivo mesmo na fala rápida, onde o indicativo soa claramente errado aos italianos."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Bisogna che tu dorma di più.",
+						"translation": "Precisas de dormir mais.",
+						"focus": "dorma",
+						"distractors": [
+							"dormi",
+							"dormisca",
+							"dormia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "È importante dormire bene prima di un esame.",
+						"translation": "É importante dormir bem antes de um exame.",
+						"focus": "dormire",
+						"distractors": [
+							"di dormire",
+							"che dormire",
+							"dormendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "È meglio che partiate presto, c'è traffico.",
+						"translation": "É melhor partirem cedo, há trânsito.",
+						"focus": "partiate",
+						"distractors": [
+							"partite",
+							"partiste",
+							"partiscate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "È possibile che stasera nevichi.",
+						"reading": "/ɛ posˈsibile ke staˈsera ˈneviki/",
+						"translation": "É possível que neve esta noite.",
+						"focus": "nevichi",
+						"distractors": [
+							"nevica",
+							"nevicchi",
+							"neva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Basta che tu mi avvisi prima.",
+						"translation": "Desde que me avises antes.",
+						"focus": "avvisi",
+						"distractors": [
+							"avvisa",
+							"avvisassi",
+							"avvischi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "È vero che Marco si è trasferito a Milano.",
+						"translation": "É verdade que o Marco se mudou para Milão.",
+						"focus": "si è trasferito",
+						"distractors": [
+							"si sia trasferito",
+							"si fosse trasferito",
+							"si ha trasferito"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Può darsi che abbia ragione tu.",
+						"translation": "Se calhar tens tu razão.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "È un peccato che non restiate a cena.",
+						"translation": "É pena não ficarem para jantar.",
+						"focus": "restiate",
+						"distractors": [
+							"restate",
+							"restiete",
+							"restaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Congiuntivo depois de conjunções",
+			"lesson": {
+				"id": "b1-subjunctive-conjunctions",
+				"level": "b1",
+				"title": "Congiuntivo depois de conjunções: benché, affinché, prima che, senza che, a patto che",
+				"summary": "Um grupo de conjunções leva sempre o congiuntivo: benché e sebbene (embora), affinché (para que), prima che, senza che, a patto che e purché (desde que), a meno che (a menos que). Anche se leva o indicativo, ao contrário de «mesmo que».",
+				"pattern": [
+					"benché, sebbene, nonostante + congiuntivo / anche se + indicativo",
+					"affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
+					"mesmo sujeito: prima di partire, senza dire niente (infinitivo)"
+				],
+				"body": [
+					"Algumas conjunções trazem consigo o congiuntivo, seja qual for o verbo principal. Aqui quem fala português está em casa, porque «embora», «para que», «antes que», «sem que», «desde que» e «a menos que» também levam o conjuntivo. Concessão: benché, sebbene, nonostante (embora, apesar de): Benché sia stanca, stasera esco con le amiche. Finalidade: affinché, e perché quando significa «para que»: Te lo ripeto affinché tu lo capisca bene. Anterioridade: prima che: Torniamo a casa prima che cominci a piovere. Ausência: senza che: Esco di casa senza che i miei genitori se ne accorgano. Condição: a patto che, a condizione che, purché (desde que, contanto que): Ti presto la macchina a patto che tu me la riporti stasera. E a meno che (a menos que), geralmente com um «non» a mais que não nega: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+					"Anche se (mesmo que, ainda que, embora) é a alternativa corrente a benché e leva o indicativo: Anche se piove, andiamo al mare. Aqui o português engana: «mesmo que» leva o conjuntivo (mesmo que chova), e por isso sai anche se piova, que está errado. Confundir os dois é o erro clássico: «benché è» e «anche se sia» estão ambos errados. Perché são duas palavras numa: com o indicativo significa «porque» (Resto a casa perché sono stanco), com o congiuntivo «para que» (Parlo piano perché il bambino dorma). «Dopo che» e «quando» levam o indicativo, também quando o português usaria o futuro do conjuntivo (quando chegares).",
+					"Prima che e senza che precisam de dois sujeitos diferentes. Quando o sujeito é o mesmo, usa-se prima di e senza + infinitivo: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta só funciona se outra pessoa faz a ação principal: Ti chiamo prima che tu parta. O português resolve muitos destes casos com o infinitivo pessoal (antes de partires, sem os meus pais darem por isso); o italiano não o tem, e o infinitivo simples só serve com o mesmo sujeito. Com sujeitos diferentes, prima che ou senza che + congiuntivo.",
+					"Convém aprender cada conjunção junto com um verbo, prima che cominci, a patto che tu riporti. Outro deslize frequente é prima che partire em vez de prima di partire. Uma boa maneira de memorizar: estas conjunções falam de algo que ainda não é real, que é desejado ou que acontece apesar dos factos. E não se deve confundir a meno che non ci sia com uma negação: significa «a menos que haja», e o «non» não muda o sentido."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-conjunctions-1",
+						"text": "Benché sia stanca, stasera esco con le amiche.",
+						"translation": "Embora esteja cansada, hoje à noite saio com as minhas amigas.",
+						"focus": "sia",
+						"distractors": [
+							"sono",
+							"sii",
+							"essere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-2",
+						"text": "Anche se piove, andiamo al mare.",
+						"translation": "Mesmo que chova, vamos à praia.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovi",
+							"piovere"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-3",
+						"text": "Te lo ripeto affinché tu lo capisca bene.",
+						"translation": "Repito-to para que o percebas bem.",
+						"focus": "capisca",
+						"distractors": [
+							"capisci",
+							"capia",
+							"capiscia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-4",
+						"text": "Torniamo a casa prima che cominci a piovere.",
+						"reading": "/torˈnjamo a ˈkasa ˈprima ke koˈmint͡ʃi a ˈpjɔvere/",
+						"translation": "Vamos para casa antes que comece a chover.",
+						"focus": "cominci",
+						"distractors": [
+							"comincia",
+							"cominca",
+							"cominciasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-5",
+						"text": "Prima di partire, spegni la luce.",
+						"translation": "Antes de saíres, apaga a luz.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"per"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-6",
+						"text": "Esco di casa senza che i miei genitori se ne accorgano.",
+						"translation": "Saio de casa sem que os meus pais deem por isso.",
+						"focus": "accorgano",
+						"distractors": [
+							"accorgono",
+							"accorgino",
+							"accorghino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-7",
+						"text": "Ti presto la macchina a patto che tu me la riporti stasera.",
+						"translation": "Empresto-te o carro desde que mo devolvas hoje à noite.",
+						"focus": "riporti",
+						"distractors": [
+							"riporta",
+							"riportassi",
+							"riportare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-8",
+						"text": "Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+						"translation": "Amanhã vou, a não ser que haja uma greve dos comboios.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"essere",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Congiuntivo passato",
+			"lesson": {
+				"id": "b1-subjunctive-passato",
+				"level": "b1",
+				"title": "Congiuntivo passato: penso che sia partito",
+				"summary": "O congiuntivo passato (abbia fatto, sia partito) é o congiuntivo de algo que já aconteceu: penso che sia partito ieri, sono contenta che tu sia venuto. Corresponde ao pretérito perfeito do conjuntivo (tenha feito). Com o mesmo sujeito: penso di aver sbagliato.",
+				"pattern": [
+					"congiuntivo de avere ou essere + particípio: abbia capito, sia partita, siano entrati",
+					"anterior: penso che sia partito ieri / simultâneo ou posterior: penso che parta domani",
+					"mesmo sujeito: penso di aver sbagliato, sono contento di essere venuto"
+				],
+				"body": [
+					"O congiuntivo passato constrói-se como o passato prossimo, com o auxiliar no congiuntivo presente: abbia, abbia, abbia, abbiamo, abbiate, abbiano + capito; sia, sia, sia, siamo, siate, siano + partito. A escolha do auxiliar e a concordância são as do passato prossimo: sia partita, siano entrati, abbiamo visto. A estrutura é a do português «tenha partido», mas, ao contrário do português, que usa sempre «ter», o italiano escolhe entre avere e essere.",
+					"Usa-se depois dos mesmos desencadeadores do congiuntivo presente, quando o verbo principal está no presente e o acontecimento da oração com «che» é anterior. Compare-se Penso che Anna arrivi domani (posterior) com Penso che Luca sia partito ieri sera (anterior). O mesmo com sentimentos e dúvidas: Sono contenta che tu sia venuto; Mi dispiace che non abbiate potuto venire; Non credo che abbiano capito la domanda; Sembra che i ladri siano entrati dalla finestra. Nos sentimentos e na dúvida o português também usa o conjuntivo (não acho que tenham percebido), e aí pode confiar-se no instinto.",
+					"Aparece também depois de um superlativo ou de il primo, l'unico, que no italiano cuidado levam o congiuntivo: È il film più bello che io abbia mai visto; Sei l'unica persona che mi abbia capito. Em português diz-se normalmente «o filme mais bonito que já vi», com o indicativo. Com o mesmo sujeito nas duas partes, usa-se «di» + infinitivo passado, aver ou essere + particípio: Penso di aver sbagliato strada; Sono contento di essere venuto; Mi sembra di averlo già visto. Aver perde muitas vezes o «e» final antes de um particípio.",
+					"Quem fala português pensa «acho que partiu» e diz penso che è partito; a oração com «che» precisa de sia partito. O tempo escolhe-se pela cronologia: se o acontecimento é anterior ao momento em que se pensa, o passato; se é simultâneo ou posterior, o presente. Formas populares como che abbino capito estão erradas no italiano padrão: a forma de loro é abbiano. O congiuntivo depois de um verbo principal no passado, pensavo che fosse partito, é o passo seguinte, com o congiuntivo imperfetto e trapassato."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-passato-1",
+						"text": "Penso che Luca sia partito ieri sera.",
+						"translation": "Acho que o Luca partiu ontem à noite.",
+						"focus": "sia partito",
+						"distractors": [
+							"abbia partito",
+							"sia partire",
+							"parta stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-2",
+						"text": "Sono contenta che tu sia venuto.",
+						"translation": "Estou contente por teres vindo.",
+						"focus": "sia venuto",
+						"distractors": [
+							"abbia venuto",
+							"sia venire",
+							"sii venuto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-3",
+						"text": "È il film più bello che io abbia mai visto.",
+						"reading": "/ɛ il ˈfilm ˈpju ˈbɛllo ke ˈio ˈabbja ˈmai ˈvisto/",
+						"translation": "É o filme mais bonito que já vi.",
+						"focus": "abbia",
+						"distractors": [
+							"sia",
+							"abbi",
+							"abbiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-4",
+						"text": "Penso che Anna arrivi domani.",
+						"translation": "Acho que a Anna chega amanhã.",
+						"focus": "arrivi",
+						"distractors": [
+							"sia arrivata",
+							"abbia arrivato",
+							"arrivasse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-5",
+						"text": "Non credo che abbiano capito la domanda.",
+						"translation": "Não acho que tenham percebido a pergunta.",
+						"focus": "abbiano capito",
+						"distractors": [
+							"siano capiti",
+							"abbiano capita",
+							"abbino capito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-6",
+						"text": "Mi dispiace che non abbiate potuto venire.",
+						"translation": "Tenho pena de que não tenham podido vir.",
+						"focus": "abbiate",
+						"distractors": [
+							"abbiete",
+							"avate",
+							"abbiati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-7",
+						"text": "Penso di aver sbagliato strada.",
+						"translation": "Acho que me enganei no caminho.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-8",
+						"text": "Sembra che i ladri siano entrati dalla finestra.",
+						"translation": "Parece que os ladrões entraram pela janela.",
+						"focus": "siano entrati",
+						"distractors": [
+							"abbiano entrato",
+							"siano entrato",
+							"siano entrare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indicativo ou congiuntivo? (so che, è vero che; uso falado)",
+			"lesson": {
+				"id": "b1-indicative-or-subjunctive",
+				"level": "b1",
+				"title": "Indicativo ou congiuntivo? So che hai ragione, penso che tu abbia ragione",
+				"summary": "Os factos e a certeza levam o indicativo (so che, sono sicuro che, è vero che, siccome); as opiniões, dúvidas, desejos e sentimentos levam o congiuntivo. Na conversa descontraída ouve-se muitas vezes o indicativo depois de penso che, mas o italiano padrão não o aceita.",
+				"pattern": [
+					"certeza + indicativo: so che hai ragione, sono sicura che farà bel tempo",
+					"opinião ou dúvida + congiuntivo: penso che tu abbia ragione, non è vero che sia così",
+					"non so se + indicativo ou congiuntivo: non so se è / sia arrivata"
+				],
+				"body": [
+					"A escolha depende de como se apresenta o conteúdo: como facto, ou como algo incerto, desejado ou sentido. Os verbos e expressões de conhecimento e certeza levam o indicativo, tal como em português (sei que, tenho a certeza de que, é verdade que): so che, sono sicuro che, è vero che, è chiaro che, vedo che, ho saputo che, ho sentito che. So che hai ragione, mas Penso che tu abbia ragione. Sono sicura che domani farà bel tempo; È chiaro che non vuole parlarne; Ho saputo che vi siete sposati! As conjunções de causa e de tempo também levam o indicativo: siccome (como, visto que), perché (porque), quando, dopo che: Siccome è tardi, ti accompagno a casa.",
+					"A negação e a dúvida transformam a certeza em incerteza, e segue-se o congiuntivo, como em português: Non è vero che gli italiani mangino pasta tutti i giorni; Non sono sicuro che sia così. As interrogativas indiretas com «se», «dove» ou «come» admitem os dois modos: Non so se Marta è già arrivata é italiano corrente, Non so se Marta sia già arrivata é mais cuidado; em português usa-se aqui só o indicativo (não sei se a Marta já chegou). Dire leva o indicativo quando relata um facto (Dice che è stanco) e o congiuntivo ou «di» + infinitivo quando dá uma ordem (Digli di aspettare, diz-lhe para esperar).",
+					"Na conversa descontraída, em toda a Itália, ouve-se o indicativo depois dos verbos de opinião: penso che è giusto, credo che ha ragione. Muitos italianos fazem-no sem dar por isso, mas é considerado desleixado: por escrito, num exame, numa entrevista de emprego ou num e-mail formal deve usar-se o congiuntivo. Depois de volere che, bisogna che, benché e prima che, o indicativo é um erro claro mesmo a falar. E o congiuntivo nunca é uma maneira de soar educado: depois de so che ou siccome é simplesmente um erro.",
+					"Os alunos de todas as línguas corrigem em excesso quando descobrem o congiuntivo: so che abbia ragione, secondo me sia vero, anche se piova. A pergunta a fazer é simples: quem fala está a afirmar um facto, ou a dar uma opinião, uma dúvida, um desejo ou um sentimento? Para quem fala português há uma regra prática: onde o português usa o conjuntivo, o italiano em geral também o usa, e acrescenta os verbos de opinião (penso, credo, mi sembra), os superlativos na língua cuidada e, à escolha, as interrogativas indiretas. As exceções vão no sentido contrário: o futuro do conjuntivo (quando chegares, se puderes) corresponde em italiano ao indicativo (quando arriverai, se puoi); «talvez» + conjuntivo corresponde a forse + indicativo (forse ha ragione); e «mesmo que» corresponde a anche se + indicativo."
+				],
+				"examples": [
+					{
+						"id": "b1-indicative-or-subjunctive-1",
+						"text": "So che hai ragione.",
+						"translation": "Sei que tens razão.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"abbi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-2",
+						"text": "Penso che tu abbia ragione.",
+						"translation": "Acho que tens razão.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"avia"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-3",
+						"text": "Sono sicura che domani farà bel tempo.",
+						"translation": "Tenho a certeza de que amanhã vai estar bom tempo.",
+						"focus": "farà",
+						"distractors": [
+							"farei",
+							"facesse",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-4",
+						"text": "Non è vero che gli italiani mangino pasta tutti i giorni.",
+						"translation": "Não é verdade que os italianos comam massa todos os dias.",
+						"focus": "mangino",
+						"distractors": [
+							"mangiono",
+							"mangiino",
+							"mangiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-5",
+						"text": "È chiaro che non vuole parlarne.",
+						"translation": "É claro que ele não quer falar disso.",
+						"focus": "vuole",
+						"distractors": [
+							"voglia",
+							"volesse",
+							"vuoli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-6",
+						"text": "Non so se Marta sia già arrivata.",
+						"translation": "Não sei se a Marta já chegou.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"abbia",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-7",
+						"text": "Siccome è tardi, ti accompagno a casa.",
+						"reading": "/sikˈkome ɛ ˈtardi ti akkomˈpaɲɲo a ˈkasa/",
+						"translation": "Como é tarde, acompanho-te a casa.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"fosse",
+							"essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-8",
+						"text": "Ho saputo che vi siete sposati!",
+						"translation": "Soube que se casaram!",
+						"focus": "siete",
+						"distractors": [
+							"siate",
+							"foste",
+							"abbiate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Relativos: il quale, chi, quello che, ciò che",
+			"lesson": {
+				"id": "b1-relative-extended",
+				"level": "b1",
+				"title": "Relativos: il quale, chi, quello che e ciò che",
+				"summary": "Il quale (la quale, i quali, le quali) substitui che e cui no estilo cuidado e depois de preposições, como o português «o qual». Chi significa «quem», aquele que, e leva o verbo no singular. Quello che e ciò che significam «o que», «aquilo que».",
+				"pattern": [
+					"il quale, la quale, i quali, le quali: la ditta per la quale lavoro",
+					"chi + verbo no singular = quem, aqueles que: chi trova un amico trova un tesoro",
+					"quello che, ciò che, tutto quello che = o que, aquilo que, tudo o que"
+				],
+				"body": [
+					"Il quale é um relativo que mostra o género e o número, com o artigo à frente: il quale, la quale, i quali, le quali. Funciona como o português «o qual», «a qual», «os quais», «as quais», incluindo a contração do artigo com a preposição: depois de preposição substitui cui, e o artigo junta-se a «di», «a», «da», «in» e «su» (del quale, como «do qual»; alla quale, como «à qual»): la ditta per la quale lavoro (per cui lavoro), i ragazzi con i quali vai in vacanza, il libro del quale ti ho parlato. Cuidado: cui depois de preposição não corresponde a «cujo» (esse sentido só existe com artigo: la cui figlia, «cuja filha»); per cui lavoro é «para a qual trabalho». Como sujeito pode substituir che, sobretudo por escrito, e é útil quando che seria ambíguo: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale deixa claro que é a irmã quem vive em Londres. Na fala do dia a dia che e cui são mais naturais.",
+					"Chi significa a pessoa que, qualquer pessoa que, «quem». Contém o seu próprio antecedente, por isso não há nenhum nome antes dele, e o verbo fica sempre no singular, mesmo quando se refere a muitas pessoas, exatamente como «quem» em português: Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire. Não se deve confundi-lo com o interrogativo: Chi è? pergunta quem é; aqui chi liga dois verbos.",
+					"Para «o que», no sentido de «a coisa que», usa-se quello che, ou ciò che por escrito: Non ho capito quello che hai detto; Ciò che conta è la salute. Com tutto: tutto quello che, tutto ciò che: Puoi prendere tutto quello che vuoi. Nas interrogativas indiretas também servem che cosa e cosa (non so cosa vuoi), mas como sujeito ou complemento de uma frase só são possíveis quello che e ciò che: Quello che mi piace è il mare.",
+					"O português usa «o que» tanto como relativo como em perguntas, e quem fala português tende a dizer che hai detto ou tutto che vuoi; o italiano precisa de quello che e de tutto quello che. Também não serve il che: existe, mas só retoma uma oração inteira (è arrivato tardi, il che mi ha sorpreso, o que me surpreendeu). Em suma, «o que precisas» é quello che ti serve. Com chi, o singular é natural para quem fala português, tal como em «quem quer»: chi vuole, nunca chi vogliono. Il quale deve usar-se com moderação na fala: soa formal, quase burocrático, quando che bastaria, tal como «o qual» em português."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-extended-1",
+						"text": "Chi trova un amico trova un tesoro.",
+						"translation": "Quem encontra um amigo encontra um tesouro.",
+						"focus": "Chi",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Il quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-2",
+						"text": "Ciò che conta è la salute.",
+						"reading": "/ˈt͡ʃɔ ke ˈkonta ɛ la saˈlute/",
+						"translation": "O que importa é a saúde.",
+						"focus": "Ciò",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-3",
+						"text": "Non ho capito quello che hai detto.",
+						"translation": "Não percebi o que disseste.",
+						"focus": "quello",
+						"distractors": [
+							"quale",
+							"cui",
+							"chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-4",
+						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
+						"translation": "A irmã do Marco, a qual vive em Londres, vem visitar-nos no Natal.",
+						"focus": "la quale",
+						"distractors": [
+							"le quali",
+							"cui",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-5",
+						"text": "Questa è la ditta per la quale lavoro da dieci anni.",
+						"translation": "Esta é a empresa para a qual trabalho há dez anos.",
+						"focus": "la quale",
+						"distractors": [
+							"che",
+							"il quale",
+							"chi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-6",
+						"text": "Chi vuole venire in gita deve iscriversi entro venerdì.",
+						"translation": "Quem quiser ir à excursão tem de se inscrever até sexta-feira.",
+						"focus": "vuole",
+						"distractors": [
+							"vogliono",
+							"volete",
+							"vuoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-7",
+						"text": "Puoi prendere tutto quello che vuoi.",
+						"translation": "Podes levar tudo o que quiseres.",
+						"focus": "quello",
+						"distractors": [
+							"che",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-8",
+						"text": "Ho conosciuto i ragazzi con i quali vai in vacanza.",
+						"translation": "Conheci os rapazes com quem vais de férias.",
+						"focus": "i quali",
+						"distractors": [
+							"le quali",
+							"il quale",
+							"che"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Ne e ci no passato prossimo; andarsene, farcela, metterci, volerci",
+			"lesson": {
+				"id": "b1-ne-ci-advanced",
+				"level": "b1",
+				"title": "Ne e ci nos tempos compostos, e andarsene, farcela, metterci, volerci",
+				"summary": "Com ne, o particípio concorda com aquilo que ne substitui: ne ho fatte cento. «Ci» vai antes do auxiliar: ci sono stato. Quatro verbos do dia a dia contêm estes pronomes: me ne vado, ce l'ho fatta, ci metto un'ora, ci vuole un'ora.",
+				"pattern": [
+					"ne + particípio que concorda: ne ho fatte cento / ci sono stato due volte",
+					"andarsene: me ne vado, se n'è andato / farcela: ce la faccio, ce l'ho fatta",
+					"metterci (pessoa): ci metto mezz'ora / volerci (coisa): ci vuole un'ora, ci vogliono due ore"
+				],
+				"body": [
+					"No passato prossimo, ne e ci vão antes do auxiliar, como os outros pronomes. O português não tem pronomes equivalentes, por isso é preciso habituar-se a eles. Quando ne representa uma quantidade, o particípio concorda com o nome que substitui: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Também se ouve ne ho fatto, mas a concordância é a forma cuidada. Ci, referido a um lugar, não altera o particípio além da concordância habitual com essere: Sei mai stato a Napoli? Sì, ci sono stato due volte (já lá fui duas vezes).",
+					"Andarsene significa ir-se embora, e é fácil de lembrar porque o português também junta um pronome (vou-me embora): me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. O pronome reflexo passa a «me», «te», «se», «ce», «ve» antes de «ne». No passato prossimo leva essere: me ne sono andata, se n'è andato senza salutare. Farcela significa conseguir, dar conta do recado, e mantém o «la»: ce la faccio, ce la fai; no passado o particípio concorda com esse «la», ce l'ho fatta, nunca ce l'ho fatto.",
+					"Metterci e volerci traduzem-se ambos por «demorar» ou «levar» (tempo), e os próprios italianos distinguem-nos pelo sujeito. Metterci tem como sujeito uma pessoa (ou um veículo: il treno ci mette tre ore) e concorda com ela: Ci metto mezz'ora per andare al lavoro (demoro meia hora); Quanto ci mettete? Volerci tem como sujeito o tempo ou a coisa necessária, e por isso fica no singular ou no plural conforme ela, como o português «é precisa uma hora», «são precisas três horas»: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. No passado volerci leva essere e concorda: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Quem fala português tende a traduzir «demoro meia hora» com volerci e diz mi ci vuole mezz'ora, que existe, mas a resposta corrente é ci metto mezz'ora; depois esquece o plural, ci vuole tre ore, o que os italianos notam logo. E deixa cair os pequenos pronomes, porque em português não há nada nesse lugar: vado é «vou», me ne vado é «vou-me embora»; faccio é «faço», ce la faccio é «consigo»."
+				],
+				"examples": [
+					{
+						"id": "b1-ne-ci-advanced-1",
+						"text": "Quante foto hai fatto? Ne ho fatte più di cento.",
+						"translation": "Quantas fotografias tiraste? Tirei mais de cem.",
+						"focus": "fatte",
+						"distractors": [
+							"fatta",
+							"fatti",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-2",
+						"text": "Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+						"translation": "Já foste a Nápoles? Sim, já lá fui duas vezes.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"si",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-3",
+						"text": "È tardi, me ne vado.",
+						"reading": "/ɛ ˈtardi me ne ˈvado/",
+						"translation": "É tarde, vou-me embora.",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"me ne va",
+							"ne me vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-4",
+						"text": "Ieri sera Luca se n'è andato senza salutare.",
+						"translation": "Ontem à noite o Luca foi-se embora sem se despedir.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"se n'ha andato",
+							"si ne è andato",
+							"se ne andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-5",
+						"text": "Ce l'ho fatta: ho passato l'esame!",
+						"translation": "Consegui: passei no exame!",
+						"focus": "Ce l'ho fatta",
+						"distractors": [
+							"Ce l'ho fatto",
+							"Ci l'ho fatta",
+							"La ce ho fatta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-6",
+						"text": "Quanto ci metti per andare al lavoro? Ci metto mezz'ora.",
+						"translation": "Quanto tempo demoras a chegar ao trabalho? Demoro meia hora.",
+						"focus": "metto",
+						"distractors": [
+							"voglio",
+							"vuoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-7",
+						"text": "Per fare il ragù ci vogliono almeno tre ore.",
+						"translation": "Para fazer o ragù são precisas pelo menos três horas.",
+						"focus": "vogliono",
+						"distractors": [
+							"vuole",
+							"voglio",
+							"vogliamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-8",
+						"text": "Ci sono voluti due anni per finire la casa.",
+						"translation": "Foram precisos dois anos para acabar a casa.",
+						"focus": "voluti",
+						"distractors": [
+							"voluto",
+							"volute",
+							"voluta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

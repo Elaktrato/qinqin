@@ -1,0 +1,1572 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Il verbo be: I am, you are, she is",
+      "lesson": {
+        "id": "a1-be",
+        "level": "a1",
+        "title": "Il verbo be: I am, you are, she is",
+        "summary": "Be (essere) al presente ha tre forme: am, are, is. Nel parlato si contraggono quasi sempre (I'm, you're, she's). La negazione si fa con not, la domanda invertendo l’ordine (Are you tired?). L’età, la fame, il freddo e l’avere ragione si dicono con be.",
+        "pattern": [
+          "I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+          "Negazione: I'm not, you aren't, she isn't; domanda: Are you tired? Is she at home?",
+          "Risposta breve affermativa senza contrazione: Yes, I am. (non Yes, I'm.)"
+        ],
+        "body": [
+          "Be (essere) è il verbo più importante dell’inglese e, come essere in italiano, è irregolare. Al presente ha solo tre forme: I am (io sono), he is, she is, it is (lui è, lei è, e it per una cosa o un animale) e are per tutte le altre persone: you are (tu sei, voi siete, Lei è), we are (noi siamo), they are (loro sono). A differenza dell’italiano, il pronome soggetto non si può omettere: «sono stanco» è I'm tired, mai Am tired. Nel parlato e nei testi informali le forme si contraggono quasi sempre: I'm, you're, he's, she's, it's, we're, they're. L’apostrofo sta al posto della lettera che manca. Per questo I am tired suona enfatico o formale; nella vita di tutti i giorni dici I'm tired. Attenzione all’ortografia: they're (loro sono) si pronuncia come their (il loro, la loro) e there (là), ma è un’altra cosa.",
+          "La negazione si forma con not (non) subito dopo be: I'm not hungry (non ho fame). Con is e are esistono anche le forme brevi isn't e aren't: She isn't at home (non è a casa), We aren't ready (non siamo pronti). Con I am una forma così non c’è: dici sempre I'm not. Per fare una domanda inverti verbo e soggetto: You are tired diventa Are you tired? (Sei stanco?), She is a teacher diventa Is she a teacher? (È insegnante?). In italiano basta l’intonazione, in inglese invece cambia l’ordine. Nelle domande e nelle negazioni be non vuole l’ausiliare do: Do you be tired? è sbagliato. Do compare solo negli ordini: Don't be late! (Non fare tardi!)",
+          "A una domanda sì o no in inglese si risponde spesso con una risposta breve che ripete il verbo: Are you tired? Yes, I am. (Sì.) oppure No, I'm not. (No.) Is it cold? Yes, it is. Nella risposta breve affermativa be non si contrae, perché sta alla fine della frase ed è accentato: Yes, I am, non Yes, I'm; Yes, she is, non Yes, she's. Nella risposta negativa invece le forme brevi sono normali: No, she isn't. Rispondere solo Yes o No suona spesso brusco, quasi scortese, anche se in italiano un semplice «sì» va benissimo.",
+          "Diverse cose che l’italiano dice con avere, l’inglese le dice con be. L’età: I'm thirty (ho trent’anni) oppure I'm thirty years old, ma mai I have thirty years. La fame e la sete: I'm hungry (ho fame), I'm thirsty (ho sete). Il freddo e il caldo: I'm cold (ho freddo), I'm hot (ho caldo); I have cold è sbagliato. Avere ragione: You're right (hai ragione), You're wrong (hai torto, ti sbagli); You have right non esiste. Anche I'm afraid (ho paura) fa parte di questo gruppo. Impara queste espressioni come frasi fatte con be."
+        ],
+        "examples": [
+          {
+            "id": "a1-be-1",
+            "text": "My daughter is six.",
+            "translation": "Mia figlia ha sei anni.",
+            "focus": "is",
+            "distractors": [
+              "has",
+              "are",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-2",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "«Sei stanco?» – «Sì.»",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "I are",
+              "I is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-3",
+            "text": "We aren't hungry, thanks.",
+            "translation": "Non abbiamo fame, grazie.",
+            "focus": "aren't",
+            "distractors": [
+              "isn't",
+              "don't",
+              "not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-4",
+            "text": "I'm cold. Can you close the window?",
+            "translation": "Ho freddo. Puoi chiudere la finestra?",
+            "focus": "I'm",
+            "distractors": [
+              "I have",
+              "I've",
+              "Me is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-5",
+            "text": "She isn't at home. She's at work.",
+            "translation": "Non è a casa. È al lavoro.",
+            "focus": "isn't",
+            "distractors": [
+              "not",
+              "doesn't",
+              "aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-6",
+            "text": "Is your sister a teacher?",
+            "translation": "Tua sorella è insegnante?",
+            "focus": "Is",
+            "distractors": [
+              "Does",
+              "Are",
+              "Am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-7",
+            "text": "You're right, the shop is closed on Sundays.",
+            "translation": "Hai ragione, la domenica il negozio è chiuso.",
+            "focus": "You're right",
+            "distractors": [
+              "You have right",
+              "You've right",
+              "Your right"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-8",
+            "text": "They're from Manchester.",
+            "translation": "Loro sono di Manchester.",
+            "focus": "They're",
+            "distractors": [
+              "Their",
+              "They",
+              "There"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Pronomi personali: I e me, she e her",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "Pronomi personali: I e me, she e her",
+        "summary": "L’inglese ha pronomi soggetto (I, you, he, she, it, we, they) e pronomi complemento (me, you, him, her, it, us, them). Tranne negli ordini (Sit down!), il soggetto c’è sempre, anche in It's raining. You vale per tu, voi e Lei, it si usa per cose e animali, e I si scrive sempre maiuscolo.",
+        "pattern": [
+          "Soggetto: I, you, he, she, it, we, they",
+          "Complemento: me, you, him, her, it, us, them (She likes him. Can you help me?)",
+          "Cose e animali: it (Where's my key? I can't find it.)"
+        ],
+        "body": [
+          "Chi compie l’azione è il soggetto e sta prima del verbo: I (io), you (tu, voi, Lei), he (lui), she (lei), it (per una cosa o un animale), we (noi), they (loro, anche per le cose). Se la persona è complemento (di solito dopo il verbo) o viene dopo una preposizione come with (con) o for (per), usi la forma complemento: me (mi, me), you (ti, te, vi, voi), him (lo, gli, lui), her (la, le, lei), it (lo, la), us (ci, noi), them (li, le, gli, loro). L’inglese non distingue tra complemento oggetto e complemento di termine: She knows him (lo conosce) e She gives him a book (gli dà un libro) hanno lo stesso him. E il pronome va dopo il verbo, non prima come in italiano: Can you help me? (Mi puoi aiutare?), mai Can you me help? I (io) si scrive sempre con la maiuscola, anche a metà frase: Can I sit here? (Posso sedermi qui?).",
+          "Una frase inglese ha sempre bisogno di un soggetto; solo gli ordini come Sit down! (Siediti!) ne fanno a meno. In italiano la desinenza del verbo dice già chi è il soggetto, quindi dici semplicemente «sono stanco» o «piove». In inglese la forma del verbo non dice quasi niente sulla persona, perciò Am tired o Is raining sono sbagliati. Con il tempo atmosferico e in espressioni come «è tardi», dove l’italiano non ha soggetto, l’inglese mette un it vuoto: It's raining (piove, sta piovendo), It's late (è tardi), It's cold (fa freddo). Questo it non significa niente, ma ci deve essere: dimenticarlo è uno degli errori più tipici di chi parla italiano.",
+          "You è l’unico modo per rivolgersi a qualcuno in inglese: vale per tu, voi e Lei insieme. La cortesia o la confidenza non si esprimono con il pronome, ma con parole come please (per favore), Mr (signor) o chiamando la persona per nome: Children, are you ready? (Bambini, siete pronti?) e Are you Mrs Brown? (Lei è la signora Brown?) hanno lo stesso you. Anche il verbo è uguale: you are, che sia una persona o che siano venti. Una forma speciale per dare del Lei non esiste.",
+          "In italiano ogni nome ha un genere, e il pronome cambia di conseguenza: la chiave è femminile (la trovo), il libro maschile (lo trovo). In inglese le cose sono sempre it: Where's my key? I can't find it. (Dov’è la mia chiave? Non la trovo.) Per un gruppo di cose o di persone si usano they e them. He (lui) e she (lei) sono per le persone; per gli animali si usa it, tranne quando parli del tuo animale domestico, che spesso chiami he o she. Quando lo o la in italiano si riferiscono a una cosa, in inglese non dici mai him o her, ma it."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Can you help me, please?",
+            "translation": "Mi puoi aiutare, per favore?",
+            "focus": "me",
+            "distractors": [
+              "I",
+              "my",
+              "mine"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "It's raining again.",
+            "translation": "Piove di nuovo.",
+            "focus": "It's",
+            "distractors": [
+              "Is",
+              "There's"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Where's my key? I can't find it.",
+            "translation": "Dov’è la mia chiave? Non la trovo.",
+            "focus": "it",
+            "distractors": [
+              "him",
+              "he",
+              "them"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "This is my sister. She works in a hospital.",
+            "translation": "Questa è mia sorella. Lavora in un ospedale.",
+            "focus": "She",
+            "distractors": [
+              "Her",
+              "It",
+              "He"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Our neighbours are nice. We often see them in the garden.",
+            "translation": "I nostri vicini sono simpatici. Li vediamo spesso in giardino.",
+            "focus": "them",
+            "distractors": [
+              "they",
+              "their",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Can I sit here?",
+            "translation": "Posso sedermi qui?",
+            "focus": "I",
+            "distractors": [
+              "i",
+              "me",
+              "my"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Children, are you ready?",
+            "translation": "Bambini, siete pronti?",
+            "focus": "you",
+            "distractors": [
+              "your",
+              "you're",
+              "yours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "I like Anna, but I don't know her very well.",
+            "translation": "Anna mi piace, ma non la conosco molto bene.",
+            "focus": "her",
+            "distractors": [
+              "she",
+              "hers"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "I",
+          "me",
+          "you",
+          "he",
+          "him",
+          "she",
+          "her",
+          "it",
+          "we",
+          "us",
+          "they",
+          "them"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "a e an",
+      "lesson": {
+        "id": "a1-a-an",
+        "level": "a1",
+        "title": "L’articolo indeterminativo: a e an",
+        "summary": "A e an corrispondono a un, uno, una. A va prima di un suono consonantico, an prima di un suono vocalico; conta il suono, non la grafia (an hour, a university). A differenza dell’italiano, a si usa anche con le professioni (She's a doctor). Al plurale sparisce (cats).",
+        "pattern": [
+          "a + suono consonantico: a car, a university, a European; an + suono vocalico: an apple, an hour",
+          "Professione e descrizione con a: She's a doctor. He's a nice man.",
+          "Plurale senza articolo: a cat, ma cats (non a cats)"
+        ],
+        "body": [
+          "L’articolo indeterminativo è a oppure an (un, uno, una). Non cambia con il genere del nome: l’inglese non ha il genere grammaticale, quindi non c’è differenza tra un e una. La sola scelta, tra a e an, dipende dal suono che segue, un po’ come tra un e uno in italiano. A car (una macchina), a house (una casa) e a woman (una donna) hanno lo stesso articolo. A significa «uno», ma quasi sempre si pronuncia debole, come ə, una vocale breve e indistinta che l’italiano non ha: non dire una a piena come in italiano. Se vuoi sottolineare il numero, dici one: one coffee, not two (un caffè, non due).",
+          "La scelta tra a e an dipende dal primo suono della parola che segue, non dalla lettera. Prima di un suono consonantico va a, prima di un suono vocalico an: an apple (una mela), an old house (una casa vecchia), an egg (un uovo). In alcune parole la grafia inganna. Hour (ora) comincia con una h muta, quindi an hour; lo stesso vale per an honest man (un uomo onesto). Quasi tutte le altre h inglesi però si pronunciano, come un leggero soffio: a house, non an house. University (università) e European (europeo) cominciano invece con il suono j, come la i di «ieri», quindi a university e a European city. Anche a one-way ticket (un biglietto di sola andata) comincia con un suono w, come la u di «uomo». Conta sempre la parola subito dopo l’articolo: an apple, ma a big apple.",
+          "Con le professioni e le descrizioni l’inglese vuole l’articolo, dove l’italiano lo omette: She's a doctor (è medico), I'm a student (sono studente), My brother is an engineer (mio fratello è ingegnere). She's doctor è un errore tipico di chi parla italiano. Lo stesso vale per una descrizione con un aggettivo: He's a nice man (è un uomo simpatico), It's an old car (è una macchina vecchia). Nota anche l’ordine: in inglese l’aggettivo sta prima del nome (a nice man, non a man nice).",
+          "Al plurale non c’è articolo indeterminativo: a cat (un gatto), ma two cats (due gatti) o semplicemente cats (gatti, dei gatti). A cats è sbagliato, perché a significa «uno». Per esprimere una quantità indefinita usi some (alcuni, un po’ di), che conoscerai in una lezione successiva."
+        ],
+        "examples": [
+          {
+            "id": "a1-a-an-1",
+            "text": "I'll be back in an hour.",
+            "translation": "Torno fra un’ora.",
+            "focus": "an hour",
+            "distractors": [
+              "a hour",
+              "hour"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-2",
+            "text": "She's a doctor.",
+            "translation": "È medico.",
+            "focus": "a doctor",
+            "distractors": [
+              "doctor",
+              "an doctor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-3",
+            "text": "Would you like an apple?",
+            "translation": "Vuoi una mela?",
+            "focus": "an apple",
+            "distractors": [
+              "a apple",
+              "an apples"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-4",
+            "text": "Oxford is a university town.",
+            "translation": "Oxford è una città universitaria.",
+            "focus": "a university",
+            "distractors": [
+              "an university",
+              "university"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-5",
+            "text": "He's a nice man.",
+            "translation": "È un uomo simpatico.",
+            "focus": "a nice man",
+            "distractors": [
+              "nice man",
+              "an nice man",
+              "a nice men"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-6",
+            "text": "My aunt has two cats and a dog.",
+            "translation": "Mia zia ha due gatti e un cane.",
+            "focus": "two cats",
+            "distractors": [
+              "two cat",
+              "two a cats"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-7",
+            "text": "It's an old house, but I love it.",
+            "translation": "È una casa vecchia, ma la adoro.",
+            "focus": "an old house",
+            "distractors": [
+              "a old house",
+              "old house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-8",
+            "text": "She works for a European company.",
+            "translation": "Lavora per un’azienda europea.",
+            "focus": "a European",
+            "distractors": [
+              "an European",
+              "European"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "a",
+          "an"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "the: cose note",
+      "lesson": {
+        "id": "a1-the",
+        "level": "a1",
+        "title": "L’articolo determinativo the: ciò che conoscete entrambi",
+        "summary": "The corrisponde a il, lo, la, i, gli, le, per ogni nome, singolare e plurale. Lo usi per qualcosa che chi parla e chi ascolta conoscono: perché se ne è già parlato, perché è unico (the sun) o perché lo chiarisce la situazione. La prima volta che ne parli usi a.",
+        "pattern": [
+          "the + nome che conoscete entrambi: the sun, the kitchen, the salt",
+          "prima a, poi the: There's a café in my street. The café is very small.",
+          "Pronuncia: ðə prima di suono consonantico (the car), ði prima di suono vocalico (the apple)"
+        ],
+        "body": [
+          "The è l’articolo determinativo e corrisponde a il, lo, la, l’, i, gli, le: the man (l’uomo), the woman (la donna), the house (la casa), the children (i bambini). Ha una sola forma per maschile, femminile, singolare e plurale. Così è più facile che in italiano: non devi mai pensare se una parola è maschile o femminile, né se comincia per vocale o per s più consonante.",
+          "Usi the quando chi parla e chi ascolta sanno di quale cosa si tratta. Succede quando ne esiste una sola: the sun (il sole), the sky (il cielo). Oppure quando lo chiarisce la situazione: Is your mother in the kitchen? (Tua madre è in cucina?), perché una casa ha una cucina; Can you pass the salt? (Mi passi il sale?), perché il sale è sulla tavola. Nota che l’italiano dice «in cucina» senza articolo, l’inglese in the kitchen. Oppure quando un’aggiunta lo precisa: the man in the blue coat (l’uomo con il cappotto blu).",
+          "Quando parli di qualcosa per la prima volta usi a (un, una); dopo è nota e prende the: There's a café in my street. The café is very small. (Nella mia via c’è un bar. Il bar è molto piccolo.) Come in italiano: prima un, poi il. In inglese un nome numerabile al singolare ha quasi sempre bisogno di un articolo o di una parola come my (mio): Sun is hot o I can't find key sono sbagliati. Attenzione però al caso opposto: quando parli di qualcosa in generale, l’italiano usa l’articolo e l’inglese no: I love cats (adoro i gatti), Life is beautiful (la vita è bella), non the life. Lo vedrai meglio in una lezione successiva.",
+          "The di solito si pronuncia debole. Prima di un suono consonantico suona ðə: the car, the university. Prima di un suono vocalico si dice ði, con una i breve: the apple, the hour. Il th è il suono sonoro ð: la punta della lingua sta leggermente tra i denti. Non è né una d né una z, quindi evita di dire «de» o «ze»."
+        ],
+        "examples": [
+          {
+            "id": "a1-the-1",
+            "text": "The sun is very hot today.",
+            "translation": "Oggi il sole scotta davvero.",
+            "focus": "The sun",
+            "distractors": [
+              "A sun",
+              "Sun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-2",
+            "text": "There's a café in my street. The café is very small.",
+            "translation": "Nella mia via c’è un bar. Il bar è molto piccolo.",
+            "focus": "The café",
+            "distractors": [
+              "A café",
+              "Café"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-3",
+            "text": "Is your mother in the kitchen?",
+            "translation": "Tua madre è in cucina?",
+            "focus": "the kitchen",
+            "distractors": [
+              "a kitchen",
+              "kitchen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-4",
+            "text": "We saw a film last night. The film was really good.",
+            "translation": "Ieri sera abbiamo visto un film. Il film era davvero bello.",
+            "focus": "The film",
+            "distractors": [
+              "A film",
+              "Film"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-5",
+            "text": "Who is the man in the blue coat?",
+            "translation": "Chi è l’uomo con il cappotto blu?",
+            "focus": "the man",
+            "distractors": [
+              "a man",
+              "man"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-6",
+            "text": "Can you pass the salt, please?",
+            "translation": "Mi passi il sale, per favore?",
+            "focus": "the salt",
+            "distractors": [
+              "a salt",
+              "salt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "the"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Il plurale dei nomi",
+      "lesson": {
+        "id": "a1-plurals",
+        "level": "a1",
+        "title": "Il plurale dei nomi: cats, boxes, cities, children",
+        "summary": "Di solito aggiungi -s (cats). Dopo s, x, sh, ch si aggiunge -es (boxes, watches), dopo consonante + y si ha -ies (cities, ma days), alcune parole in -f fanno -ves (knives). Alcuni plurali sono irregolari (children, feet, people), altri restano uguali (sheep, fish).",
+        "pattern": [
+          "-s: cat, cats; -es dopo s x sh ch: box, boxes; consonante + y: city, cities (ma day, days)",
+          "-f / -fe diventa -ves: knife, knives; leaf, leaves",
+          "irregolari: man, men; child, children; foot, feet; person, people; uguali: sheep, fish"
+        ],
+        "body": [
+          "In italiano il plurale cambia la vocale finale (gatto, gatti; casa, case); in inglese quasi tutti i nomi aggiungono semplicemente -s: a car, two cars (due macchine); a book, three books (tre libri). Se la parola finisce in s, x, sh o ch, si aggiunge -es, così si riesce a pronunciarla, e si forma una sillaba in più: bus, buses (autobus); box, boxes (scatole); dish, dishes (piatti); watch, watches (orologi). L’articolo the al plurale resta uguale. E gli aggettivi non prendono mai la -s: red cars (macchine rosse), non reds cars.",
+          "Se una parola finisce in consonante + y, la y diventa -ies: city, cities (città); baby, babies (neonati); country, countries (paesi). Se prima della y c’è una vocale, la y resta: day, days (giorni); boy, boys (ragazzi); key, keys (chiavi). Molte parole in -f o -fe al plurale fanno -ves: knife, knives (coltelli); leaf, leaves (foglie); wife, wives (mogli); half, halves (metà). La f diventa una v sonora.",
+          "Alcune parole frequenti sono irregolari e vanno imparate a memoria: man, men (uomini); woman, women (donne), dove women si pronuncia più o meno «uìmin»; child, children (bambini); foot, feet (piedi); tooth, teeth (denti); mouse, mice (topi). Childrens o feets sono sbagliati, perché il plurale c’è già. Alcuni nomi di animali non hanno una forma plurale propria: one sheep, ten sheep (dieci pecore); one fish, two fish (due pesci).",
+          "Person (persona) al plurale fa di solito people (gente, persone). People è sempre plurale, anche senza -s: The people here are very friendly (La gente qui è molto cordiale), mai people is. Attenzione: «la gente» in italiano è singolare (la gente è cordiale), ma in inglese il verbo va al plurale: people are."
+        ],
+        "examples": [
+          {
+            "id": "a1-plurals-1",
+            "text": "I need two boxes for my books.",
+            "translation": "Mi servono due scatole per i miei libri.",
+            "focus": "boxes",
+            "distractors": [
+              "boxs",
+              "box",
+              "boxies"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-2",
+            "text": "There are three children in the park.",
+            "translation": "Nel parco ci sono tre bambini.",
+            "focus": "children",
+            "distractors": [
+              "childs",
+              "childrens",
+              "child"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-3",
+            "text": "London and Paris are big cities.",
+            "translation": "Londra e Parigi sono grandi città.",
+            "focus": "cities",
+            "distractors": [
+              "citys",
+              "cityes",
+              "city"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-4",
+            "text": "I'm on holiday for ten days.",
+            "translation": "Sono in vacanza per dieci giorni.",
+            "focus": "days",
+            "distractors": [
+              "daies",
+              "dayes",
+              "day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-5",
+            "text": "Be careful, the knives are very sharp.",
+            "translation": "Attenzione, i coltelli sono molto affilati.",
+            "focus": "knives",
+            "distractors": [
+              "knifes",
+              "knife"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-6",
+            "text": "My feet hurt after the long walk.",
+            "translation": "Mi fanno male i piedi dopo la lunga camminata.",
+            "focus": "feet",
+            "distractors": [
+              "foots",
+              "feets"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-7",
+            "text": "The people here are very friendly.",
+            "translation": "La gente qui è molto cordiale.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was",
+              "has"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-8",
+            "text": "We saw lots of sheep on the farm.",
+            "translation": "Alla fattoria abbiamo visto tante pecore.",
+            "focus": "sheep",
+            "distractors": [
+              "sheeps",
+              "sheepes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "child",
+          "man",
+          "woman",
+          "foot",
+          "knife",
+          "city",
+          "box",
+          "person",
+          "people",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "this, that, these, those",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "I dimostrativi: this, that, these, those",
+        "summary": "This (plurale these) indica qualcosa vicino a te, that (plurale those) qualcosa più lontano. Stanno davanti a un nome (this book) o da soli (This is my sister). Al telefono dici This is Anna, e a qualcosa che ti hanno appena detto rispondi con That's great. Vanno con here e there.",
+        "pattern": [
+          "vicino: this (singolare), these (plurale); lontano: that (singolare), those (plurale)",
+          "davanti a un nome: this book, those shoes; da soli: This is my sister. That's great!",
+          "al telefono: Hello, this is Anna. (non Here is Anna)"
+        ],
+        "body": [
+          "This e that corrispondono a questo e quello. This (questo) indica qualcosa vicino a te, that (quello) qualcosa più lontano. Al plurale diventano these (questi, queste) e those (quelli, quelle): this book (questo libro), these books (questi libri), that house (quella casa), those houses (quelle case). La distinzione è la stessa dell’italiano, ma non c’è differenza tra maschile e femminile. Vanno con here (qui) e there (lì, là): Come here! (Vieni qui!), Look at those birds over there (Guarda quegli uccelli laggiù). Attenzione alla pronuncia: this ha una i breve, these una i lunga.",
+          "Tutte e quattro le parole possono stare davanti a un nome o da sole: Is this seat free? (È libero questo posto?) oppure This is my sister, Kate (Questa è mia sorella Kate). Come in italiano, al plurale il dimostrativo deve concordare: These are my children (Questi sono i miei figli), non This are. Errori frequenti sono this shoes o that birds: al plurale servono these o those.",
+          "Al telefono ti presenti con this: Hello, this is Anna (Pronto, sono Anna). Here is Anna o Here speaks Anna suonano sbagliati, e al posto di «sono Anna» l’inglese al telefono preferisce this is Anna a I'm Anna. That si usa inoltre per qualcosa che è appena stato detto o è appena successo: I've passed my driving test! That's great! (Ho preso la patente! Fantastico!) Qui pensi a ciò che l’altro ti ha già raccontato, quindi that e non this."
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Hello, this is Anna. Is Tom there?",
+            "translation": "Pronto, sono Anna. C’è Tom?",
+            "focus": "this is Anna",
+            "distractors": [
+              "here is Anna",
+              "here speaks Anna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "These shoes are too small.",
+            "translation": "Queste scarpe sono troppo piccole.",
+            "focus": "These",
+            "distractors": [
+              "This",
+              "That",
+              "Them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Look at those birds over there!",
+            "translation": "Guarda quegli uccelli laggiù!",
+            "focus": "those",
+            "distractors": [
+              "that",
+              "this",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "I've passed my driving test! – That's great!",
+            "translation": "«Ho preso la patente!» – «Fantastico!»",
+            "focus": "That's",
+            "distractors": [
+              "These are",
+              "Those are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "This is my sister, Kate.",
+            "translation": "Questa è mia sorella Kate.",
+            "focus": "This",
+            "distractors": [
+              "These",
+              "Those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Is this seat free?",
+            "translation": "È libero questo posto?",
+            "focus": "this",
+            "distractors": [
+              "these",
+              "those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Come here, please.",
+            "translation": "Vieni qui, per favore.",
+            "focus": "here",
+            "distractors": [
+              "there",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "this",
+          "that",
+          "here",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "my, your, his, her, its",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "I possessivi: my, your, his, her, its e mine, yours",
+        "summary": "Davanti a un nome vanno my, your, his, her, its, our, their; senza nome mine, yours, his, hers, ours, theirs. His o her dipende da chi possiede, non dalla cosa. Its senza apostrofo vuol dire suo (di una cosa o di un animale), it's vuol dire it is. Prima di my non c’è mai l’articolo.",
+        "pattern": [
+          "my, your, his, her, its, our, their + nome: my car, her brother, their house",
+          "da soli: mine, yours, his, hers, ours, theirs (It's mine.)",
+          "its = suo, sua di una cosa o di un animale (The dog is eating its dinner.); it's = it is"
+        ],
+        "body": [
+          "Gli aggettivi possessivi davanti a un nome sono my (mio), your (tuo, vostro, Suo), his (suo, di un uomo), her (suo, di una donna), its (suo, di una cosa o di un animale), our (nostro) e their (loro). Hanno una sola forma e non cambiano come mio, mia, miei, mie: my car (la mia macchina), my keys (le mie chiavi), with my mother (con mia madre). Davanti a loro non c’è mai l’articolo, mentre in italiano di solito c’è: la mia macchina è my car, non the my car.",
+          "Ecco la grande differenza con l’italiano: his o her dipende solo da chi possiede, non dalla cosa posseduta. In italiano suo e sua concordano con la cosa (suo padre, sua moglie, chiunque sia il possessore); in inglese guardi chi possiede: Anna lives with her dad (Anna vive con suo padre), perché Anna è una donna, e Tom is cooking for his wife (Tom cucina per sua moglie), perché Tom è un uomo. Il genere della cosa non conta. Se qualcosa appartiene a una cosa o a un animale, usi its: The dog is eating its dinner (Il cane mangia la sua pappa). Solo per il proprio animale domestico si sente spesso his o her. Non confondere its con it's: its (senza apostrofo) è il possessivo, it's è la forma breve di it is o it has.",
+          "Se dopo non c’è un nome, usi i pronomi possessivi mine (il mio, la mia), yours (il tuo, il vostro, il Suo), his (il suo, di lui), hers (il suo, di lei), ours (il nostro) e theirs (il loro): Is this your umbrella? No, it isn't mine. (È tuo questo ombrello? No, non è mio.) These seats are ours (Questi posti sono nostri). Queste forme si scrivono senza apostrofo: our's o your's sono sbagliati. Their (il loro), there (là) e they're (loro sono) si pronunciano allo stesso modo, ma si scrivono in modo diverso."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Anna lives with her dad.",
+            "translation": "Anna vive con suo padre.",
+            "focus": "her",
+            "distractors": [
+              "his",
+              "she",
+              "its"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Tom is cooking for his wife.",
+            "translation": "Tom sta cucinando per sua moglie.",
+            "focus": "his",
+            "distractors": [
+              "her",
+              "he's",
+              "him"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "The dog is eating its dinner.",
+            "translation": "Il cane sta mangiando la sua pappa.",
+            "focus": "its",
+            "distractors": [
+              "it's",
+              "it",
+              "its'"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Is this your umbrella? – No, it isn't mine.",
+            "translation": "«È tuo questo ombrello?» – «No, non è mio.»",
+            "focus": "mine",
+            "distractors": [
+              "my",
+              "me",
+              "mine's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "We love our new flat.",
+            "translation": "Adoriamo il nostro nuovo appartamento.",
+            "focus": "our",
+            "distractors": [
+              "us",
+              "we",
+              "ours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "My parents are selling their car.",
+            "translation": "I miei genitori stanno vendendo la loro macchina.",
+            "focus": "their",
+            "distractors": [
+              "there",
+              "they're",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "I can't find my keys.",
+            "translation": "Non trovo le mie chiavi.",
+            "focus": "my keys",
+            "distractors": [
+              "the my keys",
+              "mine keys",
+              "me keys"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "These seats are ours.",
+            "translation": "Questi posti sono nostri.",
+            "focus": "ours",
+            "distractors": [
+              "our",
+              "our's",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "my",
+          "your",
+          "his",
+          "her",
+          "its",
+          "our",
+          "their",
+          "mine",
+          "yours",
+          "hers",
+          "ours",
+          "theirs"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Tom's car: il genitivo sassone 's",
+      "lesson": {
+        "id": "a1-possessive-s",
+        "level": "a1",
+        "title": "Il genitivo sassone: Tom's car, my parents' house",
+        "summary": "A chi appartiene qualcosa lo dici con 's: Tom's car, my sister's room. Con un plurale in -s metti solo l’apostrofo (my parents' house), con gli altri plurali 's (the children's toys). Per le cose usi di solito of (the end of the film). Per chiedere di chi è qualcosa usi whose.",
+        "pattern": [
+          "persona + 's + cosa: Tom's car, my sister's room, the children's toys",
+          "plurale in -s + ': my parents' house; cose con of: the end of the film",
+          "domanda: Whose bag is this?; a friend of mine (un mio amico)"
+        ],
+        "body": [
+          "Per dire a chi appartiene qualcosa, aggiungi 's al possessore e lo metti prima della cosa: Tom's car (la macchina di Tom), my sister's room (la camera di mia sorella). L’ordine è il contrario dell’italiano: prima chi possiede, poi la cosa. Si chiama genitivo sassone e vale per qualsiasi persona, non solo per i nomi propri: my boss's office (l’ufficio del mio capo). Davanti alla cosa non c’è articolo: Tom's car, non the car of Tom e nemmeno the Tom's car. Se un plurale finisce in -s, scrivi solo l’apostrofo: my parents' house (la casa dei miei genitori), the students' books (i libri degli studenti). Con i plurali irregolari senza -s torna 's: the children's toys (i giocattoli dei bambini), the women's toilets (il bagno delle donne).",
+          "Per le cose e i luoghi, invece di 's di solito usi of (di): the end of the film (la fine del film), the top of the page (la parte alta della pagina), the name of the street (il nome della via). Qui l’ordine è lo stesso dell’italiano. Con le persone invece the car of Tom, calco di «la macchina di Tom», suona strano: lì ci vuole 's.",
+          "Per chiedere di chi è qualcosa usi whose (di chi): Whose bag is this? (Di chi è questa borsa?) Whose si pronuncia esattamente come who's (chi è), ma si scrive in modo diverso. E se vuoi dire che qualcuno è uno dei tuoi amici, dici a friend of mine (un mio amico), a colleague of my sister's o a cousin of ours; a friend of me è sbagliato."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessive-s-1",
+            "text": "This is Tom's car.",
+            "translation": "Questa è la macchina di Tom.",
+            "focus": "Tom's",
+            "distractors": [
+              "Toms",
+              "Tom",
+              "Toms'"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-2",
+            "text": "My sister's room is always tidy.",
+            "translation": "La camera di mia sorella è sempre in ordine.",
+            "focus": "sister's",
+            "distractors": [
+              "sisters",
+              "sister",
+              "sisters's"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-3",
+            "text": "We're having lunch at my parents' house.",
+            "translation": "Pranziamo a casa dei miei genitori.",
+            "focus": "parents' house",
+            "distractors": [
+              "parents's house",
+              "parents house",
+              "parent house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-4",
+            "text": "The children's toys are everywhere.",
+            "translation": "I giocattoli dei bambini sono dappertutto.",
+            "focus": "children's",
+            "distractors": [
+              "childrens'",
+              "childrens",
+              "children"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-5",
+            "text": "I fell asleep before the end of the film.",
+            "translation": "Mi sono addormentato prima della fine del film.",
+            "focus": "the end of the film",
+            "distractors": [
+              "the films end",
+              "the end from the film",
+              "the film end"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-6",
+            "text": "Whose bag is this?",
+            "translation": "Di chi è questa borsa?",
+            "focus": "Whose",
+            "distractors": [
+              "Who's",
+              "Who",
+              "Whom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-7",
+            "text": "Ben is a friend of mine.",
+            "translation": "Ben è un mio amico.",
+            "focus": "of mine",
+            "distractors": [
+              "of me",
+              "from me",
+              "of my"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whose",
+          "of",
+          "mine"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "there is e there are",
+      "lesson": {
+        "id": "a1-there-is",
+        "level": "a1",
+        "title": "There is e there are: c’è, ci sono",
+        "summary": "Con there is (singolare, non numerabili) e there are (plurale) dici che qualcosa esiste o si trova in un luogo: There's a bank near here. Corrisponde a c’è e ci sono, e come in italiano il verbo concorda con ciò che segue. Poi di quella cosa parli con it o they.",
+        "pattern": [
+          "There's (There is) + singolare / non numerabile: There's a bank near here. There's some milk.",
+          "There are + plurale: There are two supermarkets in our street.",
+          "Negazione / domanda: There isn't, There aren't any; Is there...? Are there any...?"
+        ],
+        "body": [
+          "Per dire che c’è qualcosa o che qualcosa si trova in un luogo usi there is o there are. Funziona come c’è e ci sono in italiano: there prende il posto di ci, e il verbo concorda con il nome che segue. There is va davanti a un nome singolare o a qualcosa di non numerabile (che non si conta a pezzi), come milk (latte) o bread (pane): There's a bank near here (Qui vicino c’è una banca), There's some bread on the table (Sul tavolo c’è del pane). There are va davanti a un plurale: There are two supermarkets in our street (Nella nostra via ci sono due supermercati). Nel parlato there is si contrae in there's.",
+          "Un errore tipico è dimenticare there: Is a bank near here o Are two supermarkets in our street sono sbagliati. Anche It has a bank non va: la frase inglese ha bisogno di there come soggetto. Questo there non significa là, occupa solo il posto del soggetto. Nota anche l’ordine: l’italiano comincia spesso dal luogo (In cucina non ci sono sedie), l’inglese comincia con there e mette il luogo alla fine: There aren't any chairs in the kitchen.",
+          "La negazione è there isn't (con singolare e non numerabili) e there aren't (con plurale), cioè non c’è, non ci sono: There isn't a lift in this building (In questo palazzo non c’è l’ascensore). Attenzione alla doppia negazione: in italiano dici «non c’è nessuna sedia», ma in inglese la negazione è una sola: There aren't any chairs, non There aren't no chairs. Per la domanda inverti l’ordine: Is there any milk? (C’è del latte?), Are there any good restaurants here? (Ci sono dei buoni ristoranti qui?). Con there is si usano spesso a (un, una) e some (del, un po’ di, alcuni) nelle frasi affermative, e any nelle domande e nelle negazioni: There's some milk, ma Is there any milk? e There isn't any milk.",
+          "There is presenta qualcosa di nuovo. Quando poi parli di quella cosa, usi it o they: There's a new café in town. It's very small. (In città c’è un bar nuovo. È molto piccolo.) In italiano la seconda frase non ha un soggetto espresso, in inglese invece serve, ed è it, perché ormai parli di un bar preciso. There's qui sarebbe sbagliato."
+        ],
+        "examples": [
+          {
+            "id": "a1-there-is-1",
+            "text": "There's a bank near here.",
+            "translation": "Qui vicino c’è una banca.",
+            "focus": "There's",
+            "distractors": [
+              "Has",
+              "It has",
+              "Is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-2",
+            "text": "There are two supermarkets in our street.",
+            "translation": "Nella nostra via ci sono due supermercati.",
+            "focus": "There are",
+            "distractors": [
+              "There is",
+              "It has",
+              "They are"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-3",
+            "text": "Is there any milk in the fridge?",
+            "translation": "C’è del latte in frigo?",
+            "focus": "Is there",
+            "distractors": [
+              "Are there",
+              "Is it",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-4",
+            "text": "Are there any good restaurants here?",
+            "translation": "Ci sono dei buoni ristoranti qui?",
+            "focus": "Are there",
+            "distractors": [
+              "Is there",
+              "Are they",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-5",
+            "text": "There isn't a lift in this building.",
+            "translation": "In questo palazzo non c’è l’ascensore.",
+            "focus": "isn't",
+            "distractors": [
+              "aren't",
+              "doesn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-6",
+            "text": "There's a new café in town. It's very small.",
+            "translation": "In città c’è un bar nuovo. È molto piccolo.",
+            "focus": "It's",
+            "distractors": [
+              "There's",
+              "There is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-7",
+            "text": "There's some bread on the table.",
+            "translation": "Sul tavolo c’è del pane.",
+            "focus": "some",
+            "distractors": [
+              "a",
+              "any"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-8",
+            "text": "There aren't any chairs in the kitchen.",
+            "translation": "In cucina non ci sono sedie.",
+            "focus": "aren't any",
+            "distractors": [
+              "isn't any",
+              "aren't some",
+              "aren't no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "there",
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "have got e have",
+      "lesson": {
+        "id": "a1-have-got",
+        "level": "a1",
+        "title": "Have got e have: avere nell’inglese britannico",
+        "summary": "Nell’inglese britannico per il possesso, la famiglia e le malattie si usa spesso have got: I've got a sister. Si chiede con Have you got...?, si nega con haven't got; anche Do you have...? è corretto. Per le azioni (have breakfast) e al passato (I had) got non c’è.",
+        "pattern": [
+          "I've / you've / we've / they've got, he's / she's / it's got + cosa: I've got a sister.",
+          "Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+          "senza got: have breakfast, have a shower; passato: I had a dog."
+        ],
+        "body": [
+          "Per avere nel senso di possedere, nell’inglese britannico di tutti i giorni si dice molto spesso have got: I've got a sister (ho una sorella), We've got a big garden (abbiamo un giardino grande), She's got a cold (ha il raffreddore). Have got si contrae quasi sempre: I've got, you've got, we've got, they've got, e alla terza persona he's got, she's got, it's got, dove 's sta per has, non per is. Qui got non ha un significato proprio: have got vuol dire semplicemente avere. I got a sister senza have è sbagliato e suona come inglese americano colloquiale.",
+          "Nelle domande metti have davanti: Have you got a pen? (Hai una penna?), Has your flat got a balcony? (Il tuo appartamento ha un balcone?). La risposta breve ripete solo have, senza got: Yes, I have (sì) oppure No, I haven't (no). La negazione è haven't got e hasn't got: We haven't got a car (non abbiamo la macchina).",
+          "Altrettanto corretto, anche nell’inglese britannico, è have senza got, con do nelle domande e nelle negazioni: Do you have any children? (Ha figli?), I don't have a car (non ho la macchina). Nell’inglese americano è questa la forma normale. Non mescolare le due: Do you have got...? o I don't have got sono sbagliati.",
+          "Have got vale solo per avere come stato: possedere qualcosa, avere una famiglia, un appuntamento o una malattia (I've got a meeting at three). Quando have indica un’azione, got non c’è mai: have breakfast (fare colazione), have a shower (fare la doccia), have a party (fare una festa). In italiano qui si usa spesso fare, non avere, quindi conviene imparare queste espressioni intere; nota anche che si dice have breakfast, senza articolo. Al passato got sparisce anche: When I was a child, I had a dog (Da bambino avevo un cane)."
+        ],
+        "examples": [
+          {
+            "id": "a1-have-got-1",
+            "text": "I've got a sister and two brothers.",
+            "translation": "Ho una sorella e due fratelli.",
+            "focus": "I've got",
+            "distractors": [
+              "I got",
+              "I'm got",
+              "I'm having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-2",
+            "text": "She's got a cold, so she's staying at home.",
+            "translation": "Ha il raffreddore, quindi resta a casa.",
+            "focus": "She's got",
+            "distractors": [
+              "She's",
+              "She have got",
+              "She's having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-3",
+            "text": "Have you got a pen? – Yes, I have.",
+            "translation": "«Hai una penna?» – «Sì.»",
+            "focus": "I have",
+            "distractors": [
+              "I've",
+              "I've got",
+              "I got"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-4",
+            "text": "We haven't got a car.",
+            "translation": "Non abbiamo la macchina.",
+            "focus": "haven't got",
+            "distractors": [
+              "don't have got",
+              "hasn't got",
+              "not have got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-5",
+            "text": "Do you have any children?",
+            "translation": "Ha figli?",
+            "focus": "Do",
+            "distractors": [
+              "Are",
+              "Is",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-6",
+            "text": "I usually have breakfast at seven.",
+            "translation": "Di solito faccio colazione alle sette.",
+            "focus": "have breakfast",
+            "distractors": [
+              "have got breakfast",
+              "have a breakfast",
+              "have the breakfast"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-7",
+            "text": "When I was a child, I had a dog.",
+            "translation": "Da bambino avevo un cane.",
+            "focus": "had",
+            "distractors": [
+              "have got",
+              "has got",
+              "having"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-8",
+            "text": "Has your flat got a balcony?",
+            "translation": "Il tuo appartamento ha un balcone?",
+            "focus": "Has",
+            "distractors": [
+              "Have",
+              "Does",
+              "Is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "got",
+          "breakfast"
+        ]
+      }
+    }
+  ]
+}

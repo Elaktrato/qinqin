@@ -1,0 +1,2121 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten：丁寧な希望（Ich möchte einen Kaffee.）",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "möchten：丁寧な希望（Ich möchte einen Kaffee.）",
+        "summary": "möchtenを使うと、ほしいものやしたいことを丁寧に言えます。後ろには4格（対格）の名詞か、文末に置く不定詞が来ます。",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "主語＋möchte（2番目）＋...＋不定詞（文末）"
+        ],
+        "body": [
+          "möchtenは「～がほしいのですが」「～したいのですが」という意味で、カフェ、お店、窓口などで希望を丁寧に伝える言い方です。後ろには4格（対格、日本語の「～を」に近い格）の名詞（Ich möchte einen Kaffee.「コーヒーをお願いします」）か、文末に置く不定詞（Ich möchte nach Hause gehen.「家に帰りたいです」）が来ます。不定詞といっしょに使うとき、möchtenは話法の助動詞と同じように働きます：möchteが2番目に立ち、不定詞が文の最後を閉じます。このように二つの部分で文をはさむ形を枠構造（Satzklammer）と言います。",
+          "人称変化は次のとおりです：ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sieとSie möchten。注意：ichとerは同じ形で、語尾-tが付きません。これは話法の助動詞と同じです（ich kann, er kann）。er möchtetやich möchtestはよくある間違いです。はい・いいえで答える疑問文では動詞が文頭に来て（Möchtest du ein Glas Wasser?）、疑問詞があるときは2番目に来ます（Was möchten Sie trinken?）。",
+          "日本語の「～したい」「～がほしい」をそのままich willにしてしまう間違いがよくあります。ich will（wollen）ははっきりした意志を表すので、注文のときに使うととても直接的で、失礼に聞こえることさえあります。カフェやお店ではich möchteと言いましょう。対比の例文には動詞mögen（ich mag, du magst）が出てきます。möchtenはもともとmögenの特別な形ですが、意味が違います：mögenは何かを一般的に好きだという意味（Ich mag Kaffee mit Milch.「ミルク入りのコーヒーが好きです」）で、möchtenは今この場の希望を表します（コーヒーがほしいです）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "コーヒーをお願いします。",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "水を一杯飲む？",
+            "focus": "Möchtest",
+            "distractors": [
+              "Möchte",
+              "Möchten",
+              "Möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "私たちは今晩、映画を見に行きたいです。",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "何をお飲みになりますか？",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "レーナはピザを注文したいと思っています。",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "私はミルク入りのコーヒーが好きです。",
+            "focus": "mag",
+            "distractors": [
+              "magst",
+              "mögen",
+              "möchtest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "möchten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "分離動詞（aufstehen：Ich stehe um 7 Uhr auf.）",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "分離動詞：Ich stehe um 7 Uhr auf.",
+        "summary": "分離動詞（aufstehen, anrufen, anfangen, fernsehen）は現在形の文で二つに分かれます：人称変化した動詞が2番目に立ち、前つづりは文末に行きます。",
+        "pattern": [
+          "主語＋stehe（2番目）＋...＋auf（文末）",
+          "主語＋muss（2番目）＋...＋aufstehen（文末、1語のまま）"
+        ],
+        "body": [
+          "ドイツ語の動詞には、取り外せる前つづり（接頭辞）を持つものがたくさんあります：aufstehen（起きる）、anrufen（電話をかける）、anfangen（始まる、始める）、einkaufen（買い物をする）、fernsehen（テレビを見る）、aussteigen（乗り物から降りる）、mitkommen（いっしょに来る）。これを分離動詞（trennbare Verben）と言います。辞書では1語で載っていて、アクセントはいつも前つづりにあります：auf-、an-、ein-、fern-。",
+          "現在形の主文では、この動詞が二つに分かれます。人称変化した部分（stehe, rufst, fängt）が2番目に立ち、前つづりは文のいちばん最後に行きます：Ich stehe um sieben Uhr auf.（私は7時に起きます）。話法の助動詞と同じ枠構造（Satzklammer）ができるわけです。疑問文も同じです：Steigt Marko in Zagreb aus?（マルコはザグレブで降りますか？）。よくある間違いは、前つづりを忘れること（Ich stehe um sieben Uhr）と、前つづりを動詞に付けたままにすること（Ich aufstehe）です。前つづりがないと意味が変わります：stehenは「立っている」、aufstehenは「起きる」です。大事な前つづりが最後に来るので、ドイツ語の文は最後まで聞きましょう。",
+          "対比の例文には話法の助動詞があります：Ich muss morgen früh aufstehen.（明日は早く起きなければなりません）。この場合は何も分かれません。不定詞全体が1語のまま文末に行くからです。また、be-、ver-、er-で始まる動詞（besuchen, verstehen, erklären）は決して分離しないので、Ich verstehe dich.（君の言うことがわかるよ）と言います。"
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "私は7時に起きます。",
+            "focus": "stehe",
+            "distractors": [
+              "aufstehe",
+              "stehst",
+              "aufstehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "映画は8時に始まります。",
+            "focus": "fängt",
+            "distractors": [
+              "anfängt",
+              "fangen",
+              "fängst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "明日、電話するね。",
+            "focus": "rufe",
+            "distractors": [
+              "anrufe",
+              "ruft",
+              "rufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "私たちは夜にテレビを見ます。",
+            "focus": "sehen",
+            "distractors": [
+              "fernsehen",
+              "seht",
+              "sieht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "明日は早く起きなければなりません。",
+            "focus": "aufstehen",
+            "distractors": [
+              "stehen auf",
+              "aufstehe",
+              "stehe auf"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "マルコはザグレブで降りますか？",
+            "focus": "Steigt",
+            "distractors": [
+              "Aussteigt",
+              "Steigst",
+              "Steigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "anfangen",
+          "anrufen",
+          "fernsehen",
+          "aussteigen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "命令法（Komm! Kommt! Kommen Sie!）",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "命令法：Komm! Kommt! Kommen Sie!",
+        "summary": "命令法は指示、お願い、助言をするときに使います。ドイツ語には三つの形があります：duの相手に（Komm!）、ihrの相手に（Kommt!）、Sieの相手に（Kommen Sie!）。",
+        "pattern": [
+          "du: Komm! / Lies! / Steh auf!",
+          "ihr: Kommt! / Lest! / Steht auf!",
+          "Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "命令法は、指示、お願い、助言、命令のための形です。動詞が文の最初に来て、文末にはよく感嘆符（!）が付きます。bitte（どうぞ、お願いします）を入れるとお願いが柔らかくなります：Nehmen Sie bitte Platz!（どうぞお掛けください）。日本語では「来て」「来てください」「来なさい」のように言い方で丁寧さを変えますが、ドイツ語では誰に話しかけるかで形が決まります：duで呼ぶ1人の相手、duで呼ぶ複数の相手（ihr）、丁寧に話すSieの相手の三つです。",
+          "duの形は、現在形からduと語尾-stを取って作ります（語幹が-sで終わるときは-tだけを取ります：du liest → Lies!）：du kommst → Komm!、du machst → Mach!eがiやieに変わる動詞は、その変化を残します：du liest → Lies!、du nimmst → Nimm!、du isst → Iss!aがäに変わる動詞は、命令法ではäになりません：du fährst、でもFahr!です。ihrの形は現在形と同じで、ihrを取るだけです：ihr kommt → Kommt!Sieの形は現在形の動詞の後にSieを置きます：Kommen Sie!語幹が-tや-dで終わるときは、duの形に-eを付けます：Warte! Arbeite!分離動詞では前つづりが文末に行きます：Steh auf!動詞seinは不規則です：Sei leise!, Seid leise!, Seien Sie leise!",
+          "よくある間違いは、eからieへの変化を忘れたLes!（正しくはLies!）と、語尾-stが残ったKommst!（正しくはKomm!）です。Sieの形では、Sieを省略できないことにも注意しましょう。対比の例文は疑問文のKommst du heute mit?（今日いっしょに来る？）です。ここでも動詞が最初に来ますが、命令法ではなく疑問文なので、語尾-stと代名詞duが付いています。"
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "ルカ、こっちに来て！",
+            "focus": "komm",
+            "distractors": [
+              "kommst",
+              "kommt",
+              "kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "ペトラ、そのテキストを読んで！",
+            "focus": "lies",
+            "distractors": [
+              "liest",
+              "les",
+              "lest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "子どもたち、静かにしてね！",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "sei",
+              "seien"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "窓を開けてください！",
+            "focus": "Öffnen",
+            "distractors": [
+              "Öffne",
+              "Öffnet",
+              "Öffnest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "今すぐ起きなさい！",
+            "focus": "Steh",
+            "distractors": [
+              "Stehst",
+              "Aufsteh",
+              "Stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "今日いっしょに来る？",
+            "focus": "Kommst",
+            "distractors": [
+              "Komm",
+              "Kommt",
+              "Kommen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kommen",
+          "lesen",
+          "sein",
+          "öffnen",
+          "aufstehen",
+          "bitte"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "時の前置詞am、um、im（am Montag, um acht Uhr, im Mai）",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "時の前置詞：am Montag, um acht Uhr, im Mai",
+        "summary": "曜日と一日の時間帯にはam（am Montag）、時刻にはum（um acht Uhr）、月と季節にはim（im Mai, im Winter）を使います。",
+        "pattern": [
+          "am＋曜日／時間帯／日付：am Montag, am Abend, am 3. Mai",
+          "um＋時刻：um acht Uhr, um halb neun",
+          "im＋月／季節：im Mai, im Winter"
+        ],
+        "body": [
+          "日本語では時を表すとき、「月曜日に」「8時に」「5月に」のように、ほとんど「に」一つで済みます。ドイツ語では三つの前置詞を使い分けるので、ここは間違いやすいところです。amはan dem、imはin demが縮まった形ですが、今はまとまった形として覚えましょう。",
+          "amは曜日（am Montag, am Wochenende）、一日の時間帯（am Morgen, am Vormittag, am Nachmittag, am Abend）、日付（am 3. Mai）に使います。umは時計の時刻に使います：um acht Uhr, um halb neun, um Mitternacht。imは月（im Mai, im August）と季節（im Sommer, im Winter）に使います。年には前置詞を付けないか（Ich fahre 2026 nach Wien.）、im Jahrを使います（im Jahr 2026）。in 2026とは言いません。時の表現を文頭に置くこともでき、そのときも動詞は2番目のままです：Im Winter ist es kalt.（冬は寒いです）。",
+          "対比の例文は例外のin der Nacht（夜に）です。夜も一日の時間帯ですが、am Nachtとは言いません。また、heute（今日）、morgen（明日）、gestern（昨日）には前置詞が要りません。日本語でも「今日に」と言わないのと同じです：Ich arbeite heute.（私は今日働きます）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "月曜日に予約があります。",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "講座は8時に始まります。",
+            "focus": "um",
+            "distractors": [
+              "am",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "私たちは8月にクロアチアへ行きます。",
+            "focus": "im",
+            "distractors": [
+              "am",
+              "um",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "冬は寒いです。",
+            "focus": "Im",
+            "distractors": [
+              "Am",
+              "Um",
+              "In"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "ペトラは晩にドイツ語を勉強します。",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "その赤ちゃんは夜眠りません。",
+            "focus": "in",
+            "distractors": [
+              "am",
+              "um",
+              "im"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "an",
+          "um",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "行き先と場所：in、nach、zu、aus（Ich fahre nach Berlin. Ich komme aus Kroatien.）",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "行き先、場所、出身：in、nach、zu、aus",
+        "summary": "都市とたいていの国への方向はnach（nach Berlin）、人や多くの場所へはzu（zum Arzt）、建物へはin（ins Kino）で表し、出身はaus（aus Kroatien）で表します。",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+        ],
+        "body": [
+          "日本語では「ベルリンへ」「医者に」「映画館に」のように、行き先はほとんど「へ」か「に」で表せます。ドイツ語では前置詞を使い分けます。wohin?（どこへ？）の答えが冠詞のない都市や国のときは、nachを使います：nach Berlin, nach Zagreb, nach Kroatien, nach Österreich。同じようにnach Hause（家へ）とも言います。wo?（どこに？）の答えとして、都市や国にいることを言うときはinです：Ich wohne in Berlin.（私はベルリンに住んでいます）、Wir sind in Kroatien.（私たちはクロアチアにいます）。",
+          "冠詞の付く国（die Schweiz, die Türkei）にはinを使います：Petra fliegt in die Türkei.（ペトラは飛行機でトルコへ行きます）。中に入る建物や部屋にもinを使います：ins Kino, ins Büro（insはin dasが縮まった形です）。人と多くの場所にはzuを使います：zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule。zumは男性名詞と中性名詞に、zurは女性名詞に使います。woher?（どこから？）にはausで答えます：Ich komme aus Kroatien.（私はクロアチア出身です）、Ana kommt aus Split.（アナはスプリト出身です）。",
+          "いちばん多い間違いは、行き先なのにin Berlinと言ってしまうことです。正しくはIch fahre nach Berlin.です。日本語の「に」は「ベルリンに住む」にも「ベルリンに行く」にも使えるので、特に気をつけましょう。対比の例文はzu Hauseです。これは「家で、家に」という意味で、wo?に答えます（Ich bleibe zu Hause.「私は家にいます」）。nach Hauseは「家へ帰る」の「家へ」で、wohin?に答えます（Ich gehe nach Hause.「私は家に帰ります」）。これらの前置詞の後の格は後で学びます。今はまとまった言い方として覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "明日、飛行機でザグレブへ行きます。",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "ins",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "アナはクロアチア出身です。",
+            "focus": "aus",
+            "distractors": [
+              "zu",
+              "ins",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "今日、医者に行きます。",
+            "focus": "zum",
+            "distractors": [
+              "nach",
+              "ins",
+              "zur"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "私たちは土曜日に映画を見に行きます。",
+            "focus": "ins",
+            "distractors": [
+              "nach",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "日曜日は家にいます。",
+            "focus": "zu",
+            "distractors": [
+              "nach",
+              "in",
+              "bei"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "ルカは家に帰ります。",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "in",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "ペトラは飛行機でトルコへ行きます。",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "nach",
+          "zu",
+          "aus"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt＋4格",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt＋4格：～がある",
+        "summary": "es gibtは、何かが存在すること、手に入ることを言うときに使います。動詞は単数でも複数でもいつもgibtで、後ろには4格（対格）が来ます。",
+        "pattern": [
+          "Es gibt＋4格：Es gibt einen Park.",
+          "Hier gibt es＋4格：Hier gibt es keinen Parkplatz.",
+          "Gibt es＋4格 ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "es gibtは日本語の「～がある」にあたります：In Zagreb gibt es einen Zoo.（ザグレブには動物園があります）。文字どおりには「それが与える」という意味です。esは形だけの主語で形が変わらず、動詞gebenはいつも3人称単数のgibtです。日本語の「ある」と同じく、ものが一つでもたくさんでも形は同じです：Es gibt viele Parks.（公園がたくさんあります）。es gebenとは言いません。",
+          "存在するものは主語ではなく目的語なので、4格（対格、直接目的語の格）になります。日本語では「動物園が」と「が」を使うので1格（主格）にしたくなりますが、ドイツ語では4格です。そのため男性名詞にはeinenやkeinenが付きます：Es gibt einen Zoo. Es gibt keinen Parkplatz.女性名詞と中性名詞は形が変わりません（eine Bank, ein Café）。In ZagrebやHierのように別の語を文頭に置いても、動詞は2番目のままで、esはそのすぐ後に来ます：In Zagreb gibt es ...疑問文ではgibtが文頭に来ます：Gibt es hier ein Café?（このあたりにカフェはありますか？）。料理の献立にもes gibtを使います：Heute gibt es Fisch.（今日は魚です）。",
+          "よくある間違いは二つです：1格を使うこと（Es gibt ein Zoo）と、文頭以外でesを落とすこと（In Zagreb gibt einen Zoo）です。対比の例文は疑問文のWo ist der Bahnhof?（駅はどこですか？）です。決まった一つのものがどこにあるかを言うときは、seinと1格を使います。日本語ではどちらも「ある」ですが、es gibtはそもそも存在するかどうかを、seinは特定のものがどこにあるかを言います。"
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "ザグレブには動物園があります。",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "ここには駐車場がありません。",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "このあたりにカフェはありますか？",
+            "focus": "Gibt",
+            "distractors": [
+              "Gibst",
+              "Geben",
+              "Sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "その町には公園がたくさんあります。",
+            "focus": "gibt es",
+            "distractors": [
+              "es gibt",
+              "geben es",
+              "es geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "今日は魚とライスです。",
+            "focus": "gibt",
+            "distractors": [
+              "geben",
+              "gibst",
+              "gebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "駅はどこですか？",
+            "focus": "ist",
+            "distractors": [
+              "gibt",
+              "gibt es",
+              "hat"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "geben",
+          "es"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "動詞と使うgern、lieber、am liebsten（Ich spiele gern Tennis.）",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern、lieber、am liebsten：Ich spiele gern Tennis.",
+        "summary": "動詞にgernを添えると「～するのが好き」という意味になります。lieberは「～するほうが好き」、am liebstenは「～するのがいちばん好き」です。",
+        "pattern": [
+          "主語＋動詞＋gern＋...：Ich spiele gern Tennis.",
+          "lieber ... als ...：Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten＋動詞＋主語＋...：Am liebsten lese ich."
+        ],
+        "body": [
+          "日本語では「泳ぐのが好きです」と言いますが、ドイツ語では動詞の近くに副詞gern（好んで、喜んで）を置きます：Ich schwimme gern.（泳ぐのが好きです）。動詞が何をするかを言い、gernがそれを楽しんでいることを表します。gernは動詞の後、ふつうは目的語の名詞の前に置きます：Ich spiele gern Tennis.（テニスをするのが好きです）。否定はnicht gernです：Ich koche nicht gern.（料理をするのは好きではありません）。同じ意味のgerneという形もあり、話し言葉でよく使います。",
+          "gernの比較の形は不規則です：gern（好んで）、lieber（より好んで、むしろ）、am liebsten（いちばん好んで）。lieberはよくals（～より）といっしょに使います：Marko isst lieber Fisch als Fleisch.（マルコは肉より魚のほうが好きです）。am liebstenはよく文頭に置かれ、そのときも動詞は2番目のままです：Am liebsten trinke ich Kaffee.mehr gernやam gernstenという形はありません。",
+          "「～するのが好き」をmögenやliebenでそのまま言おうとして、Ich mag Tennis spielen.やIch liebe Tennis spielen.と言うと不自然に聞こえます。何かをするのが好きだと言うなら、Ich spiele gern Tennis.が自然なドイツ語です。対比の例文は動詞mögenを使っています：Ich mag Schokolade.（チョコレートが好きです）。mögenは名詞といっしょに使い、ものや人が好きだと言います。gernは動詞といっしょに使います。比べてみましょう：Ich mag Tee.（紅茶が好きです）、でもIch trinke gern Tee.（紅茶を飲むのが好きです）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "私はテニスをするのが好きです。",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebe",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "マルコは肉より魚のほうが好きです。",
+            "focus": "lieber",
+            "distractors": [
+              "gern",
+              "am liebsten",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "私は何よりもコーヒーを飲むのが好きです。",
+            "focus": "Am liebsten",
+            "distractors": [
+              "Am gernsten",
+              "Am lieber",
+              "Am meisten gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "紅茶を飲むのは好き？",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebst",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "私は料理をするのが好きではありません。",
+            "focus": "nicht gern",
+            "distractors": [
+              "gern nicht",
+              "kein gern",
+              "nicht mag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "私はチョコレートが好きです。",
+            "focus": "mag",
+            "distractors": [
+              "gern",
+              "mögen",
+              "magst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gern",
+          "lieber",
+          "am liebsten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "接続詞und、aber、oder、denn、sondern（0番目の位置、語順は変わらない）",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "接続詞und、aber、oder、denn、sondern",
+        "summary": "接続詞und、aber、oder、denn、sondernは二つの主文をつなぎます。これらは0番目の位置に立つので、後ろの語順は変わらず、動詞は2番目のままです。",
+        "pattern": [
+          "主文＋und / aber / oder / denn＋主語＋動詞＋...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "この五つの接続詞は、二つの主文や文の二つの部分をつなぎます：und（そして）、aber（しかし）、oder（または）、denn（というのは、～だから）、sondern（～ではなく...）。接続詞は文の中の位置として数えず、0番目の位置にあると言います。そのため後ろはふつうの主文になり、たいていは主語、次に2番目の動詞が来ます：Ich bleibe zu Hause, denn ich bin krank.（病気なので家にいます）。",
+          "aber、denn、sondernの前にはコンマを打ちます。二つの完全な文の間のundとoderの前では、コンマはあってもなくてもかまいません。単語と単語の間には打ちません（Tee oder Kaffee）。dennは理由を言い、dennの文はいつも後ろに来ます：文頭には置けません。sondernは否定（nicht, kein）の後で、言ったことを正すときだけ使います：Lena wohnt nicht in Wien, sondern in Graz.（レーナはウィーンではなく、グラーツに住んでいます）。aberは単に対立を付け加えます：Das Hotel ist klein, aber sehr schön.（そのホテルは小さいですが、とてもすてきです）。日本語でも「小さいけれど、すてき」と「ウィーンではなくグラーツ」は違う言い方なので、この区別はわかりやすいでしょう。",
+          "dennとweilはどちらも「～だから」という意味なので、よく混同されます。weilの後では動詞が文末に行き、dennの後では2番目のままです（weilは後で学びます）。対比の例文には副詞dann（それから）があります：Wir essen zuerst, dann gehen wir ins Kino.（まず食事をして、それから映画を見に行きます）。dannは接続詞ではなく文の一部なので、1番目の位置を占めます。そのため動詞がすぐ後に来て、主語はその後です。比べてみましょう：und wir gehen、でもdann gehen wir。"
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "私はコーヒーを飲み、アナは紅茶を飲みます。",
+            "focus": "und",
+            "distractors": [
+              "sondern",
+              "weil",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "そのホテルは小さいですが、とてもすてきです。",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "denn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "紅茶とコーヒー、どっちがいい？",
+            "focus": "oder",
+            "distractors": [
+              "aber",
+              "sondern",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "病気なので家にいます。",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "sondern",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "レーナはウィーンではなく、グラーツに住んでいます。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "まず食事をして、それから映画を見に行きます。",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "und",
+          "aber",
+          "oder",
+          "denn",
+          "sondern"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "habenを使う現在完了形（Ich habe gearbeitet.）",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "habenを使う現在完了形：Ich habe gearbeitet.",
+        "summary": "現在完了形（Perfekt）は、会話で過去を言うときの中心になる形です。たいていの動詞は、2番目に助動詞haben、文末に過去分詞（Partizip II）を置いて作ります。",
+        "pattern": [
+          "主語＋haben（2番目）＋...＋過去分詞（文末）",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben＋gemacht"
+        ],
+        "body": [
+          "話し言葉のドイツ語で過去のことを言うときは、ふつう現在完了形を使います：Ich habe gestern gearbeitet.（昨日働きました）。現在完了形は二つの部分でできています：現在形の助動詞habenと、本動詞の過去分詞（Partizip II）です。habenは人称によって変わりますが（ich habe, du hast, er hat, wir haben, ihr habt, sie haben）、過去分詞はいつも同じ形です。",
+          "habenは2番目に立ち、過去分詞は目的語や副詞の後、文の最後に行きます。こうして枠構造（Satzklammer）ができます：Wir haben am Wochenende Fußball gespielt.（私たちは週末にサッカーをしました）。日本語では「サッカーをしました」と動詞が最後に来るので、過去分詞を文末に置く感覚はつかみやすいでしょう。はい・いいえで答える疑問文ではhabenが文頭に来て（Hast du schon gegessen?）、疑問詞があるときは2番目です（Was habt ihr am Samstag gemacht?）。過去分詞の作り方は別の課で学びます。",
+          "ドイツ語の現在完了形は、日本語の「～た」と同じように、ふつうの過去の出来事に使います。英語の現在完了形はyesterdayといっしょに使えませんが、ドイツ語ではIch habe gestern gearbeitet.のように問題なく使えます。4格（対格）の目的語をとる動詞のほとんどと、それ以外の多くの動詞がhabenを使います。対比の例文は動詞gehenです：Ich bin nach Hause gegangen.（私は家に帰りました）。ある場所から別の場所への移動を表す動詞はseinで現在完了形を作ります。これは次の課で学びます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "たくさん働きました。",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "もうごはん食べた？",
+            "focus": "Hast",
+            "distractors": [
+              "Bist",
+              "Hat",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "私たちは週末にサッカーをしました。",
+            "focus": "gespielt",
+            "distractors": [
+              "spielen",
+              "gespielen",
+              "spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "マルコはピザを注文しました。",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "habe",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "君たちは土曜日に何をしたの？（複数の相手に）",
+            "focus": "habt",
+            "distractors": [
+              "seid",
+              "haben",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "アナは今日ドイツ語を勉強しました。",
+            "focus": "gelernt",
+            "distractors": [
+              "lernt",
+              "gelernen",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "私は家に帰りました。",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "seinを使う現在完了形（Ich bin gefahren. Er ist gekommen.）",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "seinを使う現在完了形：Ich bin gefahren. Er ist gekommen.",
+        "summary": "ある場所から別の場所への移動を表す動詞と、状態の変化を表す動詞は、助動詞seinで現在完了形を作ります。sein、bleiben、passierenもseinを使います。",
+        "pattern": [
+          "主語＋sein（2番目）＋...＋過去分詞（文末）",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind＋gefahren"
+        ],
+        "body": [
+          "一部の動詞は、habenではなくseinで現在完了形を作ります。まず、4格（対格）の目的語をとらず、ある場所から別の場所への移動を表す動詞です：gehen（gegangen）、kommen（gekommen）、fahren（gefahren）、fliegen（geflogen）、laufen（gelaufen）。次に、状態の変化を表す動詞です：werden（geworden）、einschlafen（眠り込む）、aufwachen（目が覚める）、sterben（死ぬ）。三つめはsein（gewesen）、bleiben（geblieben）、passieren（passiert）です。",
+          "語順はhabenのときと同じで、seinの形が2番目、過去分詞が文末です：Er ist gestern spät gekommen.（彼は昨日遅く来ました）、Seid ihr nach Wien geflogen?（君たちは飛行機でウィーンに行ったの？）。英語を学んだ人はどの動詞にもhaveを使う感覚で、Ich habe gefahren.と言いがちです。Ich bin gegangen.は「私は行ってしまった状態だ」ではなく、ただ「私は行きました」という意味です。新しい動詞は、どちらの助動詞を使うかもいっしょに覚えましょう。辞書にも書いてあります。",
+          "対比の例文は動詞schlafenです：Ich habe gut geschlafen.（よく眠れました）。眠ることは移動でも状態の変化でもないので、habenを使います。比べてみましょう：einschlafen（眠り込む）は状態の変化なのでsein、schlafen（眠る）はhabenです。また、bleiben（とどまる）は動かないのにseinを使うことにも注意しましょう：Wir sind zu Hause geblieben.（私たちは家にいました）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "私は電車で行きました。",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "ist",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "彼は昨日遅く来ました。",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "bist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "君たちは飛行機でウィーンに行ったの？（複数の相手に）",
+            "focus": "Seid",
+            "distractors": [
+              "Habt",
+              "Sind",
+              "Ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "私たちは家にいました。",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "seid",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "何があったのですか？",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "ペトラは去年、母親になりました。",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "habe",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "よく眠れました。",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "gehen",
+          "kommen",
+          "fahren",
+          "fliegen",
+          "bleiben",
+          "passieren",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "過去分詞の作り方（ge-...-t、ge-...-en、-ierenとbe-/ver-にはge-なし）",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "過去分詞：gemacht, gefahren, studiert, besucht",
+        "summary": "規則動詞の過去分詞はge-と語尾-tで、不規則動詞はge-と語尾-enで作ります。-ierenで終わる動詞と、前つづりbe-、ver-、er-を持つ動詞にはge-が付きません。",
+        "pattern": [
+          "規則動詞：ge＋語幹＋t：machen, gemacht; arbeiten, gearbeitet",
+          "不規則動詞：ge＋語幹＋en：fahren, gefahren; schreiben, geschrieben",
+          "ge-なし：studieren, studiert; besuchen, besucht; verstehen, verstanden"
+        ],
+        "body": [
+          "規則動詞（弱変化動詞）は、語幹の前にge-、後ろに-tを付けて過去分詞を作ります：machen, gemacht、kochen, gekocht、spielen, gespielt、kaufen, gekauft。英語の-ed（cook, cooked）に似ています。語幹が-tや-dで終わるときは、言いやすくするために-etを付けます：arbeiten, gearbeitet、warten, gewartet。-nで終わる一部の語幹も同じです：öffnen, geöffnet。",
+          "不規則動詞（強変化動詞）はge-と-enを付け、語幹の母音もよく変わります：fahren, gefahren、kommen, gekommen、sehen, gesehen、schreiben, geschrieben、trinken, getrunken、gehen, gegangen。母音の変わり方は推測できないので、不規則動詞は不定詞といっしょに過去分詞も覚えましょう。両方の型がまざった混合変化動詞もあります。語幹は変わるのに-tが付きます：bringen, gebracht、denken, gedacht、wissen, gewusst。",
+          "ge-が付かないグループが二つあります。一つめは-ierenで終わる動詞です：studieren, studiert、telefonieren, telefoniert、passieren, passiert。二つめは、アクセントのない前つづり（非分離前つづり）be-、ver-、er-、ent-、ge-、zer-を持つ動詞（非分離動詞）です：besuchen, besucht、bezahlen, bezahlt、verstehen, verstanden、erzählen, erzählt、gehören, gehört。gestudiertやgeverstandenはよくある間違いです。分離動詞では、ge-が前つづりと語幹の間に入ります（eingekauft, aufgestanden）。",
+          "対比の例文には話法の助動詞があります：Ich kann heute nicht kommen.（今日は行けません）。話法の助動詞の後で文末に来るのは、過去分詞ではなく不定詞です。過去分詞は、現在完了形の助動詞habenやseinといっしょに使います：Ich bin gekommen.（私は来ました）、でもIch kann kommen.（私は来られます）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "私は夕食を作りました。",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochen",
+              "kochen",
+              "kocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "私たちは3時間働きました。",
+            "focus": "gearbeitet",
+            "distractors": [
+              "gearbeitt",
+              "gearbeiten",
+              "arbeitet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "アナは手紙を書きました。",
+            "focus": "geschrieben",
+            "distractors": [
+              "geschreibt",
+              "geschriebt",
+              "schreibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "ルカはザグレブで医学を学びました。",
+            "focus": "studiert",
+            "distractors": [
+              "gestudiert",
+              "studieren",
+              "gestudieren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "質問、わかった？",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "日曜日に私たちはおばあちゃんを訪ねました。",
+            "focus": "besucht",
+            "distractors": [
+              "gebesucht",
+              "besuchen",
+              "besuchte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "今日は行けません。",
+            "focus": "kommen",
+            "distractors": [
+              "gekommen",
+              "komme",
+              "kommt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "arbeiten",
+          "schreiben",
+          "studieren",
+          "verstehen",
+          "besuchen"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "seinとhabenの過去形（war, hatte）",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "seinとhabenの過去形：war, hatte",
+        "summary": "seinとhabenの過去を言うときは、会話でもふつう現在完了形ではなく過去形（Präteritum）を使います：Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "会話ではたいていの動詞を現在完了形で言いますが、seinとhabenは例外です。この二つは、話し言葉でもふつう過去形（Präteritum）を使います。Ich war gestern krank.（昨日は具合が悪かったです）のほうがIch bin gestern krank gewesen.より自然で、Wir hatten keine Zeit.（時間がありませんでした）のほうがWir haben keine Zeit gehabt.より自然です。これらの現在完了形もあり、間違いではありませんが、あまり使いません。warとhatteは英語のwasとhadに形も音も似ているので覚えやすいでしょう。",
+          "人称変化は次のとおりです：ich war, du warst, er, sie, es war, wir waren, ihr wart, sieとSie waren。ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sieとSie hatten。ichとerが同じ形になることに注意しましょう（ich war, er war, ich hatte, er hatte）。現在形と違って、erに-tが付きません。ihr wartとihr wartetを混同しないようにしましょう：wartetは動詞warten（待つ）の形です。",
+          "過去形は2番目に立つ動詞一つだけで、文末に過去分詞はありません：Wo warst du am Wochenende?（週末はどこにいたの？）。対比の例文は、morgen（明日）といっしょに使う現在形です：Morgen habe ich keine Zeit.（明日は時間がありません）。現在と未来のことには現在形（bin, habe）を使い、warとhatteは過去のことにだけ使います。gestern（昨日）、letztes Jahr（去年）、am Wochenende（週末に）といっしょによく使います。"
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "私は昨日、具合が悪かったです。",
+            "focus": "war",
+            "distractors": [
+              "bin",
+              "warst",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "週末はどこにいたの？",
+            "focus": "warst",
+            "distractors": [
+              "war",
+              "wart",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "私たちは時間がありませんでした。",
+            "focus": "hatten",
+            "distractors": [
+              "hatte",
+              "hattet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "昨日、誕生日だったの？",
+            "focus": "Hattest",
+            "distractors": [
+              "Hatte",
+              "Hattet",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "子どもたちはとても疲れていました。",
+            "focus": "waren",
+            "distractors": [
+              "war",
+              "wart",
+              "warst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "君たちは昨日、授業に来ていなかったね。（複数の相手に）",
+            "focus": "wart",
+            "distractors": [
+              "wartet",
+              "waren",
+              "war"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "明日は時間がありません。",
+            "focus": "habe",
+            "distractors": [
+              "hatte",
+              "hat",
+              "hattest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "決まった言い方の3格の人称代名詞（Wie geht es dir? Das gefällt mir.）",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "よく使う言い方の3格の代名詞：Wie geht es dir?",
+        "summary": "Wie geht es dir?やDas gefällt mir.のような言い方では、人称代名詞が3格（与格）になります：mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen。",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "とてもよく使う言い方の中に、代名詞を3格（与格）にするものがあります。3格は間接目的語の格で、日本語の「～に」に近い格です。相手の調子を聞くときはWie geht es dir?（元気？）、丁寧にはWie geht es Ihnen?（お元気ですか？）と言い、Mir geht es gut, danke.（元気です、ありがとう）と答えます。文字どおりには「君にとって調子はどう？」「私にとって調子はいい」という意味です。",
+          "3格の形は次のとおりです：ich → mir、du → dir、er → ihm、sie → ihr、es → ihm、wir → uns、ihr → euch、sie → ihnen、Sie → Ihnen。動詞gefallen（気に入る：Die Jacke gefällt mir.「そのジャケットが気に入っています」）とschmecken（おいしい：Schmeckt dir die Suppe?「スープはおいしい？」）は3格をとり、es geht mir gutも同じです。注意：気に入るものが主語なので、動詞はそれに合わせて変化します：Die Schuhe gefallen mir.（その靴が気に入っています）。日本語でも「靴が気に入る」と、気に入るものに「が」が付くのと似ています。",
+          "日本語の「私を」と「私に」が違うように、ドイツ語でもmich（4格、対格）とmir（3格）、dich（4格）とdir（3格）は別の形で、よく混同されます。対比の例文は4格です：Ich besuche dich morgen.（明日、君を訪ねるね）。besuchenは4格の直接目的語をとるので、dirではなくdichです。ihrにも気をつけましょう：sieの3格（彼女に）でもあり、代名詞ihr（君たち）でもあります。"
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "元気？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "元気です、ありがとう。",
+            "focus": "Mir",
+            "distractors": [
+              "Ich",
+              "Mich",
+              "Mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "私はそのジャケットが気に入っています。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "ホルヴァトさん、お元気ですか？",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "スープはおいしい？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "deine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "彼はその本が気に入っていません。",
+            "focus": "ihm",
+            "distractors": [
+              "ihn",
+              "er",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "明日、君を訪ねるね。",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du",
+              "dein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "gefallen",
+          "schmecken",
+          "gehen"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "複合名詞の性は最後の部分で決まる（das Haus＋die Tür＝die Haustür）",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "複合名詞：最後の部分が性を決める（die Haustür）",
+        "summary": "ドイツ語の複合名詞は、二つ以上の語をつなげて一つの名詞にしたものです。性と複数形はいつも最後の部分で決まります：das Haus＋die Tür＝die Haustür。",
+        "pattern": [
+          "das Haus＋die Tür＝die Haustür",
+          "die Bahn＋der Hof＝der Bahnhof",
+          "die Arbeit＋s＋der Tag＝der Arbeitstag"
+        ],
+        "body": [
+          "ドイツ語では、語をつなげて長い一つの名詞を作ることがとても多く、これを複合名詞（Kompositum）と言います。最後の部分が基礎語で、それが何であるかを表し、前の部分がどんな種類かを表します：die Haustürは家の玄関のドア、die Kaffeemaschineはコーヒーメーカーです。日本語の「玄関ドア」や「コーヒーメーカー」でも、最後の部分が何であるかを表すので、考え方は同じです。ドイツ語では1語として続けて書き、名詞なので最初は大文字です。",
+          "性の規則は簡単です：複合名詞は最後の部分の性になります。die Bahnとder Hofからder Bahnhof、der Kaffeeとdie Maschineからdie Kaffeemaschine、fahrenとdie Karteからdie Fahrkarte、die Wörterとdas Buchからdas Wörterbuchができます。複数形も同じです：die Bahnhöfe, die Wörterbücher。アクセントはふつう最初の部分にあります。",
+          "部分と部分の間に、つなぎの音-s-や-n-が入ることがあります：der Arbeitstag（die Arbeitとder Tag）、die Straßenbahn（die Straßeとdie Bahn）。よくある間違いは、最初に聞こえる部分の性を使ってしまうことです：das Haustür。対比の例文では名詞Hausが単独で使われているので、それ自身の性になります：das Haus。複合名詞の最初の部分になると、もう性を決めません。"
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "玄関のドアが開いています。",
+            "focus": "Die",
+            "distractors": [
+              "Das",
+              "Der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "駅は遠くありません。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "私は切符を買います。",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "私たちには辞書が必要です。",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "コーヒーメーカーが壊れています。",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "私の仕事の一日は8時に始まります。",
+            "focus": "Mein",
+            "distractors": [
+              "Meine",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "その家には庭があります。",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Haustür",
+          "Bahnhof",
+          "Fahrkarte",
+          "Wörterbuch",
+          "Kaffeemaschine",
+          "Arbeitstag"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "代名詞man（Hier spricht man Deutsch.）",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "代名詞man：Hier spricht man Deutsch.",
+        "summary": "manは、誰がするかが問題でないときに、人々一般について言うために使います。manといっしょに使う動詞は3人称単数です。日本語ではふつう主語を言わずに表します。",
+        "pattern": [
+          "man＋動詞（3人称単数）：man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "manは「人は、人々は、誰でも」という意味です。誰がするかが問題でないときに使います：In Deutschland isst man viel Brot.（ドイツではパンをたくさん食べます）。日本語では、このような文は主語を言わずに済ませたり（「ここはカードで払えますか？」）、受け身を使ったり（「ここではドイツ語が話されています」）します。ドイツ語では主語を省略できないので、これらはすべてmanで表します。",
+          "manといっしょに使う動詞は、erやsieと同じく、いつも3人称単数です：man spricht, man sagt, man muss, man kann。manは主語なので、ほかの主語と同じ場所に置きます：文頭か、動詞のすぐ後です（Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?）。主語のmanは形が変わらず、nは一つで、小文字で書きます（文頭は除きます）。",
+          "manは多くの人を指すので、動詞を複数形にしてしまう間違い（man sprechen）がよくあります。対比の例文は名詞der Mann（男の人）です：大文字で、nが二つあり、冠詞が付きます。Der Mann spricht Deutsch.は特定の一人の男性の話で、Hier spricht man Deutsch.は人々一般の話です。英語のman（男）に引きずられないようにしましょう：代名詞manは男性のことではありません。"
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "ここではドイツ語が話されています。",
+            "focus": "man",
+            "distractors": [
+              "Mann",
+              "wir",
+              "ihr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "それはドイツ語で何と言いますか？",
+            "focus": "sagt",
+            "distractors": [
+              "sagen",
+              "sagst",
+              "sage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "博物館では静かにしなければなりません。",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst",
+              "müsst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "ここはカードで払えますか？",
+            "focus": "Kann",
+            "distractors": [
+              "Können",
+              "Kannst",
+              "Könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "ドイツではパンをたくさん食べます。",
+            "focus": "isst",
+            "distractors": [
+              "essen",
+              "esst",
+              "isse"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "その男の人はドイツ語を話します。",
+            "focus": "Mann",
+            "distractors": [
+              "man",
+              "Männer",
+              "Mannes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man"
+        ]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie（彼女）、sie（彼ら）、Sie（あなた、敬称）：動詞で見分ける",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie、sie、Sie：彼女、彼ら、あなた（敬称）",
+        "summary": "ドイツ語には三つのsieがあります：動詞の語尾が-tになるsie（彼女）と、語尾が-enになるsie（彼ら）とSie（あなた、敬称）です。動詞と大文字が見分ける手がかりになります。",
+        "pattern": [
+          "sie（彼女）＋動詞-t：sie wohnt, sie hat, sie ist",
+          "sie（彼ら）＋動詞-en：sie wohnen, sie haben（ただし：sie sind）",
+          "Sie（あなた、敬称）＋動詞-en：Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "sieという語には三つの意味があります。「彼女」のsieは3人称単数の動詞をとり、語尾は-tです：Ivana ist krank, sie hat Fieber.（イヴァナは病気で、熱があります）。「彼ら、彼女たち」のsieは3人称複数の動詞をとり、語尾は-enです：Meine Eltern sind in Rente, sie wohnen jetzt in Split.（両親は年金生活をしていて、今はスプリトに住んでいます）。大文字のSieは丁寧に話すときの「あなた」で、動詞は複数と同じ形です：Haben Sie Zeit?（お時間はありますか？）。日本語では「彼女」「彼ら」「あなた」と別の語ですが、ドイツ語は一つの語で済ませ、動詞と大文字で区別します。",
+          "どう見分けるのでしょうか。まず動詞を見ます：kommtやhatなら「彼女」、kommenやhabenなら「彼ら」か丁寧な「あなた」です。規則どおりの語尾にならない動詞もありますが（-tのないsie kann、-enのないsie sind）、それでも「彼女」の形は「彼ら」「あなた」の形と違います。次に文字を見ます：文の途中で大文字のSieは、いつも丁寧な「あなた」です。文頭ではどの語も大文字なので、文脈で決まります：誰に話しかけていて、誰について話しているかです。Sieは、丁寧に話す相手が一人でも複数でも使います。",
+          "よくある間違いは、一人の女性のことなのにsie kommenと言うことと、丁寧に話しかけるのにSie kommtと言うことです。対比の例文には代名詞ihr（duで呼ぶ二人以上の相手に話しかけるときの「君たち」）があります：Ana und Marko, kommt ihr heute mit?（アナとマルコ、今日いっしょに来る？）。ihrの語尾は-t、Sieの語尾は-enです：kommt ihr、でもkommen Sie。"
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "姉は医者で、グラーツで働いています。",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest",
+              "arbeite"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "両親は年金生活をしていて、今はスプリトに住んでいます。",
+            "focus": "wohnen",
+            "distractors": [
+              "wohnt",
+              "wohnst",
+              "wohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "コヴァチさん、今日お時間はありますか？",
+            "focus": "haben",
+            "distractors": [
+              "hat",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "ノヴァクさん、英語をお話しになりますか？",
+            "focus": "sprechen",
+            "distractors": [
+              "spricht",
+              "sprichst",
+              "sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "イヴァナは病気で、熱があります。",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "アナとマルコ、今日いっしょに来る？",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst",
+              "komme"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sie",
+          "Sie",
+          "ihr"
+        ]
+      }
+    }
+  ]
+}

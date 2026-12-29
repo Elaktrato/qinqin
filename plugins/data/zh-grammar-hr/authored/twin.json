@@ -1,0 +1,14 @@
+{
+	"of": "zh",
+	"heading": "# Chinese grammar explained in Croatian — HSK coverage",
+	"source": "Chinese grammar explained in Croatian, for Croatian speakers. Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\nChinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\nindex only: the lesson grouping and order, explanations, examples and exercises are qinqin’s own,\nand no syllabus text is reproduced. The syllabus grants no reuse licence.",
+	"levels": {
+		"hsk-1": "Razina 1 · Prve rečenice",
+		"hsk-2": "Razina 2 · Osnove svakodnevice",
+		"hsk-3": "Razina 3 · Snalaženje",
+		"hsk-4": "Razina 4 · Povezani govor",
+		"hsk-5": "Razina 5 · Nijanse i stavovi",
+		"hsk-6": "Razina 6 · Formalni jezik",
+		"hsk-7-9": "Razina 7 · Majstorstvo"
+	}
+}

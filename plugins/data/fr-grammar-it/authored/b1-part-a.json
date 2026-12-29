@@ -1,0 +1,2377 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subjonctif présent: le forme",
+			"lesson": {
+				"id": "b1-subjonctif-forms",
+				"level": "b1",
+				"title": "Subjonctif présent: le forme",
+				"summary": "Il subjonctif présent (que je parle, qu'il finisse, que nous prenions) parte dalla forma ils del presente: togli -ent e aggiungi -e, -es, -e, -ions, -iez, -ent. Sette verbi frequenti sono irregolari: être, avoir, aller, faire, pouvoir, savoir, vouloir.",
+				"pattern": [
+					"ils finissent → que je finisse, que tu finisses, qu'il finisse, qu'ils finissent",
+					"nous e vous come all'imparfait: que nous prenions, que vous veniez",
+					"que je sois, que j'aie, que j'aille, que je fasse, que je puisse, que je sache, que je veuille"
+				],
+				"body": [
+					"Il subjonctif è il modo che il francese usa dopo certi verbi e certe congiunzioni seguiti da «que», più o meno come il congiuntivo italiano dopo che; le prossime lezioni mostrano quali. Prima vediamo le forme, più regolari di quanto sembri. Prendi la forma ils del presente, togli -ent e aggiungi -e, -es, -e, -ions, -iez, -ent. Finir: ils finissent, quindi que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent. Partir: ils partent, que je parte. Attendre: ils attendent, que j'attende. Écrire: ils écrivent, que j'écrive. Connaître: que je connaisse. Le grammatiche lo presentano sempre con que davanti, come noi diciamo che io parli, ed è il modo migliore per impararlo.",
+					"I verbi con due radici al presente le conservano anche qui. «je», «tu», «il» e «ils» prendono la radice di ils; nous e vous prendono quella di nous e sono identici all'imparfait. Venir: qu'ils viennent, que je vienne, ma que nous venions, que vous veniez. Prendre: que je prenne, que nous prenions. Boire: que je boive, que nous buvions. Lo stesso vale per devoir (doive, devions), recevoir (reçoive, recevions), voir (voie, voyions) e croire (croie, croyions). Le desinenze -ions e -iez di nous e vous sono il segno del subjonctif in tutti i verbi tranne être e avoir. Attenzione: in italiano il congiuntivo di noi coincide con l'indicativo (che prendiamo, prendiamo), in francese no: nous prenons, ma que nous prenions.",
+					"Sette verbi vanno imparati a memoria. Être: que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient. Avoir: que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient. Aller: que j'aille, nous allions, ils aillent. Faire: que je fasse, nous fassions. Pouvoir: que je puisse, nous puissions. Savoir: que je sache, nous sachions. Vouloir: que je veuille, nous voulions, ils veuillent. Aggiungi gli impersonali qu'il faille (falloir) e qu'il pleuve (pleuvoir). Attenzione all'ortografia: soyons e ayons non hanno la i dopo la y; soyions è un errore frequente.",
+					"Nei verbi in -er il singolare e la forma ils si scrivono e si pronunciano come al presente: que je parle è semplicemente je parle. La differenza si vede negli altri verbi, dove si sente la consonante finale: il part /paʁ/ ma qu'il parte /paʁt/, il attend ma qu'il attende, il finit ma qu'il finisse. Chi parla italiano parte avvantaggiato, perché il congiuntivo gli è familiare e viene spontaneo. Il rischio è l'opposto: metterlo dove lo vuole l'italiano ma non il francese. Le prossime lezioni lo indicano caso per caso."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-forms-1",
+						"text": "Il faut que tu finisses tes devoirs avant le dîner.",
+						"translation": "Bisogna che tu finisca i compiti prima di cena.",
+						"focus": "finisses",
+						"distractors": [
+							"finis",
+							"finiras",
+							"finissais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-2",
+						"text": "Je veux que vous soyez à l'heure demain.",
+						"translation": "Voglio che domani siate puntuali.",
+						"focus": "soyez",
+						"distractors": [
+							"êtes",
+							"serez",
+							"soyiez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-3",
+						"text": "Il faut que j'aille à la banque ce matin.",
+						"translation": "Stamattina devo andare in banca.",
+						"focus": "aille",
+						"distractors": [
+							"vais",
+							"alle",
+							"irai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-4",
+						"text": "Il est possible qu'elle ait raison.",
+						"translation": "È possibile che abbia ragione lei.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-5",
+						"text": "Il faut que nous prenions une décision rapidement.",
+						"translation": "Bisogna che prendiamo una decisione in fretta.",
+						"focus": "prenions",
+						"distractors": [
+							"prenons",
+							"prennions",
+							"prenne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-6",
+						"text": "Mes parents aimeraient que je fasse des études de médecine.",
+						"translation": "I miei genitori vorrebbero che studiassi medicina.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"ferai",
+							"faisse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-7",
+						"text": "Il faut que vous veniez avec nous.",
+						"translation": "Bisogna che veniate con noi.",
+						"focus": "veniez",
+						"distractors": [
+							"venez",
+							"vienniez",
+							"viendrez"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-8",
+						"text": "Bien que je sache la réponse, je préfère me taire.",
+						"translation": "Benché sappia la risposta, preferisco tacere.",
+						"focus": "sache",
+						"distractors": [
+							"sais",
+							"saches",
+							"saurai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"pouvoir",
+					"savoir",
+					"venir",
+					"prendre",
+					"finir"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Subjonctif dopo il faut que, vouloir que, desideri e sentimenti",
+			"lesson": {
+				"id": "b1-subjonctif-uses",
+				"level": "b1",
+				"title": "Subjonctif dopo il faut que, vouloir que, desideri e sentimenti",
+				"summary": "Il subjonctif segue que dopo la necessità (il faut que), la volontà e i desideri (je veux que, je souhaite que, j'aimerais que) e i sentimenti (je suis content que, j'ai peur que, c'est dommage que). Con lo stesso soggetto nelle due parti si usa de o l'infinito semplice.",
+				"pattern": [
+					"il faut que, il vaut mieux que, je veux que, je souhaite que + subjonctif",
+					"sentimenti: je suis content que, j'ai peur que, je regrette que, c'est dommage que",
+					"stesso soggetto → infinito: Je veux partir. Je suis content d'être là. (espérer que + indicativo)"
+				],
+				"body": [
+					"Il subjonctif è il modo di una frase che non viene presentata come un fatto, ma attraverso un bisogno, una volontà o un sentimento: fin qui funziona come il congiuntivo italiano, e puoi fidarti del tuo istinto. Il primo gruppo è la necessità: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte significa devo partire, detto di una persona precisa; per una regola generale il francese usa l'infinito: il faut partir, bisogna partire. Il secondo gruppo è la volontà: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
+					"Il terzo gruppo sono i sentimenti, qualunque essi siano: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. Il fatto può essere del tutto reale (sei malato), ma è presentato attraverso la reazione di chi parla, e tanto basta. Dopo avoir peur que e craindre que il francese scritto e sorvegliato aggiunge un «ne» che non nega nulla: j'ai peur qu'il ne pleuve. Ricorda il «non» espletivo dell'italiano (finché non arriva); basta saperlo riconoscere, perché nel parlato si omette.",
+					"Il subjonctif richiede due soggetti diversi. Quando chi vuole o prova il sentimento è anche chi compie l'azione, il francese usa l'infinito, come l'italiano: je veux partir (mai je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Le espressioni di sentimento vogliono «de» davanti all'infinito (content de, avoir peur de, regretter de), come contento di, ho paura di; vouloir, aimer, préférer e souhaiter vogliono l'infinito semplice. Attenzione a espérer: in italiano spero che vuole di solito il congiuntivo, in francese espérer vuole l'indicativo, per lo più il futur: j'espère que tu viendras, j'espère qu'il fera beau. È uno degli errori più tipici di chi parla italiano.",
+					"Nella costruzione con due soggetti francese e italiano coincidono: voglio che tu venga, je veux que tu viennes; vorrei che tu mi aiutassi, je voudrais que tu m'aides. Nota però che dopo un condizionale come vorrei l'italiano passa al congiuntivo imperfetto, mentre il francese corrente resta al subjonctif présent: je voudrais que tu viennes. L'errore più comune degli studenti resta dimenticare il subjonctif dopo il faut que, che ogni francese usa molte volte al giorno."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-uses-1",
+						"text": "Je voudrais que tu m'aides à déménager samedi.",
+						"translation": "Vorrei che mi aiutassi a traslocare sabato.",
+						"focus": "aides",
+						"distractors": [
+							"aider",
+							"aideras",
+							"aidais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-2",
+						"text": "Mes parents sont contents que nous venions pour Noël.",
+						"translation": "I miei genitori sono contenti che veniamo per Natale.",
+						"focus": "venions",
+						"distractors": [
+							"venons",
+							"viendrons",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-3",
+						"text": "J'espère qu'il fera beau demain.",
+						"translation": "Spero che domani faccia bel tempo.",
+						"focus": "fera",
+						"distractors": [
+							"fasse",
+							"faire",
+							"faisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-4",
+						"text": "C'est dommage que Julie ne puisse pas venir ce soir.",
+						"translation": "Peccato che Julie non possa venire stasera.",
+						"focus": "puisse",
+						"distractors": [
+							"peut",
+							"pourra",
+							"puisses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-5",
+						"text": "Je suis content d'être enfin en vacances.",
+						"translation": "Sono contento di essere finalmente in vacanza.",
+						"focus": "d'être",
+						"distractors": [
+							"que je sois",
+							"que je suis",
+							"être"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-6",
+						"text": "Le médecin veut que je fasse plus de sport.",
+						"translation": "Il medico vuole che faccia più sport.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"faire",
+							"ferai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-7",
+						"text": "J'ai peur qu'il soit déjà trop tard.",
+						"translation": "Ho paura che sia già troppo tardi.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-8",
+						"text": "Il vaut mieux que vous partiez avant les bouchons.",
+						"translation": "È meglio che partiate prima degli ingorghi.",
+						"focus": "partiez",
+						"distractors": [
+							"partez",
+							"partirez",
+							"partir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"souhaiter",
+					"aimer",
+					"préférer",
+					"demander",
+					"content",
+					"peur",
+					"dommage",
+					"regretter",
+					"espérer"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Subjonctif o indicativo dopo le opinioni",
+			"lesson": {
+				"id": "b1-subjonctif-opinion",
+				"level": "b1",
+				"title": "Subjonctif o indicativo dopo le opinioni (je pense que / je ne pense pas que)",
+				"summary": "Je pense que, je crois que, je trouve que e je suis sûr que vogliono l'indicativo: dici ciò che ritieni vero. Negati o in una domanda con inversione (je ne pense pas que, crois-tu que...?) vogliono di solito il subjonctif. Dubbio e possibilità (je doute que, il est possible que) sempre.",
+				"pattern": [
+					"Je pense qu'il a raison. (indicativo: ciò che ritieni vero)",
+					"Je ne pense pas qu'il ait raison. Penses-tu qu'il ait raison ? (dubbio: subjonctif)",
+					"je doute que, il est possible que, il se peut que + subjonctif; il est probable que + indicativo"
+				],
+				"body": [
+					"Qui l'italiano inganna. Noi diciamo penso che abbia ragione, credo che sia partita, con il congiuntivo; il francese invece, all'affermativo, vuole l'indicativo dopo i verbi di opinione e di certezza: penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que. Je crois qu'elle est partie; je trouve que ce film est trop long; il est probable qu'il pleuvra demain. Chi parla presenta il contenuto come vero, o almeno come ciò che crede, e quindi usa il modo dei fatti. Je pense qu'il soit, calco di penso che sia, è un errore tipico.",
+					"Quando l'opinione è negata, il contenuto non è più presentato come vero e il francese passa di norma al subjonctif: je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir. Lo stesso accade in una domanda con inversione, che appartiene al registro sorvegliato: Crois-tu qu'il soit trop tard ? Nelle domande quotidiane con la sola intonazione è normale l'indicativo: Tu crois qu'il est trop tard ? Nel parlato si sente l'indicativo anche dopo una negazione, quando chi parla è sicuro del fatto o parla del futuro (je ne pense pas qu'il viendra); il subjonctif è la scelta sicura, ed è quella da usare per iscritto.",
+					"Le espressioni di dubbio, possibilità e impossibilità vogliono il subjonctif, affermative o no, come in italiano: je doute que, il est possible que, il est impossible que, il se peut que, il semble que. Il se peut qu'il y ait du monde. Attenzione alle coppie che si somigliano: il est possible que + subjonctif, ma il est probable que + indicativo (mentre è probabile che vuole il congiuntivo); il semble que di solito + subjonctif, ma il me semble que + indicativo (mentre mi sembra che vuole il congiuntivo). Certezza: indicativo; possibilità: subjonctif; la probabilità conta come una quasi certezza.",
+					"Per chi parla italiano, quindi, il riflesso da automatizzare è questo: opinione affermativa, indicativo, anche dove l'italiano mette il congiuntivo; opinione negata o dubbio, subjonctif. Un test semplice aiuta: se puoi aggiungere c'est vrai dopo la frase senza contraddirti, usa l'indicativo."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-opinion-1",
+						"text": "Je pense que ce film est un peu trop long.",
+						"translation": "Penso che questo film sia un po' troppo lungo.",
+						"focus": "est",
+						"distractors": [
+							"soit",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-2",
+						"text": "Je ne pense pas que ce film soit trop long.",
+						"translation": "Non penso che questo film sia troppo lungo.",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-3",
+						"text": "Je doute qu'ils puissent arriver à l'heure avec cette neige.",
+						"translation": "Dubito che riescano ad arrivare in orario con questa neve.",
+						"focus": "puissent",
+						"distractors": [
+							"peuvent",
+							"pouvoir",
+							"puisse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-4",
+						"text": "Crois-tu qu'elle soit vraiment malade ?",
+						"translation": "Credi che sia davvero malata?",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-5",
+						"text": "Je suis sûr que tu vas réussir ton examen.",
+						"translation": "Sono sicuro che supererai l'esame.",
+						"focus": "vas",
+						"distractors": [
+							"ailles",
+							"aller",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-6",
+						"text": "Il est possible que le train ait du retard ce soir.",
+						"translation": "È possibile che stasera il treno sia in ritardo.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-7",
+						"text": "Je trouve que ton frère a changé.",
+						"translation": "Trovo che tuo fratello sia cambiato.",
+						"focus": "a changé",
+						"distractors": [
+							"ait changé",
+							"aie changé",
+							"avoir changé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-8",
+						"text": "Je ne suis pas sûr qu'il comprenne la question.",
+						"translation": "Non sono sicuro che capisca la domanda.",
+						"focus": "comprenne",
+						"distractors": [
+							"comprendre",
+							"comprennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"croire",
+					"trouver",
+					"douter",
+					"sûr",
+					"possible",
+					"probable",
+					"sembler"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conditionnel présent: le ipotesi",
+			"lesson": {
+				"id": "b1-conditionnel",
+				"level": "b1",
+				"title": "Conditionnel présent: le ipotesi",
+				"summary": "Il conditionnel présent (je voudrais, tu pourrais, nous irions) è la radice del futur più le desinenze dell'imparfait. Esprime ciò che accadrebbe, le richieste cortesi, i consigli e i desideri, le notizie non confermate e il futuro visto dal passato.",
+				"pattern": [
+					"radice del futur + -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais",
+					"stesse radici irregolari del futur: je serais, j'aurais, j'irais, je ferais, je pourrais",
+					"Je voudrais un café. Tu devrais te reposer. Pourriez-vous m'aider ?"
+				],
+				"body": [
+					"Il conditionnel si forma come il futur, ma con le desinenze dell'imparfait al posto di quelle del futur. Prendi l'infinito (i verbi in -re perdono la e finale) e aggiungi -ais, -ais, -ait, -ions, -iez, -aient: je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient. I verbi irregolari usano la radice del futur: être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-. Quindi je serais, j'irais, il faudrait, nous viendrions. Molti francesi pronunciano allo stesso modo je parlerai e je parlerais: la differenza la portano l'ortografia e il contesto.",
+					"Gli usi quotidiani sono quelli del condizionale italiano. La cortesia: je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? Il consiglio: tu devrais, vous pourriez, à ta place je + conditionnel. I desideri: j'aimerais bien vivre au bord de la mer; on irait bien au restaurant ce soir. Le situazioni immaginate: avec plus d'argent, nous achèterions une maison. Il periodo ipotetico completo, si + imparfait + conditionnel, ha una lezione a sé, la prossima; ricorda fin d'ora che in una condizione il conditionnel non segue mai «si».",
+					"Due usi sono meno ovvi. Nelle notizie il conditionnel segnala un'informazione riferita ma non confermata: selon la presse, le ministre serait sur le point de démissionner (il ministro sarebbe in procinto di dimettersi). È il condizionale giornalistico dell'italiano e funziona allo stesso modo. Dopo un verbo al passato, invece, è il futuro di quel passato: elle dit qu'elle viendra diventa elle a dit qu'elle viendrait. Qui l'italiano è diverso: noi diciamo ha detto che sarebbe venuta, con il condizionale passato, mentre il francese usa il conditionnel présent. Non tradurre alla lettera: elle a dit qu'elle serait venue non vuol dire la stessa cosa.",
+					"Per le abitudini nel passato il francese usa l'imparfait, esattamente come l'italiano usa l'imperfetto: quand j'étais petit, je jouais au foot tous les jours, da piccolo giocavo a calcio tutti i giorni. Anche per una notizia non confermata al passato il francese fa come l'italiano: le ministre aurait démissionné, il ministro si sarebbe dimesso."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-1",
+						"text": "Je voudrais un café et un croissant, s'il vous plaît.",
+						"translation": "Vorrei un caffè e un cornetto, per favore.",
+						"focus": "voudrais",
+						"distractors": [
+							"voudrai",
+							"vouloir",
+							"voudrait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-2",
+						"text": "Tu devrais te coucher plus tôt.",
+						"translation": "Dovresti andare a letto prima.",
+						"focus": "devrais",
+						"distractors": [
+							"devrai",
+							"devrait",
+							"devoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-3",
+						"text": "Pourriez-vous fermer la fenêtre, s'il vous plaît ?",
+						"translation": "Potrebbe chiudere la finestra, per favore?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pourrais",
+							"Pourrions",
+							"Pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-4",
+						"text": "Avec plus de temps, nous voyagerions davantage.",
+						"translation": "Con più tempo, viaggeremmo di più.",
+						"focus": "voyagerions",
+						"distractors": [
+							"voyagerait",
+							"voyager",
+							"voyagez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-5",
+						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
+						"translation": "Secondo la stampa, il ministro sarebbe in procinto di dimettersi.",
+						"focus": "serait",
+						"distractors": [
+							"serais",
+							"soit",
+							"être"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-6",
+						"text": "Elle m'a dit qu'elle viendrait demain.",
+						"translation": "Mi ha detto che sarebbe venuta domani.",
+						"focus": "viendrait",
+						"distractors": [
+							"viendrais",
+							"vienne",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-7",
+						"text": "À ta place, j'accepterais ce travail.",
+						"translation": "Al tuo posto, accetterei questo lavoro.",
+						"focus": "accepterais",
+						"distractors": [
+							"accepterai",
+							"accepterait",
+							"accepter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-8",
+						"text": "Quand j'étais petit, je jouais au foot tous les jours.",
+						"translation": "Quando ero piccolo, giocavo a calcio tutti i giorni.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerais",
+							"jouerai",
+							"jouer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"devoir",
+					"aimer",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"place",
+					"selon"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Si + imparfait, conditionnel",
+			"lesson": {
+				"id": "b1-si-imparfait",
+				"level": "b1",
+				"title": "Si + imparfait, conditionnel",
+				"summary": "Per una condizione irreale o poco probabile, ora o in futuro, il francese mette l'imparfait dopo «si» e il conditionnel nell'altra frase: Si j'avais le temps, je t'aiderais. Dove l'italiano ha il congiuntivo (se avessi), il francese ha l'imparfait. Il conditionnel non viene mai subito dopo «si».",
+				"pattern": [
+					"si + imparfait, conditionnel: Si j'avais le temps, je t'aiderais.",
+					"le due frasi si possono invertire: Je t'aiderais si j'avais le temps.",
+					"mai si + conditionnel (si j'aurais è sbagliato); s'il, s'ils, ma si elle, si on"
+				],
+				"body": [
+					"Il periodo ipotetico francese ha tre tipi, come quello italiano. Si + présent con un présent o un futur è una possibilità reale (si tu viens, on ira au cinéma; A2). Si + imparfait con un conditionnel présent, l'argomento di questa lezione, è una situazione immaginata: irreale nel presente (si j'étais riche, j'achèterais une maison) o poco probabile nel futuro (si tu venais demain, on irait au cinéma). Si + plus-que-parfait con un conditionnel passé è l'irrealtà nel passato, e arriva due lezioni più avanti. La scelta tra si tu viens e si tu venais spetta a chi parla: la seconda suona più ipotetica.",
+					"Il punto delicato per chi parla italiano è il modo dopo «si». Noi diciamo se avessi tempo, con il congiuntivo imperfetto; il francese usa invece l'imparfait dell'indicativo: si j'avais le temps, alla lettera se avevo tempo. Dopo «si» non cercare un subjonctif: non c'è mai. E, come in italiano, il condizionale va nella conseguenza, mai dopo «si»: i bambini francesi lo imparano con la formula les si n'aiment pas les -rais. Si j'aurais su è un errore celebre del parlato popolare, usato per effetto comico. Le due frasi possono stare in qualunque ordine, con la virgola quando la condizione viene prima: si j'avais une voiture, je viendrais / je viendrais si j'avais une voiture. L'elisione avviene solo davanti a «il» e «ils»: s'il faisait beau, s'ils venaient, ma si elle, si on, si un jour.",
+					"Alcuni usi fissi conviene impararli in blocco. Il consiglio: si j'étais toi, si j'étais à ta place, je + conditionnel. Le proposte: si + imparfait da solo, in forma di domanda, equivale al nostro e se...?: Si on allait au cinéma ? Si on commandait une pizza ? Desideri e rimpianti: si seulement j'avais plus de temps ! (se solo avessi più tempo!). Qui l'imparfait dopo «si» non parla affatto del passato: «si j'avais le temps» si riferisce a ora. Non confondere questo «si» con quello delle domande indirette (je me demandais si elle viendrait, mi chiedevo se sarebbe venuta), che introduce una domanda e ammette il futur e il conditionnel.",
+					"Attenzione infine al parlato italiano, che a volte usa l'imperfetto anche per l'irrealtà nel passato (se lo sapevo, venivo): in francese quel significato si esprime con si + plus-que-parfait e conditionnel passé (si j'avais su, je serais venu), che vedrai tra due lezioni. Si j'étais toi, invece, corrisponde esattamente a se fossi in te."
+				],
+				"examples": [
+					{
+						"id": "b1-si-imparfait-1",
+						"text": "Si j'avais plus de temps, j'apprendrais le piano.",
+						"translation": "Se avessi più tempo, imparerei a suonare il pianoforte.",
+						"focus": "avais",
+						"distractors": [
+							"aurais",
+							"ai",
+							"aurai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-2",
+						"text": "Si j'étais toi, je ne dirais rien.",
+						"translation": "Se fossi in te, non direi niente.",
+						"focus": "dirais",
+						"distractors": [
+							"dirai",
+							"dis",
+							"dirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-3",
+						"text": "Nous irions à la plage s'il faisait beau.",
+						"translation": "Andremmo in spiaggia se facesse bel tempo.",
+						"focus": "faisait",
+						"distractors": [
+							"ferait",
+							"fait",
+							"fasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-4",
+						"text": "Que ferais-tu si tu gagnais au loto ?",
+						"translation": "Che cosa faresti se vincessi alla lotteria?",
+						"focus": "gagnais",
+						"distractors": [
+							"gagnerais",
+							"gagnes",
+							"gagnerai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-5",
+						"text": "Si elle parlait français, elle trouverait du travail plus facilement.",
+						"translation": "Se parlasse francese, troverebbe lavoro più facilmente.",
+						"focus": "trouverait",
+						"distractors": [
+							"trouverais",
+							"trouvera",
+							"trouve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-6",
+						"text": "Si on allait au cinéma ce soir ?",
+						"translation": "E se andassimo al cinema stasera?",
+						"focus": "allait",
+						"distractors": [
+							"irait",
+							"aille",
+							"aller"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-7",
+						"text": "S'il pleuvait demain, le match serait annulé.",
+						"translation": "Se domani piovesse, la partita sarebbe annullata.",
+						"focus": "pleuvait",
+						"distractors": [
+							"pleuvrait",
+							"pleut",
+							"pleuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-8",
+						"text": "Je serais ravie si vous pouviez venir.",
+						"translation": "Sarei felicissima se poteste venire.",
+						"focus": "pouviez",
+						"distractors": [
+							"pourriez",
+							"pouvez",
+							"puissiez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"être",
+					"avoir",
+					"faire",
+					"aller",
+					"pouvoir",
+					"gagner",
+					"place"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plus-que-parfait",
+			"lesson": {
+				"id": "b1-plus-que-parfait",
+				"level": "b1",
+				"title": "Plus-que-parfait",
+				"summary": "Il plus-que-parfait (j'avais fini, elle était partie) colloca un fatto passato prima di un altro: quand nous sommes arrivés, le film avait déjà commencé. Corrisponde al trapassato prossimo italiano e si forma come il passé composé, con l'ausiliare all'imparfait.",
+				"pattern": [
+					"imparfait di avoir o être + participio: j'avais fini, tu étais parti, nous nous étions levés",
+					"Quand je suis arrivé, elle était déjà partie. (prima partie, poi arrivé)",
+					"déjà, jamais, pas encore tra le due parti: je n'avais jamais vu la mer"
+				],
+				"body": [
+					"Il plus-que-parfait è il passé composé spostato indietro di un passo, esattamente come il trapassato prossimo italiano (avevo finito, ero partito). Prendi l'ausiliare che useresti al passé composé, mettilo all'imparfait e aggiungi il participio: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini; j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti. Valgono le regole del passé composé. Verbi come aller, venir, partir, arriver, rester, naître e tutti i verbi pronominali vogliono être, e il participio si accorda con il soggetto: elles étaient sorties, je m'étais trompée. Con avoir il participio si accorda con un complemento oggetto che lo precede: la lettre qu'il avait écrite.",
+					"Si usa per un fatto già concluso nel momento passato di cui si parla. Quand nous sommes arrivés, le film avait déjà commencé: prima è cominciato il film, poi siamo arrivati noi. Confronta quand nous sommes arrivés, le film a commencé, dove il film comincia quando arriviamo. Il plus-que-parfait esprime anche la causa di una situazione passata (j'étais épuisée parce que je n'avais pas dormi), la prima volta (je n'avais jamais vu la mer avant ce voyage), ciò che qualcuno ha detto di un fatto precedente (il m'a dit qu'il avait perdu ses clés) e il rimpianto con «si seulement»: si seulement j'avais su ! (se solo l'avessi saputo!).",
+					"Gli avverbi brevi vanno tra l'ausiliare e il participio, come al passé composé e come in italiano (avevo già mangiato): j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi. I pronomi vanno davanti all'ausiliare: je l'avais déjà vu, nous y étions allés l'année précédente. Nei romanzi incontrerai anche il passé antérieur, il eut fini, elle fut partie, usato dopo quand, lorsque, dès que e après que con un passé simple, un po' come il trapassato remoto italiano (ebbe finito); basta saperlo riconoscere.",
+					"Nell'uso il plus-que-parfait non riserva sorprese a chi parla italiano: dove tu dici avevo dimenticato, il francese dice j'avais oublié, e restare al passé composé confonderebbe l'ordine dei fatti: je me suis rendu compte que j'avais oublié mon portefeuille. La trappola è l'ausiliare, che non sempre coincide con l'italiano: ero stato è j'avais été, ero vissuto è j'avais vécu, ero riuscito è j'avais réussi. Scegli l'ausiliare come al passé composé francese, non come in italiano."
+				],
+				"examples": [
+					{
+						"id": "b1-plus-que-parfait-1",
+						"text": "Quand nous sommes arrivés à la gare, le train était déjà parti.",
+						"translation": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"focus": "était",
+						"distractors": [
+							"avait",
+							"est",
+							"soit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-2",
+						"text": "J'étais épuisée parce que je n'avais pas dormi la nuit précédente.",
+						"translation": "Ero sfinita perché non avevo dormito la notte prima.",
+						"focus": "dormi",
+						"distractors": [
+							"dormie",
+							"dormir",
+							"dormé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-3",
+						"text": "Marc m'a dit qu'il avait perdu ses clés.",
+						"translation": "Marc mi ha detto che aveva perso le chiavi.",
+						"focus": "avait perdu",
+						"distractors": [
+							"était perdu",
+							"avait perdre",
+							"avais perdu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-4",
+						"text": "Je n'avais jamais vu la mer avant ce voyage.",
+						"translation": "Non avevo mai visto il mare prima di quel viaggio.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"aucun",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-5",
+						"text": "Les filles étaient déjà sorties quand j'ai appelé.",
+						"translation": "Le ragazze erano già uscite quando ho chiamato.",
+						"focus": "sorties",
+						"distractors": [
+							"sorti",
+							"sortie",
+							"sortis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-6",
+						"text": "Je me suis rendu compte que j'avais oublié mon portefeuille.",
+						"translation": "Mi sono reso conto che avevo dimenticato il portafoglio.",
+						"focus": "avais oublié",
+						"distractors": [
+							"étais oublié",
+							"avais oubliée",
+							"avais oublier"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-7",
+						"text": "J'avais déjà lu ce livre, donc je ne l'ai pas acheté.",
+						"translation": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"aie",
+							"aurais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-8",
+						"text": "La lettre qu'il avait écrite est arrivée trop tard.",
+						"translation": "La lettera che aveva scritto è arrivata troppo tardi.",
+						"focus": "écrite",
+						"distractors": [
+							"écrit",
+							"écrits",
+							"écrites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"déjà",
+					"jamais",
+					"encore",
+					"partir",
+					"perdre",
+					"oublier"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Conditionnel passé e si + plus-que-parfait",
+			"lesson": {
+				"id": "b1-conditionnel-passe",
+				"level": "b1",
+				"title": "Conditionnel passé e si + plus-que-parfait",
+				"summary": "Il conditionnel passé (j'aurais aimé, elle serait venue) dice ciò che sarebbe successo. Con si + plus-que-parfait forma l'irrealtà nel passato: si j'avais su, je serais venu. Esprime anche rimpianto e rimprovero (j'aurais dû, tu aurais pu) e notizie passate non confermate.",
+				"pattern": [
+					"conditionnel di avoir o être + participio: j'aurais fini, elle serait partie",
+					"si + plus-que-parfait, conditionnel passé: Si tu m'avais appelé, je serais venu.",
+					"rimpianto e rimprovero: J'aurais dû partir plus tôt. Tu aurais pu me le dire !"
+				],
+				"body": [
+					"Il conditionnel passé è il conditionnel dell'ausiliare più il participio, come il condizionale passato italiano (avrei finito, sarei venuto): j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini; je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu. L'ausiliare e l'accordo seguono il passé composé: elle serait partie, nous nous serions perdus. Descrive qualcosa che sarebbe successo ma non è successo: sans toi, je ne serais jamais arrivé à l'heure.",
+					"L'irrealtà nel passato mette il plus-que-parfait dopo «si» e il conditionnel passé nella conseguenza: si j'avais su, je serais venu plus tôt; si tu m'avais prévenu, je t'aurais attendu. Anche qui l'italiano usa il congiuntivo (se avessi saputo, se mi avessi avvisato), il francese l'indicativo: il plus-que-parfait, mai un subjonctif. E come sempre il conditionnel non segue mai «si». I tempi si possono mescolare quando una condizione passata ha una conseguenza presente: si j'avais pris le train de huit heures, je serais déjà à Paris (condizione passata, conseguenza presente, conditionnel présent). Vale anche il contrario: si j'étais plus organisé, j'aurais fini hier.",
+					"Rimpianto e rimprovero sono gli usi più frequenti. J'aurais aimé, j'aurais voulu, j'aurais préféré esprimono un rimpianto: j'aurais aimé te voir avant ton départ (mi sarebbe piaciuto vederti). Con devoir e pouvoir: j'aurais dû prendre un parapluie (avrei dovuto), tu aurais pu me le dire ! (avresti potuto). Nelle notizie riferisce un fatto passato non confermato, come il conditionnel présent per il presente e come il condizionale giornalistico italiano: selon les témoins, l'incendie aurait commencé vers minuit (sarebbe scoppiato verso mezzanotte).",
+					"Qui l'italiano è un ottimo appoggio: avrei dovuto prendere, avresti potuto dire hanno la stessa struttura di j'aurais dû prendre, tu aurais pu dire, con il passato nel verbo modale e l'infinito semplice. Per un rimpianto, quindi, mai je devrais avoir pris: quella forma esprime solo un'aspettativa (il devrait avoir fini maintenant, ormai dovrebbe aver finito). L'altra scelta da sorvegliare è tra aurais e serais, che si fa come al passé composé: je serais venu, non j'aurais venu; ma ricorda che l'ausiliare non sempre coincide con l'italiano: sarei stato è j'aurais été."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-passe-1",
+						"text": "Si j'avais su, je serais venu plus tôt.",
+						"translation": "Se l'avessi saputo, sarei venuto prima.",
+						"focus": "serais venu",
+						"distractors": [
+							"aurais venu",
+							"serai venu",
+							"étais venu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-2",
+						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
+						"translation": "Se mi avessi avvisato, ti avrei aspettato.",
+						"focus": "avais prévenu",
+						"distractors": [
+							"aurais prévenu",
+							"as prévenu",
+							"avais prévenir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-3",
+						"text": "J'aurais dû prendre un parapluie.",
+						"translation": "Avrei dovuto prendere un ombrello.",
+						"focus": "aurais dû",
+						"distractors": [
+							"aurais devoir",
+							"aurais devu",
+							"serais dû"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-4",
+						"text": "Tu aurais pu me le dire !",
+						"translation": "Avresti potuto dirmelo!",
+						"focus": "aurais pu",
+						"distractors": [
+							"pourrais avoir",
+							"aurais pouvoir",
+							"serais pu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-5",
+						"text": "Nous serions partis en vacances si nous avions eu assez d'argent.",
+						"translation": "Saremmo andati in vacanza se avessimo avuto abbastanza soldi.",
+						"focus": "serions partis",
+						"distractors": [
+							"aurions partis",
+							"serions parti",
+							"sommes partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-6",
+						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
+						"translation": "Secondo i testimoni, l'incendio sarebbe scoppiato verso mezzanotte.",
+						"focus": "aurait commencé",
+						"distractors": [
+							"aurait commencée",
+							"aurait commencer",
+							"aurais commencé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-7",
+						"text": "Si j'avais pris le train de huit heures, je serais déjà à Paris.",
+						"translation": "Se avessi preso il treno delle otto, sarei già a Parigi.",
+						"focus": "serais",
+						"distractors": [
+							"aurais",
+							"serait",
+							"serai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-8",
+						"text": "J'aurais aimé te voir avant ton départ.",
+						"translation": "Mi sarebbe piaciuto vederti prima della tua partenza.",
+						"focus": "aurais aimé",
+						"distractors": [
+							"serais aimé",
+							"aurais aimer",
+							"aurai aimé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"devoir",
+					"pouvoir",
+					"aimer",
+					"savoir",
+					"si",
+					"avoir",
+					"être",
+					"regretter"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Futur antérieur",
+			"lesson": {
+				"id": "b1-futur-anterieur",
+				"level": "b1",
+				"title": "Futur antérieur",
+				"summary": "Il futur antérieur (j'aurai fini, elle sera partie) indica un fatto futuro già concluso prima di un altro momento futuro: quand tu rentreras, j'aurai fini. Esprime anche un'ipotesi sul passato: il n'est pas là ? Il aura oublié. Funziona come il futuro anteriore italiano.",
+				"pattern": [
+					"futur di avoir o être + participio: j'aurai fini, nous serons arrivés",
+					"quand, lorsque, dès que, une fois que + futur antérieur: Dès que j'aurai fini, je t'appellerai.",
+					"scadenza e ipotesi: D'ici lundi, j'aurai terminé. Il n'est pas là ? Il aura oublié."
+				],
+				"body": [
+					"Il futur antérieur è il futur dell'ausiliare più il participio, come il futuro anteriore italiano (avrò finito, sarò partito): j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront + fini; je serai, tu seras, il sera, nous serons, vous serez, ils seront + parti. L'ausiliare e l'accordo sono quelli del passé composé: elles seront rentrées, nous nous serons couchés. Non confondere j'aurai fini /ʒɔʁe fini/ con il conditionnel passé j'aurais fini /ʒɔʁɛ fini/: una sola -s distingue avrò finito da avrei finito.",
+					"L'uso principale è nelle frasi temporali riferite al futuro. Dopo quand, lorsque, dès que, aussitôt que, une fois que e après que il francese usa un tempo futuro, proprio come l'italiano curato: quando avrò finito, ti chiamerò è quand j'aurai fini, je t'appellerai. Il futur antérieur nella temporale mostra che quell'azione viene prima. Se le due azioni sono contemporanee basta il futur semplice: quand tu seras à Paris, appelle-moi. Qui puoi fidarti dell'italiano scritto, non di quello parlato: con la principale al futur, la temporale non va al presente né al passé composé. Dès que je suis arrivé, je t'appellerai è un errore frequente; il francese vuole dès que je serai arrivé.",
+					"Indica anche ciò che sarà fatto entro una scadenza, con d'ici, avant o dans: d'ici vendredi, nous aurons terminé les travaux; dans une heure, les invités seront partis. E formula un'ipotesi sul passato, una spiegazione probabile, esattamente come il futuro anteriore italiano: Paul n'est pas encore là ; il aura raté son bus (avrà perso l'autobus). In questo uso significa lo stesso di il a dû rater son bus, un po' più formale.",
+					"Per chi parla italiano è uno dei tempi più facili: forme e usi corrispondono quasi alla lettera. Le insidie sono due: la -s che separa j'aurai da j'aurais e la scelta dell'ausiliare, che segue il francese e non l'italiano (sarò stato è j'aurai été)."
+				],
+				"examples": [
+					{
+						"id": "b1-futur-anterieur-1",
+						"text": "Quand tu rentreras, j'aurai fini le ménage.",
+						"translation": "Quando rientrerai, avrò finito le pulizie.",
+						"focus": "aurai fini",
+						"distractors": [
+							"aurais fini",
+							"ai fini",
+							"avais fini"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-2",
+						"text": "Je t'appellerai dès que je serai arrivé.",
+						"translation": "Ti chiamerò appena sarò arrivato.",
+						"focus": "serai arrivé",
+						"distractors": [
+							"suis arrivé",
+							"aurai arrivé",
+							"serais arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-3",
+						"text": "D'ici vendredi, nous aurons terminé les travaux.",
+						"translation": "Entro venerdì avremo finito i lavori.",
+						"focus": "aurons",
+						"distractors": [
+							"serons",
+							"avons",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-4",
+						"text": "Paul n'est pas encore là : il aura raté son bus.",
+						"translation": "Paul non è ancora qui: avrà perso l'autobus.",
+						"focus": "aura raté",
+						"distractors": [
+							"sera raté",
+							"aura rater",
+							"aurai raté"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-5",
+						"text": "Une fois que vous aurez lu le contrat, vous pourrez le signer.",
+						"translation": "Una volta che avrete letto il contratto, potrete firmarlo.",
+						"focus": "aurez lu",
+						"distractors": [
+							"aurez lire",
+							"serez lu",
+							"auriez lu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-6",
+						"text": "Dans une heure, les invités seront partis.",
+						"translation": "Fra un'ora gli ospiti se ne saranno andati.",
+						"focus": "seront partis",
+						"distractors": [
+							"auront partis",
+							"seront parti",
+							"étaient partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-7",
+						"text": "Elle pourra sortir quand elle aura fait ses devoirs.",
+						"translation": "Potrà uscire quando avrà fatto i compiti.",
+						"focus": "aura fait",
+						"distractors": [
+							"aura faite",
+							"sera fait",
+							"aurait fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-8",
+						"text": "Tu verras, dans dix ans, tout aura changé.",
+						"translation": "Vedrai, fra dieci anni sarà cambiato tutto.",
+						"focus": "aura changé",
+						"distractors": [
+							"aurait changé",
+							"aura changer",
+							"aurai changé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"quand",
+					"lorsque",
+					"dès",
+					"finir",
+					"terminer",
+					"arriver"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Gérondif: en + -ant",
+			"lesson": {
+				"id": "b1-gerondif",
+				"level": "b1",
+				"title": "Gérondif: en + -ant",
+				"summary": "Il gérondif, en + participe présent (en marchant, en faisant), lega un'azione al verbo principale con lo stesso soggetto, come il gerundio. Indica il tempo (je chante en cuisinant), il mezzo (il a appris l'anglais en regardant des séries) o una condizione (en partant tôt, tu éviteras les bouchons).",
+				"pattern": [
+					"en + radice di nous + -ant: nous parlons → en parlant, nous finissons → en finissant",
+					"tre irregolari: en étant, en ayant, en sachant",
+					"mentre, mediante, se: Il s'est blessé en jouant. Tout en souriant, elle a refusé."
+				],
+				"body": [
+					"Il participe présent si costruisce sulla forma nous del presente: togli -ons e aggiungi -ant. Parler: nous parlons, parlant; finir: nous finissons, finissant; faire: nous faisons, faisant; prendre: nous prenons, prenant; voir: nous voyons, voyant. Le modifiche ortografiche si conservano: nous mangeons, mangeant; nous commençons, commençant. Solo tre verbi sono irregolari: être étant, avoir ayant, savoir sachant. Il gérondif è «en» + questo participio, ed è invariabile: en parlant, en faisant, en étant. La differenza più visibile rispetto al gerundio italiano è proprio questa preposizione, che non va mai dimenticata: cucinando è en cuisinant.",
+					"Il gérondif descrive un'azione del soggetto del verbo principale che accompagna l'azione principale, come il gerundio italiano. Può indicare la contemporaneità, mentre (je chante souvent en cuisinant; ne téléphone pas en conduisant), il mezzo o il modo (il a appris l'anglais en regardant des séries; c'est en forgeant qu'on devient forgeron, è con la pratica che si impara), una condizione (en prenant le métro, tu arriveras plus vite, se prendi la metro) o la causa di qualcosa che è successo (elle s'est fait mal en tombant). Tout en aggiunge un'idea di contemporaneità o di contrasto, come il nostro pur + gerundio: tout en étant fatigué, il a terminé son travail, pur essendo stanco.",
+					"Il soggetto del gérondif deve essere quello del verbo principale, come nell'italiano curato. En sortant du cinéma, il pleuvait è scorretto nel francese sorvegliato, perché non è la pioggia a uscire dal cinema; di' piuttosto quand nous sommes sortis du cinéma, il pleuvait. Il gérondif può stare prima o dopo la principale e può essere negato: en ne disant rien, tu as évité une dispute. Dopo sans il francese usa l'infinito, come l'italiano dopo senza: il est parti sans dire au revoir.",
+					"L'italiano usa il gerundio anche dove il francese non può. Per un'azione in corso, stare + gerundio (sto leggendo) diventa il presente o être en train de: je lis, je suis en train de lire. Dopo i verbi ci vuole l'infinito, come in italiano: mi piace leggere, j'aime lire; penso di partire, je pense partir (senza preposizione). Riserva en + -ant ai casi in cui l'italiano direbbe mentre, mediante o se, o userebbe il gerundio con lo stesso soggetto."
+				],
+				"examples": [
+					{
+						"id": "b1-gerondif-1",
+						"text": "Je chante souvent en cuisinant.",
+						"translation": "Canto spesso mentre cucino.",
+						"focus": "en cuisinant",
+						"distractors": [
+							"en cuisiner",
+							"cuisinant",
+							"à cuisinant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-2",
+						"text": "Il a appris l'anglais en regardant des séries.",
+						"translation": "Ha imparato l'inglese guardando le serie TV.",
+						"focus": "regardant",
+						"distractors": [
+							"regarder",
+							"regardé",
+							"regardent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-3",
+						"text": "Ne téléphone pas en conduisant !",
+						"translation": "Non telefonare mentre guidi!",
+						"focus": "conduisant",
+						"distractors": [
+							"conduire",
+							"conduisent",
+							"conduitant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-4",
+						"text": "En prenant le métro, tu arriveras plus vite.",
+						"translation": "Prendendo la metro, arriverai prima.",
+						"focus": "prenant",
+						"distractors": [
+							"prendant",
+							"prendre",
+							"prenons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-5",
+						"text": "Elle s'est fait mal au dos en faisant du jardinage.",
+						"translation": "Si è fatta male alla schiena facendo giardinaggio.",
+						"focus": "faisant",
+						"distractors": [
+							"fesant",
+							"faire",
+							"fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-6",
+						"text": "Tout en étant très fatigué, il a terminé son travail.",
+						"translation": "Pur essendo molto stanco, ha finito il suo lavoro.",
+						"focus": "étant",
+						"distractors": [
+							"ayant",
+							"être",
+							"été"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-7",
+						"text": "J'aime lire dans le train.",
+						"translation": "Mi piace leggere in treno.",
+						"focus": "lire",
+						"distractors": [
+							"en lisant",
+							"lisant",
+							"lis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-8",
+						"text": "Il est parti sans dire au revoir.",
+						"translation": "Se ne è andato senza salutare.",
+						"focus": "dire",
+						"distractors": [
+							"disant",
+							"en disant",
+							"dit"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"tout",
+					"sans",
+					"faire",
+					"être",
+					"avoir",
+					"savoir"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Participe présent e aggettivo verbale",
+			"lesson": {
+				"id": "b1-participe-present",
+				"level": "b1",
+				"title": "Participe présent e aggettivo verbale",
+				"summary": "Il participe présent senza en (parlant, ayant) è più che altro scritto: sostituisce una relativa (des étudiants parlant italien) o indica una causa (étant malade, il est resté chez lui) e non si accorda mai. L'aggettivo verbale (une soirée amusante) si accorda; alcuni cambiano grafia: fatigant.",
+				"pattern": [
+					"participio = qui + verbo, invariabile: Nous cherchons un vendeur parlant anglais.",
+					"causa, stile scritto: Étant en retard, j'ai pris un taxi. Ayant fini, il est sorti.",
+					"l'aggettivo verbale si accorda: des films amusants; grafia: fatigant, convaincant, différent"
+				],
+				"body": [
+					"Il participe présent ha la forma che hai visto con il gérondif (parlant, finissant, étant, ayant, sachant), ma senza en. È soprattutto scritto e formale. Può sostituire una relativa con «qui»: nous cherchons un vendeur parlant anglais (qui parle anglais), les voyageurs ayant un billet électronique peuvent monter directement. Annunci di lavoro, avvisi e istruzioni ne sono pieni. Può anche indicare una causa o uno sfondo, e in questo caso corrisponde al gerundio italiano: étant malade, Sophie n'est pas venue (essendo malata); ne sachant pas quoi répondre, je me suis tu (non sapendo cosa rispondere). Nel parlato si dice comme elle était malade, parce que je ne savais pas quoi répondre.",
+					"La forma composta, ayant o étant + participio passato, corrisponde al gerundio composto italiano (avendo finito, essendo arrivati): ayant fini son travail, il est rentré chez lui; étant arrivés en avance, nous avons pris un café. Con étant il participio passato si accorda come al passé composé (étant arrivée, elle...). Il participe présent, invece, non si accorda mai: des enfants jouant dans la rue, une femme parlant trois langues.",
+					"L'aggettivo verbale somiglia al participio, ma è un normale aggettivo, come in italiano divertente o brillante: descrive una qualità durevole e si accorda con il nome. Une soirée amusante, des enfants obéissants, une couleur brillante. Il test: il participio ha il ruolo di un verbo, spesso con un complemento (des enfants obéissant à leurs parents), mentre l'aggettivo descrive. Alcuni aggettivi verbali si scrivono diversamente dal participio: fatigant (participio fatiguant), convaincant (convainquant), provocant (provoquant), communicant (communiquant), négligent (négligeant), différent (différant), précédent (précédant), excellent (excellant). Ce voyage était fatigant, ma en fatiguant ses élèves.",
+					"L'italiano ha pochi participi presenti con valore verbale e di solito preferisce una relativa (un venditore che parla inglese), mentre il francese scritto usa il participe présent molto più spesso. Non usarlo mai, però, per un'azione in corso (sto leggendo, je lis). Per descrivere persone che fanno qualcosa anche il francese preferisce di norma una relativa: des enfants qui rient, dei bambini che ridono. L'aggettivo verbale si accorda anche dopo être, come ogni aggettivo: la soirée était passionnante."
+				],
+				"examples": [
+					{
+						"id": "b1-participe-present-1",
+						"text": "Nous cherchons un vendeur parlant anglais et espagnol.",
+						"translation": "Cerchiamo un venditore che parli inglese e spagnolo.",
+						"focus": "parlant",
+						"distractors": [
+							"parlante",
+							"parlants",
+							"parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-2",
+						"text": "Étant malade, Sophie n'est pas venue au cours.",
+						"translation": "Essendo malata, Sophie non è venuta a lezione.",
+						"focus": "Étant",
+						"distractors": [
+							"Été",
+							"Être",
+							"Ayant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-3",
+						"text": "Ayant fini son travail, il est rentré chez lui.",
+						"translation": "Avendo finito il suo lavoro, è tornato a casa.",
+						"focus": "Ayant",
+						"distractors": [
+							"Étant",
+							"Avant",
+							"Avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-4",
+						"text": "C'était une soirée vraiment amusante.",
+						"translation": "È stata una serata davvero divertente.",
+						"focus": "amusante",
+						"distractors": [
+							"amusant",
+							"amusantes",
+							"amusants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-5",
+						"text": "Ce voyage en bus était très fatigant.",
+						"translation": "Quel viaggio in autobus era molto faticoso.",
+						"focus": "fatigant",
+						"distractors": [
+							"fatiguant",
+							"fatigants",
+							"fatigante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-6",
+						"text": "Il m'a donné un argument convaincant.",
+						"translation": "Mi ha dato un argomento convincente.",
+						"focus": "convaincant",
+						"distractors": [
+							"convainquant",
+							"convaincante",
+							"convaincu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-7",
+						"text": "Les voyageurs ayant un billet électronique peuvent monter directement.",
+						"translation": "I passeggeri con un biglietto elettronico possono salire direttamente.",
+						"focus": "ayant",
+						"distractors": [
+							"ayants",
+							"étant",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-8",
+						"text": "Ne sachant pas quoi répondre, je me suis tu.",
+						"translation": "Non sapendo cosa rispondere, sono rimasto zitto.",
+						"focus": "sachant",
+						"distractors": [
+							"savant",
+							"savoir",
+							"sachants"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"savoir",
+					"parler",
+					"amusant",
+					"fatigant",
+					"convaincant",
+					"intéressant"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Forma passiva (être + participio, par/de); on al posto del passivo",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Forma passiva (être + participio, par/de); on al posto del passivo",
+				"summary": "Il passivo è être + participio passato, che si accorda con il soggetto: la maison a été construite en 1920. L'agente è introdotto da par, o da de dopo i verbi di sentimento e di descrizione (respecté de tous, couvert de neige). Il parlato preferisce spesso on: on m'a volé mon vélo.",
+				"pattern": [
+					"être a qualunque tempo + participio (si accorda): Les lettres ont été envoyées hier.",
+					"agente con par (azioni) o de (sentimenti, stati): Il est respecté de tous.",
+					"parlato: on + verbo attivo: On m'a volé mon portefeuille. On m'a demandé de venir."
+				],
+				"body": [
+					"Il passivo si forma con être al tempo che serve e il participio passato, che si accorda con il soggetto, come in italiano: le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée. Il tempo è portato da être: «a été construite» è un fatto passato (è stata costruita), «sera construite» un fatto futuro. Solo un verbo con un complemento oggetto può essere volto al passivo: on a arrêté le voleur diventa le voleur a été arrêté. A differenza dell'italiano, il francese non ha un passivo con venire: viene pubblicato, venne costruita si rendono sempre con être.",
+					"L'agente, cioè chi compie l'azione, è introdotto da par, dove l'italiano usa da: le voleur a été arrêté par la police. Dopo i verbi di sentimento e di descrizione è abituale «de»: il est aimé de tous, respecté de ses élèves, connu de tout le monde; le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme. Qui «de» corrisponde ora al nostro da (rispettato da tutti), ora al nostro di (coperto di neve). Con questi verbi è possibile anche par, soprattutto per un'azione precisa e singola. La maggior parte delle frasi passive non ha alcun agente, ed è spesso proprio per questo che si sceglie il passivo.",
+					"Il francese parlato usa poco il passivo. La sostituzione più comune è on con un verbo attivo, dove l'italiano usa spesso la terza persona plurale o il si passivante: on a volé mon vélo (mi hanno rubato la bici), on parle français ici (qui si parla francese), on a annulé la réunion (hanno annullato la riunione). Anche un verbo pronominale può avere valore passivo, come il nostro si passivante (ça se vend bien, si vende bene; ce mot ne se dit plus, questa parola non si dice più; vedi la lezione sui verbi pronominali), e «se faire» + infinito descrive qualcosa che capita al soggetto: il s'est fait renverser par une voiture (è stato investito da un'auto).",
+					"Come in italiano, il passivo non si forma da un complemento indiretto: chi riceve resta complemento indiretto e la frase si costruisce con on: on m'a demandé de remplir ce formulaire (mi hanno chiesto di compilare questo modulo), on lui a donné un prix, on nous a dit d'attendre. Mai j'ai été demandé. Il francese usa être sia per l'azione sia per lo stato, e il tempo li distingue: la porte a été fermée à minuit (è stata chiusa a mezzanotte), la porte est fermée (è chiusa)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Cette église a été construite au douzième siècle.",
+						"translation": "Questa chiesa è stata costruita nel dodicesimo secolo.",
+						"focus": "construite",
+						"distractors": [
+							"construit",
+							"construites",
+							"construits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Le voleur a été arrêté par la police.",
+						"translation": "Il ladro è stato arrestato dalla polizia.",
+						"focus": "par",
+						"distractors": [
+							"de",
+							"pour",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Ce professeur est respecté de tous ses élèves.",
+						"translation": "Questo professore è rispettato da tutti i suoi alunni.",
+						"focus": "de",
+						"distractors": [
+							"pour",
+							"à",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Hier soir, on m'a volé mon vélo.",
+						"translation": "Ieri sera mi hanno rubato la bici.",
+						"focus": "m'a volé",
+						"distractors": [
+							"j'ai été volé",
+							"suis volé",
+							"m'est volé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Les résultats seront publiés la semaine prochaine.",
+						"translation": "I risultati saranno pubblicati la settimana prossima.",
+						"focus": "seront publiés",
+						"distractors": [
+							"seront publié",
+							"auront publiés",
+							"seront publiées"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Le sommet de la montagne était couvert de neige.",
+						"translation": "La cima della montagna era coperta di neve.",
+						"focus": "couvert",
+						"distractors": [
+							"couverte",
+							"couverts",
+							"couvrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "La réunion a été annulée à cause de la grève.",
+						"translation": "La riunione è stata annullata a causa dello sciopero.",
+						"focus": "a été annulée",
+						"distractors": [
+							"a annulée",
+							"est été annulée",
+							"a été annulé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Le blessé a été transporté à l'hôpital.",
+						"translation": "Il ferito è stato portato in ospedale.",
+						"focus": "transporté",
+						"distractors": [
+							"transportée",
+							"transporter",
+							"transportés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"par",
+					"de",
+					"on",
+					"construire",
+					"arrêter",
+					"respecter",
+					"couvrir",
+					"voler"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Discorso indiretto: affermazioni e concordanza dei tempi",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Discorso indiretto: affermazioni e concordanza dei tempi",
+				"summary": "Il discorso indiretto trasforma Il dit : « Je suis fatigué » in il dit qu'il est fatigué. Dopo un verbo introduttivo al passato i tempi arretrano: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. Un imperativo diventa de + infinito.",
+				"pattern": [
+					"Elle dit qu'elle est fatiguée. (verbo introduttivo al presente: nessun cambiamento)",
+					"Elle a dit qu'elle était fatiguée, qu'elle avait fini, qu'elle viendrait.",
+					"imperativo → de + infinito: Il m'a dit de l'attendre. Que non si omette mai"
+				],
+				"body": [
+					"Il discorso indiretto (le discours indirect) mette le parole di qualcuno in una frase introdotta da «que». Pronomi e possessivi cambiano secondo il nuovo punto di vista: « Je suis prête » diventa elle dit qu'elle est prête; « C'est mon livre » diventa il dit que c'est son livre. Que è obbligatorio: l'italiano a volte omette che davanti al congiuntivo (dice sia stanco), il francese mai: il dit qu'il est fatigué. I verbi introduttivi più comuni sono dire, répondre, expliquer, annoncer, affirmer, ajouter, promettre, raconter. Quando il verbo introduttivo è al presente o al futuro, i tempi restano invariati: ma sœur dit qu'elle n'aime pas le poisson.",
+					"Quando il verbo introduttivo è a un tempo passato, i tempi arretrano di un passo, come nella concordanza dei tempi italiana. Il présent diventa imparfait: « Je suis fatiguée » → elle a dit qu'elle était fatiguée. Il passé composé diventa plus-que-parfait: « J'ai vu ce film » → il a dit qu'il avait vu ce film. Il futur diventa conditionnel présent: « Je vous appellerai » → elle a promis qu'elle nous appellerait; il futur antérieur diventa conditionnel passé. Attenzione: per il futuro nel passato l'italiano usa il condizionale passato (ha promesso che ci avrebbe chiamati), il francese il conditionnel présent. L'imparfait, il plus-que-parfait, il conditionnel e il subjonctif non cambiano. Quando il contenuto è ancora vero oggi, il parlato mantiene spesso il presente: il m'a dit qu'il habite à Lyon.",
+					"Le parole di tempo e di luogo si spostano con il punto di vista, come in italiano: aujourd'hui diventa «ce jour-là», demain «le lendemain», hier «la veille», la semaine prochaine «la semaine suivante», ici «là». « Je partirai demain » → il a dit qu'il partirait le lendemain. Un ordine o una richiesta all'imperativo diventa de + infinito, come in italiano di + infinito: « Restez ensemble ! » → le guide nous a demandé de rester ensemble; « Ne m'attends pas » → elle m'a dit de ne pas l'attendre.",
+					"Il sistema ti sarà familiare. Le trappole per chi parla italiano sono tre: que sempre obbligatorio, il conditionnel présent per il futuro nel passato (qu'elle viendrait, non qu'elle serait venue) e il modo: il discorso indiretto francese non ha un modo speciale e resta all'indicativo, con il solo arretramento dei tempi: il a dit qu'il était fatigué."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "Il m'a dit qu'il avait vu ce film la veille.",
+						"translation": "Mi ha detto che aveva visto quel film il giorno prima.",
+						"focus": "avait vu",
+						"distractors": [
+							"avait vue",
+							"avais vu",
+							"avait voir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "Elle a promis qu'elle nous appellerait le lendemain.",
+						"translation": "Ha promesso che ci avrebbe chiamati il giorno dopo.",
+						"focus": "appellerait",
+						"distractors": [
+							"appellera",
+							"appellerais",
+							"appeler"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "Paul a expliqué qu'il ne pouvait pas venir ce jour-là.",
+						"translation": "Paul ha spiegato che quel giorno non poteva venire.",
+						"focus": "pouvait",
+						"distractors": [
+							"peut",
+							"puisse",
+							"pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Le guide nous a demandé de rester ensemble.",
+						"translation": "La guida ci ha chiesto di restare insieme.",
+						"focus": "de rester",
+						"distractors": [
+							"que rester",
+							"rester",
+							"à rester"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "Ma sœur dit qu'elle n'aime pas le poisson.",
+						"translation": "Mia sorella dice che non le piace il pesce.",
+						"focus": "aime",
+						"distractors": [
+							"aimer",
+							"aimes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "Il a annoncé qu'il partirait à la retraite en juin.",
+						"translation": "Ha annunciato che sarebbe andato in pensione a giugno.",
+						"focus": "partirait",
+						"distractors": [
+							"partirais",
+							"partir",
+							"parte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-7",
+						"text": "Tu m'as dit que tu avais déjà réservé l'hôtel.",
+						"translation": "Mi hai detto che avevi già prenotato l'albergo.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"avait",
+							"aies"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-8",
+						"text": "Il a répondu que ce n'était pas sa faute.",
+						"translation": "Ha risposto che non era colpa sua.",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"mon",
+							"ses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dire",
+					"répondre",
+					"expliquer",
+					"demander",
+					"promettre",
+					"annoncer",
+					"lendemain",
+					"veille"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Domande indirette («si», «ce que», «ce qui»)",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Domande indirette («si», «ce que», «ce qui»)",
+				"summary": "Una domanda indiretta non ha inversione né est-ce que. Una domanda sì/no è introdotta da «si» (il me demande si je viens); le parole interrogative restano (où, quand, pourquoi); qu'est-ce que diventa «ce que» e qu'est-ce qui diventa «ce qui».",
+				"pattern": [
+					"Tu viens ? → Il me demande si je viens. (s'il, ma si elle)",
+					"Qu'est-ce que tu veux ? → ce que tu veux; Qu'est-ce qui se passe ? → ce qui se passe",
+					"Où vas-tu ? → Il me demande où je vais. Stessa concordanza dei tempi delle affermazioni"
+				],
+				"body": [
+					"La domanda indiretta (l'interrogation indirecte) segue verbi come demander, se demander, vouloir savoir, ne pas savoir, dire (dis-moi...), expliquer. Mantiene l'ordine normale soggetto + verbo, senza inversione, senza est-ce que e senza punto interrogativo, a meno che l'intera frase non sia una domanda. Una domanda sì/no è introdotta da «si», che corrisponde all'italiano se e si elide solo davanti a «il» e «ils»: « Tu as faim ? » → elle m'a demandé si j'avais faim; je me demande s'il va pleuvoir.",
+					"Le parole interrogative restano invariate, come in italiano: où, quand, comment, pourquoi, combien, qui, quel, lequel. « Où habite-t-il ? » → je ne sais pas où il habite; « Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard. Con un soggetto nome, un verbo breve può precederlo: je ne sais pas où habite Paul è corretto (come non so dove abita Paul), ma mai con un pronome: où habite-t-il è soltanto una domanda diretta.",
+					"Le forme con qu'est-ce cambiano. Qu'est-ce que (che cosa, come oggetto) diventa ce que: « Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire. Qu'est-ce qui (che cosa, come soggetto) diventa «ce qui»: « Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas. Davanti a un infinito il francese usa quoi, o que nello stile sorvegliato: je ne sais pas quoi faire, je ne savais plus que dire. La concordanza dei tempi del discorso indiretto vale quando il verbo principale è al passato: il voulait savoir quand le magasin ouvrait.",
+					"L'italiano ha un solo cosa per entrambi i casi (dimmi cosa vuoi, dimmi cosa non va): in francese scegli «ce qui» quando cosa è il soggetto del verbo che segue, «ce que» quando è l'oggetto. Molti studenti mantengono la forma diretta dentro la frase: je me demande qu'est-ce qu'il veut si sente nel parlato familiare, ma non è standard. Il «si» delle domande indirette introduce una domanda, quindi, come il se italiano (mi chiedo se verrà), ammette il futur e il conditionnel, a differenza del «si» delle condizioni: je me demande s'il viendra."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "Elle m'a demandé si j'avais faim.",
+						"translation": "Mi ha chiesto se avevo fame.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"est-ce que",
+							"ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "Je me demande ce qu'il veut dire.",
+						"translation": "Mi chiedo che cosa voglia dire.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"qu'est-ce qu'il",
+							"quoi il",
+							"qu'il"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "Dis-moi ce qui ne va pas.",
+						"translation": "Dimmi che cosa non va.",
+						"focus": "ce qui",
+						"distractors": [
+							"qu'est-ce qui",
+							"ce que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Non so dove abita.",
+						"focus": "il habite",
+						"distractors": [
+							"habite-t-il",
+							"est-ce qu'il habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "Le client voulait savoir quand le magasin ouvrait.",
+						"translation": "Il cliente voleva sapere quando apriva il negozio.",
+						"focus": "ouvrait",
+						"distractors": [
+							"ouvert",
+							"ouvrir",
+							"ouvrais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "Ils se demandent s'il va pleuvoir demain.",
+						"translation": "Si chiedono se domani pioverà.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"qu'il",
+							"s'ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "Je ne sais pas quoi faire ce week-end.",
+						"translation": "Non so cosa fare questo fine settimana.",
+						"focus": "quoi",
+						"distractors": [
+							"ce que",
+							"qu'est-ce que",
+							"quel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "Le professeur nous a demandé pourquoi nous étions en retard.",
+						"translation": "Il professore ci ha chiesto perché eravamo in ritardo.",
+						"focus": "nous étions",
+						"distractors": [
+							"étions-nous",
+							"est-ce que nous étions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"demander",
+					"savoir",
+					"si",
+					"ce",
+					"quoi",
+					"où",
+					"pourquoi",
+					"comment"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Pronomi relativi lequel, auquel, duquel",
+			"lesson": {
+				"id": "b1-relative-lequel",
+				"level": "b1",
+				"title": "Pronomi relativi lequel, auquel, duquel",
+				"summary": "Dopo una preposizione il pronome relativo per una cosa è lequel, laquelle, lesquels, lesquelles, come l'italiano il quale: la raison pour laquelle. Con «à» si contrae in auquel, auxquels, auxquelles (à laquelle resta), con de in duquel, usato dopo locuzioni come près de o à côté de.",
+				"pattern": [
+					"preposizione + lequel (si accorda): le stylo avec lequel j'écris, la raison pour laquelle",
+					"à + lequel → auquel, auxquels, auxquelles (ma à laquelle): le projet auquel je pense",
+					"de + lequel → duquel dopo près de, à côté de: le parc près duquel nous habitons"
+				],
+				"body": [
+					"Quando una relativa dipende da una preposizione (avec, pour, dans, sur, sans, chez, entre...), il pronome per una cosa è lequel, che si accorda con il nome che sostituisce, come l'italiano il quale: lequel (maschile singolare), laquelle (femminile singolare), lesquels, lesquelles. Le stylo avec lequel j'ai signé, la raison pour laquelle je suis parti, les outils sans lesquels on ne peut rien faire, la maison dans laquelle j'ai grandi. Dopo dans, per un luogo, è comune anche où: la maison où j'ai grandi. L'italiano preferisce spesso cui (la ragione per cui, la casa in cui), che in francese non ha equivalente: in questi casi servono lequel o où.",
+					"Con «à» le forme maschili e plurali si contraggono come l'articolo, proprio come al quale, ai quali: auquel, auxquels, auxquelles; solo à laquelle resta in due parole. Servono con i verbi e le locuzioni che reggono à: penser à, participer à, assister à, s'intéresser à, répondre à. Le concours auquel j'ai participé, les questions auxquelles tu dois répondre, la conférence à laquelle j'ai assisté. Con «de» le forme sono duquel, desquels, desquelles (de laquelle resta), usate dopo locuzioni prepositive che finiscono in de: près de, à côté de, au milieu de, en face de, au bord de, à cause de. Le parc près duquel nous habitons, la rivière au bord de laquelle on a pique-niqué. Attenzione: dove l'italiano dice vicino al quale, accanto al quale, il francese ha de, quindi duquel, non auquel.",
+					"Per le persone, dopo una preposizione il francese preferisce «qui»: la collègue avec qui je travaille (con cui lavoro), l'ami à qui j'ai prêté ma voiture; lequel è possibile (avec laquelle) e si usa dopo parmi ed entre: les candidats parmi lesquels... Dopo un semplice «de» si usa dont, l'equivalente del nostro di cui, non duquel: le livre dont je parle, l'ami dont je t'ai parlé. Ma dont non segue mai una locuzione come près de: mai le parc près dont; si dice le parc près duquel.",
+					"Come in italiano, la preposizione viene sempre prima del relativo e non può restare in fondo alla frase: le stylo avec lequel j'ai signé, la penna con la quale ho firmato. Non lasciarti ingannare dalla somiglianza tra «cui» e «qui»: per una cosa, la ragione per cui è la raison pour laquelle, mai la raison pour qui."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-lequel-1",
+						"text": "Voici la raison pour laquelle je suis parti.",
+						"translation": "Ecco il motivo per cui sono partito.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-2",
+						"text": "C'est le stylo avec lequel j'ai signé le contrat.",
+						"translation": "È la penna con cui ho firmato il contratto.",
+						"focus": "lequel",
+						"distractors": [
+							"laquelle",
+							"que",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-3",
+						"text": "Le concours auquel j'ai participé était très difficile.",
+						"translation": "Il concorso a cui ho partecipato era molto difficile.",
+						"focus": "auquel",
+						"distractors": [
+							"à lequel",
+							"duquel",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-4",
+						"text": "Les questions auxquelles tu dois répondre sont au verso.",
+						"translation": "Le domande a cui devi rispondere sono sul retro.",
+						"focus": "auxquelles",
+						"distractors": [
+							"auxquels",
+							"à lesquelles",
+							"desquelles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-5",
+						"text": "La conférence à laquelle j'ai assisté était passionnante.",
+						"translation": "La conferenza a cui ho assistito era appassionante.",
+						"focus": "à laquelle",
+						"distractors": [
+							"auquelle",
+							"à lequel",
+							"à quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-6",
+						"text": "Le parc près duquel nous habitons est très calme.",
+						"translation": "Il parco vicino al quale abitiamo è molto tranquillo.",
+						"focus": "duquel",
+						"distractors": [
+							"dont",
+							"lequel",
+							"auquel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-7",
+						"text": "C'est une collègue avec qui je m'entends très bien.",
+						"translation": "È una collega con cui vado molto d'accordo.",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-8",
+						"text": "La maison dans laquelle j'ai grandi a été vendue.",
+						"translation": "La casa in cui sono cresciuto è stata venduta.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"quoi",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lequel",
+					"auquel",
+					"duquel",
+					"qui",
+					"dont",
+					"raison",
+					"près",
+					"côté"
+				]
+			}
+		}
+	]
+}

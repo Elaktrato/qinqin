@@ -1,0 +1,1627 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "memper-、memper-...-kan 和 memper-...-i",
+      "lesson": {
+        "id": "b1-memper",
+        "level": "b1",
+        "title": "memper-、memper-...-kan 和 memper-...-i",
+        "summary": "memper- 加在形容词前，表示使某物变得更……（memperbesar、memperluas）。它和 -kan、-i 一起构成 memperkenalkan、mempelajari、memperbaiki、mempersoalkan 等常用动词。它们的被动式是 diper-。",
+        "pattern": [
+          "memper- + 形容词：memperbesar、memperluas = 使变大、使变宽（扩大、扩展）",
+          "memper-...-kan / memper-...-i：memperkenalkan、mempersoalkan、memperbaiki、mempelajari",
+          "被动：diperbesar、diperkenalkan、diperbaiki、dipelajari"
+        ],
+        "body": [
+          "memper- 是古老前缀 per- 的主动形式。和 meN- 不同，它后面词根的第一个音永远不变：per + besar（大）得到 memperbesar，per + luas（宽广）得到 memperluas。memper- 加在形容词前，意思是使某物比原来更……，很像汉语“扩大”“加快”“加强”这类词：memperbesar（扩大，放大），memperluas（扩展，扩大范围），memperkukuh（巩固，加强），mempercepat（加快）。这类动词在新闻和公文中很常见：Kerajaan akan memperluas program itu ke seluruh negara（政府将把这个计划推广到全国）。说“拓宽道路”时，马来西亚人说 melebarkan jalan，来自 lebar（宽，指宽度）；luas 则指面积大或范围广。",
+          "memper- 也和 -kan、-i 结合，这些动词最好整词记忆。memperkenalkan（介绍）来自 kenal（认识某人）：Izinkan saya memperkenalkan isteri saya（请允许我介绍一下我的妻子）。mempersoalkan（质疑，对……提出疑问）来自 soal（问题，事情）。memperbaiki（改进，使更好）来自 baik（好）：memperbaiki prestasi（提高成绩）。修理坏了的东西，马来西亚人一般说 membaiki 或 baik pulih：kedai membaiki telefon（手机维修店）；memperbaiki 作“修理”讲是印尼语的常用说法，在马来西亚主要见于正式书面语。mempelajari（深入学习、研究某事物）来自 ajar（教）；注意 per- 在 ajar 前变成 pel-，就像 pelajar（学生），所以是 pelajari。比较 belajar（学习）：它常常不带宾语，或者宾语比较松散（Saya belajar bahasa Melayu，我在学马来语）；mempelajari 更正式，指仔细钻研某个科目：Dia mempelajari sejarah Melaka（她研究马六甲的历史）。",
+          "被动式把 mem- 换成 di-：diperbesar（被放大）、diperluas（被扩大）、diperkenalkan（被介绍、被推出）、diperbaiki（得到改进）、dipelajari（被研究）。Mutu perkhidmatan akan diperbaiki（服务质量将得到改善）。词尾不要混用：只说 memperbaiki，不说 memperbaikkan；只说 memperkenalkan，不说 memperkenali。",
+          "memperbesar 和 membesarkan 有什么不同？两者都可以表示“扩大”，很多句子里用哪个都行。memper- 强调让某物比原来更大，比如放大照片、扩建店面。membesarkan 还有 memperbesar 没有的意思，最重要的是“抚养（孩子）”：Dia membesarkan tiga orang anak（她抚养了三个孩子）。绝不能说 memperbesar anak。拿不准时，meN-...-kan 形式用途更广，memper- 形式则专门表示程度加深。"
+        ],
+        "examples": [
+          {
+            "id": "b1-memper-1",
+            "text": "Syarikat itu akan memperluas perniagaannya ke Sabah tahun depan.",
+            "translation": "这家公司明年将把业务扩展到沙巴。",
+            "focus": "memperluas",
+            "distractors": [
+              "meluas",
+              "keluasan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-2",
+            "text": "Dia berusaha keras untuk memperbaiki prestasinya di sekolah.",
+            "translation": "她努力提高自己在学校的成绩。",
+            "focus": "memperbaiki",
+            "distractors": [
+              "memperbaikkan",
+              "membaik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-3",
+            "text": "Izinkan saya memperkenalkan isteri saya, Aminah.",
+            "translation": "请允许我介绍一下我的妻子阿米娜。",
+            "focus": "memperkenalkan",
+            "distractors": [
+              "memperkenali",
+              "berkenalan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-4",
+            "text": "Dia mempelajari sejarah Melaka selama tiga tahun.",
+            "translation": "她研究了三年马六甲历史。",
+            "focus": "mempelajari",
+            "distractors": [
+              "mempelajar",
+              "memperajari"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-5",
+            "text": "Ramai orang mempersoalkan keputusan itu.",
+            "translation": "很多人对那个决定提出了质疑。",
+            "focus": "mempersoalkan",
+            "distractors": [
+              "mempersoali",
+              "bersoal"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-6",
+            "text": "Mutu perkhidmatan bas akan diperbaiki tahun ini.",
+            "translation": "今年巴士服务的质量将得到改善。",
+            "focus": "diperbaiki",
+            "distractors": [
+              "memperbaiki",
+              "diperbaikkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-memper-7",
+            "text": "Dia membesarkan tiga orang anak seorang diri.",
+            "translation": "她独自抚养了三个孩子。",
+            "focus": "membesarkan",
+            "distractors": [
+              "memperbesar",
+              "diperbesar"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "besar",
+          "luas",
+          "baik",
+          "kenal",
+          "ajar",
+          "soal",
+          "kukuh",
+          "cepat"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "新闻和书面语中的被动句",
+      "lesson": {
+        "id": "b1-oleh-passive",
+        "level": "b1",
+        "title": "新闻和书面语中的被动句：di- ... oleh",
+        "summary": "马来语新闻大量使用 di- 被动句：di- + 动词，执行者放在 oleh 后面，或者干脆不提。它保留 -kan 和 -i（diberikan、ditemui），前面可以加 telah、akan，新闻标题里常常连用几个被动句。",
+        "pattern": [
+          "X + di-动词 +（oleh + 执行者）：Jambatan itu dirasmikan oleh Perdana Menteri.",
+          "telah / akan + di-：telah ditutup、akan diumumkan",
+          "标题：Dua lelaki ditahan, dadah dirampas"
+        ],
+        "body": [
+          "di- 被动句（主语承受某个动作）是马来西亚新闻和公文的主干。构成方法是把 meN- 换成 di-：membina（建造）变成 dibina（被建造），menutup（关闭）变成 ditutup（被关闭），mengumumkan（宣布）变成 diumumkan（被宣布）。后缀 -kan 和 -i 保留：memberikan（给）变成 diberikan，menemui（找到，遇见）变成 ditemui。如果提到执行者（动作的发出者），就放在 oleh 后面，相当于汉语的“由”或“被”：Jambatan itu dirasmikan oleh Perdana Menteri（这座桥由总理主持开通）。执行者紧跟在动词后面时，即使在书面语中也可以省去 oleh：dirasmikan Perdana Menteri。",
+          "要注意，di- 是中性的，不像汉语的“被”那样常带有不如意的色彩：好事坏事都可以用 di-。很多时候根本没有执行者，因为不知道是谁、一看就知道或者并不重要：Beg itu ditemui di dalam teksi（那个包在一辆出租车里找到了），Jalan itu ditutup（那条路封了）。汉语这类句子常常不用“被”，马来语却要用 di-。马来语动词没有时态变化，时间靠动词前的词表示，就像汉语的“已经”“将”“正在”：telah 和 sudah 表示动作已经发生（类似“已经”），akan 表示将来，sedang 表示正在进行。Keputusan akan diumumkan minggu depan（结果将于下周公布），Jalan itu telah ditutup sejak pagi（那条路从早上起就已经封了）。",
+          "新闻标题常省略词语，把几个被动句排在一起：Dua lelaki ditahan, dadah dirampas（两男子被捕，毒品被缴获）。把每一部分都读成“主语 + di-动词”：两个男人被逮捕了，毒品被没收了。只要受动作影响的事物是话题，马来语就用被动句，即使汉语习惯用主动句：谈论那座房子时，Rumah itu dibina oleh datuk saya 就是“那座房子是我祖父盖的”的自然说法。如果执行者是话题，就用 meN- 主动动词：Polis sedang menyiasat kes itu（警方正在调查这起案件）。",
+          "如果执行者是第一或第二人称代词，比如 saya、kami、kita、awak 或 kamu，被动句会换成另一种不带 di- 的形式（Buku itu saya beli），这种形式另有一课专门讲。这里只讲执行者是第三人称或不提执行者的 di- 被动句，也就是每份报纸上都能见到的形式。"
+        ],
+        "examples": [
+          {
+            "id": "b1-oleh-passive-1",
+            "text": "Keputusan peperiksaan akan diumumkan minggu depan.",
+            "translation": "考试成绩将于下周公布。",
+            "focus": "diumumkan",
+            "distractors": [
+              "mengumumkan",
+              "diumumi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-2",
+            "text": "Jambatan baharu itu dirasmikan oleh Perdana Menteri semalam.",
+            "translation": "这座新桥昨天由总理主持开通。",
+            "focus": "oleh",
+            "distractors": [
+              "dengan",
+              "kepada"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-3",
+            "text": "Beg tangan yang hilang itu ditemui di dalam teksi.",
+            "translation": "丢失的手提包在一辆出租车里找到了。",
+            "focus": "ditemui",
+            "distractors": [
+              "menemui",
+              "ditemu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-4",
+            "text": "Sebuah komputer riba diberikan kepada setiap pelajar.",
+            "translation": "每个学生都分到了一台笔记本电脑。",
+            "focus": "diberikan",
+            "distractors": [
+              "memberikan",
+              "memberi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-5",
+            "text": "Jalan itu telah ditutup sejak pagi tadi.",
+            "translation": "那条路从今天早上起就封闭了。",
+            "focus": "ditutup",
+            "distractors": [
+              "menutup",
+              "penutup"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-6",
+            "text": "Dua lelaki ditahan, dadah bernilai RM1 juta dirampas",
+            "translation": "两男子被捕，价值 100 万林吉特的毒品被缴获",
+            "focus": "dirampas",
+            "distractors": [
+              "merampas",
+              "rampasan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-7",
+            "text": "Rumah itu dibina oleh datuk saya pada tahun 1960.",
+            "translation": "那座房子是我祖父在 1960 年盖的。",
+            "focus": "dibina",
+            "distractors": [
+              "membina",
+              "terbina"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-oleh-passive-8",
+            "text": "Polis sedang menyiasat kes itu.",
+            "translation": "警方正在调查这起案件。",
+            "focus": "menyiasat",
+            "distractors": [
+              "disiasat",
+              "siasatan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "oleh",
+          "umum",
+          "temu",
+          "beri",
+          "tutup",
+          "bina",
+          "tahan",
+          "telah",
+          "akan"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "ter- 还是 di-？",
+      "lesson": {
+        "id": "b1-ter-passive",
+        "level": "b1",
+        "title": "ter- 还是 di-？意外、结果和能力",
+        "summary": "ter- 表示没人有意却发生了的事，或由此产生的状态（terlanggar、tertinggal、terpaksa）；di- 表示有意的动作。在否定词后面，ter- 表示“能”（tak terkata）。有些 ter- 词是固定词语：tersebut、terutama。",
+        "pattern": [
+          "ter- = 意外发生或结果状态：terlanggar、tertinggal、terpaksa",
+          "di- = 有意做的：Surat itu sengaja dibuka.",
+          "tidak / tak + ter- = 无法……、……不了：tak terkata、tidak terlupakan"
+        ],
+        "body": [
+          "ter- 和 di- 都能构成被动，但意思不同。di- 描写某人有意的动作：Surat itu dibuka oleh kerani（信是文员拆开的）。ter- 描写没人有意却发生了的事，或者发生后的状态：Kereta saya terlanggar tiang（我的车不小心撞到了柱子），Payung saya tertinggal di dalam bas（我的伞落在巴士上了）。汉语在这里也用“落”而不用“留”（“我把伞落在车上了”），因为你不是故意的；马来语同样用 tertinggal，而不用表示有意动作的形式。ter- 常常相当于汉语的“不小心”“一不留神”。其他常见的例子有 terjatuh（不小心摔倒、掉下），terminum（无意中喝了），terpijak（不小心踩到）。",
+          "terpaksa（被迫，不得不）是最常用的 ter- 词之一。它表示是情况而不是某个人让你别无选择：Kami terpaksa membatalkan percutian（我们不得不取消度假）。dipaksa（被某人强迫）则指出有一个人在强迫。副词 sengaja（故意）和有意的 di- 动词或 meN- 动词搭配，绝不和表示意外的 ter- 动词连用；而 tidak sengaja（不是故意的）跟 ter- 很自然：Saya tidak sengaja terpijak kakinya（我不小心踩到了他的脚）。",
+          "在 tidak 或 tak（不）后面，ter- 常常表示“能够”，tidak ter- 合起来就相当于汉语的“……不了”“无法……”：tidak terkata（无法用言语形容），tidak terkira（数不清），tidak tertanggung（受不了，难以承受）。ter- 也可以再加 -kan：tidak terlupakan（难以忘怀，忘不了），来自 lupa（忘记）。这类说法在书面语和演讲中很常见：Jasa guru itu tidak akan terlupakan（那位老师的贡献将永远不会被遗忘）。",
+          "有些 ter- 词就是普通词汇。tersebut（上述的，该，来自 sebut“提到”）指前面已经提过的事物，主要用于书面语：syarikat tersebut（该公司）。terutama（尤其，来自 utama“主要”）引出一个主要的例子：terutama durian（尤其是榴莲）。terkenal（著名）也属于这一类。别把这些和加在形容词上表示“最”的 ter- 混为一谈（terbesar，最大的），那属于比较的内容。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ter-passive-1",
+            "text": "Kereta saya terlanggar tiang lampu di simpang itu.",
+            "translation": "我的车在那个路口不小心撞上了路灯柱。",
+            "focus": "terlanggar",
+            "distractors": [
+              "dilanggar",
+              "melanggarkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-2",
+            "text": "Payung saya tertinggal di dalam bas.",
+            "translation": "我不小心把伞落在巴士上了。",
+            "focus": "tertinggal",
+            "distractors": [
+              "meninggal",
+              "tinggalan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-3",
+            "text": "Kami terpaksa membatalkan percutian kerana banjir.",
+            "translation": "因为水灾，我们不得不取消度假。",
+            "focus": "terpaksa",
+            "distractors": [
+              "memaksa",
+              "paksaan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-4",
+            "text": "Surat itu sengaja dibuka oleh kerani.",
+            "translation": "那封信是文员故意拆开的。",
+            "focus": "dibuka",
+            "distractors": [
+              "terbuka",
+              "membuka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-5",
+            "text": "Kegembiraan mereka tidak terkata.",
+            "translation": "他们的喜悦无法用言语形容。",
+            "focus": "terkata",
+            "distractors": [
+              "dikata",
+              "berkata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-6",
+            "text": "Jasa guru itu tidak akan terlupakan.",
+            "translation": "那位老师的贡献将永远不会被遗忘。",
+            "focus": "terlupakan",
+            "distractors": [
+              "melupakan",
+              "lupaan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-7",
+            "text": "Syarikat tersebut ditubuhkan pada tahun 1995.",
+            "translation": "该公司成立于 1995 年。",
+            "focus": "tersebut",
+            "distractors": [
+              "disebut",
+              "menyebut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ter-passive-8",
+            "text": "Saya suka buah-buahan, terutama durian.",
+            "translation": "我喜欢水果，尤其是榴莲。",
+            "focus": "terutama",
+            "distractors": [
+              "diutama",
+              "keutamaan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "langgar",
+          "tinggal",
+          "paksa",
+          "sengaja",
+          "lupa",
+          "sebut",
+          "utama",
+          "kata"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "ber-...-kan 和 ber-...-an",
+      "lesson": {
+        "id": "b1-ber-kan-an",
+        "level": "b1",
+        "title": "ber-...-kan 和 ber-...-an",
+        "summary": "ber-...-kan 表示“以……为……”：berdasarkan（根据，基于）、bertemakan（以……为主题）、beratapkan（以……为屋顶）。ber-...-an 表示许多人或物同时做某事，或者彼此做某事：berlarian、berguguran、bersalaman、berdekatan。",
+        "pattern": [
+          "ber- + 名词 + -kan + 名词：pondok beratapkan daun nipah",
+          "ber- + 词根 + -an：许多人或物同时做某事（berlarian、berguguran）",
+          "ber- + 词根 + -an：彼此做某事、互相（bersalaman、berdekatan）"
+        ],
+        "body": [
+          "ber-...-kan 加在名词上，意思是“有词根所指的东西，而这样东西就是后面的名词”，很像汉语的“以……为……”。pondok beratapkan daun nipah 就是以水椰叶为屋顶的小屋；atap 是屋顶。bertemakan（以……为主题）来自 tema（主题）：majlis bertemakan warna putih（以白色为主题的活动）。最常用的是 berdasarkan（根据，基于），来自 dasar（基础）：Filem itu berdasarkan kisah benar（那部电影根据真实故事改编）。ber-...-kan 后面一定跟一个名词，说明词根所指的东西是什么，两者都不能少：不能在 beratapkan 后面就停下。",
+          "比较只加 ber- 的形式，它只表示“有”：berbumbung（有屋顶的），bertema（有主题的）。ber-...-kan 则把材料或内容也说出来。这类形式主要见于书面语和描写，但 berdasarkan 在口语中也很常用。",
+          "ber-...-an 有两种用法。和表示移动、变化的词根连用时，它表示许多人或物同时向四面八方做某事，有点像汉语的“纷纷”“到处”：berlarian（跑来跑去），来自 lari（跑）；berguguran（纷纷飘落，指树叶或花瓣），来自 gugur（落下）。Kanak-kanak berlarian di padang（孩子们在操场上跑来跑去）。和其他词根连用时，它表示两方或多方彼此做某事，相当于“互相”：bersalaman（互相握手），来自 salam（问候）；berpelukan（互相拥抱）；berpandangan（互相对视；今天更常指“持有……看法”）。",
+          "berdekatan（彼此靠近，就在附近）来自 dekat（近），常用来说地点：Rumah kami berdekatan dengan masjid（我们家离清真寺很近）。说一家商店 berdekatan，就是说它就在附近。并不是每个 ber-...-an 词都符合这些规律，所以常用的要当作词汇来记；上面两种意思能帮你在阅读时猜出生词的意思。"
+        ],
+        "examples": [
+          {
+            "id": "b1-ber-kan-an-1",
+            "text": "Filem itu berdasarkan kisah benar.",
+            "translation": "那部电影是根据真实故事改编的。",
+            "focus": "berdasarkan",
+            "distractors": [
+              "berdasaran",
+              "mendasar"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-2",
+            "text": "Majlis makan malam itu bertemakan warna putih.",
+            "translation": "那场晚宴以白色为主题。",
+            "focus": "bertemakan",
+            "distractors": [
+              "bertemaan",
+              "ditema"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-3",
+            "text": "Mereka tinggal di sebuah pondok beratapkan daun nipah.",
+            "translation": "他们住在一间以水椰叶为屋顶的小屋里。",
+            "focus": "beratapkan",
+            "distractors": [
+              "beratapan",
+              "mengatapkan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-4",
+            "text": "Kanak-kanak berlarian di padang selepas sekolah.",
+            "translation": "放学后，孩子们在操场上跑来跑去。",
+            "focus": "berlarian",
+            "distractors": [
+              "berlarikan",
+              "melarikan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-5",
+            "text": "Daun-daun berguguran apabila angin bertiup kencang.",
+            "translation": "风刮得很猛的时候，树叶纷纷飘落。",
+            "focus": "berguguran",
+            "distractors": [
+              "bergugurkan",
+              "menggugurkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-6",
+            "text": "Rumah kami berdekatan dengan masjid.",
+            "translation": "我们家离清真寺很近。",
+            "focus": "berdekatan",
+            "distractors": [
+              "berdekatkan",
+              "mendekati"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ber-kan-an-7",
+            "text": "Kedua-dua pemain bersalaman selepas perlawanan.",
+            "translation": "比赛结束后，两名选手互相握手。",
+            "focus": "bersalaman",
+            "distractors": [
+              "bersalamkan",
+              "menyalam"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dasar",
+          "tema",
+          "atap",
+          "lari",
+          "gugur",
+          "dekat",
+          "salam",
+          "peluk"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "抽象名词：kebersihan、pendidikan、perkahwinan",
+      "lesson": {
+        "id": "b1-abstract-nouns",
+        "level": "b1",
+        "title": "抽象名词：kebersihan、pendidikan、perkahwinan",
+        "summary": "马来语用词根加词缀构成名词：ke-...-an 表示性质（kebersihan），peN-...-an 表示由 meN- 动词而来的过程（pembangunan），per-...-an 来自 ber- 动词（perkahwinan），-an 表示结果（tulisan），peN- 表示动作的执行者（penulis）。",
+        "pattern": [
+          "ke-...-an + 形容词：kebersihan、kebaikan、kecantikan",
+          "meN- 动词 > peN-...-an：pendidikan、pembangunan；ber- 动词 > per-...-an：perkahwinan",
+          "-an = 结果或事物：tulisan、minuman；peN- = 执行者：penulis、pemandu"
+        ],
+        "body": [
+          "汉语的很多词既能当形容词或动词，又能当名词，比如“清洁”“教育”“发展”，词形不变。马来语不一样：名词要靠词缀标出来，所以作主语的“清洁”要说 kebersihan，不能只说 bersih。要表示一种性质，就在形容词两边加 ke-...-an：bersih（干净）得到 kebersihan（清洁，卫生），baik（好，善良）得到 kebaikan（好意，善良），cantik（漂亮）得到 kecantikan（美丽），sihat（健康的）得到 kesihatan（健康），selamat（安全的）得到 keselamatan（安全）。这个规律能产性很强：大多数形容词都可以这样变，别人能听懂。",
+          "要表示过程或活动，先看动词。如果动词带 meN-，名词通常带 peN-...-an，而且音变相同：membangun（发展）得到 pembangunan（发展），mendidik（教育）得到 pendidikan（教育），membina（建造）得到 pembinaan（建设）。如果动词带 ber-，名词通常带 per-...-an：berkahwin（结婚）得到 perkahwinan（婚姻，婚礼），berbincang（讨论）得到 perbincangan（讨论），bertemu（见面）得到 pertemuan（会面），berjalan（走路，旅行）得到 perjalanan（旅程）。所以知道了动词，就知道了名词；pengahwinan 或 pembincangan 都是错的。",
+          "只加 -an 表示结果或事物：tulisan（笔迹，写的东西）来自 tulis（写），minuman（饮料）来自 minum，makanan（食物）来自 makan，bacaan（读物）来自 baca。只加 peN- 表示做这个动作的人或工具，有点像汉语的“……者”“……器”：penulis（作家），pemandu（司机），pembaca（读者），pemadam（橡皮擦）。这几种要分清：penulis 是人，penulisan 是写作这项活动，tulisan 是写出来的东西。",
+          "这类名词很多已经有了固定的意思，应当当作单词来记：kerajaan（政府，字面意思是王国），keputusan（决定，结果），pelajaran（课，教育），perumahan（住房）。阅读时把构词规律当作重要提示，再查词典确认确切的意思。"
+        ],
+        "examples": [
+          {
+            "id": "b1-abstract-nouns-1",
+            "text": "Kebersihan tandas awam di sini sangat baik.",
+            "translation": "这里公共厕所的卫生状况非常好。",
+            "focus": "Kebersihan",
+            "distractors": [
+              "Bersihan",
+              "Perbersihan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-2",
+            "text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+            "translation": "免费教育对所有孩子都很重要。",
+            "focus": "Pendidikan",
+            "distractors": [
+              "Kedidikan",
+              "Pedidikan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-3",
+            "text": "Majlis perkahwinan mereka diadakan di Ipoh.",
+            "translation": "他们的婚礼在怡保举行。",
+            "focus": "perkahwinan",
+            "distractors": [
+              "pengahwinan",
+              "kekahwinan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-4",
+            "text": "Pembangunan bandar itu berlaku dengan pesat.",
+            "translation": "那座城镇发展得很快。",
+            "focus": "Pembangunan",
+            "distractors": [
+              "Bangunan",
+              "Perbangunan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-5",
+            "text": "Terima kasih atas kebaikan hati awak.",
+            "translation": "谢谢你的好意。",
+            "focus": "kebaikan",
+            "distractors": [
+              "pembaikan",
+              "perbaikan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-6",
+            "text": "Penulis buku itu berasal dari Kelantan.",
+            "translation": "那本书的作者来自吉兰丹。",
+            "focus": "Penulis",
+            "distractors": [
+              "Penulisan",
+              "Tulisan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-7",
+            "text": "Tulisan adik saya sangat kemas.",
+            "translation": "我弟弟的字写得很工整。",
+            "focus": "Tulisan",
+            "distractors": [
+              "Ketulisan",
+              "Pertulisan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-abstract-nouns-8",
+            "text": "Perbincangan itu mengambil masa dua jam.",
+            "translation": "那次讨论花了两个小时。",
+            "focus": "Perbincangan",
+            "distractors": [
+              "Pembincangan",
+              "Kebincangan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bersih",
+          "baik",
+          "cantik",
+          "didik",
+          "bangun",
+          "kahwin",
+          "bincang",
+          "tulis",
+          "sihat"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "古老的中缀 -el-、-em-、-er-",
+      "lesson": {
+        "id": "b1-infixes",
+        "level": "b1",
+        "title": "古老的中缀 -el-、-em-、-er-",
+        "summary": "少数马来语词带有古老的中缀 -el-、-em- 或 -er-，插在词根的第一个辅音后面：gelembung、gemuruh、gerigi、telunjuk、seruling、jelajah。这些中缀已经不能再构成新词；记住这些词，阅读时借助词根猜意思。",
+        "pattern": [
+          "t + el + unjuk = telunjuk（来自 tunjuk）；g + em + uruh = gemuruh（来自 guruh）",
+          "g + er + igi = gerigi（来自 gigi）；s + er + uling = seruling（来自 suling）",
+          "固定词语：认得就行，不用自己造新词"
+        ],
+        "body": [
+          "除了前缀和后缀，马来语还有三个中缀，也就是插进词根内部、放在第一个辅音后面的成分：-el-、-em- 和 -er-。汉语没有这种构词方式。telunjuk（食指）是 tunjuk（指）加 -el-：用来指东西的手指。gemuruh（隆隆作响的，雷鸣般的）是 guruh（雷）加 -em-。gerigi（锯齿，边缘上的小齿）是 gigi（牙齿）加 -er-；它多以 bergerigi（有锯齿的，参差不齐的）的形式出现。seruling（笛子）和 suling（笛子，哨子）同源，gelembung（泡泡）一般认为是 gembung（鼓胀）加 -el-。",
+          "这些中缀早已不再具有能产性。你不能把 -el- 插进一个词根去造新词，马来西亚人也不再觉得它们是独立的部分。每个词都只是一个有自己意思的词，常带有重复、加强或与词根相似的意味：gerigi 是许多小齿，gemuruh 是持续滚动的声音。",
+          "jelajah（漫游，探索）来自 jajah（走遍；今天主要指殖民），加了 -el-。它可以带普通的前缀：menjelajah（探索，考察），penjelajah（探险家）。要小心，词根的意思已经变了：menjajah 是“殖民”，menjelajah 才是“探索”。Mereka menjelajah hutan（他们在森林里探险）是对的；menjajah hutan 则成了“殖民森林”。",
+          "那为什么还要学？因为它们会出现在文章、歌曲和描写性的文字里，认出词根能帮你猜意思：遇到 gemetar（颤抖），可以联想到 getar（振动，颤动）；遇到 gemilang（辉煌的），可以联想到 gilang（闪亮）。tepukan gemuruh（雷鸣般的掌声）是固定搭配，每场音乐会结束后都能听到。"
+        ],
+        "examples": [
+          {
+            "id": "b1-infixes-1",
+            "text": "Kanak-kanak itu suka meniup gelembung sabun.",
+            "translation": "那个孩子喜欢吹肥皂泡。",
+            "focus": "gelembung",
+            "distractors": [
+              "gemelbung",
+              "gerembung"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-2",
+            "text": "Tepukan gemuruh kedengaran selepas persembahan itu.",
+            "translation": "演出结束后，响起了雷鸣般的掌声。",
+            "focus": "gemuruh",
+            "distractors": [
+              "guruhan",
+              "guruh"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-3",
+            "text": "Dia menunjuk ke arah peta dengan jari telunjuk.",
+            "translation": "她用食指指着地图。",
+            "focus": "telunjuk",
+            "distractors": [
+              "tenunjuk",
+              "terunjuk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-4",
+            "text": "Pak cik saya pandai bermain seruling.",
+            "translation": "我叔叔很会吹笛子。",
+            "focus": "seruling",
+            "distractors": [
+              "seluling",
+              "semuling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-5",
+            "text": "Mereka menjelajah hutan Taman Negara selama seminggu.",
+            "translation": "他们在国家公园（Taman Negara）的森林里探险了一个星期。",
+            "focus": "menjelajah",
+            "distractors": [
+              "menjajah",
+              "mengelajah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-infixes-6",
+            "text": "Tepi daun pokok itu bergerigi.",
+            "translation": "那棵树的叶子边缘呈锯齿状。",
+            "focus": "bergerigi",
+            "distractors": [
+              "bergegigi",
+              "bergelegi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gemuruh",
+          "gerigi",
+          "telunjuk",
+          "seruling",
+          "jelajah",
+          "tunjuk",
+          "guruh",
+          "gigi"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "转述别人的话：bahawa、kata、menurut",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "转述别人的话：bahawa、kata、menurut",
+        "summary": "转述陈述用 berkata（bahawa）或 kata，转述问题用 bertanya sama ada 或疑问词，说明消息来源用 menurut。memberitahu 直接以听话人为宾语。动词不用变时态：马来语本来就没有时态，这一点和汉语一样。",
+        "pattern": [
+          "X berkata bahawa ... / X memberitahu Y bahawa ...",
+          "X bertanya sama ada ... / X bertanya di mana ...",
+          "Menurut X, ... / \"...,\" kata X."
+        ],
+        "body": [
+          "转述一句陈述，用 berkata（说）加 bahawa（引出所说的内容）：Menteri itu berkata bahawa harga minyak tidak akan naik（部长说油价不会上涨）。汉语的“说”后面直接跟内容，不需要连接词；马来语书面语却通常用 bahawa 来连接。口语里人们说 kata 或 cakap（说），常常省去 bahawa：Dia kata dia penat（她说她累了）。随意的口语中也会用 yang 代替 bahawa（Dia cakap yang dia penat）；这个 yang 只用于口语，书面上要写 bahawa。直接引语后面，动词放在引语之后：\"Saya penat,\" kata Siti（“我累了，”西蒂说）。",
+          "memberitahu（告诉，通知）直接把被告知的人当宾语，和汉语“告诉我”一样：Dia memberitahu saya bahawa dia akan berpindah（他告诉我他要搬家）。berkata 不能直接带听话人；用 berkata 时，听话人放在 kepada（对）后面：berkata kepada saya（对我说）。说明消息来源，就在句首用 menurut（根据，据）：Menurut ramalan cuaca, esok akan hujan（据天气预报，明天会下雨）。在马来西亚，mengikut（根据）也可以这样用。",
+          "转述是非问句，用 bertanya（问）加 sama ada（是否）：Ibu bertanya sama ada saya sudah makan（妈妈问我吃过饭没有）。汉语常用“……没有”“是不是”来表达，马来语则用 sama ada 引出。带疑问词的问句，保留疑问词，用普通陈述句的语序，这一点也和汉语相同：Cikgu bertanya di mana saya tinggal（老师问我住在哪里）。bahawa 不能用来引出问句。",
+          "马来语动词没有时态，所以转述时动词什么都不用变，这和汉语完全一样：原话里的 akan（将）还是 akan，tinggal（住）还是 tinggal。和汉语一样，要变的是代词和时间词：saya（我）变成 dia（他，她），故事里的 esok（明天）变成 keesokan harinya（第二天）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Menteri itu berkata bahawa harga minyak tidak akan naik.",
+            "translation": "部长说油价不会上涨。",
+            "focus": "bahawa",
+            "distractors": [
+              "sama ada",
+              "supaya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Menurut ramalan cuaca, esok akan hujan.",
+            "translation": "据天气预报，明天会下雨。",
+            "focus": "Menurut",
+            "distractors": [
+              "Bahawa",
+              "Berkata"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Ibu bertanya sama ada saya sudah makan.",
+            "translation": "妈妈问我吃过饭没有。",
+            "focus": "sama ada",
+            "distractors": [
+              "bahawa",
+              "supaya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Dia memberitahu saya bahawa dia akan berpindah ke Johor.",
+            "translation": "他告诉我他要搬到柔佛去。",
+            "focus": "memberitahu",
+            "distractors": [
+              "berkata",
+              "bertanya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Cikgu bertanya di mana saya tinggal.",
+            "translation": "老师问我住在哪里。",
+            "focus": "di mana",
+            "distractors": [
+              "supaya",
+              "bahawa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "\"Saya penat,\" kata Siti.",
+            "translation": "“我累了，”西蒂说。",
+            "focus": "kata",
+            "distractors": [
+              "bahawa",
+              "sama ada"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kata",
+          "bahawa",
+          "menurut",
+          "tanya",
+          "beritahu",
+          "sama"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "为了、以便：untuk、supaya、agar、bagi",
+      "lesson": {
+        "id": "b1-purpose",
+        "level": "b1",
+        "title": "为了、以便：untuk、supaya、agar、bagi",
+        "summary": "untuk 和 bagi 放在动词或名词前（为了，给）；supaya 和 agar 引出一个完整的分句（以便，好让）。demi 意为“为了……的缘故”，bagi pihak 意为“代表”。kerana 说的是原因，不是目的。",
+        "pattern": [
+          "untuk / bagi + 动词或名词：Kami menyimpan wang untuk membeli rumah.",
+          "supaya / agar + 分句：Saya bangun awal supaya tidak terlepas bas.",
+          "demi keluarga = 为了家人；bagi pihak syarikat = 代表公司"
+        ],
+        "body": [
+          "untuk（为了，用来，给）是表示目的的日常用词，放在动词或名词前面：Kami menyimpan wang untuk membeli rumah（我们存钱是为了买房子），Hadiah ini untuk awak（这份礼物是给你的）。bagi（为了，给）作用相同，但更正式：bagi memastikan keselamatan（为了确保安全）。bagi + 人还表示“对……来说”：Bagi saya, filem itu membosankan（对我来说，那部电影很无聊）。",
+          "supaya（以便，好让）和 agar（意思相同，稍正式）引出一个说明目的的完整分句：Saya bangun awal supaya tidak terlepas bas（我早早起床，免得错过巴士），Sila bercakap dengan kuat agar semua orang dapat mendengar（请大声说话，好让大家都听得见）。两者可以互换，口语中 supaya 更常用。汉语一个“为了”就能管两种情况，马来语则常分开：untuk 后面接动词或名词，supaya、agar 后面接分句（主语和主句相同时可以省略，如上例）。",
+          "demi（为了……的缘故）带有分量和感情：Dia bekerja keras demi keluarganya（他为了家人努力工作）。bagi pihak（代表）是固定说法：Bagi pihak syarikat, saya ingin mengucapkan terima kasih（我谨代表公司表示感谢）。",
+          "不要把目的和原因混淆。kerana（因为）回头说原因：Ali tidak datang kerana dia demam（阿里没来，因为他发烧了）。supaya 则向前看目标。这和汉语“因为”与“为了”的区别一样：问问自己，这是事情发生的原因（kerana，因为），还是想要达到的目的（untuk、supaya，为了）？"
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-1",
+            "text": "Saya bangun awal supaya tidak terlepas bas.",
+            "translation": "我早早起床，免得错过巴士。",
+            "focus": "supaya",
+            "distractors": [
+              "kerana",
+              "walaupun"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-2",
+            "text": "Dia bekerja keras demi keluarganya.",
+            "translation": "他为了家人努力工作。",
+            "focus": "demi",
+            "distractors": [
+              "supaya",
+              "agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-3",
+            "text": "Ali tidak datang kerana dia demam.",
+            "translation": "阿里没来，因为他发烧了。",
+            "focus": "kerana",
+            "distractors": [
+              "supaya",
+              "untuk"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-4",
+            "text": "Kami menyimpan wang untuk membeli rumah.",
+            "translation": "我们在存钱买房子。",
+            "focus": "untuk",
+            "distractors": [
+              "bahawa",
+              "sama ada"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-5",
+            "text": "Bagi pihak syarikat, saya ingin mengucapkan terima kasih.",
+            "translation": "我谨代表公司表示感谢。",
+            "focus": "pihak",
+            "distractors": [
+              "untuk",
+              "demi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-6",
+            "text": "Sila bercakap dengan kuat agar semua orang dapat mendengar.",
+            "translation": "请大声说话，好让大家都听得见。",
+            "focus": "agar",
+            "distractors": [
+              "kerana",
+              "bagi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-7",
+            "text": "Bagi saya, filem itu agak membosankan.",
+            "translation": "对我来说，那部电影有点无聊。",
+            "focus": "Bagi",
+            "distractors": [
+              "Supaya",
+              "Agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "untuk",
+          "bagi",
+          "supaya",
+          "agar",
+          "demi",
+          "pihak",
+          "kerana"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "虽然：walaupun、meskipun、biarpun",
+      "lesson": {
+        "id": "b1-although",
+        "level": "b1",
+        "title": "虽然：walaupun、meskipun、biarpun",
+        "summary": "walaupun、meskipun、biarpun 和 sungguhpun 都表示“虽然”，引出一个分句，可以放在主句前面或后面。walau bagaimanapun 和 namun 表示“然而，不过”，通常放在新句子开头。sekalipun 多放在词语后面：mahal sekalipun，即使很贵。",
+        "pattern": [
+          "Walaupun / Meskipun + 分句，主句（也可以倒过来）",
+          "句子。Walau bagaimanapun, ... / Namun, ...",
+          "形容词或名词 + sekalipun = 即使、就连"
+        ],
+        "body": [
+          "walaupun（虽然）是日常用词：Walaupun hujan lebat, dia tetap datang（虽然雨下得很大，他还是来了）。meskipun 意思相同，但在马来西亚主要用于书面语（在印尼语里常用得多）；biarpun（即使，尽管）和 sungguhpun（虽然）更有文学色彩。表示“虽然”的分句可以放在前面，后面加逗号，也可以放在主句后面：Dia tetap ceria meskipun sedang sakit（尽管生病了，她依然很开朗）。tetap（仍然，还是）常出现在主句里，强调转折。",
+          "这里汉语习惯最容易带来错误。汉语常说“虽然……但是……”，前后成对；标准马来语在 walaupun 之后的主句里却不加 tetapi（但是）。口语里你会听到 Walaupun ..., tetapi ...，但写作时要避免。想表示“还是”，用 tetap 就够了。",
+          "walau bagaimanapun（然而，不过）和 namun（然而，可是）的作用不同：它们承接前面一整句话，通常放在新句子的开头，后面加逗号。Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya（那座房子很贵。不过，我们还是想买）。namun 更短，也很常用：Saya sudah berusaha. Namun, saya masih gagal（我已经努力了。可是，我还是失败了）。namun 也可以在逗号后面连接两个分句（Dia kaya, namun dia tidak sombong：他很有钱，却不傲慢），但 walaupun 永远不能这样承接前面一整句话。",
+          "sekalipun（即使，就连）通常放在它所涉及的词后面：Mahal sekalipun, dia tetap akan membelinya（即使很贵，他还是会买），Menteri sekalipun mesti mematuhi undang-undang（就连部长也必须守法）。汉语的“即使”“就连”放在前面，马来语的 sekalipun 却放在后面。它也可以像 walaupun 一样放在分句开头，主要用于书面语：Sekalipun dia kaya, dia hidup sederhana（虽然他很有钱，却过着简朴的生活）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-although-1",
+            "text": "Walaupun hujan lebat, dia tetap datang.",
+            "translation": "虽然雨下得很大，他还是来了。",
+            "focus": "Walaupun",
+            "distractors": [
+              "Kerana",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-2",
+            "text": "Dia tetap ceria meskipun sedang sakit.",
+            "translation": "尽管生病了，她依然很开朗。",
+            "focus": "meskipun",
+            "distractors": [
+              "kerana",
+              "agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-3",
+            "text": "Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya.",
+            "translation": "那座房子很贵。不过，我们还是想买。",
+            "focus": "Walau bagaimanapun",
+            "distractors": [
+              "Walaupun",
+              "Meskipun"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-4",
+            "text": "Biarpun miskin, keluarga itu sangat bahagia.",
+            "translation": "尽管贫穷，那一家人却非常幸福。",
+            "focus": "Biarpun",
+            "distractors": [
+              "Bahawa",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-5",
+            "text": "Sungguhpun penat, dia menyiapkan kerja rumahnya.",
+            "translation": "虽然累了，她还是做完了作业。",
+            "focus": "Sungguhpun",
+            "distractors": [
+              "Supaya",
+              "Agar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-6",
+            "text": "Saya sudah berusaha. Namun, saya masih gagal.",
+            "translation": "我已经努力了。可是，我还是失败了。",
+            "focus": "Namun",
+            "distractors": [
+              "Walaupun",
+              "Meskipun"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-although-7",
+            "text": "Mahal sekalipun, dia tetap akan membelinya.",
+            "translation": "即使很贵，他还是会买。",
+            "focus": "sekalipun",
+            "distractors": [
+              "sahaja",
+              "kerana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walaupun",
+          "meskipun",
+          "namun",
+          "sekalipun",
+          "tetap"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "连接思路：malah、bahkan、sebaliknya、selain itu",
+      "lesson": {
+        "id": "b1-connectors",
+        "level": "b1",
+        "title": "连接思路：malah、bahkan、sebaliknya、selain itu",
+        "summary": "malah 和 bahkan 引出更进一步的内容（而且，甚至）；selain itu 和 tambahan pula 补充另一点；sebaliknya 转向相反的情况；sementara itu 意为“与此同时”；padahal 意为“而实际上”；justeru 在马来西亚意为“因此”。",
+        "pattern": [
+          "bukan sahaja ..., malah / bahkan ... = 不但……而且（甚至）……",
+          "Selain itu, / Tambahan pula, ... = 此外、而且",
+          "sebaliknya = 反而；padahal = 而实际上；justeru = 因此"
+        ],
+        "body": [
+          "malah（而且，甚至，更有甚者）在前面的内容上加上更进一步的一点：Dia bukan sahaja pandai, malah sangat rajin（她不但聪明，而且非常勤奋）。bukan sahaja ..., malah ... 正好对应汉语的“不但……而且……”。bahkan（甚至，乃至）意思相近，稍正式：Ramai orang datang, bahkan menteri pun hadir（很多人来了，甚至连部长也出席了）。这里的 pun 相当于“连……也”里的“也”。malah 也可以纠正错误的预期，类似汉语的“反而”。",
+          "要补充一个同样重要的点，就用 Selain itu（除此之外）或 Tambahan pula（而且，再说）开始一个新句子：Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah（那座房子离轻轨站很近。此外，租金也便宜）。sebaliknya（反而，相反）引出与预期或与被否定的内容相反的情况：Dia tidak marah; sebaliknya, dia ketawa（他没有生气，反而笑了）。namun（然而）只表示一般的转折，见“虽然”那一课。",
+          "sementara itu（与此同时）转到同时发生的另一件事：Ibu memasak di dapur. Sementara itu, ayah membasuh kereta（妈妈在厨房做饭。与此同时，爸爸在洗车）。padahal（其实，可是实际上）是马来西亚权威词典 Kamus Dewan 的写法，也有人分开写成 pada hal。它表示事实和所说的或预期的正好相反：Dia kata dia sibuk, padahal dia sedang menonton televisyen（他说他很忙，其实他正在看电视）。",
+          "justeru 在马来西亚马来语里意为“因此，所以”，在正式书面语和演讲中非常常见：Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu（污染越来越严重。因此，政府正在推出新的法律）。它较早的意思“恰恰，正是”在 Kamus Dewan 中仍有收录，但在马来西亚日常用法中很少见；印尼语的 justru 意为“恰恰”或“反而”，不要把这个意思带进马来西亚马来语。"
+        ],
+        "examples": [
+          {
+            "id": "b1-connectors-1",
+            "text": "Dia bukan sahaja pandai, malah sangat rajin.",
+            "translation": "她不但聪明，而且非常勤奋。",
+            "focus": "malah",
+            "distractors": [
+              "sebaliknya",
+              "padahal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-2",
+            "text": "Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah.",
+            "translation": "那座房子离轻轨站很近。此外，租金也便宜。",
+            "focus": "Selain itu",
+            "distractors": [
+              "Sebaliknya",
+              "Sementara itu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-3",
+            "text": "Dia tidak marah; sebaliknya, dia ketawa.",
+            "translation": "他没有生气，反而笑了。",
+            "focus": "sebaliknya",
+            "distractors": [
+              "selain itu",
+              "tambahan pula"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-4",
+            "text": "Ibu memasak di dapur. Sementara itu, ayah membasuh kereta.",
+            "translation": "妈妈在厨房做饭。与此同时，爸爸在洗车。",
+            "focus": "Sementara itu",
+            "distractors": [
+              "Malah",
+              "Justeru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-5",
+            "text": "Dia kata dia sibuk, padahal dia sedang menonton televisyen.",
+            "translation": "他说他很忙，其实他正在看电视。",
+            "focus": "padahal",
+            "distractors": [
+              "tambahan pula",
+              "selain itu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-6",
+            "text": "Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu.",
+            "translation": "污染越来越严重。因此，政府正在推出新的法律。",
+            "focus": "Justeru",
+            "distractors": [
+              "Padahal",
+              "Sebaliknya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-connectors-7",
+            "text": "Ramai orang datang ke majlis itu, bahkan menteri pun hadir.",
+            "translation": "很多人来参加活动，甚至连部长也出席了。",
+            "focus": "bahkan",
+            "distractors": [
+              "sebaliknya",
+              "padahal"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "malah",
+          "bahkan",
+          "sebaliknya",
+          "selain",
+          "tambahan",
+          "namun",
+          "sementara",
+          "padahal"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "再谈 yang：所属关系、“和谁”",
+      "lesson": {
+        "id": "b1-yang-more",
+        "level": "b1",
+        "title": "再谈 yang：所属关系、“和谁”、尊称以及“……的”",
+        "summary": "马来语用 yang + 名词 + -nya 表示所属关系：orang yang rumahnya besar（房子很大的人）。“和我说话的人”这类说法通常让那个人作 yang 分句的主语：yang ... dengan。地点用 tempat 连接。yang 还用在王室和官方尊称的开头，也能构成名词短语：yang penting、yang merah。",
+        "pattern": [
+          "orang yang rumahnya besar = 房子很大的人",
+          "wanita yang bercakap dengan saya（和我说话的女士）；kedai tempat saya bekerja（我工作的商店）",
+          "Yang di-Pertuan Agong、Yang Berhormat；yang penting、yang biru"
+        ],
+        "body": [
+          "汉语说“房子很大的人”，修饰语放在名词前面，靠一个“的”就行。马来语正好相反：修饰部分放在名词后面，由 yang 引出，而且要在属于那个人的名词上加 -nya（他的，她的，它的）：orang yang rumahnya besar（房子很大的人，字面意思是“人，他的房子大”）。Lelaki yang keretanya dicuri itu sudah membuat laporan polis（那个车被偷的男人已经报警了）。少了 -nya，句子就不成立，所以要记住 yang ... -nya 这一对。",
+          "英语 with whom 在马来语里有逐字对应的 dengan siapa，你可能会在翻译作品里见到，但规范语法认为它是照搬英语的说法，大多数马来西亚人听来很别扭。自然的说法是让那个人当 yang 分句的主语，这和汉语“跟我说话的那位女士”的思路一样：Wanita yang bercakap dengan saya tadi ialah pengurus baharu（刚才跟我说话的那位女士是新来的经理）。表示地点时，马来语用 tempat（地方）来连接：kedai tempat saya bekerja（我工作的商店）。只有当地点是动词的主语或宾语时，才能用 yang：tempat yang saya lawati（我参观过的地方）。要说在那里发生的事，就用 tempat，或者另起一个分句，用 di situ（在那里）指回去：Itulah kampung saya; di situlah saya dibesarkan（那就是我的村子，我就是在那里长大的）。这里不要用 di mana 作连接词：你会听到这种说法，但它是英语 where 的翻版，规范马来语不赞成这样用。",
+          "yang 还用在许多王室和官方尊称的开头，大致意思是“那位……的”：Yang di-Pertuan Agong（马来西亚最高元首，注意称号里固定拼作 Agong，不同于普通词 agung（伟大的）），Yang Berhormat 或 YB（尊敬的，用于国会议员和州议员），Yang Amat Berhormat（用于总理和州首席部长），Yang Berbahagia（用于获得勋衔的人）。印尼语的 Yang Terhormat 不是马来西亚的说法。",
+          "最后，yang 加形容词或动词、后面不带名词时，相当于汉语的“……的”：yang merah（红的），yang biru（蓝的），yang penting（重要的是）。Yang penting, kamu selamat（重要的是你平安无事）是很常见的句子开头。这个用法和汉语“红的”“蓝的”很像，只是 yang 放在前面。"
+        ],
+        "examples": [
+          {
+            "id": "b1-yang-more-1",
+            "text": "Saya kenal seorang pelajar yang bapanya seorang doktor.",
+            "translation": "我认识一个学生，他的父亲是医生。",
+            "focus": "bapanya",
+            "distractors": [
+              "bapa",
+              "dia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-2",
+            "text": "Lelaki yang keretanya dicuri itu sudah membuat laporan polis.",
+            "translation": "那个车被偷的男人已经报警了。",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "di mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-3",
+            "text": "Inilah kedai tempat saya bekerja dulu.",
+            "translation": "这就是我以前工作的那家商店。",
+            "focus": "tempat",
+            "distractors": [
+              "siapa",
+              "di mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-4",
+            "text": "Wanita yang bercakap dengan saya tadi ialah pengurus baharu.",
+            "translation": "刚才跟我说话的那位女士是新来的经理。",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "dengan siapa"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-5",
+            "text": "Yang di-Pertuan Agong akan berangkat ke Sabah esok.",
+            "translation": "最高元首明天将前往沙巴。",
+            "focus": "Yang",
+            "distractors": [
+              "Tuan",
+              "Sang"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-6",
+            "text": "Yang Berhormat Menteri akan merasmikan majlis itu.",
+            "translation": "尊敬的部长将为这次活动主持开幕。",
+            "focus": "Berhormat",
+            "distractors": [
+              "Berhormati",
+              "Terhormat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-7",
+            "text": "Yang penting, kamu selamat.",
+            "translation": "重要的是你平安无事。",
+            "focus": "Yang",
+            "distractors": [
+              "Siapa",
+              "Apa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-yang-more-8",
+            "text": "Saya mahu baju yang merah, bukan yang biru.",
+            "translation": "我要红色的衬衫，不要蓝色的。",
+            "focus": "yang biru",
+            "distractors": [
+              "itu biru",
+              "apa biru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yang",
+          "tempat",
+          "hormat",
+          "penting",
+          "siapa"
+        ]
+      }
+    }
+  ]
+}

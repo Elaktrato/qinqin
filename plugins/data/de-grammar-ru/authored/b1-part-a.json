@@ -1,0 +1,1754 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Претерит слабых и сильных глаголов для рассказа (machte, ging, kam)",
+      "lesson": {
+        "id": "b1-praeteritum",
+        "level": "b1",
+        "title": "Претерит: machte, ging, kam",
+        "summary": "Претерит (Präteritum) служит прошедшим временем письменного рассказа: повести, романы, газетные статьи. Слабые (правильные) глаголы получают -te (machte), сильные (неправильные) меняют корневую гласную (ging, kam), и их формы нужно учить наизусть.",
+        "pattern": [
+          "слабые: mach-en → ich machte, du machtest, wir machten",
+          "сильные: gehen → ging, kommen → kam, schreiben → schrieb",
+          "ich/er/sie/es: без окончания (ich ging, er ging)"
+        ],
+        "body": [
+          "Претерит (Präteritum) называют простым прошедшим временем: это одна глагольная форма, без вспомогательного глагола. В немецком им пользуются прежде всего на письме, когда что-то рассказывают: в художественной литературе, отчётах и газетах. В разговоре для большинства глаголов берут перфект (ich habe gemacht, ich bin gegangen), а претерит оставляют для sein, haben, модальных глаголов и нескольких очень частых глаголов (war, hatte, konnte, musste, gab, wusste). В русском одно прошедшее время на все случаи, а в немецком выбор между претеритом и перфектом зависит не от смысла, а от стиля: другу ты скажешь Ich bin gestern ins Kino gegangen, а в романе напишут Er ging ins Kino. Видов, как в русском, в немецком нет: ging может значить и «шёл», и «пошёл», смысл подскажет контекст.",
+          "Слабые (правильные) глаголы вставляют -te- между основой и окончанием: machen → ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten. Обрати внимание: в отличие от русского прошедшего (он шёл, она шла), немецкое изменяется по лицам, а не по родам, поэтому er ging и sie ging звучат одинаково. Если основа оканчивается на -t или -d или на некоторые сочетания согласных с n или m (öffnen, regnen, rechnen, atmen; но lernen → lernte), вставляется ещё -e-: arbeiten → arbeitete, reden → redete, öffnen → öffnete. Сильные (неправильные) глаголы меняют гласную корня и -te- не получают: gehen → ging, kommen → kam, fahren → fuhr, schreiben → schrieb, sehen → sah. Смешанные глаголы и меняют гласную, и добавляют -te: denken → dachte, bringen → brachte, wissen → wusste. Запомни: у форм ich и er/sie/es окончания нет: ich ging, er ging, ich kam, sie kam.",
+          "Типичные ошибки: формы вроде kommte, fahrte или schreibte. Сильный глагол никогда не получает -te. Поэтому учи претерит сильных глаголов вместе с инфинитивом и причастием II (Partizip II): gehen, ging, gegangen. Другая ошибка: лишнее -e в форме ich (ich ginge). Это уже конъюнктив II (Konjunktiv II), то есть «я бы пошёл».",
+          "В контрастном примере стоит перфект (Was hast du am Wochenende gemacht?). В устном вопросе немец почти всегда скажет именно так, а не с претеритом machtest, хотя по-русски в обоих случаях просто «Что ты делал?». Простое правило: разговариваешь с другом, бери перфект; пишешь рассказ или отчёт, бери претерит."
+        ],
+        "examples": [
+          {
+            "id": "b1-praeteritum-1",
+            "text": "Gestern ging Marko früh ins Bett.",
+            "translation": "Вчера Марко рано лёг спать.",
+            "focus": "ging",
+            "distractors": [
+              "gehte",
+              "gang",
+              "gingen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-2",
+            "text": "Plötzlich kam ein Mann in die Küche.",
+            "translation": "Вдруг на кухню вошёл какой-то мужчина.",
+            "focus": "kam",
+            "distractors": [
+              "kommte",
+              "kamen",
+              "kamt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-3",
+            "text": "Wir machten eine lange Pause.",
+            "translation": "Мы сделали долгий перерыв.",
+            "focus": "machten",
+            "distractors": [
+              "machtet",
+              "machte",
+              "gemacht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-4",
+            "text": "Ivana schrieb ihrer Mutter einen langen Brief.",
+            "translation": "Ивана написала своей маме длинное письмо.",
+            "focus": "schrieb",
+            "distractors": [
+              "schreibte",
+              "schrieben",
+              "schriebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-5",
+            "text": "Der Zug fuhr pünktlich um acht Uhr ab.",
+            "translation": "Поезд отправился точно в восемь часов.",
+            "focus": "fuhr",
+            "distractors": [
+              "fahrte",
+              "fuhren",
+              "fuhrst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-6",
+            "text": "Ich wusste die Antwort nicht.",
+            "translation": "Я не знал ответа.",
+            "focus": "wusste",
+            "distractors": [
+              "wisste",
+              "wusstest",
+              "wussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-7",
+            "text": "Was hast du am Wochenende gemacht?",
+            "translation": "Что ты делал на выходных?",
+            "focus": "gemacht",
+            "distractors": [
+              "machte",
+              "machen",
+              "gemachen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "gehen",
+          "kommen",
+          "fahren",
+          "schreiben",
+          "wissen",
+          "denken"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Плюсквамперфект (hatte gemacht, war gegangen)",
+      "lesson": {
+        "id": "b1-plusquamperfekt",
+        "level": "b1",
+        "title": "Плюсквамперфект: hatte gemacht, war gegangen",
+        "summary": "Плюсквамперфект (Plusquamperfekt) обозначает действие, которое произошло раньше другого действия в прошлом. Он строится как перфект, только вспомогательный глагол стоит в претерите: hatte или war + причастие II.",
+        "pattern": [
+          "hatte / war + ... + Partizip II (в конце)",
+          "ich hatte gegessen / ich war gegangen"
+        ],
+        "body": [
+          "Плюсквамперфект (Plusquamperfekt) называют «прошедшим в прошедшем». Когда ты рассказываешь о прошлом и хочешь сказать, что что-то случилось ещё раньше, для этого более раннего действия берёшь плюсквамперфект: Als wir ankamen, hatte der Film schon begonnen (Когда мы пришли, фильм уже начался). Сначала начался фильм, потом пришли мы. В русском отдельного предпрошедшего времени нет: мы говорим просто «уже начался» и полагаемся на слова вроде «уже», «до этого», «раньше». В немецком в таком рассказе обычно нужен плюсквамперфект.",
+          "Форма простая, если ты знаешь перфект: вместо настоящего времени вспомогательного глагола (habe, bin) берёшь его претерит (hatte, war), а причастие II (Partizip II) остаётся тем же и стоит в конце предложения. Ich habe gegessen превращается в ich hatte gegessen, er ist gegangen в er war gegangen. Выбор между haben и sein подчиняется тем же правилам, что и в перфекте: глаголы движения и изменения состояния (gehen, fahren, kommen, einschlafen), а также sein и bleiben берут sein, большинство остальных берут haben. В русском прошедшем вспомогательного глагола нет вообще, так что опереться здесь не на что: запоминай haben или sein вместе с глаголом.",
+          "Плюсквамперфект часто встречается с союзом nachdem (после того как): Nachdem sie gegessen hatte, rief sie ihre Schwester an. Ещё он любит слова schon, vorher и bereits (уже, до этого). Типичная ошибка: путать его с пассивом. War gegangen относится к плюсквамперфекту, а wurde gebaut уже пассив в претерите («был построен»). И следи за вспомогательным глаголом: Luka war gegangen, а не Luka hatte gegangen.",
+          "В контрастном примере (Zuerst duschte er, dann frühstückte er) два действия идут одно за другим, в том порядке, в каком о них рассказывают. Тогда плюсквамперфект не нужен: оба глагола стоят в претерите, как и по-русски («Сначала он принял душ, потом позавтракал»). Плюсквамперфект берут, только когда более раннее действие упоминается в рассказе позже или когда хотят подчеркнуть, что что-то уже закончилось."
+        ],
+        "examples": [
+          {
+            "id": "b1-plusquamperfekt-1",
+            "text": "Als wir ankamen, hatte der Film schon begonnen.",
+            "translation": "Когда мы пришли, фильм уже начался.",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "haben",
+              "hatten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-2",
+            "text": "Luka war schon nach Hause gegangen.",
+            "translation": "Лука уже ушёл домой.",
+            "focus": "war",
+            "distractors": [
+              "hatte",
+              "wurde",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-3",
+            "text": "Nachdem sie gegessen hatte, rief sie ihre Schwester an.",
+            "translation": "После того как она поела, она позвонила сестре.",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "ist",
+              "habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-4",
+            "text": "Ich hatte meinen Schlüssel vergessen.",
+            "translation": "Я забыл ключ.",
+            "focus": "vergessen",
+            "distractors": [
+              "vergaß",
+              "vergesse",
+              "vergessene"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plusquamperfekt-5",
+            "text": "Waren die Gäste schon gegangen?",
+            "translation": "Гости уже ушли?",
+            "focus": "Waren",
+            "distractors": [
+              "Hatten",
+              "Wurden",
+              "War"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-6",
+            "text": "Zuerst duschte er, dann frühstückte er.",
+            "translation": "Сначала он принял душ, потом позавтракал.",
+            "focus": "frühstückte",
+            "distractors": [
+              "gefrühstückt",
+              "frühstücken",
+              "frühstückten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "nachdem",
+          "schon"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Относительные придаточные в именительном и винительном падеже (der Mann, der/den ...)",
+      "lesson": {
+        "id": "b1-relative-nom-acc",
+        "level": "b1",
+        "title": "Относительные придаточные в именительном и винительном падеже: der Mann, der / den ...",
+        "summary": "Относительное придаточное описывает существительное, как русское придаточное с «который». Относительное местоимение (der, die, das, die) берёт род и число от существительного, а падеж от своей роли в придаточном. Глагол уходит в конец.",
+        "pattern": [
+          "Nomen + , + der/die/das/die + ... + Verb (в конце) + ,",
+          "винительный: den (м. р.), die (ж. р.), das (ср. р.), die (мн. ч.)"
+        ],
+        "body": [
+          "Относительное придаточное (Relativsatz) сообщает что-то о существительном, как в русском: человек, который там стоит; фильм, который мы смотрели. Немецкое относительное местоимение почти совпадает с определённым артиклем: der, die, das, а во множественном числе die. Это придаточное предложение, поэтому оно всегда отделяется запятыми и глагол в нём стоит в конце: Der Mann, der dort steht, ist mein Onkel. Запятые тебе знакомы по русскому, а вот глагол в конце придётся отрабатывать.",
+          "Хорошая новость: правило такое же, как у русского «который». Род и число местоимение берёт от существительного, к которому относится: der Mann → der, die Frau → die, das Hotel → das, die Leute → die. Смотри при этом на немецкий род: «отель» в русском мужского рода, а das Hotel среднего, поэтому das. Падеж же зависит только от роли местоимения в самом придаточном, как в русском «человек, который стоит» и «человек, которого я вижу». Если оно подлежащее, ставится именительный падеж (Nominativ): der Mann, der dort steht. Если оно дополнение, ставится винительный (Akkusativ): der Film, den wir gesehen haben. Как и у артикля, в винительном падеже меняется только мужской род: der → den.",
+          "Частая ошибка: перенести падеж из главного предложения. В контрастном примере Ich kenne den Lehrer, der hier unterrichtet существительное den Lehrer стоит в винительном падеже, потому что оно дополнение к kennen, а местоимение звучит der, потому что в своём предложении оно подлежащее (он преподаёт). По-русски точно так же: «Я знаю учителя, который здесь преподаёт», а не «которого». Всегда спрашивай себя: кто что делает в придаточном?",
+          "Следи и за написанием: относительное местоимение das пишется с одной s, союз dass (что) с двумя. Это примерно как разница между русскими «который» и «что»: в Ich suche ein Hotel, das nicht zu teuer ist слово das относится к Hotel. Если das можно заменить на welches (который), перед тобой относительное местоимение."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-nom-acc-1",
+            "text": "Der Mann, der dort steht, ist mein Onkel.",
+            "translation": "Мужчина, который стоит вон там, мой дядя.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-2",
+            "text": "Das ist die Frau, die ich gestern getroffen habe.",
+            "translation": "Это та женщина, которую я вчера встретил.",
+            "focus": "die ich",
+            "distractors": [
+              "der ich",
+              "den ich",
+              "das ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-3",
+            "text": "Der Film, den wir gesehen haben, war sehr spannend.",
+            "translation": "Фильм, который мы посмотрели, был очень захватывающим.",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-4",
+            "text": "Ich suche ein Hotel, das nicht zu teuer ist.",
+            "translation": "Я ищу отель, который не слишком дорогой.",
+            "focus": "das",
+            "distractors": [
+              "der",
+              "die",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-5",
+            "text": "Kennst du die Leute, die neben uns wohnen?",
+            "translation": "Ты знаешь людей, которые живут рядом с нами?",
+            "focus": "die neben",
+            "distractors": [
+              "der neben",
+              "denen neben",
+              "den neben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-6",
+            "text": "Ich kenne den Lehrer, der hier unterrichtet.",
+            "translation": "Я знаю учителя, который здесь преподаёт.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Относительные придаточные в дательном падеже и с предлогами (dem, denen, mit dem)",
+      "lesson": {
+        "id": "b1-relative-dat-prep",
+        "level": "b1",
+        "title": "Относительные придаточные в дательном падеже и с предлогами: dem, denen, mit dem",
+        "summary": "В дательном падеже относительное местоимение звучит dem, der, dem, а во множественном числе denen. Если глагол требует предлога, предлог стоит перед местоимением, как в русском: die Freundin, mit der ich fahre (подруга, с которой я еду).",
+        "pattern": [
+          "дательный: dem (м. р.), der (ж. р.), dem (ср. р.), denen (мн. ч.)",
+          "Nomen + , + Präposition + Relativpronomen + ... + Verb (в конце)"
+        ],
+        "body": [
+          "Относительное местоимение стоит в дательном падеже (Dativ), когда в придаточном оно косвенное дополнение или когда дательного требует глагол (helfen, danken, gefallen, gehören): Das ist der Kollege, dem ich oft helfe (коллега, которому я часто помогаю). Формы такие: dem для мужского и среднего рода, der для женского и denen для множественного числа. От определённого артикля заметно отличается только denen (артикль den Kindern, местоимение denen): Die Kinder, denen wir Geschenke gegeben haben, waren glücklich.",
+          "Если глагол или выражение в придаточном требует предлога (fahren mit, arbeiten bei, wohnen in), предлог ставится в самое начало придаточного, перед местоимением, точно как в русском: die Freundin, mit der ich in Urlaub fahre (подруга, с которой я еду в отпуск); die Firma, bei der mein Bruder arbeitet. Падеж местоимения определяет немецкий предлог: mit и bei всегда требуют дательного, für и ohne винительного, а in, an, auf дательного для места (wo?) и винительного для направления (wohin?). Не переноси сюда русские падежи: «с которой» в русском творительный падеж, а после mit нужен дательный (mit der); «в котором» в русском предложный, а in dem стоит в дательном.",
+          "Предлог в немецком никогда не может остаться один в конце придаточного, и опускать его тоже нельзя: die Freundin, der ich mit fahre неверно. Ещё одна частая ошибка: denen не в том падеже. Denen бывает только дательным падежом множественного числа, а винительный множественного числа звучит die.",
+          "В контрастном примере Wie heißt der Mann, den du angerufen hast? глагол anrufen требует винительного падежа (ich rufe ihn an), поэтому местоимение den, а не dem. Это ловушка именно для русских: мы говорим «звонить кому», с дательным, и рука сама пишет dem. Бывает и наоборот: danken требует дательного, хотя «благодарить кого» в русском с винительным, а begegnen тоже с дательным (der Mann, dem ich begegnet bin), хотя по-русски «встретить кого». Поэтому падеж учи вместе с каждым немецким глаголом. Зато helfen и gefallen совпадают с русскими «помогать кому» и «нравиться кому»."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-dat-prep-1",
+            "text": "Das ist der Kollege, dem ich oft helfe.",
+            "translation": "Это коллега, которому я часто помогаю.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-2",
+            "text": "Die Kinder, denen wir Geschenke gegeben haben, waren glücklich.",
+            "translation": "Дети, которым мы сделали подарки, были счастливы.",
+            "focus": "denen",
+            "distractors": [
+              "den",
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-3",
+            "text": "Die Freundin, mit der ich in Urlaub fahre, heißt Petra.",
+            "translation": "Подругу, с которой я еду в отпуск, зовут Петра.",
+            "focus": "mit der",
+            "distractors": [
+              "mit die",
+              "mit dem",
+              "mit den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-4",
+            "text": "Das ist die Firma, bei der mein Bruder arbeitet.",
+            "translation": "Это фирма, в которой работает мой брат.",
+            "focus": "bei der",
+            "distractors": [
+              "bei die",
+              "bei dem",
+              "bei denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-5",
+            "text": "Wie heißt das Restaurant, in dem wir letzte Woche gegessen haben?",
+            "translation": "Как называется ресторан, в котором мы ели на прошлой неделе?",
+            "focus": "in dem",
+            "distractors": [
+              "in das",
+              "in den",
+              "in der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-6",
+            "text": "Wie heißt der Mann, den du angerufen hast?",
+            "translation": "Как зовут того мужчину, которому ты звонил?",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der",
+              "denen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das",
+          "mit",
+          "bei",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Пассив в настоящем времени и претерите (wird gebaut, wurde gebaut)",
+      "lesson": {
+        "id": "b1-passive-present",
+        "level": "b1",
+        "title": "Пассив в настоящем времени и претерите: wird gebaut, wurde gebaut",
+        "summary": "Пассив (страдательный залог) ставит в центр само действие, а не того, кто его совершает. Он строится из werden и причастия II: Das Haus wird gebaut (настоящее время), Das Haus wurde gebaut (претерит). Исполнитель, если его называют, вводится через von + дательный падеж.",
+        "pattern": [
+          "werden (настоящее время) + ... + Partizip II: Die Schule wird gebaut.",
+          "wurde (претерит) + ... + Partizip II: Die Schule wurde gebaut.",
+          "исполнитель: von + Dativ"
+        ],
+        "body": [
+          "Пассив (Passiv, страдательный залог) нужен, когда важно, что происходит, а не кто это делает: Hier wird eine neue Schule gebaut (Здесь строится новая школа). Кто строит, неважно или неизвестно. Немецкий пассив с werden описывает процесс и состоит из формы глагола werden и причастия II (Partizip II) в конце предложения. В настоящем времени: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden + gebaut. В претерите: ich wurde, du wurdest, er wurde, wir wurden, ihr wurdet, sie wurden + gebaut. Werden стоит на втором месте, а причастие в конце, как в перфекте.",
+          "Дополнение в винительном падеже из активного предложения становится подлежащим пассивного: Man liefert das Paket → Das Paket wird geliefert. Поэтому глагол согласуется с новым подлежащим: Die Briefe werden verteilt (множественное число). Если хочешь назвать исполнителя, бери von + дательный падеж: Der Dieb wurde von der Polizei gefasst. По-русски здесь стоит творительный падеж без предлога (пойман полицией), поэтому не ищи для него предлог вроде mit: тот, кто совершает действие, вводится через von. Называют исполнителя, впрочем, редко. Часто немецкий пассив естественнее перевести неопределённо-личным предложением: In Deutschland wird viel Brot gegessen (В Германии едят много хлеба).",
+          "Русский строит пассив двумя способами, и оба помогают понять немецкий. Процесс выражается глаголом на -ся: «школа строится». Результат выражается краткой формой причастия: «школа построена». Русское «построен» внешне похоже на ist gebaut, поэтому русские часто говорят Das Haus ist gebaut (или war gebaut), имея в виду само действие. Но ist gebaut описывает состояние после действия (дом готов), а сам процесс передаёт wird gebaut. Запомни: «дом строится» значит wird gebaut; «дом был построен в 1990 году» (само событие) значит wurde gebaut; ist gebaut говорит только о готовом результате. И ещё: werden здесь не образует будущее время, как русское «буду»: wird gebaut значит «строится», а не «будет построен». Haben в пассиве не употребляется.",
+          "Контрастный пример Der Arzt untersucht den Patienten стоит в активе (действительном залоге): подлежащим служит исполнитель der Arzt, глагол стоит в обычном настоящем времени, а пациент оказывается дополнением в винительном падеже. В пассиве та же ситуация звучала бы так: Der Patient wird untersucht. Когда исполнитель известен и важен, актив по-немецки естественнее."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-present-1",
+            "text": "Hier wird eine neue Schule gebaut.",
+            "translation": "Здесь строится новая школа.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wurden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-2",
+            "text": "Das Paket wurde gestern geliefert.",
+            "translation": "Посылку доставили вчера.",
+            "focus": "wurde",
+            "distractors": [
+              "wird",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-3",
+            "text": "Die Briefe werden jeden Morgen verteilt.",
+            "translation": "Письма разносят каждое утро.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "wurde",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-4",
+            "text": "Der Dieb wurde von der Polizei gefasst.",
+            "translation": "Вор был пойман полицией.",
+            "focus": "von",
+            "distractors": [
+              "mit",
+              "bei",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-5",
+            "text": "Wann wurde das Rathaus gebaut?",
+            "translation": "Когда была построена ратуша?",
+            "focus": "wurde",
+            "distractors": [
+              "hat",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-6",
+            "text": "In Deutschland wird viel Brot gegessen.",
+            "translation": "В Германии едят много хлеба.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "ist",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-7",
+            "text": "Der Arzt untersucht den Patienten.",
+            "translation": "Врач осматривает пациента.",
+            "focus": "untersucht",
+            "distractors": [
+              "wird untersucht",
+              "untersuchen",
+              "untersuchst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Пассив с модальными глаголами и в перфекте (muss repariert werden, ist gebaut worden)",
+      "lesson": {
+        "id": "b1-passive-modal",
+        "level": "b1",
+        "title": "Пассив с модальными глаголами и в перфекте: muss repariert werden, ist gebaut worden",
+        "summary": "С модальным глаголом пассив строится так: модальный глагол + причастие II + werden (muss repariert werden). В перфекте пассив состоит из sein + причастие II + worden (ist gebaut worden), без ge-.",
+        "pattern": [
+          "Modalverb + ... + Partizip II + werden",
+          "sein + ... + Partizip II + worden",
+          "внимание: worden (пассив) ≠ geworden (стал)"
+        ],
+        "body": [
+          "Когда пассив соединяется с модальным глаголом (können, müssen, dürfen, sollen), модальный глагол стоит на втором месте и спрягается, то есть меняется по лицам, а в конец уходит инфинитив пассива: причастие II + werden. Das Auto muss repariert werden значит «машину нужно отремонтировать» или «машина должна быть отремонтирована». Das Problem konnte schnell gelöst werden значит «проблему удалось быстро решить». В главном предложении инфинитив werden всегда стоит последним, а причастие прямо перед ним.",
+          "Перфект пассива строится из вспомогательного глагола sein, причастия II смыслового глагола и формы worden: Die Brücke ist 1990 gebaut worden (Мост был построен в 1990 году). Worden представляет собой особое причастие от werden, которое встречается только в пассиве, без ge-. В устной речи эта конструкция обычна для прошлого, а на письме чаще берут пассив в претерите (wurde gebaut). Пассив в перфекте всегда идёт с sein, никогда с haben, потому что werden образует перфект с sein. Русское «был построен» не переводи как war gebaut: эта форма описывает состояние (мост уже стоял готовым), а само событие передают wurde gebaut или ist gebaut worden.",
+          "Чаще всего здесь путают порядок слов. По-русски мы говорим «должна быть отремонтирована», вспомогательный глагол перед причастием, а немецкий переворачивает порядок и ставит werden в конец: muss repariert werden. То же в конце перфектного предложения: gebaut worden, а не worden gebaut. Кстати, русское безличное «здесь нельзя курить» по-немецки тоже часто передаётся пассивом с модальным глаголом: Hier darf nicht geraucht werden.",
+          "В контрастном примере Meine Schwester ist Ärztin geworden глагол werden не вспомогательный, а значит «становиться, стать». Тогда в перфекте стоит полное причастие geworden, с ge-. Обрати внимание: после «стать» в русском идёт творительный падеж (стала врачом), а в немецком профессия стоит в именительном и без артикля: Ärztin. Запомни разницу: Sie ist Ärztin geworden (она стала врачом), но Das Haus ist gebaut worden (дом был построен)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-modal-1",
+            "text": "Das Auto muss repariert werden.",
+            "translation": "Машину нужно отремонтировать.",
+            "focus": "werden",
+            "distractors": [
+              "worden",
+              "wird",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-2",
+            "text": "Die Rechnung muss bis Freitag bezahlt werden.",
+            "translation": "Счёт нужно оплатить до пятницы.",
+            "focus": "bezahlt werden",
+            "distractors": [
+              "bezahlen werden",
+              "bezahlt worden",
+              "bezahlt wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-modal-3",
+            "text": "Die Brücke ist 1990 gebaut worden.",
+            "translation": "Мост был построен в 1990 году.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "werden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-4",
+            "text": "Der Brief ist schon abgeschickt worden.",
+            "translation": "Письмо уже отправлено.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-5",
+            "text": "Hier darf nicht geraucht werden.",
+            "translation": "Здесь курить нельзя.",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-6",
+            "text": "Das Problem konnte schnell gelöst werden.",
+            "translation": "Проблему удалось быстро решить.",
+            "focus": "gelöst",
+            "distractors": [
+              "lösen",
+              "gelösen",
+              "löste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-7",
+            "text": "Meine Schwester ist Ärztin geworden.",
+            "translation": "Моя сестра стала врачом.",
+            "focus": "geworden",
+            "distractors": [
+              "worden",
+              "werden",
+              "gewurden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "müssen",
+          "können",
+          "dürfen",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Инфинитив с zu (Ich habe keine Lust, ... zu ...; es ist wichtig, ... zu ...)",
+      "lesson": {
+        "id": "b1-zu-infinitive",
+        "level": "b1",
+        "title": "Инфинитив с zu: Ich habe keine Lust, ... zu ...",
+        "summary": "После многих существительных, прилагательных и глаголов (Lust haben, es ist wichtig, vergessen, versprechen) идёт инфинитив с zu в конце предложения. У отделяемых глаголов zu стоит в середине: abzuschließen.",
+        "pattern": [
+          "..., + ... + zu + Infinitiv",
+          "Ich habe keine Lust, heute zu kochen.",
+          "отделяемый глагол: ab + zu + schließen = abzuschließen"
+        ],
+        "body": [
+          "Инфинитивный оборот с zu похож на сокращённое придаточное предложение без подлежащего. По-русски в таких случаях стоит простой инфинитив: «Мне не хочется сегодня готовить», «Важно пить достаточно воды». В немецком перед инфинитивом обязательно стоит zu, и вся группа уходит в конец: Ich habe keine Lust, heute zu kochen. Es ist wichtig, genug Wasser zu trinken. Всё остальное (дополнения, время, место) стоит перед zu: genug Wasser zu trinken, хотя по-русски «пить достаточно воды».",
+          "Инфинитив с zu идёт после выражений вроде Lust haben, Zeit haben, keine Angst haben, es ist wichtig, es ist schwer, es macht Spaß и после глаголов vergessen, versuchen, versprechen, anfangen, aufhören, vorhaben, sich freuen. Запятая обязательна, если инфинитив зависит от существительного (Lust, Zeit) или его заранее объявляет es в главном предложении (es ist wichtig, es macht Spaß); после простого глагола (vergessen, versprechen) запятая допустима и рекомендуется. Здесь немецкий расходится с русским, где перед таким инфинитивом запятую не ставят («важно пить воду»). У отделяемых глаголов zu встаёт между приставкой и глаголом и пишется слитно: abschließen → abzuschließen, anrufen → anzurufen, einkaufen → einzukaufen.",
+          "Типичные ошибки: пропустить zu (Ich habe keine Lust kochen), ведь в русском перед инфинитивом никакой частицы нет; поставить глагол с личным окончанием (zu kochst); написать zu отдельно у отделяемого глагола (zu abschließen). Не путай этот оборот и с zum: zum Lernen состоит из предлога и существительного, поэтому Lernen пишется с большой буквы, это не инфинитив с zu. Русское «мне нравится учить немецкий» можно передать так: Es macht mir Spaß, Deutsch zu lernen (здесь нужно zu) или проще: Ich lerne gern Deutsch.",
+          "В контрастном примере Ich muss heute lange arbeiten стоит модальный глагол. После модальных глаголов (müssen, können, wollen, dürfen, sollen, möchten) и после werden инфинитив идёт без zu, как и в русском «я должен работать». Запомни: Ich muss heute arbeiten, но Ich habe keine Lust, heute zu arbeiten."
+        ],
+        "examples": [
+          {
+            "id": "b1-zu-infinitive-1",
+            "text": "Ich habe keine Lust, heute zu kochen.",
+            "translation": "Мне не хочется сегодня готовить.",
+            "focus": "zu kochen",
+            "distractors": [
+              "kochen",
+              "zu kochst",
+              "zu gekocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-2",
+            "text": "Es ist wichtig, genug Wasser zu trinken.",
+            "translation": "Важно пить достаточно воды.",
+            "focus": "zu trinken",
+            "distractors": [
+              "trinken",
+              "zu trinkt",
+              "zum trinken"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-3",
+            "text": "Vergiss nicht, die Tür abzuschließen.",
+            "translation": "Не забудь запереть дверь.",
+            "focus": "abzuschließen",
+            "distractors": [
+              "zu abschließen",
+              "abschließen",
+              "abzuschließt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-4",
+            "text": "Marko hat versprochen, morgen pünktlich zu kommen.",
+            "translation": "Марко обещал завтра прийти вовремя.",
+            "focus": "zu kommen",
+            "distractors": [
+              "kommen",
+              "zu kommt",
+              "gekommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-5",
+            "text": "Hast du Zeit, mir beim Umzug zu helfen?",
+            "translation": "У тебя есть время помочь мне с переездом?",
+            "focus": "zu helfen",
+            "distractors": [
+              "helfen",
+              "zu hilfst",
+              "zu geholfen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-6",
+            "text": "Es macht mir Spaß, Deutsch zu lernen.",
+            "translation": "Мне нравится учить немецкий.",
+            "focus": "zu lernen",
+            "distractors": [
+              "lernen",
+              "zu lerne",
+              "zum lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-7",
+            "text": "Ich muss heute lange arbeiten.",
+            "translation": "Сегодня мне придётся работать допоздна.",
+            "focus": "arbeiten",
+            "distractors": [
+              "zu arbeiten",
+              "arbeite",
+              "gearbeitet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "zu",
+          "Lust",
+          "wichtig",
+          "vergessen",
+          "versprechen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Цель: um ... zu и damit",
+      "lesson": {
+        "id": "b1-um-zu-damit",
+        "level": "b1",
+        "title": "Цель: um ... zu и damit",
+        "summary": "Чтобы сказать, зачем кто-то что-то делает (русское «чтобы»), бери um ... zu + инфинитив, если подлежащее в обеих частях одно и то же, и damit + придаточное, если подлежащие разные.",
+        "pattern": [
+          "..., um + ... + zu + Infinitiv",
+          "..., damit + Subjekt + ... + Verb (в конце)"
+        ],
+        "body": [
+          "Когда говоришь, зачем или для чего кто-то что-то делает, в немецком есть два способа. Если подлежащее главного предложения и есть тот, кто достигнет цели, бери um ... zu с инфинитивом: Ich lerne Deutsch, um in Deutschland zu arbeiten (учу я, и работать буду тоже я). Um стоит в начале группы, zu и инфинитив в конце, а всё остальное между ними. У отделяемых глаголов zu стоит в середине: um früh aufzustehen.",
+          "Если подлежащие разные, нужен союз damit и полное придаточное с глаголом в конце: Ich spare Geld, damit meine Kinder studieren können (коплю я, а учиться будут дети). Русскому это различие знакомо: «чтобы работать» с инфинитивом при одном подлежащем, но «чтобы дети могли учиться» с формой прошедшего времени при разных. Ровно там же проходит граница между um ... zu и damit. При одинаковом подлежащем damit тоже возможен (Ich lerne, damit ich die Prüfung bestehe), но um ... zu тогда короче и естественнее.",
+          "Типичная ошибка: перевести русское «для того чтобы» через für (für in Deutschland zu arbeiten) или вовсе пропустить um (Ich lerne Deutsch, in Deutschland zu arbeiten). Für стоит только перед существительным или местоимением, никогда перед инфинитивом. Учти также, что damit как союз (чтобы) отправляет глагол в конец, а damit как наречие (этим, с этим) не отправляет: Damit bin ich zufrieden (Этим я доволен).",
+          "В контрастном примере Ich brauche das Geld für eine neue Wohnung цель выражена существительным, а не глаголом. Тогда придаточное не нужно, достаточно предлога für + винительный падеж, как в русском «на» или «для» + существительное. Сравни: für eine neue Wohnung (на новую квартиру), но um eine neue Wohnung zu kaufen (чтобы купить новую квартиру)."
+        ],
+        "examples": [
+          {
+            "id": "b1-um-zu-damit-1",
+            "text": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+            "translation": "Я учу немецкий, чтобы работать в Германии.",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-2",
+            "text": "Ich spare Geld, damit meine Kinder studieren können.",
+            "translation": "Я коплю деньги, чтобы мои дети могли учиться в университете.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-3",
+            "text": "Luka steht früh auf, um den Bus nicht zu verpassen.",
+            "translation": "Лука встаёт рано, чтобы не опоздать на автобус.",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "dass",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-um-zu-damit-4",
+            "text": "Mach das Fenster auf, damit frische Luft hereinkommt.",
+            "translation": "Открой окно, чтобы в комнату шёл свежий воздух.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "dafür",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-5",
+            "text": "Wir fahren nach Split, um Freunde zu besuchen.",
+            "translation": "Мы едем в Сплит, чтобы навестить друзей.",
+            "focus": "zu besuchen",
+            "distractors": [
+              "besuchen",
+              "zu besuchten",
+              "besuchen zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-6",
+            "text": "Ich erkläre es dir noch einmal, damit du es verstehst.",
+            "translation": "Я объясню тебе это ещё раз, чтобы ты понял.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "zu",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-7",
+            "text": "Ich brauche das Geld für eine neue Wohnung.",
+            "translation": "Мне нужны деньги на новую квартиру.",
+            "focus": "für",
+            "distractors": [
+              "um",
+              "damit",
+              "zu"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "um",
+          "zu",
+          "damit",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "obwohl (уступка) в сравнении с trotzdem",
+      "lesson": {
+        "id": "b1-obwohl",
+        "level": "b1",
+        "title": "obwohl (хотя) и trotzdem (всё равно, тем не менее)",
+        "summary": "Союз obwohl (хотя) вводит придаточное предложение с глаголом в конце. Наречие trotzdem (всё равно, тем не менее) относится к главному предложению, и если оно стоит на первом месте, глагол идёт сразу за ним.",
+        "pattern": [
+          "..., obwohl + Subjekt + ... + Verb (в конце)",
+          "Obwohl ..., Verb + Subjekt + ...",
+          "..., trotzdem + Verb + Subjekt + ..."
+        ],
+        "body": [
+          "Obwohl выражает что-то неожиданное, как русское «хотя» или «несмотря на то что»: Er kommt zur Arbeit, obwohl er krank ist. Obwohl относится к подчинительным союзам, поэтому глагол уходит в конец, как после weil и dass. Если придаточное с obwohl стоит первым, оно занимает первое место всего предложения, и главное предложение начинается с глагола: Obwohl Ivana wenig Zeit hat, hilft sie uns. По-русски после придаточного порядок обычный («она нам помогает»), поэтому русские часто пишут sie hilft, но в немецком это ошибка: глагол должен остаться на втором месте.",
+          "Trotzdem значит «всё равно», «тем не менее», «несмотря на это». Это не союз, а наречие, и оно относится к главному предложению, где говорится о неожиданном результате. Когда trotzdem стоит на первом месте, глагол идёт сразу за ним, а подлежащее после глагола: Es regnet. Trotzdem gehen wir spazieren. Trotzdem может стоять и внутри предложения: Wir gehen trotzdem spazieren.",
+          "Контрастные примеры показывают trotzdem. Одну и ту же мысль можно выразить двумя способами: Obwohl es regnet, gehen wir spazieren значит то же, что Es regnet, trotzdem gehen wir spazieren. Разница грамматическая: obwohl стоит в предложении с препятствием (тем, что должно было помешать) и отправляет глагол в конец, а trotzdem стоит в предложении с неожиданным итогом и на первом месте требует инверсии, то есть обратного порядка слов (trotzdem lerne ich). Частые ошибки: obwohl с инверсией (obwohl ist er krank) или trotzdem с глаголом в конце. И не переноси русское «хотя ..., но ...»: после придаточного с obwohl слово aber в главное предложение не ставят.",
+          "Будь внимателен и с похожими союзами: weil и denn называют причину, а не противопоставление, а aber соединяет два главных предложения и не меняет порядок слов (Es regnet, aber wir gehen spazieren)."
+        ],
+        "examples": [
+          {
+            "id": "b1-obwohl-1",
+            "text": "Obwohl es regnet, gehen wir spazieren.",
+            "translation": "Хотя идёт дождь, мы идём гулять.",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotzdem",
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-2",
+            "text": "Er kommt zur Arbeit, obwohl er krank ist.",
+            "translation": "Он выходит на работу, хотя и болен.",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-3",
+            "text": "Obwohl Ivana wenig Zeit hat, hilft sie uns.",
+            "translation": "Хотя у Иваны мало времени, она нам помогает.",
+            "focus": "hilft sie",
+            "distractors": [
+              "sie hilft",
+              "hilft",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-obwohl-4",
+            "text": "Wir haben das Spiel verloren, obwohl wir gut gespielt haben.",
+            "translation": "Мы проиграли матч, хотя играли хорошо.",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-5",
+            "text": "Es regnet. Trotzdem gehen wir spazieren.",
+            "translation": "Идёт дождь. Мы всё равно идём гулять.",
+            "focus": "Trotzdem",
+            "distractors": [
+              "Obwohl",
+              "Weil",
+              "Denn"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-6",
+            "text": "Ich bin müde, trotzdem lerne ich weiter.",
+            "translation": "Я устал, но всё равно продолжаю учиться.",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "lernen ich",
+              "lerne"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "obwohl",
+          "trotzdem"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "als и wenn в прошлом (один раз или много раз)",
+      "lesson": {
+        "id": "b1-als-wenn-past",
+        "level": "b1",
+        "title": "als и wenn в прошлом: один раз или много раз",
+        "summary": "По-русски о прошлом говорят просто «когда», а в немецком нужно выбрать: als для одного события или одного периода в прошлом, wenn (immer wenn) для того, что в прошлом повторялось. Оба союза отправляют глагол в конец.",
+        "pattern": [
+          "Als + ... + Verb, Verb + Subjekt ... (один раз)",
+          "(Immer) wenn + ... + Verb, Verb + Subjekt ... (много раз)"
+        ],
+        "body": [
+          "Русское «когда» переводится на немецкий по-разному, и выбор зависит от времени и от того, сколько раз что-то происходило. Для одного события в прошлом или одного периода, который не повторяется, бери als: Als Petra gestern in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. Детство или год, когда тебе было десять, тоже один период, поэтому als: Als wir Kinder waren, spielten wir oft im Park.",
+          "Если действие в прошлом повторялось (каждый раз, всякий раз когда), бери wenn, часто с immer или jedes Mal: Immer wenn wir Oma besuchten, backte sie einen Kuchen. Er war immer nervös, wenn er eine Prüfung hatte. Подсказкой иногда служит русский вид: повторение обычно передаётся несовершенным видом («когда мы навещали бабушку»). Но вид не надёжен: в «когда мы были детьми» тоже несовершенный вид, а речь об одном периоде, значит als. О настоящем и будущем всегда говорят с wenn, один раз что-то происходит или много (это ты знаешь из урока о wenn). Als и wenn относятся к подчинительным союзам: глагол уходит в конец, а если придаточное стоит первым, главное предложение начинается с глагола.",
+          "Типичная ошибка: wenn для одного события в прошлом (Wenn ich in Berlin ankam), потому что по-русски в обоих случаях «когда». Спрашивай себя: это было один раз или много раз? Один раз значит als, много раз значит wenn.",
+          "В контрастном примере Weißt du, wann der Zug ankommt? стоит wann. Wann служит вопросительным словом (когда? в какое время?) и употребляется в прямых и косвенных вопросах, но никогда не бывает союзом времени. Русское «когда» покрывает все три значения, а немецкий их строго разделяет: wann спрашивает, als и wenn связывают."
+        ],
+        "examples": [
+          {
+            "id": "b1-als-wenn-past-1",
+            "text": "Als ich zehn Jahre alt war, zogen wir nach Zagreb.",
+            "translation": "Когда мне было десять лет, мы переехали в Загреб.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-2",
+            "text": "Immer wenn wir Oma besuchten, backte sie einen Kuchen.",
+            "translation": "Всякий раз, когда мы навещали бабушку, она пекла пирог.",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-3",
+            "text": "Als Petra gestern in Berlin ankam, regnete es.",
+            "translation": "Когда Петра вчера приехала в Берлин, шёл дождь.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-4",
+            "text": "Er war immer nervös, wenn er eine Prüfung hatte.",
+            "translation": "Он всегда нервничал, когда у него был экзамен.",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-5",
+            "text": "Als wir Kinder waren, spielten wir oft im Park.",
+            "translation": "Когда мы были детьми, мы часто играли в парке.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-6",
+            "text": "Weißt du, wann der Zug ankommt?",
+            "translation": "Ты знаешь, когда прибывает поезд?",
+            "focus": "wann",
+            "distractors": [
+              "wenn",
+              "als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "wenn",
+          "wann",
+          "immer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Придаточные времени: bevor, nachdem, während, seit(dem), bis",
+      "lesson": {
+        "id": "b1-bevor-nachdem",
+        "level": "b1",
+        "title": "Придаточные времени: bevor, nachdem, während, seit(dem), bis",
+        "summary": "Союзы bevor (перед тем как), nachdem (после того как), während (пока), seit или seitdem (с тех пор как) и bis (пока не) вводят придаточные с глаголом в конце. После nachdem идёт более раннее время: перфект или плюсквамперфект.",
+        "pattern": [
+          "bevor / nachdem / während / seit(dem) / bis + ... + Verb (в конце)",
+          "Nachdem + ... + Partizip II + hatte/war, Verb + Subjekt ...",
+          "nachdem: настоящее время → перфект, претерит → плюсквамперфект"
+        ],
+        "body": [
+          "Эти союзы помещают одно действие во времени относительно другого. Bevor значит «перед тем как, прежде чем»: Bevor ich frühstücke, gehe ich joggen. Nachdem значит «после того как»: Nachdem wir gegessen hatten, gingen wir spazieren. Während значит «пока, в то время как», для двух одновременных действий: Während Ana kocht, deckt Jonas den Tisch. Seit или seitdem значит «с тех пор как»: Seit Lena in Wien wohnt, ist sie viel glücklicher. Bis значит «пока не, до тех пор пока»: Warte hier, bis ich zurückkomme. Все они относятся к подчинительным союзам: глагол уходит в конец, а если придаточное стоит первым, главное начинается с глагола (deckt Jonas, а не Jonas deckt).",
+          "С nachdem следи за временем. Действие с nachdem более раннее, поэтому оно отодвигается на шаг дальше в прошлое: если главное предложение в настоящем времени, придаточное с nachdem стоит в перфекте (Nachdem ich gegessen habe, gehe ich); если главное в претерите или перфекте, придаточное стоит в плюсквамперфекте (Nachdem wir gegessen hatten, gingen wir). По-русски мы спокойно говорим «после того как мы поели, мы пошли» с одним и тем же прошедшим временем, а немецкий так не делает. С seit всё как в русском: если ситуация продолжается, стоит настоящее время: Seit Lena in Wien wohnt (с тех пор как Лена живёт в Вене).",
+          "Типичная ошибка: путать союзы и предлоги. В контрастном примере Vor dem Frühstück gehe ich joggen стоит предлог vor с дательным падежом и существительным, а не придаточное. Bevor служит союзом, и за ним идёт предложение с глаголом; vor служит предлогом, и за ним идёт существительное, как в русском «перед тем как позавтракать» и «перед завтраком». То же с nachdem и nach (nach dem Essen, после еды), а также с während как союзом и как предлогом с родительным падежом (während des Films, во время фильма). И ещё одна русская ловушка: мы говорим «пока я не вернусь», с отрицанием, а bis отрицания не требует: Warte hier, bis ich zurückkomme, без nicht.",
+          "Запомни также: после nachdem никогда не ставят то же время, что в главном предложении, а после bevor глагол обычно стоит в том же времени, что и в главном."
+        ],
+        "examples": [
+          {
+            "id": "b1-bevor-nachdem-1",
+            "text": "Bevor ich frühstücke, gehe ich joggen.",
+            "translation": "Прежде чем позавтракать, я иду на пробежку.",
+            "focus": "Bevor",
+            "distractors": [
+              "Vor",
+              "Nach",
+              "Nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-2",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "После того как мы поели, мы пошли гулять.",
+            "focus": "hatten",
+            "distractors": [
+              "haben",
+              "waren",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-3",
+            "text": "Während Ana kocht, deckt Jonas den Tisch.",
+            "translation": "Пока Ана готовит, Йонас накрывает на стол.",
+            "focus": "deckt Jonas",
+            "distractors": [
+              "Jonas deckt",
+              "deckt",
+              "Jonas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-4",
+            "text": "Seit Lena in Wien wohnt, ist sie viel glücklicher.",
+            "translation": "С тех пор как Лена живёт в Вене, она гораздо счастливее.",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Bis",
+              "Nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-bevor-nachdem-5",
+            "text": "Warte hier, bis ich zurückkomme.",
+            "translation": "Подожди здесь, пока я не вернусь.",
+            "focus": "bis",
+            "distractors": [
+              "seit",
+              "vor",
+              "um"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-6",
+            "text": "Vor dem Frühstück gehe ich joggen.",
+            "translation": "Перед завтраком я иду на пробежку.",
+            "focus": "Vor",
+            "distractors": [
+              "Bevor",
+              "Vorher",
+              "Nachdem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bevor",
+          "nachdem",
+          "während",
+          "seit",
+          "seitdem",
+          "bis",
+          "vor"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Парные союзы: sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+      "lesson": {
+        "id": "b1-two-part-conjunctions",
+        "level": "b1",
+        "title": "Парные союзы: sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+        "summary": "Парные союзы связывают две части предложения: sowohl ... als auch (как ..., так и), weder ... noch (ни ..., ни), entweder ... oder (или ..., или; либо ..., либо), nicht nur ... sondern auch (не только ..., но и).",
+        "pattern": [
+          "sowohl A als auch B / weder A noch B",
+          "entweder A oder B / nicht nur A, sondern auch B"
+        ],
+        "body": [
+          "Парные союзы подчёркивают связь между двумя частями, и у всех есть русские соответствия. Sowohl ... als auch значит «как ..., так и»: Ich spreche sowohl Kroatisch als auch Deutsch. Weder ... noch значит «ни ..., ни»: Er trinkt weder Kaffee noch Tee. Entweder ... oder значит «или ..., или», то есть одно из двух: Wir fahren entweder mit dem Zug oder mit dem Auto. Nicht nur ... sondern auch значит «не только ..., но и»: Sie ist nicht nur klug, sondern auch sehr nett. Перед sondern auch запятая обязательна, как и перед русским «но и».",
+          "Чаще всего эти союзы связывают члены предложения (два существительных, два прилагательных) и тогда порядок слов не меняют. Если entweder связывает два целых предложения, оно может стоять вне предложения (Entweder du hilfst mir, oder ich mache es allein) или на первом месте, и тогда глагол идёт сразу за ним (Entweder hilfst du mir, oder ...). Oder всегда стоит вне предложения и порядок слов не меняет.",
+          "Главная ловушка для русских: weder ... noch уже содержит отрицание, поэтому nicht или kein к нему не добавляют. По-русски мы говорим «он не пьёт ни кофе, ни чая», с двойным отрицанием, а по-немецки Er trinkt weder Kaffee noch Tee, без nicht. Вторая ошибка: перевести «но и» после «не только» через aber auch. После nicht nur нужно sondern auch, потому что после отрицания «но» в немецком передаёт именно sondern. И следи за второй частью sowohl: «как ..., так и» звучит sowohl ... als auch, а не sowohl ... und.",
+          "Контрастный пример Ich komme nicht heute, sondern morgen показывает одно sondern. Nicht ... sondern исправляет: не сегодня, а завтра, верно только одно. Здесь sondern соответствует русскому «а» в таком исправлении. Nicht nur ... sondern auch добавляет: верно и то, и другое. Поэтому sondern auch в контрастном примере не имело бы смысла."
+        ],
+        "examples": [
+          {
+            "id": "b1-two-part-conjunctions-1",
+            "text": "Ich spreche sowohl Kroatisch als auch Deutsch.",
+            "translation": "Я говорю как по-хорватски, так и по-немецки.",
+            "focus": "als auch",
+            "distractors": [
+              "und auch",
+              "noch",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-2",
+            "text": "Er trinkt weder Kaffee noch Tee.",
+            "translation": "Он не пьёт ни кофе, ни чая.",
+            "focus": "noch",
+            "distractors": [
+              "oder",
+              "und",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-3",
+            "text": "Wir fahren entweder mit dem Zug oder mit dem Auto.",
+            "translation": "Мы поедем либо на поезде, либо на машине.",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "als auch",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-4",
+            "text": "Sie ist nicht nur klug, sondern auch sehr nett.",
+            "translation": "Она не только умная, но и очень милая.",
+            "focus": "sondern auch",
+            "distractors": [
+              "aber auch",
+              "als auch",
+              "oder auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-5",
+            "text": "Entweder du hilfst mir, oder ich mache es allein.",
+            "translation": "Либо ты мне поможешь, либо я сделаю это сам.",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "sondern",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-two-part-conjunctions-6",
+            "text": "Ich komme nicht heute, sondern morgen.",
+            "translation": "Я приду не сегодня, а завтра.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "sondern auch",
+              "oder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sowohl",
+          "als",
+          "weder",
+          "noch",
+          "entweder",
+          "oder",
+          "sondern",
+          "auch"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Родительный падеж (des Mannes, der Frau) и wegen, trotz, während",
+      "lesson": {
+        "id": "b1-genitive",
+        "level": "b1",
+        "title": "Родительный падеж: des Mannes, der Frau; wegen, trotz, während",
+        "summary": "Родительный падеж (Genitiv) показывает принадлежность (das Auto meines Vaters) и стоит после предлогов wegen, trotz и während. Мужской и средний род: des / eines + существительное на -s или -es; женский род и множественное число: der.",
+        "pattern": [
+          "м. р./ср. р.: des / eines / meines + Nomen-(e)s",
+          "ж. р./мн. ч.: der / meiner + Nomen (в ж. р. также einer)",
+          "wegen / trotz / während + Genitiv"
+        ],
+        "body": [
+          "Родительный падеж (Genitiv) отвечает на вопрос wessen? (чей?) и показывает, кому что принадлежит. Здесь русскоговорящим легко: как и в русском, родительный обычно стоит после существительного, которое он определяет: das Auto meines Vaters (машина моего отца), die Farbe der Tür (цвет двери), das Ende des Tages (конец дня). Только имена ставятся впереди, с -s и обычно без апострофа: Annas Auto (машина Анны); имя на -s, -x или -z получает только апостроф: Hans' Auto. В разговорной речи родительный принадлежности часто заменяют конструкцией von + дательный падеж, но на письме нормой остаётся родительный.",
+          "Формы: в мужском и среднем роде артикль des (eines, meines, keines), а существительное получает -s или -es. В отличие от русского, где падеж видно прежде всего по окончанию слова, в немецком главную работу делает артикль, а у существительного меняется самое большее окончание -(e)s. Односложные существительные и существительные на -s, -ß, -z обычно получают -es (des Mannes, des Tages, des Hauses), более длинные получают -s (des Vaters, des Lehrers). Существительные, которые склоняются как der Kollege или der Student (n-склонение), получают -n или -en: des Kollegen, des Studenten. В женском роде и во множественном числе артикль der (meiner; в женском роде также einer), а существительное не меняется: der Frau, der Pause, der Kinder. Осторожно: der в родительном падеже женского рода выглядит точно так же, как der в именительном падеже мужского рода.",
+          "Предлоги wegen (из-за), trotz (несмотря на) и während (во время) требуют родительного падежа: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. С wegen и während всё как в русском: «из-за дождя» и «во время перерыва» тоже родительный падеж. А вот после «несмотря на» в русском идёт винительный (несмотря на холод), в немецком же trotz требует родительного. В разговоре ты услышишь и wegen dem Regen, но на письме и на экзамене бери родительный. Обрати внимание на разницу: trotz служит предлогом, и за ним идёт существительное, а obwohl служит союзом, и за ним идёт предложение, как «несмотря на холод» и «хотя было холодно».",
+          "В контрастном примере Das ist das Fahrrad von meinem Bruder принадлежность выражена через von и дательный падеж, как чаще всего и говорят в повседневном немецком. Обе формы правильные, но смешивать их нельзя: von meinem Bruder или meines Bruders, но никогда von meines Bruders."
+        ],
+        "examples": [
+          {
+            "id": "b1-genitive-1",
+            "text": "Das ist das Auto meines Vaters.",
+            "translation": "Это машина моего отца.",
+            "focus": "meines Vaters",
+            "distractors": [
+              "meinem Vater",
+              "meines Vater",
+              "meiner Vaters"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-genitive-2",
+            "text": "Die Farbe der Tür gefällt mir nicht.",
+            "translation": "Мне не нравится цвет двери.",
+            "focus": "der Tür",
+            "distractors": [
+              "die Tür",
+              "des Türs",
+              "dem Tür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-3",
+            "text": "Wegen des Regens bleiben wir zu Hause.",
+            "translation": "Из-за дождя мы остаёмся дома.",
+            "focus": "des Regens",
+            "distractors": [
+              "der Regen",
+              "des Regen",
+              "dem Regens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-4",
+            "text": "Trotz der Kälte gingen die Kinder schwimmen.",
+            "translation": "Несмотря на холод, дети пошли купаться.",
+            "focus": "Trotz",
+            "distractors": [
+              "Obwohl",
+              "Trotzdem",
+              "Weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-5",
+            "text": "Während der Pause trinke ich einen Kaffee.",
+            "translation": "Во время перерыва я пью кофе.",
+            "focus": "der Pause",
+            "distractors": [
+              "die Pause",
+              "des Pause",
+              "dem Pause"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-6",
+            "text": "Am Ende des Tages war Ivana sehr müde.",
+            "translation": "К концу дня Ивана очень устала.",
+            "focus": "des Tages",
+            "distractors": [
+              "der Tag",
+              "dem Tag",
+              "des Tag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-7",
+            "text": "Das ist das Fahrrad von meinem Bruder.",
+            "translation": "Это велосипед моего брата.",
+            "focus": "von meinem Bruder",
+            "distractors": [
+              "von meines Bruders",
+              "von mein Bruder",
+              "von meinen Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "der",
+          "wegen",
+          "trotz",
+          "während",
+          "von"
+        ]
+      }
+    }
+  ]
+}

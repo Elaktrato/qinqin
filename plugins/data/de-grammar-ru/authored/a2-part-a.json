@@ -1,0 +1,1963 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Дательный падеж: dem, der, einem, den ...-n (мн. ч.)",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "Дательный падеж: dem, der, einem, den ...-n",
+        "summary": "Дательный падеж (Dativ) отвечает на вопрос wem? (кому?). Меняется артикль: в мужском и среднем роде dem/einem, в женском der/einer, во множественном числе den, а существительное во множественном числе получает -n.",
+        "pattern": [
+          "м. и ср. р.: dem / einem / meinem · ж. р.: der / einer / meiner",
+          "мн. ч.: den + существительное + -n (den Kindern, den Freunden)"
+        ],
+        "body": [
+          "Дательный падеж (Dativ) и в немецком, и в русском служит падежом косвенного дополнения: того, кому что-то дают, помогают или показывают. Вопрос к нему wem? (кому?). Дательный падеж нужен также после некоторых глаголов и предлогов, о них расскажут следующие уроки. Сама идея тебе знакома: помогаю ребёнку, показываю маме город. Разница в том, где виден падеж. В русском его показывает окончание существительного, а в немецком почти всегда артикль: das Kind и dem Kind, слово не изменилось, изменился только артикль.",
+          "Формы: в мужском и среднем роде dem и einem (der Mann становится dem Mann, das Kind становится dem Kind), в женском роде der и einer (die Frau становится der Frau). Те же окончания у kein и у притяжательных местоимений: keinem, meinem, deinem, unserem и keiner, meiner, ihrer. Во множественном числе артикль den, а существительное получает -n: die Kinder становится den Kindern, die Freunde становится den Freunden. Если форма множественного числа уже оканчивается на -n или -s, ничего не добавляется: den Frauen, den Autos.",
+          "Частая ловушка: артикль женского рода в дательном падеже der выглядит точно так же, как артикль мужского рода в именительном, поэтому легко решить, что слово мужского рода. Запомни: der Frau не мужской род, а женский в дательном падеже. К тому же род в немецком часто не совпадает с русским: трамвай мужского рода, а die Straßenbahn женского, отсюда mit der Straßenbahn. Учи каждое слово вместе с артиклем. Вторая частая ошибка: забыть -n во множественном числе (den Kinder вместо den Kindern).",
+          "В контрастном примере Ich frage den Lehrer стоит винительный падеж (Akkusativ), потому что fragen требует винительного (кого я спрашиваю?), как и русское «спрашивать». Сравни den Lehrer (винительный падеж, мужской род, единственное число) и den Gästen (дательный падеж, множественное число): оба начинаются с den, но в дательном множественного числа у существительного есть -n, а дательный мужского рода в единственном числе был бы dem."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "Я помогаю ребёнку.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "Мы едем на трамвае.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "Велосипед принадлежит одному моему другу.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "Ана показывает детям город.",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "Я разговариваю с коллегой.",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "Гостям нравится еда.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "Я спрашиваю учителя.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Глаголы с дополнением в дательном падеже (helfen, gefallen, gehören, danken, schmecken)",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "Глаголы с дательным падежом: helfen, gefallen, gehören, danken, schmecken",
+        "summary": "Некоторые глаголы требуют дополнения в дательном падеже, а не в винительном: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. Многие совпадают с русскими (помогать кому, нравиться кому), но не все.",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+        ],
+        "body": [
+          "Большинство немецких глаголов требуют дополнения в винительном падеже. Небольшая, но очень частая группа требует дательного: helfen (помогать), danken (благодарить), gratulieren (поздравлять), antworten (отвечать), gefallen (нравиться), gehören (принадлежать) и schmecken (быть вкусным, нравиться на вкус). Учи их сразу вместе с падежом: jemandem helfen, jemandem danken.",
+          "Хорошая новость: многие из них совпадают с русским. Помогать кому, отвечать кому, нравиться кому, принадлежать кому: в русском тоже дательный падеж. Но danken и gratulieren в русском идут с винительным: благодарить кого, поздравлять кого. Поэтому русскоговорящие часто говорят Ich danke dich или Ich gratuliere dich. Правильно: Ich danke dir, Ich gratuliere dir.",
+          "С gefallen и schmecken конструкция такая же, как с русским «нравиться»: то, что нравится, является подлежащим, а человек стоит в дательном падеже. Der Film gefällt mir значит «Фильм мне нравится». Глагол согласуется с фильмом (gefällt), а не с человеком. Das Essen schmeckt mir значит «Мне нравится еда» (мне вкусно). Во множественном числе: Die Schuhe gefallen mir (туфли мне нравятся). Так же устроен gehören: Die Tasche gehört mir (сумка принадлежит мне, это моя сумка).",
+          "Личные местоимения в дательном падеже: mir, dir, ihm, ihr, ihm, uns, euch, ihnen и вежливое Ihnen. В контрастном примере Ich rufe dich morgen an глагол anrufen требует винительного падежа (dich). Здесь русский снова мешает: мы говорим «звонить кому», с дательным, поэтому так и хочется сказать Ich rufe dir an. Сравни Ich helfe dir (дательный) и Ich rufe dich an (винительный). С винительным идут также besuchen, fragen и sehen (навещать, спрашивать, видеть кого)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "Я помогаю своей маме.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "Фильм мне нравится.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "Эта сумка твоя?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "Мы благодарим Вас за помощь (вежливое обращение).",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Тебе нравится суп?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "С днём рождения! (дословно: поздравляю тебя с днём рождения.)",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Я позвоню тебе завтра.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Глаголы с дательным и винительным падежом (geben, schenken, zeigen) и порядок дополнений",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "Дательный и винительный вместе: geben, schenken, zeigen и порядок дополнений",
+        "summary": "Geben, schenken, zeigen, bringen и erklären имеют два дополнения: человек в дательном падеже, вещь в винительном. Два существительных: сначала дательный, потом винительный. Местоимение в винительном стоит перед дательным.",
+        "pattern": [
+          "Ich gebe + дательный (dem Mann) + винительный (das Buch)",
+          "Ich gebe + es / ihn / sie + дательный (dir, dem Mann)"
+        ],
+        "body": [
+          "Глаголы geben (давать), schenken (дарить), zeigen (показывать), bringen (приносить), erklären (объяснять) и schicken (посылать) имеют два дополнения, как и в русском: кому (дательный падеж, человек) и что (винительный падеж, вещь). Ich schenke meiner Schwester ein Buch значит «Я дарю сестре книгу». Вопрос к человеку wem? (кому?), к вещи was? (что?).",
+          "В русском порядок слов свободный: «дарю сестре книгу» и «книгу дарю сестре» одинаково возможны. В немецком у порядка дополнений есть правила. Если оба дополнения существительные, обычно сначала идёт дательный, потом винительный: Ich gebe dem Kind den Ball. Если одно из них местоимение, местоимение стоит перед существительным: Kannst du mir das Foto zeigen? Если оба местоимения, винительный стоит перед дательным: Ich gebe es dir, Ich zeige ihn dir.",
+          "В контрастном примере Ich gebe es meinem Bruder вещь выражена местоимением es (винительный падеж), поэтому оно стоит перед дательным meinem Bruder. Сравни Ich gebe meinem Bruder das Geld (два существительных, сначала дательный) и Ich gebe es meinem Bruder (сначала местоимение в винительном). Типичная ошибка: ставить местоимение после дательного, как с двумя существительными. Ich gebe meinem Bruder es неправильно."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "Я дарю сестре книгу.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "Я отдаю это брату.",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "Можешь показать мне фото?",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "Кому ты даришь цветы?",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "Петра показывает гостям свою квартиру.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "Официант приносит нам счёт.",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Предлоги с винительным падежом (für, ohne, durch, gegen, um)",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "Предлоги с винительным падежом: für, ohne, durch, gegen, um",
+        "summary": "После für (для), ohne (без), durch (через, сквозь), gegen (против; в, при столкновении) и um (вокруг; в, о времени) всегда стоит винительный падеж: für meinen Vater, ohne den Hund.",
+        "pattern": [
+          "für / ohne / durch / gegen / um + винительный падеж",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "Пять частых предлогов всегда требуют винительного падежа: für (для), ohne (без), durch (через, сквозь), gegen (против; в, когда что-то во что-то врезается) и um (вокруг; um acht Uhr, в восемь часов). Их легко запомнить группой, например по придуманному слову FUDGO: für, um, durch, gegen, ohne.",
+          "Не переноси сюда русские падежи. В русском «для», «без», «против» и «вокруг» требуют родительного падежа (для отца, без собаки), а в немецком после этих предлогов всегда винительный. Только «через» и в русском идёт с винительным (через туннель). В винительном падеже заметно меняется только мужской род: der Vater становится den Vater, ein Freund становится einen Freund, mein Bruder становится meinen Bruder. Женский и средний род и множественное число совпадают с именительным падежом: für die Mutter, für das Kind, für die Kinder. Поэтому окончание чаще всего забывают именно в мужском роде: für mein Vater неправильно, für meinen Vater правильно.",
+          "Несколько слов о значении. Ohne часто употребляется без артикля: Kaffee ohne Zucker (кофе без сахара). Um значит также «вокруг» в пространстве: Die Kinder laufen um das Haus. Gegen значит «против», но также «в», когда во что-то врезаются: gegen einen Baum fahren (врезаться в дерево).",
+          "В контрастном примере стоит mit, предлог с дательным падежом: mit ihrem Bruder. Сравни противоположности mit и ohne: mit meinem Freund (дательный), ohne meinen Freund (винительный). Значения у них противоположные и падежи разные, так что учи их по отдельности."
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "Подарок для моего отца.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "Мы идём гулять без собаки.",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "Мы едем через туннель.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "Автобус врезался в дерево.",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "Дети бегают вокруг дома.",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "Ана идёт в кино со своим братом.",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Предлоги с дательным падежом (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "Предлоги с дательным падежом: mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "После aus, bei, mit, nach, seit, von, zu и gegenüber всегда стоит дательный падеж, даже если есть движение: zum Arzt, aus der Schweiz, mit dem Bus.",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + дательный падеж",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "Восемь частых предлогов всегда требуют дательного падежа: aus (из), bei (у кого-то, возле), mit (с; на, о транспорте), nach (после; в, перед названиями городов и большинства стран), seit (с, уже: о том, что длится до сих пор), von (от, из), zu (к) и gegenüber (напротив). Дательный падеж остаётся и при движении: Ich gehe zum Arzt (я иду к врачу), Ich komme aus der Schweiz. Не переходи на винительный только потому, что кто-то куда-то идёт. Русские падежи здесь не помогут: в русском «из», «у», «от» и «после» требуют родительного падежа, «с» в значении «вместе с» требует творительного (с братом), и только «к», как и zu, требует дательного (к врачу). В немецком после всех восьми предлогов один падеж: дательный.",
+          "Некоторые предлоги сливаются с артиклем: zu dem становится zum, zu der становится zur, bei dem становится beim, von dem становится vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Gegenüber может стоять и после существительного, а с местоимением стоит всегда после него: mir gegenüber.",
+          "Seit говорит о том, что началось в прошлом и продолжается сейчас, и после него стоит настоящее время: Seit einem Jahr lerne ich Deutsch. Здесь немецкий устроен как русский: «Я учу немецкий уже год», тоже в настоящем времени. Ich habe seit einem Jahr Deutsch gelernt здесь неправильно: если действие ещё продолжается, с seit нужно настоящее время.",
+          "Больше всего ошибок в формах после mit: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. Обрати внимание: русское «на автобусе, на трамвае» по-немецки mit dem Bus, mit der Straßenbahn. В контрастном примере стоит ohne, предлог с винительным падежом: ohne meinen Freund. Сравни mit meinem Freund (дательный) и ohne meinen Freund (винительный)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "Марко из Швейцарии.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "Я живу у своих родителей.",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "После занятий мы идём домой.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "Я учу немецкий уже год.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Сегодня я иду к врачу.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "Аптека находится напротив вокзала.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "Я приду без своего парня.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Предлоги двойного управления: wo? + дательный, wohin? + винительный (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "Предлоги двойного управления: wo? и wohin?",
+        "summary": "Девять предлогов (in, an, auf, unter, über, vor, hinter, neben, zwischen) требуют дательного падежа на вопрос wo? (где?) и винительного на вопрос wohin? (куда?). Почти как русские «в» и «на»: в саду, но в сад.",
+        "pattern": [
+          "wo? → предлог + дательный падеж: auf dem Tisch, im Garten",
+          "wohin? → предлог + винительный падеж: auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "Предлоги in, an, auf, unter, über, vor, hinter, neben и zwischen называются предлогами двойного управления (Wechselpräpositionen). Когда что-то находится в каком-то месте и ты спрашиваешь wo? (где?), они требуют дательного падежа: Das Buch liegt auf dem Tisch. Когда что-то движется к месту и ты спрашиваешь wohin? (куда?), они требуют винительного: Ich lege das Buch auf den Tisch.",
+          "Русский устроен очень похоже: на вопрос «где?» говорят на столе, в саду (предложный падеж), на вопрос «куда?» на стол, в сад (винительный). Так же с «под»: под столом (где?) и под стол (куда?). Немецкий делает это различие падежом у всех девяти предлогов: unter dem Tisch (где?), unter den Tisch (куда?). Осторожно с предлогами, у которых в русском нет такой пары: над, перед, между, рядом с всегда требуют творительного падежа (лампа висит над столом, вешаю лампу над столом). По-немецки и у них на вопрос wohin? нужен винительный: über den Tisch, neben das Fenster. Только на вопрос wo? вместо русского предложного или творительного падежа всегда стоит дательный. Так что спрашивай себя, как по-русски: где или куда?",
+          "Некоторые формы сливаются с артиклем: in dem становится im, in das становится ins, an dem становится am, an das становится ans. Поэтому Wir gehen ins Kino (куда?), но Wir sind im Kino (где?).",
+          "В контрастном примере Wir fahren morgen zur Oma стоит предлог zu, который всегда требует дательного падежа, хотя здесь есть движение (куда?). Правило wo/wohin действует только для девяти предлогов этого урока. Zu, nach и aus всегда идут с дательным, а für, durch и um всегда с винительным, какой бы ни был вопрос."
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "Книга лежит на столе.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "Я кладу книгу на стол.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "Сегодня вечером мы идём в кино.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "Дети играют в саду.",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "Повесишь картину на стену?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "Кошка спит под кроватью.",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "Завтра мы едем к бабушке.",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Глаголы положения: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "Глаголы положения: stellen и stehen, legen и liegen, setzen и sitzen, hängen",
+        "summary": "Эти пары глаголов различают действие (stellen, legen, setzen + винительный падеж, wohin?) и состояние (stehen, liegen, sitzen + дательный падеж, wo?). Hängen служит и для того, и для другого.",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + винительный падеж",
+          "stehen / liegen / sitzen / hängen + wo? + дательный падеж"
+        ],
+        "body": [
+          "Немецкий говорит, в каком положении что-то находится: стоя (stehen), лёжа (liegen), сидя (sitzen) или вися (hängen). Для тебя это не новость: и в русском бутылка в холодильнике стоит, телефон на столе лежит, картина на стене висит. По-немецки так же: die Flasche steht, das Handy liegt, das Bild hängt.",
+          "У каждого положения два глагола, как и в русском: ставить и стоять, класть и лежать, сажать и сидеть, вешать и висеть. Глагол действия говорит, что кто-то перемещает предмет: stellen (ставить), legen (класть), setzen (сажать), hängen (вешать). С ним вопрос wohin? и винительный падеж: Ich stelle die Flasche in den Kühlschrank. Глагол состояния говорит, где что-то уже находится: stehen, liegen, sitzen, hängen. С ним вопрос wo? и дательный падеж: Die Flasche steht im Kühlschrank. Глаголы действия правильные (stellte, gestellt), глаголы состояния неправильные (stand, gestanden). О человеке говорят sich setzen (садиться): Ana setzt sich auf den Stuhl, а потом Ana sitzt auf dem Stuhl.",
+          "Типичная ошибка: перепутать глаголы одной пары и сказать Ich liege das Handy auf den Tisch вместо Ich lege das Handy auf den Tisch. Помогает правило: у глаголов действия (legen, setzen, stellen) есть дополнение в винительном падеже, и после предлога тоже винительный (wohin?); у глаголов состояния (liegen, sitzen, stehen) дополнения нет, и после предлога дательный (wo?). И ещё: в liegen и sitzen буква i, а в legen и setzen буква e.",
+          "В контрастном примере Ich hänge die Lampe über den Tisch у глагола hängen в настоящем времени одна форма и для действия, и для состояния, хотя в русском это два глагола (вешать и висеть). Разницу видно по дополнению и падежу: über den Tisch (винительный, куда я вешаю?) и an der Wand (дательный, где висит?). Заметь: по-русски «вешаю лампу над столом» с творительным падежом, а по-немецки über den Tisch с винительным, потому что вопрос wohin? В перфекте (Perfekt) формы различаются: ich habe gehängt (действие) и es hat gehangen (состояние)."
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "Я ставлю бутылку в холодильник.",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "Бутылка стоит в холодильнике.",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "Положи, пожалуйста, телефон на стол!",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "Телефон лежит на диване.",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "Ана садится на стул.",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "Лука сидит у окна.",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "Картина висит на стене.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "Я вешаю лампу над столом.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Возвратные глаголы с винительным падежом (sich freuen, sich waschen, sich interessieren)",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "Возвратные глаголы: ich freue mich, du interessierst dich",
+        "summary": "У возвратных глаголов есть возвратное местоимение, которое меняется по лицам: mich, dich, sich, uns, euch, sich. В русском -ся одинаково для всех лиц (радуюсь, радуешься), а в немецком нет.",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "У возвратного глагола (reflexives Verb) есть местоимение, которое указывает на подлежащее: sich freuen (радоваться), sich waschen (мыться, умываться), sich interessieren für (интересоваться чем-то), sich treffen (встречаться), sich beeilen (торопиться), sich setzen (садиться). В словаре глагол стоит с sich, но в предложении местоимение меняется по лицам: mich, dich, sich, uns, euch, sich. Sich употребляется только в третьем лице (er, sie, es, sie во множественном числе и существительные вроде Marko или die Kinder) и с вежливым Sie.",
+          "Здесь главная ловушка для русскоговорящих. Русское -ся одинаково во всех лицах (я радуюсь, ты радуешься, мы радуемся), как и местоимение «себя», поэтому хочется везде ставить sich. Ich freue sich неправильно, правильно Ich freue mich, wir freuen uns. Кроме того, sich в немецком отдельное слово, а не окончание глагола. Многие возвратные глаголы совпадают с русскими: sich freuen (радоваться), sich beeilen (торопиться), sich treffen (встречаться), sich setzen (садиться). Но не все: sich erinnern (вспоминать, помнить), sich verspäten (опаздывать), sich bedanken (благодарить) в немецком возвратные, а в русском нет. Поэтому учи каждый глагол вместе с sich.",
+          "В главном предложении возвратное местоимение стоит сразу после глагола: Ich freue mich auf das Wochenende. В вопросе или при обратном порядке слов оно стоит после местоимения-подлежащего: Interessierst du dich für Fußball? Morgen treffen wir uns. У многих возвратных глаголов есть постоянный предлог: sich freuen auf (ждать с радостью), sich interessieren für (интересоваться чем-то), sich erinnern an (вспоминать о ком-то, о чём-то). Учи их вместе с предлогом. Заметь: русское «интересоваться» идёт с творительным падежом без предлога, а sich interessieren с предлогом für и винительным падежом.",
+          "В контрастном примере Die Kinder lachen über den Witz глагол lachen (смеяться) не возвратный, поэтому sich нет. Русскоговорящим здесь особенно легко ошибиться: «смеяться» и «возвращаться» в русском с -ся, а lachen и zurückkommen в немецком без sich. Spielen (играть) тоже не возвратный. Lachen über значит просто «смеяться над чем-то»."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "Я с нетерпением жду выходных.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "Ты интересуешься футболом?",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "Мы встречаемся в восемь часов.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "Марко умывается каждое утро.",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "Вам надо поторопиться! (обращение к нескольким людям)",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "Садись, пожалуйста!",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "Дети смеются над шуткой.",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Возвратные местоимения в дательном падеже (Ich wasche mir die Hände.)",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "Возвратные местоимения в дательном падеже: Ich wasche mir die Hände",
+        "summary": "Если у возвратного глагола есть ещё дополнение в винительном падеже, возвратное местоимение переходит в дательный: ich wasche mich, но ich wasche mir die Hände. Разница видна только у ich (mir) и du (dir).",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "дательный падеж: mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "Когда я моюсь сам, местоимение стоит в винительном падеже: Ich wasche mich. Когда я мою часть тела или делаю что-то для себя, эта часть тела или вещь (die Hände, eine Jacke) становится дополнением в винительном падеже, а возвратное местоимение переходит в дательный: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. Двух дополнений в винительном падеже у этих глаголов быть не может, поэтому «себя» превращается в «себе».",
+          "Возвратные местоимения в дательном падеже: mir, dir, sich, uns, euch, sich. От винительного они отличаются только у ich (mich и mir) и du (dich и dir). У er, sie, es, wir, ihr, sie и Sie форма та же, так что здесь можно не волноваться. Частые выражения: sich die Zähne putzen (чистить зубы), sich die Haare kämmen (причёсываться), sich etwas kaufen (покупать себе что-то), sich etwas wünschen (хотеть что-то получить, мечтать о чём-то), sich etwas ansehen (смотреть, рассматривать что-то).",
+          "Внимание к частям тела. По-русски мы говорим просто «мою руки», «чищу зубы», без «свои» и без «себе». Немецкий обычно добавляет местоимение в дательном падеже и ставит определённый артикль: Ich wasche mir die Hände. Ich wasche meine Hände не ошибка, но звучит менее привычно. А там, где в русском есть «себе» («покупаю себе куртку»), немецкий так же ставит дательный: Ich kaufe mir eine Jacke.",
+          "В контрастном примере Ich wasche mich jeden Abend другого дополнения нет, поэтому возвратное местоимение стоит в винительном падеже (mich). Сравни Ich wasche mich (я моюсь) и Ich wasche mir die Hände (я мою руки)."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "Я мою руки.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "Ты чистишь зубы?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "Я покупаю себе новую куртку.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "Причешись!",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "Ана хочет велосипед (в подарок).",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "Мы смотрим фильм.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "Я моюсь каждый вечер.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Придаточные предложения с weil: глагол в конце",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "Предложения с weil: глагол уходит в конец",
+        "summary": "Weil (потому что) вводит придаточное предложение, и в нём спрягаемый глагол стоит в самом конце: Ich bleibe zu Hause, weil ich krank bin.",
+        "pattern": [
+          "главное предложение, weil + подлежащее + ... + глагол (в конце).",
+          "Weil + ... + глагол, глагол + подлежащее + ..."
+        ],
+        "body": [
+          "Weil значит «потому что» и называет причину. После weil идёт придаточное предложение (Nebensatz), и в нём спрягаемый глагол, то есть глагол с личным окончанием, уходит в самый конец: Ich bleibe zu Hause, weil ich krank bin. В русском после «потому что» порядок слов не меняется («потому что я болен»), поэтому русскоговорящие склонны говорить weil ich bin krank. В разговорной речи так иногда говорят, но в литературном немецком и на экзаменах это ошибка.",
+          "Придаточное предложение всегда отделяется запятой, как и в русском, поэтому перед weil после главного предложения стоит запятая. Если в придаточном несколько глаголов, спрягаемый стоит последним, а инфинитив или причастие прямо перед ним: weil ich arbeiten muss, weil sie schlecht geschlafen hat. Глагол с отделяемой приставкой в придаточном не разделяется: weil er morgen anruft.",
+          "Придаточное с weil может стоять и в начале. Тогда всё придаточное занимает первое место в предложении, поэтому глагол главного предложения идёт сразу после запятой, а за ним подлежащее: Weil es regnet, nehmen wir den Bus. Здесь действует правило второго места глагола: придаточное с weil считается первым местом.",
+          "В контрастном примере стоит denn, которое тоже значит «потому что», но соединяет два главных предложения. После denn порядок слов обычный, глагол на втором месте: Ich bleibe zu Hause, denn ich bin krank. Сравни weil ich krank bin (глагол в конце) и denn ich bin krank (глагол на втором месте). Предложение с denn не может стоять в начале."
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "Я остаюсь дома, потому что я болен.",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "Марко учит немецкий, потому что работает в Вене.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "Поскольку идёт дождь, мы поедем на автобусе.",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "Я не приду, потому что мне нужно работать.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "Лена устала, потому что плохо спала.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Я остаюсь дома, ведь я болен.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Придаточные предложения с dass",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "Предложения с dass",
+        "summary": "Dass (что) вводит придаточное предложение после глаголов мысли и речи (glauben, wissen, sagen, hoffen). Спрягаемый глагол стоит в конце: Ich weiß, dass du recht hast.",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + глагол (в конце).",
+          "Es ist schön / wichtig, dass + ... + глагол."
+        ],
+        "body": [
+          "Dass соответствует русскому союзу «что» в предложениях вроде «Я думаю, что он придёт». Он стоит после таких глаголов, как glauben (верить, думать), denken (думать), wissen (знать), sagen (говорить), hoffen (надеяться) и finden (находить, считать), и после выражений Es ist schön, dass ... или Es ist wichtig, dass ... Как и в русском, перед dass всегда стоит запятая, а спрягаемый глагол уходит в конец: Ich glaube, dass Luka heute kommt. Типичная ошибка: сохранить русский порядок слов (dass du hast recht). Глагол должен стоять в конце: dass du recht hast.",
+          "В русском «что» иногда можно опустить («Думаю, он придёт»). В немецком dass тоже можно опустить, но тогда во второй части сохраняется порядок слов главного предложения: Ich glaube, Luka kommt heute. С dass глагол в конце, без dass на втором месте. Не смешивай эти два варианта.",
+          "С möchten и wollen немецкий устроен как русский. Если подлежащие разные, нужен союз: «Я хочу, чтобы ты пришёл», Ich möchte, dass du kommst. Русскому «чтобы» здесь соответствует dass. Не переводи это «чтобы» словом damit: Ich möchte, damit du kommst неправильно. Если подлежащее одно, нужен инфинитив: «Я хочу прийти», Ich möchte kommen, а не Ich möchte, dass ich komme.",
+          "В контрастном примере Ich weiß das nicht слово das пишется с одной s: это местоимение (это, то) или артикль, а не союз. Dass с двумя s бывает только союзом, и после него всегда идёт целое придаточное предложение. Проверка: если слово можно заменить на dieses или welches, пиши das. Сравни Ich weiß das (я это знаю) и Ich weiß, dass er kommt (я знаю, что он придёт)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "Я думаю, что Лука сегодня придёт.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "Я знаю, что ты прав.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "Как хорошо, что вы здесь (обращение к нескольким людям).",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "Петра говорит, что у неё нет времени.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "Мы надеемся, что погода будет хорошей.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "Я этого не знаю.",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn: условие и повторяющиеся события",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "Wenn: условие и повторяющиеся события",
+        "summary": "Wenn значит «если» (условие) или «когда, всякий раз когда» (то, что повторяется). Оно вводит придаточное предложение, поэтому глагол стоит в конце: Wenn ich Zeit habe, rufe ich dich an.",
+        "pattern": [
+          "Wenn + ... + глагол, глагол + подлежащее + ...",
+          "главное предложение, wenn + ... + глагол."
+        ],
+        "body": [
+          "У wenn два основных значения. Первое: условие, русское «если»: Wenn ich Zeit habe, rufe ich dich an (если у меня будет время, я тебе позвоню). Второе: то, что повторяется или верно всегда, русское «когда, всякий раз когда»: Immer wenn ich müde bin, trinke ich Kaffee.",
+          "Здесь важное отличие от русского. По-русски мы говорим «если у меня завтра будет время», с будущим временем. В немецком после wenn обычно стоит настоящее время, даже если речь о будущем: wenn ich morgen Zeit habe. Не переводи русское «будет» дословно: wenn ich morgen Zeit haben werde звучит неестественно. И в главном предложении немецкий часто обходится настоящим временем там, где в русском будущее: rufe ich dich an (я тебе позвоню).",
+          "Wenn вводит придаточное предложение, поэтому спрягаемый глагол стоит в конце: wenn du Fragen hast. Если придаточное с wenn стоит первым, главное предложение начинается с глагола: Wenn es regnet, bleiben wir zu Hause. Типичная ошибка: сказать после запятой wir bleiben, как в русском «мы остаёмся дома». В немецком всё придаточное с wenn занимает первое место, поэтому глагол должен идти сразу за ним. Для однократного события в прошлом немецкий использует als, а не wenn; это тема уровня B1.",
+          "В контрастном примере Wann beginnt der Kurs? стоит вопросительное слово wann (когда?), которое спрашивает о времени. Русское «когда» бывает и вопросительным словом, и союзом, а немецкий их различает: wann для вопросов (и косвенных тоже: Ich weiß nicht, wann er kommt), а wenn служит союзом для условий и повторяющихся событий. Сравни Wann beginnt der Kurs? (когда начинается курс?) и Immer wenn ich müde bin, trinke ich Kaffee (когда я устаю, я пью кофе)."
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "Если у меня будет время, я тебе позвоню.",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "Когда идёт дождь, мы остаёмся дома.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "Можешь мне позвонить, если у тебя будут вопросы.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "Каждый раз, когда я устаю, я пью кофе.",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "Если погода будет хорошей, мы пойдём купаться.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "Когда начинается курс?",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Косвенные вопросы с ob и вопросительными словами (Weißt du, ob/wo ...)",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "Косвенные вопросы с ob и вопросительными словами",
+        "summary": "Косвенный вопрос начинается с вопросительного слова (wo, wann, warum, wie viel) или с ob (ли) в вопросах, на которые отвечают «да» или «нет». Глагол стоит в конце: Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + вопросительное слово + ... + глагол (в конце).",
+          "Weißt du, ob + ... + глагол (в конце)?"
+        ],
+        "body": [
+          "Косвенным называют вопрос, который стоит внутри другого предложения, часто чтобы прозвучать вежливее: Kannst du mir sagen, wann der Zug kommt? Такой вопрос часто идёт и после выражений Ich weiß nicht (я не знаю) или Ich frage mich (мне интересно, я задаюсь вопросом). Если в прямом вопросе есть вопросительное слово (wo, wann, warum, wie, wie viel, wer, was), то же слово начинает косвенный вопрос. Если на прямой вопрос отвечают «да» или «нет» (Ist der Supermarkt offen?), косвенный начинается с ob, это русское «ли»: Weißt du, ob der Supermarkt heute offen ist? (Ты не знаешь, открыт ли сегодня супермаркет?)",
+          "Косвенный вопрос является придаточным предложением, поэтому спрягаемый глагол стоит в конце, а перед вопросительным словом или ob ставится запятая: Ich weiß nicht, wo Marko wohnt. Глагол с отделяемой приставкой не разделяется: warum sie nicht anruft. Знак в конце зависит от главного предложения: после Weißt du ... ставится вопросительный знак, после Ich weiß nicht ... точка.",
+          "В русском порядок слов в косвенном вопросе не меняется: «Где живёт Марко?» и «Я не знаю, где живёт Марко». Поэтому типичная ошибка русскоговорящих: сохранить порядок прямого вопроса (Ich weiß nicht, wo wohnt Marko). Ещё одна ловушка: «ли» стоит после слова (открыт ли), а ob всегда в начале придаточного. И не путай ob с wenn: wenn значит «если», а не «ли». В контрастном примере Wo wohnt Marko? вопрос прямой: глагол стоит сразу после вопросительного слова, на втором месте. Сравни Wo wohnt Marko? и Ich weiß nicht, wo Marko wohnt."
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "Ты не знаешь, открыт ли сегодня супермаркет?",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "Я не знаю, где живёт Марко.",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "Ты можешь мне сказать, когда придёт поезд?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "Интересно, почему она не звонит.",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "Вы не знаете, сколько это стоит? (вежливое обращение)",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "Где живёт Марко?",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Сравнительная и превосходная степень (schneller, am schnellsten; gut, besser, am besten)",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Сравнительная и превосходная степень: schneller, am schnellsten",
+        "summary": "Сравнительная степень образуется с -er (schneller), превосходная с am ... -sten (am schnellsten). Короткие прилагательные часто получают умлаут (alt, älter), а некоторые формы неправильные (gut, besser, am besten).",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "Чтобы образовать сравнительную степень, добавь к прилагательному -er: schnell, schneller (быстрее), billig, billiger (дешевле). Превосходная степень без существительного (после глагола) имеет форму am ... -sten: am schnellsten (быстрее всех, быстрее всего), am billigsten. Если короткое прилагательное оканчивается на -t, -d, -s, -sch, -z или -ß, обычно добавляется e: alt, am ältesten, heiß, am heißesten. Исключение: groß, am größten. Многие короткие прилагательные получают умлаут: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "Неправильные формы учи наизусть: gut, besser, am besten (хороший, лучше, лучше всех), viel, mehr, am meisten (много, больше, больше всего), gern, lieber, am liebsten, hoch, höher, am höchsten. Gern и lieber говорят о том, что ты любишь делать: Ich trinke lieber Tee als Kaffee (я больше люблю чай, чем кофе). После сравнительной степени als вводит то, с чем сравнивают; об этом следующий урок.",
+          "В контрастном примере Ich habe mehr Zeit als du слово mehr является сравнительной степенью от viel и употребляется только для количества (больше времени, больше денег). В русском у прилагательных есть форма с «более» («более интересный»), поэтому хочется сказать mehr interessant или даже mehr schnell. В немецком и длинные прилагательные просто получают -er: interessanter, komplizierter."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "Поезд быстрее автобуса.",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "Летом дни длиннее.",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "Моя сестра старше меня.",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "Мой брат бегает быстрее всех.",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "Я больше люблю чай, чем кофе.",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "Еда здесь лучше, чем дома.",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "У меня больше времени, чем у тебя.",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Сравнение с als и so ... wie",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "Сравнение: als и so ... wie",
+        "summary": "После сравнительной степени стоит als (чем): größer als ich. Для равенства используется so ... wie (так же ..., как): so alt wie Ivana. Nicht so ... wie значит «не так ..., как».",
+        "pattern": [
+          "сравнительная степень + als: größer als, besser als",
+          "(nicht) so / genauso + прилагательное + wie"
+        ],
+        "body": [
+          "Когда две вещи различаются, после сравнительной степени стоит als, русское «чем»: Mein Bruder ist größer als ich (мой брат выше, чем я). После als стоит тот же падеж, что и в первой части предложения, обычно именительный: größer als ich, как в русском «выше, чем я». Русское «выше меня» с родительным падежом сюда не переносится: als mich здесь неправильно. Когда две вещи равны, используй so ... wie (так же ..., как): Ana ist so alt wie Ivana. Genauso ... wie подчёркивает полное равенство: genauso gut wie (точно так же хорошо, как).",
+          "Nicht so ... wie значит, что качество выражено слабее: Der Kaffee ist nicht so gut wie gestern (кофе не такой хороший, как вчера). Следи за порядком: so стоит перед прилагательным, а wie после него. В разговорной речи можно услышать größer wie, но в литературном немецком после сравнительной степени стоит только als.",
+          "Контрастный пример Ana ist so alt wie Ivana показывает сравнение равенства. Правило: сравнительная степень (-er) идёт с als, а исходная форма прилагательного с so или genauso идёт с wie. Запомни пару: в сравнении als значит «чем», а wie значит «как». Сравни älter als Ivana (старше, чем Ивана) и so alt wie Ivana (того же возраста, что и Ивана)."
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "Мой брат выше меня.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "Ане столько же лет, сколько Иване.",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "Кофе не такой хороший, как вчера.",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "Сегодня холоднее, чем вчера.",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "Экзамен был легче, чем тест.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "Лука говорит по-немецки так же хорошо, как Петра.",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}
