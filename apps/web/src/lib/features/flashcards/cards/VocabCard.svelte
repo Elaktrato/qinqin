@@ -159,6 +159,12 @@
 				align="center"
 			/>
 		{/snippet}
+		{#if front?.writtenOnAnswer}
+			<!-- Starter Chinese before its character stage: the characters with the answer, seen before they are asked. -->
+			<p class="starter-written" lang={studyLang(entry.language)} data-testid="starter-written">
+				{faces.back.written}
+			</p>
+		{/if}
 		<AnswerAids {entry} />
 		{#if hasReadings || audio}
 			<div class="fa-readings">
@@ -217,6 +223,12 @@
 		color: var(--reading-accent);
 		font-size: 45%;
 	}
+	.starter-written {
+		margin: 0;
+		font-size: var(--font-size-xl);
+		text-align: center;
+	}
+
 	.starter-below {
 		margin: 0;
 		color: var(--reading-accent);

@@ -338,6 +338,7 @@
 	"reader.groupHighlights.title": "Markierungen der Gruppe",
 	"reader.highlights.added": "Markierung hinzugefügt: {text}",
 	"reader.highlights.bar": "Auswahl markieren",
+	"reader.highlights.caption": "Markieren",
 	"reader.highlights.clamp": "Eine Markierung bleibt in einem Absatz: Nur der erste Absatz deiner Auswahl wird verwendet.",
 	"reader.highlights.color.blue": "Blau",
 	"reader.highlights.color.green": "Grün",

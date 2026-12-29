@@ -110,3 +110,9 @@ The teachers' lists of what a learner would still miss, with a recommendation:
   cities, older people's lives (*centros de mayores*, Imserso trips), TV and radio habits, and adult paperwork
   (*centro de salud*, *empadronarse*, the *gestoría*).
 - `ATTRIBUTION.md` gives `sobremesa` as an example of a listed headword; since contract 295 it is listed (cu-table).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the Spanish of Spain, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/es-culture.md` in the project files).
+
+0 blocking, 2 minor fixed: *nadie se levanta con hambre* is now translated as nobody leaves the table hungry; the German regions note no longer reads as if the Pyrenees were known for jamón ibérico. Facts checked again, among them the Sagrada Família's full height (February 2026) and the *fregona*.

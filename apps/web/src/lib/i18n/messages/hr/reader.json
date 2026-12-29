@@ -322,6 +322,7 @@
 	"reader.groupHighlights.title": "Isticanja grupe",
 	"reader.highlights.added": "Isticanje dodano: {text}",
 	"reader.highlights.bar": "Istakni odabrani tekst",
+	"reader.highlights.caption": "Istakni",
 	"reader.highlights.clamp": "Isticanje ostaje unutar jednog odlomka: koristi se samo prvi odlomak tvog odabira.",
 	"reader.highlights.color.blue": "Plava",
 	"reader.highlights.color.green": "Zelena",

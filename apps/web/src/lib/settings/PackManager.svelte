@@ -285,6 +285,7 @@
 </script>
 
 <div class="packs">
+	<p class="hint">{t('packs.intro')}</p>
 	{#if notice}<p class="notice" role="status">{notice}</p>{/if}
 	{#if error}
 		<p class="error" role="alert">{error}</p>
@@ -531,7 +532,6 @@
 	{/if}
 
 	<Row label={t('packs.list.sources')} href="/sources" />
-	<p class="hint">{t('packs.intro')}</p>
 </div>
 
 <AdminConfirmSheet {confirm} />

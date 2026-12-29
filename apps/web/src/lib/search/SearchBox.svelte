@@ -1,11 +1,14 @@
 <script lang="ts">
 	// The Dictionary place's search form (#361): the search field with its photo and drawing buttons where the
 	// workspace's language has them, and, where it has an on-screen keyboard (#712, Russian), the keyboard toggle and
-	// the keyboard under the field, whose Search key submits the form.
+	// the keyboard under the field, whose Search key submits the form. The search also runs as you type: after a short
+	// pause (PAUSE_MS) the field hands its text to onpause, never in the middle of an input-method composition
+	// (pinyin, kana), so a half-typed syllable is not searched.
 	//
-	// API: <SearchBox bind:query lang onsubmit />
+	// API: <SearchBox bind:query lang onsubmit onpause? />
 	//   lang      the workspace's language; null while there is none (the field is off)
 	//   onsubmit  the form's submit (the page runs the search)
+	//   onpause   the text after a pause in typing (the page searches it unless it is already the shown search)
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { usesHan } from '#lib/languages/index.ts';
@@ -18,16 +21,41 @@
 	let {
 		query = $bindable(''),
 		lang,
-		onsubmit
-	}: { query?: string; lang: string | null; onsubmit: (event: SubmitEvent) => void } = $props();
+		onsubmit,
+		onpause
+	}: {
+		query?: string;
+		lang: string | null;
+		onsubmit: (event: SubmitEvent) => void;
+		onpause?: (query: string) => void;
+	} = $props();
+
+	// Long enough to skip the words between keystrokes, short enough to feel live; at most one search per pause.
+	const PAUSE_MS = 350;
 
 	const session = useSession();
 	const keyboard = useScreenKeyboard(() => lang ?? '');
 	let form = $state<HTMLFormElement>();
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	let composing = $state(false);
+
+	$effect(() => {
+		const text = query;
+		if (composing || !onpause) return;
+		const run = onpause;
+		const timer = setTimeout(() => run(text), PAUSE_MS);
+		return () => clearTimeout(timer);
+	});
 </script>
 
-<form class="search" role="search" {onsubmit} bind:this={form}>
+<form
+	class="search"
+	role="search"
+	{onsubmit}
+	bind:this={form}
+	oncompositionstart={() => (composing = true)}
+	oncompositionend={() => (composing = false)}
+>
 	<SearchField
 		label={t('search.input.label')}
 		name="q"

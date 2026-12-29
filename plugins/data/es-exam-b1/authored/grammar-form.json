@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "b1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta mañana （　　） el autobús de las ocho y he llegado pronto a la oficina.",
+		"choices": [
+			"cogí",
+			"cogía",
+			"he cogido"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Esta mañana\" is a time that is not over yet, so Spain uses the perfecto: \"he cogido\", like \"he llegado\".",
+			"de": "„Esta mañana“ ist ein noch nicht abgeschlossener Zeitraum, deshalb steht in Spanien das Perfecto: „he cogido“, wie „he llegado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-past-narration"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando salí de la oficina, （　　） muchísimo, así que esperé un rato en el portal.",
+		"choices": [
+			"estuvo lloviendo",
+			"ha estado lloviendo",
+			"estaba lloviendo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The rain was going on at the moment I left (background in progress): \"estaba lloviendo\". \"Estuvo lloviendo\" would describe a finished stretch of time.",
+			"de": "Der Regen war im Moment des Weggehens im Gang (Hintergrund): „estaba lloviendo“. „Estuvo lloviendo“ beschreibt einen abgeschlossenen Zeitraum."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-past-narration"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El sábado （　　） toda la tarde limpiando el trastero con mi hermano.",
+		"choices": [
+			"estaba",
+			"he estado",
+			"estuve"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A finished stretch of time on a past day (\"el sábado\", \"toda la tarde\") takes the indefinido: \"estuve\" limpiando.",
+			"de": "Ein abgeschlossener Zeitraum an einem vergangenen Tag („el sábado“, „toda la tarde“) verlangt das Indefinido: „estuve“ limpiando."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-past-narration"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando conocí a Valeria, ella （　　） en un piso compartido en Lavapiés.",
+		"choices": [
+			"vivió",
+			"ha vivido",
+			"vivía"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Where she lived is the background situation at the moment we met, so the imperfecto: \"vivía\".",
+			"de": "Wo sie wohnte, ist die Hintergrundsituation im Moment des Kennenlernens, daher das Imperfecto: „vivía“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-past-narration"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mientras Aitana （　　） las fotos del viaje al ordenador, sonó el timbre.",
+		"choices": [
+			"pasaba",
+			"pasó",
+			"ha pasado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Mientras\" introduces an action in progress interrupted by another event: imperfecto \"pasaba\".",
+			"de": "„Mientras“ leitet eine laufende Handlung ein, die von einem Ereignis unterbrochen wird: Imperfecto „pasaba“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-past-narration"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando llegamos al andén, el tren a Ourense ya （　　）.",
+		"choices": [
+			"ha salido",
+			"había salido",
+			"salió"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The train left before another past moment (when we arrived): pluscuamperfecto \"había salido\".",
+			"de": "Der Zug fuhr vor einem anderen vergangenen Zeitpunkt ab (unserer Ankunft): Plusquamperfekt „había salido“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-pluscuamperfecto"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Antes de este viaje, Nuria nunca （　　） en avión.",
+		"choices": [
+			"ha volado",
+			"había volado",
+			"vuela"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Her experience up to a past point (before this trip) needs the pluscuamperfecto: \"había volado\".",
+			"de": "Die Erfahrung bis zu einem Zeitpunkt in der Vergangenheit (vor dieser Reise) verlangt das Plusquamperfekt: „había volado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-pluscuamperfecto"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Rechacé la invitación de Marta porque ya （　　） con mis primos para ir al cine.",
+		"choices": [
+			"había quedado",
+			"he quedado",
+			"quedaré"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The plan with the cousins was made before I said no, so the earlier past is \"había quedado\".",
+			"de": "Die Verabredung mit den Cousins lag vor der Absage, deshalb steht die Vorvergangenheit „había quedado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-pluscuamperfecto"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Óscar lleva dos años （　　） en una empresa de energía solar.",
+		"choices": [
+			"trabajando",
+			"trabajar",
+			"trabajado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Llevar\" + time is followed by the gerund: lleva dos años \"trabajando\".",
+			"de": "Auf „llevar“ + Zeitangabe folgt das Gerundium: lleva dos años „trabajando“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-gerund-periphrases"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A pesar de las clases, Lucía sigue （　　） entender el subjuntivo.",
+		"choices": [
+			"no",
+			"de",
+			"sin"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To say something still has not happened, Spanish uses \"seguir sin\" + infinitive: sigue \"sin\" entender.",
+			"de": "Um auszudrücken, dass etwas immer noch nicht geschieht, sagt man „seguir sin“ + Infinitiv: sigue „sin“ entender."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-gerund-periphrases"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Con la práctica, poco a poco Hamid va （　　） mejor a sus compañeros de Cádiz.",
+		"choices": [
+			"entender",
+			"entendiendo",
+			"entendido"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Ir\" + gerund shows gradual progress: va \"entendiendo\". With the infinitive you would need \"va a entender\".",
+			"de": "„Ir“ + Gerundium drückt einen allmählichen Fortschritt aus: va „entendiendo“. Mit Infinitiv bräuchte man „va a entender“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-gerund-periphrases"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: Begoña no contesta al teléfono.\nB: （　　） en el cine; allí siempre lo apaga.",
+		"choices": [
+			"Estaría",
+			"Estará",
+			"Esté"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A guess about the present is made with the simple future: \"Estará\" en el cine (she is probably at the cinema).",
+			"de": "Eine Vermutung über die Gegenwart drückt man mit dem Futur aus: „Estará“ en el cine (sie ist wohl im Kino)."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-future-probability"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No veo el coche de Joan en la calle. （　　） ya para el aeropuerto.",
+		"choices": [
+			"Habría salido",
+			"Habrá salido",
+			"Haya salido"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A guess about something that has probably already happened uses the future perfect: \"Habrá salido\".",
+			"de": "Eine Vermutung über etwas, das wohl schon passiert ist, steht im Futur II: „Habrá salido“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-future-probability"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si todo va bien, para el verano （　　） la reforma de la cocina.",
+		"choices": [
+			"hayamos terminado",
+			"habremos terminado",
+			"habíamos terminado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Finished before a future moment (\"para el verano\"): future perfect \"habremos terminado\".",
+			"de": "Abgeschlossen vor einem Zeitpunkt in der Zukunft („para el verano“): Futur II „habremos terminado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-future-probability"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La catedral de esta ciudad （　　） construida en el siglo XIII.",
+		"choices": [
+			"estuvo",
+			"estaba",
+			"fue"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "This is the passive of an action at a time in the past: ser + participle, \"fue construida\".",
+			"de": "Es geht um das Passiv einer Handlung zu einer Zeit in der Vergangenheit: ser + Partizip, „fue construida“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-ser-estar-advanced"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El concierto de fin de curso （　　） en el salón de actos del instituto.",
+		"choices": [
+			"está",
+			"es",
+			"hay"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "For where an event takes place, Spanish uses \"ser\": el concierto \"es\" en el salón de actos.",
+			"de": "Für den Ort einer Veranstaltung verwendet man „ser“: el concierto „es“ en el salón de actos."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-ser-estar-advanced"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ya podéis entrar: la sala （　　） preparada para la reunión.",
+		"choices": [
+			"es",
+			"está",
+			"ha"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The result of an action (a state) is estar + participle: la sala \"está\" preparada.",
+			"de": "Das Ergebnis einer Handlung (ein Zustand) wird mit estar + Partizip ausgedrückt: la sala „está“ preparada."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-ser-estar-advanced"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo en tu lugar no （　　） ese piso: es demasiado caro para ti.",
+		"choices": [
+			"alquilara",
+			"alquilaré",
+			"alquilaría"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Advice with \"en tu lugar\" is a hypothesis, so the conditional: no \"alquilaría\".",
+			"de": "Ein Rat mit „en tu lugar“ ist eine Hypothese, daher der Konditional: no „alquilaría“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-conditional"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No sé a qué hora volvió Iván anoche; （　　） las dos de la mañana.",
+		"choices": [
+			"serán",
+			"serían",
+			"sean"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A guess about the past (last night) is made with the conditional: \"serían\" las dos.",
+			"de": "Eine Vermutung über die Vergangenheit (gestern Nacht) drückt man mit dem Konditional aus: „serían“ las dos."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-conditional"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sara nos prometió que （　　） a la reunión, pero al final no apareció.",
+		"choices": [
+			"vendría",
+			"vendrá",
+			"venga"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The future seen from a past moment (\"prometió que\") is the conditional: \"vendría\".",
+			"de": "Die Zukunft aus der Sicht der Vergangenheit („prometió que“) steht im Konditional: „vendría“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-conditional"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La excursión estuvo bien, pero yo （　　） preferido quedarme en casa descansando.",
+		"choices": [
+			"habría",
+			"habré",
+			"haya"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A wish about the past that did not happen: conditional perfect \"habría\" preferido.",
+			"de": "Ein nicht verwirklichter Wunsch in der Vergangenheit: Konditional II „habría“ preferido."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-conditional"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La empresa para （　　） trabaja mi hermana tiene oficinas en Bilbao y en Vigo.",
+		"choices": [
+			"que",
+			"lo que",
+			"la que"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a preposition, a relative referring to a noun needs the article: la empresa para \"la que\" trabaja.",
+			"de": "Nach einer Präposition braucht das Relativpronomen den Artikel des Bezugsworts: la empresa para „la que“ trabaja."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relatives-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ese es el compañero con （　　） comparto despacho desde enero.",
+		"choices": [
+			"quien",
+			"que",
+			"cual"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For a person after a preposition, Spanish uses \"con quien\" (or \"con el que\"); \"que\" alone is not used for people here, and \"cual\" always needs an article.",
+			"de": "Für eine Person nach einer Präposition verwendet man „con quien“ (oder „con el que“); „que“ allein steht hier nicht für Personen, und „cual“ braucht immer einen Artikel."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relatives-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El vuelo llegó con tres horas de retraso, （　　） nos obligó a cambiar todos los planes.",
+		"choices": [
+			"el cual",
+			"lo cual",
+			"la cual"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The relative refers to the whole idea (the delay), not to one noun, so the neuter \"lo cual\".",
+			"de": "Das Relativpronomen bezieht sich auf den ganzen Gedanken (die Verspätung), nicht auf ein Nomen, daher das neutrale „lo cual“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relatives-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Espero que mis padres （　　） bien el camino a casa de Sergio.",
+		"choices": [
+			"conozcan",
+			"conocan",
+			"conocen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Verbs in -cer take the stem of \"conozco\" in the subjunctive: \"conozcan\".",
+			"de": "Verben auf -cer bilden den Subjuntivo vom Stamm von „conozco“: „conozcan“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Es necesario que （　　） antes de las seis para coger sitio, chicos; salimos ya.",
+		"choices": [
+			"lleguemos",
+			"llegemos",
+			"llegamos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In the subjunctive, \"llegar\" keeps the hard g sound with \"gu\": \"lleguemos\".",
+			"de": "Im Subjuntivo behält „llegar“ den harten g-Laut durch „gu“: „lleguemos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No quiero que （　　） mal esta noche por el ruido de la obra, chicos.",
+		"choices": [
+			"dormáis",
+			"durmáis",
+			"duermáis"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Dormir\" changes o to u in the nosotros and vosotros forms of the subjunctive: \"durmáis\".",
+			"de": "„Dormir“ wechselt im Subjuntivo bei nosotros und vosotros von o zu u: „durmáis“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ojalá （　　） buen tiempo el sábado para la ruta en kayak.",
+		"choices": [
+			"haga",
+			"hace",
+			"hará"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ojalá\" is always followed by the subjunctive: \"haga\".",
+			"de": "Auf „ojalá“ folgt immer der Subjuntivo: „haga“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-wishes"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis padres prefieren que （　　） en Salamanca, cerca de casa, y no en Barcelona.",
+		"choices": [
+			"estudie",
+			"estudio",
+			"estudiar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Preferir que\" with a different subject takes the subjunctive: \"estudie\".",
+			"de": "„Preferir que“ mit einem anderen Subjekt verlangt den Subjuntivo: „estudie“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-wishes"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Celia quiere （　　） el carné de conducir antes de septiembre.",
+		"choices": [
+			"se saque",
+			"se saca",
+			"sacarse"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Same subject (Celia wants, Celia gets the licence): querer + infinitive, \"sacarse\".",
+			"de": "Gleiches Subjekt (Celia will, Celia macht den Führerschein): querer + Infinitiv, „sacarse“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-wishes"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¡Que lo （　　） muy bien en la boda de tu prima, Martina!",
+		"choices": [
+			"pases",
+			"pasas",
+			"pasarás"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Good wishes with \"¡Que…!\" use the subjunctive: ¡Que lo \"pases\" bien!",
+			"de": "Wünsche mit „¡Que…!“ stehen im Subjuntivo: ¡Que lo „pases“ bien!"
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-wishes"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El médico me ha aconsejado que （　　） más agua durante el día.",
+		"choices": [
+			"bebo",
+			"beber",
+			"beba"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Advice with \"aconsejar que\" is followed by the subjunctive: \"beba\".",
+			"de": "Nach einem Rat mit „aconsejar que“ folgt der Subjuntivo: „beba“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-influence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi jefa siempre me pide que le （　　） los informes por correo.",
+		"choices": [
+			"mando",
+			"mande",
+			"mandaré"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Pedir que\" (asking someone to do something) takes the subjunctive: \"mande\".",
+			"de": "„Pedir que“ (jemanden um etwas bitten) verlangt den Subjuntivo: „mande“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-influence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi madre dice que （　　） cansada y que hoy no viene a cenar.",
+		"choices": [
+			"esté",
+			"está",
+			"estar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Here \"dice que\" only reports a fact, so the indicative: \"está\". The subjunctive would turn it into an order.",
+			"de": "Hier gibt „dice que“ nur eine Tatsache wieder, daher der Indikativ: „está“. Der Subjuntivo würde daraus eine Aufforderung machen."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-influence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La profesora nos ha recomendado que （　　） series en español con subtítulos.",
+		"choices": [
+			"vemos",
+			"veamos",
+			"ver"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Recomendar que\" + different subject takes the subjunctive: \"veamos\".",
+			"de": "„Recomendar que“ mit anderem Subjekt verlangt den Subjuntivo: „veamos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-influence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A Pilar le molesta que sus vecinos （　　） la música tan alta por la noche.",
+		"choices": [
+			"pongan",
+			"ponen",
+			"poner"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Me/le molesta que\" expresses a feeling and takes the subjunctive: \"pongan\".",
+			"de": "„Le molesta que“ drückt ein Gefühl aus und verlangt den Subjuntivo: „pongan“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-emotion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¡Ricardo! Me alegro mucho de （　　） otra vez; ¡cuánto tiempo!",
+		"choices": [
+			"verte",
+			"que te vea",
+			"que te veo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The same person is glad and sees, so \"alegrarse de\" + infinitive: \"verte\".",
+			"de": "Dieselbe Person freut sich und sieht, daher „alegrarse de“ + Infinitiv: „verte“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-emotion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Es una pena que Lorena no （　　） venir a la cena del viernes.",
+		"choices": [
+			"puede",
+			"podrá",
+			"pueda"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Es una pena que\" expresses regret and takes the subjunctive: \"pueda\".",
+			"de": "„Es una pena que“ drückt Bedauern aus und verlangt den Subjuntivo: „pueda“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-emotion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Es verdad que este barrio （　　） muy bien comunicado.",
+		"choices": [
+			"esté",
+			"está",
+			"estar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Es verdad que\" states a fact, so it takes the indicative: \"está\".",
+			"de": "„Es verdad que“ stellt eine Tatsache fest und verlangt deshalb den Indikativ: „está“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-impersonal"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Antes de un examen es importante （　　） bien la noche anterior.",
+		"choices": [
+			"dormir",
+			"que dormir",
+			"durmiendo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With no particular person, \"es importante\" is followed directly by the infinitive: \"dormir\".",
+			"de": "Ohne bestimmte Person folgt auf „es importante“ direkt der Infinitiv: „dormir“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-impersonal"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Es normal que los niños （　　） nerviosos el primer día de colegio.",
+		"choices": [
+			"estén",
+			"están",
+			"estar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Es normal que\" + a subject takes the subjunctive: \"estén\".",
+			"de": "„Es normal que“ + Subjekt verlangt den Subjuntivo: „estén“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-impersonal"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No creo que el museo del vino （　　） abierto los lunes.",
+		"choices": [
+			"está",
+			"esté",
+			"estar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"No creo que\" expresses doubt and takes the subjunctive: \"esté\".",
+			"de": "„No creo que“ drückt Zweifel aus und verlangt den Subjuntivo: „esté“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-doubt"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Creo que Xabier （　　） razón: es mejor salir temprano por el tráfico.",
+		"choices": [
+			"tiene",
+			"tenga",
+			"tener"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An affirmative opinion with \"creo que\" takes the indicative: \"tiene\".",
+			"de": "Eine bejahte Meinung mit „creo que“ verlangt den Indikativ: „tiene“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-doubt"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dudo que Wei （　　） a tiempo; todavía está en la oficina.",
+		"choices": [
+			"llega",
+			"llegar",
+			"llegue"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Dudar que\" always takes the subjunctive: \"llegue\".",
+			"de": "„Dudar que“ verlangt immer den Subjuntivo: „llegue“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-doubt"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Todavía no lo sabemos, pero a lo mejor （　　） al pueblo de mis abuelos en agosto.",
+		"choices": [
+			"vayamos",
+			"ir",
+			"vamos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"A lo mejor\" is followed by the indicative: \"vamos\".",
+			"de": "Auf „a lo mejor“ folgt der Indikativ: „vamos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-doubt"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando （　　） a Málaga, mándame un mensaje, por favor.",
+		"choices": [
+			"llegas",
+			"llegues",
+			"llegarás"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Cuando\" about a future moment takes the subjunctive: \"llegues\".",
+			"de": "„Cuando“ mit Bezug auf die Zukunft verlangt den Subjuntivo: „llegues“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-time"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando （　　） tiempo libre, Mónica suele pintar acuarelas en el parque.",
+		"choices": [
+			"tenga",
+			"tendrá",
+			"tiene"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "This is a habit (\"suele\"), so \"cuando\" takes the indicative: \"tiene\".",
+			"de": "Es geht um eine Gewohnheit („suele“), daher steht nach „cuando“ der Indikativ: „tiene“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-time"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No salgáis del aula hasta que el profesor os （　　） la nota.",
+		"choices": [
+			"dé",
+			"da",
+			"daría"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Hasta que\" about something still to come takes the subjunctive: \"dé\" (with an accent).",
+			"de": "„Hasta que“ mit Bezug auf etwas Zukünftiges verlangt den Subjuntivo: „dé“ (mit Akzent)."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-time"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Recoge tus cosas del salón antes de que （　　） los abuelos.",
+		"choices": [
+			"llegan",
+			"llegarán",
+			"lleguen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Antes de que\" always takes the subjunctive: \"lleguen\".",
+			"de": "„Antes de que“ verlangt immer den Subjuntivo: „lleguen“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-time"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le he dejado una copia de las llaves a mi vecina para que le （　　） la puerta al fontanero el martes.",
+		"choices": [
+			"abre",
+			"abra",
+			"abrir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Different subjects (I leave the keys, she opens): \"para que\" + subjunctive, \"abra\".",
+			"de": "Verschiedene Subjekte (ich lasse die Schlüssel da, sie öffnet): „para que“ + Subjuntivo, „abra“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ahorro un poco todos los meses para （　　） un viaje a Japón el año que viene.",
+		"choices": [
+			"que haga",
+			"hacer",
+			"que hago"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Same subject (I save, I travel): \"para\" + infinitive, \"hacer\".",
+			"de": "Gleiches Subjekt (ich spare, ich reise): „para“ + Infinitiv, „hacer“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi hermano siempre se lleva mi cargador sin （　　） nada.",
+		"choices": [
+			"que diga",
+			"decir",
+			"dice"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The brother takes it and does not say anything (same subject), so \"sin\" + infinitive: \"decir\".",
+			"de": "Der Bruder nimmt ihn und sagt nichts (gleiches Subjekt), daher „sin“ + Infinitiv: „decir“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-subjunctive-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No hay nadie en mi clase que （　　） hablar coreano.",
+		"choices": [
+			"sabe",
+			"saber",
+			"sepa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The person does not exist (\"no hay nadie que\"), so the relative clause takes the subjunctive: \"sepa\".",
+			"de": "Die Person existiert nicht („no hay nadie que“), daher steht im Relativsatz der Subjuntivo: „sepa“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relative-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Necesitamos a alguien que （　　） cuidar a nuestros dos perros en agosto.",
+		"choices": [
+			"puede",
+			"poder",
+			"pueda"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "We do not know this person yet, so the relative clause takes the subjunctive: \"pueda\".",
+			"de": "Wir kennen diese Person noch nicht, daher steht im Relativsatz der Subjuntivo: „pueda“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relative-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Trabajo en una panadería que （　　） también los domingos por la mañana.",
+		"choices": [
+			"abra",
+			"abre",
+			"abrir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The bakery is real and known (I work there), so the indicative: \"abre\".",
+			"de": "Die Bäckerei ist real und bekannt (ich arbeite dort), daher der Indikativ: „abre“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-relative-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Me alegra mucho que （　　） aprobado el examen de conducir, Leire.",
+		"choices": [
+			"has",
+			"hayas",
+			"habrás"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A feeling about something that has happened: \"me alegra que\" + perfect subjunctive, \"hayas\" aprobado.",
+			"de": "Ein Gefühl über etwas bereits Geschehenes: „me alegra que“ + Subjuntivo Perfecto, „hayas“ aprobado."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-perfect-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No creo que Mario （　　） mi postal todavía; la mandé ayer.",
+		"choices": [
+			"ha recibido",
+			"haya recibido",
+			"habrá recibido"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Doubt (\"no creo que\") about something that may have happened: perfect subjunctive \"haya recibido\".",
+			"de": "Zweifel („no creo que“) an etwas, das vielleicht schon geschehen ist: Subjuntivo Perfecto „haya recibido“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-perfect-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando （　　） de comer, recoged la mesa, por favor.",
+		"choices": [
+			"habéis terminado",
+			"habréis terminado",
+			"hayáis terminado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Finished before a future moment after \"cuando\": perfect subjunctive \"hayáis terminado\".",
+			"de": "Abgeschlossen vor einem zukünftigen Moment nach „cuando“: Subjuntivo Perfecto „hayáis terminado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-perfect-subjunctive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ojalá （　　） más tiempo para leer, pero con dos trabajos es imposible.",
+		"choices": [
+			"teniera",
+			"tuviera",
+			"tuvería"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The imperfect subjunctive comes from \"tuvieron\": tuvie- + -ra, \"tuviera\".",
+			"de": "Der Subjuntivo Imperfecto wird von „tuvieron“ gebildet: tuvie- + -ra, „tuviera“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis padres querían que mi hermana y yo （　　） en casa a las diez.",
+		"choices": [
+			"estuvieramos",
+			"estáramos",
+			"estuviéramos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "From \"estuvieron\": \"estuviéramos\", and the nosotros form always has an accent.",
+			"de": "Von „estuvieron“: „estuviéramos“; die nosotros-Form trägt immer einen Akzent."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El guía nos pidió que no （　　） fotos dentro del palacio.",
+		"choices": [
+			"haciéramos",
+			"hiciéramos",
+			"hacéramos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Hacer\" has the irregular indefinido \"hicieron\", so: \"hiciéramos\".",
+			"de": "„Hacer“ hat das unregelmäßige Indefinido „hicieron“, daher: „hiciéramos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "De pequeño, mi abuela siempre me decía que （　　） bien la fruta antes de comerla.",
+		"choices": [
+			"lavar",
+			"lavaré",
+			"lavara"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A past main verb (\"decía\") giving an instruction is followed by the imperfect subjunctive: \"lavara\".",
+			"de": "Nach einem Hauptverb in der Vergangenheit („decía“), das eine Aufforderung ausdrückt, folgt der Subjuntivo Imperfecto: „lavara“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Buenos días, （　　） una habitación doble para el fin de semana del 14 de noviembre.",
+		"choices": [
+			"quisiera",
+			"quiera",
+			"quise"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To ask politely, Spanish uses the imperfect subjunctive of querer: \"quisiera\".",
+			"de": "Für eine höfliche Bitte verwendet man den Subjuntivo Imperfecto von querer: „quisiera“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Éramos siete, así que era imposible que （　　） todos en el coche de Ramón.",
+		"choices": [
+			"cabíamos",
+			"cupiéramos",
+			"quepamos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Era imposible que\" is in the past, so the imperfect subjunctive: \"cupiéramos\" (from \"cupieron\").",
+			"de": "„Era imposible que“ steht in der Vergangenheit, daher der Subjuntivo Imperfecto: „cupiéramos“ (von „cupieron“)."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le pedí a Teo que me （　　） a la estación, pero estaba ocupado.",
+		"choices": [
+			"llevara",
+			"lleve",
+			"llevaría"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a past request (\"le pedí que\") comes the imperfect subjunctive: \"llevara\".",
+			"de": "Nach einer Bitte in der Vergangenheit („le pedí que“) folgt der Subjuntivo Imperfecto: „llevara“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-imperfect-subjunctive-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si mañana （　　） sol, iremos a la playa de la Concha.",
+		"choices": [
+			"hace",
+			"hiciera",
+			"hará"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A real condition about the future: si + present, then the future: si \"hace\" sol, iremos.",
+			"de": "Eine reale Bedingung für die Zukunft: si + Präsens, dann Futur: si „hace“ sol, iremos."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-si-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si （　　） más dinero, me compraría una furgoneta para viajar por Europa.",
+		"choices": [
+			"tendría",
+			"tengo",
+			"tuviera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A hypothesis with the conditional (\"compraría\") needs si + imperfect subjunctive: \"tuviera\".",
+			"de": "Eine Hypothese mit Konditional („compraría“) verlangt si + Subjuntivo Imperfecto: „tuviera“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-si-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si yo fuera tú, （　　） con tu jefe sobre el horario.",
+		"choices": [
+			"hablaré",
+			"hablara",
+			"hablaría"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"si yo fuera tú\" the main clause takes the conditional: \"hablaría\".",
+			"de": "Nach „si yo fuera tú“ steht im Hauptsatz der Konditional: „hablaría“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-si-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gael solo es un vecino más, pero habla de la comunidad como si （　　） el presidente.",
+		"choices": [
+			"es",
+			"sería",
+			"fuera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Como si\" is always followed by the imperfect subjunctive: \"fuera\".",
+			"de": "Auf „como si“ folgt immer der Subjuntivo Imperfecto: „fuera“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-si-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si （　　） a Marina, dile que la reunión ha cambiado al jueves.",
+		"choices": [
+			"vieras",
+			"verás",
+			"ves"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A real condition with an imperative (\"dile\") takes si + present: \"ves\".",
+			"de": "Eine reale Bedingung mit Imperativ („dile“) verlangt si + Präsens: „ves“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-si-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ane me pregunta （　　） quiero ir con ella al mercadillo el domingo.",
+		"choices": [
+			"si",
+			"que",
+			"qué"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A reported yes/no question is introduced by \"si\": me pregunta \"si\" quiero ir.",
+			"de": "Eine indirekte Ja/Nein-Frage wird mit „si“ eingeleitet: me pregunta „si“ quiero ir."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi madre me ha escrito «Llámame esta noche». O sea, dice que la （　　） esta noche.",
+		"choices": [
+			"llame",
+			"llamo",
+			"llamar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A reported order (\"dice que\" + command) takes the subjunctive: \"llame\".",
+			"de": "Eine wiedergegebene Aufforderung („dice que“ + Befehl) verlangt den Subjuntivo: „llame“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Eneko dice que （　　） la llave en el buzón, así que podemos entrar.",
+		"choices": [
+			"haya dejado",
+			"dejara",
+			"ha dejado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Reporting a statement with \"dice que\" keeps the tense he used: \"He dejado\" → dice que \"ha dejado\".",
+			"de": "Bei der Wiedergabe mit „dice que“ bleibt die Zeitform gleich: „He dejado“ → dice que „ha dejado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Clara me dijo ayer que （　　） muy cansada y que se iba a dormir pronto.",
+		"choices": [
+			"esté",
+			"estuviera",
+			"estaba"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In reported speech in the past, the present \"estoy\" becomes the imperfecto: \"estaba\".",
+			"de": "In der indirekten Rede in der Vergangenheit wird das Präsens „estoy“ zum Imperfecto: „estaba“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-past"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El técnico me aseguró que （　　） la pieza rota el jueves siguiente.",
+		"choices": [
+			"cambie",
+			"cambiaría",
+			"cambia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A future reported from the past (\"me aseguró que\") becomes the conditional: \"cambiaría\".",
+			"de": "Eine Zukunft, die aus der Vergangenheit berichtet wird („me aseguró que“), steht im Konditional: „cambiaría“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-past"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Antes de colgar, Enrique me dijo que no le （　　） a nadie lo de la sorpresa.",
+		"choices": [
+			"contar",
+			"contaré",
+			"contara"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A command reported in the past (\"No se lo cuentes\") becomes the imperfect subjunctive: \"contara\".",
+			"de": "Ein Befehl, der in der Vergangenheit wiedergegeben wird („No se lo cuentes“), wird zum Subjuntivo Imperfecto: „contara“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-past"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hace un mes, Aritz me contó que empezaba un curso de cerámica （　　）, y ya lleva cuatro semanas de clase.",
+		"choices": [
+			"mañana",
+			"el día anterior",
+			"al día siguiente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Reported a month later, \"mañana\" becomes \"al día siguiente\"; the course already has four weeks of classes, so it cannot start tomorrow, and \"el día anterior\" would be before, not after.",
+			"de": "Einen Monat später wiedergegeben wird „mañana“ zu „al día siguiente“; der Kurs läuft schon seit vier Wochen, kann also nicht morgen beginnen, und „el día anterior“ wäre der Tag davor."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-reported-speech-past"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Voy （　　） pan a la panadería de abajo; ¿necesitas algo más?",
+		"choices": [
+			"a por",
+			"para",
+			"de"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In Spain, \"ir a por\" means to go and get something: voy \"a por\" pan.",
+			"de": "In Spanien bedeutet „ir a por“ etwas holen gehen: voy „a por“ pan."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-por-para-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Este cuadro del salón fue pintado （　　） una artista de Lugo.",
+		"choices": [
+			"por",
+			"para",
+			"de"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In the passive, the person who does the action is introduced by \"por\": pintado \"por\" una artista.",
+			"de": "Im Passiv wird die handelnde Person mit „por“ eingeführt: pintado „por“ una artista."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-por-para-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） ser su primer año en España, Mihai habla muy bien español.",
+		"choices": [
+			"Por",
+			"Para",
+			"Con"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Para\" + infinitive can mean \"considering that\": \"Para\" ser su primer año, habla muy bien.",
+			"de": "„Para“ + Infinitiv kann „dafür, dass“ bedeuten: „Para“ ser su primer año, habla muy bien."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-por-para-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Desde enero voy a natación tres veces （　　） semana.",
+		"choices": [
+			"para",
+			"por",
+			"en"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Frequency is expressed with \"por\": tres veces \"por\" semana.",
+			"de": "Die Häufigkeit wird mit „por“ ausgedrückt: tres veces „por“ semana."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-por-para-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En este mercadillo （　　） libros antiguos y discos de vinilo.",
+		"choices": [
+			"se venden",
+			"se vende",
+			"se vendan"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The verb agrees with the things sold (plural \"libros y discos\"): \"se venden\".",
+			"de": "Das Verb richtet sich nach den verkauften Dingen (Plural „libros y discos“): „se venden“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-passive-se-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Me gusta mucho Valencia: allí （　　） muy bien, con playa y buen clima.",
+		"choices": [
+			"se vive",
+			"se viven",
+			"vive"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With no subject or object, the impersonal se takes a singular verb: \"se vive\" bien.",
+			"de": "Ohne Subjekt und Objekt steht das unpersönliche se mit dem Verb im Singular: „se vive“ bien."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-passive-se-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Por la lluvia, esta tarde （　　） dos partidos del torneo de pádel.",
+		"choices": [
+			"se han cancelado",
+			"se ha cancelado",
+			"se han cancelados"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The verb agrees with \"dos partidos\" (plural), and the participle does not change: \"se han cancelado\".",
+			"de": "Das Verb richtet sich nach „dos partidos“ (Plural), das Partizip bleibt unverändert: „se han cancelado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-passive-se-extended"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¡Uy! Se me （　　） las gafas de sol en la terraza del bar.",
+		"choices": [
+			"ha olvidado",
+			"he olvidado",
+			"han olvidado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In the accidental se, the verb agrees with the thing (\"las gafas\", plural): se me \"han olvidado\".",
+			"de": "Beim unabsichtlichen se richtet sich das Verb nach der Sache („las gafas“, Plural): se me „han olvidado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-accidental-se"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Al pequeño Lucas （　　） ha caído el helado al suelo y está llorando.",
+		"choices": [
+			"se le",
+			"le se",
+			"se lo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The order is se + indirect pronoun: a Lucas \"se le\" ha caído.",
+			"de": "Die Reihenfolge ist se + indirektes Pronomen: a Lucas „se le“ ha caído."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-accidental-se"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Anoche （　　） la batería del móvil y no pude llamarte.",
+		"choices": [
+			"me se acabó",
+			"se me acabé",
+			"se me acabó"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Accidental se: \"se\" first, then \"me\", and the verb agrees with \"la batería\": \"se me acabó\".",
+			"de": "Unabsichtliches se: zuerst „se“, dann „me“, und das Verb richtet sich nach „la batería“: „se me acabó“."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-accidental-se"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando habla en público, Nerea siempre （　　） muy nerviosa.",
+		"choices": [
+			"se hace",
+			"se pone",
+			"se vuelve"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A short, passing change of mood uses \"ponerse\": \"se pone\" nerviosa.",
+			"de": "Eine kurze, vorübergehende Veränderung der Stimmung drückt man mit „ponerse“ aus: „se pone“ nerviosa."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-change-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Después de ver aquel documental, mi hermano （　　） socio de una asociación que protege los ríos.",
+		"choices": [
+			"se hizo",
+			"se puso",
+			"se quedó"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Becoming a member by one's own decision uses \"hacerse\": \"se hizo\" socio.",
+			"de": "Aus eigener Entscheidung Mitglied werden drückt man mit „hacerse“ aus: „se hizo“ socio."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-change-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Con su primera novela, la autora （　　） en una persona muy conocida.",
+		"choices": [
+			"se hizo",
+			"se volvió",
+			"se convirtió"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Only \"convertirse\" is followed by \"en\" + noun: \"se convirtió\" en una persona conocida.",
+			"de": "Nur auf „convertirse“ folgt „en“ + Nomen: „se convirtió“ en una persona conocida."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-change-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） mejor de vivir en Gijón es estar tan cerca del mar.",
+		"choices": [
+			"Lo",
+			"El",
+			"La"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For an abstract idea (\"the best thing\") Spanish uses neuter \"lo\" + adjective: \"Lo\" mejor.",
+			"de": "Für eine abstrakte Idee („das Beste“) verwendet man das neutrale „lo“ + Adjektiv: „Lo“ mejor."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-neuter-lo"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Te has enterado de （　　） de Paula? ¡Se va a vivir a Dublín!",
+		"choices": [
+			"lo",
+			"el",
+			"la"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Lo de\" + person means \"the thing about\": \"lo\" de Paula.",
+			"de": "„Lo de“ + Person bedeutet „die Sache mit“: „lo“ de Paula."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-neuter-lo"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No te imaginas （　　） contenta que está Amaia con su perrita nueva.",
+		"choices": [
+			"tan",
+			"muy",
+			"lo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Lo\" + adjective + que stresses how much: no te imaginas \"lo\" contenta que está.",
+			"de": "„Lo“ + Adjektiv + que betont das Ausmaß: no te imaginas „lo“ contenta que está."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-neuter-lo"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） no tenía coche, fui a la entrevista en tren.",
+		"choices": [
+			"Por eso",
+			"Como",
+			"Sin embargo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A cause at the start of the sentence is introduced by \"como\"; \"por eso\" introduces a result, and \"sin embargo\" a contrast.",
+			"de": "Ein Grund am Satzanfang wird mit „como“ eingeleitet; „por eso“ leitet eine Folge ein, „sin embargo“ einen Gegensatz."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-connectors-argument"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No es un problema de dinero, （　　） de tiempo.",
+		"choices": [
+			"sino",
+			"si no",
+			"pero"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a negative, \"sino\" gives the correct alternative: no es X, \"sino\" Y.",
+			"de": "Nach einer Verneinung nennt „sino“ die richtige Alternative: no es X, „sino“ Y."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-connectors-argument"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Este barrio es un poco ruidoso; （　　）, tiene muy buenos comercios y está cerca del trabajo.",
+		"choices": [
+			"por eso",
+			"sin embargo",
+			"así que"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The second part contrasts with the first, so \"sin embargo\"; \"por eso\" and \"así que\" introduce a result.",
+			"de": "Der zweite Teil steht im Gegensatz zum ersten, daher „sin embargo“; „por eso“ und „así que“ leiten eine Folge ein."
+		},
+		"tests": {
+			"grammar": "es-grammar:b1-connectors-argument"
+		}
+	}
+]

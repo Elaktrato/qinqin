@@ -23,3 +23,9 @@ person** (the manifest notice says so).
   and ci siamo conosciuti got its own German (kennengelernt).
 
 The review logs are kept with the project's working files, not in the repository.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of standard Italian, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/it-grammar-*.md` in the project files).
+
+Reviewed together with `it-grammar` (see its REVIEW.md): the same Italian fixes were applied here, plus German wording (a real reflexive example, *man wäscht sich*; *Le ho telefonato* / *L'ho chiamata*; *dass* left out in German). Both packs still share every example.

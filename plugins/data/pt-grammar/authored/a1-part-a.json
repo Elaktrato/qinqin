@@ -19,7 +19,7 @@
         "body": [
           "Every Portuguese noun is either masculine or feminine, and this is true for things and ideas as well as for people. The article shows the gender: o (the) goes with a masculine noun, a (the) with a feminine one: o livro (the book), a mesa (the table). Gender matters because the words around the noun change with it, as you will see in the next lessons. The ending is a good first clue: most nouns in -o are masculine (o carro, o comboio, o quarto) and most nouns in -a are feminine (a casa, a janela, a rapariga).",
           "Some other endings are reliable too. Nouns in -ção, -são, -dade and -gem are feminine: a estação (the station), a televisão, a cidade (the city), a viagem (the trip); the one everyday exception is o coração (the heart). Nouns in -or are masculine: o computador, o elevador, o professor (a woman is a professora: most words for people in -or add -a for a woman, but o ator, a atriz). Three common exceptions are a flor (the flower), a cor (the colour) and a dor (the pain). Most nouns in -ema are masculine: o problema, o sistema, o tema. Nouns in -e give no clue, so you simply learn them: o leite (the milk), o nome (the name), a noite (the night), a parte (the part). Many words for people in -e, and all words for people in -ista, are the same for a man and a woman, and only the article changes: o estudante, a estudante; o artista, a artista. Words around the noun show the gender too: A estudante é portuguesa, O estudante é português.",
-          "Watch out for a few common words that break the -o and -a clue. O dia (the day), o mapa (the map), o programa (the programme), o problema and o sistema end in -a but are masculine. A foto (the photo) ends in -o but is feminine, because it is short for a fotografia. Nouns in -ão that are not -ção or -são are usually masculine (o pão, o cão, o avião), but a mão (the hand) is feminine, and so are a few words for ideas, such as a opinião (the opinion) and a razão (the reason). That is why you say O problema é grande and A foto é bonita. English has no grammatical gender, so it is easy to forget: get into the habit of learning every noun with its article, not casa but a casa, not dia but o dia."
+          "Watch out for a few common words that break the -o and -a clue. O dia (the day), o mapa (the map), o programa (the programme), o problema and o sistema end in -a but are masculine. A foto (the photo) ends in -o but is feminine, because it is short for a fotografia. Nouns in -ão that are not -ção or -são are usually masculine (o pão, o cão, o avião), but a mão (the hand) is feminine, and so are a few words for ideas, such as a opinião (the opinion) and a razão (the reason). That is why you say O problema é sério and A foto é bonita. English has no grammatical gender, so it is easy to forget: get into the habit of learning every noun with its article, not casa but a casa, not dia but o dia."
         ],
         "examples": [
           {
@@ -104,8 +104,8 @@
           },
           {
             "id": "a1-gender-6",
-            "text": "O problema é grande.",
-            "translation": "The problem is big.",
+            "text": "O problema é sério.",
+            "translation": "The problem is serious.",
             "focus": "O problema",
             "distractors": [
               "A problema",
@@ -358,8 +358,8 @@
           },
           {
             "id": "a1-indefinite-5",
-            "text": "— O que é que faz? — Sou enfermeira.",
-            "translation": "— What do you do? — I'm a nurse.",
+            "text": "— O que é que faz na vida? — Sou enfermeira.",
+            "translation": "— What do you do for a living? — I'm a nurse.",
             "focus": "enfermeira",
             "distractors": [
               "uma enfermeira",
@@ -1310,6 +1310,40 @@
               "similar",
               "clearly-wrong"
             ]
+          },
+          {
+            "id": "a1-ser-estar-9",
+            "text": "A Rita é calma, mas hoje está nervosa.",
+            "translation": "Rita is a calm person, but today she's nervous.",
+            "focus": "está",
+            "distractors": [
+              "é",
+              "estão",
+              "estou"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-8",
+            "text": "Hoje é segunda-feira.",
+            "translation": "Today is Monday.",
+            "focus": "é",
+            "distractors": [
+              "está",
+              "estão",
+              "és"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
           }
         ],
         "words": [
@@ -1457,6 +1491,23 @@
               "similar",
               "clearly-wrong"
             ]
+          },
+          {
+            "id": "a1-present-ar-8",
+            "text": "A Rita gosta de café.",
+            "translation": "Rita likes coffee.",
+            "focus": "gosta de",
+            "distractors": [
+              "gosta",
+              "gosta em",
+              "gostas de"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
           }
         ]
       }
@@ -1550,9 +1601,9 @@
           },
           {
             "id": "a1-present-er-ir-5",
-            "text": "Eles escrevem muito bem.",
-            "reading": "/ˈelɨz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
-            "translation": "They write very well.",
+            "text": "Os alunos escrevem muito bem.",
+            "reading": "/uz‿ɐˈlunuz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
+            "translation": "The pupils write very well.",
             "focus": "escrevem",
             "distractors": [
               "escreve",
@@ -1934,7 +1985,7 @@
         ],
         "body": [
           "De (of, from) and em (in, on, at) join with the definite article that follows them, and the two become one word. In sentences like these this is not optional: you don't say or write de o or em a. De + o = do, de + a = da, de + os = dos, de + as = das. Em + o = no, em + a = na, em + os = nos, em + as = nas. So: Sou do Porto (I'm from Porto), as praias do Algarve (the beaches of the Algarve), O livro está na mesa (The book is on the table), Os livros estão nas malas (The books are in the suitcases). Remember that most city names have no article, so nothing joins: Sou de Lisboa, Moro em Faro. But o Porto and o Algarve have one, so you say do Porto, no Algarve. Countries vary: Sou da Alemanha, dos Estados Unidos, do Brasil, but Sou de Portugal, Moro em Inglaterra. In Portugal, Inglaterra, França and Espanha usually take no article after em and de: Moro em Espanha, Sou de França. Na Inglaterra and na França are the usual Brazilian forms. As the subject of a sentence they keep the article: A Inglaterra é bonita.",
-          "Em also joins with the indefinite article: em + um = num, em + uma = numa, and in the plural nuns, numas. In Portugal num and numa are normal in both speech and writing: Moro num apartamento pequeno (I live in a small flat), Trabalho numa escola (I work in a school). In Brazil, em um and em uma are usual in writing. De can also join with um and uma (dum, duma), but here both forms are common, in speech and in writing: de um amigo or dum amigo. De joins with ele, ela, eles and elas too: dele, dela, deles, delas. This is the clearest way to say his, her and their, and the usual one in everyday speech in Portugal. Seu and sua can also mean his or her, as in O João vendeu a sua casa (João sold his house), but they are also the possessive for você and o senhor / a senhora (your), so o seu carro can be ambiguous; o carro dele is not. Dele and dela go after the noun and match the owner, not the thing owned: a casa dela (her house), o carro dele (his car). Note the vowel: dela and delas have an open e, /ˈdɛlɐ/, while dele and deles have a closed one, /ˈdelɨ/. The article in front still matches the thing owned: a casa dele (his house).",
+          "Em also joins with the indefinite article: em + um = num, em + uma = numa, and in the plural nuns, numas. In Portugal num and numa are normal in both speech and writing: Moro num apartamento pequeno (I live in a small flat), Trabalho numa escola (I work in a school). In Brazil, em um and em uma are usual in writing. De can also join with um and uma (dum, duma). In speech de um and dum sound the same; in writing de um and de uma are the usual forms: de um amigo (of a friend). De joins with ele, ela, eles and elas too: dele, dela, deles, delas. This is the clearest way to say his, her and their, and the usual one in everyday speech in Portugal. Seu and sua can also mean his or her, as in O João vendeu a sua casa (João sold his house), but they are also the possessive for você and o senhor / a senhora (your), so o seu carro can be ambiguous; o carro dele is not. Dele and dela go after the noun and match the owner, not the thing owned: a casa dela (her house), o carro dele (his car). Note the vowel: dela and delas have an open e, /ˈdɛlɐ/, while dele and deles have a closed one, /ˈdelɨ/. The article in front still matches the thing owned: a casa dele (his house).",
           "Watch out for look-alikes. No (in the) is a short unstressed word, /nu/, while não (not, no) is nasal and stressed, /ˈnɐ̃w̃/. Both can sit side by side: Não moro no centro (I don't live in the centre). In the same way do (of the), /du/, is not dou (I give), /ˈdo/, which is a verb. A quick test: no and do come before a noun, as in no centro and do Porto, while não comes before a verb (não moro) and dou is itself a verb."
         ],
         "examples": [

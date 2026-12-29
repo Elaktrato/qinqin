@@ -638,3 +638,9 @@ Not applied, and why:
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
 - Lingua Libre recordings for the sounds lessons' words come with P18 (#751).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-grammar-*.md` in the project files).
+
+Seven agents, one per fragment, each reading the English and the German pack together. The main finding: the two packs had drifted apart since the German pack was written, with a different sentence, gap or wrong answers in about 40 examples and a few examples in one pack only. Every example is now the same in both packs (only translations, and the quoted word of *a2-se-impersonal-2*, differ); where the two versions differed, the reviewer kept the clearer exercise and updated the explanation that quotes it. Real errors among them: *a1-conjunctions-6* (*nem* gave a second right answer), *sounds-weak-a-6* (*falámos* also fitted), *a1-days-dates-3* (*No sábado* with *costuma*), *a1-time-2*, *b1-clitic-placement-2-9* (the non-word *ver-ti*), *b1-futuro-conjuntivo-3*. Other fixes: *lhe* is not doubled with *ao senhor*; *de um* is the usual written form, not *dum*; *olhar* has an open o; *velho* /ˈvɛʎu/; the German *a1-address* had the roles of *a menina* reversed.

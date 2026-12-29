@@ -463,7 +463,7 @@
             "translation": "Are you waiting for us? Yes, we're waiting for you outside the station.",
             "focus": "vous attendons",
             "distractors": ["attendons vous", "vous attendez", "leur attendons"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
           }
@@ -715,7 +715,7 @@
             "translation": "Do you still think about your ex-boyfriend? No, I don't think about him any more.",
             "focus": "à lui",
             "distractors": ["y", "lui", "à le"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
           },
@@ -849,7 +849,7 @@
             "translation": "Do you often talk about your brother? Yes, I often talk about him.",
             "focus": "de lui",
             "distractors": ["en", "lui", "de le"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
           }
@@ -899,7 +899,7 @@
           },
           {
             "id": "a2-futur-simple-3",
-            "text": "Demain, il fera beau dans le sud.",
+            "text": "Demain, il fera beau dans le Sud.",
             "translation": "Tomorrow the weather will be nice in the south.",
             "focus": "fera",
             "distractors": ["faira", "fairera", "faisera"],
@@ -1059,7 +1059,7 @@
           "le meilleur, la meilleure, les meilleurs; verb + le mieux, le plus, le moins"
         ],
         "body": [
-          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is normally introduced by de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. English in tempts learners into dans, which is at best colloquial here: use de.",
+          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is normally introduced by de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. English in (the youngest in the family) tempts learners into dans, which is at best colloquial here: use de.",
           "The adjective keeps its usual place. If it normally goes before the noun, so does the superlative: le plus beau jour, la plus petite chambre. If it normally follows, the superlative follows too, and the article appears twice: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Forgetting the second article (la ville plus touristique) is the commonest mistake, and it changes the meaning to a comparative.",
           "Bon and bien are irregular, as in the comparative. Bon gives le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. Bien gives le mieux, which never changes: c'est elle qui danse le mieux. With a verb, le plus and le moins are invariable too: c'est Marc qui travaille le plus. With a noun, use le plus de: c'est lui qui a le plus d'amis.",
           "English most and best match le plus and le mieux after a verb, but before an adjective French needs the article: the most expensive is le plus cher, la plus chère. Note also le pire (the worst) and le moindre (the slightest), which you will meet in fixed phrases such as le pire, c'est que... and je n'en ai pas la moindre idée."
@@ -1156,7 +1156,7 @@
           "French makes adverbs of manner from adjectives with the ending -ment, like English -ly. The rule is to start from the feminine form: lent → lente → lentement (slowly), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. When the masculine adjective ends in a vowel, the ending is added to the masculine: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
           "Adjectives in -ant and -ent replace that ending with -amment and -emment, both pronounced /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent is an exception and gives lentement. A few adverbs take -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil gives gentiment, bref gives brièvement, and the adverbs of bon and mauvais are bien and mal, not bonnement and mauvaisement.",
           "The adverb goes after the conjugated verb: elle parle couramment trois langues, je regarde rarement la télévision. In the passé composé, short and very common adverbs go between the auxiliary and the participle (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), while longer adverbs of manner usually follow the participle: il a répondu poliment, elle a conduit prudemment. Adverbs that comment on the whole sentence, such as heureusement, malheureusement, évidemment and finalement, often go first, followed by a comma.",
-          "English often puts an adverb between subject and verb: I really like, I often go, he quickly answered. French never does: j'aime vraiment, je vais souvent, il a répondu rapidement. Je vraiment aime is the most frequent mistake of English speakers. Never use the adjective as an adverb: il roule lentement, elle chante bien, never il roule lent."
+          "English often puts an adverb between subject and verb: I really like, I often go, he quickly answered. French never does: j'aime vraiment, je vais souvent, il a répondu rapidement. Je vraiment aime is the most frequent mistake of English speakers. Do not use the adjective as an adverb: il roule lentement, elle chante bien, not il roule lent. Only a few fixed phrases use a masculine adjective as an adverb, and you learn them as phrases: ça coûte cher, parler fort, travailler dur, sentir bon."
         ],
         "examples": [
           {

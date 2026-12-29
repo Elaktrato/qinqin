@@ -5,6 +5,30 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Settings and admin rework: a Community switch (contract 340)
+
+- **`features/switches.json`**: a new switch-only feature **`community`** (last in `features`, also in `switchOnly`).
+  `GET /api/features` lists it; `PUT /api/features/community` switches it. Off, the client leaves the Community
+  place (friends, groups, challenges, the activity feed) out of the navigation and the community pages say it is
+  switched off; the server keeps every community route and its data as they are, like every other switch.
+
+## French, Italian, Portuguese and Russian interface (contract 339)
+
+- **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,
+  `pt`, `ru`, `zh-Hans` and `zh-Hant`; `pt` holds European Portuguese.
+- **`i18n/plural-categories.json`**: a bare `pt` locale takes the pt-PT plural rules (0 is `other`), because the `pt`
+  catalogue is European Portuguese; `pt-BR` keeps CLDR's rule (0 is `one`). New cases for `pt`, `pt-PT` and `pt-BR`.
+- **`journal/entries.json`**: `interfaceLanguages` gains `fr`, `it`, `pt` and `ru`; the "language the interface lacks"
+  case now uses `nl`.
+
+## English clitics read as their full words (contract 338)
+
+- **Lookup and segmentation of English contractions** (`lemma/README.md`, English contractions): a clitic piece no
+  dictionary entry is written as reads as its full word, the part's offsets and `matched` still the clitic as written:
+  *n't* as *not*, *'re* as *are*, *'d* as *would* and *had* (the clitics en-words lacks). *didn't* is now *did* + *not*, *you're* *you* + *are*, *I'd* *I* + *would*; before,
+  the clitic had no part. A lookup at the clitic's offset (the web sends the apostrophe's) answers the full word. No
+  route or answer shape changes.
+
 ## Search follows the person's dictionary order (contract 337)
 
 - **`GET /api/search`** takes `dicts`: the caller's dictionary order (dictionary ids, comma separated: their own, else

@@ -338,6 +338,7 @@
 	"reader.groupHighlights.title": "그룹 하이라이트",
 	"reader.highlights.added": "하이라이트 추가됨: {text}",
 	"reader.highlights.bar": "선택한 부분 하이라이트",
+	"reader.highlights.caption": "하이라이트",
 	"reader.highlights.clamp": "하이라이트는 한 문단 안에서만 할 수 있어요. 선택한 부분의 첫 문단만 사용해요.",
 	"reader.highlights.color.blue": "파랑",
 	"reader.highlights.color.green": "초록",

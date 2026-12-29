@@ -172,7 +172,7 @@
 				"summary": "To say whose something is, or what it belongs to, put the owner in the genitive in front of the noun: brolio knyga (my brother's book), Lietuvos sostinė (the capital of Lithuania). The question is kieno? (whose).",
 				"pattern": [
 					"owner in the genitive + noun: brolio knyga, mamos rankinė",
-					"-as → -o, -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+					"-as → -o, masculine -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
 					"Kieno tai knyga? Petro."
 				],
 				"body": [
@@ -507,7 +507,7 @@
 					"uncountable: daug laiko, šiek tiek cukraus"
 				],
 				"body": [
-					"The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
+					"The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Most nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių; a few feminine -is nouns do not, such as naktis (night), naktų. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
 					"Words of amount take the genitive: daug (a lot of, many, much), mažai (little, few), nedaug (not many), kiek (how many, how much), keletas (a few, several), šiek tiek (a little), dauguma (most). With a countable noun the genitive is plural: daug vaikų (many children), mažai pinigų (little money), Kiek knygų perskaitei? (How many books have you read?), keletas žodžių (a few words). The amount word itself does not change, and the verb with keletas or daug as subject is in the third person, which is the same form for singular and plural anyway: Parke auga keletas medžių (A few trees grow in the park).",
 					"A noun that you cannot count, such as laikas (time), cukrus (sugar), vanduo (water) or pienas (milk), stays in the genitive singular: daug laiko (a lot of time), šiek tiek cukraus (a little sugar), mažai pieno (not much milk). English makes the same split with many and much, so if you would say much in English, the Lithuanian noun is usually singular.",
 					"Do not confuse keletas with keli and kelios, which also mean a few or several. Keletas is a noun and takes the genitive plural, but keli (masculine) and kelios (feminine) are adjective-like and agree with their noun in case: keli vaikai (a few children), Turiu kelis klausimus (I have a few questions), kelios knygos. Both are common and mean nearly the same."
@@ -673,7 +673,7 @@
 					"20, 30, 100, 1000: trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
 				],
 				"body": [
-					"The tens are built from the units with -asdešimt: trisdešimt (30), keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) is the odd one out. Then come šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) and milijonas (a million). A compound number is said in order, largest part first, with no and: šimtas dvidešimt trys (123).",
+					"The tens from 40 to 90 are built from the units with -asdešimt: keturiasdešimt (40), penkiasdešimt (50), šešiasdešimt (60), septyniasdešimt (70), aštuoniasdešimt (80), devyniasdešimt (90); dvidešimt (20) and trisdešimt (30) are shorter and have no -as-. Then come šimtas (100), du šimtai (200), tūkstantis (1000), du tūkstančiai (2000) and milijonas (a million). A compound number is said in order, largest part first, with no and: šimtas dvidešimt trys (123).",
 					"The rule for the noun is simple: look only at the last word of the number. If it is vienas or viena (one), the noun is singular, even in 21 or 101: dvidešimt vienas studentas (21 students), šimtas viena knyga (101 books). If it is 2 to 9, the noun is plural and agrees with the number as it did below ten: dvidešimt du broliai (22 brothers), trisdešimt penkios knygos (35 books), dvidešimt keturi mokiniai (24 pupils). If the number ends in 10 to 19 or a round ten, the noun is in the genitive plural: dvidešimt kėdžių (20 chairs), trisdešimt šeimų (30 families), šimtas penkiolika eurų (115 euros).",
 					"Šimtas, tūkstantis and milijonas are really nouns, so the thing counted follows in the genitive plural: šimtas eurų (100 euros), tūkstantis darbuotojų (1000 employees). They also have their own plural, which agrees with the number in front of them: du šimtai (200), penki šimtai (500), trys tūkstančiai (3000), dešimt tūkstančių (10,000), and the counted noun is still in the genitive plural: du šimtai tūkstančių žmonių (200,000 people).",
 					"When the whole phrase is the object of a verb, a number ending in 1 to 9 goes into the accusative with its noun, while the genitive after round numbers stays as it is. Bilietas kainuoja dvidešimt penkis eurus (The ticket costs 25 euros) has penkis eurus in the accusative, but Bilietas kainuoja dvidešimt eurų (20 euros) keeps eurų. Kainuoti (to cost) is followed by the accusative, so you will hear this every time you shop."
@@ -1312,7 +1312,7 @@
 					"yra + nominative: Mano tėvas yra inžinierius."
 				],
 				"body": [
-					"When you say what work someone does, Lithuanian uses dirbti (to work) with the job in the instrumental: Brolis dirba vairuotoju (My brother works as a driver), Vasarą dirbau padavėju (In the summer I worked as a waiter). English needs as; Lithuanian uses only the ending. The verb tapti (to become; tampa, tapo) always takes the instrumental too: Jis tapo direktoriumi (He became the director), Ji nori tapti aktore (She wants to become an actress). So do some verbs of choosing and naming, such as išrinkti (to elect): Jį išrinko seniūnu (They elected him class leader).",
+					"When you say what work someone does, Lithuanian uses dirbti (to work) with the job in the instrumental: Brolis dirba vairuotoju (My brother works as a driver), Vasarą dirbau padavėju (In the summer I worked as a waiter). English needs as; Lithuanian uses only the ending. The verb tapti (to become; tampa, tapo) always takes the instrumental too: Jis tapo direktoriumi (He became the director), Ji nori tapti aktore (She wants to become an actress). So do some verbs of choosing and naming, such as išrinkti (to elect): Jį išrinko klasės seniūnu (They elected him class leader).",
 					"The endings are those of the instrumental lesson: -as becomes -u (padavėjas, padavėju), -ius becomes -iumi (direktorius, direktoriumi), -a stays -a (slaugytoja, nurse) and -ė becomes -e (aktorė, aktore). For a feminine job in -a the instrumental looks the same as the nominative, so Ji dirba mokytoja (She works as a teacher) does not look different, but it is the instrumental. The question word is kuo?: Kuo tu dirbi? (What do you do for a living?), Kuo nori būti? (What do you want to be?).",
 					"With būti (to be) the choice is freer. In the present, to say what someone is, the usual and safest form is the nominative: Mano tėvas yra inžinierius (My father is an engineer), Ji yra gydytoja (She is a doctor). In the past, the future and after an infinitive, Lithuanians use both cases. The nominative simply states what someone is or was: Senelis buvo mokytojas (Grandad was a teacher). The instrumental presents it as a role held for a time or a goal: Kai užaugsiu, būsiu gydytoju (When I grow up, I'll be a doctor), Noriu būti lakūnu (I want to be a pilot). Both are correct; usage guides prefer the nominative for lasting qualities and the instrumental for a role or a temporary state.",
 					"A practical rule for a learner: after dirbti and tapti, always the instrumental; after yra and esu, the nominative; in the other forms of būti, either, with the instrumental sounding more like a role. Do not put a job after dirbti in the nominative or the accusative: dirba mokytojas or dirba mokytoją are both wrong."
@@ -1326,7 +1326,7 @@
 						"distractors": [
 							"vairuotoją",
 							"vairuotojo",
-							"vairuotojui"
+							"vairuotojas"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1342,8 +1342,8 @@
 						"focus": "slaugytoja",
 						"distractors": [
 							"slaugytoją",
-							"slaugytojos",
-							"slaugytojai"
+							"slaugytojas",
+							"slaugytojoje"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1394,7 +1394,7 @@
 						"distractors": [
 							"padavėją",
 							"padavėjas",
-							"padavėjo"
+							"padavėje"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1999,7 +1999,7 @@
 						"distractors": [
 							"broliai",
 							"broliams",
-							"brolių"
+							"broliais"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2301,9 +2301,9 @@
 						"translation": "Go home, it's late.",
 						"focus": "Eik",
 						"distractors": [
-							"Ėjai",
-							"Ėjote",
-							"Ėjo"
+							"Eitk",
+							"Eikis",
+							"Eitas"
 						],
 						"noOrder": true,
 						"contrast": false,

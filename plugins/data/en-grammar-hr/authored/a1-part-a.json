@@ -313,7 +313,7 @@
 							"hers"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -679,7 +679,7 @@
 							"city"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1005,7 +1005,7 @@
 							"mine's"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1421,7 +1421,7 @@
 					"Za imati u značenju posjedovati u britanskom se svakodnevnom govoru vrlo često kaže have got: I've got a sister (imam sestru), We've got a big garden (imamo velik vrt), She's got a cold (prehlađena je). Have got se gotovo uvijek skraćuje: I've got, you've got, we've got, they've got, a u trećem licu he's got, she's got, it's got, pri čemu 's ovdje stoji za has, a ne za is. Got tu nema posebnog značenja; have got znači jednostavno imati. I got a sister bez have u standardnom je engleskom pogrešno: I got znači dobio sam, a bez have zvuči kao vrlo neformalni američki govor.",
 					"Za pitanje stavljaš have naprijed: Have you got a pen? (Imaš li olovku?), Has your flat got a balcony? (Ima li tvoj stan balkon?). Kratki odgovor ponavlja samo have, bez got: Yes, I have (imam) ili No, I haven't (nemam), baš kao hrvatski kratki odgovori Imam. i Nemam. Niječni oblik glasi haven't got i hasn't got: We haven't got a car (nemamo auto). Pazi na dvostruku negaciju: nemam ništa je I haven't got anything, a ne I haven't got nothing.",
 					"Jednako je ispravno, i u britanskom engleskom, have bez got, s pomoćnim glagolom do u pitanjima i niječnim rečenicama: Do you have any children? (Imate li djece?), I don't have a car (nemam auto). U američkom engleskom to je uobičajen oblik. Ne miješaj ta dva oblika: Do you have got...? ili I don't have got su pogrešni.",
-					"Have got vrijedi samo za imati u značenju posjedovati ili bolovati od nečega. Kad have označava radnju, nikad ne stoji got: have breakfast (doručkovati), have a shower (tuširati se), have a party (prirediti zabavu). Hrvatski za to obično ima jedan glagol, pa je dobro te izraze učiti kao cjelinu. Ispred breakfast ne stoji član: have breakfast, a ne have a breakfast. U prošlosti got također nestaje: When I was a child, I had a dog (Kad sam bio dijete, imao sam psa)."
+					"Have got vrijedi samo za imati kao stanje: posjedovati, imati obitelj ili neku obvezu, bolovati od nečega (I've got a meeting at three). Kad have označava radnju, nikad ne stoji got: have breakfast (doručkovati), have a shower (tuširati se), have a party (prirediti zabavu). Hrvatski za to obično ima jedan glagol, pa je dobro te izraze učiti kao cjelinu. Ispred breakfast ne stoji član: have breakfast, a ne have a breakfast. U prošlosti got također nestaje: When I was a child, I had a dog (Kad sam bio dijete, imao sam psa)."
 				],
 				"examples": [
 					{
@@ -1469,7 +1469,7 @@
 							"I got"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

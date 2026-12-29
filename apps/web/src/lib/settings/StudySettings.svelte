@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { addDays } from '#lib/time/studyDay.ts';
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { deleteVacation, saveVacation } from '#lib/studycore/commands/keyed.ts';
@@ -49,7 +50,7 @@
 
 	let startMode = $state<'now' | 'date'>('now');
 	let startDate = $state('');
-	let endMode = $state<'open' | 'date'>('open');
+	let endMode = $state<'week' | 'twoweeks' | 'open' | 'date'>('open');
 	let endDate = $state('');
 	let scopeMode = $state<'all' | 'chosen'>('all');
 	let chosen = $state<number[]>([]);
@@ -124,6 +125,11 @@
 		return out;
 	}
 
+	/** The last day off of a preset: a week (or two) of days from the first one, that one included. */
+	function presetEnd(from: string, days: number): string {
+		return addDays(from, days - 1);
+	}
+
 	async function create(): Promise<void> {
 		error = '';
 		note = '';
@@ -131,7 +137,15 @@
 		try {
 			const draft: Draft = {
 				start: startMode === 'now' ? 'now' : startDate,
-				end: endMode === 'open' ? null : endDate,
+				end:
+					endMode === 'open'
+						? null
+						: endMode === 'date'
+							? endDate
+							: presetEnd(
+									startMode === 'date' && startDate !== '' ? startDate : today,
+									endMode === 'week' ? 7 : 14
+								),
 				scope: scopeMode === 'all' ? 'all' : { workspaces: [...chosen].sort((a, b) => a - b) }
 			};
 			const covered = scopeMode === 'all' ? list.map((w) => w.id) : chosen;
@@ -173,8 +187,16 @@
 		}
 	}
 
-	async function saveLimits(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
+	// The daily limits save themselves once a choice is made or a number committed (the designer review: an edited
+	// limit was lost on leaving the screen, the only Save button among self-saving settings). A change while one is
+	// saving is saved right after it.
+	let saveAgain = false;
+	async function saveLimits(event?: SubmitEvent): Promise<void> {
+		event?.preventDefault();
+		if (busy) {
+			saveAgain = true;
+			return;
+		}
 		limitsMessage = '';
 		limitsError = '';
 		// The workspace whose limits the form shows, captured now (#174).
@@ -194,6 +216,10 @@
 			limitsError = t('settings.deckLimits.saveFailed');
 		} finally {
 			busy = false;
+			if (saveAgain) {
+				saveAgain = false;
+				void saveLimits();
+			}
 		}
 	}
 
@@ -206,12 +232,19 @@
 	<Section title={t('settings.limits.title')}>
 		<p class="hint">{t('settings.limits.hint')}</p>
 		<form novalidate onsubmit={saveLimits} aria-label={t('settings.limits.formLabel')}>
-			<LimitField legend={t('settings.deckLimits.newPerDay')} name="ws-new" bind:state={newState} />
-			<LimitField legend={t('settings.deckLimits.reviewsPerDay')} name="ws-reviews" bind:state={reviewsState} />
-			<div class="actions">
-				<Button type="submit" disabled={busy || workspaceId === null}>{t('settings.deckLimits.save')}</Button>
-				{#if limitsMessage}<span role="status">{limitsMessage}</span>{/if}
-			</div>
+			<LimitField
+				legend={t('settings.deckLimits.newPerDay')}
+				name="ws-new"
+				bind:state={newState}
+				onchange={() => void saveLimits()}
+			/>
+			<LimitField
+				legend={t('settings.deckLimits.reviewsPerDay')}
+				name="ws-reviews"
+				bind:state={reviewsState}
+				onchange={() => void saveLimits()}
+			/>
+			<p class="saved" role="status">{limitsMessage}</p>
 		</form>
 		{#if limitsError}
 			<p class="error" role="alert">{limitsError}</p>
@@ -251,10 +284,12 @@
 				label={t('settings.vacation.end')}
 				value={endMode}
 				options={[
+					{ value: 'week', label: t('settings.vacation.oneWeek') },
+					{ value: 'twoweeks', label: t('settings.vacation.twoWeeks') },
 					{ value: 'open', label: t('settings.vacation.untilEnd') },
 					{ value: 'date', label: t('settings.vacation.untilDate') }
 				]}
-				onchange={(v) => (endMode = v === 'date' ? 'date' : 'open')}
+				onchange={(v) => (endMode = v === 'week' || v === 'twoweeks' || v === 'date' ? v : 'open')}
 			/>
 			{#if endMode === 'date'}
 				<Field
@@ -356,13 +391,11 @@
 		gap: var(--space-4);
 	}
 
-	/* The button at its own width, as on every other screen, with the saved line beside it. */
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-3);
-		margin-top: var(--space-3);
+	.saved {
+		margin: var(--space-1) 0 0;
+		min-height: 1lh;
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	.periods {

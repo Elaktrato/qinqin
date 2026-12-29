@@ -157,3 +157,11 @@ From independent round 2 (Seoul teacher); the course text stays as it is because
   one of them gets a unit.
 - 한국, 한국어 and the place names are not in the level list, so each text that uses them spends a new word on them.
 - Times of day and some native numbers (시, 일곱, 여덟) reach the fill late; the beginner texts avoid clock times.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 0 fixes applied, 7 suggestions not applied.
+Every change and suggestion is listed in [`ko/course-ko-course.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/course-ko-course.md). Still not reviewed by a person.

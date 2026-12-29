@@ -328,6 +328,7 @@
 	"reader.groupHighlights.title": "Resaltados del grupo",
 	"reader.highlights.added": "Resaltado añadido: {text}",
 	"reader.highlights.bar": "Resaltar la selección",
+	"reader.highlights.caption": "Resaltar",
 	"reader.highlights.clamp": "Un resaltado no sale de un párrafo: solo se usa el primer párrafo de tu selección.",
 	"reader.highlights.color.blue": "Azul",
 	"reader.highlights.color.green": "Verde",

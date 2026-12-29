@@ -558,5 +558,1237 @@
     }
    }
   ]
+ },
+ {
+  "id": "topik2-cloze-0021",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "기린은 하루에 잠을 자는 시간이 30분에서 2시간 정도밖에 되지 않는다. 그것도 한 번에 길게 자지 않고 몇 분씩 나누어 잔다. 넓은 초원에 사는 기린은 사자 같은 맹수의 공격을 받기 쉬운데, 키가 크고 몸이 무거워서 [1]. 깊이 잠든 사이에 공격을 받으면 피하기 어렵기 때문에 짧게 자면서 주변을 살피는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0021-1",
+    "stem": "",
+    "choices": [
+     "먹이를 찾느라 하루 대부분을 서서 보낸다",
+     "멀리 있는 적도 남보다 먼저 발견할 수 있다",
+     "누웠다가 일어나는 데 시간이 오래 걸린다",
+     "다른 동물보다 피로를 훨씬 덜 느끼는 편이다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The next sentence says a deeply asleep giraffe could not escape an attack, which follows from its being slow to get up; spotting enemies early or feeling less tired would not make deep sleep dangerous."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0022",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "남극의 황제펭귄은 영하 수십 도의 추위와 거센 바람 속에서 겨울을 난다. 이때 수천 마리의 펭귄이 몸을 바짝 붙이고 둥글게 모여 체온을 지킨다. 그런데 무리의 가장자리에 있는 펭귄은 찬 바람을 그대로 맞게 되므로 펭귄들은 [1]. 덕분에 어느 한 펭귄만 계속 추위에 시달리지 않는다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0022-1",
+    "stem": "",
+    "choices": [
+     "조금씩 움직이며 안쪽과 바깥쪽 자리를 바꾼다",
+     "가장 힘이 센 펭귄을 늘 바깥쪽에 세운다",
+     "모두 바람을 등지고 같은 방향으로 선다",
+     "무리를 작게 나누어 여기저기로 흩어진다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Only taking turns between the edge and the centre explains why no single penguin keeps suffering the cold; keeping the strongest outside or all facing away from the wind would leave the same birds at the edge."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0023",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "달걀이 신선한지 알고 싶다면 소금물에 넣어 보면 된다. 달걀 껍데기에는 눈에 보이지 않는 작은 구멍이 많아서 시간이 지날수록 안의 수분이 빠져나가고 그 자리에 공기가 찬다. 따라서 [1] 오래된 달걀일 가능성이 크다. 반대로 바닥에 가라앉아 옆으로 눕는 달걀은 낳은 지 얼마 되지 않은 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0023-1",
+    "stem": "",
+    "choices": [
+     "껍데기 색이 짙은 달걀일수록",
+     "바닥에 빨리 가라앉는 달걀일수록",
+     "소금물 색을 바꾸는 달걀일수록",
+     "물 위로 떠오르는 달걀일수록"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "An old egg holds more air, so it floats; the last sentence says the sinking egg is the fresh one, which rules out the sinking choice."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0024",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "덜 익은 키위나 아보카도를 빨리 먹고 싶다면 잘 익은 바나나와 함께 봉지에 넣어 두면 된다. 바나나에서는 과일을 익게 만드는 기체가 나오는데, 봉지 안에 이 기체가 모이면 옆에 있는 과일도 더 빨리 익는다. 반대로 [1] 바나나와 떨어진 곳에 보관하는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0024-1",
+    "stem": "",
+    "choices": [
+     "덜 익은 과일을 빨리 먹고 싶다면",
+     "다른 과일을 오래 두고 먹으려면",
+     "바나나를 더 달게 만들고 싶다면",
+     "키위를 봉지에 넣어 익히려면"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "반대로 calls for the opposite of ripening fruit fast: to keep other fruit longer, store it away from the banana's gas. Ripening kiwi quickly is what the bag next to the banana is for."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0025",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "낙타의 등에 있는 혹에 물이 가득 들어 있다고 생각하는 사람이 많다. 그러나 혹 안에 들어 있는 것은 물이 아니라 지방이다. 낙타는 먹이를 구하기 어려울 때 이 지방을 분해해 에너지로 쓰기 때문에 [1]. 실제로 먹지 못한 기간이 길어지면 혹이 작아지고 한쪽으로 처지기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0025-1",
+    "stem": "",
+    "choices": [
+     "물을 마시지 않으면 혹이 더 커진다",
+     "오랫동안 먹지 않고도 버틸 수 있다",
+     "사막의 모래바람을 잘 견딜 수 있다",
+     "더운 낮에도 체온이 오르지 않는다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The hump stores fat that the camel burns when there is no food, so it can go a long time without eating; the shrinking hump in the last sentence confirms this."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0026",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "문어는 주변 환경에 맞춰 몸의 색을 순식간에 바꾼다. 피부 아래에 색소가 든 작은 주머니가 수없이 많은데, 이 주머니를 늘리거나 줄여서 색을 조절하는 것이다. 이 능력 덕분에 문어는 바위나 모래 위에 가만히 있으면 [1]. 또 화가 나거나 놀랐을 때도 몸의 색이 변해 감정이 드러나기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0026-1",
+    "stem": "",
+    "choices": [
+     "몸의 온도를 낮게 유지한다",
+     "다른 문어를 쉽게 불러 모은다",
+     "먹이를 멀리서도 알아본다",
+     "적의 눈에 잘 띄지 않는다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Matching its colour to the rock or sand lets a still octopus hide from enemies; colour change has nothing to do with body temperature or seeing prey."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0027",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "손을 물로만 씻으면 깨끗해진 것 같지만 세균은 생각보다 많이 남아 있다. 세균은 손의 기름기에 붙어 있는 경우가 많은데, 기름은 물에 잘 씻겨 나가지 않기 때문이다. 비누는 기름과 물을 함께 붙잡는 성질이 있어서 [1]. 따라서 손을 씻을 때는 비누를 묻혀 30초 이상 구석구석 문지르는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0027-1",
+    "stem": "",
+    "choices": [
+     "기름기와 함께 세균을 떼어 낸다",
+     "손에 남은 물기를 빨리 말려 준다",
+     "손의 피부를 더 부드럽게 해 준다",
+     "물을 적게 써도 손이 잘 젖는다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Germs cling to grease that water alone cannot remove; soap binds grease and water, so it lifts the grease and the germs with it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0028",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "번호표를 뽑고 오래 기다려야 한다는 불만이 많던 ○○은행의 한 지점이 대기 화면에 손님마다 자기 차례와 남은 예상 시간을 보여 주기 시작했다. 실제 대기 시간은 거의 그대로였지만 불만은 크게 줄었다. 손님들이 [1] 기다리는 동안 덜 초조해했기 때문이다. 이처럼 실제 시간을 줄이지 않고도 사람들이 느끼는 기다림의 괴로움은 줄일 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0028-1",
+    "stem": "",
+    "choices": [
+     "직원과 상담하는 시간이 전보다 길어져서",
+     "다른 지점보다 빨리 일을 보게 되어",
+     "얼마나 더 기다려야 하는지 알게 되어",
+     "대기실 의자가 전보다 훨씬 편해져서"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The screen showed each customer's turn and remaining time, so customers knew how long was left and fretted less. The wait itself was unchanged, which rules out being served sooner; longer consultations and chairs are not mentioned."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0029",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "상점에서는 10,000원 대신 9,900원처럼 끝자리를 조금 낮춘 가격을 자주 볼 수 있다. 차이는 100원에 불과하지만 사람들은 가격을 읽을 때 [1] 9,900원을 훨씬 싸다고 느낀다. 맨 앞자리가 1에서 9로 바뀌면서 만 원대가 아니라 천 원대 상품처럼 보이는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0029-1",
+    "stem": "",
+    "choices": [
+     "끝자리 숫자를 더 꼼꼼히 살피기 때문에",
+     "다른 가게의 가격과 비교하기 때문에",
+     "숫자보다 상품의 모양을 먼저 보기 때문에",
+     "맨 앞자리 숫자에 먼저 주목하기 때문에"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The last sentence explains that the first digit makes the price look like it belongs to a lower range, so people focus on the leading digit, not the last ones."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0030",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "차가운 아이스크림을 급하게 먹으면 머리가 띵하게 아플 때가 있다. 차가운 음식이 입천장에 닿으면 [1]. 이때 그곳으로 피가 갑자기 몰려드는 것을 뇌가 통증으로 받아들이는 것이다. 그래서 조금씩 천천히 먹거나 혀로 입천장을 데워 주면 이런 두통을 피할 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0030-1",
+    "stem": "",
+    "choices": [
+     "입안의 침이 한꺼번에 말라 버린다",
+     "그 주변 혈관이 좁아졌다가 넓어진다",
+     "혀의 감각이 잠시 무뎌진다",
+     "목의 근육이 순간적으로 단단하게 굳는다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The next sentence says blood suddenly rushes to that spot, which follows only from the blood vessels there narrowing and then widening; dry saliva, a numb tongue or stiff neck muscles have nothing to do with blood flow."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0031",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "높은 산에 올라가 밥을 지으면 쌀이 설익는 경우가 많다. 높은 곳일수록 공기의 압력이 낮아서 물이 100도보다 낮은 온도에서 끓기 때문이다. 물이 끓더라도 [1] 쌀이 충분히 익지 않는 것이다. 그래서 산에서는 냄비 뚜껑 위에 무거운 돌을 올려 압력을 높이기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0031-1",
+    "stem": "",
+    "choices": [
+     "그 온도가 평지에서보다 낮아서",
+     "물의 양이 갑자기 많아져서",
+     "쌀이 물을 너무 빨리 먹어서",
+     "끓는 소리가 잘 들리지 않아서"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Water boils below 100 degrees at altitude, so even boiling water is not hot enough to cook the rice; the stone on the lid raises the pressure and so the temperature."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0032",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "조용한 도서관보다 사람들의 말소리가 적당히 들리는 카페에서 공부가 더 잘된다는 사람이 많다. 한 연구에 따르면 아주 조용한 곳보다 어느 정도 소음이 있는 곳에서 사람들이 더 창의적인 생각을 해냈다. 적당한 소음은 [1] 오히려 생각을 넓히는 데 도움이 된다는 것이다. 하지만 소음이 지나치게 크면 집중력이 떨어지므로 주의해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0032-1",
+    "stem": "",
+    "choices": [
+     "뇌를 알맞게 자극하여",
+     "주변 사람의 대화에 끌려",
+     "완전한 고요함을 만들어",
+     "마음을 쉽게 지치게 해"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The study found more creative ideas with some noise, so moderate noise must stimulate the brain; being drawn into other people's talk or tiring the mind would not help thinking."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0033",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "종이컵은 종이로 만들어져 쉽게 재활용될 것 같지만 실제로는 그렇지 않은 경우가 많다. 뜨거운 음료가 새지 않도록 컵 안쪽에 얇은 플라스틱 막을 입혀 두었기 때문이다. 이 막을 [1] 종이만 다시 쓸 수 있는데, 그 과정에 비용이 많이 들어 대부분의 종이컵은 그냥 버려진다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0033-1",
+    "stem": "",
+    "choices": [
+     "더 두껍게 입혀야",
+     "깨끗이 헹궈 두어야",
+     "따로 벗겨 내야",
+     "색을 칠해 두어야"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The paper can be reused only once the plastic lining is separated from it, and this costly step is why most cups are thrown away; rinsing does not remove the lining."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0034",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "개미들이 한 줄로 길게 늘어서서 이동하는 모습을 본 적이 있을 것이다. 먹이를 찾은 개미는 집으로 돌아가는 길에 냄새가 나는 물질을 땅에 남기고, 다른 개미들은 이 냄새를 따라 먹이가 있는 곳으로 간다. 먹이를 가지고 돌아오는 개미가 많아질수록 [1]. 반대로 먹이가 다 떨어지면 냄새가 점점 사라져 개미들도 더 이상 그 길로 다니지 않는다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0034-1",
+    "stem": "",
+    "choices": [
+     "개미들은 다른 길을 찾는다",
+     "그 길에 남은 냄새가 더 진해진다",
+     "먹이의 냄새는 점점 사라진다",
+     "집으로 가는 길은 더 멀어진다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Every returning ant leaves more scent, so the trail grows stronger; the next sentence gives the opposite case, the scent fading when no ants come back with food."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0035",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "고속도로는 평평한 땅에서도 일부러 길을 조금씩 굽게 만드는 경우가 많다. 길이 끝없이 곧게 뻗어 있으면 운전자가 [1]. 비슷한 풍경이 계속되고 운전대를 움직일 일도 없으면 뇌가 긴장을 풀어 버리기 때문이다. 적당한 곡선은 운전자가 계속 앞을 살피게 해 사고를 줄여 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0035-1",
+    "stem": "",
+    "choices": [
+     "속도를 지나치게 줄이기 쉽다",
+     "길을 잘못 들기 쉽다",
+     "연료를 더 많이 쓰기 쉽다",
+     "졸거나 주의가 흐트러지기 쉽다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The reason given is that the brain relaxes its attention on a long straight road, so drivers tend to doze off or lose focus; curves keep them watching the road. Speed, wrong turns and fuel are not what a relaxed brain explains."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0036",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "바다거북은 모래 속에 알을 낳는데, 새끼가 암컷이 될지 수컷이 될지는 알이 묻힌 모래의 온도에 따라 정해진다. 모래가 따뜻할수록 암컷이, 서늘할수록 수컷이 많이 태어난다. 그런데 지구의 기온이 오르면서 최근 몇몇 바닷가에서는 [1]. 과학자들은 이런 일이 계속되면 바다거북이 짝을 찾기 어려워져 그 수가 크게 줄 수 있다고 걱정한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0036-1",
+    "stem": "",
+    "choices": [
+     "수컷 새끼가 전보다 훨씬 많아졌다",
+     "알을 낳으러 오는 거북이 사라졌다",
+     "태어나는 새끼가 거의 다 암컷이다",
+     "알이 깨어나는 시기가 늦어지고 있다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Warmer sand gives more females, so rising temperatures leave almost only female hatchlings, which is why turtles may find it hard to find mates; more males would be the opposite of what warming does."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0037",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "점심을 먹은 뒤 쏟아지는 졸음을 참기 어려울 때는 짧은 낮잠이 도움이 된다. 다만 낮잠이 30분을 넘으면 뇌가 깊은 잠에 빠지게 되어 [1]. 그래서 전문가들은 낮잠을 잘 때 20분 정도만 자고 일어나도록 알람을 맞춰 두라고 권한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0037-1",
+    "stem": "",
+    "choices": [
+     "깨어난 뒤에 오히려 더 멍해진다",
+     "밤에 잠이 훨씬 더 잘 오게 된다",
+     "오후 내내 기분이 상쾌해진다",
+     "점심을 먹어도 배가 금방 고파진다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "다만 introduces a drawback of a long nap: waking from deep sleep leaves you groggy, which is why experts say to stop at about 20 minutes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0038",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "구름이 끼어 흐린 날에는 햇볕이 약하니 자외선 차단제를 바르지 않아도 된다고 생각하기 쉽다. 그러나 피부에 해로운 자외선은 [1] 땅에 닿는다. 흐린 날에도 맑은 날의 절반이 넘는 자외선이 내리쬐는 경우가 많다. 따라서 날씨와 관계없이 밖에 오래 있을 때는 차단제를 바르는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0038-1",
+    "stem": "",
+    "choices": [
+     "해가 높이 뜬 한낮에만",
+     "해가 질 무렵에만",
+     "비가 올 때 더 많이",
+     "구름을 뚫고 상당 부분"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "그러나 contradicts the idea that clouds block UV, and the next sentence says over half still gets through, so most UV passes through the clouds."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0039",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "나이가 들면 목이 마르다는 느낌이 줄어든다. 몸에 물이 부족해도 뇌가 이를 늦게 알아차리기 때문이다. 그래서 노인들은 [1] 몸에 수분이 부족해지기 쉽다. 전문가들은 목이 마르지 않더라도 시간을 정해 두고 물을 조금씩 자주 마시라고 조언한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0039-1",
+    "stem": "",
+    "choices": [
+     "물을 너무 많이 마신 탓에",
+     "스스로 알아차리지 못한 채",
+     "땀을 거의 흘리지 않아서",
+     "음식을 싱겁게 먹는 바람에"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Because the brain notices thirst late, older people run short of water without realising it; that is why they should drink on a schedule even when not thirsty."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0040",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "고래는 바다에 살지만 물고기와 달리 폐로 숨을 쉬기 때문에 일정한 시간마다 물 위로 올라와야 한다. 그렇다면 고래는 잠을 어떻게 잘까? 고래는 뇌의 절반씩 번갈아 가며 잠을 잔다. 한쪽 뇌가 쉬는 동안에도 다른 쪽 뇌는 깨어 있어서 [1]."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0040-1",
+    "stem": "",
+    "choices": [
+     "한 번 잠들면 며칠 동안 깨지 않는다",
+     "물속에서 숨을 훨씬 오래 참게 된다",
+     "잠든 상태에서도 숨을 쉬러 올라간다",
+     "꿈을 꾸는 시간이 사람보다 더 길다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The text opens with the whale's need to surface to breathe; the half of the brain that stays awake lets it keep doing so while the other half sleeps."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0041",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "낮에는 40도가 넘을 만큼 뜨거운 사막도 밤이 되면 기온이 크게 떨어져 추워진다. 사막에는 [1] 낮 동안 땅에 쌓인 열이 밤사이 하늘로 쉽게 빠져나가기 때문이다. 공기 중의 수분과 구름은 이불처럼 땅의 열을 붙잡아 두는 역할을 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0041-1",
+    "stem": "",
+    "choices": [
+     "바람이 불지 않고 모래가 많아서",
+     "낮이 짧고 해가 일찍 지는 탓에",
+     "나무가 적고 동물이 드문 탓에",
+     "공기가 메마르고 구름이 드물어서"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The last sentence says moisture and clouds hold heat like a blanket, so the desert loses heat at night because its air is dry and cloudless."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0042",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "박물관에 가 보면 오래된 그림이나 옷감이 전시된 곳은 유난히 어둡다. 빛에 오래 노출되면 [1] 때문이다. 특히 종이나 천으로 만든 유물은 빛에 약해서 전시 기간을 짧게 정하고 쉬는 기간을 두기도 한다. 관람객이 사진을 찍을 때 플래시를 쓰지 못하게 하는 것도 같은 이유이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0042-1",
+    "stem": "",
+    "choices": [
+     "유물의 색이 바래고 상하기",
+     "관람객의 눈이 쉽게 피로해지기",
+     "그림 속 내용이 잘 보이지 않기",
+     "전시실의 온도가 너무 낮아지기"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The text says paper and cloth objects are weak against light and get rest periods, so the low light protects the objects, not the visitors' eyes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0043",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "한옥의 지붕 끝은 벽보다 훨씬 바깥으로 길게 나와 있는데 이 부분을 처마라고 한다. 여름에는 해가 높이 떠 있어서 [1]. 반면 해가 낮게 뜨는 겨울에는 햇빛이 처마 아래로 깊숙이 들어와 방 안을 따뜻하게 해 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0043-1",
+    "stem": "",
+    "choices": [
+     "처마 밑까지 햇빛이 들어온다",
+     "지붕 위에 눈이 쌓이지 않는다",
+     "처마에 빗물이 고이지 않는다",
+     "처마가 뜨거운 햇빛을 가려 준다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "반면 contrasts summer with winter, when the low sun reaches deep into the room; so in summer the high sun is blocked by the eaves."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0044",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "김치나 된장을 담가 두던 옹기는 흙으로 빚어 구운 그릇이다. 옹기의 벽에는 눈에 보이지 않는 아주 작은 구멍이 있어서 물은 새지 않지만 [1]. 그래서 옹기에 담긴 음식은 쉽게 상하지 않고 천천히 알맞게 익는다. 이런 특징 때문에 옹기를 '숨 쉬는 그릇'이라고 부르기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0044-1",
+    "stem": "",
+    "choices": [
+     "햇빛이 안으로 들어간다",
+     "공기는 조금씩 드나든다",
+     "그릇이 쉽게 깨지고 만다",
+     "무게가 아주 가벼워진다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The tiny pores keep water in but let air pass, which is why the jar is called a 'breathing' vessel and the food ferments well."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0045",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "전기차는 엔진 대신 전기 모터로 움직이기 때문에 달릴 때 소리가 거의 나지 않는다. 조용하다는 것은 장점이지만, 보행자가 [1] 사고가 날 위험이 커진다. 그래서 전기차가 느린 속도로 달릴 때는 일부러 소리를 내도록 하는 규정을 둔 나라가 많다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0045-1",
+    "stem": "",
+    "choices": [
+     "차가 다가오는 것을 알아차리지 못해",
+     "주변 소음에 신호를 듣지 못해",
+     "길을 건너는 시간이 짧아지는 탓에",
+     "차의 색을 구별하지 못하는 탓에"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "A silent car cannot be heard approaching, which is why the rule makes it produce sound; the problem is the car's quietness, not other noise."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0046",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "비행기의 창문은 모두 모서리가 둥글다. 하늘을 나는 비행기의 몸체는 안팎의 압력 차이 때문에 큰 힘을 받는데, 네모난 창문은 [1] 금이 가기 쉽다. 반면 둥근 창문은 힘이 한곳에 모이지 않고 고르게 퍼져서 더 튼튼하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0046-1",
+    "stem": "",
+    "choices": [
+     "바깥 풍경이 넓게 보여",
+     "무게가 훨씬 가벼워서",
+     "그 힘이 모서리에 몰려",
+     "햇빛을 많이 받아서"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The contrast with round windows, where force does not gather in one place, shows that square windows crack because the force collects at the corners."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0047",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "추운 겨울날 밖에서 휴대폰을 쓰다 보면 배터리가 평소보다 빨리 닳거나 갑자기 꺼지기도 한다. 배터리는 안에서 일어나는 화학 반응으로 전기를 만드는데, 온도가 낮아지면 이 반응이 느려지기 때문이다. 따라서 겨울철에는 [1] 배터리를 오래 쓰는 데 도움이 된다. 다만 따뜻한 곳에 들어와 온도가 다시 올라가면 배터리는 대부분 원래대로 돌아온다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0047-1",
+    "stem": "",
+    "choices": [
+     "휴대폰을 주머니 속에 넣고 다니는 것이",
+     "휴대폰을 가방 바깥에 매달아 두는 것이",
+     "배터리를 끝까지 다 쓰고 충전하는 것이",
+     "화면을 평소보다 밝게 해 두는 것이"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Cold slows the battery's reaction, so keeping the phone warm in a pocket helps; hanging it outside the bag would expose it to more cold."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0048",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "얼린 고기를 녹일 때 상온에 꺼내 두는 사람이 많다. 그러나 이렇게 하면 [1] 세균이 빠르게 늘어날 수 있다. 고기 속은 아직 얼어 있어도 겉은 이미 세균이 자라기 좋은 온도가 되기 때문이다. 시간이 조금 더 걸리더라도 냉장실에서 천천히 녹이는 것이 안전하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0048-1",
+    "stem": "",
+    "choices": [
+     "아직 얼어 있는 고기 속에서",
+     "고기를 담아 둔 그릇 밑에서",
+     "냉장실의 다른 음식에서",
+     "속보다 먼저 녹은 겉면에서"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The next sentence says the surface warms up while the inside is still frozen, so germs grow on the thawed outside, not in the frozen centre."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0049",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "잠들기 직전까지 침대에서 휴대폰을 보는 사람이 많다. 그런데 휴대폰 화면에서 나오는 밝은 빛은 뇌가 아직 낮이라고 착각하게 만든다. 그러면 [1] 잠들기까지 시간이 오래 걸리고 깊이 자기도 어렵다. 전문가들은 잠자리에 들기 한 시간 전부터는 휴대폰을 멀리하라고 권한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0049-1",
+    "stem": "",
+    "choices": [
+     "눈이 금방 피로해져 쉽게 졸려",
+     "몸이 잠잘 준비를 늦게 해서",
+     "몸의 온도가 내려가 편안해져",
+     "낮에 한 일이 또렷이 떠올라"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "If the brain thinks it is still daytime, the body delays its signal to sleep, so falling asleep takes longer; getting sleepy or relaxed would not."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0050",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "꽃병에 꽂은 꽃을 오래 보려면 줄기 끝을 비스듬히 잘라 주는 것이 좋다. 줄기를 똑바로 자르면 [1]. 반면 비스듬히 자르면 바닥과의 사이에 틈이 생기고 물에 닿는 면도 넓어져 물을 더 잘 빨아들인다. 또 줄기를 물속에서 자르면 자른 면으로 공기가 들어가지 않아 꽃이 더 오래 싱싱하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0050-1",
+    "stem": "",
+    "choices": [
+     "줄기가 짧아져서 꽃병에 꽂아 두기 어렵다",
+     "꽃잎이 금방 시들어 떨어져서 보기에 좋지 않다",
+     "자른 면이 꽃병 바닥에 붙어 물이 잘 안 오른다",
+     "줄기에서 냄새가 나서 물이 금방 상해 버린다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "반면 contrasts the slanted cut, which leaves a gap between the stem and the vase floor and draws water better, so a straight cut sits flat on the floor and takes up water poorly. Length, petals and smell are not what the slanted cut solves."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0051",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시는 갑자기 비가 올 때 쓸 수 있도록 지하철역마다 공유 우산을 두고 누구나 무료로 빌려 가게 했다. 처음에는 5,000개를 두었지만 석 달 만에 역에 남은 우산은 수백 개에 불과했다. [1]. 결국 시는 교통 카드를 찍어야 우산을 빌릴 수 있게 하고, 일주일 안에 돌려주지 않으면 요금을 받기로 했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0051-1",
+    "stem": "",
+    "choices": [
+     "비가 자주 오지 않아 빌리는 사람이 적었던 것이다",
+     "누가 빌려 갔는지 몰라 돌려받을 방법이 없었던 것이다",
+     "우산이 무거워 들고 다니기를 싫어한 것이다",
+     "역마다 우산을 놓아둘 자리가 부족했던 것이다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The city's fix, a transport-card check and a fee for late return, shows the problem was not knowing who took the umbrellas, so they never came back. Few borrowers would have left many umbrellas at the stations, not a few hundred."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0052",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "어려운 사람을 돕자고 호소할 때 '수만 명의 아이들이 굶고 있다'는 통계보다 [1] 더 많은 기부가 모인다고 한다. 숫자가 커질수록 사람들은 그 고통을 구체적으로 떠올리기 어려워지기 때문이다. 그래서 많은 단체들이 도움이 필요한 사람의 얼굴과 사연을 소개하는 방식을 쓴다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0052-1",
+    "stem": "",
+    "choices": [
+     "한 아이의 사연을 들려줄 때",
+     "굶는 아이의 수를 정확히 밝힐 때",
+     "유명한 사람이 함께 참여할 때",
+     "기부금을 내는 방법이 쉬울 때"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Big numbers are hard to picture, so the story of one named child, which people can imagine concretely, draws more donations than the statistic."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0053",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "기찻길을 보면 철로 아래에 모난 자갈이 두껍게 깔려 있다. 자갈은 무거운 기차가 지나갈 때 생기는 진동을 줄이고, 서로 맞물려 철로가 옆으로 밀리지 않게 잡아 준다. 또 자갈 사이에는 틈이 많아서 [1]. 그래서 비가 많이 내려도 철로 아래의 땅이 물러지지 않는다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0053-1",
+    "stem": "",
+    "choices": [
+     "기차 소리가 더 멀리 퍼져 나간다",
+     "그 사이로 풀이 쉽게 자라난다",
+     "빗물이 고이지 않고 금방 빠져나간다",
+     "햇볕을 받으면 쉽게 뜨거워진다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The next sentence says the ground stays firm even in heavy rain, which follows from rainwater draining quickly through the gaps; sound, grass and heat do not explain firm ground after rain."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0054",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "처음 가 보는 동네에서 식당을 고를 때 사람들은 손님이 길게 줄을 선 곳으로 가는 경우가 많다. 음식 맛을 직접 확인하지 않았더라도 [1] 판단하는 것이다. 그래서 일부 가게는 일부러 매장 안의 좌석 수를 줄여 가게 앞에 줄이 생기게 만들기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0054-1",
+    "stem": "",
+    "choices": [
+     "오래 기다려야 하니 피하는 게 낫다고",
+     "남들이 고른 곳이니 맛있을 거라고",
+     "손님이 적은 곳이 더 친절할 거라고",
+     "값이 비싼 곳이 맛도 더 좋을 거라고"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "People head for the long queue because they assume that a place many others chose must be good; shops even create queues on purpose for that reason."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0055",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "나무를 가로로 자르면 동그란 무늬가 겹겹이 보이는데 이를 나이테라고 한다. 나무는 봄과 여름에는 빨리 자라 색이 옅고 넓은 부분을 만들고, 가을과 겨울에는 천천히 자라 색이 짙고 좁은 부분을 만든다. 이 두 부분이 번갈아 생기면서 해마다 한 줄씩 무늬가 남는 것이다. 그런데 일 년 내내 덥고 비가 고르게 내리는 열대 지방의 나무는 [1]. 그래서 이런 곳에서는 나이테만으로 나무의 나이를 알아내기가 어렵다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0055-1",
+    "stem": "",
+    "choices": [
+     "나이테가 다른 곳보다 촘촘하게 생긴다",
+     "나이테의 간격이 해마다 크게 달라진다",
+     "줄기가 굵어지지 않고 키만 자란다",
+     "나이테가 뚜렷이 생기지 않기도 한다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "A ring appears only because fast and slow growth alternate with the seasons; where it is hot and wet all year there is no such change, so rings may not form clearly and the age cannot be read. Dense or uneven rings could still be counted, and the text never says the trunk stops thickening."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0056",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "집 안에 있을 때 지진이 일어나면 먼저 튼튼한 탁자 밑으로 들어가 머리를 보호해야 한다. 흔들림이 잠시 멈추면 현관문이나 창문을 열어 두는 것이 좋은데, 건물이 흔들리면서 문틀이 비틀어지면 [1]. 흔들림이 완전히 멈춘 뒤에는 엘리베이터 대신 계단을 이용해 넓은 곳으로 대피해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0056-1",
+    "stem": "",
+    "choices": [
+     "전기와 가스가 저절로 끊기게 된다",
+     "집 안으로 찬 바람이 들어오게 된다",
+     "문이 열리지 않아 갇힐 수 있다",
+     "이웃의 목소리가 잘 들리지 않는다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A twisted door frame can jam the door, which is why you open it early: so you can still get out and evacuate afterwards."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0057",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람에게는 맛있는 간식인 초콜릿이 개에게는 위험할 수 있다. 초콜릿에 들어 있는 한 성분을 사람은 쉽게 분해하지만 개는 [1]. 그래서 개가 초콜릿을 먹으면 구토를 하거나 심장이 빨리 뛰고, 양이 많으면 목숨을 잃을 수도 있다. 특히 카카오가 많이 든 진한 초콜릿일수록 더 위험하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0057-1",
+    "stem": "",
+    "choices": [
+     "몸 밖으로 내보내는 데 오래 걸린다",
+     "그 맛을 거의 느끼지 못한다",
+     "냄새만 맡아도 먹기 싫어한다",
+     "적은 양만 먹어도 배가 부르다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "지만 contrasts with people breaking the substance down easily: dogs process it slowly, so it builds up and poisons them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0058",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "컴퓨터 화면을 오래 보면 눈이 뻑뻑하고 따가워진다. 사람은 보통 1분에 15번 정도 눈을 깜빡이는데, 화면에 집중할 때는 [1]. 눈을 깜빡일 때마다 눈물이 눈 전체에 퍼져 눈을 촉촉하게 지켜 주므로 깜빡이는 횟수가 줄면 눈이 마르게 된다. 따라서 일하는 중간중간 일부러 눈을 깜빡이는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0058-1",
+    "stem": "",
+    "choices": [
+     "그 횟수가 두 배 가까이 늘어난다",
+     "눈물이 평소보다 많이 흘러나온다",
+     "눈을 감고 있는 시간이 길어진다",
+     "그 횟수가 절반 이하로 줄어든다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The next sentence says fewer blinks dry the eyes, so focusing on a screen must cut blinking; more blinks or more tears would not explain dry eyes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0059",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "아기에게 말을 가르치려고 외국어 영상을 틀어 주는 부모들이 있다. 그러나 한 연구에서 같은 내용을 영상으로 본 아기들과 사람에게서 직접 들은 아기들을 비교한 결과, [1]. 아기는 말하는 사람의 표정과 반응을 주고받으며 말을 배우기 때문이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0059-1",
+    "stem": "",
+    "choices": [
+     "두 집단 모두 그 말소리를 잘 익혔다",
+     "영상을 본 아기들이 더 빨리 배웠다",
+     "직접 들은 아기들만 그 말소리를 익혔다",
+     "두 집단 모두 그 말을 금방 잊어버렸다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "그러나 goes against the parents' plan, and babies learn through exchange with a live person, so only the babies taught in person learned the sounds."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0060",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "밤하늘에 반짝이는 별빛은 지금 막 별에서 나온 빛이 아니다. 별은 지구에서 아주 멀리 떨어져 있어서 그 빛이 지구까지 오는 데 몇 년에서 수천 년이 걸린다. 게다가 별마다 지구와의 거리가 제각각이다. 그래서 밤하늘에 나란히 떠 보이는 두 별의 빛도 [1]. 우리가 올려다보는 밤하늘은 여러 시대의 모습이 한데 겹쳐진 그림인 셈이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0060-1",
+    "stem": "",
+    "choices": [
+     "같은 순간에 별을 떠나 지구에 온 것이다",
+     "별을 떠난 시기가 서로 크게 다를 수 있다",
+     "더 밝은 쪽이 지구에 더 가까운 별의 것이다",
+     "두 별 사이를 오가며 서로 섞인 것이다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Light takes years to arrive and each star is at a different distance, so two stars that look side by side may have sent their light at very different times, which is why the sky mixes many ages. Leaving at the same moment contradicts this, and brightness is never linked to distance in the text."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0061",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "배가 고픈 상태로 마트에 가면 계획에 없던 물건을 사게 된다는 말이 있다. 실제로 한 조사에 따르면 식사를 하고 간 사람보다 굶은 채 장을 본 사람이 [1]. 배가 고프면 눈앞의 먹을거리가 더 맛있어 보여 참기 어렵기 때문이다. 따라서 장을 보기 전에는 간단히 무엇이라도 먹고 가는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0061-1",
+    "stem": "",
+    "choices": [
+     "간식을 훨씬 더 많이 샀다",
+     "장을 보는 데 시간을 더 오래 썼다",
+     "꼭 필요한 물건만 골라서 샀다",
+     "물건값을 더 꼼꼼히 비교해 보았다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The reason given, that food looks tastier and is hard to resist, explains buying extra snacks, not taking longer or comparing prices."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0062",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "수업 시간에 노트북으로 필기하는 학생이 늘고 있다. 노트북을 쓰면 교수의 말을 거의 그대로 받아 적을 수 있지만, 손으로 쓰면 속도가 느려서 [1]. 그런데 이렇게 내용을 걸러 내는 과정에서 생각을 하게 되기 때문에 손으로 필기한 학생들이 수업 내용을 더 잘 이해했다는 연구 결과가 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0062-1",
+    "stem": "",
+    "choices": [
+     "들은 내용을 하나하나 다 적게 된다",
+     "중요한 내용만 골라 짧게 적게 된다",
+     "수업이 끝난 뒤 다시 정리하게 된다",
+     "옆 친구의 필기를 빌려 보게 된다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "이렇게 내용을 걸러 내는 과정 refers back to the blank, so slow handwriting forces students to pick out only the main points."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0063",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "직장에서 동료나 후배의 잘못을 지적해야 할 때가 있다. 이때 다른 사람들이 보는 앞에서 지적하면 [1] 말의 내용보다 창피함이 더 크게 남는다. 그래서 칭찬은 여러 사람 앞에서 하고, 지적은 단둘이 있을 때 하는 것이 좋다고 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0063-1",
+    "stem": "",
+    "choices": [
+     "상대방이 잘못을 빨리 깨달아",
+     "다른 직원들도 함께 배울 수 있어",
+     "회의 시간이 짧게 끝날 수 있어",
+     "상대방이 자존심에 상처를 입어"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Being criticised in front of others hurts the person's pride, so the embarrassment outlasts the message; the other choices are benefits and do not lead to 창피함."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0064",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "평소에 하지 않던 운동을 하면 당일보다 다음 날이나 그다음 날 근육이 더 아픈 경우가 많다. 운동하는 동안 근육에 아주 작은 상처가 생기고, 몸이 이를 회복하는 과정에서 통증이 나타나기 때문이다. 이 과정을 거친 근육은 [1]. 그래서 같은 운동을 며칠 뒤에 다시 하면 처음보다 훨씬 덜 아프다. 다만 통증이 일주일 넘게 이어진다면 병원을 찾는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0064-1",
+    "stem": "",
+    "choices": [
+     "작은 상처가 아물지 않고 그대로 남는다",
+     "운동하기 전보다 오히려 약해진다",
+     "같은 자극에 대비해 전보다 튼튼해진다",
+     "다음 운동을 할 때까지 계속 아프다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "그래서 links the blank to the same exercise hurting much less a few days later, so the repaired muscle must have become stronger against the same strain. Unhealed damage, weaker muscle or pain lasting until the next session would all make the second time hurt as much or more."
+    }
+   }
+  ]
  }
 ]

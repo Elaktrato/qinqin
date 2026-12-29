@@ -456,7 +456,7 @@
 							"verremo",
 							"verebbemo"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -757,7 +757,7 @@
 							"preoccupare",
 							"preoccupe"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -774,7 +774,7 @@
 							"avi",
 							"abbiasse"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1615,7 +1615,7 @@
 					"Di marks the owner (la macchina di Paolo), the material (un tavolo di legno), where you are from with essere (sono di Firenze) and parts of the day (di mattina, di sera). Da means at someone's place or business (vado da Luca, dal medico), from (arrivo da Roma), since or for with the present (abito qui da tre anni), what a thing is for (occhiali da sole, scarpe da ginnastica) and as a child (da bambino). A is used for cities (a Milano), clock times (alle otto) and manner (a piedi, fatto a mano). In is used for countries, regions and large islands (in Italia, in Toscana, in Sicilia), for transport (in treno, in macchina) and for many rooms and shops (in cucina, in farmacia).",
 					"Con means with (con gli amici) and also by for transport, with the article (con il treno, like in treno). Su means on (sul tavolo), about (un libro su Leonardo) and, with numbers, about or roughly (sui trent'anni). Per means for and in order to (per te, per lavoro, per imparare), for a length of time that does not reach up to now (ho vissuto a Londra per due anni, resto qui per una settimana) and the destination of a train or bus (il treno per Napoli). Tra and fra mean exactly the same; choose by sound (fra tre giorni rather than tra tre giorni, tra fratelli rather than fra fratelli). They mean between or among (tra la banca e il bar) and in + time from now: tra dieci minuti (in ten minutes' time).",
 					"Before an infinitive, some verbs need a and others di, and there is no rule you can rely on: learn the verb with its preposition. With a: cominciare a, iniziare a, continuare a, imparare a, insegnare a, aiutare a, riuscire a, provare a, and andare or venire a for a purpose (vado a dormire). With di: decidere di, finire di, smettere di, cercare di (to try), sperare di, pensare di (to plan), dimenticare di, ricordarsi di, avere paura di, avere voglia di. Modal verbs and verbs like preferire, sapere, desiderare and piacere take the infinitive directly: voglio partire, preferisco restare, so nuotare, mi piace ballare.",
-					"English speakers say in dieci minuti for in ten minutes' time: that means within ten minutes; from now is tra dieci minuti. For something still going on, I've lived here for three years is abito qui da tre anni, with the present and da, not per. English to before every infinitive leads to ho deciso a partire: it is decidere di. A few matches help: at Luca's is da Luca (not a Luca), since is da, in ten minutes is tra dieci minuti, try to is cercare di. Anfangen zu is cominciare a, not cominciare di."
+					"English speakers say in dieci minuti for in ten minutes' time: that means within ten minutes; from now is tra dieci minuti. For something still going on, I've lived here for three years is abito qui da tre anni, with the present and da, not per. English to before every infinitive leads to ho deciso a partire: it is decidere di. A few matches help: at Luca's is da Luca (not a Luca), since is da, in ten minutes is tra dieci minuti, try to is cercare di. Start to is cominciare a, not cominciare di."
 				],
 				"examples": [
 					{
@@ -1981,7 +1981,7 @@
 							"sape",
 							"sai"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2174,7 +2174,7 @@
 							"nessuno",
 							"niente"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2252,7 +2252,7 @@
 					"To tell events in order, start with prima (first), go on with poi or dopo (then, afterwards) and close with alla fine (in the end): Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo. Poi is the usual word inside a sequence, and e poi is very frequent in speech; dopo stresses that something came later. A un certo punto (at a certain point) and all'improvviso (suddenly) introduce the event that changes the story. Finalmente means at last, after waiting, and is not the word for the last step of a list: that is alla fine, or infine in more formal style.",
 					"Quando (when) is used with the passato prossimo for a single event (Quando ho aperto la porta, ho visto il gatto) and with the imperfetto for a background or a habit (Quando ero piccolo, vivevo a Bari). Mentre (while) is almost always followed by the imperfetto, for the action that was going on: Mentre cucinavo, è arrivato Luca; Mentre leggevo, ha suonato il telefono. Prima di + infinitive means before doing: Prima di uscire, ho chiuso le finestre. After doing is dopo + aver or essere + participle: Dopo aver mangiato, abbiamo fatto una passeggiata; Dopo essere arrivati, ci siamo riposati.",
 					"To introduce a result, use allora (so, then: very common in speech, also as a filler, Allora, ...), così (so, and so) or quindi (therefore, slightly more formal): Era tardi, così abbiamo preso un taxi; Pioveva, allora siamo rimasti a casa; Il museo era chiuso, quindi siamo andati al parco. Allora can also mean at that time: allora non c'erano i cellulari.",
-					"English finally covers both alla fine and finalmente, so learners end a list with finalmente, which sounds as if they had been waiting impatiently. Before going and after eating become prima di andando and dopo mangiando: Italian needs prima di andare and dopo aver mangiato. Learners often put the passato prossimo after mentre (mentre ho letto): for the action in progress Italian needs the imperfetto, mentre leggevo. Bevor is prima di + infinitive when the subject is the same: prima di uscire, not prima che esco."
+					"English finally covers both alla fine and finalmente, so learners end a list with finalmente, which sounds as if they had been waiting impatiently. Before going and after eating become prima di andando and dopo mangiando: Italian needs prima di andare and dopo aver mangiato. Learners often put the passato prossimo after mentre (mentre ho letto): for the action in progress Italian needs the imperfetto, mentre leggevo. Before doing is prima di + infinitive when the subject is the same: prima di uscire, not prima che esco."
 				],
 				"examples": [
 					{

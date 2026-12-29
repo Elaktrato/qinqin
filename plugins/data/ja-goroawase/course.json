@@ -504,7 +504,7 @@
            "en": "しろくろ"
           },
           {
-           "en": "よむよく"
+           "en": "よろこぶ"
           }
          ]
         },
@@ -1295,7 +1295,7 @@
         },
         {
          "body": {
-          "en": "Car number plates (ナンバープレート) are another place for wordplay. For a fee, drivers can choose the four digits on their plate. Popular choices include 1122 (いい夫婦), 2525 (にこにこ, smiling) and lucky 8 and 7. The most popular numbers, such as 1, 7, 8 and 8888, are drawn by lottery (抽選) everywhere, because so many people want them, and in some regions numbers like 1122 and 2525 are too. Each digit of a number is one 桁 (keta), so a plate has a four-digit number."
+          "en": "Car number plates (ナンバープレート) are another place for wordplay. For a fee, drivers can choose the four digits on their plate. Popular choices include 1122 (いい夫婦), 2525 (にこにこ, smiling) and lucky 8 and 7. The most popular numbers, such as 1, 7, 8 and 8888, are drawn by lottery (抽選) everywhere, because so many people want them, and in some regions numbers like 1122 and 2525 are too. Each digit of a number is one 桁 (keta), so a plate number has four 桁: 四桁 (yonketa)."
          },
          "examples": [
           {
@@ -1662,7 +1662,7 @@
          },
          "wrong": [
           {
-           "en": "いしいれる"
+           "en": "あいしてく"
           },
           {
            "en": "ひとよひとむ"
@@ -2350,7 +2350,7 @@
         },
         {
          "body": {
-          "en": "The times tables (九九), which help with sums (計算), are not wordplay, but they use the same trick of short readings: にさんがろく (2 × 3 = 6), with が added for rhythm, so the chant sticks. Japanese science (理科) and maths are full of little memory tricks like these."
+          "en": "The times tables (九九), which help with sums (計算), are not wordplay, but they use the same trick of fitting readings to a rhythm: にさんがろく (2 × 3 = 6), with が added when the answer has one digit, so the chant sticks; some lines also shorten or change a reading, as in ににんがし (2 × 2 = 4). Japanese science (理科) and maths are full of little memory tricks like these."
          },
          "examples": [
           {
@@ -2713,7 +2713,7 @@
            "en": "しにふろ"
           },
           {
-           "en": "よいにむ"
+           "en": "よいふく"
           }
          ]
         }

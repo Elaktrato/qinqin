@@ -1,6 +1,6 @@
 # Your data: export and restore
 
-Settings → Account → **Your data** lets every user download all their data (**Back up**, **Download my data**) and restore it (**Restore from a backup**), on this server or another one. It also holds **Delete my account…** ([Deleting your account](Accounts-and-sign-in#deleting-your-account)).
+Settings → Profile and sign-in → **Your data** lets every user download all their data (**Back up**, **Download my data**) and restore it (**Restore from a backup**), on this server or another one. It also holds **Delete my account…** ([Deleting your account](Accounts-and-sign-in#deleting-your-account)).
 
 ## Download my data
 

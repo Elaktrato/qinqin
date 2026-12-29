@@ -119,7 +119,7 @@
 	const dicts = $derived(
 		cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current, session.dictionaries.view)
 	);
-	const units = $derived(unitsOf(cardSenses(entry, dicts), item.card?.reading));
+	const units = $derived(unitsOf(cardSenses(entry, dicts, item.card?.reading), item.card?.reading));
 	const glosses = $derived(shownGlosses(units, 3));
 	// Their `lang`: the meaning language their dictionaries share; none when they mix languages or one is unknown.
 	const glossesLang = $derived(shownGlossesLang(units, 3, dicts));

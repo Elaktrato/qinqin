@@ -837,7 +837,7 @@
       "translation": "Wer hat angerufen?",
       "focus": "누가",
       "distractors": [
-       "누구",
+       "누구가",
        "누구를"
       ],
       "noOrder": true,
@@ -1205,7 +1205,7 @@
       "focus": "이거",
       "distractors": [
        "이",
-       "여기"
+       "이걸"
       ],
       "noOrder": true,
       "contrast": false,

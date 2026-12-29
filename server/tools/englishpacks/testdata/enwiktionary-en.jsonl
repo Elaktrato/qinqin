@@ -32,3 +32,4 @@
 {"word": "go", "lang_code": "en", "pos": "adj", "senses": [{"glosses": ["Working correctly and ready."], "tags": ["slang"]}]}
 {"word": "well", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A hole sunk into the ground to reach water."]}, {"glosses": ["A spring of water."]}], "translations": [{"code": "de", "word": "Brunnen", "sense": "hole"}, {"code": "de", "word": "Quelle", "sense": "spring"}]}
 {"word": "well", "lang_code": "en", "pos": "adv", "senses": [{"glosses": ["In a good way."]}], "translations": [{"code": "de", "word": "gut", "sense": "in a good way"}]}
+{"word": "good evening", "lang_code": "en", "pos": "intj", "senses": [{"glosses": ["Used as a greeting when meeting someone for the first time in the evening."], "raw_glosses": ["(generally formal in US, Canada) Used as a greeting when meeting someone for the first time in the evening."], "tags": ["Canada"]}], "translations": [{"code": "de", "word": "guten Abend"}]}

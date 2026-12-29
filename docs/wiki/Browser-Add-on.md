@@ -88,7 +88,7 @@ hover with the trigger key).
 
 ## Set it up
 
-1. On your qinqin server, open **Settings → Account → Access tokens** and make a token with **Read and write** access
+1. On your qinqin server, open **Settings → Developer access** and make a token with **Read and write** access
    and **All workspaces** (the add-on adds cards, which is a write, and its study sync spans workspaces; a token
    limited to one workspace is refused). Choose an expiry; you can revoke the token there at any time. See
    [API access tokens](API-Access-tokens).
@@ -125,7 +125,8 @@ Until the add-on has a server address and an access token, or while the server r
 works. The panel never shows the token.
 
 The panel, the options page and the popups use your browser's language when qinqin has it (English, German,
-Spanish, Croatian, Japanese, Korean, Lithuanian, Malay, Simplified Chinese), English otherwise.
+Spanish, French, Italian, European Portuguese, Russian, Croatian, Japanese, Korean, Lithuanian, Malay, Simplified
+and Traditional Chinese), English otherwise.
 
 ## Use it
 

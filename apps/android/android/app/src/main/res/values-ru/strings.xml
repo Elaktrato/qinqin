@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Russian. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Сменить сервер</string>
+    <string name="lookup_in_qinqin">Найти в qinqin</string>
+    <string name="shortcut_study">Занятия</string>
+    <string name="shortcut_look_up">Найти</string>
+    <string name="shortcut_add_word">Добавить слово</string>
+    <string name="widget_label">Занятия на сегодня</string>
+    <string name="widget_description">Карточки к повторению, новые карточки на сегодня и ваша серия, с кнопками «Найти» и «Добавить слово».</string>
+    <string name="widget_due">к повторению</string>
+    <string name="widget_new">новые</string>
+    <string name="widget_streak_preview">дней подряд</string>
+    <string name="widget_open_to_update">Откройте, чтобы обновить</string>
+    <string name="widget_updated">Обновлено: %1$s</string>
+    <string name="widget_look_up">Найти</string>
+    <string name="widget_add_word">Добавить слово</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Открывает «Занятия».</string>
+    <string name="widget_a11y_stale">%1$s: откройте, чтобы обновить. Открывает «Занятия».</string>
+    <plurals name="widget_streak">
+        <item quantity="one">день подряд</item>
+        <item quantity="few">дня подряд</item>
+        <item quantity="many">дней подряд</item>
+        <item quantity="other">дня подряд</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">Карточек к повторению: %d</item>
+        <item quantity="few">Карточек к повторению: %d</item>
+        <item quantity="many">Карточек к повторению: %d</item>
+        <item quantity="other">Карточек к повторению: %d</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">Новых карточек на сегодня: %d</item>
+        <item quantity="few">Новых карточек на сегодня: %d</item>
+        <item quantity="many">Новых карточек на сегодня: %d</item>
+        <item quantity="other">Новых карточек на сегодня: %d</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Серия: %d день</item>
+        <item quantity="few">Серия: %d дня</item>
+        <item quantity="many">Серия: %d дней</item>
+        <item quantity="other">Серия: %d дня</item>
+    </plurals>
+</resources>

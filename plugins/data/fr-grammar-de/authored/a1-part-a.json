@@ -84,7 +84,7 @@
 							"Le",
 							"Ils"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -101,7 +101,7 @@
 							"La",
 							"Elles"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -135,7 +135,7 @@
 							"Elle",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -152,7 +152,7 @@
 							"Il",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1153,7 +1153,7 @@
 					{
 						"id": "a1-adjective-position-1",
 						"text": "J'habite dans un petit appartement.",
-						"translation": "Ich wohne in einem kleinen Appartement.",
+						"translation": "Ich wohne in einer kleinen Wohnung.",
 						"focus": "petit",
 						"distractors": [
 							"petite",
@@ -1201,7 +1201,7 @@
 					{
 						"id": "a1-adjective-position-4",
 						"text": "Il a un bel appartement.",
-						"translation": "Er hat ein schönes Appartement.",
+						"translation": "Er hat eine schöne Wohnung.",
 						"focus": "bel",
 						"distractors": [
 							"beau",
@@ -1308,7 +1308,7 @@
 				"body": [
 					"Avoir ist unregelmäßig: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as und il a klingen beide /a/. Nous avons und vous avez haben eine Bindung: /nuz‿avɔ̃/, /vuz‿ave/. Das wichtigste Paar fürs Hören ist ils ont /ilz‿ɔ̃/ (sie haben) gegenüber ils sont /il sɔ̃/ (sie sind, von être): Der z-Laut der Bindung macht den ganzen Unterschied. Verwechsle il a (er hat) nicht mit il y a (es gibt).",
 					"Avoir bedeutet haben: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In der Verneinung werden un, une und des zu de: Je n'ai pas de voiture. Avoir nennt das Alter, immer mit ans: Quel âge as-tu? J'ai trente ans. Das Deutsche sagt Ich bin dreißig, deshalb ist je suis trente ein typischer Fehler; auch ans darf nicht fehlen.",
-					"Viele körperliche und seelische Zustände sind avoir + ein Nomen ohne Artikel: avoir faim (Hunger haben), avoir soif (Durst haben), avoir chaud (jemandem ist warm), avoir froid (jemandem ist kalt), avoir peur (Angst haben), avoir sommeil (müde, schläfrig sein), avoir raison (recht haben), avoir tort (unrecht haben), avoir besoin de (brauchen), avoir mal à (Schmerzen haben in): J'ai mal à la tête. Da faim und soif Nomen sind, heißt sehr hier très: j'ai très faim, nicht beaucoup. Hunger, Durst und Angst haben kennst du aus dem Deutschen, bei der Kälte sagst du aber mir ist kalt: Im Französischen heißt es j'ai froid.",
+					"Viele körperliche und seelische Zustände sind avoir + ein Nomen ohne Artikel: avoir faim (Hunger haben), avoir soif (Durst haben), avoir chaud (jemandem ist warm), avoir froid (jemandem ist kalt), avoir peur (Angst haben), avoir sommeil (müde, schläfrig sein), avoir raison (recht haben), avoir tort (unrecht haben), avoir besoin de (brauchen), avoir mal à (Schmerzen haben in): J'ai mal à la tête. Obwohl faim und soif Nomen sind, heißt sehr hier très: j'ai très faim, nicht beaucoup. Hunger, Durst und Angst haben kennst du aus dem Deutschen, bei der Kälte sagst du aber mir ist kalt: Im Französischen heißt es j'ai froid.",
 					"Avoir chaud und avoir froid beschreiben, wie sich ein Mensch fühlt. Für das Wetter nimmst du faire (il fait froid), für eine Sache être (la soupe est froide). Avoir ist außerdem das Hilfsverb der meisten Verben im passé composé: j'ai mangé (siehe diese Lektion)."
 				],
 				"examples": [
@@ -1486,7 +1486,7 @@
 							"parles",
 							"parlons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1787,7 +1787,7 @@
 					"Tu ne viens pas ? — Si ! (doch, auf eine verneinte Frage)"
 				],
 				"body": [
-					"Die einfachste Frage behält die Wortstellung des Aussagesatzes, und die Stimme steigt am Ende: Tu parles anglais? Vous avez une chambre? Das ist die übliche Frage im Gespräch, in Textnachrichten und in lockeren E-Mails. Gerade das klingt für Deutschsprachige ungewohnt, weil das Deutsche Ja/Nein-Fragen fast immer mit dem Verb beginnt. Geschrieben setzt das Französische vor das Fragezeichen ein Leerzeichen, das Deutsche nicht.",
+					"Die einfachste Frage behält die Wortstellung des Aussagesatzes, und die Stimme steigt am Ende: Tu parles anglais? Vous avez une chambre? Das ist die übliche Frage im Gespräch, in Textnachrichten und in lockeren E-Mails. Gerade das klingt für Deutschsprachige ungewohnt, weil das Deutsche Ja/Nein-Fragen meist mit dem Verb beginnt. Geschrieben setzt das Französische vor das Fragezeichen ein Leerzeichen, das Deutsche nicht.",
 					"Est-ce que (wörtlich ist es, dass, gesprochen /ɛskə/) wird vor einen Aussagesatz gestellt, sonst ändert sich nichts: Est-ce que tu parles anglais? Vor einem Vokal wird es zu est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? Es passt in jede Situation, vom Markt bis zum Büro, und ist für Lernende die sicherste Wahl.",
 					"Die Inversion stellt das Subjektpronomen hinter das Verb, verbunden durch einen Bindestrich: Parlez-vous français? Avez-vous une chambre? Endet das Verb auf einen Vokal und ist das Pronomen il, elle oder on, wird des Klanges wegen ein -t- eingefügt: Parle-t-il anglais? A-t-elle des enfants? Bei einem Nomen als Subjekt bleibt das Nomen vorn, und hinter dem Verb kommt ein Pronomen dazu: Marie est-elle à la maison? Die deutsche Gewohnheit (Ist Marie zu Hause?) führt hier leicht zu einem falschen Est Marie à la maison? Je wird selten umgestellt. Obwohl sie dem Deutschen ähnelt, ist die Inversion im Französischen förmlich und schriftlich; sie lebt aber in festen Alltagswendungen weiter: Comment allez-vous? Quelle heure est-il?",
 					"Die Antworten sind oui und non, aber um einer verneinten Frage zu widersprechen, sagst du si: Tu n'as pas faim? Si, un peu (Doch, ein bisschen). Das ist das deutsche doch. Um dir etwas bestätigen zu lassen, hängst du n'est-ce pas? an (Tu aimes le jazz, n'est-ce pas?), wie nicht wahr?; gesprochen sagt man öfter non? oder hein?, ähnlich wie oder? und ne?"
@@ -2071,7 +2071,7 @@
 							"Que",
 							"Quoi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2682,7 +2682,7 @@
 					{
 						"id": "a1-faire-7",
 						"text": "Il fait vingt-cinq degrés à Nice.",
-						"translation": "In Nizza haben wir fünfundzwanzig Grad.",
+						"translation": "In Nizza sind es fünfundzwanzig Grad.",
 						"focus": "fait",
 						"distractors": [
 							"est",

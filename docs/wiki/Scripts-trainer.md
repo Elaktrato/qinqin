@@ -1,6 +1,6 @@
 # Scripts: learn the writing system first
 
-**Scripts** (`/scripts`, a tile of the Study place) teaches the writing system of the workspace's language before its words: **hiragana and katakana** for Japanese, **bopomofo** (zhuyin, ㄅㄆㄇㄈ) for Chinese, **Hangul** for Korean and the **Cyrillic** alphabet for Russian. It is a core feature: it is on until you switch it off in [Settings → Features](Settings-tour#features). It appears **only** in a workspace whose language has a writing system to teach (the language profile decides; Spanish workspaces do not show it).
+**Scripts** (`/scripts`, a tile of the Study place) teaches the writing system of the workspace's language before its words: **hiragana and katakana** for Japanese, **bopomofo** (zhuyin, ㄅㄆㄇㄈ) for Chinese, **Hangul** for Korean and the **Cyrillic** alphabet for Russian. It is a core feature: it is on until you switch it off in [Settings → Parts of the app](Settings-tour#parts-of-the-app). It appears **only** in a workspace whose language has a writing system to teach (the language profile decides; Spanish workspaces do not show it).
 
 It is **not a flashcard deck**. Nothing is added to your decks or the study queue, and the cards' scheduling never sees it. It keeps its own progress per workspace.
 

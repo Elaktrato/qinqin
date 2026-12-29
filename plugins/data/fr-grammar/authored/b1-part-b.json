@@ -19,7 +19,7 @@
 				"body": [
 					"English 'what' in 'I know what you want' or 'What matters is health' is not a question word, and French does not use quoi or qu'est-ce que there. It uses ce, 'the thing', followed by the relative pronoun the next clause needs. The choice works exactly like qui, que and dont after a noun (la chose qui, la chose que, la chose dont): ce qui is the subject of the following verb (ce qui m'intéresse: the thing interests me), ce que is its object and is followed by its own subject (ce que tu dis: you say it), and ce dont replaces de + thing with verbs and expressions built with de (avoir besoin de, parler de, se souvenir de, avoir envie de). Que becomes qu' before a vowel: ce qu'il veut, ce qu'elle pense.",
 					"These forms are very common at the start of a sentence to put something in the spotlight: Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. Notice the comma and the c'est that picks up the idea. After tout they mean 'everything that', 'whatever': tout ce qui brille, tout ce que tu veux. And after a comma, ce qui and ce que can sum up a whole previous clause, where English says 'which': Il est parti sans rien dire, ce qui m'a surpris. A plain qui would refer to a single noun, so here ce is required.",
-					"In speech ce qu'il and ce qui sound almost alike (/skil/ and /ski/), so listen for the subject: ce qu'il veut (he wants it) but ce qui va arriver (it is going to happen). Learners often put quoi or qu'est-ce que in these places: Je ne sais pas quoi tu veux and Dis-moi qu'est-ce que tu veux are heard in casual speech but are not standard; write ce que. English uses what in I know what you want and everything that glitters: French splits it into ce qui, ce que and ce dont according to its role."
+					"In speech ce qu'il and ce qui sound almost alike (/skil/ and /ski/), so listen for the subject: ce qu'il veut (he wants it) but ce qui va arriver (it is going to happen). Learners often put quoi or qu'est-ce que in these places: Je ne sais pas quoi tu veux and Dis-moi qu'est-ce que tu veux are heard in casual speech but are not standard; write ce que. English uses what in I know what you want and What matters is health: French splits it into ce qui, ce que and ce dont according to its role."
 				],
 				"examples": [
 					{
@@ -183,9 +183,9 @@
 					"passé composé with être; agreement only if se is a direct object"
 				],
 				"body": [
-					"You already know reflexive verbs such as se laver and se lever, where the action comes back to the subject. With a plural subject the same form can describe an action people do to each other: Ils se téléphonent tous les soirs (they phone each other), Nous nous voyons le samedi, Marc et Julie s'aiment. If the meaning could be unclear, French adds l'un l'autre or mutuellement: Ils se regardent l'un l'autre. English needs 'each other'; French does it with the pronoun alone. Any verb that takes a person as its object can be used this way: s'aider, se comprendre, se disputer, se quitter, se rencontrer.",
+					"You already know reflexive verbs such as se laver and se lever, where the action comes back to the subject. With a plural subject the same form can describe an action people do to each other: Ils se téléphonent tous les soirs (they phone each other), Nous nous voyons le samedi, Marc et Julie s'aiment. If the meaning could be unclear, French adds l'un l'autre or mutuellement: Ils se regardent l'un l'autre. English needs 'each other'; French does it with the pronoun alone. Many verbs that take a person as their object, directly or with à, can be used this way: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
 					"With a thing as subject the pronominal form often works like a passive with no agent, for something that is generally done or true: Ce mot ne se dit plus (is no longer said), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (that is not done). English uses 'is said', 'is drunk', 'is sold' or 'you': 'you drink this wine chilled'. This passive pronominal is very frequent in instructions, rules and descriptions of habits, and it is often more natural than être + participle (Ce vin est bu frais sounds odd). The verb agrees with the thing: les billets se vendent, not se vend.",
-					"In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous avons rencontré. The participle agrees with se only when se is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
+					"In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous nous avons rencontrés. The participle agrees with se only when se is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
 				],
 				"examples": [
 					{
@@ -448,7 +448,7 @@
 							"grâce",
 							"comme"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -482,7 +482,7 @@
 							"parce",
 							"grâce"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -519,7 +519,7 @@
 				"body": [
 					"Pourtant and cependant are adverbs: they link a second statement to the first and say it is surprising given the first. Pourtant is the everyday word (Il a beaucoup travaillé, pourtant il a raté son examen), cependant is more formal and often stands after a semicolon or a full stop, set off by commas: Le projet est intéressant ; cependant, il coûte trop cher. Mais is the simplest link of all; pourtant adds 'and yet'. Alors que sets two facts side by side as a contrast, like 'whereas, while': Elle adore la mer, alors que son mari préfère la montagne. It takes the indicative. Alors que can also mean 'while, just as' in time: Il est arrivé alors que je partais.",
 					"Bien que (also quoique, more formal) means 'although' and is followed by the subjunctive: Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. Même si means 'even if, even though' and is followed by the indicative, with the same tense rules as si: present for the future (Même s'il pleut, nous sortirons), never the future or the conditional right after si. The two are close in meaning, so the trap is the mood: bien qu'il est fatigué and même s'il soit fatigué are both wrong.",
-					"Before a noun none of these work; use malgré, 'despite, in spite of': Malgré la pluie, nous sommes allés à la plage. Malgré que + subjunctive exists in speech but is still frowned on in careful French; prefer bien que. Pourtant is however or yet, bien que although, même si even if and malgré despite. Unlike obwohl, which takes the indicative, bien que requires the subjunctive, so this is the place to practise soit, ait, fasse, puisse."
+					"Before a noun none of these work; use malgré, 'despite, in spite of': Malgré la pluie, nous sommes allés à la plage. Malgré que + subjunctive exists in speech but is still frowned on in careful French; prefer bien que. Pourtant is however or yet, bien que although, même si even if and malgré despite. English although is followed by an ordinary verb, but bien que requires the subjunctive, so this is the place to practise soit, ait, fasse, puisse."
 				],
 				"examples": [
 					{
@@ -565,7 +565,7 @@
 							"à cause",
 							"bien que"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1018,7 +1018,7 @@
 				"body": [
 					"English 'I'm having my car repaired' uses a past participle; French uses faire + infinitive: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. The same structure means 'make someone do': Ce film m'a fait pleurer, Le professeur fait lire les élèves. Faire and the infinitive stay together as a block, and the noun comes after both: je fais réparer ma voiture, never je fais ma voiture réparer. Faire faire is perfectly correct: Je fais faire une robe (I'm having a dress made).",
 					"For something done to yourself, use se faire: Elle s'est fait couper les cheveux (she had her hair cut), Je me suis fait voler mon portable (I had my phone stolen). Object pronouns go before faire, not before the infinitive: Je les fais entrer, Je l'ai fait réparer. If the infinitive already has its own object, the person who does the action becomes indirect, with à or a pronoun like lui or leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
-					"The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in the same way for 'let': Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English has make and let, which match faire and laisser: Je fais réparer ma voiture (I have my car repaired), Laisse-moi parler (Let me speak)."
+					"The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in the same way for 'let': Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English shares this ground out between make or have (faire) and let (laisser): Ce film m'a fait pleurer (That film made me cry), Je fais réparer ma voiture (I'm having my car repaired), Laisse-moi parler (Let me speak)."
 				],
 				"examples": [
 					{
@@ -1342,7 +1342,7 @@
 				],
 				"body": [
 					"Open a French novel or a history book and the events are told in the passé simple, with the imparfait for the background: Il faisait nuit. Elle ouvrit la porte et sortit. In conversation and in letters the same event would be in the passé composé (elle a ouvert la porte). At B1 the aim is to recognise the forms and know which verb they come from; you will rarely need to write them. Because narration is mostly about he, she and they, the third person forms matter most: il, elle -a / -it / -ut / -int and ils, elles -èrent / -irent / -urent / -inrent. The nous and vous forms (nous eûmes, vous fûtes) are rare and sound literary or comic today.",
-					"There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il put, il voulut, il lut; être and mourir join this group too: il fut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
+					"There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; voir does too: il vit. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il put, il voulut, il lut; être and mourir join this group too: il fut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
 					"Some passé simple forms look like other tenses. Il finit and il dit are also the present; the context of a past narrative tells you which. With a circumflex accent, fût, eût, vînt, fît are imperfect subjunctive, a literary form after que: before he came is avant qu'il vînt in classic texts. Without the accent they are passé simple. English speakers may think of the narrative past of novels: the passé simple plays that role in written French, while speech uses the passé composé."
 				],
 				"examples": [
@@ -1565,7 +1565,7 @@
 					{
 						"id": "b1-irregular-forms-4",
 						"text": "Les journaux parlent de cette affaire.",
-						"translation": "The newspapers are writing about this affair.",
+						"translation": "The newspapers are covering this case.",
 						"focus": "journaux",
 						"distractors": [
 							"journals",
@@ -1700,7 +1700,7 @@
 						"translation": "No pupil answered.",
 						"focus": "n'a",
 						"distractors": [
-							"a",
+							"n'a pas",
 							"n'ont"
 						],
 						"noOrder": false,
@@ -1836,7 +1836,7 @@
 				],
 				"body": [
 					"Tout à fait means 'completely, absolutely' and is also a polite strong yes: Vous avez tout à fait raison. – Tout à fait. In the negative it softens: Ce n'est pas tout à fait fini (not quite finished). Plutôt means 'rather, fairly' (Il fait plutôt froid) or 'instead' (Prends plutôt le train); plutôt que means 'rather than'. It is pronounced exactly like plus tôt, 'earlier' (/plyto/), so the spelling tells them apart: Je préfère partir plus tôt. A quick test: if you can say plus tard instead, write plus tôt.",
-					"À peine means 'barely, hardly': Il parle à peine français. With a past tense and que it means 'no sooner... than': J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs adds a further argument, 'besides, anyway': Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs is more formal, 'moreover, otherwise'. Ailleurs alone means 'elsewhere'. Quand même means 'all the same, still, even so': Il était malade, mais il est venu quand même. It also expresses surprise or indignation: Tu exagères quand même ! The spelling comme même is a common mistake.",
+					"À peine means 'barely, hardly': Il parle à peine français. With a past tense and que it means 'no sooner... than': J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs adds a further argument, 'besides, anyway': Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs is more formal, 'moreover, in other respects'. Ailleurs alone means 'elsewhere'. Quand même means 'all the same, still, even so': Il était malade, mais il est venu quand même. It also expresses surprise or indignation: Tu exagères quand même ! The spelling comme même is a common mistake.",
 					"En fait (/ɑ̃ fɛt/, with the t pronounced) means 'actually, in fact' and corrects or adds something: En fait, je ne suis pas d'accord. Beware the false friend actuellement, which means 'currently, at the moment': Actuellement, il vit à Lyon. English 'actually' is en fait or en réalité, never actuellement. Watch the false friends: actuellement is currently, not actually, and actually is en fait. These little words usually sit after the conjugated verb in a compound tense (j'ai à peine dormi, il est quand même venu) or at the start of the sentence; quand même is also very common at the end (il est venu quand même)."
 				],
 				"examples": [

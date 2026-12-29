@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Les demandes d’ami, les encouragements, les réponses et les nouvelles de vos groupes s’affichent ici.",
+	"inbox.empty.title": "Rien de nouveau",
+	"inbox.group.earlier": "Plus tôt",
+	"inbox.group.today": "Aujourd’hui",
+	"inbox.group.week": "Cette semaine",
+	"inbox.item.announcement": "Annonce : {title}",
+	"inbox.item.challengeHalfway": "{group} : « {challenge} » est à mi-parcours",
+	"inbox.item.challengeLastDay": "{group} : dernier jour de « {challenge} »",
+	"inbox.item.challengeStart": "{group} : « {challenge} » commence aujourd’hui",
+	"inbox.item.cheer": "{name} vous encourage",
+	"inbox.item.correctionAccepted": "Votre correction pour {word} a été acceptée",
+	"inbox.item.deckComment": "{count, plural, one {{name} a commenté « {deck} »} many {{name} et d’autres ont laissé # de commentaires sur « {deck} »} other {{name} et d’autres ont laissé # commentaires sur « {deck} »}}",
+	"inbox.item.deckReply": "{name} a répondu à votre commentaire sur « {deck} »",
+	"inbox.item.friendRequest": "{name} vous envoie une demande d’ami",
+	"inbox.item.journalComment": "{count, plural, one {{name} a commenté votre entrée de journal partagée} many {# de nouveaux commentaires sur votre entrée de journal partagée} other {# nouveaux commentaires sur votre entrée de journal partagée}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} a suggéré une correction pour votre entrée de journal} many {{name} a suggéré # de corrections pour votre entrée de journal} other {{name} a suggéré # corrections pour votre entrée de journal}}",
+	"inbox.item.studyTogether": "{name} vous propose d’étudier ensemble",
+	"inbox.item.upvote": "{count, plural, one {# personne a voté pour votre moyen mnémotechnique pour {word}} many {# de personnes ont voté pour votre moyen mnémotechnique pour {word}} other {# personnes ont voté pour votre moyen mnémotechnique pour {word}}}",
+	"inbox.markAll": "Tout marquer comme lu",
+	"inbox.settings": "Choisir ce qui vous est notifié",
+	"inbox.unread": "Non lu"
+}

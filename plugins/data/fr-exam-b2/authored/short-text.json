@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "b2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : nouveaux badges d'accès\nBonjour à tous,\nÀ partir du lundi 12 janvier, les anciens badges ne fonctionneront plus à l'entrée du bâtiment. Vos nouveaux badges sont à retirer à l'accueil du rez-de-chaussée entre le mardi 6 et le vendredi 9 janvier, de 8 h 30 à 10 h ou de 14 h à 15 h 30. Munissez-vous d'une pièce d'identité : aucun badge ne sera remis à un collègue à votre place. Si vous êtes en congé cette semaine-là, prévenez Bleuenn Quéré, qui vous donnera un badge provisoire valable huit jours. Pensez aussi à rapporter l'ancien badge, car il sera recyclé.\nMerci,\nCôme Delahaye, services généraux"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0001-1",
+				"stem": "Que doit faire un salarié qui est en congé du 6 au 9 janvier ?",
+				"choices": [
+					"Envoyer un collègue chercher son badge.",
+					"Prévenir Bleuenn Quéré.",
+					"Passer à l'accueil le lundi 12 janvier."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Côme writes: “Si vous êtes en congé cette semaine-là, prévenez Bleuenn Quéré”. A colleague cannot collect the badge for you.",
+					"de": "Côme schreibt: „Si vous êtes en congé cette semaine-là, prévenez Bleuenn Quéré“. Ein Kollege darf den Ausweis nicht für einen abholen."
+				}
+			},
+			{
+				"id": "b2-short-text-0001-2",
+				"stem": "Pourquoi faut-il rapporter l'ancien badge ?",
+				"choices": [
+					"Pour obtenir le nouveau badge.",
+					"Pour qu'il soit désactivé.",
+					"Pour qu'il soit recyclé."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The email says to bring back the old badge “car il sera recyclé”. It is not a condition for getting the new one.",
+					"de": "In der E-Mail steht, man soll den alten Ausweis zurückbringen, „car il sera recyclé“. Das ist keine Bedingung für den neuen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou Philomène,\nMerci encore pour l'appareil à raclette, la soirée a été un succès ! Je voulais te le rapporter demain, mais je pars finalement à Bayonne pour le travail jusqu'à jeudi. Mon frère Anis passera le déposer chez toi mercredi vers 19 h, si ça te va. S'il n'y a personne, il le laissera chez ta voisine du dessous, Mme Castagnet, que j'ai déjà prévenue. J'ai lavé les petites poêles, mais il en manque une : je l'ai sûrement oubliée dans le lave-vaisselle. Je te la ramène dès mon retour, promis.\nBises,\nAlbertine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0002-1",
+				"stem": "Qu'est-ce qu'Albertine rendra elle-même plus tard ?",
+				"choices": [
+					"Une des petites poêles.",
+					"L'appareil à raclette.",
+					"Le câble de l'appareil."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "One small pan is missing; Albertine writes “Je te la ramène dès mon retour”. Her brother brings the raclette machine on Wednesday.",
+					"de": "Eine kleine Pfanne fehlt; Albertine schreibt „Je te la ramène dès mon retour“. Das Raclettegerät bringt ihr Bruder am Mittwoch."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gwenvaël,\nLa plastifieuse de la salle des profs est enfin réparée, mais elle a ses petits caprices ! Allume-la au moins dix minutes avant de t'en servir : tant que le voyant est orange, elle n'est pas assez chaude. Glisse toujours tes feuilles dans une pochette, côté fermé en premier, sinon elles se coincent. Les pochettes A4 sont dans le tiroir du bas ; pour les A3, il faut les demander à Mme Vialatte, au secrétariat. Et surtout, éteins-la avant de partir : la dernière fois, elle est restée allumée tout le week-end.\nBonne rentrée !\nDéodat"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0003-1",
+				"stem": "Que doit faire Gwenvaël avant d'utiliser la plastifieuse ?",
+				"choices": [
+					"Chercher des pochettes A4 au secrétariat.",
+					"Attendre que le voyant devienne orange.",
+					"L'allumer au moins dix minutes avant."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Déodat writes “Allume-la au moins dix minutes avant de t'en servir”. While the light is orange, it is not hot enough; the A4 pouches are in the bottom drawer.",
+					"de": "Déodat schreibt „Allume-la au moins dix minutes avant de t'en servir“. Solange die Lampe orange ist, ist das Gerät nicht heiß genug; die A4-Hüllen liegen in der unteren Schublade."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cordonnerie Haddouche – 3, rue des Chaudronniers\nReproduction de clés en cinq minutes, sauf pour les clés de sécurité : comptez alors dix jours, sur présentation de la carte de propriété.\nRessemelage : 48 h. Les chaussures qui n'ont pas été récupérées au bout de trois mois seront données à une association.\nDu lundi 20 au samedi 25 avril, l'atelier reste ouvert, mais uniquement le matin, de 9 h à 12 h 30. Aucune réparation ne sera acceptée pendant cette semaine : nous rendrons seulement les travaux déjà terminés.\nPaiement par carte à partir de 10 euros."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0004-1",
+				"stem": "Que faut-il pour faire copier une clé de sécurité ?",
+				"choices": [
+					"Revenir cinq minutes plus tard.",
+					"Montrer la carte de propriété.",
+					"Payer au moins 10 euros par carte."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Security keys are copied “sur présentation de la carte de propriété” and take ten days, not five minutes.",
+					"de": "Sicherheitsschlüssel werden nur „sur présentation de la carte de propriété“ kopiert und dauern zehn Tage, nicht fünf Minuten."
+				}
+			},
+			{
+				"id": "b2-short-text-0004-2",
+				"stem": "Du 20 au 25 avril, l'atelier …",
+				"choices": [
+					"accepte les réparations le matin seulement.",
+					"est fermé toute la semaine.",
+					"rend uniquement les travaux déjà faits."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "That week “nous rendrons seulement les travaux déjà terminés”; it is open in the mornings, but “Aucune réparation ne sera acceptée”.",
+					"de": "In dieser Woche gilt „nous rendrons seulement les travaux déjà terminés“; vormittags ist offen, aber „Aucune réparation ne sera acceptée“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Quillévéré, ici Basile Lachaume, l'ébéniste. Je vous appelle pour notre rendez-vous du jeudi 5 février, pour la réparation de votre buffet. Je suis désolé, mais je ne pourrai pas venir à 10 h comme prévu : un client de Vannes m'a demandé de passer en urgence avant un déménagement. Je vous propose le même jour à 15 h, ou bien le lundi suivant à 9 h. Comme votre buffet n'a pas été entretenu depuis longtemps, prévoyez deux heures plutôt qu'une, et videz-le la veille. Rappelez-moi au 06 72 18 40 55 pour me dire ce qui vous convient. Merci, au revoir."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0005-1",
+				"stem": "Pourquoi l'ébéniste ne peut-il pas venir à 10 h ?",
+				"choices": [
+					"Un client de Vannes l'attend en urgence.",
+					"Le buffet demande deux heures de travail.",
+					"Il doit lui-même déménager jeudi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says “un client de Vannes m'a demandé de passer en urgence avant un déménagement”. The two hours explain how long the visit will take, not the change.",
+					"de": "Er sagt „un client de Vannes m'a demandé de passer en urgence avant un déménagement“. Die zwei Stunden betreffen nur die Dauer des Termins."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École municipale de musique de Lunel\nRappel : réinscriptions pour l'année 2026-2027\nBonjour,\nLes réinscriptions se font uniquement en ligne, du lundi 1er au dimanche 14 juin. Passé cette date, les places libres seront proposées aux nouveaux élèves de la liste d'attente. Les familles qui souhaitent changer d'instrument doivent en plus demander un rendez-vous avec le professeur avant le 10 juin. Le tarif dépend du quotient familial : pensez à joindre votre dernier avis d'imposition, faute de quoi le tarif le plus élevé sera appliqué.\nLe secrétariat"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0006-1",
+				"stem": "Que se passe-t-il si une famille n'envoie pas son avis d'imposition ?",
+				"choices": [
+					"Sa place est donnée à un autre élève.",
+					"Elle doit voir le professeur avant le 10 juin.",
+					"Elle paie le tarif le plus cher."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Without the tax notice “le tarif le plus élevé sera appliqué”. Places only go to the waiting list if you miss the 14 June deadline.",
+					"de": "Ohne Steuerbescheid gilt: „le tarif le plus élevé sera appliqué“. Plätze gehen nur nach dem 14. Juni an die Warteliste."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coup de main pour vos déménagements\nJe m'appelle Hippolyte, j'ai un utilitaire de 12 m³ et je vous aide à déménager dans un rayon de 50 km autour de Chambéry. Tarif : 35 euros de l'heure pour le camion et moi, plus 20 euros par heure si vous voulez un second porteur. Je ne transporte ni piano ni objet de plus de 100 kg. Les cartons ne sont pas fournis, mais je peux vous prêter des couvertures pour protéger vos meubles. Je suis disponible surtout le week-end ; en semaine, seulement après 17 h. Devis gratuit par SMS au 07 61 33 09 28."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0007-1",
+				"stem": "Combien coûte une heure de travail avec Hippolyte et un second porteur ?",
+				"choices": [
+					"35 euros.",
+					"55 euros.",
+					"20 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Hippolyte charges 35 euros an hour “plus 20 euros par heure” for a second carrier: 55 euros.",
+					"de": "Hippolyte nimmt 35 Euro pro Stunde, „plus 20 euros par heure“ für einen zweiten Träger: zusammen 55 Euro."
+				}
+			},
+			{
+				"id": "b2-short-text-0007-2",
+				"stem": "Qu'est-ce qu'Hippolyte propose en plus du transport ?",
+				"choices": [
+					"Le prêt de couvertures.",
+					"Des cartons gratuits.",
+					"Le transport d'un piano."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes “je peux vous prêter des couvertures”; boxes “ne sont pas fournis” and he does not carry pianos.",
+					"de": "Er schreibt „je peux vous prêter des couvertures“; Kartons „ne sont pas fournis“, und Klaviere transportiert er nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nLe bac des objets trouvés, à côté du gymnase, déborde : une quarantaine de vestes, des gourdes, des bonnets et même une paire de baskets neuves. Tout ce qui ne sera pas récupéré avant le vendredi 18 décembre, dernier jour avant les vacances, sera donné au Secours populaire. Pour éviter cela à l'avenir, nous vous conseillons d'écrire le nom de votre enfant sur ses vêtements : les objets marqués sont rendus directement en classe. Le bac peut être consulté chaque soir de 16 h 30 à 17 h 15, en présence d'un surveillant.\nMme Ouardi, conseillère principale d'éducation"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0008-1",
+				"stem": "Que deviennent les vêtements marqués au nom de l'élève ?",
+				"choices": [
+					"Ils sont rendus en classe.",
+					"Ils sont donnés à une association.",
+					"Ils restent au bac jusqu'aux vacances."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says “les objets marqués sont rendus directement en classe”. Only unclaimed items go to the Secours populaire.",
+					"de": "Im Brief steht „les objets marqués sont rendus directement en classe“. Nur nicht abgeholte Sachen gehen an den Secours populaire."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : changement obligatoire de mot de passe\nBonjour,\nSuite à la mise à jour de notre messagerie, chacun devra changer son mot de passe avant le mercredi 11 mars à minuit. Le nouveau mot de passe doit compter au moins douze caractères, dont un chiffre, et ne pas ressembler aux trois précédents. Ne répondez jamais à un message qui vous demande votre mot de passe : le service informatique ne le fait pas. Les personnes qui travaillent sur un ordinateur partagé de l'atelier passeront par Sékou Diabaté, au poste 214, qui fera le changement avec elles.\nBonne journée,\nL'équipe informatique"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0009-1",
+				"stem": "Que doivent faire les salariés qui utilisent un ordinateur partagé ?",
+				"choices": [
+					"Attendre la fin de la mise à jour.",
+					"Faire le changement avec Sékou Diabaté.",
+					"Envoyer leur mot de passe au poste 214."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "People on a shared workshop computer “passeront par Sékou Diabaté, au poste 214, qui fera le changement avec elles”. Nobody should ever send their password.",
+					"de": "Wer einen gemeinsamen Rechner nutzt, wendet sich an Sékou Diabaté („passeront par Sékou Diabaté, au poste 214“), der das Passwort mit ihm ändert. Das Passwort schickt man nie weiter."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Timothée,\nCatastrophe : en réservant, je me suis trompée de date ! Nos places pour « Le Malade imaginaire » sont pour le samedi 14 novembre et pas pour le vendredi 13. Le théâtre accepte d'échanger les billets, mais seulement au guichet, et il faut payer 3 euros par place. Je ne peux pas y aller avant mardi, à cause de mes horaires. Toi qui travailles à côté, tu pourrais passer lundi entre 12 h et 14 h ? Les billets sont sur le bureau de l'entrée. Si finalement le samedi t'arrange aussi, dis-le-moi vite : on gardera ces places et on évitera les frais.\nMerci !\nHéloïse"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0010-1",
+				"stem": "Quel est le problème d'Héloïse ?",
+				"choices": [
+					"Le spectacle du vendredi a été annulé.",
+					"Elle a perdu les deux billets.",
+					"Elle a réservé pour le mauvais jour."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Héloïse writes “je me suis trompée de date”: the tickets are for Saturday instead of Friday. The tickets are on the desk, not lost.",
+					"de": "Héloïse schreibt „je me suis trompée de date“: Die Karten sind für Samstag statt Freitag. Verloren sind sie nicht, sie liegen auf dem Schreibtisch."
+				}
+			},
+			{
+				"id": "b2-short-text-0010-2",
+				"stem": "Qu'est-ce qu'Héloïse demande à Timothée de faire lundi ?",
+				"choices": [
+					"Demander un remboursement au théâtre.",
+					"Échanger les billets au guichet.",
+					"Acheter deux places pour samedi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tickets can be exchanged “seulement au guichet”, and she asks him “tu pourrais passer lundi entre 12 h et 14 h ?”. Keeping the Saturday seats is only the alternative.",
+					"de": "Getauscht wird „seulement au guichet“, und sie fragt ihn „tu pourrais passer lundi entre 12 h et 14 h ?“. Die Samstagsplätze zu behalten, ist nur die Alternative."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Garage participatif Cric & Clé – 17, impasse des Rémouleurs\nOuvert le mardi et le jeudi de 17 h à 20 h, le samedi de 9 h à 13 h.\nIci, ce n'est pas un mécanicien qui répare votre voiture à votre place : vous louez un pont élévateur et nos outils, et un bénévole vous montre comment faire. Adhésion annuelle : 15 euros (8 euros pour les étudiants et les demandeurs d'emploi), puis 12 euros de l'heure de pont. Les huiles et les filtres sont vendus au prix coûtant. Le premier samedi du mois, l'atelier est réservé aux femmes et aux grands débutants.\nPas besoin de rendez-vous : venez avec votre voiture !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0011-1",
+				"stem": "Au garage Cric & Clé, …",
+				"choices": [
+					"on répare soi-même avec un bénévole.",
+					"un mécanicien répare la voiture à votre place.",
+					"il faut prendre rendez-vous le samedi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign says “ce n'est pas un mécanicien qui répare votre voiture à votre place : […] un bénévole vous montre comment faire”, and no appointment is needed.",
+					"de": "Auf dem Schild steht „ce n'est pas un mécanicien qui répare votre voiture à votre place : […] un bénévole vous montre comment faire“; ein Termin ist nicht nötig."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour monsieur Nascimento, c'est Laurine Becquet, votre conseillère à la Banque du Littoral. Je vous confirme notre rendez-vous de vendredi à 11 h, à l'agence, pour parler de votre projet de prêt pour les travaux de la maison. Si vous préférez ne pas vous déplacer, je peux aussi vous appeler en visio à la même heure : dites-le-moi simplement la veille. Dans les deux cas, envoyez-moi d'abord les devis des artisans par la messagerie de votre espace client, pour que je puisse préparer une simulation. À bientôt !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0012-1",
+				"stem": "Qu'est-ce que M. Nascimento doit envoyer avant le rendez-vous ?",
+				"choices": [
+					"Une simulation de son prêt.",
+					"Le plan des travaux de la maison.",
+					"Les devis des artisans."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The adviser asks “envoyez-moi d'abord les devis des artisans”; she will prepare the loan simulation herself.",
+					"de": "Die Beraterin bittet: „envoyez-moi d'abord les devis des artisans“; die Kreditsimulation bereitet sie selbst vor."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ville de Montbrison – Nettoyage des rues\nLe mercredi 15 avril, une balayeuse passera dans les rues du quartier Saint-Pierre. Entre 6 h et 13 h, le stationnement sera interdit du côté des numéros pairs. Il le sera du côté des numéros impairs le jeudi 16 avril, aux mêmes heures. Les véhicules restés en place seront enlevés par la fourrière, aux frais de leur propriétaire. Les habitants qui n'ont pas d'autre solution pourront garer gratuitement leur voiture au parking des Récollets pendant ces deux jours, sur présentation d'un justificatif de domicile."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0013-1",
+				"stem": "Le jeudi 16 avril au matin, on ne peut pas se garer …",
+				"choices": [
+					"du côté des numéros impairs.",
+					"du côté des numéros pairs.",
+					"au parking des Récollets."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Parking is banned on the even side on Wednesday; “Il le sera du côté des numéros impairs le jeudi 16 avril”.",
+					"de": "Am Mittwoch gilt das Parkverbot auf der geraden Seite; „Il le sera du côté des numéros impairs le jeudi 16 avril“."
+				}
+			},
+			{
+				"id": "b2-short-text-0013-2",
+				"stem": "Pour se garer gratuitement au parking des Récollets, il faut …",
+				"choices": [
+					"payer d'abord la fourrière.",
+					"prouver qu'on habite le quartier.",
+					"arriver avant 6 h du matin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Free parking is given “sur présentation d'un justificatif de domicile”, i.e. proof of address.",
+					"de": "Kostenlos parken darf man „sur présentation d'un justificatif de domicile“, also mit einem Wohnsitznachweis."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Assurance maladie – Examen bucco-dentaire\nBonjour,\nVotre fille Victorine a eu 6 ans ce mois-ci : elle peut bénéficier d'un examen gratuit chez le dentiste de votre choix. Cet examen doit avoir lieu avant ses 7 ans. Prenez rendez-vous directement avec le cabinet, puis présentez ce courrier avec la carte Vitale sur laquelle votre enfant est inscrite. Vous n'aurez rien à avancer. Si des soins sont nécessaires, ils seront eux aussi pris en charge à 100 %, à condition qu'ils commencent dans les six mois qui suivent l'examen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0014-1",
+				"stem": "Les soins éventuels seront entièrement pris en charge si …",
+				"choices": [
+					"l'examen a lieu après ses 7 ans.",
+					"les soins commencent dans les six mois.",
+					"les parents avancent d'abord les frais."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Treatment is covered at 100 % “à condition qu'ils commencent dans les six mois qui suivent l'examen”. The examination must take place before she is 7, and parents pay nothing in advance.",
+					"de": "Die Behandlung wird voll übernommen, „à condition qu'ils commencent dans les six mois qui suivent l'examen“. Die Untersuchung muss vor dem 7. Geburtstag stattfinden, und vorstrecken muss man nichts."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "À vendre : kayak de mer biplace, 5,20 m, jaune, avec deux pagaies et une jupe. Acheté en 2021, utilisé surtout sur le lac de Vassivière, jamais en compétition. Petite rayure sous la coque, réparée par un professionnel (facture disponible). Prix : 650 euros, à débattre si vous prenez aussi le chariot de transport, que je laisse à 60 euros. À venir chercher à Eymoutiers : je n'ai pas de galerie sur ma voiture pour le livrer. Visites possibles le soir après 18 h 30 ou le dimanche.\nContact : Arsène Gosselin, 06 18 54 77 20"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0015-1",
+				"stem": "Le vendeur est prêt à discuter du prix si l'acheteur …",
+				"choices": [
+					"prend aussi le chariot.",
+					"vient le voir un dimanche.",
+					"le transporte lui-même."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The price is “à débattre si vous prenez aussi le chariot de transport”. Collecting the kayak yourself is required anyway.",
+					"de": "Der Preis ist „à débattre si vous prenez aussi le chariot de transport“. Abholen muss man das Kajak sowieso selbst."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : sortie d'équipe\nBonjour à toutes et à tous,\nPour fêter la fin du projet Hélios, la direction offre à notre service une soirée « escape game » suivie d'un dîner. Deux dates sont possibles : le jeudi 21 mai ou le mardi 26 mai, à partir de 18 h 30. Votez dans le tableau partagé avant vendredi midi ; la date qui aura le plus de voix sera retenue. Le jeu se fait par équipes de cinq, que je formerai moi-même pour que vous ne restiez pas toujours avec les mêmes collègues. Signalez-moi aussi vos éventuelles allergies pour le restaurant.\nBonne fin de semaine,\nNadège Ouattara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0016-1",
+				"stem": "Comment la date de la sortie sera-t-elle choisie ?",
+				"choices": [
+					"Par la direction.",
+					"Par Nadège Ouattara seule.",
+					"Selon les votes du tableau."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Colleagues vote in the shared table and “la date qui aura le plus de voix sera retenue”. The management only pays.",
+					"de": "Die Kollegen stimmen in der Tabelle ab, und „la date qui aura le plus de voix sera retenue“. Die Leitung bezahlt nur."
+				}
+			},
+			{
+				"id": "b2-short-text-0016-2",
+				"stem": "Qui va former les équipes de jeu ?",
+				"choices": [
+					"Nadège Ouattara.",
+					"Chaque collègue, librement.",
+					"Le personnel de l'escape game."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nadège writes that she will make the teams of five “moi-même”, so that people do not always stay with the same colleagues.",
+					"de": "Nadège schreibt, dass sie die Fünferteams „moi-même“ bildet, damit man nicht immer mit denselben Kollegen spielt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Marche nordique – cherche partenaires\nBonjour ! Je m'appelle Duy, je viens d'arriver à Valence pour mon travail et je cherche deux ou trois personnes pour marcher avec moi le samedi matin, de 8 h 30 à 10 h 30, sur les bords du Rhône. Je marche assez vite, environ 7 km/h, donc je préférerais des personnes qui ont déjà un peu d'entraînement : ce n'est pas une promenade tranquille. Inutile d'acheter des bâtons tout de suite, j'en ai deux paires à prêter pour les premières sorties. Ce n'est pas un club : il n'y a ni adhésion ni cotisation.\nÉcrivez-moi : duy.hoang@exemple.fr"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0017-1",
+				"stem": "Duy cherche de préférence des personnes qui …",
+				"choices": [
+					"ont déjà leurs propres bâtons.",
+					"sont membres d'un club de marche.",
+					"ont déjà un peu d'entraînement."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Duy writes “je préférerais des personnes qui ont déjà un peu d'entraînement”, because he walks fast. He lends poles himself, and it is not a club.",
+					"de": "Duy schreibt „je préférerais des personnes qui ont déjà un peu d'entraînement“, weil er schnell geht. Stöcke leiht er selbst aus, und ein Verein ist es nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : formation sécurité obligatoire\nBonjour à tous,\nAvant votre première séance de travaux pratiques en laboratoire, vous devez suivre la formation sécurité du lundi 21 septembre, de 8 h à 10 h, dans l'amphithéâtre B. Aucun étudiant ne sera admis en TP sans l'attestation qui vous sera remise à la fin. Ceux qui ont un cours de langue à la même heure pourront suivre la séance de rattrapage du jeudi 24 septembre à 17 h, mais ils doivent s'inscrire auprès du secrétariat avant mercredi. N'oubliez pas votre blouse en coton : celles en matière synthétique sont interdites.\nDelphine Achard, responsable des TP"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0018-1",
+				"stem": "Les étudiants qui ont un cours de langue le lundi matin doivent …",
+				"choices": [
+					"s'inscrire avant mercredi pour la séance du jeudi.",
+					"venir dans l'amphithéâtre B à 10 h.",
+					"demander leur attestation au secrétariat."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They can attend the catch-up session on Thursday, “mais ils doivent s'inscrire auprès du secrétariat avant mercredi”.",
+					"de": "Sie können am Donnerstag nachholen, „mais ils doivent s'inscrire auprès du secrétariat avant mercredi“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonsoir les lectrices et lecteurs !\nPetit changement pour notre prochain club de lecture : nous ne nous retrouverons pas chez Maryvonne, qui a de la famille chez elle ce week-end-là, mais chez moi, 9 rue des Cordiers, au troisième sans ascenseur. Rendez-vous le dimanche 8 mars à 16 h. Nous parlerons du roman choisi la dernière fois. Pour la séance suivante, chacune et chacun apporte deux propositions de livres ; on votera sur place. Je m'occupe du thé, mais un gâteau ou des biscuits seront les bienvenus. Et si vous n'avez pas fini le roman, venez quand même !\nBettina"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0019-1",
+				"stem": "Où aura lieu la prochaine rencontre du club ?",
+				"choices": [
+					"Chez Maryvonne.",
+					"Chez Bettina.",
+					"Chez la famille de Maryvonne."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bettina writes that they will not meet at Maryvonne's “mais chez moi, 9 rue des Cordiers”.",
+					"de": "Bettina schreibt, dass man sich nicht bei Maryvonne trifft, „mais chez moi, 9 rue des Cordiers“."
+				}
+			},
+			{
+				"id": "b2-short-text-0019-2",
+				"stem": "Que doit apporter chaque participant ?",
+				"choices": [
+					"Deux idées de livres.",
+					"Du thé pour tout le monde.",
+					"Le roman qu'il a terminé."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Everyone “apporte deux propositions de livres” for the vote; Bettina takes care of the tea, and cake is only welcome, not required.",
+					"de": "Jeder „apporte deux propositions de livres“ für die Abstimmung; um den Tee kümmert sich Bettina, Kuchen ist nur willkommen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Plan d'eau des Aulnes – Baignade\nBaignade surveillée du 1er juillet au 31 août, de 11 h à 19 h, dans la zone délimitée par les bouées jaunes.\nDrapeau vert : baignade surveillée, sans danger particulier.\nDrapeau jaune : baignade surveillée mais dangereuse ; les enfants de moins de 10 ans doivent être accompagnés d'un adulte dans l'eau.\nDrapeau rouge : baignade interdite.\nEn dehors de ces horaires, la baignade reste possible, mais sous votre propre responsabilité. Les chiens ne sont pas admis sur la plage, même tenus en laisse. Le poste de secours se trouve à côté du kiosque."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0020-1",
+				"stem": "Quand le drapeau jaune est levé, …",
+				"choices": [
+					"les petits enfants doivent être accompagnés.",
+					"il est interdit de se baigner dans le lac.",
+					"les maîtres-nageurs ne surveillent plus."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With the yellow flag, swimming is supervised but dangerous, and “les enfants de moins de 10 ans doivent être accompagnés d'un adulte”. Swimming is only banned with the red flag.",
+					"de": "Bei gelber Flagge ist das Baden bewacht, aber gefährlich, und „les enfants de moins de 10 ans doivent être accompagnés d'un adulte“. Verboten ist es nur bei Rot."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Zielińska, ici Gaétan, des Déménagements Trégor. Je vous confirme notre arrivée le samedi 27 juin à 7 h 30 devant votre immeuble, rue de la Corderie. Nous serons trois, avec un camion de 20 m³. Pensez bien à demander à la mairie l'autorisation de stationner devant chez vous : sans elle, nous risquons une amende, et c'est vous qui la paierez. Les cartons doivent être fermés et marqués avec le nom de la pièce. Votre lave-linge, en revanche, nous le débrancherons nous-mêmes. Pour tout changement, rappelez-moi au 02 96 47 11 83. Bonne journée !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0021-1",
+				"stem": "Qu'est-ce que la cliente doit faire avant le déménagement ?",
+				"choices": [
+					"Débrancher son lave-linge.",
+					"Réserver un camion de 20 m³.",
+					"Demander une autorisation à la mairie."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Gaétan says “Pensez bien à demander à la mairie l'autorisation de stationner”. The movers disconnect the washing machine themselves.",
+					"de": "Gaétan sagt „Pensez bien à demander à la mairie l'autorisation de stationner“. Die Waschmaschine klemmen die Möbelpacker selbst ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Info TER – Travaux sur la voie\nDu samedi 10 au lundi 12 octobre inclus, aucun train ne circulera entre Carcassonne et Narbonne. Des cars de remplacement partiront du parvis de la gare, et non du quai, toutes les heures de 6 h à 22 h. Le trajet durera environ 1 h 20, soit trente minutes de plus qu'en train. Les vélos non pliants ne seront pas acceptés dans les cars. Votre billet ou votre abonnement reste valable sans démarche particulière. Les horaires détaillés sont affichés en gare et disponibles sur l'application."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0022-1",
+				"stem": "Pendant les travaux, d'où partent les cars ?",
+				"choices": [
+					"Du quai de la gare.",
+					"Du parvis de la gare.",
+					"De la gare routière."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The coaches leave “du parvis de la gare, et non du quai”.",
+					"de": "Die Busse fahren „du parvis de la gare, et non du quai“ ab."
+				}
+			},
+			{
+				"id": "b2-short-text-0022-2",
+				"stem": "Combien de temps dure normalement le trajet en train ?",
+				"choices": [
+					"Environ 50 minutes.",
+					"Environ 1 h 20.",
+					"Environ 30 minutes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The coach takes about 1 h 20, “soit trente minutes de plus qu'en train”, so the train takes about 50 minutes.",
+					"de": "Der Bus braucht etwa 1 h 20, „soit trente minutes de plus qu'en train“; der Zug braucht also etwa 50 Minuten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pétronille,\nCe matin, le vétérinaire a donné un traitement à Zéphyr pour son oreille. Ce soir, pendant mon cours, c'est toi qui t'en occupes : deux gouttes dans l'oreille gauche, pas la droite, puis tu lui masses doucement la base de l'oreille. Le comprimé, lui, se donne seulement le matin, je m'en charge. Ne le laisse pas se gratter et, surtout, pas de baignade dans le canal pendant une semaine, même s'il te regarde avec ses yeux tristes. Le flacon de gouttes est dans la porte du frigo.\nMerci ma grande,\nMaman"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0023-1",
+				"stem": "Qu'est-ce que Pétronille doit faire ce soir ?",
+				"choices": [
+					"Donner un comprimé au chien.",
+					"Emmener Zéphyr se baigner au canal.",
+					"Mettre des gouttes dans l'oreille gauche."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her mother writes “deux gouttes dans l'oreille gauche, pas la droite”. She gives the tablet herself in the morning.",
+					"de": "Die Mutter schreibt „deux gouttes dans l'oreille gauche, pas la droite“. Die Tablette gibt sie selbst morgens."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : votre déclaration de sinistre n° 58-2214\nMadame Boukhalfa,\nNous avons bien reçu votre déclaration concernant l'écran cassé de votre téléphone. Pour que votre dossier soit traité, il nous manque encore deux documents : la facture d'achat de l'appareil et un devis de réparation établi par un réparateur agréé. Les photos que vous avez envoyées suffisent, inutile de nous en adresser d'autres. Vous disposez de trente jours pour compléter votre dossier ; passé ce délai, il sera classé sans suite. Une franchise de 50 euros restera à votre charge.\nLe service clients"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0024-1",
+				"stem": "Que doit encore envoyer Mme Boukhalfa ?",
+				"choices": [
+					"De nouvelles photos de l'écran.",
+					"La facture et un devis.",
+					"Une franchise de 50 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Two documents are missing: “la facture d'achat de l'appareil et un devis de réparation”. The photos “suffisent”.",
+					"de": "Es fehlen zwei Dokumente: „la facture d'achat de l'appareil et un devis de réparation“. Die Fotos „suffisent“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Maison de santé des Tamaris – Information aux patients\nÀ partir du lundi 2 novembre, les rendez-vous se prendront uniquement en ligne ou par téléphone, de 8 h à 11 h : l'accueil ne prendra plus de rendez-vous au guichet. Tout rendez-vous qui n'est pas annulé au moins 24 heures à l'avance sera facturé 15 euros, sauf en cas d'urgence justifiée. Les consultations sans rendez-vous continueront le samedi matin, mais seulement pour les enfants de moins de 12 ans. Les patients qui n'ont pas d'ordinateur peuvent demander l'aide de notre secrétaire, Mme Lebreton, le mardi après-midi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0025-1",
+				"stem": "Qui pourra encore consulter sans rendez-vous le samedi matin ?",
+				"choices": [
+					"Les patients sans ordinateur.",
+					"Les enfants de moins de 12 ans.",
+					"Les patients en urgence."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The walk-in consultations go on on Saturday mornings, “mais seulement pour les enfants de moins de 12 ans”.",
+					"de": "Die offene Sprechstunde gibt es samstags weiter, „mais seulement pour les enfants de moins de 12 ans“."
+				}
+			},
+			{
+				"id": "b2-short-text-0025-2",
+				"stem": "À partir du 2 novembre, on ne pourra plus prendre rendez-vous …",
+				"choices": [
+					"par téléphone le matin.",
+					"sur internet.",
+					"au guichet de l'accueil."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says “l'accueil ne prendra plus de rendez-vous au guichet”; online and by phone from 8 to 11 are still possible.",
+					"de": "Im Aushang steht „l'accueil ne prendra plus de rendez-vous au guichet“; online und telefonisch von 8 bis 11 Uhr geht es weiterhin."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Repassage à domicile ou chez moi\nVous n'avez plus le temps de repasser ? Je m'appelle Graziella, j'habite à Romans-sur-Isère et je repasse votre linge chez moi pour 18 euros le panier (environ quinze pièces), ou chez vous pour 16 euros de l'heure. Je viens chercher et je rapporte le linge gratuitement dans Romans ; pour les villages voisins, comptez 3 euros de plus. Chemises pliées ou sur cintre, comme vous préférez. Je n'accepte ni la soie ni le cuir. Linge rendu sous 48 h.\nPaiement possible en chèque emploi service universel."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0026-1",
+				"stem": "Combien paie un client de Romans qui fait repasser un panier chez Graziella ?",
+				"choices": [
+					"18 euros.",
+					"21 euros.",
+					"16 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A basket ironed at her home costs “18 euros le panier”, and collection is free in Romans; 16 euros is the hourly price at the customer's home.",
+					"de": "Ein Korb bei ihr zu Hause kostet „18 euros le panier“, Abholung in Romans ist gratis; 16 Euro ist der Stundenpreis beim Kunden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Ambroise,\nPour le mariage d'Ilona et Kader, j'ai trouvé une société qui loue des cabines photo : 290 euros la soirée, installation comprise. Ils impriment les photos sur place, sans limite. Le seul problème, c'est qu'il leur faut une prise électrique à moins de 5 mètres et un espace de 3 m sur 2. Tu pourrais demander au responsable de la salle si c'est possible ? Si oui, je réserve avant le 15 mai, sinon le prix passe à 340 euros. On partage entre les quatre cousins, ça fera moins de 75 euros chacun.\nBises,\nPhilippine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0027-1",
+				"stem": "Qu'est-ce que Philippine demande à Ambroise ?",
+				"choices": [
+					"De réserver la cabine avant le 15 mai.",
+					"De se renseigner auprès de la salle.",
+					"De lui envoyer sa part de 75 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She asks “Tu pourrais demander au responsable de la salle si c'est possible ?”; she will book the booth herself.",
+					"de": "Sie fragt „Tu pourrais demander au responsable de la salle si c'est possible ?“; reservieren will sie selbst."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : Foulées de la Vilaine – votre dossard\nBonjour Eulalie,\nVotre inscription au 10 km du dimanche 17 mai est confirmée (dossard n° 1347). Les dossards seront à retirer le samedi 16 mai, de 14 h à 19 h, au gymnase des Gantelles, ou le matin de la course, de 7 h 30 à 8 h 30, mais uniquement pour les coureurs qui viennent d'un autre département. N'oubliez pas votre certificat médical si vous n'avez pas de licence. Le départ sera donné à 9 h 15 ; la consigne à sacs fermera dix minutes avant.\nSportivement,\nL'équipe d'organisation"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0028-1",
+				"stem": "Quels coureurs peuvent retirer leur dossard le dimanche matin ?",
+				"choices": [
+					"Ceux qui ont une licence.",
+					"Ceux qui ont un certificat médical.",
+					"Ceux qui viennent d'un autre département."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On race morning bibs are handed out “uniquement pour les coureurs qui viennent d'un autre département”.",
+					"de": "Am Morgen des Laufs gibt es Startnummern „uniquement pour les coureurs qui viennent d'un autre département“."
+				}
+			},
+			{
+				"id": "b2-short-text-0028-2",
+				"stem": "À quelle heure la consigne à sacs fermera-t-elle ?",
+				"choices": [
+					"À 9 h 05.",
+					"À 8 h 30.",
+					"À 9 h 15."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The start is at 9.15 and the bag storage closes “dix minutes avant”, so at 9.05.",
+					"de": "Der Start ist um 9.15 Uhr, und die Taschenabgabe schließt „dix minutes avant“, also um 9.05 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pharmacie Bellecombe\nVaccination contre la grippe sans rendez-vous\nDu lundi 12 octobre au jeudi 31 décembre, nos pharmaciens vous vaccinent sans rendez-vous, du lundi au vendredi, de 14 h à 18 h. Le matin, la vaccination se fait uniquement sur rendez-vous. Apportez votre carte Vitale et, si vous l'avez reçu, le bon de l'Assurance maladie : le vaccin sera alors gratuit. Sans bon, il coûte 9 euros, auxquels s'ajoute l'acte de vaccination. Les enfants de moins de 11 ans doivent être vaccinés par un médecin."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0029-1",
+				"stem": "Pour se faire vacciner un mardi matin, un adulte doit …",
+				"choices": [
+					"consulter un médecin.",
+					"prendre rendez-vous.",
+					"payer 9 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Le matin, la vaccination se fait uniquement sur rendez-vous.” Only children under 11 need a doctor, and the 9 euros apply only without a voucher.",
+					"de": "„Le matin, la vaccination se fait uniquement sur rendez-vous.“ Zum Arzt müssen nur Kinder unter 11, und 9 Euro zahlt man nur ohne Gutschein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour,\nVous êtes garé devant la sortie de mon garage, au 22 rue du Puits-Salé, et je n'ai pas pu prendre ma voiture ce matin pour aller travailler. Je ne vous en veux pas trop, car le marquage au sol est presque effacé, mais j'ai dû prendre le bus et je suis arrivée en retard. Pour cette fois, je n'ai pas appelé la police municipale. Si vous revenez souvent dans le quartier, sachez que le parking de la place du Marché est gratuit le soir à partir de 19 h.\nMerci de votre compréhension,\nDomitille, votre voisine du 22"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0030-1",
+				"stem": "Pourquoi Domitille n'en veut-elle pas trop au conducteur ?",
+				"choices": [
+					"Le parking du Marché était complet.",
+					"Elle a pu prendre le bus à temps.",
+					"Le marquage au sol se voit à peine."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She writes “Je ne vous en veux pas trop, car le marquage au sol est presque effacé”. She arrived late by bus.",
+					"de": "Sie schreibt „Je ne vous en veux pas trop, car le marquage au sol est presque effacé“. Mit dem Bus kam sie zu spät."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Beatriz,\nNous avons hâte de t'accueillir ! Comme ton train arrive à Angoulême le dimanche 30 août à 21 h 52, c'est notre fils Hoël qui viendra te chercher : il aura une pancarte avec ton prénom. Les cours ne commencent que le jeudi 3 septembre, ce qui te laissera le temps de te reposer. Ta chambre est au deuxième étage, à côté de la salle de bains que tu partageras avec notre fille Bérangère. Nous dînons tard, vers 20 h 30 ; si tu as faim avant, sers-toi dans la corbeille de fruits. Dis-nous aussi si tu suis un régime particulier.\nÀ très bientôt,\nLa famille Rigaud"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0031-1",
+				"stem": "Qui ira chercher Beatriz à la gare ?",
+				"choices": [
+					"Hoël, le fils de la famille.",
+					"Bérangère, la fille de la famille.",
+					"Les parents Rigaud."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The family writes “c'est notre fils Hoël qui viendra te chercher”. Bérangère is the daughter who shares the bathroom.",
+					"de": "Die Familie schreibt „c'est notre fils Hoël qui viendra te chercher“. Bérangère ist die Tochter, mit der sie das Bad teilt."
+				}
+			},
+			{
+				"id": "b2-short-text-0031-2",
+				"stem": "Que peut faire Beatriz si elle a faim avant le dîner ?",
+				"choices": [
+					"Attendre le repas de 20 h 30.",
+					"Prendre des fruits dans la corbeille.",
+					"Demander un plat à Bérangère."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says “si tu as faim avant, sers-toi dans la corbeille de fruits”.",
+					"de": "Im Brief steht „si tu as faim avant, sers-toi dans la corbeille de fruits“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : traduction du catalogue – nouveau délai\nBonjour Sidonie,\nNotre client nous demande finalement la traduction du catalogue pour le vendredi 23 octobre au lieu du 30. Je sais que c'est court ; c'est pourquoi nous vous proposons de ne traduire que les pages 1 à 40, les dernières pages étant confiées à une autre traductrice. Le tarif au mot reste le même, mais nous ajoutons une prime de 10 % pour l'urgence. Pourriez-vous me confirmer d'ici demain midi que ce nouveau calendrier vous convient ?\nBien cordialement,\nRaphaël Montagné, agence Lingua Rhône"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0032-1",
+				"stem": "Que propose l'agence pour aider Sidonie à respecter le nouveau délai ?",
+				"choices": [
+					"Un tarif au mot plus élevé.",
+					"Un délai jusqu'au 30 octobre.",
+					"De traduire seulement une partie."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The agency suggests “de ne traduire que les pages 1 à 40”. The rate per word “reste le même”; only a 10 % bonus is added.",
+					"de": "Die Agentur schlägt vor, „de ne traduire que les pages 1 à 40“. Der Wortpreis „reste le même“; dazu kommt nur ein Bonus von 10 %."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nLes élèves de CE1 iront à la piscine Aquaval tous les lundis, du 2 mars au 22 juin, de 9 h 45 à 10 h 30. Le bonnet de bain est obligatoire, ainsi que le maillot : les shorts de bain sont refusés. Pensez à mettre une étiquette au nom de l'enfant sur son sac. Un enfant qui ne peut pas se baigner pour raison médicale vient quand même à la piscine avec un mot de votre part ; il restera au bord du bassin avec l'enseignante. Nous cherchons encore deux parents agréés pour accompagner les groupes dans l'eau.\nM. Gourvennec, enseignant de CE1"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0033-1",
+				"stem": "Un enfant qui ne peut pas se baigner pour raison médicale …",
+				"choices": [
+					"reste à l'école ce jour-là.",
+					"accompagne la classe et reste au bord.",
+					"doit apporter un certificat médical."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Such a child “vient quand même à la piscine avec un mot de votre part” and stays at the edge. A note from the parents is enough, not a doctor's certificate.",
+					"de": "So ein Kind „vient quand même à la piscine avec un mot de votre part“ und bleibt am Beckenrand. Eine Notiz der Eltern genügt, kein Attest."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : restaurant d'entreprise – fin des tickets papier\nBonjour à tous,\nÀ partir du lundi 7 septembre, les tickets papier ne seront plus acceptés au restaurant d'entreprise. Vous paierez avec l'application RestoPass ou, si vous n'avez pas de smartphone, avec votre badge, que vous pourrez recharger à la borne près de l'entrée. Les tickets qui vous restent pourront être échangés contre un crédit sur votre compte jusqu'au 30 septembre, auprès de Lazare Pinsard, au service RH. Après cette date, ils seront perdus. Les stagiaires recevront un code d'accès provisoire le jour de leur arrivée.\nCordialement,\nLa direction des ressources humaines"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0034-1",
+				"stem": "Comment paiera un salarié qui n'a pas de smartphone ?",
+				"choices": [
+					"Avec ses tickets papier.",
+					"Avec un code provisoire.",
+					"Avec son badge rechargé."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Without a smartphone you pay “avec votre badge, que vous pourrez recharger à la borne”. The temporary code is for interns.",
+					"de": "Ohne Smartphone zahlt man „avec votre badge, que vous pourrez recharger à la borne“. Der vorläufige Code ist für Praktikanten."
+				}
+			},
+			{
+				"id": "b2-short-text-0034-2",
+				"stem": "Que peut-on faire des anciens tickets jusqu'au 30 septembre ?",
+				"choices": [
+					"Les échanger contre un crédit.",
+					"Les utiliser encore au restaurant.",
+					"Les donner aux stagiaires."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Remaining tickets “pourront être échangés contre un crédit sur votre compte jusqu'au 30 septembre”; they are no longer accepted at the till from 7 September.",
+					"de": "Restliche Marken „pourront être échangés contre un crédit sur votre compte jusqu'au 30 septembre“; an der Kasse gelten sie ab dem 7. September nicht mehr."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour monsieur Ba, c'est Ermeline Vigneau, du cabinet de recrutement Atlantis Conseil. Votre candidature pour le poste de technicien de maintenance chez notre client, à Saint-Nazaire, a retenu notre attention. Je vous propose un premier entretien en visio le mardi 9 juin, à 10 h 30 ou à 14 h. Il durera environ trois quarts d'heure. Le client souhaiterait aussi voir vos diplômes : pourriez-vous les scanner et me les envoyer par mail avant lundi ? Et rappelez-moi pour me dire quel horaire vous préférez. Merci et bonne journée !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0035-1",
+				"stem": "Qu'est-ce que M. Ba doit envoyer avant lundi ?",
+				"choices": [
+					"Ses diplômes scannés.",
+					"Une lettre de motivation.",
+					"Son choix d'horaire par mail."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She asks him to scan his diplomas “et me les envoyer par mail avant lundi”. He should phone, not write, to choose the time.",
+					"de": "Sie bittet ihn, seine Zeugnisse zu scannen „et me les envoyer par mail avant lundi“. Die Uhrzeit soll er telefonisch mitteilen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Auberge de jeunesse Les Haubans – Votre départ\nLes chambres doivent être libérées avant 10 h. Rapportez vos draps à la réception et déposez votre carte-clé dans la boîte prévue à cet effet ; toute carte non rendue sera facturée 5 euros. Si votre train part plus tard, vous pouvez laisser gratuitement vos bagages dans la bagagerie jusqu'à 18 h. Après 18 h, la bagagerie est fermée et nous ne pouvons plus vous rendre vos affaires avant le lendemain matin. La cuisine commune reste à votre disposition jusqu'à votre départ.\nBon voyage !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0036-1",
+				"stem": "Que se passe-t-il si on vient chercher ses bagages à 19 h ?",
+				"choices": [
+					"On doit payer 5 euros.",
+					"On les reprend à la réception.",
+					"On les récupère le lendemain matin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After 18 h the luggage room is closed and “nous ne pouvons plus vous rendre vos affaires avant le lendemain matin”. The 5 euros are for a key card not returned.",
+					"de": "Nach 18 Uhr ist der Gepäckraum zu, und „nous ne pouvons plus vous rendre vos affaires avant le lendemain matin“. Die 5 Euro gelten für eine nicht zurückgegebene Schlüsselkarte."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Aït-Kaci, c'est Évariste, du magasin Cycles Alizé. J'ai testé la batterie de votre vélo électrique : elle n'est pas complètement morte, mais elle ne garde plus que 40 % de sa charge. Vous avez deux solutions. Soit on remplace les cellules, pour 280 euros, avec un délai de trois semaines ; soit vous achetez une batterie neuve à 520 euros, disponible dès jeudi. Dans les deux cas, elle sera garantie deux ans. En attendant, vous pouvez déjà reprendre votre vélo, il roule très bien. Le magasin est fermé lundi. À bientôt !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0037-1",
+				"stem": "Quel est l'avantage de la batterie neuve ?",
+				"choices": [
+					"Elle est garantie plus longtemps.",
+					"Elle coûte moins cher.",
+					"Elle sera disponible plus vite."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The new battery is “disponible dès jeudi”, while new cells take three weeks. Both are guaranteed two years, and the new one costs more.",
+					"de": "Der neue Akku ist „disponible dès jeudi“, neue Zellen dauern drei Wochen. Beide haben zwei Jahre Garantie, und der neue ist teurer."
+				}
+			},
+			{
+				"id": "b2-short-text-0037-2",
+				"stem": "En attendant sa décision, la cliente …",
+				"choices": [
+					"doit laisser le vélo au magasin.",
+					"peut déjà reprendre son vélo.",
+					"peut louer un vélo du magasin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Évariste says “vous pouvez déjà reprendre votre vélo, il roule très bien”.",
+					"de": "Évariste sagt „vous pouvez déjà reprendre votre vélo, il roule très bien“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Perdu : clé USB verte\nJ'ai perdu ma clé USB le mercredi 14 janvier, entre la salle informatique du bâtiment C et la cafétéria. Elle est verte, avec un porte-clés en forme de tortue. Elle n'a aucune valeur pour vous, mais elle contient mon mémoire de master, que je dois rendre dans dix jours, et je n'en ai pas de copie récente (oui, je sais…). Si vous la trouvez, déposez-la à l'accueil du bâtiment A ou appelez-moi au 06 45 90 12 38. Je vous offrirai avec plaisir un repas au resto U !\nYacine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0038-1",
+				"stem": "Pourquoi Yacine tient-il beaucoup à cette clé ?",
+				"choices": [
+					"Elle contient son mémoire.",
+					"Elle a coûté très cher.",
+					"Le porte-clés est un souvenir."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The key “contient mon mémoire de master” and he has no recent copy; he says it “n'a aucune valeur” in money.",
+					"de": "Auf dem Stick ist „mon mémoire de master“, und er hat keine aktuelle Kopie; einen Geldwert hat er laut Yacine nicht („aucune valeur“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Télécom Iroise – Information sur votre forfait\nBonjour madame Ngo,\nÀ partir du 1er juillet, le prix de votre forfait mobile passera de 12,99 à 14,99 euros par mois. En échange, vos données internet passeront de 60 à 100 Go. Si vous n'acceptez pas ce changement, vous pouvez résilier votre contrat sans frais jusqu'au 30 juin, même si vous êtes encore engagée. Il vous suffit de nous l'indiquer depuis votre espace client, rubrique « Mon contrat ». Sans réponse de votre part, la nouvelle offre s'appliquera automatiquement.\nLe service clients"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0039-1",
+				"stem": "Si Mme Ngo ne fait rien, …",
+				"choices": [
+					"son contrat sera résilié le 30 juin.",
+					"elle paiera 14,99 euros par mois.",
+					"elle gardera son ancien forfait."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Sans réponse de votre part, la nouvelle offre s'appliquera automatiquement”, so she will pay 14.99 euros a month.",
+					"de": "„Sans réponse de votre part, la nouvelle offre s'appliquera automatiquement“, also zahlt sie 14,99 Euro im Monat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonsoir les parents,\nVoici l'organisation des trajets pour le judo du mercredi jusqu'aux vacances de printemps. À l'aller, départ à 13 h 40 devant l'école : Ndeye conduit les semaines paires, Ruben les semaines impaires. Au retour, à 16 h 15, c'est toujours moi, puisque je travaille à côté du dojo. Attention : le mercredi 18 mars, il n'y aura pas d'entraînement, mais une compétition à Landerneau. Les enfants devront être au gymnase à 9 h, et chacun s'y rendra avec ses parents. N'oubliez pas les ceintures !\nGwladys"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0040-1",
+				"stem": "Qui ramène les enfants après l'entraînement ?",
+				"choices": [
+					"Ndeye.",
+					"Gwladys.",
+					"Ruben."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Gwladys, who writes the message, says “Au retour, à 16 h 15, c'est toujours moi”. Ndeye and Ruben drive there.",
+					"de": "Gwladys, die die Nachricht schreibt, sagt „Au retour, à 16 h 15, c'est toujours moi“. Ndeye und Ruben fahren hin."
+				}
+			},
+			{
+				"id": "b2-short-text-0040-2",
+				"stem": "Le mercredi 18 mars, …",
+				"choices": [
+					"chaque famille amène son enfant.",
+					"Ruben conduit tout le monde à Landerneau.",
+					"l'entraînement commence à 9 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For the competition “chacun s'y rendra avec ses parents”. There is no training that day.",
+					"de": "Zum Wettkampf gilt „chacun s'y rendra avec ses parents“. Training gibt es an dem Tag nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : notes de frais – clôture anticipée\nBonjour à tous,\nCette année, la comptabilité clôture les comptes plus tôt que d'habitude. Vos notes de frais de décembre doivent donc être déposées dans le logiciel avant le mardi 15 décembre, et non à la fin du mois. Chaque dépense doit être accompagnée de la photo du justificatif : les tickets de carte bancaire seuls ne suffisent pas, il faut la facture. Les frais de repas sont remboursés jusqu'à 20 euros par repas, sauf accord écrit de votre responsable. Les dépenses envoyées après la date limite ne seront remboursées qu'en février.\nMerci,\nMélisande Royer, comptabilité"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0041-1",
+				"stem": "Qu'est-ce qui doit accompagner chaque dépense ?",
+				"choices": [
+					"Le ticket de carte bancaire.",
+					"L'accord écrit du responsable.",
+					"La photo de la facture."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each expense needs a photo of the receipt, and “les tickets de carte bancaire seuls ne suffisent pas, il faut la facture”. The manager's approval is only for meals over 20 euros.",
+					"de": "Zu jeder Ausgabe gehört ein Foto des Belegs, und „les tickets de carte bancaire seuls ne suffisent pas, il faut la facture“. Die Zustimmung des Vorgesetzten braucht man nur für Essen über 20 Euro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Florimond,\nLe pain de demain matin est déjà programmé dans la machine : ne touche à rien, il sera prêt à 7 h. Par contre, si tu veux faire celui de jeudi, attention : le programme 3 ne marche plus depuis la panne de la semaine dernière. Utilise le programme 5, « pain complet », même avec de la farine blanche. Il dure vingt minutes de plus, mais le résultat est très bien. Mets d'abord l'eau, puis la farine, et la levure en dernier, sans qu'elle touche le sel. Je rentre vendredi soir.\nBisous,\nAude"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0042-1",
+				"stem": "Pour faire le pain de jeudi, Florimond doit …",
+				"choices": [
+					"choisir le programme 5.",
+					"utiliser le programme 3.",
+					"acheter de la farine complète."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Aude writes that programme 3 no longer works: “Utilise le programme 5, « pain complet », même avec de la farine blanche”.",
+					"de": "Aude schreibt, dass Programm 3 nicht mehr geht: „Utilise le programme 5, « pain complet », même avec de la farine blanche“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : album de fin d'année des terminales\nBonjour à toutes et à tous,\nComme chaque année, les délégués préparent l'album souvenir des terminales. Chaque élève peut envoyer une photo de lui seul et une phrase de 150 caractères au maximum, avant le vendredi 22 mai, à l'adresse album.terminales@exemple.fr. Les photos de groupe seront prises par M. Brossard, le professeur d'arts plastiques, le jeudi 4 juin dans la cour, pendant la récréation de 10 h. L'album coûtera 12 euros ; il sera gratuit pour ceux qui écriront un article pour la rubrique « Souvenirs de voyage ».\nLes délégués, Soumaya et Riwal"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0043-1",
+				"stem": "Que peuvent envoyer les élèves avant le 22 mai ?",
+				"choices": [
+					"Une photo de groupe et un article.",
+					"Une photo d'eux seuls et une courte phrase.",
+					"Une phrase et un chèque de 12 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each student can send “une photo de lui seul et une phrase de 150 caractères au maximum”. Group photos are taken by M. Brossard on 4 June.",
+					"de": "Jeder kann „une photo de lui seul et une phrase de 150 caractères au maximum“ schicken. Die Gruppenfotos macht Herr Brossard am 4. Juni."
+				}
+			},
+			{
+				"id": "b2-short-text-0043-2",
+				"stem": "Comment peut-on avoir l'album gratuitement ?",
+				"choices": [
+					"En écrivant un article pour une rubrique.",
+					"En envoyant sa photo avant le 22 mai.",
+					"En aidant M. Brossard pendant la récréation."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The album is free “pour ceux qui écriront un article pour la rubrique « Souvenirs de voyage »”.",
+					"de": "Das Album ist gratis „pour ceux qui écriront un article pour la rubrique « Souvenirs de voyage »“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Initiation au braille\nL'association Du Bout des Doigts propose dix séances d'initiation, le lundi de 19 h à 20 h 30, à partir du 5 octobre, à la maison de quartier des Glacis. Le cours est donné par Faustine, aveugle de naissance, accompagnée d'une assistante pour les deux premières séances seulement : ensuite, elle anime seule le groupe. Groupe de douze personnes au maximum. Tarif : 90 euros les dix séances, 45 euros pour les moins de 18 ans. Aucun niveau n'est demandé, mais l'inscription est obligatoire avant le 25 septembre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0044-1",
+				"stem": "Qu'est-ce qui change à partir de la troisième séance ?",
+				"choices": [
+					"Le groupe passe à douze personnes.",
+					"Le cours commence plus tard.",
+					"L'assistante n'est plus là."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Faustine has an assistant “pour les deux premières séances seulement”. Twelve is the maximum group size from the start.",
+					"de": "Faustine hat eine Assistentin „pour les deux premières séances seulement“. Zwölf Personen sind von Anfang an die Höchstzahl."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sortie champignons – dimanche 25 octobre\nLa Société mycologique du pays de Fougères vous emmène en forêt pour apprendre à reconnaître les champignons. Rendez-vous à 9 h 30 sur le parking de l'étang de la Forge. Prévoyez des bottes, un panier (pas de sac en plastique) et un couteau. À midi, tous les champignons ramassés seront triés par notre pharmacien, Médéric Hamel : ne goûtez rien avant son contrôle. La sortie est gratuite pour les adhérents et coûte 5 euros pour les autres. En cas de forte pluie, elle sera reportée au dimanche suivant."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0045-1",
+				"stem": "Dans quoi faut-il mettre les champignons ramassés ?",
+				"choices": [
+					"Dans un panier.",
+					"Dans un sac en plastique.",
+					"Dans une boîte fermée."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice asks for “un panier (pas de sac en plastique)”.",
+					"de": "Im Aushang steht „un panier (pas de sac en plastique)“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bienvenue chez nous !\nQuelques informations pour votre séjour :\n– Le chauffe-eau est petit : après deux douches, attendez une heure avant d'en prendre une troisième.\n– Le tri : le verre va dans le conteneur au coin de la rue, les emballages dans le sac jaune, sous l'évier. Les sacs jaunes sont ramassés le mardi matin : sortez-les le lundi soir, pas avant.\n– La terrasse est à vous, mais merci de baisser le ton après 22 h, car nos voisins se lèvent très tôt.\n– Le jour du départ, laissez simplement les clés sur la table et claquez la porte.\nBon séjour,\nMaylis et Gurvan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0046-1",
+				"stem": "Que faut-il faire après deux douches ?",
+				"choices": [
+					"Rallumer le chauffe-eau.",
+					"Prévenir Maylis et Gurvan.",
+					"Attendre une heure."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The water heater is small: “après deux douches, attendez une heure avant d'en prendre une troisième”.",
+					"de": "Der Boiler ist klein: „après deux douches, attendez une heure avant d'en prendre une troisième“."
+				}
+			},
+			{
+				"id": "b2-short-text-0046-2",
+				"stem": "Quand doit-on sortir les sacs jaunes ?",
+				"choices": [
+					"Le mardi matin.",
+					"Le lundi soir.",
+					"Le jour du départ."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The bags are collected on Tuesday morning, and the hosts write “sortez-les le lundi soir, pas avant”.",
+					"de": "Die Säcke werden dienstagmorgens abgeholt, und die Gastgeber schreiben „sortez-les le lundi soir, pas avant“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : visite des auditeurs – jeudi 19 novembre\nBonjour,\nLes auditeurs de l'organisme de certification seront chez nous le jeudi 19 novembre, toute la journée. Ils pourront entrer dans tous les bureaux et poser des questions à n'importe qui : répondez simplement et honnêtement, sans inventer de réponse si vous ne savez pas. Merci de ranger vos bureaux la veille et de ne laisser aucun document confidentiel en vue. La salle des archives, au sous-sol, devra rester fermée à clé ; seule Mme Tessier en aura la clé ce jour-là. La réunion d'équipe du jeudi matin est avancée au mercredi à 9 h.\nBonne semaine,\nPascal Hérault, responsable qualité"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0047-1",
+				"stem": "Que devient la réunion d'équipe du jeudi ?",
+				"choices": [
+					"Elle est annulée.",
+					"Elle a lieu un jour plus tôt.",
+					"Elle se fait avec les auditeurs."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The email says “La réunion d'équipe du jeudi matin est avancée au mercredi à 9 h”, one day earlier.",
+					"de": "In der E-Mail steht „La réunion d'équipe du jeudi matin est avancée au mercredi à 9 h“, also einen Tag früher."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour, ici l'entreprise Ramonage Dutertre, pour madame et monsieur Salaün. Vous nous avez demandé le ramonage de votre poêle à bois. Nous passerons le mercredi 30 septembre en début d'après-midi, entre 13 h et 15 h. Merci de ne pas allumer le poêle pendant les 24 heures qui précèdent, pour qu'il soit bien froid. Prévoyez aussi un passage libre d'un mètre autour du poêle. À la fin, nous vous remettrons un certificat de ramonage : gardez-le précieusement, votre assurance peut vous le demander. Le prix est de 75 euros, à régler sur place par chèque ou en espèces. Au revoir !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-short-text-0048-1",
+				"stem": "Pourquoi les Salaün doivent-ils garder le certificat ?",
+				"choices": [
+					"Pour payer le ramoneur.",
+					"Pour le prochain ramonage.",
+					"Pour leur assurance."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The caller says “gardez-le précieusement, votre assurance peut vous le demander”.",
+					"de": "Am Telefon heißt es „gardez-le précieusement, votre assurance peut vous le demander“."
+				}
+			}
+		]
+	}
+]

@@ -11,7 +11,7 @@
   {
    "id": "essentials",
    "tip": {
-    "en": "Say please and thank you all the time: a request without please sounds rude in English. Sorry is said constantly, also to get past someone or when someone else bumps into you. 'You all right?' and 'How are you?' are greetings, not real questions.",
+    "en": "Say please and thank you all the time: a request without please sounds rude in English. Sorry is said constantly, even to get past someone or when someone else bumps into you. 'You all right?' and 'How are you?' are greetings, not real questions.",
     "de": "Sagen Sie ständig please und thank you: Eine Bitte ohne please klingt auf Englisch unhöflich. Sorry hört man dauernd, auch wenn man vorbei möchte oder wenn einen jemand anrempelt. 'You all right?' und 'How are you?' sind Grüße, keine echten Fragen.",
     "hr": "Stalno govorite please i thank you: molba bez please na engleskom zvuči nepristojno. Sorry se govori neprestano, i kad želite proći pokraj nekoga ili kad se netko zaleti u vas. 'You all right?' i 'How are you?' pozdravi su, a ne prava pitanja."
    },
@@ -289,7 +289,7 @@
    "id": "transport",
    "tip": {
     "en": "On the Tube and trains in London touch in and out with the same contactless card or phone on the yellow reader; on buses touch in only, and they take no cash. For trains elsewhere buy your ticket before you board (machine, ticket office or app): on many lines you can get a penalty fare without one. Off-peak tickets are much cheaper than travelling in the rush hour.",
-    "de": "In der Londoner U-Bahn und in Zügen halten Sie beim Ein- und Ausgang dieselbe kontaktlose Karte oder dasselbe Handy an das gelbe Lesegerät; im Bus nur beim Einsteigen, Bargeld nimmt er nicht. Für Züge kaufen Sie das Ticket vor dem Einsteigen (Automat, Schalter oder App): Ohne Ticket droht auf vielen Strecken ein Bußgeld (penalty fare). Off-Peak-Tickets sind viel günstiger als Fahrten im Berufsverkehr.",
+    "de": "In der Londoner U-Bahn und in Zügen halten Sie beim Ein- und Ausgang dieselbe kontaktlose Karte oder dasselbe Handy an das gelbe Lesegerät; im Bus nur beim Einsteigen, Bargeld nimmt er nicht. Für Züge kaufen Sie das Ticket vor dem Einsteigen (Automat, Schalter oder App): Ohne Ticket droht auf vielen Strecken eine Strafgebühr (penalty fare). Off-Peak-Tickets sind viel günstiger als Fahrten im Berufsverkehr.",
     "hr": "U londonskoj podzemnoj i vlakovima pri ulasku i izlasku prislonite istu beskontaktnu karticu ili mobitel na žuti čitač; u autobusu samo pri ulasku, a gotovinu ne primaju. Za vlakove kartu kupite prije ulaska (automat, blagajna ili aplikacija): bez nje na mnogim linijama plaćate kaznu (penalty fare). Off-peak karte znatno su jeftinije od vožnje u vršnim satima."
    },
    "phrases": [
@@ -563,7 +563,7 @@
   {
    "id": "directions",
    "tip": {
-    "en": "Traffic drives on the left: look right first when you cross (LOOK RIGHT is painted at many crossings in London). People give the way with landmarks, often pubs, and distances in minutes on foot or in miles (1 mile is about 1.6 km).",
+    "en": "Traffic drives on the left: look right first when you cross (LOOK RIGHT is painted at many crossings in London). People give directions using landmarks, often pubs, and distances in minutes on foot or in miles (1 mile is about 1.6 km).",
     "de": "Es herrscht Linksverkehr: Schauen Sie beim Überqueren zuerst nach rechts (in London steht LOOK RIGHT an vielen Übergängen auf der Straße). Man beschreibt den Weg mit Orientierungspunkten, oft Pubs, und Entfernungen in Gehminuten oder Meilen (1 Meile sind etwa 1,6 km).",
     "hr": "Promet se odvija lijevom stranom: kad prelazite cestu, prvo pogledajte desno (u Londonu na mnogim prijelazima piše LOOK RIGHT). Put se opisuje prema orijentirima, često pubovima, a udaljenost u minutama hoda ili miljama (1 milja je oko 1,6 km)."
    },
@@ -1097,8 +1097,8 @@
      },
      "note": {
       "en": "British tea usually comes with milk; you may be asked Milk and sugar?",
-      "de": "Tee trinkt man meist mit Milch; man fragt Sie vielleicht Milk and sugar?",
-      "hr": "Čaj se obično pije s mlijekom; možda vas pitaju Milk and sugar?"
+      "de": "Britischen Tee trinkt man meist mit Milch; man fragt Sie vielleicht Milk and sugar?",
+      "hr": "Britanci čaj obično piju s mlijekom; možda vas pitaju Milk and sugar?"
      }
     },
     {
@@ -1233,7 +1233,7 @@
      "translation": {
       "en": "Would you like to see the dessert menu?",
       "de": "Möchten Sie die Dessertkarte sehen?",
-      "hr": "Želite li vidjeti jelovnik deserata?"
+      "hr": "Želite li vidjeti ponudu deserata?"
      },
      "hear": true
     }
@@ -1453,7 +1453,7 @@
      "translation": {
       "en": "I'll check with the chef.",
       "de": "Ich frage beim Koch nach.",
-      "hr": "Provjerit ću s kuharom."
+      "hr": "Pitat ću kuhara."
      },
      "hear": true
     },
@@ -2103,7 +2103,7 @@
   {
    "id": "pharmacy",
    "tip": {
-    "en": "The chemist's (pharmacy) gives advice and sells medicine; it is often a counter in a larger chemist's shop or a supermarket. In England pharmacists can treat some common problems, such as a sore throat, without a GP appointment (Pharmacy First). Painkillers are also sold in supermarkets, but only in small packs.",
+    "en": "The pharmacy, often called the chemist's, gives advice and sells medicine; it is often a counter in a larger shop that also sells toiletries and cosmetics, or in a supermarket. In England pharmacists can treat some common problems, such as a sore throat, without a GP appointment (Pharmacy First). Painkillers are also sold in supermarkets, but only in small packs.",
     "de": "Die Apotheke heißt the chemist's oder pharmacy; sie berät und verkauft Medikamente, oft als Theke in einer Drogerie oder einem Supermarkt. In England dürfen Apotheker einige häufige Beschwerden wie Halsschmerzen ohne Arzttermin behandeln (Pharmacy First). Schmerzmittel gibt es auch im Supermarkt, aber nur in kleinen Packungen.",
     "hr": "Ljekarna se zove the chemist's ili pharmacy; savjetuje i prodaje lijekove, često kao odjel u drogeriji ili supermarketu. U Engleskoj ljekarnici smiju liječiti neke česte tegobe, poput grlobolje, bez odlaska liječniku (Pharmacy First). Lijekovi protiv bolova prodaju se i u supermarketima, ali samo u malim pakiranjima."
    },
@@ -2722,7 +2722,7 @@
      "translation": {
       "en": "I need an interpreter.",
       "de": "Ich brauche einen Dolmetscher.",
-      "hr": "Trebam prevoditelja."
+      "hr": "Trebam tumača."
      }
     },
     {
@@ -2795,8 +2795,8 @@
    "id": "phone",
    "tip": {
     "en": "The EU roaming rules don't cover the UK, so check your tariff before you go; a UK SIM or eSIM with data is cheap. Plugs have three rectangular pins (type G) and the voltage is 230 V, so an adapter is enough. Sockets have a small switch: turn it on, or your phone won't charge.",
-    "de": "Die EU-Roamingregeln gelten im Vereinigten Königreich nicht, prüfen Sie also vorher Ihren Tarif; eine britische SIM oder eSIM mit Daten ist günstig. Stecker haben drei rechteckige Stifte (Typ G), die Spannung ist 230 V, ein Adapter genügt. Steckdosen haben einen kleinen Schalter: Schalten Sie ihn ein, sonst lädt das Handy nicht.",
-    "hr": "Pravila EU-a o roamingu ne vrijede u Ujedinjenom Kraljevstvu, pa prije puta provjerite svoju tarifu; britanska SIM ili eSIM kartica s podacima je jeftina. Utikači imaju tri pravokutna zatika (tip G), a napon je 230 V, pa je dovoljan adapter. Utičnice imaju mali prekidač: uključite ga, inače se mobitel neće puniti."
+    "de": "Die EU-Roamingregeln gelten im Vereinigten Königreich nicht, prüfen Sie also vorher Ihren Tarif; eine britische SIM-Karte oder eSIM mit Datenvolumen ist günstig. Stecker haben drei rechteckige Stifte (Typ G), die Spannung ist 230 V, ein Adapter genügt. Steckdosen haben einen kleinen Schalter: Schalten Sie ihn ein, sonst lädt das Handy nicht.",
+    "hr": "Pravila EU-a o roamingu ne vrijede u Ujedinjenom Kraljevstvu, pa prije puta provjerite svoju tarifu; britanska SIM ili eSIM kartica s mobilnim internetom je jeftina. Utikači imaju tri pravokutna zatika (tip G), a napon je 230 V, pa je dovoljan adapter. Utičnice imaju mali prekidač: uključite ga, inače se mobitel neće puniti."
    },
    "phrases": [
     {
@@ -2804,8 +2804,8 @@
      "reading": "",
      "translation": {
       "en": "I'd like a SIM card with data, please.",
-      "de": "Ich hätte gern eine SIM-Karte mit Daten, bitte.",
-      "hr": "Htio/htjela bih SIM karticu s podacima, molim."
+      "de": "Ich hätte gern eine SIM-Karte mit Datenvolumen, bitte.",
+      "hr": "Htio/htjela bih SIM karticu s mobilnim internetom, molim."
      }
     },
     {
@@ -2823,7 +2823,7 @@
      "translation": {
       "en": "How much data do I get?",
       "de": "Wie viel Datenvolumen bekomme ich?",
-      "hr": "Koliko podataka dobivam?"
+      "hr": "Koliko podatkovnog prometa dobivam?"
      }
     },
     {

@@ -63,7 +63,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | Symptom | Cause and fix |
 |---|---|
 | Locked out of an account | A recovery code, an administrator's reset link or **Reset two-step sign-in**, or `qinqin recover` ([Accounts and sign-in](Accounts-and-sign-in)) |
-| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Server admin → Sign-up |
+| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Server admin → Sign-up and invites |
 | AI says "Turned off by the server" or is unavailable | The provider is not in `QINQIN_AI_PROVIDERS`, no key is stored, or the secret is missing; Settings → AI shows the reason |
 | "You have used your AI budget for this month" (or "This server's AI budget is used up") | Your AI comes from the server and this month's limit is reached; it starts again on the date shown in Settings → AI. A key of your own, where your group allows one, is used instead and never counts toward the budget ([AI from your server](Journal-and-AI#ai-from-your-server)) |
 | After signing in only the **Terms of use** show | The administrator asks everyone to accept the server's terms (again after a new version). **Accept and continue**, or download your data and delete the account from that screen ([Terms of use](Accounts-and-sign-in#terms-of-use)) |

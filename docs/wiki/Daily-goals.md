@@ -4,7 +4,7 @@ A daily goal is a target per study day for a workspace, for example "50 flashcar
 
 ## What can be a goal
 
-Goals live on **Progress → Goals** (`/stats/goals`); Settings → Study → **Daily goals** links there. **Set a daily goal** (or **Add a goal**) opens a sheet: under **Count** pick what the goal counts, under **A day** how many (with **Less** and **More**), and **Save**.
+Goals live on **Progress → Goals** (`/stats/goals`); Settings → Daily study → **Daily goals** links there. **Set a daily goal** (or **Add a goal**) opens a sheet: under **Count** pick what the goal counts, under **A day** how many (with **Less** and **More**), and **Save**.
 
 | Choice | Counts | Target |
 |---|---|---|
@@ -34,7 +34,7 @@ The goal streak counts the days in a row on which you reached the main goal, end
 
 ## Where it shows
 
-- **Progress → Goals**: the main goal's ring with today's progress ("32 of 50"), **Change the main goal**, the last seven days as small rings with how many days the goal was met and the goal streak, the other goals of today under **Also today**, a **Plan a break** link to Settings → Study → Time off, and the [study plan](Study-plan)'s exam target (**Set an exam target** or **Open your plan**).
+- **Progress → Goals**: the main goal's ring with today's progress ("32 of 50"), **Change the main goal**, the last seven days as small rings with how many days the goal was met and the goal streak, the other goals of today under **Also today**, a **Plan a break** link to Settings → Time off, and the [study plan](Study-plan)'s exam target (**Set an exam target** or **Open your plan**).
 - **Home**: the **Daily goals** widget with a progress ring, "32 of 50 flashcard reviews today", the goal streak and **More goals** for the others; without a goal it offers **Set a daily goal**. New accounts have it on the home page after the flashcards summary; an existing home layout is not changed (add it with **Edit home page**, see [Finding your way](Finding-your-way#editing-the-home-page)).
 - **Weekly summary**: "Daily goal met on 4 of 6 days" for the main goal ([Weekly summary](Weekly-summary)); vacation days and days without a goal are left out, and today counts once it is reached.
 - **Your week** (Progress → Overview → **Time this week**, `/stats/week`): the met and missed days of the week for the main goal and for each other goal.

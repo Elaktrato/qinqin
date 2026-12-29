@@ -738,7 +738,7 @@
             "id": "n2-nai-koto-wa-nai-6",
             "text": "まだ時間があるから、急ぐことはないよ。",
             "reading": "まだじかんがあるから、いそぐことはないよ。",
-            "translation": "There's still time, so there's no need to hurry.",
+            "translation": "There’s still time, so there’s no need to hurry.",
             "focus": "ことはない",
             "distractors": [
               "ないことはない",
@@ -797,7 +797,7 @@
             "focus": "がない",
             "distractors": [
               "がある",
-              "でない",
+              "がなくて",
               "がなく"
             ],
             "contrast": false,
@@ -1458,7 +1458,7 @@
             "focus": "沿って",
             "distractors": [
               "沿いて",
-              "沿えて",
+              "沿んで",
               "沿くて"
             ],
             "contrast": false,
@@ -1493,7 +1493,7 @@
             "distractors": [
               "を沿って",
               "に沿う",
-              "に沿えて"
+              "に沿いて"
             ],
             "contrast": false,
             "kinds": [
@@ -2368,7 +2368,7 @@
             "focus": "である",
             "distractors": [
               "だ",
-              "の",
+              "で",
               "に"
             ],
             "contrast": false,
@@ -2634,7 +2634,7 @@
             "translation": "It may be spring, but the cold days continue.",
             "focus": "とはいう",
             "distractors": [
-              "とはいえる",
+              "とはいわ",
               "にいう",
               "とはいい"
             ],
@@ -3147,8 +3147,8 @@
           },
           {
             "id": "n2-o-hajime-5",
-            "text": "今回の会議は、環境問題を中心に話し合われた。",
-            "reading": "こんかいのかいぎは、かんきょうもんだいをちゅうしんにはなしあわれた。",
+            "text": "今回の会議では、環境問題を中心に話し合われた。",
+            "reading": "こんかいのかいぎでは、かんきょうもんだいをちゅうしんにはなしあわれた。",
             "translation": "This meeting focused on environmental issues.",
             "focus": "中心に",
             "distractors": [
@@ -3188,7 +3188,7 @@
             "distractors": [
               "をはじめ",
               "を中心に",
-              "ほど"
+              "だけに"
             ],
             "contrast": true,
             "noOrder": true,

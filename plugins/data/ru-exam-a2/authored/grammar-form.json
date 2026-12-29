@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a2-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мои родители живут в （　　） доме на улице Гагарина.",
+		"choices": [
+			"старый",
+			"старого",
+			"старом"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"в\" answering \"where?\", the adjective takes the prepositional ending: \"старом доме\".",
+			"de": "Nach „в“ auf die Frage „wo?“ steht das Adjektiv im Präpositiv: „старом доме“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-prep-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Прошлым летом Гульнара работала в （　　） гостинице в Сочи.",
+		"choices": [
+			"маленькую",
+			"маленькой",
+			"маленькая"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Feminine prepositional after \"в\" (where?): \"в маленькой гостинице\".",
+			"de": "Femininer Präpositiv nach „в“ (wo?): „в маленькой гостинице“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-prep-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Во всех （　　） городах России есть свои театры.",
+		"choices": [
+			"больших",
+			"большие",
+			"большим"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Prepositional plural of the adjective ends in -их here: \"в больших городах\".",
+			"de": "Der Präpositiv Plural des Adjektivs endet hier auf -их: „в больших городах“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-prep-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В субботу мы встречаем （　　） на вокзале.",
+		"choices": [
+			"дедушке",
+			"дедушку",
+			"дедушка"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Встречать\" takes the accusative; \"дедушка\" ends in -а, so it becomes \"дедушку\".",
+			"de": "„Встречать“ verlangt den Akkusativ; „дедушка“ endet auf -а, also „дедушку“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-acc-people"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты уже знаешь （　　）?",
+		"choices": [
+			"нашего нового соседа",
+			"наш новый сосед",
+			"нашему новому соседу"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A male person as the object: the accusative looks like the genitive, \"нашего нового соседа\".",
+			"de": "Eine männliche Person als Objekt: Der Akkusativ sieht wie der Genitiv aus, „нашего нового соседа“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-acc-people"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера в магазине я видел （　　）.",
+		"choices": [
+			"учителем",
+			"учитель",
+			"учителя"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An animate masculine object takes -я/-а in the accusative: \"видел учителя\".",
+			"de": "Ein belebtes maskulines Objekt hat im Akkusativ -я/-а: „видел учителя“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-acc-people"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это машина （　　）, а не моя.",
+		"choices": [
+			"брата",
+			"брат",
+			"брату"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Whose car? The owner goes into the genitive: \"машина брата\".",
+			"de": "Wessen Auto? Der Besitzer steht im Genitiv: „машина брата“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-of"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы живём недалеко от центра （　　）.",
+		"choices": [
+			"городе",
+			"город",
+			"города"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"The centre of the town\" is \"центр города\", with the genitive.",
+			"de": "„Das Zentrum der Stadt“ heißt „центр города“, mit Genitiv."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-of"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это квартира （　　） бабушки.",
+		"choices": [
+			"моя",
+			"мою",
+			"моей"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Бабушки\" is genitive, so the possessive agrees in the genitive: \"моей бабушки\".",
+			"de": "„Бабушки“ steht im Genitiv, also auch das Possessivpronomen: „моей бабушки“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-of"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера Ашот пришёл домой только после （　　）.",
+		"choices": [
+			"работы",
+			"работа",
+			"работе"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"После\" takes the genitive: \"после работы\".",
+			"de": "„После“ verlangt den Genitiv: „после работы“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-prepositions"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Этот тёплый шарф я получила в подарок от （　　） Лены.",
+		"choices": [
+			"подруга",
+			"подруги",
+			"подругой"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"От\" takes the genitive: \"от подруги\".",
+			"de": "„От“ verlangt den Genitiv: „от подруги“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-prepositions"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мой коллега Аршак приехал в Ростов из （　　）.",
+		"choices": [
+			"Ереван",
+			"Еревана",
+			"Ереване"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Из\" (from a place) takes the genitive: \"из Еревана\".",
+			"de": "„Из“ (aus einem Ort) verlangt den Genitiv: „из Еревана“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-prepositions"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я всегда пью чёрный чай без （　　）.",
+		"choices": [
+			"сахаре",
+			"сахар",
+			"сахара"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Без\" takes the genitive: \"без сахара\".",
+			"de": "„Без“ verlangt den Genitiv: „без сахара“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-prepositions"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В этом городе много хороших （　　）.",
+		"choices": [
+			"музеях",
+			"музеев",
+			"музеи"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Много\" needs the genitive plural; \"музей\" becomes \"музеев\".",
+			"de": "„Много“ verlangt den Genitiv Plural; „музей“ wird zu „музеев“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У Карины много （　　） в Казани.",
+		"choices": [
+			"другов",
+			"друзей",
+			"друзья"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The genitive plural of \"друг\" is irregular: \"друзей\", not \"другов\".",
+			"de": "Der Genitiv Plural von „друг“ ist unregelmäßig: „друзей“, nicht „другов“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "На полке у Тамерлана стоит несколько старых （　　）.",
+		"choices": [
+			"книгов",
+			"книги",
+			"книг"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Несколько\" needs the genitive plural; \"книга\" loses its ending: \"книг\".",
+			"de": "„Несколько“ verlangt den Genitiv Plural; „книга“ verliert die Endung: „книг“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В нашем новом доме двенадцать （　　）.",
+		"choices": [
+			"этажа",
+			"этажи",
+			"этажей"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After 12 comes the genitive plural; after -ж the ending is -ей: \"этажей\".",
+			"de": "Nach 12 steht der Genitiv Plural; nach -ж lautet die Endung -ей: „этажей“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-gen-plural"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я купил два （　　） в театр на пятницу.",
+		"choices": [
+			"билета",
+			"билетов",
+			"билет"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"два\" comes the genitive singular: \"два билета\".",
+			"de": "Nach „два“ steht der Genitiv Singular: „два билета“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-quantity"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В группе у Мадины двадцать одна （　　）.",
+		"choices": [
+			"студентки",
+			"студенток",
+			"студентка"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A number ending in 1 (21) takes the nominative singular: \"двадцать одна студентка\".",
+			"de": "Eine Zahl, die auf 1 endet (21), steht mit dem Nominativ Singular: „двадцать одна студентка“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-quantity"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В этом кафе всего пять （　　）, поэтому там всегда мало мест.",
+		"choices": [
+			"стол",
+			"стола",
+			"столов"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"пять\" comes the genitive plural: \"пять столов\".",
+			"de": "Nach „пять“ steht der Genitiv Plural: „пять столов“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-quantity"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У меня сегодня мало （　　）, давай встретимся завтра.",
+		"choices": [
+			"временем",
+			"время",
+			"времени"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Мало\" with a mass noun takes the genitive singular: \"мало времени\".",
+			"de": "„Мало“ mit einem Stoffnomen verlangt den Genitiv Singular: „мало времени“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-quantity"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вечером я обязательно позвоню （　　）.",
+		"choices": [
+			"маме",
+			"маму",
+			"мамы"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Звонить\" takes the dative (to whom?): \"позвоню маме\".",
+			"de": "„Звонить“ verlangt den Dativ (wem?): „позвоню маме“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-to"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В четверг утром Тимофей идёт к （　　）, у него болит зуб.",
+		"choices": [
+			"врачом",
+			"врачу",
+			"врача"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"К\" (to a person) takes the dative: \"к врачу\".",
+			"de": "„К“ (zu einer Person) verlangt den Dativ: „к врачу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-to"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Помоги, пожалуйста, （　　）, она не может открыть окно.",
+		"choices": [
+			"сестру",
+			"сестры",
+			"сестре"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Помогать/помочь\" takes the dative: \"помоги сестре\".",
+			"de": "„Помогать/помочь“ verlangt den Dativ: „помоги сестре“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-to"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） сегодня очень скучно, давай поиграем в шахматы.",
+		"choices": [
+			"Мне",
+			"Меня",
+			"Я"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Feelings with a word in -о use the dative: \"мне скучно\".",
+			"de": "Gefühle mit einem Wort auf -о stehen mit dem Dativ: „мне скучно“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-feel"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Моему сыну Давиду в мае будет семь （　　）.",
+		"choices": [
+			"лет",
+			"года",
+			"год"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"семь\" the age is given with \"лет\": \"семь лет\".",
+			"de": "Nach „семь“ wird das Alter mit „лет“ angegeben: „семь лет“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-feel"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Для поездки на море мне （　　） новая сумка.",
+		"choices": [
+			"нужно",
+			"нужна",
+			"нужен"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Сумка\" is feminine, so \"нужна\" agrees with it.",
+			"de": "„Сумка“ ist feminin, deshalb passt „нужна“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dative-feel"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вечером мы долго гуляли по （　　）.",
+		"choices": [
+			"старому парку",
+			"старом парке",
+			"старый парк"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"По\" in the sense \"around\" takes the dative: \"по старому парку\".",
+			"de": "„По“ im Sinn von „durch, herum“ verlangt den Dativ: „по старому парку“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-po"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я часто разговариваю с бабушкой по （　　）.",
+		"choices": [
+			"телефон",
+			"телефоне",
+			"телефону"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"By phone\" is \"по телефону\", with the dative.",
+			"de": "„Am Telefon“ heißt „по телефону“, mit Dativ."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-po"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "По （　　） Ильдар ходит в бассейн.",
+		"choices": [
+			"субботы",
+			"субботам",
+			"субботах"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Every Saturday\" is \"по субботам\": \"по\" with the dative plural.",
+			"de": "„Samstags“ heißt „по субботам“: „по“ mit Dativ Plural."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-po"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Моя тётя Лиана работает （　　） в детской больнице.",
+		"choices": [
+			"медсестра",
+			"медсестрой",
+			"медсестру"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Работать\" + a job takes the instrumental: \"работает медсестрой\".",
+			"de": "„Работать“ + Beruf verlangt den Instrumental: „работает медсестрой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-role"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В детстве Артур очень хотел стать （　　）.",
+		"choices": [
+			"футболиста",
+			"футболистом",
+			"футболист"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Стать\" takes the instrumental: \"стать футболистом\".",
+			"de": "„Стать“ verlangt den Instrumental: „стать футболистом“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-role"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Наша дочь Аминат давно интересуется （　　）.",
+		"choices": [
+			"музыку",
+			"музыка",
+			"музыкой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Интересоваться\" takes the instrumental: \"интересуется музыкой\".",
+			"de": "„Интересоваться“ verlangt den Instrumental: „интересуется музыкой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-role"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Дети, пишите в тетради только （　　）, карандаш сегодня не нужен.",
+		"choices": [
+			"ручкой",
+			"ручку",
+			"ручка"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The tool you write with is in the instrumental: \"писать ручкой\".",
+			"de": "Das Werkzeug, mit dem man schreibt, steht im Instrumental: „писать ручкой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-means"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） мы обычно живём на даче, там тихо и прохладно.",
+		"choices": [
+			"Лето",
+			"Лета",
+			"Летом"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"In summer\" is the instrumental form \"летом\".",
+			"de": "„Im Sommer“ ist die Instrumentalform „летом“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-means"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я плохо спал, потому что （　　） у соседей играла громкая музыка.",
+		"choices": [
+			"ночь",
+			"ночью",
+			"ночи"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"At night\" is \"ночью\", the instrumental of \"ночь\".",
+			"de": "„In der Nacht“ heißt „ночью“, der Instrumental von „ночь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-means"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Наша машина стоит перед （　　）.",
+		"choices": [
+			"домом",
+			"дом",
+			"дома"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Перед\" (in front of) takes the instrumental: \"перед домом\".",
+			"de": "„Перед“ (vor) verlangt den Instrumental: „перед домом“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-place"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Наш кот Пломбир любит спать под （　　）.",
+		"choices": [
+			"кровать",
+			"кровати",
+			"кроватью"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Where? \"Под\" takes the instrumental: \"под кроватью\".",
+			"de": "Wo? „Под“ verlangt den Instrumental: „под кроватью“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-place"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Аптека находится между банком и （　　）.",
+		"choices": [
+			"почта",
+			"почты",
+			"почтой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Между\" takes the instrumental for both nouns: \"между банком и почтой\".",
+			"de": "„Между“ verlangt bei beiden Nomen den Instrumental: „между банком и почтой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-instr-place"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я давно не видел Марину. Как у （　　） дела?",
+		"choices": [
+			"неё",
+			"ней",
+			"её"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a preposition the pronoun gets н-: \"у неё\".",
+			"de": "Nach einer Präposition bekommt das Pronomen ein н-: „у неё“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-pronoun-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ребята, можно я пойду в кино с （　　）?",
+		"choices": [
+			"вами",
+			"вам",
+			"вас"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"С\" (with) takes the instrumental: \"с вами\".",
+			"de": "„С“ (mit) verlangt den Instrumental: „с вами“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-pronoun-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где сейчас Олег и Ира? Я давно ничего не слышал о （　　）.",
+		"choices": [
+			"их",
+			"них",
+			"ним"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"О\" takes the prepositional; \"они\" becomes \"о них\".",
+			"de": "„О“ verlangt den Präpositiv; „они“ wird zu „о них“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-pronoun-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Если увидишь Арсена, скажи （　　）, что я жду его в библиотеке.",
+		"choices": [
+			"ему",
+			"его",
+			"им"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Сказать\" takes the dative (to whom?): \"скажи ему\".",
+			"de": "„Сказать“ verlangt den Dativ (wem?): „скажи ему“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-pronoun-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "На Новый год мы подарили бабушке （　　） сумку.",
+		"choices": [
+			"красивую",
+			"красивая",
+			"красивой"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Сумку\" is a feminine accusative, so the adjective is \"красивую\".",
+			"de": "„Сумку“ ist femininer Akkusativ, also heißt das Adjektiv „красивую“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-adj-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я часто пишу своему （　　） другу в Минск.",
+		"choices": [
+			"старому",
+			"старого",
+			"старым"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Писать\" + dative (to whom?): \"своему старому другу\".",
+			"de": "„Писать“ + Dativ (wem?): „своему старому другу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-adj-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "После кино мы долго говорили о （　　） фильме.",
+		"choices": [
+			"новому",
+			"новым",
+			"новом"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"О\" takes the prepositional: \"о новом фильме\".",
+			"de": "„О“ verlangt den Präpositiv: „о новом фильме“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-adj-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера в поликлинике я познакомилась с （　　） врачом.",
+		"choices": [
+			"новый",
+			"новым",
+			"нового"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"С\" (with) takes the instrumental: \"с новым врачом\".",
+			"de": "„С“ (mit) verlangt den Instrumental: „с новым врачом“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-adj-cases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У Ильи есть старшая сестра. （　　） сестра работает в банке.",
+		"choices": [
+			"Свой",
+			"Его",
+			"Своя"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Сестра\" is the subject here, so \"свой\" is impossible; it is \"его сестра\".",
+			"de": "„Сестра“ ist hier das Subjekt, deshalb geht „свой“ nicht; es heißt „его сестра“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-svoy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я часто звоню （　　） бабушке в Иваново.",
+		"choices": [
+			"своей",
+			"свою",
+			"своя"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Звонить\" takes the dative; feminine dative of \"свой\" is \"своей\".",
+			"de": "„Звонить“ verlangt den Dativ; der feminine Dativ von „свой“ ist „своей“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-svoy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Дети показали гостям （　　） рисунки.",
+		"choices": [
+			"своих",
+			"свои",
+			"своими"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Рисунки\" are things in the accusative plural, so \"свои\" (like the nominative).",
+			"de": "„Рисунки“ sind Dinge im Akkusativ Plural, also „свои“ (wie der Nominativ)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-svoy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ксения начала （　　） эту книгу ещё в понедельник.",
+		"choices": [
+			"прочитала",
+			"читать",
+			"прочитать"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After \"начать\" only the imperfective infinitive is possible: \"начала читать\".",
+			"de": "Nach „начать“ steht nur der imperfektive Infinitiv: „начала читать“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я хочу （　　） этот роман за неделю.",
+		"choices": [
+			"прочитаю",
+			"прочитать",
+			"читать"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"За неделю\" means finishing it, so the perfective infinitive: \"прочитать\".",
+			"de": "„За неделю“ bedeutet, dass man fertig wird, also perfektiver Infinitiv: „прочитать“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я уже два часа （　　） этот текст и не могу его понять.",
+		"choices": [
+			"прочитал",
+			"прочитаю",
+			"читаю"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An action still going on (\"уже два часа\") needs the imperfective present: \"читаю\".",
+			"de": "Eine Handlung, die noch andauert („уже два часа“), braucht das imperfektive Präsens: „читаю“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера Рафаэль весь вечер （　　） уроки.",
+		"choices": [
+			"сделал",
+			"делал",
+			"сделает"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Весь вечер\" stresses the process, so the imperfective past: \"делал\".",
+			"de": "„Весь вечер“ betont den Verlauf, also imperfektive Vergangenheit: „делал“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-past"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Наконец Дина （　　） свою комнату, и мы пошли гулять.",
+		"choices": [
+			"убрала",
+			"уберёт",
+			"убирала"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Наконец\" and the next action show a finished result: perfective \"убрала\".",
+			"de": "„Наконец“ und die folgende Handlung zeigen ein abgeschlossenes Ergebnis: perfektiv „убрала“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-past"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Раньше Мурат часто （　　） нам из Алматы.",
+		"choices": [
+			"позвонил",
+			"позвонит",
+			"звонил"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Часто\" means a repeated action: imperfective \"звонил\".",
+			"de": "„Часто“ bedeutet eine wiederholte Handlung: imperfektiv „звонил“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-past"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Эмиль （　　） письмо за десять минут и сразу отправил его.",
+		"choices": [
+			"писал",
+			"напишет",
+			"написал"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"За десять минут\" and \"и сразу отправил\" show one finished action: \"написал\".",
+			"de": "„За десять минут“ und „и сразу отправил“ zeigen eine abgeschlossene Handlung: „написал“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-past"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра у меня выходной, и я буду （　　） весь день.",
+		"choices": [
+			"отдыхаю",
+			"отдыхать",
+			"отдохнуть"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Буду\" goes only with an imperfective infinitive: \"буду отдыхать\".",
+			"de": "„Буду“ steht nur mit einem imperfektiven Infinitiv: „буду отдыхать“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я （　　） тебе, когда приеду в Калугу.",
+		"choices": [
+			"позвонил",
+			"позвоню",
+			"буду позвонить"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The perfective future is formed without \"буду\": \"позвоню\", never \"буду позвонить\".",
+			"de": "Das perfektive Futur wird ohne „буду“ gebildet: „позвоню“, nie „буду позвонить“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Что вы будете （　　） в субботу?",
+		"choices": [
+			"делать",
+			"делаете",
+			"сделать"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"будете\" comes the imperfective infinitive: \"будете делать\".",
+			"de": "Nach „будете“ folgt der imperfektive Infinitiv: „будете делать“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра я （　　） в магазине новые туфли.",
+		"choices": [
+			"куплю",
+			"покуплю",
+			"купю"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The perfective of \"покупать\" is \"купить\", future \"куплю\" (with -л-).",
+			"de": "Das Perfektiv zu „покупать“ ist „купить“, Futur „куплю“ (mit -л-)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-pairs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра я обязательно （　　） с собой фотоаппарат.",
+		"choices": [
+			"поберу",
+			"возьму",
+			"взяю"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The pair is \"брать — взять\"; the future of \"взять\" is \"возьму\".",
+			"de": "Das Paar ist „брать — взять“; das Futur von „взять“ ist „возьму“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-pairs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я （　　） ключи на полку, посмотри там.",
+		"choices": [
+			"положил",
+			"кладил",
+			"положал"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The pair is \"класть — положить\"; the past of \"положить\" is \"положил\".",
+			"de": "Das Paar ist „класть — положить“; die Vergangenheit von „положить“ ist „положил“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-aspect-pairs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мама, （　　） мне, пожалуйста, где мой синий шарф.",
+		"choices": [
+			"скажи",
+			"скажь",
+			"сказай"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The imperative of \"сказать\" is \"скажи\" (я скажу has the stress on the ending).",
+			"de": "Der Imperativ von „сказать“ ist „скажи“ (я скажу ist endbetont)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-imperative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Дети, （　　）, пожалуйста, урок начинается.",
+		"choices": [
+			"сядьте",
+			"садьте",
+			"сядите"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "From \"сядут\" (stem stress) the imperative is \"сядь, сядьте\".",
+			"de": "Von „сядут“ (Stammbetonung) lautet der Imperativ „сядь, сядьте“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-imperative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） внимательно, это очень важная информация!",
+		"choices": [
+			"Слушайте",
+			"Слушьте",
+			"Слушите"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Слушают\" has a stem in a vowel, so the imperative adds -й: \"слушайте\".",
+			"de": "„Слушают“ hat einen Vokalstamm, deshalb hängt der Imperativ -й an: „слушайте“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-imperative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Куда ты сейчас （　　）? — На почту, мне нужно отправить посылку.",
+		"choices": [
+			"ходишь",
+			"идёшь",
+			"ходить"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Сейчас\" means one trip in one direction right now: \"идёшь\".",
+			"de": "„Сейчас“ bedeutet einen Weg in eine Richtung gerade jetzt: „идёшь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-idti-hodit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Два раза в неделю Милана （　　） на курсы немецкого языка.",
+		"choices": [
+			"идёт",
+			"идти",
+			"ходит"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Два раза в неделю\" is a regular action, so \"ходит\".",
+			"de": "„Два раза в неделю“ ist eine regelmäßige Handlung, also „ходит“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-idti-hodit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Когда я （　　） домой, я встретил Яну.",
+		"choices": [
+			"шёл",
+			"шла",
+			"ходил"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Was on the way (masculine, see \"встретил\"): \"шёл\".",
+			"de": "War unterwegs (maskulin, siehe „встретил“): „шёл“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-idti-hodit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра мы （　　） в Ярославль на поезде.",
+		"choices": [
+			"ехать",
+			"ездим",
+			"едем"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One planned trip in one direction: \"едем\".",
+			"de": "Eine geplante Fahrt in eine Richtung: „едем“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-ehat-ezdit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Каждое лето Тамара （　　） на море.",
+		"choices": [
+			"ехать",
+			"едет",
+			"ездит"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Каждое лето\" is repeated travel, so \"ездит\".",
+			"de": "„Каждое лето“ ist eine wiederholte Reise, also „ездит“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-ehat-ezdit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Фарид ездит на работу на （　　）.",
+		"choices": [
+			"трамваем",
+			"трамвае",
+			"трамвай"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"На чём?\" takes the prepositional: \"на трамвае\".",
+			"de": "„На чём?“ verlangt den Präpositiv: „на трамвае“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-ehat-ezdit"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера вечером мы （　　） в театре.",
+		"choices": [
+			"ходили",
+			"были",
+			"ездили"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"В театре\" (prepositional) answers \"where?\", so only \"были\" fits; \"ходили\" needs \"в театр\".",
+			"de": "„В театре“ (Präpositiv) antwortet auf „wo?“, deshalb passt nur „были“; „ходили“ braucht „в театр“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-hodil-byl"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В прошлом году Нино （　　） в Тбилиси к родителям.",
+		"choices": [
+			"ездит",
+			"ездила",
+			"была"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A trip there and back with \"к родителям\" (where to?): \"ездила\".",
+			"de": "Eine Reise hin und zurück mit „к родителям“ (wohin?): „ездила“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-hodil-byl"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где ты была в субботу? — Я （　　） в бассейн.",
+		"choices": [
+			"шла",
+			"была",
+			"ходила"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"В бассейн\" (accusative, where to?) goes with \"ходила\": went and came back.",
+			"de": "„В бассейн“ (Akkusativ, wohin?) passt zu „ходила“: hin und zurück gegangen."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-hodil-byl"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ульяна, во сколько ты завтра （　　） на работу?",
+		"choices": [
+			"пришла",
+			"придёшь",
+			"прийти"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Завтра\" needs the future; \"прийти\" (arrive) has the future \"придёшь\".",
+			"de": "„Завтра“ verlangt das Futur; „прийти“ (ankommen) hat das Futur „придёшь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-motion-prefixes"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Извините, Сергея Петровича нет, он уже （　　） домой.",
+		"choices": [
+			"ушёл",
+			"ушла",
+			"уйдёт"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Уже\" + leaving that has happened, masculine: \"ушёл\".",
+			"de": "„Уже“ + Weggehen, das schon passiert ist, maskulin: „ушёл“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-motion-prefixes"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Если будет хорошая погода, в воскресенье мы （　　） в лес.",
+		"choices": [
+			"пошли",
+			"пойдём",
+			"ходим"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A plan for Sunday: the future of \"пойти\", \"пойдём\".",
+			"de": "Ein Plan für Sonntag: das Futur von „пойти“, „пойдём“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-motion-prefixes"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мама очень （　　）, что ты приехал на выходные.",
+		"choices": [
+			"рад",
+			"рады",
+			"рада"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Мама\" is feminine singular, so the short form is \"рада\".",
+			"de": "„Мама“ ist feminin Singular, deshalb lautet die Kurzform „рада“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-short-adj"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Олеся сегодня （　　） и не может прийти.",
+		"choices": [
+			"занят",
+			"заняты",
+			"занята"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Feminine short form for \"Олеся\": \"занята\".",
+			"de": "Feminine Kurzform für „Олеся“: „занята“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-short-adj"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы （　　） встать завтра в пять утра.",
+		"choices": [
+			"должны",
+			"должна",
+			"должен"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Мы\" is plural: \"должны\".",
+			"de": "„Мы“ ist Plural: „должны“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-short-adj"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Этот рюкзак （　　）, чем тот.",
+		"choices": [
+			"дешёвый",
+			"дешевлее",
+			"дешевле"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"чем\" you need the comparative; of \"дешёвый\" it is \"дешевле\".",
+			"de": "Mit „чем“ braucht man den Komparativ; von „дешёвый“ lautet er „дешевле“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-comparative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Волга длиннее （　　）.",
+		"choices": [
+			"Днепра",
+			"Днепр",
+			"Днепре"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A comparative without \"чем\" takes the genitive: \"длиннее Днепра\".",
+			"de": "Ein Komparativ ohne „чем“ verlangt den Genitiv: „длиннее Днепра“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-comparative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Сегодня гораздо （　　）, чем вчера.",
+		"choices": [
+			"тепло",
+			"тёплый",
+			"теплее"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Гораздо\" and \"чем\" need the comparative: \"теплее\".",
+			"de": "„Гораздо“ und „чем“ verlangen den Komparativ: „теплее“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-comparative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Москва — （　　） большой город в России.",
+		"choices": [
+			"самый",
+			"самая",
+			"самое"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Город\" is masculine, so \"самый большой\".",
+			"de": "„Город“ ist maskulin, also „самый большой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-superlative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это （　　） интересные книги в нашей библиотеке.",
+		"choices": [
+			"самых",
+			"самый",
+			"самые"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Книги\" is nominative plural, so \"самые интересные\".",
+			"de": "„Книги“ steht im Nominativ Plural, also „самые интересные“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-superlative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы живём на （　　） длинной улице нашего города.",
+		"choices": [
+			"самая",
+			"самую",
+			"самой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"На ... улице\" is feminine prepositional, so \"самой\" agrees.",
+			"de": "„На ... улице“ ist femininer Präpositiv, deshalb passt „самой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-superlative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Как зовут девушку, （　　） ты видел в театре?",
+		"choices": [
+			"которую",
+			"которая",
+			"которой"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In the clause the girl is the object of \"видел\", feminine accusative: \"которую\".",
+			"de": "Im Nebensatz ist das Mädchen Objekt von „видел“, femininer Akkusativ: „которую“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-kotoryi"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это мой коллега Самвел, с （　　） я работаю уже три года.",
+		"choices": [
+			"который",
+			"которым",
+			"которого"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"С\" (with) takes the instrumental: \"с которым\".",
+			"de": "„С“ (mit) verlangt den Instrumental: „с которым“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-kotoryi"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вот дом, в （　　） живёт моя тётя.",
+		"choices": [
+			"которого",
+			"котором",
+			"который"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Живёт в\" (where?) takes the prepositional: \"в котором\".",
+			"de": "„Живёт в“ (wo?) verlangt den Präpositiv: „в котором“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-kotoryi"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я родилась （　　） ноября.",
+		"choices": [
+			"седьмого",
+			"седьмой",
+			"седьмое"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"On\" a date is the genitive of the ordinal: \"седьмого ноября\".",
+			"de": "„Am“ Datum steht die Ordnungszahl im Genitiv: „седьмого ноября“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dates"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Какое сегодня число? — Сегодня （　　） апреля.",
+		"choices": [
+			"двадцатое",
+			"двадцатого",
+			"двадцатый"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Saying what date it is uses the neuter nominative: \"сегодня двадцатое апреля\".",
+			"de": "Wenn man sagt, welches Datum ist, steht das Neutrum im Nominativ: „сегодня двадцатое апреля“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dates"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Наш сосед Ринат живёт на （　　） этаже.",
+		"choices": [
+			"пятый",
+			"пятом",
+			"пятого"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The ordinal agrees with \"этаже\" in the prepositional: \"на пятом этаже\".",
+			"de": "Die Ordnungszahl richtet sich nach „этаже“ im Präpositiv: „на пятом этаже“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-dates"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я уезжаю к родителям и вернусь через （　　）.",
+		"choices": [
+			"неделе",
+			"неделю",
+			"неделя"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Через\" takes the accusative: \"через неделю\".",
+			"de": "„Через“ verlangt den Akkusativ: „через неделю“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-time-expr"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Лиана начала учить испанский язык два года （　　）.",
+		"choices": [
+			"после",
+			"через",
+			"назад"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ago\" is \"назад\" after the time: \"два года назад\".",
+			"de": "„Vor“ (zeitlich) heißt „назад“ nach der Zeitangabe: „два года назад“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-time-expr"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Аптека на углу работает с девяти утра до （　　） вечера.",
+		"choices": [
+			"восемь",
+			"восьмью",
+			"восьми"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"До\" takes the genitive: \"до восьми\".",
+			"de": "„До“ verlangt den Genitiv: „до восьми“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a2-time-expr"
+		}
+	}
+]

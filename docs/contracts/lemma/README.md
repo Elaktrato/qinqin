@@ -251,9 +251,10 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
 - **English contractions** (`elision` on the English profile too): English cuts the other way, and only before its
   clitics. The pieces start at an apostrophe between two letters that is followed by *s*, *ll*, *ve*, *m*, *re* or
   *d*, the apostrophe kept with the piece after it, as en-words writes the clitics (*it* | *'s*, *we* | *'ll*, *they* |
-  *'ve*; en-words has no *'re* or *'d*, so *you're* gives *you* alone), and *n't* is cut before its *n* when a verb
-  that takes it is left (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't*
-  are not cut). Any other apostrophe cuts nothing: *O'Brien*, *ma'am* and *rock'n'roll* are read whole or not at all.
+  *'ve*), and *n't* is cut before its *n* when a verb that takes it is left (*did* | *n't*; *ain't* and *shan't* are not
+  cut). A clitic no entry is written as reads as its full word, the part still the clitic as written: *n't* as *not*,
+  *'re* as *are*, *'d* as *would* and *had* (the clitics en-words lacks; it has *'s*, *'ll*, *'m* and *'ve*: *didn't* gives *did* and *not*, *you're*
+  *you* and *are*, *I'd* *I* and *would* and *had*). The prefetch reads those full words with the pieces. Any other apostrophe cuts nothing: *O'Brien*, *ma'am* and *rock'n'roll* are read whole or not at all.
   A contraction en-words has whole is found whole first (*don't*, *can't*, *o'clock*), a closing apostrophe is
   dropped as above (*students'*), and English cuts at no hyphen (a hyphenated word no entry has stays unmatched, as
   before). A lookup at a clitic's apostrophe answers the clitic (*'s*), so the web sends the offset of the apostrophe

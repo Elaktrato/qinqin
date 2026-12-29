@@ -1,6 +1,6 @@
 # Progress (Stats) and the activity heatmap
 
-**Progress** is a place in the bottom bar on a phone and in the top bar on a wide screen (`/stats`). Its views are underline tabs filling the width: **Overview**, **Characters** (Chinese and Japanese workspaces), **Forecast** (while flashcards are on) and **Goals** (your [daily goals](Daily-goals)). Progress is the Stats feature: you can switch it off for yourself in [Settings → Features](Settings-tour#features), which hides these pages and their widgets and deletes nothing (Goals stays reachable, as a page of its own).
+**Progress** is a place in the bottom bar on a phone and in the top bar on a wide screen (`/stats`). Its views are underline tabs filling the width: **Overview**, **Characters** (Chinese and Japanese workspaces), **Forecast** (while flashcards are on) and **Goals** (your [daily goals](Daily-goals)). Progress is the Stats feature: you can switch it off for yourself in [Settings → Parts of the app](Settings-tour#parts-of-the-app), which hides these pages and their widgets and deletes nothing (Goals stays reachable, as a page of its own).
 
 - **Overview** (`/stats`) shows six parts:
   - **The characters donut**: the characters of the map's set (the grading and the levels you chose on the Characters view) by stage, with the number at **Mature or better** in the middle ("412 of 900"); it opens the map. Beside it the **day streak**, **words known** and **Recall, last 30 days** (see the numbers below).
@@ -51,7 +51,7 @@ The four summary numbers reuse rules defined elsewhere: the streak is the flashc
 - **Reading time** counts the Reader's tracked time: all time and the last 7 and 30 learner days (ending today), and the five most read books. A stretch under 30 seconds counts nothing and one stretch at most 2 hours; a book no longer in any library is "A removed book".
 - **Characters** shows "N of M learned" (learned is 80 of 100 or more), the stage bar and **Open the character map**.
 
-The [Daily goal](Daily-goals) widget, the **This week** widget ([Weekly summary](Weekly-summary)) and **Continue course** ([Courses](Courses)) are on the home page too; Progress has your week instead. A feature's widgets only appear while you have not switched that feature off (Settings → Features). The home page shows the widgets of your own layout (see [Settings tour](Settings-tour)).
+The [Daily goal](Daily-goals) widget, the **This week** widget ([Weekly summary](Weekly-summary)) and **Continue course** ([Courses](Courses)) are on the home page too; Progress has your week instead. A feature's widgets only appear while you have not switched that feature off (Settings → Parts of the app). The home page shows the widgets of your own layout (see [Settings tour](Settings-tour)).
 
 ## The activity heatmap
 

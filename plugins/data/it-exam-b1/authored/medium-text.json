@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Circolo Scacchi Cavallo Nero – Treviso\nNotizie di settembre 2026\n\nCari soci,\ndopo la pausa estiva il circolo riapre martedì 1° settembre, ma non più nella solita sala sopra il bar Centrale. Il proprietario ha deciso di trasformarla in un magazzino, quindi da quest'anno ci incontriamo nella biblioteca di quartiere di Santa Maria del Rovere, in via Cacciatori 12. La sala è più grande e luminosa, però c'è una regola nuova: la biblioteca chiude alle 23, perciò le partite della sera devono finire entro le 22.45.\n\nLe serate di gioco restano due: il martedì dalle 20.30 e il venerdì dalle 21. Il giovedì pomeriggio, dalle 16 alle 18, Ilario Bortolin terrà invece un corso per ragazzi dagli 8 ai 14 anni. Il corso è gratuito per i figli dei soci; gli altri pagano 30 euro per tutto il trimestre. I posti sono quindici e ne sono già stati prenotati nove.\n\nL'appuntamento più importante dei prossimi mesi sarà il torneo di sabato 17 e domenica 18 ottobre. Quest'anno abbiamo invitato anche i giocatori del circolo di Belluno, con cui avevamo fatto una partita amichevole a maggio. Chi vuole partecipare deve iscriversi entro il 30 settembre scrivendo a Marta Zanin, la nostra segretaria. Cerchiamo anche tre o quattro volontari per preparare i tavoli e il rinfresco.\n\nInfine, una richiesta: molti orologi da scacchi del circolo sono vecchi e non funzionano bene. Se qualcuno ne ha uno in casa che non usa più, lo porti martedì!\n\nBuone partite a tutti\nIl direttivo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0001-1",
+				"stem": "Perché il circolo ha cambiato sede?",
+				"choices": [
+					"La vecchia sala sopra il bar era troppo piccola.",
+					"La biblioteca ha offerto la nuova sala senza farla pagare.",
+					"Il proprietario della vecchia sala la userà come magazzino."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The owner of the old room above the bar \"ha deciso di trasformarla in un magazzino\". The new room is bigger, but that is not the reason for the move.",
+					"de": "Der Besitzer des alten Raums über der Bar „ha deciso di trasformarla in un magazzino“. Der neue Raum ist größer, aber das ist nicht der Grund für den Umzug."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-2",
+				"stem": "Nella nuova sede …",
+				"choices": [
+					"le partite della sera devono finire prima delle 23.",
+					"si gioca anche il giovedì sera, dalle 20.30 alle 23.",
+					"si può restare a giocare fino a mezzanotte."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The library closes at 23, so evening games must end by 22.45. On Thursday there is only an afternoon course for young people.",
+					"de": "Die Bibliothek schließt um 23 Uhr, deshalb müssen die Abendpartien bis 22.45 Uhr enden. Am Donnerstag gibt es nur nachmittags einen Kurs für Jugendliche."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-3",
+				"stem": "Che cosa dice il testo del corso per ragazzi?",
+				"choices": [
+					"È gratuito per tutti i ragazzi dagli 8 ai 14 anni.",
+					"Ci sono ancora alcuni posti liberi.",
+					"È già completo con quindici iscritti."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There are fifteen places and nine are booked, so six are still free. It is free only for members' children; the others pay 30 euros.",
+					"de": "Es gibt fünfzehn Plätze, neun sind reserviert, also sind noch sechs frei. Kostenlos ist der Kurs nur für Kinder von Mitgliedern; die anderen zahlen 30 Euro."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-4",
+				"stem": "Che cosa chiede il direttivo ai soci alla fine?",
+				"choices": [
+					"Di comprare nuovi orologi da scacchi per il torneo di ottobre.",
+					"Di riparare a casa gli orologi vecchi del circolo.",
+					"Di portare al circolo un orologio da scacchi che non usano."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se qualcuno ne ha uno in casa che non usa più, lo porti\": members should bring a chess clock they no longer use.",
+					"de": "„Se qualcuno ne ha uno in casa che non usa più, lo porti“: Die Mitglieder sollen eine Schachuhr mitbringen, die sie nicht mehr benutzen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liceo scientifico «Bernardino Telesio» – Cosenza\nCosenza, 12 gennaio 2026\n\nOggetto: scambio con un liceo di Valencia\n\nGentili genitori degli studenti delle classi terze,\nanche quest'anno la nostra scuola organizza uno scambio con una scuola spagnola. Il progetto è diviso in due parti. Dal 9 al 16 marzo i nostri ragazzi saranno ospiti delle famiglie dei loro compagni a Valencia; dal 20 al 27 aprile, invece, saranno gli studenti spagnoli a venire a Cosenza e ad abitare nelle vostre case.\n\nDurante la settimana in Spagna gli studenti seguiranno le lezioni la mattina e il pomeriggio faranno visite in città con i professori Giordano e Sapienza. Non è necessario parlare bene lo spagnolo: le lezioni comuni saranno in inglese. Il viaggio in aereo costa circa 180 euro e sarà pagato dalle famiglie; la scuola paga invece l'assicurazione e i biglietti per i musei.\n\nLe famiglie che ospitano devono offrire al ragazzo spagnolo un letto, la colazione e la cena. Non serve una camera singola: lo studente può dormire nella stanza di vostro figlio o di vostra figlia. Il pranzo, nei giorni di scuola, sarà offerto dalla mensa del liceo.\n\nI posti sono ventiquattro. Se vostro figlio desidera partecipare, vi preghiamo di compilare il modulo allegato e di consegnarlo alla segreteria entro venerdì 30 gennaio. Se le domande saranno più di ventiquattro, avranno la precedenza gli studenti che non hanno mai fatto uno scambio.\n\nCordiali saluti\nLa dirigente scolastica\nProf.ssa Antonella Greco"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0002-1",
+				"stem": "Che cosa succede ad aprile?",
+				"choices": [
+					"Gli studenti italiani vanno a Valencia per una settimana.",
+					"Gli studenti spagnoli abitano presso famiglie di Cosenza.",
+					"I professori spagnoli fanno lezione al liceo Telesio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From 20 to 27 April \"saranno gli studenti spagnoli a venire a Cosenza e ad abitare nelle vostre case\". The Italian students go to Valencia in March.",
+					"de": "Vom 20. bis 27. April „saranno gli studenti spagnoli a venire a Cosenza e ad abitare nelle vostre case“. Die italienischen Schüler fahren im März nach Valencia."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-2",
+				"stem": "Chi paga il volo per Valencia?",
+				"choices": [
+					"Le famiglie degli studenti.",
+					"Il liceo di Cosenza.",
+					"La scuola di Valencia."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The flight \"sarà pagato dalle famiglie\"; the school pays only the insurance and the museum tickets.",
+					"de": "Der Flug „sarà pagato dalle famiglie“; die Schule zahlt nur die Versicherung und die Museumseintritte."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-3",
+				"stem": "Che cosa devono offrire le famiglie che ospitano?",
+				"choices": [
+					"Una camera tutta per lo studente spagnolo.",
+					"Il pranzo nei giorni di scuola.",
+					"Un posto per dormire e due pasti al giorno."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They give a bed, breakfast and dinner. A single room is not needed, and lunch on school days comes from the school canteen.",
+					"de": "Sie bieten ein Bett, Frühstück und Abendessen. Ein Einzelzimmer ist nicht nötig, und das Mittagessen an Schultagen gibt es in der Schulmensa."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-4",
+				"stem": "Che cosa succede se ci sono più di ventiquattro domande?",
+				"choices": [
+					"La scuola organizza un secondo viaggio a maggio.",
+					"Partono i ragazzi che hanno consegnato per primi il modulo in segreteria.",
+					"Partono prima i ragazzi che non hanno mai fatto uno scambio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Avranno la precedenza gli studenti che non hanno mai fatto uno scambio\": students without an earlier exchange go first, not the earliest forms.",
+					"de": "„Avranno la precedenza gli studenti che non hanno mai fatto uno scambio“: Vorrang haben Schüler ohne früheren Austausch, nicht die ersten Anmeldungen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bergamo, 2 ottobre 2026\n\nGentile signora Hoxha,\nLe scrivo per informarLa di alcuni lavori nell'appartamento di via Pignolo 41, dove Lei abita in affitto dal 2023. Come sa, la caldaia ha più di vent'anni e l'inverno scorso si è rotta due volte. Ho quindi deciso di sostituirla con un modello nuovo, che consuma meno gas. Per Lei questo significa bollette più basse: secondo il tecnico, si dovrebbe risparmiare circa il venti per cento.\n\nI lavori sono previsti per giovedì 15 ottobre e dureranno tutta la giornata, dalle 8 alle 17. Quel giorno non ci sarà acqua calda e il gas della cucina sarà chiuso. Il tecnico, il signor Ruggeri, ha bisogno di entrare in bagno, perché la nuova caldaia sarà montata lì e non più sul balcone. Se Lei lavora e non può essere a casa, posso venire io con le mie chiavi e restare nell'appartamento fino alla fine dei lavori. In questo caso, però, Le chiedo di togliere prima gli oggetti che tiene sopra la lavatrice, perché il tecnico deve avere spazio.\n\nIl costo dei lavori è naturalmente a mio carico e l'affitto non cambia. Le chiedo soltanto di comunicarmi entro venerdì 9 ottobre se sarà presente o se preferisce lasciarmi entrare da solo. Può chiamarmi al 347 210 5583 dopo le 18 oppure scrivermi un messaggio.\n\nLa ringrazio per la collaborazione e Le auguro una buona giornata.\n\nCordiali saluti\nGiuseppe Locatelli"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0003-1",
+				"stem": "Perché il signor Locatelli cambia la caldaia?",
+				"choices": [
+					"Perché è vecchia e si è già rotta più volte.",
+					"Perché la signora Hoxha ha chiesto un modello nuovo.",
+					"Perché il tecnico deve spostarla dal balcone al bagno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The boiler is more than twenty years old and \"si è rotta due volte\" last winter. Moving it to the bathroom is a result of the change, not its reason.",
+					"de": "Der Heizkessel ist über zwanzig Jahre alt und „si è rotta due volte“ im letzten Winter. Der neue Platz im Bad ist eine Folge, nicht der Grund."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-2",
+				"stem": "Il giorno dei lavori la signora Hoxha …",
+				"choices": [
+					"non avrà la luce in tutto l'appartamento.",
+					"dovrà lasciare libero il balcone.",
+					"non potrà usare il gas per cucinare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il gas della cucina sarà chiuso\", and there will be no hot water. Electricity is not mentioned, and the balcony is where the old boiler was.",
+					"de": "„Il gas della cucina sarà chiuso“, und es gibt kein warmes Wasser. Strom wird nicht erwähnt, und auf dem Balkon stand der alte Kessel."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-3",
+				"stem": "Che cosa deve fare la signora se non può essere a casa?",
+				"choices": [
+					"Dare le sue chiavi al signor Ruggeri.",
+					"Liberare lo spazio sopra la lavatrice.",
+					"Chiudere da sola il gas della cucina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If she is not at home, the landlord comes with his own keys, but she must first remove the things she keeps on the washing machine.",
+					"de": "Wenn sie nicht zu Hause ist, kommt der Vermieter mit seinen eigenen Schlüsseln; sie muss aber vorher die Sachen auf der Waschmaschine wegräumen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-4",
+				"stem": "Entro il 9 ottobre la signora deve …",
+				"choices": [
+					"dire al proprietario se ci sarà il giorno dei lavori.",
+					"pagare una parte del costo della caldaia.",
+					"telefonare al tecnico per decidere l'orario dei lavori."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She must tell him \"se sarà presente\" or whether he should go in alone. The landlord pays the work himself.",
+					"de": "Sie soll ihm mitteilen, „se sarà presente“ oder ob er allein hineingehen soll. Die Kosten trägt der Vermieter."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hotel Villa delle Zagare – Sorrento\nA tutto il personale stagionale\n\nCare colleghe e cari colleghi,\nmanca poco all'inizio della stagione e siamo felici di ritrovare molti di voi e di conoscere chi lavora con noi per la prima volta. L'albergo riapre agli ospiti mercoledì 1° aprile, ma vi chiediamo di essere in servizio già da venerdì 27 marzo.\n\nIl 27 e il 28 marzo ci sarà la formazione obbligatoria per tutti. Il primo giorno parleremo di sicurezza e di primo soccorso con un medico della Croce Rossa; il secondo giorno, invece, ogni reparto lavorerà con il proprio responsabile. Quest'anno chi lavora in sala imparerà a usare il nuovo sistema per prendere le ordinazioni con il tablet. Domenica 29 sarà libera, mentre lunedì 30 e martedì 31 prepareremo insieme le camere e il ristorante.\n\nLe divise sono già pronte: potete ritirarle in lavanderia il primo giorno, dalle 8 alle 9. Chi ha bisogno di una taglia diversa deve dirlo subito a Rosaria, perché dopo il 27 non sarà più possibile cambiarla.\n\nPer chi non abita in zona, l'albergo mette a disposizione le camere nella casa del personale, in via Rota. Le camere sono doppie e costano 150 euro al mese, che vengono tolti direttamente dallo stipendio. Quest'anno c'è una novità: nella casa abbiamo aggiunto una cucina comune, così potrete prepararvi da mangiare anche nei giorni liberi.\n\nVi aspettiamo!\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0004-1",
+				"stem": "Da quando deve essere al lavoro il personale?",
+				"choices": [
+					"Da mercoledì 1° aprile.",
+					"Da venerdì 27 marzo.",
+					"Da lunedì 30 marzo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Staff must be \"in servizio già da venerdì 27 marzo\"; 1 April is when the hotel opens to guests.",
+					"de": "Das Personal soll „in servizio già da venerdì 27 marzo“ sein; am 1. April öffnet das Hotel für die Gäste."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-2",
+				"stem": "Che cosa succede il secondo giorno di formazione?",
+				"choices": [
+					"Tutti seguono il corso di primo soccorso.",
+					"Il personale prepara insieme le camere.",
+					"Ogni reparto lavora con il suo responsabile."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On the second day \"ogni reparto lavorerà con il proprio responsabile\". First aid is on the first day, and the rooms are prepared on 30 and 31 March.",
+					"de": "Am zweiten Tag „ogni reparto lavorerà con il proprio responsabile“. Erste Hilfe ist am ersten Tag, die Zimmer werden am 30. und 31. März vorbereitet."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-3",
+				"stem": "Chi ha bisogno di una divisa di un'altra taglia …",
+				"choices": [
+					"deve avvisare Rosaria al più presto.",
+					"può cambiarla in lavanderia anche dopo il 27.",
+					"deve ritirarla il primo giorno dalle 8 alle 9."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They must tell Rosaria \"subito\", because after the 27th the size can no longer be changed.",
+					"de": "Man muss es Rosaria „subito“ sagen, denn nach dem 27. kann man die Größe nicht mehr tauschen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-4",
+				"stem": "Che cosa c'è di nuovo nella casa del personale?",
+				"choices": [
+					"Alcune camere singole per chi lo chiede.",
+					"Una cucina che tutti possono usare.",
+					"Un prezzo più basso per le camere doppie."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The novelty is \"una cucina comune\". The rooms are still double rooms at 150 euros a month.",
+					"de": "Neu ist „una cucina comune“. Die Zimmer sind weiterhin Doppelzimmer für 150 Euro im Monat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Orvieto – Ufficio Mobilità\nNuovi permessi per il centro storico\n\nGentili cittadini,\ndal 1° giugno 2026 cambiano le regole per entrare in macchina nel centro storico. Le telecamere agli ingressi della zona a traffico limitato funzioneranno non più solo di giorno, ma anche la sera, fino alle 23. Chi entra senza permesso riceverà una multa a casa.\n\nI residenti del centro hanno diritto a un permesso gratuito per un'automobile per famiglia. Per la seconda automobile, invece, il permesso costa 60 euro all'anno. Chi abita fuori ma lavora in centro può chiedere un permesso solo se ha un posto auto privato all'interno delle mura; in tutti gli altri casi deve lasciare la macchina nei parcheggi di piazza Cahen o della stazione, dove l'abbonamento mensile costa ora 25 euro invece di 35.\n\nI vecchi permessi di carta non saranno più validi dopo il 31 maggio. I nuovi permessi sono digitali: il Comune registra la targa della macchina e non c'è più niente da mettere sul vetro. La domanda si fa online sul sito del Comune. Chi ha difficoltà con il computer può venire allo sportello di via Garibaldi 8, il martedì e il giovedì dalle 9 alle 12, portando la carta d'identità e i documenti della macchina.\n\nPer i parenti in visita e per gli ospiti dei bed and breakfast, chi abita in centro può chiedere permessi per un solo giorno, al massimo dieci all'anno.\n\nPer informazioni: 0763 306 422\nUfficio Mobilità del Comune"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0005-1",
+				"stem": "Che cosa cambia dal 1° giugno?",
+				"choices": [
+					"Di giorno non si potrà più entrare in centro in macchina.",
+					"Le telecamere controlleranno gli ingressi anche di sera.",
+					"I residenti dovranno pagare 60 euro per ogni macchina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The cameras will work \"non più solo di giorno, ma anche la sera, fino alle 23\". Residents' first car stays free.",
+					"de": "Die Kameras funktionieren „non più solo di giorno, ma anche la sera, fino alle 23“. Das erste Auto der Anwohner bleibt kostenlos."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-2",
+				"stem": "Una famiglia che abita in centro e ha due macchine …",
+				"choices": [
+					"non paga niente per tutte e due.",
+					"paga 25 euro al mese per ogni macchina.",
+					"paga il permesso soltanto per la seconda."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "One car per family has a free permit; \"per la seconda automobile\" it costs 60 euros a year. 25 euros is the monthly car-park pass.",
+					"de": "Ein Auto pro Familie hat eine kostenlose Genehmigung; „per la seconda automobile“ kostet sie 60 Euro im Jahr. 25 Euro kostet das Monatsabo im Parkhaus."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-3",
+				"stem": "Chi lavora in centro ma abita fuori …",
+				"choices": [
+					"riceve un permesso solo se ha un posto auto dentro le mura.",
+					"può sempre avere un permesso, se paga 60 euro all'anno.",
+					"può lasciare la macchina gratis nel parcheggio della stazione."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Such workers get a permit only \"se ha un posto auto privato all'interno delle mura\"; otherwise they use the car parks, which cost 25 euros a month.",
+					"de": "Diese Pendler bekommen eine Genehmigung nur, „se ha un posto auto privato all'interno delle mura“; sonst nutzen sie die Parkplätze für 25 Euro im Monat."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-4",
+				"stem": "Come funzionano i nuovi permessi?",
+				"choices": [
+					"Si ritirano di carta allo sportello di via Garibaldi.",
+					"Si mettono sul vetro della macchina.",
+					"Il Comune registra il numero di targa della macchina."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The new permits are digital: \"il Comune registra la targa\" and nothing goes on the windscreen. The office only helps people who cannot apply online.",
+					"de": "Die neuen Genehmigungen sind digital: „il Comune registra la targa“, und nichts kommt an die Scheibe. Das Büro hilft nur, wer nicht online beantragen kann."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cronache peligne – Gente d'Abruzzo\n\nIl miele di Besnik\n\nQuando è arrivato in Italia, nel 2008, Besnik Doda non sapeva quasi niente di api. Era partito da Korça, in Albania, per lavorare come muratore e per tre anni ha costruito case nei dintorni di Sulmona. Un giorno un cliente anziano, il signor Pace, gli ha chiesto di aiutarlo a spostare alcune arnie, le casette di legno delle api. «All'inizio avevo paura», racconta Besnik ridendo. «Ma il signor Pace mi ha spiegato tutto con molta pazienza e io ho cominciato ad andare da lui ogni domenica.»\n\nDopo cinque anni il signor Pace, che non riusciva più a lavorare da solo, gli ha venduto le sue api a un prezzo molto basso. Oggi Besnik ha quasi duecento arnie sulle colline intorno a Pacentro e produce sei tipi di miele. Il più famoso è quello di lavanda, ma lui preferisce quello di castagno, «perché ha un sapore forte, come le montagne di casa mia».\n\nIl lavoro non è sempre facile. Negli ultimi anni le estati sono state molto calde e secche, e nel 2024 ha prodotto la metà del solito. Per questo Besnik ha deciso di non vivere più solo di miele: in primavera e in autunno organizza visite per le scuole e per i turisti, che possono vedere le api da vicino con una tuta speciale.\n\nIl suo miele si può comprare al mercato di Sulmona il mercoledì e il sabato mattina. Sua figlia Elira, che studia economia a Pescara, sta preparando anche un piccolo negozio online."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0006-1",
+				"stem": "Che lavoro faceva Besnik nei suoi primi anni in Italia?",
+				"choices": [
+					"Aiutava un contadino in campagna.",
+					"Vendeva miele al mercato.",
+					"Costruiva case."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He came \"per lavorare come muratore\" and built houses near Sulmona for three years.",
+					"de": "Er kam, „per lavorare come muratore“, und baute drei Jahre lang Häuser in der Nähe von Sulmona."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-2",
+				"stem": "Come ha avuto Besnik le sue api?",
+				"choices": [
+					"Gliele ha regalate il signor Pace.",
+					"Le ha comprate dal signor Pace per pochi soldi.",
+					"Le ha portate con sé dall'Albania."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mr Pace \"gli ha venduto le sue api a un prezzo molto basso\": they were sold cheaply, not given as a present.",
+					"de": "Herr Pace „gli ha venduto le sue api a un prezzo molto basso“: Die Bienen wurden billig verkauft, nicht verschenkt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-3",
+				"stem": "Perché Besnik organizza visite per scuole e turisti?",
+				"choices": [
+					"Perché il miele da solo non basta più a dargli da vivere.",
+					"Perché vuole vendere più miele di lavanda.",
+					"Perché il signor Pace gli ha chiesto di far conoscere le api ai bambini."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After hot, dry summers he produced half the usual amount, so he decided \"di non vivere più solo di miele\".",
+					"de": "Nach heißen, trockenen Sommern produzierte er nur die Hälfte, deshalb beschloss er, „di non vivere più solo di miele“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-4",
+				"stem": "Che cosa sta facendo Elira?",
+				"choices": [
+					"Vende il miele al mercato di Sulmona.",
+					"Prepara la vendita del miele su internet.",
+					"Studia economia all'università di Sulmona."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Elira \"sta preparando anche un piccolo negozio online\". She studies in Pescara, and the market stall is her father's.",
+					"de": "Elira „sta preparando anche un piccolo negozio online“. Sie studiert in Pescara, und auf dem Markt verkauft ihr Vater."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Brescia in piazza – Storie di sport\n\nUn fischietto per Andreea\n\nOgni sabato pomeriggio Andreea Munteanu, ventisei anni, prende il suo zaino e parte per un campo di calcio diverso: un giorno è a Chiari, un altro a Desenzano, un altro ancora in un paese della Val Trompia. Non gioca: è l'arbitro delle partite dei ragazzi tra i dodici e i sedici anni.\n\nAndreea è nata a Iași, in Romania, ed è arrivata a Brescia con la madre quando aveva nove anni. Da ragazza giocava in una squadra femminile, ma a diciotto anni si è fatta male a un ginocchio e ha dovuto smettere. «Ero molto triste, perché il calcio era tutta la mia vita», ricorda. È stato il suo vecchio allenatore a consigliarle il corso per arbitri: dura tre mesi, si fa la sera e alla fine c'è un esame sulle regole e una prova di corsa.\n\nOggi Andreea fa l'arbitro da sette anni e durante la settimana lavora come fisioterapista in un centro sportivo. Dice che le due cose si aiutano: «Al lavoro imparo a capire il corpo, in campo imparo a restare calma». La parte più difficile, secondo lei, non sono i giocatori ma alcuni genitori, che dalla tribuna gridano troppo. Per questo l'anno scorso ha proposto un incontro con le famiglie prima dell'inizio del campionato, e l'idea è piaciuta così tanto che ora si ripete ogni settembre.\n\nIl suo sogno? Dirigere una partita della Serie A femminile. «Ci vorrà ancora tempo», dice, «ma io sono paziente.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0007-1",
+				"stem": "Il sabato Andreea …",
+				"choices": [
+					"dirige le partite di squadre di ragazzi.",
+					"gioca in una squadra femminile di Brescia.",
+					"allena i ragazzi tra i dodici e i sedici anni."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On Saturdays she is \"l'arbitro delle partite dei ragazzi\": she referees, she does not play or coach.",
+					"de": "Samstags ist sie „l'arbitro delle partite dei ragazzi“: Sie pfeift die Spiele, sie spielt oder trainiert nicht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-2",
+				"stem": "Perché Andreea ha smesso di giocare a calcio?",
+				"choices": [
+					"Perché si è trasferita a Brescia.",
+					"Perché doveva studiare per l'esame.",
+					"Per un problema al ginocchio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At eighteen \"si è fatta male a un ginocchio e ha dovuto smettere\". She moved to Brescia at nine, long before.",
+					"de": "Mit achtzehn „si è fatta male a un ginocchio e ha dovuto smettere“. Nach Brescia kam sie schon mit neun Jahren."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-3",
+				"stem": "Chi le ha consigliato di diventare arbitro?",
+				"choices": [
+					"Sua madre.",
+					"L'uomo che la allenava quando giocava.",
+					"Un collega del centro sportivo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"È stato il suo vecchio allenatore a consigliarle il corso per arbitri\": her former coach.",
+					"de": "„È stato il suo vecchio allenatore a consigliarle il corso per arbitri“: ihr früherer Trainer."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-4",
+				"stem": "Che cosa ha proposto Andreea l'anno scorso?",
+				"choices": [
+					"Di non far entrare i genitori in tribuna.",
+					"Di organizzare ogni settembre un corso per diventare arbitri.",
+					"Di incontrare le famiglie prima che cominci il campionato."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because some parents shout too much, she proposed \"un incontro con le famiglie prima dell'inizio del campionato\"; it now takes place every September.",
+					"de": "Weil manche Eltern zu laut schreien, schlug sie „un incontro con le famiglie prima dell'inizio del campionato“ vor; es findet jetzt jeden September statt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Karima – Isole e treni\n\nCinque giorni alle Eolie\n\nCiao a tutti! A metà giugno io e mio cugino Youssef siamo finalmente partiti per le isole Eolie, un viaggio che sognavo da anni. Siamo arrivati in treno a Milazzo e da lì abbiamo preso l'aliscafo per Lipari, dove avevamo prenotato una piccola camera vicino al porto. Un consiglio: prenotate presto! A giugno i prezzi sono ancora ragionevoli, ma molte case erano già piene.\n\nLipari è perfetta come base, perché da qui partono le barche per le altre isole. Il secondo giorno siamo andati a Vulcano e siamo saliti sul cratere in un'ora: il sentiero non è difficile, ma bisogna partire presto, perché dopo le dieci fa un caldo terribile.\n\nIl giorno dopo volevamo visitare Stromboli, ma il mare era troppo mosso e la gita in barca è stata annullata. Siamo rimasti a Lipari e abbiamo noleggiato uno scooter per fare il giro dell'isola: alla fine è stata una delle giornate più belle, con un bagno in una spiaggia quasi vuota.\n\nPer fortuna Stromboli l'abbiamo vista il quarto giorno. Siamo arrivati la sera e dalla barca abbiamo guardato le piccole esplosioni rosse del vulcano nel buio. Youssef, che di solito non si emoziona mai, è rimasto in silenzio per dieci minuti!\n\nL'ultimo giorno, purtroppo, il traghetto per Milazzo è partito con due ore di ritardo e abbiamo perso il treno per Palermo. Ma questa è un'altra storia…"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0008-1",
+				"stem": "Dove hanno dormito Karima e Youssef?",
+				"choices": [
+					"In una casa a Milazzo.",
+					"In un albergo a Vulcano.",
+					"In una camera a Lipari."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They had booked \"una piccola camera vicino al porto\" in Lipari and went to the other islands by boat from there.",
+					"de": "Sie hatten in Lipari „una piccola camera vicino al porto“ gebucht und fuhren von dort mit dem Boot auf die anderen Inseln."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-2",
+				"stem": "Che cosa racconta Karima della salita sul cratere di Vulcano?",
+				"choices": [
+					"È durata circa un'ora e non era difficile.",
+					"È durata due ore, perché il sentiero è difficile.",
+					"L'hanno fatta dopo le dieci, con un caldo terribile."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They climbed the crater \"in un'ora\" and \"il sentiero non è difficile\". The heat after ten is the reason to start early, and the two hours are the ferry's delay.",
+					"de": "Sie sind „in un'ora“ auf den Krater gestiegen, und „il sentiero non è difficile“. Die Hitze nach zehn Uhr ist der Grund, früh loszugehen, und die zwei Stunden sind die Verspätung der Fähre."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-3",
+				"stem": "Perché il terzo giorno non sono andati a Stromboli?",
+				"choices": [
+					"Perché avevano già noleggiato uno scooter per tutta la giornata.",
+					"Perché c'erano troppe onde e la barca non è partita.",
+					"Perché il traghetto aveva due ore di ritardo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il mare era troppo mosso e la gita in barca è stata annullata.\" They rented the scooter only afterwards; the late ferry was on the last day.",
+					"de": "„Il mare era troppo mosso e la gita in barca è stata annullata.“ Den Roller mieteten sie erst danach; die Fähre hatte erst am letzten Tag Verspätung."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-4",
+				"stem": "Che cosa è successo l'ultimo giorno?",
+				"choices": [
+					"Il traghetto per Milazzo non è partito.",
+					"Hanno perso il treno per colpa del traghetto.",
+					"Hanno visto le esplosioni del vulcano."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ferry left two hours late, so \"abbiamo perso il treno per Palermo\". It did leave, and the volcano was on the fourth day.",
+					"de": "Die Fähre fuhr zwei Stunden später ab, deshalb „abbiamo perso il treno per Palermo“. Sie fuhr also, und den Vulkan sahen sie am vierten Tag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Ramil – Mani nella terra\n\nTre settimane al vivaio\n\nCiao a tutti! Come vi avevo raccontato a febbraio, dopo sei anni in un ufficio di Firenze ho deciso di cambiare vita. Dal 2 marzo lavoro in un grande vivaio vicino a Pescia, dove si coltivano piante e alberi che poi vengono venduti in tutta Europa.\n\nIl primo giorno non è stato facile. Il responsabile, il signor Benvenuti, mi ha dato un paio di guanti, mi ha portato in una serra enorme e mi ha detto: «Oggi bisogna spostare trecento vasi di limoni». La sera avevo male dappertutto! Adesso va meglio: mi sono abituato alla fatica e ho imparato a guidare il piccolo trattore che porta i vasi da una serra all'altra.\n\nIl mio orario è dalle 7 alle 15, dal lunedì al venerdì. Mi alzo alle sei, cosa che a Firenze non avrei mai immaginato, ma il pomeriggio è tutto libero e finalmente ho tempo per suonare la chitarra. Lo stipendio è un po' più basso di quello di prima, però spendo meno: ho lasciato l'appartamento in città e vivo in una casetta in affitto a Collodi, a dieci minuti di bicicletta dal lavoro.\n\nI colleghi sono quasi tutti più esperti di me. Il mio preferito è Gheorghe, che lavora qui da vent'anni e capisce se una pianta è malata solo guardando le foglie. Mi ha promesso che ad aprile mi insegnerà a curare gli ulivi giovani.\n\nVi scriverò ancora. Se avete domande sulle piante, chiedete pure!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0009-1",
+				"stem": "Che cosa faceva Ramil prima di marzo?",
+				"choices": [
+					"Lavorava in un ufficio a Firenze.",
+					"Lavorava in un altro vivaio vicino a Pescia.",
+					"Vendeva piante e alberi in tutta Europa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes that he changed his life \"dopo sei anni in un ufficio di Firenze\". Selling plants all over Europe is what the nursery does.",
+					"de": "Er schreibt, dass er sein Leben „dopo sei anni in un ufficio di Firenze“ geändert hat. Pflanzen in ganz Europa verkauft die Gärtnerei."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-2",
+				"stem": "Che cosa sa fare adesso Ramil?",
+				"choices": [
+					"Capire se una pianta è malata dalle foglie.",
+					"Curare da solo gli ulivi giovani.",
+					"Usare il piccolo trattore per spostare i vasi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ho imparato a guidare il piccolo trattore.\" Recognising sick plants is Gheorghe's skill, and the olive trees will come in April.",
+					"de": "„Ho imparato a guidare il piccolo trattore.“ Kranke Pflanzen erkennt Gheorghe, und die Olivenbäume lernt er erst im April."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-3",
+				"stem": "Che cosa dice Ramil dei soldi?",
+				"choices": [
+					"Guadagna di più, perché lavora anche il pomeriggio.",
+					"Guadagna meno di prima, ma ha anche meno spese.",
+					"Guadagna come prima, ma paga un affitto più alto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His pay is \"un po' più basso\", \"però spendo meno\", because he left his flat in the city.",
+					"de": "Sein Lohn ist „un po' più basso“, „però spendo meno“, weil er seine Wohnung in der Stadt aufgegeben hat."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-4",
+				"stem": "Che cosa farà Gheorghe ad aprile?",
+				"choices": [
+					"Insegnerà a Ramil a occuparsi degli ulivi giovani.",
+					"Diventerà il responsabile al posto del signor Benvenuti.",
+					"Andrà via dal vivaio dopo vent'anni."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Gheorghe \"mi ha promesso che ad aprile mi insegnerà a curare gli ulivi giovani\". Nothing is said about him leaving or getting a new role.",
+					"de": "Gheorghe „mi ha promesso che ad aprile mi insegnerà a curare gli ulivi giovani“. Von Weggehen oder einer neuen Stelle ist nicht die Rede."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Assicurazioni Scaligera – Verona\nNotizie interne, novembre 2026\n\nLavoro da casa: le nuove regole\n\nCare colleghe e cari colleghi,\ndopo la prova di sei mesi negli uffici di via Mazzini, dal 1° dicembre il lavoro da casa diventa possibile per tutti i reparti, tranne lo sportello clienti, che deve restare aperto con il personale presente. Ognuno potrà lavorare da casa fino a due giorni alla settimana, ma non il lunedì, quando si fanno le riunioni di reparto.\n\nPer avere i giorni a casa bisogna mettersi d'accordo con il proprio responsabile e poi segnarli nel calendario online entro il venerdì della settimana precedente. Chi lavora da casa deve rispondere al telefono dalle 9 alle 13 e dalle 14 alle 17.\n\nL'azienda darà a ciascuno un computer portatile e una cuffia. Chi lo desidera può ricevere anche un secondo schermo: basta scrivere all'ufficio informatico, che lo spedirà a casa gratis. Le sedie e le scrivanie, invece, non sono comprese.\n\nC'è anche una novità per chi resta in ufficio: con meno persone ogni giorno, al terzo piano non ci saranno più scrivanie personali. Ognuno potrà prenotare il suo posto con l'applicazione dell'azienda il giorno prima. Gli armadietti per le cose personali saranno pronti dal 23 novembre.\n\nIl questionario della prova ha mostrato che il 78% di voi è soddisfatto del lavoro da casa. Per domande o problemi potete scrivere a Lucia Ferraresi dell'ufficio personale.\n\nBuon lavoro!\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0010-1",
+				"stem": "Chi non potrà lavorare da casa?",
+				"choices": [
+					"Chi lavora al terzo piano.",
+					"Chi ha meno di sei mesi in azienda.",
+					"Chi lavora allo sportello clienti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Working from home is possible for all departments \"tranne lo sportello clienti\". The third floor only changes its desks.",
+					"de": "Homeoffice ist für alle Abteilungen möglich, „tranne lo sportello clienti“. Im dritten Stock ändern sich nur die Schreibtische."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-2",
+				"stem": "Che cosa bisogna fare per lavorare da casa?",
+				"choices": [
+					"Mandare una richiesta scritta a Lucia Ferraresi dell'ufficio personale.",
+					"Decidere i giorni con il responsabile e scriverli nel calendario.",
+					"Prenotare i giorni con l'applicazione il giorno prima."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One must agree \"con il proprio responsabile\" and enter the days in the online calendar by the previous Friday. The app is for booking a desk in the office.",
+					"de": "Man muss sich „con il proprio responsabile“ einigen und die Tage bis zum Freitag davor in den Online-Kalender eintragen. Die App dient zum Buchen eines Büroplatzes."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-3",
+				"stem": "Che cosa può ricevere a casa chi lo chiede?",
+				"choices": [
+					"Un secondo schermo per il computer.",
+					"Una sedia e una scrivania.",
+					"Un armadietto per le cose personali."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The IT office sends \"un secondo schermo\" free of charge on request; chairs and desks \"non sono comprese\", and the lockers are in the office.",
+					"de": "Die IT-Abteilung schickt auf Wunsch kostenlos „un secondo schermo“; Stühle und Tische „non sono comprese“, und die Schließfächer sind im Büro."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-4",
+				"stem": "Che cosa cambia al terzo piano?",
+				"choices": [
+					"Ognuno avrà finalmente la sua scrivania.",
+					"Non ci saranno più armadietti personali.",
+					"I posti di lavoro si prenotano il giorno prima."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "There will be no personal desks any more: \"ognuno potrà prenotare il suo posto\" the day before. Lockers are being added, not removed.",
+					"de": "Es gibt keine festen Schreibtische mehr: „ognuno potrà prenotare il suo posto“ am Vortag. Schließfächer kommen dazu, sie fallen nicht weg."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bottega Ceramica Il Tornio – Faenza\nLettera agli allievi del corso serale\n\nCari allievi,\nsiamo arrivati a metà corso e vogliamo darvi alcune informazioni per le prossime settimane.\n\nPrima di tutto, una buona notizia: il forno nuovo è finalmente arrivato. Quello vecchio cuoceva i pezzi solo una volta alla settimana, mentre con questo potremo cuocere due volte, il martedì e il venerdì. Così non dovrete più aspettare quindici giorni per vedere i vostri lavori finiti.\n\nDa gennaio le lezioni del giovedì si spostano di mezz'ora: inizieranno alle 19 invece che alle 18.30, perché la sala serve fino a tardi al corso dei bambini. Le lezioni del lunedì restano alla solita ora.\n\nMolti di voi ci hanno chiesto di poter usare il laboratorio anche fuori dalle ore di lezione. Abbiamo deciso di aprirlo il sabato mattina, dalle 9 alle 12, per chi vuole esercitarsi da solo. Sarà presente Mirella, che può aiutarvi ma non darà lezioni. Il sabato si paga solo l'argilla che usate.\n\nAlla fine del corso, a marzo, organizzeremo una piccola mostra nella sala del negozio con i lavori di tutti. Ognuno potrà portare al massimo tre pezzi. Se volete, potrete anche venderli: in questo caso il prezzo lo decidete voi e la bottega non chiede niente.\n\nInfine, ricordate di portare sempre un grembiule: le macchie di argilla sulle giacche non vanno più via!\n\nA presto\nInes e Davide"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0011-1",
+				"stem": "Che cosa cambia con il forno nuovo?",
+				"choices": [
+					"I lavori si cuociono anche il sabato mattina.",
+					"I lavori si cuociono due volte alla settimana.",
+					"Bisogna aspettare quindici giorni per i lavori."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the new kiln they can fire \"due volte, il martedì e il venerdì\"; the two-week wait was the problem with the old one.",
+					"de": "Mit dem neuen Ofen kann man „due volte, il martedì e il venerdì“ brennen; die zwei Wochen Wartezeit gab es beim alten Ofen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-2",
+				"stem": "Da gennaio la lezione del giovedì …",
+				"choices": [
+					"comincia mezz'ora più tardi.",
+					"finisce mezz'ora più tardi.",
+					"comincia alla stessa ora del lunedì."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Thursday lessons \"inizieranno alle 19 invece che alle 18.30\": they start later. Monday lessons keep their usual time.",
+					"de": "Die Donnerstagsstunden „inizieranno alle 19 invece che alle 18.30“: Sie beginnen später. Montags bleibt die Zeit gleich."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-3",
+				"stem": "Il sabato mattina gli allievi …",
+				"choices": [
+					"seguono una lezione con Mirella.",
+					"possono usare tutta l'argilla che vogliono senza pagare.",
+					"possono lavorare da soli e pagano solo il materiale."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Saturdays they practise on their own; Mirella helps but \"non darà lezioni\", and \"si paga solo l'argilla\".",
+					"de": "Samstags üben sie allein; Mirella hilft, aber „non darà lezioni“, und „si paga solo l'argilla“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-4",
+				"stem": "Che cosa dice la lettera della mostra di marzo?",
+				"choices": [
+					"La bottega decide i prezzi dei pezzi.",
+					"Chi vende un pezzo tiene tutti i soldi.",
+					"Ognuno può portare tutti i suoi lavori."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If they sell, \"il prezzo lo decidete voi e la bottega non chiede niente\". Each student may bring at most three pieces.",
+					"de": "Beim Verkauf gilt: „il prezzo lo decidete voi e la bottega non chiede niente“. Jeder darf höchstens drei Stücke mitbringen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Biblioteca civica di Rovereto\nNovità di febbraio 2026\n\nCari lettori,\necco le novità di questo mese.\n\nAngolo dei bambini. Da lunedì 2 febbraio al piano terra c'è un nuovo angolo di lettura per i bambini fino a sei anni, con tappeti, cuscini e più di cinquecento libri illustrati. L'abbiamo preparato dopo le richieste di molti genitori, che d'inverno non sapevano dove portare i figli il pomeriggio. Il sabato mattina, alle 10.30, una volontaria legge una storia ad alta voce.\n\nSerate di conversazione. Ogni giovedì, dalle 20 alle 21.30, nella sala grande si incontrano persone che vogliono parlare una lingua straniera: c'è un tavolo per l'inglese, uno per il tedesco e uno per lo spagnolo, ognuno con un volontario madrelingua. Non bisogna iscriversi, ma serve almeno un livello A2: non è un corso per principianti.\n\nGruppo di lettura. Il gruppo del lunedì cerca nuove persone. Ci incontriamo una volta al mese, alle 20.30, per parlare di un libro scelto insieme. A febbraio leggiamo il romanzo di una scrittrice sarda e l'incontro sarà lunedì 23. Partecipare è gratis, ma i posti nella sala piccola sono solo venti: per questo è meglio prenotare al banco informazioni.\n\nLibri in regalo. Nel corridoio d'ingresso c'è un nuovo scaffale con vecchi libri che la biblioteca non presta più. Potete prenderli e tenerli: chiediamo soltanto un'offerta libera, che servirà a comprare libri per la sezione ragazzi.\n\nBuona lettura!\nIl personale della biblioteca"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0012-1",
+				"stem": "Perché la biblioteca ha preparato l'angolo dei bambini?",
+				"choices": [
+					"Perché ha ricevuto in regalo cinquecento libri.",
+					"Perché il sabato mattina c'è una volontaria.",
+					"Perché molti genitori l'avevano chiesto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The library made it \"dopo le richieste di molti genitori\". The volunteer who reads on Saturdays is part of the new corner, not its reason.",
+					"de": "Die Bibliothek richtete sie „dopo le richieste di molti genitori“ ein. Die Vorleserin am Samstag gehört zur neuen Ecke, ist aber nicht der Grund."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-2",
+				"stem": "Che cosa dice il testo delle serate di conversazione?",
+				"choices": [
+					"Non sono adatte a chi comincia da zero.",
+					"Bisogna prenotare al banco informazioni.",
+					"Ogni tavolo ha un insegnante pagato."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "You need at least level A2: \"non è un corso per principianti\". You don't have to sign up, and the tables are led by volunteers.",
+					"de": "Man braucht mindestens Niveau A2: „non è un corso per principianti“. Anmelden muss man sich nicht, und die Tische leiten Ehrenamtliche."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-3",
+				"stem": "Perché è meglio prenotare per il gruppo di lettura?",
+				"choices": [
+					"Perché bisogna pagare prima dell'incontro.",
+					"Perché la sala ha pochi posti.",
+					"Perché il gruppo si incontra ogni lunedì."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is free, but \"i posti nella sala piccola sono solo venti\". The group meets once a month, not every Monday.",
+					"de": "Die Teilnahme ist kostenlos, aber „i posti nella sala piccola sono solo venti“. Die Gruppe trifft sich einmal im Monat, nicht jeden Montag."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-4",
+				"stem": "I libri dello scaffale nuovo …",
+				"choices": [
+					"si possono portare a casa per sempre.",
+					"si possono prendere in prestito per tre settimane.",
+					"sono riservati alla sezione ragazzi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Potete prenderli e tenerli\" for a free donation; the money buys new books for the children's section.",
+					"de": "„Potete prenderli e tenerli“ gegen eine freiwillige Spende; mit dem Geld kauft man neue Bücher für die Kinderabteilung."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola di musica Accordi – Vercelli\nNotizie per allievi e famiglie, ottobre 2026\n\nCari allievi, cari genitori,\nil nuovo anno di lezioni è cominciato bene: siamo più di duecento, e per la prima volta abbiamo dovuto aprire una seconda classe di batteria.\n\nStrumenti in affitto. Chi comincia a suonare spesso non vuole comprare subito uno strumento caro. Per questo da quest'anno la scuola affitta violini, flauti e chitarre per 15 euro al mese. Chi dopo un anno decide di comprare lo strumento non perde i soldi già spesi: i mesi di affitto vengono tolti dal prezzo. I pianoforti, purtroppo, non si possono affittare.\n\nLezioni di prova. Fino al 31 ottobre fratelli, sorelle e amici dei nostri allievi possono fare una lezione di prova gratuita di qualsiasi strumento. Basta telefonare in segreteria il pomeriggio, dalle 15 alle 19.\n\nConcerto di Natale. Quest'anno il concerto non sarà nella sala della scuola, che è diventata troppo piccola, ma al teatro Civico, sabato 19 dicembre alle 17. Suoneranno solo gli allievi dei corsi di gruppo; quelli delle lezioni individuali suoneranno invece al saggio di giugno. I biglietti sono gratis, ma ogni famiglia può averne al massimo quattro.\n\nUn saluto. A novembre il maestro Corrado Sella, che insegna pianoforte da noi da trent'anni, andrà in pensione. Le sue lezioni passeranno alla maestra Yuki Tanaka. Chi vuole salutarlo può lasciare un messaggio nel quaderno che troverà all'ingresso.\n\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0013-1",
+				"stem": "Chi affitta un violino e dopo un anno lo compra …",
+				"choices": [
+					"paga meno, perché l'affitto viene tolto dal prezzo.",
+					"riceve indietro 15 euro per ogni mese.",
+					"può affittare per lo stesso prezzo anche un pianoforte."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"I mesi di affitto vengono tolti dal prezzo\": the rent already paid counts towards the price. Pianos cannot be rented at all.",
+					"de": "„I mesi di affitto vengono tolti dal prezzo“: Die gezahlte Miete wird vom Preis abgezogen. Klaviere kann man gar nicht mieten."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-2",
+				"stem": "Chi può fare una lezione di prova gratuita?",
+				"choices": [
+					"Tutti gli abitanti di Vercelli fino a dicembre.",
+					"I fratelli e gli amici di chi studia alla scuola.",
+					"Solo chi vuole imparare a suonare la batteria."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The free trial lesson is for \"fratelli, sorelle e amici dei nostri allievi\", on any instrument, until 31 October.",
+					"de": "Die kostenlose Probestunde gilt für „fratelli, sorelle e amici dei nostri allievi“, für jedes Instrument, bis zum 31. Oktober."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-3",
+				"stem": "Al concerto di Natale …",
+				"choices": [
+					"suonano gli allievi delle lezioni individuali.",
+					"ogni famiglia paga quattro biglietti.",
+					"suonano gli allievi che studiano in gruppo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Suoneranno solo gli allievi dei corsi di gruppo\"; pupils with private lessons play in June. Tickets are free, at most four per family.",
+					"de": "„Suoneranno solo gli allievi dei corsi di gruppo“; Schüler mit Einzelunterricht spielen im Juni. Die Karten sind kostenlos, höchstens vier pro Familie."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-4",
+				"stem": "Chi insegnerà pianoforte dopo novembre?",
+				"choices": [
+					"Corrado Sella.",
+					"Il nuovo maestro di batteria.",
+					"Yuki Tanaka."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mr Sella retires, and \"le sue lezioni passeranno alla maestra Yuki Tanaka\".",
+					"de": "Herr Sella geht in Rente, und „le sue lezioni passeranno alla maestra Yuki Tanaka“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centro Equestre Il Maestrale – Tempio Pausania\nInformazioni per le famiglie – Campo estivo 2026\n\nGentili genitori,\ngrazie per aver iscritto vostro figlio o vostra figlia al nostro campo di equitazione. Ecco le informazioni più importanti.\n\nIl turno di luglio comincia domenica 5 e finisce sabato 11. I ragazzi devono arrivare al centro domenica tra le 16 e le 18; chi arriva in aereo a Olbia può usare il nostro pulmino, che parte dall'aeroporto alle 15, ma deve prenotarlo entro il 20 giugno.\n\nLe lezioni a cavallo si fanno la mattina, dalle 9 alle 12.30, con un istruttore ogni sei ragazzi. Il pomeriggio è più tranquillo: dopo il riposo i ragazzi aiutano a pulire e a dare da mangiare ai cavalli e, due volte alla settimana, fanno una passeggiata nel bosco con una guida. Se piove, le lezioni si fanno nel maneggio coperto.\n\nNon è necessario essere già saliti a cavallo, ma ogni ragazzo deve avere un certificato medico per l'attività sportiva, da consegnare il primo giorno. Il casco lo dà il centro e va sempre indossato in sella.\n\nChe cosa portare: pantaloni lunghi e comodi, scarpe chiuse con un piccolo tacco, crema solare e una felpa, perché in collina la sera fa fresco anche a luglio.\n\nVenerdì sera ci sarà la festa finale con una piccola gara a cavallo. Le famiglie sono invitate!\n\nPer qualsiasi domanda potete chiamare Alessio Porcu al 079 631 114.\n\nLo staff del Centro Equestre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0014-1",
+				"stem": "Chi arriva in aereo a Olbia …",
+				"choices": [
+					"deve arrivare al centro da solo prima delle 15 di domenica.",
+					"può usare il pulmino del centro, se lo prenota in tempo.",
+					"viene preso all'aeroporto alle 18."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The minibus leaves the airport at 15, \"ma deve prenotarlo entro il 20 giugno\". 16 to 18 is the arrival time at the centre.",
+					"de": "Der Kleinbus fährt um 15 Uhr am Flughafen ab, „ma deve prenotarlo entro il 20 giugno“. 16 bis 18 Uhr ist die Ankunftszeit im Zentrum."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-2",
+				"stem": "Che cosa succede se piove?",
+				"choices": [
+					"Le lezioni si spostano al pomeriggio.",
+					"Le lezioni si recuperano un altro giorno.",
+					"Le lezioni restano la mattina, ma al coperto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se piove, le lezioni si fanno nel maneggio coperto\": the morning lessons still take place, indoors. The text does not move them to the afternoon or to another day.",
+					"de": "„Se piove, le lezioni si fanno nel maneggio coperto“: Die Reitstunden am Morgen finden trotzdem statt, in der Halle. Der Text verlegt sie nicht auf den Nachmittag oder einen anderen Tag."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-3",
+				"stem": "Che cosa deve consegnare ogni ragazzo il primo giorno?",
+				"choices": [
+					"Il casco da indossare in sella.",
+					"Un certificato medico.",
+					"Il biglietto del pulmino."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Every child needs \"un certificato medico per l'attività sportiva, da consegnare il primo giorno\". The centre gives the helmet.",
+					"de": "Jedes Kind braucht „un certificato medico per l'attività sportiva, da consegnare il primo giorno“. Den Helm stellt das Zentrum."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-4",
+				"stem": "Perché i ragazzi devono portare una felpa?",
+				"choices": [
+					"Perché la sera in collina fa fresco.",
+					"Perché il maneggio coperto è freddo.",
+					"Perché alle 9 di mattina fa ancora freddo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They need a sweatshirt \"perché in collina la sera fa fresco anche a luglio\". The text says nothing about a cold indoor arena or cold mornings.",
+					"de": "Sie brauchen eine Kapuzenjacke, „perché in collina la sera fa fresco anche a luglio“. Von einer kalten Reithalle oder kalten Morgen steht nichts im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Notizie di Prato – Mestieri in città\n\nLa seconda vita dei mobili\n\nNel laboratorio di Chen Yuting, in una strada tranquilla vicino alle mura, c'è sempre odore di legno. Tavoli, sedie e vecchi armadi aspettano il loro turno lungo le pareti. «Ogni mobile ha una storia», dice Yuting, trentadue anni, mentre pulisce con cura la gamba di una sedia dell'Ottocento.\n\nYuting è nata a Prato da genitori arrivati da Wenzhou negli anni Novanta. Dopo il liceo artistico ha studiato restauro a Firenze per quattro anni. Il suo primo lavoro è stato in un grande laboratorio che restaurava mobili per i musei, ma lì si occupava sempre e solo delle cornici dei quadri. «Volevo seguire un mobile dall'inizio alla fine», spiega. Così, nel 2022, ha aperto il suo laboratorio.\n\nOggi i suoi clienti sono soprattutto famiglie che hanno in casa i mobili dei nonni e non vogliono buttarli. Il lavoro può durare da due settimane a sei mesi, secondo lo stato del mobile. Yuting non usa prodotti chimici forti: preferisce le cere naturali, anche se così il lavoro diventa più lento.\n\nIl sabato mattina tiene un piccolo corso per principianti, al massimo sei persone, dove insegna a riparare una sedia o una cassettiera. Tra gli allievi ci sono anche i suoi genitori: suo padre, che per trent'anni ha lavorato in una fabbrica di tessuti, ora sistema per hobby i mobili di casa.\n\nIl prossimo progetto? Insieme a una scuola media del quartiere, Yuting vuole rimettere a nuovo i vecchi banchi della scuola e regalarli alla biblioteca della zona."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0015-1",
+				"stem": "Di che cosa si occupava Yuting nel suo primo lavoro?",
+				"choices": [
+					"Solo delle cornici dei quadri.",
+					"Dei mobili delle famiglie.",
+					"Dei corsi per principianti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the big workshop \"si occupava sempre e solo delle cornici dei quadri\"; furniture for families and courses came later, in her own workshop.",
+					"de": "In der großen Werkstatt „si occupava sempre e solo delle cornici dei quadri“; Möbel für Familien und Kurse kamen erst später in ihrer eigenen Werkstatt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-2",
+				"stem": "Perché Yuting ha aperto un laboratorio suo?",
+				"choices": [
+					"Voleva lavorare più vicino ai suoi genitori.",
+					"Il grande laboratorio per i musei di Firenze aveva chiuso.",
+					"Voleva occuparsi di un mobile dall'inizio alla fine."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Volevo seguire un mobile dall'inizio alla fine\": she wanted to do the whole job herself, not just one part.",
+					"de": "„Volevo seguire un mobile dall'inizio alla fine“: Sie wollte die ganze Arbeit selbst machen, nicht nur einen Teil."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-3",
+				"stem": "Come lavora Yuting?",
+				"choices": [
+					"Usa prodotti forti per finire più in fretta.",
+					"Usa prodotti naturali, anche se ci vuole più tempo.",
+					"Finisce ogni lavoro in due settimane."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She prefers \"le cere naturali, anche se così il lavoro diventa più lento\". A job lasts from two weeks to six months.",
+					"de": "Sie bevorzugt „le cere naturali, anche se così il lavoro diventa più lento“. Ein Auftrag dauert zwei Wochen bis sechs Monate."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-4",
+				"stem": "Chi segue il corso del sabato?",
+				"choices": [
+					"Tra gli altri, i genitori di Yuting.",
+					"I ragazzi della scuola media del quartiere.",
+					"Gli operai di una fabbrica di tessuti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Tra gli allievi ci sono anche i suoi genitori.\" The middle school is part of her next project, and the textile factory is where her father used to work.",
+					"de": "„Tra gli allievi ci sono anche i suoi genitori.“ Die Mittelschule gehört zum nächsten Projekt, und in der Textilfabrik hat ihr Vater früher gearbeitet."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Milagros – Treni e zaini\n\nDue giorni a Trieste\n\nCiao a tutti! Il fine settimana scorso io e la mia collega Teresa siamo andate a Trieste, una città che nessuna delle due conosceva. Siamo partite da Padova sabato alle 7.40 con un treno regionale: costa meno della metà del Frecciarossa e in poco più di due ore eravamo lì.\n\nPer prima cosa abbiamo fatto una passeggiata fino a piazza Unità d'Italia, che si apre direttamente sul mare. Poi, siccome era una bella giornata, abbiamo preso l'autobus per il castello di Miramare: il parco è stupendo e l'ingresso al parco è gratuito. Per pranzo vi consiglio un \"buffet\", uno dei locali tipici della città, dove si mangia soprattutto carne di maiale bollita. Teresa, che è vegetariana, alla fine ha trovato qualcosa, ma con un po' di fatica!\n\nDomenica mattina siamo andate alla Grotta Gigante, sul Carso, a circa mezz'ora di autobus dal centro. Si visita solo con la guida e bisogna scendere e risalire centinaia di scalini. Dentro la temperatura è sempre di undici gradi, quindi portate una giacca anche ad agosto. Io avevo dimenticato la mia e ho dovuto comprare una felpa al negozio della grotta…\n\nNel pomeriggio, prima del treno, ci siamo sedute in uno dei vecchi caffè del centro. A Trieste i nomi del caffè sono diversi: se chiedete un \"nero\" vi portano un espresso, e il cappuccino è più piccolo che nel resto d'Italia. Abbiamo sbagliato l'ordinazione almeno tre volte!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0016-1",
+				"stem": "Perché Milagros e Teresa hanno preso un treno regionale?",
+				"choices": [
+					"Perché era più veloce del Frecciarossa.",
+					"Perché costava molto meno.",
+					"Perché era l'unico treno del sabato."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The regional train \"costa meno della metà del Frecciarossa\". Nothing says it was faster or the only train.",
+					"de": "Der Regionalzug „costa meno della metà del Frecciarossa“. Dass er schneller oder der einzige Zug war, steht nicht im Text."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-2",
+				"stem": "Che cosa dice Milagros dei \"buffet\"?",
+				"choices": [
+					"Sono ristoranti adatti ai vegetariani.",
+					"Sono nel parco del castello di Miramare.",
+					"Sono locali dove si mangia soprattutto carne."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In a \"buffet\" \"si mangia soprattutto carne di maiale bollita\"; her vegetarian friend found something only \"con un po' di fatica\".",
+					"de": "Im „buffet“ „si mangia soprattutto carne di maiale bollita“; ihre vegetarische Freundin fand nur „con un po' di fatica“ etwas."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-3",
+				"stem": "Alla Grotta Gigante …",
+				"choices": [
+					"fa fresco in ogni stagione.",
+					"si può entrare da soli quando si vuole.",
+					"si arriva a piedi in mezz'ora dal centro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Inside it is \"sempre di undici gradi\", even in August. Visits are only with a guide, and it is half an hour by bus.",
+					"de": "Drinnen hat es „sempre di undici gradi“, auch im August. Besuche gibt es nur mit Führung, und man fährt eine halbe Stunde mit dem Bus."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-4",
+				"stem": "Che cosa è successo nel caffè?",
+				"choices": [
+					"Hanno perso il treno del pomeriggio per tornare a Padova.",
+					"Hanno ordinato male più volte per colpa dei nomi diversi.",
+					"Milagros ha dovuto comprare una felpa."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Coffee names differ in Trieste, and \"abbiamo sbagliato l'ordinazione almeno tre volte\". The sweatshirt was bought at the cave.",
+					"de": "In Triest heißen die Kaffeesorten anders, und „abbiamo sbagliato l'ordinazione almeno tre volte“. Den Pullover kaufte sie in der Höhle."
+				}
+			}
+		]
+	}
+]

@@ -36,7 +36,7 @@
         "Italian has five vowel letters and seven vowel sounds. The readings in this app give the standard pronunciation in IPA between slashes, and the mark ˈ comes just before the stressed syllable. /a/ is an open a, like the a of father but short: casa (house) /ˈkasa/. /i/ is like the ee of see, /u/ like the oo of food, both without a glide. The letter e has two sounds: closed /e/, like the vowel of English day without its glide, as in sera (evening) /ˈsera/, and open /ɛ/, like the e of bed, as in bene (well) /ˈbɛne/. The letter o has two as well: closed /o/, like the vowel of English go without any glide, as in sole (sun) /ˈsole/, and open /ɔ/, like the o of British hot, as in nove (nine) /ˈnɔve/. The difference exists only in stressed syllables; an unstressed e or o is always closed. A few pairs are told apart by it alone: pésca (fishing) /ˈpeska/ and pèsca (peach) /ˈpɛska/, vénti (twenty) /ˈventi/ and vènti (winds) /ˈvɛnti/. Ordinary spelling does not show it; dictionaries mark it with é/è and ó/ò. A stressed vowel in an open syllable that is not the last of the word is also a little longer (casa); the readings do not mark this length.",
         "The standard comes from Tuscany, and the centre of Italy keeps it best. In the north and the south many words have the other e or o (a Milanese often says perché with an open e and bene with a closed one), and many educated speakers do so too. This is regional, not wrong, and few misunderstandings come from it. Learn the standard vowel with each common word: open in è, bene, sette, bello, nove, otto, buono, closed in perché, sera, sole, nome, molto. A useful rule: in the stressed diphthongs ie and uo the vowel is nearly always open: piede (foot) /ˈpjɛde/, buono (good) /ˈbwɔno/.",
         "English speakers have two habits to drop. The first is the glide: Italian me and no do not slide into another sound as English may and know do. The second is weakening: English turns unstressed vowels into a dull uh, but Italian keeps every vowel full, so pomodoro (tomato) /pomoˈdɔro/ has four clear vowels, and the final vowel matters for grammar: amico, amica, amici, amiche. Do not let a final e fade: bene ends in a full /e/.",
-        "A written accent appears only on a stressed final vowel of a word of two or more syllables, on one-syllable words that end in a glide plus a stressed vowel (può, già, più, giù; but qui and qua have none, and mai, poi, lui need none), and on a few one-syllable words to tell them apart from their twins: è (is) and e (and), sì (yes) and si, là (there) and la, dà (gives) and da, né and ne, tè (tea) and te. On a, i, o and u it is always grave: città, lunedì, però, virtù. On e it shows the sound: grave on an open e (è, caffè, cioè), acute on a closed e (perché, poiché, benché, né, ventitré). Writing perchè or caffé is a common mistake, made by Italians too. The capital is È, not E with an apostrophe."
+        "A written accent appears only on a stressed final vowel of a word of two or more syllables, on one-syllable words that end in two vowel letters with the stress on the second (può, già, più, giù; but qui and qua have none, and mai, poi, lui, stressed on the first, need none), and on a few one-syllable words to tell them apart from their twins: è (is) and e (and), sì (yes) and si, là (there) and la, dà (gives) and da, né and ne, tè (tea) and te. On a, i, o and u it is always grave: città, lunedì, però, virtù. On e it shows the sound: grave on an open e (è, caffè, cioè), acute on a closed e (perché, poiché, benché, né, ventitré). Writing perchè or caffé is a common mistake, made by Italians too. The capital is È, not E with an apostrophe."
       ],
       "examples": [
         {
@@ -388,7 +388,7 @@
       "body": [
         "gli stands for one sound, /ʎ/: the tongue lies flat against the hard palate while the air flows past its sides, close to the lli of English million said as one sound. You hear it in the article and pronoun gli /ʎi/, in figlio (son) /ˈfiʎʎo/, famiglia (family) /faˈmiʎʎa/ and aglio (garlic) /ˈaʎʎo/. Before another vowel the i is only spelling: figlio has two syllables, fi-glio. Without the i, gl is an ordinary g plus l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, and a few learned words keep /ɡl/ even before i, such as glicine (wisteria).",
         "gn is /ɲ/, the ñ of Spanish and the gn of French champagne, close to the ny of English canyon but made with the middle of the tongue in one movement: bagno (bathroom) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (mountain) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Never say a g and then an n, as in English signal. sc before e or i is /ʃ/, the sh of English shop: pesce (fish) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (to go out) /uʃˈʃire/. Before a, o, u the spelling adds a silent i: sciarpa (scarf) /ˈʃarpa/, lasciare /laʃˈʃare/. Elsewhere sc is s plus k: scuola /ˈskwɔla/, scala, and with h before e and i, schiena (back) /ˈskjɛna/, scherzo (joke) /ˈskert͡so/.",
-        "Italian sch is not sh: schiena starts with sk. English speakers know bruschetta from menus, and it is /bruˈsketta/, with sk, not sh. Both should give gli and gn their single sound: famiglia is not fa-mig-lia, and lasagne ends in /ɲe/.",
+        "Italian sch is not sh: schiena starts with sk. English speakers know bruschetta from menus, and it is /bruˈsketta/, with sk, not sh. Give gli and gn their single sound, too: famiglia is not fa-mig-lia, and lasagne ends in /ɲe/.",
         "Between two vowels the three sounds are always long, held a moment longer than other single consonants, although they are written with a single letter group. The readings write them double: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. In parts of the north they are said short; this is regional."
       ],
       "examples": [
@@ -1127,8 +1127,8 @@
           "focus": "Sono",
           "distractors": [
             "Sei",
-            "È",
-            "Siamo"
+            "Siamo",
+            "Siete"
           ],
           "noOrder": true
         },
@@ -1291,7 +1291,7 @@
             "siamo",
             "siete"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-essere-8",
@@ -1814,7 +1814,7 @@
             "stanco",
             "stanca"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-adjectives-5",
@@ -1915,7 +1915,7 @@
             "Mi",
             "O"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-avere-4",
@@ -2007,7 +2007,7 @@
             "parli",
             "parlano"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-present-are-2",
@@ -2341,7 +2341,7 @@
       "body": [
         "Italian makes a yes-no question with intonation alone: Parli inglese? is the statement Parli inglese with the voice rising at the end. There is nothing like English do and no inversion of subject and verb. A subject often moves to the end of the question: È a casa Marco?, or stays in front as the topic: Marco è a casa? Both are normal.",
         "The question words are che cosa, che or cosa (what: all three are standard), chi (who), dove (where), quando (when), come (how), quanto (how much, how many), perché (why) and quale (which). Quanto agrees with its noun: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale becomes qual before è, with no apostrophe: Qual è il tuo numero? Dove becomes dov' before è: Dov'è la stazione? Perché also means because, so the answer can repeat it: Perché studi l'italiano? Perché lavoro a Roma. It is written with an acute accent, perché, not perchè. Come is also how you ask someone to repeat: Come? (Sorry?). Watch the name question: Come ti chiami?, literally How do you call yourself?, so English speakers' Cosa ti chiami? is wrong.",
-        "After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno?"
+        "After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? Perché is the exception: the subject may stay in front of the verb, so Perché Marco non viene? is normal. A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno?"
       ],
       "examples": [
         {
@@ -4576,7 +4576,7 @@
       "body": [
         "The passato prossimo is the tense Italians use most for finished actions in the past. Most verbs build it with the present of avere (ho, hai, ha, abbiamo, avete, hanno) and the past participle. Regular participles are easy: -are verbs take -ato (parlare, parlato; lavorare, lavorato), -ere verbs take -uto (vendere, venduto; avere, avuto) and -ire verbs take -ito (dormire, dormito; finire, finito; capire, capito). Ieri ho lavorato fino alle otto. Avete avuto problemi con il volo? With avere the participle stays in -o whoever the subject is: Maria ha comprato, i ragazzi hanno giocato, never ha comprata (agreement with a preceding lo, la, li, le, as in l'ha comprata, comes later). Many common verbs have irregular participles (fatto, visto, preso) and some verbs use essere (sono andato); both come at A2.",
         "Italian uses the passato prossimo where English uses the simple past, also with ieri, la settimana scorsa or due anni fa: Ieri ho lavorato means Yesterday I worked, not I have worked. It is also the tense for I have done: Hai capito la domanda? Use it for everything finished, whether today or long ago, in everyday speech; the passato remoto of books and of southern speech comes much later.",
-        "The negation non goes before avere: Stanotte non ho dormito bene. The participle follows avere straight away, and the object comes after it: Ieri sera abbiamo mangiato una pizza. English speakers tend to pick essere, the verb for I am, or to make the participle agree, and some put the participle at the end (abbiamo una pizza mangiato), which is wrong. The contrast examples, Ieri ho lavorato fino alle otto and Ieri sera abbiamo mangiato una pizza, show the tense for yesterday and the Italian word order."
+        "The negation non goes before avere: Stanotte non ho dormito bene. The participle follows avere straight away, and the object comes after it: Ieri sera abbiamo mangiato una pizza. Typical mistakes are essere instead of avere (sono lavorato), a participle that agrees with the subject (ho lavorata) and a participle moved to the end (abbiamo una pizza mangiato); all three are wrong. The contrast examples, Ieri ho lavorato fino alle otto and Ieri sera abbiamo mangiato una pizza, show the tense for yesterday and the Italian word order."
       ],
       "examples": [
         {
@@ -4785,7 +4785,7 @@
         "You already know the passato prossimo with avere: ho mangiato, hai visto. A large group of verbs takes essere instead. Most of them describe movement from one place to another (andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere), staying somewhere (restare, rimanere, stare) or a change of state (nascere, morire, diventare, crescere). Essere itself also takes essere, and its participle is stato: sono stato a Roma (I've been to Rome / I was in Rome). Stare shares the same participle, so sono stata a casa means both I was at home and I stayed at home.",
         "With essere the participle behaves like an adjective: it agrees with the subject in gender and number. Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite. A mixed group takes the masculine plural: Giulia e Marco sono partiti. So a woman says sono andata and a man sono andato, and with the formal Lei the ending follows the real person you are talking to: Signora, è arrivata bene? With avere, on the other hand, the participle normally stays in -o: Giulia ha mangiato, never ha mangiata.",
         "The two parts of the verb form a block. Non goes before the auxiliary (non sono uscito), and only short adverbs such as già, appena, mai, ancora and sempre go between the auxiliary and the participle: sono già partiti, è appena arrivata, non sono mai stato a Bari. Everything else, a time or a place, comes after the participle or at the start of the sentence: ieri sono andata al mare, sono andata al mare ieri.",
-        "English speakers use have for every verb and say ho andato, which is wrong: I went is sono andato or sono andata. The overlap is not perfect, and the next lessons show where it breaks. The mistake everyone makes, whatever their language, is forgetting the agreement: a woman who says sono andato or sono stato is corrected by every Italian teacher, so check the ending every time you use essere."
+        "English speakers use have for every verb and say ho andato, which is wrong: I went is sono andato or sono andata. Not every verb you might expect takes essere, though, and the next lessons show where the rule of thumb breaks. The mistake everyone makes, whatever their language, is forgetting the agreement: a woman who says sono andato or sono stato is corrected by every Italian teacher, so check the ending every time you use essere."
       ],
       "examples": [
         {
@@ -5512,7 +5512,7 @@
         "The imperfetto is the most regular tense in Italian. Take the infinitive, drop -re and add -vo, -vi, -va, -vamo, -vate, -vano: parlavo, prendevo, dormivo, finivo (no -isc-). The stress stays on the same syllable in the singular and in the third person plural: parlàvo, parlàva, parlàvano, and moves forward only in parlavàmo and parlavàte. Essere is the one truly irregular verb: ero, eri, era, eravamo, eravate, erano. Fare, dire, bere and the verbs in -durre use a longer, older stem: facevo, dicevo, bevevo, traducevo.",
         "It has three main uses. First, habits and repeated actions in the past: Da piccola andavo al mare con i nonni (When I was little I used to go to the seaside with my grandparents). Second, descriptions of people, places, the weather, age, time and feelings: Era una bella giornata, Avevo dieci anni, Erano le otto, Ero stanca. Third, an action in progress, often interrupted by something else: Mentre cucinavo, è suonato il telefono. Words such as da bambino, di solito, sempre, ogni estate, mentre and una volta (in the old days) often go with it.",
         "English used to, would (for habits) and was ...ing usually correspond to the imperfetto: I used to live, I was living and I'd go every Sunday all become forms of the imperfetto. But the English simple past is not always the imperfetto: a finished event, even a long one, is passato prossimo (Ho abitato a Roma per tre anni). For an action in progress you can also use stare + gerund: stavo mangiando (I was eating) stresses that it was going on at that very moment.",
-        "In Italian the choice between imperfetto and passato prossimo is about meaning, not style. I was at the cinema yesterday is Ieri sono stato al cinema, a finished event, not ero al cinema. English speakers often write Quando ero bambino, ho giocato a calcio ogni giorno: a habit needs the imperfetto, so giocavo a calcio ogni giorno."
+        "In Italian the choice between imperfetto and passato prossimo is about meaning, not style. I was at the cinema yesterday, told as a finished event, is Ieri sono stato al cinema; ero al cinema only sets the scene for something else: Ero al cinema quando mi hai chiamato. English speakers often write Quando ero bambino, ho giocato a calcio ogni giorno: a habit needs the imperfetto, so giocavo a calcio ogni giorno."
       ],
       "examples": [
         {
@@ -5715,7 +5715,7 @@
         "per + length (often left out): ho dormito (per) otto ore; durante + noun: durante il film"
       ],
       "body": [
-        "Fa means ago, and like ago it comes after the length of time: tre giorni fa (three days ago), un'ora fa, molto tempo fa, poco fa (a moment ago). The question is Quanto tempo fa? (How long ago?). It never goes in front: fa tre giorni is a mistake copied from English ago-order habits or Spanish hace tres días.",
+        "Fa means ago, and like ago it comes after the length of time: tre giorni fa (three days ago), un'ora fa, molto tempo fa, poco fa (a moment ago). The question is Quanto tempo fa? (How long ago?). It never goes in front: fa tre giorni is a mistake, often made by learners who know Spanish hace tres días or French il y a trois jours.",
         "Da with the present tense describes something that started in the past and is still going on: Abito a Roma da cinque anni (I've lived in Rome for five years), Ti aspetto da mezz'ora (I've been waiting for you for half an hour), Da quanto tempo studi l'italiano? With a point in time da means since: dal 2019, da lunedì, da quando ero bambino. English uses the present perfect here and Italian the present: abito qui da cinque anni (I have lived here for five years). In negative sentences both tenses are correct: Non lo vedo da anni and Non l'ho visto da anni.",
         "Per gives a length of time that is over, or planned: Ho vissuto a Londra per tre anni, Vado in Spagna per due settimane. With a past verb it is often left out: Ho dormito dieci ore. Durante (during) is followed by a noun, not by a number: durante la lezione, durante l'estate, durante il viaggio; for during three years say per tre anni. For the future, tra or fra + time means in, from now: Parto tra due giorni (I'm leaving in two days).",
         "English for covers both da and per, which is the main trap. I've been studying Italian for three years is Studio l'italiano da tre anni, present + da; ho studiato l'italiano da tre anni is wrong, and studio l'italiano per tre anni sounds like a plan for the future. Remember that da + article merges: dal 2018, dalla settimana scorsa."
@@ -5876,7 +5876,7 @@
             "come",
             "quanto"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-comparatives-5",
@@ -6688,7 +6688,7 @@
             "verremo",
             "verebbemo"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-conditional-8",
@@ -6906,7 +6906,7 @@
             "preoccupare",
             "preoccupe"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-imperative-lei-7",
@@ -6918,7 +6918,7 @@
             "avi",
             "abbiasse"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-imperative-lei-8",
@@ -7525,7 +7525,7 @@
         "Di marks the owner (la macchina di Paolo), the material (un tavolo di legno), where you are from with essere (sono di Firenze) and parts of the day (di mattina, di sera). Da means at someone's place or business (vado da Luca, dal medico), from (arrivo da Roma), since or for with the present (abito qui da tre anni), what a thing is for (occhiali da sole, scarpe da ginnastica) and as a child (da bambino). A is used for cities (a Milano), clock times (alle otto) and manner (a piedi, fatto a mano). In is used for countries, regions and large islands (in Italia, in Toscana, in Sicilia), for transport (in treno, in macchina) and for many rooms and shops (in cucina, in farmacia).",
         "Con means with (con gli amici) and also by for transport, with the article (con il treno, like in treno). Su means on (sul tavolo), about (un libro su Leonardo) and, with numbers, about or roughly (sui trent'anni). Per means for and in order to (per te, per lavoro, per imparare), for a length of time that does not reach up to now (ho vissuto a Londra per due anni, resto qui per una settimana) and the destination of a train or bus (il treno per Napoli). Tra and fra mean exactly the same; choose by sound (fra tre giorni rather than tra tre giorni, tra fratelli rather than fra fratelli). They mean between or among (tra la banca e il bar) and in + time from now: tra dieci minuti (in ten minutes' time).",
         "Before an infinitive, some verbs need a and others di, and there is no rule you can rely on: learn the verb with its preposition. With a: cominciare a, iniziare a, continuare a, imparare a, insegnare a, aiutare a, riuscire a, provare a, and andare or venire a for a purpose (vado a dormire). With di: decidere di, finire di, smettere di, cercare di (to try), sperare di, pensare di (to plan), dimenticare di, ricordarsi di, avere paura di, avere voglia di. Modal verbs and verbs like preferire, sapere, desiderare and piacere take the infinitive directly: voglio partire, preferisco restare, so nuotare, mi piace ballare.",
-        "English speakers say in dieci minuti for in ten minutes' time: that means within ten minutes; from now is tra dieci minuti. For something still going on, I've lived here for three years is abito qui da tre anni, with the present and da, not per. English to before every infinitive leads to ho deciso a partire: it is decidere di. A few matches help: at Luca's is da Luca (not a Luca), since is da, in ten minutes is tra dieci minuti, try to is cercare di. Anfangen zu is cominciare a, not cominciare di."
+        "English speakers say in dieci minuti for in ten minutes' time: that means within ten minutes; from now is tra dieci minuti. For something still going on, I've lived here for three years is abito qui da tre anni, with the present and da, not per. English to before every infinitive leads to ho deciso a partire: it is decidere di. A few matches help: at Luca's is da Luca (not a Luca), since is da, in ten minutes is tra dieci minuti, try to is cercare di. Start to is cominciare a, not cominciare di."
       ],
       "examples": [
         {
@@ -7793,7 +7793,7 @@
             "sape",
             "sai"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-sapere-conoscere-4",
@@ -7932,7 +7932,7 @@
             "nessuno",
             "niente"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-adverbs-mente-6",
@@ -7986,7 +7986,7 @@
         "To tell events in order, start with prima (first), go on with poi or dopo (then, afterwards) and close with alla fine (in the end): Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo. Poi is the usual word inside a sequence, and e poi is very frequent in speech; dopo stresses that something came later. A un certo punto (at a certain point) and all'improvviso (suddenly) introduce the event that changes the story. Finalmente means at last, after waiting, and is not the word for the last step of a list: that is alla fine, or infine in more formal style.",
         "Quando (when) is used with the passato prossimo for a single event (Quando ho aperto la porta, ho visto il gatto) and with the imperfetto for a background or a habit (Quando ero piccolo, vivevo a Bari). Mentre (while) is almost always followed by the imperfetto, for the action that was going on: Mentre cucinavo, è arrivato Luca; Mentre leggevo, ha suonato il telefono. Prima di + infinitive means before doing: Prima di uscire, ho chiuso le finestre. After doing is dopo + aver or essere + participle: Dopo aver mangiato, abbiamo fatto una passeggiata; Dopo essere arrivati, ci siamo riposati.",
         "To introduce a result, use allora (so, then: very common in speech, also as a filler, Allora, ...), così (so, and so) or quindi (therefore, slightly more formal): Era tardi, così abbiamo preso un taxi; Pioveva, allora siamo rimasti a casa; Il museo era chiuso, quindi siamo andati al parco. Allora can also mean at that time: allora non c'erano i cellulari.",
-        "English finally covers both alla fine and finalmente, so learners end a list with finalmente, which sounds as if they had been waiting impatiently. Before going and after eating become prima di andando and dopo mangiando: Italian needs prima di andare and dopo aver mangiato. Learners often put the passato prossimo after mentre (mentre ho letto): for the action in progress Italian needs the imperfetto, mentre leggevo. Bevor is prima di + infinitive when the subject is the same: prima di uscire, not prima che esco."
+        "English finally covers both alla fine and finalmente, so learners end a list with finalmente, which sounds as if they had been waiting impatiently. Before going and after eating become prima di andando and dopo mangiando: Italian needs prima di andare and dopo aver mangiato. Learners often put the passato prossimo after mentre (mentre ho letto): for the action in progress Italian needs the imperfetto, mentre leggevo. Before doing is prima di + infinitive when the subject is the same: prima di uscire, not prima che esco."
       ],
       "examples": [
         {
@@ -8205,7 +8205,7 @@
         "The passato remoto is the tense of written stories. Regular verbs add -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, many also -etti, -ette, -ettero: credetti, credette) and -ii, -isti, -ì, -immo, -iste, -irono (-ire). Many common verbs are irregular, but almost always in the same three persons, io, lui/lei and loro, while the other persons are regular: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Learn the io form and the rest follows: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere is irregular throughout: fui, fosti, fu, fummo, foste, furono.",
         "Where you meet it: history (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), biographies, newspapers telling the past, and every novel and fairy tale (C'era una volta un re... Il principe salì sul cavallo e partì). Notice that the imperfetto keeps its job of background and description: C'era una volta, era un periodo difficile. Only the events change tense.",
         "In speech the picture is regional. In the north the passato remoto has practically disappeared from conversation: ieri ho visto un film. In Tuscany speakers use both, the passato remoto for events felt as distant. In much of the south, in Sicily, Calabria or Puglia, many people use the passato remoto for any finished event, even ieri: Ieri andai al mare. That is regional usage. Learners should tell everyday stories with the passato prossimo and keep the passato remoto for writing, for history and for reading.",
-        "Watch the stress. In the loro form it falls where it falls in the infinitive: parlàrono, arrivàrono, finìrono, not like the present pàrlano. The forms with -ò, -é, -ì carry a written accent that changes the meaning: parlo is I speak, parlò he spoke. English speakers often fail to recognise irregular forms such as fu (essere), fece (fare) or ebbe (avere), and need to learn them as vocabulary. In Italian conversation ero, avevo and sono stato do the work of the English simple past, not fui and ebbi."
+        "Watch the stress. In the regular loro form it falls on the vowel before -rono: parlàrono, arrivàrono, finìrono, credérono, not like the present pàrlano. Irregular loro forms stress the stem: èbbero, fécero, dìssero. The forms with -ò, -é, -ì carry a written accent that changes the meaning: parlo is I speak, parlò he spoke. English speakers often fail to recognise irregular forms such as fu (essere), fece (fare) or ebbe (avere), and need to learn them as vocabulary. In Italian conversation ero, avevo and sono stato do the work of the English simple past, not fui and ebbi."
       ],
       "examples": [
         {
@@ -8875,7 +8875,7 @@
         "Wanting and preferring take che + congiuntivo when the person who wants and the person who acts are different: Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. The same holds for hoping and fearing (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) and for feelings about what someone else does or what happens: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
         "When the subject is the same, there is no che and no congiuntivo, only the infinitive. Volere, preferire and desiderare take it directly: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura and the feelings take di: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Voglio che io venga is not Italian.",
         "Asking and telling someone to do something usually goes through a + person + di + infinitive: Ti chiedo di aspettare; Gli ho detto di stare zitto. Chiedere che + congiuntivo exists, but belongs to formal requests: Chiedo che la riunione sia rinviata. After spero che you can also use the futuro for something clearly in the future: Spero che domani farà bel tempo.",
-        "English builds I want you to come with an object and an infinitive; Italian has no such structure, so voglio te venire and voglio tu vieni are both wrong: Voglio che tu venga. English speakers translate I want you to come with an indicative and say voglio che vieni; the verb must be in the congiuntivo. Learners also forget the di after sperare: spero di vederti, not spero vederti."
+        "English builds I want you to come with an object and an infinitive; Italian has no such structure, so voglio te venire and voglio tu vieni are both wrong: Voglio che tu venga. Once they know a che clause is needed, English speakers often leave its verb in the indicative and say voglio che vieni; the verb must be in the congiuntivo. Learners also forget the di after sperare: spero di vederti, not spero vederti."
       ],
       "examples": [
         {
@@ -8888,7 +8888,7 @@
             "vienga",
             "venire"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-subjunctive-will-emotion-2",
@@ -9107,7 +9107,7 @@
         "Some conjunctions bring the congiuntivo with them, whatever the main verb. Concession: benché, sebbene, nonostante (although, even though): Benché sia stanca, stasera esco con le amiche. Purpose: affinché, and perché when it means so that: Te lo ripeto affinché tu lo capisca bene. Time before: prima che: Torniamo a casa prima che cominci a piovere. Lack: senza che: Esco di casa senza che i miei genitori se ne accorgano. Condition: a patto che, a condizione che, purché (provided that): Ti presto la macchina a patto che tu me la riporti stasera. And a meno che (unless), usually with an extra non that does not negate: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
         "Anche se (even if, although) is the everyday alternative to benché, and it takes the indicative: Anche se piove, andiamo al mare. Mixing them up is the classic mistake: benché è and anche se sia are both wrong. Perché is two words in one: with the indicative it means because (Resto a casa perché sono stanco), with the congiuntivo so that (Parlo piano perché il bambino dorma). Dopo che and quando take the indicative.",
         "Prima che and senza che need two different subjects. When the subject is the same, use prima di and senza + infinitive: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta works only if someone else does the main action: Ti chiamo prima che tu parta.",
-        "English uses the plain indicative after all these words (before it starts raining, provided you bring it back), so English speakers forget the congiuntivo; learn each conjunction together with a verb, prima che cominci, a patto che tu riporti. Learners translate although, so that and before with indicative habits; although it is raining is benché piova. Learners say prima che partire for prima di partire. A good way to remember: these conjunctions talk about something not yet real, wanted or in spite of the facts."
+        "English uses the plain indicative after all these words (before it starts raining, provided you bring it back), so English speakers forget the congiuntivo: although it is raining is benché piova. Learn each conjunction together with a verb, prima che cominci, a patto che tu riporti. Another common slip is prima che partire for prima di partire. A good way to remember: these conjunctions talk about something not yet real, wanted or in spite of the facts."
       ],
       "examples": [
         {
@@ -9372,7 +9372,7 @@
           "translation": "I'm sure the weather will be nice tomorrow.",
           "focus": "farà",
           "distractors": [
-            "faccia",
+            "farei",
             "facesse",
             "fosse"
           ],
@@ -9570,7 +9570,7 @@
       "body": [
         "In the passato prossimo ne and ci go in front of the auxiliary, like the other pronouns. When ne stands for a quantity, the participle agrees with the noun it replaces: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. You will hear ne ho fatto too, but the agreement is the careful form. Ci for a place changes nothing in the participle beyond the usual agreement with essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
         "Andarsene means to leave, to go away: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. The reflexive pronoun changes to me, te, se, ce, ve before ne. In the passato prossimo it takes essere: me ne sono andata, se n'è andato senza salutare. Farcela means to manage, to make it, and keeps the la: ce la faccio, ce la fai; in the past the participle agrees with that la, ce l'ho fatta, never ce l'ho fatto.",
-        "Metterci and volerci both translate it takes, and Italians themselves keep them apart by the subject. Metterci has a person as subject and agrees with it: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci has the time or the thing needed as subject, so it is singular or plural with it: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In the past volerci takes essere and agrees: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+        "Metterci and volerci both translate it takes, and Italians themselves keep them apart by the subject. Metterci has a person (or a vehicle: il treno ci mette tre ore) as subject and agrees with it: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci has the time or the thing needed as subject, so it is singular or plural with it: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In the past volerci takes essere and agrees: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
         "English speakers translate it takes me half an hour with volerci and say mi ci vuole mezz'ora, which exists, but the everyday answer is ci metto mezz'ora; then they forget the plural, ci vuole tre ore, which Italians notice. English speakers leave out the small pronouns because English has nothing there: vado is I go, me ne vado is I'm off, faccio is I do, ce la faccio is I can manage."
       ],
       "examples": [
@@ -9912,7 +9912,7 @@
       ],
       "body": [
         "The periodo ipotetico della realtà talks about conditions that may well be true or come true. The verb after se is in the indicative. For general truths and for the near future, use the present in both parts: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. The second part can also be an imperative: Se finisci presto, chiamami. The se-clause can come first or second: Resto a casa se piove. For something in the past that may be true, use a past tense after se: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. For habits in the past, use the imperfetto in both parts: Quando ero piccolo, se pioveva restavamo a casa.",
-        "Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too; after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+        "Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too (or an imperative: Se verrai a Roma, chiamami); after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
         "The most frequent mistake of English speakers is to put a conditional or a subjunctive into a real condition (se pioverebbe, se piova). In a real condition, se is always followed by the indicative. For something that will certainly happen, Italian uses quando, not se: Quando arrivo a casa, ti scrivo (I will get home), but Se arrivo in tempo, ti chiamo (I may not). Unlikely or impossible conditions (se avessi tempo, se avessi saputo) are the next lesson."
       ],
       "examples": [
@@ -10327,7 +10327,7 @@
             "lei",
             "li"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-reported-speech-present-7",
@@ -10708,7 +10708,7 @@
         "with an object, the person takes a: Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
       ],
       "body": [
-        "Fare followed directly by an infinitive, with no preposition, means to have something done by someone else or to make someone do something: Domani faccio riparare la macchina (the mechanic will do it); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare and the infinitive form a block: nothing goes between them except a pronoun attached to fare (farmi sapere). Before an infinitive, fare often loses its final e: far vedere, far sapere. When you have something done for yourself, use the reflexive farsi, with essere in compound tenses: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+        "Fare followed directly by an infinitive, with no preposition, means to have something done by someone else or to make someone do something: Domani faccio riparare la macchina (the mechanic will do it); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare and the infinitive form a block: the objects come after the infinitive, never between the two verbs (only a short adverb can stand there: mi fa sempre ridere), and pronouns go with fare (farmi sapere). Before an infinitive, fare often loses its final e: far vedere, far sapere. When you have something done for yourself, use the reflexive farsi, with essere in compound tenses: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
         "The person who does the action is a direct object when the infinitive has no object of its own (L'ho fatto venire; Li faccio entrare), but an indirect object, with a, when there is one: Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. Object pronouns go before fare, or are attached to it in the infinitive and the imperative, never to the second verb: Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + infinitive means to let or allow, not to cause: Non mi lasciano uscire la sera; Lasciami dormire!",
         "English speakers translate I had my hair cut word for word, or say ho avuto i capelli tagliati, which is not Italian: the standard form is mi sono fatto (or fatta) tagliare i capelli. In everyday speech mi sono tagliato (or tagliata) i capelli is also very common for a visit to the hairdresser. English keeps the two apart too: have the car repaired is faccio riparare la macchina (causing), let me sleep is lasciami dormire (allowing). English speakers tend to attach the pronoun to the infinitive (faccio vederlo ✗); it goes with fare: lo faccio vedere."
       ],
@@ -10759,7 +10759,7 @@
             "fatto riso",
             "fare ridere"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-fare-causativo-5",
@@ -10824,7 +10824,7 @@
       "body": [
         "The infinitive can be the subject of a sentence, where English uses a form in -ing: Fumare fa male alla salute (smoking is bad for you); Viaggiare apre la mente. With the article it becomes a real noun: il mangiare (food, eating), il bere, il sapere (knowledge), il dovere (duty), il piacere (pleasure); some of these are fixed words in the dictionary. After prepositions, Italian always uses the infinitive: prima di uscire (before going out), senza salutare nessuno, invece di lamentarti, per imparare. For something completed before, use the past infinitive, avere or essere + participle: dopo aver mangiato, dopo essere arrivati. Avere often loses its final e: aver mangiato.",
         "The negative imperative of tu is non + infinitive: Non toccare, è caldo! Non preoccuparti! (or non ti preoccupare). For Lei and voi, non goes before the normal imperative: non tocchi, non toccate. Instructions for anyone, as on signs, in recipes and in manuals, are also given in the infinitive: Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. Many verbs are followed by an infinitive with di (decidere di, finire di, cercare di), with a (cominciare a, imparare a, riuscire a) or with no preposition (dovere, potere, volere, piacere): Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
-        "English speakers translate -ing with the gerund and say fumando fa male or prima di uscendo; after a preposition and as a subject, Italian uses the infinitive, never the gerund. They also tend to say non tocca! for don't touch!, which is the third person; for tu it is non toccare. English speakers look for one preposition like to; in Italian the verb decides: decidere di, cominciare a, volere with none. An English -ing noun (smoking) usually becomes a bare infinitive in Italian: Fumare fa male, not Il fumare fa male, which sounds bookish."
+        "English speakers translate -ing with the gerund and say fumando fa male or prima di uscendo; after a preposition and as a subject, Italian uses the infinitive, never the gerund. They also tend to say non tocca! for don't touch!, putting non before the positive imperative tocca!; for tu the negative is non toccare. English speakers look for one preposition like to; in Italian the verb decides: decidere di, cominciare a, volere with none. An English -ing noun (smoking) usually becomes a bare infinitive in Italian: Fumare fa male, not Il fumare fa male, which sounds bookish."
       ],
       "examples": [
         {

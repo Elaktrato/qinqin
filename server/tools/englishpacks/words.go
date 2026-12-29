@@ -739,17 +739,6 @@ func senseOf(o meanings, sense string) ([]enSense, []kTranslation) {
 	return ss, ts
 }
 
-// usOnly: every sense is labelled for North America and none for Britain (sidewalk, apartment's "flat" sense alone is
-// not enough: the word has others).
-func usOnly(ss []enSense) bool {
-	for _, s := range ss {
-		if !hasAny(s.tags, usTags) || hasAny(s.tags, ukTags) {
-			return false
-		}
-	}
-	return len(ss) > 0
-}
-
 // dictLine is one line of en-words' dictionary.json.
 type dictLine struct {
 	Written  string            `json:"written"`

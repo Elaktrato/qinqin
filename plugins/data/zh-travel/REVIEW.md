@@ -101,3 +101,11 @@ Larger additions both teachers listed (none applied; a new unit or note each):
 - **Luggage storage** (行李寄存), **bike sharing** (共享单车), **camera translation** (拍照翻译), **rush hour** (高峰) and
   **trains stopped** (停运), **drug allergies** (我对青霉素过敏) and Beijing's 999 ambulance, and **numbers read aloud**
   (一 as yāo, 两 versus 二) in one place.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 2 fixes applied, 7 suggestions not applied.
+Every change and suggestion is listed in [`zh/course-zh-travel.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/zh/course-zh-travel.md). Still not reviewed by a person.

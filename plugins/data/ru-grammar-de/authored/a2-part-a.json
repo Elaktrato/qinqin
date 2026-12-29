@@ -1643,14 +1643,15 @@
             ]
           },
           {
-            "id": "a2-instr-means-9",
-            "text": "Ночью я сплю, а днём работаю.",
-            "reading": "Но́чью я сплю, а днём рабо́таю.",
-            "translation": "Nachts schlafe ich, und tagsüber arbeite ich.",
-            "focus": "Ночью",
+            "id": "a2-instr-means-5",
+            "text": "Зимой здесь очень холодно.",
+            "reading": "Зимо́й здесь о́чень хо́лодно.",
+            "translation": "Im Winter ist es hier sehr kalt.",
+            "focus": "Зимой",
             "distractors": [
-              "Ночь",
-              "Ночи"
+              "Зима",
+              "Зиму",
+              "В зиме"
             ],
             "noOrder": true,
             "contrast": false,

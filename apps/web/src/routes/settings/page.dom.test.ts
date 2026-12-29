@@ -71,9 +71,11 @@ describe('the Settings list (#366)', () => {
 		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: /mei/ }).getAttribute('href')).toBe('/settings?tab=account');
 		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-			'This workspace',
-			'App',
-			'Data and server'
+			'Learning',
+			'Your app',
+			'Workspaces and content',
+			'Account',
+			'Help'
 		]);
 		expect(screen.getByRole('link', { name: /^Reading aids/ }).getAttribute('href')).toBe('/settings?tab=display');
 		expect(screen.getByRole('link', { name: /^Workspaces/ }).textContent).toContain('1');
@@ -88,9 +90,9 @@ describe('the Settings list (#366)', () => {
 	});
 
 	it('a sub-screen has its head with a back link to its parent; the list stays beside it, marking it', async () => {
-		setUrl('/settings?tab=privacy');
+		setUrl('/settings?tab=password');
 		await renderPage();
-		expect(screen.getByRole('heading', { level: 1, name: 'Privacy and blocked people' })).toBeTruthy();
+		expect(screen.getByRole('heading', { level: 1, name: 'Password' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe('/settings?tab=account');
 		const list = screen.getByRole('navigation', { name: 'Settings' });
 		expect(within(list).getByRole('heading', { level: 2, name: 'Settings' })).toBeTruthy();

@@ -1,0 +1,9 @@
+{
+	"community.lately": "Récemment",
+	"community.shared.anonymous": "anonyme",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Paquets",
+	"community.shared.mnemonics": "Moyens mnémotechniques pour vos mots",
+	"community.shared.noDecks": "Aucun paquet partagé dans cette langue pour l’instant.",
+	"community.shared.words": "{count, plural, one {# mot} many {# de mots} other {# mots}}"
+}

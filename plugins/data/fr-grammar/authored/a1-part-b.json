@@ -404,7 +404,7 @@
 							"voules",
 							"veux de"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -522,7 +522,7 @@
 				"body": [
 					"The prepositions à (to, at, in) and de (of, from) cannot stand before the articles le and les: they fuse with them. À + le becomes au, à + les becomes aux, de + le becomes du and de + les becomes des. So Je vais au cinéma (to the cinema), Elle parle aux enfants (to the children), le livre du professeur (the teacher's book), le prix des billets (the price of the tickets). The forms à le, à les, de le and de les are always wrong before a noun.",
 					"The feminine la and the elided l' never fuse: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' is used before a vowel or a mute h, whatever the gender, so the masculine hôtel and hôpital take à l' too: au hôpital is wrong. In the plural there is no difference of gender: aux enfants, aux filles, des garçons, des villes. Aux and des before a vowel are pronounced with liaison: aux‿enfants /oz‿ɑ̃fɑ̃/.",
-					"These contractions turn up constantly: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Note that des has two jobs in French: it is the contraction of de + les (le prix des billets), and it is also the plural indefinite article (j'ai des amis, I have friends). The fusion is not optional: you can never say à le in French.",
+					"These contractions turn up constantly: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Note that des has two jobs in French: it is the contraction of de + les (le prix des billets), and it is also the plural indefinite article (j'ai des amis, I have friends). The fusion is not optional: you can never say à le before a noun in French.",
 					"English speakers often forget the fusion because they think of the preposition and the article as two separate words. Check the gender and number of the noun first, then pick au, à la, à l' or aux (or du, de la, de l', des). The contrast examples show that la and l' stay apart: Il revient de la gare, Nous allons à l'hôpital."
 				],
 				"examples": [
@@ -1022,7 +1022,7 @@
 				],
 				"body": [
 					"The French demonstrative covers both this and that. Ce comes before a masculine singular noun: ce livre (this book, that book), ce garçon. Cette comes before a feminine singular noun: cette robe, cette ville. Ces comes before any plural, masculine or feminine: ces chaussures, ces gens. Ce soir means this evening or tonight, cette semaine this week and cette année this year; they need no preposition: Qu'est-ce que tu fais ce soir ?",
-					"Before a masculine noun starting with a vowel or a mute h, ce becomes cet, so that two vowels do not meet: cet homme, cet hôtel, cet ami, cet été. Cet is pronounced exactly like cette, /sɛt/, so in speech you cannot hear the gender: cet ami and cette amie sound the same. Ce homme and ce hôtel are wrong. When an adjective stands before the noun, the first sound of the adjective decides: cet autre livre, but ce grand hôtel.",
+					"Before a masculine noun starting with a vowel or a mute h, ce becomes cet, so that two vowels do not meet: cet homme, cet hôtel, cet ami, cet été. Cet is pronounced exactly like cette, /sɛt/, so before a vowel you cannot hear the gender in speech: cet ami and cette amie sound the same. Ce homme and ce hôtel are wrong. When an adjective stands before the noun, the first sound of the adjective decides: cet autre livre, but ce grand hôtel.",
 					"To stress the difference between this and that, add -ci (here) or -là (there) to the noun, with a hyphen: ce pull-ci (this jumper), ce pull-là (that jumper). In everyday speech -là is far more common and often means simply this one: Je préfère cette table-là. The -ci and -là forms are for contrast; in most sentences, ce, cet, cette, ces alone is enough.",
 					"Do not confuse the determiner ce with ce in c'est (it is) or with se (oneself): ce livre, but c'est un livre and il se lève. The contrast examples show cet before a masculine noun with a vowel or a mute h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
 				],
@@ -1115,7 +1115,7 @@
 					{
 						"id": "a1-demonstratives-6",
 						"text": "Nous dormons dans cet hôtel.",
-						"translation": "We're sleeping in this hotel.",
+						"translation": "We're staying in this hotel.",
 						"focus": "cet",
 						"distractors": [
 							"ce",
@@ -1523,7 +1523,7 @@
 				"body": [
 					"The days of the week are lundi, mardi, mercredi, jeudi, vendredi, samedi and dimanche; the months are janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre and décembre. All of them are masculine and written with a small letter, unlike in English: le lundi, en août. Août is pronounced /ut/ or /u/.",
 					"With days, the article changes the meaning. Without an article, a day means the next one or the last one: On se voit samedi ? (See you on Saturday?). With le, it means every week: Je travaille le lundi (I work on Mondays), Le dimanche, nous allons chez mes parents. English on is never translated: en samedi and au samedi are wrong. To ask the day, say Quel jour sommes-nous ? or, more casually, On est quel jour ? The answer is Nous sommes mardi or On est mardi.",
-					"Dates use le + a cardinal number + the month: le trois mai, le quatorze juillet, le vingt-cinq décembre. The only exception is the first day of the month, which takes the ordinal premier: le premier mai, written le 1er mai. Le troisième mai is wrong. A full date is le samedi 14 juillet. For a month or a year, use en: en août, en mai, en 2027 (en deux mille vingt-sept). You can also say au mois d'août. French writes no dot after the day: le 3 mai.",
+					"Dates use le + a cardinal number + the month: le trois mai, le quatorze juillet, le vingt-cinq décembre. The only exception is the first day of the month, which takes the ordinal premier: le premier mai, written le 1er mai. Le troisième mai is wrong. A full date is le samedi 14 juillet. For a month or a year, use en: en août, en mai, en 2027 (en deux mille vingt-sept). You can also say au mois d'août. In figures, the day is written without an ending such as English -rd or -th: le 3 mai.",
 					"The seasons are masculine too: le printemps, l'été, l'automne, l'hiver. Three of them start with a vowel and take en: en été, en automne, en hiver. Le printemps starts with a consonant and takes au: au printemps. The contrast examples show le lundi for a habit and le premier for the first day of the month."
 				],
 				"examples": [
@@ -2327,7 +2327,7 @@
 							"les",
 							"leur"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

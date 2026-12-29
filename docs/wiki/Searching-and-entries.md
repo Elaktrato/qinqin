@@ -2,7 +2,7 @@
 
 ## Search
 
-Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
+Results appear as you type, after a short pause (Enter searches at once); with an input method (pinyin, kana) the search waits until you have chosen the characters, and the rows shown stay until the next ones arrive. Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
 In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)). In Russian, a word in the spelling from before 1918 finds today's word when it finds nothing as typed: `хлѣбъ` finds хлеб, `міръ` мир, `разсказъ` рассказ, `безполезный` бесполезный. In Korean you can search before you can type Hangul: the Revised Romanization finds the word (`saram` finds 사람, `gongbu hada` finds 공부하다, and from two letters `sar` finds the words whose romanization it begins), and initial consonants find the words that begin with them, as in every Korean dictionary (`ㅅㄹ` finds 사랑, 사람 and 서랍; a word half typed, `사ㄹ`, finds 사랑 and 사람). The romanization is only for searching: words are never shown romanized outside the Scripts trainer. Hangul pasted as separate letters (conjoining jamo) is searched as the syllables it spells. Hanja find the Korean words written with them: `學` finds 학교, 학생 and 대학, `學校` finds 학교 and 대학교 (the words whose Hanja begin with the query first), after the Hanja's own page; the search a device makes offline does not do this.
 
@@ -27,7 +27,7 @@ Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) f
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.
 
-The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Dictionaries and packs). You can also start a search from the box on the home page.
+The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Dictionaries). You can also start a search from the box on the home page.
 
 ## Search your own texts
 
@@ -98,8 +98,8 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **The server's default dictionary order**: a server admin can set, per study language, which server dictionary
   answers first (Server admin → Packs → Default dictionary order). Everyone without an order of their own sees it;
   dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
-  Dictionaries and packs drops your own order and goes back to it.
-- **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
+  Dictionaries drops your own order and goes back to it.
+- **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries decides
   which dictionary answers first in search (a word found by a meaning in your first dictionary comes before one found
   as well in a later one; how well the meaning matches still comes first), in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
@@ -256,7 +256,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 
 ## Lookup history
 
-**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
+**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
 
 What counts as a lookup:
 

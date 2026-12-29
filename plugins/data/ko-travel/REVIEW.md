@@ -134,3 +134,11 @@ Recommended, in this order:
    (휴일지킴이약국).
 8. **Courtesy basics**: bowing, two hands, 감사합니다 vs 고맙습니다, and age-based speech. These would fit the planned
    culture course better than this one.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 1 fix applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ko/course-ko-travel.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/course-ko-travel.md). Still not reviewed by a person.

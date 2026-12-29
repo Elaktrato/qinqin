@@ -1,6 +1,8 @@
 {
 	"features.ai.switchedOff": "AI 功能已關閉",
 	"features.ai.title": "AI 功能",
+	"features.community.switchedOff": "社群已關閉",
+	"features.community.title": "社群",
 	"features.courses.switchedOff": "課程已關閉",
 	"features.courses.title": "課程",
 	"features.flashcards.switchedOff": "記憶卡片已關閉",
@@ -18,5 +20,5 @@
 	"features.stats.switchedOff": "統計已關閉",
 	"features.stats.title": "統計",
 	"features.switchedOff.loadFailed": "無法載入你的設定。請重新整理頁面重試。",
-	"features.switchedOff.text": "這是你自己關閉的。可以在「<link>設定 → 功能</link>」中重新開啟。"
+	"features.switchedOff.text": "此功能已為你關閉。可以在「<link>設定 → 功能</link>」中重新開啟。"
 }
