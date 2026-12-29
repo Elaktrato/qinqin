@@ -197,7 +197,7 @@ characters.
 - **Continue** opens the next thing to do: the next lesson of the current unit, or its unit test once every lesson is
   done.
 - Each unit shows whether it is **Done**, **Now** (the current unit), **Open** (a unit added before your position by a
-  course update) or **Locked**. The lessons of the current and open units are listed with their state.
+  course update); a locked unit says nothing, its section says **Locked** once. A unit shows its lessons and, when it has any, its words. The lessons of the current and open units are listed with their state.
 - **Take the unit test** on a unit you have not passed lets you skip ahead: passing it early unlocks everything before
   it. **Take the section exam** does the same for a whole section.
 - Words of units you skip are marked **known** (they do not become a pile of new cards). A skipped unit offers **Add

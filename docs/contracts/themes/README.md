@@ -150,7 +150,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--weight-strong` | `600` — headings, the selected tab, the primary action |
 | `--weight-bold` | `700` — section headings, the selected underline tab (v0.11.0 design §5) |
 | `--weight-heavy` | `800` — screen titles, big numbers, the active tab or row; type never goes above it (v0.11.0 design §5) |
-| `--font-size-section` | `1.0625rem` — 17px section headings: `--weight-heavy`, sentence case, `--text`, a 1px `--line` rule under them (a level-3 heading is 16px, `--weight-bold`) |
+| `--font-size-section` | `1.0625rem` — 17px section headings: `--weight-heavy`, sentence case, `--text`, a 1px `--hair` rule under them (a level-3 heading is 16px, `--weight-bold`) |
 | `--line-tight` | `1.15` — big numbers, headings |
 | `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
@@ -186,8 +186,8 @@ the same rules to its Compose components.
   or shadow marks one element as separate: the content surface (`panel`, `--radius-large`), a floating layer (menu,
   popup, sheet, dialog: `panel` + a 1px `--float-edge` outline + `--shadow-float`), the selected item (`--selected-wash`), a
   banner (`--raised`). Never a box per block.
-- **Hairlines, not blocks.** Separators are 1px `--hair` (under each row); a section heading has a 1px `--line` rule.
-- **Section headings** are `--font-size-section`, `--weight-heavy`, sentence case, in `--text`, with a 1px `--line`
+- **Hairlines, not blocks.** Separators are 1px `--hair` (under each row), a section heading's rule too (`--line`, the strong edge of fields and outline buttons, read as "selected" under a heading in dark themes).
+- **Section headings** are `--font-size-section`, `--weight-heavy`, sentence case, in `--text`, with a 1px `--hair`
   rule under them (`SectionHeading`; a level-3 heading is 16px, `--weight-bold`). All text is sentence case.
 - **Fields are boxes** (`Field`, `Select`): the `--raised` fill, a 1px edge mixed from `--readable-muted` and
   `--line`, `--radius` corners, a 2px `--accent` edge when focused; the label above in 14px, `--weight-strong`,
@@ -255,7 +255,7 @@ frame's (#356).
 | `Tooltip` | `text`, `placement?`, `describe?`, `open?`, `suppress?`, children(`tipId`) | hover and keyboard focus, hoverable, Escape hides (WCAG 1.4.13) |
 | `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`/`muted`), `type?`, `form?`, `href?`, `busy?`, `icon?`, `wide?` | 52px filled primary; 48px outlined secondary; plain = accent text link; disabled not faded |
 | `ActionPair` | `quiet?`, `danger?` (`{label, onclick?, href?, disabled?}`) | the destructive text pair at the bottom of a view |
-| `SectionHeading` | `text`, `level?`, `id?`, `focusable?`, `actions?` | the upper-case section heading with its `--line` rule |
+| `SectionHeading` | `text`, `level?`, `id?`, `focusable?`, `actions?` | the sentence-case section heading with its `--hair` rule |
 | `Section` | `title?`, `level?`, `actions?`, `headingId?`, `focusable?` | an unboxed group headed by `SectionHeading`; untitled ones a hairline apart |
 | `Row` | `label`, `sub?`, `value?`, `tone?`, `href?` (link row), `onclick?` (action row; on a link row it runs as it is followed), `current?` (a link row to the page shown: `aria-current="page"`, the label in the accent), `chevron?`, `danger?`, `disabled?`, `lead?`, `trail?`, `lang?` | link, action and info rows; `--row-min`, a `--hair` line under each |
 | `SwitchRow` | `label`, `sub?`, `bind:checked`, `disabled?`, `onchange?` | the whole row is one `switch`; 44×26 track |

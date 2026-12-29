@@ -40,7 +40,7 @@ Under the dictionary's results the search page also looks through **your own tex
 
 ## Find a character by radical or part
 
-In a Chinese or Japanese workspace, **By parts** next to the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
+In a Chinese or Japanese workspace, **Radicals and parts** under the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
 
 - **Radical**: the 214 Kangxi radicals in 17 groups by their classical stroke count. Each tile shows the radical with the shapes you meet in text (氵 for 水; 讠 in Chinese, 竜 in Japanese). Picking one lists the characters classified under it.
 - **Parts**: the parts you can see anywhere in the character, at any depth (語 has 言 口 吾 五 二). Every chosen part must be in the character. Parts that would leave nothing are greyed out; the list shows the common parts first, **Show all parts** lists the rest. Japanese has a bundled parts list (derived from KanjiVG); Chinese has radicals and strokes only, unless the server has a local components pack.
@@ -51,7 +51,7 @@ Results are grouped by total stroke count, at most 300 at first (**Show all N** 
 
 ## Find a character by drawing it
 
-In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By parts** in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke **Matching characters** lists up to ten characters, each with a short bar under it in the colour of your stage (as on the character map; no bar when you have not studied it), and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
+In a Chinese or Japanese workspace, **Draw a character** (the icon in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke **Matching characters** lists up to ten characters, each with a short bar under it in the colour of your stage (as on the character map; no bar when you have not studied it), and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
 
 - **Stroke order and direction don't matter**: the strokes are compared as a set (a stroke drawn backwards costs a little), and characters with about as many strokes as you drew rank first. Two strokes run together or a missing stroke usually still find the character among the first five.
 - **The candidates** are the characters of the stroke-order packs installed for the workspace's language (Chinese: the Hanzi Writer data, about 9,600 characters; Japanese: KanjiVG, kana included, where it is installed, else the shared Hanzi Writer data). Without a stroke pack the page says so.
