@@ -862,6 +862,44 @@ func TestBundledFrenchGrammarPacks(t *testing.T) {
 	checkSameExamples(t, "fr-grammar", "fr-grammar-de")
 }
 
+// TestBundledChineseGrammarTwins checks the committed translations of zh-grammar: zh-grammar-de (German) and
+// zh-grammar-hr (Croatian) have the same levels and lessons in the same order, none naming another as sameAs, the
+// same examples.
+func TestBundledChineseGrammarTwins(t *testing.T) {
+	read := func(id string) grammar.Data {
+		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	src := read("zh-grammar")
+	for _, id := range []string{"zh-grammar-de", "zh-grammar-hr"} {
+		twin := read(id)
+		if len(twin.Levels) != len(src.Levels) {
+			t.Fatalf("%s: %d levels, zh-grammar %d", id, len(twin.Levels), len(src.Levels))
+		}
+		for i, l := range twin.Levels {
+			if l.ID != src.Levels[i].ID {
+				t.Errorf("%s: level %d is %s, zh-grammar's %s", id, i, l.ID, src.Levels[i].ID)
+			}
+		}
+		if len(twin.Lessons) != len(src.Lessons) {
+			t.Fatalf("%s: %d lessons, zh-grammar %d", id, len(twin.Lessons), len(src.Lessons))
+		}
+		for i, l := range twin.Lessons {
+			o := src.Lessons[i]
+			if l.ID != o.ID || l.Level != o.Level {
+				t.Errorf("%s: lesson %d is %s (%s), zh-grammar's %s (%s)", id, i, l.ID, l.Level, o.ID, o.Level)
+			}
+			if len(l.SameAs) != 0 {
+				t.Errorf("%s: %s names sameAs %v", id, l.ID, l.SameAs)
+			}
+		}
+		checkSameExamples(t, "zh-grammar", id)
+	}
+}
+
 // checkSameExamples fails unless the translation twinID changes only the explanations of srcID: the examples and
 // their exercises are the same.
 func checkSameExamples(t *testing.T, srcID, twinID string) {

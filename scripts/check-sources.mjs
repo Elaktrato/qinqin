@@ -81,6 +81,8 @@ import { oflCopyright } from './fonts/faces.mjs';
 /** Packs whose content the qinqin project writes: CC BY-SA 4.0, credited "qinqin contributors, CC BY-SA 4.0". */
 export const PROJECT_PACKS = [
 	'zh-grammar',
+	'zh-grammar-de',
+	'zh-grammar-hr',
 	'ja-grammar',
 	'de-grammar-hr',
 	'de-grammar-en',

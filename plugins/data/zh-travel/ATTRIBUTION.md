@@ -19,10 +19,12 @@ explanations in English. Format: `docs/contracts/courses/README.md` (`kind: "spe
 
 ## What the pack holds
 
-`course.json` only. The words each unit lists are written forms; each server looks them up in its installed
-dictionary (CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names
+`course.json` only. The words each unit lists are written forms; each server looks them up in its installed dictionary
+(CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names
 (`hsk2-shi-de-emphasis`, `hsk2-cong-time-place`, `hsk2-direction-prepositions`, `hsk2-pivotal-sentences`,
 `hsk3-measure-words-units`, `hsk2-comparison-1`, `hsk1-modal-verbs`, `hsk2-guo-experience`, `hsk3-modal-verbs`,
 `hsk3-bei-passive`, `hsk3-potential-complement`, `hsk3-ruguo-jiu`) are those of the bundled `zh-grammar` pack. The
 source the file is generated from lives outside the repository (`gen.py` and its units); edit the generator, not the
-JSON, when it is at hand.
+JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de` and `zh-grammar-hr`, the same lessons explained in
+German and in Croatian, which a German or Croatian interface shows when it is installed. This entry was added to the
+JSON by hand; add it to the generator too.

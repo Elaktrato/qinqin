@@ -10,3 +10,5 @@ errors count as fixes; wording is a suggestion. No person has reviewed these pac
 | Pack | Rounds | Fixes per round | Logs |
 | --- | --: | --- | --- |
 | ko-grammar-hr | 5 | 40, 30, 6, 13, 0 | [ko-hr](ko-hr/) |
+| zh-grammar-de | 5 | 116, 42, 70, 20, 0 | [zh-de](zh-de/) |
+| zh-grammar-hr | 4 | 141, 513, 6, 0 | [zh-hr](zh-hr/) |

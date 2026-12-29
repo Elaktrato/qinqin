@@ -22,10 +22,12 @@ factory visits, CVs and interviews). Simplified characters, pinyin with tone mar
 
 ## What the pack holds
 
-`course.json` only. The words each unit lists are written forms; each server looks them up in its installed
-dictionary (CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names
+`course.json` only. The words each unit lists are written forms; each server looks them up in its installed dictionary
+(CC-CEDICT), so a word's meanings follow that dictionary's licence. The grammar lessons it names
 (`hsk4-zuowei-anzhao`, `hsk3-ba-place-recipient`, `hsk4-prep-jiang-you-jiao-rang`, `hsk3-fixed-formats-scope`,
 `hsk4-coordinate-clauses`, `hsk4-decimals-fractions`, `hsk4-conditional-yaoshi-fouze`, `hsk4-sequence-clauses`,
-`hsk4-frames-emphatic`, `hsk4-adversative-clauses`, `hsk4-comparison-buru`, `hsk3-time-since-action`) are those of
-the bundled `zh-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its
-units); edit the generator, not the JSON, when it is at hand.
+`hsk4-frames-emphatic`, `hsk4-adversative-clauses`, `hsk4-comparison-buru`, `hsk3-time-since-action`) are those of the
+bundled `zh-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its
+units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de` and
+`zh-grammar-hr`, the same lessons explained in German and in Croatian, which a German or Croatian interface shows when
+it is installed. This entry was added to the JSON by hand; add it to the generator too.

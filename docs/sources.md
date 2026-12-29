@@ -120,6 +120,12 @@ unverified facts marked unverified) must stay the same in both places.
   Its HSK 1 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY-SA 4.0, reviewed by agents acting as
   Chinese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+  **Chinesische Grammatik auf Deutsch** (`zh-grammar-de`) and **Kineska gramatika na hrvatskom** (`zh-grammar-hr`)
+  (type `grammar`; bundled; #766): the same lessons, Chinese examples, readings and diagrams explained in German and in
+  Croatian for their speakers (`translationOf` `zh-grammar`, `plugins/data/zh-grammar-de` and `zh-grammar-hr`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German and Croatian text **written by an AI model and reviewed in
+  five (German) and four (Croatian) rounds by agents acting as German- or Croatian-speaking teachers of Chinese, not by
+  a person**; CC BY-SA 4.0, same credit, the same use of the HSK grammar outline as a topic index only.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,
@@ -2988,8 +2994,8 @@ byte.
   the list of characters to recognise (认读字), as plain lists of words and
   characters with their levels (and the words' pinyin as lookup readings);
   neither includes the syllabus's descriptions, task and topic lists, the
-  lists of characters to write or explanatory text. The Chinese grammar pack
-  (`zh-grammar`), when installed, is listed separately under Grammar lessons
+  lists of characters to write or explanatory text. The Chinese grammar packs
+  (`zh-grammar` and its German and Croatian twins), when installed, is listed separately under Grammar lessons
   and uses the syllabus's grammar outline as a topic index, reproducing no
   syllabus text. It includes these lists with
   attribution at the project owner's decision; the legal status of including

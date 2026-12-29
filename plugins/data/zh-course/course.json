@@ -5354,5 +5354,11 @@
   "差不多": "chā bù duō",
   "差点儿": "chā diǎn r",
   "一会儿": "yī huǐ r"
+ },
+ "grammarLanguages": {
+  "zh-grammar": {
+   "de": "zh-grammar-de",
+   "hr": "zh-grammar-hr"
+  }
  }
 }

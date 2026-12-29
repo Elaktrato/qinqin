@@ -1,0 +1,2698 @@
+{
+ "level": {
+  "id": "hsk-5"
+ },
+ "rows": [
+  {
+   "row": 22,
+   "label": "多项状语 (time, adverb, manner, place, object before the verb)",
+   "lesson": {
+    "id": "hsk5-multiple-adverbials",
+    "level": "hsk-5",
+    "title": "多项状语: redoslijed više priložnih oznaka ispred glagola",
+    "summary": "Kad ispred jednog glagola stoji više priložnih oznaka, kineski ih slaže u prilično čvrstom redoslijedu: vrijeme, prilozi poput 已经/都/也, način koji opisuje vršitelja, mjesto, osoba na koju se radnja odnosi i na kraju način same radnje.",
+    "pattern": [
+     "S + vrijeme + 已经/都/也 + način (vršitelja S) + 在 mjesto + 给/跟/对 N + način (radnje V) + V",
+     "S + 也 + 都 + V"
+    ],
+    "body": [
+     "Priložna oznaka (状语) je sve što stoji ispred glagola i kaže kada, gdje, kako ili s kim. Kineska rečenica često ima nekoliko njih odjednom, i sve stoje ispred glagola, a ne iza njega. Hrvatski ima slobodan red riječi pa priložne oznake možeš razmjestiti gotovo po volji; kineski to ne dopušta. Uobičajeni je redoslijed: vrijeme (每天, 昨天), zatim prilozi opsega ili vremena poput 已经, 都, 也, 常常, zatim riječ koja opisuje stav vršitelja (很认真地, 很不高兴地), zatim mjesto (在公园里, 在会议室), zatim osoba prema kojoj je radnja usmjerena (给学生, 跟老师) i na kraju, neposredno ispred glagola, riječ koja opisuje samu radnju (慢慢地): 她每天都很认真地给学生改作业.",
+     "I dva kratka priloga imaju stalan redoslijed: 也 dolazi ispred 都 (他们也都同意了), nikad 都也. Vremenska riječ poput 每天 ili 昨天 može stajati i ispred subjekta, pa takvi primjeri dopuštaju dva redoslijeda.",
+     "U primjeru za usporedbu stoji 得: 她汉字写得非常漂亮. Izraz iza 得 je dopuna (补语), a ne priložna oznaka; stoji iza glagola i komentira rezultat. 地 označava priložnu oznaku načina ispred glagola, a 得 dopunu iza njega.",
+     "Česta je pogreška prenijeti hrvatski red riječi („čitam knjigu u knjižnici“) i staviti mjesto iza glagola: reci 我在图书馆看书, a ne 我看书在图书馆."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-multiple-adverbials-1",
+      "text": "我们已经在会议室等了你半个小时。",
+      "reading": "wǒmen yǐjīng zài huìyìshì děng le nǐ bàn ge xiǎoshí.",
+      "translation": "Već te pola sata čekamo u sobi za sastanke.",
+      "focus": "已经",
+      "distractors": [
+       "正在",
+       "的",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-multiple-adverbials-2",
+      "text": "她每天都很认真地给学生改作业。",
+      "reading": "tā měi tiān dōu hěn rènzhēn de gěi xuésheng gǎi zuòyè.",
+      "translation": "Svaki dan vrlo pažljivo ispravlja učenicima zadaće.",
+      "focus": "给",
+      "distractors": [
+       "被",
+       "从",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-multiple-adverbials-3",
+      "text": "爷爷常常在公园里慢慢地散步。",
+      "reading": "yéye chángcháng zài gōngyuán li mànmàn de sànbù.",
+      "translation": "Djed često polako šeće po parku.",
+      "focus": "在",
+      "distractors": [
+       "把",
+       "被",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-multiple-adverbials-4",
+      "text": "他们也都同意了这个办法。",
+      "reading": "tāmen yě dōu tóngyì le zhège bànfǎ.",
+      "translation": "I oni su se svi složili s ovim rješenjem.",
+      "focus": "也",
+      "distractors": [
+       "再",
+       "的",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-multiple-adverbials-5",
+      "text": "他很不高兴地离开了办公室。",
+      "reading": "tā hěn bù gāoxìng de líkāi le bàngōngshì.",
+      "translation": "Vrlo neraspoložen otišao je iz ureda.",
+      "focus": "地",
+      "distractors": [
+       "得",
+       "了",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-multiple-adverbials-6",
+      "text": "她汉字写得非常漂亮。",
+      "reading": "tā Hànzì xiě de fēicháng piàoliang.",
+      "translation": "Ona vrlo lijepo piše kineske znakove.",
+      "focus": "得",
+      "distractors": [
+       "地",
+       "了",
+       "吗"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "可能补语 (V得 / V不得)",
+   "lesson": {
+    "id": "hsk5-v-bude",
+    "level": "hsk-5",
+    "title": "V不得 / V得: nešto se ne smije ili smije učiniti",
+    "summary": "V不得 kaže da se radnja ne smije činiti jer je štetna ili neprikladna (吃不得, 急不得, 说不得); potvrdni oblik V得 kaže da je to u redu.",
+    "pattern": [
+     "V + 不得 (ne smije se / ne može se)",
+     "V + 得 (smije se; uglavnom u suprotstavljanju ili pitanjima)"
+    ],
+    "body": [
+     "Kad 不得 (bu de) stoji neposredno iza glagola, kaže da se radnja ne bi trebala ili ne smije učiniti jer bi bila štetna, opasna ili neprikladna: 这种蘑菇有毒，吃不得 (otrovna je, pa je ne smiješ jesti). 这件事急不得 znači da se s tom stvari ne smije žuriti. 这种话可说不得 upozorava da se takve riječi ne smiju izgovoriti. Ono o čemu je riječ obično se navodi na početku, kao tema, a ne iza 不得 kao objekt.",
+     "Potvrdni oblik V得 (npr. 去得, qù de) kaže da je radnja u redu. Manje je čest i javlja se uglavnom uz niječni oblik, u suprotstavljanju ili u pitanju V得V不得: 这个地方去得去不得. Na isti su način građene i neke ustaljene riječi: 舍不得 (ne moći se odvojiti od čega, biti žao dati), 怪不得 (nije ni čudo), 恨不得 (najradije bi, jedva čeka).",
+     "U primjeru za usporedbu stoji 不了: 这么多菜，我一个人吃不了. V不了 kaže da nešto ne možeš učiniti (ovdje: previše je hrane da bi je sve pojeo), a ne da ne bi smio. Usporedi 吃不了 (ne mogu sve pojesti) i 吃不得 (ne smije se jesti).",
+     "Česta je pogreška zamijeniti V不得 s 不得不 + V (morati): 这种药吃不得 znači da taj lijek ne smiješ uzimati, a 这种药不得不吃 da ga moraš uzimati jer nemaš izbora."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-v-bude-1",
+      "text": "这种蘑菇有毒，吃不得。",
+      "reading": "zhè zhǒng mógu yǒu dú, chī bu de.",
+      "translation": "Ova vrsta gljiva je otrovna, ne smije se jesti.",
+      "focus": "不得",
+      "distractors": [
+       "得很",
+       "没有",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-v-bude-2",
+      "text": "这件事急不得，要慢慢来。",
+      "reading": "zhè jiàn shì jí bu de, yào mànmàn lái.",
+      "translation": "S ovim se ne smije žuriti, treba ići polako.",
+      "focus": "不得",
+      "distractors": [
+       "没",
+       "得很",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-v-bude-3",
+      "text": "他这个人批评不得，一说就生气。",
+      "reading": "tā zhège rén pīpíng bu de, yì shuō jiù shēngqì.",
+      "translation": "Njega ne smiješ kritizirati; čim mu nešto kažeš, naljuti se.",
+      "focus": "不得",
+      "distractors": [
+       "得很",
+       "没有",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-v-bude-4",
+      "text": "这个地方去得去不得，你先问问当地人。",
+      "reading": "zhège dìfang qù de qù bu de, nǐ xiān wènwen dāngdì rén.",
+      "translation": "Najprije pitaj mještane smije li se onamo ići ili ne.",
+      "focus": "去得",
+      "distractors": [
+       "去了",
+       "去过",
+       "很去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-v-bude-5",
+      "text": "这种话可说不得！",
+      "reading": "zhè zhǒng huà kě shuō bu de!",
+      "translation": "Takve stvari stvarno ne smiješ govoriti!",
+      "focus": "不得",
+      "distractors": [
+       "得很",
+       "没有",
+       "起"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-v-bude-6",
+      "text": "这么多菜，我一个人吃不了。",
+      "reading": "zhème duō cài, wǒ yí ge rén chī bu liǎo.",
+      "translation": "Ovoliko hrane ne mogu sam pojesti.",
+      "focus": "不了",
+      "distractors": [
+       "得很",
+       "没有",
+       "很"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不得",
+     "得"
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "程度补语 (Adj / 心理动词 + 得不得了)",
+   "lesson": {
+    "id": "hsk5-de-budeliao",
+    "level": "hsk-5",
+    "title": "得不得了: silno, strašno (iza pridjeva i glagola osjećaja)",
+    "summary": "Pridjev + 得不得了 ili glagol osjećaja + 得不得了 kaže da je stanje ili osjećaj izuzetno jak: 高兴得不得了, 担心得不得了.",
+    "pattern": [
+     "pridjev + 得 + 不得了",
+     "心理动词 (glagol osjećaja) + 得 + 不得了",
+     "V + O + V + 得 + 不得了"
+    ],
+    "body": [
+     "不得了 (bùdéliǎo) iza 得 je dopuna stupnja sa značenjem „silno, strašno, užasno“. Stoji iza pridjeva (热得不得了, 紧张得不得了) ili iza glagola osjećaja kao što su 高兴, 担心, 喜欢, 想 (nedostajati, čeznuti za kim): 他担心得不得了. Kolokvijalan je i emotivan, jači od 很 ili 非常.",
+     "Kad glagol osjećaja ima objekt, glagol se ponavlja: 孩子们想妈妈想得不得了, 她喜欢这只小猫喜欢得不得了. Objekt ne može stajati između glagola i 得.",
+     "U primjeru za usporedbu stoji 极了: 这首歌好听极了. I 极了 znači „izuzetno“, ali se veže izravno uz pridjev, bez 得. Zato reci 美极了 ili 高兴得不得了, nikad 美得极了 ili 高兴不得了.",
+     "Česta je pogreška staviti 非常 iza 得: 高兴得非常 je pogrešno; 非常 dolazi ispred pridjeva (非常高兴)."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-de-budeliao-1",
+      "text": "听到这个消息，她高兴得不得了。",
+      "reading": "tīngdào zhège xiāoxi, tā gāoxìng de bùdéliǎo.",
+      "translation": "Kad je čula tu vijest, bila je presretna.",
+      "focus": "不得了",
+      "distractors": [
+       "极了",
+       "非常",
+       "不得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-de-budeliao-2",
+      "text": "这几天热得不得了，大家都不想出门。",
+      "reading": "zhè jǐ tiān rè de bùdéliǎo, dàjiā dōu bù xiǎng chūmén.",
+      "translation": "Ovih je dana strašno vruće i nitko ne želi izlaziti.",
+      "focus": "不得了",
+      "distractors": [
+       "极了",
+       "非常",
+       "太"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-budeliao-3",
+      "text": "孩子们想妈妈想得不得了。",
+      "reading": "háizimen xiǎng māma xiǎng de bùdéliǎo.",
+      "translation": "Djeci užasno nedostaje mama.",
+      "focus": "不得了",
+      "distractors": [
+       "极了",
+       "非常",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-budeliao-4",
+      "text": "他担心得不得了，一夜没睡。",
+      "reading": "tā dānxīn de bùdéliǎo, yí yè méi shuì.",
+      "translation": "Bio je silno zabrinut i cijelu noć nije spavao.",
+      "focus": "不得了",
+      "distractors": [
+       "极了",
+       "非常",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-budeliao-5",
+      "text": "她喜欢这只小猫喜欢得不得了。",
+      "reading": "tā xǐhuan zhè zhī xiǎo māo xǐhuan de bùdéliǎo.",
+      "translation": "Ona jednostavno obožava ovo mače.",
+      "focus": "不得了",
+      "distractors": [
+       "极了",
+       "非常",
+       "太"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-budeliao-6",
+      "text": "这首歌好听极了。",
+      "reading": "zhè shǒu gē hǎotīng jí le.",
+      "translation": "Ova je pjesma predivna.",
+      "focus": "极了",
+      "distractors": [
+       "不得了",
+       "非常",
+       "很"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "趋向补语 (state meanings: 下来, 下去)",
+   "lesson": {
+    "id": "hsk5-xialai-xiaqu-state",
+    "level": "hsk-5",
+    "title": "下来 i 下去 za stanja: smirivanje, očuvanje, nastavljanje",
+    "summary": "Iza glagola ili pridjeva 下来 označava prijelaz u mirnije, sporije ili nepomično stanje, ili nešto što je sačuvano od prošlosti do danas; 下去 označava nastavljanje od sada prema budućnosti.",
+    "pattern": [
+     "V / pridjev + 下来 (smiriti se, umiriti se; od prošlosti do sada)",
+     "V / pridjev + 下去 (nastaviti, i dalje)",
+     "V + 了 + 下来"
+    ],
+    "body": [
+     "下来 i 下去 ne opisuju samo kretanje prema dolje nego i stanja. 下来 kaže da nešto iz kretanja ili buke prelazi u mir, sporost ili tamu: 安静下来, 停了下来, 天色暗了下来. Kaže i da je nešto sačuvano od prošlosti do danas: 爷爷年轻时的照片都保存了下来.",
+     "下去 kaže da se radnja ili stanje nastavlja od sada nadalje: 请继续说下去, 你一定要坚持下去. Uz pridjev kaže da se neki trend nastavlja, često nepoželjan: 再这样瘦下去. Dakle, 下来 gleda od prošlosti prema sadašnjosti, a 下去 od sadašnjosti prema budućnosti. Hrvatski slična značenja često izražava glagolskim prefiksima (utihnuti, zaustaviti se, sačuvati se) ili glagolom nastaviti.",
+     "U primjeru za usporedbu stoji 起来: 大家都笑了起来. 起来 kaže da nešto počinje, o čemu govori sljedeća lekcija; smijeh koji počinje je 笑起来, a ne 笑下来.",
+     "Česta je pogreška upotrijebiti 下去 za smirivanje: soba utihne sa 安静下来, a automobil se zaustavi sa 停下来. 下去 upotrebljavaj samo za nastavljanje."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-xialai-xiaqu-state-1",
+      "text": "老师一进来，教室里马上安静下来了。",
+      "reading": "lǎoshī yí jìnlai, jiàoshì li mǎshàng ānjìng xiàlai le.",
+      "translation": "Čim je nastavnik ušao, u razredu je odmah zavladala tišina.",
+      "focus": "下来",
+      "distractors": [
+       "上去",
+       "过去",
+       "出来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-2",
+      "text": "车慢慢停了下来。",
+      "reading": "chē mànmàn tíng le xiàlai.",
+      "translation": "Automobil se polako zaustavio.",
+      "focus": "下来",
+      "distractors": [
+       "下去",
+       "起来",
+       "上来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-3",
+      "text": "爷爷年轻时的照片都保存了下来。",
+      "reading": "yéye niánqīng shí de zhàopiàn dōu bǎocún le xiàlai.",
+      "translation": "Sve djedove fotografije iz mladosti sačuvane su do danas.",
+      "focus": "下来",
+      "distractors": [
+       "下去",
+       "上去",
+       "出去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-4",
+      "text": "你说得很好，请继续说下去。",
+      "reading": "nǐ shuō de hěn hǎo, qǐng jìxù shuō xiàqu.",
+      "translation": "Dobro govoriš, molim te, nastavi.",
+      "focus": "下去",
+      "distractors": [
+       "下来",
+       "起来",
+       "过去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-5",
+      "text": "学外语很难，但是你一定要坚持下去。",
+      "reading": "xué wàiyǔ hěn nán, dànshì nǐ yídìng yào jiānchí xiàqu.",
+      "translation": "Učiti strani jezik je teško, ali svakako moraš ustrajati.",
+      "focus": "下去",
+      "distractors": [
+       "起来",
+       "出来",
+       "上去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-6",
+      "text": "再这样瘦下去，你的身体会出问题的。",
+      "reading": "zài zhèyàng shòu xiàqu, nǐ de shēntǐ huì chū wèntí de.",
+      "translation": "Budeš li i dalje ovako mršavio, zdravlje će ti stradati.",
+      "focus": "下去",
+      "distractors": [
+       "起来",
+       "上去",
+       "出来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-xialai-xiaqu-state-7",
+      "text": "听了这个笑话，大家都笑了起来。",
+      "reading": "tīng le zhège xiàohua, dàjiā dōu xiào le qǐlai.",
+      "translation": "Na tu su šalu svi prasnuli u smijeh.",
+      "focus": "起来",
+      "distractors": [
+       "下去",
+       "下来",
+       "上去"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "下来",
+     "下去"
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "趋向补语 (state meanings: 起来, 过来, 过去)",
+   "lesson": {
+    "id": "hsk5-qilai-guolai-guoqu-state",
+    "level": "hsk-5",
+    "title": "起来, 过来 i 过去 za stanja: početak, dolazak k sebi, gubitak svijesti",
+    "summary": "Iza glagola ili pridjeva 起来 označava stanje ili radnju koja počinje; 过来 označava povratak u normalno stanje (醒过来, 明白过来); 过去 označava gubitak normalnog stanja (晕过去, 睡过去).",
+    "pattern": [
+     "V / pridjev + 起来 (početak)",
+     "V + 起 + O + 来",
+     "V + 过来 (povratak u normalno stanje) / V + 过去 (izlazak iz normalnog stanja)"
+    ],
+    "body": [
+     "起来 iza glagola ili pridjeva kaže da nešto počinje i traje dalje: 天气暖和起来了, 两个人吵起来了. Ako postoji objekt, on stoji između 起 i 来: 孩子们唱起歌来了. Hrvatski početak radnje često izražava prefiksom za- (zapjevati, zaplakati). 起来 ima i značenja koja se uče kao zasebne riječi: 想起来 (sjetiti se), 看起来 (izgledati, činiti se).",
+     "过来 kaže da se netko vraća u normalno, svjesno ili ispravno stanje: 病人醒过来了, 他终于明白过来. 过去 je suprotno: netko gubi to stanje, onesvijesti se ili zaspi: 一位老人晕了过去, 他躺在沙发上就睡过去了. Dakle 醒过来, ali 晕过去; ne mogu se međusobno zamijeniti.",
+     "U primjeru za usporedbu stoji 下来: 他的话让大家冷静了下来. 下来 kaže da se stanje smiruje (prethodna lekcija), a ne da nešto počinje ili da se netko oporavlja.",
+     "Česta je pogreška staviti objekt iza 起来: reci 下起雨来, a ne 下起来雨."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-1",
+      "text": "一到周末，这条街就热闹起来了。",
+      "reading": "yí dào zhōumò, zhè tiáo jiē jiù rènao qǐlai le.",
+      "translation": "Čim dođe vikend, ova ulica oživi.",
+      "focus": "起来",
+      "distractors": [
+       "下去",
+       "过来",
+       "过去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-2",
+      "text": "两个人一见面就吵起来了。",
+      "reading": "liǎng ge rén yí jiànmiàn jiù chǎo qǐlai le.",
+      "translation": "Čim su se sreli, njih dvoje su se počeli svađati.",
+      "focus": "起来",
+      "distractors": [
+       "下去",
+       "过来",
+       "下来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-3",
+      "text": "孩子们唱起歌来了。",
+      "reading": "háizimen chàng qǐ gē lai le.",
+      "translation": "Djeca su zapjevala.",
+      "focus": "起",
+      "distractors": [
+       "过",
+       "到",
+       "去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-4",
+      "text": "病人终于醒过来了。",
+      "reading": "bìngrén zhōngyú xǐng guòlai le.",
+      "translation": "Bolesnik je napokon došao k sebi.",
+      "focus": "过来",
+      "distractors": [
+       "过去",
+       "上来",
+       "下去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-5",
+      "text": "他听了半天才明白过来。",
+      "reading": "tā tīng le bàntiān cái míngbai guòlai.",
+      "translation": "Dugo je slušao prije nego što mu je napokon sinulo.",
+      "focus": "过来",
+      "distractors": [
+       "过去",
+       "下去",
+       "出来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-6",
+      "text": "他太累了，躺在沙发上就睡过去了。",
+      "reading": "tā tài lèi le, tǎng zài shāfā shang jiù shuì guòqu le.",
+      "translation": "Bio je toliko umoran da je zaspao čim je legao na kauč.",
+      "focus": "过去",
+      "distractors": [
+       "过来",
+       "上来",
+       "出来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-7",
+      "text": "因为太热，一位老人晕了过去。",
+      "reading": "yīnwèi tài rè, yí wèi lǎorén yūn le guòqu.",
+      "translation": "Bilo je tako vruće da se jedan starac onesvijestio.",
+      "focus": "过去",
+      "distractors": [
+       "过来",
+       "下去",
+       "上来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-qilai-guolai-guoqu-state-8",
+      "text": "他的话让大家冷静了下来。",
+      "reading": "tā de huà ràng dàjiā lěngjìng le xiàlai.",
+      "translation": "Njegove su riječi sve smirile.",
+      "focus": "下来",
+      "distractors": [
+       "过去",
+       "上去",
+       "出去"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "起来",
+     "过来",
+     "过去"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "状态补语 (得 + 动词短语 / 主谓短语 / 固定短语)",
+   "lesson": {
+    "id": "hsk5-de-state-phrases",
+    "level": "hsk-5",
+    "title": "得 + izraz: toliko … da (glagolski izraz, rečenica ili ustaljeni izraz iza 得)",
+    "summary": "Iza glagola ili pridjeva 得 može uvesti cijeli glagolski izraz, rečenicu sa subjektom i predikatom ili ustaljeni izraz koji opisuje nastalo stanje: 笑得说不出话来, 讲得大家都笑了, 说得一清二楚.",
+    "pattern": [
+     "V / pridjev + 得 + glagolski izraz",
+     "V / pridjev + 得 + subjekt + predikat",
+     "V / pridjev + 得 + ustaljeni izraz (一清二楚, 要命…)"
+    ],
+    "body": [
+     "Na razini HSK 2 dio iza 得 je jednostavan pridjev (说得很好). Ovdje se širi. Može biti glagolski izraz koji pokazuje do koje je krajnosti stanje došlo: 他笑得说不出话来, 她累得连饭都不想吃了. Može biti cijela rečenica s vlastitim subjektom: 老师讲得大家都笑了 (nastavnik je pričao tako da su se svi nasmijali), 外面冷得我直发抖. Može biti i ustaljeni izraz: 说得一清二楚 (savršeno jasno), 忙得要命 (strašno zauzet).",
+     "Sva tri oblika znače „toliko … da“: prvi dio imenuje uzrok, a dio iza 得 pokazuje posljedicu ili dokle je stvar otišla. Između glagola i 得 ne može stajati ništa drugo.",
+     "U primjeru za usporedbu stoji 地: 她轻轻地关上了门. 地 označava kako se radnja vrši i stoji ispred glagola; 得 stoji iza glagola ili pridjeva i uvodi nastalo stanje.",
+     "Česta je pogreška staviti 很 ili 非常 odmah iza glagola umjesto 得: 他笑很说不出话来 je pogrešno; 得 mora ostati."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-de-state-phrases-1",
+      "text": "他笑得说不出话来。",
+      "reading": "tā xiào de shuō bu chū huà lai.",
+      "translation": "Toliko se smijao da nije mogao progovoriti.",
+      "focus": "得",
+      "distractors": [
+       "地",
+       "很",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-2",
+      "text": "她累得连饭都不想吃了。",
+      "reading": "tā lèi de lián fàn dōu bù xiǎng chī le.",
+      "translation": "Bila je toliko umorna da nije htjela ni jesti.",
+      "focus": "得",
+      "distractors": [
+       "地",
+       "很",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-3",
+      "text": "老师讲得大家都笑了。",
+      "reading": "lǎoshī jiǎng de dàjiā dōu xiào le.",
+      "translation": "Nastavnik je tako pričao da su se svi nasmijali.",
+      "focus": "得",
+      "distractors": [
+       "地",
+       "很",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-4",
+      "text": "外面冷得我直发抖。",
+      "reading": "wàimian lěng de wǒ zhí fādǒu.",
+      "translation": "Vani je toliko hladno da se neprestano tresem.",
+      "focus": "得",
+      "distractors": [
+       "地",
+       "很",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-5",
+      "text": "他把事情的经过说得一清二楚。",
+      "reading": "tā bǎ shìqing de jīngguò shuō de yì qīng èr chǔ.",
+      "translation": "Ispričao je točno kako se sve dogodilo, posve jasno.",
+      "focus": "一清二楚",
+      "distractors": [
+       "清楚地",
+       "一点儿",
+       "非常"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-6",
+      "text": "这几天他忙得要命。",
+      "reading": "zhè jǐ tiān tā máng de yàomìng.",
+      "translation": "Ovih je dana strašno zauzet.",
+      "focus": "要命",
+      "distractors": [
+       "极了",
+       "非常",
+       "太"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-de-state-phrases-7",
+      "text": "她轻轻地关上了门。",
+      "reading": "tā qīngqīng de guānshang le mén.",
+      "translation": "Tiho je zatvorila vrata.",
+      "focus": "地",
+      "distractors": [
+       "得",
+       "着",
+       "很"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "得"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "“有”字句3 (有着 / V有)",
+   "lesson": {
+    "id": "hsk5-youzhe-v-you",
+    "level": "hsk-5",
+    "title": "有着 i V有: formalno „imati“ i „nositi natpis“ (有着悠久的历史, 印有名字)",
+    "summary": "有着 + apstraktni objekt kaže, u formalnom stilu, da nešto ima ili sadrži neku osobinu, povijest ili osjećaj; V + 有 (印有, 写有, 画有) kaže da je nešto otisnuto, napisano ili nacrtano na nekoj površini.",
+    "pattern": [
+     "subjekt + 有着 + (apstraktni) objekt",
+     "mjesto + V (印 / 写 / 画 / 刻) + 有 + objekt"
+    ],
+    "body": [
+     "有着 (yǒuzhe) je formalan, pisani način da se kaže „ima“, uglavnom s apstraktnim i važnim objektima: povijest, prijateljstvo, osjećaji, snovi, razlike. 这座城市有着两千多年的历史. Objekt obično ima atribut s 的; 有着 se ne koristi za svakodnevne stvari (reci 我有一辆车, a ne 我有着一辆车) i nema niječni oblik s 没.",
+     "V + 有 kaže da je nešto pričvršćeno ili označeno na nekoj površini: 杯子上印有学校的名字, 信封上写有收信人的地址. Rečenica počinje mjestom (杯子上, 信封上). Stil je formalan, tipičan za obavijesti i opise.",
+     "U primjeru za usporedbu stoji V着: 台上坐着几位老师. V着 je svakodnevna rečenica postojanja (HSK 2–3) i ide s bilo kojim glagolom položaja ili smještanja; V有 je formalan i koristi se za natpise, otiske i slične oznake.",
+     "Česta je pogreška upotrijebiti 有着 s konkretnim, jednostavnim objektom ili samo s brojem: 他有着两个哥哥 zvuči pogrešno; reci 他有两个哥哥."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-youzhe-v-you-1",
+      "text": "这座城市有着两千多年的历史。",
+      "reading": "zhè zuò chéngshì yǒuzhe liǎng qiān duō nián de lìshǐ.",
+      "translation": "Ovaj grad ima više od dvije tisuće godina povijesti.",
+      "focus": "着",
+      "distractors": [
+       "得",
+       "地",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-youzhe-v-you-2",
+      "text": "这两个人之间有着很深的感情。",
+      "reading": "zhè liǎng ge rén zhījiān yǒuzhe hěn shēn de gǎnqíng.",
+      "translation": "Između njih dvoje postoji duboka emocionalna veza.",
+      "focus": "有",
+      "distractors": [
+       "是",
+       "在",
+       "没"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-youzhe-v-you-3",
+      "text": "每个人都有着自己的梦想。",
+      "reading": "měi ge rén dōu yǒuzhe zìjǐ de mèngxiǎng.",
+      "translation": "Svatko ima neki svoj san.",
+      "focus": "着",
+      "distractors": [
+       "得",
+       "地",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-youzhe-v-you-4",
+      "text": "杯子上印有学校的名字。",
+      "reading": "bēizi shang yìn yǒu xuéxiào de míngzi.",
+      "translation": "Na šalici je otisnuto ime škole.",
+      "focus": "有",
+      "distractors": [
+       "在",
+       "得",
+       "是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-youzhe-v-you-5",
+      "text": "信封上写有收信人的地址。",
+      "reading": "xìnfēng shang xiě yǒu shōuxìnrén de dìzhǐ.",
+      "translation": "Na omotnici je napisana adresa primatelja.",
+      "focus": "有",
+      "distractors": [
+       "在",
+       "得",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-youzhe-v-you-6",
+      "text": "台上坐着几位老师。",
+      "reading": "tái shang zuò zhe jǐ wèi lǎoshī.",
+      "translation": "Na pozornici sjedi nekoliko nastavnika.",
+      "focus": "着",
+      "distractors": [
+       "得",
+       "地",
+       "吗"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "有"
+    ]
+   }
+  },
+  {
+   "row": 28,
+   "label": "“把”字句3 (把 + O + 一 + V / 把 + O1 + V + O2)",
+   "lesson": {
+    "id": "hsk5-ba-yi-v-double",
+    "level": "hsk-5",
+    "title": "把 + O + 一 + V (brza kretnja) i 把 + O1 + V + O2",
+    "summary": "把 + O + 一 + V opisuje brzu, naglu kretnju nakon koje obično slijedi ono što se zatim dogodi; 把 + O1 + V + O2 omogućuje glagolu da zadrži i drugi objekt, npr. osobu kojoj se nešto kaže ili dio koji se uklanja.",
+    "pattern": [
+     "S + 把 + O + 一 + V，(就) + posljedica",
+     "S + 把 + O1 + V (了) + O2"
+    ],
+    "body": [
+     "U 把 + O + 一 + V riječ 一 pretvara glagol u kratku, naglu radnju, često kretnju: 他把门一关 (naglo je zatvorio vrata, i gotovo), 妈妈把眼睛一瞪, 他把手一挥. Glagol stoji sam, bez dodataka i bez 了, a rečenica gotovo uvijek nastavlja s onim što je uslijedilo: 他把手一挥，大家就安静了. Na hrvatski se takva radnja obično prevodi svršenim glagolom trenutne radnje (mahnuti, sijevnuti očima).",
+     "U 把 + O1 + V + O2 glagol i dalje ima objekt iza sebe. O2 može biti osoba koja nešto prima (把这件事告诉了经理, 把这个好消息告诉大家) ili dio ili rezultat na koji radnja djeluje (把橘子剥了皮, oguljila je mandarinu, doslovno „mandarini je skinula koru“). O1 je ono s čime se postupa; O2 dopunjuje glagol.",
+     "U primjeru za usporedbu stoji 在: 请把车停在门口. To je osnovna rečenica s 把 u kojoj iza glagola stoji mjesto (HSK 3): objekt završava na nekom mjestu; 在 nije drugi objekt.",
+     "Česta je pogreška dodati 了 obliku brze kretnje: 他把门一关了 je pogrešno; 一 već označava radnju kao trenutnu."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-ba-yi-v-double-1",
+      "text": "他把门一关，就躺到了床上。",
+      "reading": "tā bǎ mén yì guān, jiù tǎng dào le chuáng shang.",
+      "translation": "Zatvorio je vrata i legao u krevet.",
+      "focus": "一",
+      "distractors": [
+       "了",
+       "着",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-2",
+      "text": "妈妈把眼睛一瞪，孩子马上不说话了。",
+      "reading": "māma bǎ yǎnjing yí dèng, háizi mǎshàng bù shuōhuà le.",
+      "translation": "Mama ga je samo oštro pogledala i dijete je odmah ušutjelo.",
+      "focus": "一",
+      "distractors": [
+       "了",
+       "着",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-3",
+      "text": "他把手一挥，大家就安静了。",
+      "reading": "tā bǎ shǒu yì huī, dàjiā jiù ānjìng le.",
+      "translation": "Mahnuo je rukom i svi su utihnuli.",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "给",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-4",
+      "text": "我已经把这件事告诉了经理。",
+      "reading": "wǒ yǐjīng bǎ zhè jiàn shì gàosu le jīnglǐ.",
+      "translation": "Već sam o tome obavijestio direktora.",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "给",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-5",
+      "text": "你把这个好消息告诉大家吧。",
+      "reading": "nǐ bǎ zhège hǎo xiāoxi gàosu dàjiā ba.",
+      "translation": "Hajde, reci svima tu dobru vijest.",
+      "focus": "告诉",
+      "distractors": [
+       "说",
+       "讲",
+       "听"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-6",
+      "text": "妈妈把橘子剥了皮，递给我。",
+      "reading": "māma bǎ júzi bāo le pí, dì gěi wǒ.",
+      "translation": "Mama je oguljila mandarinu i pružila mi je.",
+      "focus": "了",
+      "distractors": [
+       "得",
+       "地",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ba-yi-v-double-7",
+      "text": "请把车停在门口。",
+      "reading": "qǐng bǎ chē tíng zài ménkǒu.",
+      "translation": "Molim te, parkiraj auto pred ulazom.",
+      "focus": "在",
+      "distractors": [
+       "一",
+       "着",
+       "从"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "把",
+     "一"
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "连动句3 (cause, contrast and condition between two verbs)",
+   "lesson": {
+    "id": "hsk5-serial-verb-relations",
+    "level": "hsk-5",
+    "title": "Glagolski nizovi s uzrokom, suprotnošću ili uvjetom: 生病没来, 有钱不花, 有问题问我",
+    "summary": "Dva glagolska izraza mogu stajati jedan iza drugoga bez veznika i ipak izražavati uzrok (生病没来), suprotnost (有车不开) ili uvjet (有问题可以问我); odnos se razumije iz konteksta.",
+    "pattern": [
+     "V1 (uzrok) + V2 (posljedica): 生病没来上课",
+     "有 + N + 不 + V (suprotnost): 有车不开",
+     "有 + N + V2 (uvjet): 有问题问我"
+    ],
+    "body": [
+     "Na razini HSK 2 dva glagola u nizu izražavaju svrhu ili sredstvo (坐地铁去机场). Ovdje ista struktura nosi i druge odnose. Uzrok: 他有事没来开会 (imao je posla pa nije došao). Suprotnost: 她有车不开 (ima auto, ali ga ne vozi), 他借了钱不还 (posudio je novac i ne vraća ga). Uvjet: 你有问题可以随时问我 (ako imaš pitanja, pitaj me), 有空来我家玩儿吧.",
+     "Ne trebaju ni 因为, ni 但是, ni 如果; odnos pokazuju redoslijed događaja i značenje glagola. U hrvatskom bi tu redovito stajao veznik (jer, ali, ako), a kineski ga izostavlja. Prvi glagolski izraz dolazi prvi vremenski ili logički, pa dva dijela ne mogu zamijeniti mjesta.",
+     "U primjeru za usporedbu stoji osnovni glagolski niz: 他坐地铁去机场. Prvi je glagol sredstvo, a drugi svrha; nema ni uzroka, ni suprotnosti, ni uvjeta.",
+     "Česta je pogreška obrnuti redoslijed: 他没来开会有事 je pogrešno."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-serial-verb-relations-1",
+      "text": "你有问题可以随时问我。",
+      "reading": "nǐ yǒu wèntí kěyǐ suíshí wèn wǒ.",
+      "translation": "Ako imaš pitanja, možeš me pitati bilo kada.",
+      "focus": "有",
+      "distractors": [
+       "是",
+       "在",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-serial-verb-relations-2",
+      "text": "她有车不开，每天骑自行车上班。",
+      "reading": "tā yǒu chē bù kāi, měi tiān qí zìxíngchē shàngbān.",
+      "translation": "Ima auto, ali ga ne vozi; svaki dan na posao ide biciklom.",
+      "focus": "不",
+      "distractors": [
+       "别",
+       "很",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-serial-verb-relations-3",
+      "text": "他有事没来开会。",
+      "reading": "tā yǒu shì méi lái kāihuì.",
+      "translation": "Imao je posla pa nije došao na sastanak.",
+      "focus": "没",
+      "distractors": [
+       "别",
+       "很",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-serial-verb-relations-4",
+      "text": "有空来我家玩儿吧。",
+      "reading": "yǒu kòng lái wǒ jiā wánr ba.",
+      "translation": "Kad nađeš vremena, svrati k meni.",
+      "focus": "来",
+      "distractors": [
+       "从",
+       "把",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-serial-verb-relations-5",
+      "text": "他借了钱不还。",
+      "reading": "tā jiè le qián bù huán.",
+      "translation": "Posudio je novac i ne vraća ga.",
+      "focus": "了",
+      "distractors": [
+       "得",
+       "很",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-serial-verb-relations-6",
+      "text": "他坐地铁去机场。",
+      "reading": "tā zuò dìtiě qù jīchǎng.",
+      "translation": "Do zračne luke ide metroom.",
+      "focus": "坐",
+      "distractors": [
+       "骑",
+       "走",
+       "在"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "比较句4 (A + Adj + B + 数量补语)",
+   "lesson": {
+    "id": "hsk5-compare-adj-b-amount",
+    "level": "hsk-5",
+    "title": "A + pridjev + B + količina: usporedba bez 比 (他大我三岁)",
+    "summary": "S kratkim pridjevom poput 大, 小, 高, 早 ili 晚 kineski može usporediti bez 比 tako da B stavi odmah iza pridjeva, a točnu razliku na kraj: 哥哥大我三岁.",
+    "pattern": [
+     "A + pridjev + B + broj + klasifikator",
+     "A + 早 / 晚 + B + količina + V"
+    ],
+    "body": [
+     "Uobičajena usporedba je A 比 B + pridjev + količina: 哥哥比我大三岁. Kraći obrazac izostavlja 比 i stavlja B odmah iza pridjeva: 哥哥大我三岁 (brat je tri godine stariji od mene), 我高他五厘米, 弟弟小我两岁. Uz 早 i 晚 može slijediti glagolski izraz: 他早我一年进公司, 妹妹晚我两年上大学.",
+     "Obrazac funkcionira samo s nekoliko jednosložnih pridjeva za dob, veličinu, visinu ili vrijeme (大, 小, 高, 矮, 早, 晚), a količina na kraju je obavezna: 他大我 sam po sebi nije rečenica. B je obično osoba ili zamjenica.",
+     "U primjeru za usporedbu stoji 比: 这个房间比那个大十平方米. S 比 B stoji ispred pridjeva; u kraćem obrascu B stoji iza njega. Ne koristi oba odjednom.",
+     "Česta je pogreška miješati dva obrasca: 他比大我三岁 je pogrešno; reci 他比我大三岁 ili 他大我三岁."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-compare-adj-b-amount-1",
+      "text": "哥哥大我三岁。",
+      "reading": "gēge dà wǒ sān suì.",
+      "translation": "Stariji brat tri je godine stariji od mene.",
+      "focus": "大",
+      "distractors": [
+       "比",
+       "很",
+       "高"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compare-adj-b-amount-2",
+      "text": "我高他五厘米。",
+      "reading": "wǒ gāo tā wǔ límǐ.",
+      "translation": "Pet centimetara sam viši od njega.",
+      "focus": "高",
+      "distractors": [
+       "比",
+       "很",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compare-adj-b-amount-3",
+      "text": "他早我一年进公司。",
+      "reading": "tā zǎo wǒ yì nián jìn gōngsī.",
+      "translation": "U tvrtku je došao godinu dana prije mene.",
+      "focus": "早",
+      "distractors": [
+       "比",
+       "很",
+       "最"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compare-adj-b-amount-4",
+      "text": "妹妹晚我两年上大学。",
+      "reading": "mèimei wǎn wǒ liǎng nián shàng dàxué.",
+      "translation": "Mlađa sestra upisala je fakultet dvije godine poslije mene.",
+      "focus": "两年",
+      "distractors": [
+       "两次",
+       "两个",
+       "很多"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compare-adj-b-amount-5",
+      "text": "弟弟小我两岁。",
+      "reading": "dìdi xiǎo wǒ liǎng suì.",
+      "translation": "Mlađi brat dvije je godine mlađi od mene.",
+      "focus": "小",
+      "distractors": [
+       "比",
+       "很",
+       "矮"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compare-adj-b-amount-6",
+      "text": "这个房间比那个大十平方米。",
+      "reading": "zhège fángjiān bǐ nàge dà shí píngfāngmǐ.",
+      "translation": "Ova je soba deset kvadratnih metara veća od one.",
+      "focus": "比",
+      "distractors": [
+       "跟",
+       "很",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "被动句3 (被 / 叫 / 让 + N + 给 + V)",
+   "lesson": {
+    "id": "hsk5-passive-gei",
+    "level": "hsk-5",
+    "title": "被 / 叫 / 让 + vršitelj + 给 + V: pasivne rečenice s 给",
+    "summary": "U kolokvijalnoj pasivnoj rečenici 给 može stajati neposredno ispred glagola, iza 被, 叫 ili 让 i vršitelja radnje: 我的自行车让人给偷了; time se ističe što se dogodilo subjektu.",
+    "pattern": [
+     "subjekt + 被 / 叫 / 让 + vršitelj + 给 + V + 了 / dopuna"
+    ],
+    "body": [
+     "Pasivne rečenice u govoru često dodaju 给 neposredno ispred glagola: 我的自行车让人给偷了, 那个杯子叫弟弟给打碎了, 衣服让雨给淋湿了. Značenje je isto kao bez 给, ali 给 zvuči kolokvijalnije i ističe učinak na subjekt, obično nešto neželjeno. Iza glagola i dalje mora nešto stajati, npr. 了 ili dopuna (打碎了, 拿走了).",
+     "被 se može upotrijebiti s vršiteljem ili bez njega, ali 叫 i 让 ga uvijek trebaju: 杯子让弟弟给打碎了 je u redu, 杯子让给打碎了 nije. Kad ne znaš tko je to učinio, upotrijebi 人: 让人给偷了.",
+     "U primjeru za usporedbu stoji 把: 他的话把妈妈给气哭了. 给 može stajati ispred glagola i u rečenici s 把. Tamo je subjekt uzrok ili vršitelj, a objekt iza 把 je pogođen radnjom, dakle obrnuto nego u pasivu.",
+     "Česta je pogreška izostaviti vršitelja iza 叫 ili 让 ili završiti golim glagolom: 自行车被人给偷 je nedovršeno; dodaj 了."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-passive-gei-1",
+      "text": "我的自行车让人给偷了。",
+      "reading": "wǒ de zìxíngchē ràng rén gěi tōu le.",
+      "translation": "Ukrali su mi bicikl.",
+      "focus": "给",
+      "distractors": [
+       "把",
+       "对",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-passive-gei-2",
+      "text": "那个杯子叫弟弟给打碎了。",
+      "reading": "nàge bēizi jiào dìdi gěi dǎsuì le.",
+      "translation": "Tu je šalicu razbio moj mlađi brat.",
+      "focus": "叫",
+      "distractors": [
+       "把",
+       "对",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-passive-gei-3",
+      "text": "这件事被他给说出去了。",
+      "reading": "zhè jiàn shì bèi tā gěi shuō chūqu le.",
+      "translation": "On je to izbrbljao drugima.",
+      "focus": "被",
+      "distractors": [
+       "把",
+       "对",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-passive-gei-4",
+      "text": "衣服让雨给淋湿了。",
+      "reading": "yīfu ràng yǔ gěi lín shī le.",
+      "translation": "Odjeća mi je skroz pokisla na kiši.",
+      "focus": "让",
+      "distractors": [
+       "把",
+       "对",
+       "向"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-passive-gei-5",
+      "text": "那本书被谁给拿走了？",
+      "reading": "nà běn shū bèi shéi gěi ná zǒu le?",
+      "translation": "Tko je odnio onu knjigu?",
+      "focus": "给",
+      "distractors": [
+       "把",
+       "在",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-passive-gei-6",
+      "text": "他的话把妈妈给气哭了。",
+      "reading": "tā de huà bǎ māma gěi qì kū le.",
+      "translation": "Mama se zbog njegovih riječi toliko uzrujala da je zaplakala.",
+      "focus": "把",
+      "distractors": [
+       "被",
+       "在",
+       "从"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "被",
+     "叫",
+     "让",
+     "给"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "承接复句 (……，便……)",
+   "lesson": {
+    "id": "hsk5-bian-sequence",
+    "level": "hsk-5",
+    "title": "……，便……: i onda, odmah (formalni 就)",
+    "summary": "便 u drugoj surečenici kaže da sljedeća radnja slijedi odmah ili prirodno nakon prve; to je knjiškija, formalnija inačica riječi 就.",
+    "pattern": [
+     "surečenica 1，(S) + 便 + V",
+     "一 + V1，便 + V2",
+     "只要……，便……"
+    ],
+    "body": [
+     "便 (biàn) je prilog koji stoji ispred glagola drugog dijela i kaže da jedna stvar izravno slijedi drugu: 他放下行李，便出去找朋友了, 她说完这句话，便离开了会场. Upotrebljava se kao 就, ali zvuči knjiškije; često se javlja u pripovijetkama i izvještajima. Kao i 就, može zatvoriti okvir 一…… (一到冬天，这里便很少有人来) ili uvjet sa 只要 (只要你多练习，便能说得流利).",
+     "便 je prilog pa stoji iza subjekta druge surečenice, nikad ispred njega: 看完信，她便明白了一切, a ne 便她明白了.",
+     "U primjeru za usporedbu stoji 然后: 我们先吃饭，然后去看电影. 然后 je veznik za sljedeći korak u planu, često nakon 先, i može stajati ispred subjekta; 便 ističe da druga radnja slijedi odmah.",
+     "Česta je pogreška spojiti 便 sa 只有: 只有……才 je ustaljen par, pa je 只有你多练习，便能…… pogrešno; uz 便 koristi 只要."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-bian-sequence-1",
+      "text": "他放下行李，便出去找朋友了。",
+      "reading": "tā fàngxià xíngli, biàn chūqu zhǎo péngyou le.",
+      "translation": "Spustio je prtljagu i odmah otišao potražiti prijatelje.",
+      "focus": "便",
+      "distractors": [
+       "再",
+       "很",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-sequence-2",
+      "text": "她说完这句话，便离开了会场。",
+      "reading": "tā shuō wán zhè jù huà, biàn líkāi le huìchǎng.",
+      "translation": "Rekavši to, napustila je dvoranu.",
+      "focus": "便",
+      "distractors": [
+       "再",
+       "很",
+       "没"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-bian-sequence-3",
+      "text": "一到冬天，这里便很少有人来。",
+      "reading": "yí dào dōngtiān, zhèlǐ biàn hěn shǎo yǒu rén lái.",
+      "translation": "Čim dođe zima, ovamo gotovo nitko ne dolazi.",
+      "focus": "便",
+      "distractors": [
+       "再",
+       "把",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-sequence-4",
+      "text": "只要你多练习，便能说得流利。",
+      "reading": "zhǐyào nǐ duō liànxí, biàn néng shuō de liúlì.",
+      "translation": "Dovoljno je da puno vježbaš i govorit ćeš tečno.",
+      "focus": "便",
+      "distractors": [
+       "才",
+       "很",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-sequence-5",
+      "text": "看完信，她便明白了一切。",
+      "reading": "kàn wán xìn, tā biàn míngbai le yíqiè.",
+      "translation": "Pročitavši pismo, sve je shvatila.",
+      "focus": "便",
+      "distractors": [
+       "再",
+       "吗",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-bian-sequence-6",
+      "text": "我们先吃饭，然后去看电影。",
+      "reading": "wǒmen xiān chīfàn, ránhòu qù kàn diànyǐng.",
+      "translation": "Prvo ćemo jesti, a onda idemo u kino.",
+      "focus": "然后",
+      "distractors": [
+       "但是",
+       "因为",
+       "所以"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "便"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "选择复句 (或是……，或是……)",
+   "lesson": {
+    "id": "hsk5-huoshi",
+    "level": "hsk-5",
+    "title": "或是……，或是……: ili … ili … (u izjavnim rečenicama)",
+    "summary": "或是……，或是…… nabraja dvije moguće radnje ili mogućnosti u izjavnoj rečenici, kao nešto formalniji oblik od 或者……，或者……; u pitanjima se umjesto toga koristi 还是.",
+    "pattern": [
+     "S + 或是 + V1，或是 + V2",
+     "A + 或是 + B"
+    ],
+    "body": [
+     "或是 (huòshì) znači „ili“, kao 或者, s malo formalnijim prizvukom. Ponovljen na početku dviju surečenica kaže da se događa jedno ili drugo, kao hrvatsko „ili … ili …“: 周末我或是在家看书，或是去公园散步. Može i samo jednom spojiti dva izraza: 你可以发邮件或是打电话告诉我. Dvije su mogućnosti ravnopravne, pa obično mogu zamijeniti mjesta.",
+     "或是 pripada izjavnim rečenicama. U pitanju kojim tražiš od sugovornika da izabere koristi se 还是: 你到底去还是不去? To je primjer za usporedbu: 还是 pita, 或是 navodi mogućnosti. Hrvatski u oba slučaja kaže „ili“, a kineski ih razlikuje.",
+     "Dva dijela 或是……，或是…… trebaju biti usporedna, s istom vrstom izraza iza svakog 或是 (dva glagolska izraza ili dvije osobe: 或是你去办，或是我去办).",
+     "Česta je pogreška upotrijebiti 或是 u pitanju s izborom: 你喝茶或是喝咖啡? je pogrešno kad pitaš nekoga da izabere; reci 你喝茶还是喝咖啡?"
+    ],
+    "examples": [
+     {
+      "id": "hsk5-huoshi-1",
+      "text": "周末我或是在家看书，或是去公园散步。",
+      "reading": "zhōumò wǒ huòshì zài jiā kàn shū, huòshì qù gōngyuán sànbù.",
+      "translation": "Vikendom ili čitam kod kuće ili idem u šetnju parkom.",
+      "focus": "或是去",
+      "distractors": [
+       "还是去",
+       "但是去",
+       "所以去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-huoshi-2",
+      "text": "遇到不懂的词，可以问老师或是查词典。",
+      "reading": "yùdào bù dǒng de cí, kěyǐ wèn lǎoshī huòshì chá cídiǎn.",
+      "translation": "Kad naiđeš na riječ koju ne znaš, možeš pitati nastavnika ili je potražiti u rječniku.",
+      "focus": "或是",
+      "distractors": [
+       "还是",
+       "但是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-huoshi-3",
+      "text": "你可以发邮件或是打电话告诉我。",
+      "reading": "nǐ kěyǐ fā yóujiàn huòshì dǎ diànhuà gàosu wǒ.",
+      "translation": "Možeš mi javiti e-poštom ili telefonom.",
+      "focus": "或是",
+      "distractors": [
+       "还是",
+       "但是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-huoshi-4",
+      "text": "这件事或是你去办，或是我去办。",
+      "reading": "zhè jiàn shì huòshì nǐ qù bàn, huòshì wǒ qù bàn.",
+      "translation": "Ili ćeš ovo srediti ti, ili ću ja.",
+      "focus": "或是我",
+      "distractors": [
+       "还是我",
+       "但是我",
+       "而且我"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-huoshi-5",
+      "text": "你到底去还是不去？",
+      "reading": "nǐ dàodǐ qù háishi bú qù?",
+      "translation": "Pa ideš li ili ne?",
+      "focus": "还是",
+      "distractors": [
+       "或是",
+       "但是",
+       "而且"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "或是"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "假设复句: 一旦……就……, 假如……（就）……",
+   "lesson": {
+    "id": "hsk5-yidan-jiaru",
+    "level": "hsk-5",
+    "title": "一旦……就…… (jednom kad …) i 假如……（就）…… (ako, pretpostavimo da)",
+    "summary": "一旦……就…… kaže da, kad se nešto jednom dogodi, slijedi posljedica; 假如…… postavlja pretpostavku, stvarnu ili zamišljenu, sa 就 ili pitanjem u drugoj surečenici.",
+    "pattern": [
+     "一旦 + događaj，(S) + 就 + posljedica",
+     "假如 + pretpostavka，(S) + (就) + posljedica"
+    ],
+    "body": [
+     "一旦 (yídàn) znači „jednom kad, ako ikad“: uvodi događaj koji se može, ali ne mora dogoditi, i ističe da, kad se dogodi, posljedica slijedi i teško ju je poništiti: 一旦做了决定，他就不会改变, 机会一旦错过，就不会再来了. Druga surečenica obično ima 就.",
+     "假如 (jiǎrú) znači „ako, pretpostavimo da“, nešto formalniji 如果. Može uvesti stvarnu mogućnost (假如明天下雨，运动会就改到下周) ili zamišljenu (假如你能回到过去，你最想做什么?). Hrvatski te dvije vrste razlikuje glagolskim oblikom (ako sutra bude padala kiša / kad bi se mogao vratiti), a kineski 假如 pokriva obje. 就 je čest, ali se može izostaviti, osobito kad je druga surečenica pitanje ili sadrži 会 ili 不可能 (假如没有你的帮助，我不可能这么快完成).",
+     "U primjeru za usporedbu stoji 只要: 只要你有时间，就来参加吧. 只要 izriče dovoljan uvjet („samo da“, „dovoljno je da“), a ne pretpostavku ili rizik. Kao i 一旦 i 假如, ide sa 就; 只有 ide sa 才, pa je 只有……就 pogrešno.",
+     "Česta je pogreška upotrijebiti 一旦 za nešto što se već dogodilo: za činjenicu iz prošlosti reci 因为他做了决定, a ne 一旦他做了决定."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-yidan-jiaru-1",
+      "text": "一旦做了决定，他就不会改变。",
+      "reading": "yídàn zuò le juédìng, tā jiù bú huì gǎibiàn.",
+      "translation": "Kad jednom donese odluku, više je ne mijenja.",
+      "focus": "一旦",
+      "distractors": [
+       "只有",
+       "虽然",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yidan-jiaru-2",
+      "text": "这种病一旦发现，就要马上治疗。",
+      "reading": "zhè zhǒng bìng yídàn fāxiàn, jiù yào mǎshàng zhìliáo.",
+      "translation": "Kad se ta bolest jednom otkrije, treba je odmah liječiti.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yidan-jiaru-3",
+      "text": "机会一旦错过，就不会再来了。",
+      "reading": "jīhuì yídàn cuòguò, jiù bú huì zài lái le.",
+      "translation": "Kad jednom propustiš priliku, ona se više ne vraća.",
+      "focus": "一旦",
+      "distractors": [
+       "虽然",
+       "只有",
+       "不管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yidan-jiaru-4",
+      "text": "假如明天下雨，运动会就改到下周。",
+      "reading": "jiǎrú míngtiān xià yǔ, yùndònghuì jiù gǎi dào xià zhōu.",
+      "translation": "Ako sutra bude padala kiša, sportski dan bit će premješten na sljedeći tjedan.",
+      "focus": "假如",
+      "distractors": [
+       "虽然",
+       "不管",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yidan-jiaru-5",
+      "text": "假如你能回到过去，你最想做什么？",
+      "reading": "jiǎrú nǐ néng huí dào guòqù, nǐ zuì xiǎng zuò shénme?",
+      "translation": "Kad bi se mogao vratiti u prošlost, što bi najviše želio učiniti?",
+      "focus": "假如",
+      "distractors": [
+       "既然",
+       "虽然",
+       "只要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yidan-jiaru-6",
+      "text": "假如没有你的帮助，我不可能这么快完成。",
+      "reading": "jiǎrú méiyǒu nǐ de bāngzhù, wǒ bù kěnéng zhème kuài wánchéng.",
+      "translation": "Da nije bilo tvoje pomoći, nikad ne bih ovo tako brzo završio.",
+      "focus": "没有",
+      "distractors": [
+       "不",
+       "别",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yidan-jiaru-7",
+      "text": "只要你有时间，就来参加吧。",
+      "reading": "zhǐyào nǐ yǒu shíjiān, jiù lái cānjiā ba.",
+      "translation": "Ako budeš imao vremena, svakako dođi.",
+      "focus": "只要",
+      "distractors": [
+       "只有",
+       "虽然",
+       "不但"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "一旦",
+     "就",
+     "假如"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "假设复句: 万一……（就）……, ……，要不然 / 不然……",
+   "lesson": {
+    "id": "hsk5-wanyi-buran",
+    "level": "hsk-5",
+    "title": "万一 (za slučaj da) i 要不然 / 不然 (inače)",
+    "summary": "万一…… uvodi malo vjerojatnu, obično neželjenu mogućnost („ako slučajno …“, „za slučaj da …“); ……，要不然/不然…… kaže što će se ili što bi se inače dogodilo.",
+    "pattern": [
+     "万一 + malo vjerojatan događaj，(S) + (就) + V",
+     "surečenica，要不然 / 不然 + (S) + (就) + posljedica"
+    ],
+    "body": [
+     "万一 (wànyī, doslovno „jedan od deset tisuća“) uvodi mogućnost koja je malo vjerojatna i obično neželjena: 万一下雨，我们就在家看电影. Čest je u savjetima i u pitanjima što učiniti: 多带点儿钱吧，万一不够怎么办? Druga surečenica često ima 就.",
+     "要不然 i njegov kraći oblik 不然 znače „inače, u protivnom“. Prva surečenica kaže što treba učiniti ili što se dogodilo; druga, iza 要不然 ili 不然, kaže posljedicu kad to ne bi bilo tako: 快走吧，要不然就赶不上火车了, 你最好穿件外套，不然会感冒的. Nakon činjenice iz prošlosti znači „inače bi …“: 幸亏你提醒我，要不然我就忘了.",
+     "U primjeru za usporedbu stoji 既然: 既然你已经决定了，就去做吧. 既然 („kad već“) polazi od činjenice koju oba sugovornika prihvaćaju, a 万一 zamišlja nešto što se nije dogodilo i vjerojatno neće.",
+     "Česta je pogreška upotrijebiti 然后 u značenju „inače“: 快走吧，然后就赶不上火车了 kaže suprotno od onoga što misliš."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-wanyi-buran-1",
+      "text": "万一下雨，我们就在家看电影。",
+      "reading": "wànyī xià yǔ, wǒmen jiù zài jiā kàn diànyǐng.",
+      "translation": "Ako slučajno bude padala kiša, ostat ćemo kod kuće i gledati film.",
+      "focus": "万一",
+      "distractors": [
+       "虽然",
+       "只有",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-2",
+      "text": "多带点儿钱吧，万一不够怎么办？",
+      "reading": "duō dài diǎnr qián ba, wànyī bú gòu zěnme bàn?",
+      "translation": "Uzmi malo više novca; što ako ne bude dovoljno?",
+      "focus": "万一",
+      "distractors": [
+       "虽然",
+       "所以",
+       "除了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-3",
+      "text": "万一有什么问题，你就给我打电话。",
+      "reading": "wànyī yǒu shénme wèntí, nǐ jiù gěi wǒ dǎ diànhuà.",
+      "translation": "Ako slučajno bude kakvih problema, nazovi me.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-4",
+      "text": "快走吧，要不然就赶不上火车了。",
+      "reading": "kuài zǒu ba, yàobùrán jiù gǎn bu shàng huǒchē le.",
+      "translation": "Požurimo, inače ćemo propustiti vlak.",
+      "focus": "要不然",
+      "distractors": [
+       "然后",
+       "所以",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-5",
+      "text": "你最好穿件外套，不然会感冒的。",
+      "reading": "nǐ zuìhǎo chuān jiàn wàitào, bùrán huì gǎnmào de.",
+      "translation": "Bolje obuci kaput, inače ćeš se prehladiti.",
+      "focus": "不然",
+      "distractors": [
+       "当然",
+       "然后",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-6",
+      "text": "幸亏你提醒我，要不然我就忘了。",
+      "reading": "xìngkuī nǐ tíxǐng wǒ, yàobùrán wǒ jiù wàng le.",
+      "translation": "Srećom si me podsjetio, inače bih zaboravio.",
+      "focus": "要不然",
+      "distractors": [
+       "然后",
+       "所以",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wanyi-buran-7",
+      "text": "既然你已经决定了，就去做吧。",
+      "reading": "jìrán nǐ yǐjīng juédìng le, jiù qù zuò ba.",
+      "translation": "Kad si se već odlučio, samo naprijed.",
+      "focus": "既然",
+      "distractors": [
+       "万一",
+       "虽然",
+       "不管"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "万一",
+     "要不然",
+     "不然"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "因果复句 (……，因而…… / ……，可见……)",
+   "lesson": {
+    "id": "hsk5-yiner-kejian",
+    "level": "hsk-5",
+    "title": "……，因而…… (i zato) i ……，可见…… (što pokazuje da)",
+    "summary": "因而 otvara drugu surečenicu posljedicom koja proizlazi iz prve, u formalnom stilu; 可见 otvara zaključak izveden iz činjenica u prvoj surečenici.",
+    "pattern": [
+     "uzrok，因而 + posljedica",
+     "činjenica，可见 + zaključak"
+    ],
+    "body": [
+     "因而 (yīn'ér) znači „stoga, i zato“. Stoji na početku druge surečenice i uvodi posljedicu uzroka iz prve: 他每天坚持锻炼，因而身体一直很好. Formalniji je od 所以 i, za razliku od 所以, ne dolazi u paru s 因为 na početku rečenice.",
+     "可见 (kějiàn) znači „što pokazuje da, dakle, očito je“. Prva surečenica iznosi činjenicu; druga, iza 可见, govornikov je zaključak iz nje: 大家都来参加了，可见这个活动很受欢迎. Smjer je činjenica pa zaključak, a ne uzrok pa posljedica.",
+     "U primjeru za usporedbu stoji 因为……所以……: 因为路上堵车，所以他迟到了. 因为 otvara uzročnu surečenicu na početku; 因而 i 可见 otvaraju samo drugu surečenicu, pa je 因而路上堵车 pogrešno.",
+     "Česta je pogreška staviti razlog iza 可见: 他没来，可见他生病了 je zaključak; ako znaš da je bolestan, reci 他生病了，所以没来."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-yiner-kejian-1",
+      "text": "他每天坚持锻炼，因而身体一直很好。",
+      "reading": "tā měi tiān jiānchí duànliàn, yīn'ér shēntǐ yìzhí hěn hǎo.",
+      "translation": "Svaki dan redovito vježba i zato je uvijek dobra zdravlja.",
+      "focus": "因而",
+      "distractors": [
+       "因为",
+       "但是",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yiner-kejian-2",
+      "text": "这里交通方便，因而房价比较高。",
+      "reading": "zhèlǐ jiāotōng fāngbiàn, yīn'ér fángjià bǐjiào gāo.",
+      "translation": "Ovdje je promet dobro povezan, pa su cijene stanova prilično visoke.",
+      "focus": "因而",
+      "distractors": [
+       "因为",
+       "不但",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yiner-kejian-3",
+      "text": "他的发音很标准，因而大家都以为他是中国人。",
+      "reading": "tā de fāyīn hěn biāozhǔn, yīn'ér dàjiā dōu yǐwéi tā shì Zhōngguórén.",
+      "translation": "Izgovor mu je tako pravilan da ga svi smatraju Kinezom.",
+      "focus": "因而",
+      "distractors": [
+       "然而",
+       "因为",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yiner-kejian-4",
+      "text": "这么简单的题他都做错了，可见他没认真看。",
+      "reading": "zhème jiǎndān de tí tā dōu zuò cuò le, kějiàn tā méi rènzhēn kàn.",
+      "translation": "Pogriješio je čak i tako lak zadatak, što pokazuje da ga nije pažljivo pročitao.",
+      "focus": "可见",
+      "distractors": [
+       "意见",
+       "虽然",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yiner-kejian-5",
+      "text": "大家都来参加了，可见这个活动很受欢迎。",
+      "reading": "dàjiā dōu lái cānjiā le, kějiàn zhège huódòng hěn shòu huānyíng.",
+      "translation": "Došli su svi, što pokazuje koliko je događaj popularan.",
+      "focus": "可见",
+      "distractors": [
+       "可是",
+       "虽然",
+       "意见"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yiner-kejian-6",
+      "text": "因为路上堵车，所以他迟到了。",
+      "reading": "yīnwèi lù shang dǔchē, suǒyǐ tā chídào le.",
+      "translation": "Zakasnio je jer je na cesti bila gužva.",
+      "focus": "因为",
+      "distractors": [
+       "因而",
+       "可见",
+       "虽然"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "因而",
+     "可见"
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "让步复句 (哪怕……，也……)",
+   "lesson": {
+    "id": "hsk5-napa",
+    "level": "hsk-5",
+    "title": "哪怕……，也……: čak i ako …, ipak …",
+    "summary": "哪怕 uvodi krajnju ili malo vjerojatnu pretpostavku, a 也 u drugoj surečenici kaže da se rezultat ne mijenja: 哪怕下大雨，他也会去跑步.",
+    "pattern": [
+     "哪怕 + krajnja pretpostavka，S + 也 + V",
+     "S + 哪怕 + …，也 + V"
+    ],
+    "body": [
+     "哪怕 (nǎpà) znači „čak i ako, makar“. Postavlja pretpostavku, često krajnju, a druga surečenica kaže da ishod ostaje isti; 也 stoji ispred njezina glagola: 哪怕只有一点儿希望，我们也不能放弃. Blizak je 即使 i 就算, ali je kolokvijalniji i naglašeniji. Često ga slijedi 再 + pridjev: 哪怕再忙 (ma koliko bio zauzet).",
+     "Subjekt može stajati ispred 哪怕 kad je zajednički objema surečenicama: 我哪怕不睡觉，也要把这本书看完. 也 dolazi iza vremenske riječi ili subjekta u drugoj surečenici: 她每天也要给妈妈打个电话.",
+     "U primjeru za usporedbu stoji 虽然……但是……: 虽然这家饭馆有点儿贵，但是我们还是常来. 虽然 priznaje stvarnu činjenicu (restoran je zaista skup), kao hrvatsko „iako“; 哪怕 zamišlja slučaj koji se možda neće dogoditi, kao „čak i ako“. Zato 哪怕 ne ide s 但是.",
+     "Česta je pogreška upotrijebiti 就 umjesto 也: 哪怕下雨，他就会去 je pogrešno; „čak i ako“ traži 也 (ili 都)."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-napa-1",
+      "text": "哪怕下大雨，他也会去跑步。",
+      "reading": "nǎpà xià dà yǔ, tā yě huì qù pǎobù.",
+      "translation": "Čak i ako bude pljuštalo, on će ipak ići trčati.",
+      "focus": "哪怕",
+      "distractors": [
+       "只要",
+       "因为",
+       "只有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-napa-2",
+      "text": "哪怕只有一点儿希望，我们也不能放弃。",
+      "reading": "nǎpà zhǐ yǒu yìdiǎnr xīwàng, wǒmen yě bù néng fàngqì.",
+      "translation": "Čak i ako postoji samo tračak nade, ne smijemo odustati.",
+      "focus": "也",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-napa-3",
+      "text": "哪怕再忙，她每天也要给妈妈打个电话。",
+      "reading": "nǎpà zài máng, tā měi tiān yě yào gěi māma dǎ ge diànhuà.",
+      "translation": "Ma koliko bila zauzeta, svaki dan nazove mamu.",
+      "focus": "哪怕",
+      "distractors": [
+       "只要",
+       "因为",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-napa-4",
+      "text": "我哪怕不睡觉，也要把这本书看完。",
+      "reading": "wǒ nǎpà bú shuìjiào, yě yào bǎ zhè běn shū kàn wán.",
+      "translation": "Pročitat ću ovu knjigu do kraja, pa makar ne spavao cijelu noć.",
+      "focus": "也",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-napa-5",
+      "text": "哪怕别人都不理解，我也要坚持自己的选择。",
+      "reading": "nǎpà biérén dōu bù lǐjiě, wǒ yě yào jiānchí zìjǐ de xuǎnzé.",
+      "translation": "Čak i ako me nitko drugi ne razumije, ostat ću pri svom izboru.",
+      "focus": "哪怕",
+      "distractors": [
+       "只要",
+       "因为",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-napa-6",
+      "text": "虽然这家饭馆有点儿贵，但是我们还是常来。",
+      "reading": "suīrán zhè jiā fànguǎn yǒudiǎnr guì, dànshì wǒmen háishi cháng lái.",
+      "translation": "Iako je ovaj restoran malo skup, ipak često dolazimo ovamo.",
+      "focus": "虽然",
+      "distractors": [
+       "哪怕",
+       "只要",
+       "因为"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "哪怕",
+     "也"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "递进复句 (不但不 / 不但没有……，反而……; 不是……，还 / 还是……)",
+   "lesson": {
+    "id": "hsk5-budan-faner",
+    "level": "hsk-5",
+    "title": "不但不……，反而…… (ne samo da ne …, nego naprotiv) i 不是只……，还…… (ne samo … nego i)",
+    "summary": "不但不 / 不但没有……，反而…… kaže da se umjesto očekivanog rezultata dogodilo suprotno; 不是（只）……，还 / 还是…… kaže da stvar ide dalje od onoga što tvrdi prvi dio.",
+    "pattern": [
+     "S + 不但不 / 不但没(有) + V，反而 + suprotnost",
+     "S + 不是 (只) + A，还 / 还是 + B"
+    ],
+    "body": [
+     "不但不 (ili 不但没有 za događaj u prošlosti) niječe očekivani rezultat, a 反而 (fǎn'ér, naprotiv) donosi suprotan: 吃了药，他的病不但没有好，反而更重了, 我帮了他，他不但不感谢，反而生气了. 反而 je prilog, pa stoji iza subjekta druge surečenice, ako ga ima.",
+     "不是……，还…… ide u drugom smjeru: prvi je dio istinit, ali to nije sve, a drugi dodaje još nešto. Najprirodnije je sa 只 ili 光: 她不是只会唱歌，还会跳舞. Kad drugi dio kaže što ta osoba također jest, dolazi 还是, odnosno 还 i 是 (hái shì, također je): 我爸爸不是只会工作，还是个很好的厨师.",
+     "U primjeru za usporedbu stoji 不但……而且……: 他不但会做饭，而且做得很好吃. 而且 dodaje nešto u istom smjeru; 反而 se koristi samo kad drugi dio ide protiv onoga što bi se očekivalo nakon prvoga, a u rečenici s 不但 samo iza niječnog 不但不 / 不但没.",
+     "Česta je pogreška upotrijebiti 反而 iza potvrdnog 不但: 他不但会做饭，反而做得很好吃 je pogrešno; upotrijebi 而且."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-budan-faner-1",
+      "text": "吃了药，他的病不但没有好，反而更重了。",
+      "reading": "chī le yào, tā de bìng búdàn méiyǒu hǎo, fǎn'ér gèng zhòng le.",
+      "translation": "Nakon lijeka nije mu bilo bolje, nego naprotiv još gore.",
+      "focus": "反而",
+      "distractors": [
+       "所以",
+       "但是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-budan-faner-2",
+      "text": "我帮了他，他不但不感谢，反而生气了。",
+      "reading": "wǒ bāng le tā, tā búdàn bù gǎnxiè, fǎn'ér shēngqì le.",
+      "translation": "Pomogao sam mu, a on se umjesto zahvale naljutio.",
+      "focus": "不但",
+      "distractors": [
+       "虽然",
+       "因为",
+       "只要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-budan-faner-3",
+      "text": "雨不但没停，反而越下越大了。",
+      "reading": "yǔ búdàn méi tíng, fǎn'ér yuè xià yuè dà le.",
+      "translation": "Kiša ne samo da nije prestala, nego je padala sve jače.",
+      "focus": "没",
+      "distractors": [
+       "别",
+       "很",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-budan-faner-4",
+      "text": "她不是只会唱歌，还会跳舞。",
+      "reading": "tā bú shì zhǐ huì chànggē, hái huì tiàowǔ.",
+      "translation": "Ona ne zna samo pjevati, zna i plesati.",
+      "focus": "还",
+      "distractors": [
+       "才",
+       "吗",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-budan-faner-5",
+      "text": "我爸爸不是只会工作，还是个很好的厨师。",
+      "reading": "wǒ bàba bú shì zhǐ huì gōngzuò, hái shì ge hěn hǎo de chúshī.",
+      "translation": "Moj tata ne zna samo raditi, nego je i odličan kuhar.",
+      "focus": "还是",
+      "distractors": [
+       "或是",
+       "但是",
+       "所以"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-budan-faner-6",
+      "text": "他不但会做饭，而且做得很好吃。",
+      "reading": "tā búdàn huì zuòfàn, érqiě zuò de hěn hǎochī.",
+      "translation": "On ne samo da zna kuhati, nego kuha i jako ukusno.",
+      "focus": "而且",
+      "distractors": [
+       "反而",
+       "所以",
+       "可是"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "反而",
+     "还"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "目的复句 (……，为的是……)",
+   "lesson": {
+    "id": "hsk5-wei-de-shi",
+    "level": "hsk-5",
+    "title": "……，为的是……: svrha je da …, sve kako bi …",
+    "summary": "为的是 otvara drugu surečenicu i izriče svrhu radnje iz prve: 我们提前出发，为的是避开早高峰.",
+    "pattern": [
+     "radnja，为的是 + svrha",
+     "为了 + svrha，radnja (usporedba)"
+    ],
+    "body": [
+     "为的是 (wèi de shì) znači „svrha je, to je zato da“. Najprije kažeš što netko radi, a zatim, iza zareza, 为的是 navodi cilj: 他每天早起，为的是能多学一会儿, 妈妈这么做，为的是让你少走弯路. Naglasak je na svrsi, često da bi se radnja objasnila ili opravdala, slično hrvatskom „a sve to kako bi …“.",
+     "为的是 je ustaljen izraz: tri sloga se ne mijenjaju (ne 为得是 ni 为了是), a dolazi iza radnje, obično na početku druge surečenice.",
+     "U primjeru za usporedbu stoji 为了: 为了能早点儿到，我们打了一辆车. 为了 obično dolazi prvi i navodi svrhu prije radnje; 为的是 dolazi drugi. Zato 为的是 ne počinje rečenicu.",
+     "Česta je pogreška upotrijebiti 因为是 za svrhu: 因为 daje razlog (uzrok), a 为的是 cilj."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-wei-de-shi-1",
+      "text": "他每天早起，为的是能多学一会儿。",
+      "reading": "tā měi tiān zǎo qǐ, wèi de shì néng duō xué yíhuìr.",
+      "translation": "Svaki dan rano ustaje kako bi mogao malo dulje učiti.",
+      "focus": "为的是",
+      "distractors": [
+       "因为是",
+       "但是",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wei-de-shi-2",
+      "text": "我们提前出发，为的是避开早高峰。",
+      "reading": "wǒmen tíqián chūfā, wèi de shì bìkāi zǎo gāofēng.",
+      "translation": "Krenuli smo ranije da izbjegnemo jutarnju gužvu.",
+      "focus": "为的是",
+      "distractors": [
+       "因为是",
+       "虽然",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wei-de-shi-3",
+      "text": "妈妈这么做，为的是让你少走弯路。",
+      "reading": "māma zhème zuò, wèi de shì ràng nǐ shǎo zǒu wānlù.",
+      "translation": "Mama to radi da bi te poštedjela nepotrebnih muka.",
+      "focus": "的",
+      "distractors": [
+       "地",
+       "得",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wei-de-shi-4",
+      "text": "他拼命工作，为的是给家人更好的生活。",
+      "reading": "tā pīnmìng gōngzuò, wèi de shì gěi jiārén gèng hǎo de shēnghuó.",
+      "translation": "Radi do iznemoglosti kako bi svojoj obitelji osigurao bolji život.",
+      "focus": "为的是",
+      "distractors": [
+       "因为是",
+       "可是",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wei-de-shi-5",
+      "text": "他一直在存钱，为的是买一套自己的房子。",
+      "reading": "tā yìzhí zài cún qián, wèi de shì mǎi yí tào zìjǐ de fángzi.",
+      "translation": "Cijelo vrijeme štedi kako bi kupio vlastiti stan.",
+      "focus": "是",
+      "distractors": [
+       "了",
+       "着",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-wei-de-shi-6",
+      "text": "为了能早点儿到，我们打了一辆车。",
+      "reading": "wèile néng zǎo diǎnr dào, wǒmen dǎ le yí liàng chē.",
+      "translation": "Uzeli smo taksi da bismo stigli malo ranije.",
+      "focus": "为了",
+      "distractors": [
+       "为的是",
+       "虽然",
+       "除了"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "为的是"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "紧缩复句 (没有……就没有……, 不……不……, 再……也……)",
+   "lesson": {
+    "id": "hsk5-compressed-clauses",
+    "level": "hsk-5",
+    "title": "Sažete rečenice: 没有……就没有……, 不……不……, 再……也……",
+    "summary": "Neka se značenja dviju surečenica sažimaju u jednu kratku rečenicu: 没有A就没有B (bez A nema B), 不A不B (ako nema A, nema ni B) i 再 + pridjev + 也 + V (ma koliko …, ipak …).",
+    "pattern": [
+     "没有 + A + (，) 就没有 + B",
+     "不 + V1 + 不 + V2 / 不行",
+     "再 + pridjev / V + 也 + V"
+    ],
+    "body": [
+     "Sažeta rečenica (紧缩复句) je složena rečenica iz koje su uklonjeni zarez i većina veznika. 没有A就没有B kaže da je A uvjet za B: 没有大家的帮助，就没有我今天的成功, 没有你就没有这个家.",
+     "不A不B je dvostruka negacija sa značenjem „ako nema A, nema ni B“ ili „dok ne A, ne B“: 他不做完作业不睡觉 (ne ide spavati dok ne završi zadaću). 不V不行 znači „mora se“: 这个问题不解决不行. Na isti je način građen ustaljeni izraz 不见不散 (vidimo se tamo, čekamo dok se ne nađemo).",
+     "再A也B znači „ma koliko A, ipak B“: 工作再忙也要按时吃饭, 这件衣服再便宜我也不买. 再 ovdje ne znači „opet“; uz pridjev znači „ma koliko“. U primjeru za usporedbu stoji samo 就: 你想去就去吧, sažeti uvjet (ako želiš ići, idi), u kojem 就 spaja dva glagola bez 再 i 也.",
+     "Česta je pogreška zamijeniti drugi 不 sa 没: 他不做完作业没睡觉 je pogrešno; okvir je 不……不……."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-compressed-clauses-1",
+      "text": "没有大家的帮助，就没有我今天的成功。",
+      "reading": "méiyǒu dàjiā de bāngzhù, jiù méiyǒu wǒ jīntiān de chénggōng.",
+      "translation": "Bez pomoći svih vas ne bih danas bio tu gdje jesam.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compressed-clauses-2",
+      "text": "没有你就没有这个家。",
+      "reading": "méiyǒu nǐ jiù méiyǒu zhège jiā.",
+      "translation": "Bez tebe ne bi bilo ove obitelji.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compressed-clauses-3",
+      "text": "这个问题不解决不行。",
+      "reading": "zhège wèntí bù jiějué bù xíng.",
+      "translation": "Ovaj se problem mora riješiti.",
+      "focus": "不行",
+      "distractors": [
+       "不能",
+       "没有",
+       "不是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compressed-clauses-4",
+      "text": "他不做完作业不睡觉。",
+      "reading": "tā bú zuò wán zuòyè bú shuìjiào.",
+      "translation": "Ne ide spavati dok ne završi zadaću.",
+      "focus": "不睡觉",
+      "distractors": [
+       "没睡觉",
+       "别睡觉",
+       "很睡觉"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compressed-clauses-5",
+      "text": "工作再忙也要按时吃饭。",
+      "reading": "gōngzuò zài máng yě yào ànshí chīfàn.",
+      "translation": "Ma koliko posla bilo, treba jesti u redovito vrijeme.",
+      "focus": "再",
+      "distractors": [
+       "就",
+       "才",
+       "都"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-compressed-clauses-6",
+      "text": "这件衣服再便宜我也不买。",
+      "reading": "zhè jiàn yīfu zài piányi wǒ yě bù mǎi.",
+      "translation": "Ma koliko ova odjeća bila jeftina, neću je kupiti.",
+      "focus": "也",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-compressed-clauses-7",
+      "text": "你想去就去吧。",
+      "reading": "nǐ xiǎng qù jiù qù ba.",
+      "translation": "Ako želiš ići, samo idi.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "却",
+       "都"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不",
+     "再",
+     "也"
+    ]
+   }
+  }
+ ]
+}

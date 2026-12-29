@@ -4918,5 +4918,11 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "zh-grammar": {
+   "de": "zh-grammar-de",
+   "hr": "zh-grammar-hr"
+  }
+ }
 }

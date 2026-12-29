@@ -84,7 +84,9 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   are, then teaches the sounds and tones, pinyin spelling or the bopomofo symbols (whichever you chose), numbers and
   counting, the first characters and stroke order, dates and time, measure words and first sentences (41 characters);
   then ≈ HSK 1 (15 units),
-  ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server.
+  ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server. A German
+  interface opens the German grammar lessons (`zh-grammar-de`), a Croatian one the Croatian lessons (`zh-grammar-hr`),
+  when they are installed; so do the travel, culture and business courses.
 - **Japanese (≈ JLPT N5–N3):** a start section that begins before the kanji: how Japanese is written (three scripts,
   no spaces), its sounds and rhythm, hiragana with the first phrases, numbers and counting, katakana (then it asks
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
