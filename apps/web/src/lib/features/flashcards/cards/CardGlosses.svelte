@@ -8,6 +8,7 @@
 	import { tick } from 'svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { measureNote, shownGloss } from '#lib/entry/cedictGloss.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { Tag } from '#lib/ui/index.ts';
 	import { foldedMark, markLabel } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
@@ -47,7 +48,7 @@
 									class="measures"
 									lang={getLanguage()}
 									>{t('practice.measureWords.title')}:
-									<span lang="zh-Hans">{measures.join(' · ')}</span></span
+									<span lang={studyLang('zh')}>{measures.join(' · ')}</span></span
 								>{:else}{shownGloss(gloss.text)}{/if}{/if}
 					</li>
 				{/each}

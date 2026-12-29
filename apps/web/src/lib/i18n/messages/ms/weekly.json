@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "Bercuti sepanjang minggu",
-	"weekly.badge.inProgress": "Sedang berjalan",
 	"weekly.coach.days": "{count, plural, other {Sasarkan # hari belajar minggu depan (minggu ini: {active}).}}",
 	"weekly.coach.daysEvery": "Teruskan belajar setiap hari.",
 	"weekly.coach.intro": "Rancangan berdasarkan minggu anda: rentak anda, kad bermasalah, buku catatan kesilapan dan jurnal.",

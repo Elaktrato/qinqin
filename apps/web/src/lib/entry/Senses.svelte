@@ -3,7 +3,7 @@
 	import { tick } from 'svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
-	import { glossLang } from '#lib/i18n/lang.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -141,7 +141,7 @@
 											class="measures"
 											lang={getLanguage()}
 											>{t('practice.measureWords.title')}:
-											<span lang="zh-Hans">{measures.join(' · ')}</span></span
+											<span lang={studyLang('zh')}>{measures.join(' · ')}</span></span
 										>{:else}{shownGloss(variety?.text ?? gloss)}{/if}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}

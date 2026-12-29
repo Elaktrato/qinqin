@@ -20,5 +20,7 @@
 	"features.stats.switchedOff": "統計已關閉",
 	"features.stats.title": "統計",
 	"features.switchedOff.loadFailed": "無法載入你的設定。請重新整理頁面重試。",
-	"features.switchedOff.text": "這是你自己關閉的。可以在「<link>設定 → 功能</link>」中重新開啟。"
+	"features.switchedOff.text": "這是你自己關閉的。可以在「<link>設定 → 功能</link>」中重新開啟。",
+	"features.switchedOff.turnOn": "在設定中開啟",
+	"features.switchedOff.why": "沒有刪除任何內容：隨時可以重新開啟。"
 }
