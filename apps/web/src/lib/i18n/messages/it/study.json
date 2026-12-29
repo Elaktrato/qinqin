@@ -383,7 +383,7 @@
 	"study.practice.aheadHint": "Schede da ripassare nei prossimi giorni, prima le più vicine.",
 	"study.practice.count": "{count, plural, one {# scheda da esercitare} many {# di schede da esercitare} other {# schede da esercitare}}",
 	"study.practice.cram": "Ripasso intensivo",
-	"study.practice.cramHint": "Qualsiasi tua scheda, tutte le volte che vuoi.",
+	"study.practice.cramHint": "Qualsiasi tua scheda, quante volte vuoi.",
 	"study.practice.days": "{count, plural, one {# giorno} many {# di giorni} other {# giorni}}",
 	"study.practice.daysAhead": "Giorni in avanti",
 	"study.practice.daysBack": "Giorni indietro",
