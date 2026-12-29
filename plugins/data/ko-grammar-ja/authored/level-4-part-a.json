@@ -1,0 +1,1472 @@
+{
+ "level": {
+  "id": "level-4"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "Reported statements: -다고 하다",
+   "lesson": {
+    "id": "l4-dago-hada",
+    "level": "level-4",
+    "title": "人の発言を伝える：-다고 하다",
+    "summary": "人が言ったことを伝えるには、普通体（한다체）の形のあとに -고 하다 を付けます：친구가 바쁘다고 했어요（友達が忙しいと言っていました）。動詞は -ㄴ/는다고、形容詞は -다고、名詞は -(이)라고 になります。",
+    "pattern": [
+     "形容詞 + 다고：바쁘다고、좋다고",
+     "動詞 + ㄴ다고 / 는다고：간다고、먹는다고；過去 -았/었다고、未来 -(으)ㄹ 거라고",
+     "名詞 + 이라고 / 라고：학생이라고、의사라고"
+    ],
+    "body": [
+     "間接話法は普通体（한다체）をもとに作ります。動詞の現在形は、母音で終わる語幹に -ㄴ다、子音で終わる語幹に -는다 を付けます（ㄹ語幹は ㄹ が落ちます：만든다고）。形容詞と 있다/없다 には -다 が付き、이다 は -(이)라 になります：민수 씨가 내일 온다고 했어요（ミンスさんが明日来ると言っていました）、날씨가 춥다고 해요（寒いそうです）、그 사람이 의사라고 했어요（その人は医者だと言っていました）。-고 は日本語の引用の助詞「と」にあたります。",
+     "過去は -았/었다고、未来は -(으)ㄹ 거라고 です：어제 영화를 봤다고 했어요、내일 비가 올 거라고 했어요。하다 は、言う・聞く・思うといった意味のほかの動詞に置き換えられます：말하다（言う）、듣다（聞く）、생각하다（思う）。맛있다고 들었어요（おいしいと聞きました）。"
+    ],
+    "examples": [
+     {
+      "id": "l4-dago-hada-1",
+      "text": "친구가 바쁘다고 했어요.",
+      "reading": "친구가 바쁘다고 해써요.",
+      "translation": "友達が忙しいと言っていました。",
+      "focus": "바쁘다고",
+      "distractors": [
+       "바쁜다고",
+       "바빠다고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-dago-hada-2",
+      "text": "민수 씨가 내일 온다고 했어요.",
+      "reading": "민수 씨가 내일 온다고 해써요.",
+      "translation": "ミンスさんが明日来ると言っていました。",
+      "focus": "온다고",
+      "distractors": [
+       "오다고",
+       "오는다고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-dago-hada-3",
+      "text": "동생이 지금 밥을 먹는다고 해요.",
+      "reading": "동생이 지금 바블 멍는다고 해요.",
+      "translation": "弟（妹）が、今ご飯を食べていると言っています。",
+      "focus": "먹는다고",
+      "distractors": [
+       "먹다고",
+       "먹ㄴ다고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-dago-hada-4",
+      "text": "그 사람이 의사라고 했어요.",
+      "reading": "그 사라미 의사라고 해써요.",
+      "translation": "その人は医者だと言っていました。",
+      "focus": "의사라고",
+      "distractors": [
+       "의사다고",
+       "의사이다고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-dago-hada-5",
+      "text": "그 식당이 맛있다고 들었어요.",
+      "reading": "그 식땅이 마싣따고 드러써요.",
+      "translation": "あの食堂はおいしいと聞きました。",
+      "focus": "맛있다고",
+      "distractors": [
+       "맛있는다고",
+       "맛있라고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-dago-hada-6",
+      "text": "내일 비가 올 거라고 했어요.",
+      "reading": "내일 비가 올 꺼라고 해써요.",
+      "translation": "明日は雨が降ると言っていました。",
+      "focus": "거라고",
+      "distractors": [
+       "거다고",
+       "것이다고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "Reported questions: -냐고",
+   "lesson": {
+    "id": "l4-nyago",
+    "level": "level-4",
+    "title": "質問を伝える：-냐고 하다/묻다",
+    "summary": "質問を伝えるときは、-냐고（または -느냐고）のあとに 하다、묻다、물어보다 を続けます：친구가 어디 가냐고 물어봤어요（友達にどこへ行くのかと聞かれました）。",
+    "pattern": [
+     "動詞・形容詞 + 냐고：가냐고、먹냐고、바쁘냐고",
+     "過去：-았/었냐고；名詞：-(이)냐고：학생이냐고",
+     "改まった形：動詞 -느냐고、形容詞 -(으)냐고"
+    ],
+    "body": [
+     "日常の話し言葉では、どの語幹にもそのまま -냐고 を付けます：선생님이 숙제를 했냐고 물어보셨어요（先生に宿題をしたかと聞かれました）、엄마가 배고프냐고 했어요（母にお腹がすいているかと聞かれました）、직원이 학생이냐고 물었어요（店員に学生かと聞かれました）。",
+     "教科書や改まった書き言葉では、動詞に -느냐고、形容詞に -(으)냐고 を使います：어디 가느냐고、바쁘냐고、좋으냐고。ㄹ語幹は ㄹ が落ちます：어디 사냐고。疑問詞はそのまま残ります：뭐、어디、언제、왜。"
+    ],
+    "examples": [
+     {
+      "id": "l4-nyago-1",
+      "text": "친구가 어디 가냐고 물어봤어요.",
+      "reading": "친구가 어디 가냐고 무러봐써요.",
+      "translation": "友達にどこへ行くのかと聞かれました。",
+      "focus": "가냐고",
+      "distractors": [
+       "간다고",
+       "가자고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-nyago-2",
+      "text": "선생님이 숙제를 했냐고 물어보셨어요.",
+      "reading": "선생니미 숙쩨를 핸냐고 무러보셔써요.",
+      "translation": "先生に宿題をしたかと聞かれました。",
+      "focus": "했냐고",
+      "distractors": [
+       "했다고",
+       "하냐고었"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-nyago-3",
+      "text": "엄마가 배고프냐고 했어요.",
+      "reading": "엄마가 배고프냐고 해써요.",
+      "translation": "母にお腹がすいているかと聞かれました。",
+      "focus": "배고프냐고",
+      "distractors": [
+       "배고프다고",
+       "배고파냐고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-nyago-4",
+      "text": "직원이 학생이냐고 물었어요.",
+      "reading": "지궈니 학쌩이냐고 무러써요.",
+      "translation": "店員に学生かと聞かれました。",
+      "focus": "학생이냐고",
+      "distractors": [
+       "학생이라고",
+       "학생냐고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-nyago-5",
+      "text": "친구가 어디 사냐고 물었어요.",
+      "reading": "친구가 어디 사냐고 무러써요.",
+      "translation": "友達にどこに住んでいるのかと聞かれました。",
+      "focus": "사냐고",
+      "distractors": [
+       "살냐고",
+       "산다고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "Reported commands: -(으)라고, -자고",
+   "lesson": {
+    "id": "l4-rago-jago",
+    "level": "level-4",
+    "title": "命令と提案を伝える：-(으)라고、-자고",
+    "summary": "命令を伝えるのは -(으)라고 하다 です：선생님이 앉으라고 하셨어요（先生が座りなさいとおっしゃいました）。提案を伝えるのは -자고 하다 です：친구가 같이 가자고 했어요（友達が一緒に行こうと言いました）。",
+    "pattern": [
+     "命令：語幹 + (으)라고：가라고、먹으라고、만들라고",
+     "否定の命令：-지 말라고",
+     "提案：語幹 + 자고：가자고；否定：-지 말자고"
+    ],
+    "body": [
+     "-(으)라고 は命令や依頼を伝えます：의사가 담배를 끊으라고 했어요（医者にたばこをやめるように言われました）、엄마가 일찍 자라고 했어요。「〜しないように」は -지 말라고 です：늦지 말라고 했어요（遅れないようにと言われました）。ㄹ語幹は ㄹ が残ります：만들라고。",
+     "주다 を使った依頼では、だれのためかによって形が変わります。話し手が自分のために頼んだときは -아/어 달라고（친구가 도와 달라고 했어요、友達に手伝ってほしいと頼まれました）、第三者のためなら -아/어 주라고 です。日本語の「〜てくれと言う」と「〜てやれと言う」の違いに似ています。-자고 は「〜しよう」を伝えます：주말에 등산 가자고 했어요（週末に山登りに行こうと誘われました）。"
+    ],
+    "examples": [
+     {
+      "id": "l4-rago-jago-1",
+      "text": "선생님이 앉으라고 하셨어요.",
+      "reading": "선생니미 안즈라고 하셔써요.",
+      "translation": "先生が座りなさいとおっしゃいました。",
+      "focus": "앉으라고",
+      "distractors": [
+       "앉라고",
+       "앉자고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-rago-jago-2",
+      "text": "의사가 담배를 끊으라고 했어요.",
+      "reading": "의사가 담배를 끄느라고 해써요.",
+      "translation": "医者にたばこをやめるように言われました。",
+      "focus": "끊으라고",
+      "distractors": [
+       "끊는다고",
+       "끊라고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-rago-jago-3",
+      "text": "늦지 말라고 했어요.",
+      "reading": "늗찌 말라고 해써요.",
+      "translation": "遅れないようにと言われました。",
+      "focus": "말라고",
+      "distractors": [
+       "않으라고",
+       "안 라고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-rago-jago-4",
+      "text": "친구가 같이 가자고 했어요.",
+      "reading": "친구가 가치 가자고 해써요.",
+      "translation": "友達が一緒に行こうと言いました。",
+      "focus": "가자고",
+      "distractors": [
+       "가라고",
+       "간다고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-rago-jago-5",
+      "text": "친구가 도와 달라고 했어요.",
+      "reading": "친구가 도와 달라고 해써요.",
+      "translation": "友達に手伝ってほしいと頼まれました。",
+      "focus": "달라고",
+      "distractors": [
+       "주라고",
+       "드리라고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "Contracted reports: -대요, -래요",
+   "lesson": {
+    "id": "l4-daeyo",
+    "level": "level-4",
+    "title": "話し言葉の伝聞：-대요、-냬요、-래요、-재요",
+    "summary": "話し言葉では、-다고 해요 が -대요、-냐고 해요 が -냬요、-(으)라고 해요 が -(으)래요、-자고 해요 が -재요 に縮まります：내일 비가 온대요（明日は雨が降るそうです）。",
+    "pattern": [
+     "平叙：춥대요、간대요、먹는대요、학생이래요",
+     "疑問：가냬요；命令：가래요、먹으래요",
+     "提案：가재요；パンマル：온대、가래"
+    ],
+    "body": [
+     "これらの縮約形は、ニュースやうわさを伝えるときにとてもよく使われ、日本語の「〜そうです」「〜んだって」に近い感覚です：뉴스에서 내일 춥대요（ニュースによると、明日は寒いそうです）、민지 씨가 결혼한대요（ミンジさんが結婚するそうです）、선생님이 내일까지 숙제 내래요（先生から、明日までに宿題を出すようにとのことです）。",
+     "名詞には 이래요 / 래요 を使います：그 사람 가수래요（あの人、歌手だそうです）。同じ 래요 という音は命令の伝聞にもなるので、どちらの意味かは文脈で判断します。-대요（伝聞）と -데요（自分で見て知ったこと。-더라고요 の仲間の形）を混同しないようにしましょう。パンマル（반말。親しい相手や目下に使う、-요 の付かないくだけた話し方）では 온대、가래 のようになります。"
+    ],
+    "examples": [
+     {
+      "id": "l4-daeyo-1",
+      "text": "내일 비가 온대요.",
+      "translation": "明日は雨が降るそうです。",
+      "focus": "온대요",
+      "distractors": [
+       "온데요",
+       "오대요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-daeyo-2",
+      "text": "뉴스에서 내일 춥대요.",
+      "reading": "뉴스에서 내일 춥때요.",
+      "translation": "ニュースによると、明日は寒いそうです。",
+      "focus": "춥대요",
+      "distractors": [
+       "춥는대요",
+       "추운대요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-daeyo-3",
+      "text": "민지 씨가 결혼한대요.",
+      "translation": "ミンジさんが結婚するそうです。",
+      "focus": "결혼한대요",
+      "distractors": [
+       "결혼하대요",
+       "결혼한데요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-daeyo-4",
+      "text": "선생님이 내일까지 숙제 내래요.",
+      "reading": "선생니미 내일까지 숙쩨 내래요.",
+      "translation": "先生から、明日までに宿題を出すようにとのことです。",
+      "focus": "내래요",
+      "distractors": [
+       "낸대요",
+       "내재요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-daeyo-5",
+      "text": "그 사람 가수래요.",
+      "translation": "あの人、歌手だそうです。",
+      "focus": "가수래요",
+      "distractors": [
+       "가수대요",
+       "가수재요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-daeyo-6",
+      "text": "친구가 같이 영화 보재요.",
+      "translation": "友達が一緒に映画を見ようと言っています。",
+      "focus": "보재요",
+      "distractors": [
+       "보래요",
+       "본대요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "It seems: -(으)ㄴ/는/(으)ㄹ 것 같다",
+   "lesson": {
+    "id": "l4-geot-gatda",
+    "level": "level-4",
+    "title": "「〜ようです・〜と思います」：-는 것 같다",
+    "summary": "連体形 + 것 같다 は「〜ようだ、〜と思う、たぶん〜」という意味です：비가 오는 것 같아요（雨が降っているようです）、비가 온 것 같아요（雨が降ったようです）、비가 올 것 같아요（雨が降りそうです）。",
+    "pattern": [
+     "現在：動詞 -는 것 같아요；形容詞 -(으)ㄴ 것 같아요",
+     "過去：動詞 -(으)ㄴ 것 같아요",
+     "未来の推測・感覚：-(으)ㄹ 것 같아요"
+    ],
+    "body": [
+     "것 같다 は文に不確かさを加えます。韓国語では控えめに聞こえるようにこの表現をとてもよく使い、日本語の「〜と思います」「〜みたいです」に近い使われ方をします：이 옷이 좀 작은 것 같아요（この服はちょっと小さいみたいです）、그 사람은 집에 없는 것 같아요（その人は家にいないようです）。時制は連体形で表します：-는（現在）、-(으)ㄴ（動詞の過去）、-(으)ㄹ（推測）。",
+     "-(으)ㄹ 것 같다 は、見たことや感じたことにもとづく推測です：하늘을 보니까 비가 올 것 같아요（空を見ると、雨が降りそうです）、너무 피곤해서 쓰러질 것 같아요（疲れすぎて倒れそうです）。名詞には N인 것 같아요 を使います：학생인 것 같아요。"
+    ],
+    "examples": [
+     {
+      "id": "l4-geot-gatda-1",
+      "text": "밖에 비가 오는 것 같아요.",
+      "reading": "바께 비가 오는 걷 까타요.",
+      "translation": "外は雨が降っているようです。",
+      "focus": "오는",
+      "distractors": [
+       "온",
+       "오"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-geot-gatda-2",
+      "text": "이 옷이 좀 작은 것 같아요.",
+      "reading": "이 오시 좀 자근 걷 까타요.",
+      "translation": "この服はちょっと小さいみたいです。",
+      "focus": "작은",
+      "distractors": [
+       "작는",
+       "작다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-geot-gatda-3",
+      "text": "어젯밤에 비가 온 것 같아요.",
+      "reading": "어젣빠메 비가 온 걷 까타요.",
+      "translation": "昨夜、雨が降ったようです。",
+      "focus": "온",
+      "distractors": [
+       "오는",
+       "올"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-geot-gatda-4",
+      "text": "하늘을 보니까 비가 올 것 같아요.",
+      "reading": "하느를 보니까 비가 올 껃 까타요.",
+      "translation": "空を見ると、雨が降りそうです。",
+      "focus": "올",
+      "distractors": [
+       "오는",
+       "온"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-geot-gatda-5",
+      "text": "그 사람은 학생인 것 같아요.",
+      "reading": "그 사라믄 학쌩인 걷 까타요.",
+      "translation": "その人は学生のようです。",
+      "focus": "학생인",
+      "distractors": [
+       "학생는",
+       "학생일 것"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-geot-gatda-6",
+      "text": "그 사람은 집에 없는 것 같아요.",
+      "reading": "그 사라믄 지베 엄는 걷 까타요.",
+      "translation": "その人は家にいないようです。",
+      "focus": "없는",
+      "distractors": [
+       "없은",
+       "없다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "같다"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "Guessing: -나 보다",
+   "lesson": {
+    "id": "l4-na-boda",
+    "level": "level-4",
+    "title": "「〜みたいだ・〜らしい」：-나 보다 / -(으)ㄴ가 보다",
+    "summary": "動詞 + -나 보다、形容詞 + -(으)ㄴ가 보다 は、目にした手がかりからの推測を表します：밖에 비가 오나 봐요（外は雨が降っているみたいです。傘を持っている人がいるので）。",
+    "pattern": [
+     "動詞、있다/없다 + 나 봐요：오나 봐요、맛있나 봐요",
+     "形容詞 + (으)ㄴ가 봐요：바쁜가 봐요、좋은가 봐요",
+     "過去：-았/었나 봐요；名詞：N인가 봐요"
+    ],
+    "body": [
+     "-나 보다 は「見たところ、どうやら〜らしい」という意味です：사람들이 줄을 서 있네요. 여기가 맛있나 봐요（みんな並んでいますね。ここはおいしいみたいです）、민수 씨가 전화를 안 받아요. 바쁜가 봐요（ミンスさんが電話に出ません。忙しいようです）。自分で直接感じていることや知っていることには使わず、手がかりから推し量るときだけ使います：제가 잘못 들었나 봐요（私の聞き間違いだったようです）。日本語の推量の「〜ようだ」「〜らしい」に近い表現です。",
+     "最近は形容詞にも -나 보다 を使う人が多くなっています（바쁘나 봐요）。過去は -았/었나 봐요 です：어제 많이 피곤했나 봐요（昨日はかなり疲れていたようですね）。-는 것 같다 はもっと一般的な表現で、自分の気持ちについても使える点が違います。"
+    ],
+    "examples": [
+     {
+      "id": "l4-na-boda-1",
+      "text": "밖에 비가 오나 봐요.",
+      "reading": "바께 비가 오나 봐요.",
+      "translation": "外は雨が降っているみたいです。",
+      "focus": "오나",
+      "distractors": [
+       "온가",
+       "와나"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-na-boda-2",
+      "text": "여기가 맛있나 봐요.",
+      "reading": "여기가 마신나 봐요.",
+      "translation": "ここはおいしいみたいです。",
+      "focus": "맛있나",
+      "distractors": [
+       "맛있은가",
+       "맛있는가요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-na-boda-3",
+      "text": "민수 씨가 바쁜가 봐요.",
+      "translation": "ミンスさんは忙しいようです。",
+      "focus": "바쁜가",
+      "distractors": [
+       "바쁘는가",
+       "바빠나"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-na-boda-4",
+      "text": "어제 많이 피곤했나 봐요.",
+      "reading": "어제 마니 피곤핸나 봐요.",
+      "translation": "昨日はかなり疲れていたようですね。",
+      "focus": "피곤했나",
+      "distractors": [
+       "피곤하나었",
+       "피곤한가었"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-na-boda-5",
+      "text": "저는 좀 피곤한 것 같아요.",
+      "reading": "저는 좀 피곤한 걷 까타요.",
+      "translation": "私はちょっと疲れているみたいです。",
+      "focus": "피곤한",
+      "distractors": [
+       "피곤하나 봐요",
+       "피곤한가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "Deciding: -기로 하다",
+   "lesson": {
+    "id": "l4-giro-hada",
+    "level": "level-4",
+    "title": "決める・約束する：-기로 하다",
+    "summary": "動詞の語幹 + -기로 하다 は「〜することにする」（決める、取り決める）という意味です：내년에 한국에 가기로 했어요（来年、韓国に行くことにしました）、친구랑 3시에 만나기로 했어요（友達と3時に会うことにしました）。",
+    "pattern": [
+     "語幹 + 기로 하다：가기로 했어요、먹기로 했어요",
+     "否定：-지 않기로 했어요",
+     "결정하다、약속하다 なども：하기로 약속했어요"
+    ],
+    "body": [
+     "決定はすでに下されているので、-기로 하다 はほとんどいつも過去形で使い、日本語の「〜することにしました」とよく似ています：오늘부터 담배를 끊기로 했어요（今日からたばこをやめることにしました）、우리 주말에 등산하기로 했어요（私たち、週末に山登りをすることにしました）。自分ひとりで決めたことにも、ほかの人との取り決めにも使えます。現在形の -기로 해요 は、取り決めを持ちかける言い方になります：우리 내일 다시 만나기로 해요（明日また会うことにしましょう）。",
+     "「〜しないことにする」は、否定を -기로 の前に置きます：다시는 늦지 않기로 했어요（もう二度と遅刻しないことにしました）。-지 말기로 하다 も使われます：늦지 말기로 했어요。하다 は 결정하다（決定する）、약속하다（約束する）、결심하다（決心する）などの動詞に置き換えられます。どれも日本語と同じ漢語です。"
+    ],
+    "examples": [
+     {
+      "id": "l4-giro-hada-1",
+      "text": "내년에 한국에 가기로 했어요.",
+      "reading": "내녀네 한구게 가기로 해써요.",
+      "translation": "来年、韓国に行くことにしました。",
+      "focus": "가기로",
+      "distractors": [
+       "가려고",
+       "가게"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-giro-hada-2",
+      "text": "친구랑 3시에 만나기로 했어요.",
+      "reading": "친구랑 세 시에 만나기로 해써요.",
+      "translation": "友達と3時に会うことにしました。",
+      "focus": "만나기로",
+      "distractors": [
+       "만나기를",
+       "만나려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-giro-hada-3",
+      "text": "오늘부터 담배를 끊기로 했어요.",
+      "reading": "오늘부터 담배를 끈키로 해써요.",
+      "translation": "今日からたばこをやめることにしました。",
+      "focus": "끊기로",
+      "distractors": [
+       "끊으기로",
+       "끊게로"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-giro-hada-4",
+      "text": "다시는 늦지 않기로 했어요.",
+      "reading": "다시는 늗찌 안키로 해써요.",
+      "translation": "もう二度と遅刻しないことにしました。",
+      "focus": "않기로",
+      "distractors": [
+       "안기로",
+       "않으기로"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-giro-hada-5",
+      "text": "저는 한국에 가 본 적이 있어요.",
+      "reading": "저는 한구게 가 본 저기 이써요.",
+      "translation": "私は韓国に行ったことがあります。",
+      "focus": "적이",
+      "distractors": [
+       "기로",
+       "것이"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-기로"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "After finishing: -고 나서",
+   "lesson": {
+    "id": "l4-go-naseo",
+    "level": "level-4",
+    "title": "〜し終えてから：-고 나서",
+    "summary": "動詞の語幹 + -고 나서 は「〜し終えてから」という意味です：숙제를 하고 나서 놀아요（宿題を終えてから遊びます）。前の動作が済んでいることを強調します。",
+    "pattern": [
+     "語幹 + 고 나서：먹고 나서、끝나고 나서",
+     "-고 나면 も：하고 나면（〜してしまえば）",
+     "-(으)ㄴ 후에 と比較：意味は同じで、より中立的"
+    ],
+    "body": [
+     "-고 나서 は二つの動作を順に並べ、前の動作が終わってから次の動作が始まることを強調します：밥을 먹고 나서 약을 드세요（ご飯を食べてから薬を飲んでください）、영화가 끝나고 나서 저녁을 먹었어요（映画が終わってから夕食を食べました）。",
+     "-(으)ㄴ 후에 や単なる -고 に近い意味ですが、-고 나서 は完了をはっきり示します。-고 나면 は「いったん〜してしまえば」という意味です：한번 해 보고 나면 쉬워요（一度やってみれば簡単です）。가다 や 오다 のような単なる移動の動詞には使わず、その場合は -아서/어서 を使います。"
+    ],
+    "examples": [
+     {
+      "id": "l4-go-naseo-1",
+      "text": "숙제를 하고 나서 놀아요.",
+      "reading": "숙쩨를 하고 나서 노라요.",
+      "translation": "宿題を終えてから遊びます。",
+      "focus": "나서",
+      "distractors": [
+       "나고",
+       "나면서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-go-naseo-2",
+      "text": "밥을 먹고 나서 약을 드세요.",
+      "reading": "바블 먹꼬 나서 야글 드세요.",
+      "translation": "ご飯を食べてから薬を飲んでください。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-go-naseo-3",
+      "text": "영화가 끝나고 나서 저녁을 먹었어요.",
+      "reading": "영화가 끈나고 나서 저녀글 머거써요.",
+      "translation": "映画が終わってから夕食を食べました。",
+      "focus": "끝나고",
+      "distractors": [
+       "끝나서",
+       "끝난"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-go-naseo-4",
+      "text": "한번 해 보고 나면 쉬워요.",
+      "translation": "一度やってみれば簡単です。",
+      "focus": "나면",
+      "distractors": [
+       "나서",
+       "나고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-go-naseo-5",
+      "text": "친구 집에 가서 놀았어요.",
+      "reading": "친구 지베 가서 노라써요.",
+      "translation": "友達の家に行って遊びました。",
+      "focus": "가서",
+      "distractors": [
+       "가고 나서",
+       "가고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "On the way: -는 길에",
+   "lesson": {
+    "id": "l4-neun-gire",
+    "level": "level-4",
+    "title": "〜する途中で：-는 길에",
+    "summary": "行く・来るを表す動詞 + -는 길에 は「〜へ行く途中で」という意味です：집에 가는 길에 빵을 샀어요（家に帰る途中でパンを買いました）。길 は「道」という意味です。",
+    "pattern": [
+     "가다/오다 + 는 길에：가는 길에、오는 길에",
+     "출근하는 길에、퇴근하는 길에、돌아오는 길에 なども",
+     "-는 길이에요：〜へ向かっているところです"
+    ],
+    "body": [
+     "-는 길에 は移動の動詞にだけ使います：회사에 오는 길에 친구를 만났어요（会社に来る途中で友達に会いました）、퇴근하는 길에 마트에 들렀어요（仕事帰りにスーパーに寄りました）。後ろの節には、移動の途中でしたことが来ます。日本語の「〜途中で」「〜帰りに」に近い表現です。",
+     "文末の -는 길이에요 は、どこへ向かっているところかを表します：지금 학교에 가는 길이에요（今、学校に向かっているところです）。-다가 と比べてみましょう。-다가 はもっと広く、途中で中断されるどんな動作にも使えます。"
+    ],
+    "examples": [
+     {
+      "id": "l4-neun-gire-1",
+      "text": "집에 가는 길에 빵을 샀어요.",
+      "reading": "지베 가는 기레 빵을 사써요.",
+      "translation": "家に帰る途中でパンを買いました。",
+      "focus": "길에",
+      "distractors": [
+       "길을",
+       "때에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-neun-gire-2",
+      "text": "회사에 오는 길에 친구를 만났어요.",
+      "reading": "회사에 오는 기레 친구를 만나써요.",
+      "translation": "会社に来る途中で友達に会いました。",
+      "focus": "오는",
+      "distractors": [
+       "온",
+       "올"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-neun-gire-3",
+      "text": "퇴근하는 길에 마트에 들렀어요.",
+      "reading": "퇴근하는 기레 마트에 들러써요.",
+      "translation": "仕事帰りにスーパーに寄りました。",
+      "focus": "퇴근하는",
+      "distractors": [
+       "퇴근한",
+       "퇴근해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-neun-gire-4",
+      "text": "지금 학교에 가는 길이에요.",
+      "reading": "지금 학꾜에 가는 기리에요.",
+      "translation": "今、学校に向かっているところです。",
+      "focus": "길이에요",
+      "distractors": [
+       "길에요",
+       "길예요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-neun-gire-5",
+      "text": "책을 읽다가 잠이 들었어요.",
+      "reading": "채글 익따가 자미 드러써요.",
+      "translation": "本を読んでいる途中で寝てしまいました。",
+      "focus": "읽다가",
+      "distractors": [
+       "읽는 길에",
+       "읽는 길이"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Recalling: -더라고요",
+   "lesson": {
+    "id": "l4-deoragoyo",
+    "level": "level-4",
+    "title": "自分が見聞きしたことを伝える：-더라고요",
+    "summary": "語幹 + -더라고요 は、過去に自分で経験したり気づいたりしたことを、しばしば軽い驚きを込めて伝えます：그 식당 정말 맛있더라고요（あの食堂、本当においしかったんですよ）。",
+    "pattern": [
+     "語幹 + 더라고요：맛있더라고요、오더라고요",
+     "N(이)더라고요：학생이더라고요",
+     "完了した動作：-았/었더라고요"
+    ],
+    "body": [
+     "-더라고요 は、自分が直接受けた印象を伝えます：한국 사람들은 정말 빨리 걷더라고요（韓国の人って、本当に歩くのが速いんですよ）、어제 가 보니까 문을 닫았더라고요（昨日行ってみたら、閉まっていたんです）。自分が意図して行った動作には使いませんが、自分の気持ちや反応を、気づいたこととして述べることはできます：저도 모르게 눈물이 나더라고요（思わず涙が出てきたんです）。",
+     "単なる過去形より温かみがあって生き生きとしており、日本語の「〜んですよ」「〜てみたら〜でした」のような感じです。関連する形に -던데요 があり、こちらは相手の反応も促します。パンマル（반말）では -더라 になります。"
+    ],
+    "examples": [
+     {
+      "id": "l4-deoragoyo-1",
+      "text": "그 식당 정말 맛있더라고요.",
+      "reading": "그 식땅 정말 마싣떠라고요.",
+      "translation": "あの食堂、本当においしかったんですよ。",
+      "focus": "맛있더라고요",
+      "distractors": [
+       "맛있었어요더",
+       "맛있다라고요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deoragoyo-2",
+      "text": "한국 사람들은 정말 빨리 걷더라고요.",
+      "reading": "한국 사람드른 정말 빨리 걷떠라고요.",
+      "translation": "韓国の人って、本当に歩くのが速いんですよ。",
+      "focus": "걷더라고요",
+      "distractors": [
+       "걸더라고요",
+       "걷다라고요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deoragoyo-3",
+      "text": "어제 가 보니까 문을 닫았더라고요.",
+      "reading": "어제 가 보니까 무늘 다닫떠라고요.",
+      "translation": "昨日行ってみたら、閉まっていたんです。",
+      "focus": "닫았더라고요",
+      "distractors": [
+       "닫더라고요었",
+       "닫았다고요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deoragoyo-4",
+      "text": "그 사람 학생이더라고요.",
+      "reading": "그 사람 학쌩이더라고요.",
+      "translation": "あの人、学生だったんですよ。",
+      "focus": "학생이더라고요",
+      "distractors": [
+       "학생더라고이요",
+       "학생이라고요더"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deoragoyo-5",
+      "text": "내일 비가 온대요.",
+      "translation": "明日は雨が降るそうです。",
+      "focus": "온대요",
+      "distractors": [
+       "오더라고요",
+       "왔더라고요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-더라고요"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Retrospective -던",
+   "lesson": {
+    "id": "l4-deon",
+    "level": "level-4",
+    "title": "過去を振り返る：-던 と -았/었던",
+    "summary": "名詞の前の -던 は、過去に続いていた動作や習慣を振り返る形です：제가 자주 가던 카페（私がよく通っていたカフェ）、먹던 빵（食べかけのパン）。",
+    "pattern": [
+     "語幹 + 던 + 名詞：다니던 학교、살던 집",
+     "-았/었던：過去に終わったこと：갔던 곳（前に行った所）",
+     "形容詞：예쁘던、작았던"
+    ],
+    "body": [
+     "-던 は、繰り返されていた動作や終わっていなかった動作を振り返ります：어릴 때 살던 집（子どものころ住んでいた家）、제가 마시던 커피 어디 있어요?（私が飲んでいたコーヒー、どこですか？）。마신 커피（飲み終えたコーヒー）と 마시던 커피（飲んでいた、まだ残っているかもしれないコーヒー）を比べてみましょう。마시던 커피 は日本語の「飲みかけのコーヒー」に近い言い方です。",
+     "-았/었던 は、一度起きてもう終わったことを強調します：작년에 갔던 식당（去年行った食堂）、처음 만났던 날（初めて会った日）。形容詞では、-던 も -았/었던 も過去の状態を振り返ります：조용하던 동네가 시끄러워졌어요（静かだった町が騒がしくなりました）。"
+    ],
+    "examples": [
+     {
+      "id": "l4-deon-1",
+      "text": "제가 자주 가던 카페가 없어졌어요.",
+      "reading": "제가 자주 가던 카페가 업써저써요.",
+      "translation": "私がよく通っていたカフェがなくなりました。",
+      "focus": "가던",
+      "distractors": [
+       "가는",
+       "갈"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deon-2",
+      "text": "어릴 때 살던 집이에요.",
+      "reading": "어릴 때 살던 지비에요.",
+      "translation": "子どものころ住んでいた家です。",
+      "focus": "살던",
+      "distractors": [
+       "사는",
+       "살은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deon-3",
+      "text": "제가 마시던 커피 어디 있어요?",
+      "reading": "제가 마시던 커피 어디 이써요?",
+      "translation": "私が飲んでいたコーヒー、どこですか？",
+      "focus": "마시던",
+      "distractors": [
+       "마신던",
+       "마실"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deon-4",
+      "text": "작년에 갔던 식당에 또 갔어요.",
+      "reading": "장녀네 갇떤 식땅에 또 가써요.",
+      "translation": "去年行った食堂にまた行きました。",
+      "focus": "갔던",
+      "distractors": [
+       "가던었",
+       "간던"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-deon-5",
+      "text": "지금 읽는 책은 재미있어요.",
+      "reading": "지금 잉는 채근 재미이써요.",
+      "translation": "今読んでいる本はおもしろいです。",
+      "focus": "읽는",
+      "distractors": [
+       "읽던",
+       "읽었던"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Completely: -아/어 버리다",
+   "lesson": {
+    "id": "l4-a-beorida",
+    "level": "level-4",
+    "title": "すっかり〜してしまう：-아/어 버리다",
+    "summary": "-아/어 形 + 버리다 は、動作がすっかり終わったことを表し、残念な気持ちやほっとした気持ちを伴うことがよくあります：케이크를 다 먹어 버렸어요（ケーキを全部食べてしまいました）。버리다 だけだと「捨てる」という意味です。",
+    "pattern": [
+     "-아/어 버리다：먹어 버리다、가 버리다、잊어버리다",
+     "다（全部）とよく一緒に：다 써 버렸어요",
+     "後悔か安心かは文脈しだい"
+    ],
+    "body": [
+     "-아/어 버리다 は、完了に気持ちを添えます。後悔（지갑을 잃어버렸어요、財布をなくしてしまいました；버스가 떠나 버렸어요、バスが行ってしまいました）や安心（숙제를 다 해 버렸어요、宿題を全部片づけてしまいました）です。日本語の「〜てしまう」とよく似ています。組み合わせの中には一語の動詞になったものもあります：잊어버리다（忘れる）、잃어버리다（なくす）。",
+     "パンマル（반말）では -아/어 버렸어、-아/어 버려 となります：벌써 가 버렸어（もう行っちゃったよ）。-고 말다 も望まない結果を表しますが、こちらはより書き言葉的です。"
+    ],
+    "examples": [
+     {
+      "id": "l4-a-beorida-1",
+      "text": "케이크를 다 먹어 버렸어요.",
+      "reading": "케이크를 다 머거 버려써요.",
+      "translation": "ケーキを全部食べてしまいました。",
+      "focus": "버렸어요",
+      "distractors": [
+       "버리었요",
+       "버렸요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-beorida-2",
+      "text": "지갑을 잃어버렸어요.",
+      "reading": "지가블 이러버려써요.",
+      "translation": "財布をなくしてしまいました。",
+      "focus": "잃어버렸어요",
+      "distractors": [
+       "잃어버렸요",
+       "잃버렸어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-beorida-3",
+      "text": "버스가 떠나 버렸어요.",
+      "reading": "버스가 떠나 버려써요.",
+      "translation": "バスが行ってしまいました。",
+      "focus": "떠나",
+      "distractors": [
+       "떠나고",
+       "떠난"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-beorida-4",
+      "text": "숙제를 다 해 버렸어요.",
+      "reading": "숙쩨를 다 해 버려써요.",
+      "translation": "宿題を全部片づけてしまいました。",
+      "focus": "해",
+      "distractors": [
+       "하",
+       "하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-beorida-5",
+      "text": "친구 이름을 잊어버렸어요.",
+      "reading": "친구 이르믈 이저버려써요.",
+      "translation": "友達の名前を忘れてしまいました。",
+      "focus": "잊어버렸어요",
+      "distractors": [
+       "잊버렸어요",
+       "잊어보았어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-beorida-6",
+      "text": "쓰레기를 버렸어요.",
+      "reading": "쓰레기를 버려써요.",
+      "translation": "ごみを捨てました。",
+      "focus": "버렸어요",
+      "distractors": [
+       "버려요",
+       "버린어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "In advance: -아/어 두다, -아/어 놓다",
+   "lesson": {
+    "id": "l4-a-duda",
+    "level": "level-4",
+    "title": "前もってしておく：-아/어 두다 と -아/어 놓다",
+    "summary": "-아/어 形 + 두다 または 놓다 は、ある動作をしてその状態のままにしておくことを表し、準備の意味でよく使われます。日本語の「〜ておく」にあたります：표를 미리 사 두었어요（チケットを前もって買っておきました）、문을 열어 놓으세요（ドアを開けておいてください）。",
+    "pattern": [
+     "-아/어 두다：사 두다、적어 두다、알아 두다",
+     "-아/어 놓다：열어 놓다、켜 놓다、만들어 놓다",
+     "結果の状態：-아/어 있다（受身の動詞などと）"
+    ],
+    "body": [
+     "どちらも「〜して、そのままにしておく」という意味です：손님이 오기 전에 음식을 만들어 놓았어요（お客さんが来る前に料理を作っておきました）、이 단어는 꼭 알아 두세요（この単語はぜひ覚えておいてください）、에어컨을 켜 놓고 나갔어요（エアコンをつけたまま出かけました）。",
+     "二つはほとんど入れ替えられます。두다 は「あとのためにとっておく」感じが少し強く、놓다 は「その場に置いたままにする」感じです。話し言葉では 놓아요 が 놔요 に、두었어요 が 뒀어요 に縮まります：미리 예약해 놨어요、돈을 모아 뒀어요。"
+    ],
+    "examples": [
+     {
+      "id": "l4-a-duda-1",
+      "text": "표를 미리 사 두었어요.",
+      "reading": "표를 미리 사 두어써요.",
+      "translation": "チケットを前もって買っておきました。",
+      "focus": "두었어요",
+      "distractors": [
+       "두었요",
+       "둬었어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-duda-2",
+      "text": "문을 열어 놓으세요.",
+      "reading": "무늘 여러 노으세요.",
+      "translation": "ドアを開けておいてください。",
+      "focus": "놓으세요",
+      "distractors": [
+       "놓세요",
+       "놔으세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-duda-3",
+      "text": "이 단어는 꼭 알아 두세요.",
+      "reading": "이 다너는 꼭 아라 두세요.",
+      "translation": "この単語はぜひ覚えておいてください。",
+      "focus": "알아",
+      "distractors": [
+       "알",
+       "알고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-duda-4",
+      "text": "에어컨을 켜 놓고 나갔어요.",
+      "reading": "에어커늘 켜 노코 나가써요.",
+      "translation": "エアコンをつけたまま出かけました。",
+      "focus": "켜",
+      "distractors": [
+       "켜고",
+       "켠"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-duda-5",
+      "text": "미리 예약해 놨어요.",
+      "reading": "미리 예야캐 놔써요.",
+      "translation": "前もって予約しておきました。",
+      "focus": "놨어요",
+      "distractors": [
+       "놓었어요",
+       "놔요었"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l4-a-duda-6",
+      "text": "제가 도와드릴게요.",
+      "reading": "제가 도와드릴께요.",
+      "translation": "私がお手伝いします。",
+      "focus": "도와드릴게요",
+      "distractors": [
+       "도와 둘게요",
+       "도와 놓을게요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

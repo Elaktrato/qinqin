@@ -653,10 +653,10 @@ func checkBundledGrammarPair(t *testing.T, language, srcID, twinID, wantLevels s
 }
 
 // TestBundledKoreanGrammarPacks checks the committed Korean packs (#209, K14): ko-grammar (explained in English) and
-// its twins ko-grammar-de (German) and ko-grammar-hr (Croatian) have the same four levels without a badge and the same
+// its twins ko-grammar-de (German), ko-grammar-hr (Croatian) and ko-grammar-ja (Japanese) have the same four levels without a badge and the same
 // lessons in the same order, none naming another as sameAs; a reading, where an example has one, is the sentence's
 // pronunciation in Hangul and differs from the text; every focus is a whole-word gap that occurs once; all import, and
-// the Grammar list of Korean shows the three packs.
+// the Grammar list of Korean shows the four packs.
 func TestBundledKoreanGrammarPacks(t *testing.T) {
 	read := func(id string) grammar.Data {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
@@ -673,7 +673,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr"}
+	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja"}
 	all := make([]grammar.Data, len(ids))
 	for i, id := range ids {
 		all[i] = read(id)
@@ -757,6 +757,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 	}
 	checkSameExamples(t, "ko-grammar", "ko-grammar-de")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-hr")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-ja")
 }
 
 // The committed ms-grammar pack (#210): Malay explained in English, the

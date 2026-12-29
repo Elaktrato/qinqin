@@ -14,3 +14,4 @@ errors count as fixes; wording is a suggestion. No person has reviewed these pac
 | zh-grammar-hr | 4 | 141, 513, 6, 0 | [zh-hr](zh-hr/) |
 | ja-grammar-de | 3 | 173, 26, 0 | [ja-de](ja-de/) |
 | ja-grammar-hr | 5 | 69, 38, 8, 3, 0 | [ja-hr](ja-hr/) |
+| ko-grammar-ja | 4 | 18, 8, 10, 0 | [ko-ja](ko-ja/) |

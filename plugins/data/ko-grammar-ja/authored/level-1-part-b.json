@@ -1,0 +1,1360 @@
+{
+ "level": {
+  "id": "level-1"
+ },
+ "rows": [
+  {
+   "row": 14,
+   "label": "Possessive 의; 제/내",
+   "lesson": {
+    "id": "l1-ui",
+    "level": "level-1",
+    "title": "「〜の」と「私の」：의、제、내",
+    "summary": "의は日本語の「の」のように二つの名詞をつなぎます：친구의 책（友達の本）。話し言葉ではよく省かれます（친구 책）。저의と나의は縮まって제と내になります：제 이름（私の名前）。",
+    "pattern": [
+     "持ち主 + 의 + もの：선생님의 가방",
+     "저의 → 제、나의 → 내、너의 → 네",
+     "よく省略される：우리 집、친구 차"
+    ],
+    "body": [
+     "의は持ち主や、あるものが属する全体を表します：민수의 차（ミンスの車）、한국의 수도（韓国の首都）。日本語の「ミンスの車」と同じく、持ち主が前に来ます。ただし、日本語の「の」はふつう省けませんが、韓国語の日常会話では、意味がはっきりしていれば의はとてもよく省かれます：친구 집（友達の家）、회사 이름（会社の名前）。発音するときは、助詞の의はふつう에と発音されます。의と発音しても誤りではありません。",
+     "代名詞では短い形がふつうです：제（私の、へりくだった形で저의から）、내（私の、나의から）、네（君の、너의から。내と区別するため、話し言葉では니とも言います）。저は丁寧な場面で使うへりくだった「私」、나はパンマル（반말、友達や年下に使うくだけた話し方）で使う「私・僕」です。「私たちの」には의をつけずに우리を使い、日本語で「私の」と言うところでも우리と言います：우리 엄마（うちの母）、우리 집（うち、私の家）。日本語の「うちの」に近い感覚です。"
+    ],
+    "examples": [
+     {
+      "id": "l1-ui-1",
+      "text": "이건 민수의 차예요.",
+      "reading": "이건 민수에 차예요.",
+      "translation": "これはミンスの車です。",
+      "focus": "민수의",
+      "distractors": [
+       "민수가",
+       "민수를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-2",
+      "text": "제 이름은 지민이에요.",
+      "reading": "제 이르믄 지미니에요.",
+      "translation": "私の名前はジミンです。",
+      "focus": "제",
+      "distractors": [
+       "저",
+       "저는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-3",
+      "text": "서울은 한국의 수도예요.",
+      "reading": "서우른 한구게 수도예요.",
+      "translation": "ソウルは韓国の首都です。",
+      "focus": "한국의",
+      "distractors": [
+       "한국에",
+       "한국을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-4",
+      "text": "우리 엄마는 선생님이에요.",
+      "reading": "우리 엄마는 선생니미에요.",
+      "translation": "うちの母は教師です。",
+      "focus": "우리",
+      "distractors": [
+       "저는",
+       "제가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-5",
+      "text": "내 가방이 어디 있어요?",
+      "reading": "내 가방이 어디 이써요?",
+      "translation": "私のかばん、どこにありますか。",
+      "focus": "내",
+      "distractors": [
+       "나",
+       "나는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "Past tense: -았/었/했어요",
+   "lesson": {
+    "id": "l1-past",
+    "level": "level-1",
+    "title": "過去形：-았어요、-었어요、했어요",
+    "summary": "過去形は語幹に-았-または-었-をつけて作り、どちらを使うかは-아요/-어요と同じ決め方です：가다 → 갔어요、먹다 → 먹었어요、하다 → 했어요。丁寧な過去形はその後ろに-어요がついて、-았어요、-었어요となります。",
+    "pattern": [
+     "ㅏ/ㅗ語幹 + 았어요：가다 → 갔어요、보다 → 봤어요",
+     "それ以外の語幹 + 었어요：먹다 → 먹었어요、마시다 → 마셨어요",
+     "하다 → 했어요；이다 → 이었어요/였어요"
+    ],
+    "body": [
+     "過去形を作るときは、現在形と同じように語幹の最後の母音を見ます。ㅏかㅗなら-았어요をつけ（살다 → 살았어요、좋다 → 좋았어요）、それ以外の母音なら-었어요をつけます（읽다 → 읽었어요、있다 → 있었어요）。하다は했어요になります（공부했어요）。母音の縮約も現在形と同じです：가 + 았 → 갔、오 + 았 → 왔、마시 + 었 → 마셨、배우 + 었 → 배웠。",
+     "日本語の「〜かったです」と同じく、形容詞にも過去形があります：어제는 추웠어요（昨日は寒かったです）。指定詞이다は、子音の後では이었어요、母音の後では였어요になります：학생이었어요、의사였어요。過去のㅆは濃音で発音されます：갔어요（가써요と発音）、먹었어요（머거써요と発音）。また、今も続いている状態について、日本語なら「〜ています」と言うところで、韓国語は過去形を使います：결혼했어요（結婚しています。直訳は「結婚しました」）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-past-1",
+      "text": "어제 친구를 만났어요.",
+      "reading": "어제 친구를 만나써요.",
+      "translation": "昨日、友達に会いました。",
+      "focus": "만났어요",
+      "distractors": [
+       "만나었어요",
+       "만나요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-2",
+      "text": "아침에 빵을 먹었어요.",
+      "reading": "아치메 빵을 머거써요.",
+      "translation": "朝、パンを食べました。",
+      "focus": "먹었어요",
+      "distractors": [
+       "먹았어요",
+       "먹어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-3",
+      "text": "주말에 공부했어요.",
+      "reading": "주마레 공부해써요.",
+      "translation": "週末に勉強しました。",
+      "focus": "공부했어요",
+      "distractors": [
+       "공부하았어요",
+       "공부했다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-4",
+      "text": "어제는 날씨가 좋았어요.",
+      "reading": "어제는 날씨가 조아써요.",
+      "translation": "昨日は天気がよかったです。",
+      "focus": "좋았어요",
+      "distractors": [
+       "좋었어요",
+       "좋아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-5",
+      "text": "그때 저는 학생이었어요.",
+      "reading": "그때 저는 학쌩이어써요.",
+      "translation": "その頃、私は学生でした。",
+      "focus": "학생이었어요",
+      "distractors": [
+       "학생였어요",
+       "학생이에요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-6",
+      "text": "동생이 집에 왔어요.",
+      "reading": "동생이 지베 와써요.",
+      "translation": "弟（妹）が家に帰ってきました。",
+      "focus": "왔어요",
+      "distractors": [
+       "오었어요",
+       "오았어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "Short negation: 안",
+   "lesson": {
+    "id": "l1-an",
+    "level": "level-1",
+    "title": "否定：動詞の前に置く안",
+    "summary": "動詞や形容詞の前に안を置くと否定になります：안 가요（行きません）、안 비싸요（高くありません）。名詞から作られた하다動詞では、안は하다の前に入ります：공부 안 해요。",
+    "pattern": [
+     "안 + 動詞/形容詞：안 먹어요、안 추워요",
+     "名詞 + 하다の動詞：운동 안 해요、공부 안 했어요",
+     "있다/이다には使わない：없어요、아니에요"
+    ],
+    "body": [
+     "いちばん簡単な否定は、動詞や形容詞のすぐ前に안を置く形です：저는 고기를 안 먹어요（私は肉を食べません）、오늘은 안 바빠요（今日は忙しくありません）。日本語の「〜ない」は後ろにつきますが、안は前に置く点に注意しましょう。どの時制でも使えます：어제 안 갔어요（昨日は行きませんでした）。안は、ある人がそれをしないこと、またはそうではないことを表します。「〜できない」には못を使います（次の課）。",
+     "名詞 + 하다でできた動詞では、안は名詞と하다の間に入ります：운동 안 해요（運動しません）、숙제 안 했어요（宿題をしませんでした）。一方、깨끗하다のような하다形容詞では、안を前に置きます：안 깨끗해요。次の二つは、안を使わずに独自の否定形を持っています：있다 → 없다、이다 → 아니다。また、알다（知る、分かる）の否定にはふつう모르다（知らない、分からない）を使います。"
+    ],
+    "examples": [
+     {
+      "id": "l1-an-1",
+      "text": "저는 고기를 안 먹어요.",
+      "reading": "저는 고기를 안 머거요.",
+      "translation": "私は肉を食べません。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-2",
+      "text": "오늘은 안 바빠요.",
+      "reading": "오느른 안 바빠요.",
+      "translation": "今日は忙しくありません。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-3",
+      "text": "어제 학교에 안 갔어요.",
+      "reading": "어제 학꾜에 안 가써요.",
+      "translation": "昨日、学校に行きませんでした。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-4",
+      "text": "요즘 운동 안 해요.",
+      "translation": "最近は運動していません。",
+      "focus": "운동 안 해요",
+      "distractors": [
+       "안 운동해요",
+       "운동 안 하요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-5",
+      "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
+      "translation": "私はその人を知りません。",
+      "focus": "몰라요",
+      "distractors": [
+       "안 알아요",
+       "안 몰라요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "Cannot: 못",
+   "lesson": {
+    "id": "l1-mot",
+    "level": "level-1",
+    "title": "「できない」：動詞の前に置く못",
+    "summary": "動詞の前の못は「〜できない」という意味です：못 가요（行けません）。안が「しない」ことを言うのに対し、못は何かに妨げられてできないことを表します。名詞 + 하다の動詞では、못は하다の前に入ります：수영 못 해요。",
+    "pattern": [
+     "못 + 動詞：못 먹어요、못 갔어요",
+     "名詞 + 못 해요：오늘은 운동 못 해요",
+     "発音：못 가요（몯 까요と発音）、못 와요（모 돠요と発音）"
+    ],
+    "body": [
+     "못は能力や可能性の否定です：오늘은 바빠서 못 가요（今日は忙しいので行けません）、매운 음식을 못 먹어요（辛い食べ物が食べられません）。안 먹어요と比べてみましょう。こちらは食べないと言うだけで、自分の意思でそうしているのかもしれません。日本語の「食べない」と「食べられない」の違いに当たります。못は動詞に使い、形容詞には使いません。",
+     "안と同じく、名詞 + 하다の動詞では못が間に入ります：오늘은 수영 못 해요（今日は泳げません）、숙제를 못 했어요（宿題ができませんでした）。技能がないという意味では、못하다と一語で書きます：저는 수영을 못해요（私は泳げません。習ったことがないのです）、노래를 못해요（歌が下手です）。못は後ろの音を変えます：못 가요（몯 까요と発音）、못 해요（모태요と発音）、못 먹어요（몬 머거요と発音）。同じ意味の長い形-지 못하다は後で学びます。"
+    ],
+    "examples": [
+     {
+      "id": "l1-mot-1",
+      "text": "오늘은 못 가요.",
+      "reading": "오느른 몯 까요.",
+      "translation": "今日は行けません。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-2",
+      "text": "저는 매운 음식을 못 먹어요.",
+      "reading": "저는 매운 음시글 몬 머거요.",
+      "translation": "私は辛い食べ物が食べられません。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-3",
+      "text": "오늘은 수영 못 해요.",
+      "reading": "오느른 수영 모태요.",
+      "translation": "今日は泳げません。",
+      "focus": "수영 못 해요",
+      "distractors": [
+       "못 수영해요",
+       "수영 못 하요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-4",
+      "text": "어제 숙제를 못 했어요.",
+      "reading": "어제 숙쩨를 모태써요.",
+      "translation": "昨日、宿題ができませんでした。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-5",
+      "text": "너무 시끄러워서 못 잤어요.",
+      "reading": "너무 시끄러워서 몯 짜써요.",
+      "translation": "うるさすぎて眠れませんでした。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Want to: -고 싶어요",
+   "lesson": {
+    "id": "l1-go-sipda",
+    "level": "level-1",
+    "title": "「〜したい」：-고 싶어요",
+    "summary": "語幹 + -고 싶어요で、自分がしたいことを言います：가고 싶어요（行きたいです）。ほかの人の希望には-고 싶어 해요を使います。物がほしいときは갖고 싶어요（ほしいです、直訳は「持ちたいです」）と言い、원해요は硬い言い方です。",
+    "pattern": [
+     "語幹 + 고 싶어요：먹고 싶어요、쉬고 싶어요",
+     "過去：보고 싶었어요；疑問：뭐 하고 싶어요?",
+     "ほかの人：동생이 가고 싶어 해요"
+    ],
+    "body": [
+     "-고 싶다は、子音で終わるか母音で終わるかに関係なく、どの動詞の語幹にもそのままつきます：한국에 가고 싶어요（韓国に行きたいです）、오늘은 집에서 쉬고 싶어요（今日は家で休みたいです）。日本語の「〜たい」と同じく、形容詞のように活用します：가고 싶었어요（行きたかったです）、안 가고 싶어요または가고 싶지 않아요（行きたくないです）。보고 싶어요は「会いたいです」「恋しいです」という意味にもなります。",
+     "韓国語では他人の気持ちを直接言い切らないので、三人称には「〜したがっている」という意味の-고 싶어 하다を使います：동생이 강아지를 키우고 싶어 해요（弟（妹）が子犬を飼いたがっています）。日本語の「〜たがる」とよく似ています。聞き手に尋ねる疑問文では-고 싶어요?で問題ありません：뭐 먹고 싶어요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-go-sipda-1",
+      "text": "한국에 가고 싶어요.",
+      "reading": "한구게 가고 시퍼요.",
+      "translation": "韓国に行きたいです。",
+      "focus": "가고 싶어요",
+      "distractors": [
+       "가고 싶어 해요",
+       "가요 싶어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-2",
+      "text": "뭐 먹고 싶어요?",
+      "reading": "뭐 먹꼬 시퍼요?",
+      "translation": "何が食べたいですか。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-3",
+      "text": "오늘은 집에서 쉬고 싶어요.",
+      "reading": "오느른 지베서 쉬고 시퍼요.",
+      "translation": "今日は家で休みたいです。",
+      "focus": "쉬고",
+      "distractors": [
+       "쉬어",
+       "쉬는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-4",
+      "text": "동생이 강아지를 키우고 싶어 해요.",
+      "reading": "동생이 강아지를 키우고 시퍼 해요.",
+      "translation": "弟（妹）が子犬を飼いたがっています。",
+      "focus": "싶어 해요",
+      "distractors": [
+       "싶어요",
+       "싶다요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-5",
+      "text": "정말 보고 싶었어요.",
+      "reading": "정말 보고 시퍼써요.",
+      "translation": "本当に会いたかったです。",
+      "focus": "싶었어요",
+      "distractors": [
+       "싶어 했어요",
+       "싶었다요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-고 싶다"
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "Polite requests: -(으)세요",
+   "lesson": {
+    "id": "l1-seyo",
+    "level": "level-1",
+    "title": "「〜してください」：-(으)세요",
+    "summary": "-(으)세요は、人に何かをするよう丁寧に頼む言い方です：앉으세요（お座りください）、가세요（行ってください）。子音の後では-으세요、母音の後では-세요になります。尊敬の現在形でもあり、相手のことを丁寧に尋ねるときにも使います：어디 가세요?",
+    "pattern": [
+     "語幹（母音）+ 세요：가세요、오세요、주세요",
+     "語幹（子音）+ 으세요：앉으세요、읽으세요",
+     "疑問：어디 가세요?（どちらへお出かけですか）"
+    ],
+    "body": [
+     "人に丁寧に何かを頼んだり指示したりするときは、母音で終わる語幹に-세요（보세요、기다리세요）、子音で終わる語幹に-으세요（앉으세요、잡으세요）をつけます。ㄹで終わる語幹はㄹが落ちます：만들다 → 만드세요、살다 → 사세요。特別な尊敬語の形を使う動詞もあります：드세요（召し上がってください、드시다から）、주무세요（お休みください。안녕히 주무세요は「お休みなさい」）。",
+     "同じ形は、聞き手や目上の人について述べたり尋ねたりするときの尊敬の現在形でもあります（尊敬の-(으)시-は後で学びます）：선생님은 어디 가세요?（先生はどちらへいらっしゃいますか）。日本語の「いらっしゃる」「お〜になる」のような尊敬語に当たります。そのため、안녕히 가세요（直訳は「安らかに行ってください」、去る人に言う）と안녕히 계세요（直訳は「安らかにいてください」、残る人に言う）も-세요で終わっています。日本語ではどちらも「さようなら」ですが、韓国語では去る人か残る人かで使い分けます。「〜しないでください」は-지 마세요で表します：가지 마세요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-seyo-1",
+      "text": "여기 앉으세요.",
+      "reading": "여기 안즈세요.",
+      "translation": "ここにお座りください。",
+      "focus": "앉으세요",
+      "distractors": [
+       "앉세요",
+       "앉아세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-2",
+      "text": "잠깐만 기다리세요.",
+      "translation": "少々お待ちください。",
+      "focus": "기다리세요",
+      "distractors": [
+       "기다리으세요",
+       "기다려세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-3",
+      "text": "어디 가세요?",
+      "translation": "どちらへお出かけですか。",
+      "focus": "가세요",
+      "distractors": [
+       "가으세요",
+       "가요세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-4",
+      "text": "안녕히 계세요.",
+      "reading": "안녕히 게세요.",
+      "translation": "さようなら（その場に残る人に）。",
+      "focus": "계세요",
+      "distractors": [
+       "가세요",
+       "있으세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-5",
+      "text": "여기에서 사진을 찍지 마세요.",
+      "reading": "여기에서 사지늘 찍찌 마세요.",
+      "translation": "ここで写真を撮らないでください。",
+      "focus": "찍지 마세요",
+      "distractors": [
+       "안 찍으세요",
+       "찍으세요 마"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으세요"
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "Give me / do for me: 주세요",
+   "lesson": {
+    "id": "l1-juseyo",
+    "level": "level-1",
+    "title": "「ください」と「〜てください」：주세요、-아/어 주세요",
+    "summary": "名詞 + 주세요で物を頼みます：물 주세요（水をください）。動詞の語幹 + -아/어 주세요は、自分のために何かをしてくれるよう頼む言い方です：도와주세요（助けてください）、천천히 말해 주세요。",
+    "pattern": [
+     "名詞（을/를）주세요：커피 한 잔 주세요",
+     "語幹 + 아/어 주세요：열어 주세요、기다려 주세요",
+     "하다 → 해 주세요：전화해 주세요"
+    ],
+    "body": [
+     "주다は「あげる・くれる」という意味で、주세요は物を注文したり頼んだりするときの日常的な言い方です。日本語の「ください」にそのまま当たります：이거 주세요（これください）、김치찌개 하나 주세요（キムチチゲを一つください）。この短い頼み方では、目的格の助詞（을/를）はふつう省かれます。日本語で「水をください」を「水ください」と言うのと似ています。",
+     "動詞の-아/-어形の後では、주다は「（誰かのために）〜してあげる・〜してくれる」という意味になり、日本語の「〜てください」に当たります：문 좀 열어 주세요（ドアを開けてください）、다시 한번 말해 주세요（もう一度言ってください）、사진 좀 찍어 주세요（写真を撮っていただけますか）。좀（少し、ちょっと）を加えると柔らかい言い方になります。-아/-어形は、現在形の語尾から요を取った形です：열어、찍어、해。いくつかの組み合わせは一語で書きます：도와주다（手伝う、助ける）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-juseyo-1",
+      "text": "물 좀 주세요.",
+      "translation": "お水をください。",
+      "focus": "주세요",
+      "distractors": [
+       "줘요세요",
+       "주으세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-2",
+      "text": "김치찌개 하나 주세요.",
+      "translation": "キムチチゲを一つください。",
+      "focus": "하나",
+      "distractors": [
+       "한",
+       "하나가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-3",
+      "text": "문 좀 열어 주세요.",
+      "reading": "문 좀 여러 주세요.",
+      "translation": "ドアを開けてください。",
+      "focus": "열어",
+      "distractors": [
+       "열고",
+       "열은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-4",
+      "text": "다시 한번 말해 주세요.",
+      "translation": "もう一度言ってください。",
+      "focus": "말해",
+      "distractors": [
+       "말하",
+       "말하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-5",
+      "text": "사진 좀 찍어 주세요.",
+      "reading": "사진 좀 찌거 주세요.",
+      "translation": "写真を撮っていただけますか。",
+      "focus": "찍어",
+      "distractors": [
+       "찍고",
+       "찍으"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-6",
+      "text": "저 좀 도와주세요.",
+      "translation": "ちょっと手伝ってください。",
+      "focus": "도와주세요",
+      "distractors": [
+       "도우주세요",
+       "돕아 주세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "Question words",
+   "lesson": {
+    "id": "l1-question-words",
+    "level": "level-1",
+    "title": "疑問詞：뭐、누구、어디、언제、왜、어떻게、몇",
+    "summary": "疑問詞は答えが入る位置にそのまま置きます：어디에 가요?（どこに行きますか）– 학교에 가요。누구に가がつくと누가になり、무엇は話し言葉では뭐に縮まります。",
+    "pattern": [
+     "뭐/무엇 何、누구 誰（主語では누가）、어디 どこ",
+     "언제 いつ、왜 なぜ、어떻게 どうやって、얼마 いくら",
+     "몇 + 助数詞：いくつ（몇 시、몇 살、몇 개）"
+    ],
+    "body": [
+     "韓国語では疑問詞を文頭に移しません。日本語と同じく、答えが入る位置に疑問詞を置き、丁寧な語尾はそのままで、文末を上げて言います：이름이 뭐예요?（お名前は何ですか）、화장실이 어디예요?（トイレはどこですか）、언제 와요?（いつ来ますか）、왜 안 먹어요?（どうして食べないんですか）。",
+     "細かい点をいくつか挙げます。무엇（何）は書き言葉、뭐は話し言葉の形で、뭘は뭐를の縮約形です。누구は「誰」ですが、主語になると누가になります：누가 왔어요?（誰が来ましたか）。얼마예요?は値段を尋ねる言い方です。몇の後には助数詞が必要で、日本語の「何時」「何歳」「何人」の「何」に当たります：몇 시예요?（何時ですか）、몇 살이에요?（何歳ですか）、몇 명이에요?（何人ですか）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-question-words-1",
+      "text": "이름이 뭐예요?",
+      "reading": "이르미 뭐예요?",
+      "translation": "お名前は何ですか。",
+      "focus": "뭐예요",
+      "distractors": [
+       "누구예요",
+       "어디예요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-2",
+      "text": "화장실이 어디예요?",
+      "reading": "화장시리 어디예요?",
+      "translation": "トイレはどこですか。",
+      "focus": "어디예요",
+      "distractors": [
+       "언제예요",
+       "뭐예요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-3",
+      "text": "누가 전화했어요?",
+      "reading": "누가 전화해써요?",
+      "translation": "誰が電話しましたか。",
+      "focus": "누가",
+      "distractors": [
+       "누구가",
+       "누구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-4",
+      "text": "이거 얼마예요?",
+      "translation": "これ、いくらですか。",
+      "focus": "얼마예요",
+      "distractors": [
+       "몇이에요",
+       "어떻게예요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-5",
+      "text": "지금 몇 시예요?",
+      "reading": "지금 멷 씨예요?",
+      "translation": "今、何時ですか。",
+      "focus": "몇",
+      "distractors": [
+       "얼마",
+       "무슨"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-6",
+      "text": "왜 안 먹어요?",
+      "reading": "왜 안 머거요?",
+      "translation": "どうして食べないんですか。",
+      "focus": "왜",
+      "distractors": [
+       "어떻게",
+       "언제"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "Native Korean numbers and counters",
+   "lesson": {
+    "id": "l1-native-numbers",
+    "level": "level-1",
+    "title": "ものを数える：固有語の数詞と助数詞",
+    "summary": "もの、人、時刻の「〜時」を数えるとき、韓国語は固有語の数詞（하나、둘、셋…）を使い、後ろに助数詞をつけます。助数詞の前では하나、둘、셋、넷と스물が短くなります：한 개、두 명、세 시、네 살、스무 살。",
+    "pattern": [
+     "하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열（1〜10）",
+     "助数詞の前の短い形：한、두、세、네、스무",
+     "名詞 + 数詞 + 助数詞：사과 세 개、학생 두 명"
+    ],
+    "body": [
+     "韓国語には二種類の数詞があり、日本語の「ひとつ、ふたつ」（和語）と「いち、に」（漢語）の関係に似ています。固有語の数詞（하나、둘、셋、넷、다섯、여섯、일곱、여덟、아홉、열、さらに20は스물、30は서른、40は마흔）は、もの、人、年齢、時計の「〜時」を数えるのに使い、99までしかありません。日本語の和語の数詞よりずっと広く使われます。名詞の後、助数詞の前に置きます：커피 두 잔（コーヒー2杯）、친구 세 명（友達3人）。",
+     "よく使う助数詞：개（もの、「個」）、명（人、丁寧には분）、마리（動物、「匹・頭」）、잔（杯）、병（瓶）、권（冊）、장（紙・チケットなど、「枚」）、살（年齢、「歳」）、시（時）。日本語では「三時」「五歳」を漢語で言いますが、韓国語では時と年齢に固有語の数詞を使う点に注意しましょう。助数詞の前では하나が한、둘が두、셋が세、넷が네、스물が스무になります：한 시（1時）、스무 살（20歳）。時計の「〜分」はもう一方の数詞（漢数詞）を使います：세 시 십 분（3時10分）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-native-numbers-1",
+      "text": "사과 세 개 샀어요.",
+      "reading": "사과 세 개 사써요.",
+      "translation": "りんごを3個買いました。",
+      "focus": "세",
+      "distractors": [
+       "셋",
+       "삼"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-2",
+      "text": "친구 두 명이 왔어요.",
+      "reading": "친구 두 명이 와써요.",
+      "translation": "友達が2人来ました。",
+      "focus": "두",
+      "distractors": [
+       "둘",
+       "이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-3",
+      "text": "저는 스무 살이에요.",
+      "reading": "저는 스무 사리에요.",
+      "translation": "私は20歳です。",
+      "focus": "스무",
+      "distractors": [
+       "스물",
+       "이십"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-4",
+      "text": "커피 한 잔 마셨어요.",
+      "reading": "커피 한 잔 마셔써요.",
+      "translation": "コーヒーを1杯飲みました。",
+      "focus": "한",
+      "distractors": [
+       "하나",
+       "일"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-5",
+      "text": "지금 세 시 십 분이에요.",
+      "reading": "지금 세 시 십 뿌니에요.",
+      "translation": "今、3時10分です。",
+      "focus": "세",
+      "distractors": [
+       "삼",
+       "셋"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-6",
+      "text": "고양이 네 마리가 있어요.",
+      "reading": "고양이 네 마리가 이써요.",
+      "translation": "猫が4匹います。",
+      "focus": "네",
+      "distractors": [
+       "넷",
+       "사"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "Sino-Korean numbers",
+   "lesson": {
+    "id": "l1-sino-numbers",
+    "level": "level-1",
+    "title": "日付、お金、分：일、이、삼…",
+    "summary": "もう一つの数詞は漢語から来た漢数詞です：일、이、삼、사、오、육、칠、팔、구、십、백、천、만。日付、金額、分、電話番号、階、99を超える数などに使います。",
+    "pattern": [
+     "일 이 삼 사 오 육 칠 팔 구 십（1〜10）；백 100、천 1,000、만 10,000",
+     "日付：2025년 3월 15일；金額：오천 원",
+     "分と秒：십 분、삼십 초；층、번、호"
+    ],
+    "body": [
+     "漢数詞は中国語や日本語の漢数字と同じ仕組みで組み立てます：십일（11）、이십（20）、이십삼（23）、백（100）、천（1,000）。大きな数は日本語と同じく万（만）の単位で区切ります：만 원（1万ウォン）、십만 원（10万ウォン）、백만（100万）。십、백、천、만の前では「1」を言いません：백 원と言い、일백 원とは言いません。日本語では「一万」と言いますが、韓国語では만だけで1万になる点に注意しましょう。",
+     "年・月・日（이천이십오 년 삼월 십오 일）、値段（삼천오백 원）、分（사십 분）、電話番号（공일공、010。ゼロは공と言います）、階（오 층）、番号のついたもの（삼 번 버스、3番のバス）に使います。二つの月は形が変わります：6월は유월、10월は시월です。時刻の「〜時」には固有語の数詞を使うので、2時30分は두 시 삼십 분になります。"
+    ],
+    "examples": [
+     {
+      "id": "l1-sino-numbers-1",
+      "text": "이거 오천 원이에요.",
+      "reading": "이거 오처눠니에요.",
+      "translation": "これは5,000ウォンです。",
+      "focus": "오천",
+      "distractors": [
+       "다섯천",
+       "오천의"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-2",
+      "text": "제 생일은 시월 이 일이에요.",
+      "reading": "제 생이른 시월 이 이리에요.",
+      "translation": "私の誕生日は10月2日です。",
+      "focus": "시월",
+      "distractors": [
+       "십월",
+       "열월"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-3",
+      "text": "사무실은 오 층에 있어요.",
+      "reading": "사무시른 오 층에 이써요.",
+      "translation": "事務所は5階にあります。",
+      "focus": "오",
+      "distractors": [
+       "다섯",
+       "오의"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-4",
+      "text": "삼십 분 기다렸어요.",
+      "reading": "삼십 뿐 기다려써요.",
+      "translation": "30分待ちました。",
+      "focus": "삼십",
+      "distractors": [
+       "서른",
+       "삼십의"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-5",
+      "text": "두 시 삼십 분에 만나요.",
+      "reading": "두 시 삼십 뿌네 만나요.",
+      "translation": "2時30分に会いましょう。",
+      "focus": "두",
+      "distractors": [
+       "이",
+       "둘"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "This, that: 이, 그, 저",
+   "lesson": {
+    "id": "l1-this-that",
+    "level": "level-1",
+    "title": "「この・その・あの」：이、그、저",
+    "summary": "이（この、話し手の近く）、그（その、聞き手の近くか、すでに話に出たもの）、저（あの、遠くのもの）は名詞の前に置きます：이 책、그 사람、저 건물。것（もの）と組み合わせると이것、그것、저것になり、話し言葉では이거、그거、저거になります。",
+    "pattern": [
+     "이/그/저 + 名詞：이 사람、그 가방、저 차",
+     "이것/그것/저것 → 話し言葉：이거/그거/저거",
+     "場所：여기、거기、저기"
+    ],
+    "body": [
+     "韓国語の指示詞は三つで、日本語の「こ・そ・あ」によく対応します。이は話し手の近くのもの、그は聞き手の近くのものや、話し手と聞き手がすでに知っているもの、저は両者から遠いものを指します：이 옷（この服）、그 영화（その映画、前に話した映画）、저 산（あの山）。日本語では互いに知っているものを「あの」で指すことが多いですが、韓国語ではその場合にも그を使います。이、그、저の後には必ず名詞が必要です。",
+     "名詞なしで「これ・それ・あれ」と言うときは、것（もの）を使って이것、그것、저것と言い、話し言葉では이거、그거、저거に縮まります。助詞がつくと次のようになります：이건（= 이것은）、이게（= 이것이）、이걸（= 이것을）。同じ三つは、場所を表す여기（ここ）、거기（そこ）、저기（あそこ）にも現れます。"
+    ],
+    "examples": [
+     {
+      "id": "l1-this-that-1",
+      "text": "이 책은 재미있어요.",
+      "reading": "이 채근 재미이써요.",
+      "translation": "この本はおもしろいです。",
+      "focus": "이",
+      "distractors": [
+       "그것",
+       "이거"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-2",
+      "text": "저 건물이 뭐예요?",
+      "reading": "저 건무리 뭐예요?",
+      "translation": "あの建物は何ですか。",
+      "focus": "저",
+      "distractors": [
+       "저거",
+       "저것"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-3",
+      "text": "그 영화 봤어요?",
+      "reading": "그 영화 봐써요?",
+      "translation": "その映画、見ましたか。",
+      "focus": "그",
+      "distractors": [
+       "그거",
+       "거기"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-4",
+      "text": "이거 얼마예요?",
+      "translation": "これ、いくらですか。",
+      "focus": "이거",
+      "distractors": [
+       "이",
+       "이걸"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-5",
+      "text": "여기가 어디예요?",
+      "translation": "ここはどこですか。",
+      "focus": "여기가",
+      "distractors": [
+       "이가",
+       "이거가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "And (verbs): -고",
+   "lesson": {
+    "id": "l1-go",
+    "level": "level-1",
+    "title": "「〜して」「〜してから」：-고",
+    "summary": "語幹 + -고で二つの動作や状態をつなぎます：밥을 먹고 커피를 마셔요（ご飯を食べてからコーヒーを飲みます）、싸고 맛있어요（安くておいしいです）。時制は最後の動詞にだけつけます。",
+    "pattern": [
+     "語幹 + 고 + 後ろの動詞：먹고 마셔요",
+     "形容詞：크고 예뻐요",
+     "過去は最後の動詞に：숙제하고 잤어요"
+    ],
+    "body": [
+     "-고は子音語幹にも母音語幹にもそのままつき、二つの節をつなぎます。日本語の「〜て」や連用形（「安く、おいしい」）に近い働きです。ものごとを並べたり（이 식당은 싸고 맛있어요、この食堂は安くておいしいです）、動作を順に並べたりします（샤워하고 아침을 먹어요、シャワーを浴びてから朝ご飯を食べます）。日本語の「〜て」と同じく、ふつう時制と丁寧な語尾は最後の動詞にだけつきます：어제 숙제하고 잤어요（昨日は宿題をしてから寝ました）。",
+     "主語の違う二つの文をつなぐこともできます：형은 회사원이고 누나는 학생이에요（兄は会社員で、姉は学生です）。이다の場合は、子音の後では이고、母音の後では고になります。-고を、名詞につく助詞하고（빵하고 우유、パンと牛乳）と混同しないようにしましょう。하고は日本語の「と」に当たり、動詞ではなく名詞をつなぎます。"
+    ],
+    "examples": [
+     {
+      "id": "l1-go-1",
+      "text": "이 식당은 싸고 맛있어요.",
+      "reading": "이 식땅은 싸고 마시써요.",
+      "translation": "この食堂は安くておいしいです。",
+      "focus": "싸고",
+      "distractors": [
+       "싸서",
+       "싸하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-2",
+      "text": "밥을 먹고 커피를 마셔요.",
+      "reading": "바블 먹꼬 커피를 마셔요.",
+      "translation": "ご飯を食べてからコーヒーを飲みます。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어고",
+       "먹하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-3",
+      "text": "어제 숙제하고 잤어요.",
+      "reading": "어제 숙쩨하고 자써요.",
+      "translation": "昨日は宿題をしてから寝ました。",
+      "focus": "숙제하고",
+      "distractors": [
+       "숙제했고요",
+       "숙제해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-4",
+      "text": "형은 회사원이고 누나는 학생이에요.",
+      "reading": "형은 회사워니고 누나는 학쌩이에요.",
+      "translation": "兄は会社員で、姉は学生です。",
+      "focus": "회사원이고",
+      "distractors": [
+       "회사원고",
+       "회사원하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-5",
+      "text": "샤워하고 아침을 먹어요.",
+      "reading": "샤워하고 아치믈 머거요.",
+      "translation": "シャワーを浴びてから朝ご飯を食べます。",
+      "focus": "샤워하고",
+      "distractors": [
+       "샤워해고",
+       "샤워하는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-6",
+      "text": "빵하고 우유를 샀어요.",
+      "reading": "빵하고 우유를 사써요.",
+      "translation": "パンと牛乳を買いました。",
+      "focus": "빵하고",
+      "distractors": [
+       "빵고",
+       "빵이고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
