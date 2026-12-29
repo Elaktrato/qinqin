@@ -1,0 +1,33 @@
+# fr-grammar-ja: review of the French grammar lessons explained in Japanese
+
+The lessons are the reviewed lessons of `fr-grammar` (see its `REVIEW.md`, including the second teacher review of
+2026-12-29), written again in Japanese for Japanese speakers, with the same ids and the same French examples.
+**Reviewed by agents acting as Japanese-speaking teachers of French, not yet by a person** (the manifest notice says so).
+
+## How it was made
+
+1. **Writing.** Seven agents (Claude) acting as Japanese-speaking teachers of French wrote one fragment each from the
+   English-explained source, with a guide: keep every id, row, French text, gap, wrong answer and reading; explain for
+   Japanese speakers, comparing with Japanese where it helps instead of translating the English word for word, leave German
+   comparisons out and English ones only where a reader is warned that they come from English; make every translation
+   leave only the right answer for its gap; run the build check.
+2. **Review.** Fresh agents acting as Japanese-speaking teachers of French read every fragment against its English source in
+   rounds, each with the earlier rounds' logs: is the French grammar right, is every claim about Japanese true, is the
+   Japanese correct and natural, does a translation change the meaning or make a wrong answer right. Mistakes found in
+   one pack were added to the writers' guide and checked in every pack.
+
+25 fixes in all. 3 of the 7 parts ended with a round that found no error. The others' last round still
+found one to three small slips, fixed in that round, and no round was run after it, so a few may remain.
+
+| Part | Rounds | Errors fixed per round |
+|---|---|---|
+| sounds | 2 | 2 → 1 |
+| a1-part-a | 2 | 4 → 0 |
+| a1-part-b | 2 | 2 → 0 |
+| a2-part-a | 2 | 1 → 1 |
+| a2-part-b | 2 | 5 → 0 |
+| b1-part-a | 2 | 2 → 1 |
+| b1-part-b | 2 | 5 → 1 |
+
+The review logs are kept with the project's working files (`grammar-more-languages/review/` in the project files),
+not in the repository.

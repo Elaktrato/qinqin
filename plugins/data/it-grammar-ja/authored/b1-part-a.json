@@ -479,7 +479,7 @@
 					"推量：sarà a casa（今）/ sarà uscito（過去）/ avrà avuto ottant'anni"
 				],
 				"body": [
-					"前未来は近過去と同じ作り方で、助動詞を単純未来にします：avrò, avrai, avrà, avremo, avrete, avranno + finito；sarò, sarai, sarà, saremo, sarete, saranno + partito。essere のときの一致はいつもどおりです。一つめの用法は、未来の別の動作より前に終わっている未来の動作で、ふつう quando、appena（〜するとすぐ）、dopo che の後に来ます：Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò。entro と一緒に使うと期限を表します：Entro venerdì avremo finito il lavoro。日本語では「〜し終わったら」の「た」で先後関係を示しますが、イタリア語ではそれを動詞の形で表します。",
+					"前未来は近過去と同じ作り方で、助動詞を単純未来にします：avrò, avrai, avrà, avremo, avrete, avranno + finito；sarò, sarai, sarà, saremo, sarete, saranno + partito。essere のときの一致はいつもどおりです。一つめの用法は、未来の別の動作より前に終わっている未来の動作で、ふつう quando、appena（〜するとすぐ）、dopo che の後に来ます：Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò。entro と一緒に使うと期限を表します：Entro venerdì avremo finito il lavoro。日本語では「〜し終わったら」のように「た」の形で先後関係を示しますが、イタリア語では未来のある時点までに終わっていることを、前未来という専用の形で表します。",
 					"くだけた話し言葉では、多くのイタリア人が現在形で簡単に quando finisci, chiamami や appena arrivo, ti scrivo と言います。これはごく普通で、正しい言い方です。前未来はきちんとした言い方で、書かれた文章で目にする形です。近過去を使った quando hai finito, chiamami も耳にします。話し言葉ではよくありますが、書くときは前未来にしましょう。",
 					"二つめの用法は会話でとてもよく使われます。過去についての推量です。単純未来が現在について推量するように（Sarà a casa, a quest'ora：今ごろは家にいるだろう）、前未来はすでに起きたことについて推量します：Non risponde al telefono: sarà già uscito（もう出かけたんだろう）；Quando l'ho conosciuto, avrà avuto più di ottant'anni。独り言で首をかしげるときにも使います：Dove avrò messo gli occhiali?（眼鏡をどこに置いたんだろう？）。Deve essere uscito もほぼ同じ意味で、どちらも会話でよく使われます。",
 					"日本語では推量を「〜だろう」「〜でしょう」「〜たのかな」のような文末の表現で表します。イタリア語では、その「だろう」が動詞の未来の形そのものに入っていると考えると分かりやすいでしょう：sarà uscito は「出かけたのだろう」です。dovere や forse ばかりに頼らず、sarà uscito も積極的に使ってください。少なくとも同じくらいよく使われる形です。未来の先後関係では、quando hai finito は話し言葉なら通りますが、書くときは quando avrai finito にします。どちらの用法でも、助動詞は近過去と同じものを選びます：sarà uscito, avrà mangiato。"
@@ -665,7 +665,7 @@
 					{
 						"id": "b1-condizionale-passato-3",
 						"text": "Sarei venuto volentieri, ma avevo la febbre.",
-						"translation": "本当なら喜んで行ったんだけど、熱があったんだ。",
+						"translation": "喜んで行くところだったんだけど、熱があったんだ。",
 						"focus": "Sarei venuto",
 						"distractors": [
 							"Avrei venuto",
@@ -1887,7 +1887,7 @@
 					"il quale は性と数を示す関係代名詞で、前に定冠詞をつけます：il quale, la quale, i quali, le quali。前置詞の後では cui の代わりになり、定冠詞は di, a, da, in, su と結合します（del quale, alla quale）：la ditta per la quale lavoro（= per cui lavoro）、i ragazzi con i quali vai in vacanza、il libro del quale ti ho parlato。主語として che の代わりにもなりますが、主に書き言葉です。che では何を指すか曖昧になるときに便利です：La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale と言えば、ロンドンに住んでいるのはマルコではなく姉のほうだと分かります。日常の会話では che と cui のほうが自然です。",
 					"chi は「〜する人」「〜する人は誰でも」という意味です。先行詞を自分の中に含んでいるので、前に名詞を置きません。そして、多くの人を指していても動詞は必ず単数です：Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire。疑問詞と混同しないように：Chi è? は「誰？」と尋ねる文ですが、ここでの chi は二つの動詞をつなぐ働きをしています。",
 					"「〜すること」「〜するもの」の意味には quello che、書き言葉では ciò che を使います：Non ho capito quello che hai detto; Ciò che conta è la salute。tutto と一緒なら tutto quello che, tutto ciò che です：Puoi prendere tutto quello che vuoi。間接疑問では che cosa や cosa も使えます（non so cosa vuoi）が、文の主語や目的語になれるのは quello che と ciò che だけです：Quello che mi piace è il mare。",
-					"日本語には関係代名詞がなく、「君が言ったこと」「大事なのは」のように、修飾する部分を名詞の前に置き、「こと」「の」でまとめます。イタリア語でこの「こと」「もの」にあたるのが quello の部分なので、省かないようにしましょう：「君が言ったこと」は quello che hai detto で、che hai detto ではありません。「欲しいものは全部」は tutto quello che vuoi で、tutto che vuoi は誤りです。chi は「〜する人たち」と複数の意味でも、動詞は単数のままで、chi vogliono とは言いません。il quale は話し言葉では控えめに使いましょう。che で済むところで使うと、堅苦しく、お役所的に聞こえます。"
+					"日本語には関係代名詞がなく、「君が言ったこと」「大事なのは」のように、修飾する部分を名詞の前に置き、「こと」「の」でまとめます。イタリア語でこの「こと」「もの」にあたるのが quello の部分なので、省かないようにしましょう：「君が言ったこと」は quello che hai detto で、che hai detto ではありません。「欲しいものは全部」は tutto quello che vuoi で、tutto che vuoi は誤りです。chi が「〜する人たち」という複数の意味のときでも、動詞は単数のままで、chi vogliono とは言いません。il quale は話し言葉では控えめに使いましょう。che で済むところで使うと、堅苦しく、お役所的に聞こえます。"
 				],
 				"examples": [
 					{
