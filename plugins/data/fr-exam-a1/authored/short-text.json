@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "a1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Hugo !\nMon train arrive à la gare de Nantes à 18 h 40, pas à 17 h 40. Tu peux venir me chercher en voiture ? J'ai deux gros sacs.\nMerci !\nCamille"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0001-1",
+				"stem": "Le train de Camille arrive à quelle heure ?",
+				"choices": [
+					"à 17 h 40",
+					"à 18 h 40",
+					"à 18 h 14"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Camille writes: \"Mon train arrive … à 18 h 40, pas à 17 h 40.\" 17:40 is the wrong time she corrects.",
+					"de": "Camille schreibt: „Mon train arrive … à 18 h 40, pas à 17 h 40.“ 17:40 ist die falsche Uhrzeit, die sie korrigiert."
+				}
+			},
+			{
+				"id": "a1-short-text-0001-2",
+				"stem": "Camille demande à Hugo de…",
+				"choices": [
+					"prendre le train avec elle",
+					"acheter deux gros sacs",
+					"venir à la gare en voiture"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She asks: \"Tu peux venir me chercher en voiture ?\" The two bags are hers already.",
+					"de": "Sie fragt: „Tu peux venir me chercher en voiture ?“ Die zwei Taschen hat sie schon."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Les enfants,\nIl y a une pizza dans le réfrigérateur pour le dîner. Ne mangez pas le gâteau : c'est pour l'anniversaire de mamie demain !\nJe rentre à 21 heures.\nBisous,\nMaman"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0002-1",
+				"stem": "Qu'est-ce que les enfants mangent ce soir ?",
+				"choices": [
+					"une pizza",
+					"le gâteau",
+					"une soupe"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"Il y a une pizza … pour le dîner.\" The cake is for grandma's birthday tomorrow.",
+					"de": "Auf dem Zettel steht: „Il y a une pizza … pour le dîner.“ Der Kuchen ist für Omas Geburtstag morgen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Boulangerie Le Goff\nOuvert du mardi au samedi de 7 h à 19 h 30, le dimanche de 7 h à 13 h.\nFermé le lundi.\nCroissants et pains au chocolat jusqu'à 11 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0003-1",
+				"stem": "Le dimanche, la boulangerie ferme à…",
+				"choices": [
+					"19 h 30",
+					"13 h",
+					"11 h"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On Sunday it is open \"de 7 h à 13 h\". 19:30 is the closing time from Tuesday to Saturday.",
+					"de": "Am Sonntag ist sie „de 7 h à 13 h“ geöffnet. 19.30 Uhr gilt von Dienstag bis Samstag."
+				}
+			},
+			{
+				"id": "a1-short-text-0003-2",
+				"stem": "Quel jour la boulangerie est-elle fermée ?",
+				"choices": [
+					"le dimanche",
+					"le mardi",
+					"le lundi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says: \"Fermé le lundi.\" On Sunday it is open in the morning.",
+					"de": "Auf dem Schild steht: „Fermé le lundi.“ Am Sonntag ist vormittags geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Benali, ici la secrétaire du docteur Roux. Le docteur est malade jeudi 15 janvier. Vous pouvez venir vendredi 16 janvier à 10 heures ? Merci de nous téléphoner au 04 72 18 35 60. Au revoir !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0004-1",
+				"stem": "Quel jour Mme Benali peut-elle voir le docteur ?",
+				"choices": [
+					"jeudi 15 janvier",
+					"vendredi 16 janvier",
+					"vendredi 15 janvier"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The secretary asks: \"Vous pouvez venir vendredi 16 janvier à 10 heures ?\" On Thursday the 15th the doctor is ill.",
+					"de": "Die Sekretärin fragt: „Vous pouvez venir vendredi 16 janvier à 10 heures ?“ Am Donnerstag, dem 15., ist der Arzt krank."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nDemain, mercredi, le bureau ouvre à 10 heures et pas à 8 heures, parce qu'on lave les fenêtres. Le soir, on ferme à 18 heures, comme toujours.\nBonne journée,\nSandrine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0005-1",
+				"stem": "Mercredi, le bureau ouvre à…",
+				"choices": [
+					"8 heures",
+					"10 heures",
+					"18 heures"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Sandrine writes: \"le bureau ouvre à 10 heures et pas à 8 heures\". 18:00 is the closing time.",
+					"de": "Sandrine schreibt: „le bureau ouvre à 10 heures et pas à 8 heures“. Um 18 Uhr wird geschlossen."
+				}
+			},
+			{
+				"id": "a1-short-text-0005-2",
+				"stem": "Pourquoi le bureau ouvre-t-il plus tard ?",
+				"choices": [
+					"Sandrine est malade.",
+					"On lave la cuisine.",
+					"On lave les fenêtres."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The reason is given with parce que: \"parce qu'on lave les fenêtres\".",
+					"de": "Der Grund steht nach parce que: „parce qu'on lave les fenêtres“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nVendredi 6 février, il n'y a pas de cantine à l'école. Les enfants mangent à la maison. Venez chercher votre enfant à 11 h 45, s'il vous plaît. L'après-midi, la classe commence à 13 h 30.\nMerci,\nMme Lefèvre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0006-1",
+				"stem": "Le vendredi 6 février, à midi, les enfants…",
+				"choices": [
+					"mangent à la cantine",
+					"restent dans la classe",
+					"mangent à la maison"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher writes: \"il n'y a pas de cantine\" and \"Les enfants mangent à la maison.\"",
+					"de": "Die Lehrerin schreibt: „il n'y a pas de cantine“ und „Les enfants mangent à la maison.“"
+				}
+			},
+			{
+				"id": "a1-short-text-0006-2",
+				"stem": "L'après-midi, la classe commence à…",
+				"choices": [
+					"11 h 45",
+					"13 h 30",
+					"6 h"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"L'après-midi, la classe commence à 13 h 30.\" At 11:45 the parents come to get their child.",
+					"de": "„L'après-midi, la classe commence à 13 h 30.“ Um 11.45 Uhr holen die Eltern ihr Kind ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "À vendre : guitare pour débutant, noire, avec son sac. Elle est comme neuve. 25 euros.\nTéléphonez à Malik le matin, avant 10 h, au 06 45 22 81 09."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0007-1",
+				"stem": "On peut téléphoner à Malik…",
+				"choices": [
+					"le soir",
+					"à midi",
+					"le matin"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says: \"Téléphonez à Malik le matin, avant 10 h\".",
+					"de": "In der Anzeige steht: „Téléphonez à Malik le matin, avant 10 h“."
+				}
+			},
+			{
+				"id": "a1-short-text-0007-2",
+				"stem": "La guitare coûte…",
+				"choices": [
+					"10 euros",
+					"25 euros",
+					"45 euros"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The price is \"25 euros\". 10 is the hour; 45 is part of the phone number.",
+					"de": "Der Preis ist „25 euros“. 10 ist die Uhrzeit, 45 gehört zur Telefonnummer."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Médiathèque de Quimper\nBonjour monsieur Kerjean,\nMerci de rapporter vos deux livres avant le samedi 14 mars. La médiathèque est ouverte le samedi de 10 h à 17 h.\nBonne journée !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0008-1",
+				"stem": "M. Kerjean doit rapporter ses livres avant…",
+				"choices": [
+					"samedi 17 mars",
+					"samedi 14 mars",
+					"lundi 14 mars"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: \"avant le samedi 14 mars\". 17 is the closing hour.",
+					"de": "In der Nachricht steht: „avant le samedi 14 mars“. 17 ist die Uhrzeit, zu der geschlossen wird."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou Léa !\nCe soir, le film commence à 20 h 15 au cinéma Lumière. On se voit devant le cinéma à 20 h ? J'ai déjà les deux billets.\nÀ ce soir,\nInès"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0009-1",
+				"stem": "Où Inès et Léa se voient-elles ?",
+				"choices": [
+					"dans le cinéma",
+					"devant le cinéma",
+					"chez Inès"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Inès writes: \"On se voit devant le cinéma à 20 h ?\" – in front of the cinema, not inside.",
+					"de": "Inès schreibt: „On se voit devant le cinéma à 20 h ?“ – vor dem Kino, nicht drinnen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hôtel des Pins – Informations\nPetit déjeuner : de 7 h à 10 h en semaine, de 8 h à 11 h le week-end.\nPiscine : de 9 h à 20 h.\nMerci de ne pas manger à la piscine."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0010-1",
+				"stem": "Le samedi, on peut prendre le petit déjeuner jusqu'à…",
+				"choices": [
+					"10 h",
+					"20 h",
+					"11 h"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At the weekend breakfast is \"de 8 h à 11 h\". 10:00 is the end on weekdays.",
+					"de": "Am Wochenende gibt es Frühstück „de 8 h à 11 h“. 10 Uhr gilt unter der Woche."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Da Silva,\nMardi 14 avril, nous rentrons du travail à 18 h 30, mais notre fils Elouan rentre de l'école à 16 h 30. Il peut attendre chez vous, s'il vous plaît ? Il a ses devoirs avec lui.\nMerci beaucoup !\nPaul et Soraya"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0011-1",
+				"stem": "Paul et Soraya demandent à Mme Da Silva de…",
+				"choices": [
+					"chercher Elouan à l'école",
+					"garder Elouan chez elle après l'école",
+					"faire les devoirs avec Elouan"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They ask: \"Il peut attendre chez vous ?\" So Elouan waits at her home after school until his parents come back.",
+					"de": "Sie fragen: „Il peut attendre chez vous ?“ Elouan wartet also nach der Schule bei ihr, bis die Eltern zurückkommen."
+				}
+			},
+			{
+				"id": "a1-short-text-0011-2",
+				"stem": "Elouan rentre de l'école à…",
+				"choices": [
+					"18 h 30",
+					"14 h",
+					"16 h 30"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Notre fils Elouan rentre de l'école à 16 h 30.\" At 18:30 his parents come home.",
+					"de": "„Notre fils Elouan rentre de l'école à 16 h 30.“ Um 18.30 Uhr kommen seine Eltern nach Hause."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pharmacie de la Gare\nAujourd'hui, la pharmacie ferme à 12 h 30.\nCet après-midi, allez à la pharmacie du Marché, 8 place de la République. Elle est ouverte jusqu'à 20 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0012-1",
+				"stem": "Cet après-midi, on peut aller…",
+				"choices": [
+					"à la pharmacie du Marché",
+					"à la pharmacie de la Gare",
+					"à la pharmacie de la République"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign says: \"Cet après-midi, allez à la pharmacie du Marché\". Place de la République is only its address.",
+					"de": "Auf dem Schild steht: „Cet après-midi, allez à la pharmacie du Marché“. Place de la République ist nur die Adresse."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Thierry,\nJe suis chez le médecin ce matin. J'arrive au bureau vers 11 h. Tu peux dire à madame Nguyen que je ne déjeune pas avec elle à midi ?\nMerci et à tout à l'heure !\nYasmine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0013-1",
+				"stem": "Yasmine arrive au bureau…",
+				"choices": [
+					"à midi",
+					"ce soir",
+					"vers 11 h"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Yasmine writes: \"J'arrive au bureau vers 11 h.\" Midday is the lunch she cancels.",
+					"de": "Yasmine schreibt: „J'arrive au bureau vers 11 h.“ Mittags ist das Essen, das sie absagt."
+				}
+			},
+			{
+				"id": "a1-short-text-0013-2",
+				"stem": "Aujourd'hui, Yasmine ne peut pas…",
+				"choices": [
+					"déjeuner avec Mme Nguyen",
+					"aller chez le médecin",
+					"venir au bureau"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She asks Thierry to say \"que je ne déjeune pas avec elle à midi\". She is at the doctor's and comes to the office later.",
+					"de": "Thierry soll sagen: „que je ne déjeune pas avec elle à midi“. Sie ist beim Arzt und kommt später ins Büro."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Piscine de Brest\nDu lundi au vendredi : de 12 h à 14 h et de 17 h à 21 h.\nSamedi et dimanche : de 9 h à 18 h.\nLes enfants de moins de 8 ans viennent avec un parent."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0014-1",
+				"stem": "Le mardi, la piscine est ouverte…",
+				"choices": [
+					"de 12 h à 14 h et de 17 h à 21 h",
+					"de 9 h à 14 h et de 17 h à 21 h",
+					"de 12 h à 14 h et de 17 h à 18 h"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tuesday is a weekday: \"Du lundi au vendredi : de 12 h à 14 h et de 17 h à 21 h\". 9–18 is the weekend.",
+					"de": "Dienstag ist ein Wochentag: „Du lundi au vendredi : de 12 h à 14 h et de 17 h à 21 h“. 9–18 Uhr gilt am Wochenende."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Anna,\nVotre cours de français commence le lundi 7 septembre à 18 h, salle 12. Il y a cours le lundi et le jeudi. Apportez un cahier et un stylo, s'il vous plaît.\nÀ bientôt !\nÉcole de langues Le Pont, Lyon"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0015-1",
+				"stem": "Anna a cours de français…",
+				"choices": [
+					"le lundi et le mardi",
+					"seulement le lundi",
+					"le lundi et le jeudi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The email says: \"Il y a cours le lundi et le jeudi.\" Monday 7 September is only the first lesson.",
+					"de": "In der E-Mail steht: „Il y a cours le lundi et le jeudi.“ Montag, der 7. September, ist nur die erste Stunde."
+				}
+			},
+			{
+				"id": "a1-short-text-0015-2",
+				"stem": "Pour le cours, Anna doit apporter…",
+				"choices": [
+					"un cahier et un stylo",
+					"un livre et un stylo",
+					"un ordinateur"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The school asks: \"Apportez un cahier et un stylo\". A book is not mentioned.",
+					"de": "Die Schule bittet: „Apportez un cahier et un stylo“. Ein Buch wird nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Allô Mathieu ? C'est Romain. Je suis au supermarché pour la fête de samedi. On prend du jus d'orange ou du jus de pomme ? J'ai déjà le pain et le fromage. Appelle-moi vite, s'il te plaît !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0016-1",
+				"stem": "Romain veut savoir…",
+				"choices": [
+					"quel jus il doit acheter",
+					"s'il doit acheter du pain",
+					"quel jour est la fête"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Romain asks: \"On prend du jus d'orange ou du jus de pomme ?\" He already has the bread, and the party is on Saturday.",
+					"de": "Romain fragt: „On prend du jus d'orange ou du jus de pomme ?“ Das Brot hat er schon, und die Party ist am Samstag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "À louer : garage près de la gare de Rennes, pour une voiture ou deux motos. 60 euros par mois, libre à partir du 1er octobre.\nÉcrivez à M. Kerbrat : kerbrat.garage@mail.fr"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0017-1",
+				"stem": "Le garage coûte…",
+				"choices": [
+					"60 euros par mois",
+					"60 euros par semaine",
+					"16 euros par mois"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad says: \"60 euros par mois\" – per month, not per week.",
+					"de": "In der Anzeige steht: „60 euros par mois“ – pro Monat, nicht pro Woche."
+				}
+			},
+			{
+				"id": "a1-short-text-0017-2",
+				"stem": "Dans le garage, on peut mettre…",
+				"choices": [
+					"deux voitures",
+					"trois motos",
+					"une voiture"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The garage is \"pour une voiture ou deux motos\": one car, not two cars.",
+					"de": "Die Garage ist „pour une voiture ou deux motos“: für ein Auto, nicht für zwei Autos."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers voisins,\nJeudi 21 mai, de 8 h à 12 h, l'ascenseur du 12 rue Victor-Duruy ne marche pas. Prenez l'escalier, s'il vous plaît. L'après-midi, tout va bien.\nMerci et bonne journée !\nM. Ferreira"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0018-1",
+				"stem": "Le jeudi 21 mai, l'ascenseur ne marche pas…",
+				"choices": [
+					"l'après-midi",
+					"le matin",
+					"toute la journée"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lift does not work \"de 8 h à 12 h\", in the morning. \"L'après-midi, tout va bien.\"",
+					"de": "Der Aufzug funktioniert „de 8 h à 12 h“ nicht, also am Vormittag. „L'après-midi, tout va bien.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Restaurant Chez Aminata\nMenu du midi : 14 euros, un plat et un dessert.\nLe soir : à la carte.\nFermé le dimanche soir et le lundi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0019-1",
+				"stem": "Avec le menu du midi, on a…",
+				"choices": [
+					"un plat et un café",
+					"un plat et un dessert",
+					"deux plats"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The menu is \"14 euros, un plat et un dessert\".",
+					"de": "Das Menü kostet „14 euros, un plat et un dessert“."
+				}
+			},
+			{
+				"id": "a1-short-text-0019-2",
+				"stem": "Le restaurant est fermé…",
+				"choices": [
+					"le dimanche midi",
+					"le samedi soir",
+					"le lundi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It is closed \"le dimanche soir et le lundi\". On Sunday at lunchtime it is open.",
+					"de": "Es ist „le dimanche soir et le lundi“ geschlossen. Sonntagmittag ist geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Papa,\nJe suis chez Chloé. Je rentre à pied à 19 h avec Chloé et sa mère : elles habitent à côté de la boulangerie. Ne viens pas en voiture !\nBisous,\nZoé"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0020-1",
+				"stem": "Avec qui Zoé rentre-t-elle ?",
+				"choices": [
+					"avec son père",
+					"avec Chloé et sa mère",
+					"avec la boulangère"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Zoé writes: \"Je rentre à pied … avec Chloé et sa mère\". Her father must not come by car.",
+					"de": "Zoé schreibt: „Je rentre à pied … avec Chloé et sa mère“. Ihr Vater soll nicht mit dem Auto kommen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Magasin Marine, Lorient\nCette semaine, tous les pulls coûtent 25 euros et les tee-shirts 8 euros.\nLes manteaux : 20 % moins chers.\nOuvert tous les jours de 10 h à 19 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0021-1",
+				"stem": "Cette semaine, un tee-shirt coûte…",
+				"choices": [
+					"25 euros",
+					"20 euros",
+					"8 euros"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says: \"les tee-shirts 8 euros\". 25 euros is the price of a pullover.",
+					"de": "Auf dem Schild steht: „les tee-shirts 8 euros“. 25 Euro kostet ein Pullover."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nVendredi, c'est mon anniversaire ! J'apporte des gâteaux et du café à 16 h, dans la salle 3, à côté de la cuisine. Venez tous !\nBastien"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0022-1",
+				"stem": "Où est la fête de Bastien ?",
+				"choices": [
+					"dans la salle 3",
+					"dans la cuisine",
+					"au café"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bastien writes: \"dans la salle 3, à côté de la cuisine\" – next to the kitchen, not in it.",
+					"de": "Bastien schreibt: „dans la salle 3, à côté de la cuisine“ – neben der Küche, nicht darin."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bus de Tours – Ligne 5\nDu lundi 22 au vendredi 26 juin, le bus ne s'arrête pas à l'arrêt « Musée ». Prenez le bus à l'arrêt « Parc », dans la rue Nationale.\nMerci !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0023-1",
+				"stem": "Du 22 au 26 juin, on prend le bus de la ligne 5…",
+				"choices": [
+					"à l'arrêt « Musée »",
+					"à la gare",
+					"à l'arrêt « Parc »"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says: \"Prenez le bus à l'arrêt « Parc »\". The bus does not stop at \"Musée\".",
+					"de": "Im Hinweis steht: „Prenez le bus à l'arrêt « Parc »“. An der Haltestelle „Musée“ hält der Bus nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de tennis de Pau\nBonjour à tous ! Demain, il va pleuvoir. Le cours de 18 h n'est pas au club : il est dans la salle de sport de l'école Jean-Moulin, à la même heure.\nÀ demain !\nKarim"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0024-1",
+				"stem": "Demain, le cours de tennis est…",
+				"choices": [
+					"dans la salle de sport du club",
+					"dans la cour de l'école",
+					"dans la salle de sport de l'école"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Karim writes that the lesson is \"dans la salle de sport de l'école Jean-Moulin, à la même heure\" because of rain.",
+					"de": "Karim schreibt, die Stunde ist wegen Regen „dans la salle de sport de l'école Jean-Moulin, à la même heure“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Jakub,\nJe travaille ce soir. Il y a du poulet et du riz dans le réfrigérateur. Tu peux manger avec Lucas à 19 h 30. Lucas doit faire ses devoirs avant le dîner. Je rentre vers 22 h.\nBonne soirée !\nSylvie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0025-1",
+				"stem": "Qui doit faire ses devoirs ?",
+				"choices": [
+					"Jakub",
+					"Sylvie",
+					"Lucas"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sylvie writes: \"Lucas doit faire ses devoirs avant le dîner.\"",
+					"de": "Sylvie schreibt: „Lucas doit faire ses devoirs avant le dîner.“"
+				}
+			},
+			{
+				"id": "a1-short-text-0025-2",
+				"stem": "Sylvie rentre à la maison…",
+				"choices": [
+					"vers 22 h",
+					"à 19 h 30",
+					"demain matin"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes: \"Je rentre vers 22 h.\" 19:30 is dinner time for the boys.",
+					"de": "Sie schreibt: „Je rentre vers 22 h.“ Um 19.30 Uhr essen die Jungen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salle de sport Forme Plus\nBonjour Élodie,\nVotre carte finit le 31 mars. Pour continuer, c'est 30 euros par mois. Vous pouvez payer à la salle, du lundi au samedi.\nÀ bientôt !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0026-1",
+				"stem": "Pour continuer, Élodie va payer…",
+				"choices": [
+					"30 euros par an",
+					"31 euros par mois",
+					"30 euros par mois"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says: \"c'est 30 euros par mois\". 31 is the date in March.",
+					"de": "In der Nachricht steht: „c'est 30 euros par mois“. 31 ist das Datum im März."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nL'examen d'anglais n'est pas mardi : il est jeudi 12 novembre à 14 h, salle 8. Apprenez bien les mots des leçons 4 et 5.\nBon courage !\nM. Kowalski"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0027-1",
+				"stem": "L'examen d'anglais est…",
+				"choices": [
+					"mardi à 14 h",
+					"jeudi à 14 h",
+					"jeudi à 8 h"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher writes: \"il est jeudi 12 novembre à 14 h, salle 8\". 8 is the room, and it is not on Tuesday.",
+					"de": "Der Lehrer schreibt: „il est jeudi 12 novembre à 14 h, salle 8“. 8 ist der Raum, und Dienstag stimmt nicht."
+				}
+			},
+			{
+				"id": "a1-short-text-0027-2",
+				"stem": "Les élèves doivent apprendre…",
+				"choices": [
+					"les mots des leçons 4 et 5",
+					"les mots de la leçon 8",
+					"les mots de la leçon 12"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He asks: \"Apprenez bien les mots des leçons 4 et 5.\"",
+					"de": "Er bittet: „Apprenez bien les mots des leçons 4 et 5.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Marché d'Uzès\nTous les samedis, de 8 h à 13 h, place aux Herbes.\nEn juillet et en août, il y a aussi un marché le mercredi matin.\nFruits, légumes, fromages, fleurs."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0028-1",
+				"stem": "En août, il y a un marché…",
+				"choices": [
+					"le mercredi et le samedi",
+					"seulement le samedi",
+					"seulement le mercredi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There is a market every Saturday, and \"En juillet et en août, il y a aussi un marché le mercredi matin\".",
+					"de": "Jeden Samstag gibt es Markt, und „En juillet et en août, il y a aussi un marché le mercredi matin“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chérie,\nJe suis au marché. Il n'y a pas de poisson aujourd'hui. Je prends du poulet pour ce soir ? Et tu veux des tomates ou une salade ?\nBisous,\nThomas"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0029-1",
+				"stem": "Pourquoi Thomas ne prend-il pas de poisson ?",
+				"choices": [
+					"Il préfère le poulet ce soir.",
+					"Il n'y a pas de poisson.",
+					"Le poisson est trop cher."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Thomas writes: \"Il n'y a pas de poisson aujourd'hui.\" He says nothing about price or taste.",
+					"de": "Thomas schreibt: „Il n'y a pas de poisson aujourd'hui.“ Über Preis oder Geschmack sagt er nichts."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bureau de poste de la rue Victor-Hugo\nFermé du lundi 3 au samedi 8 août.\nPour vos lettres et vos paquets, allez au bureau de poste de la place Carnot, ouvert de 9 h à 18 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0030-1",
+				"stem": "Du 3 au 8 août, on peut aller à la poste…",
+				"choices": [
+					"de la rue Victor-Hugo",
+					"de la gare",
+					"de la place Carnot"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The post office in rue Victor-Hugo is closed; the sign says: \"allez au bureau de poste de la place Carnot\".",
+					"de": "Die Post in der Rue Victor-Hugo ist geschlossen; auf dem Schild steht: „allez au bureau de poste de la place Carnot“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Martin,\nMon fils Yanis est malade. Il reste à la maison aujourd'hui et demain. Il revient lundi. Vous pouvez donner ses devoirs à sa copine Lina ? Elle habite à côté de chez nous.\nMerci,\nSamira Haddad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0031-1",
+				"stem": "Yanis revient à l'école…",
+				"choices": [
+					"demain",
+					"aujourd'hui",
+					"lundi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "His mother writes: \"Il revient lundi.\" Today and tomorrow he stays at home.",
+					"de": "Seine Mutter schreibt: „Il revient lundi.“ Heute und morgen bleibt er zu Hause."
+				}
+			},
+			{
+				"id": "a1-short-text-0031-2",
+				"stem": "Mme Haddad demande à Mme Martin de…",
+				"choices": [
+					"donner les devoirs à Lina",
+					"téléphoner à Lina",
+					"venir chez eux lundi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She asks: \"Vous pouvez donner ses devoirs à sa copine Lina ?\"",
+					"de": "Sie fragt: „Vous pouvez donner ses devoirs à sa copine Lina ?“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chat trouvé !\nPetit chat gris et blanc, trouvé samedi 9 mai au soir dans la rue des Lilas. Il est chez moi, au numéro 14 de la rue.\nTéléphonez-moi au 06 31 47 92 05.\nNoémie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0032-1",
+				"stem": "Où est le chat maintenant ?",
+				"choices": [
+					"chez Noémie, au numéro 14",
+					"dans la rue des Lilas",
+					"chez une voisine, au numéro 9"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Noémie writes: \"Il est chez moi, au numéro 14 de la rue.\" The street is where she found it.",
+					"de": "Noémie schreibt: „Il est chez moi, au numéro 14 de la rue.“ In der Straße hat sie ihn gefunden."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cuisine du bureau\nLe vendredi à 17 h, on lave le réfrigérateur. Merci de prendre votre nourriture avant !\nEt lavez vos tasses, s'il vous plaît.\nMerci à tous !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0033-1",
+				"stem": "Le vendredi, avant 17 h, il faut…",
+				"choices": [
+					"laver le réfrigérateur",
+					"acheter des tasses pour le bureau",
+					"prendre sa nourriture"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says: \"Merci de prendre votre nourriture avant !\" The fridge is cleaned by others at 17:00.",
+					"de": "Auf dem Schild steht: „Merci de prendre votre nourriture avant !“ Den Kühlschrank waschen andere um 17 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Taxi Garonne, Bordeaux\nBonjour, votre taxi arrive devant le 25 avenue Jean-Jaurès demain à 6 h 10. C'est une voiture grise. Prix pour l'aéroport : 38 euros.\nBon voyage !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0034-1",
+				"stem": "Le taxi va…",
+				"choices": [
+					"à l'aéroport",
+					"à la gare",
+					"au 38 avenue Jean-Jaurès"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message gives the \"Prix pour l'aéroport\". The taxi picks the person up at number 25.",
+					"de": "In der Nachricht steht der „Prix pour l'aéroport“. Abgeholt wird man vor Nummer 25."
+				}
+			},
+			{
+				"id": "a1-short-text-0034-2",
+				"stem": "La voiture du taxi est…",
+				"choices": [
+					"bleue",
+					"blanche",
+					"grise"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says: \"C'est une voiture grise.\"",
+					"de": "In der Nachricht steht: „C'est une voiture grise.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Musée des Beaux-Arts de Nancy\nEntrée : 7 euros.\nÉtudiants : 4 euros.\nEnfants de moins de 12 ans : gratuit.\nOuvert tous les jours sauf le mardi, de 10 h à 18 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0035-1",
+				"stem": "Un étudiant paie…",
+				"choices": [
+					"7 euros",
+					"12 euros",
+					"4 euros"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The price list says: \"Étudiants : 4 euros.\" 7 euros is the normal price.",
+					"de": "In der Preisliste steht: „Étudiants : 4 euros.“ 7 Euro ist der normale Preis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Désolée, Mélanie !\nJe ne peux pas venir à ta fête ce soir : mon fils est malade. Je viens demain après-midi avec le gâteau, ça va ?\nBonne soirée à tous !\nSoazig"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0036-1",
+				"stem": "Pourquoi Soazig ne vient-elle pas ce soir ?",
+				"choices": [
+					"Elle est malade.",
+					"Son fils est malade.",
+					"Elle fait un gâteau."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Soazig writes: \"mon fils est malade\". She brings the cake tomorrow.",
+					"de": "Soazig schreibt: „mon fils est malade“. Den Kuchen bringt sie morgen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour !\nJe m'appelle Inês Teixeira, j'ai 23 ans et je suis étudiante. Je donne des cours de piano aux enfants le mercredi et le samedi. Je parle français, anglais et italien. 15 euros l'heure.\nTéléphone : 07 52 18 64 30"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0037-1",
+				"stem": "Inês donne ses cours…",
+				"choices": [
+					"tous les jours",
+					"le mardi et le jeudi",
+					"le mercredi et le samedi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Inês writes: \"Je donne des cours de piano aux enfants le mercredi et le samedi.\"",
+					"de": "Inês schreibt: „Je donne des cours de piano aux enfants le mercredi et le samedi.“"
+				}
+			},
+			{
+				"id": "a1-short-text-0037-2",
+				"stem": "Inês donne des cours…",
+				"choices": [
+					"d'anglais",
+					"de piano",
+					"d'italien"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She gives \"des cours de piano\". She speaks English and Italian, but she does not teach them.",
+					"de": "Sie gibt „des cours de piano“ (Klavierstunden). Englisch und Italienisch spricht sie, aber sie unterrichtet es nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Docteur Anne Lambert\nLundi, mardi, jeudi et vendredi : de 8 h 30 à 12 h et de 14 h à 19 h.\nLe samedi : de 9 h à 12 h.\nFermé le mercredi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0038-1",
+				"stem": "Le cabinet du docteur Lambert est fermé…",
+				"choices": [
+					"le samedi",
+					"le mercredi",
+					"le lundi matin"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: \"Fermé le mercredi.\" On Saturday it is open in the morning, and on Monday from 8:30.",
+					"de": "Auf dem Schild steht: „Fermé le mercredi.“ Am Samstag ist vormittags offen, am Montag ab 8.30 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Magasin Téléphone Plus, Metz\nBonjour monsieur Petit, votre nouveau portable est au magasin. Vous pouvez venir le chercher du mardi au samedi, de 10 h à 19 h. Apportez votre ticket, s'il vous plaît."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0039-1",
+				"stem": "M. Petit peut aller chercher son portable…",
+				"choices": [
+					"le lundi",
+					"seulement le samedi",
+					"du mardi au samedi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says: \"Vous pouvez venir le chercher du mardi au samedi\".",
+					"de": "In der Nachricht steht: „Vous pouvez venir le chercher du mardi au samedi“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers voisins,\nSamedi soir, nous faisons une fête pour les 30 ans de Kevin. Il y a un peu de musique jusqu'à minuit. Désolés ! Venez boire un verre avec nous, appartement 6.\nKevin et Thuy"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0040-1",
+				"stem": "Pourquoi y a-t-il une fête samedi ?",
+				"choices": [
+					"pour l'anniversaire de Kevin",
+					"pour les 30 ans de Thuy",
+					"pour le nouvel appartement"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"une fête pour les 30 ans de Kevin\" – Kevin's birthday, not Thuy's.",
+					"de": "Auf dem Zettel steht: „une fête pour les 30 ans de Kevin“ – Kevins Geburtstag, nicht der von Thuy."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour,\nJe suis en vacances jusqu'au vendredi 21 août. Pour une question importante, téléphonez à Olivier Dumas au 03 88 41 20 17. Je réponds à votre e-mail le lundi 24 août.\nMerci,\nAurélie Schmitt"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0041-1",
+				"stem": "Quand Aurélie répond-elle à l'e-mail ?",
+				"choices": [
+					"le 21 août",
+					"le 24 août",
+					"demain"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Aurélie writes: \"Je réponds à votre e-mail le lundi 24 août.\" Her holiday ends on the 21st.",
+					"de": "Aurélie schreibt: „Je réponds à votre e-mail le lundi 24 août.“ Ihr Urlaub endet am 21."
+				}
+			},
+			{
+				"id": "a1-short-text-0041-2",
+				"stem": "Pour une question importante, on doit…",
+				"choices": [
+					"écrire à Olivier Dumas",
+					"téléphoner à Olivier Dumas",
+					"attendre le 21 août"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: \"téléphonez à Olivier Dumas\" – phone him, not write to him.",
+					"de": "In der Nachricht steht: „téléphonez à Olivier Dumas“ – anrufen, nicht schreiben."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Supermarché du Port\nCette semaine :\npommes : 2 euros le kilo\nbananes : 1,50 euro le kilo\npoulet : 6 euros le kilo\nOuvert du lundi au samedi de 8 h 30 à 20 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0042-1",
+				"stem": "Un kilo de bananes coûte…",
+				"choices": [
+					"2 euros",
+					"1,50 euro",
+					"6 euros"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ad says: \"bananes : 1,50 euro le kilo\". 2 euros is the price of apples.",
+					"de": "In der Anzeige steht: „bananes : 1,50 euro le kilo“. 2 Euro kosten die Äpfel."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nLe vendredi 3 juillet, l'école ferme à 12 h. La fête de l'école commence à 15 h dans le parc, à côté de la piscine. Venez avec vos enfants !\nLe directeur"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0043-1",
+				"stem": "Le 3 juillet, la fête de l'école commence…",
+				"choices": [
+					"à 15 h dans le parc",
+					"à 12 h à l'école",
+					"à 15 h à la piscine"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"La fête de l'école commence à 15 h dans le parc\". The pool is only next to the park.",
+					"de": "Im Brief steht: „La fête de l'école commence à 15 h dans le parc“. Das Schwimmbad ist nur daneben."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Désolée, Antoine !\nJe suis dans le bus et il y a beaucoup de voitures. J'arrive au restaurant à 13 h 15, pas à 12 h 45. Prends une salade pour moi, s'il te plaît !\nMaëlle"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0044-1",
+				"stem": "Maëlle demande à Antoine de…",
+				"choices": [
+					"prendre une salade pour elle",
+					"venir avec elle en bus",
+					"arriver à 13 h 15"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Maëlle writes: \"Prends une salade pour moi\". 13:15 is the time she arrives.",
+					"de": "Maëlle schreibt: „Prends une salade pour moi“. Um 13.15 Uhr kommt sie an."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Parking de la gare\n1 heure : 2 euros\n24 heures : 12 euros\nOuvert 24 h sur 24, 7 jours sur 7.\nLe dimanche, on ne paie pas.\nPaiement par carte."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0045-1",
+				"stem": "Le dimanche, une heure de parking coûte…",
+				"choices": [
+					"2 euros",
+					"0 euro",
+					"12 euros"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: \"Le dimanche, on ne paie pas.\" 2 euros is the price on the other days.",
+					"de": "Auf dem Schild steht: „Le dimanche, on ne paie pas.“ 2 Euro gilt an den anderen Tagen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Atelier Saveurs, Dijon\nBonjour Hélène,\nVotre cours de cuisine est le samedi 17 octobre de 10 h à 13 h. Au menu : soupe de légumes et poisson. Après le cours, on mange ensemble !\nÀ samedi !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0046-1",
+				"stem": "Pendant le cours, Hélène va faire…",
+				"choices": [
+					"une soupe et du poisson",
+					"une salade et du poulet",
+					"un gâteau et une soupe"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message says: \"Au menu : soupe de légumes et poisson.\"",
+					"de": "In der Nachricht steht: „Au menu : soupe de légumes et poisson.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cours de danse pour adultes\nLe jeudi de 19 h à 20 h 30, salle des fêtes de Plouha.\nPremier cours gratuit ! Ensuite, 8 euros le cours.\nInformations : 02 96 20 33 71"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0047-1",
+				"stem": "Le cours de danse est…",
+				"choices": [
+					"le jeudi soir",
+					"le jeudi matin",
+					"le samedi soir"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad says: \"Le jeudi de 19 h à 20 h 30\" – Thursday evening.",
+					"de": "In der Anzeige steht: „Le jeudi de 19 h à 20 h 30“ – Donnerstagabend."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vincent,\nUn monsieur vient demain à 9 h pour la douche. Moi, je travaille à 8 h. Tu peux ouvrir la porte, s'il te plaît ?\nMerci !\nFatima"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0048-1",
+				"stem": "Demain à 9 h, Vincent doit…",
+				"choices": [
+					"prendre une douche",
+					"aller au travail",
+					"ouvrir la porte"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Fatima asks: \"Tu peux ouvrir la porte, s'il te plaît ?\" She is the one who goes to work.",
+					"de": "Fatima bittet: „Tu peux ouvrir la porte, s'il te plaît ?“ Sie selbst geht zur Arbeit."
+				}
+			}
+		]
+	}
+]

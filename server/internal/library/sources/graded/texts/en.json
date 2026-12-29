@@ -1,0 +1,2974 @@
+{
+  "version": 1,
+  "language": "en",
+  "scheme": "en-levels",
+  "levels": [
+    "≈ A1",
+    "≈ A2",
+    "≈ B1"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+  "humanReviewed": false,
+  "texts": [
+    {
+      "id": "en-a1-cafe",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "At the café",
+      "paragraphs": [
+        "“Good morning! What can I get you?”",
+        "“Hello. A cup of tea, please.”",
+        "“With milk?”",
+        "“Yes, with milk, please. And a cheese sandwich.”",
+        "“Do you want it hot or cold?”",
+        "“Hot, please. Is it big? I'm very hungry.”",
+        "“Very big. It's the best sandwich in town!”",
+        "“Good! And are the cakes nice?”",
+        "“My mum makes the chocolate cake. It's very good.”",
+        "“OK, and a piece of chocolate cake too, please. How much is that?”",
+        "“That's twelve pounds fifty, please.”",
+        "“Here you are.”",
+        "“Thank you. Sit where you like, and I'll bring it to you.”",
+        "“Thanks. Have a nice day!”"
+      ],
+      "names": [],
+      "glosses": [
+        {
+          "word": "pounds",
+          "reading": "",
+          "meaning": "the money of the UK (one pound = one hundred pence)"
+        },
+        {
+          "word": "piece",
+          "reading": "",
+          "meaning": "one part of something, for example of a cake"
+        },
+        {
+          "word": "bring",
+          "reading": "",
+          "meaning": "to come with something to a person or place"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What does the customer drink?",
+          "meaning": "What does the customer drink?",
+          "options": [
+            {
+              "text": "Coffee with milk.",
+              "meaning": "Coffee with milk."
+            },
+            {
+              "text": "Tea with milk.",
+              "meaning": "Tea with milk."
+            },
+            {
+              "text": "Orange juice.",
+              "meaning": "Orange juice."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Who makes the chocolate cake?",
+          "meaning": "Who makes the chocolate cake?",
+          "options": [
+            {
+              "text": "The café worker's mum.",
+              "meaning": "The café worker's mum."
+            },
+            {
+              "text": "The customer's sister.",
+              "meaning": "The customer's sister."
+            },
+            {
+              "text": "A big shop in town.",
+              "meaning": "A big shop in town."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "How much does the customer pay?",
+          "meaning": "How much does the customer pay?",
+          "options": [
+            {
+              "text": "Ten pounds.",
+              "meaning": "Ten pounds."
+            },
+            {
+              "text": "Eleven pounds fifty.",
+              "meaning": "Eleven pounds fifty."
+            },
+            {
+              "text": "Twelve pounds fifty.",
+              "meaning": "Twelve pounds fifty."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a1-station",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "At the station",
+      "paragraphs": [
+        "“Hello. One ticket to Brighton, please.”",
+        "“For today?”",
+        "“Yes. I want to go to the sea in the morning and come back home in the evening.”",
+        "“Then you want a day return. That's twenty-five pounds.”",
+        "“OK. Can I pay by card?”",
+        "“Yes. Here's your ticket.”",
+        "“Thank you. When is the next train?”",
+        "“At ten fifteen. You have five minutes.”",
+        "“Is it a fast train?”",
+        "“Yes. It's about one hour to Brighton, and you can sit by the window and look at the trees.”",
+        "“Five minutes! Which platform is it?”",
+        "“Platform four. It's next to the coffee shop.”",
+        "“Can I buy a coffee first?”",
+        "“Not today. Run!”"
+      ],
+      "names": [
+        "Brighton"
+      ],
+      "glosses": [
+        {
+          "word": "day return",
+          "reading": "",
+          "meaning": "a ticket to go to a place and come back on the same day"
+        },
+        {
+          "word": "pay",
+          "reading": "",
+          "meaning": "to give money for something"
+        },
+        {
+          "word": "pounds",
+          "reading": "",
+          "meaning": "the money of the UK (one pound = one hundred pence)"
+        },
+        {
+          "word": "platform",
+          "reading": "",
+          "meaning": "the place in a station where you get on a train"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where does the traveller want to go?",
+          "meaning": "Where does the traveller want to go?",
+          "options": [
+            {
+              "text": "To London.",
+              "meaning": "To London."
+            },
+            {
+              "text": "To Brighton.",
+              "meaning": "To Brighton."
+            },
+            {
+              "text": "To the airport.",
+              "meaning": "To the airport."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "How much is the ticket?",
+          "meaning": "How much is the ticket?",
+          "options": [
+            {
+              "text": "Fifteen pounds.",
+              "meaning": "Fifteen pounds."
+            },
+            {
+              "text": "Twenty pounds.",
+              "meaning": "Twenty pounds."
+            },
+            {
+              "text": "Twenty-five pounds.",
+              "meaning": "Twenty-five pounds."
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "question": "Why can't the traveller buy a coffee?",
+          "meaning": "Why can't the traveller buy a coffee?",
+          "options": [
+            {
+              "text": "The train leaves in five minutes.",
+              "meaning": "The train leaves in five minutes."
+            },
+            {
+              "text": "The coffee shop is closed.",
+              "meaning": "The coffee shop is closed."
+            },
+            {
+              "text": "The traveller has no money.",
+              "meaning": "The traveller has no money."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "en-a1-weather",
+      "level": 0,
+      "kind": "info",
+      "title": "The weather in Britain",
+      "paragraphs": [
+        "In Britain, people talk about the weather every day. “Nice day today!” or “Very cold this morning!” is an easy way to start talking to people.",
+        "The weather here is not very hot and not very cold. In summer, it is warm, but it is not often very hot. In winter, it is cold, but in many places there is not much snow.",
+        "And the rain? Yes, it rains a lot, but not every day! Many people have an umbrella in their bag. In one day, you can have sun, then rain, then sun again.",
+        "So the British like to say: there is no bad weather, only the wrong clothes."
+      ],
+      "names": [
+        "Britain"
+      ],
+      "glosses": [
+        {
+          "word": "umbrella",
+          "reading": "",
+          "meaning": "a thing you hold over your head when it rains"
+        },
+        {
+          "word": "wrong",
+          "reading": "",
+          "meaning": "not right; not the best for the time or place"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What do people in Britain talk about every day?",
+          "meaning": "What do people in Britain talk about every day?",
+          "options": [
+            {
+              "text": "The weather.",
+              "meaning": "The weather."
+            },
+            {
+              "text": "Football.",
+              "meaning": "Football."
+            },
+            {
+              "text": "Their work.",
+              "meaning": "Their work."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What is summer in Britain often like?",
+          "meaning": "What is summer in Britain often like?",
+          "options": [
+            {
+              "text": "Very hot.",
+              "meaning": "Very hot."
+            },
+            {
+              "text": "Warm.",
+              "meaning": "Warm."
+            },
+            {
+              "text": "Cold with snow.",
+              "meaning": "Cold with snow."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What do many people have in their bag?",
+          "meaning": "What do many people have in their bag?",
+          "options": [
+            {
+              "text": "A hat.",
+              "meaning": "A hat."
+            },
+            {
+              "text": "A coat.",
+              "meaning": "A coat."
+            },
+            {
+              "text": "An umbrella.",
+              "meaning": "An umbrella."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a1-saturday",
+      "level": 0,
+      "kind": "story",
+      "title": "Emma's Saturday",
+      "paragraphs": [
+        "Emma lives in a small flat in London. She works in a big office from Monday to Friday, so she loves Saturdays.",
+        "On Saturday morning, she stays in bed late. Then she has breakfast: toast, two eggs and a big cup of tea.",
+        "After breakfast, she walks to the supermarket. She buys fruit, vegetables and some flowers for her kitchen.",
+        "In the afternoon, she meets her friend Sophie in the park. They walk and talk. Then it starts to rain. They run to a café and drink hot chocolate.",
+        "In the evening, Emma is tired. She watches a film on TV and eats pizza. At ten, she is in bed. “A good Saturday,” she thinks."
+      ],
+      "names": [
+        "Emma",
+        "London",
+        "Sophie"
+      ],
+      "glosses": [
+        {
+          "word": "flat",
+          "reading": "",
+          "meaning": "a home with all its rooms on one floor of a building"
+        },
+        {
+          "word": "stays",
+          "reading": "",
+          "meaning": "is still in a place and does not leave it"
+        },
+        {
+          "word": "toast",
+          "reading": "",
+          "meaning": "bread that is made hot and brown"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where does Emma live?",
+          "meaning": "Where does Emma live?",
+          "options": [
+            {
+              "text": "In a big house.",
+              "meaning": "In a big house."
+            },
+            {
+              "text": "In a small flat.",
+              "meaning": "In a small flat."
+            },
+            {
+              "text": "In a hotel.",
+              "meaning": "In a hotel."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What does Emma buy for her kitchen?",
+          "meaning": "What does Emma buy for her kitchen?",
+          "options": [
+            {
+              "text": "Flowers.",
+              "meaning": "Flowers."
+            },
+            {
+              "text": "A new chair.",
+              "meaning": "A new chair."
+            },
+            {
+              "text": "A picture.",
+              "meaning": "A picture."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Why do Emma and Sophie run to a café?",
+          "meaning": "Why do Emma and Sophie run to a café?",
+          "options": [
+            {
+              "text": "They are hungry.",
+              "meaning": "They are hungry."
+            },
+            {
+              "text": "It is cold.",
+              "meaning": "It is cold."
+            },
+            {
+              "text": "It starts to rain.",
+              "meaning": "It starts to rain."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a1-dog",
+      "level": 0,
+      "kind": "story",
+      "title": "The dog next door",
+      "paragraphs": [
+        "My name is Peter. I live in a house with a small garden.",
+        "Next door, there is a new family: a mother, a father, two children and a big black dog. The dog's name is Max.",
+        "Max is a very happy dog. Every morning, he is in my garden. He likes my flowers. I don't like it when he eats them!",
+        "One day, I can't find my shoe. Where is it? I look in the house. I look in the car. I look in the garden. No shoe.",
+        "In the afternoon, the boy from next door comes to my door. He has my shoe in his hand. “Sorry,” he says. “Max likes shoes.”",
+        "Now I have a new friend. And I always close my door."
+      ],
+      "names": [
+        "Peter",
+        "Max"
+      ],
+      "glosses": [],
+      "questions": [
+        {
+          "question": "What colour is the dog?",
+          "meaning": "What colour is the dog?",
+          "options": [
+            {
+              "text": "White.",
+              "meaning": "White."
+            },
+            {
+              "text": "Brown.",
+              "meaning": "Brown."
+            },
+            {
+              "text": "Black.",
+              "meaning": "Black."
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What does Max eat in Peter's garden?",
+          "meaning": "What does Max eat in Peter's garden?",
+          "options": [
+            {
+              "text": "Flowers.",
+              "meaning": "Flowers."
+            },
+            {
+              "text": "Apples.",
+              "meaning": "Apples."
+            },
+            {
+              "text": "Bread.",
+              "meaning": "Bread."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Who brings the shoe back?",
+          "meaning": "Who brings the shoe back?",
+          "options": [
+            {
+              "text": "The mother from next door.",
+              "meaning": "The mother from next door."
+            },
+            {
+              "text": "The boy from next door.",
+              "meaning": "The boy from next door."
+            },
+            {
+              "text": "The father from next door.",
+              "meaning": "The father from next door."
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "en-a2-chemist",
+      "level": 1,
+      "kind": "dialogue",
+      "title": "At the chemist's",
+      "paragraphs": [
+        "“Good afternoon. Can I help you?”",
+        "“Yes, please. I've got a terrible headache, and I feel a bit hot.”",
+        "“Oh dear. When did it start?”",
+        "“Yesterday evening. I slept very badly.”",
+        "“Have you got a temperature?”",
+        "“I'm not sure. I don't have a thermometer at home.”",
+        "“Is anything else wrong? Does your stomach hurt?”",
+        "“No, it's just my head.”",
+        "“Then you can try this paracetamol. Take two tablets every four to six hours, but not more than eight in one day. And drink lots of water.”",
+        "“Thank you. How much are they?”",
+        "“Sixty pence.”",
+        "“Only sixty pence? Great. Can I have a bottle of water too?”",
+        "“Of course. That's one pound sixty. If you don't feel better in three days, you should see a doctor.”",
+        "“I will. Now I'm going home to bed.”"
+      ],
+      "names": [],
+      "glosses": [
+        {
+          "word": "thermometer",
+          "reading": "",
+          "meaning": "a small thing that tells you how hot your body is"
+        },
+        {
+          "word": "paracetamol",
+          "reading": "",
+          "meaning": "a common medicine for pain and a high temperature"
+        },
+        {
+          "word": "tablets",
+          "reading": "",
+          "meaning": "small hard pieces of medicine that you swallow"
+        },
+        {
+          "word": "pence",
+          "reading": "",
+          "meaning": "the plural of penny; one hundred pence make one pound"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What is the customer's problem?",
+          "meaning": "What is the customer's problem?",
+          "options": [
+            {
+              "text": "A headache.",
+              "meaning": "A headache."
+            },
+            {
+              "text": "A bad stomach.",
+              "meaning": "A bad stomach."
+            },
+            {
+              "text": "A pain in the leg.",
+              "meaning": "A pain in the leg."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What is the largest number of tablets the customer can take in one day?",
+          "meaning": "What is the largest number of tablets the customer can take in one day?",
+          "options": [
+            {
+              "text": "Four.",
+              "meaning": "Four."
+            },
+            {
+              "text": "Six.",
+              "meaning": "Six."
+            },
+            {
+              "text": "Eight.",
+              "meaning": "Eight."
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What does the customer buy?",
+          "meaning": "What does the customer buy?",
+          "options": [
+            {
+              "text": "Tablets and a thermometer.",
+              "meaning": "Tablets and a thermometer."
+            },
+            {
+              "text": "Tablets and a bottle of water.",
+              "meaning": "Tablets and a bottle of water."
+            },
+            {
+              "text": "Only a bottle of water.",
+              "meaning": "Only a bottle of water."
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "en-a2-fish-chips",
+      "level": 1,
+      "kind": "info",
+      "title": "Fish and chips",
+      "paragraphs": [
+        "Fish and chips is one of the most famous British meals. It is white fish, usually cod or haddock, fried in batter, with hot chips.",
+        "People in England started eating fish and chips more than a hundred and fifty years ago. It was cheap, so it was popular with workers and their families.",
+        "Today there are about ten thousand fish and chip shops in the UK. Many people call their local shop “the chippy”.",
+        "The traditional way to eat fish and chips is with a lot of salt and vinegar. Some people also like mushy peas, which are soft and bright green.",
+        "In the past, the food came in old newspapers. Now it comes in paper or a box. But some things have not changed: many families still have fish and chips on a Friday evening, and on a cold, windy day by the sea, nothing tastes better."
+      ],
+      "names": [
+        "England",
+        "UK"
+      ],
+      "glosses": [
+        {
+          "word": "cod",
+          "reading": "",
+          "meaning": "a large white fish from the sea"
+        },
+        {
+          "word": "haddock",
+          "reading": "",
+          "meaning": "a white sea fish, a little smaller than cod"
+        },
+        {
+          "word": "batter",
+          "reading": "",
+          "meaning": "a mix of flour and water or milk that you put on food before you fry it"
+        },
+        {
+          "word": "vinegar",
+          "reading": "",
+          "meaning": "a sour liquid that you put on food"
+        },
+        {
+          "word": "mushy peas",
+          "reading": "",
+          "meaning": "peas (small round green vegetables) cooked until they are soft and thick, almost like a sauce"
+        },
+        {
+          "word": "chippy",
+          "reading": "",
+          "meaning": "an informal word for a fish and chip shop"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What fish is usually in fish and chips?",
+          "meaning": "What fish is usually in fish and chips?",
+          "options": [
+            {
+              "text": "Salmon or tuna.",
+              "meaning": "Salmon or tuna."
+            },
+            {
+              "text": "Cod or haddock.",
+              "meaning": "Cod or haddock."
+            },
+            {
+              "text": "Trout or salmon.",
+              "meaning": "Trout or salmon."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What do many people call their local fish and chip shop?",
+          "meaning": "What do many people call their local fish and chip shop?",
+          "options": [
+            {
+              "text": "The chippy.",
+              "meaning": "The chippy."
+            },
+            {
+              "text": "The fishy.",
+              "meaning": "The fishy."
+            },
+            {
+              "text": "The corner shop.",
+              "meaning": "The corner shop."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "When do many families still eat fish and chips?",
+          "meaning": "When do many families still eat fish and chips?",
+          "options": [
+            {
+              "text": "On Sunday at lunchtime.",
+              "meaning": "On Sunday at lunchtime."
+            },
+            {
+              "text": "On Monday morning.",
+              "meaning": "On Monday morning."
+            },
+            {
+              "text": "On Friday evening.",
+              "meaning": "On Friday evening."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a2-quiz",
+      "level": 1,
+      "kind": "story",
+      "title": "The pub quiz",
+      "paragraphs": [
+        "Every Tuesday evening, there is a quiz at the Red Lion, the pub at the end of our street. My friends and I have a team. We are called the Know-Nothings, and it's a good name: we never win.",
+        "Last week, Sam brought his grandmother, Rose. She is over eighty, small and very quiet. We bought her a lemonade and the quiz started.",
+        "The first round was about famous singers. Rose knew every answer. The second round was about history. She knew all those answers too. Then there was a round about football. “Easy,” said Rose, and she wrote down all ten answers.",
+        "At the end of the evening, the quizmaster read out the scores. “And the winners this week are … the Know-Nothings!”",
+        "We couldn't believe it. We won a free dinner for five people.",
+        "“Rose, how do you know all this?” I asked.",
+        "She smiled. “I'm old, dear. I was there.”",
+        "Now Rose comes with us every Tuesday. We still don't know anything, but we usually win."
+      ],
+      "names": [
+        "Red Lion",
+        "Know-Nothings",
+        "Sam",
+        "Rose"
+      ],
+      "glosses": [
+        {
+          "word": "quiz",
+          "reading": "",
+          "meaning": "a game where people or teams answer questions"
+        },
+        {
+          "word": "quizmaster",
+          "reading": "",
+          "meaning": "the person who asks the questions in a quiz"
+        }
+      ],
+      "questions": [
+        {
+          "question": "When is the quiz at the Red Lion?",
+          "meaning": "When is the quiz at the Red Lion?",
+          "options": [
+            {
+              "text": "Every Tuesday evening.",
+              "meaning": "Every Tuesday evening."
+            },
+            {
+              "text": "Every Friday evening.",
+              "meaning": "Every Friday evening."
+            },
+            {
+              "text": "Every Sunday afternoon.",
+              "meaning": "Every Sunday afternoon."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Who is Rose?",
+          "meaning": "Who is Rose?",
+          "options": [
+            {
+              "text": "The quizmaster.",
+              "meaning": "The quizmaster."
+            },
+            {
+              "text": "Sam's grandmother.",
+              "meaning": "Sam's grandmother."
+            },
+            {
+              "text": "A woman from the pub.",
+              "meaning": "A woman from the pub."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What did the team win?",
+          "meaning": "What did the team win?",
+          "options": [
+            {
+              "text": "Fifty pounds.",
+              "meaning": "Fifty pounds."
+            },
+            {
+              "text": "A box of chocolates.",
+              "meaning": "A box of chocolates."
+            },
+            {
+              "text": "A free dinner.",
+              "meaning": "A free dinner."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a2-tube",
+      "level": 1,
+      "kind": "story",
+      "title": "Lost on the Tube",
+      "paragraphs": [
+        "Lena is from Hamburg. She came to London to study English for two weeks. On her first morning, she wanted to take the Tube from her hotel near London Bridge to her school in Camden.",
+        "At the station, she checked the map. It looked like a plate of colourful spaghetti. She needed the Northern line, the black one. She found it, got on a train and sat down with her phone.",
+        "After half an hour, she looked up. “The next station is Morden,” said a voice. “This train terminates at Morden.”",
+        "Morden? But she wanted Camden! Lena looked at the map again. Camden was in the north. Morden was at the end of the line, far to the south.",
+        "An old man next to her smiled. “Wrong direction, love?”",
+        "“Yes! What can I do?”",
+        "“Don't worry. Get off at Morden and take the next train back. All the trains from here go north, through Camden Town.”",
+        "Lena arrived at school an hour late. She was ready to say sorry, but the teacher laughed. “Everyone gets lost on the Tube in their first week. And the lesson today is about asking for directions!”"
+      ],
+      "names": [
+        "Lena",
+        "Hamburg",
+        "London",
+        "London Bridge",
+        "Camden Town",
+        "Camden",
+        "Northern line",
+        "Morden"
+      ],
+      "glosses": [
+        {
+          "word": "Tube",
+          "reading": "",
+          "meaning": "the London Underground, the train system under the city"
+        },
+        {
+          "word": "terminates",
+          "reading": "",
+          "meaning": "stops and goes no further (for a train or bus)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where did Lena want to go?",
+          "meaning": "Where did Lena want to go?",
+          "options": [
+            {
+              "text": "To her school in Camden.",
+              "meaning": "To her school in Camden."
+            },
+            {
+              "text": "To her hotel near London Bridge.",
+              "meaning": "To her hotel near London Bridge."
+            },
+            {
+              "text": "To the airport.",
+              "meaning": "To the airport."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What did the map look like to Lena?",
+          "meaning": "What did the map look like to Lena?",
+          "options": [
+            {
+              "text": "A big book.",
+              "meaning": "A big book."
+            },
+            {
+              "text": "A plate of spaghetti.",
+              "meaning": "A plate of spaghetti."
+            },
+            {
+              "text": "A football game.",
+              "meaning": "A football game."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What is today's lesson about?",
+          "meaning": "What is today's lesson about?",
+          "options": [
+            {
+              "text": "Trains.",
+              "meaning": "Trains."
+            },
+            {
+              "text": "Maps of London.",
+              "meaning": "Maps of London."
+            },
+            {
+              "text": "Asking for directions.",
+              "meaning": "Asking for directions."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a2-flat",
+      "level": 1,
+      "kind": "dialogue",
+      "title": "A flat to rent",
+      "paragraphs": [
+        "“Hello, I'm calling about the flat on King Street. Is it still available?”",
+        "“Yes, it is. It's on the third floor. It has one bedroom, with a small kitchen and a nice big living room.”",
+        "“How much is the rent?”",
+        "“Nine hundred pounds a month. Bills are extra, and there's a deposit of one month's rent.”",
+        "“Is there a lift?”",
+        "“No, I'm afraid there isn't. But the stairs are good exercise!”",
+        "“That's true. Is it near a station?”",
+        "“Yes, you can walk to the station in five minutes, and there's a supermarket on the corner.”",
+        "“Are pets allowed? I've got a cat.”",
+        "“A cat is fine. But no dogs, please. The neighbour downstairs is afraid of them.”",
+        "“That's not a problem. When can I see the flat?”",
+        "“Are you free on Thursday at six?”",
+        "“Yes, that's perfect. See you on Thursday.”"
+      ],
+      "names": [
+        "King Street"
+      ],
+      "glosses": [
+        {
+          "word": "deposit",
+          "reading": "",
+          "meaning": "money you pay first and get back when you leave a flat"
+        },
+        {
+          "word": "allowed",
+          "reading": "",
+          "meaning": "if something is allowed, you can do it and it is not against the rules"
+        }
+      ],
+      "questions": [
+        {
+          "question": "How much is the rent?",
+          "meaning": "How much is the rent?",
+          "options": [
+            {
+              "text": "Seven hundred pounds a month.",
+              "meaning": "Seven hundred pounds a month."
+            },
+            {
+              "text": "Nine hundred pounds a month.",
+              "meaning": "Nine hundred pounds a month."
+            },
+            {
+              "text": "Nine hundred pounds a week.",
+              "meaning": "Nine hundred pounds a week."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What is good about the stairs?",
+          "meaning": "What is good about the stairs?",
+          "options": [
+            {
+              "text": "They are good exercise.",
+              "meaning": "They are good exercise."
+            },
+            {
+              "text": "They are very new.",
+              "meaning": "They are very new."
+            },
+            {
+              "text": "They are near the lift.",
+              "meaning": "They are near the lift."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "When can the caller see the flat?",
+          "meaning": "When can the caller see the flat?",
+          "options": [
+            {
+              "text": "On Tuesday at six.",
+              "meaning": "On Tuesday at six."
+            },
+            {
+              "text": "On Thursday at nine.",
+              "meaning": "On Thursday at nine."
+            },
+            {
+              "text": "On Thursday at six.",
+              "meaning": "On Thursday at six."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-a2-cornwall",
+      "level": 1,
+      "kind": "story",
+      "title": "A week in Cornwall",
+      "chapters": [
+        {
+          "title": "The train to Penzance",
+          "paragraphs": [
+            "Kate and Ali live in London. They work hard all year, and this summer they wanted a holiday without planes and airports. “Let's go to Cornwall,” said Kate. “There are beaches, little villages and the sea everywhere.”",
+            "On Saturday morning, they took the train from Paddington station. The journey to Penzance, at the end of the line, takes about five hours. Ali bought coffee, sandwiches and a big newspaper.",
+            "For the first two hours, they saw only fields, cows and sheep. Ali fell asleep. Then, in Devon, near a town called Dawlish, the train came out right next to the sea. The water was so close that Kate could almost touch it.",
+            "“Ali! Wake up! Look!”",
+            "Ali woke up. Blue sea, red rocks, a little beach with children and dogs. “Wow,” he said. “Are we there yet?”",
+            "“No,” said Kate. “Two more hours.”",
+            "They arrived in Penzance in the late afternoon. The air smelled of salt, and above the station, big white seagulls were shouting at each other.",
+            "“I think they are saying hello,” said Ali.",
+            "“Or they want your sandwich,” said Kate."
+          ],
+          "glosses": [
+            {
+              "word": "rocks",
+              "reading": "",
+              "meaning": "big hard pieces of stone"
+            },
+            {
+              "word": "yet",
+              "reading": "",
+              "meaning": "until now (in questions)"
+            },
+            {
+              "word": "seagulls",
+              "reading": "",
+              "meaning": "large white and grey birds that live by the sea"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why did Kate and Ali take the train?",
+              "meaning": "Why did Kate and Ali take the train?",
+              "options": [
+                {
+                  "text": "They wanted a holiday without planes.",
+                  "meaning": "They wanted a holiday without planes."
+                },
+                {
+                  "text": "The train was cheaper than the bus.",
+                  "meaning": "The train was cheaper than the bus."
+                },
+                {
+                  "text": "Ali is afraid of cars.",
+                  "meaning": "Ali is afraid of cars."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did Kate see near Dawlish?",
+              "meaning": "What did Kate see near Dawlish?",
+              "options": [
+                {
+                  "text": "A big city.",
+                  "meaning": "A big city."
+                },
+                {
+                  "text": "The sea, right next to the train.",
+                  "meaning": "The sea, right next to the train."
+                },
+                {
+                  "text": "A field of flowers.",
+                  "meaning": "A field of flowers."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What did they see above the station in Penzance?",
+              "meaning": "What did they see above the station in Penzance?",
+              "options": [
+                {
+                  "text": "A big clock.",
+                  "meaning": "A big clock."
+                },
+                {
+                  "text": "A lot of rain.",
+                  "meaning": "A lot of rain."
+                },
+                {
+                  "text": "Big white seagulls.",
+                  "meaning": "Big white seagulls."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "The seagull",
+          "paragraphs": [
+            "The next day, they took a small local train to St Ives. The line goes by the sea, and the views are beautiful. St Ives is a pretty town with little white houses, small streets and lovely beaches. Many artists live and work there because of the special light.",
+            "At lunchtime, Ali bought two Cornish pasties from a bakery. A pasty is a kind of pie, with meat, potato, onion and a vegetable called swede inside. The woman in the shop said, “Eat them inside, dear, or hold them very carefully. The seagulls here are very clever.”",
+            "Ali laughed. “It's only a bird.”",
+            "They sat on a wall by the harbour. Ali was just about to eat his pasty when suddenly there was a big white shape and a loud noise. His lunch was gone. On a roof nearby, a seagull was eating it and looking very pleased.",
+            "Kate couldn't stop laughing. Ali said nothing. He went back to the bakery and bought another one. This time he ate it inside, at a table by the window, and he watched the bird the whole time."
+          ],
+          "glosses": [
+            {
+              "word": "seagulls",
+              "reading": "",
+              "meaning": "large white and grey birds that live by the sea"
+            },
+            {
+              "word": "pasties",
+              "reading": "",
+              "meaning": "pies of pastry with meat and vegetables inside, from Cornwall"
+            },
+            {
+              "word": "pasty",
+              "reading": "",
+              "meaning": "a pie of pastry with meat and vegetables inside, from Cornwall"
+            },
+            {
+              "word": "swede",
+              "reading": "",
+              "meaning": "a large round yellow vegetable that grows in the ground"
+            },
+            {
+              "word": "harbour",
+              "reading": "",
+              "meaning": "a place by a town where boats can stay safe from the sea"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why do many artists live in St Ives?",
+              "meaning": "Why do many artists live in St Ives?",
+              "options": [
+                {
+                  "text": "Because of the special light.",
+                  "meaning": "Because of the special light."
+                },
+                {
+                  "text": "Because the houses are cheap.",
+                  "meaning": "Because the houses are cheap."
+                },
+                {
+                  "text": "Because of the good trains.",
+                  "meaning": "Because of the good trains."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did the woman in the shop say about the seagulls?",
+              "meaning": "What did the woman in the shop say about the seagulls?",
+              "options": [
+                {
+                  "text": "They are very friendly.",
+                  "meaning": "They are very friendly."
+                },
+                {
+                  "text": "They don't like pasties.",
+                  "meaning": "They don't like pasties."
+                },
+                {
+                  "text": "They are very clever.",
+                  "meaning": "They are very clever."
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Where did Ali eat his second pasty?",
+              "meaning": "Where did Ali eat his second pasty?",
+              "options": [
+                {
+                  "text": "On the beach.",
+                  "meaning": "On the beach."
+                },
+                {
+                  "text": "Inside, by the window.",
+                  "meaning": "Inside, by the window."
+                },
+                {
+                  "text": "On the wall by the harbour.",
+                  "meaning": "On the wall by the harbour."
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "title": "A rainy day",
+          "paragraphs": [
+            "On Tuesday, it rained from morning until night. Not a little rain, but heavy grey rain that came in from the sea.",
+            "“What can we do?” asked Ali. “We can't go to the beach.”",
+            "Mrs Penrose, who ran the guest house where they were staying, had an idea. “Go to the Eden Project. It's about an hour and a half away by train and bus. You'll be inside all day, and it's always warm there.”",
+            "The Eden Project is a huge garden with two giant buildings that look like bubbles. In the first one, there was a rainforest, with tall trees, banana plants and even a waterfall. It was very hot and wet inside.",
+            "Ali took off his coat. Then he took off his jumper. “It's thirty degrees in here!”",
+            "“Mrs Penrose said it was warm,” said Kate. “She was right.”",
+            "In the second building, it was warm, dry and bright, with plants from hot, sunny countries: olive trees, lemons and colourful flowers. Kate took photos of everything. Then they had soup and hot chocolate in the café.",
+            "When they went outside again, the rain was still falling. “That was a perfect rainy day,” said Kate. Ali agreed, but he had been wet twice that day: first from the heat inside, then from the rain outside."
+          ],
+          "glosses": [
+            {
+              "word": "giant",
+              "reading": "",
+              "meaning": "very, very big"
+            },
+            {
+              "word": "bubbles",
+              "reading": "",
+              "meaning": "round balls of air, for example in water or soap"
+            },
+            {
+              "word": "rainforest",
+              "reading": "",
+              "meaning": "a thick forest in a hot, wet part of the world"
+            },
+            {
+              "word": "degrees",
+              "reading": "",
+              "meaning": "units for measuring how hot or cold something is"
+            },
+            {
+              "word": "heat",
+              "reading": "",
+              "meaning": "the hot air or high temperature in a place"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who had the idea to go to the Eden Project?",
+              "meaning": "Who had the idea to go to the Eden Project?",
+              "options": [
+                {
+                  "text": "Kate.",
+                  "meaning": "Kate."
+                },
+                {
+                  "text": "Mrs Penrose.",
+                  "meaning": "Mrs Penrose."
+                },
+                {
+                  "text": "A man on the bus.",
+                  "meaning": "A man on the bus."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What is in the first building?",
+              "meaning": "What is in the first building?",
+              "options": [
+                {
+                  "text": "A rainforest.",
+                  "meaning": "A rainforest."
+                },
+                {
+                  "text": "A café and a shop.",
+                  "meaning": "A café and a shop."
+                },
+                {
+                  "text": "Olive trees and lemons.",
+                  "meaning": "Olive trees and lemons."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Why was Ali wet at the end of the day?",
+              "meaning": "Why was Ali wet at the end of the day?",
+              "options": [
+                {
+                  "text": "Because he fell in the waterfall.",
+                  "meaning": "Because he fell in the waterfall."
+                },
+                {
+                  "text": "Because he walked in the rain to the bus stop.",
+                  "meaning": "Because he walked in the rain to the bus stop."
+                },
+                {
+                  "text": "Because of the heat inside and the rain outside.",
+                  "meaning": "Because of the heat inside and the rain outside."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "Cream tea",
+          "paragraphs": [
+            "On Thursday afternoon, Mrs Penrose invited Kate and Ali to have a cream tea in her garden. A cream tea is a traditional afternoon snack: a cup of tea with scones, jam and clotted cream, a very thick, rich cream.",
+            "Ali took a scone, cut it in half and started to put cream on it. Mrs Penrose stopped him.",
+            "“Oh no, dear. Not in Cornwall! Here we put the jam on first, and then the cream on top.”",
+            "“Is it important?” asked Ali.",
+            "“Of course it's important! In Devon, they put the cream on first. Here, it's jam first. People have argued about it for a very long time.”",
+            "Kate tried hard not to laugh. Ali carefully put jam on his scone, then cream. He tasted it.",
+            "“It's delicious,” he said. “But I'm sure it tastes the same the other way.”",
+            "Mrs Penrose looked at him for a long moment. Then she gave him another scone. “Have another one, dear,” she said. “You'll learn.”"
+          ],
+          "glosses": [
+            {
+              "word": "scones",
+              "reading": "",
+              "meaning": "small round cakes, often eaten with jam and cream"
+            },
+            {
+              "word": "scone",
+              "reading": "",
+              "meaning": "a small round cake, often eaten with jam and cream"
+            },
+            {
+              "word": "thick",
+              "reading": "",
+              "meaning": "here: heavy and not running easily, like soft butter"
+            },
+            {
+              "word": "clotted cream",
+              "reading": "",
+              "meaning": "a very thick yellow cream from Cornwall and Devon"
+            },
+            {
+              "word": "argued",
+              "reading": "",
+              "meaning": "said different things and could not agree, sometimes angrily"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Where did they have the cream tea?",
+              "meaning": "Where did they have the cream tea?",
+              "options": [
+                {
+                  "text": "In a café in St Ives.",
+                  "meaning": "In a café in St Ives."
+                },
+                {
+                  "text": "On the beach.",
+                  "meaning": "On the beach."
+                },
+                {
+                  "text": "In Mrs Penrose's garden.",
+                  "meaning": "In Mrs Penrose's garden."
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "question": "What do people in Cornwall put on a scone first?",
+              "meaning": "What do people in Cornwall put on a scone first?",
+              "options": [
+                {
+                  "text": "Jam.",
+                  "meaning": "Jam."
+                },
+                {
+                  "text": "Cream.",
+                  "meaning": "Cream."
+                },
+                {
+                  "text": "Butter.",
+                  "meaning": "Butter."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did Mrs Penrose do at the end?",
+              "meaning": "What did Mrs Penrose do at the end?",
+              "options": [
+                {
+                  "text": "She laughed at Ali.",
+                  "meaning": "She laughed at Ali."
+                },
+                {
+                  "text": "She gave Ali another scone.",
+                  "meaning": "She gave Ali another scone."
+                },
+                {
+                  "text": "She took Ali's scone away.",
+                  "meaning": "She took Ali's scone away."
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "title": "Land's End",
+          "paragraphs": [
+            "On their last day, Kate and Ali took the bus to Land's End, the famous place at the very end of England, far in the west. There is a big white sign there. It shows how far it is to New York, and to John o' Groats, at the other end of Britain, in the north of Scotland.",
+            "“More than eight hundred miles,” read Ali. “Maybe next year.”",
+            "They walked on the cliffs for two hours. There were flowers everywhere, and far below them, the water was white and loud. Once, Ali stopped. “Look!” In the water, a grey head was looking at them. It was a seal.",
+            "In the evening, before the last bus, they sat on the beach at Sennen, near Land's End, and watched the sun go down into the sea.",
+            "“I don't want to go home,” said Kate.",
+            "“Same here,” said Ali. “But I want to come back.”",
+            "“For the beaches?”",
+            "“For the pasties,” said Ali. “And next time, I'll eat them all inside.”"
+          ],
+          "glosses": [
+            {
+              "word": "cliffs",
+              "reading": "",
+              "meaning": "high, steep walls of rock by the sea"
+            },
+            {
+              "word": "seal",
+              "reading": "",
+              "meaning": "a grey sea animal that swims well and lies on rocks"
+            },
+            {
+              "word": "pasties",
+              "reading": "",
+              "meaning": "pies of pastry with meat and vegetables inside, from Cornwall"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does the white sign at Land's End show?",
+              "meaning": "What does the white sign at Land's End show?",
+              "options": [
+                {
+                  "text": "The way to the beach.",
+                  "meaning": "The way to the beach."
+                },
+                {
+                  "text": "How far it is to other places.",
+                  "meaning": "How far it is to other places."
+                },
+                {
+                  "text": "The time of the last bus.",
+                  "meaning": "The time of the last bus."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What animal did Ali see in the water?",
+              "meaning": "What animal did Ali see in the water?",
+              "options": [
+                {
+                  "text": "A seal.",
+                  "meaning": "A seal."
+                },
+                {
+                  "text": "A big fish.",
+                  "meaning": "A big fish."
+                },
+                {
+                  "text": "A dog.",
+                  "meaning": "A dog."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Why does Ali want to come back?",
+              "meaning": "Why does Ali want to come back?",
+              "options": [
+                {
+                  "text": "For the trains.",
+                  "meaning": "For the trains."
+                },
+                {
+                  "text": "For the rain.",
+                  "meaning": "For the rain."
+                },
+                {
+                  "text": "For the pasties.",
+                  "meaning": "For the pasties."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ],
+      "names": [
+        "Kate",
+        "Ali",
+        "London",
+        "Cornwall",
+        "Paddington",
+        "Penzance",
+        "Devon",
+        "Dawlish",
+        "St Ives",
+        "Cornish",
+        "Mrs Penrose",
+        "Penrose",
+        "Eden Project",
+        "Britain",
+        "Scotland",
+        "Land's End",
+        "Sennen",
+        "England",
+        "New York",
+        "John o' Groats"
+      ],
+      "glosses": []
+    },
+    {
+      "id": "en-b1-queue",
+      "level": 2,
+      "kind": "info",
+      "title": "The British queue",
+      "paragraphs": [
+        "Visitors to Britain often notice how much the British love a queue. At bus stops, in shops and at the post office, people stand in a neat line and wait calmly for their turn.",
+        "Pushing in, or “jumping the queue”, is one of the rudest things you can do. Most people won't say anything out loud, of course. They will sigh, look at each other and perhaps say, in a very polite voice, “Excuse me, I think there's a queue.” For a British person, that is almost an argument.",
+        "Why are the British so fond of queues? Some experts believe the habit grew stronger during the Second World War, when food was rationed and people had to queue for almost everything. Others say it is simply about being fair: the person who arrives first should be served first.",
+        "There are also unwritten rules. You leave a little space between you and the person in front. If you need to leave the queue for a moment, you ask the person behind you to keep your place. And at the bar in a busy pub, there is often no line at all, but everyone still knows who is next, and so does the barman.",
+        "After the death of Queen Elizabeth the Second, about a quarter of a million people queued for many hours in London to walk past her coffin. At one point, the line was about ten miles long. The newspapers simply called it “the Queue”."
+      ],
+      "names": [
+        "Britain",
+        "Second World War",
+        "Queen Elizabeth",
+        "London"
+      ],
+      "glosses": [
+        {
+          "word": "rationed",
+          "reading": "",
+          "meaning": "allowed only in small fixed amounts, for example in a war"
+        },
+        {
+          "word": "unwritten",
+          "reading": "",
+          "meaning": "known by everyone but not written down"
+        },
+        {
+          "word": "barman",
+          "reading": "",
+          "meaning": "a man who serves drinks in a pub or bar"
+        },
+        {
+          "word": "coffin",
+          "reading": "",
+          "meaning": "the box in which a dead person is put"
+        },
+        {
+          "word": "sigh",
+          "reading": "",
+          "meaning": "to breathe out loudly because you are tired, sad or annoyed"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What is one of the rudest things you can do in Britain?",
+          "meaning": "What is one of the rudest things you can do in Britain?",
+          "options": [
+            {
+              "text": "To jump the queue.",
+              "meaning": "To jump the queue."
+            },
+            {
+              "text": "To talk about the weather.",
+              "meaning": "To talk about the weather."
+            },
+            {
+              "text": "To say “excuse me”.",
+              "meaning": "To say “excuse me”."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What do you do if you need to leave the queue for a moment?",
+          "meaning": "What do you do if you need to leave the queue for a moment?",
+          "options": [
+            {
+              "text": "You go to the end of the line.",
+              "meaning": "You go to the end of the line."
+            },
+            {
+              "text": "You ask the person behind you to keep your place.",
+              "meaning": "You ask the person behind you to keep your place."
+            },
+            {
+              "text": "You say nothing and come back later.",
+              "meaning": "You say nothing and come back later."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What did the newspapers call the long line to see the Queen's coffin?",
+          "meaning": "What did the newspapers call the long line to see the Queen's coffin?",
+          "options": [
+            {
+              "text": "The Long Walk.",
+              "meaning": "The Long Walk."
+            },
+            {
+              "text": "The Royal Line.",
+              "meaning": "The Royal Line."
+            },
+            {
+              "text": "The Queue.",
+              "meaning": "The Queue."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-b1-doctor",
+      "level": 2,
+      "kind": "dialogue",
+      "title": "At the doctor's",
+      "paragraphs": [
+        "“Good morning, Mr Novak. Come in and take a seat. What seems to be the problem?”",
+        "“Well, I've had a pain in my back for about two weeks. It's worse in the morning, and sometimes I can hardly put my socks on.”",
+        "“I see. Did anything happen before the pain started? Did you lift anything heavy?”",
+        "“Not that I remember. I mean, I did help my neighbour carry his piano when he moved in. But that was only up three floors.”",
+        "“Only three floors. And when was that?”",
+        "“Hmm … about two weeks ago.”",
+        "“I think we may have found the reason. Could you stand up and bend forward for me, slowly? Does that hurt?”",
+        "“A little, yes. Is it serious?”",
+        "“No, it's just a strained muscle. I suggest taking painkillers for a few days and doing some gentle exercise. Walking is ideal. But please avoid carrying anything heavy for a while.”",
+        "“Do I need an X-ray?”",
+        "“Not at the moment. If it isn't better in four weeks, book another appointment with the receptionist. And Mr Novak, next time your neighbour needs help with his piano, perhaps just make him a cup of tea.”"
+      ],
+      "names": [
+        "Novak"
+      ],
+      "glosses": [
+        {
+          "word": "strained",
+          "reading": "",
+          "meaning": "hurt because it has been pulled or stretched too far"
+        },
+        {
+          "word": "hmm",
+          "reading": "",
+          "meaning": "a sound people make when they are thinking"
+        }
+      ],
+      "questions": [
+        {
+          "question": "How long has Mr Novak had the pain?",
+          "meaning": "How long has Mr Novak had the pain?",
+          "options": [
+            {
+              "text": "About two weeks.",
+              "meaning": "About two weeks."
+            },
+            {
+              "text": "About two days.",
+              "meaning": "About two days."
+            },
+            {
+              "text": "About two months.",
+              "meaning": "About two months."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What did Mr Novak do for his neighbour?",
+          "meaning": "What did Mr Novak do for his neighbour?",
+          "options": [
+            {
+              "text": "He painted his flat.",
+              "meaning": "He painted his flat."
+            },
+            {
+              "text": "He repaired his car.",
+              "meaning": "He repaired his car."
+            },
+            {
+              "text": "He helped him carry a piano.",
+              "meaning": "He helped him carry a piano."
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What does the doctor say about the pain?",
+          "meaning": "What does the doctor say about the pain?",
+          "options": [
+            {
+              "text": "It is very serious.",
+              "meaning": "It is very serious."
+            },
+            {
+              "text": "It is a strained muscle.",
+              "meaning": "It is a strained muscle."
+            },
+            {
+              "text": "It needs an X-ray today.",
+              "meaning": "It needs an X-ray today."
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "en-b1-fete",
+      "level": 2,
+      "kind": "story",
+      "title": "The village fête",
+      "paragraphs": [
+        "Every summer, our village holds a fête on the green behind the church. There are stalls selling jam and old books, a brass band, a dog show and, most important of all, the cake competition.",
+        "For ten years, my dad had entered his Victoria sponge, and for ten years he had come second, always behind Mrs Pritchard from the house next to the post office. Her sponge is perfect: light, golden and filled with exactly the right amount of jam and cream.",
+        "This year, Dad had a plan. In the spring, up in the attic, he had found his late mother's old recipe book. Inside was a sponge recipe in her careful handwriting. “This is it,” he said. “This is the one.”",
+        "He practised for weeks. The whole family ate sponge cake for breakfast, lunch and dinner. By the day of the fête, none of us wanted to see a cake ever again.",
+        "At three in the afternoon, the judge, a retired head teacher, tasted every cake slowly and in silence. Then she announced the winner: my dad. Even Mrs Pritchard clapped.",
+        "Afterwards, she came over to congratulate him. “May I ask where you found the recipe?” Dad, very proud, showed her the book. She looked at the page for a long moment, and then she began to laugh.",
+        "On the back of the page, which Dad had never turned over, in my grandmother's writing, it said: “Mrs Pritchard's sponge. She gave it to me the summer we moved here.”"
+      ],
+      "names": [
+        "Victoria",
+        "Pritchard"
+      ],
+      "glosses": [
+        {
+          "word": "fête",
+          "reading": "",
+          "meaning": "an outdoor event with games and things to buy, often to collect money"
+        },
+        {
+          "word": "stalls",
+          "reading": "",
+          "meaning": "tables where people sell things outside"
+        },
+        {
+          "word": "brass band",
+          "reading": "",
+          "meaning": "a group of musicians who play metal instruments such as trumpets"
+        },
+        {
+          "word": "Victoria sponge",
+          "reading": "",
+          "meaning": "a light cake in two layers, with jam and cream in the middle"
+        },
+        {
+          "word": "late",
+          "reading": "",
+          "meaning": "(of a person) who has died"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where is the village fête?",
+          "meaning": "Where is the village fête?",
+          "options": [
+            {
+              "text": "On the green behind the church.",
+              "meaning": "On the green behind the church."
+            },
+            {
+              "text": "In the school hall.",
+              "meaning": "In the school hall."
+            },
+            {
+              "text": "In the garden of the pub.",
+              "meaning": "In the garden of the pub."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What did Dad find in the attic?",
+          "meaning": "What did Dad find in the attic?",
+          "options": [
+            {
+              "text": "An old photograph of Mrs Pritchard.",
+              "meaning": "An old photograph of Mrs Pritchard."
+            },
+            {
+              "text": "His mother's old recipe book.",
+              "meaning": "His mother's old recipe book."
+            },
+            {
+              "text": "A prize from the fête.",
+              "meaning": "A prize from the fête."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Why did Mrs Pritchard laugh?",
+          "meaning": "Why did Mrs Pritchard laugh?",
+          "options": [
+            {
+              "text": "Dad's cake was not very good.",
+              "meaning": "Dad's cake was not very good."
+            },
+            {
+              "text": "The judge was her sister.",
+              "meaning": "The judge was her sister."
+            },
+            {
+              "text": "The recipe was her own.",
+              "meaning": "The recipe was her own."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-b1-parcels",
+      "level": 2,
+      "kind": "story",
+      "title": "The parcel man",
+      "paragraphs": [
+        "When Tom started working from home two years ago, he expected a quiet life. He did not expect to become the unofficial post office of Elm Road.",
+        "It began with one parcel for the woman at number twelve. The delivery driver knocked on Tom's door instead, because nobody was in at number twelve. “Could you take this for your neighbour?” he asked. Tom said yes, of course. That was his mistake.",
+        "After a month, he was receiving parcels for half the street. Shoes for the students at number nine, a huge box of dog food for the Parkers, and, for old Mr Ahmed, something heavy and mysterious that made a strange noise inside.",
+        "At first, Tom felt a little annoyed. His hallway was full of boxes, and the doorbell interrupted every important video call. But slowly he noticed something. People came to collect their parcels, and they stayed to chat.",
+        "He learned that the students were training to be nurses. Mrs Parker brought him a lemon cake to say thank you. And Mr Ahmed's mysterious parcel turned out to be an antique clock, and he invited Tom round to see it. They spent the whole afternoon over cups of tea, talking about clocks.",
+        "Before the parcels started arriving, Tom did not know a single person on his street. Now, when he walks to the shop, everyone says hello. He still works from home, but his life is not quiet any more. He is quite happy about that."
+      ],
+      "names": [
+        "Tom",
+        "Elm Road",
+        "Parkers",
+        "Parker",
+        "Ahmed"
+      ],
+      "glosses": [
+        {
+          "word": "unofficial",
+          "reading": "",
+          "meaning": "not chosen or made by people in power, but still doing the job"
+        },
+        {
+          "word": "hallway",
+          "reading": "",
+          "meaning": "the space inside the front door of a house"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why did the driver give Tom the first parcel?",
+          "meaning": "Why did the driver give Tom the first parcel?",
+          "options": [
+            {
+              "text": "Nobody was in at number twelve.",
+              "meaning": "Nobody was in at number twelve."
+            },
+            {
+              "text": "The parcel was for Tom.",
+              "meaning": "The parcel was for Tom."
+            },
+            {
+              "text": "Tom worked for the post office.",
+              "meaning": "Tom worked for the post office."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What did Mrs Parker bring Tom?",
+          "meaning": "What did Mrs Parker bring Tom?",
+          "options": [
+            {
+              "text": "A box of dog food.",
+              "meaning": "A box of dog food."
+            },
+            {
+              "text": "An antique clock.",
+              "meaning": "An antique clock."
+            },
+            {
+              "text": "A lemon cake.",
+              "meaning": "A lemon cake."
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "question": "How has Tom's life changed?",
+          "meaning": "How has Tom's life changed?",
+          "options": [
+            {
+              "text": "He now works in an office.",
+              "meaning": "He now works in an office."
+            },
+            {
+              "text": "He now knows people on his street.",
+              "meaning": "He now knows people on his street."
+            },
+            {
+              "text": "He has moved to a new street.",
+              "meaning": "He has moved to a new street."
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "en-b1-burns",
+      "level": 2,
+      "kind": "info",
+      "title": "Burns Night",
+      "paragraphs": [
+        "Every year on the twenty-fifth of January, people in Scotland, and Scots all around the world, celebrate Burns Night. It is the birthday of Robert Burns, Scotland's national poet, who was born more than two hundred and sixty years ago.",
+        "A traditional Burns supper follows a fixed order. Guests often arrive to the sound of the pipes. After a short prayer, the main dish is carried in: the haggis. It is made from a sheep's heart, liver and lungs, mixed with oatmeal, onion and spices, and, by tradition, cooked inside a sheep's stomach. It may not sound delicious, but many people who try it are surprised by how good it is.",
+        "Before anyone eats, someone stands up and says Burns's famous poem “Address to a Haggis” from memory. At the most dramatic moment, the speaker cuts the haggis open with a knife. Then it is served with “neeps and tatties” and often with a glass of whisky.",
+        "The evening continues with more poems, speeches and songs. At the end, everyone stands, holds hands and sings a song that Burns wrote down and made famous, “Auld Lang Syne”. You may know it already: in many countries, people sing it at midnight on New Year's Eve."
+      ],
+      "names": [
+        "Scotland",
+        "Scots",
+        "Robert Burns",
+        "Burns",
+        "Address to a Haggis",
+        "Auld Lang Syne",
+        "January",
+        "New Year's Eve"
+      ],
+      "glosses": [
+        {
+          "word": "pipes",
+          "reading": "",
+          "meaning": "here: bagpipes, a Scottish instrument; you blow air into a bag and it comes out through pipes"
+        },
+        {
+          "word": "twenty-fifth",
+          "reading": "",
+          "meaning": "number twenty-five in a list (the date of the month)"
+        },
+        {
+          "word": "haggis",
+          "reading": "",
+          "meaning": "a Scottish dish of a sheep's heart, liver and lungs, with oats, onion and spices"
+        },
+        {
+          "word": "liver",
+          "reading": "",
+          "meaning": "a large part inside the body that cleans the blood"
+        },
+        {
+          "word": "oatmeal",
+          "reading": "",
+          "meaning": "oats (a grain) cut into small pieces, used in porridge"
+        },
+        {
+          "word": "neeps",
+          "reading": "",
+          "meaning": "a Scots word for swede, a large yellow root vegetable"
+        },
+        {
+          "word": "tatties",
+          "reading": "",
+          "meaning": "a Scots word for potatoes"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Who was born on the twenty-fifth of January?",
+          "meaning": "Who was born on the twenty-fifth of January?",
+          "options": [
+            {
+              "text": "Scotland's national poet.",
+              "meaning": "Scotland's national poet."
+            },
+            {
+              "text": "A Scottish king.",
+              "meaning": "A Scottish king."
+            },
+            {
+              "text": "A famous singer.",
+              "meaning": "A famous singer."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What happens to the haggis at the most dramatic moment of the poem?",
+          "meaning": "What happens to the haggis at the most dramatic moment of the poem?",
+          "options": [
+            {
+              "text": "It is carried out of the room.",
+              "meaning": "It is carried out of the room."
+            },
+            {
+              "text": "It is cut open with a knife.",
+              "meaning": "It is cut open with a knife."
+            },
+            {
+              "text": "It is put on the fire.",
+              "meaning": "It is put on the fire."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "question": "When do people in many countries sing “Auld Lang Syne”?",
+          "meaning": "When do people in many countries sing “Auld Lang Syne”?",
+          "options": [
+            {
+              "text": "On Christmas Day.",
+              "meaning": "On Christmas Day."
+            },
+            {
+              "text": "At a wedding.",
+              "meaning": "At a wedding."
+            },
+            {
+              "text": "At midnight on New Year's Eve.",
+              "meaning": "At midnight on New Year's Eve."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "en-b1-fringe",
+      "level": 2,
+      "kind": "story",
+      "title": "A show at the Fringe",
+      "chapters": [
+        {
+          "title": "Arriving in Edinburgh",
+          "paragraphs": [
+            "For two years, Priya had worked in an office in Leeds during the day and written jokes at night. This August, she was finally taking her first comedy show to the Edinburgh Festival Fringe.",
+            "The Fringe is the biggest arts festival in the world. For three and a half weeks every summer, thousands of shows take place all over the city: comedy, theatre, music, dance and things that are hard to describe. Anyone can take part. You do not need permission from anybody; you only need a show, a room and a lot of courage.",
+            "Priya's show was called Sorry About That. It was an hour of jokes about being British, about her Indian grandmother and about saying sorry when someone else steps on your foot.",
+            "Her old friend Callum met her at Waverley station. He lived in a tiny flat near the castle and had offered her his sofa for the whole month.",
+            "“Welcome to the madness,” he said, and he was right. The streets were full of people, there were posters on every wall, and a man on a unicycle rode past them, playing the violin.",
+            "Her venue was a small room under a pub, with forty chairs and a low ceiling. Like many Fringe shows, hers was free: at the end, people could put money in a bucket by the door.",
+            "That night, Priya lay awake on Callum's sofa. What if nobody came?"
+          ],
+          "glosses": [
+            {
+              "word": "unicycle",
+              "reading": "",
+              "meaning": "a bike with only one wheel"
+            },
+            {
+              "word": "venue",
+              "reading": "",
+              "meaning": "the place where an event, such as a show, happens"
+            },
+            {
+              "word": "madness",
+              "reading": "",
+              "meaning": "a time or place full of wild, crazy activity"
+            }
+          ],
+          "questions": [
+            {
+              "question": "How long does the Fringe last?",
+              "meaning": "How long does the Fringe last?",
+              "options": [
+                {
+                  "text": "Three and a half weeks.",
+                  "meaning": "Three and a half weeks."
+                },
+                {
+                  "text": "One weekend.",
+                  "meaning": "One weekend."
+                },
+                {
+                  "text": "The whole summer and autumn.",
+                  "meaning": "The whole summer and autumn."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What is Priya's show about?",
+              "meaning": "What is Priya's show about?",
+              "options": [
+                {
+                  "text": "Life in Edinburgh.",
+                  "meaning": "Life in Edinburgh."
+                },
+                {
+                  "text": "Being British and saying sorry.",
+                  "meaning": "Being British and saying sorry."
+                },
+                {
+                  "text": "Working in an office in Leeds.",
+                  "meaning": "Working in an office in Leeds."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "How do people pay for Priya's show?",
+              "meaning": "How do people pay for Priya's show?",
+              "options": [
+                {
+                  "text": "They buy tickets online before the show.",
+                  "meaning": "They buy tickets online before the show."
+                },
+                {
+                  "text": "They pay at the pub bar.",
+                  "meaning": "They pay at the pub bar."
+                },
+                {
+                  "text": "They put money in a bucket at the end.",
+                  "meaning": "They put money in a bucket at the end."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "Flyers on the Royal Mile",
+          "paragraphs": [
+            "The next morning, Callum gave her some advice. “If you want an audience, you have to go and find one. Everybody goes to the Royal Mile.”",
+            "The Royal Mile is the old street that runs from the castle down to Holyrood Palace. During the Fringe, it becomes a crowded market of performers, all trying to sell their shows. Priya had printed five hundred flyers with her photo and the words “Sorry About That, free, every day at five”.",
+            "It started to rain. Next to her, a group of jugglers was throwing knives. On her other side, a man dressed as a giant banana was singing opera. Priya held out her flyers and smiled.",
+            "“Hello! Free comedy, today at five?”",
+            "Most people walked past without looking. One woman took a flyer, read it and gave it back. A child took three and used them to make a paper hat.",
+            "After two hours, she was cold and wet and had given away about thirty flyers. The banana had given away all of his.",
+            "Callum arrived with two cups of hot coffee and a piece of cardboard. On it he had written, in big letters: “Comedy. Free. Warm and dry inside.”",
+            "In the next ten minutes, she gave away a hundred flyers."
+          ],
+          "glosses": [
+            {
+              "word": "jugglers",
+              "reading": "",
+              "meaning": "people who throw and catch several things at once to entertain"
+            },
+            {
+              "word": "printed",
+              "reading": "",
+              "meaning": "made copies of something on paper with a machine (past of print)"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why did Priya go to the Royal Mile?",
+              "meaning": "Why did Priya go to the Royal Mile?",
+              "options": [
+                {
+                  "text": "To find an audience.",
+                  "meaning": "To find an audience."
+                },
+                {
+                  "text": "To visit the castle.",
+                  "meaning": "To visit the castle."
+                },
+                {
+                  "text": "To buy a hat.",
+                  "meaning": "To buy a hat."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What was the man who sang opera dressed as?",
+              "meaning": "What was the man who sang opera dressed as?",
+              "options": [
+                {
+                  "text": "A juggler.",
+                  "meaning": "A juggler."
+                },
+                {
+                  "text": "A banana.",
+                  "meaning": "A banana."
+                },
+                {
+                  "text": "A king.",
+                  "meaning": "A king."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What did Callum write on the cardboard?",
+              "meaning": "What did Callum write on the cardboard?",
+              "options": [
+                {
+                  "text": "“Funniest show in town.”",
+                  "meaning": "“Funniest show in town.”"
+                },
+                {
+                  "text": "“Please help me.”",
+                  "meaning": "“Please help me.”"
+                },
+                {
+                  "text": "“Comedy. Free. Warm and dry inside.”",
+                  "meaning": "“Comedy. Free. Warm and dry inside.”"
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "An audience of three",
+          "paragraphs": [
+            "At five, Priya stood behind the curtain and looked at the room. Forty chairs. Three people.",
+            "Two of them were a German couple in matching rain jackets, Jonas and Heike. Jonas explained later that they had come in because of the rain and the word “dry” on Callum's sign. The third was a thin man in a yellow raincoat who sat in the front row with a notebook on his knee.",
+            "Priya took a deep breath and walked out. “Good evening, everyone! Or both of you, and you, sir.”",
+            "The Germans laughed, a little nervously. The man in the yellow raincoat wrote something down.",
+            "She told her jokes about the British and the weather. She told the story of her grandmother, who had lived in Leeds for fifty years but still believed that English food was a kind of punishment. Slowly, the Germans began to laugh properly, and Heike laughed so loudly that someone upstairs in the pub knocked on the floor.",
+            "The man in the yellow raincoat did not laugh once. He just kept writing.",
+            "At the end, Jonas put twenty pounds in the bucket. “In Germany, we also apologise when other people make mistakes,” he said. “I think it is the same everywhere.”",
+            "The man in the raincoat left without saying a word."
+          ],
+          "glosses": [
+            {
+              "word": "matching",
+              "reading": "",
+              "meaning": "the same in colour or style"
+            },
+            {
+              "word": "raincoat",
+              "reading": "",
+              "meaning": "a coat that keeps you dry in the rain"
+            }
+          ],
+          "questions": [
+            {
+              "question": "How many people came to Priya's first show?",
+              "meaning": "How many people came to Priya's first show?",
+              "options": [
+                {
+                  "text": "Forty.",
+                  "meaning": "Forty."
+                },
+                {
+                  "text": "Three.",
+                  "meaning": "Three."
+                },
+                {
+                  "text": "Twenty.",
+                  "meaning": "Twenty."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Why did Jonas and Heike come to the show?",
+              "meaning": "Why did Jonas and Heike come to the show?",
+              "options": [
+                {
+                  "text": "Because of the rain and Callum's sign.",
+                  "meaning": "Because of the rain and Callum's sign."
+                },
+                {
+                  "text": "Because they knew Priya from Leeds.",
+                  "meaning": "Because they knew Priya from Leeds."
+                },
+                {
+                  "text": "Because a friend told them about it.",
+                  "meaning": "Because a friend told them about it."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did the man in the yellow raincoat do during the show?",
+              "meaning": "What did the man in the yellow raincoat do during the show?",
+              "options": [
+                {
+                  "text": "He laughed very loudly.",
+                  "meaning": "He laughed very loudly."
+                },
+                {
+                  "text": "He left after five minutes.",
+                  "meaning": "He left after five minutes."
+                },
+                {
+                  "text": "He wrote in his notebook.",
+                  "meaning": "He wrote in his notebook."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "The review",
+          "paragraphs": [
+            "For the next five days, the audience grew very slowly: six people, then nine, then eleven. Priya spent every morning on the Royal Mile with her flyers and every afternoon worrying.",
+            "On the sixth day, she was eating a cheese toastie in Callum's kitchen when he burst through the door with his phone in his hand.",
+            "“Have you seen this? You've got a review!”",
+            "Priya's heart stopped. Reviews at the Fringe matter enormously. A good one can fill a room; a bad one can empty it. She took the phone and saw a photo of herself on stage, and under it, the name of the writer. Next to his name was a small picture of a thin man in a yellow raincoat.",
+            "“Oh no,” she said. “He never laughed, not once.”",
+            "“Just read it,” said Callum.",
+            "Four stars. “Priya Shah is the most British comedian I have seen this year,” the review began. “She apologises to the audience, to the chairs and once, memorably, to the ceiling. I did not laugh during the show, because I never laugh during shows. I laughed all the way home.”",
+            "That afternoon, when Priya arrived at the venue, there was a queue outside. It went up the stairs, through the pub and out into the street."
+          ],
+          "glosses": [
+            {
+              "word": "toastie",
+              "reading": "",
+              "meaning": "a hot sandwich, usually with cheese inside, made in a special machine"
+            },
+            {
+              "word": "enormously",
+              "reading": "",
+              "meaning": "very, very much"
+            },
+            {
+              "word": "memorably",
+              "reading": "",
+              "meaning": "in a way that people will not forget"
+            },
+            {
+              "word": "raincoat",
+              "reading": "",
+              "meaning": "a coat that keeps you dry in the rain"
+            },
+            {
+              "word": "venue",
+              "reading": "",
+              "meaning": "the place where an event, such as a show, happens"
+            }
+          ],
+          "questions": [
+            {
+              "question": "How did the audience change in the five days after the first show?",
+              "meaning": "How did the audience change in the five days after the first show?",
+              "options": [
+                {
+                  "text": "It grew very slowly.",
+                  "meaning": "It grew very slowly."
+                },
+                {
+                  "text": "It stayed at three people.",
+                  "meaning": "It stayed at three people."
+                },
+                {
+                  "text": "It became very big at once.",
+                  "meaning": "It became very big at once."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Who wrote the review?",
+              "meaning": "Who wrote the review?",
+              "options": [
+                {
+                  "text": "Callum.",
+                  "meaning": "Callum."
+                },
+                {
+                  "text": "A woman from the pub downstairs.",
+                  "meaning": "A woman from the pub downstairs."
+                },
+                {
+                  "text": "The man in the yellow raincoat.",
+                  "meaning": "The man in the yellow raincoat."
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "question": "According to the review, when did the writer laugh?",
+              "meaning": "According to the review, when did the writer laugh?",
+              "options": [
+                {
+                  "text": "During the whole show.",
+                  "meaning": "During the whole show."
+                },
+                {
+                  "text": "All the way home.",
+                  "meaning": "All the way home."
+                },
+                {
+                  "text": "Only at the end.",
+                  "meaning": "Only at the end."
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "title": "The last night",
+          "paragraphs": [
+            "On the last night of the Fringe, the little room under the pub was so full that people were sitting on the stairs. The manager of the pub had found ten extra chairs and still had to send people away.",
+            "In the front row, Priya saw two familiar faces in matching rain jackets. Jonas and Heike had read the review at home in Germany and had come all the way back for the last night. Heike waved. Further back, near the door, was a thin man in a yellow raincoat, without his notebook this time.",
+            "Priya did the same show she had done every day for more than three weeks, but tonight it felt different. Every joke worked. When she apologised to the ceiling, the whole room shouted “Sorry!” back at her.",
+            "At the end, she thanked the audience, the pub, and above all Callum, who had lent her his sofa, his coffee and his cardboard. Then she held up the bucket. “Please don't feel you have to give anything,” she said. “Sorry for asking.”",
+            "The bucket was so heavy that Callum had to help her carry it.",
+            "Later, they climbed up Calton Hill with what looked like half of Edinburgh and looked down at the lights of the city and the castle. Priya was exhausted, and she had a cold from the rain.",
+            "“So,” said Callum. “Will you come back next year?”",
+            "She looked at the lights below them. “Sorry,” she said, smiling. “I'm afraid I will.”"
+          ],
+          "glosses": [
+            {
+              "word": "matching",
+              "reading": "",
+              "meaning": "the same in colour or style"
+            },
+            {
+              "word": "raincoat",
+              "reading": "",
+              "meaning": "a coat that keeps you dry in the rain"
+            },
+            {
+              "word": "exhausted",
+              "reading": "",
+              "meaning": "very, very tired"
+            }
+          ],
+          "questions": [
+            {
+              "question": "How did Priya know two people in the front row?",
+              "meaning": "How did Priya know two people in the front row?",
+              "options": [
+                {
+                  "text": "They were Callum's friends.",
+                  "meaning": "They were Callum's friends."
+                },
+                {
+                  "text": "They lived in Leeds.",
+                  "meaning": "They lived in Leeds."
+                },
+                {
+                  "text": "They came to her first show.",
+                  "meaning": "They came to her first show."
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "question": "What did the audience shout when Priya apologised to the ceiling?",
+              "meaning": "What did the audience shout when Priya apologised to the ceiling?",
+              "options": [
+                {
+                  "text": "“Sorry!”",
+                  "meaning": "“Sorry!”"
+                },
+                {
+                  "text": "“Again!”",
+                  "meaning": "“Again!”"
+                },
+                {
+                  "text": "“More!”",
+                  "meaning": "“More!”"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Where did Priya and Callum go at the end of the night?",
+              "meaning": "Where did Priya and Callum go at the end of the night?",
+              "options": [
+                {
+                  "text": "To the castle.",
+                  "meaning": "To the castle."
+                },
+                {
+                  "text": "To Calton Hill.",
+                  "meaning": "To Calton Hill."
+                },
+                {
+                  "text": "To the pub.",
+                  "meaning": "To the pub."
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ],
+      "names": [
+        "Priya",
+        "Leeds",
+        "August",
+        "Festival Fringe",
+        "Edinburgh",
+        "Fringe",
+        "Sorry About That",
+        "Callum",
+        "Waverley",
+        "Royal Mile",
+        "Holyrood Palace",
+        "Jonas",
+        "Heike",
+        "Germans",
+        "Germany",
+        "Priya Shah",
+        "Calton Hill"
+      ],
+      "glosses": []
+    },
+    {
+      "id": "en-b1-manchester",
+      "level": 2,
+      "kind": "story",
+      "title": "A new life in Manchester",
+      "chapters": [
+        {
+          "title": "Goodbye, Zagreb",
+          "paragraphs": [
+            "The email arrived on a grey Tuesday in March. Marta read it three times before she believed it. The small games company in Manchester that had interviewed her by video two weeks earlier was offering her a job as a designer.",
+            "She was nearly thirty, she had lived in Zagreb all her life, and she had never been to England. That evening, she told her parents.",
+            "Her father was proud and immediately started looking for flights. Her mother was worried. “Manchester? Isn't that the city where it rains all the time? And what will you eat? The English don't know how to cook.”",
+            "“Mum, that's not true,” said Marta, although she was not completely sure.",
+            "For the next month, her mother behaved as if Marta was moving to the North Pole. She bought her a thick winter coat, three umbrellas and enough socks for a small army. On the last evening, she quietly put four jars of homemade ajvar into Marta's suitcase, wrapped in towels.",
+            "At the airport, her mother cried and her father pretended not to. “Call us every Sunday,” said her mother. “And wear the coat.”",
+            "Two and a half hours later, the plane came down through thick grey clouds over Manchester. Marta looked out of the window. Rain was running down the glass."
+          ],
+          "glosses": [
+            {
+              "word": "ajvar",
+              "reading": "",
+              "meaning": "a Balkan sauce made from red peppers"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What job did the company in Manchester offer Marta?",
+              "meaning": "What job did the company in Manchester offer Marta?",
+              "options": [
+                {
+                  "text": "A job as a designer.",
+                  "meaning": "A job as a designer."
+                },
+                {
+                  "text": "A job as a teacher.",
+                  "meaning": "A job as a teacher."
+                },
+                {
+                  "text": "A job in a restaurant.",
+                  "meaning": "A job in a restaurant."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What was Marta's mother worried about?",
+              "meaning": "What was Marta's mother worried about?",
+              "options": [
+                {
+                  "text": "The price of the flights.",
+                  "meaning": "The price of the flights."
+                },
+                {
+                  "text": "The rain and the food in England.",
+                  "meaning": "The rain and the food in England."
+                },
+                {
+                  "text": "Marta's English.",
+                  "meaning": "Marta's English."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What did her mother put in Marta's suitcase?",
+              "meaning": "What did her mother put in Marta's suitcase?",
+              "options": [
+                {
+                  "text": "A letter and some photos.",
+                  "meaning": "A letter and some photos."
+                },
+                {
+                  "text": "A bottle of Croatian wine.",
+                  "meaning": "A bottle of Croatian wine."
+                },
+                {
+                  "text": "Four jars of homemade ajvar.",
+                  "meaning": "Four jars of homemade ajvar."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "A room in Didsbury",
+          "paragraphs": [
+            "Marta's new home was a room in a house in Didsbury, a leafy area in the south of the city, about half an hour from the centre by tram.",
+            "She lived there with two other people. Josh was a nurse who worked night shifts and played the drums, badly, on his days off. Aisha was a student who was writing a very long dissertation about very small insects and who ate cereal at every meal.",
+            "On her first evening, Josh made her a cup of tea and explained the rules of the house.",
+            "“Rule one: the bins,” he said seriously. “The grey bin is for general rubbish. The blue one is for paper, the brown one is for bottles and cans, and the green one is for food and garden waste. Never, ever mix them up. The council will refuse to empty them, and the neighbours will judge you.”",
+            "“Rule two: don't touch Aisha's cereal.”",
+            "“Rule three: if the hot water stops, hit the boiler twice. Gently.”",
+            "Marta wrote it all down. Then she went to her room and unpacked. The room was small, but there was a big window looking out onto a garden with an old apple tree.",
+            "At ten in the evening, she heard the drums start downstairs. She laughed and put on her headphones. It was not Zagreb, but it was a start."
+          ],
+          "glosses": [
+            {
+              "word": "leafy",
+              "reading": "",
+              "meaning": "with many trees and gardens"
+            },
+            {
+              "word": "dissertation",
+              "reading": "",
+              "meaning": "a very long piece of writing that a university student does"
+            },
+            {
+              "word": "tram",
+              "reading": "",
+              "meaning": "an electric train that runs on rails in the streets of a city"
+            },
+            {
+              "word": "shifts",
+              "reading": "",
+              "meaning": "fixed periods of work, for example at night"
+            },
+            {
+              "word": "boiler",
+              "reading": "",
+              "meaning": "a machine that heats the water in a house"
+            },
+            {
+              "word": "headphones",
+              "reading": "",
+              "meaning": "a thing you wear on your ears to listen to music alone"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who is Josh?",
+              "meaning": "Who is Josh?",
+              "options": [
+                {
+                  "text": "A nurse who plays the drums.",
+                  "meaning": "A nurse who plays the drums."
+                },
+                {
+                  "text": "Marta's new boss.",
+                  "meaning": "Marta's new boss."
+                },
+                {
+                  "text": "A student who eats cereal.",
+                  "meaning": "A student who eats cereal."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What is the green bin for?",
+              "meaning": "What is the green bin for?",
+              "options": [
+                {
+                  "text": "General rubbish.",
+                  "meaning": "General rubbish."
+                },
+                {
+                  "text": "Paper.",
+                  "meaning": "Paper."
+                },
+                {
+                  "text": "Food and garden waste.",
+                  "meaning": "Food and garden waste."
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "question": "What can Marta see from her window?",
+              "meaning": "What can Marta see from her window?",
+              "options": [
+                {
+                  "text": "The city centre.",
+                  "meaning": "The city centre."
+                },
+                {
+                  "text": "A garden with an apple tree.",
+                  "meaning": "A garden with an apple tree."
+                },
+                {
+                  "text": "A tram stop.",
+                  "meaning": "A tram stop."
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "title": "The tea round",
+          "paragraphs": [
+            "On Monday morning, Marta arrived at the office half an hour early, wearing her best jacket. The office was in an old cotton mill in the city centre, with brick walls, huge windows and a big old sofa in the kitchen.",
+            "The first person she met was Bev, the office manager, a woman of about sixty with bright red glasses. “You must be Marta! Come in, love. Do you want a brew?”",
+            "Marta did not know what a brew was, so she said yes.",
+            "A brew, she quickly learned, was a cup of tea. And tea, she soon realised, was the most important thing in the building. Every hour or so, someone stood up and asked the whole room, “Brew, anyone?” Then they wrote down everyone's order and made tea for the whole team. It was called the tea round.",
+            "On Wednesday, Marta decided to do her first round. She wrote everything down carefully: Bev, milk and two sugars. Dev, no milk. Sam, very strong. She carried eight mugs back to the desks, feeling proud.",
+            "Bev looked into her mug and made a face. “Love,” she said gently, “did you take the tea bag out?”",
+            "Marta had not. Nobody had told her that part.",
+            "The next day, there was a note on the kettle in Bev's handwriting: “Marta's tea guide. Step one: take the bag OUT.”"
+          ],
+          "glosses": [
+            {
+              "word": "mill",
+              "reading": "",
+              "meaning": "a factory, often an old one where cloth was made"
+            },
+            {
+              "word": "brew",
+              "reading": "",
+              "meaning": "an informal British word for a cup of tea"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the office in?",
+              "meaning": "What is the office in?",
+              "options": [
+                {
+                  "text": "A new glass building.",
+                  "meaning": "A new glass building."
+                },
+                {
+                  "text": "An old cotton mill.",
+                  "meaning": "An old cotton mill."
+                },
+                {
+                  "text": "A shopping centre.",
+                  "meaning": "A shopping centre."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What is a brew, in Manchester?",
+              "meaning": "What is a brew, in Manchester?",
+              "options": [
+                {
+                  "text": "A cup of tea.",
+                  "meaning": "A cup of tea."
+                },
+                {
+                  "text": "A short meeting.",
+                  "meaning": "A short meeting."
+                },
+                {
+                  "text": "A kind of cake.",
+                  "meaning": "A kind of cake."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did Marta forget to do?",
+              "meaning": "What did Marta forget to do?",
+              "options": [
+                {
+                  "text": "Put milk in the tea.",
+                  "meaning": "Put milk in the tea."
+                },
+                {
+                  "text": "Ask everyone for their order.",
+                  "meaning": "Ask everyone for their order."
+                },
+                {
+                  "text": "Take the tea bag out.",
+                  "meaning": "Take the tea bag out."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "City or United?",
+          "paragraphs": [
+            "By October, Marta had a routine. She took the tram to work, she always carried an umbrella, and she had learned that “a bit nippy” usually meant it was really cold.",
+            "Her mother's predictions had been partly correct. It did rain a lot, but rarely for long, and the food was much better than she had expected. There were Indian restaurants on Wilmslow Road, Chinese bakeries in Chinatown, and a Polish shop near the tram stop that sold something very close to ajvar.",
+            "But one question still caused her trouble. On her first Friday, Dev from the office had asked her, “So, are you City or United?”",
+            "“Sorry?”",
+            "“Football. Manchester City or Manchester United. You have to choose.”",
+            "Marta knew nothing about English football. Back home, she had sometimes watched Croatia's matches on TV with her dad, but that was all. She looked around the kitchen. Dev was wearing a light blue shirt. So she said, “City, I suppose.”",
+            "Dev looked delighted. Sam, from the next desk, looked as if she had insulted his grandmother.",
+            "Josh laughed for five minutes when she told him that evening. “You've made one friend and one enemy in one sentence,” he said. “Welcome to Manchester.”"
+          ],
+          "glosses": [
+            {
+              "word": "tram",
+              "reading": "",
+              "meaning": "an electric train that runs on rails in the streets of a city"
+            },
+            {
+              "word": "nippy",
+              "reading": "",
+              "meaning": "an informal word for cold"
+            },
+            {
+              "word": "predictions",
+              "reading": "",
+              "meaning": "things you say will happen in the future"
+            },
+            {
+              "word": "partly",
+              "reading": "",
+              "meaning": "not completely; in some ways"
+            },
+            {
+              "word": "ajvar",
+              "reading": "",
+              "meaning": "a Balkan sauce made from red peppers"
+            },
+            {
+              "word": "delighted",
+              "reading": "",
+              "meaning": "very pleased and happy"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did “a bit nippy” usually mean?",
+              "meaning": "What did “a bit nippy” usually mean?",
+              "options": [
+                {
+                  "text": "Quite warm.",
+                  "meaning": "Quite warm."
+                },
+                {
+                  "text": "Really cold.",
+                  "meaning": "Really cold."
+                },
+                {
+                  "text": "Very wet.",
+                  "meaning": "Very wet."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Why did Marta choose City?",
+              "meaning": "Why did Marta choose City?",
+              "options": [
+                {
+                  "text": "Dev was wearing a light blue shirt.",
+                  "meaning": "Dev was wearing a light blue shirt."
+                },
+                {
+                  "text": "Her father likes City.",
+                  "meaning": "Her father likes City."
+                },
+                {
+                  "text": "Josh told her to.",
+                  "meaning": "Josh told her to."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "How did Sam feel about Marta's answer?",
+              "meaning": "How did Sam feel about Marta's answer?",
+              "options": [
+                {
+                  "text": "He was very pleased.",
+                  "meaning": "He was very pleased."
+                },
+                {
+                  "text": "He did not hear it.",
+                  "meaning": "He did not hear it."
+                },
+                {
+                  "text": "He looked insulted.",
+                  "meaning": "He looked insulted."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "Home",
+          "paragraphs": [
+            "In December, Marta's mother came to visit. She arrived at the airport wearing two coats and carrying a suitcase full of food.",
+            "Marta showed her everything: the old mill where she worked, the huge library with its round reading room, the Christmas markets in the city centre, where they had mulled wine and German sausages. Her mother looked at it all with suspicion at first, and then, slowly, with interest.",
+            "On the third day, they had Sunday lunch with Josh and Aisha: roast chicken, roast potatoes, vegetables and something Josh called Yorkshire puddings. Her mother asked for the recipe. Josh was so pleased that he did not play the drums for the rest of her visit.",
+            "“Your friends are kind,” her mother said that evening. “And it has not rained once. You lied to me.”",
+            "“I never said it would rain,” said Marta. “You did.”",
+            "At that moment, as if it had been listening, the rain began.",
+            "Marta took her mother's arm and, without thinking, put up her umbrella. It was one of the three umbrellas her mother had bought her in Zagreb, and it had lasted for nine months. As they walked to the tram stop, Marta realised that she knew every street, every shop and every puddle on the way.",
+            "On Monday morning, Bev looked up from her desk. “Brew, love?”",
+            "“Yes, please,” said Marta, taking off her wet coat. “Milk, no sugar. And I'll take the bag out myself.”"
+          ],
+          "glosses": [
+            {
+              "word": "mill",
+              "reading": "",
+              "meaning": "a factory, often an old one where cloth was made"
+            },
+            {
+              "word": "tram",
+              "reading": "",
+              "meaning": "an electric train that runs on rails in the streets of a city"
+            },
+            {
+              "word": "mulled wine",
+              "reading": "",
+              "meaning": "hot red wine with sugar and spices"
+            },
+            {
+              "word": "suspicion",
+              "reading": "",
+              "meaning": "a feeling that something is wrong or not good"
+            },
+            {
+              "word": "puddings",
+              "reading": "",
+              "meaning": "here: light, round pieces of baked batter, eaten with roast meat"
+            },
+            {
+              "word": "puddle",
+              "reading": "",
+              "meaning": "a small pool of rainwater on the ground"
+            },
+            {
+              "word": "brew",
+              "reading": "",
+              "meaning": "an informal British word for a cup of tea"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did Marta's mother bring to Manchester?",
+              "meaning": "What did Marta's mother bring to Manchester?",
+              "options": [
+                {
+                  "text": "A suitcase full of food.",
+                  "meaning": "A suitcase full of food."
+                },
+                {
+                  "text": "A new umbrella.",
+                  "meaning": "A new umbrella."
+                },
+                {
+                  "text": "Presents for the office.",
+                  "meaning": "Presents for the office."
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "question": "What did they eat for Sunday lunch?",
+              "meaning": "What did they eat for Sunday lunch?",
+              "options": [
+                {
+                  "text": "Mulled wine and sausages.",
+                  "meaning": "Mulled wine and sausages."
+                },
+                {
+                  "text": "Roast chicken with Yorkshire puddings.",
+                  "meaning": "Roast chicken with Yorkshire puddings."
+                },
+                {
+                  "text": "Fish and chips with mushy peas.",
+                  "meaning": "Fish and chips with mushy peas."
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "question": "What did Marta realise on the way to the tram stop?",
+              "meaning": "What did Marta realise on the way to the tram stop?",
+              "options": [
+                {
+                  "text": "That she wanted to go back to Zagreb.",
+                  "meaning": "That she wanted to go back to Zagreb."
+                },
+                {
+                  "text": "That her umbrella was broken.",
+                  "meaning": "That her umbrella was broken."
+                },
+                {
+                  "text": "That she knew every street on the way.",
+                  "meaning": "That she knew every street on the way."
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ],
+      "names": [
+        "Marta",
+        "Zagreb",
+        "March",
+        "Manchester",
+        "England",
+        "North Pole",
+        "Yorkshire",
+        "Didsbury",
+        "Josh",
+        "Aisha",
+        "Bev",
+        "Dev",
+        "Sam",
+        "Wilmslow Road",
+        "Chinatown",
+        "Polish",
+        "City",
+        "United",
+        "Croatia"
+      ],
+      "glosses": []
+    }
+  ]
+}

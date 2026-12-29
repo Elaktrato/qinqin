@@ -19,7 +19,7 @@
 				"body": [
 					"Im Deutschen machst du einen Satz nachdrücklich mit Wörtern wie doch, wirklich oder schon: Ich mag deine Wohnung wirklich. Das Englische hat dafür ein eigenes Mittel, das emphatic do (das verstärkende do). In einem bejahten Satz im present simple oder past simple setzt du do, does oder did vor die Grundform des Verbs und betonst es beim Sprechen: I do like your new flat (deine neue Wohnung gefällt mir wirklich), He does work hard (er arbeitet doch wirklich viel), She did call (sie hat doch angerufen). Das Hauptverb steht danach immer in der Grundform, genau wie in Fragen und verneinten Sätzen: She did call, nicht she did called; he does work, nicht he does works. Typisch ist das emphatic do, wenn du jemandem widersprichst, etwas beteuerst oder eine Einschränkung machst: I don't eat much meat, but I do like chicken (ich esse wenig Fleisch, aber Hähnchen mag ich schon).",
 					"Steht im Satz schon ein Hilfsverb, brauchst du kein do: Du betonst einfach das Hilfsverb, das dann nicht zusammengezogen wird. Auf You haven't finished yet (du bist noch nicht fertig) antwortest du I have finished (ich bin doch fertig), mit Ton auf have; ebenso I can swim (ich kann sehr wohl schwimmen) oder It is true (es stimmt doch). Im Schriftlichen sieht man den Nachdruck nicht; manchmal wird das Hilfsverb kursiv gesetzt.",
-					"Weitere Mittel: the very vor einem Substantiv bedeutet genau, ausgerechnet: on the very day we moved house (genau an dem Tag, an dem wir umgezogen sind), the very same day (noch am selben Tag). Ein -self-Pronomen direkt nach einem Substantiv oder am Satzende heißt selbst, persönlich: The manager himself came to apologise (der Geschäftsführer kam persönlich, um sich zu entschuldigen), I made it myself (ich habe es selbst gemacht). Das Pronomen richtet sich nach der Person: himself, herself, itself, themselves. Ever nach einem Fragewort drückt Erstaunen oder Ärger aus, wie das deutsche um Himmels willen: Why ever did you tell her? (warum um Himmels willen hast du es ihr erzählt?). Nach einer Verneinung verstärken at all (überhaupt) und, stärker und eher förmlich, whatsoever (überhaupt, keinerlei): I didn't enjoy it at all (es hat mir überhaupt nicht gefallen), There is no reason whatsoever to worry (es gibt keinerlei Grund zur Sorge). Whatsoever steht nach no + Substantiv oder nach nothing, none."
+					"Weitere Mittel: the very vor einem Substantiv bedeutet genau, ausgerechnet: on the very day we moved house (genau an dem Tag, an dem wir umgezogen sind), the very same day (noch am selben Tag). Ein -self-Pronomen direkt nach einem Substantiv oder am Satzende heißt selbst, persönlich: The manager himself came to apologise (der Geschäftsführer kam persönlich, um sich zu entschuldigen), I made it myself (ich habe es selbst gemacht). Das Pronomen richtet sich nach der Person: himself, herself, itself, themselves. Ever nach einem Fragewort drückt Erstaunen oder Ärger aus, wie das deutsche um Himmels willen: Why ever did you tell her? (warum um Himmels willen hast du es ihr erzählt?). Nach einer Verneinung verstärken at all (überhaupt) und, stärker und eher förmlich, whatsoever (überhaupt, keinerlei): I didn't enjoy it at all (es hat mir überhaupt nicht gefallen), There is no reason whatsoever to worry (es gibt keinerlei Grund zur Sorge). Whatsoever steht nach no oder any + Substantiv (no reason whatsoever, not any reason whatsoever) oder nach nothing, none."
 				],
 				"examples": [
 					{
@@ -135,7 +135,7 @@
 							"once"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -184,8 +184,8 @@
 				],
 				"body": [
 					"Wenn du etwas über eine ganze Art oder Gattung sagst, nimmst du im Englischen meist den Plural ohne Artikel: Tigers are beautiful animals (Tiger sind schöne Tiere). Förmlicher, etwa in Sachtexten, steht the + Singular für die ganze Art: The tiger is in danger of extinction (der Tiger ist vom Aussterben bedroht). Ebenso bei Erfindungen und Musikinstrumenten: Who invented the telephone? (wer hat das Telefon erfunden?), She plays the piano (sie spielt Klavier). Hier hilft das Deutsche, denn es sagt auch der Tiger, das Telefon. Bei Instrumenten aber Vorsicht: Deutsch sagt Klavier spielen ohne Artikel, britisches Englisch play the piano (im amerikanischen Englisch hörst du auch play piano). Ein Fehler ist der Singular ganz ohne Artikel: Tiger is in danger geht nicht, denn ein zählbares Substantiv im Singular braucht im Englischen einen Begleiter (a, the, my...), von festen Wendungen wie by car oder go to bed abgesehen.",
-					"The + Adjektiv bezeichnet eine Gruppe von Menschen: the rich (die Reichen), the poor (die Armen), the unemployed (die Arbeitslosen), the elderly (die älteren Menschen). Anders als im Deutschen bekommt das Adjektiv kein Plural-s, und das Verb steht im Plural: The rich are getting richer (die Reichen werden immer reicher). Für eine einzelne Person brauchst du ein Substantiv: an unemployed man, nicht an unemployed. Ebenso funktionieren Nationalitäten auf -sh, -ch und -ese: the British (die Briten), the French, the Japanese, also The British drink a lot of tea.",
-					"Abstrakte Begriffe und Fächer stehen im allgemeinen Sinn ohne Artikel, auch wo das Deutsche einen setzt: History was my favourite subject (Geschichte war mein Lieblingsfach), Life is short (das Leben ist kurz), Nature (die Natur). Wird der Begriff durch eine Ergänzung, oft mit of, bestimmt, kommt the dazu: the history of Croatia (die Geschichte Kroatiens), the life of Mozart. Einmalige Dinge und Superlative haben the: the sun, the world, the highest mountain (der höchste Berg). A/an hat zwei besondere Aufgaben. Es bezeichnet ein einzelnes Werk eines Künstlers: a Picasso (ein Gemälde von Picasso). Und es heißt pro, je: twice a day (zweimal am Tag), three times a week, seventy miles an hour (siebzig Meilen pro Stunde; Geschwindigkeiten gibt man in Großbritannien in Meilen an, als mph abgekürzt). Vor hour steht an, weil das h stumm ist. Das deutsche am Tag verleitet zu the day; richtig ist a day."
+					"The + Adjektiv bezeichnet eine Gruppe von Menschen: the rich (die Reichen), the poor (die Armen), the unemployed (die Arbeitslosen), the elderly (die älteren Menschen). Anders als im Deutschen bekommt das Adjektiv kein Plural-s, und das Verb steht im Plural: The rich are getting richer (die Reichen werden immer reicher). Für eine einzelne Person brauchst du ein Substantiv: an unemployed man, nicht an unemployed. Ebenso funktionieren viele Nationalitäten auf -sh, -ch und -ese: the British (die Briten), the French, the Japanese, also The British drink a lot of tea.",
+					"Abstrakte Begriffe und Fächer stehen im allgemeinen Sinn ohne Artikel, auch wo das Deutsche einen setzt: History was my favourite subject (Geschichte war mein Lieblingsfach), Life is short (das Leben ist kurz), nature (die Natur). Wird der Begriff durch eine Ergänzung, oft mit of, bestimmt, kommt the dazu: the history of Croatia (die Geschichte Kroatiens), the life of Mozart. Einmalige Dinge und Superlative haben the: the sun, the world, the highest mountain (der höchste Berg). A/an hat zwei besondere Aufgaben. Es bezeichnet ein einzelnes Werk eines Künstlers: a Picasso (ein Gemälde von Picasso). Und es heißt pro, je: twice a day (zweimal am Tag), three times a week, seventy miles an hour (siebzig Meilen pro Stunde; Geschwindigkeiten gibt man in Großbritannien in Meilen an, als mph abgekürzt). Vor hour steht an, weil das h stumm ist. Das deutsche am Tag verleitet zu the day; richtig ist a day."
 				],
 				"examples": [
 					{
@@ -705,7 +705,7 @@
 					{
 						"id": "b2-substitution-2",
 						"text": "A: Is the shop still open? B: I think so.",
-						"translation": "A: Hat der Laden noch offen? B: Ich glaube schon.",
+						"translation": "A: Ist der Laden noch offen? B: Ich glaube schon.",
 						"focus": "so",
 						"distractors": [
 							"it",
@@ -1019,7 +1019,7 @@
 				"body": [
 					"Stative verbs (Zustandsverben) beschreiben einen Zustand, eine Meinung oder einen Besitz und stehen normalerweise nicht in der Verlaufsform (continuous): I think you're right (ich glaube, du hast recht), nicht I'm thinking you're right. Einige dieser Verben haben aber eine zweite Bedeutung, in der sie eine Handlung bezeichnen, und dann geht die Verlaufsform. Die Form zeigt also, welche Bedeutung gemeint ist. Think heißt in der einfachen Form meist meinen, glauben (eine Meinung), in der Verlaufsform nachdenken, überlegen: I'm thinking about what to do (ich überlege, was ich tun soll). Für etwas, das du immer wieder tust, steht think about (nachdenken über) aber auch in der einfachen Form: I often think about my childhood (ich denke oft an meine Kindheit). Have heißt besitzen, haben, und ist dann nur einfach: They have a lovely house (sie haben ein schönes Haus). In festen Wendungen für essen, trinken oder erleben ist have ein Handlungsverb: We're having lunch (wir essen gerade zu Mittag), I'm having a shower (ich dusche gerade), Are you having a good time? (amüsierst du dich?)",
 					"See heißt sehen oder verstehen und bleibt dann einfach: I see what you mean (ich verstehe, was du meinst). In der Verlaufsform bedeutet es sich treffen, verabredet sein, oft für Pläne: I'm seeing Anna tonight (ich treffe mich heute Abend mit Anna). Taste und smell beschreiben in der einfachen Form, wie etwas ist: This soup tastes wonderful (die Suppe schmeckt wunderbar). In der Verlaufsform bedeuten sie probieren bzw. an etwas riechen, also eine absichtliche Handlung: The chef is tasting the sauce (der Koch probiert die Soße). Ähnlich ist look: You look tired (du siehst müde aus) gegenüber I'm looking at the photos (ich schaue mir die Fotos an). Bei feel (sich fühlen) sind beide Formen fast gleichbedeutend: I feel ill und I'm feeling ill (ich fühle mich krank) sind beide richtig.",
-					"Be ist sonst ein reines Zustandsverb: She is silly heißt, sie ist (grundsätzlich) albern. Mit der Verlaufsform being + Adjektiv sagst du, dass sich jemand gerade so verhält, oft vorübergehend oder absichtlich: She's being silly (sie benimmt sich gerade albern), Why is Tom being so rude today? (warum ist Tom heute so unhöflich?). Das geht nur bei Eigenschaften, die man beeinflussen kann (rude, silly, careful, nice), nicht bei tall oder ill. Weil das Deutsche keine Verlaufsform hat, hilft dir die Frage: Geht es um eine Meinung oder einen Zustand, oder um etwas, das gerade getan wird?"
+					"Be ist sonst ein reines Zustandsverb: She is silly heißt, sie ist (grundsätzlich) albern. Mit der Verlaufsform being + Adjektiv sagst du, dass sich jemand gerade so verhält, oft vorübergehend oder absichtlich: She's being silly (sie benimmt sich gerade albern), Why is Tom being so rude today? (warum benimmt sich Tom heute so unhöflich?). Das geht nur bei Eigenschaften, die man beeinflussen kann (rude, silly, careful, nice), nicht bei tall oder ill. Weil das Deutsche keine Verlaufsform hat, hilft dir die Frage: Geht es um eine Meinung oder einen Zustand, oder um etwas, das gerade getan wird?"
 				],
 				"examples": [
 					{
@@ -1121,7 +1121,7 @@
 					{
 						"id": "b2-stative-dynamic-7",
 						"text": "Why is Tom being so rude today?",
-						"translation": "Warum ist Tom heute so unhöflich?",
+						"translation": "Warum benimmt sich Tom heute so unhöflich?",
 						"focus": "being",
 						"distractors": [
 							"be",
@@ -1404,7 +1404,7 @@
 							"He's"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

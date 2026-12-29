@@ -752,7 +752,7 @@
        "vous attendez",
        "leur attendons"
       ],
-      "noOrder": false,
+      "noOrder": true,
       "contrast": true,
       "kinds": [
        "similar",
@@ -1169,7 +1169,7 @@
        "lui",
        "à le"
       ],
-      "noOrder": false,
+      "noOrder": true,
       "contrast": true,
       "kinds": [
        "similar",
@@ -1196,7 +1196,7 @@
      {
       "id": "a2-pronoun-y-6",
       "text": "Ce matin, j'ai reçu sa lettre et j'y ai répondu tout de suite.",
-      "translation": "Heute Morgen habe ich ihren Brief bekommen und gleich darauf geantwortet.",
+      "translation": "Heute Morgen habe ich ihren Brief bekommen und ihn sofort beantwortet.",
       "focus": "j'y ai répondu",
       "distractors": [
        "j'en ai répondu",
@@ -1279,7 +1279,7 @@
      {
       "id": "a2-pronoun-en-2",
       "text": "Tu as des frères et sœurs ? Oui, j'en ai deux.",
-      "translation": "Hast du Geschwister? Ja, davon habe ich zwei.",
+      "translation": "Hast du Geschwister? Ja, ich habe zwei.",
       "focus": "j'en ai",
       "distractors": [
        "je les ai",
@@ -1388,7 +1388,7 @@
        "lui",
        "de le"
       ],
-      "noOrder": false,
+      "noOrder": true,
       "contrast": true,
       "kinds": [
        "similar",
@@ -1464,7 +1464,7 @@
      },
      {
       "id": "a2-futur-simple-3",
-      "text": "Demain, il fera beau dans le sud.",
+      "text": "Demain, il fera beau dans le Sud.",
       "translation": "Morgen wird das Wetter im Süden schön.",
       "focus": "fera",
       "distractors": [
@@ -1883,7 +1883,7 @@
      "Das Französische bildet Adverbien der Art und Weise aus Adjektiven mit der Endung -ment. Ausgangspunkt ist die feminine Form: lent → lente → lentement (langsam), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. Endet das maskuline Adjektiv auf einen Vokal, wird die Endung an die maskuline Form gehängt: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
      "Bei Adjektiven auf -ant und -ent wird diese Endung durch -amment und -emment ersetzt, beide ausgesprochen /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent ist eine Ausnahme und ergibt lentement. Einige Adverbien enden auf -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil ergibt gentiment, bref ergibt brièvement, und die Adverbien zu bon und mauvais heißen bien und mal, nicht bonnement und mauvaisement.",
      "Das Adverb steht nach dem konjugierten Verb: elle parle couramment trois langues, je regarde rarement la télévision. Im passé composé stehen kurze, sehr häufige Adverbien zwischen Hilfsverb und Partizip (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), längere Adverbien der Art und Weise meist nach dem Partizip: il a répondu poliment, elle a conduit prudemment. Adverbien, die den ganzen Satz kommentieren, wie heureusement, malheureusement, évidemment und finalement, stehen oft am Anfang, gefolgt von einem Komma.",
-     "Im Deutschen dient das Adjektiv unverändert als Adverb (er fährt langsam, sie singt schön), das Französische braucht dagegen die Adverbform: il roule lentement, elle chante bien, nie il roule lent. Das ist der häufigste Fehler Deutschsprachiger. Achte auch auf die Stellung: Zwischen Subjekt und Verb steht das Adverb nie. Je vraiment aime ist falsch, es heißt j'aime vraiment, je vais souvent, il a répondu rapidement."
+     "Im Deutschen dient das Adjektiv unverändert als Adverb (er fährt langsam, sie singt schön), das Französische braucht dagegen die Adverbform: il roule lentement, elle chante bien, nicht il roule lent. Das ist der häufigste Fehler Deutschsprachiger. Nur einige feste Wendungen verwenden ein maskulines Adjektiv als Adverb, und die lernst du als Ganzes: ça coûte cher, parler fort, travailler dur, sentir bon. Achte auch auf die Stellung: Zwischen Subjekt und Verb steht das Adverb nie. Je vraiment aime ist falsch, es heißt j'aime vraiment, je vais souvent, il a répondu rapidement."
     ],
     "examples": [
      {
@@ -2189,7 +2189,7 @@
      {
       "id": "a2-relative-ou-dont-1",
       "text": "C'est la ville où je suis né.",
-      "translation": "Das ist die Stadt, wo ich geboren bin.",
+      "translation": "Das ist die Stadt, in der ich geboren bin.",
       "focus": "où",
       "distractors": [
        "que",

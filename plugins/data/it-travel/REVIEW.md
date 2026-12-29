@@ -102,3 +102,9 @@ Larger additions both teachers asked for, which need new units or notes (my reco
 - Scams and fake helpers: unofficial taxis, the friendship-bracelet trick. [Yes, a line in tr-lost.]
 - The codice fiscale, asked for an Italian SIM or some bookings. [A line in tr-phone.]
 - Car or bike sharing and e-scooters; Swiss francs in Ticino. [Lower priority.]
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of standard Italian, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/it-travel.md` in the project files).
+
+2 blocking fixed: the check-in check asking for a double bed also accepted *doppia* (the note says a doppia often has one); a build item had a second correct order (*Sono qui in vacanza* / *Sono in vacanza qui*), now without *qui*. 3 minor fixed: clothing sizes are women's sizes, German emergency note, Lisa arriving after midnight says *a più tardi*. EES in force and ETIAS still without a start date (checked).

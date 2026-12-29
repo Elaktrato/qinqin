@@ -1,0 +1,1058 @@
+[
+	{
+		"id": "b1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"British Sign Language – Level 1\nLearn to have simple conversations with deaf people. Tuesday evenings, 6–8 pm, for twelve weeks from 13 January. There is a short exam at the end, and you will receive a certificate. St Thomas Community Centre, Exeter. £140.",
+			"Bike maintenance for beginners\nLearn how to mend a flat tyre, adjust your brakes and keep your chain clean. One Saturday, 10 am–3 pm. Bring your own bike – we provide all the tools. Riverside Workshop, Exeter Quay. £35.",
+			"Speak with confidence\nDo you get nervous when you have to speak in meetings or at interviews? This course gives you practical tips and lots of practice in a small, friendly group. Wednesday evenings, 7–9 pm, for four weeks. Online only. £60.",
+			"Write a CV that works\nA free workshop for people who are looking for a job. We'll help you write a clear CV and a short covering letter. Thursday 22 January, 9.30 am–12.30 pm, at Exeter Library. Please bring a laptop if you have one.",
+			"Beekeeping taster day\nSpend a day with our beekeepers, look inside a hive and find out how honey is made. Protective clothing is provided. Sunday 17 May, 10 am–4 pm, at a farm near Crediton. £45, including lunch.",
+			"Pottery: make your own mugs and bowls\nMonday evenings, 6.30–9 pm, for ten weeks. Complete beginners are welcome, and all the clay and materials are included in the price. Classes take place in our studio on Fore Street. £180. Eight students at most.",
+			"Italian for travellers\nLearn the words and phrases you need in restaurants, hotels and shops before your holiday. Saturday mornings, 10 am–12 pm, for six weeks. Online, on your laptop or tablet. A free book is included. £75."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0001-1",
+				"stem": "You've lost your job and need help with applying for new ones, but you can't afford to pay for a course.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Write a CV that works” is “a free workshop for people who are looking for a job”. “Speak with confidence” also helps with interviews, but it costs £60.",
+					"de": "„Write a CV that works“ ist „a free workshop for people who are looking for a job“. „Speak with confidence“ hilft auch bei Vorstellungsgesprächen, kostet aber 60 £.",
+					"hr": "„Write a CV that works“ je „a free workshop for people who are looking for a job“. „Speak with confidence“ također pomaže kod razgovora za posao, ali stoji 60 £."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-2",
+				"stem": "A new colleague of yours is deaf, and you'd like to be able to chat with her.",
+				"answer": 0,
+				"explanation": {
+					"en": "The British Sign Language course teaches you “to have simple conversations with deaf people”.",
+					"de": "Der Kurs in britischer Gebärdensprache bringt Ihnen bei, „to have simple conversations with deaf people“.",
+					"hr": "Tečaj britanskog znakovnog jezika uči vas „to have simple conversations with deaf people“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-3",
+				"stem": "You're going to Rome in the summer and want to learn some useful phrases without leaving home.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Italian for travellers” teaches the phrases you need “before your holiday”, and it is “online”, so you can do it at home.",
+					"de": "„Italian for travellers“ vermittelt die Sätze, die man „before your holiday“ braucht, und ist „online“, also von zu Hause aus möglich.",
+					"hr": "„Italian for travellers“ uči izraze koji vam trebaju „before your holiday“, a tečaj je „online“, pa ga možete pratiti od kuće."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-4",
+				"stem": "The brakes on your bike don't work very well, and you'd like to learn to fix them yourself.",
+				"answer": 1,
+				"explanation": {
+					"en": "The bike maintenance course shows you how to “adjust your brakes”, and you bring your own bike.",
+					"de": "Der Fahrradkurs zeigt, wie man „adjust your brakes“, also die Bremsen einstellt; das eigene Rad bringt man mit.",
+					"hr": "Tečaj održavanja bicikla pokazuje kako „adjust your brakes“, tj. podesiti kočnice, a svoj bicikl donosite sami."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-5",
+				"stem": "You want to make your own plates and cups by hand, and you're free on Monday evenings.",
+				"answer": 5,
+				"explanation": {
+					"en": "The pottery class is on “Monday evenings”, and you “make your own mugs and bowls” from clay.",
+					"de": "Der Töpferkurs ist „Monday evenings“, und man macht „your own mugs and bowls“ aus Ton.",
+					"hr": "Tečaj lončarstva je „Monday evenings“, a izrađujete „your own mugs and bowls“ od gline."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Double room in a shared flat, Rosemount\nWe are two nurses who work shifts, so the flat is often quiet during the day. Furnished room, £475 a month including bills. Non-smokers only. Available from 1 March. Ten minutes' walk to the hospital.",
+			"Unfurnished two-bedroom flat, Old Aberdeen\nEmpty apart from the cooker and fridge, so you can bring your own furniture. Second floor, no lift. Street parking only. £895 a month plus bills. Available now. We are looking for long-term tenants.",
+			"Furnished two-bedroom flat, city centre\nModern flat with a small second bedroom which would be ideal as a home office. Fast broadband is included in the rent. £950 a month plus bills. No parking. Available from 15 February.",
+			"Ground-floor flat with private parking, Bridge of Don\nOne bedroom, furnished, with a parking space big enough for a van. Buses to the city centre every 15 minutes. £720 a month plus bills. Available from 1 April.",
+			"Room for a student, Hillhead\nSmall furnished room in a flat with three other students, five minutes from the university campus. £410 a month including bills and internet. Contracts run from September to June only.",
+			"Summer let – three-bedroom house, Cults\nOur family is going abroad, and we are looking for someone to rent our house for July and August only. Garden and garage. £1,400 a month including bills. We'd like the tenants to water the garden.",
+			"Two-bedroom flat in a retirement building, Ferryhill\nFor people over 60 only. There is a lift, and a warden is on site during the day. Unfurnished. £780 a month including heating. Phone the office to arrange a viewing."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0002-1",
+				"stem": "You're a plumber, and you need somewhere safe to leave your work van at night.",
+				"answer": 3,
+				"explanation": {
+					"en": "The flat in Bridge of Don has “a parking space big enough for a van”. The city-centre flat has “no parking”.",
+					"de": "Die Wohnung in Bridge of Don hat „a parking space big enough for a van“. Die Wohnung im Zentrum hat „no parking“.",
+					"hr": "Stan u Bridge of Donu ima „a parking space big enough for a van“. Stan u centru ima „no parking“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-2",
+				"stem": "Your cousin's family of five are coming from Canada to work in Aberdeen for two months this summer.",
+				"answer": 5,
+				"explanation": {
+					"en": "The house in Cults has three bedrooms and is let “for July and August only”, which is two months in the summer.",
+					"de": "Das Haus in Cults hat drei Schlafzimmer und wird „for July and August only“ vermietet, also zwei Sommermonate.",
+					"hr": "Kuća u Cultsu ima tri spavaće sobe i iznajmljuje se „for July and August only“, dakle na dva ljetna mjeseca."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-3",
+				"stem": "You've just got a job at the hospital, and you need a furnished room that you can move into in March.",
+				"answer": 0,
+				"explanation": {
+					"en": "The room in Rosemount is “furnished”, “available from 1 March” and ten minutes from the hospital. The student room is only for contracts from September.",
+					"de": "Das Zimmer in Rosemount ist „furnished“, „available from 1 March“ und zehn Minuten vom Krankenhaus entfernt. Das Studentenzimmer gibt es nur ab September.",
+					"hr": "Soba u Rosemountu je „furnished“, „available from 1 March“ i deset minuta od bolnice. Studentska soba iznajmljuje se tek od rujna."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-4",
+				"stem": "You work from home three days a week. You'd like a furnished flat with an extra room for your desk.",
+				"answer": 2,
+				"explanation": {
+					"en": "The city-centre flat is furnished and has “a small second bedroom which would be ideal as a home office”.",
+					"de": "Die Wohnung im Zentrum ist möbliert und hat „a small second bedroom which would be ideal as a home office“.",
+					"hr": "Stan u centru je namješten i ima „a small second bedroom which would be ideal as a home office“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-5",
+				"stem": "You're 34 and have brought all your furniture from your old home. You need two bedrooms as soon as possible.",
+				"answer": 1,
+				"explanation": {
+					"en": "The flat in Old Aberdeen is “unfurnished”, has two bedrooms and is “available now”. The flat in Ferryhill is “for people over 60 only”.",
+					"de": "Die Wohnung in Old Aberdeen ist „unfurnished“, hat zwei Schlafzimmer und ist „available now“. Die Wohnung in Ferryhill ist „for people over 60 only“.",
+					"hr": "Stan u Old Aberdeenu je „unfurnished“, ima dvije spavaće sobe i „available now“. Stan u Ferryhillu je „for people over 60 only“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Rowing machine for sale\nFolds up, so it fits under a bed. It shows time, distance and calories. I used it for about six months before I joined a gym. £120. Collection only from Gilesgate – it's heavy, so bring a friend.",
+			"Telescope with stand\nGreat for looking at the moon and the planets. It comes with two lenses and a book for beginners. My son has lost interest, so it has hardly been used. £85. I can deliver anywhere in Durham. Call Pradeep.",
+			"Baby car seat\nFor babies from birth to about 12 months. It fits most cars. Clean, and it has never been in an accident. £30. I also have a baby bath that you can have for free. Text Niamh after 6 pm.",
+			"Electric keyboard\n61 keys, with a stand and headphones. Perfect for a child who is starting lessons. There are a few small marks on the top, but everything works. £50. Collection from Framwellgate Moor at weekends only.",
+			"Record player and 40 records\nMostly rock and pop from the 1970s and 80s. The player has its own speakers and can also play through Bluetooth. Sold together only, not separately. £150 or nearest offer. Email Gavin.",
+			"Large dog crate\nMetal, suitable for big dogs such as Labradors. It folds flat, so it fits in a car. Our dog sleeps in a basket now, so we don't need it any more. £25. Free delivery within three miles of the city centre.",
+			"Children's car seat\nFor children aged about 4 to 12. Grey, with a cup holder. Our daughter is now too tall for it. £20. Collection from Belmont. I can wait until the evening if you work during the day."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0003-1",
+				"stem": "You'd like to start collecting old pop music, but you've got nothing to play it on yet.",
+				"answer": 4,
+				"explanation": {
+					"en": "The advert offers a record player and “40 records” of “rock and pop from the 1970s and 80s”, sold together.",
+					"de": "Die Anzeige bietet einen Plattenspieler und „40 records“ mit „rock and pop from the 1970s and 80s“, nur zusammen.",
+					"hr": "Oglas nudi gramofon i „40 records“ s glazbom „rock and pop from the 1970s and 80s“, samo zajedno."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-2",
+				"stem": "Your first baby is due next month, and you'll need to bring her home from the hospital by car.",
+				"answer": 2,
+				"explanation": {
+					"en": "The baby car seat is “for babies from birth to about 12 months”. The other car seat is for children aged 4 to 12.",
+					"de": "Der Babysitz ist „for babies from birth to about 12 months“. Der andere Kindersitz ist für Kinder von 4 bis 12 Jahren.",
+					"hr": "Autosjedalica za bebe je „for babies from birth to about 12 months“. Druga sjedalica je za djecu od 4 do 12 godina."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-3",
+				"stem": "You want to get fit at home, but your flat is very small, and you have a friend with a car.",
+				"answer": 0,
+				"explanation": {
+					"en": "The rowing machine “folds up, so it fits under a bed”, and you must collect it, so the friend with a car can help.",
+					"de": "Das Rudergerät „folds up, so it fits under a bed“, und man muss es abholen – dabei hilft der Freund mit dem Auto.",
+					"hr": "Sprava za veslanje „folds up, so it fits under a bed“, a morate je sami preuzeti, pa vam prijatelj s autom može pomoći."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-4",
+				"stem": "You're getting a large dog next week. You need somewhere safe for it to sleep, but you can't collect anything yourself.",
+				"answer": 5,
+				"explanation": {
+					"en": "The dog crate is “suitable for big dogs”, and there is “free delivery within three miles of the city centre”.",
+					"de": "Die Hundebox ist „suitable for big dogs“, und es gibt „free delivery within three miles of the city centre“.",
+					"hr": "Kavez za pse je „suitable for big dogs“, a postoji „free delivery within three miles of the city centre“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-5",
+				"stem": "Your daughter wants to look at the moon and the stars at night. You haven't got a car to collect things.",
+				"answer": 1,
+				"explanation": {
+					"en": "The telescope is “great for looking at the moon and the planets”, and the seller “can deliver anywhere in Durham”.",
+					"de": "Das Teleskop ist „great for looking at the moon and the planets“, und der Verkäufer „can deliver anywhere in Durham“.",
+					"hr": "Teleskop je „great for looking at the moon and the planets“, a prodavač „can deliver anywhere in Durham“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"The Early Bird\nBreakfasts from 5.30 am, Monday to Saturday, for people who start work early. Full English, porridge and bacon rolls, to eat in or take away. Coffee from £1.80. We close at 2 pm. Next to Bath bus station.",
+			"Green Bowl\nA completely vegan café: salads, soups and curries with no meat, fish, eggs or milk. Open every day, 11 am–8 pm. We don't take bookings – just come in. Dogs are welcome in our garden.",
+			"Harvest Kitchen\nEverything on our menu is gluten-free, including our bread, pizza and cakes, so it is safe for people who can't eat wheat. Lunch and dinner, Tuesday to Sunday. We recommend booking at weekends.",
+			"The Old Mill\nTraditional Sunday lunch with roast beef, roast chicken or a vegetable pie, served from 12 to 4 pm. Children under 10 eat for free. From Monday to Saturday we are open in the evenings only.",
+			"Lotus Leaf\nSri Lankan food cooked by the owner's mother – some of our curries are very hot! We don't sell alcohol, but you can bring your own wine at no extra cost. Open Wednesday to Monday, 6–10 pm.",
+			"Rooftop at the Grand\nModern European dishes with a view over the city. There is a lift to the sixth floor and full wheelchair access. Lunch Monday to Friday, dinner every evening. Please don't wear sports clothes.",
+			"Pizza Night Cookery Club\nMake your own pizza with our chefs, then eat it together. Every Thursday, 7–9.30 pm. £28 per person, drinks extra. Groups of up to 12 people. Book at least two days in advance."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0004-1",
+				"stem": "Your friend can't eat wheat, and you'd like to take him out for a pizza.",
+				"answer": 2,
+				"explanation": {
+					"en": "At Harvest Kitchen everything is “gluten-free, including our bread, pizza and cakes”. The cookery club makes pizza, but it doesn't say it is gluten-free.",
+					"de": "Bei Harvest Kitchen ist alles „gluten-free, including our bread, pizza and cakes“. Der Kochclub macht auch Pizza, aber nicht glutenfrei.",
+					"hr": "U Harvest Kitchenu sve je „gluten-free, including our bread, pizza and cakes“. Klub kuhanja također radi pizzu, ali ne kaže da je bez glutena."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-2",
+				"stem": "Your grandfather uses a wheelchair. You'd like to take him out for a nice lunch on a Wednesday.",
+				"answer": 5,
+				"explanation": {
+					"en": "Rooftop at the Grand has “full wheelchair access” and serves “lunch Monday to Friday”. The Old Mill serves lunch only on Sundays.",
+					"de": "Rooftop at the Grand hat „full wheelchair access“ und bietet „lunch Monday to Friday“. The Old Mill bietet Mittagessen nur sonntags.",
+					"hr": "Rooftop at the Grand ima „full wheelchair access“ i nudi „lunch Monday to Friday“. The Old Mill nudi ručak samo nedjeljom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-3",
+				"stem": "You start work at 6 am and want to get something hot to eat on your way there.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Early Bird serves breakfast “from 5.30 am” for “people who start work early”, and you can take it away.",
+					"de": "The Early Bird serviert Frühstück „from 5.30 am“ für „people who start work early“, auch zum Mitnehmen.",
+					"hr": "The Early Bird poslužuje doručak „from 5.30 am“ za „people who start work early“, a može se i ponijeti."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-4",
+				"stem": "You want a roast lunch with your two young children on Sunday, and you don't want to pay for their food.",
+				"answer": 3,
+				"explanation": {
+					"en": "The Old Mill has “traditional Sunday lunch”, and “children under 10 eat for free”.",
+					"de": "The Old Mill bietet „traditional Sunday lunch“, und „children under 10 eat for free“.",
+					"hr": "The Old Mill nudi „traditional Sunday lunch“, a „children under 10 eat for free“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-5",
+				"stem": "You love spicy food, and you'd like to drink a bottle of wine that you have at home with your dinner.",
+				"answer": 4,
+				"explanation": {
+					"en": "At Lotus Leaf some curries are “very hot”, and “you can bring your own wine at no extra cost”.",
+					"de": "Bei Lotus Leaf sind manche Currys „very hot“, und „you can bring your own wine at no extra cost“.",
+					"hr": "U Lotus Leafu neki su curryji „very hot“, a „you can bring your own wine at no extra cost“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Humber Wild Swimmers\nWe swim in the sea and in lakes all year round, even in winter. We meet every Sunday at 8 am. You must be a strong swimmer and over 18. Wetsuits are a good idea but not essential. Free to join.",
+			"Avenues Allotment Society\nWould you like to grow your own vegetables? We have three small plots available this spring. £30 a year, and we lend you the tools. Members meet on the first Saturday of every month for a working morning.",
+			"Hull Chess Club\nPlayers of all levels are welcome, from beginners to experts. Tuesday and Friday evenings, 7–10 pm, at the Central Library. Junior section for under-16s on Saturday mornings. £3 a night, first visit free.",
+			"Language exchange café\nPractise a foreign language while you help someone with their English. We usually have speakers of Spanish, Polish, Arabic and Mandarin. Every Wednesday, 6.30–8.30 pm, at Bean There café. Just buy a drink.",
+			"Ukulele group – no experience needed\nThe ukulele is small and easy to learn. We play pop songs and old favourites. Thursday afternoons, 2–4 pm, at Newland Park church hall. We have spare instruments that you can borrow.",
+			"Hull Amateur Dramatic Society\nWe put on two plays a year at the Station Theatre. We need actors, but also people to help with the lights and the costumes and to paint the scenery. Rehearsals are on Monday and Thursday evenings.",
+			"Birdwatching walks\nJoin our experienced guides at the nature reserve and learn to recognise the birds of the Humber. Binoculars available to borrow. Second Sunday of each month, 9 am–12 pm. Members £2, visitors £5."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0005-1",
+				"stem": "You'd like to help make the costumes for a play, but you don't want to be on stage.",
+				"answer": 5,
+				"explanation": {
+					"en": "The dramatic society needs actors “but also people to help with the lights and the costumes”.",
+					"de": "Die Theatergruppe sucht Schauspieler, „but also people to help with the lights and the costumes“.",
+					"hr": "Kazališna družina traži glumce, „but also people to help with the lights and the costumes“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-2",
+				"stem": "Your son is 12 and has just learnt to play chess. He is only free at the weekend.",
+				"answer": 2,
+				"explanation": {
+					"en": "The chess club has a “junior section for under-16s on Saturday mornings”. The adult evenings are on weekdays.",
+					"de": "Der Schachclub hat eine „junior section for under-16s on Saturday mornings“. Die Abende für alle sind unter der Woche.",
+					"hr": "Šahovski klub ima „junior section for under-16s on Saturday mornings“. Večeri za sve su radnim danom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-3",
+				"stem": "You're learning Spanish and would like to talk to people who speak it as their first language.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the language exchange café there are “usually speakers of Spanish”, and you help them with their English.",
+					"de": "Im Sprachcafé gibt es „usually … speakers of Spanish“, und man hilft ihnen dafür mit ihrem Englisch.",
+					"hr": "U kafiću za razmjenu jezika „usually“ ima govornika španjolskog („speakers of Spanish“), a vi im zauzvrat pomažete s engleskim."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-4",
+				"stem": "You'd love to play music with other people, but you haven't got an instrument, and you're only free in the afternoons.",
+				"answer": 4,
+				"explanation": {
+					"en": "The ukulele group meets on “Thursday afternoons” and has “spare instruments that you can borrow”.",
+					"de": "Die Ukulele-Gruppe trifft sich „Thursday afternoons“ und hat „spare instruments that you can borrow“.",
+					"hr": "Grupa za ukulele sastaje se „Thursday afternoons“ i ima „spare instruments that you can borrow“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-5",
+				"stem": "You're a good swimmer, and you'd like to swim outdoors with other people, even when the weather is cold.",
+				"answer": 0,
+				"explanation": {
+					"en": "Humber Wild Swimmers swim in the sea and in lakes “all year round, even in winter”, and you must be “a strong swimmer”.",
+					"de": "Humber Wild Swimmers schwimmen im Meer und in Seen „all year round, even in winter“, und man muss „a strong swimmer“ sein.",
+					"hr": "Humber Wild Swimmers plivaju u moru i jezerima „all year round, even in winter“, a morate biti „a strong swimmer“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Hearing Care Centre\nFree hearing tests for adults, Monday to Saturday. If you need a hearing aid, we can usually fit it on the same day. Home visits are possible for people who can't leave the house. Book online or call 0116 496 0512.",
+			"Sports Injury Clinic\nPhysiotherapy for runners, footballers and anyone who gets hurt doing sport. Evening appointments until 9 pm, Monday to Thursday. No doctor's letter needed. First visit £55, including a 45-minute check and an exercise plan.",
+			"Stop Smoking Service\nDo you want to give up cigarettes for good? Our advisers will meet you once a week for six weeks and give you free patches or gum. Clinics at three local pharmacies. Free for everyone who lives in Leicester.",
+			"Foot Health Clinic\nPainful feet? Our foot specialists treat hard skin, problem toenails and other foot problems. Special appointments for people with diabetes. Tuesday and Friday, 9 am–5 pm. £35 a visit, £25 for people over 65.",
+			"Blood donation session\nGive blood at the Town Hall on Wednesday 10 June, 11 am–7 pm. Donors must be between 17 and 65 and weigh more than 50 kg. Please eat and drink well before you come. Book a time on our website.",
+			"Free flu vaccinations\nAt Belgrave Road Pharmacy from October to December. Free for people over 65, pregnant women and people with some long-term illnesses; everyone else pays £16. No appointment needed – just walk in.",
+			"Better Sleep Course\nDo you lie awake at night or wake up tired? Our six-week evening course helps you change your habits and sleep better without taking medicine. Thursdays, 6–7.30 pm, at Spinney Hill Health Centre."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0006-1",
+				"stem": "Your grandmother is 80. She hardly ever goes out, and she can't hear the television very well.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Hearing Care Centre offers hearing tests, and “home visits are possible for people who can't leave the house”.",
+					"de": "Das Hearing Care Centre macht Hörtests, und „home visits are possible for people who can't leave the house“.",
+					"hr": "Hearing Care Centre nudi testove sluha, a „home visits are possible for people who can't leave the house“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-2",
+				"stem": "You hurt your knee playing football, and you can only see someone after work, at about 8 pm.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Sports Injury Clinic helps people hurt doing sport and has “evening appointments until 9 pm”.",
+					"de": "Die Sports Injury Clinic hilft bei Sportverletzungen und hat „evening appointments until 9 pm“.",
+					"hr": "Sports Injury Clinic pomaže kod sportskih ozljeda i ima „evening appointments until 9 pm“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-3",
+				"stem": "You're 22 and healthy, and you'd like to do something to help patients in hospital. You're free on Wednesday afternoon.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the blood donation session on “Wednesday 10 June, 11 am–7 pm” donors “must be between 17 and 65”.",
+					"de": "Die Blutspende ist am „Wednesday 10 June, 11 am–7 pm“, und Spender „must be between 17 and 65“.",
+					"hr": "Darivanje krvi je „Wednesday 10 June, 11 am–7 pm“, a darivatelji „must be between 17 and 65“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-4",
+				"stem": "You're expecting a baby in January, and you want to protect yourself against a winter illness without paying.",
+				"answer": 5,
+				"explanation": {
+					"en": "Flu vaccinations are “free for … pregnant women” from October to December.",
+					"de": "Die Grippeimpfung ist „free for … pregnant women“, von Oktober bis Dezember.",
+					"hr": "Cijepljenje protiv gripe je „free for … pregnant women“, od listopada do prosinca."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-5",
+				"stem": "You've been sleeping badly for months, but you don't want to take tablets.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Better Sleep Course helps you “sleep better without taking medicine”.",
+					"de": "Der Better Sleep Course hilft, „sleep better without taking medicine“, also ohne Tabletten besser zu schlafen.",
+					"hr": "Better Sleep Course pomaže da „sleep better without taking medicine“, tj. bolje spavate bez lijekova."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Causeway Coast walk\nA guided 11 km walk along the cliffs to the Giant's Causeway. Coach from Derry at 8.30 am, back by 6 pm. You'll need good walking boots, and it isn't suitable for young children. Saturday 13 June. £38.",
+			"Rathlin Island seabird trip\nTake the ferry from Ballycastle to see thousands of seabirds, including puffins, from May to July. Coach from Derry every Sunday at 8 am. Lunch isn't included, so bring a packed lunch. £45, including the ferry.",
+			"Belfast food tour\nTry eight local dishes on a three-hour walking tour of the city centre with a local chef. The train from Derry is included. Saturdays, 11 am–2 pm in Belfast. £60. Tell us when you book if you don't eat meat.",
+			"Surfing for beginners in Donegal\nA day at the beach with two surfing lessons from qualified teachers. Wetsuits and boards included. Minimum age 10. Minibus from Derry at 9 am every Saturday in July and August. £55.",
+			"Gardens of Mount Stewart\nA gentle day out at one of the most beautiful gardens in Ireland. Wheelchairs can be borrowed at the house, and our coach has a lift. Thursday 18 June. £32, including afternoon tea.",
+			"Dublin day trip\nA long day in Ireland's capital. The coach leaves Derry at 7 am, then you have free time from 10 am to 6 pm to go shopping or visit museums. Back by 10 pm. Saturday 4 July. Adults £40, children £25.",
+			"Sheepdog day in the Sperrins\nVisit a working hill farm, watch the dogs bring in the sheep and help feed the lambs. Great for families – children under 5 go free. Sunday 19 April, 10 am–4 pm. Adults £28."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0007-1",
+				"stem": "You'd like to try a new water sport with your 12-year-old daughter in the summer holidays.",
+				"answer": 3,
+				"explanation": {
+					"en": "The surfing day in Donegal has lessons for beginners every Saturday “in July and August”, and the “minimum age” is 10.",
+					"de": "Der Surftag in Donegal bietet Anfängerkurse jeden Samstag „in July and August“, das Mindestalter („minimum age“) ist 10.",
+					"hr": "Dan surfanja u Donegalu nudi poduku za početnike svake subote „in July and August“, a najniža dob („minimum age“) je 10."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-2",
+				"stem": "Your father uses a wheelchair, and he loves flowers.",
+				"answer": 4,
+				"explanation": {
+					"en": "At Mount Stewart there are beautiful gardens, “wheelchairs can be borrowed” and “our coach has a lift”.",
+					"de": "In Mount Stewart gibt es schöne Gärten, „wheelchairs can be borrowed“ und „our coach has a lift“.",
+					"hr": "U Mount Stewartu su prekrasni vrtovi, „wheelchairs can be borrowed“, a „our coach has a lift“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-3",
+				"stem": "You'd like to take photos of puffins, but you can only travel on a Sunday.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Rathlin Island trip goes to see “seabirds, including puffins” and leaves “every Sunday”.",
+					"de": "Der Ausflug nach Rathlin Island zeigt „seabirds, including puffins“ und fährt „every Sunday“.",
+					"hr": "Izlet na Rathlin Island vodi do „seabirds, including puffins“ i polazi „every Sunday“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-4",
+				"stem": "You want to spend a whole day shopping in a capital city.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Dublin trip goes to “Ireland's capital” and gives you free time from 10 am to 6 pm “to go shopping”.",
+					"de": "Der Ausflug nach Dublin geht in „Ireland's capital“, mit freier Zeit von 10 bis 18 Uhr „to go shopping“.",
+					"hr": "Izlet u Dublin vodi u „Ireland's capital“, sa slobodnim vremenom od 10 do 18 sati „to go shopping“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-5",
+				"stem": "You enjoy long walks by the sea, and you'd like to see a famous natural sight with a guide.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Causeway Coast walk is “a guided 11 km walk along the cliffs to the Giant's Causeway”.",
+					"de": "Die Causeway-Coast-Wanderung ist „a guided 11 km walk along the cliffs to the Giant's Causeway“.",
+					"hr": "Šetnja Causeway Coast je „a guided 11 km walk along the cliffs to the Giant's Causeway“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Fill Up – the refill shop\nBring your own jars and bottles and fill them with pasta, rice, nuts, oil or washing-up liquid. You only pay for what you take, and there's no plastic packaging. Mill Road, Tuesday to Sunday.",
+			"Frame It\nWe make frames for photos, posters and paintings in any size. Choose from over 200 colours and types of wood. Most frames are ready within a week. 10% off for students. Open Monday to Saturday on King Street.",
+			"Strings Attached – music shop\nViolins, cellos and guitars to buy or hire. You can hire a violin for £12 a month – ideal for children who are just starting. We can also put new strings on your instrument while you wait.",
+			"Party Time Hire\nWe hire out everything you need for a big party: tables, chairs, glasses, plates and lights. We deliver and collect anywhere in Cambridge. Please book at least a week before your event.",
+			"Woolly Wonders\nWool and knitting needles in every colour. Free knitting help every Saturday morning – bring what you're making and ask us. We also sell kits for baby clothes. Open Wednesday to Saturday.",
+			"Engrave and Print\nWe can put names, dates or short messages on glasses, watches, jewellery and pens. Most jobs are done in 24 hours. We also print your photos onto mugs and T-shirts.",
+			"Dress Up Box\nFancy dress for adults and children: pirates, superheroes, animals and famous people. Hire a costume for three days from £15, or buy one. Masks and wigs for sale. Open seven days a week."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0008-1",
+				"stem": "Your daughter is eight and wants to try the violin, but you don't want to buy one yet.",
+				"answer": 2,
+				"explanation": {
+					"en": "At Strings Attached “you can hire a violin for £12 a month”, which is “ideal for children who are just starting”.",
+					"de": "Bei Strings Attached „you can hire a violin for £12 a month“ – „ideal for children who are just starting“.",
+					"hr": "U Strings Attachedu „you can hire a violin for £12 a month“, što je „ideal for children who are just starting“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-2",
+				"stem": "You'd like to give your parents two glasses with their names and wedding date on them.",
+				"answer": 5,
+				"explanation": {
+					"en": "Engrave and Print can “put names, dates or short messages on glasses”.",
+					"de": "Engrave and Print kann „names, dates or short messages on glasses“ anbringen.",
+					"hr": "Engrave and Print može staviti „names, dates or short messages on glasses“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-3",
+				"stem": "You've invited 60 guests to a party in your garden next month, and they'll need somewhere to sit.",
+				"answer": 3,
+				"explanation": {
+					"en": "Party Time Hire hires out “tables, chairs, glasses, plates and lights” and delivers them.",
+					"de": "Party Time Hire verleiht „tables, chairs, glasses, plates and lights“ und liefert sie.",
+					"hr": "Party Time Hire iznajmljuje „tables, chairs, glasses, plates and lights“ i dostavlja ih."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-4",
+				"stem": "Everyone at your friend's party has to come dressed as an animal, and you only need a costume for one night.",
+				"answer": 6,
+				"explanation": {
+					"en": "Dress Up Box has costumes of “animals”, and you can “hire a costume for three days”, so you don't have to buy one.",
+					"de": "Dress Up Box hat Kostüme als „animals“, und man kann „hire a costume for three days“, muss es also nicht kaufen.",
+					"hr": "Dress Up Box ima kostime „animals“, a možete „hire a costume for three days“, pa ga ne morate kupiti."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-5",
+				"stem": "You want to do your food shopping without bringing any plastic home.",
+				"answer": 0,
+				"explanation": {
+					"en": "At Fill Up you bring your own jars and bottles, and “there's no plastic packaging”.",
+					"de": "Bei Fill Up bringt man eigene Gläser und Flaschen mit, und „there's no plastic packaging“.",
+					"hr": "U Fill Upu donosite vlastite staklenke i boce, a „there's no plastic packaging“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Helpers for the exam hall\nWatch students during exams in May and June and make sure everyone follows the rules. You must not be a student at the university yourself. Mornings and afternoons, £12.60 an hour. Training is given.",
+			"Campus tour guides\nShow visiting school students and their parents around the university on open days. You must be a current student here, in your second year or above. Six Saturdays a year, £90 a day plus lunch.",
+			"Note-taker for students with disabilities\nGo to lectures with a student who can't write easily and type clear notes for them. You must type quickly and study a similar subject. The hours can change to fit your timetable. £13 an hour.",
+			"Help wanted at the ice rink\nGive out skates, keep the ice safe and help children who fall over. Friday and Saturday evenings, 6–11 pm. You must be able to skate well. Free skating in your free time. £11.50 an hour.",
+			"Street survey interviewers\nStop people in Sheffield city centre and ask them questions about shopping and buses for a research company. Short contracts of two or three weeks, daytime only. You need to be friendly and patient. £12 an hour.",
+			"Calling former students\nPhone people who studied here years ago, many of them now abroad, so a second language such as Urdu or Arabic is useful. Ask if they'd like to give money to help today's students. Monday to Thursday, 5–9 pm, in our office. £11.80 an hour.",
+			"Translators needed\nA local hospital needs people to translate short leaflets from English into Polish, Urdu, Arabic or Romanian. You can work from home on your own laptop whenever you like. Paid by the page."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0009-1",
+				"stem": "You're in your first year at university and can type very fast. Your lectures are at different times every week.",
+				"answer": 2,
+				"explanation": {
+					"en": "The note-taker must “type quickly”, and “the hours can change to fit your timetable”. Tour guides must be “in your second year or above”.",
+					"de": "Der Notizenschreiber muss „type quickly“, und „the hours can change to fit your timetable“. Führer müssen „in your second year or above“ sein.",
+					"hr": "Zapisničar mora „type quickly“, a „the hours can change to fit your timetable“. Vodiči moraju biti „in your second year or above“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-2",
+				"stem": "You're in your third year, you know the university very well, and you'd like to work on a few Saturdays.",
+				"answer": 1,
+				"explanation": {
+					"en": "Campus tour guides must be students “in your second year or above” and work “six Saturdays a year”.",
+					"de": "Campusführer müssen Studierende „in your second year or above“ sein und arbeiten „six Saturdays a year“.",
+					"hr": "Vodiči po kampusu moraju biti studenti „in your second year or above“ i rade „six Saturdays a year“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-3",
+				"stem": "You've been skating since you were six, and you're free at weekends in the evening.",
+				"answer": 3,
+				"explanation": {
+					"en": "The ice rink job needs someone who can “skate well”, and it is on “Friday and Saturday evenings”.",
+					"de": "Für die Eisbahn braucht man jemanden, der „skate well“ kann, und die Arbeit ist „Friday and Saturday evenings“.",
+					"hr": "Za posao na klizalištu treba netko tko zna „skate well“, a radi se „Friday and Saturday evenings“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-4",
+				"stem": "You grew up speaking Urdu as well as English, and you'd like work that you can do in your own room at any time.",
+				"answer": 6,
+				"explanation": {
+					"en": "The hospital translators “can work from home on your own laptop whenever you like”, and Urdu is one of the languages. The phone job also wants languages, but it is “in our office”.",
+					"de": "Die Übersetzer des Krankenhauses „can work from home on your own laptop whenever you like“, und Urdu ist dabei. Die Telefonarbeit sucht auch Sprachen, ist aber „in our office“.",
+					"hr": "Prevoditelji za bolnicu „can work from home on your own laptop whenever you like“, a urdu je među jezicima. I posao na telefonu traži jezike, ali radi se „in our office“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-5",
+				"stem": "You want a job for just a few weeks, only during the day, and you enjoy talking to people you don't know.",
+				"answer": 4,
+				"explanation": {
+					"en": "The survey job has “short contracts of two or three weeks, daytime only”, and you stop people in the street. The phone job is in the evenings.",
+					"de": "Die Umfrage hat „short contracts of two or three weeks, daytime only“, und man spricht Leute auf der Straße an. Die Telefonarbeit ist abends.",
+					"hr": "Posao anketara ima „short contracts of two or three weeks, daytime only“, a zaustavljate ljude na ulici. Posao na telefonu je navečer."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Pub quiz for charity\nTeams of up to six answer questions on music, sport, history and film. £3 a person, and all the money goes to the children's hospital. Tuesday 14 April, 8 pm, at The Black Swan. Prizes for the top three teams.",
+			"Open gardens weekend\nTwelve private gardens in the villages around Canterbury are open to visitors on Saturday 13 and Sunday 14 June. One ticket (£8) for all the gardens; under-16s free. Tea and cakes in the village hall.",
+			"Talk: The secret life of the River Stour\nA local scientist talks about the fish, birds and plants that live along our river, with photos and short films. Thursday 21 May, 7.30 pm, at the Beaney library. Free, but please book a seat.",
+			"Poetry evening\nLocal writers read their poems, and then anyone can come up and read one of their own. Wednesday 6 May, 7 pm, at the Marlowe café. £4, including a drink. Not suitable for children.",
+			"Lunchtime concert\nStudents from the music college play pieces by Mozart and Beethoven on the piano and the violin. Every Friday at 1 pm in the Guildhall, about 40 minutes. Free – you can give some money at the end if you like.",
+			"Silent disco\nDance to three different DJs through wireless headphones – choose your own music and change it whenever you like. Saturday 23 May, 9 pm–1 am, Westgate Hall. Over-18s only. £12.",
+			"Family science day\nTry experiments, build a robot and watch a rocket take off in the park. For children aged 5 to 12 with an adult. Sunday 7 June, 10 am–4 pm, at the university. Free, no booking needed."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0010-1",
+				"stem": "You and five colleagues want to collect money for a good cause and have a fun evening together.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the pub quiz teams can be “up to six”, and “all the money goes to the children's hospital”.",
+					"de": "Beim Pub-Quiz gibt es Teams „up to six“, und „all the money goes to the children's hospital“.",
+					"hr": "Na kvizu u pubu ekipe imaju „up to six“ članova, a „all the money goes to the children's hospital“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-2",
+				"stem": "You'd like to listen to classical music in your lunch break, and you don't want to pay anything.",
+				"answer": 4,
+				"explanation": {
+					"en": "The lunchtime concert with Mozart and Beethoven is at 1 pm and is “free”.",
+					"de": "Das Mittagskonzert mit Mozart und Beethoven ist um 13 Uhr und „free“.",
+					"hr": "Koncert u podne s Mozartom i Beethovenom je u 13 sati i „free“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-3",
+				"stem": "You'd like to learn about the wildlife near Canterbury on a weekday evening.",
+				"answer": 2,
+				"explanation": {
+					"en": "The talk about “the fish, birds and plants that live along our river” is on Thursday at 7.30 pm.",
+					"de": "Der Vortrag über „the fish, birds and plants that live along our river“ ist am Donnerstag um 19.30 Uhr.",
+					"hr": "Predavanje o „the fish, birds and plants that live along our river“ je u četvrtak u 19.30."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-4",
+				"stem": "Your children are 7 and 10 and love building things. You're all free on Sunday 7 June.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the family science day on “Sunday 7 June” children aged 5 to 12 can “build a robot”.",
+					"de": "Beim Familien-Wissenschaftstag am „Sunday 7 June“ können Kinder von 5 bis 12 „build a robot“.",
+					"hr": "Na obiteljskom danu znanosti „Sunday 7 June“ djeca od 5 do 12 godina mogu „build a robot“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-5",
+				"stem": "You love flowers, and you'd like to visit lots of gardens in one weekend without buying several tickets.",
+				"answer": 1,
+				"explanation": {
+					"en": "On the open gardens weekend there is “one ticket (£8) for all the gardens”.",
+					"de": "Beim Wochenende der offenen Gärten gibt es „one ticket (£8) for all the gardens“.",
+					"hr": "Za vikend otvorenih vrtova postoji „one ticket (£8) for all the gardens“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Nanny share in Earlsdon\nWe are looking for a second family to share our nanny, who looks after our son (2) in our home from Monday to Wednesday. You would pay half of her wages. Your child should be between one and three.",
+			"Breakfast club at Hillfields Primary\nFor pupils of this school only. Drop your children off from 7.30 am; they have a healthy breakfast and play games until lessons start at 8.50 am. £4 a morning. Please book by the Friday before.",
+			"Au pair looking for a family\nI'm Lucía from Valencia, I'm 20, and I'd like to live with a British family for a year to improve my English. I can look after children, take them to school and help with homework. I can drive.",
+			"School pick-up service\nI collect children from three schools in Coventry at 3.15 pm, give them a snack and look after them at my home until 6 pm. Children aged 5 to 11. Registered childminder. Call Mrs Adeyemi.",
+			"Crèche at Westwood Leisure Centre\nYour baby or toddler can play with our trained staff while you swim or go to a class in the building. Ages 6 months to 5 years, up to two hours at a time. Weekday mornings only. £5 a session.",
+			"Evening babysitting circle\nParents in Tile Hill take turns to babysit for each other, so nobody pays any money. You get one point for every hour you babysit and use your points when you go out. Monthly meetings at the library.",
+			"Holiday activities for teenagers\nFor 12- to 15-year-olds who are too old for children's clubs. Climbing, cooking, film-making and trips during the Easter and summer holidays, 9 am–5 pm. Young people can come for single days."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0011-1",
+				"stem": "You have a big house with a spare bedroom, and you'd like someone to live with you and help with the children.",
+				"answer": 2,
+				"explanation": {
+					"en": "Lucía wants “to live with a British family for a year” and “can look after children”.",
+					"de": "Lucía möchte „to live with a British family for a year“ und „can look after children“.",
+					"hr": "Lucía želi „to live with a British family for a year“ i „can look after children“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-2",
+				"stem": "Your son is 13. You'd like him to do something fun on a few days of the summer holidays while you're at work.",
+				"answer": 6,
+				"explanation": {
+					"en": "The holiday activities are “for 12- to 15-year-olds”, and young people “can come for single days”.",
+					"de": "Die Ferienangebote sind „for 12- to 15-year-olds“, und Jugendliche „can come for single days“.",
+					"hr": "Praznične aktivnosti su „for 12- to 15-year-olds“, a mladi „can come for single days“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-3",
+				"stem": "Your daughter goes to Hillfields Primary, and you have to leave for work at 7.45 am.",
+				"answer": 1,
+				"explanation": {
+					"en": "The breakfast club is “for pupils of this school only”, and you can bring children “from 7.30 am”.",
+					"de": "Der Frühstücksclub ist „for pupils of this school only“, und man kann Kinder „from 7.30 am“ bringen.",
+					"hr": "Klub za doručak je „for pupils of this school only“, a djecu možete dovesti „from 7.30 am“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-4",
+				"stem": "Your children are 6 and 9. School finishes at 3.15 pm, but you work until half past five.",
+				"answer": 3,
+				"explanation": {
+					"en": "Mrs Adeyemi collects children “at 3.15 pm” and looks after them “until 6 pm”; they must be 5 to 11.",
+					"de": "Frau Adeyemi holt Kinder „at 3.15 pm“ ab und betreut sie „until 6 pm“; sie müssen 5 bis 11 Jahre alt sein.",
+					"hr": "Gospođa Adeyemi preuzima djecu „at 3.15 pm“ i čuva ih „until 6 pm“; moraju imati od 5 do 11 godina."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-5",
+				"stem": "You'd like to go swimming for an hour on Tuesday mornings, and you only need someone to look after your one-year-old while you're in the pool.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the leisure centre crèche your baby can play “while you swim”, on “weekday mornings”, from 6 months.",
+					"de": "In der Kinderbetreuung des Freizeitzentrums kann das Baby spielen, „while you swim“, an „weekday mornings“, ab 6 Monaten.",
+					"hr": "U jaslicama sportskog centra beba se može igrati „while you swim“, „weekday mornings“, od 6 mjeseci."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Potteries Roofing\nMissing tiles, leaking roofs and broken gutters. We also fit and repair roof windows. Free quote within 48 hours. We can't work in strong winds or heavy rain, so please be patient with us in winter. Call Dariusz on 01782 496 211.",
+			"Bike repairs at your door\nI come to your home and repair brakes, gears and flat tyres. 30 years' experience. Weekday appointments only. £45 for a full service. Call Mr Nwosu and leave a message – I'll ring you back.",
+			"Jewellery repairs\nBroken necklace? Lost a stone from your ring? We repair gold and silver jewellery and can make rings bigger or smaller. Most jobs take one week. Find us in Hanley Indoor Market.",
+			"Emergency electrician\nNo electricity? Lights keep going off? We come out 24 hours a day, 7 days a week, and arrive within an hour. No extra charge at night or at weekends. Electrical work only – we can't repair phones or laptops.",
+			"Data rescue\nHas your laptop stopped working? Have you deleted your photos by mistake? We can often get your files back from broken computers, phones and memory cards. If we can't save anything, you don't pay.",
+			"Warm Homes – boiler repairs\nNo heating or hot water? Our engineers repair all kinds of gas boilers. Same-day visits if you call before 11 am. Yearly boiler checks from £65. Monday to Saturday.",
+			"Glass and windows\nWe replace broken windows and the glass in doors, and we repair windows that won't open or close properly. If your window breaks after 6 pm, we can cover it with wood until the morning. Free quotes."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0012-1",
+				"stem": "A football has broken the glass in your back door.",
+				"answer": 6,
+				"explanation": {
+					"en": "Glass and windows replace “the glass in doors”. The roofing company only fits “roof windows”.",
+					"de": "Glass and windows ersetzt „the glass in doors“. Die Dachdecker bauen nur „roof windows“ ein.",
+					"hr": "Glass and windows mijenja „the glass in doors“. Krovopokrivači postavljaju samo „roof windows“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-2",
+				"stem": "Your bike has a flat tyre, and you'd like someone to come to your house and repair it on a Wednesday.",
+				"answer": 1,
+				"explanation": {
+					"en": "Mr Nwosu comes to your home, repairs “flat tyres” and has “weekday appointments only”.",
+					"de": "Herr Nwosu kommt zu Ihnen nach Hause, repariert „flat tyres“ und hat „weekday appointments only“.",
+					"hr": "Gospodin Nwosu dolazi kući, popravlja „flat tyres“ i ima „weekday appointments only“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-3",
+				"stem": "Your gas boiler stopped working this morning, so there's no hot water. It's 9 am on a Tuesday.",
+				"answer": 5,
+				"explanation": {
+					"en": "Warm Homes repairs “gas boilers” and makes “same-day visits if you call before 11 am”. The electrician does “electrical work only”.",
+					"de": "Warm Homes repariert „gas boilers“ und kommt am selben Tag („same-day visits if you call before 11 am“). Der Elektriker macht „electrical work only“.",
+					"hr": "Warm Homes popravlja „gas boilers“ i dolazi isti dan („same-day visits if you call before 11 am“). Električar radi „electrical work only“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-4",
+				"stem": "Your phone fell into the bath, and you want to save your holiday photos.",
+				"answer": 4,
+				"explanation": {
+					"en": "Data rescue can “get your files back from broken computers, phones and memory cards”. The electrician says “we can't repair phones”.",
+					"de": "Data rescue kann „get your files back from broken computers, phones and memory cards“. Der Elektriker sagt: „we can't repair phones“.",
+					"hr": "Data rescue može „get your files back from broken computers, phones and memory cards“. Električar kaže: „we can't repair phones“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-5",
+				"stem": "Your wedding ring has become too small for your finger.",
+				"answer": 2,
+				"explanation": {
+					"en": "The jewellery shop “can make rings bigger or smaller”.",
+					"de": "Die Schmuckwerkstatt „can make rings bigger or smaller“.",
+					"hr": "Zlatarska radionica „can make rings bigger or smaller“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Perth Antiques Fair\nOver 80 dealers selling old furniture, clocks, silver, china and paintings. Our experts will tell you for free what your old things are worth – bring up to three. Saturday 7 March, 10 am–4 pm, City Hall. Entry £3.",
+			"Comic and record fair\nBuy, sell and swap comics, vinyl records and film posters. Collectors come from all over Scotland. Sunday 22 March, 11 am–3 pm, at the Salutation Hotel. Free entry; tables for sellers £20.",
+			"Makers' market – sellers wanted\nDo you make candles, soap, cards or jewellery? Rent a table at our monthly market in St John's Square for £15 a day. New makers welcome. Next market: Saturday 4 April. Apply online by 20 March.",
+			"Fresh fish market\nFish, mussels and crabs straight from the boats at Arbroath. Not sure what to do with a whole fish? Our staff will clean and prepare it for you for free. Every Friday, 8 am–1 pm, South Street car park.",
+			"Outdoor gear sale\nSell your old bikes, tents and walking boots, or find a bargain. Bring things to sell between 8 and 9 am; we keep 10% of the price. Saturday 18 April, 10 am–2 pm, on the North Inch.",
+			"Continental market\nFood from France, Germany, Spain and Italy: cheeses, sausages, paella and pancakes, plus handmade soaps and baskets. Thursday 14 to Sunday 17 May, 10 am–7 pm, High Street.",
+			"Indoor flea market\nSecond-hand clothes, books, toys and kitchen things at low prices. Every Sunday, 9 am–1 pm, in the old bus garage, so it goes ahead whatever the weather. Free parking for buyers."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0013-1",
+				"stem": "Your grandmother has given you an old clock, and you'd like to know how much money it's worth.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the antiques fair “our experts will tell you for free what your old things are worth”.",
+					"de": "Auf der Antiquitätenmesse „our experts will tell you for free what your old things are worth“.",
+					"hr": "Na sajmu antikviteta „our experts will tell you for free what your old things are worth“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-2",
+				"stem": "You make your own earrings and necklaces, and you'd like to start selling them.",
+				"answer": 2,
+				"explanation": {
+					"en": "The makers' market wants people who make “jewellery” and lets them “rent a table”. The comic and record fair is only for comics, records and posters.",
+					"de": "Der Makers' Market sucht Leute, die „jewellery“ herstellen, und vermietet ihnen einen Tisch („rent a table“). Die Comic- und Plattenbörse ist nur für Comics, Platten und Poster.",
+					"hr": "Makers' market traži ljude koji izrađuju „jewellery“ i iznajmljuje im stol („rent a table“). Sajam stripova i ploča samo je za stripove, ploče i plakate."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-3",
+				"stem": "You have a big box of old vinyl records, and you'd like to exchange some of them for different ones.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the comic and record fair you can “buy, sell and swap … vinyl records”.",
+					"de": "Auf der Comic- und Plattenbörse kann man „buy, sell and swap … vinyl records“.",
+					"hr": "Na sajmu stripova i ploča možete „buy, sell and swap … vinyl records“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-4",
+				"stem": "You'd like to cook a whole fresh fish for dinner, but you don't know how to clean it.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the fish market “our staff will clean and prepare it for you for free”.",
+					"de": "Auf dem Fischmarkt „our staff will clean and prepare it for you for free“.",
+					"hr": "Na ribarnici „our staff will clean and prepare it for you for free“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-5",
+				"stem": "You want to buy cheap second-hand toys on a Sunday morning, even if it's raining.",
+				"answer": 6,
+				"explanation": {
+					"en": "The indoor flea market sells “toys … at low prices” every Sunday, and it is indoors, so it “goes ahead whatever the weather”.",
+					"de": "Der Flohmarkt in der Halle verkauft „toys … at low prices“ jeden Sonntag und „goes ahead whatever the weather“.",
+					"hr": "Buvljak u zatvorenom prodaje „toys … at low prices“ svake nedjelje i „goes ahead whatever the weather“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museum Lates\nOn the last Friday of every month the Maritime Museum stays open until 10 pm, with live music, a bar and short talks by our experts. Free entry, but only adults are allowed in after 7 pm.",
+			"Family history help\nTrying to find out about your great-grandparents? Our staff can help you search old lists of ships, passengers and sailors who left Liverpool. Tuesdays and Thursdays, by appointment. £10 an hour.",
+			"Quiet mornings\nThe World Museum opens one hour early on the first Saturday of the month for visitors with autism and their families. Lights and sounds are turned down, and there are fewer people. Free, but please book.",
+			"Tours in your language\nFree guided tours of the Walker Art Gallery in Spanish, Italian, Mandarin and Polish every Sunday at 2 pm. Tours last 45 minutes. Meet at the information desk – no need to book.",
+			"Museum sleepover\nChildren aged 7 to 11 can spend the night in the dinosaur hall, with a torch, a story and breakfast in the morning. One adult must come with every three children. Friday 16 October, 6 pm–9 am. £45 each.",
+			"Printing workshop\nUse old printing machines from our collection to print your own poster or cards. For adults and teenagers over 14. Saturday afternoons, 2–4 pm, at the Museum of Liverpool. £12, all materials included.",
+			"Art for toddlers\nSongs, colours and messy painting for children aged 1 to 3 and their parents. Please wear old clothes! Wednesday mornings, 10–10.45 am, at the Lady Lever Art Gallery. £3 per child."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0014-1",
+				"stem": "Your parents are visiting from Kraków. They don't speak English, and they'd like a guide in an art gallery.",
+				"answer": 3,
+				"explanation": {
+					"en": "The Walker Art Gallery has “free guided tours” in several languages, including “Polish”.",
+					"de": "Die Walker Art Gallery bietet „free guided tours“ in mehreren Sprachen an, auch auf „Polish“.",
+					"hr": "Walker Art Gallery nudi „free guided tours“ na nekoliko jezika, i na „Polish“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-2",
+				"stem": "Your daughter is nine, loves dinosaurs and has always wanted to spend a night in a museum.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the museum sleepover “children aged 7 to 11 can spend the night in the dinosaur hall”.",
+					"de": "Bei der Übernachtung im Museum „children aged 7 to 11 can spend the night in the dinosaur hall“.",
+					"hr": "Na noćenju u muzeju „children aged 7 to 11 can spend the night in the dinosaur hall“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-3",
+				"stem": "Your son finds bright lights, loud noise and big crowds very difficult, so you'd like to visit a museum when it is calm.",
+				"answer": 2,
+				"explanation": {
+					"en": "On the quiet mornings “lights and sounds are turned down, and there are fewer people”.",
+					"de": "An den Quiet Mornings gilt: „lights and sounds are turned down, and there are fewer people“.",
+					"hr": "Na Quiet mornings „lights and sounds are turned down, and there are fewer people“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-4",
+				"stem": "You and your 15-year-old son would like to make something together on a Saturday afternoon.",
+				"answer": 5,
+				"explanation": {
+					"en": "The printing workshop is on “Saturday afternoons” and is “for adults and teenagers over 14”.",
+					"de": "Der Druckworkshop ist „Saturday afternoons“ und „for adults and teenagers over 14“.",
+					"hr": "Radionica tiskanja je „Saturday afternoons“ i namijenjena je „for adults and teenagers over 14“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-5",
+				"stem": "You'd like to do some painting with your two-year-old on a weekday morning.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Art for toddlers” is for “children aged 1 to 3 and their parents” on “Wednesday mornings”.",
+					"de": "„Art for toddlers“ ist für „children aged 1 to 3 and their parents“ am „Wednesday mornings“.",
+					"hr": "„Art for toddlers“ je za „children aged 1 to 3 and their parents“, „Wednesday mornings“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"The Harbour Inn, Seahouses\nAll our rooms are on the ground floor, with wide doors and walk-in showers for wheelchair users. Boat trips to see the seabirds of the Farne Islands leave from just outside. Double rooms from £110, with breakfast.",
+			"Kielder Forest Lodge\nA quiet hotel deep in the forest, far from towns and traffic. Free guided night walks on Fridays and Saturdays to look for owls, bats and other animals that come out after dark. Rooms from £95.",
+			"Tynedale Spa Hotel, Hexham\nIndoor pool, sauna and massages. Charging points for electric cars in our car park. Adults only. A spa weekend for two costs from £260, including dinner on both nights.",
+			"Castle View B&B, Bamburgh\nThree pretty rooms with views of the castle and the beach. Sorry, no children under 12 and no pets. At weekends you must stay at least two nights. £130 a night.",
+			"Alnwick Business Hotel\nMeeting room for up to 20 people, with a projector and fast wi-fi. We can also provide lunch and coffee breaks. Weekday packages for companies from £45 per person. Rooms from £99.",
+			"Hadrian's Wall Hostel\nPerfect for walkers and cyclists on Hadrian's Wall. Locked bike store, a drying room for wet clothes and boots, and packed lunches to order. Beds in shared rooms from £28, private rooms from £60.",
+			"Coquet Valley Cottages\nThree cottages with their own kitchens on a farm. Dogs are welcome, and there are footpaths from the door. On Sundays you can stay until 4 pm at no extra cost. From £520 a week."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0015-1",
+				"stem": "Your husband uses a wheelchair, and you'd both like to take a boat trip to see seabirds.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Harbour Inn has rooms “for wheelchair users”, and boat trips to see seabirds “leave from just outside”.",
+					"de": "Das Harbour Inn hat Zimmer „for wheelchair users“, und Bootsfahrten zu den Seevögeln „leave from just outside“.",
+					"hr": "Harbour Inn ima sobe „for wheelchair users“, a izleti brodom do morskih ptica „leave from just outside“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-2",
+				"stem": "Your company wants to hold a training day for 15 members of staff.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Alnwick Business Hotel has a “meeting room for up to 20 people” and “packages for companies”.",
+					"de": "Das Alnwick Business Hotel hat einen „meeting room for up to 20 people“ und „packages for companies“.",
+					"hr": "Alnwick Business Hotel ima „meeting room for up to 20 people“ i „packages for companies“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-3",
+				"stem": "You're cycling along Hadrian's Wall and need a cheap bed and a safe place for your bike.",
+				"answer": 5,
+				"explanation": {
+					"en": "The hostel has a “locked bike store” and beds “from £28”.",
+					"de": "Das Hostel hat einen „locked bike store“ und Betten „from £28“.",
+					"hr": "Hostel ima „locked bike store“ i krevete „from £28“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-4",
+				"stem": "You're renting a place for a week with your family, and you'd like to leave late on Sunday without paying extra.",
+				"answer": 6,
+				"explanation": {
+					"en": "At Coquet Valley Cottages “on Sundays you can stay until 4 pm at no extra cost”, and they are let by the week.",
+					"de": "In den Coquet Valley Cottages „on Sundays you can stay until 4 pm at no extra cost“, und man mietet sie wochenweise.",
+					"hr": "U Coquet Valley Cottages „on Sundays you can stay until 4 pm at no extra cost“, a iznajmljuju se na tjedan."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-5",
+				"stem": "You'd love to go out at night with a guide to look for owls.",
+				"answer": 1,
+				"explanation": {
+					"en": "Kielder Forest Lodge offers “free guided night walks” to look for “owls, bats and other animals”.",
+					"de": "Die Kielder Forest Lodge bietet „free guided night walks“, um „owls, bats and other animals“ zu suchen.",
+					"hr": "Kielder Forest Lodge nudi „free guided night walks“ u potrazi za „owls, bats and other animals“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Seed library\nTake home free vegetable and flower seeds to plant. At the end of the summer, please bring back some seeds from your own plants for other people. The seed boxes are next to the information desk at Wrexham Library.",
+			"Library of Things\nBorrow a drill, a sewing machine, a carpet cleaner or a projector for a week instead of buying one. Membership costs £5 a year. Book things online and collect them from Rhosddu library.",
+			"Laptop loans\nNo computer at home? Library members can borrow a laptop for up to three weeks, free of charge. You will need to show photo ID. Children under 16 must borrow with a parent.",
+			"Digital help desk\nNeed help using the NHS app, paying bills online or making video calls to your family? Our volunteers will show you, step by step, on your own phone or tablet. Thursdays, 2–4 pm. Free.",
+			"Local history room\nOld maps, newspapers from 1850 onwards and photos of Wrexham streets. Our staff can help you find out about the history of your house. Open Wednesday and Saturday, 10 am–1 pm.",
+			"Quiet study rooms\nSmall rooms for one to four people, with a desk, sockets and fast wi-fi – ideal for revising for exams. Book up to three hours a day on our website. Open until 8 pm on weekdays.",
+			"3D printing service\nDesign something on a computer, and we'll print it in plastic for you. Small items cost from £2. There is a free session for beginners on the first Tuesday of the month, 5–7 pm. Ages 12 and over."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0016-1",
+				"stem": "You and two friends need a quiet place to revise together after work.",
+				"answer": 5,
+				"explanation": {
+					"en": "The quiet study rooms are “for one to four people”, “ideal for revising” and open “until 8 pm on weekdays”.",
+					"de": "Die Lernräume sind „for one to four people“, „ideal for revising“ und „until 8 pm on weekdays“ geöffnet.",
+					"hr": "Sobe za učenje su „for one to four people“, „ideal for revising“ i otvorene „until 8 pm on weekdays“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-2",
+				"stem": "You'd like to grow tomatoes this year, but you don't want to pay for seeds.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the seed library you can “take home free vegetable and flower seeds”.",
+					"de": "In der Saatgutbibliothek kann man „take home free vegetable and flower seeds“.",
+					"hr": "U knjižnici sjemena možete „take home free vegetable and flower seeds“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-3",
+				"stem": "Your 13-year-old daughter has drawn a design for a plastic phone case, and she'd like to have it made.",
+				"answer": 6,
+				"explanation": {
+					"en": "The 3D printing service will “print it in plastic for you” and is for “ages 12 and over”.",
+					"de": "Der 3D-Druckservice wird „print it in plastic for you“ und ist für „ages 12 and over“.",
+					"hr": "Usluga 3D ispisa će „print it in plastic for you“, a namijenjena je „ages 12 and over“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-4",
+				"stem": "Your son needs a computer for a school project for two weeks, and you haven't got one at home.",
+				"answer": 2,
+				"explanation": {
+					"en": "Members can “borrow a laptop for up to three weeks, free of charge”. The Library of Things lends a projector, not a computer.",
+					"de": "Mitglieder können „borrow a laptop for up to three weeks, free of charge“. Die Library of Things verleiht einen Beamer, aber keinen Computer.",
+					"hr": "Članovi mogu „borrow a laptop for up to three weeks, free of charge“. Library of Things posuđuje projektor, ali ne računalo."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-5",
+				"stem": "Your grandfather has just got a smartphone, and he'd like to learn how to see his grandchildren on it.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the digital help desk volunteers show you how to make “video calls to your family” on your own phone.",
+					"de": "Am Digital Help Desk zeigen Ehrenamtliche, wie man „video calls to your family“ auf dem eigenen Handy macht.",
+					"hr": "Na Digital Help Desku volonteri pokazuju kako obaviti „video calls to your family“ na vlastitom mobitelu."
+				}
+			}
+		]
+	}
+]

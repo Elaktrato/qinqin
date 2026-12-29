@@ -1,0 +1,978 @@
+[
+	{
+		"id": "a2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Баскетбол для детей 8–12 лет\nСуббота, 12:00–13:30\nСпорткомплекс «Луч», малый зал\nТренер Арсен Варданович\nНужны кроссовки и спортивная форма.",
+			"Баскетбол для взрослых\nДля тех, кто никогда не играл, но хочет попробовать\nПонедельник и среда, 20:00–21:30\nСпорткомплекс «Луч», большой зал",
+			"Бадминтон для всей семьи\nРодители и дети от 7 лет играют вместе.\nВоскресенье, 11:00–13:00\nСпорткомплекс «Луч»\nЗа семью — 700 рублей за занятие",
+			"Настольный теннис для школьников 10–15 лет\nПонедельник и пятница, 16:00–17:30\nСпортзал школы № 14\nЗанятия бесплатные, нужна только своя ракетка.",
+			"Скандинавская ходьба\nДля тех, кому больше 55 лет\nВместе ходим с палками в парке «Сосновый бор».\nВторник и пятница, 9:00\nВстречаемся у главного входа.",
+			"Женская команда по волейболу ищет игроков\nИграем по воскресеньям, 10:00–12:00, стадион «Химик».\nНачинающих не берём: нужно уже хорошо уметь играть.",
+			"Настольный теннис для взрослых\nВторник и четверг, 19:00–21:00\nСпортзал школы № 14, ул. Добролюбова, 6\nРакетки и мячи даём бесплатно.\n3000 рублей в месяц"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0001-1",
+				"stem": "Вашему сыну тринадцать лет. После школы он хочет играть в настольный теннис.",
+				"answer": 3,
+				"explanation": {
+					"en": "The table tennis group for pupils is \"для школьников 10–15 лет\", in the afternoon. The other table tennis group is for adults.",
+					"de": "Die Tischtennisgruppe für Schüler ist „для школьников 10–15 лет“, am Nachmittag. Die andere Tischtennisgruppe ist für Erwachsene."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-2",
+				"stem": "Вам тридцать лет. Вы никогда не играли в баскетбол и хотите попробовать. Свободны вы только вечером в будни.",
+				"answer": 1,
+				"explanation": {
+					"en": "The adult basketball group is \"для тех, кто никогда не играл\" and meets on Monday and Wednesday evenings. The other basketball group is for children 8–12.",
+					"de": "Die Basketballgruppe für Erwachsene ist „для тех, кто никогда не играл“ und trifft sich Montag- und Mittwochabend. Die andere Gruppe ist für Kinder von 8 bis 12."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-3",
+				"stem": "Вы хотите в воскресенье заниматься спортом вместе со своей дочерью. Ей девять лет.",
+				"answer": 2,
+				"explanation": {
+					"en": "Badminton is for the whole family: \"Родители и дети от 7 лет играют вместе\", on Sunday. The volleyball team on Sunday is only for women who already play well.",
+					"de": "Badminton ist für die ganze Familie: „Родители и дети от 7 лет играют вместе“, am Sonntag. Die Volleyballmannschaft am Sonntag ist nur für Frauen, die schon gut spielen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-4",
+				"stem": "Вашей бабушке шестьдесят восемь лет. Она любит гулять и хочет утром заниматься спортом вместе с другими людьми.",
+				"answer": 4,
+				"explanation": {
+					"en": "Nordic walking is for people over 55 (\"кому больше 55 лет\"), in the park at 9 in the morning.",
+					"de": "Nordic Walking ist für Menschen über 55 („кому больше 55 лет“), um 9 Uhr morgens im Park."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-5",
+				"stem": "Вам сорок лет, и вы хотите играть в настольный теннис. Ракетки у вас нет.",
+				"answer": 6,
+				"explanation": {
+					"en": "The adult table tennis group gives rackets for free (\"Ракетки и мячи даём бесплатно\"). The pupils' group needs your own racket and is only for children.",
+					"de": "Die Tischtennisgruppe für Erwachsene gibt Schläger kostenlos („Ракетки и мячи даём бесплатно“). Die Schülergruppe braucht einen eigenen Schläger und ist nur für Kinder."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Детский балет\nДля девочек и мальчиков 4–6 лет\nПонедельник и среда, 17:00–17:45\nНужны белая футболка и мягкая обувь.\nДетская школа искусств № 3",
+			"Танец для свадьбы\nНаучим вас красиво танцевать на своей свадьбе за пять уроков.\nВремя занятий вы выбираете сами.\nУрок для пары — 2500 рублей",
+			"Танцы для мам с малышами\nТанцуем под музыку, ребёнок у мамы на руках.\nВторник, 11:00\nДля детей от 3 месяцев до 1 года\nСтудия «Движение»",
+			"Хип-хоп для подростков 12–16 лет\nЧетверг, 18:00–19:30\nЛучшие ученики летом выступают на сцене на Дне города!\nСтудия «Движение», ул. Гончарова, 21",
+			"Татарские народные танцы для начинающих\nСреда, 19:00–20:30\nТанцевальная школа «Ритм», зал 2\n5000 рублей в месяц",
+			"Татарские народные танцы\nДля взрослых, мужчин и женщин\nСуббота, 12:00–14:00\nДом культуры «Октябрь», ул. Тельмана, 2\nПервое занятие бесплатно.",
+			"Танцевальная школа «Ритм»\nСальса для начинающих\nПятница, 19:30–21:00\nМожно приходить одному, без партнёра: пару найдём на занятии.\n600 рублей за занятие"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0002-1",
+				"stem": "Через два месяца у вас свадьба. Вы и ваш жених хотите красиво танцевать на ней.",
+				"answer": 1,
+				"explanation": {
+					"en": "The wedding dance course teaches couples to dance at their own wedding in five lessons (\"на своей свадьбе\").",
+					"de": "Der Hochzeitstanzkurs bringt Paaren in fünf Stunden bei, auf ihrer eigenen Hochzeit zu tanzen („на своей свадьбе“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-2",
+				"stem": "Вашему сыну пять лет. Он очень любит музыку и хочет танцевать.",
+				"answer": 0,
+				"explanation": {
+					"en": "The children's ballet is for girls and boys aged 4–6 (\"Для девочек и мальчиков 4–6 лет\"). Hip-hop is for teenagers 12–16.",
+					"de": "Das Kinderballett ist für Mädchen und Jungen von 4 bis 6 Jahren („Для девочек и мальчиков 4–6 лет“). Hip-Hop ist für Jugendliche von 12 bis 16."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-3",
+				"stem": "Вы хотите научиться танцевать. Вы свободны только в пятницу вечером, и у вас нет партнёра.",
+				"answer": 6,
+				"explanation": {
+					"en": "The salsa class is on Friday evening, and you can come alone: \"Можно приходить одному, без партнёра\".",
+					"de": "Der Salsakurs ist am Freitagabend, und man kann allein kommen: „Можно приходить одному, без партнёра“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-4",
+				"stem": "Вы хотите научиться татарским народным танцам. В будни вы работаете.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Tatar folk dances for adults are on Saturday (\"Суббота, 12:00–14:00\"). The beginners' course is on Wednesday, a working day.",
+					"de": "Die tatarischen Volkstänze für Erwachsene sind am Samstag („Суббота, 12:00–14:00“). Der Anfängerkurs ist am Mittwoch, einem Arbeitstag."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-5",
+				"stem": "Вашей дочери четырнадцать лет. Она хочет танцевать и выступать на сцене.",
+				"answer": 3,
+				"explanation": {
+					"en": "Hip-hop is for teenagers 12–16, and the best pupils perform on stage (\"выступают на сцене\") on the town festival.",
+					"de": "Hip-Hop ist für Jugendliche von 12 bis 16, und die besten Schüler treten beim Stadtfest auf der Bühne auf („выступают на сцене“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Испанский язык для начинающих\nГруппа не больше 6 человек\nВторник и пятница, 19:00–20:30\nШкола «Полиглот», ул. Чкалова, 11\n8000 рублей в месяц",
+			"Французский язык в группе\nГруппа 8–10 человек\nСуббота, 11:00–12:30\nШкола «Полиглот», кабинет 3",
+			"Итальянский перед отпуском\nДве недели: с 20 по 31 июля 2026 года\nС понедельника по пятницу, 9:00–12:00\nУчим самые нужные фразы для туриста: гостиница, ресторан, магазин.",
+			"Испанский язык онлайн\nДля тех, кто уже хорошо говорит по-испански\nСуббота, 10:00–11:30\nНужен компьютер с камерой.\nПреподаватель из Мадрида",
+			"Французский язык: уроки один на один\nУчитель — Мари, она француженка из Лиона.\nПриду к вам домой или встретимся в кафе.\n1500 рублей за час",
+			"Немецкий язык для работы\nУчимся писать письма и говорить по телефону с коллегами.\nДля тех, кто уже немного знает немецкий\nВторник и четверг, 18:30–20:00",
+			"Корейский язык для подростков 12–17 лет\nУчим язык по корейским песням и фильмам.\nПятница, 16:00–17:30\nШкола «Полиглот», кабинет 5"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0003-1",
+				"stem": "В августе вы едете в Рим. В июле у вас отпуск, и вы хотите быстро выучить нужные фразы.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Italian course runs for two weeks in July (20–31 July) and teaches \"самые нужные фразы для туриста\".",
+					"de": "Der Italienischkurs läuft zwei Wochen im Juli (20.–31. Juli) und lehrt „самые нужные фразы для туриста“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-2",
+				"stem": "Вы хотите заниматься французским не в группе, а одни с учителем.",
+				"answer": 4,
+				"explanation": {
+					"en": "The French lessons are one-to-one (\"уроки один на один\") with the teacher Marie. The other French course is a group course.",
+					"de": "Der Französischunterricht ist Einzelunterricht („уроки один на один“) mit der Lehrerin Marie. Der andere Französischkurs ist ein Gruppenkurs."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-3",
+				"stem": "Вы работаете в фирме из Германии. Вы немного говорите по-немецки, но вам нужно писать письма коллегам.",
+				"answer": 5,
+				"explanation": {
+					"en": "The German course is for work: \"Учимся писать письма и говорить по телефону с коллегами\", for people who already know some German.",
+					"de": "Der Deutschkurs ist für den Beruf: „Учимся писать письма и говорить по телефону с коллегами“, für Leute mit etwas Deutsch."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-4",
+				"stem": "Вы совсем не знаете испанский. Вы хотите учиться в маленькой группе вечером.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Spanish course for beginners (\"для начинающих\") has at most 6 people and meets in the evening. The online Spanish course is for people who already speak well.",
+					"de": "Der Spanischkurs für Anfänger („для начинающих“) hat höchstens 6 Personen und ist am Abend. Der Online-Kurs ist für Leute, die schon gut sprechen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-5",
+				"stem": "Вашей дочери пятнадцать лет. Она очень любит корейские песни и хочет учить корейский.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Korean course is for teenagers 12–17 and uses Korean songs and films (\"по корейским песням и фильмам\").",
+					"de": "Der Koreanischkurs ist für Jugendliche von 12 bis 17 und arbeitet mit koreanischen Liedern und Filmen („по корейским песням и фильмам“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Прокат машин для молодых водителей\nМожно взять машину с 19 лет, если у вас есть права хотя бы один год.\nМаленькие машины — 3000 рублей в день",
+			"Прокат машин в аэропорту\nВозьмите машину сразу после самолёта!\nНаш офис — в зале прилёта, работаем 24 часа.\nВодителям младше 23 лет машину не даём.",
+			"Машины для поездок в другие страны\nНа нашей машине можно поехать в Казахстан и в Беларусь.\nМашину даём только на неделю или больше.\nТолько для водителей старше 25 лет",
+			"Микроавтобус на 8 мест\nДля большой семьи или для компании друзей\nМожно с водителем или без водителя\n7000 рублей в день",
+			"Машины на минуты «Минутка»\nОткрываете машину телефоном и едете.\n9 рублей за минуту\nТолько для водителей старше 21 года\nМашины стоят по всему городу.",
+			"Прокат машин «Дорога»\nМашины на день, на неделю или на месяц\nОт 2500 рублей в день\nОфис в центре, 9:00–20:00\nНужны паспорт и права. Права у вас должны быть не меньше трёх лет.",
+			"Электромобиль на выходные\nС вечера пятницы до утра понедельника — 6000 рублей\nЗаряжать машину на нашей станции можно бесплатно.\nТел. 8-917-354-20-66"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0004-1",
+				"stem": "Вам двадцать лет, вы водите машину только один год. Вы хотите взять на неделю недорогую маленькую машину.",
+				"answer": 0,
+				"explanation": {
+					"en": "The rental for young drivers gives cars from 19 if you have had a licence for one year (\"хотя бы один год\"). Other offers need three years of driving or an older driver.",
+					"de": "Der Verleih für junge Fahrer gibt Autos ab 19, wenn man den Führerschein mindestens ein Jahr hat („хотя бы один год“). Andere Angebote verlangen drei Jahre Fahrpraxis oder einen älteren Fahrer."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-2",
+				"stem": "Вы едете на дачу с друзьями, вас семь человек. Вы хотите поехать на одной машине.",
+				"answer": 3,
+				"explanation": {
+					"en": "The minibus has eight seats (\"на 8 мест\"), so seven people fit in one car.",
+					"de": "Der Kleinbus hat acht Plätze („на 8 мест“), also passen sieben Personen in ein Auto."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-3",
+				"stem": "Вы прилетаете в Сочи и хотите взять машину прямо в аэропорту.",
+				"answer": 1,
+				"explanation": {
+					"en": "The airport rental office is \"в зале прилёта\".",
+					"de": "Das Verleihbüro ist „в зале прилёта“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-4",
+				"stem": "Вам тридцать пять лет. Вы хотите поехать на машине в Казахстан к родственникам на десять дней.",
+				"answer": 2,
+				"explanation": {
+					"en": "With this car you can go to Kazakhstan (\"можно поехать в Казахстан\"), for a week or longer, for drivers over 25.",
+					"de": "Mit diesem Auto kann man nach Kasachstan fahren („можно поехать в Казахстан“), für eine Woche oder länger, für Fahrer über 25."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-5",
+				"stem": "Вам тридцать лет. Машина вам нужна только на полчаса, чтобы съездить в магазин.",
+				"answer": 4,
+				"explanation": {
+					"en": "The \"Минутка\" cars are paid by the minute (\"9 рублей за минуту\") and are for drivers over 21. The other offers are by the day or longer.",
+					"de": "Die Autos von „Минутка“ zahlt man pro Minute („9 рублей за минуту“), für Fahrer über 21. Die anderen Angebote gelten pro Tag oder länger."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Аптека на вокзале\nКаждый день, 6:00–23:00\nВсё, что нужно в дорогу: таблетки, пластыри, вода, маски.\nЗал ожидания, рядом с кассами",
+			"Аптека «Мать и дитя»\nВсё для мам и детей: лекарства, витамины, детское питание\nКаждую субботу в 11:00 детский врач бесплатно отвечает на вопросы родителей.",
+			"Аптека «Оптима»\nКаждый вторник пенсионерам скидка 10 % на все лекарства.\nНужно показать пенсионное удостоверение.\nУл. Куйбышева, 12, каждый день, 9:00–21:00",
+			"Аптека в поликлинике № 3\nПонедельник–пятница, 8:00–20:00\nУ нас можно бесплатно измерить давление.\nВход со двора, 1-й этаж",
+			"Аптека «Травы Алтая»\nЧай из трав, мёд и масла\nПонедельник–суббота, 10:00–19:00\nВ воскресенье мы не работаем.\nПр. Гагарина, 27",
+			"Аптека «Ласточка»\nПривезём лекарства к вам домой за два часа!\nЗаказ на сайте или по телефону 8-800-301-72-15\nДоставка бесплатно, если заказ больше 1500 рублей.\nЗаказы принимаем с 8:00 до 20:00.",
+			"Аптека «Подорожник»\nУл. Строителей, 3, рядом с остановкой «Рынок»\nОткрыто 24 часа, каждый день, без выходных\nМожно платить картой и наличными."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0005-1",
+				"stem": "Ночью, в три часа, у вашего ребёнка поднялась температура. Вам срочно нужно лекарство.",
+				"answer": 6,
+				"explanation": {
+					"en": "Only the pharmacy \"Подорожник\" is open at night: \"Открыто 24 часа\". The station pharmacy closes at 23:00.",
+					"de": "Nur die Apotheke „Подорожник“ hat nachts geöffnet: „Открыто 24 часа“. Die Apotheke am Bahnhof schließt um 23 Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-2",
+				"stem": "Вы болеете и не можете выйти из дома, но вам нужны лекарства.",
+				"answer": 5,
+				"explanation": {
+					"en": "The pharmacy \"Ласточка\" brings medicine to your home (\"Привезём лекарства к вам домой\").",
+					"de": "Die Apotheke „Ласточка“ bringt Medikamente nach Hause („Привезём лекарства к вам домой“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-3",
+				"stem": "Ваш дедушка на пенсии. Во вторник он хочет купить лекарства дешевле.",
+				"answer": 2,
+				"explanation": {
+					"en": "The pharmacy \"Оптима\" gives pensioners 10 % off every Tuesday (\"Каждый вторник пенсионерам скидка 10 %\").",
+					"de": "Die Apotheke „Оптима“ gibt Rentnern jeden Dienstag 10 % Rabatt („Каждый вторник пенсионерам скидка 10 %“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-4",
+				"stem": "Вы хотите узнать, какое у вас давление, и не платить за это.",
+				"answer": 3,
+				"explanation": {
+					"en": "In the pharmacy at the polyclinic you can measure your blood pressure for free (\"бесплатно измерить давление\").",
+					"de": "In der Apotheke in der Poliklinik kann man kostenlos den Blutdruck messen („бесплатно измерить давление“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-5",
+				"stem": "У вас маленькая дочь. В субботу утром вы хотите бесплатно задать детскому врачу несколько вопросов.",
+				"answer": 1,
+				"explanation": {
+					"en": "In \"Мать и дитя\" a children's doctor answers parents' questions for free every Saturday at 11:00.",
+					"de": "In „Мать и дитя“ beantwortet ein Kinderarzt jeden Samstag um 11 Uhr kostenlos Fragen der Eltern."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Покрашу волосы в любой цвет\nМастер Лилиана, 12 лет опыта\nРаботаю только по субботам, 9:00–19:00\nУл. Свердлова, 8, кв. 3\nТел. 8-950-118-27-44",
+			"Парикмахер на дому\nМастер Фарида приезжает домой к пожилым людям и к тем, кому трудно выходить из дома.\nСтрижка — 800 рублей",
+			"Барбершоп «Борода»\nМужские стрижки, борода и усы\nТолько по записи: 8-912-640-35-18\nВторник–воскресенье, 12:00–22:00",
+			"Студия маникюра «Ноготок»\nМаникюр и педикюр\nПонедельник–пятница, 10:00–20:00\nНовым клиентам скидка 20 % на первый визит.\nУл. Пирогова, 5",
+			"Парикмахерская «Локон»\nМужская стрижка — 600 рублей\nЗаписываться не нужно, просто приходите!\nКаждый день, 9:00–21:00\nУл. Энтузиастов, 14",
+			"Салон красоты «Жемчуг»\nПричёска и макияж для невесты\nМы приедем к вам домой в день свадьбы.\nЗаписываться нужно не позже чем за месяц.",
+			"Салон «Бархат»\nСтрижка для детей до 10 лет — 400 рублей\nПока мы стрижём, ребёнок смотрит мультфильмы.\nСуббота и воскресенье, 10:00–18:00"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0006-1",
+				"stem": "Ваша бабушка плохо ходит и не может выйти на улицу. Ей нужно постричься.",
+				"answer": 1,
+				"explanation": {
+					"en": "The hairdresser Farida comes to people's homes (\"приезжает домой к пожилым людям\").",
+					"de": "Die Friseurin Farida kommt zu den Leuten nach Hause („приезжает домой к пожилым людям“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-2",
+				"stem": "Через два месяца ваша сестра выходит замуж. Она хочет красивую причёску, но не хочет утром ехать в салон.",
+				"answer": 5,
+				"explanation": {
+					"en": "The salon \"Жемчуг\" comes to the bride's home on the wedding day, and you must book a month ahead, which two months allow.",
+					"de": "Der Salon „Жемчуг“ kommt am Hochzeitstag zur Braut nach Hause, und man muss einen Monat vorher buchen, was bei zwei Monaten geht."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-3",
+				"stem": "Вы хотите сделать маникюр подешевле. В салоне маникюра вы ещё никогда не были.",
+				"answer": 3,
+				"explanation": {
+					"en": "New clients of \"Ноготок\" get 20 % off their first visit (\"Новым клиентам скидка 20 %\").",
+					"de": "Neue Kunden von „Ноготок“ bekommen beim ersten Besuch 20 % Rabatt („Новым клиентам скидка 20 %“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-4",
+				"stem": "Вы хотите покрасить волосы в рыжий цвет. Свободны вы только в субботу.",
+				"answer": 0,
+				"explanation": {
+					"en": "The master Liliana colours hair in any colour (\"в любой цвет\") and works only on Saturdays.",
+					"de": "Die Friseurin Liliana färbt Haare in jeder Farbe („в любой цвет“) und arbeitet nur samstags."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-5",
+				"stem": "Вы мужчина. Вы хотите постричься прямо сейчас и не хотите звонить и записываться.",
+				"answer": 4,
+				"explanation": {
+					"en": "At \"Локон\" you do not need an appointment (\"Записываться не нужно\"). The barbershop works only by appointment.",
+					"de": "Bei „Локон“ braucht man keinen Termin („Записываться не нужно“). Der Barbershop arbeitet nur mit Termin."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Школа для собак\nНаучим вашу собаку слушаться: «Сидеть!», «Ко мне!», «Рядом!».\nДля собак от 4 месяцев\nСуббота и воскресенье, 9:00, парк «Берёзовая роща»",
+			"Гостиница для собак «Хвост»\nВаша собака поживёт у нас, пока вы в отпуске.\nБольшой двор, прогулки три раза в день.\nКошек не берём.",
+			"Ветеринарная клиника «Лапа»\nЛечим кошек, собак, кроликов и птиц.\nРаботаем 24 часа, без выходных.\nУл. Короленко, 18\nТел. 8-831-207-44-90",
+			"Салон «Пудель»\nМоем и стрижём собак.\nТолько маленькие собаки, до 10 килограммов.\nВторник–суббота, 10:00–18:00\nПо записи",
+			"Гуляю с собаками\nСтудент Ярослав погуляет с вашей собакой утром и вечером, пока вы на работе.\n300 рублей за прогулку\nТел. 8-920-561-08-37",
+			"Кошачий дом «Мурлыка»\nВаша кошка поживёт у нас, пока вас нет дома.\nУ каждой кошки своя комната.\nОт 400 рублей в день",
+			"Зоомагазин «Аквариум»\nРыбки, аквариумы, корм для рыб и птиц\nВторник–воскресенье, 10:00–19:00\nКорма для кошек и собак у нас нет."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0007-1",
+				"stem": "Вы уезжаете в отпуск на две недели. Дома у вас живёт кошка, и с ней некому остаться.",
+				"answer": 5,
+				"explanation": {
+					"en": "The cat house \"Мурлыка\" keeps cats while the owners are away. The dog hotel does not take cats (\"Кошек не берём\").",
+					"de": "Das Katzenhaus „Мурлыка“ nimmt Katzen auf, während die Besitzer weg sind. Das Hundehotel nimmt keine Katzen („Кошек не берём“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-2",
+				"stem": "Вашей собаке пять месяцев. Она совсем вас не слушается.",
+				"answer": 0,
+				"explanation": {
+					"en": "The dog school teaches dogs to obey (\"Научим вашу собаку слушаться\"), for dogs from 4 months.",
+					"de": "Die Hundeschule bringt Hunden bei zu gehorchen („Научим вашу собаку слушаться“), für Hunde ab 4 Monaten."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-3",
+				"stem": "Вы работаете с утра до вечера, и у вас нет времени гулять с собакой.",
+				"answer": 4,
+				"explanation": {
+					"en": "The student Yaroslav walks dogs in the morning and evening while the owners are at work (\"пока вы на работе\").",
+					"de": "Der Student Jaroslaw geht morgens und abends mit Hunden spazieren, während die Besitzer arbeiten („пока вы на работе“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-4",
+				"stem": "Ваш кролик заболел. Вы хотите показать его врачу.",
+				"answer": 2,
+				"explanation": {
+					"en": "The clinic \"Лапа\" treats rabbits too: \"Лечим кошек, собак, кроликов и птиц\".",
+					"de": "Die Klinik „Лапа“ behandelt auch Kaninchen: „Лечим кошек, собак, кроликов и птиц“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-5",
+				"stem": "У вас дома живёт птица. Вам нужно купить для неё корм.",
+				"answer": 6,
+				"explanation": {
+					"en": "The pet shop \"Аквариум\" sells food for fish and birds (\"корм для рыб и птиц\").",
+					"de": "Die Zoohandlung „Аквариум“ verkauft Futter für Fische und Vögel („корм для рыб и птиц“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Комната для ваших вещей\nНа месяц или больше\nСухо, тепло, охрана 24 часа\nОт 2000 рублей в месяц\nУл. Заводская, 40",
+			"Перевезём пианино\nВозим только пианино и рояли, работаем 15 лет.\nПоднимем на любой этаж, даже если в доме нет лифта.",
+			"Грузовое такси «Газель»\nПеревезём диван, шкаф или холодильник по городу.\n900 рублей в час\nВодитель только везёт вещи, носить их он не помогает.",
+			"Переезд в другой город\nМосква, Казань, Нижний Новгород, Самара, Уфа\nВаши вещи будут на новом месте через два-три дня.\nТел. 8-800-222-18-61",
+			"Переезд офиса\nПеревезём ваш офис в субботу и воскресенье, чтобы в понедельник вы уже работали на новом месте.\nСтолы, компьютеры, документы",
+			"Коробки для переезда\nБольшие и маленькие коробки — 50 рублей за штуку\nПривезём коробки к вам домой в тот же день.",
+			"Студенты помогут с переездом\nНосим вещи, собираем шкафы и столы.\nРаботаем только по выходным, без машины.\n400 рублей в час за одного человека"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0008-1",
+				"stem": "Вы переезжаете из Самары в Казань.",
+				"answer": 3,
+				"explanation": {
+					"en": "This company moves things to another city, and Samara and Kazan are on its list (\"Переезд в другой город\").",
+					"de": "Diese Firma bringt Sachen in eine andere Stadt, und Samara und Kasan stehen auf ihrer Liste („Переезд в другой город“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-2",
+				"stem": "Через неделю вы переезжаете. Вам нужно во что-то сложить книги и посуду, чтобы их перевезти.",
+				"answer": 5,
+				"explanation": {
+					"en": "You can buy boxes for moving (\"Коробки для переезда\") and get them brought home.",
+					"de": "Man kann Umzugskartons kaufen („Коробки для переезда“) und sie nach Hause bringen lassen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-3",
+				"stem": "Ваша фирма переезжает в новый офис. В будни все должны работать, как обычно.",
+				"answer": 4,
+				"explanation": {
+					"en": "The office move takes place at the weekend so that on Monday people already work in the new place (\"в понедельник вы уже работали на новом месте\").",
+					"de": "Der Büroumzug findet am Wochenende statt, damit man am Montag schon am neuen Ort arbeitet („в понедельник вы уже работали на новом месте“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-4",
+				"stem": "Три месяца вы делаете ремонт в квартире. Вам негде держать диван и шкафы.",
+				"answer": 0,
+				"explanation": {
+					"en": "You can rent a room for your things for a month or longer (\"Комната для ваших вещей\").",
+					"de": "Man kann einen Raum für seine Sachen für einen Monat oder länger mieten („Комната для ваших вещей“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-5",
+				"stem": "В субботу вы переезжаете на соседнюю улицу. Машина у вас есть, но вам нужны люди, которые помогут носить вещи.",
+				"answer": 6,
+				"explanation": {
+					"en": "The students carry things at weekends (\"Носим вещи\"), without a car. The truck driver does not help to carry.",
+					"de": "Die Studenten tragen am Wochenende Sachen („Носим вещи“), ohne Auto. Der Fahrer des Lastentaxis hilft nicht beim Tragen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Уборка квартир «Чистый дом»\nМоем полы, окна, кухню и ванную.\nОднокомнатная квартира — 3500 рублей\nРаботаем каждый день, кроме воскресенья.\nТел. 8-917-402-55-30",
+			"Прачечная «Пена»\nСтираем и гладим постельное бельё, полотенца, рубашки.\nПринесите вещи утром — заберите вечером.\nПонедельник–суббота, 8:00–20:00",
+			"Уборка после ремонта\nУберём пыль, грязь и мусор после ремонта.\nВынесем старые вещи и коробки.\nПриедем в любой день недели.",
+			"Чистка одежды «Снежинка»\nЧистим пальто, куртки, костюмы и платья, которые нельзя стирать дома.\nГотово через два дня.\nУл. Белинского, 30",
+			"Уборка офисов\nУбираем только вечером и ночью, когда в офисе никого нет.\nДоговор с фирмой на месяц или на год",
+			"Моем окна и балконы\nНа любом этаже, даже на двадцатом\nС марта по май скидка 15 %\nТел. 8-987-650-12-49, Ринат",
+			"Чистим ковры и диваны\nПриедем к вам домой со своими машинами.\nДиван будет как новый за два часа!\nТел. 8-905-772-31-08"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0009-1",
+				"stem": "Две недели в вашей квартире делали ремонт. Теперь везде пыль и мусор.",
+				"answer": 2,
+				"explanation": {
+					"en": "This company cleans after renovation work: \"Уберём пыль, грязь и мусор после ремонта\".",
+					"de": "Diese Firma putzt nach Renovierungen: „Уберём пыль, грязь и мусор после ремонта“."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-2",
+				"stem": "Ваше белое пальто стало грязным. Стирать его дома нельзя.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Снежинка\" cleans coats and clothes \"которые нельзя стирать дома\". The laundry only washes bed linen, towels and shirts.",
+					"de": "„Снежинка“ reinigt Mäntel und Kleidung, „которые нельзя стирать дома“. Die Wäscherei wäscht nur Bettwäsche, Handtücher und Hemden."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-3",
+				"stem": "Ваш диван стал грязным, но отвезти его куда-то вы не можете.",
+				"answer": 6,
+				"explanation": {
+					"en": "This company cleans sofas at your home (\"Приедем к вам домой\").",
+					"de": "Diese Firma reinigt Sofas bei Ihnen zu Hause („Приедем к вам домой“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-4",
+				"stem": "В воскресенье к вам приезжают гости. В субботу вы хотите, чтобы кто-то помыл полы и кухню в вашей квартире.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Чистый дом\" cleans floors and kitchens and works every day except Sunday, so Saturday is possible.",
+					"de": "„Чистый дом“ putzt Böden und Küchen und arbeitet jeden Tag außer Sonntag, also geht Samstag."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-5",
+				"stem": "Утром вы хотите отдать постельное бельё в стирку, а вечером забрать его чистым.",
+				"answer": 1,
+				"explanation": {
+					"en": "The laundry \"Пена\" washes bed linen: \"Принесите вещи утром — заберите вечером\".",
+					"de": "Die Wäscherei „Пена“ wäscht Bettwäsche: „Принесите вещи утром — заберите вечером“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Коворкинг «Улей»\nСтолы для работы, быстрый интернет, кофе и чай бесплатно\nКаждый день, 8:00–22:00\nОдин день — 700 рублей, месяц — 9000 рублей",
+			"Кафе-библиотека «Страница»\nТихий зал: говорить по телефону здесь нельзя.\nМожно взять с полки книгу и почитать.\nКаждый день, 10:00–21:00",
+			"Ночной коворкинг «Сова»\nОткрыто с 20:00 до 8:00.\nДля тех, кто любит работать ночью.\nТихо, удобные кресла, быстрый интернет",
+			"Кафе «Тетрадь»\nЗдесь можно работать с ноутбуком: у каждого стола есть розетка.\nПонедельник–пятница, 9:00–18:00\nКофе — 180 рублей",
+			"Комната для встреч на 10 человек\nБольшой экран, хороший интернет, вода и кофе\n1500 рублей в час\nБизнес-центр «Арктика», 4-й этаж\nЗаписаться: 8-911-420-63-75",
+			"Коворкинг «Мама работает»\nПока вы работаете, с вашими детьми играет няня.\nДля детей 2–7 лет\nПонедельник–пятница, 9:00–17:00",
+			"Антикафе «Часы»\nВы платите только за время: 3 рубля за минуту.\nЧай и печенье бесплатно, есть настольные игры.\nКаждый день, 12:00–23:00"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0010-1",
+				"stem": "Вы работаете дома. Вашему сыну четыре года, и он не даёт вам спокойно работать.",
+				"answer": 5,
+				"explanation": {
+					"en": "In the coworking \"Мама работает\" a nanny plays with children aged 2–7 while the parents work.",
+					"de": "Im Coworking „Мама работает“ spielt eine Kinderfrau mit Kindern von 2 bis 7 Jahren, während die Eltern arbeiten."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-2",
+				"stem": "Вам нужно поработать ночью, а дома шумно.",
+				"answer": 2,
+				"explanation": {
+					"en": "The coworking \"Сова\" is open at night, from 20:00 to 8:00.",
+					"de": "Das Coworking „Сова“ hat nachts geöffnet, von 20 bis 8 Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-3",
+				"stem": "В пятницу вы хотите встретиться с коллегами, вас восемь человек. Вам нужно показать им фотографии на большом экране.",
+				"answer": 4,
+				"explanation": {
+					"en": "The meeting room is for 10 people and has a big screen (\"Большой экран\").",
+					"de": "Der Besprechungsraum ist für 10 Personen und hat einen großen Bildschirm („Большой экран“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-4",
+				"stem": "Вы хотите работать в воскресенье весь день и пить кофе бесплатно.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Улей\" is open every day and coffee is free (\"кофе и чай бесплатно\"). The café \"Тетрадь\" is closed at the weekend.",
+					"de": "„Улей“ hat jeden Tag geöffnet, und Kaffee ist kostenlos („кофе и чай бесплатно“). Das Café „Тетрадь“ ist am Wochenende geschlossen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-5",
+				"stem": "Днём вам нужно спокойно читать и писать. Вам мешают люди, которые громко говорят по телефону.",
+				"answer": 1,
+				"explanation": {
+					"en": "In the café-library \"Страница\" you may not talk on the phone (\"говорить по телефону здесь нельзя\").",
+					"de": "In der Café-Bibliothek „Страница“ darf man nicht telefonieren („говорить по телефону здесь нельзя“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Квартира-студия в центре Калининграда\nДля одного или двух человек\n3000 рублей за ночь\nСдаю не меньше чем на две ночи.\nТел. 8-911-860-25-17",
+			"Квартира для семьи с маленьким ребёнком\nЕсть детская кровать, стульчик для еды и игрушки.\n4000 рублей за ночь\nКалининград, Московский проспект",
+			"Квартира рядом с вокзалом\n2500 рублей за ночь, сдаю не меньше чем на три ночи\nКлючи можно взять в любое время, даже ночью: они в ящике у двери, код пришлём.",
+			"Квартира у моря в Светлогорске\nДо четырёх человек\nПарковки нет.\n5000 рублей за ночь, из окна видно море\nТел. 8-921-337-04-82",
+			"Двухкомнатная квартира в Зеленоградске, 300 метров до моря\nДо пяти человек\n6000 рублей за ночь\nЕсть место для машины во дворе.",
+			"Дом за городом с баней и большим садом\nДля компании до 10 человек\nСдаём только на выходные: с пятницы до воскресенья.",
+			"Комната в квартире у хозяйки\nКалининград, ул. Чайковского\nМожно на одну ночь, 1500 рублей\nХозяйка, Ангелина Викторовна, утром готовит завтрак."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0011-1",
+				"stem": "Вы едете на море на своей машине с женой и сыном.",
+				"answer": 4,
+				"explanation": {
+					"en": "The flat in Zelenogradsk is near the sea and has a place for the car (\"Есть место для машины во дворе\"). The flat in Svetlogorsk has no parking.",
+					"de": "Die Wohnung in Selenogradsk liegt am Meer und hat einen Stellplatz („Есть место для машины во дворе“). Die Wohnung in Swetlogorsk hat keinen Parkplatz."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-2",
+				"stem": "Ваш поезд приходит в два часа ночи. Вы хотите сразу поехать в квартиру.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the flat near the station you can take the keys at any time, even at night (\"даже ночью\").",
+					"de": "Bei der Wohnung am Bahnhof kann man die Schlüssel jederzeit holen, auch nachts („даже ночью“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-3",
+				"stem": "Вы едете в Калининград один и только на одну ночь. Денег у вас мало.",
+				"answer": 6,
+				"explanation": {
+					"en": "The room is cheap and can be rented for one night (\"Можно на одну ночь, 1500 рублей\"). The studio and the flat near the station are rented for more nights.",
+					"de": "Das Zimmer ist billig und für eine Nacht zu haben („Можно на одну ночь, 1500 рублей“). Das Studio und die Wohnung am Bahnhof gibt es nur für mehr Nächte."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-4",
+				"stem": "Вы с мужем едете в Калининград с дочерью. Ей один год, и ей нужна своя кровать.",
+				"answer": 1,
+				"explanation": {
+					"en": "The flat for families has a child's bed (\"Есть детская кровать\").",
+					"de": "Die Familienwohnung hat ein Kinderbett („Есть детская кровать“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-5",
+				"stem": "Вас восемь друзей. Вы хотите вместе провести выходные за городом.",
+				"answer": 5,
+				"explanation": {
+					"en": "The house outside the town is for groups of up to 10 people and is rented for weekends (\"только на выходные\").",
+					"de": "Das Haus außerhalb der Stadt ist für Gruppen bis 10 Personen und wird für Wochenenden vermietet („только на выходные“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Выставка роботов «Малыш»\nРоботы поют и играют с детьми.\nДля детей 3–7 лет\nСобирать роботов здесь нельзя.",
+			"Выставка роботов\nРоботы танцуют, рисуют и играют в футбол.\nЗдесь можно самому собрать маленького робота.\nДля детей от 8 лет и взрослых",
+			"Фотовыставка «Камчатка»\nВулканы, медведи, океан\n3–28 февраля 2026 года\nГородская галерея, ул. Ломоносова, 9\nВход свободный\nВ понедельник галерея закрыта.",
+			"Выставка «Мир бабочек»\nЖивые бабочки летают по залу!\nТорговый центр «Галактика», 3-й этаж\nКаждый день, 10:00–20:00\nБилет 450 рублей",
+			"Выставка «Самовары и пряники»\nКак пили чай в России двести лет назад\nПосле экскурсии — чай с пряниками для всех гостей\nБилет 350 рублей",
+			"Выставка старых автомобилей\n«Победа», «Волга», «Москвич»\nВ машины можно сесть и сфотографироваться.\nТолько 7 и 8 марта 2026 года (суббота и воскресенье)",
+			"Фотовыставка «Алтай»\nГоры, реки, озёра\n10–31 мая 2026 года\nГородская галерея\nБилет — 300 рублей"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0012-1",
+				"stem": "Вы хотите посмотреть фотографии природы и не платить за вход.",
+				"answer": 2,
+				"explanation": {
+					"en": "The photo exhibition about Kamchatka shows nature (volcanoes, bears) and entry is free (\"Вход свободный\"). The Altai photo exhibition costs 300 roubles.",
+					"de": "Die Fotoausstellung über Kamtschatka zeigt Natur (Vulkane, Bären), und der Eintritt ist frei („Вход свободный“). Die Fotoausstellung über den Altai kostet 300 Rubel."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-2",
+				"stem": "Ваша дочь хочет посмотреть на живых бабочек.",
+				"answer": 3,
+				"explanation": {
+					"en": "At \"Мир бабочек\" live butterflies fly around the hall (\"Живые бабочки летают по залу\").",
+					"de": "Bei „Мир бабочек“ fliegen lebende Schmetterlinge durch den Saal („Живые бабочки летают по залу“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-3",
+				"stem": "Ваш дедушка в молодости ездил на «Победе». Он хочет снова посидеть в такой машине.",
+				"answer": 5,
+				"explanation": {
+					"en": "At the old car exhibition you can sit in the cars (\"В машины можно сесть\"), and a \"Победа\" is there.",
+					"de": "Bei der Oldtimer-Ausstellung darf man sich in die Autos setzen („В машины можно сесть“), und eine „Победа“ ist dabei."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-4",
+				"stem": "Вашему сыну десять лет. Он хочет сам сделать робота.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the robot exhibition you can build a small robot yourself (\"самому собрать маленького робота\"), for children from 8. The robot exhibition \"Малыш\" is for children 3–7, and you cannot build robots there.",
+					"de": "Bei der Roboterausstellung kann man selbst einen kleinen Roboter bauen („самому собрать маленького робота“), für Kinder ab 8. Die Roboterausstellung „Малыш“ ist für Kinder von 3 bis 7, und dort kann man keine Roboter bauen."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-5",
+				"stem": "Вы хотите узнать, как раньше пили чай, и после экскурсии сами выпить чаю.",
+				"answer": 4,
+				"explanation": {
+					"en": "The exhibition \"Самовары и пряники\" is about drinking tea in the past, and after the tour all guests get tea.",
+					"de": "Die Ausstellung „Самовары и пряники“ zeigt, wie man früher Tee trank, und nach der Führung bekommen alle Gäste Tee."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Аккордеон\nУчитель Василий Петрович, 40 лет играет на аккордеоне.\nРусские народные песни, вальсы, песни из старых фильмов\nДля взрослых и детей от 10 лет",
+			"Фортепиано для взрослых\nНачинать никогда не поздно!\nЗанятия в студии «Октава», пианино есть у нас.\nПонедельник–пятница, 19:00–21:00",
+			"Научим петь за 10 уроков\nДля взрослых, которые боятся петь при других людях\nЗанятия один на один\nВторник и четверг, 18:00–21:00\nТел. 8-962-118-40-35",
+			"Барабаны\nСтудия в подвале: здесь можно громко играть, соседей нет!\nДля подростков от 12 лет и взрослых\nСуббота, 10:00–18:00",
+			"Гитара онлайн\nВидеоуроки для начинающих: учитесь, когда вам удобно.\nМесяц — 990 рублей\nНужен только телефон и своя гитара.\nПервая неделя бесплатно",
+			"Уроки фортепиано для детей от 5 лет\nУчительница приходит к вам домой.\nПианино дома должно быть своё.\n1200 рублей за урок\nТел. 8-903-245-61-70, Эвелина",
+			"Скрипка для детей 6–12 лет\nМузыкальная школа № 2\nСвоей скрипки нет? Школа даёт скрипку на год бесплатно.\nПервое занятие — в понедельник, 7 сентября 2026 года"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0013-1",
+				"stem": "Вашей дочери семь лет. Она хочет играть на скрипке, но скрипки у вас нет.",
+				"answer": 6,
+				"explanation": {
+					"en": "Music school No. 2 teaches violin to children 6–12 and lends a violin for a year for free (\"даёт скрипку на год бесплатно\").",
+					"de": "Die Musikschule Nr. 2 unterrichtet Geige für Kinder von 6 bis 12 und leiht eine Geige ein Jahr kostenlos („даёт скрипку на год бесплатно“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-2",
+				"stem": "Вам сорок лет. Вы хотите научиться играть на пианино, но дома пианино у вас нет.",
+				"answer": 1,
+				"explanation": {
+					"en": "The piano course for adults takes place in a studio that has a piano (\"пианино есть у нас\"). The other piano teacher is for children and needs a piano at home.",
+					"de": "Der Klavierkurs für Erwachsene findet in einem Studio mit Klavier statt („пианино есть у нас“). Die andere Klavierlehrerin ist für Kinder und braucht ein Klavier zu Hause."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-3",
+				"stem": "Вашему сыну пятнадцать лет. Он хочет играть на барабанах, но дома соседи не любят шум.",
+				"answer": 3,
+				"explanation": {
+					"en": "The drum studio is in a basement where you can play loudly (\"здесь можно громко играть\"), for teenagers from 12.",
+					"de": "Das Schlagzeugstudio ist in einem Keller, wo man laut spielen kann („здесь можно громко играть“), für Jugendliche ab 12."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-4",
+				"stem": "Вашему сыну шесть лет. Дома у вас есть пианино, но возить сына на уроки вам некогда.",
+				"answer": 5,
+				"explanation": {
+					"en": "The piano teacher for children from 5 comes to your home (\"приходит к вам домой\") and needs your own piano.",
+					"de": "Die Klavierlehrerin für Kinder ab 5 kommt zu Ihnen nach Hause („приходит к вам домой“) und braucht ein eigenes Klavier."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-5",
+				"stem": "Вам шестьдесят лет. Вы хотите научиться играть русские народные песни на аккордеоне.",
+				"answer": 0,
+				"explanation": {
+					"en": "Vasily Petrovich teaches accordion with Russian folk songs (\"Русские народные песни\") to adults and children.",
+					"de": "Wassili Petrowitsch unterrichtet Akkordeon mit russischen Volksliedern („Русские народные песни“) für Erwachsene und Kinder."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Микроавтобус в аэропорт\nДля групп до 15 человек\nОтвезём вас и ваших коллег вместе.\nЦена — 4500 рублей за всю машину",
+			"Детское такси «Карапуз»\nВ каждой машине детское кресло.\nОтвезём ребёнка в школу или на тренировку, если вы на работе.\nТел. 8-862-301-77-09",
+			"Из аэропорта Минеральные Воды в другие города\nКисловодск, Пятигорск, Ессентуки\nОт 1500 рублей\nВодитель встретит вас у выхода из аэропорта.\nЗаказ на сайте",
+			"Такси с большим багажником\nДля велосипедов, больших чемоданов и детских колясок\nВ аэропорт и из аэропорта — 2200 рублей\nЗаказ по телефону 8-862-244-90-13",
+			"Автобус-экспресс «Аэропорт — Вокзал»\nКаждые 40 минут, с 5:00 до 23:00\nБилет — 250 рублей\nОстановка у выхода № 2",
+			"Ночное такси «Луна»\nРаботаем только с 0:00 до 6:00.\nНочью цена такая же, как днём.\nВ аэропорт — 1300 рублей",
+			"Встретим вас в аэропорту\nВодитель ждёт вас в зале прилёта с табличкой, на которой ваше имя.\nДо центра города — 1800 рублей\nЗаказ за день: 8-862-555-20-14"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0014-1",
+				"stem": "Вы прилетаете в Минеральные Воды и хотите сразу поехать в Кисловодск.",
+				"answer": 2,
+				"explanation": {
+					"en": "This service goes from Mineralnye Vody airport to other towns, and Kislovodsk is on the list.",
+					"de": "Dieser Dienst fährt vom Flughafen Mineralnye Wody in andere Städte, und Kislowodsk steht auf der Liste."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-2",
+				"stem": "Вы первый раз летите в этот город. Вы хотите, чтобы водитель ждал вас прямо в аэропорту и отвёз в центр.",
+				"answer": 6,
+				"explanation": {
+					"en": "The driver waits in the arrivals hall with a sign with your name (\"с табличкой, на которой ваше имя\") and drives to the centre.",
+					"de": "Der Fahrer wartet in der Ankunftshalle mit einem Schild mit Ihrem Namen („с табличкой, на которой ваше имя“) und fährt ins Zentrum."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-3",
+				"stem": "Ваш самолёт прилетает в десять часов утра. Вам нужно дёшево доехать из аэропорта до вокзала.",
+				"answer": 4,
+				"explanation": {
+					"en": "The express bus goes from the airport to the station during the day and costs only 250 roubles (\"Билет — 250 рублей\").",
+					"de": "Der Expressbus fährt tagsüber vom Flughafen zum Bahnhof und kostet nur 250 Rubel („Билет — 250 рублей“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-4",
+				"stem": "Вы едете в аэропорт вместе с двенадцатью коллегами и хотите ехать в одной машине.",
+				"answer": 0,
+				"explanation": {
+					"en": "The minibus takes groups of up to 15 people (\"Для групп до 15 человек\").",
+					"de": "Der Kleinbus nimmt Gruppen bis 15 Personen mit („Для групп до 15 человек“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-5",
+				"stem": "Вы летите отдыхать со своим велосипедом. Вам нужно отвезти его в аэропорт.",
+				"answer": 3,
+				"explanation": {
+					"en": "This taxi has a big boot for bicycles (\"Для велосипедов\") and goes to the airport.",
+					"de": "Dieses Taxi hat einen großen Kofferraum für Fahrräder („Для велосипедов“) und fährt zum Flughafen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Органный концерт\nМузыка Баха и Моцарта\nСуббота, 7 ноября 2026 года, 19:00\nФилармония, большой зал\nБилеты — 800 рублей\nДетей до 7 лет на концерт не пускаем.",
+			"Новогодний концерт оркестра\nСреда, 30 декабря 2026 года, 18:00\nФилармония, большой зал\nБилеты — от 1000 рублей\nДля всей семьи",
+			"Вечер романсов\nСтарые русские песни о любви\nПятница, 6 ноября 2026 года, 19:30\nДом учёных, ул. Рахова, 12\nБилеты — 600 рублей",
+			"Дискотека «Ночной город»\nЭлектронная музыка до утра\nСуббота, 7 ноября, с 23:00\nТолько для взрослых: нужен паспорт.\nВход — 1000 рублей",
+			"Концерт при свечах\nМузыка из известных фильмов\nСкрипка и фортепиано\nЧетверг, 12 ноября 2026 года, 20:00\nБилеты — 2500 рублей",
+			"Музыка Казахстана\nДомбра и народные песни\nВоскресенье, 8 ноября, 15:00\nПлощадь у театра\nВход свободный\nЕсли будет дождь, концерт будет в театре.",
+			"«Музыкальные зверята»\nКонцерт для малышей 3–6 лет\nМузыканты играют, а дети поют и танцуют вместе с ними.\nСуббота, 14 ноября, 12:00\n50 минут"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0015-1",
+				"stem": "Вашей дочери пять лет. В ноябре вы хотите пойти с ней на концерт, где дети сами поют и танцуют.",
+				"answer": 6,
+				"explanation": {
+					"en": "The concert \"Музыкальные зверята\" is for little children aged 3–6, and they sing and dance with the musicians.",
+					"de": "Das Konzert „Музыкальные зверята“ ist für kleine Kinder von 3 bis 6, und sie singen und tanzen mit den Musikern."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-2",
+				"stem": "Вы очень любите музыку из кино.",
+				"answer": 4,
+				"explanation": {
+					"en": "The candlelight concert plays music from famous films (\"Музыка из известных фильмов\").",
+					"de": "Das Konzert bei Kerzenlicht spielt Musik aus bekannten Filmen („Музыка из известных фильмов“)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-3",
+				"stem": "Ваш друг из Казахстана скучает по музыке своей страны. В воскресенье вы хотите пойти с ним на концерт.",
+				"answer": 5,
+				"explanation": {
+					"en": "The concert \"Музыка Казахстана\" (dombra and folk songs) is on Sunday, 8 November.",
+					"de": "Das Konzert „Музыка Казахстана“ (Dombra und Volkslieder) ist am Sonntag, dem 8. November."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-4",
+				"stem": "В субботу вечером вы хотите послушать музыку Баха.",
+				"answer": 0,
+				"explanation": {
+					"en": "The organ concert with Bach and Mozart is on Saturday, 7 November, at 19:00.",
+					"de": "Das Orgelkonzert mit Bach und Mozart ist am Samstag, dem 7. November, um 19 Uhr."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-5",
+				"stem": "В пятницу вечером вы хотите послушать старые песни о любви.",
+				"answer": 2,
+				"explanation": {
+					"en": "The evening of romances (\"Старые русские песни о любви\") is on Friday, 6 November, at 19:30.",
+					"de": "Der Romanzenabend („Старые русские песни о любви“) ist am Freitag, dem 6. November, um 19:30 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Соберите клубнику сами!\nПоле у деревни Липовка, 20 км от города\nИюнь и июль, каждый день, 8:00–20:00\nКилограмм — 300 рублей",
+			"Экоферма «Бурёнка»\nКормим коров, коз и кроликов, пробуем свежий сыр и молоко.\nМожно приезжать с маленькими детьми.\nКаждый день, кроме понедельника",
+			"Отдых у озера\nБеседки на 10 человек, мангал, дрова\nМожно жарить шашлык и купаться.\n1500 рублей за беседку на целый день",
+			"Конный клуб «Подкова»\nПрогулки на лошадях по лесу\nДля взрослых и детей от 7 лет\nОдин час — 2000 рублей\nСуббота и воскресенье, 9:00–17:00",
+			"Обсерватория «Звёздный путь»\nСмотрим на Луну и звёзды в телескоп.\nКаждый вечер после 21:00, только в хорошую погоду\nЗаписаться: 8-843-260-17-93",
+			"Пони-клуб «Карамелька»\nКатаем на пони детей 3–6 лет\nСуббота и воскресенье, 10:00–16:00\n500 рублей за 20 минут",
+			"Собираем малину сами\nСад у деревни Ключи\nТолько в августе, 9:00–18:00\nКилограмм — 400 рублей"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0016-1",
+				"stem": "Вашей дочери восемь лет. Она очень любит лошадей.",
+				"answer": 3,
+				"explanation": {
+					"en": "The riding club offers rides on horses for children from 7 (\"Для взрослых и детей от 7 лет\"). The pony club is only for children 3–6.",
+					"de": "Der Reitklub bietet Ausritte auf Pferden für Kinder ab 7 an („Для взрослых и детей от 7 лет“). Der Ponyklub ist nur für Kinder von 3 bis 6."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-2",
+				"stem": "Вечером вы хотите посмотреть на Луну в телескоп.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the observatory you look at the Moon and stars through a telescope every evening after 21:00.",
+					"de": "In der Sternwarte schaut man jeden Abend nach 21 Uhr durch ein Teleskop auf den Mond und die Sterne."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-3",
+				"stem": "Вы с друзьями хотите пожарить шашлык у воды.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the lake you can grill shashlik (\"Можно жарить шашлык\"), and there is a grill.",
+					"de": "Am See darf man Schaschlik grillen („Можно жарить шашлык“), und es gibt einen Grill."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-4",
+				"stem": "В июне вы хотите сами собрать ягоды.",
+				"answer": 0,
+				"explanation": {
+					"en": "You can pick strawberries yourself (\"Соберите клубнику сами\") in June and July. Raspberries can be picked only in August.",
+					"de": "Man kann im Juni und Juli selbst Erdbeeren pflücken („Соберите клубнику сами“). Himbeeren kann man nur im August pflücken."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-5",
+				"stem": "Вашему сыну два года. Он любит животных, и вы хотите показать ему настоящую корову.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the eco-farm there are cows and you can come with small children (\"с маленькими детьми\"). The riding club is from 7, and the pony club has no cows.",
+					"de": "Auf dem Ökobauernhof gibt es Kühe, und man kann mit kleinen Kindern kommen („с маленькими детьми“). Der Reitklub ist ab 7, und im Ponyklub gibt es keine Kühe."
+				}
+			}
+		]
+	}
+]

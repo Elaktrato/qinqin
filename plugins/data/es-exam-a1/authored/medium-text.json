@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de Natación Ebro (Zaragoza) – Noticias de marzo\n\nHola a todos:\n\nDesde el lunes 9 de marzo, la piscina abre a las siete de la mañana, una hora antes. Así podéis nadar antes del trabajo. Por la tarde, el horario no cambia: abrimos hasta las diez de la noche.\n\nEste mes tenemos un curso nuevo para niños de cuatro a seis años. Las clases son los martes y los jueves a las cinco y media. El precio es de veinte euros al mes.\n\nEl sábado 21 de marzo hay una fiesta en la piscina, con música, comida y juegos para toda la familia. Necesitamos personas para ayudar con la comida. Si queréis ayudar, escribid a Marta Gil antes del día 15.\n\nRecordad: en la piscina siempre hay que llevar gorro.\n\nUn saludo,\nEl equipo del club"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0001-1",
+				"stem": "¿A qué hora abre la piscina desde el 9 de marzo?",
+				"choices": [
+					"A las ocho.",
+					"A las siete.",
+					"A las cinco y media."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The club writes: \"la piscina abre a las siete de la mañana, una hora antes\". Half past five is the time of the children's classes.",
+					"de": "Der Club schreibt: \"la piscina abre a las siete de la mañana, una hora antes\". Halb sechs ist die Zeit der Kinderkurse."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-2",
+				"stem": "El curso nuevo es para…",
+				"choices": [
+					"toda la familia.",
+					"personas que trabajan.",
+					"niños pequeños."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The new course is \"para niños de cuatro a seis años\", so for small children. The party, not the course, is for the whole family.",
+					"de": "Der neue Kurs ist \"para niños de cuatro a seis años\", also für kleine Kinder. Das Fest, nicht der Kurs, ist für die ganze Familie."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-3",
+				"stem": "¿Qué día es la fiesta?",
+				"choices": [
+					"El sábado 21.",
+					"El lunes 9.",
+					"El día 15."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"El sábado 21 de marzo hay una fiesta en la piscina.\" The 15th is the last day to write to Marta Gil.",
+					"de": "\"El sábado 21 de marzo hay una fiesta en la piscina.\" Der 15. ist der letzte Tag, um Marta Gil zu schreiben."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-4",
+				"stem": "¿Para qué hay que escribir a Marta Gil?",
+				"choices": [
+					"Para hacer el curso de niños.",
+					"Para ayudar en la fiesta.",
+					"Para nadar antes del trabajo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Si queréis ayudar, escribid a Marta Gil\": she is looking for people to help with the food at the party.",
+					"de": "\"Si queréis ayudar, escribid a Marta Gil\": Sie sucht Leute, die beim Essen für das Fest helfen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Colegio San Pedro – Valladolid\n12 de mayo de 2026\n\nQueridas familias:\n\nEl viernes 22 de mayo los alumnos de tercero van de excursión a Segovia. Salimos del colegio en autobús a las nueve de la mañana y volvemos a las cinco de la tarde. En Segovia vamos a visitar el centro de la ciudad y un castillo. Después vamos a comer en un parque.\n\nLos niños tienen que llevar comida, agua y una gorra. No necesitan dinero. La excursión cuesta doce euros. Por favor, dad el dinero a la profesora, Ana Ruiz, antes del miércoles 20.\n\nSi hace mal tiempo, la excursión es el viernes siguiente, el 29 de mayo.\n\nSi tenéis preguntas, podéis llamar al colegio de lunes a viernes, de nueve a dos.\n\nUn saludo,\nLaura Martín, directora"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0002-1",
+				"stem": "¿A qué hora vuelven los alumnos al colegio?",
+				"choices": [
+					"A las nueve.",
+					"A las dos.",
+					"A las cinco."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Volvemos a las cinco de la tarde.\" At nine they leave, and until two you can phone the school.",
+					"de": "\"Volvemos a las cinco de la tarde.\" Um neun fahren sie los, und bis zwei kann man die Schule anrufen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-2",
+				"stem": "¿Dónde comen los niños en Segovia?",
+				"choices": [
+					"En el castillo.",
+					"En un parque.",
+					"En el colegio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Después vamos a comer en un parque.\" The castle is a place they visit.",
+					"de": "\"Después vamos a comer en un parque.\" Die Burg besichtigen sie nur."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-3",
+				"stem": "Los niños tienen que llevar…",
+				"choices": [
+					"dinero para comer.",
+					"comida y agua.",
+					"doce euros a Segovia."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Los niños tienen que llevar comida, agua y una gorra. No necesitan dinero.\" The twelve euros go to the teacher before the trip.",
+					"de": "\"Los niños tienen que llevar comida, agua y una gorra. No necesitan dinero.\" Die zwölf Euro bekommt die Lehrerin vor dem Ausflug."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-4",
+				"stem": "Si hace mal tiempo, la excursión…",
+				"choices": [
+					"es el miércoles 20 de mayo.",
+					"no es en el mes de mayo.",
+					"es el viernes 29 de mayo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Si hace mal tiempo, la excursión es el viernes siguiente, el 29 de mayo.\" Wednesday the 20th is the day to pay.",
+					"de": "\"Si hace mal tiempo, la excursión es el viernes siguiente, el 29 de mayo.\" Am Mittwoch, dem 20., muss man bezahlen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bilbao, 2 de septiembre de 2026\n\nEstimados vecinos:\n\nLes escribo con información sobre el edificio de la calle Iparraguirre, 14. Desde el lunes 14 de septiembre vamos a pintar la escalera y la entrada. El trabajo dura dos semanas. Durante esos días, por favor, no dejen bicicletas ni cajas en la escalera.\n\nEl ascensor no funciona el martes 15 y el miércoles 16, porque lo van a limpiar y arreglar. Lo siento mucho, sobre todo por las personas de los pisos altos.\n\nTambién hay una buena noticia: en octubre vamos a poner luces nuevas en el garaje.\n\nSi tienen algún problema, pueden llamarme por la tarde al 644 318 207 o escribirme un correo.\n\nUn saludo cordial,\nIñaki Etxeberria, dueño del edificio"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0003-1",
+				"stem": "¿Qué van a pintar?",
+				"choices": [
+					"El garaje y la entrada.",
+					"La escalera y la entrada.",
+					"El ascensor y la escalera."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Vamos a pintar la escalera y la entrada.\" The garage only gets new lights in October.",
+					"de": "\"Vamos a pintar la escalera y la entrada.\" Die Garage bekommt im Oktober nur neue Lampen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-2",
+				"stem": "¿Cuánto tiempo dura el trabajo de pintura?",
+				"choices": [
+					"Dos semanas.",
+					"Dos días.",
+					"Un mes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"El trabajo dura dos semanas.\" Two days is how long the lift does not work.",
+					"de": "\"El trabajo dura dos semanas.\" Zwei Tage lang funktioniert der Aufzug nicht."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-3",
+				"stem": "El ascensor no funciona…",
+				"choices": [
+					"el martes y el miércoles.",
+					"el lunes y el martes.",
+					"durante dos semanas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"El ascensor no funciona el martes 15 y el miércoles 16.\" On Monday the 14th the painting starts.",
+					"de": "\"El ascensor no funciona el martes 15 y el miércoles 16.\" Am Montag, dem 14., beginnt nur das Streichen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-4",
+				"stem": "¿Cuándo pueden los vecinos llamar a Iñaki?",
+				"choices": [
+					"Por la tarde.",
+					"Por la mañana.",
+					"Por la noche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pueden llamarme por la tarde.\" Morning and night are not mentioned.",
+					"de": "\"Pueden llamarme por la tarde.\" Vormittag und Nacht stehen nicht im Brief."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Cambios en la oficina\n\nHola, equipo:\n\nTenemos noticias importantes. Desde el lunes 5 de octubre nuestra oficina está en un edificio nuevo, en la avenida del Puerto, 32, en Valencia. Es más grande y tiene mucha luz. Está cerca de la playa y enfrente hay una parada de metro.\n\nEl viernes 2 de octubre no trabajamos en la oficina: todos trabajáis desde casa ese día. Por favor, antes del jueves poned vuestras cosas en cajas. Las cajas están en la sala de reuniones.\n\nEn el edificio nuevo hay una cafetería en la planta baja. Allí la comida cuesta seis euros para nosotros. Además, hay sitio para aparcar veinte bicicletas, pero no hay sitio para coches.\n\nMuchas gracias a todos,\nPilar Soler\nDirectora"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0004-1",
+				"stem": "¿Qué hay enfrente del edificio nuevo?",
+				"choices": [
+					"La playa.",
+					"Una parada de metro.",
+					"Una cafetería."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Enfrente hay una parada de metro.\" The beach is only near, and the café is on the ground floor of the building.",
+					"de": "\"Enfrente hay una parada de metro.\" Der Strand ist nur in der Nähe, und das Café ist im Erdgeschoss des Gebäudes."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-2",
+				"stem": "¿Qué hacen los trabajadores el viernes 2 de octubre?",
+				"choices": [
+					"Van al edificio nuevo.",
+					"Trabajan en casa.",
+					"Comen en la cafetería."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"El viernes 2 de octubre ... todos trabajáis desde casa.\" The new office opens on Monday the 5th.",
+					"de": "\"El viernes 2 de octubre ... todos trabajáis desde casa.\" Das neue Büro öffnet erst am Montag, dem 5."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-3",
+				"stem": "¿Dónde están las cajas?",
+				"choices": [
+					"En la cafetería.",
+					"En la planta baja.",
+					"En la sala de reuniones."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las cajas están en la sala de reuniones.\" The ground floor is where the café of the new building is.",
+					"de": "\"Las cajas están en la sala de reuniones.\" Im Erdgeschoss ist das Café des neuen Gebäudes."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-4",
+				"stem": "En el edificio nuevo…",
+				"choices": [
+					"hay sitio para coches.",
+					"hay sitio para bicicletas.",
+					"la comida cuesta veinte euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Hay sitio para aparcar veinte bicicletas, pero no hay sitio para coches.\" The food costs six euros.",
+					"de": "\"Hay sitio para aparcar veinte bicicletas, pero no hay sitio para coches.\" Das Essen kostet sechs Euro."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ayuntamiento de Lugo – Información para los vecinos\n\nLa biblioteca municipal de la plaza Mayor tiene un horario nuevo desde el 1 de junio. Abre de lunes a viernes de diez de la mañana a ocho de la tarde, y los sábados de diez a dos. Los domingos está cerrada.\n\nEn verano la biblioteca también tiene clases gratis de ordenador para personas mayores. Las clases son los miércoles por la mañana. Hay quince sitios.\n\nPara los niños hay una hora de cuentos todos los jueves a las seis de la tarde. Los padres pueden quedarse en la sala.\n\nPara usar la biblioteca necesita una tarjeta. La tarjeta es gratis: solo tiene que traer el DNI o el pasaporte y una foto.\n\nMás información en el teléfono 982 297 410."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0005-1",
+				"stem": "Los sábados la biblioteca…",
+				"choices": [
+					"está cerrada.",
+					"abre hasta las ocho.",
+					"abre de diez a dos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Los sábados de diez a dos.\" It is closed on Sundays and open until eight on weekdays.",
+					"de": "\"Los sábados de diez a dos.\" Sonntags ist sie geschlossen, und bis acht Uhr ist sie unter der Woche offen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-2",
+				"stem": "¿Para quién son las clases de ordenador?",
+				"choices": [
+					"Para personas mayores.",
+					"Para niños.",
+					"Para padres."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Clases gratis de ordenador para personas mayores.\" The story hour is for children.",
+					"de": "\"Clases gratis de ordenador para personas mayores.\" Die Vorlesestunde ist für Kinder."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-3",
+				"stem": "¿Cuándo es la hora de cuentos?",
+				"choices": [
+					"Los miércoles por la mañana.",
+					"Los sábados a las diez.",
+					"Los jueves a las seis."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Hay una hora de cuentos todos los jueves a las seis de la tarde.\" Wednesday morning is the computer class.",
+					"de": "\"Hay una hora de cuentos todos los jueves a las seis de la tarde.\" Am Mittwochvormittag ist der Computerkurs."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-4",
+				"stem": "Para hacer la tarjeta, hay que llevar…",
+				"choices": [
+					"una foto y el DNI.",
+					"dinero y una foto.",
+					"el teléfono y el DNI."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Solo tiene que traer el DNI o el pasaporte y una foto.\" The card is free, so no money is needed.",
+					"de": "\"Solo tiene que traer el DNI o el pasaporte y una foto.\" Der Ausweis ist kostenlos, Geld braucht man also nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gente del barrio: Youssef Benali, panadero\n\nYoussef Benali tiene cuarenta y dos años y es de Tánger, en Marruecos. Vive en Granada desde 2010. Hoy tiene una panadería pequeña en la calle Elvira, en el barrio del Albaicín.\n\nYoussef se levanta todos los días a las cuatro de la mañana. Hace pan español y pan marroquí, y también dulces con miel. «El pan de aceite es el favorito de mis clientes», dice.\n\nSu mujer, Lucía, es de Granada y trabaja con él por las tardes. Sus dos hijos van al colegio y los domingos ayudan en la tienda.\n\nLa panadería abre de martes a domingo, de siete a tres. Los lunes Youssef descansa: le gusta ir a la montaña con su familia o jugar al fútbol con sus amigos."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0006-1",
+				"stem": "¿De dónde es Youssef?",
+				"choices": [
+					"De Tánger.",
+					"De Granada.",
+					"Del Albaicín."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Es de Tánger, en Marruecos.\" He lives in Granada, and his wife is from there.",
+					"de": "\"Es de Tánger, en Marruecos.\" In Granada wohnt er, und seine Frau kommt von dort."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-2",
+				"stem": "¿A qué hora se levanta Youssef?",
+				"choices": [
+					"A las siete.",
+					"A las tres.",
+					"A las cuatro."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se levanta todos los días a las cuatro de la mañana.\" The shop opens at seven and closes at three.",
+					"de": "\"Se levanta todos los días a las cuatro de la mañana.\" Der Laden öffnet um sieben und schließt um drei."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-3",
+				"stem": "¿Quién trabaja con Youssef por las tardes?",
+				"choices": [
+					"Su mujer.",
+					"Sus hijos.",
+					"Sus amigos."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Su mujer, Lucía, ... trabaja con él por las tardes.\" His children help only on Sundays.",
+					"de": "\"Su mujer, Lucía, ... trabaja con él por las tardes.\" Seine Kinder helfen nur sonntags."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-4",
+				"stem": "¿Qué día está cerrada la panadería?",
+				"choices": [
+					"El lunes.",
+					"El domingo.",
+					"El martes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Abre de martes a domingo\" and \"los lunes Youssef descansa\", so it is closed on Mondays.",
+					"de": "\"Abre de martes a domingo\" und \"los lunes Youssef descansa\", also ist montags geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi blog de viajes: cuatro días en Asturias\n\n¡Hola, amigos! Esta semana he estado cuatro días en Asturias con mi amiga Carmen. Hemos viajado en tren desde Madrid: el viaje es largo, pero muy bonito.\n\nEn Oviedo hemos dormido en un hotel pequeño en el centro. La ciudad es antigua y muy tranquila. Hemos comido fabada y queso de la región. ¡Qué rico!\n\nEl tercer día hemos ido en autobús a la costa, a un pueblo que se llama Cudillero. Allí hemos paseado por la playa, pero no nos hemos bañado: el agua está muy fría.\n\nLo malo: ha llovido dos días. Por eso, mi consejo es llevar siempre un paraguas en Asturias.\n\nEl mes que viene voy a escribir sobre Cantabria.\n\n¡Hasta pronto!\nDiego"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0007-1",
+				"stem": "¿Cómo han viajado Diego y Carmen desde Madrid?",
+				"choices": [
+					"En tren.",
+					"En autobús.",
+					"En coche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Hemos viajado en tren desde Madrid.\" They took the bus only to the coast.",
+					"de": "\"Hemos viajado en tren desde Madrid.\" Mit dem Bus sind sie nur an die Küste gefahren."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-2",
+				"stem": "En Oviedo, Diego y Carmen han dormido…",
+				"choices": [
+					"en un pueblo de la costa.",
+					"en un hotel del centro.",
+					"en casa de una amiga."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"En Oviedo hemos dormido en un hotel pequeño en el centro.\" Cudillero is the village on the coast they visited.",
+					"de": "\"En Oviedo hemos dormido en un hotel pequeño en el centro.\" Cudillero ist das Dorf an der Küste, das sie besucht haben."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-3",
+				"stem": "En Cudillero, Diego y Carmen…",
+				"choices": [
+					"se han bañado en el mar.",
+					"han paseado por la playa.",
+					"han dormido en un hotel."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Allí hemos paseado por la playa, pero no nos hemos bañado.\" The water was too cold to swim.",
+					"de": "\"Allí hemos paseado por la playa, pero no nos hemos bañado.\" Das Wasser war zum Baden zu kalt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-4",
+				"stem": "¿Qué tiempo ha hecho en Asturias?",
+				"choices": [
+					"Ha llovido cuatro días.",
+					"Ha llovido dos días.",
+					"Ha hecho calor siempre."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ha llovido dos días.\" The trip was four days long, not four days of rain.",
+					"de": "\"Ha llovido dos días.\" Die Reise dauerte vier Tage, es hat aber nicht vier Tage geregnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi nuevo trabajo en Palma\n\nMe llamo Ioana Popescu, soy de Rumanía y tengo veintiocho años. Desde abril trabajo en la recepción de un hotel en Palma de Mallorca. El hotel está al lado del mar y tiene ochenta habitaciones.\n\nMi horario cambia cada semana. Una semana trabajo de siete a tres y la otra semana de tres a once de la noche. Me gusta más el horario de la mañana, porque después voy a la playa.\n\nEn la recepción hablo mucho: con los clientes hablo en inglés, alemán y español, y con mis compañeros hablo en español o en catalán. Estoy aprendiendo catalán en una escuela los martes.\n\nMis compañeros son muy simpáticos. Mi jefe, Toni, es de Mallorca y siempre me ayuda. Los domingos no trabajo: es mi día libre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0008-1",
+				"stem": "¿Dónde trabaja Ioana?",
+				"choices": [
+					"En una escuela.",
+					"En una tienda.",
+					"En un hotel."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Trabajo en la recepción de un hotel en Palma de Mallorca.\" She goes to a school only to learn Catalan.",
+					"de": "\"Trabajo en la recepción de un hotel en Palma de Mallorca.\" In eine Schule geht sie nur, um Katalanisch zu lernen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-2",
+				"stem": "¿Qué horario le gusta más a Ioana?",
+				"choices": [
+					"De tres a once.",
+					"De siete a tres.",
+					"De once a siete."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Me gusta más el horario de la mañana\", which is the week \"de siete a tres\".",
+					"de": "\"Me gusta más el horario de la mañana\", das ist die Woche \"de siete a tres\"."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-3",
+				"stem": "¿Con quién habla Ioana en catalán?",
+				"choices": [
+					"Con los clientes.",
+					"Con su familia.",
+					"Con sus compañeros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Con mis compañeros hablo en español o en catalán.\" With guests she speaks English, German and Spanish.",
+					"de": "\"Con mis compañeros hablo en español o en catalán.\" Mit den Gästen spricht sie Englisch, Deutsch und Spanisch."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-4",
+				"stem": "¿Qué día no trabaja Ioana?",
+				"choices": [
+					"El domingo.",
+					"El martes.",
+					"El sábado."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Los domingos no trabajo: es mi día libre.\" On Tuesdays she has her Catalan class.",
+					"de": "\"Los domingos no trabajo: es mi día libre.\" Dienstags hat sie ihren Katalanischkurs."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Escuela de Idiomas Tormes (Salamanca) – Noticias de otoño\n\nQueridos estudiantes:\n\nEl nuevo curso empieza el lunes 14 de septiembre. Las clases de nivel A1 son de lunes a jueves, de nueve a doce. Las clases de nivel A2 son por la tarde, de cuatro a siete. Cada grupo tiene ocho estudiantes como máximo.\n\nEste año tenemos dos profesores nuevos: Elena, de Salamanca, y Kenji, de Osaka. Kenji habla japonés, inglés y español, y da clases de conversación los viernes.\n\nLos viernes por la tarde la escuela organiza visitas a museos y paseos por la ciudad. Las visitas son gratis para los estudiantes.\n\nLa cafetería de la escuela abre a las ocho y media. El café cuesta un euro.\n\n¿Necesitas una habitación? Algunas familias de Salamanca tienen habitaciones para estudiantes. Pregunta en la secretaría.\n\n¡Bienvenidos!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0009-1",
+				"stem": "Las clases de nivel A1 son…",
+				"choices": [
+					"por la tarde.",
+					"los viernes.",
+					"por la mañana."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A1 classes are \"de lunes a jueves, de nueve a doce\", in the morning. The A2 classes are in the afternoon.",
+					"de": "Die A1-Kurse sind \"de lunes a jueves, de nueve a doce\", also vormittags. Die A2-Kurse sind nachmittags."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-2",
+				"stem": "¿Cuántos estudiantes tiene un grupo como máximo?",
+				"choices": [
+					"Doce.",
+					"Cuatro.",
+					"Ocho."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Cada grupo tiene ocho estudiantes como máximo.\" Twelve and four are class times.",
+					"de": "\"Cada grupo tiene ocho estudiantes como máximo.\" Zwölf und vier sind Uhrzeiten der Kurse."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-3",
+				"stem": "¿Qué hace Kenji los viernes?",
+				"choices": [
+					"Da clases de japonés.",
+					"Trabaja en la cafetería.",
+					"Da clases de conversación."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Da clases de conversación los viernes.\" He speaks Japanese, but he does not teach it.",
+					"de": "\"Da clases de conversación los viernes.\" Er spricht Japanisch, unterrichtet es aber nicht."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-4",
+				"stem": "Para buscar una habitación, hay que…",
+				"choices": [
+					"preguntar en la secretaría.",
+					"hablar con Elena.",
+					"ir a la cafetería."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"¿Necesitas una habitación? ... Pregunta en la secretaría.\" Elena is one of the new teachers.",
+					"de": "\"¿Necesitas una habitación? ... Pregunta en la secretaría.\" Elena ist eine der neuen Lehrkräfte."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Una vecina especial: Rosario Méndez\n\nRosario Méndez tiene setenta y un años y vive en un pueblo cerca de Cáceres. Detrás de su casa tiene un huerto grande. Allí tiene tomates, patatas, cebollas y también árboles frutales.\n\nTodos los sábados, Rosario va en autobús al mercado de Cáceres con su nieta Paula. Ponen las frutas y las verduras en una mesa y las venden desde las nueve hasta la una. «Mis tomates son los mejores del mercado», dice Rosario.\n\nRosario trabaja en el huerto todas las mañanas, pero por la tarde lee o ve la televisión. Los domingos come con sus tres hijos y sus cinco nietos.\n\nEste año Rosario va a ir al colegio del pueblo una vez a la semana: quiere enseñar a los niños a plantar verduras en casa."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0010-1",
+				"stem": "¿Dónde vive Rosario?",
+				"choices": [
+					"En el centro de Cáceres.",
+					"En la casa de su nieta.",
+					"En un pueblo cerca de Cáceres."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Vive en un pueblo cerca de Cáceres.\" She only goes into Cáceres for the market.",
+					"de": "\"Vive en un pueblo cerca de Cáceres.\" Nach Cáceres fährt sie nur zum Markt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-2",
+				"stem": "¿Cómo va Rosario al mercado?",
+				"choices": [
+					"En coche.",
+					"En autobús.",
+					"A pie."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Rosario va en autobús al mercado de Cáceres.\"",
+					"de": "\"Rosario va en autobús al mercado de Cáceres.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-3",
+				"stem": "¿Qué hace Rosario por la tarde?",
+				"choices": [
+					"Lee o ve la televisión.",
+					"Trabaja en el huerto.",
+					"Vende en el mercado."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Por la tarde lee o ve la televisión.\" She works in the garden in the mornings.",
+					"de": "\"Por la tarde lee o ve la televisión.\" Im Garten arbeitet sie vormittags."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-4",
+				"stem": "Este año Rosario va a…",
+				"choices": [
+					"enseñar a los niños del colegio.",
+					"vivir con sus tres hijos.",
+					"abrir una tienda de fruta."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Va a ir al colegio del pueblo ... quiere enseñar a los niños\". She only eats with her children on Sundays.",
+					"de": "\"Va a ir al colegio del pueblo ... quiere enseñar a los niños\". Mit ihren Kindern isst sie nur sonntags."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Polideportivo Municipal La Flota – Murcia\nInformación de verano\n\nDel 1 al 31 de julio, el gimnasio del polideportivo está cerrado porque vamos a cambiar las máquinas. La piscina y las pistas de tenis sí están abiertas.\n\nEn verano el horario es diferente: abrimos de siete de la mañana a tres de la tarde y de seis a diez de la noche. A mediodía hace mucho calor y el centro está cerrado.\n\nEn agosto hay clases de yoga en el parque, delante del polideportivo, los lunes y los miércoles a las ocho de la mañana. Son gratis, pero hay que llevar una toalla.\n\nPara jugar al tenis hay que reservar la pista por teléfono o en nuestra página web. Una hora cuesta cinco euros.\n\nGracias por su paciencia y ¡feliz verano!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0011-1",
+				"stem": "¿Qué está cerrado en julio?",
+				"choices": [
+					"La piscina.",
+					"El gimnasio.",
+					"Las pistas de tenis."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Del 1 al 31 de julio, el gimnasio ... está cerrado.\" The pool and tennis courts stay open.",
+					"de": "\"Del 1 al 31 de julio, el gimnasio ... está cerrado.\" Schwimmbad und Tennisplätze bleiben offen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-2",
+				"stem": "En verano, a las cuatro de la tarde, el centro…",
+				"choices": [
+					"está abierto.",
+					"abre solo la piscina.",
+					"está cerrado."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It opens \"de siete de la mañana a tres de la tarde y de seis a diez\", so at four it is closed.",
+					"de": "Es ist \"de siete de la mañana a tres de la tarde y de seis a diez\" geöffnet, um vier also geschlossen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-3",
+				"stem": "¿Dónde son las clases de yoga?",
+				"choices": [
+					"En el gimnasio.",
+					"En la piscina.",
+					"En el parque."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Hay clases de yoga en el parque, delante del polideportivo.\"",
+					"de": "\"Hay clases de yoga en el parque, delante del polideportivo.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-4",
+				"stem": "Una hora de tenis cuesta…",
+				"choices": [
+					"cinco euros.",
+					"ocho euros.",
+					"diez euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Una hora cuesta cinco euros.\" Eight is the time of the yoga class, ten the closing time.",
+					"de": "\"Una hora cuesta cinco euros.\" Acht ist die Uhrzeit des Yogakurses, zehn die Schließzeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Noticias de Dulces Mar (Barcelona) – Junio\n\n¡Una compañera nueva!\n\nEste mes damos la bienvenida a Chen Mei. Chen tiene treinta y cinco años y es de Cantón, pero vive en Barcelona desde hace seis años. Trabaja en el departamento de ventas, en la segunda planta, al lado de la sala de reuniones.\n\nChen habla chino, inglés y español, y ahora aprende catalán. Va a trabajar con nuestros clientes de China y de Japón.\n\nEn su tiempo libre, Chen hace fotos y corre por el parque de la Ciutadella. Además, los domingos juega al bádminton con su marido.\n\nEl viernes 5 de junio, a la una, hay una comida en la cafetería de la empresa para conocer a Chen. Todos estáis invitados.\n\nRecordad también: el miércoles 24 de junio es fiesta en Barcelona y la empresa está cerrada."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0012-1",
+				"stem": "Chen vive en Barcelona…",
+				"choices": [
+					"desde hace seis años.",
+					"desde hace treinta y cinco años.",
+					"desde el mes de junio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vive en Barcelona desde hace seis años.\" Thirty-five is her age.",
+					"de": "\"Vive en Barcelona desde hace seis años.\" Fünfunddreißig ist ihr Alter."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-2",
+				"stem": "¿Qué idioma aprende Chen ahora?",
+				"choices": [
+					"Inglés.",
+					"Japonés.",
+					"Catalán."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Habla chino, inglés y español, y ahora aprende catalán.\" Japan is where some clients are from.",
+					"de": "\"Habla chino, inglés y español, y ahora aprende catalán.\" Aus Japan kommen nur einige Kunden."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-3",
+				"stem": "¿Con quién juega Chen al bádminton?",
+				"choices": [
+					"Con su marido.",
+					"Con sus compañeros.",
+					"Con sus clientes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Los domingos juega al bádminton con su marido.\"",
+					"de": "\"Los domingos juega al bádminton con su marido.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-4",
+				"stem": "¿Cuándo es la comida para conocer a Chen?",
+				"choices": [
+					"El miércoles 24.",
+					"El domingo a la una.",
+					"El viernes a la una."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"El viernes 5 de junio, a la una, hay una comida.\" On Wednesday the 24th the company is closed.",
+					"de": "\"El viernes 5 de junio, a la una, hay una comida.\" Am Mittwoch, dem 24., ist die Firma geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asociación de Vecinos de San Blas (Alicante)\n\nQueridos vecinos:\n\nEl sábado 17 de octubre por la mañana organizamos un día de limpieza en el parque del barrio. Empezamos a las diez delante de la fuente. Nosotros tenemos bolsas y guantes para todos. Vosotros solo tenéis que traer agua y muchas ganas de trabajar.\n\nA las dos comemos juntos en el parque. La asociación paga la paella, y cada familia puede traer un postre o fruta.\n\nPor la tarde, a partir de las cinco, hay juegos para los niños y un pequeño concierto de la escuela de música del barrio.\n\nSi llueve, la comida y los juegos son en el centro social, en la calle Pintor Sorolla, 8.\n\nPara participar, escribid un mensaje a Raquel (612 450 993) antes del jueves 15.\n\n¡Os esperamos!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0013-1",
+				"stem": "¿Dónde empieza el día de limpieza?",
+				"choices": [
+					"En el centro social.",
+					"En la escuela de música.",
+					"Delante de la fuente."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Empezamos a las diez delante de la fuente.\" The community centre is only for rainy weather.",
+					"de": "\"Empezamos a las diez delante de la fuente.\" Ins Gemeinschaftszentrum geht man nur bei Regen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-2",
+				"stem": "¿Qué tienen que traer los vecinos?",
+				"choices": [
+					"Bolsas.",
+					"Agua.",
+					"Guantes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Vosotros solo tenéis que traer agua.\" The association has bags and gloves for everybody.",
+					"de": "\"Vosotros solo tenéis que traer agua.\" Tüten und Handschuhe hat der Verein für alle."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-3",
+				"stem": "¿Quién paga la paella?",
+				"choices": [
+					"Cada familia.",
+					"Raquel.",
+					"La asociación."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La asociación paga la paella.\" Each family can bring a dessert or fruit.",
+					"de": "\"La asociación paga la paella.\" Jede Familie kann einen Nachtisch oder Obst mitbringen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-4",
+				"stem": "Si llueve, la comida es…",
+				"choices": [
+					"en el parque.",
+					"en el centro social.",
+					"en la escuela de música."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Si llueve, la comida y los juegos son en el centro social.\" The park is the place if the weather is good.",
+					"de": "\"Si llueve, la comida y los juegos son en el centro social.\" Bei gutem Wetter ist alles im Park."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un sábado en Toledo\n\nHoy ha sido un día perfecto. Mi marido Álvaro, nuestros hijos Nerea y Unai y yo hemos ido de Madrid a Toledo en tren. El tren sale de la estación de Atocha a las diez, y solo tarda media hora.\n\nPor la mañana hemos visitado el centro. Las calles son pequeñas y suben mucho, así que los niños se han cansado un poco. Hemos tomado un chocolate en una cafetería de la plaza de Zocodover.\n\nPara comer hemos ido a un restaurante pequeño. Álvaro ha pedido carne y yo he pedido pescado. Los niños, claro, han comido patatas fritas.\n\nPor la tarde hemos subido al tren turístico, un tren pequeño que pasa por toda la ciudad en cuarenta minutos. Desde allí se ve muy bien el río Tajo. A Unai le ha encantado.\n\nHemos llegado a casa a las ocho, cansados pero contentos.\n\nAmaia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0014-1",
+				"stem": "¿Cuánto tarda el tren de Madrid a Toledo?",
+				"choices": [
+					"Cuarenta minutos.",
+					"Media hora.",
+					"Una hora."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"El tren ... solo tarda media hora.\" Forty minutes is the tourist train around the city.",
+					"de": "\"El tren ... solo tarda media hora.\" Vierzig Minuten dauert die Fahrt mit der Touristenbahn durch die Stadt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-2",
+				"stem": "¿Dónde ha tomado la familia un chocolate?",
+				"choices": [
+					"En un restaurante pequeño.",
+					"En el tren turístico.",
+					"En una cafetería de la plaza."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Hemos tomado un chocolate en una cafetería de la plaza de Zocodover.\" The small restaurant is where they had lunch.",
+					"de": "\"Hemos tomado un chocolate en una cafetería de la plaza de Zocodover.\" Im kleinen Restaurant haben sie zu Mittag gegessen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-3",
+				"stem": "¿Qué ha comido Amaia?",
+				"choices": [
+					"Pescado.",
+					"Carne.",
+					"Patatas fritas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Yo he pedido pescado.\" Álvaro ordered meat, and the children had chips.",
+					"de": "\"Yo he pedido pescado.\" Álvaro hat Fleisch bestellt, die Kinder haben Pommes gegessen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-4",
+				"stem": "¿A qué hora ha llegado la familia a casa?",
+				"choices": [
+					"A las siete.",
+					"A las ocho.",
+					"A las diez."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Hemos llegado a casa a las ocho.\" Ten o'clock is when the train left Atocha in the morning.",
+					"de": "„Hemos llegado a casa a las ocho.“ Um zehn Uhr ist der Zug morgens in Atocha abgefahren."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Escuela Infantil Txantrea – Pamplona\nInformación para las familias: julio y agosto\n\nQueridas familias:\n\nEn julio la escuela infantil abre de ocho de la mañana a tres de la tarde, una hora menos que durante el curso. En agosto la escuela está cerrada.\n\nEn verano los niños juegan mucho en el patio. Por eso, cada niño tiene que traer una gorra, crema para el sol y ropa para cambiarse. Por favor, escribid el nombre del niño en todas sus cosas.\n\nLa comida es a las doce. El menú de julio está en la puerta de la clase y en la página web.\n\nEl viernes 24 de julio, a las once, hacemos una fiesta del agua en el patio. Los padres y las madres pueden venir a verla.\n\nEn septiembre hay dos profesoras nuevas, Itziar y Sonia. Vais a conocerlas en una reunión el martes 1 de septiembre, a las seis.\n\nUn abrazo,\nEl equipo de la escuela"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0015-1",
+				"stem": "En julio, la escuela infantil cierra…",
+				"choices": [
+					"a las cuatro.",
+					"a las tres.",
+					"a las doce."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is open \"de ocho de la mañana a tres de la tarde\". During the school year it closes one hour later, at four.",
+					"de": "Sie ist \"de ocho de la mañana a tres de la tarde\" geöffnet. Während des Schuljahres schließt sie eine Stunde später, um vier."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-2",
+				"stem": "¿Qué tiene que traer cada niño?",
+				"choices": [
+					"Comida para las doce.",
+					"Una gorra y crema para el sol.",
+					"El menú del mes de julio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Cada niño tiene que traer una gorra, crema para el sol y ropa para cambiarse.\" Lunch is at twelve at the school.",
+					"de": "\"Cada niño tiene que traer una gorra, crema para el sol y ropa para cambiarse.\" Das Mittagessen gibt es um zwölf in der Kita."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-3",
+				"stem": "¿Dónde está el menú de julio?",
+				"choices": [
+					"En la puerta de la clase.",
+					"En el patio.",
+					"En la oficina."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"El menú de julio está en la puerta de la clase y en la página web.\"",
+					"de": "\"El menú de julio está en la puerta de la clase y en la página web.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-4",
+				"stem": "La reunión con las profesoras nuevas es…",
+				"choices": [
+					"el 1 de septiembre.",
+					"el 24 de julio.",
+					"en el mes de agosto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vais a conocerlas en una reunión el martes 1 de septiembre.\" On 24 July there is the water party.",
+					"de": "\"Vais a conocerlas en una reunión el martes 1 de septiembre.\" Am 24. Juli ist das Wasserfest."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gente de Logroño: Valeria Quispe, conductora de autobús\n\nValeria Quispe es de Cuzco, en Perú, y tiene treinta y nueve años. Vive en Logroño desde 2015 y desde hace cinco años es conductora de autobús en la ciudad. Conduce la línea 3, que va del hospital a la estación de tren.\n\nValeria empieza a trabajar a las seis y media de la mañana y termina a las dos y media. «Muchas personas toman mi autobús todos los días. Me saludan y me cuentan cosas», dice.\n\nDos tardes a la semana, Valeria canta en un grupo de música del barrio. El grupo tiene veinticinco personas y practica los lunes y los jueves. En diciembre va a dar un concierto en la plaza del Mercado.\n\nValeria vive con su hija, Inés, que tiene doce años y estudia música. Los fines de semana, madre e hija salen en bicicleta por el río Ebro."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0016-1",
+				"stem": "La línea 3 va…",
+				"choices": [
+					"de la estación al río.",
+					"del hospital a la estación.",
+					"del barrio a la plaza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La línea 3, que va del hospital a la estación de tren.\"",
+					"de": "\"La línea 3, que va del hospital a la estación de tren.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-2",
+				"stem": "¿A qué hora termina Valeria de trabajar?",
+				"choices": [
+					"A las dos y media.",
+					"A las seis y media.",
+					"A las tres y media."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Termina a las dos y media.\" Half past six is when she starts.",
+					"de": "\"Termina a las dos y media.\" Um halb sieben fängt sie an."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-3",
+				"stem": "El grupo de música practica…",
+				"choices": [
+					"los lunes y los jueves.",
+					"los fines de semana.",
+					"todas las mañanas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Practica los lunes y los jueves.\" At weekends Valeria goes cycling with her daughter.",
+					"de": "\"Practica los lunes y los jueves.\" Am Wochenende fährt Valeria mit ihrer Tochter Rad."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-4",
+				"stem": "¿Qué hacen Valeria e Inés los fines de semana?",
+				"choices": [
+					"Cantan en un grupo.",
+					"Estudian música.",
+					"Salen en bicicleta."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Los fines de semana, madre e hija salen en bicicleta.\" Only Inés studies music.",
+					"de": "\"Los fines de semana, madre e hija salen en bicicleta.\" Nur Inés lernt Musik."
+				}
+			}
+		]
+	}
+]

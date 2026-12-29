@@ -221,7 +221,8 @@ func TestHyphenParts(t *testing.T) {
 
 // enWords is a small English dictionary: contractions en-words has whole
 // (don't, o'clock), the clitics it writes with their apostrophe ('s, 'll),
-// and plain words.
+// and plain words, among them the full words of the clitics it lacks (not,
+// are, would, had).
 const enWords = `{"entries": [
  {"written": "don't", "kind": "word", "glosses": ["do not"]},
  {"written": "o'clock", "kind": "word", "glosses": ["of the clock"]},
@@ -244,12 +245,18 @@ const enWords = `{"entries": [
  {"written": "n", "kind": "word", "glosses": ["the letter n"]},
  {"written": "cause", "kind": "word", "glosses": ["a reason"]},
  {"written": "o", "kind": "word", "glosses": ["oh"]},
- {"written": "ma", "kind": "word", "glosses": ["mother"]}
+ {"written": "ma", "kind": "word", "glosses": ["mother"]},
+ {"written": "not", "kind": "word", "glosses": ["negation"]},
+ {"written": "are", "kind": "word", "glosses": ["present of be"]},
+ {"written": "would", "kind": "word", "glosses": ["past of will"]},
+ {"written": "had", "kind": "word", "glosses": ["past of have"]},
+ {"written": "i", "kind": "word", "glosses": ["me"]}
 ]}`
 
 // TestContractionParts: English cuts a contraction before its apostrophe, the
-// apostrophe kept with the clitic (it + 's, we + 'll), n't before its n (did,
-// and no part for n't, which en-words lacks); a contraction en-words has whole
+// apostrophe kept with the clitic (it + 's, we + 'll), n't before its n (did +
+// n't); a clitic en-words lacks reads as its full word (n't as not, 're as
+// are, 'd as would and had); a contraction en-words has whole
 // stays one (don't, never don + t), and a closing apostrophe is dropped
 // (students'); n't comes off a verb only (no ai of ain't), an apostrophe
 // before no clitic cuts nothing (O'Brien, ma'am, rock'n'roll), and a hyphen
@@ -274,7 +281,8 @@ func TestContractionParts(t *testing.T) {
 		{"o'clock", []part{{0, 7, "o'clock"}}},
 		{"it's", []part{{0, 2, "it"}, {2, 4, "'s"}}},
 		{"We’ll", []part{{0, 2, "we"}, {2, 5, "'ll"}}},
-		{"didn't", []part{{0, 3, "did"}}},
+		{"didn't", []part{{0, 3, "did"}, {3, 6, "not"}}},
+		{"didn’t", []part{{0, 3, "did"}, {3, 6, "not"}}},
 		{"students'", []part{{0, 8, "students"}}},
 		// n't comes off a verb only: ain't is no ai + n't
 		{"ain't", nil},
@@ -284,9 +292,9 @@ func TestContractionParts(t *testing.T) {
 		{"ma'am", nil},
 		// English cuts at no hyphen
 		{"well-known", nil},
-		// a clitic en-words lacks gives no part ('re is never re, 'd never the letter d)
-		{"you're", []part{{0, 3, "you"}}},
-		{"I'd", nil},
+		// a clitic en-words lacks reads as its full word ('re is never re, 'd never the letter d)
+		{"you're", []part{{0, 3, "you"}, {3, 6, "are"}}},
+		{"I'd", []part{{0, 1, "i"}, {1, 3, "would"}}},
 	} {
 		runes := []rune(c.text)
 		start, end := lookup.WordSpan("en", runes, 0)
@@ -304,6 +312,13 @@ func TestContractionParts(t *testing.T) {
 	}
 	if rs := run(t, s, "en", "I think it's late.", 10); len(rs) == 0 || rs[0].Term != "'s" || rs[0].Start != 10 || rs[0].End != 12 {
 		t.Errorf("at the apostrophe of it's = %+v", rs)
+	}
+	// A lookup at the n't of didn't answers not, matched as written.
+	if rs := run(t, s, "en", "They didn't come.", 9); len(rs) == 0 || rs[0].Term != "not" || rs[0].Matched != "n't" || rs[0].Start != 8 || rs[0].End != 11 {
+		t.Errorf("at the n't of didn't = %+v", rs)
+	}
+	if rs := run(t, s, "en", "I'd go.", 1); len(rs) != 2 || rs[0].Term != "would" || rs[1].Term != "had" {
+		t.Errorf("at the 'd of I'd = %+v", rs)
 	}
 	if rs := run(t, s, "en", "I think it's late.", 8); len(rs) == 0 || rs[0].Term != "it" {
 		t.Errorf("it of it's = %+v", rs)

@@ -107,3 +107,11 @@ Both teachers listed topics that would be new notes or units, not fixes. My reco
   **couple anniversaries and gift vouchers**, **national health insurance and local clinics**, **hangeul and hanja**,
   **beauty and appearance**: lower priority; a line each where a unit already touches the theme, with figures checked
   at the time of writing.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 7 fixes applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ko/course-ko-culture.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/course-ko-culture.md). Still not reviewed by a person.

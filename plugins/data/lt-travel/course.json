@@ -687,7 +687,6 @@
         "Ar",
         "šis",
         "autobusas",
-        "važiuoja",
         "į",
         "centrą?"
        ],
@@ -758,9 +757,9 @@
      ],
      "text": {
       "title": "Kaip nueiti iki Rotušės aikštės?",
-      "body": "Tomas: Atsiprašau, gal galite padėti? Kaip nueiti iki Rotušės aikštės?\nMoteris: Rotušės aikštės? Netoli, apie penkiolika minučių pėsčiomis.\nTomas: Puiku. Kur man eiti?\nMoteris: Eikite tiesiai šia gatve iki šviesoforo. Prie šviesoforo pasukite į kairę.\nTomas: Į kairę, gerai.\nMoteris: Tada eikite į kalną. Pamatysite Aušros vartus.\nTomas: O paskui?\nMoteris: Paskui eikite tiesiai pro vartus Aušros Vartų gatve. Ji tampa Didžiąja gatve. Toliau bus Rotušės aikštė.\nTomas: Atsiprašau, nesupratau. Gal galite kalbėti lėčiau?\nMoteris: Žinoma. Prie šviesoforo į kairę, paskui visą laiką tiesiai.\nTomas: Dabar supratau. Ar reikia autobuso?\nMoteris: Ne, nereikia. Senamiestyje viskas arti.\nTomas: Labai ačiū!\nMoteris: Nėra už ką. Geros dienos!",
+      "body": "Tomas: Atsiprašau, gal galite padėti? Kaip nueiti iki Rotušės aikštės?\nMoteris: Rotušės aikštės? Netoli, apie penkiolika minučių pėsčiomis.\nTomas: Puiku. Kur man eiti?\nMoteris: Eikite tiesiai šia gatve iki šviesoforo. Prie šviesoforo pasukite į kairę.\nTomas: Į kairę, gerai.\nMoteris: Tada eikite į kalną. Pamatysite Aušros vartus.\nTomas: O paskui?\nMoteris: Paskui eikite tiesiai pro vartus Aušros Vartų gatve. Ji tampa Didžiąja gatve. Toliau bus Rotušės aikštė.\nTomas: Atsiprašau, nesupratau. Gal galite kalbėti lėčiau?\nMoteris: Žinoma. Prie šviesoforo į kairę, paskui visą laiką tiesiai.\nTomas: Dabar supratau. Ar reikia važiuoti autobusu?\nMoteris: Ne, nereikia. Senamiestyje viskas arti.\nTomas: Labai ačiū!\nMoteris: Nėra už ką. Geros dienos!",
       "translation": {
-       "en": "Tomas: Excuse me, could you help me? How do I get to Town Hall Square?\nWoman: Town Hall Square? It's not far, about fifteen minutes on foot.\nTomas: Great. Which way do I go?\nWoman: Go straight along this street to the traffic lights. At the lights turn left.\nTomas: Left, OK.\nWoman: Then go uphill. You'll see the Gate of Dawn.\nTomas: And then?\nWoman: Then go straight through the gate along Aušros Vartų Street. It becomes Didžioji Street. Further on is Town Hall Square.\nTomas: Sorry, I didn't understand. Could you speak more slowly?\nWoman: Of course. Left at the lights, then straight on all the way.\nTomas: Now I understand. Do I need a bus?\nWoman: No, you don't. Everything is close in the old town.\nTomas: Thank you very much!\nWoman: You're welcome. Have a nice day!"
+       "en": "Tomas: Excuse me, could you help me? How do I get to Town Hall Square?\nWoman: Town Hall Square? It's not far, about fifteen minutes on foot.\nTomas: Great. Which way do I go?\nWoman: Go straight along this street to the traffic lights. At the lights turn left.\nTomas: Left, OK.\nWoman: Then go uphill. You'll see the Gate of Dawn.\nTomas: And then?\nWoman: Then go straight through the gate along Aušros Vartų Street. It becomes Didžioji Street. Further on is Town Hall Square.\nTomas: Sorry, I didn't understand. Could you speak more slowly?\nWoman: Of course. Left at the lights, then straight on all the way.\nTomas: Now I understand. Do I need to take a bus?\nWoman: No, you don't. Everything is close in the old town.\nTomas: Thank you very much!\nWoman: You're welcome. Have a nice day!"
       }
      },
      "notes": [
@@ -800,7 +799,7 @@
         },
         {
          "body": {
-          "en": "Local tip: on maps and signs gatvė is shortened to g., prospektas to pr. and aikštė to a.: Gedimino pr. 9 is number 9 on Gediminas Avenue. The street name comes first and is in the genitive (Pilies gatvė, Castle Street). The old towns of Vilnius and Kaunas are compact: you walk almost everywhere, and a žemėlapis (map) on your phone does the rest."
+          "en": "Local tip: on maps and signs gatvė is shortened to g., prospektas to pr. and aikštė to a.: Gedimino pr. 9 is number 9 on Gediminas Avenue. The street name comes first and is usually in the genitive (Pilies gatvė, Castle Street); some are adjectives (Didžioji gatvė, Main Street). The old towns of Vilnius and Kaunas are compact: you walk almost everywhere, and a žemėlapis (map) on your phone does the rest."
          },
          "examples": [
           {
@@ -1725,7 +1724,7 @@
        "pages": [
         {
          "body": {
-          "en": "Lithuania pays in euros (euras) and cents (centas). Kiek kainuoja? asks how much something costs. Price tags use a comma: 3,50 € is trys eurai penkiasdešimt centų.\n\nThe noun after a number changes: 1 euras, 2 to 9 eurai, 10 to 20 eurų, then again 21 euras, 22 eurai, 30 eurų. The same goes for centai: vienas centas, penki centai, dešimt centų. After kainuoja the price is in the accusative: kainuoja vieną eurą, du eurus, penkis eurus; from 10 on it is eurų anyway: kainuoja dvylika eurų. Kiek turiu sumokėti? asks what you owe in total."
+          "en": "Lithuania pays in euros (euras) and cents (centas). Kiek kainuoja? asks how much something costs. Price tags use a comma: 3,50 € is trys eurai penkiasdešimt centų.\n\nThe noun after a number changes: 1 euras, 2 to 9 eurai, 10 to 20 eurų, then again 21 euras, 22 eurai, 30 eurų. The same goes for centai: vienas centas, penki centai, dešimt centų. After kainuoja the price is in the accusative: kainuoja vieną eurą, du eurus, penkis eurus; where the number takes eurų (10 to 20, 30, 40…) it stays eurų: kainuoja dvylika eurų, but kainuoja dvidešimt du eurus. Kiek turiu sumokėti? asks what you owe in total."
          },
          "examples": [
           {
@@ -2264,13 +2263,12 @@
       {
        "tiles": [
         "Ar",
-        "čia",
         "galima",
         "fotografuoti?"
        ],
        "reading": "",
        "translation": {
-        "en": "May I take photos here?"
+        "en": "May I take photos?"
        }
       },
       {
@@ -2287,26 +2285,24 @@
       {
        "tiles": [
         "Ar",
-        "yra",
         "ekskursija",
         "anglų",
         "kalba?"
        ],
        "reading": "",
        "translation": {
-        "en": "Is there a tour in English?"
+        "en": "Is the tour in English?"
        }
       },
       {
        "tiles": [
-        "Ar",
-        "galite",
-        "mus",
-        "nufotografuoti?"
+        "Nufotografuokite",
+        "mus,",
+        "prašom."
        ],
        "reading": "",
        "translation": {
-        "en": "Could you take a photo of us?"
+        "en": "Please take a photo of us."
        }
       },
       {
@@ -2378,7 +2374,7 @@
        "pages": [
         {
          "body": {
-          "en": "Lithuanians can seem reserved with strangers, but they warm up quickly when you try a few words of Lithuanian. Use Jūs with people you don't know and with older people; the switch to tu is offered by the other person, usually the older one.\n\nIš kur Jūs esate? asks where you are from: Aš iš Airijos, iš Vokietijos, iš Anglijos. Kuo Jūs vardu? asks your name; Malonu susipažinti is nice to meet you."
+          "en": "Lithuanians can seem reserved with strangers, but they warm up quickly when you try a few words of Lithuanian. Use Jūs with people you don't know and with older people; the switch to tu is offered by the older person or the one in the higher position, so as a visitor wait for it.\n\nIš kur Jūs esate? asks where you are from: Aš iš Airijos, iš Vokietijos, iš Anglijos. Kuo Jūs vardu? asks your name; Malonu susipažinti is nice to meet you."
          },
          "examples": [
           {
@@ -2455,11 +2451,11 @@
           "en": "Who usually offers to switch from Jūs to tu?"
          },
          "answer": {
-          "en": "The other person, often the older one"
+          "en": "The older person, or the one in the higher position"
          },
          "wrong": [
           {
-           "en": "You, as the visitor"
+           "en": "The younger person"
           },
           {
            "en": "Nobody, ever"
@@ -2579,7 +2575,6 @@
        "tiles": [
         "Iš",
         "kur",
-        "Jūs",
         "esate?"
        ],
        "reading": "",
@@ -2612,7 +2607,6 @@
       },
       {
        "tiles": [
-        "Ar",
         "Jums",
         "patinka",
         "Lietuva?"
@@ -2942,16 +2936,14 @@
       },
       {
        "tiles": [
-        "Ar",
+        "Ką",
         "turite",
-        "ką",
-        "nors",
         "nuo",
         "kosulio?"
        ],
        "reading": "",
        "translation": {
-        "en": "Do you have something for a cough?"
+        "en": "What do you have for a cough?"
        }
       },
       {
@@ -3577,13 +3569,12 @@
        "tiles": [
         "Ar",
         "galiu",
-        "čia",
         "pasikrauti",
         "telefoną?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I charge my phone here?"
+        "en": "Can I charge my phone?"
        }
       },
       {

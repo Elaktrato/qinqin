@@ -340,7 +340,7 @@
     ],
     "body": [
      "Fast jeder Stamm auf 르 verhält sich so vor Endungen mit -아/어: 저는 그 사람을 몰라요 (ich kenne diese Person nicht), 노래를 불렀어요 (ich habe ein Lied gesungen), 지하철이 빨라요 (die U-Bahn ist schnell), 한국과 일본은 문화가 달라요. Der Vokal folgt der üblichen Regel: 몰라 (davor ㅗ), aber 불러 (davor ㅜ).",
-     "Vor Endungen, die nicht mit -아/어 beginnen, ändert sich nichts: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Drei Verben, 따르다 (folgen, eingießen), 치르다 (bezahlen, abhalten) und 들르다 (vorbeischauen), gehören dagegen zur 으-Gruppe: 따라요, 치러요, 들러요."
+     "Vor Endungen, die nicht mit -아/어 beginnen, ändert sich nichts: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Einige Verben, etwa 따르다 (folgen, eingießen), 치르다 (bezahlen, abhalten) und 들르다 (vorbeischauen), gehören dagegen zur 으-Gruppe: 따라요, 치러요, 들러요."
     ],
     "examples": [
      {
@@ -799,7 +799,7 @@
       "id": "l3-eun-2",
       "text": "작은 방이 좋아요.",
       "reading": "자근 방이 조아요.",
-      "translation": "Ich mag ein kleines Zimmer.",
+      "translation": "Ein kleines Zimmer gefällt mir.",
       "focus": "작은",
       "distractors": [
        "작는",
@@ -837,7 +837,7 @@
       "focus": "만든",
       "distractors": [
        "만들은",
-       "만드는"
+       "만들는"
       ],
       "noOrder": true,
       "contrast": true,
@@ -925,7 +925,7 @@
       "id": "l3-eul-3",
       "text": "먹을 음식을 샀어요.",
       "reading": "머글 음시글 사써요.",
-      "translation": "Ich habe Essen gekauft, das wir essen werden.",
+      "translation": "Ich habe etwas zu essen gekauft.",
       "focus": "먹을",
       "distractors": [
        "먹기",
@@ -1054,7 +1054,7 @@
       "translation": "Als ich nach Hause kam, regnete es.",
       "focus": "도착했을",
       "distractors": [
-       "도착할",
+       "도착하는",
        "도착한"
       ],
       "noOrder": true,
@@ -1359,7 +1359,7 @@
       "translation": "Was machst du?",
       "focus": "해",
       "distractors": [
-       "해요",
+       "하요",
        "합니다"
       ],
       "noOrder": true,
@@ -1376,7 +1376,7 @@
       "translation": "Hast du gegessen?",
       "focus": "먹었어",
       "distractors": [
-       "먹었어요",
+       "먹았어",
        "먹었다요"
       ],
       "noOrder": true,

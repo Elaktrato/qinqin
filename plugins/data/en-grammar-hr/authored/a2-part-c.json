@@ -233,7 +233,7 @@
 							"which"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -364,7 +364,7 @@
 							"using"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -462,7 +462,7 @@
 				"body": [
 					"Phrasal verb sastoji se od glagola i male čestice kao up, down, on, off, out ili for. Zajedno često imaju značenje koje ne možeš pogoditi iz pojedinih riječi: give up (odustati, prestati s nečim), find out (saznati), look after (brinuti se o nekome, čuvati), pick up (pokupiti, doći po nekoga). Phrasal verbs su u britanskom svakodnevnom engleskom posvuda, mnogo češći od formalnijih glagola od jedne riječi: kaže se He gave up smoking (Prestao je pušiti) i Can you find out when the train leaves? (Možeš li saznati kad polazi vlak?). Uči ih kao riječi, uvijek s primjerom rečenice. Česticu ne smiješ zamijeniti: give up i give in (popustiti) znače različito. Hrvatski slično značenje često izražava prefiksom: get up (ustati), turn on (upaliti), put on (obući), take off (skinuti), wake up (probuditi se).",
 					"Mnogi phrasal verbs s objektom su razdvojivi: imenica može stajati ispred ili iza čestice. Turn the light on i turn on the light (Upali svjetlo) oba su točna, isto kao Take your shoes off i Take off your shoes (Izuj cipele). Ali ako je objekt zamjenica kao it, them, him ili you, mora stajati između glagola i čestice: Turn it on, a ne turn on it; Put it on (Obuci ga), a ne put on it; I'll pick you up (Doći ću po tebe), a ne I'll pick up you. To je najčešća pogreška s phrasal verbs. Pazi i da it ne izostaviš: hrvatski kaže samo Upali!, a engleski Turn it on.",
-					"Neki se phrasal verbs ne mogu razdvojiti; objekt uvijek stoji iza čestice, čak i kad je zamjenica. Među njima su look after (brinuti se o, čuvati) i look for (tražiti): My grandmother looks after the children (Baka čuva djecu), I'm looking for my glasses (Tražim naočale), Can you help me look for them? (Možeš li mi pomoći da ih potražim?) Ovdje je čestica zapravo prijedlog. Je li glagol razdvojiv, reći će ti rječnik; većina s for, after i into nije. Neki phrasal verbs nemaju objekt: get up (ustati), wake up (probuditi se), go out (izaći)."
+					"Neki se phrasal verbs ne mogu razdvojiti; objekt uvijek stoji iza čestice, čak i kad je zamjenica. Među njima su look after (brinuti se o, čuvati) i look for (tražiti): My grandmother looks after the children (Baka čuva djecu), I'm looking for my glasses (Tražim naočale), Can you help me look for them? (Možeš li mi pomoći da ih potražim?) Ovdje je čestica zapravo prijedlog. Je li glagol razdvojiv, reći će ti rječnik; većina s for, after i into nije. Neki phrasal verbs obično stoje bez objekta: get up (ustati), wake up (probuditi se), go out (izaći)."
 				],
 				"examples": [
 					{
@@ -691,7 +691,7 @@
 						"distractors": [
 							"to",
 							"on",
-							"into"
+							"onto"
 						],
 						"contrast": false,
 						"noOrder": false,
@@ -1105,7 +1105,7 @@
 				],
 				"body": [
 					"Few i little znače malu količinu. Few stoji s brojivim imenicama u množini, little s nebrojivim imenicama: a few questions (nekoliko pitanja), a few minutes (nekoliko minuta), ali a little milk (malo mlijeka), a little time (malo vremena). To je ista razlika kao kod many i much. Hrvatski ovdje pomaže: gdje bi rekao nekoliko ili par, obično je a few; gdje bi rekao malo uz nešto što se ne broji, a little.",
-					"Mali član a mijenja značenje. A few i a little su pozitivni: nečega ima, i to je dovoljno. Don't worry, we've still got a few minutes (Ne brini, imamo još nekoliko minuta). Few i little bez a su negativni: gotovo ništa, nedovoljno, kao hrvatsko malo u smislu premalo. Very few people came to the party (Na zabavu je došlo vrlo malo ljudi), We've got very little time, so let's hurry (Imamo vrlo malo vremena, pa požurimo). Budući da hrvatski nema članove, lako je a izostaviti, ali ovdje a mijenja smisao rečenice. Few i little sami zvuče pomalo formalno; u razgovoru obično stoje s very ili se kaže not many i not much.",
+					"Mali član a mijenja značenje. A few i a little su pozitivni: nečega ima, ne mnogo, ali ipak ima. Don't worry, we've still got a few minutes (Ne brini, imamo još nekoliko minuta). Few i little bez a su negativni: gotovo ništa, nedovoljno, kao hrvatsko malo u smislu premalo. Very few people came to the party (Na zabavu je došlo vrlo malo ljudi), We've got very little time, so let's hurry (Imamo vrlo malo vremena, pa požurimo). Budući da hrvatski nema članove, lako je a izostaviti, ali ovdje a mijenja smisao rečenice. Few i little sami zvuče pomalo formalno; u razgovoru obično stoje s very ili se kaže not many i not much.",
 					"U govoru Britanci umjesto a little vrlo često kažu a bit of: I speak a bit of Spanish (Govorim pomalo španjolski), Can I have a bit of cake? (Mogu li dobiti malo kolača?) Of je pritom obavezan, a bit Spanish je pogrešno. Quite a few, suprotno očekivanju, znači prilično mnogo: There are quite a few good restaurants near here (Ovdje u blizini ima dosta dobrih restorana)."
 				],
 				"examples": [
@@ -1251,7 +1251,7 @@
 					"nebrojivo bez one: white wine or red, ne red one"
 				],
 				"body": [
-					"U hrvatskom pridjev može stajati sam: Ne sviđaju mi se crne cipele, radije ću smeđe. U engleskom to ne ide; iza the, a ili this pridjev ne može stajati sam. Da ne moraš ponavljati imenicu, umećeš one (jednina) ili ones (množina): I don't like the black shoes. I prefer the brown ones (Ne sviđaju mi se crne cipele. Više mi se sviđaju smeđe). My old phone was slow, so I bought a new one (Moj stari mobitel bio je spor, pa sam kupio novi). Novi je dakle a new one, a ne a new. To je tipična pogreška hrvatskih govornika: hrvatski pridjev ima nastavke za rod, broj i padež, pa je jasno na što se odnosi, a engleski pridjev nema nastavaka i treba one.",
+					"U hrvatskom pridjev može stajati sam: Ne sviđaju mi se crne cipele, radije ću smeđe. U engleskom to kod brojivih imenica obično ne ide; iza the, a ili this pridjev ne može stajati sam. Da ne moraš ponavljati imenicu, umećeš one (jednina) ili ones (množina): I don't like the black shoes. I prefer the brown ones (Ne sviđaju mi se crne cipele. Više mi se sviđaju smeđe). My old phone was slow, so I bought a new one (Moj stari mobitel bio je spor, pa sam kupio novi). Novi je dakle a new one, a ne a new. To je tipična pogreška hrvatskih govornika: hrvatski pridjev ima nastavke za rod, broj i padež, pa je jasno na što se odnosi, a engleski pridjev nema nastavaka i treba one.",
 					"One stoji i iza this, that i which: Do you want this cake or that one? (Hoćeš li ovaj kolač ili onaj?), There are three bags here. Which one is yours? (Ovdje su tri torbe. Koja je tvoja?). U množini se obično kaže these i those bez ones, ali which ones je uobičajeno. Uz a dolazi one samo s pridjevom (a clean one, jednu čistu); bez pridjeva kažeš samo one, bez a: Have you got a pen? Yes, I've got one (Imaš li olovku? Da, imam).",
 					"One zamjenjuje samo brojive imenice. Uz nebrojive imenice kao wine (vino), milk (mlijeko), bread (kruh) ili music (glazba) pridjev ostaje sam: I like white wine more than red (Više volim bijelo vino nego crno). Red one ovdje bi bilo pogrešno, jer se vino ne broji. Primijeti i da je red wine na hrvatskom crno vino. Ni iza brojeva bez pridjeva obično nema one: I've got two (imam dva). Umjesto my one obično kažeš samo mine: It's mine (To je moje)."
 				],
@@ -1267,7 +1267,7 @@
 							"brown them"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1317,7 +1317,7 @@
 							"than red ones"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1351,7 +1351,7 @@
 							"that it"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

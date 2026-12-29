@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Falegnameria per principianti\nIn otto sabati mattina (9–12.30) costruirete una piccola libreria in legno massello da portare a casa. Gli attrezzi sono forniti dal laboratorio, ma è obbligatorio presentarsi con scarpe antinfortunistiche. Gruppi di sei persone, 280 euro, materiale compreso. Laboratorio Truciolo, Valmadrera.",
+			"Falegnameria: corso serale avanzato\nPer chi sa già usare sega e pialla e vuole imparare a realizzare incastri senza viti né colla. Il martedì dalle 20 alle 22.30, dieci incontri, 320 euro. Il legno si paga a parte, in base al progetto di ciascuno. Laboratorio Truciolo, Valmadrera.",
+			"Apicoltura: il primo anno con le api\nTeoria online il lunedì sera e quattro domeniche di pratica presso gli alveari di Galbiate, con tuta e guanti in prestito. Chi è allergico alle punture deve portare un certificato medico. Alla fine del corso si può adottare un'arnia a prezzo scontato. 190 euro.",
+			"Il colloquio di lavoro senza ansia\nDue pomeriggi intensivi, sabato 14 e sabato 21 marzo 2026, dalle 14 alle 18, al Centro per l'impiego di Lecco. Si simula un colloquio davanti a una telecamera e poi si rivede il video insieme. Gratuito per chi è iscritto alle liste di disoccupazione, per gli altri 60 euro.",
+			"Scrivere un curriculum che funziona\nCorso completamente online: sei video da guardare quando volete e una correzione personale del vostro CV da parte di una selezionatrice esperta. Non è prevista nessuna lezione dal vivo. 45 euro, accesso alla piattaforma per tre mesi.",
+			"Conti di casa sotto controllo\nQuattro giovedì sera alla biblioteca di Merate: come preparare un bilancio familiare, leggere una bolletta e capire un contratto di mutuo prima di firmarlo. Pensato per le giovani coppie, ma aperto a tutti. Ingresso libero, posti limitati: prenotazione obbligatoria via e-mail.",
+			"Respirare e rallentare\nTecniche di rilassamento per chi lavora sotto pressione. Sei mercoledì in pausa pranzo, dalle 12.45 alle 13.30, in una sala a due passi dalla stazione di Lecco. Si consiglia un abbigliamento comodo. 75 euro, il primo incontro di prova è gratuito."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0001-1",
+				"stem": "Ottavio ha già costruito da solo alcuni mobili e ora vorrebbe imparare a unire le parti di legno senza usare elementi metallici né adesivi. Di giorno lavora, anche il sabato.",
+				"answer": 1,
+				"explanation": {
+					"en": "The advanced evening course teaches joints “senza viti né colla” on Tuesday evenings. The beginners' course is on Saturday mornings, when Ottavio works.",
+					"de": "Der Abendkurs für Fortgeschrittene lehrt Verbindungen „senza viti né colla“, dienstagabends. Der Anfängerkurs findet am Samstagvormittag statt, wenn Ottavio arbeitet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-2",
+				"stem": "Da settembre Graziella risulta ufficialmente disoccupata e il mese prossimo dovrà incontrare il responsabile delle assunzioni di un'azienda. Vorrebbe esercitarsi a rispondere alle domande e vedere come si comporta, senza spendere nulla.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Il colloquio di lavoro senza ansia” simulates an interview on video and is free for people registered as unemployed. The CV course costs 45 euros and has no live practice.",
+					"de": "„Il colloquio di lavoro senza ansia“ übt das Vorstellungsgespräch mit Video und ist für gemeldete Arbeitslose kostenlos. Der Lebenslauf-Kurs kostet 45 Euro und hat keine Live-Übung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-3",
+				"stem": "Hamza e la sua compagna stanno per acquistare il primo appartamento con un prestito della banca, ma non capiscono bene le condizioni che vengono loro proposte.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Conti di casa sotto controllo” explains how to understand a mortgage contract (“contratto di mutuo”) and is meant for young couples.",
+					"de": "„Conti di casa sotto controllo“ erklärt, wie man einen Kreditvertrag („contratto di mutuo“) versteht, und richtet sich an junge Paare."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-4",
+				"stem": "Viviana, impiegata in uno studio legale vicino ai binari, si sente spesso tesa e vorrebbe imparare a calmarsi. Può dedicarci soltanto l'intervallo di mezzogiorno.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Respirare e rallentare” teaches relaxation at lunchtime (“in pausa pranzo”) near Lecco station.",
+					"de": "„Respirare e rallentare“ lehrt Entspannung in der Mittagspause („in pausa pranzo“) nahe dem Bahnhof Lecco."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-5",
+				"stem": "Erjon sogna di produrre il proprio miele. Durante la settimana fa turni di giorno, ma ha libere le serate e le domeniche, e non ha mai avuto reazioni alle punture d'insetto.",
+				"answer": 2,
+				"explanation": {
+					"en": "The beekeeping course has online theory on Monday evenings and practice on Sundays, which suits his free time.",
+					"de": "Der Imkerkurs hat Online-Theorie am Montagabend und Praxis am Sonntag, was zu seiner freien Zeit passt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Camera in cambio di ripetizioni\nFamiglia di viale Matteotti offre una camera con bagno privato, senza affitto, a uno studente che aiuti i due figli con i compiti di matematica tre pomeriggi alla settimana. Associazione Abitare Insieme, Pavia.",
+			"Mansarda in centro storico\nMonolocale di 35 m² all'ultimo piano, travi a vista, completamente arredato. 590 euro più spese condominiali. Contratto transitorio da 6 a 18 mesi, adatto a chi è in città per un incarico temporaneo. Niente ascensore. Agenzia Ticino Case, tel. 0382 471 225.",
+			"Bilocale a Borgo Ticino\nSoggiorno con cucina a vista, camera matrimoniale e terrazzino sul fiume, senza mobili. 720 euro al mese, contratto di quattro anni più quattro. Si accettano animali di piccola taglia. Disponibile dal 1° maggio 2026. Posto bici nel cortile.",
+			"Casa indipendente a Certosa di Pavia\nTre camere, uno studio, giardino di 400 m² e fibra ottica veloce: ideale per chi lavora da casa. 1.050 euro al mese. Stazione ferroviaria a dieci minuti a piedi, Milano in mezz'ora. I proprietari preferiscono inquilini senza animali.",
+			"Camera per l'estate vicino all'università\nStudentessa in Erasmus subaffitta la sua camera singola in un appartamento con altre tre ragazze, solo per luglio e agosto. 320 euro al mese, bollette e internet compresi. Cucina e bagno in comune, lavatrice in casa. Niente contratto di lunga durata. Scrivere a Marjeta.",
+			"Ufficio condiviso in via Folperti\nPostazioni di lavoro in un open space silenzioso, con stampante, sala riunioni e caffè compresi. 180 euro al mese per una scrivania fissa, 12 euro per una giornata singola. Accesso con badge dalle 7 alle 22, anche nel fine settimana.",
+			"Trilocale a Pavia Ovest con riscatto\nAffitto di 850 euro al mese per tre anni; se poi decidete di comprare la casa, metà dei canoni pagati viene scalata dal prezzo. Due camere, box auto e cantina. Classe energetica B. Visite solo il sabato, su appuntamento."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0002-1",
+				"stem": "Dragoș, ingegnere romeno, resterà a Pavia per un progetto di dieci mesi. Cerca un alloggio piccolo, già pronto per viverci, e non gli importa di salire le scale a piedi.",
+				"answer": 1,
+				"explanation": {
+					"en": "The attic flat is furnished and offers a short-term contract “da 6 a 18 mesi”; it has no lift, which does not bother him. The Borgo Ticino flat is unfurnished with a long contract.",
+					"de": "Die Dachwohnung ist möbliert und hat einen befristeten Vertrag „da 6 a 18 mesi“; einen Aufzug braucht er nicht. Die Wohnung in Borgo Ticino ist unmöbliert und langfristig vermietet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-2",
+				"stem": "Doriana e Brizio vorrebbero diventare proprietari di un'abitazione, ma oggi non hanno abbastanza risparmi per l'anticipo. Prima preferiscono provare a viverci per qualche anno.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Pavia Ovest flat is rented for three years with the option to buy, and half the rent paid is deducted from the price (“viene scalata dal prezzo”).",
+					"de": "Die Wohnung in Pavia Ovest wird drei Jahre vermietet, danach kann man kaufen, und die Hälfte der Miete wird vom Preis abgezogen („viene scalata dal prezzo“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-3",
+				"stem": "Severina fa la traduttrice senza uscire di casa e va a Milano in treno due volte al mese. Per la sua famiglia cerca molto spazio e del verde. Non hanno animali.",
+				"answer": 3,
+				"explanation": {
+					"en": "The detached house in Certosa has a garden, fast fibre for home working and the station ten minutes away; the owners prefer tenants without pets, which fits.",
+					"de": "Das Haus in Certosa hat Garten, schnelles Internet fürs Homeoffice und den Bahnhof zehn Minuten entfernt; die Vermieter wollen keine Haustiere, was passt."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-4",
+				"stem": "Yassine, al secondo anno di Ingegneria, cerca una stanza ma ha pochissimi soldi. Ha i pomeriggi liberi e gli piacerebbe aiutare dei ragazzi a studiare.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Camera in cambio di ripetizioni” asks no rent, only help with the two children's maths homework on three afternoons a week.",
+					"de": "„Camera in cambio di ripetizioni“ verlangt keine Miete, nur Hilfe bei den Mathe-Hausaufgaben der zwei Kinder an drei Nachmittagen pro Woche."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-5",
+				"stem": "Macarena, dottoranda di Granada, passerà luglio e agosto a Pavia per una ricerca in biblioteca. Le basta una camera, ma vorrebbe dividere la casa con altre ragazze e non avere spese in più.",
+				"answer": 4,
+				"explanation": {
+					"en": "The summer room is let only for July and August in a flat with three other girls, with bills included (“bollette e internet compresi”). The attic flat needs a contract of at least six months and has extra costs.",
+					"de": "Das Sommerzimmer wird nur für Juli und August in einer Wohnung mit drei anderen jungen Frauen vermietet, Nebenkosten inklusive („bollette e internet compresi“). Die Dachwohnung verlangt mindestens sechs Monate und hat Nebenkosten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Violoncello 4/4 da studio\nComprato nel 2022 per mia figlia, che ora è passata al pianoforte. Con custodia rigida, archetto e una serie di corde di ricambio. Suono pulito, nessuna crepa. 900 euro trattabili. Si prova a Rovigo, zona Commenda, su appuntamento. Wanda, 349 118 0473.",
+			"Violoncello 3/4 per ragazzi\nAdatto a studenti tra i 10 e i 13 anni circa. Leggero graffio sul retro, che non influisce sul suono. Custodia morbida con spallacci. 450 euro. Ritiro a Lendinara, oppure spedizione a carico dell'acquirente.",
+			"Deumidificatore da 20 litri\nToglie l'umidità da cantine e taverne fino a 50 m². Usato per un solo inverno, silenzioso, con funzione di asciugatura del bucato. Lo vendo perché abbiamo rifatto l'isolamento della casa. 120 euro, ritiro a Rovigo centro.",
+			"Monopattino elettrico pieghevole\nAutonomia di 25 km, velocità massima di 20 km/h come previsto dalla legge, frecce e luce posteriore. Batteria sostituita a febbraio 2026, con fattura. Pesa 14 kg. 260 euro, niente scambi. Davide, solo messaggi.",
+			"Tavoletta grafica professionale\nSchermo da 16 pollici su cui si disegna direttamente con la penna, perfetta per illustratori e architetti. Garanzia ancora valida fino a novembre 2026. 480 euro. Si consegna a mano ad Adria o a Rovigo.",
+			"Portabici da gancio traino\nPorta fino a tre biciclette, anche elettriche, ed è omologato. Si piega e sta in un ripostiglio. Lo vendo perché ho cambiato auto e quella nuova non ha il gancio. 310 euro, telefonare dopo le 18 al 340 662 1904.",
+			"Poltrona reclinabile con massaggio\nIn tessuto grigio, schienale e poggiapiedi elettrici, tre programmi di massaggio per collo e schiena. Pochissimo usata. Misure 85 × 95 cm. 350 euro; serve un furgone per trasportarla, io non posso consegnarla."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0003-1",
+				"stem": "Il figlio di Leandro ha undici anni e ha appena cominciato a suonare uno strumento ad arco alla scuola di musica. Gli serve uno strumento della sua misura.",
+				"answer": 1,
+				"explanation": {
+					"en": "The 3/4 cello is meant for students aged about 10 to 13. The 4/4 cello is full size, for adults.",
+					"de": "Das 3/4-Cello ist für Schüler von etwa 10 bis 13 Jahren gedacht. Das 4/4-Cello hat volle Größe, für Erwachsene."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-2",
+				"stem": "Nella taverna di Rosalba si sente sempre odore di muffa e i muri sono bagnati; inoltre lei vorrebbe che i vestiti stesi si asciugassero più in fretta.",
+				"answer": 2,
+				"explanation": {
+					"en": "The dehumidifier removes moisture from cellars and also has a laundry-drying function (“asciugatura del bucato”).",
+					"de": "Der Luftentfeuchter entzieht Kellern die Feuchtigkeit und hat zusätzlich eine Wäschetrocknungsfunktion („asciugatura del bucato“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-3",
+				"stem": "Ernesto disegna fumetti al computer e vorrebbe uno strumento su cui tracciare le figure come su un foglio di carta. Vuole però essere coperto nel caso in cui si guasti.",
+				"answer": 4,
+				"explanation": {
+					"en": "On the graphics tablet you draw directly with a pen, and its warranty (“garanzia”) is still valid.",
+					"de": "Auf dem Grafiktablett zeichnet man direkt mit dem Stift, und die Garantie („garanzia“) gilt noch."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-4",
+				"stem": "Per andare in ufficio Ylenia vorrebbe un mezzo a batteria che si possa chiudere e portare sul treno. Non vuole rischiare che la batteria sia vecchia.",
+				"answer": 3,
+				"explanation": {
+					"en": "The folding e-scooter (“pieghevole”) had its battery replaced in February 2026. The bike rack also carries electric bikes, but it is not a vehicle.",
+					"de": "Der E-Roller ist klappbar („pieghevole“) und bekam im Februar 2026 einen neuen Akku. Der Fahrradträger nimmt zwar E-Bikes auf, ist aber kein Fahrzeug."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-5",
+				"stem": "I Ruzzante, una famiglia di tre persone, vanno in vacanza in macchina e vogliono portare le loro biciclette. La loro auto è già predisposta per trainare un rimorchio.",
+				"answer": 5,
+				"explanation": {
+					"en": "The bike rack fits on a tow bar and carries up to three bikes, one for each family member.",
+					"de": "Der Fahrradträger wird an der Anhängerkupplung befestigt und trägt bis zu drei Räder, eines pro Familienmitglied."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Kusina ni Lola\nCucina filippina casalinga: adobo, pancit e dolci al cocco preparati dalla signora Marites Dizon. A pranzo menù fisso a 13 euro, la sera solo alla carta. Chiuso il martedì. Via Emilia Est 214, Modena.",
+			"Osteria La Fola\nTortellini, tigelle e gnocco fritto come una volta. Una sola sala da 24 coperti: si accettano soltanto prenotazioni telefoniche con almeno due giorni di anticipo. Aperta dal giovedì alla domenica, solo la sera.",
+			"Il Tavolo Lungo\nOgni venerdì sera una cena con dodici sconosciuti attorno a un unico tavolo: cinque portate a sorpresa preparate dallo chef. 55 euro, bevande escluse. Ideale per chi è nuovo in città o viaggia da solo. Prenotazione online.",
+			"Bistrò Latte Zero\nTutti i nostri piatti, dolci compresi, sono preparati senza latte né derivati; usiamo bevande vegetali e burro di cocco. Carne e pesce sì. Aperto a pranzo dal lunedì al sabato. Anche da asporto.",
+			"Trattoria Al Mulino, Spilamberto\nCucina emiliana con le verdure del nostro orto. Grande giardino con giochi per bambini e menù per i più piccoli a 9 euro. Aperta tutti i giorni a pranzo, il sabato anche a cena. Parcheggio interno.",
+			"Ristorante Panorama 21\nAl ventunesimo piano, con vetrate sulla città: menù degustazione di sette portate creato dallo chef stellato Ivano Corradi. Dalle 19.30, chiuso la domenica. È richiesto un abbigliamento elegante. Non si accettano bambini sotto i 12 anni.",
+			"Mensa di quartiere Buonappetito\nPranzi sani a prezzi popolari, dal lunedì al venerdì, 12–14.30: primo, secondo, contorno e acqua a 8,50 euro. Per gli studenti universitari con tessera, 6 euro. Si paga alla cassa, non si prenota."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0004-1",
+				"stem": "Rui si è appena trasferito a Modena dal Portogallo per lavoro, non conosce ancora nessuno e vorrebbe passare una serata a tavola in compagnia di gente nuova.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Il Tavolo Lungo” is a dinner with twelve strangers at one table, ideal for people new in town.",
+					"de": "„Il Tavolo Lungo“ ist ein Abendessen mit zwölf Fremden an einem Tisch, ideal für Neue in der Stadt."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-2",
+				"stem": "Gianmarco vuole festeggiare l'anniversario con la moglie in un locale raffinato, con una vista spettacolare. Il loro bambino di cinque anni resterà dalla nonna.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Panorama 21” is on the 21st floor with a view of the city and a starred chef; children under 12 are not allowed, but theirs stays with the grandmother.",
+					"de": "„Panorama 21“ liegt im 21. Stock mit Blick über die Stadt und hat einen Sternekoch; Kinder unter 12 sind nicht erlaubt, aber ihr Kind bleibt bei der Oma."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-3",
+				"stem": "Imelda è cresciuta a Manila e ha nostalgia della cucina della sua infanzia. Può uscire a mangiare soltanto il mercoledì a mezzogiorno.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Kusina ni Lola” serves Filipino home cooking and is open at lunchtime on Wednesdays (it closes only on Tuesdays). The neighbourhood canteen is open too, but its food is not Filipino.",
+					"de": "„Kusina ni Lola“ bietet philippinische Hausmannskost und hat mittwochmittags geöffnet (Ruhetag ist nur Dienstag). Die Quartiersmensa ist auch offen, kocht aber nicht philippinisch."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-4",
+				"stem": "Elif non digerisce i latticini e vuole pranzare con un collega che non rinuncia mai a una bistecca.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Bistrò Latte Zero” cooks everything without milk products but still serves meat (“Carne e pesce sì”).",
+					"de": "„Bistrò Latte Zero“ kocht alles ohne Milchprodukte, bietet aber Fleisch an („Carne e pesce sì“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-5",
+				"stem": "Domenica sera Gaia vuole far assaggiare a un'amica straniera la pasta ripiena tipica di Modena e si organizza con qualche giorno di anticipo.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Osteria La Fola” serves tortellini, is open on Sunday evenings and needs a booking two days ahead. The Spilamberto trattoria is open on Sundays only at lunchtime.",
+					"de": "„Osteria La Fola“ serviert Tortellini, hat sonntagabends geöffnet und verlangt zwei Tage vorher eine Reservierung. Die Trattoria in Spilamberto öffnet sonntags nur mittags."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Tandem linguistico Salerno\nOgni mercoledì dalle 19 alle 21, nel cortile della libreria Il Molo, italiani e stranieri si incontrano a coppie: mezz'ora si parla in una lingua, mezz'ora nell'altra. Cerchiamo soprattutto persone di madrelingua tedesca e portoghese. Partecipazione gratuita.",
+			"Birdwatching sul fiume Sele\nUscite all'alba il primo sabato di ogni mese per osservare aironi e altri uccelli migratori. I binocoli si possono chiedere in prestito all'associazione. Quota annuale di 25 euro, assicurazione compresa. Bambini benvenuti, se accompagnati da un adulto.",
+			"Orienteering nei boschi\nCon una cartina e una bussola si cerca la strada tra i punti di controllo. Allenamenti la domenica mattina sui Monti Picentini e gare regionali in primavera. Si comincia con percorsi facili. Iscrizione 40 euro, scarpe da trail consigliate.",
+			"Gruppo di apnea Respiro Blu\nAllenamenti in piscina il lunedì e il giovedì dalle 21 alle 22.30 e uscite in mare d'estate. Per iscriversi servono un certificato medico sportivo e un'età minima di 16 anni. Quota di 350 euro l'anno.",
+			"Circolo velico Costiera\nCorsi di vela per adulti nei fine settimana, da aprile a ottobre, su piccole barche a due posti. Non serve esperienza, ma bisogna saper nuotare. Dopo il corso si possono noleggiare le barche del circolo a tariffa ridotta. 420 euro per dieci uscite.",
+			"Coro Note Stonate\nCoro amatoriale di canzoni pop e rock, per chi non ha mai studiato musica e non è sicuro della propria voce. Prove il martedì dalle 20.30 alle 22 nella sala del centro sociale di Pastena. Due concerti all'anno. Quota simbolica di 5 euro al mese.",
+			"Club del burraco\nTornei amichevoli ogni giovedì pomeriggio dalle 15.30, nella sede di via Irno 40. Chi non conosce le regole di questo gioco di carte può seguire tre lezioni gratuite a ottobre. Tè e biscotti offerti. Quota d'iscrizione di 30 euro all'anno."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0005-1",
+				"stem": "La signora Carmela è in pensione da poco, ha i pomeriggi liberi e vorrebbe imparare un passatempo da tavolo da fare in compagnia di altre persone.",
+				"answer": 6,
+				"explanation": {
+					"en": "The burraco club plays on Thursday afternoons and offers free lessons for people who do not know the rules.",
+					"de": "Der Burraco-Club spielt donnerstagnachmittags und bietet kostenlose Lektionen für alle, die die Regeln nicht kennen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-2",
+				"stem": "Holger, ingegnere di Amburgo, vive a Salerno da un anno. Vorrebbe migliorare l'italiano chiacchierando con gente del posto e offrire in cambio la sua lingua.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the language tandem people speak half an hour in each language, and German native speakers are especially wanted.",
+					"de": "Beim Sprachtandem spricht man je eine halbe Stunde in jeder Sprache, und deutsche Muttersprachler werden besonders gesucht."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-3",
+				"stem": "Annunziata ha 34 anni e sa di essere un po' stonata, ma adora cantare i successi che passano alla radio. Ha libere le serate all'inizio della settimana.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Coro Note Stonate” sings pop and rock, welcomes people unsure of their voice and rehearses on Tuesday evenings.",
+					"de": "„Coro Note Stonate“ singt Pop und Rock, nimmt Leute auf, die ihrer Stimme nicht trauen, und probt dienstagabends."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-4",
+				"stem": "Ludmila e sua figlia di nove anni sono appassionate di natura e vorrebbero imparare a riconoscere le specie che volano lungo l'acqua. Non hanno strumenti per guardare lontano.",
+				"answer": 1,
+				"explanation": {
+					"en": "The birdwatching group watches herons by the river, lends binoculars and welcomes accompanied children. Orienteering is about finding your way, not watching animals.",
+					"de": "Die Vogelbeobachtungsgruppe beobachtet Reiher am Fluss, verleiht Ferngläser und nimmt Kinder mit Begleitung auf. Beim Orientierungslauf geht es ums Wegfinden, nicht um Tiere."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-5",
+				"stem": "Fabrizio nuota benissimo e vuole imparare a guidare una barca spinta dal vento, anche se non è mai salito su una barca. Lavora dal lunedì al venerdì.",
+				"answer": 4,
+				"explanation": {
+					"en": "The sailing club teaches beginners at weekends and only requires being able to swim.",
+					"de": "Der Segelclub unterrichtet Anfänger am Wochenende und verlangt nur, dass man schwimmen kann."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Dott.ssa Ilaria Pace, oculista pediatrica\nVisite per bambini da 0 a 14 anni: strabismo, occhiali, controllo della vista prima dell'inizio della scuola. Riceve il lunedì e il venerdì pomeriggio in via Nicola Fabrizi 18, Pescara. Prenotazioni solo online, con almeno una settimana di anticipo.",
+			"Dott. Saverio Tinari, oculista\nVisite per adulti, controllo della pressione dell'occhio e certificati per la patente di guida. Riceve il martedì e il giovedì dalle 9 alle 13 e il sabato mattina su appuntamento. Corso Vittorio Emanuele 301, Pescara.",
+			"Centro per i disturbi del sonno\nVi svegliate stanchi? Russate molto? Facciamo l'esame durante la notte a casa vostra, con un piccolo apparecchio che vi consegniamo il pomeriggio e ritiriamo il giorno dopo. Serve la richiesta del medico di famiglia.",
+			"Studio di osteopatia Equilibrio\nTrattamenti manuali per dolori al collo e alla schiena, anche per donne in gravidanza e neonati. Prima seduta di 60 minuti a 65 euro. Aperto dal lunedì al sabato, 8–20. Parcheggio convenzionato in piazza Salotto.",
+			"Ambulatorio di allergologia\nTest per allergie a pollini, polvere, alimenti e farmaci. Per i test sulla pelle bisogna sospendere gli antistaminici cinque giorni prima. Riceve il mercoledì, 14–18. Si prenota tramite il CUP regionale, con la richiesta del medico.",
+			"Dentista per chi ha paura\nLo studio della dott.ssa Morena Di Biase è specializzato in pazienti ansiosi: visite lunghe, spiegazioni passo dopo passo e, se necessario, una leggera sedazione. Aperto anche il sabato. Prima visita gratuita di 30 minuti.",
+			"Fisioterapia respiratoria\nEsercizi per tornare a respirare bene dopo una lunga malattia o un intervento, e per sportivi che vogliono migliorare il fiato. Sedute individuali o in piccoli gruppi, il martedì e il venerdì mattina. Via Tirino 77, Pescara."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0006-1",
+				"stem": "Il marito di Loredana fa un rumore fortissimo quando dorme e durante il giorno fatica a tenere gli occhi aperti. Lui però non vuole passare una notte fuori casa.",
+				"answer": 2,
+				"explanation": {
+					"en": "The sleep centre tests for snoring (“Russate molto?”) at night in the patient's own home.",
+					"de": "Das Schlafzentrum untersucht Schnarchen („Russate molto?“) nachts in der eigenen Wohnung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-2",
+				"stem": "Basilio deve rinnovare il documento che gli permette di guidare e gli serve un certificato sulla vista. Lavora tutti i giorni tranne il sabato.",
+				"answer": 1,
+				"explanation": {
+					"en": "Dr Tinari issues certificates for the driving licence and also sees patients on Saturday mornings. The other eye doctor treats only children.",
+					"de": "Dr. Tinari stellt Bescheinigungen für den Führerschein aus und empfängt auch samstagvormittags. Die andere Augenärztin behandelt nur Kinder."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-3",
+				"stem": "Da quando si è trasferita in una casa accanto a un prato, ogni primavera Anouk starnutisce senza sosta. Vuole scoprire a che cosa reagisce il suo corpo e il mercoledì pomeriggio è libera.",
+				"answer": 4,
+				"explanation": {
+					"en": "The allergy clinic tests for pollen allergies and is open on Wednesday afternoons.",
+					"de": "Die Allergieambulanz testet auf Pollenallergien und hat mittwochnachmittags Sprechstunde."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-4",
+				"stem": "Il piccolo Mattia, sei anni, ha un occhio un po' storto e la maestra ha consigliato ai genitori di farlo visitare prima della prima elementare.",
+				"answer": 0,
+				"explanation": {
+					"en": "Dr Pace is a children's eye doctor who treats squint (“strabismo”) and checks eyesight before school. Dr Tinari sees only adults.",
+					"de": "Dr. Pace ist Kinderaugenärztin, behandelt Schielen („strabismo“) und prüft die Sehkraft vor der Schule. Dr. Tinari behandelt nur Erwachsene."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-5",
+				"stem": "Ayumi deve togliersi un dente del giudizio, ma solo all'idea che qualcuno le metta le mani in bocca le tremano le gambe.",
+				"answer": 5,
+				"explanation": {
+					"en": "Dr Di Biase specialises in anxious patients (“pazienti ansiosi”) and can use light sedation.",
+					"de": "Dr. Di Biase ist auf ängstliche Patienten („pazienti ansiosi“) spezialisiert und kann leicht sedieren."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Con gli asini in Aspromonte\nCammino di due giorni con notte in rifugio: gli asini portano gli zaini, voi pensate solo a camminare. Sabato 14 e domenica 15 novembre 2026. Dislivello moderato, adatto a ragazzi dagli 8 anni. 160 euro tutto compreso. Partenza da Gambarie.",
+			"Erbe selvatiche a Pentedattilo\nUna mattina con una botanica per riconoscere e raccogliere le erbe spontanee commestibili, poi un pranzo in cui si cucina ciò che si è raccolto. Domenica 26 aprile 2026, 9–15. 55 euro. Non adatto a chi ha difficoltà a camminare su terreni irregolari.",
+			"Le Eolie in giornata\nTraghetto da Reggio alle 7, sosta a Lipari e a Vulcano, rientro alle 21. Tempo libero per il bagno nelle vasche di fango. Ogni martedì e sabato da giugno a settembre. 89 euro, gratis per i bambini sotto i 6 anni.",
+			"Visita alla centrale idroelettrica\nUn tecnico spiega come l'acqua del lago diventa energia; si entra nella galleria scavata nella roccia. Visite il primo venerdì del mese alle 10. Obbligatorio un documento d'identità, età minima 14 anni. Gratuita, prenotazione almeno tre giorni prima.",
+			"Via ferrata del Monte Consolino\nPercorso attrezzato con cavi d'acciaio per salire sulle rocce, con una guida alpina. Casco, imbracatura e moschettoni forniti. Solo per chi non soffre di vertigini e ha già esperienza di montagna. Ogni domenica mattina da maggio a ottobre, 70 euro.",
+			"In kayak a Scilla\nGiro di tre ore lungo la costa, fino alle grotte che si raggiungono solo dal mare. Guida bilingue italiano-inglese. Ogni giorno alle 9 e alle 16, da giugno a settembre. Bisogna saper nuotare. 45 euro, prezzo ridotto per gruppi di almeno sei persone.",
+			"Tour dei bergamotti\nPomeriggio in pullman tra gli agrumeti della costa ionica, visita a un'azienda dove si estrae l'essenza di bergamotto e degustazione di dolci tipici. Sabato 7 marzo 2026, partenza alle 14.30 da piazza Indipendenza, Reggio Calabria. 38 euro."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0007-1",
+				"stem": "A Lorella piace cucinare con ingredienti trovati nei prati e vorrebbe imparare quali piante si possono mangiare. Cammina senza problemi anche sui sentieri.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Pentedattilo morning teaches how to recognise and pick edible wild herbs and then cook them. The bergamot tour is only a tasting.",
+					"de": "Der Vormittag in Pentedattilo zeigt, wie man essbare Wildkräuter erkennt und sammelt, die dann gekocht werden. Die Bergamotte-Tour ist nur eine Verkostung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-2",
+				"stem": "Agostino arrampica da anni in alta quota e vorrebbe salire su una parete rocciosa in tutta sicurezza, accompagnato da un esperto.",
+				"answer": 4,
+				"explanation": {
+					"en": "The via ferrata is for experienced mountain people and includes an alpine guide and safety equipment.",
+					"de": "Der Klettersteig ist für bergerfahrene Leute und umfasst einen Bergführer und Sicherheitsausrüstung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-3",
+				"stem": "Clarice e suo figlio di dieci anni vogliono passare un fine settimana d'autunno in montagna senza dover portare pesi sulle spalle.",
+				"answer": 0,
+				"explanation": {
+					"en": "On the donkey trek in November the donkeys carry the rucksacks, and it suits children from 8.",
+					"de": "Bei der Eselwanderung im November tragen die Esel die Rucksäcke, und sie ist für Kinder ab 8 geeignet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-4",
+				"stem": "Harriet, turista londinese che non parla italiano, vuole visitare in canoa le grotte della costa un pomeriggio di luglio.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Scilla kayak tour goes to sea caves, runs daily at 16 in summer and has an English-speaking guide.",
+					"de": "Die Kajaktour in Scilla führt zu Meeresgrotten, startet im Sommer täglich um 16 Uhr und hat eine englischsprachige Führung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-5",
+				"stem": "Mohammed studia ingegneria a Reggio e lo affascina il modo in cui si produce elettricità. È libero soltanto il venerdì.",
+				"answer": 3,
+				"explanation": {
+					"en": "The hydroelectric plant visit explains how water becomes energy and takes place on Fridays.",
+					"de": "Die Besichtigung des Wasserkraftwerks erklärt, wie aus Wasser Energie wird, und findet freitags statt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Torrefazione Bruno Gatti\nTostiamo il caffè ogni mattina nel retrobottega: miscele italiane e monorigine da Etiopia, Colombia e Guatemala. Lo maciniamo al momento per moka, espresso o filtro. Degustazioni guidate il primo sabato del mese. Via San Faustino 12, Brescia, chiuso il lunedì.",
+			"Corniceria L'Angolo\nCornici su misura per quadri, fotografie, diplomi e maglie sportive, pronte in cinque giorni. Vetro antiriflesso su richiesta. Possiamo venire a casa vostra per appendere le opere più pesanti. Via Trieste 51, Brescia.",
+			"Mancino Store\nForbici, apriscatole, coltelli da cucina, quaderni e mouse pensati per chi usa la mano sinistra. Anche articoli scolastici per bambini e strumenti musicali su ordinazione. Vendita anche online, con spedizione in 48 ore.",
+			"Tessuti Valsecchi\nStoffe al metro per abiti, tende e divani: lino, velluto, cotone biologico. Ogni settimana nuovi tessuti di fine serie a metà prezzo. Il giovedì pomeriggio una sarta consiglia gratuitamente la stoffa più adatta al vostro progetto.",
+			"Sapori di Lima\nAlimentari peruviani e andini: quinoa, mais viola, peperoncino ají amarillo, patate essiccate e bibite tipiche. Il sabato a pranzo ceviche fresco da asporto. Aperto anche la domenica mattina. Piazzale Arnaldo 3, Brescia.",
+			"Campo Base – noleggio e vendita\nTende invernali, sacchi a pelo, ramponi e racchette da neve da noleggiare per un weekend o una settimana. Chi noleggia tre volte nello stesso anno riceve uno sconto sull'acquisto. Controllo e lavaggio dell'attrezzatura compresi. Via Milano 140.",
+			"Il Giardino in Vaso\nPiante grasse, terrari di vetro e bonsai, con consigli per chi ha poco tempo e poca luce in casa. Rinvasiamo le vostre piante mentre aspettate. Il mercoledì sera laboratorio per costruire un terrario, 25 euro."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0008-1",
+				"stem": "Il figlio di Nadia sta imparando a scrivere e fa fatica con le forbici della scuola, perché per disegnare e mangiare usa la sinistra.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Mancino Store” sells scissors and school items for left-handed people.",
+					"de": "„Mancino Store“ verkauft Scheren und Schulsachen für Linkshänder."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-2",
+				"stem": "Tiberio ha ricevuto la maglia autografata del suo calciatore preferito e vorrebbe esporla in salotto, protetta dalla polvere.",
+				"answer": 1,
+				"explanation": {
+					"en": "The framer makes made-to-measure frames also for sports shirts (“maglie sportive”).",
+					"de": "Die Rahmenwerkstatt fertigt Rahmen nach Maß auch für Sporttrikots („maglie sportive“) an."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-3",
+				"stem": "Marisol, arrivata in Italia da Cusco, vorrebbe preparare un piatto della sua infanzia a base di mais scuro. È libera solo la domenica.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Sapori di Lima” sells Peruvian purple maize (“mais viola”) and is also open on Sunday mornings.",
+					"de": "„Sapori di Lima“ verkauft peruanischen violetten Mais („mais viola“) und hat auch sonntagvormittags geöffnet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-4",
+				"stem": "Paolo e Ivana vogliono dormire in tenda in alta montagna a febbraio, ma non vogliono comprare tutta l'attrezzatura per una sola volta.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Campo Base” rents out winter tents and sleeping bags for a weekend, so they do not have to buy them.",
+					"de": "„Campo Base“ verleiht Winterzelte und Schlafsäcke fürs Wochenende, sodass sie nichts kaufen müssen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-5",
+				"stem": "Silvana vuole rifoderare le sedie della cucina, ma non sa quale materiale scegliere. Il giovedì non lavora.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Tessuti Valsecchi” sells fabric by the metre and a dressmaker gives free advice on Thursday afternoons.",
+					"de": "„Tessuti Valsecchi“ verkauft Stoffe am Meter, und donnerstagnachmittags berät eine Schneiderin kostenlos."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Archivio storico cerca aiuto\nL'Archivio comunale di Urbino cerca due studenti di Lettere o di Storia per catalogare al computer lettere e documenti dell'Ottocento. 12 ore alla settimana, sempre la mattina, per sei mesi. 9 euro lordi all'ora. Inviare il curriculum entro il 30 gennaio 2026.",
+			"Assistente per un fotografo di matrimoni\nCerco uno studente o una studentessa con la patente per trasportare l'attrezzatura e aiutare con le luci durante le cerimonie, quasi sempre il sabato, da maggio a settembre. 80 euro a giornata più il pranzo. Gradita una minima conoscenza della fotografia.",
+			"Comparse per un film\nUna produzione girerà a Urbino da lunedì 9 a venerdì 13 marzo 2026 e cerca persone tra i 18 e i 30 anni per scene in costume rinascimentale. Disponibilità per l'intera giornata, dalle 6 alle 18. 70 euro al giorno. Non serve esperienza di recitazione.",
+			"Tester di videogiochi\nSoftware house di Pesaro cerca studenti che provino nuove app di giochi e segnalino gli errori in un modulo in inglese. Si lavora da casa, quando si vuole, con il proprio computer. Pagamento a progetto. Richiesto un buon livello di inglese scritto.",
+			"Lettore per uno studente non vedente\nStudente universitario con disabilità visiva cerca un collega che gli legga ad alta voce i manuali di Giurisprudenza e lo accompagni in biblioteca. Due pomeriggi alla settimana, 10 euro all'ora. Preferibilmente iscritto anche lui a Legge.",
+			"Social media per un'enoteca\nPiccola enoteca del centro cerca una persona creativa che curi le pagine Instagram e Facebook: foto dei vini, brevi video, risposte ai clienti. 8 ore alla settimana con orari flessibili, in parte in negozio. Bisogna avere almeno 18 anni. Compenso da concordare.",
+			"Inventario in libreria\nLa Libreria del Duca cerca quattro studenti per contare e registrare i libri durante l'inventario annuale: domenica 4 e domenica 11 gennaio 2026, dalle 8 alle 17. 90 euro a giornata. Si lavora in piedi e bisogna sollevare scatole pesanti."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0009-1",
+				"stem": "Driss, 20 anni, sa usare bene la macchina fotografica e guida l'auto. Durante la settimana è a lezione, ma i fine settimana d'estate sono liberi.",
+				"answer": 1,
+				"explanation": {
+					"en": "The wedding photographer needs a student with a driving licence, mostly on Saturdays from May to September. The bookshop inventory is on two Sundays in January.",
+					"de": "Der Hochzeitsfotograf sucht jemanden mit Führerschein, meist samstags von Mai bis September. Die Inventur in der Buchhandlung ist an zwei Sonntagen im Januar."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-2",
+				"stem": "Fiammetta è all'ultimo anno di Lettere moderne e ha le mattine libere. Per qualche mese vorrebbe un impiego tranquillo, legato al passato della sua città.",
+				"answer": 0,
+				"explanation": {
+					"en": "The town archive needs “studenti di Lettere o di Storia” for six months in the mornings to catalogue 19th-century documents.",
+					"de": "Das Stadtarchiv sucht „studenti di Lettere o di Storia“ für sechs Monate am Vormittag, um Dokumente aus dem 19. Jahrhundert zu erfassen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-3",
+				"stem": "Grazia vive in campagna, a un'ora da Pesaro, e non ha la patente. Passa molto tempo a giocare sul telefono e scrive l'inglese molto bene.",
+				"answer": 3,
+				"explanation": {
+					"en": "The game tester job is done from home, at any time, with reports in English. The photographer's assistant needs a driving licence.",
+					"de": "Die Stelle als Spieletesterin ist von zu Hause aus und jederzeit möglich, mit Berichten auf Englisch. Der Fotoassistent braucht einen Führerschein."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-4",
+				"stem": "Marlon ha 22 anni, ha sempre voluto vedere da vicino come si gira una pellicola e a marzo ha una settimana senza lezioni.",
+				"answer": 2,
+				"explanation": {
+					"en": "The film production needs extras aged 18 to 30 for a week in March (“Comparse per un film”).",
+					"de": "Die Filmproduktion sucht Statisten zwischen 18 und 30 für eine Woche im März („Comparse per un film“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-5",
+				"stem": "Arturo studia Giurisprudenza e vorrebbe un lavoro utile a qualcuno che ne ha bisogno, che gli lasci le mattine libere per le lezioni.",
+				"answer": 4,
+				"explanation": {
+					"en": "The blind student wants a law student to read to him on two afternoons a week. The archive job is in the mornings.",
+					"de": "Der blinde Student sucht einen Jurastudenten, der ihm an zwei Nachmittagen pro Woche vorliest. Die Archivstelle ist vormittags."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Maratona di lettura\nDalle 18 di venerdì 22 maggio alle 18 di sabato 23 maggio 2026, sotto la Loggia del Lionello, cittadini di ogni età leggono a turno, per dieci minuti ciascuno, le pagine del loro libro preferito. Chi vuole leggere si iscrive entro il 15 maggio; per ascoltare non serve.",
+			"Hackathon «Città intelligente»\nSquadre di quattro persone hanno 36 ore per inventare un'app che migliori i trasporti di Udine. Sabato 6 e domenica 7 giugno 2026, all'università. Pasti e posto per dormire offerti. Possono partecipare maggiorenni che sanno programmare. Premio: 3.000 euro.",
+			"Festival del documentario\nDa lunedì 13 a domenica 19 aprile 2026 al cinema Visionario, trenta film su viaggi, lavoro e ambiente, tutti in lingua originale con sottotitoli in italiano e inglese. Ogni sera incontro con i registi. Abbonamento per l'intera settimana: 40 euro.",
+			"Serata di stand-up comedy\nGiovedì 23 aprile 2026 alle 21.30 cinque comici friulani salgono sul palco del Teatro San Giorgio. Spettacolo in italiano, con qualche battuta in friulano. Vietato ai minori di 16 anni per il linguaggio. Biglietto 15 euro, bevanda compresa.",
+			"Repair Café\nPortate una lampada, un tostapane o una giacca rotti: volontari esperti vi aiutano a ripararli con le vostre mani, gratis. Domenica 10 maggio 2026, 10–16, nella sala di quartiere di San Domenico. Si paga solo l'eventuale pezzo di ricambio.",
+			"Concerto nella cava\nIl coro e l'orchestra giovanili del Friuli eseguono colonne sonore di film famosi in una cava di pietra illuminata. Sabato 27 giugno 2026 alle 21. Navetta gratuita da piazza Primo Maggio; consigliate scarpe chiuse e una giacca. Gratis sotto i 6 anni.",
+			"Notte bianca dello sport\nVenerdì 5 giugno 2026, dalle 20 a mezzanotte, nelle palestre e nei parchi della città si possono provare gratis più di venti sport, dalla scherma al pattinaggio. Per tutte le età, senza iscrizione. Portate abbigliamento sportivo."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0010-1",
+				"stem": "Il vecchio frullatore di Gisella non funziona più. Lei preferirebbe aggiustarlo piuttosto che comprarne uno nuovo, e vorrebbe imparare come si fa.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the Repair Café volunteers help you repair broken appliances yourself, for free.",
+					"de": "Im Repair Café helfen Freiwillige, kaputte Geräte selbst und kostenlos zu reparieren."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-2",
+				"stem": "Kaito, programmatore di 27 anni, vorrebbe mettersi alla prova con alcuni colleghi in una gara di idee digitali che occupi un intero fine settimana.",
+				"answer": 1,
+				"explanation": {
+					"en": "The hackathon is a 36-hour weekend competition for teams of four who can programme.",
+					"de": "Der Hackathon ist ein 36-stündiger Wettbewerb am Wochenende für Viererteams, die programmieren können."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-3",
+				"stem": "Ines ama i film che raccontano storie vere, ma non sopporta il doppiaggio: vuole sentire le voci autentiche delle persone.",
+				"answer": 2,
+				"explanation": {
+					"en": "The documentary festival shows films in the original language (“in lingua originale”) with subtitles.",
+					"de": "Das Dokumentarfilmfestival zeigt Filme in Originalsprache („in lingua originale“) mit Untertiteln."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-4",
+				"stem": "Paolo vuole passare una serata all'aperto con il figlio di quattordici anni, ascoltando dal vivo le musiche che il ragazzo conosce dal cinema.",
+				"answer": 5,
+				"explanation": {
+					"en": "The quarry concert plays film music outdoors and has no age limit. The comedy show is not allowed for under-16s.",
+					"de": "Das Konzert im Steinbruch spielt Filmmusik unter freiem Himmel und hat keine Altersgrenze. Die Comedy-Show ist erst ab 16."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-5",
+				"stem": "Aurelio è innamorato di un romanzo di Calvino e vorrebbe farne conoscere un brano al pubblico, leggendolo lui stesso.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the reading marathon citizens read pages of their favourite book aloud; readers must sign up by 15 May.",
+					"de": "Beim Lesemarathon lesen Bürger Seiten aus ihrem Lieblingsbuch vor; Vorleser melden sich bis zum 15. Mai an."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Nido aziendale Piccoli Passi\nIl nido interno dell'ospedale di Bolzano accoglie solo i figli del personale, dai 3 mesi ai 3 anni. È aperto dalle 6.30 alle 20, anche nei giorni festivi, perché molti genitori lavorano su turni. Domande all'ufficio del personale.",
+			"Bosco dei Bambini\nAsilo all'aperto per bambini dai 3 ai 6 anni: tutto l'anno, con il sole o con la neve, si gioca e si impara nel bosco sopra San Genesio. Dal lunedì al venerdì, 8–13. Servono stivali e vestiti impermeabili. Si parla italiano e tedesco.",
+			"Babysitter con brevetto di bagnina\nSono Ramona, studentessa di Scienze motorie, 23 anni. Accompagno i vostri figli in piscina o al lago e resto con loro in acqua. Disponibile d'estate, tutti i pomeriggi. 12 euro all'ora. Ho la mia auto.",
+			"Settimana del circo\nDa lunedì 6 a venerdì 10 luglio 2026, per ragazzi dagli 8 ai 13 anni: giocoleria, equilibrio sul filo e acrobazie con artisti professionisti. Dalle 9 alle 16, pranzo compreso. Venerdì sera spettacolo finale per le famiglie. 210 euro.",
+			"Pedibus dello sport\nIl Comune organizza accompagnatori adulti che portano a piedi i bambini delle elementari da scuola agli allenamenti nelle palestre del quartiere Don Bosco. Lunedì, mercoledì e venerdì alle 16.15. Gratuito, iscrizione in segreteria.",
+			"Doposcuola per ragazzi con DSA\nDue educatrici specializzate aiutano gli studenti delle medie con dislessia o discalculia a fare i compiti con metodi e programmi adatti. Martedì e giovedì, 14.30–17.30, in piccoli gruppi di quattro. 140 euro al mese.",
+			"Tata serale trilingue\nMi chiamo Lin Jiayi, ho 29 anni e parlo cinese, italiano e inglese. Vengo a casa vostra la sera e nel fine settimana, metto a letto i bambini e leggo loro storie nelle tre lingue. Bambini dai 2 anni in su. 13 euro all'ora."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0011-1",
+				"stem": "La figlia di Mirela, in seconda media, ha un disturbo della lettura diagnosticato da poco. I genitori cercano qualcuno che la segua nello studio il pomeriggio.",
+				"answer": 5,
+				"explanation": {
+					"en": "The after-school group helps middle-school pupils with dyslexia (“dislessia”) with their homework in the afternoon.",
+					"de": "Die Nachmittagsbetreuung hilft Mittelschülern mit Legasthenie („dislessia“) nachmittags bei den Hausaufgaben."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-2",
+				"stem": "Rosanna lavora come infermiera nel reparto di cardiologia di Bolzano, con turni anche a Natale e a Pasqua. Cerca dove lasciare la figlia di un anno.",
+				"answer": 0,
+				"explanation": {
+					"en": "The hospital nursery takes staff children from 3 months to 3 years and is open on public holidays too.",
+					"de": "Die Betriebskita des Krankenhauses nimmt Kinder des Personals von 3 Monaten bis 3 Jahren auf und ist auch an Feiertagen geöffnet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-3",
+				"stem": "Due fratelli di 8 anni vanno a basket dopo la scuola tre volte alla settimana, ma i genitori lavorano fino alle 18 e nessuno può portarli.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Pedibus” walks primary-school children from school to sports training three times a week. The swimming babysitter only goes to the pool or lake.",
+					"de": "Der „Pedibus“ begleitet Grundschulkinder dreimal pro Woche zu Fuß von der Schule zum Training. Die Babysitterin mit Rettungsschein geht nur ins Schwimmbad oder an den See."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-4",
+				"stem": "Il figlio di Edoardo, 11 anni, passa le ore a lanciare in aria tre palline senza farle cadere. A luglio ha una settimana in cui nessuno può stare con lui.",
+				"answer": 3,
+				"explanation": {
+					"en": "The circus week in July is for ages 8 to 13 and includes juggling (“giocoleria”) from 9 to 16.",
+					"de": "Die Zirkuswoche im Juli ist für 8- bis 13-Jährige und umfasst Jonglieren („giocoleria“) von 9 bis 16 Uhr."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-5",
+				"stem": "Rodrigo e sua moglie escono il sabato sera. Vorrebbero che intanto il loro bambino di tre anni ascoltasse anche qualche fiaba in inglese.",
+				"answer": 6,
+				"explanation": {
+					"en": "Lin Jiayi babysits in the evening and at weekends and reads stories in Chinese, Italian and English.",
+					"de": "Lin Jiayi betreut abends und am Wochenende und liest Geschichten auf Chinesisch, Italienisch und Englisch vor."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ricordi Digitali\nTrasferiamo su chiavetta o nel cloud videocassette VHS, pellicole Super 8, diapositive e vecchie foto e, se serve, ne miglioriamo i colori. Consegna in due settimane, oppure in tre giorni con il servizio urgente (+30%). Via Grande 88, Livorno.",
+			"Assistenza macchine da caffè\nRipariamo macchine espresso per la casa e per i bar, togliamo il calcare e cambiamo le guarnizioni. Se la riparazione richiede più di tre giorni, vi prestiamo gratis una macchina sostitutiva. Ritiro e consegna in tutta la provincia di Livorno.",
+			"Tappezzeria Bacci\nRifacciamo l'imbottitura e il rivestimento di poltrone, divani, sedie e testate del letto, anche con stoffe portate dal cliente. Preventivo gratuito a casa vostra. Tempi di consegna: circa un mese. Chiuso il sabato.",
+			"Console e controller\nIl joystick non risponde? La console si spegne da sola? Ripariamo console e controller delle principali marche, anche con pulsanti rotti. Diagnosi gratuita in 24 ore, garanzia di sei mesi sulla riparazione. Non ripariamo computer né telefoni.",
+			"Attrezzatura outdoor rinnovata\nCuciamo e impermeabilizziamo tende, zaini e giacche tecniche, cambiamo cerniere e fibbie, ripariamo materassini gonfiabili. Spedite il pacco con l'etichetta che vi mandiamo per e-mail: niente negozio, solo un laboratorio che lavora per posta.",
+			"Caldaie Fontanelli\nManutenzione annuale e controllo obbligatorio dei fumi, riparazioni urgenti entro la giornata, anche il sabato. Tecnici autorizzati per le principali marche. Fino al 31 ottobre 2026 il controllo annuale costa solo 75 euro.",
+			"Antenne e parabole\nInstalliamo e orientiamo antenne TV e parabole satellitari per ricevere canali stranieri: arabi, rumeni, albanesi, cinesi e altri. Interventi su tetti fino a cinque piani. Sopralluogo gratuito, lavoro completato entro una settimana."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0012-1",
+				"stem": "Dopo un'escursione in Corsica lo zaino di Gemma ha la chiusura lampo rotta. Lei abita in un paesino di montagna senza negozi.",
+				"answer": 4,
+				"explanation": {
+					"en": "The outdoor workshop replaces zips (“cerniere”) on rucksacks and works by post, so she can send it from home.",
+					"de": "Die Outdoor-Werkstatt tauscht Reißverschlüsse („cerniere“) an Rucksäcken und arbeitet per Post, sie kann ihn also von zu Hause schicken."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-2",
+				"stem": "Fatmir vorrebbe guardare in salotto i programmi delle televisioni di Tirana.",
+				"answer": 6,
+				"explanation": {
+					"en": "The antenna service installs satellite dishes for foreign channels, including Albanian ones.",
+					"de": "Der Antennendienst installiert Satellitenschüsseln für ausländische Sender, auch albanische."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-3",
+				"stem": "I nonni di Eleonora hanno filmato il loro matrimonio negli anni Ottanta. Fra dieci giorni è il loro anniversario e lei vorrebbe regalare ai parenti una copia da guardare sul computer.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Ricordi Digitali” converts old video cassettes to digital, and the urgent service takes three days, in time for the anniversary.",
+					"de": "„Ricordi Digitali“ digitalisiert alte Videokassetten, und der Eilservice dauert drei Tage, rechtzeitig zum Jahrestag."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-4",
+				"stem": "Al bar di Carlo perde acqua la macchina con cui prepara i caffè. Lui ha paura di restarne senza per tutta la durata della riparazione.",
+				"answer": 1,
+				"explanation": {
+					"en": "The coffee machine service repairs bar machines and lends a replacement free of charge if the repair takes longer than three days.",
+					"de": "Der Kaffeemaschinenservice repariert Barmaschinen und leiht kostenlos ein Ersatzgerät, wenn die Reparatur länger als drei Tage dauert."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-5",
+				"stem": "Il gatto di Samira ha graffiato la vecchia poltrona del nonno e la stoffa è tutta strappata, ma lei non vuole buttarla.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Tappezzeria Bacci” re-covers and re-stuffs armchairs.",
+					"de": "„Tappezzeria Bacci“ bezieht und polstert Sessel neu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Fiera del fumetto usato\nAlbi, manga e giochi di carte da collezione, comprati e venduti tra appassionati. Domenica 8 febbraio 2026, 9–19, al Centro Allende della Spezia. Chi vuole vendere prenota un tavolo a 15 euro; per i visitatori l'ingresso è libero.",
+			"Mercato dei formaggi di capra\nOgni secondo sabato del mese, 8–13, in piazza Cavour: dieci piccoli allevatori della Val di Vara portano formaggi freschi e stagionati, yogurt e ricotta di capra. Si può pagare anche con la carta.",
+			"Vintage & Sartoria\nAbiti e accessori degli anni '60–'90 scelti da giovani stilisti, che li accorciano o li stringono sul posto mentre aspettate. Ogni ultima domenica del mese, 10–20, ai Giardini Pubblici della Spezia.",
+			"Scambio di attrezzatura sportiva\nSci, scarponi, caschi, racchette: portate quello che ai vostri figli non va più bene e prendete in cambio altre misure, senza soldi. Sabato 17 ottobre 2026, 15–19, nella palestra della scuola Fontana. Solo attrezzatura pulita e funzionante.",
+			"Mercatino dell'elettronica ricondizionata\nComputer portatili, tablet e telefoni usati, controllati da tecnici e venduti con un anno di garanzia. Ogni giovedì, 15–20, nel cortile dell'ex caserma di via XX Settembre. Si accettano anche vecchi apparecchi da riciclare.",
+			"Baratto di semi e piantine\nOrtolani e giardinieri si scambiano semi antichi, piantine di pomodoro e talee. Si porta qualcosa e si prende qualcosa, niente soldi. Domenica 22 marzo 2026, 9–13, nel giardino di Villa Marigola, a Lerici.",
+			"Mercato notturno dell'artigianato\nCesti, ceramiche, oggetti in ardesia e saponi naturali fatti a mano da artigiani liguri. Tutti i venerdì di luglio e di agosto, 19–24, sul lungomare di Portovenere. Bancarelle anche di cibo da strada."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0013-1",
+				"stem": "Gerardo vorrebbe coltivare varietà di pomodoro di una volta e ha molte sementi di zucchina in più da dare via.",
+				"answer": 5,
+				"explanation": {
+					"en": "At the seed swap gardeners exchange old seeds and tomato seedlings without money.",
+					"de": "Beim Saatguttausch tauschen Gärtner alte Samen und Tomatenpflanzen ohne Geld."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-2",
+				"stem": "In soffitta Alessia ha trovato una scatola di vecchi manga e vorrebbe guadagnare qualcosa vendendoli a chi li colleziona.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the second-hand comics fair collectors buy and sell manga, and sellers can book a table.",
+					"de": "Auf der Messe für gebrauchte Comics kaufen und verkaufen Sammler Mangas, und Verkäufer können einen Tisch buchen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-3",
+				"stem": "Il computer di Tarek si è rotto. Ne vuole uno di seconda mano, ma con la sicurezza di poterlo far sistemare se si guasta. Finisce di lavorare alle 14.",
+				"answer": 4,
+				"explanation": {
+					"en": "The refurbished electronics market sells used laptops with a one-year warranty, on Thursdays from 15.",
+					"de": "Der Markt für generalüberholte Elektronik verkauft gebrauchte Laptops mit einem Jahr Garantie, donnerstags ab 15 Uhr."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-4",
+				"stem": "I due figli di Sonia sono cresciuti e gli scarponi da sci dell'anno scorso sono diventati stretti. Lei non vuole spendere per comprarne di nuovi.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the sports equipment swap you bring what no longer fits your children and take other sizes in exchange, without money.",
+					"de": "Beim Tausch von Sportausrüstung bringt man, was den Kindern nicht mehr passt, und nimmt andere Größen mit, ohne Geld."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-5",
+				"stem": "Per una festa a tema Liliana vuole un vestito originale di qualche decennio fa, ma è molto bassa e di solito deve far sistemare tutto ciò che compra.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Vintage & Sartoria” sells clothes from the 60s to the 90s and shortens them on the spot.",
+					"de": "„Vintage & Sartoria“ verkauft Kleidung aus den 60er- bis 90er-Jahren und kürzt sie sofort vor Ort."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museo della seta, Como\nDal baco alla cravatta: macchinari originali, tessuti e campionari del Novecento. Il sabato alle 15 laboratorio di stampa su seta per adulti (20 euro, prenotazione obbligatoria). Aperto dal martedì al sabato, 10–18.",
+			"Museo della macchina da scrivere, Varese\nPiù di 400 modelli dal 1870 a oggi, molti dei quali si possono provare. Visite guidate in inglese e in tedesco la domenica alle 11. Aperto solo nel fine settimana, 10–17. Ingresso 6 euro.",
+			"Museo del volo, Somma Lombardo\nAerei storici, motori e un simulatore su cui possono salire i ragazzi dai 12 anni (5 euro in più). Aperto tutti i giorni, 9.30–18.30. A dieci minuti dall'aeroporto di Malpensa, con navetta gratuita dal Terminal 1.",
+			"Museo degli strumenti scientifici, Monza\nMicroscopi, telescopi e bilance di precisione dal Seicento all'Ottocento. Ogni primo mercoledì del mese apertura serale fino alle 23, con un fisico che spiega gli esperimenti. Ingresso gratuito per gli studenti universitari.",
+			"Museo archeologico, Lodi\nReperti romani e longobardi trovati nella zona. Ogni domenica pomeriggio, per le famiglie, scavo simulato in una vasca di sabbia per bambini dai 5 ai 10 anni. Tutto il museo è accessibile in sedia a rotelle. Ingresso 5 euro.",
+			"Museo del profumo, Milano\nUn percorso tra essenze, flaconi antichi e la storia dei profumieri italiani. Il giovedì sera, 18–21, laboratorio per creare un profumo personale da portare a casa (35 euro). Il museo è chiuso il lunedì.",
+			"Galleria d'arte contemporanea, Mantova\nOpere di artisti italiani del Novecento in una villa con parco. Audioguide gratuite in otto lingue, tra cui cinese e arabo, da scaricare sul telefono. Il primo lunedì del mese è aperta solo ai gruppi scolastici."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0014-1",
+				"stem": "Rania, giornalista di Casablanca in Italia per una settimana, vorrebbe visitare una collezione di quadri e sculture con le spiegazioni nella sua lingua, da ascoltare sul cellulare.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Mantua gallery shows modern art and offers free audio guides in Arabic to download onto your phone.",
+					"de": "Die Galerie in Mantua zeigt moderne Kunst und bietet kostenlose Audioguides auf Arabisch zum Herunterladen aufs Handy."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-2",
+				"stem": "Un sabato pomeriggio Rosaria vorrebbe imparare a decorare un tessuto pregiato proprio nel luogo che racconta come veniva prodotto.",
+				"answer": 0,
+				"explanation": {
+					"en": "The silk museum tells the history of silk and has a silk-printing workshop on Saturdays at 15. The perfume workshop is on Thursdays and is not about fabric.",
+					"de": "Das Seidenmuseum erzählt die Geschichte der Seide und bietet samstags um 15 Uhr einen Seidendruck-Workshop an. Der Parfümworkshop ist donnerstags und hat nichts mit Stoff zu tun."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-3",
+				"stem": "Lorenzo, 14 anni, sogna di diventare pilota. La sua famiglia ha qualche ora libera tra due coincidenze aeree prima di partire per Lisbona.",
+				"answer": 2,
+				"explanation": {
+					"en": "The flight museum has a simulator for children from 12 and a free shuttle from Malpensa airport.",
+					"de": "Das Luftfahrtmuseum hat einen Simulator für Kinder ab 12 und einen kostenlosen Shuttle vom Flughafen Malpensa."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-4",
+				"stem": "Ugo è iscritto a Fisica e lavora tutto il giorno: può visitare un museo solo dopo cena e ha pochi soldi.",
+				"answer": 3,
+				"explanation": {
+					"en": "The scientific instruments museum opens until 23 once a month and is free for university students.",
+					"de": "Das Museum für wissenschaftliche Instrumente hat einmal im Monat bis 23 Uhr geöffnet und ist für Studierende kostenlos."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-5",
+				"stem": "Wilhelmine, turista austriaca che non parla italiano, vuole vedere come si scrivevano le lettere prima dei computer. È libera domenica mattina.",
+				"answer": 1,
+				"explanation": {
+					"en": "The typewriter museum has guided tours in German on Sundays at 11.",
+					"de": "Das Schreibmaschinenmuseum bietet sonntags um 11 Uhr Führungen auf Deutsch an."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Albergo diffuso Sa Domo, Bosa\nLe camere sono sparse in sei case antiche del borgo, ognuna con la sua cucina; la reception e la colazione sono nella piazza principale. Ideale per chi vuole vivere come un abitante del posto. Soggiorno minimo di tre notti. Niente auto nel centro storico.",
+			"Eco-lodge Su Mudregu\nCinque bungalow di legno nella macchia mediterranea, con pannelli solari. Niente Wi-Fi e niente televisione, per staccare davvero. Colazione biologica compresa. Si arriva solo con una strada sterrata: è consigliata un'auto alta.",
+			"Hotel Corallo, Alghero\nSpa con piscina interna, sauna e massaggi, riservata agli ospiti dai 16 anni in su. Camere vista mare, mezza pensione con cucina di pesce. Aperto da aprile a ottobre. Per soggiorni di sette notti, una notte è in regalo.",
+			"Hotel Lavoro & Mare, Cagliari\nCamere con scrivania grande, sala per videochiamate da prenotare e Wi-Fi in fibra in tutto l'albergo. Tariffe mensili da novembre a marzo per chi lavora a distanza. A cinque minuti a piedi dalla spiaggia.",
+			"Casa vacanze Le Querce, Barbagia\nUna grande casa con nove camere e sei bagni per gruppi fino a 22 persone: cucina professionale, sala da pranzo con un unico tavolo e cortile con forno a legna. Si affitta solo intera, per almeno due notti.",
+			"Ostello Musica, Sassari\nLetti in camere da quattro e da sei, cucina comune e una sala prove insonorizzata con batteria e amplificatori, da prenotare a ore. Jam session il giovedì sera. Prezzi da 24 euro a notte.",
+			"Residence Sole e Bambini, Villasimius\nAppartamenti con angolo cottura e miniclub gratuito per bambini dai 4 ai 12 anni, mattina e pomeriggio. Spiaggia privata con ombrellone compreso. A luglio e agosto si affitta solo da sabato a sabato."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0015-1",
+				"stem": "Fiorenza e i suoi cugini organizzano una riunione di famiglia per venti persone: vogliono cucinare insieme e mangiare tutti seduti alla stessa tavola.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Le Querce” takes groups of up to 22 and has a professional kitchen and a dining room with one single table.",
+					"de": "„Le Querce“ nimmt Gruppen bis 22 Personen auf und hat eine Profiküche und einen Speisesaal mit einem einzigen Tisch."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-2",
+				"stem": "Thomas, grafico olandese che lavora al computer per un'agenzia di Rotterdam, vorrebbe passare i mesi freddi al caldo, vicino al mare, continuando a lavorare.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Lavoro & Mare” offers monthly winter rates for remote workers, with fast Wi-Fi, near the beach.",
+					"de": "„Lavoro & Mare“ bietet Monatspreise im Winter für Remote-Arbeitende, mit schnellem WLAN, nahe am Strand."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-3",
+				"stem": "Ivo e sua moglie vogliono festeggiare dieci anni di matrimonio a maggio con qualche giorno di benessere e tranquillità, lontano dalle grida dei bambini.",
+				"answer": 2,
+				"explanation": {
+					"en": "Hotel Corallo has a spa only for guests aged 16 and over and is open in May. The residence has a kids' club.",
+					"de": "Das Hotel Corallo hat einen Wellnessbereich nur für Gäste ab 16 und ist im Mai geöffnet. Das Residence hat einen Kinderclub."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-4",
+				"stem": "Jun e i suoi amici suonano in una band e anche in vacanza non vogliono smettere di provare. Hanno pochi soldi.",
+				"answer": 5,
+				"explanation": {
+					"en": "The music hostel is cheap and has a soundproof rehearsal room with drums and amplifiers.",
+					"de": "Das Musik-Hostel ist günstig und hat einen schallisolierten Proberaum mit Schlagzeug und Verstärkern."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-5",
+				"stem": "Giuliana è stanca di essere sempre connessa: vorrebbe passare qualche giorno nella natura senza telefono né schermi. Ha un fuoristrada.",
+				"answer": 1,
+				"explanation": {
+					"en": "The eco-lodge has no Wi-Fi and no TV and is reached by a dirt road, which her off-road car can manage.",
+					"de": "Die Öko-Lodge hat weder WLAN noch Fernseher und liegt an einer Schotterstraße, die ihr Geländewagen schafft."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Prestito di strumenti musicali\nCon la tessera della biblioteca si possono prendere in prestito per un mese chitarre, ukulele, tastiere e un violino. Insieme allo strumento si riceve un libro di esercizi per principianti. I minori di 14 anni devono essere accompagnati da un genitore.",
+			"FabLab al piano terra\nStampante 3D, macchina per il taglio laser e computer con programmi di grafica. Per il primo utilizzo è obbligatorio un corso di sicurezza di due ore, il sabato alle 10. Il materiale si paga a peso. Aperto dal martedì al sabato.",
+			"Consulenza per la tesi\nUna bibliotecaria esperta aiuta gli studenti universitari a cercare articoli scientifici nelle banche dati e a scrivere correttamente la bibliografia. Appuntamenti individuali di 45 minuti, il lunedì e il giovedì. Servizio gratuito.",
+			"Prestito da altre biblioteche\nIl libro che cercate non c'è a Treviso? Lo facciamo arrivare da un'altra biblioteca in circa dieci giorni. Il servizio costa 3 euro per libro, 8 euro se il volume arriva dall'estero. Si richiede allo sportello o sul sito.",
+			"Conversazione in spagnolo\nOgni venerdì dalle 18 alle 19.30, una volontaria colombiana guida un gruppo di conversazione per chi ha già un livello intermedio. Al massimo dieci persone. Gratuito per chi ha la tessera della biblioteca.",
+			"Notizie vere o false?\nTre incontri serali a marzo per imparare a riconoscere le notizie false che girano in rete e a controllare fonti e foto. Rivolto soprattutto agli over 60, con esercizi su tablet forniti dalla biblioteca. Iscrizione obbligatoria.",
+			"Libri in viaggio\nNella sala d'attesa della stazione di Treviso c'è uno scaffale della biblioteca: prendete un libro senza bisogno della tessera, leggetelo in treno e lasciatelo in qualsiasi altra stazione del Veneto, con l'etichetta apposita."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0016-1",
+				"stem": "Michela, sessantottenne, riceve continuamente sul telefono articoli strani dai gruppi di amici e non sa mai se crederci o no.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Notizie vere o false?” teaches people over 60 how to spot fake news online and check sources.",
+					"de": "„Notizie vere o false?“ zeigt Menschen über 60, wie man Falschmeldungen im Netz erkennt und Quellen prüft."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-2",
+				"stem": "Davide, 16 anni, vorrebbe capire se uno strumento a corde fa per lui prima di chiedere ai genitori di comprargliene uno.",
+				"answer": 0,
+				"explanation": {
+					"en": "The library lends guitars for a month, and at 16 he does not need a parent with him.",
+					"de": "Die Bibliothek verleiht Gitarren für einen Monat, und mit 16 braucht er keinen Elternteil als Begleitung."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-3",
+				"stem": "Lidia ha bisogno di un saggio pubblicato da una piccola casa editrice di Buenos Aires: in Italia non lo possiede nessuno.",
+				"answer": 3,
+				"explanation": {
+					"en": "The interlibrary loan service can bring a book from abroad for 8 euros. The Spanish conversation group does not lend books.",
+					"de": "Die Fernleihe kann ein Buch aus dem Ausland für 8 Euro besorgen. Die spanische Gesprächsgruppe verleiht keine Bücher."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-4",
+				"stem": "Sabrina, designer, deve realizzare un piccolo prototipo di plastica per un cliente, ma non ha mai usato macchine di questo tipo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The FabLab has a 3D printer, and first-time users take a safety course.",
+					"de": "Das FabLab hat einen 3D-Drucker, und wer ihn zum ersten Mal nutzt, macht einen Sicherheitskurs."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-5",
+				"stem": "Amir sta per laurearsi in Biologia e non sa come trovare le ricerche più recenti da citare nel suo lavoro finale.",
+				"answer": 2,
+				"explanation": {
+					"en": "The thesis advice service helps university students find scientific articles in databases.",
+					"de": "Die Beratung für Abschlussarbeiten hilft Studierenden, wissenschaftliche Artikel in Datenbanken zu finden."
+				}
+			}
+		]
+	}
+]

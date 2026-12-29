@@ -1,0 +1,99 @@
+{
+	"level": "a1",
+	"scoring": "cefr",
+	"choices": 3,
+	"minutes": 40,
+	"shortMinutes": 15,
+	"types": [
+		{
+			"type": "context",
+			"items": 6,
+			"short": 2,
+			"instruction": {
+				"de": "Welches Wort passt in die Lücke? Wähle a, b oder c.",
+				"en": "Which word fits the gap? Choose a, b or c.",
+				"hr": "Koja riječ pristaje u prazninu? Odaberi a, b ili c.",
+				"es": "¿Qué palabra encaja en el hueco? Elige a, b o c.",
+				"ja": "空欄に合う言葉はどれですか。a、b、cから選んでください。",
+				"zh-Hans": "哪个词适合填入空白处？请选择 a、b 或 c。",
+				"ko": "빈칸에 알맞은 단어는 무엇입니까? a, b, c 중에서 고르세요.",
+				"ms": "Perkataan manakah yang sesuai untuk tempat kosong? Pilih a, b atau c."
+			}
+		},
+		{
+			"type": "grammar-form",
+			"items": 6,
+			"short": 2,
+			"instruction": {
+				"de": "Welche Form passt in die Lücke? Wähle a, b oder c.",
+				"en": "Which form fits the gap? Choose a, b or c.",
+				"hr": "Koji oblik pristaje u prazninu? Odaberi a, b ili c.",
+				"es": "¿Qué forma encaja en el hueco? Elige a, b o c.",
+				"ja": "空欄に合う形はどれですか。a、b、cから選んでください。",
+				"zh-Hans": "哪种形式适合填入空白处？请选择 a、b 或 c。",
+				"ko": "빈칸에 알맞은 형태는 무엇입니까? a, b, c 중에서 고르세요.",
+				"ms": "Bentuk manakah yang sesuai untuk tempat kosong? Pilih a, b atau c."
+			}
+		},
+		{
+			"type": "text-grammar",
+			"items": 1,
+			"short": 0,
+			"instruction": {
+				"de": "Lies den Text. Was passt in die Lücken? Wähle a, b oder c.",
+				"en": "Read the text. What fits the gaps? Choose a, b or c.",
+				"hr": "Pročitaj tekst. Što pristaje u praznine? Odaberi a, b ili c.",
+				"es": "Lee el texto. ¿Qué encaja en los huecos? Elige a, b o c.",
+				"ja": "文章を読んでください。空欄に合うものはどれですか。a、b、cから選んでください。",
+				"zh-Hans": "阅读短文。哪个选项适合填入空白处？请选择 a、b 或 c。",
+				"ko": "글을 읽으세요. 빈칸에 알맞은 것은 무엇입니까? a, b, c 중에서 고르세요.",
+				"ms": "Baca teks itu. Apakah yang sesuai untuk tempat kosong? Pilih a, b atau c."
+			}
+		},
+		{
+			"type": "short-text",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"de": "Lies die kurzen Texte und wähle die richtige Antwort: a, b oder c.",
+				"en": "Read the short texts and choose the right answer: a, b or c.",
+				"hr": "Pročitaj kratke tekstove i odaberi točan odgovor: a, b ili c.",
+				"es": "Lee los textos breves y elige la respuesta correcta: a, b o c.",
+				"ja": "短い文章を読んで、正しい答えをa、b、cから選んでください。",
+				"zh-Hans": "阅读短文，选出正确答案：a、b 或 c。",
+				"ko": "짧은 글을 읽고 알맞은 답을 a, b, c 중에서 고르세요.",
+				"ms": "Baca teks pendek itu dan pilih jawapan yang betul: a, b atau c."
+			}
+		},
+		{
+			"type": "match-texts",
+			"items": 1,
+			"short": 1,
+			"instruction": {
+				"de": "Lies die Situationen und die Anzeigen. Welche Anzeige passt? Jede Anzeige passt höchstens einmal, nicht jede passt.",
+				"en": "Read the situations and the notices. Which notice fits? Each notice fits once at most, and not every one fits.",
+				"hr": "Pročitaj situacije i oglase. Koji oglas odgovara? Svaki oglas odgovara najviše jednom i ne odgovara svaki.",
+				"es": "Lee las situaciones y los anuncios. ¿Qué anuncio corresponde? Cada anuncio se usa como mucho una vez y no todos corresponden.",
+				"ja": "状況と広告を読んでください。どの広告が合いますか。広告は一回しか使えず、合わないものもあります。",
+				"zh-Hans": "阅读情境和广告。哪则广告合适？每则广告最多用一次，并非每则都合适。",
+				"ko": "상황과 광고를 읽으세요. 어느 광고가 맞습니까? 각 광고는 한 번만 쓸 수 있고, 맞지 않는 광고도 있습니다.",
+				"ms": "Baca situasi dan iklan itu. Iklan manakah yang sesuai? Setiap iklan digunakan sekali sahaja dan bukan semuanya sesuai."
+			}
+		},
+		{
+			"type": "medium-text",
+			"items": 1,
+			"short": 0,
+			"instruction": {
+				"de": "Lies den Text und wähle die richtige Antwort: a, b oder c.",
+				"en": "Read the text and choose the right answer: a, b or c.",
+				"hr": "Pročitaj tekst i odaberi točan odgovor: a, b ili c.",
+				"es": "Lee el texto y elige la respuesta correcta: a, b o c.",
+				"ja": "文章を読んで、正しい答えをa、b、cから選んでください。",
+				"zh-Hans": "阅读短文，选出正确答案：a、b 或 c。",
+				"ko": "글을 읽고 알맞은 답을 a, b, c 중에서 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan yang betul: a, b atau c."
+			}
+		}
+	]
+}

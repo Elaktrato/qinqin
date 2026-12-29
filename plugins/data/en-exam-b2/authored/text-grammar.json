@@ -1,0 +1,1666 @@
+[
+	{
+		"id": "b2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Fergal,\n\nYou'll never guess what's in my garage. Last month I bought a 1972 Vespa which is said [1] in a barn near Leominster for over thirty years. The man who sold it described it as 'in good condition', but he had clearly been rather optimistic. [2] the engine apart, I found rust in places I didn't even know an engine had. Rarely [3] so much of it in one place! Still, I'm enjoying the challenge. I've joined an online forum for scooter fans, and the members, most of [4] have restored several old machines, are incredibly patient with my questions. One of them has suggested that I [5] the original paint rather than respraying it, because collectors apparently value it more. If all goes well, the Vespa should be on the road by the summer, and you can have the first ride – provided you bring your own helmet!\n\nTake care,\nHenrietta"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"to stand",
+					"to have stood",
+					"having stood"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“is said to have stood”: the standing happened before now (for thirty years until last month), so “said” is followed by the perfect infinitive. “to stand” would be about the present, and “said” cannot take an -ing form here.",
+					"de": "„is said to have stood“: Das Stehen liegt vor der Gegenwart (dreißig Jahre bis letzten Monat), deshalb folgt auf „said“ der Infinitiv Perfekt. „to stand“ bezöge sich auf die Gegenwart, und eine -ing-Form ist nach „said“ hier nicht möglich.",
+					"hr": "„is said to have stood“: stajanje se dogodilo prije sadašnjosti (trideset godina do prošlog mjeseca), pa nakon „said“ dolazi infinitiv perfekta. „to stand“ odnosio bi se na sadašnjost, a -ing oblik ovdje ne može stajati iza „said“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-passive-reporting"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"Taken",
+					"Having been taken",
+					"Having taken"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Having taken the engine apart, I found …”: “having” + past participle shows that the writer did this first, actively. “Having been taken” is passive, and “Taken” would mean that the writer herself was taken apart.",
+					"de": "„Having taken the engine apart, I found …“: „having“ + Partizip zeigt, dass die Schreiberin das zuerst und aktiv getan hat. „Having been taken“ ist Passiv, und „Taken“ würde bedeuten, dass sie selbst zerlegt wurde.",
+					"hr": "„Having taken the engine apart, I found …“: „having“ + particip pokazuje da je autorica pisma to najprije sama učinila. „Having been taken“ je pasiv, a „Taken“ bi značilo da je ona sama rastavljena."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"have I seen",
+					"I have seen",
+					"I did see"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “Rarely” at the start of a sentence, the auxiliary comes before the subject: “Rarely have I seen …”. Normal word order (“I have seen”, “I did see”) is wrong after it.",
+					"de": "Nach „Rarely“ am Satzanfang steht das Hilfsverb vor dem Subjekt: „Rarely have I seen …“. Die normale Wortstellung („I have seen“, „I did see“) ist danach falsch.",
+					"hr": "Nakon „Rarely“ na početku rečenice pomoćni glagol dolazi ispred subjekta: „Rarely have I seen …“. Uobičajeni red riječi („I have seen“, „I did see“) tu je pogrešan."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-inversion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"them",
+					"whom",
+					"who"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“most of whom”: after a preposition in a relative clause about people, English uses “whom”. “most of them” would need a new sentence or “and”, and “of who” is not used.",
+					"de": "„most of whom“: Nach einer Präposition im Relativsatz über Personen steht „whom“. „most of them“ bräuchte einen neuen Satz oder „and“, und „of who“ ist nicht üblich.",
+					"hr": "„most of whom“: nakon prijedloga u odnosnoj rečenici o osobama dolazi „whom“. „most of them“ trebao bi novu rečenicu ili „and“, a „of who“ se ne koristi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"should keep",
+					"to keep",
+					"keeping"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“suggested that I should keep”: after “suggest that”, the subject is followed by “should” + base form. “that I to keep” and “that I keeping” are not possible.",
+					"de": "„suggested that I should keep“: Nach „suggest that“ folgt auf das Subjekt „should“ + Grundform. „that I to keep“ und „that I keeping“ sind nicht möglich.",
+					"hr": "„suggested that I should keep“: nakon „suggest that“ subjekt prati „should“ + osnovni oblik. „that I to keep“ i „that I keeping“ nisu mogući."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-subjunctive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why I knit on the 7.42\n\nEvery weekday I spend fifty minutes on the train from Gravesend to London, and for years I simply scrolled through my phone. Then, last spring, my neighbour Winifred gave me a pair of needles and a ball of wool, and I [1] knitting on the train ever since. What surprised me most [2] how many strangers started talking to me. A man [3] opposite me one morning told me that his grandfather had knitted socks for the whole family. A student asked me to teach her, and now she brings her own needles every Tuesday. It seems that people on trains [4] much friendlier than we think – they just need a reason to start a conversation. I'm not a fast knitter, I must admit. [5] hard I try, a jumper takes me about three months. But I don't mind at all: those fifty minutes are the only part of my day when I'm not looking at a screen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"had been",
+					"have been",
+					"was"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I have been knitting … ever since”: the activity started last spring and still goes on, so the present perfect continuous is needed. “had been” would place it before another past time, and “was knitting ever since” is wrong.",
+					"de": "„I have been knitting … ever since“: Die Tätigkeit begann letzten Frühling und dauert noch an, deshalb braucht man das Present Perfect Continuous. „had been“ läge vor einem anderen Zeitpunkt in der Vergangenheit, und „was knitting ever since“ ist falsch.",
+					"hr": "„I have been knitting … ever since“: radnja je počela prošlog proljeća i još traje, pa treba present perfect continuous. „had been“ smjestio bi je prije nekog drugog prošlog trenutka, a „was knitting ever since“ je pogrešno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-perfect-continuous"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"it was",
+					"did",
+					"was"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“What surprised me most was how many …”: a “what” clause as subject is followed directly by “was”. An extra “it” is wrong, and “did” cannot link the two parts.",
+					"de": "„What surprised me most was how many …“: Auf einen „what“-Satz als Subjekt folgt direkt „was“. Ein zusätzliches „it“ ist falsch, und „did“ kann die beiden Teile nicht verbinden.",
+					"hr": "„What surprised me most was how many …“: nakon „what“-rečenice kao subjekta izravno slijedi „was“. Dodatni „it“ je pogrešan, a „did“ ne može povezati ta dva dijela."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-cleft-sentences"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"sitting",
+					"was sitting",
+					"who sitting"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“A man sitting opposite me” is a shortened form of “a man who was sitting opposite me”. “was sitting” would give the sentence two main verbs, and “who sitting” lacks the verb “was”.",
+					"de": "„A man sitting opposite me“ ist die Kurzform von „a man who was sitting opposite me“. Mit „was sitting“ hätte der Satz zwei Hauptverben, und bei „who sitting“ fehlt „was“.",
+					"hr": "„A man sitting opposite me“ skraćeni je oblik od „a man who was sitting opposite me“. S „was sitting“ rečenica bi imala dva glavna glagola, a u „who sitting“ nedostaje „was“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-reduced-relatives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"is",
+					"are",
+					"has"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“people … are”: “people” is always plural in English, so it takes “are”. “people is” is wrong, and “has much friendlier” makes no sense.",
+					"de": "„people … are“: „people“ ist im Englischen immer Plural und steht mit „are“. „people is“ ist falsch, und „has much friendlier“ ergibt keinen Sinn.",
+					"hr": "„people … are“: „people“ je u engleskom uvijek množina, pa ide uz „are“. „people is“ je pogrešno, a „has much friendlier“ nema smisla."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-collective-nouns"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"Whatever",
+					"No matter",
+					"However"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“However hard I try” = it doesn't matter how hard I try: “however” + adjective or adverb. “Whatever hard” is wrong, and “No matter” would need “how”.",
+					"de": "„However hard I try“ = egal, wie sehr ich mich anstrenge: „however“ + Adjektiv oder Adverb. „Whatever hard“ ist falsch, und „No matter“ bräuchte noch „how“.",
+					"hr": "„However hard I try“ = koliko god se trudim: „however“ + pridjev ili prilog. „Whatever hard“ je pogrešno, a „No matter“ trebao bi još „how“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-whatever"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello everyone on Quarry Lane,\n\nI'm Ruairi from number 17. I'm writing to let you know that we're finally having our loft converted. We were going to [1] the work last autumn, but our builders were fully booked, so they're now starting on Monday 9 February. I'm afraid the first fortnight is [2] to be noisy, as they'll be putting in new steel beams. They've promised not to start before 8 am, and they won't work at weekends. The skip will stand outside our house, [3] the builders' van will park on the main road, so nobody's drive should be blocked. If anything does cause a problem, please knock on our door [4] it suits you – even in the evening. We'd much prefer to sort things out quickly. Will it all be finished by Easter? The builders certainly think [5], and I really hope they're right!\n\nThanks for your patience,\nRuairi Sheehan\n07700 900412"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"started",
+					"start",
+					"starting"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“were going to start”: a plan in the past that did not happen is “was/were going to” + base form. “going to started” and “going to starting” are wrong.",
+					"de": "„were going to start“: Ein Plan in der Vergangenheit, der nicht ausgeführt wurde, ist „was/were going to“ + Grundform. „going to started“ und „going to starting“ sind falsch.",
+					"hr": "„were going to start“: plan u prošlosti koji se nije ostvario izražava se s „was/were going to“ + osnovni oblik. „going to started“ i „going to starting“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-future-in-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"bound",
+					"must",
+					"should"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“is bound to be noisy” = it will certainly be noisy: “be bound to” + base form. “is must to be” and “is should to be” are not possible, because modal verbs never follow “is” or take “to”.",
+					"de": "„is bound to be noisy“ = es wird sicher laut: „be bound to“ + Grundform. „is must to be“ und „is should to be“ sind nicht möglich, weil Modalverben nie nach „is“ stehen oder „to“ nehmen.",
+					"hr": "„is bound to be noisy“ = sigurno će biti bučno: „be bound to“ + osnovni oblik. „is must to be“ i „is should to be“ nisu mogući jer modalni glagoli nikad ne stoje iza „is“ niti uzimaju „to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-modals-advanced"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"despite",
+					"owing to",
+					"whereas"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“whereas” joins two clauses that contrast: the skip goes here, whereas the van goes there. “despite” and “owing to” must be followed by a noun or -ing form, not a whole clause.",
+					"de": "„whereas“ verbindet zwei gegensätzliche Sätze: Die Mulde steht hier, der Lieferwagen dagegen dort. Auf „despite“ und „owing to“ muss ein Nomen oder eine -ing-Form folgen, kein ganzer Satz.",
+					"hr": "„whereas“ povezuje dvije suprotstavljene rečenice: kontejner stoji ovdje, a kombi ondje. Nakon „despite“ i „owing to“ mora doći imenica ili -ing oblik, a ne cijela rečenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-linkers-formal"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"whenever",
+					"whoever",
+					"whichever"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“whenever it suits you” = at any time that suits you. “whoever” and “whichever” would need a person or a thing in the clause, so they do not fit.",
+					"de": "„whenever it suits you“ = wann immer es Ihnen passt. „whoever“ und „whichever“ bräuchten eine Person oder Sache im Satz und passen nicht.",
+					"hr": "„whenever it suits you“ = kad god vam odgovara. „whoever“ i „whichever“ trebali bi osobu ili stvar u rečenici, pa ne pristaju."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-whatever"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"it",
+					"that",
+					"so"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“think so” replaces a whole clause (they think it will be finished). “think it” is wrong, and “think that” would need a full clause after it.",
+					"de": "„think so“ ersetzt einen ganzen Satz (sie glauben, dass es fertig wird). „think it“ ist falsch, und nach „think that“ müsste ein ganzer Satz folgen.",
+					"hr": "„think so“ zamjenjuje cijelu rečenicu (misle da će biti gotovo). „think it“ je pogrešno, a nakon „think that“ morala bi slijediti cijela rečenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-substitution"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Saturday 7 March\n\nToday was my first proper shift at the hedgehog hospital in Tadcaster. I'd been on the waiting list since October, so I was thrilled when Morwenna finally rang last week. It was Morwenna [1] who showed me round: she has run the hospital from her own garage since 2015. She had warned me on the phone that the work [2] exciting, and she was right. I spent the first two hours cleaning out boxes and weighing tiny patients. [3], each hedgehog gets a card with its name and weight on it. My favourite is a young female called Bramble, who arrived in January weighing less than an apple. She's now almost heavy enough [4] back into the wild. According to Morwenna, the number of hedgehogs in Britain [5] fallen sharply in recent years, so every single one we save really matters. I came home smelling terrible, but I can't wait to go back next Saturday."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"itself",
+					"her own",
+					"herself"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Morwenna herself” stresses that it was the owner in person who showed the writer round. “itself” is for things, and “her own” needs a noun after it.",
+					"de": "„Morwenna herself“ betont, dass die Besitzerin persönlich die Führung übernahm. „itself“ steht für Dinge, und nach „her own“ muss ein Nomen folgen.",
+					"hr": "„Morwenna herself“ naglašava da je upravo vlasnica osobno vodila obilazak bolnice. „itself“ se koristi za stvari, a nakon „her own“ mora doći imenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-emphasis"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"wouldn't be",
+					"won't have been",
+					"isn't being"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“had warned me that the work wouldn't be exciting”: a prediction made in the past about the later shift uses “would”. “won't have been” looks back from a future time, and “isn't being” is not used for this meaning.",
+					"de": "„had warned me that the work wouldn't be exciting“: Eine Vorhersage in der Vergangenheit über die spätere Schicht steht mit „would“. „won't have been“ blickt von einem Zukunftspunkt zurück, und „isn't being“ passt hier nicht.",
+					"hr": "„had warned me that the work wouldn't be exciting“: predviđanje izrečeno u prošlosti o kasnijoj smjeni izražava se s „would“. „won't have been“ gleda unatrag iz budućnosti, a „isn't being“ ovdje ne pristaje."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-future-in-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"Having weighed",
+					"Once weighed",
+					"Weighing"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Once weighed, each hedgehog gets a card” = once it has been weighed: the hedgehog is weighed by someone, so a passive participle is needed. “Having weighed” and “Weighing” would mean the hedgehog does the weighing.",
+					"de": "„Once weighed, each hedgehog gets a card“ = sobald er gewogen wurde: Der Igel wird gewogen, deshalb braucht man ein passives Partizip. „Having weighed“ und „Weighing“ würden heißen, dass der Igel selbst wiegt.",
+					"hr": "„Once weighed, each hedgehog gets a card“ = čim je izvagan: jež je izvagan, pa treba pasivni particip. „Having weighed“ i „Weighing“ značili bi da jež sam važe."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"to be released",
+					"being released",
+					"be released"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“heavy enough to be released”: “enough” is followed by a to-infinitive, here passive because someone releases her. “enough being released” and “enough be released” are wrong.",
+					"de": "„heavy enough to be released“: Auf „enough“ folgt ein to-Infinitiv, hier im Passiv, weil sie freigelassen wird. „enough being released“ und „enough be released“ sind falsch.",
+					"hr": "„heavy enough to be released“: nakon „enough“ dolazi infinitiv s „to“, ovdje u pasivu jer će je netko pustiti. „enough being released“ i „enough be released“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-too-enough"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"have",
+					"has",
+					"is"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“the number of hedgehogs … has fallen”: the subject is “the number”, which is singular, so “has”. “have” agrees wrongly with “hedgehogs”, and “is fallen” is not the present perfect.",
+					"de": "„the number of hedgehogs … has fallen“: Das Subjekt ist „the number“, also Singular, deshalb „has“. „have“ richtet sich fälschlich nach „hedgehogs“, und „is fallen“ ist kein Present Perfect.",
+					"hr": "„the number of hedgehogs … has fallen“: subjekt je „the number“, dakle jednina, pa „has“. „have“ se pogrešno slaže s „hedgehogs“, a „is fallen“ nije present perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Auntie Yaa,\n\nGreetings from St Mary's, the largest of the Isles of Scilly! Kobina and I arrived on Wednesday 12 August after a rough three-hour ferry crossing from Penzance, [1] I spent mostly lying down with my eyes closed. Luckily, the islands have made up for it. They are so small that you can walk round St Mary's in a single day, and the beaches are almost as white as the ones in Ghana – only much colder! The place [2] we're staying is a small farm that makes its own ice cream, and the owners have let us try every flavour. We're on number twelve now. Yesterday a little boat took us across to Tresco to see the famous gardens. The boatman, [3] these waters for forty years, told us that he had never once felt seasick. If only I [4] the same! We'd better [5] some proper walking tomorrow before we eat any more ice cream.\n\nSee you on the 22nd!\n\nLove,\nAdjoa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"which",
+					"that",
+					"what"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“…, which I spent mostly lying down”: after a comma, a relative clause about a thing (the crossing) starts with “which”. “that” is not used after a comma, and “what” cannot refer back to a noun.",
+					"de": "„…, which I spent mostly lying down“: Nach einem Komma beginnt ein Relativsatz über eine Sache (die Überfahrt) mit „which“. „that“ steht nicht nach einem Komma, und „what“ kann sich nicht auf ein Nomen beziehen.",
+					"hr": "„…, which I spent mostly lying down“: nakon zareza odnosna rečenica o stvari (plovidbi) počinje s „which“. „that“ ne dolazi iza zareza, a „what“ se ne može odnositi na imenicu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"what",
+					"which",
+					"where"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The place where we're staying is …”: “where” links “the place” to the clause. “The place which we're staying” would need “at”, and “what” cannot follow a noun.",
+					"de": "„The place where we're staying is …“: „where“ verbindet „the place“ mit dem Satz. „The place which we're staying“ bräuchte noch „at“, und „what“ kann nicht nach einem Nomen stehen.",
+					"hr": "„The place where we're staying is …“: „where“ povezuje „the place“ s rečenicom. „The place which we're staying“ trebao bi još „at“, a „what“ ne može stajati iza imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"sailed",
+					"having sailed",
+					"to sail"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The boatman, having sailed these waters for forty years, told us …”: “having” + past participle gives the background before the main action. “sailed” alone would read as a passive, and “to sail” makes no sense here.",
+					"de": "„The boatman, having sailed these waters for forty years, told us …“: „having“ + Partizip liefert den Hintergrund vor der Haupthandlung. „sailed“ allein wirkt wie ein Passiv, und „to sail“ ergibt hier keinen Sinn.",
+					"hr": "„The boatman, having sailed these waters for forty years, told us …“: „having“ + particip daje pozadinu prije glavne radnje. Sam „sailed“ djeluje kao pasiv, a „to sail“ ovdje nema smisla."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"can say",
+					"would have said",
+					"could say"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If only I could say the same!” expresses a wish about the present, so a past form follows “if only”. “can say” is not used after “if only”, and “would have said” is wrong here.",
+					"de": "„If only I could say the same!“ drückt einen Wunsch über die Gegenwart aus, deshalb folgt auf „if only“ eine Vergangenheitsform. „can say“ steht nicht nach „if only“, und „would have said“ ist hier falsch.",
+					"hr": "„If only I could say the same!“ izražava želju o sadašnjosti, pa nakon „if only“ dolazi prošli oblik. „can say“ ne dolazi iza „if only“, a „would have said“ je ovdje pogrešno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-unreal-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"do",
+					"to do",
+					"doing"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We'd better do”: “had better” is followed by the base form without “to”. “better to do” and “better doing” are wrong after “we'd”.",
+					"de": "„We'd better do“: Auf „had better“ folgt die Grundform ohne „to“. „better to do“ und „better doing“ sind nach „we'd“ falsch.",
+					"hr": "„We'd better do“: nakon „had better“ dolazi osnovni oblik bez „to“. „better to do“ i „better doing“ iza „we'd“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-modals-advanced"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi all – a quick introduction\n\nI'm Zbigniew, a retired postman from Bewdley, and I've finally joined this group after reading your posts for months. [1] I enjoy most is weaving baskets from willow, which I started doing two years ago when my daughter booked me onto a one-day course as a Christmas present. My first basket was a disaster: hardly [2] I put it on the kitchen table when the handle came off. Since then I've learnt a great deal, mostly from online videos and from a patient gentleman in Stourport [3] a small workshop behind a garden centre. These days I make about four baskets a month, [4] of which goes to a friend or relative. My grandchildren say they're far too nice to put shopping in, which rather misses the point! At the moment I'm soaking a fresh bundle of willow in the bath for my first log basket. The wet willow [5] wonderful, like a river bank in spring, but my wife isn't very pleased about the bath, so if anyone knows a better way to soak it, I'd be very grateful.\n\nLooking forward to getting to know you all,\nZbigniew"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"That",
+					"What",
+					"Which"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“What I enjoy most is …” = the thing that I enjoy most is …: a “what” clause stresses the hobby. “That” and “Which” cannot start such a clause.",
+					"de": "„What I enjoy most is …“ = das, was mir am meisten Spaß macht, ist …: Ein „what“-Satz hebt das Hobby hervor. „That“ und „Which“ können einen solchen Satz nicht einleiten.",
+					"hr": "„What I enjoy most is …“ = ono što najviše volim jest …: rečenica s „what“ ističe hobi. „That“ i „Which“ ne mogu započeti takvu rečenicu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-cleft-sentences"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"had",
+					"was",
+					"have"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“hardly had I put it on the kitchen table when …”: “hardly” at the start takes inversion with the past perfect. “was I put” would be passive (someone put me), and “have” is the wrong tense for a past story.",
+					"de": "„hardly had I put it on the kitchen table when …“: „hardly“ am Satzanfang verlangt Inversion mit dem Past Perfect. „was I put“ wäre Passiv (jemand hätte mich hingestellt), und „have“ ist für eine Geschichte in der Vergangenheit die falsche Zeit.",
+					"hr": "„hardly had I put it on the kitchen table when …“: „hardly“ na početku traži inverziju s past perfectom. „was I put“ bio bi pasiv (netko bi stavio mene), a „have“ je pogrešno vrijeme za priču u prošlosti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-inversion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"who running",
+					"runs",
+					"running"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“a patient gentleman … running a small workshop” is short for “who runs a small workshop”. “who running” lacks a verb, and “runs” without “who” cannot follow the noun here.",
+					"de": "„a patient gentleman … running a small workshop“ ist kurz für „who runs a small workshop“. Bei „who running“ fehlt ein Verb, und „runs“ ohne „who“ kann hier nicht nach dem Nomen stehen.",
+					"hr": "„a patient gentleman … running a small workshop“ skraćeno je od „who runs a small workshop“. U „who running“ nedostaje glagol, a „runs“ bez „who“ ne može ovdje stajati iza imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-reduced-relatives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"every",
+					"each",
+					"all"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“each of which goes”: “each of” is followed by a singular verb. “every of” is not possible, and “all of which” would need the plural “go”.",
+					"de": "„each of which goes“: Auf „each of“ folgt ein Verb im Singular. „every of“ ist nicht möglich, und „all of which“ bräuchte den Plural „go“.",
+					"hr": "„each of which goes“: nakon „each of“ dolazi glagol u jednini. „every of“ nije moguće, a „all of which“ trebao bi množinu „go“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"smells",
+					"is smelling",
+					"smell"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The wet willow smells wonderful”: “smell” describing a quality is a state verb and stays in the simple form, with -s for “the willow”. “is smelling” is not used for this meaning, and “smell” lacks the -s.",
+					"de": "„The wet willow smells wonderful“: „smell“ als Eigenschaft ist ein Zustandsverb und steht in der einfachen Form, mit -s für „the willow“. „is smelling“ passt in dieser Bedeutung nicht, und bei „smell“ fehlt das -s.",
+					"hr": "„The wet willow smells wonderful“: „smell“ kao svojstvo glagol je stanja i stoji u jednostavnom obliku, s -s za „the willow“. „is smelling“ se ne koristi u tom značenju, a „smell“ nema -s."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-stative-dynamic"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Dadi,\n\nThank you so much for the recipe book you made for me. I can't believe you wrote out all forty recipes by hand! I [1] straight away that it must have taken you months. Last Sunday I cooked for Ciaran's parents for the first time, and I chose your lamb biryani. I was terribly nervous, because his mum is a brilliant cook [2], and I'd never made biryani without you watching. I [3] worried, though. I followed every step exactly, they both had second helpings, and his mum even asked for the recipe. I told her it was a family secret and that I would have to ask you first. [4] you agree, I'll copy it out for her, but I'll leave out your special trick with the saffron. Next time I come up to Dewsbury, could you teach me to make your parathas? I've always wanted [5]. Mine always come out like cardboard!\n\nLots of love,\nSaanvi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"was knowing",
+					"knew",
+					"have known"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I knew straight away”: “know” is a state verb, so it is not used in the continuous form, and the story is in the past, so not the present perfect.",
+					"de": "„I knew straight away“: „know“ ist ein Zustandsverb und steht nicht in der Verlaufsform; die Geschichte ist in der Vergangenheit, also kein Present Perfect.",
+					"hr": "„I knew straight away“: „know“ je glagol stanja i ne stoji u trajnom obliku, a priča je u prošlosti, pa nije present perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-stative-dynamic"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"her",
+					"himself",
+					"herself"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“his mum is a brilliant cook herself” = she too is a good cook: “herself” after the noun adds emphasis. “himself” is for a man, and “her” cannot be used like this.",
+					"de": "„his mum is a brilliant cook herself“ = sie selbst kocht auch hervorragend: „herself“ nach dem Nomen betont. „himself“ steht für einen Mann, und „her“ kann so nicht verwendet werden.",
+					"hr": "„his mum is a brilliant cook herself“ = i ona sama izvrsno kuha: „herself“ iza imenice daje naglasak. „himself“ se odnosi na muškarca, a „her“ se ne može tako upotrijebiti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-emphasis"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"needn't have",
+					"didn't need",
+					"mustn't have"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I needn't have worried”: she did worry, but it turned out to be unnecessary, so “needn't have” + past participle. “didn't need worried” is the wrong form, and “mustn't have” has a different meaning.",
+					"de": "„I needn't have worried“: Sie hat sich Sorgen gemacht, aber es war unnötig, also „needn't have“ + Partizip. „didn't need worried“ ist die falsche Form, und „mustn't have“ bedeutet etwas anderes.",
+					"hr": "„I needn't have worried“: brinula se, ali pokazalo se da nije trebala, pa „needn't have“ + particip. „didn't need worried“ je pogrešan oblik, a „mustn't have“ znači nešto drugo."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-modals-advanced"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"Despite",
+					"Provided",
+					"Owing to"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Provided you agree, I'll copy it out” = only if you agree. “Despite” and “Owing to” are followed by a noun, not by a whole clause.",
+					"de": "„Provided you agree, I'll copy it out“ = nur wenn du einverstanden bist. Auf „Despite“ und „Owing to“ folgt ein Nomen, kein ganzer Satz.",
+					"hr": "„Provided you agree, I'll copy it out“ = samo ako se slažeš. Nakon „Despite“ i „Owing to“ dolazi imenica, a ne cijela rečenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-linkers-formal"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"so",
+					"for",
+					"to"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I've always wanted to” = wanted to learn it: “to” stands for the whole infinitive “to make your parathas”. “wanted so” and “wanted for” are wrong.",
+					"de": "„I've always wanted to“ = ich wollte es immer lernen: „to“ steht für den ganzen Infinitiv „to make your parathas“. „wanted so“ und „wanted for“ sind falsch.",
+					"hr": "„I've always wanted to“ = oduvijek sam to htjela naučiti: „to“ zamjenjuje cijeli infinitiv „to make your parathas“. „wanted so“ i „wanted for“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-substitution"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Switzerland by train – would we do it again?\n\nFor years Chukwudi and I thought a holiday in the mountains with three children would cost a fortune, so this summer we tried something different: ten days in Switzerland, by train all the way from Wellingborough. [1] we were sitting on the Eurostar did I stop worrying about the connections. What if one train was late and we missed the next? In the end, everything went smoothly. Our first stop was a farm guest house near Interlaken, where the owner welcomed us with a bowl of pears, [2] from the tree behind the barn that morning. [3] really do run their railways like clockwork: every train we took left at exactly the minute the timetable said. Our children are already asking when we [4] going back. Their favourite night was in a mountain hut, which [5] by the same family since 1890. My one piece of advice is to pack light, because you carry everything up and down a lot of station stairs!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"Until",
+					"Not until",
+					"Not when"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Not until we were sitting on the Eurostar did I stop worrying”: “not until” at the start is followed by inversion (“did I stop”). “Until” alone would not allow inversion, and “Not when” is not used.",
+					"de": "„Not until we were sitting on the Eurostar did I stop worrying“: Nach „not until“ am Satzanfang folgt Inversion („did I stop“). „Until“ allein erlaubt keine Inversion, und „Not when“ ist nicht üblich.",
+					"hr": "„Not until we were sitting on the Eurostar did I stop worrying“: nakon „not until“ na početku slijedi inverzija („did I stop“). Sam „Until“ ne dopušta inverziju, a „Not when“ se ne koristi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-inversion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"having picked",
+					"picking",
+					"picked"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“a bowl of pears, picked from the tree” = which had been picked: the pears were picked by someone, so the passive participle. “picking” and “having picked” would mean the pears did the picking.",
+					"de": "„a bowl of pears, picked from the tree“ = die gepflückt worden waren: Die Birnen wurden gepflückt, also passives Partizip. „picking“ und „having picked“ würden heißen, dass die Birnen selbst pflücken.",
+					"hr": "„a bowl of pears, picked from the tree“ = koje su ubrane: kruške je netko ubrao, pa pasivni particip. „picking“ i „having picked“ značili bi da kruške same beru."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-reduced-relatives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"The Swiss",
+					"Swiss",
+					"A Swiss"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The Swiss really do run their railways”: some nationality words (the Swiss, the Dutch, the Welsh) take “the” and a plural verb to mean the whole people. “Swiss” alone and “A Swiss” cannot mean the Swiss people.",
+					"de": "„The Swiss really do run their railways“: Manche Nationalitätswörter (the Swiss, the Dutch, the Welsh) stehen mit „the“ und Verb im Plural für das ganze Volk. „Swiss“ allein und „A Swiss“ können nicht die Schweizer bezeichnen.",
+					"hr": "„The Swiss really do run their railways“: neki nazivi naroda (the Swiss, the Dutch, the Welsh) dolaze s „the“ i glagolom u množini za cijeli narod. Sam „Swiss“ i „A Swiss“ ne mogu označavati Švicarce."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-articles-generic"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"will",
+					"would",
+					"are"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“asking when we are going back”: a planned future trip uses the present continuous, “are going”. “will going” and “would going” are not correct forms.",
+					"de": "„asking when we are going back“: Für eine geplante Reise in der Zukunft steht das Present Continuous, „are going“. „will going“ und „would going“ sind keine korrekten Formen.",
+					"hr": "„asking when we are going back“: za planirano buduće putovanje koristi se present continuous, „are going“. „will going“ i „would going“ nisu ispravni oblici."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-future-present"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"is said to have been run",
+					"says to have been run",
+					"is said being run"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“which is said to have been run by the same family since 1890”: passive “be said” + perfect passive infinitive, because the hut has been run by them from 1890 until now. “says to have been run” is active and wrong, and “said being run” lacks “to”.",
+					"de": "„which is said to have been run by the same family since 1890“: passives „be said“ + Infinitiv Perfekt Passiv, weil die Hütte seit 1890 bis heute von der Familie geführt wird. „says to have been run“ ist aktiv und falsch, und bei „said being run“ fehlt „to“.",
+					"hr": "„which is said to have been run by the same family since 1890“: pasivni „be said“ + pasivni infinitiv perfekta, jer tu kolibu ista obitelj vodi od 1890. do danas. „says to have been run“ je aktiv i pogrešno, a u „said being run“ nedostaje „to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-passive-reporting"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Peeling back the past\n\nThree weeks ago Struan and I finally got the keys to our first home, a Victorian terraced house in Market Harborough. The previous owner, Mr Ashdown, [1] lived there since 1968, and he clearly loved wallpaper: every room has at least three layers! Last weekend we started stripping the living room, and underneath the brown flowers we found a bright orange pattern that must [2] from the 1970s. Under that was something even older: a page of newspaper from 1953. In the 1950s, newspaper is thought [3] used behind wallpaper to keep out draughts. On the page there's an advert for a dance at the Corn Exchange, which stands on the [4] street where we now live. My nan, who went to dances there as a girl, wants a copy. We're supposed [5] the whole house before Christmas, but at this rate we'll still be scraping in spring. Struan says it's like archaeology with a sponge. Next weekend it's the hall's turn, and I can't wait to see what's hiding there."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"has",
+					"had",
+					"was"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“had lived there since 1968”: he lived there until he sold the house, which is now in the past, so the past perfect. “has lived” would mean he still lives there, and “was lived” is not possible.",
+					"de": "„had lived there since 1968“: Er wohnte dort, bis er das Haus verkaufte – das liegt jetzt in der Vergangenheit, also Past Perfect. „has lived“ hieße, dass er noch dort wohnt, und „was lived“ ist nicht möglich.",
+					"hr": "„had lived there since 1968“: živio je ondje dok nije prodao kuću, što je sada prošlost, pa past perfect. „has lived“ značilo bi da još ondje živi, a „was lived“ nije moguće."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-past-perfect"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"date",
+					"to date",
+					"dating"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“must date from the 1970s”: a modal verb like “must” is followed by the base form. “must to date” and “must dating” are wrong.",
+					"de": "„must date from the 1970s“: Auf ein Modalverb wie „must“ folgt die Grundform. „must to date“ und „must dating“ sind falsch.",
+					"hr": "„must date from the 1970s“: nakon modalnog glagola kao što je „must“ dolazi osnovni oblik. „must to date“ i „must dating“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-deduction-present"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"being",
+					"to be",
+					"to have been"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“In the 1950s, newspaper is thought to have been used”: the use was in the past, so “is thought” takes the perfect passive infinitive. “to be used” would be about today, and “being used” is wrong after “is thought”.",
+					"de": "„In the 1950s, newspaper is thought to have been used“: Die Zeitung wurde damals verwendet, deshalb folgt auf „is thought“ der Infinitiv Perfekt Passiv. „to be used“ bezöge sich auf heute, und „being used“ ist nach „is thought“ falsch.",
+					"hr": "„In the 1950s, newspaper is thought to have been used“: novine su se tada koristile, pa nakon „is thought“ dolazi pasivni infinitiv perfekta. „to be used“ odnosio bi se na danas, a „being used“ iza „is thought“ je pogrešno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-passive-reporting"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"much",
+					"very",
+					"such"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“the very street where we now live” = exactly that street: “the very” + noun adds emphasis. “the much street” and “the such street” are not possible.",
+					"de": "„the very street where we now live“ = genau diese Straße: „the very“ + Nomen betont. „the much street“ und „the such street“ sind nicht möglich.",
+					"hr": "„the very street where we now live“ = upravo ta ulica: „the very“ + imenica daje naglasak. „the much street“ i „the such street“ nisu mogući."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-emphasis"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"to finish",
+					"finishing",
+					"finish"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We're supposed to finish”: “be supposed to” + base form expresses a plan or obligation. “supposed finishing” and “supposed finish” lack “to”.",
+					"de": "„We're supposed to finish“: „be supposed to“ + Grundform drückt einen Plan oder eine Pflicht aus. Bei „supposed finishing“ und „supposed finish“ fehlt „to“.",
+					"hr": "„We're supposed to finish“: „be supposed to“ + osnovni oblik izražava plan ili obvezu. U „supposed finishing“ i „supposed finish“ nedostaje „to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-modals-advanced"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Cormac,\n\nYou know I've been digging into our family history? Well, last Thursday I spent the whole day at the archives in Barrow, and I've found something amazing. Our great-great-grandfather, Cornelius Gilhooley, wasn't a farmer, as Dad always told us. It was a lighthouse [1] he worked in for over twenty years, on a small rocky island just off the coast south of Whitehaven! The records show that he and his wife raised seven children there, [2] of whom went to school on the mainland by rowing boat. Imagine doing that every morning in winter! [3] I known about all this sooner, I'd have taken Dad to see the lighthouse for his seventieth birthday. It isn't too late, though. The lighthouse, [4] in 1841, is now a tiny museum, and it opens on Saturdays from Easter. Shall we take him there in May? I suggest we [5] it a surprise – you know how much he hates a fuss. I'll bring the copies of the records.\n\nLet me know what you think,\nÚna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"what",
+					"that",
+					"whose"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“It was a lighthouse that he worked in”: in this kind of sentence, “It was …” is followed by “that”. “what” cannot follow a noun, and “whose” would need a noun after it.",
+					"de": "„It was a lighthouse that he worked in“: In diesem Satztyp folgt auf „It was …“ das Wort „that“. „what“ kann nicht nach einem Nomen stehen, und nach „whose“ müsste ein Nomen folgen.",
+					"hr": "„It was a lighthouse that he worked in“: u ovakvoj rečenici nakon „It was …“ dolazi „that“. „what“ ne može stajati iza imenice, a nakon „whose“ morala bi slijediti imenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-cleft-sentences"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"the most",
+					"almost",
+					"most"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“most of whom” = the majority of the children. “the most of whom” is not used, and “almost” cannot stand alone before “of”.",
+					"de": "„most of whom“ = die meisten der Kinder. „the most of whom“ ist nicht üblich, und „almost“ kann nicht allein vor „of“ stehen.",
+					"hr": "„most of whom“ = većina djece. „the most of whom“ se ne koristi, a „almost“ ne može sam stajati ispred „of“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"Had",
+					"If",
+					"Should"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Had I known …, I'd have taken Dad” = If I had known: without “if”, “had” comes before the subject. “If I known” lacks “had”, and “Should I known” is the wrong form.",
+					"de": "„Had I known …, I'd have taken Dad“ = If I had known: Ohne „if“ steht „had“ vor dem Subjekt. Bei „If I known“ fehlt „had“, und „Should I known“ ist die falsche Form.",
+					"hr": "„Had I known …, I'd have taken Dad“ = If I had known: bez „if“ glagol „had“ dolazi ispred subjekta. U „If I known“ nedostaje „had“, a „Should I known“ je pogrešan oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-inversion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"building",
+					"built",
+					"having built"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The lighthouse, built in 1841, …” = which was built: the lighthouse was built by people, so the passive participle. “building” and “having built” would mean the lighthouse built something.",
+					"de": "„The lighthouse, built in 1841, …“ = der gebaut wurde: Der Leuchtturm wurde gebaut, also passives Partizip. „building“ und „having built“ würden heißen, dass der Leuchtturm etwas baute.",
+					"hr": "„The lighthouse, built in 1841, …“ = koji je sagrađen: svjetionik je sagrađen, pa pasivni particip. „building“ i „having built“ značili bi da je svjetionik nešto gradio."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"to keep",
+					"keeping",
+					"keep"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I suggest we keep it a surprise”: “suggest (that)” + subject + base form. “suggest we to keep” and “suggest we keeping” are wrong; without “we”, “suggest keeping” would be possible.",
+					"de": "„I suggest we keep it a surprise“: „suggest (that)“ + Subjekt + Grundform. „suggest we to keep“ und „suggest we keeping“ sind falsch; ohne „we“ wäre „suggest keeping“ möglich.",
+					"hr": "„I suggest we keep it a surprise“: „suggest (that)“ + subjekt + osnovni oblik. „suggest we to keep“ i „suggest we keeping“ su pogrešni; bez „we“ bilo bi moguće „suggest keeping“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-subjunctive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tuesday 20 January\n\nWoke up to thirty centimetres of snow. Leek always seems to be the first town to get cut off, and this year was no different: no buses, no deliveries, and the road to Ashbourne closed. My manager rang at eight to say we could all work from home, [1] was exactly what I'd been hoping for. [2] logged on and answered my emails by half past nine, I felt I'd earned a break, so I went out with the neighbours' children to build a snowman. By lunchtime [3] people on our street were out sledging on the hill behind the primary school. Even old Mr Wójcik joined in, on a tea tray! I was [4] to finish a long report this afternoon, but the internet kept cutting out, so in the end I gave up at four and made soup instead. Tomorrow the snow is expected [5] even heavier, so I'd better get to the corner shop early before the bread runs out."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"what",
+					"that",
+					"which"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“…, which was exactly what I'd been hoping for”: “which” after a comma can refer to the whole previous clause. “that” is not used after a comma, and “what” cannot refer back.",
+					"de": "„…, which was exactly what I'd been hoping for“: „which“ nach einem Komma kann sich auf den ganzen vorigen Satz beziehen. „that“ steht nicht nach einem Komma, und „what“ kann sich nicht zurückbeziehen.",
+					"hr": "„…, which was exactly what I'd been hoping for“: „which“ iza zareza može se odnositi na cijelu prethodnu rečenicu. „that“ ne dolazi iza zareza, a „what“ se ne može odnositi unatrag."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"Having",
+					"After",
+					"Being"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Having logged on and answered my emails …, I felt …”: “having” + past participle shows what was finished first. “After logged on” is not correct, and “Being” would make a passive with the wrong meaning.",
+					"de": "„Having logged on and answered my emails …, I felt …“: „having“ + Partizip zeigt, was zuerst abgeschlossen war. „After logged on“ ist nicht korrekt, und „Being“ ergäbe ein Passiv mit falscher Bedeutung.",
+					"hr": "„Having logged on and answered my emails …, I felt …“: „having“ + particip pokazuje što je prvo bilo završeno. „After logged on“ nije ispravno, a „Being“ bi dalo pasiv pogrešnog značenja."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"the most",
+					"most",
+					"most of"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“most people on our street”: for “the majority of people”, English uses “most” without “the”. “most of” would need “the” before “people”.",
+					"de": "„most people on our street“: Für „die meisten Leute“ steht im Englischen „most“ ohne „the“. „most of“ bräuchte „the“ vor „people“.",
+					"hr": "„most people on our street“: za „većina ljudi“ engleski koristi „most“ bez „the“. „most of“ trebao bi „the“ ispred „people“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"should",
+					"must",
+					"supposed"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I was supposed to finish … but …”: “be supposed to” describes something planned that did not happen. “was should” and “was must” are impossible, because modal verbs do not follow “was”.",
+					"de": "„I was supposed to finish … but …“: „be supposed to“ beschreibt etwas Geplantes, das nicht geschah. „was should“ und „was must“ sind unmöglich, weil Modalverben nicht nach „was“ stehen.",
+					"hr": "„I was supposed to finish … but …“: „be supposed to“ opisuje nešto planirano što se nije dogodilo. „was should“ i „was must“ nisu mogući jer modalni glagoli ne dolaze iza „was“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-modals-advanced"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"to get",
+					"getting",
+					"get"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“the snow is expected to get heavier”: “be expected” is followed by a to-infinitive. “expected getting” and “expected get” are wrong.",
+					"de": "„the snow is expected to get heavier“: Auf „be expected“ folgt ein to-Infinitiv. „expected getting“ und „expected get“ sind falsch.",
+					"hr": "„the snow is expected to get heavier“: nakon „be expected“ dolazi infinitiv s „to“. „expected getting“ i „expected get“ su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-passive-reporting"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Yewande,\n\nI did it! On Friday night I finally performed at the open-mic comedy evening at the Crooked Spoon in Leamington Spa. You'll remember I [1] to do it last year, but I lost my nerve at the last minute and went home. This time I made myself stay. There were eleven of us on the list, [2] with five minutes on stage, and I was seventh, so I had plenty of time to panic. My hands were shaking, but [3] I started talking about my grandmother's battles with her new smartphone, people began to laugh. Well, most of them did – one man at the front didn't smile once. The host [4] tell me afterwards that my timing was 'natural', which I'm choosing to believe. Next month I'm going to try a ten-minute slot. Will you come and watch? You don't have to laugh [5] you don't want to, but it would be lovely to see a friendly face in the crowd.\n\nSpeak soon,\nHollie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"am going",
+					"have been going",
+					"was going"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I was going to do it last year, but …”: a past plan that did not happen is “was going to”. “am going to … last year” and “have been going to … last year” do not fit a past time.",
+					"de": "„I was going to do it last year, but …“: Ein Plan in der Vergangenheit, der nicht ausgeführt wurde, ist „was going to“. „am going to … last year“ und „have been going to … last year“ passen nicht zu einer vergangenen Zeit.",
+					"hr": "„I was going to do it last year, but …“: prošli plan koji se nije ostvario izražava se s „was going to“. „am going to … last year“ i „have been going to … last year“ ne pristaju uz prošlo vrijeme."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-future-in-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"every",
+					"each",
+					"both"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“eleven of us …, each with five minutes”: “each” can stand alone for every single person. “every” cannot stand alone like this, and “both” is only for two.",
+					"de": "„eleven of us …, each with five minutes“: „each“ kann allein für jede einzelne Person stehen. „every“ kann so nicht allein stehen, und „both“ gilt nur für zwei.",
+					"hr": "„eleven of us …, each with five minutes“: „each“ može stajati sam za svaku pojedinu osobu. „every“ ne može tako stajati sam, a „both“ vrijedi samo za dvoje."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"as soon as",
+					"no sooner",
+					"hardly"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“as soon as I started talking …, people began to laugh” joins the two events in normal word order. “no sooner” and “hardly” would need inversion and “than” or “when”.",
+					"de": "„as soon as I started talking …, people began to laugh“ verbindet die zwei Ereignisse mit normaler Wortstellung. „no sooner“ und „hardly“ bräuchten Inversion und „than“ bzw. „when“.",
+					"hr": "„as soon as I started talking …, people began to laugh“ povezuje dva događaja uobičajenim redom riječi. „no sooner“ i „hardly“ trebali bi inverziju te „than“ odnosno „when“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-time-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"was",
+					"does",
+					"did"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The host did tell me” = the host really told me: stressed “did” + base form adds emphasis in the past. “does tell” is present, and “was tell” is not a correct form.",
+					"de": "„The host did tell me“ betont, dass das wirklich gesagt wurde: betontes „did“ + Grundform verstärkt die Aussage in der Vergangenheit. „does tell“ ist Präsens, und „was tell“ ist keine korrekte Form.",
+					"hr": "„The host did tell me“ naglašava da je to stvarno rečeno: naglašeni „did“ + osnovni oblik pojačava tvrdnju u prošlosti. „does tell“ je sadašnje vrijeme, a „was tell“ nije ispravan oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-emphasis"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"unless",
+					"if",
+					"whether"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“You don't have to laugh if you don't want to”: a simple condition with “if”. “unless you don't want to” would make no sense, and “whether” does not introduce a condition like this.",
+					"de": "„You don't have to laugh if you don't want to“: eine einfache Bedingung mit „if“. „unless you don't want to“ ergäbe keinen Sinn, und „whether“ leitet keine solche Bedingung ein.",
+					"hr": "„You don't have to laugh if you don't want to“: jednostavan uvjet s „if“. „unless you don't want to“ ne bi imalo smisla, a „whether“ ne uvodi takav uvjet."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-zero-conditional-unless"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Eleri and Mo,\n\nI hope you're both well. I'm writing about the fence between our back gardens, half of which blew down in the storm on Sunday 15 November. If we [1] it repaired last spring, as Mo suggested, it would probably still be standing now – I should have listened! I've asked three firms for quotes. Every firm [2] its own way of doing things, of course, but Hartigan & Sons were by far the most helpful, and they can do the whole job for £640, including new posts. My idea would be to split the cost between us, as we did with the hedge two years ago. It's high time we [3] something about it, as there's now a big gap at the bottom of my garden. [4] you decide, could you let me know by Friday? Hartigan & Sons can start the following week. One more thing: [5] are clever animals, and one has already come through the gap and dug up my tulips, so keep an eye on your vegetable beds!\n\nBest wishes,\nGwion (number 9)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"had",
+					"had had",
+					"would have"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If we had had it repaired last spring, it would … be standing now”: the condition is in the past, so the past perfect (“had had”), and the result is in the present. “If we had it repaired” does not refer to last spring, and “would have” is not used in the if-clause.",
+					"de": "„If we had had it repaired last spring, it would … be standing now“: Die Bedingung liegt in der Vergangenheit, also Past Perfect („had had“), die Folge in der Gegenwart. „If we had it repaired“ bezieht sich nicht auf letzten Frühling, und „would have“ steht nicht im if-Satz.",
+					"hr": "„If we had had it repaired last spring, it would … be standing now“: uvjet je u prošlosti, pa past perfect („had had“), a posljedica u sadašnjosti. „If we had it repaired“ ne odnosi se na prošlo proljeće, a „would have“ ne stoji u rečenici s „if“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-mixed-conditionals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"has",
+					"have",
+					"are having"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Every firm has its own way”: after “every”, the noun and verb are singular, and “its” confirms it. “have” is plural, and “are having” is both plural and the wrong form for a state.",
+					"de": "„Every firm has its own way“: Nach „every“ stehen Nomen und Verb im Singular, das „its“ bestätigt es. „have“ ist Plural, und „are having“ ist Plural und für einen Zustand die falsche Form.",
+					"hr": "„Every firm has its own way“: nakon „every“ imenica i glagol stoje u jednini, što potvrđuje i „its“. „have“ je množina, a „are having“ je množina i pogrešan oblik za stanje."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-collective-nouns"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"do",
+					"have done",
+					"did"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“It's high time we did something”: after “It's (high) time” + subject, English uses the past simple, although the meaning is present. “do” and “have done” are not correct after it.",
+					"de": "„It's high time we did something“: Nach „It's (high) time“ + Subjekt steht das Past Simple, obwohl die Gegenwart gemeint ist. „do“ und „have done“ sind danach nicht korrekt.",
+					"hr": "„It's high time we did something“: nakon „It's (high) time“ + subjekt dolazi past simple, iako se misli na sadašnjost. „do“ i „have done“ tu nisu ispravni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-unreal-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"Whoever",
+					"Whatever",
+					"Wherever"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Whatever you decide, could you let me know?” = it doesn't matter what you decide. “Whoever” is about a person and “Wherever” about a place, so neither fits “decide”.",
+					"de": "„Whatever you decide, could you let me know?“ = egal, was ihr entscheidet. „Whoever“ bezieht sich auf eine Person und „Wherever“ auf einen Ort, beides passt nicht zu „decide“.",
+					"hr": "„Whatever you decide, could you let me know?“ = što god odlučite. „Whoever“ se odnosi na osobu, a „Wherever“ na mjesto, pa nijedno ne pristaje uz „decide“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-whatever"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"The fox",
+					"Fox",
+					"Foxes"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Foxes are clever animals”: for animals in general, English uses the plural without an article. “The fox” and “Fox” are singular and do not go with “are”.",
+					"de": "„Foxes are clever animals“: Für Tiere im Allgemeinen steht im Englischen der Plural ohne Artikel. „The fox“ und „Fox“ sind Singular und passen nicht zu „are“.",
+					"hr": "„Foxes are clever animals“: za životinje općenito engleski koristi množinu bez člana. „The fox“ i „Fox“ su jednina i ne idu uz „are“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-articles-generic"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Ola,\n\nGreetings from Jersey! Jayden and I came over on the ferry from Poole on Saturday, and the island has been full of surprises. Yesterday we went on a guided walk across the seabed at low tide. Twice a day the sea goes out [1] far that you can walk for miles over sand and rocks to an old tower. Our guide, Mr Le Brocq, insisted that everyone [2] wellies and stay close to him, because the tide comes back in surprisingly fast. Not only [3] see hundreds of crabs, but we also visited an oyster farm in the middle of the bay, where we were given one oyster each to try. Jayden loved his; I wasn't so sure about mine! If Jayden hadn't reminded me to pack my wellies, I [4] sitting here with a terrible cold right now, because the water was freezing. Life feels slower here than at home. The police in St Helier even [5] bikes along the seafront! We're back on Thursday – shall we meet for coffee at the weekend?\n\nLove,\nSaffron"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"such",
+					"too",
+					"so"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“so far that you can walk for miles”: “so” + adverb + “that” shows a result. “such” goes with a noun, and “too far that” is not correct.",
+					"de": "„so far that you can walk for miles“: „so“ + Adverb + „that“ zeigt eine Folge. „such“ steht mit einem Nomen, und „too far that“ ist nicht korrekt.",
+					"hr": "„so far that you can walk for miles“: „so“ + prilog + „that“ izražava posljedicu. „such“ ide uz imenicu, a „too far that“ nije ispravno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-so-such"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"should wear",
+					"to wear",
+					"wearing"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“insisted that everyone should wear wellies and stay …”: after “insist that”, the subject is followed by “should” + base form. “that everyone to wear” and “that everyone wearing” have no proper verb.",
+					"de": "„insisted that everyone should wear wellies and stay …“: Nach „insist that“ folgt auf das Subjekt „should“ + Grundform. Bei „that everyone to wear“ und „that everyone wearing“ fehlt ein richtiges Verb.",
+					"hr": "„insisted that everyone should wear wellies and stay …“: nakon „insist that“ subjekt prati „should“ + osnovni oblik. U „that everyone to wear“ i „that everyone wearing“ nema pravog glagola."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-subjunctive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"we did",
+					"did we",
+					"had we"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Not only did we see …, but we also visited …”: “not only” at the start takes inversion with “did” + base form “see”. “we did” keeps normal word order, and “had we see” is the wrong form.",
+					"de": "„Not only did we see …, but we also visited …“: „not only“ am Satzanfang verlangt Inversion mit „did“ + Grundform „see“. „we did“ behält die normale Wortstellung, und „had we see“ ist die falsche Form.",
+					"hr": "„Not only did we see …, but we also visited …“: „not only“ na početku traži inverziju s „did“ + osnovni oblik „see“. „we did“ zadržava uobičajeni red riječi, a „had we see“ je pogrešan oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-inversion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"will be",
+					"would have been",
+					"would be"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If Jayden hadn't reminded me …, I would be sitting here … right now”: a past condition with a present result (“right now”) takes “would” + base form. “would have been” refers to the past, and “will be” is for real conditions.",
+					"de": "„If Jayden hadn't reminded me …, I would be sitting here … right now“: Eine Bedingung in der Vergangenheit mit Folge in der Gegenwart („right now“) verlangt „would“ + Grundform. „would have been“ bezieht sich auf die Vergangenheit, und „will be“ gilt für reale Bedingungen.",
+					"hr": "„If Jayden hadn't reminded me …, I would be sitting here … right now“: prošli uvjet sa sadašnjom posljedicom („right now“) traži „would“ + osnovni oblik. „would have been“ odnosi se na prošlost, a „will be“ na stvarne uvjete."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-mixed-conditionals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"ride",
+					"rides",
+					"is riding"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The police … ride”: “the police” is always plural in English, so it takes a plural verb. “rides” and “is riding” are singular.",
+					"de": "„The police … ride“: „the police“ ist im Englischen immer Plural und steht mit einem Verb im Plural. „rides“ und „is riding“ sind Singular.",
+					"hr": "„The police … ride“: „the police“ u engleskom je uvijek množina i ide uz glagol u množini. „rides“ i „is riding“ su jednina."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-collective-nouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sunday 3 May\n\nOur first week as hen keepers is over, and I'm exhausted. Our four hens arrived from a farm near Stafford last Monday, and they follow each other everywhere. [1] they do, they do it together, like a little gang. It's about time they [2] that the vegetable bed isn't a playground! If we had built the fence higher before they came, my lettuces [3] safe now. We got the hens because the children wanted fresh eggs, but so far there have only been three. Still, our neighbour Gaynor, who has kept hens for twenty years, [4] they're settling in unusually well: they already go into the henhouse on their own when it gets dark. [5] are famous for being curious, and ours are no exception. This morning one of them walked into the kitchen and helped herself to the cat's breakfast. The children have been brilliant too, especially Freddie, who insists on collecting the eggs himself before school."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"However",
+					"Whichever",
+					"Whatever"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Whatever they do, they do it together” = everything they do. “However they do” and “Whichever they do” don't fit, because “do” needs a thing as its object.",
+					"de": "„Whatever they do, they do it together“ = alles, was sie tun. „However they do“ und „Whichever they do“ passen nicht, weil „do“ eine Sache als Objekt braucht.",
+					"hr": "„Whatever they do, they do it together“ = sve što rade. „However they do“ i „Whichever they do“ ne pašu, jer „do“ treba stvar kao objekt."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-whatever"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"learnt",
+					"learns",
+					"has learnt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“It's about time they learnt”: after “It's (about) time” + subject, the past simple is used, although the meaning is present. “learns” and “has learnt” are wrong here.",
+					"de": "„It's about time they learnt“: Nach „It's (about) time“ + Subjekt steht das Past Simple, obwohl die Gegenwart gemeint ist. „learns“ und „has learnt“ sind hier falsch.",
+					"hr": "„It's about time they learnt“: nakon „It's (about) time“ + subjekt koristi se past simple, iako je značenje sadašnje. „learns“ i „has learnt“ ovdje su pogrešni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-unreal-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"would have been",
+					"would be",
+					"will be"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If we had built the fence higher …, my lettuces would be safe now”: a past condition with a present result (“now”) takes “would” + base form. “would have been” is for a past result, and “will be” for a real future.",
+					"de": "„If we had built the fence higher …, my lettuces would be safe now“: eine Bedingung in der Vergangenheit mit Folge in der Gegenwart („now“) verlangt „would“ + Grundform. „would have been“ steht für eine Folge in der Vergangenheit, „will be“ für eine reale Zukunft.",
+					"hr": "„If we had built the fence higher …, my lettuces would be safe now“: uvjet u prošlosti s posljedicom u sadašnjosti („now“) traži „would“ + osnovni oblik. „would have been“ je za posljedicu u prošlosti, a „will be“ za stvarnu budućnost."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-mixed-conditionals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"thinks",
+					"is thinking",
+					"think"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Gaynor … thinks they're settling in”: “think” meaning “have an opinion” is a state verb, so the simple form with -s for “Gaynor”. “is thinking” is for the activity of thinking, and “think” lacks the -s.",
+					"de": "„Gaynor … thinks they're settling in“: „think“ im Sinn von „meinen“ ist ein Zustandsverb, also die einfache Form mit -s für „Gaynor“. „is thinking“ steht für den Vorgang des Nachdenkens, und bei „think“ fehlt das -s.",
+					"hr": "„Gaynor … thinks they're settling in“: „think“ u značenju „smatrati“ glagol je stanja, pa jednostavan oblik s -s za „Gaynor“. „is thinking“ je za samu radnju razmišljanja, a „think“ nema -s."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-stative-dynamic"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"The hens",
+					"Hens",
+					"Hen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Hens are famous for being curious”: for a kind of animal in general, English uses the plural without an article. “The hens” would mean particular hens, and “Hen” would need an article and “is”.",
+					"de": "„Hens are famous for being curious“: Für eine Tierart allgemein steht im Englischen der Plural ohne Artikel. „The hens“ hieße bestimmte Hühner, und „Hen“ bräuchte einen Artikel und „is“.",
+					"hr": "„Hens are famous for being curious“: za neku vrstu životinja općenito engleski koristi množinu bez člana. „The hens“ značilo bi određene kokoši, a uz „Hen“ trebali bi član i „is“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-articles-generic"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mushrooms in the cellar\n\nWhen we bought our house in Frome two years ago, the estate agent described the cellar as 'useful storage'. In fact it was dark, damp and full of spiders. [1] its damp walls and steady temperature, though, it turned out to be the perfect place for growing mushrooms. If Ranjit hadn't watched a programme about growing food at home last winter, we [2] still be using it to store old tins of paint. Now there are six shelves of oyster mushrooms down there, growing on used coffee grounds from the café round the corner. [3] the first tray last March, I couldn't believe how much we'd grown: over two kilos! We put them in almost everything we cook, and a number of neighbours [4] asked if they can buy some. I've started taking a small box to the Saturday market, and they usually sell out by eleven. The only problem is space. I [5] miss having somewhere to keep the Christmas decorations!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"Although",
+					"Owing to",
+					"Whereas"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Owing to its damp walls and steady temperature” = because of them: “owing to” is followed by a noun phrase. “Although” and “Whereas” need a whole clause with a verb.",
+					"de": "„Owing to its damp walls and steady temperature“ = wegen: Auf „owing to“ folgt eine Nominalgruppe. „Although“ und „Whereas“ brauchen einen ganzen Satz mit Verb.",
+					"hr": "„Owing to its damp walls and steady temperature“ = zbog: nakon „owing to“ dolazi imenička skupina. „Although“ i „Whereas“ trebaju cijelu rečenicu s glagolom."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-linkers-formal"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"would",
+					"will",
+					"would have"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If Ranjit hadn't watched …, we would still be using it”: a past condition with a present result takes “would” + base form. “would have be” is not a correct form, and “will” does not fit an unreal condition.",
+					"de": "„If Ranjit hadn't watched …, we would still be using it“: Eine Bedingung in der Vergangenheit mit Folge in der Gegenwart verlangt „would“ + Grundform. „would have be“ ist keine korrekte Form, und „will“ passt nicht zu einer irrealen Bedingung.",
+					"hr": "„If Ranjit hadn't watched …, we would still be using it“: prošli uvjet sa sadašnjom posljedicom traži „would“ + osnovni oblik. „would have be“ nije ispravan oblik, a „will“ ne pristaje uz nestvaran uvjet."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-mixed-conditionals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"Harvested",
+					"Having been harvested",
+					"Having harvested"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Having harvested the first tray, I couldn't believe …”: the writer harvested first, actively, so “having” + past participle. “Harvested” and “Having been harvested” are passive and would mean the writer was harvested.",
+					"de": "„Having harvested the first tray, I couldn't believe …“: Der Schreiber hat zuerst und aktiv geerntet, also „having“ + Partizip. „Harvested“ und „Having been harvested“ sind passiv und würden heißen, dass der Schreiber geerntet wurde.",
+					"hr": "„Having harvested the first tray, I couldn't believe …“: pisac je najprije sam ubrao gljive, pa „having“ + particip. „Harvested“ i „Having been harvested“ su pasivni i značili bi da je pisac ubran."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-participle-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"has",
+					"is",
+					"have"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“a number of neighbours have asked”: “a number of” (= several) + plural noun takes a plural verb. “has” would only fit “the number of”, and “is asked” is the wrong form.",
+					"de": "„a number of neighbours have asked“: „a number of“ (= mehrere) + Plural verlangt ein Verb im Plural. „has“ passt nur zu „the number of“, und „is asked“ ist die falsche Form.",
+					"hr": "„a number of neighbours have asked“: „a number of“ (= nekoliko) + množina traži glagol u množini. „has“ pristaje samo uz „the number of“, a „is asked“ je pogrešan oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-quantifiers"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"do",
+					"am",
+					"does"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I do miss having somewhere …” = I really miss it: stressed “do” + base form adds emphasis. “am miss” is not a correct form, and “does” is for he, she or it.",
+					"de": "„I do miss having somewhere …“ = es fehlt mir wirklich: betontes „do“ + Grundform verstärkt die Aussage. „am miss“ ist keine korrekte Form, und „does“ gilt für he, she oder it.",
+					"hr": "„I do miss having somewhere …“ = stvarno mi nedostaje: naglašeni „do“ + osnovni oblik pojačava izjavu. „am miss“ nije ispravan oblik, a „does“ se koristi za he, she ili it."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b2-emphasis"
+				}
+			}
+		]
+	}
+]

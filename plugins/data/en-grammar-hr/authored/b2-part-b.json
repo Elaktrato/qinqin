@@ -135,7 +135,7 @@
 							"once"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -184,7 +184,7 @@
 				],
 				"body": [
 					"Hrvatski nema članove, pa su a, an i the (članovi) za tebe najveća prepreka u engleskom. Kad govoriš o cijeloj vrsti, engleski najčešće uzima množinu bez člana: Tigers are beautiful animals (tigrovi su prekrasne životinje). Formalnije, primjerice u stručnim tekstovima, the + jednina označava cijelu vrstu: The tiger is in danger of extinction (tigru prijeti izumiranje). Isto vrijedi za izume i glazbala: Who invented the telephone? (tko je izumio telefon?), She plays the piano (ona svira klavir). U britanskom engleskom kaže se play the piano, a u američkom čuješ i play piano. Najčešća je pogreška jednina potpuno bez člana, kao u hrvatskom: Tiger is in danger ne ide, jer brojiva imenica u jednini u engleskom treba neku odrednicu (a, the, my...), osim u stalnim izrazima kao by car (autom) ili go to bed (ići u krevet).",
-					"The + pridjev označava skupinu ljudi: the rich (bogati), the poor (siromašni), the unemployed (nezaposleni), the elderly (starije osobe). Pridjev ne dobiva nastavak za množinu -s, ali glagol je u množini: The rich are getting richer (bogati postaju sve bogatiji). Za jednu osobu trebaš imenicu: an unemployed man (nezaposlen čovjek), a ne an unemployed. Tako se ponašaju i nazivi naroda na -sh, -ch i -ese: the British (Britanci), the French (Francuzi), the Japanese (Japanci), dakle The British drink a lot of tea (Britanci piju puno čaja).",
+					"The + pridjev označava skupinu ljudi: the rich (bogati), the poor (siromašni), the unemployed (nezaposleni), the elderly (starije osobe). Pridjev ne dobiva nastavak za množinu -s, ali glagol je u množini: The rich are getting richer (bogati postaju sve bogatiji). Za jednu osobu trebaš imenicu: an unemployed man (nezaposlen čovjek), a ne an unemployed. Tako se ponašaju i mnogi nazivi naroda na -sh, -ch i -ese: the British (Britanci), the French (Francuzi), the Japanese (Japanci), dakle The British drink a lot of tea (Britanci piju puno čaja).",
 					"Apstraktne imenice i školski predmeti u općem značenju nemaju član: History was my favourite subject (povijest mi je bila omiljeni predmet), Life is short (život je kratak), nature (priroda). Kad je pojam određen dodatkom, često s of, dolazi the: the history of Croatia (povijest Hrvatske), the life of Mozart (Mozartov život). Hrvatski tu razliku ne pokazuje, pa se pitaj: govorim li o povijesti općenito ili o jednoj određenoj povijesti? Jedinstvene stvari i superlativi imaju the: the sun (sunce), the world (svijet), the highest mountain (najviša planina). A/an ima dvije posebne zadaće. Označava jedno djelo nekog umjetnika: a Picasso (Picassova slika). I znači na, po: twice a day (dvaput na dan), three times a week (triput tjedno), seventy miles an hour (sedamdeset milja na sat; u Velikoj Britaniji brzina se mjeri u miljama, skraćeno mph). Ispred hour dolazi an, jer se h ne izgovara. Hrvatsko na dan ili dnevno nije the day ni per the day, nego a day."
 				],
 				"examples": [
@@ -1404,7 +1404,7 @@
 							"He's"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

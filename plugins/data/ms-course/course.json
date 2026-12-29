@@ -506,7 +506,7 @@
        "pages": [
         {
          "body": {
-          "en": "Saya is I or me, and it is always safe: polite, neutral and used with everyone. Aku is the informal I, used with close friends and family; with strangers it sounds rude.\n\nYou is trickier. Awak is the everyday you between equals, friends and colleagues. Anda is formal and impersonal: you see it in adverts, forms and announcements, but rarely hear it in conversation. Kamu is used to children or between close friends and can sound talking-down to an adult. Kau (from engkau) is the informal partner of aku.\n\nMalaysians often avoid a word for you altogether and use a title or the person's name instead."
+          "en": "Saya is I or me, and it is always safe: polite, neutral and used with everyone. Aku is the informal I, used with close friends and family; with strangers it sounds rude.\n\nYou is trickier. Awak is the everyday you between equals, friends and colleagues. Anda is formal and impersonal: you see it in adverts, forms and announcements, but rarely hear it in conversation. Kamu is used with children or between close friends and can sound condescending to an adult. Kau (from engkau) is the informal partner of aku.\n\nMalaysians often avoid a word for you altogether and use a title or the person's name instead."
          },
          "examples": [
           {
@@ -1001,7 +1001,7 @@
       "title": "Berapa harga buku ini?",
       "body": "— Encik, berapa harga buku ini?\n— Lima ringgit. Semua buku di sini murah.\n— Saya nak beli tiga buah.\n— Tiga buah buku, lima belas ringgit.\n— Boleh dua belas ringgit?\n— Okey, boleh.",
       "translation": {
-       "en": "— Sir, how much is this book?\n— Five ringgit. All the books here are cheap.\n— I'd like to buy three.\n— Three books, fifteen ringgit.\n— Can it be twelve ringgit?\n— OK, it can."
+       "en": "— Sir, how much is this book?\n— Five ringgit. All the books here are cheap.\n— I'd like to buy three.\n— Three books, fifteen ringgit.\n— Could you do twelve ringgit?\n— OK, fine."
       }
      }
     },
@@ -1161,9 +1161,9 @@
      ],
      "text": {
       "title": "Jiran kami, Encik Lim",
-      "body": "Jiran kami, Encik Lim, tinggal di rumah yang besar dekat rumah kami. Isterinya seorang guru. Mereka ada dua orang anak kembar. Setiap Hari Raya, keluarga Encik Lim datang ke rumah kami. Ibu saya masak kari ayam yang sangat sedap. Encik Lim kata, \"Kari ini memang terbaik!\" Pada Tahun Baru Cina, kami pergi ke rumahnya.",
+      "body": "Jiran kami, Encik Lim, tinggal di rumah yang besar dekat rumah kami. Isterinya seorang guru. Mereka ada dua orang anak kembar. Setiap Hari Raya, keluarga Encik Lim datang ke rumah kami. Ibu saya memasak kari ayam yang sangat sedap. Encik Lim kata, \"Kari ini memang terbaik!\" Pada Tahun Baru Cina, kami pergi ke rumahnya.",
       "translation": {
-       "en": "Our neighbour, Mr Lim, lives in the big house near our house. His wife is a teacher. They have twin children. Every Hari Raya, Mr Lim's family comes to our house. My mother cooks a chicken curry that is really delicious. Mr Lim says, \"This curry really is the best!\" At Chinese New Year, we go to his house."
+       "en": "Our neighbour, Mr Lim, lives in a big house near our house. His wife is a teacher. They have twin children. Every Hari Raya, Mr Lim's family comes to our house. My mother cooks a chicken curry that is really delicious. Mr Lim says, \"This curry really is the best!\" At Chinese New Year, we go to his house."
       }
      }
     },
@@ -1228,7 +1228,7 @@
       "title": "Berkhemah di hutan",
       "body": "Sabtu lepas, saya pergi berkhemah di hutan dengan Ali. Saya belum pernah berkhemah sebelum ini. Kami berjalan selama dua jam sebelum sampai. Malam itu kami melihat bintang. Ali sudah sepuluh tahun berkhemah, jadi dia tahu banyak. Pagi Ahad, saya tidur lagi selepas subuh. Sekarang saya sudah di rumah, tetapi kaki saya masih sakit.",
       "translation": {
-       "en": "Last Saturday, I went camping in the forest with Ali. I had never been camping before. We walked for two hours before we got there. That night we looked at the stars. Ali has been camping for ten years, so he knows a lot. On Sunday morning, I went back to sleep after the dawn prayer. Now I'm back home, but my legs still hurt."
+       "en": "Last Saturday, I went camping in the forest with Ali. I had never been camping before. We walked for two hours before we got there. That night we looked at the stars. Ali has been going camping for ten years, so he knows a lot. On Sunday morning, I went back to sleep after the dawn prayer. Now I'm back home, but my legs still hurt."
       }
      }
     },
@@ -1311,7 +1311,7 @@
      ],
      "text": {
       "title": "Ali demam",
-      "body": "Semalam Ali kehujanan dan kesejukan ketika pulang dari sekolah. Pagi ini dia demam dan batuk. Ibu membawanya ke klinik. Doktor memeriksa badannya dan kata, \"Rehat di rumah dan minum banyak air.\" Doktor memberi ubat batuk dan ubat demam. Di rumah, Ali tertidur di sofa. Petang itu ibu ternampak dia tidur dan tersenyum.",
+      "body": "Semalam Ali kehujanan dan kesejukan ketika pulang dari sekolah. Pagi ini dia demam dan batuk. Ibu membawanya ke klinik. Doktor memeriksa badannya dan berkata, \"Rehat di rumah dan minum banyak air.\" Doktor memberi ubat batuk dan ubat demam. Di rumah, Ali tertidur di sofa. Petang itu ibu ternampak dia tidur dan tersenyum.",
       "translation": {
        "en": "Yesterday Ali got caught in the rain and was cold on the way home from school. This morning he has a fever and a cough. His mother takes him to the clinic. The doctor examines him and says, \"Rest at home and drink lots of water.\" The doctor gives him cough medicine and fever medicine. At home, Ali falls asleep on the sofa. That afternoon his mother sees him sleeping and smiling."
       }
@@ -1490,7 +1490,7 @@
       "title": "Kakak mahu naik pangkat",
       "body": "Kakak saya bekerja sebagai kerani di sebuah syarikat di bandar. Tahun ini dia mahu memperbaiki kemahirannya supaya boleh naik pangkat. Setiap Sabtu dia pergi ke kelas komputer. Di sana dia mempelajari cara menulis surat dan mengurus fail. Pengarahnya menyokong usahanya, dan syarikat membayar yuran kelas itu. \"Kami mahu memperbesar pasukan kami, jadi kami perlu orang yang rajin,\" kata pengarah itu. Kakak juga berlatih bercakap bahasa Inggeris dengan kawannya supaya lebih berani semasa mesyuarat. Dia penat, tetapi dia gembira.",
       "translation": {
-       "en": "My older sister works as a clerk at a company in town. This year she wants to improve her skills so that she can be promoted. Every Saturday she goes to a computer class. There she learns how to write letters and manage files. Her director supports her efforts, and the company pays the class fees. \"We want to expand our team, so we need hardworking people,\" the director said. My sister also practises speaking English with her friend so that she is braver in meetings. She is tired, but she is happy."
+       "en": "My older sister works as a clerk at a company in town. This year she wants to improve her skills so that she can be promoted. Every Saturday she goes to a computer class. There she learns how to write letters and manage files. Her director supports her efforts, and the company pays the class fees. \"We want to expand our team, so we need hardworking people,\" the director said. My sister also practises speaking English with her friend so that she feels more confident in meetings. She is tired, but she is happy."
       }
      }
     },
@@ -1678,7 +1678,7 @@
      ],
      "text": {
       "title": "Di hutan hujan",
-      "body": "Semasa cuti sekolah, kami bermalam di sebuah kem di tepi hutan. Hutan itu sangat tua dan penuh dengan makhluk liar. Pada waktu pagi kami mendengar burung dan beruk di atas pokok. Pemandu kami menunjukkan seekor tupai dengan jari telunjuknya. Petang itu langit mendung, lalu kami dengar bunyi guruh yang gemuruh. Hujan turun dengan lebat. Keesokan harinya kami pergi ke pantai. Di laut, kami nampak seekor penyu besar berenang. Pemandu itu berkata bahawa penyu datang ke pantai itu untuk bertelur. Kami berjanji akan menjaga alam yang indah ini.",
+      "body": "Semasa cuti sekolah, kami bermalam di sebuah kem di tepi hutan. Hutan itu sangat tua dan penuh dengan makhluk liar. Pada waktu pagi kami mendengar burung dan beruk di atas pokok. Pemandu kami menunjukkan seekor tupai dengan jari telunjuknya. Petang itu langit mendung, lalu kami mendengar bunyi guruh yang gemuruh. Hujan turun dengan lebat. Keesokan harinya kami pergi ke pantai. Di laut, kami nampak seekor penyu besar berenang. Pemandu itu berkata bahawa penyu datang ke pantai itu untuk bertelur. Kami berjanji akan menjaga alam yang indah ini.",
       "translation": {
        "en": "During the school holidays we spent the night at a camp at the edge of the forest. The forest is very old and full of wild creatures. In the morning we heard birds and macaques in the trees. Our guide pointed out a squirrel with his index finger. That afternoon the sky clouded over, and then we heard the rumble of thunder. The rain came down heavily. The next day we went to the beach. In the sea we saw a big turtle swimming. The guide said that turtles come to that beach to lay their eggs. We promised to look after this beautiful natural world."
       }

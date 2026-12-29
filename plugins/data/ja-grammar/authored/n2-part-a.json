@@ -139,7 +139,7 @@
           "N + である + 以上(は) / からには"
         ],
         "body": [
-          "Both patterns attach to the plain form of verbs and adjectives (引き受けた以上, 約束したからには). With nouns and な-adjectives use である (学生である以上, 日本人であるからには). The first half states a fact or a commitment the speaker accepts; the second half says what must follow from it: a resolve (最後までやる), an obligation (従うべきだ, なければならない), or a firm conclusion (もう取り消せない).",
+          "Both patterns attach to the plain form of verbs and adjectives (引き受けた以上, 約束したからには). With nouns and な-adjectives use である (学生である以上, 日本人であるからには); before からには, だ is also common in speech (プロだからには). The first half states a fact or a commitment the speaker accepts; the second half says what must follow from it: a resolve (最後までやる), an obligation (従うべきだ, なければならない), or a firm conclusion (もう取り消せない).",
           "以上(は) sounds a little more formal and written; からには is common in speech too. They are near-synonyms, so the exercises never offer one as the wrong answer for the other. The contrast example uses plain から for an everyday reason (雨が降っているから、傘を持っていこう): からには would sound too heavy there, because nothing is being committed to. A common mistake is to finish the sentence with a neutral statement of fact; after 以上 or からには the speaker always takes a stance."
         ],
         "examples": [
@@ -512,7 +512,7 @@
         ],
         "body": [
           "おそれがある attaches to the dictionary form of a verb (上陸するおそれがある) or to a noun with の (絶滅のおそれがある). The thing that might happen is always undesirable: disasters, side effects, damage, extinction. The tone is objective and formal, as in weather warnings, medicine labels and reports. おそれ is written 恐れ or 虞 in some texts; kana is common.",
-          "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A common mistake is to use the た form (あふれたおそれ) or to warn about something pleasant: おそれがある looks ahead to a bad event."
+          "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A warning about the future takes the dictionary form; the た form appears only for something that may already have happened, as in news reports (情報が流出したおそれがある). A common mistake is to warn about something pleasant: おそれがある always points to a bad event."
         ],
         "examples": [
           {
@@ -573,7 +573,7 @@
             "translation": "There is a danger that the river will overflow because of the heavy rain.",
             "focus": "あふれる",
             "distractors": [
-              "あふれた",
+              "あふれ",
               "あふれて",
               "あふれよう"
             ],
@@ -819,7 +819,7 @@
             "distractors": [
               "なるおそれだ",
               "なりかねる",
-              "なりっこない"
+              "なるかねない"
             ],
             "contrast": false,
             "kinds": [

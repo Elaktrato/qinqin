@@ -48,3 +48,11 @@ in the project files.
 - **Round 2**, fresh reviewers on levels 1–2 and 3–4: 36 points accepted (readings across word breaks and of numbers
   with counters, 못하다 one word for lack of skill, two more wrong answers that could be right, German register).
   No blocking point left.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 24 fixes applied, 23 suggestions not applied.
+Every change and suggestion is listed in [`ko/grammar-level-1.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/grammar-level-1.md), [`ko/grammar-level-2.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/grammar-level-2.md), [`ko/grammar-level-3.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/grammar-level-3.md), [`ko/grammar-level-4.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/grammar-level-4.md). Still not reviewed by a person.

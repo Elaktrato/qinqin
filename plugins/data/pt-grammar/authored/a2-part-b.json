@@ -692,8 +692,8 @@
           },
           {
             "id": "a2-time-expressions-6",
-            "text": "Por favor, pague a fatura dentro de trinta dias.",
-            "translation": "Please pay the invoice within thirty days.",
+            "text": "O senhor tem de pagar a fatura dentro de trinta dias.",
+            "translation": "You have to pay the invoice within thirty days.",
             "focus": "dentro de",
             "distractors": [
               "desde",
@@ -852,12 +852,12 @@
           },
           {
             "id": "a2-periphrases-7",
-            "text": "Que coincidência! Estava para te ligar.",
+            "text": "Que coincidência! Estava mesmo para te ligar.",
             "translation": "What a coincidence! I was just about to call you.",
-            "focus": "Estava para",
+            "focus": "para",
             "distractors": [
-              "Estava de",
-              "Estava em"
+              "de",
+              "em"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1524,12 +1524,12 @@
           },
           {
             "id": "a2-saber-conhecer-6",
-            "text": "Sei nadar, mas hoje não posso.",
-            "translation": "I can swim, but I can't today.",
-            "focus": "Sei",
+            "text": "Sei nadar, mas hoje não posso, tenho de trabalhar.",
+            "translation": "I can swim, but I can't today: I have to work.",
+            "focus": "posso",
             "distractors": [
-              "Conheço",
-              "Sabo"
+              "sei",
+              "conheço"
             ],
             "noOrder": true,
             "contrast": true,
@@ -2053,7 +2053,7 @@
             "focus": "Ainda não",
             "distractors": [
               "Já não",
-              "Ainda sim"
+              "Não ainda"
             ],
             "noOrder": true,
             "contrast": false,

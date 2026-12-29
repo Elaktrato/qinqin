@@ -190,9 +190,9 @@
         "examples": [
           {
             "id": "sounds-stress-1",
-            "text": "Eles falam.",
-            "reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
-            "translation": "They speak.",
+            "text": "Os alunos falam.",
+            "reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+            "translation": "The students speak.",
             "focus": "falam",
             "distractors": [
               "falão",
@@ -419,9 +419,9 @@
           },
           {
             "id": "sounds-weak-a-6",
-            "text": "Nós falamos português.",
-            "reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
-            "translation": "We speak Portuguese.",
+            "text": "Hoje em dia falamos português.",
+            "reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+            "translation": "Nowadays we speak Portuguese.",
             "focus": "falamos",
             "distractors": [
               "falámos",
@@ -616,7 +616,7 @@
         ],
         "body": [
           "In European Portuguese, an o that is not stressed usually becomes a short, weak /u/, like the oo in 'book', but quicker. You hear it most clearly at the end of words: livro (book) /ˈlivɾu/, gato (cat) /ˈɡatu/, Porto /ˈpoɾtu/. The little words o (the), os (the, plural), do (of the, from the) and no (in the, on the) are said /u/, /uʃ/, /du/ and /nu/, so o livro sounds roughly like 'oo LEEV-roo'. Before a vowel, the s of os links to the next word as /z/: os amigos /uz‿ɐˈmiɡuʃ/. Before b, d, g, j, l, m, n, r, v or z it sounds /ʒ/, like the s in 'pleasure': os livros /uʒ ˈlivɾuʃ/. Before p, t, f or a c said /k/, it stays /ʃ/. The same goes for the s of as and for any s at the end of a word. English and Spanish speakers tend to say a full, round 'oh' here, and that sounds foreign at once. When you write, though, the letter stays o: never write livru or gatu. In Brazil a final o also sounds like /u/, but inside words Brazilians keep more of the o; in Portugal the vowels shrink much more, and this app teaches the sounds of Portugal.",
-          "Inside a word, an unstressed o is also /u/ most of the time: comer (to eat) /kuˈmeɾ/, bonito (pretty) /buˈnitu/, dormir (to sleep) /duɾˈmiɾ/. Some words keep a fuller, open /ɔ/ (like the o in 'hot' in British English) even without stress. This happens above all at the very start of a word, where an unstressed o is hardly ever /u/: hotel /ɔˈtɛl/ (the h is silent), ocupado (busy) /ɔkuˈpadu/, obrigado (thank you). It also often happens before an l that ends a syllable, as in voltar (to come back) /vɔlˈtaɾ/. In Lisbon, obrigado is normally /ɔbɾiˈɡadu/, and in quick, casual speech the first vowel can almost vanish. A few words that start with o have a closed /o/ instead, such as olhar (to look) /oˈʎaɾ/; you learn these one by one. In the spelling ou, an unstressed o is a closed /o/, not /u/: ouvir (to hear) /oˈviɾ/, outubro (October) /oˈtubɾu/. When the o is stressed, it can be closed /o/ (avô, todo) or open /ɔ/ (avó, porta): that comes in the next lesson.",
+          "Inside a word, an unstressed o is also /u/ most of the time: comer (to eat) /kuˈmeɾ/, bonito (pretty) /buˈnitu/, dormir (to sleep) /duɾˈmiɾ/. Some words keep a fuller, open /ɔ/ (like the o in 'hot' in British English) even without stress. This happens above all at the very start of a word, where an unstressed o is hardly ever /u/: hotel /ɔˈtɛl/ (the h is silent), ocupado (busy) /ɔkuˈpadu/, olhar (to look) /ɔˈʎaɾ/, obrigado (thank you). It also often happens before an l that ends a syllable, as in voltar (to come back) /vɔlˈtaɾ/. In Lisbon, obrigado is normally /ɔbɾiˈɡadu/, and in quick, casual speech the first vowel can almost vanish. An unstressed closed /o/ comes mainly in the spellings ou and oi. In ou it is a closed /o/, not /u/: ouvir (to hear) /oˈviɾ/, outubro (October) /oˈtubɾu/; in oi the o stays closed too: oitenta (eighty) /ojˈtẽtɐ/. When the o is stressed, it can be closed /o/ (avô, todo) or open /ɔ/ (avó, porta): that comes in the next lesson.",
           "Thank you agrees with the person who says it. A man says obrigado /ɔbɾiˈɡadu/; a woman says obrigada /ɔbɾiˈɡadɐ/. Because a final o is /u/ and a final a is the weak /ɐ/ (like the a in 'about', from the lesson on a), the whole difference is the last vowel: 'oo' or 'uh'. Listen to the end of the word, and write o for the /u/ sound. Notice the first o too: both words begin with the open /ɔ/ you met above, not /u/, but the letter is a plain o with no accent, so never write ubrigado or óbrigado."
         ],
         "examples": [

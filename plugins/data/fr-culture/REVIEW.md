@@ -127,3 +127,9 @@ Each of these would be a new note or topic, so none was added in this review. Re
    "here you are". Each would be one labelled line in cu-regions.
 8. **More youth speech and newer customs** (both): *chelou*, *meuf*, *bonne continuation*; Halloween, Black Friday
    and baby showers as a "changes" line in cu-today.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-culture.md` in the project files).
+
+0 blocking, 3 minor fixed: *Bonjour, madame / monsieur* translated as Hello, not Good morning (bonjour lasts until bonsoir); the German ring gesture note. Facts checked again, among them the phone ban in lycées from the 2026 rentrée.
