@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInfo, parsePhrasebook, sayAndHear, searchPhrases, textIn, type Phrase } from './data';
+import { parseInfo, parsePhrasebook, sayAndHear, searchPhrases, textIn, translationIn, type Phrase } from './data';
 
 const phrase = (text: string, more: Partial<Phrase> = {}): Phrase => ({
 	text,
@@ -77,6 +77,17 @@ describe('textIn', () => {
 		expect(textIn({ en: 'a', zh: 'c' }, 'zh-Hans')).toBe('c');
 		expect(textIn({ en: 'a', de: 'b' }, 'ja')).toBe('a');
 		expect(textIn({ hr: 'd' }, 'ja')).toBe('d');
+	});
+});
+
+describe('translationIn', () => {
+	it('gives the translation, but nothing where it is the phrase itself (an English phrasebook in English)', () => {
+		const p = phrase('Two return tickets, please.', {
+			translation: { en: 'Two return tickets, please.', de: 'Zwei Rückfahrkarten, bitte.' }
+		});
+		expect(translationIn(p, 'en')).toBe('');
+		expect(translationIn(p, 'de')).toBe('Zwei Rückfahrkarten, bitte.');
+		expect(translationIn(phrase('Hola.'), 'en')).toBe('Hola. (en)');
 	});
 });
 

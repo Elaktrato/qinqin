@@ -46,12 +46,27 @@ var bundledSpecialList = []bundledSpecial{
 	{id: "lt-culture", language: "lt", grammarPack: "lt-grammar", languages: []string{"en"}},
 	{id: "ms-travel", language: "ms", grammarPack: "ms-grammar", languages: []string{"en"}},
 	{id: "ms-culture", language: "ms", grammarPack: "ms-grammar", languages: []string{"en"}},
+	{id: "fr-travel", language: "fr", grammarPack: "fr-grammar", languages: []string{"en", "de"}},
+	{id: "fr-culture", language: "fr", grammarPack: "fr-grammar", languages: []string{"en", "de"}},
+	{id: "it-travel", language: "it", grammarPack: "it-grammar", languages: []string{"en", "de"}},
+	{id: "it-culture", language: "it", grammarPack: "it-grammar", languages: []string{"en", "de"}},
+	{id: "en-travel", language: "en", grammarPack: "en-grammar-de", languages: []string{"en", "de", "hr"}},
+	{id: "en-culture", language: "en", grammarPack: "en-grammar-de", languages: []string{"en", "de", "hr"}},
+}
+
+// textLanguage is the language a course's reading texts must be translated into: English, or German for an English
+// course (whose texts are English already).
+func textLanguage(language string) string {
+	if language == "en" {
+		return "de"
+	}
+	return "en"
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the
 // import check, is a specialised course with an about line and a mark, is CC BY-SA 4.0 and credits the project and its
 // review, names only lessons of the bundled grammar pack (each once), lists words in every unit, has a reading text
-// with an English translation in every unit and no Latin letters in a text of a language not written in them, and every title, note and
+// with an English (an English course: German) translation in every unit and no Latin letters in a text of a language not written in them, and every title, note and
 // translation in its languages. Its listed words are checked against a seeded database (TestSpecialCoursesRealFill).
 func TestBundledSpecialCourses(t *testing.T) {
 	for _, b := range bundledSpecialList {
@@ -99,8 +114,8 @@ func TestBundledSpecialCourses(t *testing.T) {
 					if len(u.Words) == 0 {
 						t.Errorf("unit %s lists no words", u.ID)
 					}
-					if u.Text == nil || u.Text.Translation["en"] == "" {
-						t.Errorf("unit %s: no reading text with an English translation", u.ID)
+					if u.Text == nil || u.Text.Translation[textLanguage(b.language)] == "" {
+						t.Errorf("unit %s: no reading text with a translation into %s", u.ID, textLanguage(b.language))
 					} else if nonLatin[b.language] && strings.ContainsFunc(u.Text.Body+u.Text.Title, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
