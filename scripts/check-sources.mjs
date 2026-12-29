@@ -754,7 +754,9 @@ export const FRENCH_PACKS = {
 	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-families': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
@@ -773,7 +775,9 @@ export const ITALIAN_PACKS = {
 	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-families': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */

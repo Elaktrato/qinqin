@@ -19,7 +19,7 @@ is made from each of its parts: *Kindergarten* from *Kind* and from *Garten*). A
 without control characters or surrounding space; a word made from itself, a line without exactly two columns, more
 than 1,000,000 links or 64 MiB of text refuse the pack. It builds no data package: the server answers per entry.
 
-The bundled packs (`de-families`, `ru-families`, `es-families`, `pt-families`) are built by
+The bundled packs (`de-families`, `ru-families`, `es-families`, `pt-families`, `fr-families`, `it-families`) are built by
 `server/tools/familypacks` from kaikki.org's extracts of English Wiktionary: a word's etymology templates that split it
 into words ({{af}}, {{compound}}, {{suffix}}' base, {{ety|…|:af|…}}), its meanings that name a derivation ("agent noun
 of", "female equivalent of") and the other word's "Derived terms". Both words are dictionary words of the extract (no

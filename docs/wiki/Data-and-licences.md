@@ -1148,14 +1148,14 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 ## Word families (Wiktionary)
 
 The word families on the entry page (*Fahrer*, *Fahrt*, *Abfahrt* from *fahren*; `docs/contracts/families/`) come from
-the word family packs `de-families`, `ru-families`, `es-families` and `pt-families` (remote packs, CC BY-SA 4.0). The
+the word family packs `de-families`, `ru-families`, `es-families`, `pt-families`, `fr-families` and `it-families` (remote packs, CC BY-SA 4.0). The
 `family-packs` workflow builds them with `go run ./tools/familypacks build --language <code>` from kaikki.org's
 extract of English Wiktionary's entries of each language (https://kaikki.org/dictionary/German/ and the like): a link
 "word from source" is taken from the word's etymology templates that split it into words ({{af}}, {{compound}}, the
 base of {{suffix}} and {{prefix}}, {{ety|…|:af|…}}), from its meanings that name a derivation ("agent noun of",
 "female equivalent of") and from the source's "Derived terms". Both words must be dictionary words of the extract, the
 source no function word, and a particle verb is not linked to its particle. The build of 2026-12-24 kept about 82,000
-German links, 34,000 Russian, 34,000 Spanish and 19,000 Portuguese; Lithuanian and Malay gave under 2,000 each and get
+German links, 34,000 Russian, 34,000 Spanish and 19,000 Portuguese, that of 2026-12-29 about 46,000 Italian and 27,000 French (a single letter is no root); Lithuanian and Malay gave under 2,000 each and get
 no pack. Each pack's report (in the workflow's summary) lists the largest families and sample words. The server walks
 the links per entry (`GET /api/entries/{id}/families`) and ranks a family's words by the installed frequency pack.
 
@@ -1168,7 +1168,7 @@ pack](#refreshing-a-remote-pack)).
 
 The Sayings page and the sayings on the entry page (*画蛇添足*, *一石二鳥*, *nicht die Bohne*;
 `docs/contracts/sayings/`) come from the saying packs `zh-sayings`, `ja-sayings`, `ko-sayings`, `de-sayings`,
-`es-sayings`, `pt-sayings`, `ru-sayings`, `lt-sayings`, `ms-sayings` and `en-sayings` (remote packs, CC BY-SA 4.0). The
+`es-sayings`, `pt-sayings`, `ru-sayings`, `lt-sayings`, `ms-sayings`, `en-sayings`, `fr-sayings` and `it-sayings` (remote packs, CC BY-SA 4.0). The
 `saying-packs` workflow builds them with `go run ./tools/sayingpacks build --language <code>` from kaikki.org's
 extract of English Wiktionary's entries of each language: the entries Wiktionary files as Chinese chengyu (Mandarin
 senses) or Japanese yojijukugo, the proverbs, and the phrases of several words with a meaning tagged idiomatic (in
@@ -1176,7 +1176,7 @@ English, no phrasal verbs, and verbs and nouns of three words or more). Each kee
 (the etymology's "Literally, “…”"), its meanings in English, up to three examples with a translation and, where the
 etymology tells it, its origin (a Chinese chengyu adds its story). The build of 2026-12-25 kept about 7,400 English
 sayings, 7,000 Chinese, 3,400 Spanish, 1,200 Portuguese, 1,200 Japanese, 1,200 German, 320 Russian, 100 Korean, 80
-Malay and 24 Lithuanian. Few chengyu have a literal meaning in Wiktionary; the page shows their characters' meanings
+Malay and 24 Lithuanian; that of 2026-12-29 about 830 Italian and 490 French (English Wiktionary tags few French idioms). Few chengyu have a literal meaning in Wiktionary; the page shows their characters' meanings
 instead. Vulgar and offensive sayings are labelled Rude and listed last.
 
 To refresh them: run the workflow (Actions, or label a pull request `saying-packs`), read the reports, upload the zips
