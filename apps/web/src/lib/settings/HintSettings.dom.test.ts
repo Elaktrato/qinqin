@@ -64,6 +64,28 @@ describe('Settings → Study → Hints (#215)', () => {
 		expect(screen.getByText(/only for words that have one/)).toBeTruthy();
 	});
 
+	it('one "All cards" choice per hint: says when the cards differ, and sets every card that offers it at once', async () => {
+		open();
+		const [reading] = screen.getAllByLabelText('All cards') as HTMLSelectElement[];
+		expect(reading.value).toBe('');
+		expect([...reading.options].map((o) => o.textContent)).toContain('Differs by card');
+		await fireEvent.change(reading, { target: { value: 'never' } });
+		await waitFor(() => expect(ctx.session.workspaces.setSettings).toHaveBeenCalled());
+		const patch = vi.mocked(ctx.session.workspaces.setSettings).mock.calls[0][1] as {
+			hints: { reading: Record<string, string> };
+		};
+		expect(Object.values(patch.hints.reading).every((m) => m === 'never')).toBe(true);
+		expect(patch.hints.reading).toHaveProperty('vocab');
+		expect(patch.hints.reading).not.toHaveProperty('tones');
+	});
+
+	it('keeps the cards one by one behind Choose per card type', () => {
+		open();
+		const details = screen.getAllByText('Choose per card type')[0].closest('details');
+		expect(details?.open).toBe(false);
+		expect(details?.contains(screen.getByLabelText('Reading on Recognise cards'))).toBe(true);
+	});
+
 	it('shows a failed save', async () => {
 		vi.spyOn(ctx.session.workspaces, 'setSettings').mockRejectedValue(new Error('offline'));
 		open();
