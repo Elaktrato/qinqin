@@ -40,15 +40,8 @@ function widget(id: string, extra: Partial<WidgetDef> = {}): WidgetDef {
 const ids = (list: WidgetDef[]) => list.map((w) => w.id);
 
 describe('DEFAULT_LAYOUT', () => {
-	it('is today’s home: the heatmap, the flashcards summary, the daily goal, the study plan, then this week', () => {
-		expect(DEFAULT_LAYOUT).toEqual([
-			'course-continue',
-			'activity-heatmap',
-			'flashcards-summary',
-			'daily-goal',
-			'study-plan',
-			'weekly-summary'
-		]);
+	it('is today’s home: the course, the study plan, then this week (the head carries the rest)', () => {
+		expect(DEFAULT_LAYOUT).toEqual(['course-continue', 'study-plan', 'weekly-summary']);
 	});
 
 	it('a stored layout without this week stays without it', () => {
@@ -57,24 +50,16 @@ describe('DEFAULT_LAYOUT', () => {
 			'daily-goal',
 			'activity-heatmap'
 		]);
-		expect(ids(resolveLayout(null, available, 'home'))).toEqual([
-			'activity-heatmap',
-			'daily-goal',
-			'weekly-summary'
-		]);
+		expect(ids(resolveLayout(null, available, 'home'))).toEqual(['weekly-summary']);
 	});
 
-	it('a stored layout without the daily goal stays without it', () => {
+	it('a stored layout keeps widgets the default no longer has', () => {
 		const available = [widget('activity-heatmap'), widget('flashcards-summary'), widget('daily-goal')];
 		expect(ids(resolveLayout(['flashcards-summary', 'activity-heatmap'], available, 'home'))).toEqual([
 			'flashcards-summary',
 			'activity-heatmap'
 		]);
-		expect(ids(resolveLayout(null, available, 'home'))).toEqual([
-			'activity-heatmap',
-			'flashcards-summary',
-			'daily-goal'
-		]);
+		expect(ids(resolveLayout(null, available, 'home'))).toEqual([]);
 	});
 });
 
@@ -82,11 +67,12 @@ describe('resolveLayout', () => {
 	const available = [
 		widget('activity-heatmap', { size: 'wide' }),
 		widget('flashcards-summary'),
-		widget('stats-only', { surfaces: ['stats'] })
+		widget('stats-only', { surfaces: ['stats'] }),
+		widget('weekly-summary')
 	];
 
 	it('uses the default layout when nothing is stored', () => {
-		expect(ids(resolveLayout(null, available, 'home'))).toEqual(['activity-heatmap', 'flashcards-summary']);
+		expect(ids(resolveLayout(null, available, 'home'))).toEqual(['weekly-summary']);
 	});
 
 	it('keeps the stored order', () => {
@@ -117,7 +103,8 @@ describe('resolveLayout', () => {
 	});
 
 	it('drops a default widget that is not available (plugin disabled)', () => {
-		expect(ids(resolveLayout(null, [available[0]], 'home'))).toEqual(['activity-heatmap']);
+		expect(ids(resolveLayout(null, [available[0], available[3]], 'home'))).toEqual(['weekly-summary']);
+		expect(ids(resolveLayout(null, [available[0]], 'home'))).toEqual([]);
 	});
 });
 

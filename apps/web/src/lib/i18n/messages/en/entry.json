@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Could not remove this sentence.",
 	"entry.sentences.shareLabel": "Share this sentence",
 	"entry.sentences.shared": "shared",
+	"entry.sentences.showMore": "{count, plural, one {Show # more example} other {Show # more examples}}",
 	"entry.sentences.source": "From {title}, chapter {n}",
 	"entry.sentences.sourceAt": "From {title}, {time}",
 	"entry.sentences.sourceGone": "the book was removed",

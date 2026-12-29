@@ -59,6 +59,10 @@
 	} from './tests';
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
+	import { useFocusFrame } from '#lib/frame/focusFrame.svelte.ts';
+
+	// A task flow: the frame's top and bottom bars step aside while it is on screen (design review 2026-12-29).
+	useFocusFrame();
 
 	let {
 		route

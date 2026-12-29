@@ -26,6 +26,7 @@ import { allWidgets } from '#lib/widgets/registry.ts';
 import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
 import { onStudyChange } from '#lib/studycore/data.ts';
 import Page from './+page.svelte';
+import { loadLayout } from '#lib/widgets/layout.ts';
 
 // The session's event log (record 0009): its methods, faked on the class.
 let onEventLogChange!: MockInstance<EventLog['onChange']>;
@@ -36,6 +37,7 @@ beforeEach(() => {
 let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
+	vi.mocked(loadLayout).mockResolvedValue(null);
 });
 
 function milestones(title = '100 reviews'): MilestonesView {
@@ -188,6 +190,8 @@ describe('home with a feature switched off', () => {
 	it('shows no widget of a switched-off feature', async () => {
 		const actual = await vi.importActual<typeof import('#lib/widgets/registry.ts')>('#lib/widgets/registry.ts');
 		vi.mocked(allWidgets).mockImplementation((states, language) => actual.allWidgets(states, language, []));
+		// A stored layout with a Flashcards widget (the default no longer has one, design review 2026-12-29).
+		vi.mocked(loadLayout).mockResolvedValue(['flashcards-summary', 'weekly-summary']);
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
 		const { unmount } = render(Page, { context: ctx.context });
 		await waitFor(() => expect(document.querySelector('[data-widget="flashcards-summary"]')).not.toBeNull());
@@ -205,6 +209,7 @@ describe('home with a feature switched off', () => {
 	it('shows no Stats widget while Stats is switched off; the other features stay (#295)', async () => {
 		const actual = await vi.importActual<typeof import('#lib/widgets/registry.ts')>('#lib/widgets/registry.ts');
 		vi.mocked(allWidgets).mockImplementation((states, language) => actual.allWidgets(states, language, []));
+		vi.mocked(loadLayout).mockResolvedValue(['activity-heatmap', 'flashcards-summary']);
 		const on = [{ id: 'flashcards', enabled: true }];
 		ctx.session.features.set({ list: [...on, { id: 'stats', enabled: true }], status: 'ready' });
 		const { unmount } = render(Page, { context: ctx.context });

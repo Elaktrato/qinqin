@@ -35,15 +35,17 @@ describe('the setup address', () => {
 		});
 	});
 
-	it('a bad or missing step is step 1; steps past 1 need the workspaces Setup made', () => {
+	it('a bad or missing step is step 1, one past the last is the last; steps past 1 need the workspaces Setup made', () => {
 		const p = (s: string) => parseSetupUrl(new URLSearchParams(s));
 		expect(p('')).toEqual(base);
-		expect(p('step=5&ws=1')).toEqual({ ...base, step: 5, workspaces: [1] });
-		expect(p('step=9&ws=1')).toEqual({ ...base, step: 1, workspaces: [1] });
+		expect(p('step=3&ws=1')).toEqual({ ...base, step: 3, workspaces: [1] });
+		// The fourth and fifth steps of the old five open the last one.
+		expect(p('step=5&ws=1')).toEqual({ ...base, step: 3, workspaces: [1] });
+		expect(p('step=0&ws=1')).toEqual({ ...base, step: 1, workspaces: [1] });
 		expect(p('step=2')).toEqual(base);
 		expect(p('step=2&ws=a,0,-3,4')).toEqual({ step: 2, workspaces: [4], check: [] });
 		// A workspace to check must be one Setup made.
-		expect(p('step=4&ws=4&check=4,5')).toEqual({ step: 4, workspaces: [4], check: [4] });
+		expect(p('step=3&ws=4&check=4,5')).toEqual({ step: 3, workspaces: [4], check: [4] });
 	});
 });
 

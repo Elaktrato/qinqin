@@ -17,7 +17,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { JOURNAL_ID, featureKnownOff } from '#lib/features/index.ts';
-	import { Icon, Row, Section } from '#lib/ui/index.ts';
+	import { Icon, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import type { IconName } from '#lib/ui/icons/lucide.ts';
 	import { liveChallenge, mergeFeeds, type LatelyItem } from './lately.ts';
 
@@ -39,6 +39,14 @@
 		loadChallenges().then(
 			(v) => (live = liveChallenge(v.challenges, isoDate(new Date()))),
 			() => (live = null)
+		);
+	});
+	// How many groups the person is in: none makes Activity a start screen (design review 2026-12-29).
+	let groupCount = $state<number | null>(null);
+	$effect(() => {
+		myGroups().then(
+			(groups) => (groupCount = groups.filter((g) => g.status === 'active').length),
+			() => (groupCount = null)
 		);
 	});
 	$effect(() => {
@@ -117,6 +125,16 @@
 			{/each}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		</Section>
+	{/if}
+
+	{#if groupCount === 0 && !live && lately.length === 0}
+		<StateNote
+			kind="empty"
+			icon="groups"
+			title={t('community.start.title')}
+			text={t('community.start.text')}
+			action={{ label: t('community.start.action'), href: '/groups' }}
+		/>
 	{/if}
 
 	<nav aria-label={t('nav.community.activity')}>

@@ -29,6 +29,8 @@
 	import ShareBar from '#lib/ui/ShareBar.svelte';
 	import StateNote from '#lib/ui/StateNote.svelte';
 	import TrendLine from '#lib/ui/TrendLine.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -170,6 +172,24 @@
 				</section>
 			{/if}
 
+			<!-- One way to the other Progress pages (design review 2026-12-29), right under the head numbers. -->
+			<nav class="pages" aria-label={t('nav.more')}>
+				<Row
+					label={t('stats.week.title')}
+					value={formatDuration(view.week.total)}
+					href="/stats/week"
+					tone="accent"
+				>
+					{#snippet lead()}<Icon name="stats" />{/snippet}
+				</Row>
+				<Row label={t('milestones.section')} value={line} href="/stats/milestones" tone="accent">
+					{#snippet lead()}<Icon name="milestone" />{/snippet}
+				</Row>
+				<Row label={t('stats.year.link', { year: view.today.slice(0, 4) })} href="/stats/year" tone="accent">
+					{#snippet lead()}<Icon name="star" />{/snippet}
+				</Row>
+			</nav>
+
 			{#if view.reviews !== null}
 				{@const series = view.reviews.series}
 				{@const counts = series.map((d) => d.count)}
@@ -249,13 +269,7 @@
 			{/if}
 
 			<section aria-labelledby="week-heading">
-				<SectionHeading id="week-heading" text={t('stats.overview.week')}>
-					{#snippet actions()}
-						<a class="link" href="/stats/week">
-							{t('stats.overview.weekLink', { time: formatDuration(view.week.total) })}
-						</a>
-					{/snippet}
-				</SectionHeading>
+				<SectionHeading id="week-heading" text={t('stats.overview.week')} />
 				{#if view.week.areas.length === 0}
 					<p class="quiet">{t('stats.overview.weekNone')}</p>
 				{:else}
@@ -288,9 +302,7 @@
 
 			<section aria-labelledby="month-heading">
 				<SectionHeading id="month-heading" text={monthName}>
-					{#snippet actions()}<a class="link" href="/stats/milestones">
-							{t('stats.overview.monthLink', { line })}
-						</a>{/snippet}
+					{#snippet actions()}<span class="meta">{line}</span>{/snippet}
 				</SectionHeading>
 				<MonthDots
 					label={t('stats.overview.monthLabel', { month: monthName, line })}
@@ -298,10 +310,6 @@
 					cells={view.month.cells.map((cell) => ({ ...cell, tip: dayTip(cell, view.month.goal) }))}
 				/>
 			</section>
-
-			<p class="year-link">
-				<a class="link" href="/stats/year">{t('stats.year.link', { year: view.today.slice(0, 4) })}</a>
-			</p>
 
 			{#if view.activityFailed}
 				<p class="quiet" role="status">{t('stats.overview.activityFailed')}</p>
@@ -379,18 +387,6 @@
 		color: var(--readable-muted);
 	}
 	.quiet {
-		margin: 0;
-	}
-	.link {
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-bold);
-		color: var(--reading-accent);
-		text-decoration: none;
-	}
-	.link:hover {
-		text-decoration: underline;
-	}
-	.year-link {
 		margin: 0;
 	}
 	.shape {

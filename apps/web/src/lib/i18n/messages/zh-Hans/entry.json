@@ -323,6 +323,7 @@
 	"entry.sentences.removeFailed": "无法移除这个句子。",
 	"entry.sentences.shareLabel": "分享这个句子",
 	"entry.sentences.shared": "已共享",
+	"entry.sentences.showMore": "{count, plural, other {再显示 # 个例句}}",
 	"entry.sentences.source": "出自《{title}》第 {n} 章",
 	"entry.sentences.sourceAt": "出自《{title}》，{time}",
 	"entry.sentences.sourceGone": "该书已被删除",

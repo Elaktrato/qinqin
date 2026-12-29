@@ -38,6 +38,7 @@
 	const layout = new HomeLayout(session, held?.ids ?? null);
 	let layoutReady = $state(held !== null);
 	let editing = $state(false);
+	let milestoneShown = $state(false);
 	// A request to open the edit mode: the address (`?edit`, read when Home mounts) or a link while Home is open (the
 	// bottom bar's "Edit the bar", app.homeEdit). A new object each time, so the same part can be asked for again.
 	let openEdit = $state<{ part: HomeEditPart } | null>(null);
@@ -141,10 +142,10 @@
 	<div class="head" hidden={editing}>
 		<StartOffer section={startSection} />
 		<HomeHead />
-		<LevelCheckOffer />
-
-		<!-- Not a widget: a stored layout must never hide it (milestones contract). -->
-		<HomeMilestones />
+		<!-- "Next up": one prompt at a time (design review 2026-12-29), the newest milestones first, then the level
+		     check. The milestones are not a widget: a stored layout must never hide them (milestones contract). -->
+		<HomeMilestones bind:shown={milestoneShown} />
+		<LevelCheckOffer held={milestoneShown} />
 
 		{#if notRefreshed}
 			<p class="not-refreshed" role="status">{t('app.home.notRefreshed')}</p>

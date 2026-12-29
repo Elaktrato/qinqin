@@ -114,19 +114,23 @@
 		line-height: var(--line-body);
 		color: var(--readable-muted);
 	}
+	/* A segmented control (design review 2026-12-29): one-of choices look like one control, not like tabs or links. */
 	.options {
-		display: flex;
+		display: inline-flex;
 		flex-wrap: wrap;
-		gap: 0 0.875rem;
+		gap: 0;
+		padding: var(--space-1);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--readable-muted) 10%, transparent);
 	}
 	.options:focus {
 		outline: none;
 	}
 	.option {
-		min-height: var(--hit);
-		padding: 0 0 2.5px;
-		border: 0;
-		border-radius: 0;
+		min-height: calc(var(--hit) - var(--space-2));
+		padding: 0 var(--space-3);
+		border: 1px solid transparent;
+		border-radius: 999px;
 		background: transparent;
 		color: var(--readable-muted);
 		font: inherit;
@@ -134,11 +138,10 @@
 		font-weight: var(--weight-strong);
 		cursor: pointer;
 	}
-	/* The underline replaces the bottom padding, so nothing moves. */
 	.option[aria-checked='true'] {
-		padding-bottom: 0;
-		border-bottom: 2.5px solid var(--accent);
-		color: var(--reading-accent);
+		border-color: var(--hair);
+		background: var(--panel);
+		color: var(--text);
 		font-weight: var(--weight-bold);
 	}
 	.option:hover:not([aria-checked='true']) {
@@ -150,7 +153,7 @@
 	}
 	@media (forced-colors: active) {
 		.option[aria-checked='true'] {
-			border-bottom-color: Highlight;
+			border-color: Highlight;
 		}
 	}
 </style>

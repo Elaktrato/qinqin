@@ -21,6 +21,10 @@
 	} from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
+	import { useFocusFrame } from '#lib/frame/focusFrame.svelte.ts';
+
+	// A task flow: the frame's top and bottom bars step aside while it is on screen (design review 2026-12-29).
+	useFocusFrame();
 
 	let {
 		title,

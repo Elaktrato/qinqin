@@ -24,6 +24,10 @@
 	import SessionFace from '#lib/features/flashcards/session/SessionFace.svelte';
 	import SessionDoneView from '#lib/features/flashcards/session/SessionDoneView.svelte';
 	import SessionMenus from '#lib/features/flashcards/session/SessionMenus.svelte';
+	import { useFocusFrame } from '#lib/frame/focusFrame.svelte.ts';
+
+	// A task flow: the frame's top and bottom bars step aside while it is on screen (design review 2026-12-29).
+	useFocusFrame();
 
 	const session = useSession();
 	const app = useApp();

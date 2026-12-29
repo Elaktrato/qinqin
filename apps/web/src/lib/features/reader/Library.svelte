@@ -25,7 +25,18 @@
 		sourceTabHref,
 		videoHref
 	} from './route';
-	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
+	import {
+		Button,
+		ConfirmSheet,
+		Face,
+		IconTile,
+		Menu,
+		MenuItem,
+		PageHead,
+		Row,
+		SectionHeading,
+		Sheet
+	} from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -195,7 +206,7 @@
 </script>
 
 <div class="page-body library">
-	<h1 class="visually-hidden">{t('nav.read')}</h1>
+	<PageHead title={t('nav.read')} />
 
 	{#if workspace}
 		<nav class="places" aria-label={t('reader.places.label')}>

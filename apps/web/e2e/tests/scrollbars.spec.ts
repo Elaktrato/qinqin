@@ -10,6 +10,7 @@
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
+import { oldHomeLayout } from '../support/home';
 
 /** The garden grid: the element in the home heatmap widget that holds the day tiles. */
 const STRIP = '[data-widget="activity-heatmap"] div:has(> [data-day])';
@@ -34,7 +35,8 @@ function expectThemed(style: Scrollbar): void {
 	expect(style.muted).not.toBe('');
 }
 
-test('scrollbars are thin and themed: the page and the heatmap strip', async ({ page }) => {
+test('scrollbars are thin and themed: the page and the heatmap strip', async ({ page, learner }) => {
+	await oldHomeLayout(learner);
 	await page.setViewportSize({ width: 760, height: 900 });
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -509,24 +509,30 @@
 			{/key}
 		{:else}
 			<div class="columns">
+				<!-- On a phone the page reads in learning order (design review 2026-12-29): meanings, the characters with
+				     their strokes, examples, related words, then notes and corrections; the groups below say where. -->
 				<div class="main">
-					{#key entry.id}<Senses
-							senses={entry.senses}
-							senseGroups={entry.senseGroups}
-							language={entry.language}
-						/>{/key}
-					<EntryInflection
-						attrs={entry.attrs}
-						language={entry.language}
-						word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
-					/>
-					{#if korean}<KoreanSections
-							language={entry.language}
+					<div class="group meanings">
+						{#key entry.id}<Senses
+								senses={entry.senses}
+								senseGroups={entry.senseGroups}
+								language={entry.language}
+							/>{/key}
+						<EntryInflection
 							attrs={entry.attrs}
-							word={entry.written}
-						/>{/if}
+							language={entry.language}
+							word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
+						/>
+						{#if korean}<KoreanSections
+								language={entry.language}
+								attrs={entry.attrs}
+								word={entry.written}
+							/>{/if}
+					</div>
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
-					{#key entry.id}<EntryCorrections {entry} />{/key}
+					<div class="group late">
+						{#key entry.id}<EntryCorrections {entry} />{/key}
+					</div>
 					{#key entry.id}<CharacterOrigin
 							entryId={entry.id}
 							written={entry.written}
@@ -554,28 +560,30 @@
 						/>{/if}
 				</div>
 				<aside class="side">
-					{#if entry.characters && entry.characters.length > 0}
-						<WordCharacters characters={entry.characters} language={entry.language} />
-					{/if}
+					<div class="group chars">
+						{#if entry.characters && entry.characters.length > 0}
+							<WordCharacters characters={entry.characters} language={entry.language} />
+						{/if}
+						<CharacterParts
+							written={entry.written}
+							kind={entry.kind}
+							language={entry.language}
+							{tree}
+							words={wordsWith}
+						/>
+						{#if strokeChar !== null && entry.kind !== 'character'}
+							<Anatomy
+								char={strokeChar}
+								language={entry.language}
+								radical={entry.kind === 'character' ? view.radicalWritten : ''}
+							/>
+						{/if}
+						{#if profileOf(entry.language).strokes && strokeChar !== null}
+							<EntryStrokes {entry} char={strokeChar} onpick={(c) => (view.chosenChar = c)} />
+						{/if}
+					</div>
 					{#if confusions.length > 0}
 						<EntryConfusions {confusions} written={entry.written} language={entry.language} />
-					{/if}
-					<CharacterParts
-						written={entry.written}
-						kind={entry.kind}
-						language={entry.language}
-						{tree}
-						words={wordsWith}
-					/>
-					{#if strokeChar !== null && entry.kind !== 'character'}
-						<Anatomy
-							char={strokeChar}
-							language={entry.language}
-							radical={entry.kind === 'character' ? view.radicalWritten : ''}
-						/>
-					{/if}
-					{#if profileOf(entry.language).strokes && strokeChar !== null}
-						<EntryStrokes {entry} char={strokeChar} onpick={(c) => (view.chosenChar = c)} />
 					{/if}
 					{#if !editing && session.workspaces.current}
 						<EntryNotes
@@ -716,6 +724,43 @@
 		display: grid;
 		gap: var(--space-4);
 		align-content: start;
+	}
+
+	.group {
+		display: grid;
+		gap: var(--space-4);
+		min-width: 0;
+	}
+	.group:empty {
+		display: none;
+	}
+
+	/* A phone: one column in learning order. The two columns' sections become one list; the meanings come first, then
+	   the characters and their strokes, then the examples and the rest of the main column, then the side's notes and
+	   confusions, the corrections last. */
+	@container (max-width: 47.99rem) {
+		.columns {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-4);
+		}
+		.main,
+		.side {
+			display: contents;
+		}
+		.main > :global(*) {
+			order: 2;
+		}
+		.main > .meanings,
+		.side > .chars {
+			order: 1;
+		}
+		.side > :global(*) {
+			order: 3;
+		}
+		.main > .late {
+			order: 4;
+		}
 	}
 
 	@container (min-width: 48rem) {

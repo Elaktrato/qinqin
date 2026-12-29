@@ -5,5 +5,8 @@
 	"community.shared.decks": "Kaladės",
 	"community.shared.mnemonics": "Mnemoninės užuominos jūsų žodžiams",
 	"community.shared.noDecks": "Šia kalba bendrinamų kaladžių dar nėra.",
-	"community.shared.words": "{count, plural, one {# žodis} few {# žodžiai} many {# žodžio} other {# žodžių}}"
+	"community.shared.words": "{count, plural, one {# žodis} few {# žodžiai} many {# žodžio} other {# žodžių}}",
+	"community.start.action": "Prisijungti arba sukurti grupę",
+	"community.start.text": "Prisijunkite prie grupės pagal kvietimo nuorodą ar kodą arba sukurkite grupę savo klasei ar draugams.",
+	"community.start.title": "Mokykitės su kitais"
 }

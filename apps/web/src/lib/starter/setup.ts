@@ -31,7 +31,9 @@ export const PACES: readonly { id: 'light' | 'steady' | 'serious'; minutes: numb
 	{ id: 'serious', minutes: 40 }
 ];
 
-export const LAST_STEP = 5;
+/** Three screens (design review 2026-12-29): languages, where you start, your day (goal, study modes, light or
+ * dark). The writes keep their step numbers 3-5; the third screen runs all three. */
+export const LAST_STEP = 3;
 
 function ids(raw: string | null): number[] {
 	if (!raw) return [];
@@ -42,7 +44,8 @@ function ids(raw: string | null): number[] {
 export function parseSetupUrl(params: Pick<URLSearchParams, 'get'>): SetupState {
 	const workspaces = ids(params.get('ws'));
 	const n = Number(params.get('step'));
-	const step = Number.isInteger(n) && n >= 1 && n <= LAST_STEP && (n === 1 || workspaces.length > 0) ? n : 1;
+	// An old address of the fourth or fifth step (Setup had five) opens the last one.
+	const step = Number.isInteger(n) && n >= 1 && (n === 1 || workspaces.length > 0) ? Math.min(n, LAST_STEP) : 1;
 	const check = ids(params.get('check')).filter((id) => workspaces.includes(id));
 	return { step, workspaces, check };
 }

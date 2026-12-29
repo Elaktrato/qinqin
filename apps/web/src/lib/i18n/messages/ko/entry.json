@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "이 예문을 삭제할 수 없어요.",
 	"entry.sentences.shareLabel": "이 예문 공유",
 	"entry.sentences.shared": "공유됨",
+	"entry.sentences.showMore": "{count, plural, other {예문 #개 더 보기}}",
 	"entry.sentences.source": "출처: {title}, {n}장",
 	"entry.sentences.sourceAt": "출처: {title}, {time}",
 	"entry.sentences.sourceGone": "책이 삭제됨",

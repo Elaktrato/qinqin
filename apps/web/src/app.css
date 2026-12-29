@@ -111,6 +111,15 @@
 	--layer-modal: 100;
 }
 
+/* The top bar's height, for a page that fills the screen under it (the study face); a focus flow hides the bar
+   (routes/+layout.svelte sets data-focusing). */
+:root {
+	--top-bar-space: 4.5rem;
+}
+:root[data-focusing] {
+	--top-bar-space: 0px;
+}
+
 /* The phone bottom bar shows (routes/+layout.svelte sets the attribute;
    phone frame only, lib/frame/breakpoint.ts): fixed elements and scrolling
    to a focused field or a fragment keep clear of it. */

@@ -9,6 +9,7 @@ import type { Learner } from '../support/fixtures';
 import { ulid } from '../support/api';
 import { msg } from '../support/messages';
 import { addCards } from '../support/study';
+import { oldHomeLayout } from '../support/home';
 
 const DAY = 86_400_000;
 
@@ -108,6 +109,7 @@ test('the mastery map starts a focus session of the weakest characters; its answ
 });
 
 test('the home widget opens the focus view; the leeches are a session of their own', async ({ page, learner }) => {
+	await oldHomeLayout(learner);
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
 	const ws = learner.workspaces.ja;
 	const id = await addLeech(learner, 'ja', '水');

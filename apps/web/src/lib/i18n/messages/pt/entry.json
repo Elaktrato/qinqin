@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Não foi possível remover esta frase.",
 	"entry.sentences.shareLabel": "Partilhar esta frase",
 	"entry.sentences.shared": "partilhada",
+	"entry.sentences.showMore": "{count, plural, one {Mostrar mais # exemplo} many {Mostrar mais # de exemplos} other {Mostrar mais # exemplos}}",
 	"entry.sentences.source": "De «{title}», capítulo {n}",
 	"entry.sentences.sourceAt": "De «{title}», {time}",
 	"entry.sentences.sourceGone": "o livro foi removido",

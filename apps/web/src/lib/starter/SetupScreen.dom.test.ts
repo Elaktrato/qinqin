@@ -1,4 +1,4 @@
-// Setup's five steps on screen (#368): each Continue writes what the starter flow writes, through the injected
+// Setup's three steps on screen (#368): each Continue writes what the starter flow writes, through the injected
 // writers, and moves the address on.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -105,7 +105,7 @@ describe('Setup', () => {
 		setUrl('/setup');
 		show();
 		expect(screen.getByRole('heading', { level: 1, name: 'What are you learning?' })).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Setup' }).getAttribute('aria-valuetext')).toBe('Step 1 of 5');
+		expect(screen.getByRole('progressbar', { name: 'Setup' }).getAttribute('aria-valuetext')).toBe('Step 1 of 3');
 		const go = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
 		expect(go.disabled).toBe(true);
 		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
@@ -267,27 +267,27 @@ describe('Setup', () => {
 		show();
 		expect(screen.queryByRole('switch', { name: /Remind me/ })).toBeNull();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Serious · 40 min' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=4&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveGoal).toHaveBeenCalledWith(12, expect.objectContaining({ version: 1 }));
 		const row = deps.saveGoal.mock.calls[0][1];
 		expect(JSON.stringify(row)).toContain('"metric":"flashcards:studyTime","target":40');
 		expect(deps.remind).not.toHaveBeenCalled();
 	});
 
-	it('step 4: the default goals (Words, Reading) turn on only their modes; the rest is written off', async () => {
+	it('step 3 (study modes): the default goals (Words, Reading) turn on only their modes; the rest is written off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setAi(ctx.session, true);
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
-		expect(screen.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'How do you want to study?' })).toBeTruthy();
 		expect((screen.getByRole('checkbox', { name: /^Learn words/ }) as HTMLInputElement).checked).toBe(true);
 		expect((screen.getByRole('checkbox', { name: /^Reading and grammar/ }) as HTMLInputElement).checked).toBe(true);
 		expect((screen.getByRole('checkbox', { name: /^Listen and speak/ }) as HTMLInputElement).checked).toBe(false);
 		// Every mode is behind "Choose each one".
 		expect(screen.queryByRole('switch', { name: /^Reader/ })).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		// No row means on: only what goes off is written, and Practice stays on (a drill is on).
 		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('reader');
@@ -308,9 +308,9 @@ describe('Setup', () => {
 		});
 	});
 
-	it('step 4: each goal says what it turns on for the languages being set up', async () => {
+	it('step 3 (study modes): each goal says what it turns on for the languages being set up', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(14, 'de')], current: ws(14, 'de') }));
-		setUrl('/setup?step=4&ws=14');
+		setUrl('/setup?step=3&ws=14');
 		show();
 		const words = screen.getByRole('checkbox', { name: /^Learn words/ });
 		const listening = screen.getByRole('checkbox', { name: /^Listen and speak/ });
@@ -320,37 +320,37 @@ describe('Setup', () => {
 		expect(text(listening)).not.toMatch(/tone|pitch/i);
 	});
 
-	it('step 4: "Use AI features" is offered only with an AI key (owner rule)', async () => {
+	it('step 3 (study modes): "Use AI features" is offered only with an AI key (owner rule)', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setAi(ctx.session, false);
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		expect(screen.queryByRole('switch', { name: /^Use AI features/ })).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('ai');
 	});
 
-	it('step 4: "Use AI features" switched off writes the AI switch off', async () => {
+	it('step 3 (study modes): "Use AI features" switched off writes the AI switch off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setAi(ctx.session, true);
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
 		expect(ai.getAttribute('aria-checked')).toBe('true');
 		const settled = vi.spyOn(ctx.session.ai, 'whenSettled');
 		await fireEvent.click(ai);
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveFeature.mock.calls).toContainEqual(['ai', false]);
 		// With the screen's AI switch off the key does not matter: the AI status is not waited for.
 		expect(settled).not.toHaveBeenCalled();
 	});
 
-	it('step 4: the AI translation drill is offered only with an AI key', async () => {
+	it('step 3 (study modes): the AI translation drill is offered only with an AI key', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setAi(ctx.session, false);
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		await fireEvent.click(screen.getByRole('button', { name: 'Choose each one' }));
 		expect(screen.getByRole('switch', { name: /^Measure words/ })).toBeTruthy();
@@ -359,7 +359,7 @@ describe('Setup', () => {
 		expect(await screen.findByRole('switch', { name: /^Translation/ })).toBeTruthy();
 	});
 
-	it('step 4: an area the account switched before keeps its switch', async () => {
+	it('step 3 (study modes): an area the account switched before keeps its switch', async () => {
 		ctx.session.features.set({
 			list: [
 				{ id: 'journal', enabled: true, updatedAt: '2026-12-01T00:00:00Z' },
@@ -368,15 +368,15 @@ describe('Setup', () => {
 			status: 'ready'
 		});
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('journal');
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
 	});
 
-	it('step 4 again after going back: the switches it wrote follow the new goals', async () => {
+	it('step 3 (study modes) again after going back: the switches it wrote follow the new goals', async () => {
 		vi.mocked(deps.saveFeature).mockImplementation(async (id: string, enabled: boolean) => {
 			// The store reloads the list after a save: the row now carries a time.
 			const list = [
@@ -386,20 +386,20 @@ describe('Setup', () => {
 			ctx.session.features.set({ list, status: 'ready' });
 		});
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		await fireEvent.click(await screen.findByRole('checkbox', { name: /^Write/ }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
 		await waitFor(() => expect(deps.saveFeature.mock.calls).toContainEqual(['journal', true]));
 	});
 
-	it('step 4: another goal and a mode switched by hand', async () => {
+	it('step 3 (study modes): another goal and a mode switched by hand', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=4&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		await fireEvent.click(screen.getByRole('checkbox', { name: /^Listen and speak/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Choose each one' }));
@@ -407,38 +407,38 @@ describe('Setup', () => {
 		expect(reader.getAttribute('aria-checked')).toBe('true');
 		await fireEvent.click(reader);
 		expect(screen.queryByRole('switch', { name: /^Decks/ })).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveFeature.mock.calls).toContainEqual(['reader', false]);
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('journal');
 		expect(deps.saveCardTypes).toHaveBeenCalledWith(12, ['reverse', 'cloze', 'listening', 'dictation', 'speaking']);
 		expect(deps.setDrills).toHaveBeenCalledWith(12, expect.objectContaining({ 'tone-pairs': true }));
 	});
 
-	it('step 5: the look is saved; Start studying ends on Home (or the placement test)', async () => {
+	it('step 3 (light or dark): the look is saved; Start studying ends on Home (or the placement test)', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=5&ws=12&check=12');
+		setUrl('/setup?step=3&ws=12&check=12');
 		show();
-		expect(screen.getByRole('heading', { level: 1, name: 'Pick a look' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Pick a look' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known&from=setup#known'));
 		expect(deps.saveAppearance).toHaveBeenCalledWith({ mode: 'dark' });
 	});
 
-	it('step 5 left as it is writes nothing (the saved mode, themes and accents stay)', async () => {
+	it('step 3 (light or dark) left as it is writes nothing (the saved mode, themes and accents stay)', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=5&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 		expect(deps.saveAppearance).not.toHaveBeenCalled();
 	});
 
-	it('step 5 without the changeTheme permission writes no look', async () => {
+	it('step 3 (light or dark) without the changeTheme permission writes no look', async () => {
 		ctx.session.permissions.set({ changeTheme: { allowed: false } } as never);
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=5&ws=12');
+		setUrl('/setup?step=3&ws=12');
 		show();
 		expect(screen.queryByRole('radio', { name: 'Dark' })).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));

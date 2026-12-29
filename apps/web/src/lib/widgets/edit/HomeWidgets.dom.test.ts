@@ -227,7 +227,7 @@ describe('Edit mode (wide screen)', () => {
 		const sheet = await screen.findByRole('dialog');
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Reset' }));
 		expect(save).toHaveBeenCalled();
-		expect(save.mock.lastCall?.[0]).toContain('activity-heatmap');
+		expect(save.mock.lastCall?.[0]).toEqual(['course-continue', 'study-plan', 'weekly-summary']);
 		expect(status()).toBe('Home page reset to the default layout.');
 	});
 

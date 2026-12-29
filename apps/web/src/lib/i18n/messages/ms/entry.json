@@ -327,6 +327,7 @@
 	"entry.sentences.removeFailed": "Tidak dapat mengalih keluar ayat ini.",
 	"entry.sentences.shareLabel": "Kongsi ayat ini",
 	"entry.sentences.shared": "dikongsi",
+	"entry.sentences.showMore": "{count, plural, other {Tunjukkan # lagi contoh}}",
 	"entry.sentences.source": "Daripada {title}, bab {n}",
 	"entry.sentences.sourceAt": "Daripada {title}, {time}",
 	"entry.sentences.sourceGone": "buku itu telah dialih keluar",

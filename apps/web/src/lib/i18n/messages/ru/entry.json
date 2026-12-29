@@ -344,6 +344,7 @@
 	"entry.sentences.removeFailed": "Не удалось убрать это предложение.",
 	"entry.sentences.shareLabel": "Поделиться предложением",
 	"entry.sentences.shared": "общее",
+	"entry.sentences.showMore": "{count, plural, one {Показать ещё # пример} few {Показать ещё # примера} many {Показать ещё # примеров} other {Показать ещё # примера}}",
 	"entry.sentences.source": "Из книги «{title}», глава {n}",
 	"entry.sentences.sourceAt": "Из текста «{title}», {time}",
 	"entry.sentences.sourceGone": "книга удалена",

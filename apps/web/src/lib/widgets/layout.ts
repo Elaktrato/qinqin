@@ -11,18 +11,12 @@ const LAYOUT_VERSION = 1;
 
 /**
  * Home without a stored layout: "Continue course" (#225: it shows only when the
- * language has a course), the activity heatmap, the flashcards summary, the
- * daily goal, the study plan (#226: it shows only with a target), then this week. A stored layout is never changed
- * by a new default.
+ * language has a course), the study plan (#226: it shows only with a target), then this week. Each fact once
+ * (design review 2026-12-29): the head already carries the streak, today's goal and the 28 days, so the activity
+ * heatmap, the flashcards summary and the daily goal card are left for "Edit home page". A stored layout is never
+ * changed by a new default.
  */
-export const DEFAULT_LAYOUT: readonly string[] = [
-	'course-continue',
-	'activity-heatmap',
-	'flashcards-summary',
-	'daily-goal',
-	'study-plan',
-	'weekly-summary'
-];
+export const DEFAULT_LAYOUT: readonly string[] = ['course-continue', 'study-plan', 'weekly-summary'];
 
 export interface StoredLayout {
 	version: typeof LAYOUT_VERSION;

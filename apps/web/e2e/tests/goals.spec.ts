@@ -6,6 +6,7 @@
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { putRow } from '../support/study';
+import { oldHomeLayout } from '../support/home';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -18,6 +19,7 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	page,
 	learner
 }) => {
+	await oldHomeLayout(learner);
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await putRow(learner, ws, 'goals:workspace', {

@@ -6,11 +6,15 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
-	import { Button, Tag } from '#lib/ui/index.ts';
+	import { Tag } from '#lib/ui/index.ts';
+	import HomePrompt from '#lib/home/HomePrompt.svelte';
 	import { declarableSchemes } from './levels';
 	import { isLevelCheckSnoozed } from '#lib/home/homePrompts.ts';
 	import { dismissHomePrompt, loadHomePrompts } from '#lib/home/homePromptsStore.ts';
 	import { reviewedCards, shouldOfferLevelCheck, takeLegacyLevelCheckDismissal } from './levelCheckOffer';
+
+	/** True while another Home prompt (a milestone) shows: one prompt at a time. */
+	let { held = false }: { held?: boolean } = $props();
 
 	const session = useSession();
 
@@ -61,38 +65,19 @@
 	}
 </script>
 
-{#if show && workspace}
-	<section class="offer" aria-labelledby="level-check-offer-title" data-testid="level-check-offer">
-		<h2 id="level-check-offer-title">
+{#if show && workspace && !held}
+	<!-- Home's one prompt line (design review 2026-12-29): held back while a milestone line shows. -->
+	<HomePrompt
+		testid="level-check-offer"
+		icon="test"
+		text={t('app.home.levelCheckShort')}
+		action={{ label: t('app.home.levelCheckOpen'), href: '/settings?tab=known#level-check' }}
+		dismissLabel={t('app.home.levelCheckLater')}
+		ondismiss={later}
+	>
+		{#snippet title()}
 			{t('app.home.levelCheckTitle')}
 			<Tag tone="accent">{t('settings.levelCheck.experimental')}</Tag>
-		</h2>
-		<p>{t('app.home.levelCheckText')}</p>
-		<div class="row">
-			<a class="open" href="/settings?tab=known#level-check">{t('app.home.levelCheckAction')}</a>
-			<Button variant="plain" onclick={later}>{t('app.home.levelCheckLater')}</Button>
-		</div>
-	</section>
+		{/snippet}
+	</HomePrompt>
 {/if}
-
-<style>
-	.offer {
-		margin: var(--space-3) 0;
-		padding: 0 0 var(--space-3);
-		border-bottom: 1px solid var(--hair);
-	}
-	h2 {
-		margin: 0 0 var(--space-1);
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-	}
-	p {
-		margin: 0 0 var(--space-2);
-	}
-	.row {
-		display: flex;
-		gap: var(--space-2);
-		flex-wrap: wrap;
-		align-items: center;
-	}
-</style>

@@ -13,6 +13,7 @@
 	import ShareButton from '#lib/entry/ShareButton.svelte';
 	import { creditText, sentenceShareText } from '#lib/entry/shareText.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
 	import { shiftMarks, stripReading, type MarkAt } from '#lib/languages/stress.ts';
@@ -70,13 +71,21 @@
 		return sentence.sourcePack || t('entry.sentences.shared');
 	}
 	const roman = useRomanisation();
+
+	// Three examples first (design review 2026-12-29): the page reads in learning order, the rest is one tap away.
+	const SHOWN = 3;
+	// The word whose examples are all open: another entry starts with three again.
+	let openFor = $state<string | null>(null);
+	const all = $derived(openFor === term);
+	const shown = $derived(all ? sentences : sentences.slice(0, SHOWN));
+	const hidden = $derived(sentences.length - shown.length);
 </script>
 
 {#if sentences.length > 0}
 	<section class="sentences" aria-labelledby="sentences-heading">
 		<SectionHeading id="sentences-heading" focusable text={t('entry.page.examples')} />
 		<ul>
-			{#each sentences as sentence (sentence.id)}
+			{#each shown as sentence (sentence.id)}
 				{@const mark = aiMark(sentence.ai)}
 				{@const marks = stress.marks(language, sentence.hanzi, sentence.pinyin)}
 				<li class="sentence">
@@ -102,29 +111,47 @@
 								{t('entry.translation.byAi')}
 							</span>{/if}
 					{/if}
-					{#if mark !== null}
-						<AiTag ai={sentence.ai} label={aiLabelOf?.(mark)} />
-						{@render actions?.(sentence, `sentence-${sentence.id}`)}
-					{:else if sentence.credit}
-						<SentenceCredit credit={sentence.credit} />
-					{:else}
-						{#if sentence.source}<SentenceSource source={sentence.source} />{:else}<span class="origin">
-								{origin(sentence)}
-							</span>{/if}
-						{#if sentence.userId !== null}{@render ownActions?.(sentence, `sentence-${sentence.id}`)}{/if}
-					{/if}
-					<span class="share">
-						<ShareButton
-							text={sentenceShareText(
-								sentence,
-								mark === null ? (sentence.credit ? creditText(sentence.credit) : origin(sentence)) : ''
-							)}
-							label={t('entry.sentences.shareLabel')}
-						/>
-					</span>
+					<div class="foot">
+						{#if mark !== null}
+							<AiTag ai={sentence.ai} label={aiLabelOf?.(mark)} />
+							{@render actions?.(sentence, `sentence-${sentence.id}`)}
+						{:else if sentence.credit}
+							<SentenceCredit credit={sentence.credit} />
+						{:else}
+							{#if sentence.source}<SentenceSource source={sentence.source} />{:else}<span class="origin">
+									{origin(sentence)}
+								</span>{/if}
+							{#if sentence.userId !== null}{@render ownActions?.(
+									sentence,
+									`sentence-${sentence.id}`
+								)}{/if}
+						{/if}
+						<!-- An icon at the end of the source line, not a "Share" row under every sentence. -->
+						<span class="share">
+							<ShareButton
+								icon
+								text={sentenceShareText(
+									sentence,
+									mark === null
+										? sentence.credit
+											? creditText(sentence.credit)
+											: origin(sentence)
+										: ''
+								)}
+								label={t('entry.sentences.shareLabel')}
+							/>
+						</span>
+					</div>
 				</li>
 			{/each}
 		</ul>
+		{#if hidden > 0}
+			<div class="more">
+				<Button variant="plain" onclick={() => (openFor = term)}>
+					{t('entry.sentences.showMore', { count: hidden })}
+				</Button>
+			</div>
+		{/if}
 	</section>
 {/if}
 
@@ -181,6 +208,19 @@
 		justify-self: start;
 		font-size: 0.7rem;
 		color: var(--readable-muted);
+	}
+
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-2);
+	}
+	.share {
+		margin-inline-start: auto;
+	}
+	.more {
+		justify-self: start;
 	}
 
 	.origin {

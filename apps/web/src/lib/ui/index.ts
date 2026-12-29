@@ -1,6 +1,14 @@
 // The component library (#98; the v0.11.0 parts of design §9, #355). APIs: the header comment of each file and
 // docs/contracts/themes/README.md "Design rules and base components". Every export has a gallery entry
 // (testing/Gallery.svelte, gallery.gallery.test.ts) in qinqin Day and Night.
+//
+// What looks tappable (design review 2026-12-29), so a new screen tells labels from actions at a glance:
+//   - soft filled pill (Tag)            information: a level, a status, a kind; never a button
+//   - filled accent (Button primary)    the one main action of a screen or a step
+//   - outline (Button secondary)        any other button
+//   - bold accent text (Button plain)   a light action in a row or a line of text
+//   - segmented control (InlineChoice)  one choice of a few, applied at once
+//   - underline (Tabs, links in prose)  navigation only
 export { default as ActionBar } from './ActionBar.svelte';
 export { default as ActionPair } from './ActionPair.svelte';
 export { default as Banner } from './Banner.svelte';

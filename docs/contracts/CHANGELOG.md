@@ -11,6 +11,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   of a saying with an apostrophe is also its part after each apostrophe that has two letters or more, so *enclume*
   finds *être entre le marteau et l'enclume* and *occhio* finds *tenere d'occhio*; other languages are left alone. New
   French and Italian packs and cases in the fixture. Installed saying packs are imported again once.
+## Home without a stored layout shows three widgets (contract 343)
+
+- **`settings/core-rows.json`**: `defaultLayout` is Continue course, the study plan and this week (was also the
+  activity heatmap, the flashcards summary and the daily goal; Home's head already shows the streak, today's goal and
+  the last 28 days). A stored `home-layout` row is read as before and never rewritten by the new default.
 
 ## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
 

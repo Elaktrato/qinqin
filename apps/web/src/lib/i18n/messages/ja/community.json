@@ -5,5 +5,8 @@
 	"community.shared.decks": "デッキ",
 	"community.shared.mnemonics": "自分の単語の覚え方",
 	"community.shared.noDecks": "この言語の共有デッキはまだありません。",
-	"community.shared.words": "{count, plural, other {#語}}"
+	"community.shared.words": "{count, plural, other {#語}}",
+	"community.start.action": "グループに参加・作成",
+	"community.start.text": "招待リンクやコードでグループに参加するか、クラスや友だちのためにグループを作りましょう。",
+	"community.start.title": "仲間と学ぶ"
 }

@@ -14,7 +14,8 @@
 		mode = $bindable(),
 		look = $bindable(),
 		allowed = true,
-		loaded = true
+		loaded = true,
+		modeOnly = false
 	}: {
 		looks: readonly Look[];
 		mode: Mode;
@@ -23,6 +24,8 @@
 		allowed?: boolean;
 		/** The theme list loaded (offline: only the built-in fallback). */
 		loaded?: boolean;
+		/** Only Light, Dark or the device's choice (Setup's last screen); the looks are in Settings. */
+		modeOnly?: boolean;
 	} = $props();
 
 	const MODE_LABELS: Record<Mode, MessageKey> = {
@@ -41,35 +44,43 @@
 		bind:value={mode}
 		options={MODES.map((m) => ({ value: m, label: t(MODE_LABELS[m]) }))}
 	/>
-	{#if !loaded}<p class="hint">{t('settings.appearance.themesOffline')}</p>{/if}
-	<fieldset class="looks">
-		<legend class="legend">{t('app.setup.look.themes')}</legend>
-		{#each shown as l (l.family)}
-			<label class="look" class:selected={look === l.family}>
-				<input
-					type="radio"
-					name="setup-look"
-					value={l.family}
-					checked={look === l.family}
-					onchange={() => (look = l.family)}
-				/>
-				<span class="swatches" aria-hidden="true">
-					{#each [l.light, l.dark] as theme, i (i)}
-						{#if theme}
-							<span class="swatch" style:background={theme.colors.panel} style:color={theme.colors.text}>
-								<i style:background={theme.accents[theme.defaultAccent]}></i>
-							</span>
-						{/if}
-					{/each}
-				</span>
-				<span class="name">{l.family}</span>
-				<span class="tick" aria-hidden="true">
-					{#if look === l.family}<Icon name="check" size="s" />{/if}
-				</span>
-			</label>
-		{/each}
-	</fieldset>
-	<p class="hint">{t('app.setup.look.note')}</p>
+	{#if modeOnly}
+		<p class="hint">{t('app.setup.look.note')}</p>
+	{:else}
+		{#if !loaded}<p class="hint">{t('settings.appearance.themesOffline')}</p>{/if}
+		<fieldset class="looks">
+			<legend class="legend">{t('app.setup.look.themes')}</legend>
+			{#each shown as l (l.family)}
+				<label class="look" class:selected={look === l.family}>
+					<input
+						type="radio"
+						name="setup-look"
+						value={l.family}
+						checked={look === l.family}
+						onchange={() => (look = l.family)}
+					/>
+					<span class="swatches" aria-hidden="true">
+						{#each [l.light, l.dark] as theme, i (i)}
+							{#if theme}
+								<span
+									class="swatch"
+									style:background={theme.colors.panel}
+									style:color={theme.colors.text}
+								>
+									<i style:background={theme.accents[theme.defaultAccent]}></i>
+								</span>
+							{/if}
+						{/each}
+					</span>
+					<span class="name">{l.family}</span>
+					<span class="tick" aria-hidden="true">
+						{#if look === l.family}<Icon name="check" size="s" />{/if}
+					</span>
+				</label>
+			{/each}
+		</fieldset>
+		<p class="hint">{t('app.setup.look.note')}</p>
+	{/if}
 {/if}
 
 <style>

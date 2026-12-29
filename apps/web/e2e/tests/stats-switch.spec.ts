@@ -6,10 +6,15 @@
 
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { oldHomeLayout } from '../support/home';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('switching Stats off hides its pages, section and widgets; switching it on brings them back', async ({ page }) => {
+test('switching Stats off hides its pages, section and widgets; switching it on brings them back', async ({
+	page,
+	learner
+}) => {
+	await oldHomeLayout(learner);
 	const statsSwitch = page.getByRole('checkbox', { name: 'Stats' });
 	await page.goto('/settings?tab=features');
 	await expect(statsSwitch).toBeChecked();

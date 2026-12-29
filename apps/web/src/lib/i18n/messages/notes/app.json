@@ -54,6 +54,8 @@
 	"app.home.level.progressText": "Spoken value of the level progress line on Home (#358): XP into this level of the XP the level needs.",
 	"app.home.level.title": "Accessible name of Home's experience level section (#358).",
 	"app.home.level.toNext": "Home (#358), beside the level: the XP still needed for the next experience level.",
+	"app.home.levelCheckOpen": "The prompt's action: opens the level check.",
+	"app.home.levelCheckShort": "Home's one-line prompt under 'Check your level'; 'it' is the level.",
 	"app.home.loadFailed": "Home (#358): the streak, strip, level and stage counts could not be loaded.",
 	"app.home.loading": "Accessible name of the placeholder while Home's head loads (#358).",
 	"app.home.minutesOn": "Home (#358), after the chosen past day's date under the 28-day strip: minutes studied that day (answer time, each answer capped at a minute). Today uses app.home.minutesToday.",
