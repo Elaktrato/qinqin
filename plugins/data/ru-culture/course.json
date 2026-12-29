@@ -764,17 +764,17 @@
       },
       {
        "tiles": [
-        "Вы",
+        "Простите,",
+        "вы",
         "не",
-        "могли",
-        "бы",
-        "мне",
-        "помочь?"
+        "знаете,",
+        "который",
+        "час?"
        ],
-       "reading": "Вы не могли́ бы мне помо́чь?",
+       "reading": "Прости́те, вы не зна́ете, кото́рый час?",
        "translation": {
-        "en": "Could you help me?",
-        "de": "Könnten Sie mir helfen?"
+        "en": "Excuse me, do you know what time it is?",
+        "de": "Entschuldigung, wissen Sie, wie spät es ist?"
        }
       },
       {
@@ -820,17 +820,16 @@
       },
       {
        "tiles": [
-        "Простите,",
-        "я",
-        "не",
-        "хотел",
-        "вас",
-        "обидеть."
+        "Молодой",
+        "человек,",
+        "вы",
+        "уронили",
+        "перчатку!"
        ],
-       "reading": "Прости́те, я не хоте́л вас оби́деть.",
+       "reading": "Молодо́й челове́к, вы урони́ли перча́тку!",
        "translation": {
-        "en": "I'm sorry, I didn't mean to offend you.",
-        "de": "Verzeihen Sie, ich wollte Sie nicht kränken."
+        "en": "Excuse me (young man), you've dropped your glove!",
+        "de": "Junger Mann, Ihnen ist der Handschuh heruntergefallen!"
        }
       }
      ],
@@ -3038,15 +3037,18 @@
       },
       {
        "tiles": [
-        "Какой",
-        "сериал",
-        "ты",
-        "смотришь?"
+        "В",
+        "сентябре",
+        "вся",
+        "семья",
+        "пошла",
+        "за",
+        "грибами."
        ],
-       "reading": "Како́й сериа́л ты смо́тришь?",
+       "reading": "В сентябре́ вся семья́ пошла́ за гриба́ми.",
        "translation": {
-        "en": "Which series are you watching?",
-        "de": "Welche Serie schaust du?"
+        "en": "In September the whole family went mushroom picking.",
+        "de": "Im September ist die ganze Familie Pilze sammeln gegangen."
        }
       },
       {

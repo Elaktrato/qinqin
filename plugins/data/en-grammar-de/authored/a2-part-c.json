@@ -233,7 +233,7 @@
 							"which"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -364,7 +364,7 @@
 							"using"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

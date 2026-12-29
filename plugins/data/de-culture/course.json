@@ -851,13 +851,14 @@
         "gesagt",
         "gefällt",
         "mir",
-        "das",
+        "die",
+        "Idee",
         "nicht."
        ],
        "reading": "",
        "translation": {
-        "en": "To be honest, I don't like it.",
-        "hr": "Iskreno rečeno, to mi se ne sviđa."
+        "en": "To be honest, I don't like the idea.",
+        "hr": "Iskreno rečeno, ideja mi se ne sviđa."
        }
       },
       {

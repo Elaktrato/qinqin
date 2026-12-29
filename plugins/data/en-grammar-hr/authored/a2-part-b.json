@@ -1449,7 +1449,7 @@
 				"id": "a2-too-enough",
 				"level": "a2",
 				"title": "too, enough i very: previše, dovoljno i vrlo",
-				"summary": "Too znači pre- ili previše i pokazuje problem (too expensive, preskup), a very znači samo vrlo. Enough stoji iza pridjeva (old enough), ali ispred imenice (enough money). Too much i too many stoje ispred imenica. Iza njih može doći for + osoba ili to + osnovni oblik.",
+				"summary": "Too znači pre- ili previše i pokazuje problem (too expensive, preskup), a very znači samo vrlo. Enough stoji iza pridjeva (old enough), ali ispred imenice (enough money). Too much i too many stoje ispred imenica. Iza too i enough može doći for + osoba ili to + osnovni oblik.",
 				"pattern": [
 					"too + pridjev: too hot (problem); very + pridjev: very hot (samo vrlo)",
 					"pridjev + enough: old enough; enough + imenica: enough money",

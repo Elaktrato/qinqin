@@ -6672,7 +6672,8 @@
             "damit",
             "dass",
             "für"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-um-zu-damit-4",
@@ -6877,7 +6878,8 @@
             "als",
             "wann",
             "ob"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-als-wenn-past-5",
@@ -9250,7 +9252,8 @@
             "wird",
             "würden",
             "wurde"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-als-ob-6",
@@ -9651,7 +9654,7 @@
           "distractors": [
             "denn",
             "etwa",
-            "mal"
+            "bitte"
           ]
         },
         {

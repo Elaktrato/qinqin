@@ -1125,7 +1125,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-als-ob-6",

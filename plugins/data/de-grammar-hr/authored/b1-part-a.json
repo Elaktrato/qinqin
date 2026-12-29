@@ -611,7 +611,8 @@
             "focus": "um",
             "distractors": ["damit", "dass", "für"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-um-zu-damit-4",
@@ -781,7 +782,8 @@
             "focus": "wenn",
             "distractors": ["als", "wann", "ob"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-als-wenn-past-5",

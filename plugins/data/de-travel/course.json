@@ -273,15 +273,14 @@
        "tiles": [
         "Ich",
         "mache",
-        "hier",
         "zwei",
         "Wochen",
         "Urlaub."
        ],
        "reading": "",
        "translation": {
-        "en": "I'm on holiday here for two weeks.",
-        "hr": "Ovdje sam dva tjedna na odmoru."
+        "en": "I'm on holiday for two weeks.",
+        "hr": "Dva tjedna sam na odmoru."
        }
       },
       {
@@ -2617,7 +2616,7 @@
       {
        "word": "Ruhetag",
        "meaning": {
-        "en": "closing day",
+        "en": "closed day",
         "hr": "neradni dan"
        }
       },
@@ -3178,7 +3177,7 @@
            "text": "Seit wann haben Sie die Schmerzen?",
            "reading": "",
            "translation": {
-            "en": "Since when have you had the pain?",
+            "en": "How long have you had the pain?",
             "hr": "Otkada vas boli?"
            }
           },
@@ -3440,7 +3439,7 @@
        "pages": [
         {
          "body": {
-          "en": "112 is the emergency number (der Notruf) everywhere in Europe: ambulance (der Krankenwagen) and fire brigade (die Feuerwehr). The police (die Polizei) have their own number: 110 in Germany, 133 in Austria, 117 in Switzerland, but 112 also gets you help in all three. In Austria and Switzerland the ambulance also has its own number, 144. Calls are free, also from a phone without credit.\n\nOn the phone say: what happened, where you are, and your name. Short sentences are enough.",
+          "en": "112 is the emergency number (der Notruf) everywhere in Europe: ambulance (der Krankenwagen) and fire brigade (die Feuerwehr). The police (die Polizei) have their own number: 110 in Germany, 133 in Austria, 117 in Switzerland, but 112 also gets you help in all three. In Austria and Switzerland the ambulance also has its own number, 144. Calls are free, even from a phone without credit.\n\nOn the phone say: what happened, where you are, and your name. Short sentences are enough.",
           "hr": "112 je broj za hitne slučajeve (der Notruf) svugdje u Europi: hitna pomoć (der Krankenwagen) i vatrogasci (die Feuerwehr). Policija (die Polizei) ima svoj broj: 110 u Njemačkoj, 133 u Austriji, 117 u Švicarskoj, ali i na 112 dobit ćete pomoć u sve tri zemlje. U Austriji i Švicarskoj hitna pomoć ima i svoj broj, 144. Pozivi su besplatni, i s mobitela bez kredita.\n\nNa telefonu recite: što se dogodilo, gdje ste i kako se zovete. Dovoljne su kratke rečenice."
          },
          "examples": [

@@ -396,7 +396,7 @@
 							"often",
 							"old"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

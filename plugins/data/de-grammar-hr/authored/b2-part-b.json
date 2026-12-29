@@ -140,14 +140,14 @@
         "id": "b2-modal-particles",
         "level": "b2",
         "title": "Modalne čestice: doch, ja, mal, eben, halt, wohl",
-        "summary": "Modalne čestice ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: podsjećanje, ljubaznost, rezignaciju ili pretpostavku. U govoru su vrlo česte, a bez njih njemački zvuči strogo.",
+        "summary": "Modalne čestice ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: podsjećanje, ljubaznost, rezignaciju ili pretpostavku. U govoru su vrlo česte, a bez njih njemački može zvučati strogo.",
         "pattern": [
           "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
           "Das ist eben/halt so. / Er ist wohl krank.",
           "Wo warst du denn? (denn samo u pitanjima)"
         ],
         "body": [
-          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru zvuči hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
+          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru može zvučati hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
           "Doch u izjavnoj rečenici podsjeća na nešto poznato ili izražava blagi prigovor, a u imperativu pojačava poziv ili savjet: Komm doch vorbei! (Ma svrati!). Ja označava ono što oba sugovornika već znaju ili izražava čuđenje: Du weißt ja ... (Pa znaš ...). Mal ublažava molbu ili zapovijed i čini je ležernijom: Kannst du mir mal helfen? Eben i halt izražavaju da se nešto ne može promijeniti i da to treba prihvatiti; halt je češći na jugu Njemačke i u Austriji, eben na sjeveru. Wohl izražava pretpostavku, slično kao valjda ili vjerojatno: Sie wird wohl im Stau stehen.",
           "Pazi na vrstu rečenice. Ja dolazi u izjavnim rečenicama, eben i halt u izjavnim rečenicama i ponekad u zapovijedima (Dann frag halt!), mal ponajprije u molbama i zapovijedima, a doch u izjavama i zapovijedima, ali ne u običnim pitanjima. Hrvatski govornici čestice obično izostavljaju pa zvuče prestrogo. Ne miješaj ni česticu s riječju odgovora: ja na početku rečenice znači da, a Doch! kao odgovor na niječno pitanje (Hast du keinen Hunger? Doch!) znači ma da, jesam. To nisu modalne čestice.",
           "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
@@ -227,7 +227,7 @@
             "distractors": [
               "denn",
               "etwa",
-              "mal"
+              "bitte"
             ],
             "contrast": false,
             "kinds": [

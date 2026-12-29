@@ -677,7 +677,8 @@
             "focus": "würde",
             "distractors": ["wird", "würden", "wurde"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b2-als-ob-6",
