@@ -4829,7 +4829,8 @@
  "grammarLanguages": {
   "zh-grammar": {
    "de": "zh-grammar-de",
-   "hr": "zh-grammar-hr"
+   "hr": "zh-grammar-hr",
+   "ja": "zh-grammar-ja"
   }
  }
 }

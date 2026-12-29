@@ -864,11 +864,11 @@ func TestBundledFrenchGrammarPacks(t *testing.T) {
 	checkSameExamples(t, "fr-grammar", "fr-grammar-de")
 }
 
-// TestBundledChineseGrammarTwins checks the committed translations of zh-grammar: zh-grammar-de (German) and
-// zh-grammar-hr (Croatian) have the same levels and lessons in the same order, none naming another as sameAs, the
+// TestBundledChineseGrammarTwins checks the committed translations of zh-grammar: zh-grammar-de (German),
+// zh-grammar-hr (Croatian) and zh-grammar-ja (Japanese) have the same levels and lessons in the same order, none naming another as sameAs, the
 // same examples.
 func TestBundledChineseGrammarTwins(t *testing.T) {
-	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr")
+	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja")
 }
 
 // TestBundledJapaneseGrammarTwins does the same for the translations of ja-grammar: ja-grammar-de (German) and

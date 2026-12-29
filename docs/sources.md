@@ -120,12 +120,13 @@ unverified facts marked unverified) must stay the same in both places.
   Its HSK 1 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY-SA 4.0, reviewed by agents acting as
   Chinese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
-  **Chinesische Grammatik auf Deutsch** (`zh-grammar-de`) and **Kineska gramatika na hrvatskom** (`zh-grammar-hr`)
-  (type `grammar`; bundled; #766): the same lessons, Chinese examples, readings and diagrams explained in German and in
-  Croatian for their speakers (`translationOf` `zh-grammar`, `plugins/data/zh-grammar-de` and `zh-grammar-hr`, each with
-  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German and Croatian text **written by an AI model and reviewed in
-  five (German) and four (Croatian) rounds by agents acting as German- or Croatian-speaking teachers of Chinese, not by
-  a person**; CC BY-SA 4.0, same credit, the same use of the HSK grammar outline as a topic index only.
+  **Chinesische Grammatik auf Deutsch** (`zh-grammar-de`), **Kineska gramatika na hrvatskom** (`zh-grammar-hr`) and
+  **中国語文法（日本語解説・HSK準拠）** (`zh-grammar-ja`)
+  (type `grammar`; bundled; #766): the same lessons, Chinese examples, readings and diagrams explained in German, in
+  Croatian and in Japanese for their speakers (`translationOf` `zh-grammar`, `plugins/data/zh-grammar-de`,
+  `zh-grammar-hr` and `zh-grammar-ja`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German, Croatian and
+  Japanese text **written by an AI model and reviewed in five (German), four (Croatian) and four (Japanese) rounds by
+  agents acting as German-, Croatian- or Japanese-speaking teachers of Chinese, not by a person**; CC BY-SA 4.0, same credit, the same use of the HSK grammar outline as a topic index only.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,

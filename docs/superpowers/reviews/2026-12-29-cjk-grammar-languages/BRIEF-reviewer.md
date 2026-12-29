@@ -79,3 +79,7 @@ grammar term, a broken house rule or pack-wide decision. Wording that is correct
 suggestion: list it, do not apply it. FIXES counts only real errors.
 - Chinese explanations (ko-zh, ja-zh): Korean person names stay in the Latin script of the source (Minsu, Minji, Jimin, Kim Minsu); do not invent hanzi for them (change 金民秀 back to Kim Minsu). Western names may be in Chinese characters (玛丽亚). 동생 is written 弟弟（妹妹） everywhere. 반말 is 半语, explained once per lesson where it appears.
 - Japanese explanations (ko-ja, zh-ja): the Korean style names stay in Hangul (해요체, 합니다체, 반말 with パンマル). 동생 is 弟（妹）.
+
+Chinese explanations of Japanese (ja-zh): in the Chinese text and example translations, Japanese person names are written in Simplified Chinese forms (中岛, not 中島); quoted Japanese keeps its Japanese forms unchanged. さん is 先生/女士 as the English source's Mr/Ms. Korean names stay in Latin script (Kim 女士). Shared-kanji calques are errors (发表 for a presentation → 报告/演讲; 部长 for a company 部長 → 部门经理).
+Korean explanations (ja-ko, zh-ko): explanations in 합니다체; glosses in ‘…’, quoted speech in “…”. Japanese names in Hangul per 국립국어원 (나카지마, 야마구치); Chinese names and places by Chinese pronunciation per 국립국어원 (베이징, 상하이, 샤오왕, 왕밍).
+ja-zh also: company 社長 → 总经理 (as a form of address 经理/总), 部長 → 部门经理 (address 经理); 連休 → 长假.
