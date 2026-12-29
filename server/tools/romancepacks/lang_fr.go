@@ -17,7 +17,9 @@ var french = register(&language{
 	TaughtTags: []string{"France", "Paris", "Alsace", "Lorraine", "Normandy", "Picardy", "Lyon", "Toulouse",
 		"Savoie", "Southern-France", "Northern-France", "Brittany", "Provence", "Marseille", "Corsica"},
 	// A pronunciation tagged Paris or one region of France is that place's (le: /lø/), not the standard.
-	MainTags: []string{"France"},
+	MainTags:     []string{"France"},
+	FallbackTags: []string{"Paris"},
+	ReflexiveIPA: map[string]string{"se ": "sə ", "s'": "s", "s’": "s"},
 	OtherTags: []string{"Quebec", "Western-Quebec", "Canada", "Canadian", "Canadian-French", "Acadia", "Acadian", "Louisiana",
 		"North-America", "New-England", "Newfoundland", "Ontario", "Montreal", "US", "Belgium", "Wallonia", "Brussels",
 		"Switzerland", "Valais", "Fribourg", "Geneva", "Vaud", "Luxembourg", "Africa", "Southern-Africa", "West-Africa",
