@@ -581,6 +581,7 @@
 			</section>
 			<section aria-labelledby="setup-look">
 				<SectionHeading id="setup-look" text={t('app.setup.look.title')} />
+				<p class="hint">{t('app.setup.look.sub')}</p>
 				<SetupLook
 					{looks}
 					modeOnly
