@@ -5,13 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean grammar in Croatian, up to 16 explanation languages per course (contract 342)
+## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
 
 - **`courses/README.md`**: `grammarLanguages` holds at most 16 packs with 16 languages each (was 8), so a course can
   name a grammar pack for every interface language. A course with more is refused as before.
-- **A bundled grammar pack, `ko-grammar-hr`**: the lessons of `ko-grammar` explained in Croatian (`glossLanguage` `hr`,
-  `translationOf` `ko-grammar`, same lesson ids and Korean examples), and `ko-course` names it in `grammarLanguages`.
-  No change to the routes or the lesson format.
+- **Bundled grammar twins** (`grammar/README.md`): packs that explain the lessons of an existing pack in another
+  language (`glossLanguage` the explanation language, `translationOf` the source pack, the same lesson ids and
+  study-language examples), each described by an `authored/twin.json`: Chinese and Japanese in German, Croatian, Korean and
+  each other's language; Korean in Croatian, Japanese and Chinese; Spanish, Portuguese, French and Italian in
+  Croatian and in each other; German, English, Russian, Lithuanian and Malay in more interface languages. The
+  courses name them in `grammarLanguages`. No change to the routes or the lesson format.
 
 ## English clitics read as their full words (contract 338)
 
