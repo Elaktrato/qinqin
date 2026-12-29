@@ -32,6 +32,34 @@ var wordPacks = map[string][]string{
 	"es": {"es-words", "es-forms"},
 	"lt": {"lt-words", "lt-words-ai", "lt-forms", "lt-forms-ai"},
 	"ko": {"ko-words"},
+	"fr": {"fr-words", "fr-forms"},
+	"it": {"it-words", "it-forms"},
+	"en": {"en-words", "en-forms"},
+}
+
+// elidedPieces are the pieces of a word with an apostrophe as a language with elision writes them in its dictionary:
+// the apostrophe kept with the piece before it (French l' and qu' of l'école, qu'il; Italian dell' of dell'acqua), and
+// English clitics with the apostrophe they start with ('s, 're, 'll) and n't with the verb before it (do of don't).
+func elidedPieces(w string) []string {
+	var out []string
+	runes := []rune(w)
+	from := 0
+	for i, r := range runes {
+		if r != '\'' && r != '’' {
+			continue
+		}
+		out = append(out, string(runes[from:i+1]))
+		rest := runes[i:]
+		if end := slices.IndexFunc(rest[1:], func(r rune) bool { return r == '\'' || r == '’' || r == '-' }); end >= 0 {
+			rest = rest[:end+1]
+		}
+		out = append(out, string(rest))
+		if i > 0 && (runes[i-1] == 'n' || runes[i-1] == 'N') {
+			out = append(out, string(runes[from:i-1]), string(runes[i-1:]))
+		}
+		from = i + 1
+	}
+	return out
 }
 
 // nopCloser is a writer whose Close does nothing (the file is closed on its own).
@@ -61,6 +89,9 @@ func textWords(language string, texts []string) map[string]bool {
 			for _, part := range strings.FieldsFunc(w, func(r rune) bool { return r == '-' || r == '\'' || r == '’' }) {
 				out[lemmaforms.Key(language, part)] = true
 				out[strings.ToLower(part)] = true
+			}
+			for _, piece := range elidedPieces(w) {
+				out[strings.ToLower(piece)] = true
 			}
 		}
 	}
@@ -268,6 +299,27 @@ func registerRules(t *testing.T, language string) {
 	lemma.Register(tb)
 }
 
+// elidedForms are the elided and cut-short words and the clitics of French, Italian and English (lowercase,
+// typewriter apostrophe) with the full word they are cut from: the dictionaries keep l', dell', bel and 's as entries
+// of their own that no level list names, so the level check counts each at its full word's level (l' at le, dell' at
+// di, bel at bello, n't at not, don't at do).
+var elidedForms = map[string]map[string]string{
+	"fr": {"l'": "le", "j'": "je", "m'": "me", "t'": "te", "s'": "se", "n'": "ne", "qu'": "que", "c'": "ce",
+		"d'": "de", "jusqu'": "jusque", "lorsqu'": "lorsque", "puisqu'": "puisque", "quelqu'": "quelque"},
+	"it": {"l'": "lo", "un'": "una", "dell'": "di", "all'": "a", "nell'": "in", "dall'": "da",
+		"sull'": "su", "coll'": "con", "quest'": "questo", "quell'": "quello", "c'": "ci", "m'": "mi", "t'": "ti",
+		"s'": "si", "v'": "vi", "d'": "di", "n'": "ne", "po'": "poco", "com'": "come", "dov'": "dove", "anch'": "anche",
+		"cos'": "cosa", "bell'": "bello", "sant'": "santo", "tutt'": "tutto", "mezz'": "mezzo", "nient'": "niente",
+		"quand'": "quando", "senz'": "senza", "qualcos'": "qualcosa", "nessun'": "nessuno", "buon'": "buono",
+		"grand'": "grande", "ciascun'": "ciascuno", "alcun'": "alcuno", "qual'": "quale",
+		"bel": "bello", "quel": "quello", "buon": "buono", "gran": "grande", "san": "santo", "nessun": "nessuno"},
+	"en": {"'s": "be", "'re": "be", "'m": "be", "'ll": "will", "'ve": "have", "'d": "would", "n't": "not",
+		"don't": "do", "doesn't": "do", "didn't": "do", "can't": "can", "won't": "will", "isn't": "be",
+		"aren't": "be", "wasn't": "be", "weren't": "be", "haven't": "have", "hasn't": "have", "hadn't": "have",
+		"couldn't": "could", "wouldn't": "would", "shouldn't": "should", "mustn't": "must", "shan't": "shall",
+		"let's": "let"},
+}
+
 // formOfGloss finds the lemmas a short form entry's gloss names ("first-person singular present of sein – to be",
 // "dative masculine/neuter singular of der: the", "contraction of zu + der", "past participle of gehen").
 var formOfGloss = regexp.MustCompile(`(?:\bof|\+) (\p{L}+)`)
@@ -282,6 +334,13 @@ func formsOf(t *testing.T, language string, words map[string]bool) map[string][]
 		// A reduplicated word (Malay sama-sama, kadang-kadang) counts at its base word's level.
 		if a, b, ok := strings.Cut(w, "-"); ok && a == b && a != "" {
 			out[w] = append(out[w], a)
+		}
+	}
+	for form, full := range elidedForms[language] {
+		for _, f := range []string{form, strings.ReplaceAll(form, "'", "’")} {
+			if words[f] {
+				out[f] = append(out[f], full)
+			}
 		}
 	}
 	for _, id := range wordPacks[language] {
