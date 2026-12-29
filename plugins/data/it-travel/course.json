@@ -1,0 +1,4775 @@
+{
+ "version": 1,
+ "language": "it",
+ "kind": "special",
+ "title": {
+  "en": "Italian for travellers (Italy)",
+  "de": "Italienisch für die Reise (Italien)"
+ },
+ "about": {
+  "en": "Italy on the road: arriving, transport, hotel, eating out, shopping, sights, help. After ≈ A1.",
+  "de": "Unterwegs in Italien: Ankunft, Verkehr, Hotel, Essen, Einkaufen, Sehenswertes, Hilfe. Ab ≈ A1."
+ },
+ "mark": "Viaggio",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "grammarLanguages": {
+  "it-grammar": {
+   "de": "it-grammar-de"
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there",
+    "de": "Ankommen"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport",
+      "de": "Am Flughafen"
+     },
+     "grammar": [
+      "it-grammar:a1-ce-ci-sono"
+     ],
+     "text": {
+      "title": "All'aeroporto",
+      "body": "Agente: Buongiorno. Passaporto, prego.\nTom: Buongiorno. Ecco a Lei.\nAgente: È qui per lavoro o in vacanza?\nTom: In vacanza. Una settimana a Roma.\nAgente: Bene. Benvenuto in Italia.\nTom: Grazie. Scusi, dove sono i bagagli del volo da Londra?\nAgente: Al nastro numero tre, sempre dritto.\n(Mezz'ora dopo.)\nTom: Buongiorno. La mia valigia non è arrivata.\nImpiegata: Mi dà la carta d'imbarco e il talloncino del bagaglio, per favore? … Sì, la valigia è ancora a Londra. Arriva stasera.\nTom: E adesso che cosa faccio?\nImpiegata: Scriva qui l'indirizzo dell'albergo. Gliela portiamo domani mattina.\nTom: Va bene, grazie. C'è un treno per il centro?\nImpiegata: Sì, la stazione è al piano terra. Segua le indicazioni.\nTom: Grazie mille, buona giornata.",
+      "translation": {
+       "en": "Officer: Good morning. Passport, please.\nTom: Good morning. Here you are.\nOfficer: Are you here for work or on holiday?\nTom: On holiday. A week in Rome.\nOfficer: Good. Welcome to Italy.\nTom: Thank you. Excuse me, where is the luggage from the London flight?\nOfficer: At belt number three, straight ahead.\n(Half an hour later.)\nTom: Good morning. My suitcase hasn't arrived.\nClerk: Could you give me your boarding pass and the baggage tag, please? … Yes, the suitcase is still in London. It arrives this evening.\nTom: And what do I do now?\nClerk: Write the address of your hotel here. We'll bring it to you tomorrow morning.\nTom: All right, thank you. Is there a train to the centre?\nClerk: Yes, the station is on the ground floor. Follow the signs.\nTom: Thanks a lot, have a nice day.",
+       "de": "Beamtin: Guten Morgen. Ihren Pass, bitte.\nTom: Guten Morgen. Bitte schön.\nBeamtin: Sind Sie beruflich hier oder im Urlaub?\nTom: Im Urlaub. Eine Woche in Rom.\nBeamtin: Gut. Willkommen in Italien.\nTom: Danke. Entschuldigung, wo ist das Gepäck vom Flug aus London?\nBeamtin: Am Band Nummer drei, immer geradeaus.\n(Eine halbe Stunde später.)\nTom: Guten Tag. Mein Koffer ist nicht angekommen.\nAngestellte: Können Sie mir bitte Ihre Bordkarte und den Gepäckschein geben? … Ja, der Koffer ist noch in London. Er kommt heute Abend.\nTom: Und was mache ich jetzt?\nAngestellte: Schreiben Sie hier die Adresse Ihres Hotels hin. Wir bringen ihn Ihnen morgen früh.\nTom: Gut, danke. Gibt es einen Zug ins Zentrum?\nAngestellte: Ja, der Bahnhof ist im Erdgeschoss. Folgen Sie den Schildern.\nTom: Vielen Dank, einen schönen Tag noch."
+      }
+     },
+     "notes": [
+      {
+       "id": "arriving",
+       "title": {
+        "en": "Arriving: passport, luggage, signs",
+        "de": "Ankommen: Pass, Gepäck, Schilder"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At an Italian airport two words lead the way: Arrivi (arrivals) and Partenze (departures). The dictionary gives the singular, arrivo and partenza; on signs you see the plural. The way out is Uscita, the word you look for on every door, and the baggage hall is Ritiro bagagli.\n\nComing from inside the Schengen area (from Germany or Austria, for example) there is usually no passport control; you still carry your passaporto or your carta d'identità, because airlines and hotels ask for it. Travellers with a non-EU passport (so from the UK or the US too; Swiss, Norwegians, Icelanders and Liechtensteiners excepted) go through the Entry/Exit System (EES): at the first entry the machine takes a photo and fingerprints. With nothing to declare at the dogana (customs), take the green exit, Niente (or Nulla) da dichiarare.",
+          "de": "Am italienischen Flughafen zeigen dir zwei Wörter den Weg: Arrivi (Ankunft) und Partenze (Abflug). Im Wörterbuch steht die Einzahl, arrivo und partenza; auf Schildern siehst du die Mehrzahl. Der Ausgang heißt Uscita, das Wort, das du an jeder Tür suchst, und die Gepäckhalle heißt Ritiro bagagli.\n\nAus dem Schengen-Raum (etwa aus Deutschland oder Österreich) gibt es meist keine Passkontrolle; deinen passaporto oder deine carta d'identità hast du trotzdem dabei, denn Fluggesellschaften und Hotels wollen einen Ausweis sehen. Wer einen Pass von außerhalb der EU hat (außer Schweizern, Norwegern, Isländern und Liechtensteinern), wird im Einreise-/Ausreisesystem (EES) erfasst: Bei der ersten Einreise nimmt das Gerät ein Foto und Fingerabdrücke auf. Hast du an der dogana (Zoll) nichts anzumelden, nimm den grünen Ausgang, Niente (oder Nulla) da dichiarare."
+         },
+         "examples": [
+          {
+           "text": "Passaporto, prego.",
+           "reading": "",
+           "translation": {
+            "en": "Passport, please.",
+            "de": "Ihren Pass, bitte."
+           }
+          },
+          {
+           "text": "Ecco a Lei.",
+           "reading": "",
+           "translation": {
+            "en": "Here you are.",
+            "de": "Bitte schön."
+           }
+          },
+          {
+           "text": "Sono qui in vacanza per una settimana.",
+           "reading": "",
+           "translation": {
+            "en": "I'm here on holiday for a week.",
+            "de": "Ich bin für eine Woche im Urlaub hier."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Then you collect your luggage: the screens show which nastro (belt) your volo comes in on. If your valigia does not arrive, go to the lost-luggage desk before you leave the hall; it is often signed Lost & Found or Bagagli smarriti. La mia valigia non è arrivata is the past with essere: take it as a set phrase for now; it comes back in Complaints and changes.\n\nTo ask where something is, say Dov'è…? (dove è) for one thing you know exists, and C'è…? to ask if there is one at all: Dov'è l'uscita? but C'è un bagno qui vicino? For more than one: Ci sono dei carrelli? (Are there trolleys?) On signs the toilet is Toilette or WC; people say il bagno.",
+          "de": "Dann holst du dein Gepäck: Die Bildschirme zeigen, auf welchem nastro (Band) dein volo (Flug) ankommt. Kommt deine valigia (Koffer) nicht, geh noch in der Halle zum Schalter für verlorenes Gepäck; er heißt oft Lost & Found oder Bagagli smarriti. La mia valigia non è arrivata ist die Vergangenheit mit essere: Lern es vorerst als feste Wendung; sie kommt in Beschwerden und Änderungen wieder.\n\nNach dem Ort fragst du mit Dov'è…? (dove è) für etwas, das es sicher gibt, und mit C'è…?, ob es so etwas überhaupt gibt: Dov'è l'uscita?, aber C'è un bagno qui vicino? Für mehrere Dinge: Ci sono dei carrelli? (Gibt es Gepäckwagen?) Auf Schildern steht Toilette oder WC; man sagt il bagno."
+         },
+         "examples": [
+          {
+           "text": "Scusi, dov'è il nastro del volo da Monaco?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the belt for the Munich flight?",
+            "de": "Entschuldigung, wo ist das Gepäckband für den Flug aus München?"
+           }
+          },
+          {
+           "text": "Scusi, c'è una toilette qui vicino?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, is there a toilet near here?",
+            "de": "Entschuldigung, gibt es hier in der Nähe eine Toilette?"
+           }
+          },
+          {
+           "text": "La mia valigia non è arrivata.",
+           "reading": "",
+           "translation": {
+            "en": "My suitcase hasn't arrived.",
+            "de": "Mein Koffer ist nicht angekommen."
+           }
+          },
+          {
+           "text": "C'è un autobus dall'aeroporto al centro?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a bus from the airport to the centre?",
+            "de": "Gibt es einen Bus vom Flughafen ins Zentrum?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sign do you follow to leave the airport?",
+          "de": "Welchem Schild folgst du, um den Flughafen zu verlassen?"
+         },
+         "answer": {
+          "en": "Uscita",
+          "de": "Uscita"
+         },
+         "wrong": [
+          {
+           "en": "Partenze",
+           "de": "Partenze"
+          },
+          {
+           "en": "Imbarco",
+           "de": "Imbarco"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask if there is a toilet nearby?",
+          "de": "Wie fragst du, ob es in der Nähe eine Toilette gibt?"
+         },
+         "answer": {
+          "en": "C'è una toilette qui vicino?",
+          "de": "C'è una toilette qui vicino?"
+         },
+         "wrong": [
+          {
+           "en": "È una toilette qui vicino?",
+           "de": "È una toilette qui vicino?"
+          },
+          {
+           "en": "Ci sono una toilette qui vicino?",
+           "de": "Ci sono una toilette qui vicino?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The officer says: Passaporto, prego. You hand it over and say…",
+          "de": "Der Beamte sagt: Passaporto, prego. Du reichst ihn hin und sagst…"
+         },
+         "answer": {
+          "en": "Ecco a Lei.",
+          "de": "Ecco a Lei."
+         },
+         "wrong": [
+          {
+           "en": "Prego a Lei.",
+           "de": "Prego a Lei."
+          },
+          {
+           "en": "Arrivederci.",
+           "de": "Arrivederci."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "leaving",
+       "title": {
+        "en": "Flying out: check-in and security",
+        "de": "Abflug: Check-in und Sicherheitskontrolle"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the check-in desk you hand over your bag and keep your bagaglio a mano (hand luggage), often a zaino. You get your carta d'imbarco (boarding pass); the screen shows the time of the imbarco (boarding) and your gate, which Italians also call gate.\n\nAt the controllo di sicurezza (security check) liquids and laptops go in the tray. Staff speak to you with Lei, briefly: Metta qui lo zaino (put the rucksack here), Tolga la cintura (take off your belt).",
+          "de": "Am Check-in-Schalter gibst du deinen Koffer ab und behältst den bagaglio a mano (Handgepäck), oft ein zaino (Rucksack). Du bekommst die carta d'imbarco (Bordkarte); auf dem Bildschirm stehen die Zeit des imbarco (Boarding) und dein Gate, das auch auf Italienisch gate heißt.\n\nBeim controllo di sicurezza (Sicherheitskontrolle) kommen Flüssigkeiten und Laptop in die Wanne. Das Personal spricht dich mit Lei an, knapp: Metta qui lo zaino (Legen Sie den Rucksack hierhin), Tolga la cintura (Nehmen Sie den Gürtel ab)."
+         },
+         "examples": [
+          {
+           "text": "Questo è il mio bagaglio a mano.",
+           "reading": "",
+           "translation": {
+            "en": "This is my hand luggage.",
+            "de": "Das ist mein Handgepäck."
+           }
+          },
+          {
+           "text": "A che ora c'è l'imbarco?",
+           "reading": "",
+           "translation": {
+            "en": "What time is boarding?",
+            "de": "Um wie viel Uhr ist das Boarding?"
+           }
+          },
+          {
+           "text": "Ha la carta d'imbarco?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have your boarding pass?",
+            "de": "Haben Sie Ihre Bordkarte?"
+           }
+          },
+          {
+           "text": "Sì, è sul telefono.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, it's on my phone.",
+            "de": "Ja, sie ist auf dem Handy."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: Italians greet before they ask. Start with Buongiorno (until early afternoon) or Buonasera (from the afternoon on), then Scusi… to catch someone's attention. Inside the Schengen area airlines still check a document at the gate, so keep it at hand, not in the checked bag.",
+          "de": "Tipp: In Italien grüßt man, bevor man fragt. Fang mit Buongiorno (bis zum frühen Nachmittag) oder Buonasera (ab dem Nachmittag) an, dann sprichst du jemanden mit Scusi… an. Auch innerhalb des Schengen-Raums kontrolliert die Fluggesellschaft am Gate einen Ausweis, also trag ihn bei dir und nicht im aufgegebenen Koffer."
+         },
+         "examples": [
+          {
+           "text": "Buongiorno, scusi, dov'è il controllo di sicurezza?",
+           "reading": "",
+           "translation": {
+            "en": "Good morning, excuse me, where is the security check?",
+            "de": "Guten Morgen, entschuldigen Sie, wo ist die Sicherheitskontrolle?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the carta d'imbarco?",
+          "de": "Was ist die carta d'imbarco?"
+         },
+         "answer": {
+          "en": "The boarding pass",
+          "de": "Die Bordkarte"
+         },
+         "wrong": [
+          {
+           "en": "The ID card",
+           "de": "Der Personalausweis"
+          },
+          {
+           "en": "The baggage tag",
+           "de": "Der Gepäckschein"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which greeting fits at 7 in the evening?",
+          "de": "Welcher Gruß passt um 19 Uhr?"
+         },
+         "answer": {
+          "en": "Buonasera",
+          "de": "Buonasera"
+         },
+         "wrong": [
+          {
+           "en": "Buongiorno",
+           "de": "Buongiorno"
+          },
+          {
+           "en": "Buonanotte",
+           "de": "Buonanotte"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Dov'è",
+        "l'uscita?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the exit?",
+        "de": "Wo ist der Ausgang?"
+       }
+      },
+      {
+       "tiles": [
+        "C'è",
+        "un",
+        "bagno",
+        "qui",
+        "vicino?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a toilet near here?",
+        "de": "Gibt es hier in der Nähe eine Toilette?"
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "mia",
+        "valigia",
+        "non",
+        "è",
+        "arrivata."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My suitcase hasn't arrived.",
+        "de": "Mein Koffer ist nicht angekommen."
+       }
+      },
+      {
+       "tiles": [
+        "Sono",
+        "qui",
+        "in",
+        "vacanza."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm here on holiday.",
+        "de": "Ich bin im Urlaub hier."
+       }
+      },
+      {
+       "tiles": [
+        "A",
+        "che",
+        "ora",
+        "c'è",
+        "l'imbarco?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time is boarding?",
+        "de": "Wann ist das Boarding?"
+       }
+      },
+      {
+       "tiles": [
+        "Ecco",
+        "il",
+        "mio",
+        "passaporto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Here is my passport.",
+        "de": "Hier ist mein Pass."
+       }
+      }
+     ],
+     "words": [
+      "aeroporto",
+      "passaporto",
+      "carta d'identità",
+      "valigia",
+      "bagaglio",
+      {
+       "word": "bagaglio a mano",
+       "meaning": {
+        "en": "hand luggage",
+        "de": "Handgepäck"
+       }
+      },
+      "volo",
+      "arrivo",
+      "partenza",
+      "dogana",
+      "uscita",
+      "carta d'imbarco",
+      {
+       "word": "imbarco",
+       "meaning": {
+        "en": "boarding",
+        "de": "Boarding, Einsteigen"
+       }
+      },
+      {
+       "word": "zaino",
+       "meaning": {
+        "en": "rucksack, backpack",
+        "de": "Rucksack"
+       }
+      },
+      {
+       "word": "nastro",
+       "meaning": {
+        "en": "baggage belt; ribbon",
+        "de": "Gepäckband; Band"
+       }
+      },
+      "controllo",
+      "toilette",
+      "benvenuto"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets and transport",
+      "de": "Fahrkarten und Verkehrsmittel"
+     },
+     "grammar": [
+      "it-grammar:a1-time"
+     ],
+     "text": {
+      "title": "Alla stazione",
+      "body": "Lena: Buongiorno. Un biglietto per Verona, per favore.\nImpiegato: Solo andata o andata e ritorno?\nLena: Andata e ritorno. Torno domenica.\nImpiegato: Frecciarossa o regionale? Il regionale costa meno, ma ci mette di più.\nLena: Il regionale va bene. A che ora parte il prossimo?\nImpiegato: Alle undici e venti. Deve cambiare a Brescia, la coincidenza è dopo dieci minuti.\nLena: Da quale binario?\nImpiegato: Dal binario sei. Ecco il biglietto: sono ventitré euro.\nLena: Posso pagare con la carta?\nImpiegato: Certo. Si ricordi di convalidare il biglietto prima di salire.\nLena: Dove?\nImpiegato: Ci sono le macchinette verdi sul binario.\nLena: Grazie. E per tornare domenica, devo prenotare il posto?\nImpiegato: No, sul regionale non ci sono posti prenotati: si sieda dove trova posto.\nLena: Perfetto, grazie e buona giornata.",
+      "translation": {
+       "en": "Lena: Good morning. A ticket to Verona, please.\nClerk: Single or return?\nLena: Return. I'm coming back on Sunday.\nClerk: Frecciarossa or regional? The regional costs less, but it takes longer.\nLena: The regional is fine. What time does the next one leave?\nClerk: At twenty past eleven. You have to change in Brescia; the connection is ten minutes later.\nLena: From which platform?\nClerk: From platform six. Here is the ticket: that's twenty-three euros.\nLena: Can I pay by card?\nClerk: Of course. Remember to validate the ticket before you get on.\nLena: Where?\nClerk: There are green machines on the platform.\nLena: Thanks. And to come back on Sunday, do I have to book a seat?\nClerk: No, the regional has no reserved seats: just sit wherever you find a seat.\nLena: Perfect, thank you, and have a nice day.",
+       "de": "Lena: Guten Morgen. Eine Fahrkarte nach Verona, bitte.\nAngestellter: Einfach oder hin und zurück?\nLena: Hin und zurück. Ich fahre am Sonntag zurück.\nAngestellter: Frecciarossa oder Regionalzug? Der Regionalzug ist billiger, braucht aber länger.\nLena: Der Regionalzug ist gut. Wann fährt der nächste?\nAngestellter: Um elf Uhr zwanzig. Sie müssen in Brescia umsteigen, der Anschluss geht zehn Minuten später.\nLena: Von welchem Gleis?\nAngestellter: Von Gleis sechs. Hier ist die Fahrkarte: Das macht dreiundzwanzig Euro.\nLena: Kann ich mit Karte zahlen?\nAngestellter: Natürlich. Denken Sie daran, die Fahrkarte vor dem Einsteigen zu entwerten.\nLena: Wo?\nAngestellter: Auf dem Bahnsteig stehen grüne Automaten.\nLena: Danke. Und für die Rückfahrt am Sonntag, muss ich einen Platz reservieren?\nAngestellter: Nein, im Regionalzug gibt es keine reservierten Plätze: Setzen Sie sich einfach, wo Platz ist.\nLena: Perfekt, danke und einen schönen Tag."
+      }
+     },
+     "notes": [
+      {
+       "id": "train",
+       "title": {
+        "en": "Buying a train ticket",
+        "de": "Eine Zugfahrkarte kaufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A ticket is un biglietto. You ask for solo andata (single) or andata e ritorno (return). Most trains are run by Trenitalia: the fast Frecciarossa and the cheaper Regionale (local trains). On the main high-speed lines the company Italo runs too; a ticket is valid only with the company that sold it. In Lombardy (Milan, Como, Bergamo) the regional trains are run by Trenord, with its own tickets and app. You buy at the biglietteria (ticket office), at a machine or in the app.\n\nHigh-speed tickets name your train, your carrozza (coach) and your posto (seat). A regional ticket has no seat: you sit where there is room.",
+          "de": "Eine Fahrkarte ist un biglietto. Du sagst solo andata (einfach) oder andata e ritorno (hin und zurück). Die meisten Züge fährt Trenitalia: den schnellen Frecciarossa und den günstigeren Regionale (Nahverkehr). Auf den großen Schnellfahrstrecken fährt auch die Gesellschaft Italo; eine Fahrkarte gilt nur bei der Gesellschaft, die sie verkauft hat. In der Lombardei (Mailand, Como, Bergamo) fährt im Regionalverkehr Trenord, mit eigenen Fahrkarten und eigener App. Du kaufst die Fahrkarte an der biglietteria (Schalter), am Automaten oder in der App.\n\nAuf einer Schnellzugkarte stehen dein Zug, deine carrozza (Wagen) und dein posto (Platz). Eine Regionalkarte hat keinen Platz: Du setzt dich, wo etwas frei ist."
+         },
+         "examples": [
+          {
+           "text": "Un biglietto per Firenze, andata e ritorno, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "A return ticket to Florence, please.",
+            "de": "Eine Fahrkarte nach Florenz, hin und zurück, bitte."
+           }
+          },
+          {
+           "text": "A che ora parte il prossimo treno?",
+           "reading": "",
+           "translation": {
+            "en": "What time does the next train leave?",
+            "de": "Um wie viel Uhr fährt der nächste Zug?"
+           }
+          },
+          {
+           "text": "Parte alle dieci e un quarto dal binario tre.",
+           "reading": "",
+           "translation": {
+            "en": "It leaves at quarter past ten from platform three.",
+            "de": "Er fährt um Viertel nach zehn von Gleis drei."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Times: A che ora…? asks when; the answer is alle + the hour: all'una, alle due, alle sette e mezza. Che ore sono? asks the time now: Sono le tre, È l'una. The orario (timetable) and the station boards use the 24-hour clock, and people often say it too: alle diciotto e quaranta.\n\nOn the board Partenze, the column Binario gives the platform. A regional train may stop at every station; if you need to change, ask for the coincidenza (connection).",
+          "de": "Zeiten: A che ora…? fragt nach dem Wann; die Antwort ist alle + Stunde: all'una, alle due, alle sette e mezza. Che ore sono? fragt nach der Uhrzeit jetzt: Sono le tre, È l'una. Im orario (Fahrplan) und auf den Anzeigetafeln steht die Uhrzeit im 24-Stunden-Format, und oft sagt man sie auch so: alle diciotto e quaranta.\n\nAuf der Tafel Partenze steht in der Spalte Binario das Gleis. Ein Regionalzug hält oft an jedem Bahnhof; musst du umsteigen, frag nach der coincidenza (Anschluss)."
+         },
+         "examples": [
+          {
+           "text": "Da quale binario parte il treno per Bologna?",
+           "reading": "",
+           "translation": {
+            "en": "Which platform does the Bologna train leave from?",
+            "de": "Von welchem Gleis fährt der Zug nach Bologna?"
+           }
+          },
+          {
+           "text": "Devo cambiare? A che ora c'è la coincidenza?",
+           "reading": "",
+           "translation": {
+            "en": "Do I have to change? What time is the connection?",
+            "de": "Muss ich umsteigen? Wann geht der Anschluss?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask for a return ticket?",
+          "de": "Wie fragst du nach einer Rückfahrkarte?"
+         },
+         "answer": {
+          "en": "Andata e ritorno, per favore.",
+          "de": "Andata e ritorno, per favore."
+         },
+         "wrong": [
+          {
+           "en": "Solo andata, per favore.",
+           "de": "Solo andata, per favore."
+          },
+          {
+           "en": "Ritorno e andata, per favore.",
+           "de": "Ritorno e andata, per favore."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The train leaves alle sette e mezza. When is that?",
+          "de": "Der Zug fährt alle sette e mezza. Wann ist das?"
+         },
+         "answer": {
+          "en": "At half past seven",
+          "de": "Um halb acht"
+         },
+         "wrong": [
+          {
+           "en": "At seven thirty-five",
+           "de": "Um 7:35"
+          },
+          {
+           "en": "At half past six",
+           "de": "Um halb sieben"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "validate",
+       "title": {
+        "en": "Validating, buses and taxis",
+        "de": "Entwerten, Bus und Taxi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Local tip: a paper regional ticket must be validated before you board: put it in the small machine on the platform (convalidare, also obliterare). Without the stamp it counts as no ticket, and inspectors do fine you. A digital regional ticket from the app validates itself at the departure time of the train you chose; high-speed tickets need no stamp.\n\nCity buses and trams: buy the ticket before you get on, at a tabaccheria (the shop with the big T), a newsstand, a machine or in the app, and stamp it on board. In Rome and Milan you can also tap a contactless bank card at the gates of the metropolitana (metro).",
+          "de": "Tipp: Eine Regionalfahrkarte auf Papier musst du vor dem Einsteigen entwerten: Steck sie in den kleinen Automaten am Bahnsteig (convalidare, auch obliterare). Ohne Stempel ist sie ungültig, du fährst dann schwarz, und die Strafe ist hoch. Ein digitales Regionalticket aus der App entwertet sich zur Abfahrtszeit des gewählten Zugs selbst; Schnellzugkarten brauchen keinen Stempel.\n\nStadtbus und Tram: Kauf die Fahrkarte vor dem Einsteigen, in der tabaccheria (dem Laden mit dem großen T), am Kiosk, am Automaten oder in der App, und entwerte sie im Bus. In Rom und Mailand kannst du an den Sperren der metropolitana (U-Bahn) auch einfach eine kontaktlose Bankkarte hinhalten."
+         },
+         "examples": [
+          {
+           "text": "Scusi, dove si convalida il biglietto?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where do you validate the ticket?",
+            "de": "Entschuldigung, wo entwertet man die Fahrkarte?"
+           }
+          },
+          {
+           "text": "Vorrei due biglietti per l'autobus.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like two bus tickets.",
+            "de": "Ich hätte gern zwei Busfahrkarten."
+           }
+          },
+          {
+           "text": "Questo autobus ferma alla stazione?",
+           "reading": "",
+           "translation": {
+            "en": "Does this bus stop at the station?",
+            "de": "Hält dieser Bus am Bahnhof?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Taxis: take an official white taxi at the rank or call one; you don't stop them in the street. From some airports, Rome for example, there is a fixed fare to the centre: ask Quanto costa per il centro? before you get in. Card payment is accepted in taxis, but say it at the start: Posso pagare con la carta?\n\nThe fermata is the stop of a bus or a tram; a metro station is a stazione or a fermata della metro.",
+          "de": "Taxi: Nimm ein offizielles weißes Taxi am Taxistand oder ruf eins; auf der Straße hält man sie nicht an. Von manchen Flughäfen, etwa in Rom, gibt es einen Festpreis ins Zentrum: Frag vor dem Einsteigen Quanto costa per il centro? Kartenzahlung ist im Taxi möglich, aber sag es gleich am Anfang: Posso pagare con la carta?\n\nDie fermata ist die Haltestelle von Bus oder Tram; eine Metrostation heißt stazione oder fermata della metro."
+         },
+         "examples": [
+          {
+           "text": "Dov'è la fermata dell'autobus?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the bus stop?",
+            "de": "Wo ist die Bushaltestelle?"
+           }
+          },
+          {
+           "text": "Alla stazione, per favore. Posso pagare con la carta?",
+           "reading": "",
+           "translation": {
+            "en": "To the station, please. Can I pay by card?",
+            "de": "Zum Bahnhof, bitte. Kann ich mit Karte zahlen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You have a paper regional ticket. What do you do before you board?",
+          "de": "Du hast eine Regionalfahrkarte auf Papier. Was tust du vor dem Einsteigen?"
+         },
+         "answer": {
+          "en": "Stamp it in the machine on the platform",
+          "de": "Sie am Automaten am Bahnsteig entwerten"
+         },
+         "wrong": [
+          {
+           "en": "Show it to the driver",
+           "de": "Sie dem Fahrer zeigen"
+          },
+          {
+           "en": "Nothing, it is valid all day",
+           "de": "Nichts, sie gilt den ganzen Tag"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where can you buy a bus ticket in town?",
+          "de": "Wo kaufst du in der Stadt eine Busfahrkarte?"
+         },
+         "answer": {
+          "en": "At a tabaccheria",
+          "de": "In einer tabaccheria"
+         },
+         "wrong": [
+          {
+           "en": "From the driver, always",
+           "de": "Immer beim Fahrer"
+          },
+          {
+           "en": "Only at the airport",
+           "de": "Nur am Flughafen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Un",
+        "biglietto",
+        "per",
+        "Firenze,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A ticket to Florence, please.",
+        "de": "Eine Fahrkarte nach Florenz, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "A",
+        "che",
+        "ora",
+        "parte",
+        "il",
+        "treno?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time does the train leave?",
+        "de": "Um wie viel Uhr fährt der Zug?"
+       }
+      },
+      {
+       "tiles": [
+        "Da",
+        "quale",
+        "binario",
+        "parte?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which platform does it leave from?",
+        "de": "Von welchem Gleis fährt er?"
+       }
+      },
+      {
+       "tiles": [
+        "Dove",
+        "si",
+        "convalida",
+        "il",
+        "biglietto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where do you validate the ticket?",
+        "de": "Wo entwertet man die Fahrkarte?"
+       }
+      },
+      {
+       "tiles": [
+        "Dov'è",
+        "la",
+        "fermata",
+        "dell'autobus?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the bus stop?",
+        "de": "Wo ist die Bushaltestelle?"
+       }
+      },
+      {
+       "tiles": [
+        "Il",
+        "treno",
+        "parte",
+        "alle",
+        "dieci."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train leaves at ten.",
+        "de": "Der Zug fährt um zehn."
+       }
+      }
+     ],
+     "words": [
+      "biglietto",
+      "treno",
+      {
+       "word": "binario",
+       "key": "binario|noun"
+      },
+      "stazione",
+      "biglietteria",
+      "andata",
+      "ritorno",
+      {
+       "word": "orario",
+       "key": "orario|noun"
+      },
+      "coincidenza",
+      "carrozza",
+      "posto",
+      {
+       "word": "convalidare",
+       "meaning": {
+        "en": "to validate (a ticket)",
+        "de": "entwerten"
+       }
+      },
+      "obliterare",
+      "autobus",
+      "metropolitana",
+      "fermata",
+      "taxi",
+      "tabaccheria",
+      {
+       "word": "regionale",
+       "meaning": {
+        "en": "regional; regional (stopping) train",
+        "de": "regional; Regionalzug"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way",
+      "de": "Nach dem Weg fragen"
+     },
+     "grammar": [
+      "it-grammar:a2-imperative-lei"
+     ],
+     "text": {
+      "title": "Dov'è il museo?",
+      "body": "Sara: Buongiorno, scusi. Per andare al museo archeologico?\nSignore: Il museo? Non è lontano. Vede quella piazza?\nSara: Sì, quella con la fontana.\nSignore: Ecco. Attraversi la piazza e prenda la strada a destra, via Dante.\nSara: Via Dante, a destra. E poi?\nSignore: Vada sempre dritto fino al semaforo. Al semaforo giri a sinistra e attraversi il ponte.\nSara: Scusi, può ripetere più piano?\nSignore: Certo. La piazza, poi a destra, poi dritto fino al semaforo, poi a sinistra. Dopo il ponte c'è una chiesa: il museo è proprio all'angolo.\nSara: È lontano a piedi?\nSignore: No, dieci minuti al massimo.\nSara: Grazie mille, è molto gentile.\nSignore: Di niente. Buona visita!",
+      "translation": {
+       "en": "Sara: Good morning, excuse me. How do I get to the archaeological museum?\nMan: The museum? It's not far. Do you see that square?\nSara: Yes, the one with the fountain.\nMan: That's it. Cross the square and take the street on the right, Via Dante.\nSara: Via Dante, on the right. And then?\nMan: Go straight on as far as the traffic lights. At the lights, turn left and cross the bridge.\nSara: Sorry, could you repeat that more slowly?\nMan: Of course. The square, then right, then straight on to the lights, then left. After the bridge there's a church: the museum is right on the corner.\nSara: Is it far on foot?\nMan: No, ten minutes at most.\nSara: Thank you so much, that's very kind of you.\nMan: Not at all. Enjoy your visit!",
+       "de": "Sara: Guten Morgen, entschuldigen Sie. Wie komme ich zum Archäologischen Museum?\nHerr: Zum Museum? Das ist nicht weit. Sehen Sie den Platz dort?\nSara: Ja, den mit dem Brunnen.\nHerr: Genau. Gehen Sie über den Platz und nehmen Sie die Straße rechts, die Via Dante.\nSara: Via Dante, rechts. Und dann?\nHerr: Gehen Sie immer geradeaus bis zur Ampel. An der Ampel biegen Sie links ab und gehen über die Brücke.\nSara: Entschuldigung, können Sie das langsamer wiederholen?\nHerr: Natürlich. Der Platz, dann rechts, dann geradeaus bis zur Ampel, dann links. Nach der Brücke kommt eine Kirche: Das Museum ist genau an der Ecke.\nSara: Ist es zu Fuß weit?\nHerr: Nein, höchstens zehn Minuten.\nSara: Vielen Dank, sehr freundlich.\nHerr: Gern geschehen. Viel Spaß beim Besuch!"
+      }
+     },
+     "notes": [
+      {
+       "id": "asking",
+       "title": {
+        "en": "Asking politely",
+        "de": "Höflich fragen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start with Scusi (excuse me, to someone you say Lei to) and a greeting, then the place: Scusi, per andare alla stazione? (how do I get to the station?) or Scusi, dov'è piazza Garibaldi? Short and friendly is normal; Italians are used to being asked.\n\nTo know if you can walk: È lontano? (Is it far?) or È vicino? (Is it near?). The answer often comes in minutes: a cinque minuti a piedi (five minutes on foot).",
+          "de": "Fang mit Scusi (Entschuldigung, zu jemandem, den du siezt) und einem Gruß an, dann der Ort: Scusi, per andare alla stazione? (Wie komme ich zum Bahnhof?) oder Scusi, dov'è piazza Garibaldi? Kurz und freundlich ist ganz normal; Italiener sind es gewohnt, nach dem Weg gefragt zu werden.\n\nOb du zu Fuß gehen kannst: È lontano? (Ist es weit?) oder È vicino? (Ist es nah?). Die Antwort kommt oft in Minuten: a cinque minuti a piedi (fünf Minuten zu Fuß)."
+         },
+         "examples": [
+          {
+           "text": "Buongiorno, scusi, per andare al duomo?",
+           "reading": "",
+           "translation": {
+            "en": "Good morning, excuse me, how do I get to the cathedral?",
+            "de": "Guten Morgen, entschuldigen Sie, wie komme ich zum Dom?"
+           }
+          },
+          {
+           "text": "È lontano? Posso andare a piedi?",
+           "reading": "",
+           "translation": {
+            "en": "Is it far? Can I walk?",
+            "de": "Ist es weit? Kann ich zu Fuß gehen?"
+           }
+          },
+          {
+           "text": "No, è vicino, a cinque minuti a piedi.",
+           "reading": "",
+           "translation": {
+            "en": "No, it's close, five minutes on foot.",
+            "de": "Nein, es ist nah, fünf Minuten zu Fuß."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Without a map on your phone, ask for a cartina (a small city map) at the hotel or the tourist office. In old town centres the via (street) names are on stone plaques on the corners of the houses, and many streets are narrow vicoli (lanes). In Florence and Genoa shops have red numbers (12r) and homes black or blue ones, so the same number can appear twice in one street; in Venice the numbers run through the whole district (sestiere). The name of the next piazza is the best landmark.",
+          "de": "Ohne Karte auf dem Handy frag im Hotel oder in der Touristeninformation nach einer cartina (kleiner Stadtplan). In Altstädten stehen die Namen der via (Straße) auf Steintafeln an den Hausecken, und viele Straßen sind enge vicoli (Gassen). In Florenz und Genua haben Geschäfte rote Hausnummern (12r) und Wohnungen schwarze oder blaue, dieselbe Nummer kann in einer Straße also zweimal vorkommen; in Venedig laufen die Nummern durch das ganze Viertel (sestiere). Die beste Orientierung ist der Name der nächsten piazza."
+         },
+         "examples": [
+          {
+           "text": "Ha una cartina della città?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a map of the town?",
+            "de": "Haben Sie einen Stadtplan?"
+           }
+          },
+          {
+           "text": "Cerco via Roma. È da questa parte?",
+           "reading": "",
+           "translation": {
+            "en": "I'm looking for Via Roma. Is it this way?",
+            "de": "Ich suche die Via Roma. Ist das hier entlang?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask the way to the station?",
+          "de": "Wie fragst du nach dem Weg zum Bahnhof?"
+         },
+         "answer": {
+          "en": "Scusi, per andare alla stazione?",
+          "de": "Scusi, per andare alla stazione?"
+         },
+         "wrong": [
+          {
+           "en": "Scusi, per la stazione andare?",
+           "de": "Scusi, per la stazione andare?"
+          },
+          {
+           "en": "Scusi, dov'è andare alla stazione?",
+           "de": "Scusi, dov'è andare alla stazione?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone says: a dieci minuti a piedi. What does it mean?",
+          "de": "Jemand sagt: a dieci minuti a piedi. Was heißt das?"
+         },
+         "answer": {
+          "en": "Ten minutes on foot",
+          "de": "Zehn Minuten zu Fuß"
+         },
+         "wrong": [
+          {
+           "en": "Ten minutes by bus",
+           "de": "Zehn Minuten mit dem Bus"
+          },
+          {
+           "en": "Ten streets further",
+           "de": "Zehn Straßen weiter"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "answers",
+       "title": {
+        "en": "Understanding the answer",
+        "de": "Die Antwort verstehen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Directions come in the polite imperative (Lei form): vada (go), giri (turn), prenda (take), attraversi (cross), continui (carry on). Listen for these verbs and for destra (right), sinistra (left) and dritto (straight on).\n\nLandmarks: al semaforo (at the traffic lights), all'incrocio (at the crossroads), all'angolo (on the corner), dopo il ponte (after the bridge), davanti alla chiesa (in front of the church).",
+          "de": "Wegbeschreibungen kommen im höflichen Imperativ (Lei-Form): vada (gehen Sie), giri (biegen Sie ab), prenda (nehmen Sie), attraversi (überqueren Sie), continui (gehen Sie weiter). Achte auf diese Verben und auf destra (rechts), sinistra (links) und dritto (geradeaus).\n\nOrientierungspunkte: al semaforo (an der Ampel), all'incrocio (an der Kreuzung), all'angolo (an der Ecke), dopo il ponte (nach der Brücke), davanti alla chiesa (vor der Kirche)."
+         },
+         "examples": [
+          {
+           "text": "Vada sempre dritto e al semaforo giri a destra.",
+           "reading": "",
+           "translation": {
+            "en": "Go straight on and turn right at the lights.",
+            "de": "Gehen Sie immer geradeaus und biegen Sie an der Ampel rechts ab."
+           }
+          },
+          {
+           "text": "Prenda la seconda strada a sinistra.",
+           "reading": "",
+           "translation": {
+            "en": "Take the second street on the left.",
+            "de": "Nehmen Sie die zweite Straße links."
+           }
+          },
+          {
+           "text": "Giri alla prossima a destra.",
+           "reading": "",
+           "translation": {
+            "en": "Take the next turning on the right.",
+            "de": "Biegen Sie bei der nächsten rechts ab."
+           }
+          },
+          {
+           "text": "Attraversi la piazza: la chiesa è all'angolo.",
+           "reading": "",
+           "translation": {
+            "en": "Cross the square: the church is on the corner.",
+            "de": "Überqueren Sie den Platz: Die Kirche ist an der Ecke."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "If it was too fast, ask again kindly: Può ripetere, per favore? (Could you repeat, please?) or Più piano, per favore (more slowly, please). Then thank: Grazie mille! The usual answer is Prego or Di niente.\n\nCareful at crossings: drivers do not always stop at the zebra crossing. Cross with care, and where there is a semaforo, wait for green.",
+          "de": "War es zu schnell, frag freundlich nach: Può ripetere, per favore? (Können Sie das bitte wiederholen?) oder Più piano, per favore (langsamer, bitte). Dann bedankst du dich: Grazie mille! Die übliche Antwort ist Prego oder Di niente.\n\nVorsicht beim Überqueren: Autos halten am Zebrastreifen nicht immer. Geh aufmerksam über die Straße und warte, wo es einen semaforo gibt, auf Grün."
+         },
+         "examples": [
+          {
+           "text": "Scusi, può ripetere, per favore?",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, could you repeat that, please?",
+            "de": "Entschuldigung, können Sie das bitte wiederholen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Giri a sinistra means…",
+          "de": "Giri a sinistra heißt…"
+         },
+         "answer": {
+          "en": "Turn left",
+          "de": "Biegen Sie links ab"
+         },
+         "wrong": [
+          {
+           "en": "Turn right",
+           "de": "Biegen Sie rechts ab"
+          },
+          {
+           "en": "Go straight on",
+           "de": "Gehen Sie geradeaus"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Davanti alla chiesa c'è un ponte. What is in front of the church?",
+          "de": "Davanti alla chiesa c'è un ponte. Was ist vor der Kirche?"
+         },
+         "answer": {
+          "en": "A bridge",
+          "de": "Eine Brücke"
+         },
+         "wrong": [
+          {
+           "en": "A traffic light",
+           "de": "Eine Ampel"
+          },
+          {
+           "en": "A square",
+           "de": "Ein Platz"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask someone to repeat?",
+          "de": "Wie bittest du jemanden, es zu wiederholen?"
+         },
+         "answer": {
+          "en": "Può ripetere, per favore?",
+          "de": "Può ripetere, per favore?"
+         },
+         "wrong": [
+          {
+           "en": "Può ripetuto, per favore?",
+           "de": "Può ripetuto, per favore?"
+          },
+          {
+           "en": "Può ripetendo, per favore?",
+           "de": "Può ripetendo, per favore?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Scusi,",
+        "per",
+        "andare",
+        "alla",
+        "stazione?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, how do I get to the station?",
+        "de": "Entschuldigung, wie komme ich zum Bahnhof?"
+       }
+      },
+      {
+       "tiles": [
+        "È",
+        "lontano?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is it far?",
+        "de": "Ist es weit?"
+       }
+      },
+      {
+       "tiles": [
+        "Vada",
+        "sempre",
+        "dritto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go straight on.",
+        "de": "Gehen Sie immer geradeaus."
+       }
+      },
+      {
+       "tiles": [
+        "Al",
+        "semaforo",
+        "giri",
+        "a",
+        "destra."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At the lights, turn right.",
+        "de": "An der Ampel biegen Sie rechts ab."
+       }
+      },
+      {
+       "tiles": [
+        "Prenda",
+        "la",
+        "seconda",
+        "a",
+        "sinistra."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Take the second on the left.",
+        "de": "Nehmen Sie die zweite links."
+       }
+      },
+      {
+       "tiles": [
+        "Può",
+        "ripetere,",
+        "per",
+        "favore?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you repeat that, please?",
+        "de": "Können Sie das bitte wiederholen?"
+       }
+      }
+     ],
+     "words": [
+      "destra",
+      "sinistra",
+      {
+       "word": "dritto",
+       "key": "dritto|adverb"
+      },
+      {
+       "word": "vicino",
+       "key": "vicino|adjective"
+      },
+      {
+       "word": "lontano",
+       "key": "lontano|adjective"
+      },
+      "strada",
+      {
+       "word": "via",
+       "key": "via|noun"
+      },
+      "piazza",
+      "incrocio",
+      "semaforo",
+      "angolo",
+      "cartina",
+      "girare",
+      "attraversare",
+      "chiesa",
+      {
+       "word": "ponte",
+       "key": "ponte|noun"
+      },
+      "a piedi",
+      {
+       "word": "prossimo",
+       "key": "prossimo|adjective"
+      }
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "The hotel or flat",
+      "de": "Hotel oder Ferienwohnung"
+     },
+     "grammar": [
+      "it-grammar:a1-modal-verbs"
+     ],
+     "text": {
+      "title": "In albergo",
+      "body": "Receptionist: Buonasera e benvenuti!\nJonas: Buonasera. Abbiamo una prenotazione a nome Keller, per tre notti.\nReceptionist: Sì, una camera matrimoniale con bagno. Mi può dare i documenti, per favore?\nJonas: Ecco i passaporti.\nReceptionist: Grazie. La tassa di soggiorno è di tre euro a persona per notte. Si paga alla partenza.\nJonas: Va bene. La colazione è inclusa?\nReceptionist: Sì, dalle sette alle dieci, al piano terra. La camera è al quarto piano: l'ascensore è a sinistra. Ecco la chiave.\n(Più tardi.)\nJonas: Scusi, abbiamo un problema. L'aria condizionata non funziona e manca un asciugamano.\nReceptionist: Mi dispiace. Mando subito qualcuno. Volete cambiare camera?\nJonas: Se è possibile, sì. C'è molto rumore dalla strada.\nReceptionist: Posso darvi una camera che dà sul cortile, al secondo piano. È più tranquilla.\nJonas: Perfetto, grazie mille.",
+      "translation": {
+       "en": "Receptionist: Good evening and welcome!\nJonas: Good evening. We have a booking in the name of Keller, for three nights.\nReceptionist: Yes, a double room with bathroom. Could you give me your documents, please?\nJonas: Here are the passports.\nReceptionist: Thank you. The tourist tax is three euros per person per night. You pay it when you leave.\nJonas: All right. Is breakfast included?\nReceptionist: Yes, from seven to ten, on the ground floor. The room is on the fourth floor: the lift is on the left. Here is the key.\n(Later.)\nJonas: Excuse me, we have a problem. The air conditioning doesn't work and a towel is missing.\nReceptionist: I'm sorry. I'll send someone right away. Would you like to change rooms?\nJonas: If possible, yes. There's a lot of noise from the street.\nReceptionist: I can give you a room overlooking the courtyard, on the second floor. It's quieter.\nJonas: Perfect, thank you very much.",
+       "de": "Rezeptionistin: Guten Abend und herzlich willkommen!\nJonas: Guten Abend. Wir haben eine Reservierung auf den Namen Keller, für drei Nächte.\nRezeptionistin: Ja, ein Doppelzimmer mit Bad. Kann ich bitte Ihre Ausweise sehen?\nJonas: Hier sind die Pässe.\nRezeptionistin: Danke. Die Kurtaxe beträgt drei Euro pro Person und Nacht. Sie wird bei der Abreise bezahlt.\nJonas: In Ordnung. Ist das Frühstück inklusive?\nRezeptionistin: Ja, von sieben bis zehn, im Erdgeschoss. Das Zimmer ist im vierten Stock: Der Aufzug ist links. Hier ist der Schlüssel.\n(Später.)\nJonas: Entschuldigung, wir haben ein Problem. Die Klimaanlage funktioniert nicht, und es fehlt ein Handtuch.\nRezeptionistin: Das tut mir leid. Ich schicke sofort jemanden. Möchten Sie das Zimmer wechseln?\nJonas: Wenn es geht, ja. Von der Straße kommt viel Lärm.\nRezeptionistin: Ich kann Ihnen ein Zimmer zum Hof geben, im zweiten Stock. Es ist ruhiger.\nJonas: Perfekt, vielen Dank."
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in",
+        "de": "Einchecken"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the reception: Buonasera, ho una prenotazione a nome Weber (I have a booking in the name of Weber). The receptionist asks for a documento for every guest: Italian law requires hotels and holiday flats to register their guests, so this is normal, not a sign of distrust.\n\nA camera singola is a single room. A doppia is a room for two, often with one double bed; a matrimoniale always has one double letto (bed). For two separate beds ask for a doppia con letti separati. Ask about breakfast with La colazione è inclusa?",
+          "de": "An der Rezeption: Buonasera, ho una prenotazione a nome Weber (Ich habe eine Reservierung auf den Namen Weber). Man verlangt für jeden Gast einen documento (Ausweis): Hotels und Ferienwohnungen müssen ihre Gäste nach italienischem Recht melden, das ist also normal und kein Misstrauen.\n\nEine camera singola ist ein Einzelzimmer, eine doppia ein Zimmer für zwei, oft mit Doppelbett; eine matrimoniale hat immer ein Doppelbett (letto matrimoniale). Willst du zwei Betten, frag nach einer doppia con letti separati. Nach dem Frühstück fragst du mit La colazione è inclusa?"
+         },
+         "examples": [
+          {
+           "text": "Buonasera, ho una prenotazione a nome Weber.",
+           "reading": "",
+           "translation": {
+            "en": "Good evening, I have a booking in the name of Weber.",
+            "de": "Guten Abend, ich habe eine Reservierung auf den Namen Weber."
+           }
+          },
+          {
+           "text": "Mi può dare un documento, per favore?",
+           "reading": "",
+           "translation": {
+            "en": "Could you give me an ID, please?",
+            "de": "Können Sie mir bitte einen Ausweis geben?"
+           }
+          },
+          {
+           "text": "La colazione è inclusa? A che ora è?",
+           "reading": "",
+           "translation": {
+            "en": "Is breakfast included? What time is it?",
+            "de": "Ist das Frühstück inklusive? Um wie viel Uhr?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: many towns, and nearly all big cities and resorts, charge a tassa di soggiorno (tourist tax) per person and night. It is often not in the price you booked and is paid at the hotel, sometimes only in cash.\n\nFloors: the piano terra is the ground floor, the primo piano is one floor up. An old building may have no ascensore (lift), so ask before you book if that matters.",
+          "de": "Tipp: Viele Gemeinden, fast alle großen Städte und Urlaubsorte erheben eine tassa di soggiorno (Kurtaxe; in Südtirol Ortstaxe) pro Person und Nacht. Oft ist sie nicht im gebuchten Preis enthalten und wird im Hotel bezahlt, manchmal nur bar.\n\nStockwerke: Der piano terra ist das Erdgeschoss, der primo piano der erste Stock. Ein altes Haus hat vielleicht keinen ascensore (Aufzug), frag also vor dem Buchen, wenn dir das wichtig ist."
+         },
+         "examples": [
+          {
+           "text": "La tassa di soggiorno si paga qui?",
+           "reading": "",
+           "translation": {
+            "en": "Is the tourist tax paid here?",
+            "de": "Zahlt man die Kurtaxe hier?"
+           }
+          },
+          {
+           "text": "La camera è al terzo piano. L'ascensore è a destra.",
+           "reading": "",
+           "translation": {
+            "en": "The room is on the third floor. The lift is on the right.",
+            "de": "Das Zimmer ist im dritten Stock. Der Aufzug ist rechts."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why does the hotel ask for your ID?",
+          "de": "Warum will das Hotel deinen Ausweis sehen?"
+         },
+         "answer": {
+          "en": "Guests must be registered by law",
+          "de": "Gäste müssen gesetzlich gemeldet werden"
+         },
+         "wrong": [
+          {
+           "en": "To keep it until you pay",
+           "de": "Um ihn bis zur Bezahlung zu behalten"
+          },
+          {
+           "en": "Only to check your age",
+           "de": "Nur um dein Alter zu prüfen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You want one double bed. You ask for a camera…",
+          "de": "Du willst ein Doppelbett. Du fragst nach einer camera…"
+         },
+         "answer": {
+          "en": "matrimoniale",
+          "de": "matrimoniale"
+         },
+         "wrong": [
+          {
+           "en": "doppia",
+           "de": "doppia"
+          },
+          {
+           "en": "singola",
+           "de": "singola"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "problems",
+       "title": {
+        "en": "Asking for things, small problems",
+        "de": "Bitten und kleine Probleme"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Posso…? asks if you may (Posso lasciare la valigia qui? Can I leave my suitcase here?). Può…? asks someone to do something (Può chiamare un taxi? Could you call a taxi?). Vorrei… is I'd like.\n\nWhen something is broken, say non funziona: L'aria condizionata non funziona. If something is missing, use manca: Manca un asciugamano. In the bagno you'll usually find a bidet beside the toilet; it is normal in Italy.",
+          "de": "Posso…? fragt, ob du etwas darfst (Posso lasciare la valigia qui? Darf ich den Koffer hier lassen?). Può…? bittet jemanden, etwas zu tun (Può chiamare un taxi? Können Sie ein Taxi rufen?). Vorrei… heißt ich hätte gern.\n\nIst etwas kaputt, sag non funziona: L'aria condizionata non funziona. Fehlt etwas, nimm manca: Manca un asciugamano (Es fehlt ein Handtuch). Im bagno steht neben der Toilette meist ein Bidet; das ist in Italien üblich."
+         },
+         "examples": [
+          {
+           "text": "Posso lasciare la valigia qui fino alle tre?",
+           "reading": "",
+           "translation": {
+            "en": "Can I leave my suitcase here until three?",
+            "de": "Darf ich den Koffer bis drei Uhr hier lassen?"
+           }
+          },
+          {
+           "text": "Scusi, la doccia non funziona.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, the shower isn't working.",
+            "de": "Entschuldigung, die Dusche funktioniert nicht."
+           }
+          },
+          {
+           "text": "Manca un asciugamano in camera.",
+           "reading": "",
+           "translation": {
+            "en": "There's a towel missing in the room.",
+            "de": "Im Zimmer fehlt ein Handtuch."
+           }
+          },
+          {
+           "text": "Possiamo avere un'altra chiave?",
+           "reading": "",
+           "translation": {
+            "en": "Can we have another key?",
+            "de": "Können wir noch einen Schlüssel haben?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a holiday flat (appartamento) the owner or an agent usually meets you, checks your documento and hands over the chiave; Florence (in the centre) and Milan have banned key boxes. Ask how the rubbish works: many towns sort it strictly, with set days for each kind.",
+          "de": "In einer Ferienwohnung (appartamento) trifft dich meist der Vermieter oder eine Agentur, prüft deinen documento und gibt dir die chiave (Schlüssel); Florenz (im Zentrum) und Mailand haben Schlüsselkästen verboten. Frag, wie der Müll funktioniert: Viele Gemeinden trennen streng, mit festen Tagen für jede Sorte."
+         },
+         "examples": [
+          {
+           "text": "Come funziona la raccolta differenziata?",
+           "reading": "",
+           "translation": {
+            "en": "How does the waste sorting work?",
+            "de": "Wie funktioniert die Mülltrennung?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The air conditioning is broken. You say…",
+          "de": "Die Klimaanlage ist kaputt. Du sagst…"
+         },
+         "answer": {
+          "en": "L'aria condizionata non funziona.",
+          "de": "L'aria condizionata non funziona."
+         },
+         "wrong": [
+          {
+           "en": "L'aria condizionata non manca.",
+           "de": "L'aria condizionata non manca."
+          },
+          {
+           "en": "L'aria condizionata è funzionata.",
+           "de": "L'aria condizionata è funzionata."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Can I leave my suitcase here? starts with…",
+          "de": "Darf ich den Koffer hier lassen? beginnt mit…"
+         },
+         "answer": {
+          "en": "Posso lasciare…",
+          "de": "Posso lasciare…"
+         },
+         "wrong": [
+          {
+           "en": "Può lasciare…",
+           "de": "Può lasciare…"
+          },
+          {
+           "en": "Devo lasciare…",
+           "de": "Devo lasciare…"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ho",
+        "una",
+        "prenotazione",
+        "a",
+        "nome",
+        "Weber."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a booking in the name of Weber.",
+        "de": "Ich habe eine Reservierung auf den Namen Weber."
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "colazione",
+        "è",
+        "inclusa?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is breakfast included?",
+        "de": "Ist das Frühstück inklusive?"
+       }
+      },
+      {
+       "tiles": [
+        "Posso",
+        "lasciare",
+        "la",
+        "valigia",
+        "qui?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I leave my suitcase here?",
+        "de": "Darf ich den Koffer hier lassen?"
+       }
+      },
+      {
+       "tiles": [
+        "La",
+        "doccia",
+        "non",
+        "funziona."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The shower isn't working.",
+        "de": "Die Dusche funktioniert nicht."
+       }
+      },
+      {
+       "tiles": [
+        "Manca",
+        "un",
+        "asciugamano."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A towel is missing.",
+        "de": "Es fehlt ein Handtuch."
+       }
+      },
+      {
+       "tiles": [
+        "A",
+        "che",
+        "piano",
+        "è",
+        "la",
+        "camera?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which floor is the room on?",
+        "de": "In welchem Stock ist das Zimmer?"
+       }
+      }
+     ],
+     "words": [
+      "albergo",
+      "camera",
+      "prenotazione",
+      "colazione",
+      {
+       "word": "chiave",
+       "key": "chiave|noun"
+      },
+      "bagno",
+      "doccia",
+      {
+       "word": "asciugamano",
+       "meaning": {
+        "en": "towel",
+        "de": "Handtuch"
+       }
+      },
+      "ascensore",
+      {
+       "word": "piano",
+       "key": "piano|noun",
+       "meaning": {
+        "en": "floor, storey",
+        "de": "Stockwerk, Etage"
+       }
+      },
+      "aria condizionata",
+      "letto",
+      {
+       "word": "singolo",
+       "key": "singolo|adjective",
+       "meaning": {
+        "en": "single (room, bed)",
+        "de": "Einzel- (Zimmer, Bett)"
+       }
+      },
+      {
+       "word": "doppio",
+       "key": "doppio|adjective",
+       "meaning": {
+        "en": "double; (room) for two",
+        "de": "doppelt; Doppel- (Zimmer)"
+       }
+      },
+      {
+       "word": "matrimoniale",
+       "meaning": {
+        "en": "double (room, bed); marriage",
+        "de": "Doppel- (Zimmer, Bett); Ehe-"
+       }
+      },
+      "reception",
+      {
+       "word": "tassa di soggiorno",
+       "meaning": {
+        "en": "tourist tax",
+        "de": "Kurtaxe, Übernachtungssteuer"
+       }
+      },
+      "documento",
+      "rumore",
+      "appartamento",
+      "funzionare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about",
+    "de": "Unterwegs"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Café and restaurant",
+      "de": "Bar und Restaurant"
+     },
+     "grammar": [
+      "it-grammar:a2-conditional"
+     ],
+     "text": {
+      "title": "In trattoria",
+      "body": "Cameriere: Buonasera. Siete in due?\nAnna: Sì, un tavolo per due, per favore. Fuori, se possibile.\nCameriere: Prego, da questa parte. Ecco il menù. Da bere?\nAnna: Una bottiglia d'acqua frizzante e un quarto di vino bianco.\n(Dopo qualche minuto.)\nCameriere: Avete deciso?\nAnna: Io vorrei le tagliatelle ai funghi come primo. Mio marito è allergico alle noci: il pesto ha le noci?\nCameriere: Il nostro pesto ha i pinoli, ma niente noci. Le porto la lista degli allergeni.\nMax: Allora prendo un secondo: il pollo arrosto con un contorno di patate.\nCameriere: Benissimo.\n(Alla fine.)\nCameriere: Un dolce? Un caffè?\nAnna: Due caffè, grazie. E il conto, per favore.\nCameriere: Ecco a voi. Sono trentotto euro, con il coperto.\nMax: Paghiamo in contanti, va bene?\nCameriere: Certo, nessun problema.\nAnna: Ecco quaranta. Va bene così, grazie. Era tutto buonissimo!",
+      "translation": {
+       "en": "Waiter: Good evening. Just the two of you?\nAnna: Yes, a table for two, please. Outside, if possible.\nWaiter: This way, please. Here is the menu. Something to drink?\nAnna: A bottle of sparkling water and a quarter litre of white wine.\n(A few minutes later.)\nWaiter: Have you decided?\nAnna: I'd like the tagliatelle with mushrooms as a first course. My husband is allergic to walnuts: does the pesto have walnuts in it?\nWaiter: Our pesto has pine nuts, but no walnuts. I'll bring you the list of allergens.\nMax: Then I'll have a main course: the roast chicken with a side of potatoes.\nWaiter: Very good.\n(At the end.)\nWaiter: A dessert? A coffee?\nAnna: Two coffees, thanks. And the bill, please.\nWaiter: Here you are. That's thirty-eight euros, with the cover charge.\nMax: We'll pay cash, is that all right?\nWaiter: Of course, no problem.\nAnna: Here's forty. Keep the change, thank you. Everything was delicious!",
+       "de": "Kellner: Guten Abend. Sind Sie zu zweit?\nAnna: Ja, einen Tisch für zwei, bitte. Draußen, wenn es geht.\nKellner: Bitte hier entlang. Hier ist die Karte. Was möchten Sie trinken?\nAnna: Eine Flasche Wasser mit Kohlensäure und ein Viertel Weißwein.\n(Nach ein paar Minuten.)\nKellner: Haben Sie gewählt?\nAnna: Ich hätte gern die Tagliatelle mit Pilzen als ersten Gang. Mein Mann ist gegen Walnüsse allergisch: Sind im Pesto Walnüsse?\nKellner: Unser Pesto hat Pinienkerne, aber keine Walnüsse. Ich bringe Ihnen die Allergenliste.\nMax: Dann nehme ich einen Hauptgang: das Brathähnchen mit Kartoffeln als Beilage.\nKellner: Sehr gut.\n(Am Ende.)\nKellner: Einen Nachtisch? Einen Kaffee?\nAnna: Zwei Espresso, danke. Und die Rechnung, bitte.\nKellner: Bitte sehr. Das macht achtunddreißig Euro, mit Gedeck.\nMax: Wir zahlen bar, ist das in Ordnung?\nKellner: Natürlich, kein Problem.\nAnna: Hier sind vierzig. Stimmt so, danke. Es war alles sehr lecker!"
+      }
+     },
+     "notes": [
+      {
+       "id": "bar",
+       "title": {
+        "en": "At the bar",
+        "de": "In der Bar"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The Italian bar is a café: coffee, a cornetto (croissant; in the north, in Milan, Turin or Venice, people say una brioche), a sandwich. Un caffè is an espresso; a cappuccino is mostly a breakfast drink. Order politely with Vorrei… (I'd like) or simply Un caffè, per favore.\n\nLocal tip: standing at the banco (the counter) is cheaper than sitting at a tavolo, where you are served and pay more. In busy bars you first pay at the cassa (till), get a scontrino (receipt) and hand it to the barista with your order.",
+          "de": "Die italienische Bar ist ein Café: Kaffee, ein cornetto (Hörnchen; im Norden, in Mailand, Turin oder Venedig, sagt man una brioche), ein belegtes Brötchen. Un caffè ist ein Espresso; ein cappuccino ist vor allem ein Frühstücksgetränk. Du bestellst höflich mit Vorrei… (ich hätte gern) oder einfach Un caffè, per favore.\n\nTipp: Am banco (Tresen) stehen ist billiger, als an einem tavolo (Tisch) zu sitzen, wo du bedient wirst und mehr zahlst. In vollen Bars zahlst du zuerst an der cassa (Kasse), bekommst einen scontrino (Kassenbon) und gibst ihn mit deiner Bestellung dem Barista."
+         },
+         "examples": [
+          {
+           "text": "Vorrei un cappuccino e un cornetto, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a cappuccino and a croissant, please.",
+            "de": "Ich hätte gern einen Cappuccino und ein Hörnchen, bitte."
+           }
+          },
+          {
+           "text": "Prendo un caffè al banco.",
+           "reading": "",
+           "translation": {
+            "en": "I'll have a coffee at the counter.",
+            "de": "Ich nehme einen Kaffee am Tresen."
+           }
+          },
+          {
+           "text": "Pago prima alla cassa?",
+           "reading": "",
+           "translation": {
+            "en": "Do I pay first at the till?",
+            "de": "Zahle ich zuerst an der Kasse?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You order un caffè. What do you get?",
+          "de": "Du bestellst un caffè. Was bekommst du?"
+         },
+         "answer": {
+          "en": "An espresso",
+          "de": "Einen Espresso"
+         },
+         "wrong": [
+          {
+           "en": "A large filter coffee",
+           "de": "Einen großen Filterkaffee"
+          },
+          {
+           "en": "A coffee with milk",
+           "de": "Einen Milchkaffee"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is coffee cheaper?",
+          "de": "Wo ist der Kaffee billiger?"
+         },
+         "answer": {
+          "en": "At the banco",
+          "de": "Am banco"
+         },
+         "wrong": [
+          {
+           "en": "At a tavolo outside",
+           "de": "An einem tavolo draußen"
+          },
+          {
+           "en": "It is always the same",
+           "de": "Es ist immer gleich"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "restaurant",
+       "title": {
+        "en": "In the restaurant",
+        "de": "Im Restaurant"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask for a table: Buonasera, un tavolo per due, per favore. The cameriere (waiter) brings the menù. A full meal runs antipasto (starter), primo (pasta, rice or soup), secondo (meat or fish) with a contorno (side dish, vegetables), then dolce (dessert) and caffè. Nobody expects you to eat all of it: one primo and a contorno is a normal meal.\n\nWater: acqua naturale (still) or frizzante (sparkling), mostly bottled and paid for; you can also ask for una caraffa d'acqua del rubinetto (a jug of tap water), though not every place serves it. House wine: un quarto (a quarter litre) or mezzo litro di vino della casa.",
+          "de": "Frag nach einem Tisch: Buonasera, un tavolo per due, per favore. Der cameriere (Kellner) bringt das menù (Speisekarte). Ein ganzes Essen geht so: antipasto (Vorspeise), primo (Pasta, Reis oder Suppe), secondo (Fleisch oder Fisch) mit contorno (Beilage, Gemüse), dann dolce (Nachtisch) und caffè. Niemand erwartet, dass du alles isst: ein primo und ein contorno sind ein normales Essen.\n\nWasser: acqua naturale (still) oder frizzante (mit Kohlensäure), meist in Flaschen und zu bezahlen; du kannst auch una caraffa d'acqua del rubinetto (eine Karaffe Leitungswasser) bestellen, aber nicht jedes Lokal serviert sie. Hauswein: un quarto (ein Viertel) oder mezzo litro di vino della casa."
+         },
+         "examples": [
+          {
+           "text": "Un tavolo per due, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "A table for two, please.",
+            "de": "Einen Tisch für zwei, bitte."
+           }
+          },
+          {
+           "text": "Come primo vorrei le tagliatelle al ragù.",
+           "reading": "",
+           "translation": {
+            "en": "For the first course I'd like tagliatelle with ragù.",
+            "de": "Als ersten Gang hätte ich gern Tagliatelle mit Ragù."
+           }
+          },
+          {
+           "text": "Una bottiglia d'acqua naturale e un quarto di vino rosso.",
+           "reading": "",
+           "translation": {
+            "en": "A bottle of still water and a quarter litre of red wine.",
+            "de": "Eine Flasche stilles Wasser und ein Viertel Rotwein."
+           }
+          },
+          {
+           "text": "Che cosa ci consiglia come secondo?",
+           "reading": "",
+           "translation": {
+            "en": "What do you recommend as a main course?",
+            "de": "Was empfehlen Sie uns als Hauptgang?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Allergies: Sono allergico (or allergica, for a woman) alle noci (to walnuts). Nuts in general are la frutta a guscio. Ho un'allergia al latte. Many restaurants know celiac disease well and offer pasta senza glutine (gluten-free); by law the restaurant must be able to show you in writing which allergens are in each dish (on the menu or in a separate list), so ask for it.\n\nThe bill: Il conto, per favore. It is not brought until you ask; lingering is not rude.",
+          "de": "Allergien: Sono allergico (als Frau allergica) alle noci (gegen Walnüsse). Nüsse allgemein heißen la frutta a guscio. Ho un'allergia al latte. Viele Restaurants kennen sich mit Zöliakie gut aus und haben Pasta senza glutine (glutenfrei); das Gesetz verlangt, dass das Lokal dir schriftlich zeigen kann, welche Allergene in den Gerichten sind (auf der Karte oder in einer eigenen Liste); frag also danach.\n\nDie Rechnung: Il conto, per favore. Sie kommt erst, wenn du fragst; lange sitzen bleiben ist nicht unhöflich."
+         },
+         "examples": [
+          {
+           "text": "Sono allergica alle noci. C'è qualcosa senza noci?",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to walnuts. Is there anything without walnuts?",
+            "de": "Ich bin gegen Walnüsse allergisch. Gibt es etwas ohne Walnüsse?"
+           }
+          },
+          {
+           "text": "Sono allergico alla frutta a guscio.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to nuts.",
+            "de": "Ich bin gegen Nüsse allergisch."
+           }
+          },
+          {
+           "text": "Avete la pasta senza glutine?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have gluten-free pasta?",
+            "de": "Haben Sie glutenfreie Nudeln?"
+           }
+          },
+          {
+           "text": "Il conto, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "The bill, please.",
+            "de": "Die Rechnung, bitte."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: the bill often shows a coperto (cover charge) of one to a few euros a person; it is legal when the menu states it. Lazio (Rome) banned it by a regional law in 2006, so there you may see pane (bread) or servizio on the bill instead. Some places elsewhere charge servizio (service) too. A mancia (tip) is not expected: Italians round up or leave a few euros when they were happy.",
+          "de": "Tipp: Auf der Rechnung steht oft ein coperto (Gedeck) von einem bis ein paar Euro pro Person; das ist erlaubt, wenn es auf der Karte steht. Das Latium (Rom) hat ihn 2006 per Regionalgesetz verboten, dort steht dann eher pane (Brot) oder servizio auf der Rechnung. Manche Lokale berechnen stattdessen servizio (Bedienung). Eine mancia (Trinkgeld) wird nicht erwartet: Italiener runden auf oder lassen ein paar Euro liegen, wenn sie zufrieden waren."
+         },
+         "examples": [
+          {
+           "text": "Il coperto è di due euro a persona.",
+           "reading": "",
+           "translation": {
+            "en": "The cover charge is two euros a person.",
+            "de": "Das Gedeck kostet zwei Euro pro Person."
+           }
+          },
+          {
+           "text": "Va bene così, grazie.",
+           "reading": "",
+           "translation": {
+            "en": "Keep the change, thanks.",
+            "de": "Stimmt so, danke."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the coperto?",
+          "de": "Was ist der coperto?"
+         },
+         "answer": {
+          "en": "A cover charge per person",
+          "de": "Ein Gedeckpreis pro Person"
+         },
+         "wrong": [
+          {
+           "en": "A compulsory tip",
+           "de": "Ein Pflicht-Trinkgeld"
+          },
+          {
+           "en": "The price of the wine",
+           "de": "Der Preis des Weins"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for the bill?",
+          "de": "Wie bittest du um die Rechnung?"
+         },
+         "answer": {
+          "en": "Il conto, per favore.",
+          "de": "Il conto, per favore."
+         },
+         "wrong": [
+          {
+           "en": "Il coperto, per favore.",
+           "de": "Il coperto, per favore."
+          },
+          {
+           "en": "La mancia, per favore.",
+           "de": "La mancia, per favore."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A woman says she is allergic to walnuts:",
+          "de": "Eine Frau sagt, sie ist gegen Walnüsse allergisch:"
+         },
+         "answer": {
+          "en": "Sono allergica alle noci.",
+          "de": "Sono allergica alle noci."
+         },
+         "wrong": [
+          {
+           "en": "Sono allergico le noci.",
+           "de": "Sono allergico le noci."
+          },
+          {
+           "en": "Ho allergica alle noci.",
+           "de": "Ho allergica alle noci."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a contorno?",
+          "de": "Was ist ein contorno?"
+         },
+         "answer": {
+          "en": "A side dish",
+          "de": "Eine Beilage"
+         },
+         "wrong": [
+          {
+           "en": "A starter",
+           "de": "Eine Vorspeise"
+          },
+          {
+           "en": "A dessert",
+           "de": "Ein Nachtisch"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Vorrei",
+        "un",
+        "caffè,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like a coffee, please.",
+        "de": "Ich hätte gern einen Kaffee, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "Un",
+        "tavolo",
+        "per",
+        "due,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A table for two, please.",
+        "de": "Einen Tisch für zwei, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "Sono",
+        "allergico",
+        "alle",
+        "noci."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm allergic to walnuts.",
+        "de": "Ich bin gegen Walnüsse allergisch."
+       }
+      },
+      {
+       "tiles": [
+        "Avete",
+        "la",
+        "pasta",
+        "senza",
+        "glutine?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have gluten-free pasta?",
+        "de": "Haben Sie glutenfreie Nudeln?"
+       }
+      },
+      {
+       "tiles": [
+        "Il",
+        "conto,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The bill, please.",
+        "de": "Die Rechnung, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "Che",
+        "cosa",
+        "ci",
+        "consiglia?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What do you recommend?",
+        "de": "Was empfehlen Sie uns?"
+       }
+      }
+     ],
+     "words": [
+      "tavolo",
+      {
+       "word": "menù",
+       "meaning": {
+        "en": "menu",
+        "de": "Speisekarte"
+       }
+      },
+      "cameriere",
+      "acqua",
+      "frizzante",
+      "naturale",
+      "vino",
+      "antipasto",
+      {
+       "word": "primo",
+       "key": "primo|noun|2",
+       "meaning": {
+        "en": "first course (pasta, rice or soup)",
+        "de": "erster Gang (Pasta, Reis oder Suppe)"
+       }
+      },
+      {
+       "word": "secondo",
+       "key": "secondo|noun",
+       "meaning": {
+        "en": "main course (meat or fish)",
+        "de": "Hauptgang (Fleisch oder Fisch)"
+       }
+      },
+      {
+       "word": "contorno",
+       "meaning": {
+        "en": "side dish (usually vegetables)",
+        "de": "Beilage (meist Gemüse)"
+       }
+      },
+      {
+       "word": "dolce",
+       "key": "dolce|noun"
+      },
+      "allergico",
+      {
+       "word": "noce",
+       "key": "noce|noun"
+      },
+      {
+       "word": "frutta a guscio",
+       "meaning": {
+        "en": "nuts (walnuts, almonds, hazelnuts...)",
+        "de": "Nüsse, Schalenobst"
+       }
+      },
+      "glutine",
+      "conto",
+      {
+       "word": "coperto",
+       "key": "coperto|noun"
+      },
+      "mancia",
+      {
+       "word": "caffè",
+       "key": "caffè|noun"
+      },
+      "cornetto",
+      "brioche",
+      {
+       "word": "banco",
+       "key": "banco|noun",
+       "meaning": {
+        "en": "counter (in a bar)",
+        "de": "Tresen (in der Bar)"
+       }
+      },
+      "scontrino"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying",
+      "de": "Einkaufen und Bezahlen"
+     },
+     "grammar": [
+      "it-grammar:a1-demonstratives"
+     ],
+     "text": {
+      "title": "Al mercato e in negozio",
+      "body": "Venditore: Buongiorno, signora! Che cosa Le do?\nClara: Buongiorno. Mezzo chilo di quei pomodori e due pesche, per favore.\nVenditore: Queste? Sono buonissime. Altro?\nClara: No, grazie. Quant'è?\nVenditore: Quattro euro e venti.\nClara: Ecco cinque euro.\nVenditore: Ottanta centesimi di resto. Arrivederci!\n(In un negozio di abbigliamento.)\nCommessa: Buongiorno, posso aiutarLa?\nClara: Sto solo guardando, grazie. … Anzi, scusi: quanto costa quella giacca blu?\nCommessa: Centoventi euro, ma adesso ci sono i saldi: c'è il trenta per cento di sconto.\nClara: Posso provarla? Porto la quarantadue.\nCommessa: Certo, il camerino è lì in fondo.\n(Dopo un po'.)\nClara: Mi sta bene. La prendo. Posso pagare con la carta?\nCommessa: Sì, certo. Ecco lo scontrino: per un cambio lo deve portare.\nClara: Grazie mille. Arrivederci!",
+      "translation": {
+       "en": "Seller: Good morning, madam! What can I get you?\nClara: Good morning. Half a kilo of those tomatoes and two peaches, please.\nSeller: These ones? They're very good. Anything else?\nClara: No, thanks. How much is that?\nSeller: Four euros twenty.\nClara: Here's five euros.\nSeller: Eighty cents change. Goodbye!\n(In a clothes shop.)\nShop assistant: Good morning, can I help you?\nClara: I'm just looking, thanks. … Actually, excuse me: how much is that blue jacket?\nAssistant: A hundred and twenty euros, but the sales are on now: there's thirty per cent off.\nClara: Can I try it on? I'm a size forty-two.\nAssistant: Of course, the fitting room is over there at the back.\n(A little later.)\nClara: It fits me. I'll take it. Can I pay by card?\nAssistant: Yes, of course. Here's the receipt: you need to bring it to exchange anything.\nClara: Thank you very much. Goodbye!",
+       "de": "Verkäufer: Guten Morgen! Was darf es sein?\nClara: Guten Morgen. Ein halbes Kilo von den Tomaten da und zwei Pfirsiche, bitte.\nVerkäufer: Die hier? Die sind sehr gut. Sonst noch etwas?\nClara: Nein, danke. Was macht das?\nVerkäufer: Vier Euro zwanzig.\nClara: Hier sind fünf Euro.\nVerkäufer: Achtzig Cent zurück. Auf Wiedersehen!\n(In einem Bekleidungsgeschäft.)\nVerkäuferin: Guten Tag, kann ich Ihnen helfen?\nClara: Ich schaue nur, danke. … Ach, Moment, entschuldigen Sie: Was kostet die blaue Jacke da?\nVerkäuferin: Hundertzwanzig Euro, aber gerade ist Schlussverkauf: Es gibt dreißig Prozent Rabatt.\nClara: Kann ich sie anprobieren? Ich trage Größe zweiundvierzig.\nVerkäuferin: Natürlich, die Umkleidekabine ist dort hinten.\n(Etwas später.)\nClara: Sie passt mir. Ich nehme sie. Kann ich mit Karte zahlen?\nVerkäuferin: Ja, natürlich. Hier ist der Kassenbon: Zum Umtauschen müssen Sie ihn mitbringen.\nClara: Vielen Dank. Auf Wiedersehen!"
+      }
+     },
+     "notes": [
+      {
+       "id": "shop",
+       "title": {
+        "en": "In a shop",
+        "de": "Im Geschäft"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Greet when you come in (Buongiorno!) and when you leave (Arrivederci!). To look without buying: Sto solo guardando, grazie. To ask the prezzo (price): Quanto costa? for one thing, Quanto costano? for more; for the total of what you are buying: Quant'è? or Quanto Le devo?\n\nPoint with questo (this, near you) and quello (that, over there): Quanto costa questa borsa? Posso vedere quelle scarpe?",
+          "de": "Grüß beim Hereinkommen (Buongiorno!) und beim Gehen (Arrivederci!). Zum Schauen ohne Kaufen: Sto solo guardando, grazie. Nach dem prezzo (Preis) fragst du mit Quanto costa? für eine Sache, Quanto costano? für mehrere; nach der Gesamtsumme: Quant'è? oder Quanto Le devo?\n\nZeig mit questo (dieses, bei dir) und quello (jenes, dort drüben): Quanto costa questa borsa? Posso vedere quelle scarpe?"
+         },
+         "examples": [
+          {
+           "text": "Sto solo guardando, grazie.",
+           "reading": "",
+           "translation": {
+            "en": "I'm just looking, thanks.",
+            "de": "Ich schaue nur, danke."
+           }
+          },
+          {
+           "text": "Quanto costa questa borsa?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this bag?",
+            "de": "Was kostet diese Tasche?"
+           }
+          },
+          {
+           "text": "Posso vedere quelle scarpe in vetrina?",
+           "reading": "",
+           "translation": {
+            "en": "Can I see those shoes in the window?",
+            "de": "Kann ich die Schuhe da im Schaufenster sehen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Clothes: your taglia (size) for clothes, your numero for shoes. Italian sizes are not the same as UK, US or German ones (an Italian 42 is a UK 10, a US 6, a German 36), so try things on: Posso provarlo? (Can I try it on?) The camerino is the fitting room. È troppo caro means it is too expensive; something cheaper is più economico.\n\nThe saldi (sales) run twice a year, from early January and early July; the dates are set by each region. Outside the sales a small sconto (discount) is rare in shops but normal to ask for at a market when you buy several things.",
+          "de": "Kleidung: deine taglia (Größe) für Kleidung, dein numero für Schuhe. Italienische Größen sind nicht dieselben wie deutsche (italienische 42 ist deutsche 36), also probier an: Posso provarlo? (Kann ich es anprobieren?) Der camerino ist die Umkleidekabine. È troppo caro heißt, es ist zu teuer; etwas Billigeres ist più economico.\n\nDie saldi (Schlussverkauf) gibt es zweimal im Jahr, ab Anfang Januar und Anfang Juli; die Daten legt jede Region fest. Außerhalb davon ist ein kleiner sconto (Rabatt) im Geschäft selten, auf dem Markt aber, wenn du mehrere Sachen kaufst, ganz normal zu erfragen."
+         },
+         "examples": [
+          {
+           "text": "Che taglia porta? — La quaranta.",
+           "reading": "",
+           "translation": {
+            "en": "What size do you take? — Forty.",
+            "de": "Welche Größe tragen Sie? — Vierzig."
+           }
+          },
+          {
+           "text": "Posso provare questa giacca? Dov'è il camerino?",
+           "reading": "",
+           "translation": {
+            "en": "Can I try on this jacket? Where is the fitting room?",
+            "de": "Kann ich diese Jacke anprobieren? Wo ist die Umkleidekabine?"
+           }
+          },
+          {
+           "text": "È un po' cara. Ha qualcosa di più economico?",
+           "reading": "",
+           "translation": {
+            "en": "It's a bit expensive. Do you have anything cheaper?",
+            "de": "Sie ist etwas teuer. Haben Sie etwas Günstigeres?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You want the price of several things. You ask…",
+          "de": "Du willst den Preis von mehreren Sachen wissen. Du fragst…"
+         },
+         "answer": {
+          "en": "Quanto costano?",
+          "de": "Quanto costano?"
+         },
+         "wrong": [
+          {
+           "en": "Quanto costa?",
+           "de": "Quanto costa?"
+          },
+          {
+           "en": "Quanti costano?",
+           "de": "Quanti costano?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The jacket is over there, far from you. You say…",
+          "de": "Die Jacke hängt dort drüben, weit weg. Du sagst…"
+         },
+         "answer": {
+          "en": "Posso vedere quella giacca?",
+          "de": "Posso vedere quella giacca?"
+         },
+         "wrong": [
+          {
+           "en": "Posso vedere questa giacca?",
+           "de": "Posso vedere questa giacca?"
+          },
+          {
+           "en": "Posso vedere quello giacca?",
+           "de": "Posso vedere quello giacca?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your shoe size is your…",
+          "de": "Deine Schuhgröße ist dein…"
+         },
+         "answer": {
+          "en": "numero",
+          "de": "numero"
+         },
+         "wrong": [
+          {
+           "en": "taglia",
+           "de": "taglia"
+          },
+          {
+           "en": "prezzo",
+           "de": "prezzo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "paying",
+       "title": {
+        "en": "Paying, markets, tax-free",
+        "de": "Bezahlen, Märkte, Tax-free"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Cash or card: Pago in contanti (cash) or con la carta (by card). Shops and restaurants must accept card payments, even small ones, so paying by card or phone is normal. Small change is still welcome at a market stall. A cash machine is a bancomat, and Italians use the same word for a debit card: Pago con il bancomat (I'll pay by debit card).\n\nKeep the scontrino (receipt) you are given at the cassa: you need it to change or return something. Want a bag? Ask for a sacchetto; it usually costs a few cents.",
+          "de": "Bar oder Karte: Pago in contanti (bar) oder con la carta (mit Karte). Geschäfte und Restaurants müssen Kartenzahlung annehmen, auch bei kleinen Beträgen, Zahlen mit Karte oder Handy ist also normal. Am Marktstand ist Kleingeld trotzdem willkommen. Ein Geldautomat ist ein bancomat, und so heißt auch die Bankkarte: Pago con il bancomat (ich zahle mit Bankkarte).\n\nHeb den Kassenbon auf, den du an der cassa bekommst: Du brauchst ihn zum Umtauschen. Willst du eine Tüte? Frag nach einem sacchetto; er kostet meist ein paar Cent."
+         },
+         "examples": [
+          {
+           "text": "Posso pagare con la carta?",
+           "reading": "",
+           "translation": {
+            "en": "Can I pay by card?",
+            "de": "Kann ich mit Karte zahlen?"
+           }
+          },
+          {
+           "text": "Scusi, c'è un bancomat qui vicino?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, is there a cash machine near here?",
+            "de": "Entschuldigung, gibt es hier in der Nähe einen Geldautomaten?"
+           }
+          },
+          {
+           "text": "Mi dà un sacchetto, per favore?",
+           "reading": "",
+           "translation": {
+            "en": "Could I have a bag, please?",
+            "de": "Kann ich bitte eine Tüte haben?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: at a mercato (market) and in many fruit shops you don't pick up the fruit yourself; tell the seller what you want: Mezzo chilo di pomodori, per favore. In the supermarket you use the plastic gloves next to the fruit.\n\nTax-free: if you live outside the EU, you can get the IVA (VAT) back on goods you take home, for purchases of more than 70 euros in one shop on one receipt. Ask for tax free at the till and show your passport; customs confirm it when you leave the EU. So residents of the UK, Switzerland (Ticino too) or the US can claim it; residents of Germany, Austria or any EU country cannot.",
+          "de": "Tipp: Auf dem mercato (Markt) und in vielen Obstläden nimmst du das Obst nicht selbst in die Hand; sag dem Verkäufer, was du willst: Mezzo chilo di pomodori, per favore. Im Supermarkt nimmst du die Plastikhandschuhe neben dem Obst.\n\nTax-free: Wohnst du außerhalb der EU, bekommst du die IVA (Mehrwertsteuer) für Waren, die du mitnimmst, zurück, bei Einkäufen über 70 Euro in einem Geschäft auf einem Beleg. Frag an der Kasse nach tax free und zeig deinen Pass; der Zoll bestätigt es bei der Ausreise aus der EU. Wer in der Schweiz (auch im Tessin) oder in Großbritannien wohnt, bekommt sie also zurück, wer in Deutschland oder Österreich wohnt, nicht."
+         },
+         "examples": [
+          {
+           "text": "Mezzo chilo di pomodori e quelle pesche, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "Half a kilo of tomatoes and those peaches, please.",
+            "de": "Ein halbes Kilo Tomaten und die Pfirsiche da, bitte."
+           }
+          },
+          {
+           "text": "Vivo fuori dall'Unione europea. Posso avere il tax free?",
+           "reading": "",
+           "translation": {
+            "en": "I live outside the EU. Can I get tax-free?",
+            "de": "Ich wohne außerhalb der EU. Kann ich tax free bekommen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you do with fruit at a market stall?",
+          "de": "Was machst du mit Obst am Marktstand?"
+         },
+         "answer": {
+          "en": "Tell the seller what you want",
+          "de": "Dem Verkäufer sagen, was du willst"
+         },
+         "wrong": [
+          {
+           "en": "Pick it yourself and weigh it",
+           "de": "Es selbst aussuchen und wiegen"
+          },
+          {
+           "en": "Pay first at the bancomat",
+           "de": "Zuerst am bancomat zahlen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who can get the IVA back on goods?",
+          "de": "Wer bekommt die IVA auf Waren zurück?"
+         },
+         "answer": {
+          "en": "Visitors living outside the EU",
+          "de": "Besucher, die außerhalb der EU wohnen"
+         },
+         "wrong": [
+          {
+           "en": "Everyone who pays by card",
+           "de": "Alle, die mit Karte zahlen"
+          },
+          {
+           "en": "Only Italians",
+           "de": "Nur Italiener"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Quanto",
+        "costa",
+        "questa",
+        "borsa?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is this bag?",
+        "de": "Was kostet diese Tasche?"
+       }
+      },
+      {
+       "tiles": [
+        "Sto",
+        "solo",
+        "guardando,",
+        "grazie."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm just looking, thanks.",
+        "de": "Ich schaue nur, danke."
+       }
+      },
+      {
+       "tiles": [
+        "Posso",
+        "provare",
+        "quella",
+        "giacca?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I try on that jacket?",
+        "de": "Kann ich die Jacke da anprobieren?"
+       }
+      },
+      {
+       "tiles": [
+        "È",
+        "troppo",
+        "cara."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's too expensive.",
+        "de": "Sie ist zu teuer."
+       }
+      },
+      {
+       "tiles": [
+        "Posso",
+        "pagare",
+        "in",
+        "contanti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I pay in cash?",
+        "de": "Kann ich bar zahlen?"
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "dà",
+        "un",
+        "sacchetto,",
+        "per",
+        "favore?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could I have a bag, please?",
+        "de": "Kann ich bitte eine Tüte haben?"
+       }
+      }
+     ],
+     "words": [
+      "prezzo",
+      "costare",
+      {
+       "word": "sconto",
+       "key": "sconto|noun"
+      },
+      {
+       "word": "saldo",
+       "key": "saldo|noun"
+      },
+      "taglia",
+      {
+       "word": "numero",
+       "key": "numero|noun",
+       "meaning": {
+        "en": "number; (shoe) size",
+        "de": "Nummer; (Schuh-)Größe"
+       }
+      },
+      {
+       "word": "camerino",
+       "meaning": {
+        "en": "fitting room",
+        "de": "Umkleidekabine"
+       }
+      },
+      "provare",
+      "contanti",
+      {
+       "word": "bancomat",
+       "meaning": {
+        "en": "cash machine; debit card",
+        "de": "Geldautomat; Bankkarte"
+       }
+      },
+      "cassa",
+      "mercato",
+      "sacchetto",
+      {
+       "word": "borsa",
+       "meaning": {
+        "en": "bag, handbag",
+        "de": "Tasche, Handtasche"
+       }
+      },
+      {
+       "word": "caro",
+       "key": "caro|adjective",
+       "meaning": {
+        "en": "expensive; dear",
+        "de": "teuer; lieb"
+       }
+      },
+      "economico",
+      "IVA",
+      "giacca",
+      "scarpa",
+      {
+       "word": "commesso",
+       "key": "commesso|noun"
+      }
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing",
+      "de": "Sehenswürdigkeiten"
+     },
+     "grammar": [
+      "it-grammar:a2-si-impersonale"
+     ],
+     "text": {
+      "title": "Alla biglietteria del museo",
+      "body": "Paul: Buongiorno. Due biglietti, per favore. Uno intero e uno ridotto: mia figlia ha sedici anni.\nImpiegata: Sotto i diciotto anni l'ingresso è gratuito. Basta un documento della ragazza.\nPaul: Ah, benissimo! Allora un biglietto intero. C'è anche la mostra sul Rinascimento?\nImpiegata: Sì, ma la mostra si paga a parte: sono otto euro.\nPaul: Va bene, anche la mostra. C'è una visita guidata in tedesco?\nImpiegata: Oggi no, purtroppo, solo in italiano e in inglese, alle undici. Ma c'è l'audioguida in tedesco.\nPaul: Prendiamo l'audioguida. A che ora chiude il museo?\nImpiegata: Alle sette. Il lunedì è chiuso.\nPaul: Si possono fare foto?\nImpiegata: Sì, ma senza flash. Gli zaini grandi si lasciano al guardaroba.\nPaul: Grazie. Dove si entra?\nImpiegata: Si entra da quella porta a destra. Buona visita!",
+      "translation": {
+       "en": "Paul: Good morning. Two tickets, please. One full price and one reduced: my daughter is sixteen.\nClerk: Under eighteen, entry is free. She just needs to show an ID.\nPaul: Oh, excellent! One full-price ticket, then. Is the Renaissance exhibition on as well?\nClerk: Yes, but the exhibition is paid separately: it's eight euros.\nPaul: All right, the exhibition too. Is there a guided tour in German?\nClerk: Not today, unfortunately, only in Italian and English, at eleven. But there is an audio guide in German.\nPaul: We'll take the audio guide. What time does the museum close?\nClerk: At seven. On Mondays it's closed.\nPaul: Can you take photos?\nClerk: Yes, but without flash. Large rucksacks are left in the cloakroom.\nPaul: Thanks. Where is the way in?\nClerk: You go in through that door on the right. Enjoy your visit!",
+       "de": "Paul: Guten Tag. Zwei Karten, bitte. Eine zum vollen Preis und eine ermäßigte: Meine Tochter ist sechzehn.\nAngestellte: Unter achtzehn ist der Eintritt frei. Es reicht ein Ausweis Ihrer Tochter.\nPaul: Ah, wunderbar! Dann eine Karte zum vollen Preis. Läuft auch die Ausstellung zur Renaissance?\nAngestellte: Ja, aber die Ausstellung kostet extra: acht Euro.\nPaul: Gut, die Ausstellung auch. Gibt es eine Führung auf Deutsch?\nAngestellte: Heute leider nicht, nur auf Italienisch und Englisch, um elf. Aber es gibt einen Audioguide auf Deutsch.\nPaul: Wir nehmen den Audioguide. Wann schließt das Museum?\nAngestellte: Um sieben. Montags ist geschlossen.\nPaul: Darf man fotografieren?\nAngestellte: Ja, aber ohne Blitz. Große Rucksäcke gibt man an der Garderobe ab.\nPaul: Danke. Wo geht es hinein?\nAngestellte: Durch die Tür dort rechts. Viel Spaß beim Besuch!"
+      }
+     },
+     "notes": [
+      {
+       "id": "tickets",
+       "title": {
+        "en": "Opening hours and tickets",
+        "de": "Öffnungszeiten und Eintritt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Before you go: A che ora apre? and A che ora chiude? (What time does it open / close?) The door says aperto (open) or chiuso (closed); many state museums are closed on Mondays, and smaller churches and museums close at lunchtime. On the door you read orario di apertura (opening hours) and the days: feriali (weekdays), festivi (Sundays and holidays).\n\nAt the biglietteria ask for a biglietto intero (full price) or ridotto (reduced; for young people, students or seniors, rules differ by museum). For the big museums, book online: the fila (queue) at the ingresso (entrance) can take hours.",
+          "de": "Vor dem Besuch: A che ora apre? und A che ora chiude? (Wann öffnet / schließt es?) An der Tür steht aperto (geöffnet) oder chiuso (geschlossen); viele staatliche Museen sind montags zu, und kleinere Kirchen und Museen schließen über Mittag. An der Tür steht orario di apertura (Öffnungszeiten) mit den Tagen: feriali (werktags), festivi (sonn- und feiertags).\n\nAn der biglietteria fragst du nach einem biglietto intero (voller Preis) oder ridotto (ermäßigt; für Jugendliche, Studierende oder Senioren, die Regeln sind je nach Museum anders). Für die großen Museen buchst du online: Die fila (Schlange) am ingresso (Eingang) kann Stunden dauern."
+         },
+         "examples": [
+          {
+           "text": "Scusi, a che ora chiude il museo?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, what time does the museum close?",
+            "de": "Entschuldigung, wann schließt das Museum?"
+           }
+          },
+          {
+           "text": "Due biglietti interi e uno ridotto, per favore.",
+           "reading": "",
+           "translation": {
+            "en": "Two full-price tickets and one reduced, please.",
+            "de": "Zwei Karten zum vollen Preis und eine ermäßigte, bitte."
+           }
+          },
+          {
+           "text": "C'è una riduzione per studenti?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a reduction for students?",
+            "de": "Gibt es eine Ermäßigung für Studierende?"
+           }
+          },
+          {
+           "text": "Bisogna prenotare o si può entrare subito?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have to book, or can you go straight in?",
+            "de": "Muss man reservieren, oder kann man gleich hinein?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: on the first Sunday of every month, entry to the state museums and archaeological sites is gratuito (free), the Domenica al museo. Expect crowds, and some places still ask you to book a slot.\n\nSi + verb is how signs and staff say what one does or may do: Si entra da qui (the way in is here), Non si può entrare (no entry), Si paga all'uscita (you pay on the way out).",
+          "de": "Tipp: Am ersten Sonntag jedes Monats ist der Eintritt in staatliche Museen und archäologische Stätten gratuito (kostenlos), die Domenica al museo. Rechne mit vielen Leuten; manche Orte verlangen trotzdem, dass du einen Zeitslot buchst.\n\nMit si + Verb sagen Schilder und Personal, was man tut oder darf: Si entra da qui (Eingang hier), Non si può entrare (kein Zutritt), Si paga all'uscita (man zahlt am Ausgang)."
+         },
+         "examples": [
+          {
+           "text": "Si entra da qui?",
+           "reading": "",
+           "translation": {
+            "en": "Is this the way in?",
+            "de": "Geht man hier hinein?"
+           }
+          },
+          {
+           "text": "La prima domenica del mese l'ingresso è gratuito.",
+           "reading": "",
+           "translation": {
+            "en": "On the first Sunday of the month entry is free.",
+            "de": "Am ersten Sonntag im Monat ist der Eintritt frei."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "On which day are many state museums closed?",
+          "de": "An welchem Tag sind viele staatliche Museen geschlossen?"
+         },
+         "answer": {
+          "en": "Monday",
+          "de": "Montag"
+         },
+         "wrong": [
+          {
+           "en": "Sunday",
+           "de": "Sonntag"
+          },
+          {
+           "en": "Saturday",
+           "de": "Samstag"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A biglietto ridotto is…",
+          "de": "Ein biglietto ridotto ist…"
+         },
+         "answer": {
+          "en": "A reduced-price ticket",
+          "de": "Eine ermäßigte Karte"
+         },
+         "wrong": [
+          {
+           "en": "A ticket for a shorter visit",
+           "de": "Eine Karte für einen kürzeren Besuch"
+          },
+          {
+           "en": "A ticket you can't refund",
+           "de": "Eine Karte ohne Erstattung"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Non si può entrare means…",
+          "de": "Non si può entrare heißt…"
+         },
+         "answer": {
+          "en": "No entry",
+          "de": "Kein Zutritt"
+         },
+         "wrong": [
+          {
+           "en": "Entry is free",
+           "de": "Eintritt frei"
+          },
+          {
+           "en": "Enter here",
+           "de": "Eingang hier"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "visit",
+       "title": {
+        "en": "Churches, photos, tours",
+        "de": "Kirchen, Fotos, Führungen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Churches are places of worship first. Cover your shoulders and knees, speak quietly, and don't walk around during Mass. Large churches such as the duomo (cathedral) often have staff at the door who turn away bare shoulders; a scarf solves it.\n\nPhotos: Si possono fare foto? (May one take photos?) Often yes, but senza flash (without flash). To ask someone to take your picture: Scusi, ci può fare una foto?",
+          "de": "Kirchen sind zuerst Gotteshäuser. Bedecke Schultern und Knie, sprich leise und lauf während der Messe nicht herum. Große Kirchen wie der duomo (Dom) haben oft Personal an der Tür, das nackte Schultern abweist; ein Tuch löst das Problem.\n\nFotos: Si possono fare foto? (Darf man fotografieren?) Oft ja, aber senza flash (ohne Blitz). Bittest du jemanden, ein Foto von euch zu machen: Scusi, ci può fare una foto?"
+         },
+         "examples": [
+          {
+           "text": "Si possono fare foto qui dentro?",
+           "reading": "",
+           "translation": {
+            "en": "Can you take photos in here?",
+            "de": "Darf man hier drinnen fotografieren?"
+           }
+          },
+          {
+           "text": "Scusi, ci può fare una foto?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, could you take a photo of us?",
+            "de": "Entschuldigung, können Sie ein Foto von uns machen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Tours: a visita guidata (guided tour) with a guida (guide), or an audioguida (audio guide) in your language. Ask: C'è una visita guidata in inglese? A che ora comincia? A mostra is a temporary exhibition, often with its own ticket.",
+          "de": "Führungen: eine visita guidata (Führung) mit einer guida (Führer, Führerin) oder eine audioguida (Audioguide) in deiner Sprache. Frag: C'è una visita guidata in tedesco? A che ora comincia? Eine mostra ist eine Sonderausstellung, oft mit eigener Eintrittskarte."
+         },
+         "examples": [
+          {
+           "text": "C'è un'audioguida in tedesco?",
+           "reading": "",
+           "translation": {
+            "en": "Is there an audio guide in German?",
+            "de": "Gibt es einen Audioguide auf Deutsch?"
+           }
+          },
+          {
+           "text": "La visita guidata comincia alle undici.",
+           "reading": "",
+           "translation": {
+            "en": "The guided tour starts at eleven.",
+            "de": "Die Führung beginnt um elf."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask if photos are allowed?",
+          "de": "Wie fragst du, ob man fotografieren darf?"
+         },
+         "answer": {
+          "en": "Si possono fare foto?",
+          "de": "Si possono fare foto?"
+         },
+         "wrong": [
+          {
+           "en": "Si posso fare foto?",
+           "de": "Si posso fare foto?"
+          },
+          {
+           "en": "Ci possono fare foto?",
+           "de": "Ci possono fare foto?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you need to enter many churches?",
+          "de": "Was brauchst du, um viele Kirchen zu betreten?"
+         },
+         "answer": {
+          "en": "Covered shoulders and knees",
+          "de": "Bedeckte Schultern und Knie"
+         },
+         "wrong": [
+          {
+           "en": "A ticket from the tabaccheria",
+           "de": "Eine Karte aus der tabaccheria"
+          },
+          {
+           "en": "A guided tour",
+           "de": "Eine Führung"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "A",
+        "che",
+        "ora",
+        "chiude",
+        "il",
+        "museo?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time does the museum close?",
+        "de": "Wann schließt das Museum?"
+       }
+      },
+      {
+       "tiles": [
+        "Due",
+        "biglietti",
+        "interi,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Two full-price tickets, please.",
+        "de": "Zwei Karten zum vollen Preis, bitte."
+       }
+      },
+      {
+       "tiles": [
+        "Si",
+        "possono",
+        "fare",
+        "foto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can you take photos?",
+        "de": "Darf man fotografieren?"
+       }
+      },
+      {
+       "tiles": [
+        "Scusi,",
+        "ci",
+        "può",
+        "fare",
+        "una",
+        "foto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, could you take a photo of us?",
+        "de": "Entschuldigung, können Sie ein Foto von uns machen?"
+       }
+      },
+      {
+       "tiles": [
+        "C'è",
+        "una",
+        "riduzione",
+        "per",
+        "studenti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a reduction for students?",
+        "de": "Gibt es eine Ermäßigung für Studierende?"
+       }
+      },
+      {
+       "tiles": [
+        "L'ingresso",
+        "è",
+        "gratuito."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Entry is free.",
+        "de": "Der Eintritt ist frei."
+       }
+      }
+     ],
+     "words": [
+      "museo",
+      "mostra",
+      {
+       "word": "ingresso",
+       "meaning": {
+        "en": "entrance; admission (ticket)",
+        "de": "Eingang; Eintritt"
+       }
+      },
+      {
+       "word": "aperto",
+       "key": "aperto|adjective"
+      },
+      {
+       "word": "chiuso",
+       "key": "chiuso|adjective"
+      },
+      {
+       "word": "guida",
+       "key": "guida|noun"
+      },
+      "audioguida",
+      "foto",
+      {
+       "word": "ridotto",
+       "key": "ridotto|adjective"
+      },
+      {
+       "word": "intero",
+       "key": "intero|adjective",
+       "meaning": {
+        "en": "full-price (ticket); whole",
+        "de": "zum vollen Preis (Karte); ganz"
+       }
+      },
+      "gratuito",
+      {
+       "word": "fila",
+       "meaning": {
+        "en": "queue, line",
+        "de": "Schlange, Reihe"
+       }
+      },
+      {
+       "word": "duomo",
+       "key": "duomo|noun",
+       "meaning": {
+        "en": "cathedral, main church of a town",
+        "de": "Dom, Hauptkirche einer Stadt"
+       }
+      },
+      {
+       "word": "riduzione",
+       "meaning": {
+        "en": "reduction (in price)",
+        "de": "Ermäßigung"
+       }
+      },
+      "prenotare",
+      "chiudere",
+      "aprire",
+      {
+       "word": "guardaroba",
+       "meaning": {
+        "en": "cloakroom; wardrobe",
+        "de": "Garderobe; Kleiderschrank"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk with locals",
+      "de": "Plaudern mit Einheimischen"
+     },
+     "grammar": [
+      "it-grammar:a1-piacere"
+     ],
+     "text": {
+      "title": "Sul treno",
+      "body": "Signora: Scusi, è libero questo posto?\nFelix: Sì, prego.\nSignora: Grazie. Che caldo oggi, eh?\nFelix: Sì, fa molto caldo. Da noi adesso piove sempre.\nSignora: Di dov'è, se posso chiedere?\nFelix: Sono austriaco, di Graz.\nSignora: Ah, l'Austria! Parla molto bene l'italiano.\nFelix: Grazie del complimento, ma sto ancora imparando. Studio l'italiano da un anno.\nSignora: È in vacanza?\nFelix: Sì, due settimane. Sono stato a Bologna, adesso vado a Lecce.\nSignora: E Le piace l'Italia?\nFelix: Moltissimo! Mi piace la gente, mi piacciono le piazze e, naturalmente, la cucina.\nSignora: Io sono di Lecce. A Lecce deve mangiare il pasticciotto, a colazione, con un caffè.\nFelix: Il pasticciotto? Me lo segno! Grazie del consiglio, è molto gentile!\nSignora: Di niente. Buon viaggio e buone vacanze!",
+      "translation": {
+       "en": "Lady: Excuse me, is this seat free?\nFelix: Yes, go ahead.\nLady: Thank you. Isn't it hot today?\nFelix: Yes, it's very hot. At home it's raining all the time just now.\nLady: Where are you from, if I may ask?\nFelix: I'm Austrian, from Graz.\nLady: Ah, Austria! You speak Italian very well.\nFelix: Thanks for the compliment, but I'm still learning. I've been studying Italian for a year.\nLady: Are you on holiday?\nFelix: Yes, for two weeks. I've been to Bologna, now I'm going to Lecce.\nLady: And do you like Italy?\nFelix: Very much! I like the people, I like the squares and, of course, the food.\nLady: I'm from Lecce. In Lecce you must eat a pasticciotto, for breakfast, with a coffee.\nFelix: A pasticciotto? I'll make a note of it! Thanks for the tip, that's very kind!\nLady: Not at all. Have a good journey and a lovely holiday!",
+       "de": "Dame: Entschuldigung, ist dieser Platz frei?\nFelix: Ja, bitte.\nDame: Danke. So heiß heute, nicht?\nFelix: Ja, sehr heiß. Bei uns regnet es gerade ständig.\nDame: Woher kommen Sie, wenn ich fragen darf?\nFelix: Ich bin Österreicher, aus Graz.\nDame: Ah, Österreich! Sie sprechen sehr gut Italienisch.\nFelix: Danke für das Kompliment, aber ich lerne noch. Ich lerne seit einem Jahr Italienisch.\nDame: Sind Sie im Urlaub?\nFelix: Ja, zwei Wochen. Ich war in Bologna, jetzt fahre ich nach Lecce.\nDame: Und gefällt Ihnen Italien?\nFelix: Sehr! Mir gefallen die Leute, die Plätze und natürlich das Essen.\nDame: Ich bin aus Lecce. In Lecce müssen Sie einen Pasticciotto essen, zum Frühstück, mit einem Kaffee.\nFelix: Einen Pasticciotto? Das merke ich mir! Danke für den Tipp, sehr nett!\nDame: Gern geschehen. Gute Reise und einen schönen Urlaub!"
+      }
+     },
+     "notes": [
+      {
+       "id": "where",
+       "title": {
+        "en": "Where are you from?",
+        "de": "Woher kommst du?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Strangers and older people get Lei: Di dov'è? (Where are you from?) Among young people and friends tu is normal: Di dove sei? Answer with Sono di… + city or Sono + nationality: Sono di Amburgo, Sono tedesco (or tedesca, for a woman). From Austria: austriaco/austriaca; from Switzerland: svizzero/svizzera; from the UK: inglese (Italians often say it for anyone British), scozzese, gallese; from Ireland: irlandese; from the US: americano/americana.\n\nWhen you meet: Piacere! (Nice to meet you.) Ciao (hi, bye) is for people you say tu to; to others Buongiorno and Arrivederci.",
+          "de": "Fremde und ältere Menschen siezt du mit Lei: Di dov'è? (Woher kommen Sie?) Unter jungen Leuten und Freunden ist tu normal: Di dove sei? Antworte mit Sono di… + Stadt oder Sono + Nationalität: Sono di Amburgo, Sono tedesco (als Frau tedesca). Aus Österreich: austriaco/austriaca; aus der Schweiz: svizzero/svizzera; aus Großbritannien: inglese (so nennt man oft alle Briten), scozzese, gallese; aus Irland: irlandese; aus den USA: americano/americana.\n\nBeim Kennenlernen: Piacere! (Freut mich.) Ciao (hallo, tschüss) ist für Leute, die du duzt; zu allen anderen Buongiorno und Arrivederci."
+         },
+         "examples": [
+          {
+           "text": "Di dov'è? — Sono tedesca, di Colonia.",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from? — I'm German, from Cologne.",
+            "de": "Woher kommen Sie? — Ich bin Deutsche, aus Köln."
+           }
+          },
+          {
+           "text": "Piacere, sono Marco. E tu come ti chiami?",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you, I'm Marco. And what's your name?",
+            "de": "Freut mich, ich bin Marco. Und wie heißt du?"
+           }
+          },
+          {
+           "text": "È la prima volta in Italia?",
+           "reading": "",
+           "translation": {
+            "en": "Is this your first time in Italy?",
+            "de": "Sind Sie zum ersten Mal in Italien?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "People like to ask what you do and if you like their città (town): Che lavoro fa? (What do you do for a living?) Le piace Napoli? Answer with mi piace (one thing) or mi piacciono (more than one): Mi piace molto la città, Mi piacciono i mercati.\n\nA compliment on your Italian, Parla molto bene l'italiano!, is kind; the modest answer is Grazie, ma sto ancora imparando (thanks, but I'm still learning).",
+          "de": "Gern fragt man, was du machst und ob dir die città (Stadt) gefällt: Che lavoro fa? (Was machen Sie beruflich?) Le piace Napoli? Antworte mit mi piace (eine Sache) oder mi piacciono (mehrere): Mi piace molto la città, Mi piacciono i mercati.\n\nEin Kompliment für dein Italienisch, Parla molto bene l'italiano!, ist nett gemeint; die bescheidene Antwort ist Grazie, ma sto ancora imparando (danke, aber ich lerne noch)."
+         },
+         "examples": [
+          {
+           "text": "Le piace Napoli? — Sì, mi piace moltissimo!",
+           "reading": "",
+           "translation": {
+            "en": "Do you like Naples? — Yes, I love it!",
+            "de": "Gefällt Ihnen Neapel? — Ja, sehr!"
+           }
+          },
+          {
+           "text": "Mi piacciono molto i vostri mercati.",
+           "reading": "",
+           "translation": {
+            "en": "I really like your markets.",
+            "de": "Die Märkte hier gefallen mir sehr."
+           }
+          },
+          {
+           "text": "Grazie, ma sto ancora imparando.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you, but I'm still learning.",
+            "de": "Danke, aber ich lerne noch."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You ask an older lady where she is from:",
+          "de": "Du fragst eine ältere Dame, woher sie kommt:"
+         },
+         "answer": {
+          "en": "Di dov'è?",
+          "de": "Di dov'è?"
+         },
+         "wrong": [
+          {
+           "en": "Di dove sei?",
+           "de": "Di dove sei?"
+          },
+          {
+           "en": "Dove sei di?",
+           "de": "Dove sei di?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "I like the markets:",
+          "de": "Mir gefallen die Märkte:"
+         },
+         "answer": {
+          "en": "Mi piacciono i mercati.",
+          "de": "Mi piacciono i mercati."
+         },
+         "wrong": [
+          {
+           "en": "Mi piace i mercati.",
+           "de": "Mi piace i mercati."
+          },
+          {
+           "en": "Io piaccio i mercati.",
+           "de": "Io piaccio i mercati."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who do you say Ciao to?",
+          "de": "Zu wem sagst du Ciao?"
+         },
+         "answer": {
+          "en": "People you say tu to",
+          "de": "Zu Leuten, die du duzt"
+         },
+         "wrong": [
+          {
+           "en": "Everyone, at any time",
+           "de": "Zu allen, jederzeit"
+          },
+          {
+           "en": "Only to staff in shops",
+           "de": "Nur zum Personal im Geschäft"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weather",
+       "title": {
+        "en": "The weather and what you like",
+        "de": "Das Wetter und was dir gefällt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The weather is a safe topic. Italian uses fa for it: Fa caldo (it's hot), Fa freddo (it's cold), Fa bel tempo (the weather is nice). Also: C'è il sole (it's sunny), and the verb piovere: Piove (it's raining). Che tempo fa? asks what the weather is like.\n\nIn summer the south is very hot from noon; people stay inside in the early afternoon and go out again in the evening, for the passeggiata (a stroll) through the centre.",
+          "de": "Das Wetter ist ein sicheres Thema. Italienisch nimmt dafür fa: Fa caldo (es ist heiß), Fa freddo (es ist kalt), Fa bel tempo (das Wetter ist schön). Außerdem: C'è il sole (die Sonne scheint) und das Verb piovere: Piove (es regnet). Che tempo fa? fragt, wie das Wetter ist.\n\nIm Sommer ist es im Süden ab Mittag sehr heiß; man bleibt am frühen Nachmittag drinnen und geht abends wieder hinaus, zur passeggiata (Spaziergang) durchs Zentrum."
+         },
+         "examples": [
+          {
+           "text": "Oggi fa molto caldo!",
+           "reading": "",
+           "translation": {
+            "en": "It's very hot today!",
+            "de": "Heute ist es sehr heiß!"
+           }
+          },
+          {
+           "text": "Che tempo fa domani? — Dicono che pioverà.",
+           "reading": "",
+           "translation": {
+            "en": "What's the weather like tomorrow? — They say it'll rain.",
+            "de": "Wie wird das Wetter morgen? — Es soll regnen."
+           }
+          },
+          {
+           "text": "C'è il sole, andiamo al mare!",
+           "reading": "",
+           "translation": {
+            "en": "It's sunny, let's go to the seaside!",
+            "de": "Die Sonne scheint, gehen wir ans Meer!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Talk about food and your vacanza (holiday): Mi piace molto la cucina italiana. Sono qui in vacanza con la mia famiglia. Asking back keeps it going: E Lei? E tu? People are gentili (kind) with visitors who try a few words of Italian; someone you find pleasant and likeable is simpatico.",
+          "de": "Sprich über Essen und deine vacanza (Urlaub): Mi piace molto la cucina italiana. Sono qui in vacanza con la mia famiglia. Mit einer Gegenfrage geht das Gespräch weiter: E Lei? E tu? Zu Besuchern, die ein paar Worte Italienisch versuchen, sind die Leute gern gentili (freundlich); jemand, den du sympathisch findest, ist simpatico."
+         },
+         "examples": [
+          {
+           "text": "Mi piace molto la cucina italiana. E a Lei piace la cucina tedesca?",
+           "reading": "",
+           "translation": {
+            "en": "I really like Italian food. And do you like German food?",
+            "de": "Die italienische Küche schmeckt mir sehr. Und mögen Sie die deutsche Küche?"
+           }
+          },
+          {
+           "text": "Che bello! Il tuo paese mi piace tantissimo.",
+           "reading": "",
+           "translation": {
+            "en": "How lovely! I like your country so much.",
+            "de": "Wie schön! Dein Land gefällt mir sehr."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "It's cold:",
+          "de": "Es ist kalt:"
+         },
+         "answer": {
+          "en": "Fa freddo.",
+          "de": "Fa freddo."
+         },
+         "wrong": [
+          {
+           "en": "È freddo il tempo fa.",
+           "de": "È freddo il tempo fa."
+          },
+          {
+           "en": "Ha freddo il sole.",
+           "de": "Ha freddo il sole."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask what the weather is like?",
+          "de": "Wie fragst du, wie das Wetter ist?"
+         },
+         "answer": {
+          "en": "Che tempo fa?",
+          "de": "Che tempo fa?"
+         },
+         "wrong": [
+          {
+           "en": "Come tempo è?",
+           "de": "Come tempo è?"
+          },
+          {
+           "en": "Che tempo c'è il sole?",
+           "de": "Che tempo c'è il sole?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Di",
+        "dov'è?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where are you from?",
+        "de": "Woher kommen Sie?"
+       }
+      },
+      {
+       "tiles": [
+        "Sono",
+        "tedesco,",
+        "di",
+        "Amburgo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm German, from Hamburg.",
+        "de": "Ich bin Deutscher, aus Hamburg."
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "piace",
+        "molto",
+        "la",
+        "città."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I really like the town.",
+        "de": "Die Stadt gefällt mir sehr."
+       }
+      },
+      {
+       "tiles": [
+        "Oggi",
+        "fa",
+        "molto",
+        "caldo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's very hot today.",
+        "de": "Heute ist es sehr heiß."
+       }
+      },
+      {
+       "tiles": [
+        "Sono",
+        "qui",
+        "in",
+        "vacanza",
+        "con",
+        "la",
+        "mia",
+        "famiglia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm here on holiday with my family.",
+        "de": "Ich bin mit meiner Familie im Urlaub hier."
+       }
+      },
+      {
+       "tiles": [
+        "Grazie,",
+        "ma",
+        "sto",
+        "ancora",
+        "imparando."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Thanks, but I'm still learning.",
+        "de": "Danke, aber ich lerne noch."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "tempo",
+       "key": "tempo|noun",
+       "meaning": {
+        "en": "weather; time",
+        "de": "Wetter; Zeit"
+       }
+      },
+      {
+       "word": "caldo",
+       "key": "caldo|adjective"
+      },
+      {
+       "word": "freddo",
+       "key": "freddo|adjective"
+      },
+      "sole",
+      "piovere",
+      {
+       "word": "bello",
+       "key": "bello|adjective"
+      },
+      {
+       "word": "piacere",
+       "key": "piacere|verb"
+      },
+      "città",
+      {
+       "word": "paese",
+       "meaning": {
+        "en": "country; village, small town",
+        "de": "Land; Dorf, Ort"
+       }
+      },
+      "lavoro",
+      "vacanza",
+      {
+       "word": "simpatico",
+       "key": "simpatico|adjective",
+       "meaning": {
+        "en": "nice, likeable, friendly",
+        "de": "sympathisch, nett"
+       }
+      },
+      "imparare",
+      "tedesco",
+      {
+       "word": "inglese",
+       "key": "inglese|adjective"
+      },
+      "complimento",
+      {
+       "word": "cucina",
+       "meaning": {
+        "en": "cooking, cuisine; kitchen",
+        "de": "Küche (Essen; Raum)"
+       }
+      },
+      "famiglia",
+      "gentile"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong",
+    "de": "Wenn etwas schiefgeht"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor",
+      "de": "Apotheke und Arzt"
+     },
+     "grammar": [
+      "it-grammar:a2-indirect-object-pronouns"
+     ],
+     "text": {
+      "title": "In farmacia",
+      "body": "Farmacista: Buongiorno, mi dica.\nEva: Buongiorno. Mia figlia non sta bene. Ha la tosse e le fa male la gola.\nFarmacista: Ha anche la febbre?\nEva: Sì, un po'. Trentotto, stamattina.\nFarmacista: Quanti anni ha?\nEva: Otto anni. È allergica alla penicillina.\nFarmacista: Va bene. Le do uno sciroppo per la tosse e queste compresse per la febbre: mezza compressa ogni otto ore, non di più.\nEva: E se domani sta ancora male?\nFarmacista: Allora deve vederla un medico. Siete in vacanza? D'estate c'è la guardia medica turistica, qui vicino al porto.\nEva: Ci vuole un appuntamento?\nFarmacista: No, si va e si aspetta. Portate la tessera europea.\nEva: E io ho il raffreddore. Ha qualcosa senza ricetta?\nFarmacista: Sì, questo spray per il naso. Sono quindici euro in tutto.\nEva: Grazie, è stata molto gentile.\nFarmacista: Si figuri. Auguri alla bambina!",
+      "translation": {
+       "en": "Pharmacist: Good morning, how can I help?\nEva: Good morning. My daughter isn't well. She has a cough and her throat hurts.\nPharmacist: Does she have a temperature too?\nEva: Yes, a little. Thirty-eight this morning.\nPharmacist: How old is she?\nEva: Eight. She's allergic to penicillin.\nPharmacist: All right. I'll give you a cough syrup and these tablets for the fever: half a tablet every eight hours, no more.\nEva: And if she's still ill tomorrow?\nPharmacist: Then a doctor must see her. Are you on holiday? In summer there's a tourist doctor's service, near the harbour.\nEva: Do you need an appointment?\nPharmacist: No, you go and wait. Bring the European card.\nEva: And I have a cold. Do you have anything without a prescription?\nPharmacist: Yes, this nasal spray. That's fifteen euros altogether.\nEva: Thank you, you've been very kind.\nPharmacist: Not at all. I hope your little girl gets better soon!",
+       "de": "Apothekerin: Guten Tag, was darf es sein?\nEva: Guten Tag. Meiner Tochter geht es nicht gut. Sie hustet, und der Hals tut ihr weh.\nApothekerin: Hat sie auch Fieber?\nEva: Ja, etwas. Achtunddreißig heute Morgen.\nApothekerin: Wie alt ist sie?\nEva: Acht. Sie ist gegen Penicillin allergisch.\nApothekerin: In Ordnung. Ich gebe Ihnen einen Hustensaft und diese Tabletten gegen das Fieber: alle acht Stunden eine halbe Tablette, nicht mehr.\nEva: Und wenn es ihr morgen noch schlecht geht?\nApothekerin: Dann muss ein Arzt sie ansehen. Sind Sie im Urlaub? Im Sommer gibt es den Bereitschaftsdienst für Touristen, hier in der Nähe des Hafens.\nEva: Braucht man einen Termin?\nApothekerin: Nein, man geht hin und wartet. Bringen Sie die europäische Karte mit.\nEva: Und ich bin erkältet. Haben Sie etwas ohne Rezept?\nApothekerin: Ja, dieses Nasenspray. Das macht zusammen fünfzehn Euro.\nEva: Danke, Sie waren sehr freundlich.\nApothekerin: Gern geschehen. Gute Besserung für die Kleine!"
+      }
+     },
+     "notes": [
+      {
+       "id": "pharmacy",
+       "title": {
+        "en": "At the pharmacy",
+        "de": "In der Apotheke"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For small problems go to the farmacia, the shop with the green cross. Pharmacists give good advice, and many medicines are sold only there. At night and on Sundays one farmacia di turno (pharmacy on duty) stays open; the list is on the door of every pharmacy.\n\nSay what hurts with mi fa male (it hurts me) or ho mal di… : Mi fa male la gola, Ho mal di testa, Ho mal di stomaco. Other symptoms with ho: Ho la febbre (I have a temperature), Ho la tosse, Ho il raffreddore (I have a cold).",
+          "de": "Bei kleinen Beschwerden gehst du in die farmacia, den Laden mit dem grünen Kreuz. Die Apotheker beraten gut, und viele Medikamente gibt es nur dort. Nachts und sonntags hat eine farmacia di turno (Notdienstapotheke) geöffnet; die Liste hängt an der Tür jeder Apotheke.\n\nWas wehtut, sagst du mit mi fa male (es tut mir weh) oder ho mal di…: Mi fa male la gola, Ho mal di testa, Ho mal di stomaco. Andere Beschwerden mit ho: Ho la febbre (ich habe Fieber), Ho la tosse (Husten), Ho il raffreddore (eine Erkältung)."
+         },
+         "examples": [
+          {
+           "text": "Buongiorno, ho mal di testa e un po' di febbre.",
+           "reading": "",
+           "translation": {
+            "en": "Good morning, I have a headache and a bit of a temperature.",
+            "de": "Guten Tag, ich habe Kopfschmerzen und etwas Fieber."
+           }
+          },
+          {
+           "text": "Ho mal di gola e la tosse.",
+           "reading": "",
+           "translation": {
+            "en": "I have a sore throat and a cough.",
+            "de": "Ich habe Halsschmerzen und Husten."
+           }
+          },
+          {
+           "text": "Mi fa male la gola da due giorni.",
+           "reading": "",
+           "translation": {
+            "en": "My throat has been hurting for two days.",
+            "de": "Mein Hals tut mir seit zwei Tagen weh."
+           }
+          },
+          {
+           "text": "Ha qualcosa per la tosse?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have anything for a cough?",
+            "de": "Haben Sie etwas gegen Husten?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The pharmacist explains how to take it: una compressa tre volte al giorno (one tablet three times a day), dopo i pasti (after meals). Antibiotics and many other medicines need a ricetta (prescription) from a doctor. On packets and in the pharmacy you also hear farmaco for a medicine.\n\nLe / gli: the pharmacist asks Che cosa Le fa male? (What hurts, sir/madam?), with Le, the polite to you. Gli is to him: Gli fa male il braccio.",
+          "de": "Die Apothekerin erklärt die Einnahme: una compressa tre volte al giorno (eine Tablette dreimal täglich), dopo i pasti (nach dem Essen). Antibiotika und viele andere Medikamente brauchen eine ricetta (Rezept) vom Arzt. Auf Packungen und in der Apotheke hörst du für Medikament auch farmaco.\n\nLe / gli: Die Apothekerin fragt Che cosa Le fa male? (Was tut Ihnen weh?), mit Le, dem höflichen Ihnen. Gli heißt ihm: Gli fa male il braccio (Ihm tut der Arm weh)."
+         },
+         "examples": [
+          {
+           "text": "Prenda una compressa tre volte al giorno, dopo i pasti.",
+           "reading": "",
+           "translation": {
+            "en": "Take one tablet three times a day, after meals.",
+            "de": "Nehmen Sie dreimal täglich eine Tablette, nach dem Essen."
+           }
+          },
+          {
+           "text": "Per questa medicina ci vuole la ricetta.",
+           "reading": "",
+           "translation": {
+            "en": "You need a prescription for this medicine.",
+            "de": "Für dieses Medikament braucht man ein Rezept."
+           }
+          },
+          {
+           "text": "Sono allergico alla penicillina.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to penicillin.",
+            "de": "Ich bin gegen Penicillin allergisch."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Your throat hurts:",
+          "de": "Dir tut der Hals weh:"
+         },
+         "answer": {
+          "en": "Mi fa male la gola.",
+          "de": "Mi fa male la gola."
+         },
+         "wrong": [
+          {
+           "en": "Ho male la gola.",
+           "de": "Ho male la gola."
+          },
+          {
+           "en": "Mi fanno male la gola.",
+           "de": "Mi fanno male la gola."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "It's Sunday night. Where do you get medicine?",
+          "de": "Es ist Sonntagnacht. Wo bekommst du ein Medikament?"
+         },
+         "answer": {
+          "en": "At the farmacia di turno",
+          "de": "In der farmacia di turno"
+         },
+         "wrong": [
+          {
+           "en": "At the tabaccheria",
+           "de": "In der tabaccheria"
+          },
+          {
+           "en": "At any bar",
+           "de": "In jeder Bar"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Che cosa Le fa male? Who is Le here?",
+          "de": "Che cosa Le fa male? Wer ist hier Le?"
+         },
+         "answer": {
+          "en": "You (polite)",
+          "de": "Sie (höflich)"
+         },
+         "wrong": [
+          {
+           "en": "The pharmacist",
+           "de": "Die Apothekerin"
+          },
+          {
+           "en": "The doctor",
+           "de": "Der Arzt"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "The doctor and the emergency room",
+        "de": "Arzt und Notaufnahme"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For a medico (doctor) on holiday, ask at the hotel or the farmacia. At night and at weekends the guardia medica (out-of-hours doctor; in many regions you reach it on 116117, free) helps with problems that cannot wait, and in summer many resorts run a guardia medica turistica for visitors.\n\nEU travellers bring their European Health Insurance Card (in Italian TEAM, the back of many German health cards): with it, public care costs what it costs Italians. UK travellers use the GHIC, which works the same way; Swiss and Norwegian travellers have the European card too. From elsewhere (the US, for example) you need travel insurance. A travel assicurazione (insurance) also covers private doctors and the trip home.",
+          "de": "Einen medico (Arzt) im Urlaub findest du über das Hotel oder die farmacia. Nachts und am Wochenende hilft die guardia medica (ärztlicher Bereitschaftsdienst; in vielen Regionen kostenlos unter 116117) bei Beschwerden, die nicht warten können, und im Sommer gibt es in vielen Urlaubsorten eine guardia medica turistica für Gäste.\n\nReisende aus der EU haben ihre Europäische Krankenversicherungskarte dabei (auf Italienisch TEAM, die Rückseite vieler deutscher Krankenkassenkarten): Damit kostet die öffentliche Versorgung so viel wie für Italiener; Reisende aus der Schweiz haben sie auch, aus Großbritannien die GHIC. Eine Reiseversicherung (assicurazione di viaggio) zahlt auch Privatärzte und den Rücktransport."
+         },
+         "examples": [
+          {
+           "text": "Mi può chiamare un medico, per favore?",
+           "reading": "",
+           "translation": {
+            "en": "Could you call a doctor for me, please?",
+            "de": "Können Sie mir bitte einen Arzt rufen?"
+           }
+          },
+          {
+           "text": "Ho la tessera europea. Ho anche un'assicurazione di viaggio.",
+           "reading": "",
+           "translation": {
+            "en": "I have the European card. I also have travel insurance.",
+            "de": "Ich habe die europäische Karte. Ich habe auch eine Reiseversicherung."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a real emergency call 112 (or 118 for an ambulance) or go to the pronto soccorso (emergency room) of a hospital. There a nurse gives you a code by urgency (a colour or a number from 1 to 5, depending on the region); with a minor problem you may wait a long time, and a non-urgent visit can cost a fee.\n\nWords the doctor uses: Dove sente dolore? (Where do you feel pain?), Da quando? (Since when?), Prende medicine? (Do you take any medicine?)",
+          "de": "Im echten Notfall ruf 112 an (oder 118 für den Rettungswagen) oder geh in den pronto soccorso (Notaufnahme) eines Krankenhauses. Dort bekommst du von einer Pflegekraft einen Code (eine Farbe oder eine Zahl von 1 bis 5, je nach Region) nach Dringlichkeit; mit einer Kleinigkeit wartest du lange, und ein nicht dringender Besuch kann eine Gebühr kosten.\n\nFragen des Arztes: Dove sente dolore? (Wo haben Sie Schmerzen?), Da quando? (Seit wann?), Prende medicine? (Nehmen Sie Medikamente?)"
+         },
+         "examples": [
+          {
+           "text": "Dove sente dolore? — Qui, allo stomaco.",
+           "reading": "",
+           "translation": {
+            "en": "Where do you feel pain? — Here, in my stomach.",
+            "de": "Wo haben Sie Schmerzen? — Hier, am Magen."
+           }
+          },
+          {
+           "text": "Dov'è il pronto soccorso più vicino?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the nearest emergency room?",
+            "de": "Wo ist die nächste Notaufnahme?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the pronto soccorso?",
+          "de": "Was ist der pronto soccorso?"
+         },
+         "answer": {
+          "en": "The emergency room",
+          "de": "Die Notaufnahme"
+         },
+         "wrong": [
+          {
+           "en": "A pharmacy on duty",
+           "de": "Eine Notdienstapotheke"
+          },
+          {
+           "en": "A first-aid kit",
+           "de": "Ein Verbandskasten"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A ricetta at the pharmacy is…",
+          "de": "Eine ricetta in der Apotheke ist…"
+         },
+         "answer": {
+          "en": "A prescription",
+          "de": "Ein Rezept vom Arzt"
+         },
+         "wrong": [
+          {
+           "en": "A cooking recipe",
+           "de": "Ein Kochrezept"
+          },
+          {
+           "en": "A receipt",
+           "de": "Ein Kassenbon"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ho",
+        "mal",
+        "di",
+        "testa."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a headache.",
+        "de": "Ich habe Kopfschmerzen."
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "fa",
+        "male",
+        "la",
+        "gola."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My throat hurts.",
+        "de": "Mir tut der Hals weh."
+       }
+      },
+      {
+       "tiles": [
+        "Ha",
+        "qualcosa",
+        "per",
+        "la",
+        "tosse?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have anything for a cough?",
+        "de": "Haben Sie etwas gegen Husten?"
+       }
+      },
+      {
+       "tiles": [
+        "Ho",
+        "la",
+        "febbre",
+        "da",
+        "ieri."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've had a temperature since yesterday.",
+        "de": "Ich habe seit gestern Fieber."
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "può",
+        "chiamare",
+        "un",
+        "medico?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you call a doctor for me?",
+        "de": "Können Sie mir einen Arzt rufen?"
+       }
+      },
+      {
+       "tiles": [
+        "Ci",
+        "vuole",
+        "la",
+        "ricetta?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you need a prescription?",
+        "de": "Braucht man ein Rezept?"
+       }
+      }
+     ],
+     "words": [
+      "farmacia",
+      {
+       "word": "medico",
+       "key": "medico|noun"
+      },
+      "febbre",
+      "mal di testa",
+      "mal di gola",
+      "tosse",
+      "raffreddore",
+      {
+       "word": "ricetta",
+       "meaning": {
+        "en": "prescription; recipe",
+        "de": "Rezept (Arzt; Kochen)"
+       }
+      },
+      "medicina",
+      {
+       "word": "compressa",
+       "meaning": {
+        "en": "tablet, pill",
+        "de": "Tablette"
+       }
+      },
+      "pronto soccorso",
+      {
+       "word": "assicurazione",
+       "meaning": {
+        "en": "insurance",
+        "de": "Versicherung"
+       }
+      },
+      "dolore",
+      "stomaco",
+      "gola",
+      "testa",
+      "farmaco"
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies",
+      "de": "Verlorenes und Notfälle"
+     },
+     "grammar": [
+      "it-grammar:a1-passato-prossimo-avere"
+     ],
+     "text": {
+      "title": "Dai carabinieri",
+      "body": "Carabiniere: Buongiorno. Mi dica.\nMia: Buongiorno. Vorrei fare una denuncia. Mi hanno rubato il portafoglio.\nCarabiniere: Mi dispiace. Dove è successo?\nMia: Sull'autobus, stamattina. C'era tanta gente. Quando sono scesa, la borsa era aperta.\nCarabiniere: Che cosa c'era nel portafoglio?\nMia: Circa cinquanta euro, due carte di credito e la carta d'identità.\nCarabiniere: Ha già bloccato le carte?\nMia: Sì, ho chiamato subito la banca.\nCarabiniere: Brava. Mi dà il passaporto o un altro documento?\nMia: Il passaporto è in albergo. Ho solo la patente.\nCarabiniere: Va bene la patente. Nome e cognome?\nMia: Mia Hoffmann.\nCarabiniere: Ecco, firmi qui. Questa è la Sua copia della denuncia: la conservi per l'assicurazione. Se qualcuno trova il portafoglio, La chiamiamo.\nMia: Grazie. E per la carta d'identità?\nCarabiniere: Con questa denuncia può andare al consolato tedesco: il più vicino è a Milano.\nMia: Grazie mille per l'aiuto.",
+      "translation": {
+       "en": "Carabiniere: Good morning. How can I help?\nMia: Good morning. I'd like to report a crime. My wallet has been stolen.\nCarabiniere: I'm sorry. Where did it happen?\nMia: On the bus, this morning. It was very crowded. When I got off, my bag was open.\nCarabiniere: What was in the wallet?\nMia: About fifty euros, two credit cards and my ID card.\nCarabiniere: Have you already blocked the cards?\nMia: Yes, I called the bank straight away.\nCarabiniere: Good. Could you give me your passport or another document?\nMia: My passport is at the hotel. I only have my driving licence.\nCarabiniere: The licence is fine. First name and surname?\nMia: Mia Hoffmann.\nCarabiniere: There, sign here. This is your copy of the report: keep it for the insurance. If someone finds the wallet, we'll call you.\nMia: Thank you. And what about the ID card?\nCarabiniere: With this report you can go to the German consulate: the nearest one is in Milan.\nMia: Thank you very much for your help.",
+       "de": "Carabiniere: Guten Tag. Was kann ich für Sie tun?\nMia: Guten Tag. Ich möchte Anzeige erstatten. Mir wurde der Geldbeutel gestohlen.\nCarabiniere: Das tut mir leid. Wo ist es passiert?\nMia: Im Bus, heute Morgen. Es war sehr voll. Als ich ausgestiegen bin, war die Tasche offen.\nCarabiniere: Was war im Geldbeutel?\nMia: Ungefähr fünfzig Euro, zwei Kreditkarten und der Personalausweis.\nCarabiniere: Haben Sie die Karten schon sperren lassen?\nMia: Ja, ich habe sofort die Bank angerufen.\nCarabiniere: Sehr gut. Kann ich bitte Ihren Pass oder ein anderes Ausweisdokument sehen?\nMia: Der Pass ist im Hotel. Ich habe nur den Führerschein.\nCarabiniere: Der Führerschein reicht. Vor- und Nachname?\nMia: Mia Hoffmann.\nCarabiniere: So, unterschreiben Sie hier. Das ist Ihre Kopie der Anzeige: Heben Sie sie für die Versicherung auf. Wenn jemand den Geldbeutel findet, rufen wir Sie an.\nMia: Danke. Und wegen des Personalausweises?\nCarabiniere: Mit dieser Anzeige können Sie zum deutschen Konsulat gehen: Das nächste ist in Mailand.\nMia: Vielen Dank für die Hilfe."
+      }
+     },
+     "notes": [
+      {
+       "id": "emergency",
+       "title": {
+        "en": "The emergency number",
+        "de": "Die Notrufnummer"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In any emergency call 112, the European emergency number, free from every phone. In many regions of Italy it is now the single number that passes you on; the old numbers still work: 113 (police), 115 (fire brigade), 118 (ambulance). The operator may answer in Italian; say Parlo inglese or Parlo tedesco (or ask Parla inglese?) and give the place first: where you are matters most.\n\nShout Aiuto! for help. In Ticino (Switzerland) 112 works too; the Swiss numbers are 117 (police) and 144 (ambulance).",
+          "de": "Im Notfall ruf 112 an, die europäische Notrufnummer, kostenlos von jedem Telefon. In vielen Regionen Italiens ist sie inzwischen die einzige Nummer, die dich weiterverbindet; die alten Nummern gehen noch: 113 (Polizei), 115 (Feuerwehr), 118 (Rettungsdienst). Meldet man sich auf Italienisch, sag Parlo tedesco oder Parlo inglese (oder frag Parla tedesco?) und nenne zuerst den Ort: Wo du bist, ist am wichtigsten.\n\nUm Hilfe rufst du Aiuto! Im Tessin (Schweiz) gilt 112 ebenfalls; die Schweizer Nummern sind 117 (Polizei) und 144 (Rettungsdienst)."
+         },
+         "examples": [
+          {
+           "text": "Aiuto! Chiamate un'ambulanza!",
+           "reading": "",
+           "translation": {
+            "en": "Help! Call an ambulance!",
+            "de": "Hilfe! Ruft einen Krankenwagen!"
+           }
+          },
+          {
+           "text": "È un'emergenza. Sono in via Garibaldi, davanti al numero dieci.",
+           "reading": "",
+           "translation": {
+            "en": "It's an emergency. I'm in Via Garibaldi, outside number ten.",
+            "de": "Es ist ein Notfall. Ich bin in der Via Garibaldi, vor Nummer zehn."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Italy has two police forces you will meet: the Polizia di Stato and the Carabinieri (a carabiniere is one officer). Both help you and both take a denuncia (a police report). For a theft or a lost passport you need this report: for your insurance and to get a new document. On the form it is a denuncia di furto (theft) or di smarrimento (loss). The carabinieri have a caserma (station), the Polizia di Stato a commissariato or, in bigger towns, the questura.",
+          "de": "In Italien triffst du auf zwei Polizeien: die Polizia di Stato und die Carabinieri (ein carabiniere ist ein einzelner Beamter). Beide helfen dir, und bei beiden kannst du eine denuncia (Anzeige) machen. Bei Diebstahl oder einem verlorenen Pass brauchst du diese Anzeige: für die Versicherung und für ein neues Dokument. Auf dem Formular heißt sie denuncia di furto (Diebstahl) oder di smarrimento (Verlust). Die Carabinieri haben eine caserma (Wache), die Polizia di Stato ein commissariato oder, in größeren Städten, die questura."
+         },
+         "examples": [
+          {
+           "text": "Dov'è la caserma dei carabinieri più vicina?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the nearest carabinieri station?",
+            "de": "Wo ist die nächste Carabinieri-Wache?"
+           }
+          },
+          {
+           "text": "Vorrei fare una denuncia.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to report a crime.",
+            "de": "Ich möchte Anzeige erstatten."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number works for every emergency in Italy?",
+          "de": "Welche Nummer gilt in Italien für jeden Notfall?"
+         },
+         "answer": {
+          "en": "112",
+          "de": "112"
+         },
+         "wrong": [
+          {
+           "en": "110",
+           "de": "110"
+          },
+          {
+           "en": "911",
+           "de": "911"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You need a police report for the insurance. You ask to make a…",
+          "de": "Du brauchst eine Anzeige für die Versicherung. Du willst eine … machen."
+         },
+         "answer": {
+          "en": "denuncia",
+          "de": "denuncia"
+         },
+         "wrong": [
+          {
+           "en": "ricetta",
+           "de": "ricetta"
+          },
+          {
+           "en": "prenotazione",
+           "de": "prenotazione"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "lost",
+       "title": {
+        "en": "Lost and stolen",
+        "de": "Verloren und gestohlen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The past with avere: ho perso (I've lost), ho lasciato (I've left), ho dimenticato (I've forgotten). For a theft people say Mi hanno rubato il portafoglio (they stole my wallet: someone has stolen it from me). Some verbs take essere instead: è successo (it happened), sono scesa (I got off, a woman); c'era means there was.\n\nLost property in towns, at airports and at big stations is the ufficio oggetti smarriti. Ask there first: honest finders often hand things in.",
+          "de": "Die Vergangenheit mit avere: ho perso (ich habe verloren), ho lasciato (ich habe liegen lassen), ho dimenticato (ich habe vergessen). Bei Diebstahl sagt man Mi hanno rubato il portafoglio (man hat mir den Geldbeutel gestohlen). Manche Verben nehmen essere: è successo (es ist passiert), sono scesa (ich bin ausgestiegen, als Frau); c'era heißt es gab / da war.\n\nDas Fundbüro in Städten, an Flughäfen und großen Bahnhöfen ist das ufficio oggetti smarriti. Frag dort zuerst: Ehrliche Finder geben oft etwas ab."
+         },
+         "examples": [
+          {
+           "text": "Ho perso il passaporto.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my passport.",
+            "de": "Ich habe meinen Pass verloren."
+           }
+          },
+          {
+           "text": "Ho lasciato la borsa sul treno.",
+           "reading": "",
+           "translation": {
+            "en": "I left my bag on the train.",
+            "de": "Ich habe meine Tasche im Zug liegen lassen."
+           }
+          },
+          {
+           "text": "Mi hanno rubato il portafoglio sull'autobus.",
+           "reading": "",
+           "translation": {
+            "en": "My wallet was stolen on the bus.",
+            "de": "Mir wurde im Bus der Geldbeutel gestohlen."
+           }
+          },
+          {
+           "text": "Scusi, dov'è l'ufficio oggetti smarriti?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the lost property office?",
+            "de": "Entschuldigung, wo ist das Fundbüro?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A lost passport: report it to the police, then go to your ambasciata (embassy) or consolato (consulate) with the denuncia and a photo; they issue an emergency travel document. Block bank cards at once by phone or in the app.\n\nLocal tip: on crowded buses, in the metro and at busy sights a borseggiatore (pickpocket) may be at work. Keep the wallet in a front pocket and the rucksack in front of you.",
+          "de": "Pass verloren: Melde es der Polizei und geh dann mit der denuncia und einem Foto zu deiner ambasciata (Botschaft) oder deinem consolato (Konsulat); dort bekommst du ein Notreisedokument. Sperr Bankkarten sofort per Telefon oder in der App.\n\nTipp: In vollen Bussen, in der Metro und an belebten Sehenswürdigkeiten kann ein borseggiatore (Taschendieb) unterwegs sein. Trag den Geldbeutel vorn und den Rucksack vor dem Bauch."
+         },
+         "examples": [
+          {
+           "text": "Devo andare all'ambasciata tedesca. Dov'è?",
+           "reading": "",
+           "translation": {
+            "en": "I have to go to the German embassy. Where is it?",
+            "de": "Ich muss zur deutschen Botschaft. Wo ist sie?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "I've lost my wallet:",
+          "de": "Ich habe meinen Geldbeutel verloren:"
+         },
+         "answer": {
+          "en": "Ho perso il portafoglio.",
+          "de": "Ho perso il portafoglio."
+         },
+         "wrong": [
+          {
+           "en": "Sono perso il portafoglio.",
+           "de": "Sono perso il portafoglio."
+          },
+          {
+           "en": "Ho perduto la portafoglio.",
+           "de": "Ho perduto la portafoglio."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you get an emergency travel document?",
+          "de": "Wo bekommst du ein Notreisedokument?"
+         },
+         "answer": {
+          "en": "At your embassy or consulate",
+          "de": "Bei deiner Botschaft oder deinem Konsulat"
+         },
+         "wrong": [
+          {
+           "en": "At the ufficio oggetti smarriti",
+           "de": "Im ufficio oggetti smarriti"
+          },
+          {
+           "en": "At the airport desk",
+           "de": "Am Flughafenschalter"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ho",
+        "perso",
+        "il",
+        "passaporto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've lost my passport.",
+        "de": "Ich habe meinen Pass verloren."
+       }
+      },
+      {
+       "tiles": [
+        "Mi",
+        "hanno",
+        "rubato",
+        "il",
+        "portafoglio."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My wallet has been stolen.",
+        "de": "Mir wurde der Geldbeutel gestohlen."
+       }
+      },
+      {
+       "tiles": [
+        "Vorrei",
+        "fare",
+        "una",
+        "denuncia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like to report a crime.",
+        "de": "Ich möchte Anzeige erstatten."
+       }
+      },
+      {
+       "tiles": [
+        "Ho",
+        "lasciato",
+        "la",
+        "borsa",
+        "sul",
+        "treno."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I left my bag on the train.",
+        "de": "Ich habe meine Tasche im Zug liegen lassen."
+       }
+      },
+      {
+       "tiles": [
+        "È",
+        "un'emergenza!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's an emergency!",
+        "de": "Es ist ein Notfall!"
+       }
+      },
+      {
+       "tiles": [
+        "Dov'è",
+        "la",
+        "polizia?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the police station?",
+        "de": "Wo ist die Polizei?"
+       }
+      }
+     ],
+     "words": [
+      "polizia",
+      "carabiniere",
+      {
+       "word": "denuncia",
+       "meaning": {
+        "en": "police report",
+        "de": "Anzeige (bei der Polizei)"
+       }
+      },
+      "perdere",
+      "rubare",
+      "portafoglio",
+      "borseggiatore",
+      "ambasciata",
+      {
+       "word": "consolato",
+       "key": "consolato|noun"
+      },
+      {
+       "word": "aiuto",
+       "key": "aiuto|noun"
+      },
+      "emergenza",
+      "smarrito",
+      "ufficio",
+      "carta di credito",
+      {
+       "word": "patente",
+       "key": "patente|noun",
+       "meaning": {
+        "en": "driving licence",
+        "de": "Führerschein"
+       }
+      },
+      "ambulanza",
+      "lasciare",
+      "dimenticare",
+      "cognome"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet",
+      "de": "Telefon und Internet"
+     },
+     "grammar": [
+      "it-grammar:a1-negation"
+     ],
+     "text": {
+      "title": "Una telefonata all'albergo",
+      "body": "Receptionist: Hotel Bellavista, buonasera.\nLisa: Buonasera, sono Lisa Braun. Ho una prenotazione per stasera.\nReceptionist: Sì, signora Braun, La aspettiamo.\nLisa: Il mio treno è in ritardo e non arrivo prima di mezzanotte. È un problema?\nReceptionist: No, nessun problema. La reception è aperta tutta la notte.\nLisa: Meno male. E un'altra domanda: c'è il wifi in camera?\nReceptionist: Sì, la password è sulla chiave. Ha bisogno di un taxi dalla stazione?\nLisa: Sì, grazie, perché il cellulare è quasi scarico e non ho il caricabatterie.\nReceptionist: Non si preoccupi. Le prenoto un taxi per mezzanotte, davanti all'uscita principale. E qui abbiamo anche un adattatore per la presa, se Le serve.\nLisa: Perfetto. Scusi, La sento male, c'è poco campo in treno. Mi può mandare un messaggio con il numero del taxi?\nReceptionist: Certo, Le mando subito un messaggio.\nLisa: Grazie mille, a stasera.",
+      "translation": {
+       "en": "Receptionist: Hotel Bellavista, good evening.\nLisa: Good evening, this is Lisa Braun. I have a booking for tonight.\nReceptionist: Yes, Ms Braun, we're expecting you.\nLisa: My train is late and I won't arrive before midnight. Is that a problem?\nReceptionist: No, no problem at all. Reception is open all night.\nLisa: Thank goodness. And another question: is there Wi-Fi in the room?\nReceptionist: Yes, the password is on the key. Do you need a taxi from the station?\nLisa: Yes, please, because my mobile is almost out of battery and I don't have a charger.\nReceptionist: Don't worry. I'll book you a taxi for midnight, outside the main exit. And we also have an adapter for the socket here, if you need one.\nLisa: Perfect. Sorry, I can't hear you well, the signal on the train is poor. Could you send me a message with the taxi's number?\nReceptionist: Of course, I'll send you a message right away.\nLisa: Thank you very much, see you tonight.",
+       "de": "Rezeptionist: Hotel Bellavista, guten Abend.\nLisa: Guten Abend, hier ist Lisa Braun. Ich habe eine Reservierung für heute Nacht.\nRezeptionist: Ja, Frau Braun, wir erwarten Sie.\nLisa: Mein Zug hat Verspätung, und ich komme nicht vor Mitternacht an. Ist das ein Problem?\nRezeptionist: Nein, überhaupt nicht. Die Rezeption ist die ganze Nacht besetzt.\nLisa: Zum Glück. Und noch eine Frage: Gibt es im Zimmer WLAN?\nRezeptionist: Ja, das Passwort steht auf dem Schlüssel. Brauchen Sie ein Taxi vom Bahnhof?\nLisa: Ja, danke, denn mein Handy hat kaum noch Akku, und ich habe kein Ladegerät dabei.\nRezeptionist: Keine Sorge. Ich bestelle Ihnen ein Taxi für Mitternacht, vor dem Hauptausgang. Und wir haben hier auch einen Adapter für die Steckdose, falls Sie einen brauchen.\nLisa: Perfekt. Entschuldigung, ich verstehe Sie schlecht, im Zug ist der Empfang schwach. Können Sie mir eine Nachricht mit der Nummer des Taxis schicken?\nRezeptionist: Natürlich, ich schicke Ihnen sofort eine Nachricht.\nLisa: Vielen Dank, bis heute Abend."
+      }
+     },
+     "notes": [
+      {
+       "id": "sim",
+       "title": {
+        "en": "SIM card, Wi-Fi, charging",
+        "de": "SIM-Karte, WLAN, Aufladen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "With a phone contract from an EU country you use calls and data in Italy as at home (EU roaming). UK, Swiss, US and other non-EU contracts may charge for roaming: check before you go. Careful in Ticino: Switzerland is not in the EU, and roaming there can be expensive on an EU contract.\n\nAn Italian SIM is sold in the shops of the phone companies; you need your passport or ID to buy one. Credit is topped up with a ricarica, in the app, at the tabaccheria or in the shop. An eSIM bought online before the trip works too.",
+          "de": "Mit einem Handyvertrag aus einem EU-Land telefonierst und surfst du in Italien wie zu Hause (EU-Roaming). Verträge aus der Schweiz, Großbritannien oder anderen Nicht-EU-Ländern können Roaming kosten: Prüf das vor der Reise. Vorsicht im Tessin: Die Schweiz ist nicht in der EU, Roaming kann dort teuer werden.\n\nEine italienische SIM-Karte gibt es in den Läden der Telefongesellschaften; zum Kauf brauchst du Pass oder Ausweis. Guthaben lädst du mit einer ricarica auf, in der App, in der tabaccheria oder im Laden. Eine vorab online gekaufte eSIM geht auch."
+         },
+         "examples": [
+          {
+           "text": "Vorrei una SIM con i dati per due settimane.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a SIM with data for two weeks.",
+            "de": "Ich hätte gern eine SIM mit Daten für zwei Wochen."
+           }
+          },
+          {
+           "text": "Vorrei fare una ricarica di dieci euro.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to top up ten euros.",
+            "de": "Ich möchte zehn Euro Guthaben aufladen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Wi-Fi is wifi (said uai-fai). Ask: C'è il wifi? Qual è la password? When it fails: Il wifi non funziona, Non c'è campo or Non c'è rete (there is no signal), Non ho più batteria or, more often, Ho il telefono scarico (my battery is dead). Non + verb makes the negative; non… più is no longer, non… niente is nothing.\n\nPlugs: Italian sockets (prese) have two or three round holes in a row (type L); the thin two-pin Europlug fits almost all of them, and many also take the German Schuko plug, but not all. British and US plugs always need an adattatore (adapter).",
+          "de": "WLAN heißt wifi (gesprochen uai-fai). Frag: C'è il wifi? Qual è la password? Wenn es hakt: Il wifi non funziona, Non c'è campo oder Non c'è rete (kein Empfang), Non ho più batteria oder, häufiger, Ho il telefono scarico (mein Akku ist leer). Non + Verb verneint; non… più heißt nicht mehr, non… niente nichts.\n\nStecker: Italienische Steckdosen (prese) haben zwei oder drei runde Löcher in einer Reihe (Typ L); der dünne Eurostecker passt fast überall, viele nehmen auch den deutschen Schukostecker, aber nicht alle. Ein kleiner adattatore (Adapter) hilft."
+         },
+         "examples": [
+          {
+           "text": "Scusi, c'è il wifi? Qual è la password?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, is there Wi-Fi? What's the password?",
+            "de": "Entschuldigung, gibt es WLAN? Wie ist das Passwort?"
+           }
+          },
+          {
+           "text": "Non ho più batteria. Posso caricare il telefono qui?",
+           "reading": "",
+           "translation": {
+            "en": "My battery is dead. Can I charge my phone here?",
+            "de": "Mein Akku ist leer. Kann ich das Handy hier aufladen?"
+           }
+          },
+          {
+           "text": "Ho il telefono scarico. Posso caricarlo qui?",
+           "reading": "",
+           "translation": {
+            "en": "My phone is dead. Can I charge it here?",
+            "de": "Mein Handy ist leer. Kann ich es hier aufladen?"
+           }
+          },
+          {
+           "text": "Ha un caricabatterie o un adattatore?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a charger or an adapter?",
+            "de": "Haben Sie ein Ladegerät oder einen Adapter?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Non c'è campo means…",
+          "de": "Non c'è campo heißt…"
+         },
+         "answer": {
+          "en": "There is no signal",
+          "de": "Es gibt keinen Empfang"
+         },
+         "wrong": [
+          {
+           "en": "There is no field nearby",
+           "de": "Es gibt kein Feld in der Nähe"
+          },
+          {
+           "en": "There is no Wi-Fi password",
+           "de": "Es gibt kein WLAN-Passwort"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "My battery is dead:",
+          "de": "Mein Akku ist leer:"
+         },
+         "answer": {
+          "en": "Non ho più batteria.",
+          "de": "Non ho più batteria."
+         },
+         "wrong": [
+          {
+           "en": "Non ho niente batteria.",
+           "de": "Non ho niente batteria."
+          },
+          {
+           "en": "Ho più non batteria.",
+           "de": "Ho più non batteria."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where else can you top up an Italian SIM?",
+          "de": "Wo kannst du eine italienische SIM sonst aufladen?"
+         },
+         "answer": {
+          "en": "At the tabaccheria",
+          "de": "In der tabaccheria"
+         },
+         "wrong": [
+          {
+           "en": "At the farmacia",
+           "de": "In der farmacia"
+          },
+          {
+           "en": "At the biglietteria",
+           "de": "An der biglietteria"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calling",
+       "title": {
+        "en": "Calling a hotel or a taxi",
+        "de": "Hotel oder Taxi anrufen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Italians answer the phone with Pronto? (businesses with their name). Then say who you are and what you want: Buongiorno, sono Lisa Braun, ho una prenotazione per stasera. If you can't follow: Può parlare più piano? Or ask for a messaggio instead: Mi può mandare un messaggio?\n\nMobile numbers start with 3, landlines with 0. To call Italy from abroad add +39 and keep the 0.",
+          "de": "Italiener melden sich am Telefon mit Pronto? (Firmen mit ihrem Namen). Dann sag, wer du bist und was du willst: Buongiorno, sono Lisa Braun, ho una prenotazione per stasera. Kommst du nicht mit: Può parlare più piano? Oder bitte um eine Nachricht: Mi può mandare un messaggio?\n\nHandynummern beginnen mit 3, Festnetznummern mit 0. Aus dem Ausland wählst du +39 und behältst die 0."
+         },
+         "examples": [
+          {
+           "text": "Pronto? Buongiorno, sono Lisa Braun. Arrivo in albergo verso le dieci.",
+           "reading": "",
+           "translation": {
+            "en": "Hello? Good morning, this is Lisa Braun. I'll arrive at the hotel around ten.",
+            "de": "Hallo? Guten Morgen, hier ist Lisa Braun. Ich komme gegen zehn im Hotel an."
+           }
+          },
+          {
+           "text": "La sento male. Mi può mandare un messaggio?",
+           "reading": "",
+           "translation": {
+            "en": "I can't hear you well. Could you send me a message?",
+            "de": "Ich verstehe Sie schlecht. Können Sie mir eine Nachricht schicken?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A taxi by phone: cities have a radio taxi number or an app. Give the address where you are and your name: Vorrei un taxi in via Manzoni 12, a nome Braun. The operator tells you the car's code and how long: Arriva tra cinque minuti, Milano 23.",
+          "de": "Ein Taxi per Telefon: Städte haben eine Funktaxi-Nummer oder eine App. Nenne die Adresse, wo du abgeholt wirst, und deinen Namen: Vorrei un taxi in via Manzoni 12, a nome Braun. Die Zentrale nennt dir den Code des Wagens und die Wartezeit: Arriva tra cinque minuti, Milano 23."
+         },
+         "examples": [
+          {
+           "text": "Vorrei un taxi in via Manzoni dodici, a nome Braun.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a taxi to pick me up at Via Manzoni twelve, in the name of Braun.",
+            "de": "Ich bräuchte ein Taxi in der Via Manzoni zwölf, auf den Namen Braun."
+           }
+          },
+          {
+           "text": "Il taxi arriva tra cinque minuti.",
+           "reading": "",
+           "translation": {
+            "en": "The taxi will be there in five minutes.",
+            "de": "Das Taxi kommt in fünf Minuten."
+           }
+          },
+          {
+           "text": "Mi può chiamare un taxi per le otto?",
+           "reading": "",
+           "translation": {
+            "en": "Could you call me a taxi for eight o'clock?",
+            "de": "Können Sie mir ein Taxi für acht Uhr rufen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do Italians answer the phone?",
+          "de": "Wie melden sich Italiener am Telefon?"
+         },
+         "answer": {
+          "en": "Pronto?",
+          "de": "Pronto?"
+         },
+         "wrong": [
+          {
+           "en": "Prego?",
+           "de": "Prego?"
+          },
+          {
+           "en": "Ciao, chi?",
+           "de": "Ciao, chi?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A number starting with 3 is…",
+          "de": "Eine Nummer, die mit 3 beginnt, ist…"
+         },
+         "answer": {
+          "en": "A mobile number",
+          "de": "Eine Handynummer"
+         },
+         "wrong": [
+          {
+           "en": "A landline",
+           "de": "Eine Festnetznummer"
+          },
+          {
+           "en": "An emergency number",
+           "de": "Eine Notrufnummer"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "C'è",
+        "il",
+        "wifi?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there Wi-Fi?",
+        "de": "Gibt es WLAN?"
+       }
+      },
+      {
+       "tiles": [
+        "Qual",
+        "è",
+        "la",
+        "password?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What's the password?",
+        "de": "Wie ist das Passwort?"
+       }
+      },
+      {
+       "tiles": [
+        "Il",
+        "wifi",
+        "non",
+        "funziona."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The Wi-Fi isn't working.",
+        "de": "Das WLAN funktioniert nicht."
+       }
+      },
+      {
+       "tiles": [
+        "Non",
+        "ho",
+        "più",
+        "batteria."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My battery is dead.",
+        "de": "Mein Akku ist leer."
+       }
+      },
+      {
+       "tiles": [
+        "Posso",
+        "caricare",
+        "il",
+        "telefono?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I charge my phone?",
+        "de": "Kann ich mein Handy aufladen?"
+       }
+      },
+      {
+       "tiles": [
+        "Vorrei",
+        "un",
+        "taxi,",
+        "per",
+        "favore."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like a taxi, please.",
+        "de": "Ich hätte gern ein Taxi, bitte."
+       }
+      }
+     ],
+     "words": [
+      "telefono",
+      {
+       "word": "cellulare",
+       "key": "cellulare|noun"
+      },
+      "ricarica",
+      "caricabatterie",
+      {
+       "word": "presa",
+       "meaning": {
+        "en": "(electric) socket",
+        "de": "Steckdose"
+       }
+      },
+      "batteria",
+      "wifi",
+      "password",
+      "chiamare",
+      "messaggio",
+      "adattatore",
+      {
+       "word": "campo",
+       "meaning": {
+        "en": "(phone) signal; field",
+        "de": "(Handy-)Empfang; Feld"
+       }
+      },
+      {
+       "word": "caricare",
+       "meaning": {
+        "en": "to charge (a phone); to load",
+        "de": "aufladen (Handy); laden"
+       }
+      },
+      {
+       "word": "pronto",
+       "meaning": {
+        "en": "hello? (on the phone); ready",
+        "de": "hallo? (am Telefon); fertig, bereit"
+       }
+      },
+      "dati",
+      {
+       "word": "rete",
+       "meaning": {
+        "en": "network; net",
+        "de": "Netz"
+       }
+      },
+      {
+       "word": "scarico",
+       "key": "scarico|adjective",
+       "meaning": {
+        "en": "flat, dead (battery); unloaded",
+        "de": "leer (Akku); entladen"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes",
+      "de": "Beschwerden und Änderungen"
+     },
+     "grammar": [
+      "it-grammar:a2-passato-prossimo-essere"
+     ],
+     "text": {
+      "title": "Un treno cancellato",
+      "body": "Ben: Buongiorno. Il mio treno per Roma è stato cancellato. Che cosa posso fare?\nImpiegata: Mi dispiace, c'è un guasto sulla linea. Mi fa vedere il biglietto?\nBen: Ecco. Dovevo partire alle dieci e venti.\nImpiegata: La linea è chiusa fino a stasera. Il prossimo treno parte alle diciotto e un quarto: può prendere quello con lo stesso biglietto.\nBen: Alle diciotto? Purtroppo stasera ho un concerto a Roma. Non c'è un autobus?\nImpiegata: Sì, c'è un autobus sostitutivo alle undici, davanti alla stazione. Ma ci mette quattro ore.\nBen: Va bene, prendo l'autobus. E se arrivo con molto ritardo, posso avere un rimborso?\nImpiegata: Sì, per il ritardo può chiedere un indennizzo sul sito, con il modulo online. Tenga il biglietto.\nBen: E se l'autobus è in ritardo e non arrivo in tempo per il concerto?\nImpiegata: Il concerto purtroppo non è responsabilità nostra… Ma vedrà che arriva. Buon viaggio!\nBen: Grazie lo stesso. È stata molto gentile.",
+      "translation": {
+       "en": "Ben: Good morning. My train to Rome has been cancelled. What can I do?\nClerk: I'm sorry, there's a fault on the line. Could you show me your ticket?\nBen: Here you are. I was supposed to leave at twenty past ten.\nClerk: The line is closed until this evening. The next train leaves at a quarter past six: you can take that one with the same ticket.\nBen: At six? Unfortunately I have a concert in Rome tonight. Isn't there a bus?\nClerk: Yes, there's a replacement bus at eleven, in front of the station. But it takes four hours.\nBen: All right, I'll take the bus. And if I arrive very late, can I get a refund?\nClerk: Yes, for the delay you can claim compensation on the website, with the online form. Keep your ticket.\nBen: And if the bus is late and I don't get there in time for the concert?\nClerk: The concert, I'm afraid, isn't our responsibility… But you'll see, you'll make it. Have a good trip!\nBen: Thanks all the same. You've been very kind.",
+       "de": "Ben: Guten Tag. Mein Zug nach Rom ist ausgefallen. Was kann ich tun?\nAngestellte: Das tut mir leid, es gibt eine Störung auf der Strecke. Darf ich bitte Ihre Fahrkarte sehen?\nBen: Bitte. Ich sollte um zehn Uhr zwanzig fahren.\nAngestellte: Die Strecke ist bis heute Abend gesperrt. Der nächste Zug fährt um achtzehn Uhr fünfzehn: Den können Sie mit derselben Fahrkarte nehmen.\nBen: Um achtzehn Uhr? Leider habe ich heute Abend ein Konzert in Rom. Gibt es keinen Bus?\nAngestellte: Doch, um elf fährt ein Ersatzbus vor dem Bahnhof. Aber er braucht vier Stunden.\nBen: Gut, ich nehme den Bus. Und wenn ich mit viel Verspätung ankomme, bekomme ich dann Geld zurück?\nAngestellte: Ja, für die Verspätung können Sie auf der Website mit dem Online-Formular eine Entschädigung beantragen. Heben Sie die Fahrkarte auf.\nBen: Und wenn der Bus Verspätung hat und ich nicht rechtzeitig zum Konzert komme?\nAngestellte: Für das Konzert sind wir leider nicht zuständig… Aber Sie werden sehen, Sie schaffen es. Gute Reise!\nBen: Trotzdem danke. Sie waren sehr freundlich."
+      }
+     },
+     "notes": [
+      {
+       "id": "travel",
+       "title": {
+        "en": "Delays, cancellations, strikes",
+        "de": "Verspätung, Ausfall, Streik"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "On the station board, In ritardo means delayed, with the minutes (ritardo 20'); Cancellato or, in railway language, Soppresso means cancelled. Ask: Il treno per Napoli è in ritardo? Quanto ritardo ha?\n\nThe past with essere: È partito (it has left), Non è ancora arrivato (it hasn't arrived yet), Sono arrivato tardi (I arrived late; a woman: arrivata). The participle agrees like an adjective.",
+          "de": "Auf der Anzeigetafel heißt In ritardo verspätet, mit den Minuten (ritardo 20'); Cancellato oder, in der Bahnsprache, Soppresso heißt ausgefallen. Frag: Il treno per Napoli è in ritardo? Quanto ritardo ha?\n\nDie Vergangenheit mit essere: È partito (er ist abgefahren), Non è ancora arrivato (er ist noch nicht angekommen), Sono arrivato tardi (ich bin spät angekommen; als Frau: arrivata). Das Partizip richtet sich wie ein Adjektiv nach dem Subjekt."
+         },
+         "examples": [
+          {
+           "text": "Il treno è in ritardo di quaranta minuti.",
+           "reading": "",
+           "translation": {
+            "en": "The train is forty minutes late.",
+            "de": "Der Zug hat vierzig Minuten Verspätung."
+           }
+          },
+          {
+           "text": "Il mio treno è stato cancellato. Che cosa posso fare?",
+           "reading": "",
+           "translation": {
+            "en": "My train has been cancelled. What can I do?",
+            "de": "Mein Zug ist ausgefallen. Was kann ich tun?"
+           }
+          },
+          {
+           "text": "Il treno è già partito e ho perso la coincidenza.",
+           "reading": "",
+           "translation": {
+            "en": "The train has already left and I've missed the connection.",
+            "de": "Der Zug ist schon weg, und ich habe den Anschluss verpasst."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: a sciopero (strike) in transport is announced days in advance, on the operators' websites and in the news. During a rail strike some trains are guaranteed, on weekdays mostly 6–9 in the morning and 18–21 in the evening.\n\nYour rights: if a train is cancelled or badly delayed, you can take another one or get a rimborso (refund). A delay of an hour or more also gives you an indennizzo (compensation), claimed with a form on the website or at the station: 25 % of the fare, from two hours 50 % (on regional trains only above a minimum fare). On a Freccia a delay of 30–59 minutes gives a 25 % bonus towards a new ticket. Ask at the ticket office or in the app.",
+          "de": "Tipp: Ein sciopero (Streik) im Verkehr wird Tage vorher angekündigt, auf den Websites der Verkehrsbetriebe und in den Nachrichten. Bei einem Bahnstreik fahren manche Züge garantiert, werktags meist von 6 bis 9 Uhr morgens und von 18 bis 21 Uhr abends.\n\nDeine Rechte: Fällt ein Zug aus oder hat er viel Verspätung, kannst du einen anderen nehmen oder einen rimborso (Erstattung) bekommen. Ab einer Stunde Verspätung gibt es außerdem ein indennizzo (Entschädigung), das du mit einem Formular auf der Website oder am Bahnhof beantragst: 25 % des Fahrpreises, ab zwei Stunden 50 % (im Regionalverkehr erst ab einem Mindestfahrpreis). Bei einer Freccia gibt es für 30–59 Minuten Verspätung einen Bonus von 25 % für eine neue Fahrkarte. Frag am Schalter oder in der App."
+         },
+         "examples": [
+          {
+           "text": "Domani c'è lo sciopero dei treni?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a train strike tomorrow?",
+            "de": "Ist morgen Bahnstreik?"
+           }
+          },
+          {
+           "text": "Posso cambiare il biglietto o avere un rimborso?",
+           "reading": "",
+           "translation": {
+            "en": "Can I change the ticket or get a refund?",
+            "de": "Kann ich die Fahrkarte umbuchen oder das Geld zurückbekommen?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Soppresso on the board means…",
+          "de": "Soppresso auf der Anzeigetafel heißt…"
+         },
+         "answer": {
+          "en": "Cancelled",
+          "de": "Ausgefallen"
+         },
+         "wrong": [
+          {
+           "en": "Delayed",
+           "de": "Verspätet"
+          },
+          {
+           "en": "Full",
+           "de": "Voll"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The train has already left:",
+          "de": "Der Zug ist schon abgefahren:"
+         },
+         "answer": {
+          "en": "Il treno è già partito.",
+          "de": "Il treno è già partito."
+         },
+         "wrong": [
+          {
+           "en": "Il treno ha già partito.",
+           "de": "Il treno ha già partito."
+          },
+          {
+           "en": "Il treno è già partita.",
+           "de": "Il treno è già partita."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A woman says: I arrived late.",
+          "de": "Eine Frau sagt: Ich bin spät angekommen."
+         },
+         "answer": {
+          "en": "Sono arrivata tardi.",
+          "de": "Sono arrivata tardi."
+         },
+         "wrong": [
+          {
+           "en": "Sono arrivato tardi.",
+           "de": "Sono arrivato tardi."
+          },
+          {
+           "en": "Ho arrivata tardi.",
+           "de": "Ho arrivata tardi."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "complain",
+       "title": {
+        "en": "Complaining politely",
+        "de": "Höflich reklamieren"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start softly: Scusi, c'è un problema or Mi scusi, credo che ci sia un errore (I think there is a mistake; ci sia is a subjunctive after credo che: take it as a set phrase). Then say what is wrong: Ho ordinato un risotto, non questo (I ordered a risotto, not this). Il conto è sbagliato (the bill is wrong). Purtroppo (unfortunately) softens it.\n\nIf it gets nowhere, ask for the person in charge: Posso parlare con il responsabile? A written reclamo (complaint) can go to the company by e-mail or form; keep tickets and receipts.",
+          "de": "Fang sanft an: Scusi, c'è un problema oder Mi scusi, credo che ci sia un errore (ich glaube, da ist ein Fehler; ci sia ist ein Konjunktiv nach credo che: Lern es als feste Wendung). Dann sag, was nicht stimmt: Ho ordinato un risotto, non questo (Ich habe ein Risotto bestellt, nicht das hier). Il conto è sbagliato (die Rechnung stimmt nicht). Purtroppo (leider) macht es weicher.\n\nKommst du nicht weiter, frag nach der zuständigen Person: Posso parlare con il responsabile? Einen schriftlichen reclamo (Beschwerde) schickst du per E-Mail oder Formular an das Unternehmen; heb Fahrkarten und Belege auf."
+         },
+         "examples": [
+          {
+           "text": "Scusi, ho ordinato un risotto, non questo.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, I ordered a risotto, not this.",
+            "de": "Entschuldigung, ich habe ein Risotto bestellt, nicht das hier."
+           }
+          },
+          {
+           "text": "Mi scusi, credo che il conto sia sbagliato: non abbiamo preso il vino.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, I think the bill is wrong: we didn't have the wine.",
+            "de": "Entschuldigung, ich glaube, die Rechnung stimmt nicht: Wir hatten keinen Wein."
+           }
+          },
+          {
+           "text": "Posso parlare con il responsabile, per favore?",
+           "reading": "",
+           "translation": {
+            "en": "Could I speak to the person in charge, please?",
+            "de": "Kann ich bitte mit dem Verantwortlichen sprechen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Waiting a long time: Aspettiamo da mezz'ora (we've been waiting for half an hour), with da + the present. Staff usually answer Mi dispiace (I'm sorry) and try to fix it: Lo risolviamo subito. A calm tone works better than a loud one; a thank-you at the end does too.",
+          "de": "Lange warten: Aspettiamo da mezz'ora (wir warten seit einer halben Stunde), mit da + Präsens. Das Personal antwortet meist Mi dispiace (Das tut mir leid) und versucht, es zu lösen: Lo risolviamo subito. Ein ruhiger Ton wirkt besser als ein lauter, ein Dankeschön am Ende auch."
+         },
+         "examples": [
+          {
+           "text": "Aspettiamo da mezz'ora. Il nostro ordine non è ancora arrivato.",
+           "reading": "",
+           "translation": {
+            "en": "We've been waiting for half an hour. Our order still hasn't come.",
+            "de": "Wir warten seit einer halben Stunde. Unsere Bestellung ist immer noch nicht da."
+           }
+          },
+          {
+           "text": "Mi dispiace, è stato un errore. Lo risolviamo subito.",
+           "reading": "",
+           "translation": {
+            "en": "I'm sorry, it was a mistake. We'll sort it out right away.",
+            "de": "Das tut mir leid, das war ein Fehler. Wir regeln das sofort."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The bill is wrong:",
+          "de": "Die Rechnung stimmt nicht:"
+         },
+         "answer": {
+          "en": "Il conto è sbagliato.",
+          "de": "Il conto è sbagliato."
+         },
+         "wrong": [
+          {
+           "en": "Il conto è sbagliata.",
+           "de": "Il conto è sbagliata."
+          },
+          {
+           "en": "Il conto ha sbagliato.",
+           "de": "Il conto ha sbagliato."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You want to speak to the person in charge. You ask for…",
+          "de": "Du willst die zuständige Person sprechen. Du fragst nach…"
+         },
+         "answer": {
+          "en": "il responsabile",
+          "de": "il responsabile"
+         },
+         "wrong": [
+          {
+           "en": "il cameriere",
+           "de": "il cameriere"
+          },
+          {
+           "en": "il reclamo",
+           "de": "il reclamo"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Il",
+        "treno",
+        "è",
+        "in",
+        "ritardo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train is late.",
+        "de": "Der Zug hat Verspätung."
+       }
+      },
+      {
+       "tiles": [
+        "Il",
+        "treno",
+        "è",
+        "già",
+        "partito."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train has already left.",
+        "de": "Der Zug ist schon abgefahren."
+       }
+      },
+      {
+       "tiles": [
+        "Posso",
+        "avere",
+        "un",
+        "rimborso?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I get a refund?",
+        "de": "Kann ich mein Geld zurückbekommen?"
+       }
+      },
+      {
+       "tiles": [
+        "Scusi,",
+        "c'è",
+        "un",
+        "errore",
+        "nel",
+        "conto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, there's a mistake in the bill.",
+        "de": "Entschuldigung, in der Rechnung ist ein Fehler."
+       }
+      },
+      {
+       "tiles": [
+        "Ho",
+        "ordinato",
+        "un",
+        "risotto,",
+        "non",
+        "questo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I ordered a risotto, not this.",
+        "de": "Ich habe ein Risotto bestellt, nicht das hier."
+       }
+      },
+      {
+       "tiles": [
+        "Aspettiamo",
+        "da",
+        "mezz'ora."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We've been waiting for half an hour.",
+        "de": "Wir warten seit einer halben Stunde."
+       }
+      }
+     ],
+     "words": [
+      "ritardo",
+      {
+       "word": "cancellare",
+       "meaning": {
+        "en": "to cancel; to delete",
+        "de": "streichen, absagen; löschen"
+       }
+      },
+      "sciopero",
+      "reclamo",
+      {
+       "word": "indennizzo",
+       "meaning": {
+        "en": "compensation (for a delay)",
+        "de": "Entschädigung (bei Verspätung)"
+       }
+      },
+      {
+       "word": "guasto",
+       "key": "guasto|noun",
+       "meaning": {
+        "en": "fault, breakdown",
+        "de": "Störung, Defekt"
+       }
+      },
+      {
+       "word": "rimborso",
+       "meaning": {
+        "en": "refund",
+        "de": "Erstattung"
+       }
+      },
+      "cambiare",
+      "sbagliato",
+      "problema",
+      "errore",
+      "aspettare",
+      {
+       "word": "responsabile",
+       "key": "responsabile|noun"
+      },
+      "purtroppo",
+      "ordinare",
+      "partire",
+      "arrivare",
+      "dispiacere"
+     ]
+    }
+   ]
+  }
+ ]
+}

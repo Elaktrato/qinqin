@@ -1,0 +1,2850 @@
+{
+ "version": 1,
+ "language": "fr",
+ "mark": "Guide de conversation",
+ "translations": [
+  "en",
+  "de"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "Always say Bonjour (Bonsoir in the evening) before you ask anything: in a shop, a bakery, on the bus, to a passer-by. Skipping it sounds rude. When you leave a shop, say Merci, au revoir.",
+    "de": "Immer zuerst Bonjour sagen (abends Bonsoir), bevor man etwas fragt: im Laden, in der Bäckerei, im Bus, auf der Straße. Ohne Gruß wirkt man unhöflich. Beim Verlassen eines Geschäfts sagt man Merci, au revoir."
+   },
+   "phrases": [
+    {
+     "text": "Bonjour, madame.",
+     "reading": "",
+     "translation": {
+      "en": "Hello. (to a woman)",
+      "de": "Guten Tag. (zu einer Frau)"
+     },
+     "note": {
+      "en": "Add madame or monsieur to be polite; to a man, Bonjour, monsieur.",
+      "de": "Mit madame oder monsieur ist es höflicher; zu einem Mann: Bonjour, monsieur."
+     }
+    },
+    {
+     "text": "Bonsoir.",
+     "reading": "",
+     "translation": {
+      "en": "Good evening.",
+      "de": "Guten Abend."
+     },
+     "note": {
+      "en": "From about 6 pm, as a greeting and when you leave.",
+      "de": "Ab etwa 18 Uhr, zur Begrüßung und beim Gehen."
+     }
+    },
+    {
+     "text": "Au revoir, bonne journée!",
+     "reading": "",
+     "translation": {
+      "en": "Goodbye, have a nice day!",
+      "de": "Auf Wiedersehen, einen schönen Tag noch!"
+     },
+     "note": {
+      "en": "In the evening: Bonne soirée!",
+      "de": "Abends: Bonne soirée!"
+     }
+    },
+    {
+     "text": "S'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Please.",
+      "de": "Bitte."
+     }
+    },
+    {
+     "text": "Merci beaucoup.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you very much.",
+      "de": "Vielen Dank."
+     }
+    },
+    {
+     "text": "Excusez-moi.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me.",
+      "de": "Entschuldigung."
+     },
+     "note": {
+      "en": "To get someone's attention; for a quick 'sorry' when you bump into someone, say Pardon.",
+      "de": "Um jemanden anzusprechen; wenn man jemanden anrempelt, sagt man kurz Pardon."
+     }
+    },
+    {
+     "text": "Pardon.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry.",
+      "de": "Entschuldigung."
+     }
+    },
+    {
+     "text": "Je suis désolé.",
+     "reading": "",
+     "translation": {
+      "en": "I'm sorry.",
+      "de": "Es tut mir leid."
+     },
+     "note": {
+      "en": "A woman writes désolée; it sounds the same.",
+      "de": "Eine Frau schreibt désolée; die Aussprache ist gleich."
+     }
+    },
+    {
+     "text": "Oui, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, please.",
+      "de": "Ja, bitte."
+     }
+    },
+    {
+     "text": "Non, merci.",
+     "reading": "",
+     "translation": {
+      "en": "No, thank you.",
+      "de": "Nein, danke."
+     }
+    },
+    {
+     "text": "D'accord.",
+     "reading": "",
+     "translation": {
+      "en": "OK.",
+      "de": "In Ordnung."
+     }
+    },
+    {
+     "text": "Je ne comprends pas.",
+     "reading": "",
+     "translation": {
+      "en": "I don't understand.",
+      "de": "Ich verstehe nicht."
+     }
+    },
+    {
+     "text": "Vous pouvez parler plus lentement, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you speak more slowly, please?",
+      "de": "Können Sie bitte langsamer sprechen?"
+     }
+    },
+    {
+     "text": "Vous pouvez répéter, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you say that again, please?",
+      "de": "Können Sie das bitte wiederholen?"
+     }
+    },
+    {
+     "text": "Vous parlez anglais?",
+     "reading": "",
+     "translation": {
+      "en": "Do you speak English?",
+      "de": "Sprechen Sie Englisch?"
+     }
+    },
+    {
+     "text": "Je parle un peu français.",
+     "reading": "",
+     "translation": {
+      "en": "I speak a little French.",
+      "de": "Ich spreche ein bisschen Französisch."
+     }
+    },
+    {
+     "text": "Comment dit-on ça en français?",
+     "reading": "",
+     "translation": {
+      "en": "How do you say this in French?",
+      "de": "Wie sagt man das auf Französisch?"
+     }
+    },
+    {
+     "text": "Qu'est-ce que ça veut dire?",
+     "reading": "",
+     "translation": {
+      "en": "What does that mean?",
+      "de": "Was bedeutet das?"
+     }
+    },
+    {
+     "text": "Vous pouvez me l'écrire, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you write it down for me, please?",
+      "de": "Können Sie es mir bitte aufschreiben?"
+     }
+    },
+    {
+     "text": "Excusez-moi, où sont les toilettes?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where is the toilet?",
+      "de": "Entschuldigung, wo ist die Toilette?"
+     },
+     "note": {
+      "en": "Toilettes is always plural in French.",
+      "de": "Toilettes steht im Französischen immer im Plural."
+     }
+    },
+    {
+     "text": "De rien.",
+     "reading": "",
+     "translation": {
+      "en": "You're welcome.",
+      "de": "Gern geschehen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Je vous en prie.",
+     "reading": "",
+     "translation": {
+      "en": "You're welcome.",
+      "de": "Bitte sehr."
+     },
+     "note": {
+      "en": "A more formal answer to merci.",
+      "de": "Eine förmlichere Antwort auf merci."
+     },
+     "hear": true
+    },
+    {
+     "text": "Pardon?",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, what did you say?",
+      "de": "Wie bitte?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Un instant, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "One moment, please.",
+      "de": "Einen Moment, bitte."
+     },
+     "hear": true
+    },
+    {
+     "text": "C'est au fond, à droite.",
+     "reading": "",
+     "translation": {
+      "en": "It's at the back, on the right.",
+      "de": "Hinten rechts."
+     },
+     "note": {
+      "en": "The usual answer when you ask for the toilet.",
+      "de": "Die übliche Antwort auf die Frage nach der Toilette."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "SNCF train tickets are usually e-tickets on your phone; the platform (voie) appears on the boards only shortly before departure, often 20 minutes. In Paris, metro tickets are loaded onto a Navigo Easy card or a phone, and the metro-RER ticket does not cover the airport stations. Keep your ticket until you exit.",
+    "de": "SNCF-Fahrkarten sind meist E-Tickets auf dem Handy; das Gleis (voie) steht erst kurz vor der Abfahrt auf der Anzeige, oft 20 Minuten vorher. In Paris lädt man Metrotickets auf eine Navigo-Easy-Karte oder aufs Handy; das Metro-RER-Ticket gilt nicht für die Flughafenbahnhöfe. Das Ticket bis zum Ausgang behalten."
+   },
+   "phrases": [
+    {
+     "text": "Un billet pour Lyon, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "A ticket to Lyon, please.",
+      "de": "Eine Fahrkarte nach Lyon, bitte."
+     }
+    },
+    {
+     "text": "Un aller-retour pour Lyon, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "A return ticket to Lyon, please.",
+      "de": "Eine Rückfahrkarte nach Lyon, bitte."
+     }
+    },
+    {
+     "text": "Deux allers simples pour Marseille, pour demain matin.",
+     "reading": "",
+     "translation": {
+      "en": "Two single tickets to Marseille for tomorrow morning.",
+      "de": "Zwei einfache Fahrkarten nach Marseille für morgen früh."
+     }
+    },
+    {
+     "text": "Le prochain train pour Lyon part à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the next train to Lyon leave?",
+      "de": "Wann fährt der nächste Zug nach Lyon?"
+     }
+    },
+    {
+     "text": "Le train pour Marseille part de quelle voie?",
+     "reading": "",
+     "translation": {
+      "en": "Which platform does the train to Marseille leave from?",
+      "de": "Von welchem Gleis fährt der Zug nach Marseille?"
+     }
+    },
+    {
+     "text": "Ce train s'arrête à Dijon?",
+     "reading": "",
+     "translation": {
+      "en": "Does this train stop in Dijon?",
+      "de": "Hält dieser Zug in Dijon?"
+     }
+    },
+    {
+     "text": "Bonjour, ce bus va à la gare?",
+     "reading": "",
+     "translation": {
+      "en": "Hello, does this bus go to the station?",
+      "de": "Guten Tag, fährt dieser Bus zum Bahnhof?"
+     }
+    },
+    {
+     "text": "Où est l'arrêt de bus?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the bus stop?",
+      "de": "Wo ist die Bushaltestelle?"
+     }
+    },
+    {
+     "text": "Où est la station de métro la plus proche?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest metro station?",
+      "de": "Wo ist die nächste U-Bahn-Station?"
+     }
+    },
+    {
+     "text": "Pour aller à la tour Eiffel, je prends quelle ligne?",
+     "reading": "",
+     "translation": {
+      "en": "Which line do I take to get to the Eiffel Tower?",
+      "de": "Welche Linie nehme ich zum Eiffelturm?"
+     }
+    },
+    {
+     "text": "Est-ce que je dois changer?",
+     "reading": "",
+     "translation": {
+      "en": "Do I have to change?",
+      "de": "Muss ich umsteigen?"
+     }
+    },
+    {
+     "text": "Combien coûte un ticket de métro?",
+     "reading": "",
+     "translation": {
+      "en": "How much is a metro ticket?",
+      "de": "Was kostet eine Metrofahrkarte?"
+     }
+    },
+    {
+     "text": "Vous pouvez me dire quand je dois descendre, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you tell me when I need to get off, please?",
+      "de": "Können Sie mir bitte sagen, wann ich aussteigen muss?"
+     }
+    },
+    {
+     "text": "À l'aéroport, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "To the airport, please.",
+      "de": "Zum Flughafen, bitte."
+     }
+    },
+    {
+     "text": "Au 20, rue de Rivoli, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "To 20 rue de Rivoli, please.",
+      "de": "In die Rue de Rivoli 20, bitte."
+     },
+     "note": {
+      "en": "The house number comes first in French addresses.",
+      "de": "In französischen Adressen steht die Hausnummer vorn."
+     }
+    },
+    {
+     "text": "C'est combien, à peu près, jusqu'au centre-ville?",
+     "reading": "",
+     "translation": {
+      "en": "Roughly how much is it to the town centre?",
+      "de": "Was kostet es ungefähr bis ins Zentrum?"
+     }
+    },
+    {
+     "text": "Vous pouvez vous arrêter ici, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you stop here, please?",
+      "de": "Können Sie bitte hier anhalten?"
+     }
+    },
+    {
+     "text": "Où est la station de taxis?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the taxi rank?",
+      "de": "Wo ist der Taxistand?"
+     }
+    },
+    {
+     "text": "Le vol pour Munich part de quelle porte?",
+     "reading": "",
+     "translation": {
+      "en": "Which gate does the Munich flight leave from?",
+      "de": "Von welchem Gate geht der Flug nach München?"
+     }
+    },
+    {
+     "text": "Je voudrais enregistrer cette valise.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to check in this suitcase.",
+      "de": "Ich möchte diesen Koffer aufgeben."
+     }
+    },
+    {
+     "text": "Aller simple ou aller-retour?",
+     "reading": "",
+     "translation": {
+      "en": "Single or return?",
+      "de": "Einfach oder hin und zurück?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Il part à dix heures et quart, voie B.",
+     "reading": "",
+     "translation": {
+      "en": "It leaves at quarter past ten, platform B.",
+      "de": "Er fährt um Viertel nach zehn von Gleis B."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous êtes en voiture 12, place 45.",
+     "reading": "",
+     "translation": {
+      "en": "You're in carriage 12, seat 45.",
+      "de": "Sie sind in Wagen 12, Platz 45."
+     },
+     "hear": true
+    },
+    {
+     "text": "Il faut changer à Châtelet.",
+     "reading": "",
+     "translation": {
+      "en": "You have to change at Châtelet.",
+      "de": "Sie müssen in Châtelet umsteigen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vos billets, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Your tickets, please.",
+      "de": "Ihre Fahrkarten, bitte."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Addresses put the number first: 20, rue de Rivoli. In Paris, Lyon and Marseille the last two digits of the postcode give the district (arrondissement): 75006 is the 6th in Paris.",
+    "de": "In Adressen steht die Nummer vorn: 20, rue de Rivoli. In Paris, Lyon und Marseille geben die letzten beiden Ziffern der Postleitzahl den Bezirk (arrondissement) an: 75006 ist das 6. in Paris."
+   },
+   "phrases": [
+    {
+     "text": "Excusez-moi, où est la gare, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where is the train station, please?",
+      "de": "Entschuldigung, wo ist der Bahnhof, bitte?"
+     }
+    },
+    {
+     "text": "Pardon, madame, pour aller à la cathédrale, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, how do I get to the cathedral, please?",
+      "de": "Entschuldigung, wie komme ich zur Kathedrale?"
+     },
+     "note": {
+      "en": "The usual short way to ask the way.",
+      "de": "Die übliche kurze Art, nach dem Weg zu fragen."
+     }
+    },
+    {
+     "text": "Je cherche la place du Marché.",
+     "reading": "",
+     "translation": {
+      "en": "I'm looking for the market square.",
+      "de": "Ich suche den Marktplatz."
+     }
+    },
+    {
+     "text": "C'est loin d'ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is it far from here?",
+      "de": "Ist es weit von hier?"
+     }
+    },
+    {
+     "text": "On peut y aller à pied?",
+     "reading": "",
+     "translation": {
+      "en": "Can you walk there?",
+      "de": "Kann man zu Fuß hingehen?"
+     }
+    },
+    {
+     "text": "C'est à combien de minutes à pied?",
+     "reading": "",
+     "translation": {
+      "en": "How many minutes is it on foot?",
+      "de": "Wie viele Minuten sind es zu Fuß?"
+     }
+    },
+    {
+     "text": "Vous pouvez me montrer sur le plan?",
+     "reading": "",
+     "translation": {
+      "en": "Could you show me on the map?",
+      "de": "Können Sie es mir auf dem Stadtplan zeigen?"
+     }
+    },
+    {
+     "text": "Je cherche cette adresse.",
+     "reading": "",
+     "translation": {
+      "en": "I'm looking for this address.",
+      "de": "Ich suche diese Adresse."
+     },
+     "note": {
+      "en": "Show the address on paper or on your phone.",
+      "de": "Dabei die Adresse auf Papier oder dem Handy zeigen."
+     }
+    },
+    {
+     "text": "Je suis perdu. Vous pouvez m'aider?",
+     "reading": "",
+     "translation": {
+      "en": "I'm lost. Can you help me?",
+      "de": "Ich habe mich verlaufen. Können Sie mir helfen?"
+     },
+     "note": {
+      "en": "A woman says Je suis perdue; it sounds the same.",
+      "de": "Eine Frau sagt Je suis perdue; die Aussprache ist gleich."
+     }
+    },
+    {
+     "text": "Où sommes-nous sur le plan?",
+     "reading": "",
+     "translation": {
+      "en": "Where are we on the map?",
+      "de": "Wo sind wir auf dem Stadtplan?"
+     }
+    },
+    {
+     "text": "C'est par ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is it this way?",
+      "de": "Geht es hier entlang?"
+     }
+    },
+    {
+     "text": "À droite ou à gauche?",
+     "reading": "",
+     "translation": {
+      "en": "Right or left?",
+      "de": "Rechts oder links?"
+     }
+    },
+    {
+     "text": "Le centre-ville, c'est dans quelle direction?",
+     "reading": "",
+     "translation": {
+      "en": "Which way is the town centre?",
+      "de": "In welcher Richtung ist das Zentrum?"
+     }
+    },
+    {
+     "text": "Il y a une boulangerie près d'ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a bakery near here?",
+      "de": "Gibt es hier in der Nähe eine Bäckerei?"
+     }
+    },
+    {
+     "text": "Il y a un supermarché près d'ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a supermarket near here?",
+      "de": "Gibt es hier in der Nähe einen Supermarkt?"
+     }
+    },
+    {
+     "text": "Il y a une station de métro près d'ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a metro station near here?",
+      "de": "Gibt es hier in der Nähe eine U-Bahn-Station?"
+     }
+    },
+    {
+     "text": "Allez tout droit, puis tournez à gauche au feu.",
+     "reading": "",
+     "translation": {
+      "en": "Go straight on, then turn left at the lights.",
+      "de": "Gehen Sie geradeaus und dann an der Ampel links."
+     },
+     "hear": true
+    },
+    {
+     "text": "Prenez la deuxième rue à droite.",
+     "reading": "",
+     "translation": {
+      "en": "Take the second street on the right.",
+      "de": "Nehmen Sie die zweite Straße rechts."
+     },
+     "hear": true
+    },
+    {
+     "text": "Traversez le pont et continuez jusqu'au carrefour.",
+     "reading": "",
+     "translation": {
+      "en": "Cross the bridge and carry on to the crossroads.",
+      "de": "Gehen Sie über die Brücke und weiter bis zur Kreuzung."
+     },
+     "hear": true
+    },
+    {
+     "text": "C'est en face de la gare.",
+     "reading": "",
+     "translation": {
+      "en": "It's opposite the station.",
+      "de": "Es ist gegenüber vom Bahnhof."
+     },
+     "hear": true
+    },
+    {
+     "text": "C'est tout près, à cinq minutes à pied.",
+     "reading": "",
+     "translation": {
+      "en": "It's very close, five minutes on foot.",
+      "de": "Es ist ganz nah, fünf Minuten zu Fuß."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Most places add a small tourist tax (taxe de séjour) per person and night, often paid at check-out. You usually leave the room by 11 am or noon; reception will keep your luggage. The ground floor is the rez-de-chaussée, so premier étage is one floor up.",
+    "de": "Fast überall kommt eine kleine Kurtaxe (taxe de séjour) pro Person und Nacht dazu, oft beim Auschecken zu zahlen. Das Zimmer räumt man meist bis 11 oder 12 Uhr; das Gepäck kann man an der Rezeption lassen. Das Erdgeschoss heißt rez-de-chaussée, premier étage ist der erste Stock."
+   },
+   "phrases": [
+    {
+     "text": "Bonjour, j'ai une réservation au nom de Weber.",
+     "reading": "",
+     "translation": {
+      "en": "Hello, I have a booking in the name of Weber.",
+      "de": "Guten Tag, ich habe eine Reservierung auf den Namen Weber."
+     }
+    },
+    {
+     "text": "Vous avez une chambre double pour deux nuits?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a double room for two nights?",
+      "de": "Haben Sie ein Doppelzimmer für zwei Nächte?"
+     }
+    },
+    {
+     "text": "Vous avez une chambre pour une personne pour ce soir?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a single room for tonight?",
+      "de": "Haben Sie ein Einzelzimmer für heute Nacht?"
+     }
+    },
+    {
+     "text": "C'est combien par nuit?",
+     "reading": "",
+     "translation": {
+      "en": "How much is it per night?",
+      "de": "Was kostet es pro Nacht?"
+     }
+    },
+    {
+     "text": "Le petit déjeuner est compris?",
+     "reading": "",
+     "translation": {
+      "en": "Is breakfast included?",
+      "de": "Ist das Frühstück inbegriffen?"
+     }
+    },
+    {
+     "text": "Le petit déjeuner est à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time is breakfast?",
+      "de": "Wann gibt es Frühstück?"
+     }
+    },
+    {
+     "text": "Quel est le mot de passe du wifi?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie lautet das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "Je peux avoir ma clé, s'il vous plaît? Chambre douze.",
+     "reading": "",
+     "translation": {
+      "en": "Can I have my key, please? Room twelve.",
+      "de": "Kann ich bitte meinen Schlüssel haben? Zimmer zwölf."
+     }
+    },
+    {
+     "text": "Il y a un ascenseur?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a lift?",
+      "de": "Gibt es einen Aufzug?"
+     }
+    },
+    {
+     "text": "La douche ne marche pas.",
+     "reading": "",
+     "translation": {
+      "en": "The shower isn't working.",
+      "de": "Die Dusche funktioniert nicht."
+     }
+    },
+    {
+     "text": "La climatisation ne marche pas.",
+     "reading": "",
+     "translation": {
+      "en": "The air conditioning isn't working.",
+      "de": "Die Klimaanlage funktioniert nicht."
+     }
+    },
+    {
+     "text": "Il n'y a pas de serviettes dans la chambre.",
+     "reading": "",
+     "translation": {
+      "en": "There are no towels in the room.",
+      "de": "Im Zimmer sind keine Handtücher."
+     }
+    },
+    {
+     "text": "Vous pourriez m'apporter un autre oreiller?",
+     "reading": "",
+     "translation": {
+      "en": "Could you bring me another pillow?",
+      "de": "Könnten Sie mir noch ein Kopfkissen bringen?"
+     }
+    },
+    {
+     "text": "Il faut libérer la chambre à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time do I have to check out?",
+      "de": "Bis wann muss ich das Zimmer räumen?"
+     }
+    },
+    {
+     "text": "Je peux laisser ma valise ici jusqu'à ce soir?",
+     "reading": "",
+     "translation": {
+      "en": "Can I leave my suitcase here until this evening?",
+      "de": "Kann ich meinen Koffer bis heute Abend hierlassen?"
+     }
+    },
+    {
+     "text": "Je voudrais régler la note, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to pay the bill, please.",
+      "de": "Ich möchte bitte die Rechnung begleichen."
+     },
+     "note": {
+      "en": "What you say when you check out.",
+      "de": "Das sagt man beim Auschecken."
+     }
+    },
+    {
+     "text": "Je peux avoir une facture, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Can I have an invoice, please?",
+      "de": "Kann ich bitte eine Rechnung bekommen?"
+     }
+    },
+    {
+     "text": "Vous avez une pièce d'identité, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have some ID, please?",
+      "de": "Haben Sie bitte einen Ausweis?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Le petit déjeuner est servi de 7 heures à 10 heures.",
+     "reading": "",
+     "translation": {
+      "en": "Breakfast is served from 7 to 10.",
+      "de": "Frühstück gibt es von 7 bis 10 Uhr."
+     },
+     "hear": true
+    },
+    {
+     "text": "Votre chambre est au troisième étage. L'ascenseur est à droite.",
+     "reading": "",
+     "translation": {
+      "en": "Your room is on the third floor. The lift is on the right.",
+      "de": "Ihr Zimmer ist im dritten Stock. Der Aufzug ist rechts."
+     },
+     "hear": true
+    },
+    {
+     "text": "Voici votre clé. Bon séjour!",
+     "reading": "",
+     "translation": {
+      "en": "Here's your key. Enjoy your stay!",
+      "de": "Hier ist Ihr Schlüssel. Einen schönen Aufenthalt!"
+     },
+     "hear": true
+    },
+    {
+     "text": "La taxe de séjour n'est pas comprise.",
+     "reading": "",
+     "translation": {
+      "en": "The tourist tax isn't included.",
+      "de": "Die Kurtaxe ist nicht inbegriffen."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "Service is included in the price by law (service compris); leaving a few euros for good service is kind but optional. A jug of tap water (une carafe d'eau) is free. Lunch is usually served from noon to 2 pm and dinner from about 7.30 pm; many kitchens close in between.",
+    "de": "Das Bedienungsgeld ist gesetzlich im Preis enthalten (service compris); ein paar Euro Trinkgeld für guten Service sind nett, aber freiwillig. Eine Karaffe Leitungswasser (une carafe d'eau) ist kostenlos. Mittagessen gibt es meist von 12 bis 14 Uhr, Abendessen ab etwa 19.30 Uhr; dazwischen ist die Küche oft zu."
+   },
+   "phrases": [
+    {
+     "text": "Bonjour, une table pour deux, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Hello, a table for two, please.",
+      "de": "Guten Tag, einen Tisch für zwei, bitte."
+     }
+    },
+    {
+     "text": "Vous auriez une table en terrasse?",
+     "reading": "",
+     "translation": {
+      "en": "Would you have a table outside?",
+      "de": "Hätten Sie einen Tisch draußen?"
+     }
+    },
+    {
+     "text": "La carte, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "The menu, please.",
+      "de": "Die Speisekarte, bitte."
+     },
+     "note": {
+      "en": "La carte is the menu; le menu is a set meal at a fixed price.",
+      "de": "La carte ist die Speisekarte; le menu ist ein Menü zum Festpreis."
+     }
+    },
+    {
+     "text": "Qu'est-ce que vous me conseillez?",
+     "reading": "",
+     "translation": {
+      "en": "What do you recommend?",
+      "de": "Was empfehlen Sie mir?"
+     }
+    },
+    {
+     "text": "Je vais prendre le plat du jour.",
+     "reading": "",
+     "translation": {
+      "en": "I'll have the dish of the day.",
+      "de": "Ich nehme das Tagesgericht."
+     }
+    },
+    {
+     "text": "Je vais prendre la formule entrée et plat.",
+     "reading": "",
+     "translation": {
+      "en": "I'll have the set menu with starter and main course.",
+      "de": "Ich nehme das Menü mit Vorspeise und Hauptgericht."
+     }
+    },
+    {
+     "text": "Nous voudrions commander, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "We'd like to order, please.",
+      "de": "Wir möchten bitte bestellen."
+     }
+    },
+    {
+     "text": "À point, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Medium, please.",
+      "de": "Medium, bitte."
+     },
+     "note": {
+      "en": "For steak: saignant is rare, bien cuit is well done.",
+      "de": "Beim Steak: saignant ist blutig, bien cuit ist durchgebraten."
+     }
+    },
+    {
+     "text": "Une carafe d'eau, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "A jug of tap water, please.",
+      "de": "Eine Karaffe Leitungswasser, bitte."
+     }
+    },
+    {
+     "text": "Un verre de vin rouge, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "A glass of red wine, please.",
+      "de": "Ein Glas Rotwein, bitte."
+     }
+    },
+    {
+     "text": "Un café, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "An espresso, please.",
+      "de": "Einen Espresso, bitte."
+     },
+     "note": {
+      "en": "Un café is an espresso; for coffee with milk ask for un café crème.",
+      "de": "Un café ist ein Espresso; Kaffee mit Milch heißt un café crème."
+     }
+    },
+    {
+     "text": "Je voudrais un café crème et un croissant.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a white coffee and a croissant.",
+      "de": "Ich hätte gern einen Milchkaffee und ein Croissant."
+     }
+    },
+    {
+     "text": "Qu'est-ce que vous avez comme desserts?",
+     "reading": "",
+     "translation": {
+      "en": "What do you have for dessert?",
+      "de": "Was haben Sie als Dessert?"
+     }
+    },
+    {
+     "text": "L'addition, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "The bill, please.",
+      "de": "Die Rechnung, bitte."
+     },
+     "note": {
+      "en": "The bill only comes when you ask for it.",
+      "de": "Die Rechnung kommt erst, wenn man danach fragt."
+     }
+    },
+    {
+     "text": "Je peux payer par carte?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?"
+     }
+    },
+    {
+     "text": "Je vais payer en espèces.",
+     "reading": "",
+     "translation": {
+      "en": "I'll pay in cash.",
+      "de": "Ich zahle bar."
+     }
+    },
+    {
+     "text": "On peut payer séparément?",
+     "reading": "",
+     "translation": {
+      "en": "Can we pay separately?",
+      "de": "Können wir getrennt zahlen?"
+     }
+    },
+    {
+     "text": "C'était délicieux, merci!",
+     "reading": "",
+     "translation": {
+      "en": "That was delicious, thank you!",
+      "de": "Das war köstlich, danke!"
+     }
+    },
+    {
+     "text": "Vous avez réservé?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a reservation?",
+      "de": "Haben Sie reserviert?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous avez choisi?",
+     "reading": "",
+     "translation": {
+      "en": "Have you decided?",
+      "de": "Haben Sie schon gewählt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Et comme boisson?",
+     "reading": "",
+     "translation": {
+      "en": "And to drink?",
+      "de": "Und zu trinken?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Le steak, vous le voulez comment?",
+     "reading": "",
+     "translation": {
+      "en": "How would you like the steak?",
+      "de": "Wie möchten Sie das Steak?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Sur place ou à emporter?",
+     "reading": "",
+     "translation": {
+      "en": "To eat in or take away?",
+      "de": "Zum Hieressen oder zum Mitnehmen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Désolé, la cuisine est fermée.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, the kitchen is closed.",
+      "de": "Tut mir leid, die Küche ist geschlossen."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Restaurants must tell you which of the 14 main allergens are in their dishes (an EU rule): ask for la liste des allergènes. Watch for lardons (bacon) in salads and quiches, and meat stock in soups and sauces.",
+    "de": "Restaurants müssen angeben, welche der 14 Hauptallergene in ihren Gerichten stecken (EU-Regel): nach la liste des allergènes fragen. Vorsicht bei lardons (Speck) in Salaten und Quiches und Fleischbrühe in Suppen und Soßen."
+   },
+   "phrases": [
+    {
+     "text": "Je suis allergique à tous les fruits à coque (noix, noisettes, amandes, pistaches, noix de cajou, etc.).",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to all tree nuts (walnuts, hazelnuts, almonds, pistachios, cashews, etc.).",
+      "de": "Ich bin gegen alle Schalenfrüchte allergisch (Walnüsse, Haselnüsse, Mandeln, Pistazien, Cashewkerne usw.)."
+     },
+     "note": {
+      "en": "Noix alone means walnuts; fruits à coque is the word on allergen lists for all tree nuts. Peanuts are separate: arachides.",
+      "de": "Noix allein heißt Walnüsse; fruits à coque ist das Wort der Allergenlisten für alle Schalenfrüchte. Erdnüsse sind extra: arachides."
+     }
+    },
+    {
+     "text": "Je suis allergique aux arachides (cacahuètes).",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to peanuts.",
+      "de": "Ich bin allergisch gegen Erdnüsse."
+     },
+     "note": {
+      "en": "Arachides is the word on labels and allergen lists; cacahuètes is the everyday word.",
+      "de": "Arachides steht auf Etiketten und Allergenlisten; cacahuètes ist das Alltagswort."
+     }
+    },
+    {
+     "text": "Je suis allergique aux crustacés et aux fruits de mer.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to shellfish and seafood.",
+      "de": "Ich bin allergisch gegen Krebstiere und Meeresfrüchte."
+     }
+    },
+    {
+     "text": "Je suis allergique au gluten.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to gluten.",
+      "de": "Ich bin allergisch gegen Gluten."
+     },
+     "note": {
+      "en": "If you have coeliac disease: Je suis cœliaque.",
+      "de": "Bei Zöliakie: Je suis cœliaque."
+     }
+    },
+    {
+     "text": "Je suis allergique au lait: pas de beurre, de crème ni de fromage.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to milk: no butter, cream or cheese.",
+      "de": "Ich bin allergisch gegen Milch: keine Butter, keine Sahne, kein Käse."
+     }
+    },
+    {
+     "text": "Je suis allergique aux œufs.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to eggs.",
+      "de": "Ich bin allergisch gegen Eier."
+     }
+    },
+    {
+     "text": "C'est une allergie grave. Même une petite quantité est dangereuse pour moi.",
+     "reading": "",
+     "translation": {
+      "en": "It's a serious allergy. Even a small amount is dangerous for me.",
+      "de": "Es ist eine schwere Allergie. Schon eine kleine Menge ist für mich gefährlich."
+     }
+    },
+    {
+     "text": "J'ai un stylo d'adrénaline sur moi.",
+     "reading": "",
+     "translation": {
+      "en": "I carry an adrenaline pen.",
+      "de": "Ich habe einen Adrenalin-Pen dabei."
+     }
+    },
+    {
+     "text": "Est-ce que ce plat contient des fruits à coque ou des arachides?",
+     "reading": "",
+     "translation": {
+      "en": "Does this dish contain tree nuts or peanuts?",
+      "de": "Enthält dieses Gericht Schalenfrüchte oder Erdnüsse?"
+     }
+    },
+    {
+     "text": "Est-ce qu'il y a du lait ou du fromage dedans?",
+     "reading": "",
+     "translation": {
+      "en": "Is there milk or cheese in it?",
+      "de": "Ist da Milch oder Käse drin?"
+     }
+    },
+    {
+     "text": "Vous avez la liste des allergènes?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have the allergen list?",
+      "de": "Haben Sie die Allergenliste?"
+     }
+    },
+    {
+     "text": "Vous avez des plats sans gluten?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have gluten-free dishes?",
+      "de": "Haben Sie glutenfreie Gerichte?"
+     }
+    },
+    {
+     "text": "Je suis végétarien.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegetarian.",
+      "de": "Ich bin Vegetarier."
+     },
+     "note": {
+      "en": "A woman says végétarienne.",
+      "de": "Eine Frau sagt végétarienne."
+     }
+    },
+    {
+     "text": "Je suis végan: je ne mange aucun produit d'origine animale.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegan: I don't eat any animal products.",
+      "de": "Ich bin Veganer: Ich esse keine tierischen Produkte."
+     },
+     "note": {
+      "en": "A woman writes végane; it sounds the same.",
+      "de": "Eine Frau schreibt végane; die Aussprache ist gleich."
+     }
+    },
+    {
+     "text": "Vous avez un plat végétarien?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a vegetarian dish?",
+      "de": "Haben Sie ein vegetarisches Gericht?"
+     }
+    },
+    {
+     "text": "Je ne mange pas de viande.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat meat.",
+      "de": "Ich esse kein Fleisch."
+     }
+    },
+    {
+     "text": "Je ne mange pas de porc.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat pork.",
+      "de": "Ich esse kein Schweinefleisch."
+     }
+    },
+    {
+     "text": "Je ne mange pas de poisson.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat fish.",
+      "de": "Ich esse keinen Fisch."
+     }
+    },
+    {
+     "text": "C'est fait avec du bouillon de viande?",
+     "reading": "",
+     "translation": {
+      "en": "Is it made with meat stock?",
+      "de": "Ist das mit Fleischbrühe gemacht?"
+     }
+    },
+    {
+     "text": "Je peux l'avoir sans fromage, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Can I have it without cheese, please?",
+      "de": "Kann ich das bitte ohne Käse haben?"
+     }
+    },
+    {
+     "text": "Je vais demander en cuisine.",
+     "reading": "",
+     "translation": {
+      "en": "I'll ask in the kitchen.",
+      "de": "Ich frage in der Küche nach."
+     },
+     "hear": true
+    },
+    {
+     "text": "Oui, il y a de la crème dans la sauce.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, there's cream in the sauce.",
+      "de": "Ja, in der Soße ist Sahne."
+     },
+     "hear": true
+    },
+    {
+     "text": "On peut le faire sans, pas de problème.",
+     "reading": "",
+     "translation": {
+      "en": "We can make it without, no problem.",
+      "de": "Wir können es ohne machen, kein Problem."
+     },
+     "hear": true
+    },
+    {
+     "text": "Il peut y avoir des traces de fruits à coque.",
+     "reading": "",
+     "translation": {
+      "en": "It may contain traces of tree nuts.",
+      "de": "Es kann Spuren von Schalenfrüchten enthalten."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Non-EU residents aged 16 or over get the VAT back (détaxe) when they spend more than €100 in one shop on the same day: show your passport, ask for the tax-free form and scan it at a PABLO terminal at customs before check-in when you leave the EU from France. Single-use plastic bags are banned, so bring your own. Many shops close on Sunday.",
+    "de": "Wer außerhalb der EU wohnt und mindestens 16 ist, bekommt bei über 100 € Einkauf in einem Geschäft am selben Tag die Mehrwertsteuer zurück (détaxe): Pass zeigen, nach dem Formular fragen und es bei der Ausreise aus der EU in Frankreich vor dem Check-in am PABLO-Terminal beim Zoll scannen. Einwegplastiktüten sind verboten, also eine Tasche mitbringen. Viele Geschäfte haben sonntags zu."
+   },
+   "phrases": [
+    {
+     "text": "Bonjour, c'est combien?",
+     "reading": "",
+     "translation": {
+      "en": "Hello, how much is it?",
+      "de": "Guten Tag, was kostet das?"
+     }
+    },
+    {
+     "text": "Combien coûte ce pull?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this jumper?",
+      "de": "Was kostet dieser Pullover?"
+     }
+    },
+    {
+     "text": "Je regarde seulement, merci.",
+     "reading": "",
+     "translation": {
+      "en": "I'm just looking, thank you.",
+      "de": "Ich schaue mich nur um, danke."
+     }
+    },
+    {
+     "text": "Vous avez cette veste dans une autre taille?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have this jacket in another size?",
+      "de": "Haben Sie diese Jacke in einer anderen Größe?"
+     }
+    },
+    {
+     "text": "Vous avez la taille au-dessus?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have the next size up?",
+      "de": "Haben Sie das eine Nummer größer?"
+     }
+    },
+    {
+     "text": "Cette robe existe en bleu?",
+     "reading": "",
+     "translation": {
+      "en": "Does this dress come in blue?",
+      "de": "Gibt es dieses Kleid auch in Blau?"
+     }
+    },
+    {
+     "text": "Je peux l'essayer?",
+     "reading": "",
+     "translation": {
+      "en": "Can I try it on?",
+      "de": "Kann ich es anprobieren?"
+     }
+    },
+    {
+     "text": "Je peux essayer ces chaussures? Je fais du 39.",
+     "reading": "",
+     "translation": {
+      "en": "Can I try on these shoes? I'm a size 39.",
+      "de": "Kann ich diese Schuhe anprobieren? Ich habe Größe 39."
+     }
+    },
+    {
+     "text": "C'est un peu cher pour moi.",
+     "reading": "",
+     "translation": {
+      "en": "It's a bit expensive for me.",
+      "de": "Das ist mir ein bisschen zu teuer."
+     }
+    },
+    {
+     "text": "Je le prends.",
+     "reading": "",
+     "translation": {
+      "en": "I'll take it.",
+      "de": "Ich nehme es."
+     },
+     "note": {
+      "en": "For a feminine word (la robe, la veste): Je la prends.",
+      "de": "Bei einem weiblichen Wort (la robe, la veste): Je la prends."
+     }
+    },
+    {
+     "text": "Je peux payer sans contact?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay contactless?",
+      "de": "Kann ich kontaktlos zahlen?"
+     }
+    },
+    {
+     "text": "Je peux avoir le ticket de caisse, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Can I have the receipt, please?",
+      "de": "Kann ich bitte den Kassenbon haben?"
+     }
+    },
+    {
+     "text": "Vous avez un sac, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a bag, please?",
+      "de": "Haben Sie bitte eine Tüte?"
+     }
+    },
+    {
+     "text": "C'est pour offrir.",
+     "reading": "",
+     "translation": {
+      "en": "It's a present.",
+      "de": "Das ist ein Geschenk."
+     },
+     "note": {
+      "en": "Shops will often gift-wrap it for you.",
+      "de": "Oft wird es dann im Laden als Geschenk eingepackt."
+     }
+    },
+    {
+     "text": "Un kilo de tomates, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "A kilo of tomatoes, please.",
+      "de": "Ein Kilo Tomaten, bitte."
+     }
+    },
+    {
+     "text": "Ce sera tout, merci.",
+     "reading": "",
+     "translation": {
+      "en": "That's all, thank you.",
+      "de": "Das ist alles, danke."
+     }
+    },
+    {
+     "text": "J'habite en Suisse. Je peux avoir la détaxe?",
+     "reading": "",
+     "translation": {
+      "en": "I live in Switzerland. Can I get the tax refund?",
+      "de": "Ich wohne in der Schweiz. Kann ich die Mehrwertsteuer zurückbekommen?"
+     }
+    },
+    {
+     "text": "Vous fermez à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time do you close?",
+      "de": "Wann schließen Sie?"
+     }
+    },
+    {
+     "text": "Je peux vous aider?",
+     "reading": "",
+     "translation": {
+      "en": "Can I help you?",
+      "de": "Kann ich Ihnen helfen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Et avec ça?",
+     "reading": "",
+     "translation": {
+      "en": "Anything else?",
+      "de": "Darf es sonst noch etwas sein?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Les cabines d'essayage sont au fond, à gauche.",
+     "reading": "",
+     "translation": {
+      "en": "The fitting rooms are at the back, on the left.",
+      "de": "Die Umkleidekabinen sind hinten links."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous avez notre carte de fidélité?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have our loyalty card?",
+      "de": "Haben Sie unsere Kundenkarte?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous payez comment?",
+     "reading": "",
+     "translation": {
+      "en": "How are you paying?",
+      "de": "Wie zahlen Sie?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "National museums and monuments are free for under-18s and for under-26s who live in the EU (bring ID). Some sites, such as the Louvre, now charge more to visitors from outside the EU. Many museums close one day a week, often Monday or Tuesday (the Louvre on Tuesday). For the big sights, book a timed ticket online.",
+    "de": "Nationalmuseen und -denkmäler sind für unter 18-Jährige und für unter 26-Jährige mit Wohnsitz in der EU gratis (Ausweis mitnehmen). Manche Orte, etwa der Louvre, verlangen von Besuchern von außerhalb der EU inzwischen mehr. Viele Museen haben einen Ruhetag, oft Montag oder Dienstag (der Louvre dienstags). Für die großen Sehenswürdigkeiten online ein Zeitfenster-Ticket buchen."
+   },
+   "phrases": [
+    {
+     "text": "Le musée ouvre à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the museum open?",
+      "de": "Wann öffnet das Museum?"
+     }
+    },
+    {
+     "text": "Le musée est ouvert le lundi?",
+     "reading": "",
+     "translation": {
+      "en": "Is the museum open on Mondays?",
+      "de": "Ist das Museum montags geöffnet?"
+     }
+    },
+    {
+     "text": "Ça ferme à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time does it close?",
+      "de": "Wann schließt es?"
+     }
+    },
+    {
+     "text": "Où est-ce qu'on achète les billets?",
+     "reading": "",
+     "translation": {
+      "en": "Where do you buy the tickets?",
+      "de": "Wo kauft man die Eintrittskarten?"
+     }
+    },
+    {
+     "text": "Deux billets, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Two tickets, please.",
+      "de": "Zwei Eintrittskarten, bitte."
+     }
+    },
+    {
+     "text": "Deux billets, un plein tarif et un tarif réduit.",
+     "reading": "",
+     "translation": {
+      "en": "Two tickets, one full price and one reduced.",
+      "de": "Zwei Karten, einmal voller Preis und einmal ermäßigt."
+     }
+    },
+    {
+     "text": "Il y a une réduction pour les étudiants?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a student discount?",
+      "de": "Gibt es eine Ermäßigung für Studenten?"
+     }
+    },
+    {
+     "text": "C'est gratuit pour les enfants?",
+     "reading": "",
+     "translation": {
+      "en": "Is it free for children?",
+      "de": "Ist es für Kinder kostenlos?"
+     }
+    },
+    {
+     "text": "Il faut réserver à l'avance?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have to book in advance?",
+      "de": "Muss man im Voraus reservieren?"
+     }
+    },
+    {
+     "text": "Il y a une visite guidée en anglais?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a guided tour in English?",
+      "de": "Gibt es eine Führung auf Englisch?"
+     },
+     "note": {
+      "en": "Swap in en allemand for German.",
+      "de": "Für Deutsch: en allemand."
+     }
+    },
+    {
+     "text": "La visite commence à quelle heure?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the tour start?",
+      "de": "Wann beginnt die Führung?"
+     }
+    },
+    {
+     "text": "Il y a un audioguide?",
+     "reading": "",
+     "translation": {
+      "en": "Is there an audio guide?",
+      "de": "Gibt es einen Audioguide?"
+     }
+    },
+    {
+     "text": "On peut prendre des photos?",
+     "reading": "",
+     "translation": {
+      "en": "Can we take photos?",
+      "de": "Darf man fotografieren?"
+     }
+    },
+    {
+     "text": "Vous pourriez nous prendre en photo, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you take a photo of us, please?",
+      "de": "Könnten Sie bitte ein Foto von uns machen?"
+     }
+    },
+    {
+     "text": "Où est l'entrée?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the entrance?",
+      "de": "Wo ist der Eingang?"
+     }
+    },
+    {
+     "text": "Où est l'office de tourisme?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the tourist office?",
+      "de": "Wo ist das Fremdenverkehrsamt?"
+     }
+    },
+    {
+     "text": "Oui, mais sans flash, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, but without flash, please.",
+      "de": "Ja, aber bitte ohne Blitz."
+     },
+     "hear": true
+    },
+    {
+     "text": "C'est gratuit pour les moins de 26 ans.",
+     "reading": "",
+     "translation": {
+      "en": "It's free for under-26s.",
+      "de": "Für unter 26-Jährige ist es kostenlos."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous devez laisser votre sac au vestiaire.",
+     "reading": "",
+     "translation": {
+      "en": "You must leave your bag in the cloakroom.",
+      "de": "Sie müssen Ihre Tasche an der Garderobe abgeben."
+     },
+     "hear": true
+    },
+    {
+     "text": "La visite commence à quatorze heures devant le château.",
+     "reading": "",
+     "translation": {
+      "en": "The tour starts at 2 pm in front of the castle.",
+      "de": "Die Führung beginnt um 14 Uhr vor dem Schloss."
+     },
+     "hear": true
+    },
+    {
+     "text": "Le dernier accès est à 17 heures.",
+     "reading": "",
+     "translation": {
+      "en": "Last entry is at 5 pm.",
+      "de": "Letzter Einlass ist um 17 Uhr."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "Use vous with adults you don't know; switch to tu only when the other person offers it. Kisses on the cheek (la bise) are for friends and family; with strangers, shake hands.",
+    "de": "Erwachsene, die man nicht kennt, siezt man (vous); zum tu wechselt man erst, wenn das Gegenüber es anbietet. Wangenküsschen (la bise) gibt es unter Freunden und in der Familie; Fremden gibt man die Hand."
+   },
+   "phrases": [
+    {
+     "text": "Enchanté!",
+     "reading": "",
+     "translation": {
+      "en": "Nice to meet you!",
+      "de": "Freut mich!"
+     },
+     "note": {
+      "en": "A woman writes Enchantée; it sounds the same.",
+      "de": "Eine Frau schreibt Enchantée; die Aussprache ist gleich."
+     }
+    },
+    {
+     "text": "Je m'appelle Anna.",
+     "reading": "",
+     "translation": {
+      "en": "My name is Anna.",
+      "de": "Ich heiße Anna."
+     }
+    },
+    {
+     "text": "Vous êtes d'où?",
+     "reading": "",
+     "translation": {
+      "en": "Where are you from?",
+      "de": "Woher kommen Sie?"
+     }
+    },
+    {
+     "text": "Je viens d'Allemagne, de Munich.",
+     "reading": "",
+     "translation": {
+      "en": "I'm from Germany, from Munich.",
+      "de": "Ich komme aus Deutschland, aus München."
+     }
+    },
+    {
+     "text": "J'habite en Suisse, à Berne.",
+     "reading": "",
+     "translation": {
+      "en": "I live in Switzerland, in Bern.",
+      "de": "Ich wohne in der Schweiz, in Bern."
+     }
+    },
+    {
+     "text": "J'apprends le français.",
+     "reading": "",
+     "translation": {
+      "en": "I'm learning French.",
+      "de": "Ich lerne Französisch."
+     }
+    },
+    {
+     "text": "Mon français n'est pas très bon.",
+     "reading": "",
+     "translation": {
+      "en": "My French isn't very good.",
+      "de": "Mein Französisch ist nicht sehr gut."
+     }
+    },
+    {
+     "text": "C'est ma première fois en France.",
+     "reading": "",
+     "translation": {
+      "en": "It's my first time in France.",
+      "de": "Ich bin zum ersten Mal in Frankreich."
+     }
+    },
+    {
+     "text": "Je suis ici en vacances pour une semaine.",
+     "reading": "",
+     "translation": {
+      "en": "I'm here on holiday for a week.",
+      "de": "Ich bin eine Woche hier im Urlaub."
+     }
+    },
+    {
+     "text": "Il fait beau aujourd'hui!",
+     "reading": "",
+     "translation": {
+      "en": "The weather's nice today!",
+      "de": "Heute ist schönes Wetter!"
+     }
+    },
+    {
+     "text": "Quelle chaleur aujourd'hui!",
+     "reading": "",
+     "translation": {
+      "en": "It's so hot today!",
+      "de": "Was für eine Hitze heute!"
+     }
+    },
+    {
+     "text": "C'est vraiment beau ici!",
+     "reading": "",
+     "translation": {
+      "en": "It's really beautiful here!",
+      "de": "Es ist wirklich schön hier!"
+     }
+    },
+    {
+     "text": "J'adore la cuisine française.",
+     "reading": "",
+     "translation": {
+      "en": "I love French food.",
+      "de": "Ich liebe die französische Küche."
+     }
+    },
+    {
+     "text": "Qu'est-ce que vous me conseillez de voir dans la région?",
+     "reading": "",
+     "translation": {
+      "en": "What do you recommend I see in the area?",
+      "de": "Was sollte ich mir in der Gegend ansehen?"
+     }
+    },
+    {
+     "text": "Vous connaissez un bon restaurant près d'ici?",
+     "reading": "",
+     "translation": {
+      "en": "Do you know a good restaurant near here?",
+      "de": "Kennen Sie ein gutes Restaurant hier in der Nähe?"
+     }
+    },
+    {
+     "text": "Qu'est-ce que vous faites dans la vie?",
+     "reading": "",
+     "translation": {
+      "en": "What do you do for a living?",
+      "de": "Was machen Sie beruflich?"
+     }
+    },
+    {
+     "text": "Bonne soirée!",
+     "reading": "",
+     "translation": {
+      "en": "Have a nice evening!",
+      "de": "Einen schönen Abend noch!"
+     }
+    },
+    {
+     "text": "Vous parlez très bien français!",
+     "reading": "",
+     "translation": {
+      "en": "You speak French very well!",
+      "de": "Sie sprechen sehr gut Französisch!"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous êtes ici en vacances?",
+     "reading": "",
+     "translation": {
+      "en": "Are you here on holiday?",
+      "de": "Sind Sie hier im Urlaub?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Ça vous plaît, la France?",
+     "reading": "",
+     "translation": {
+      "en": "Do you like France?",
+      "de": "Gefällt Ihnen Frankreich?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous restez combien de temps?",
+     "reading": "",
+     "translation": {
+      "en": "How long are you staying?",
+      "de": "Wie lange bleiben Sie?"
+     },
+     "hear": true
+    },
+    {
+     "text": "On peut se tutoyer?",
+     "reading": "",
+     "translation": {
+      "en": "Shall we say tu to each other?",
+      "de": "Wollen wir uns duzen?"
+     },
+     "note": {
+      "en": "An offer to switch to the informal tu.",
+      "de": "Ein Angebot, zum Du zu wechseln."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Medicines, even paracetamol, are sold only in pharmacies (green cross), and pharmacists give good advice on minor complaints. At night and on Sundays a closed pharmacy shows the nearest one on duty (pharmacie de garde) on its door; the paid number 3237 also tells you.",
+    "de": "Medikamente, selbst Paracetamol, gibt es nur in Apotheken (grünes Kreuz); die Apotheker beraten gut bei kleineren Beschwerden. Nachts und sonntags hängt an geschlossenen Apotheken ein Hinweis auf die nächste Notdienstapotheke (pharmacie de garde); auch die kostenpflichtige Nummer 3237 hilft."
+   },
+   "phrases": [
+    {
+     "text": "Bonjour, vous avez quelque chose contre le mal de tête?",
+     "reading": "",
+     "translation": {
+      "en": "Hello, do you have something for a headache?",
+      "de": "Guten Tag, haben Sie etwas gegen Kopfschmerzen?"
+     }
+    },
+    {
+     "text": "J'ai mal à la gorge. Vous avez quelque chose?",
+     "reading": "",
+     "translation": {
+      "en": "I have a sore throat. Do you have something for it?",
+      "de": "Ich habe Halsschmerzen. Haben Sie etwas dagegen?"
+     }
+    },
+    {
+     "text": "Vous avez quelque chose contre le rhume?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a cold?",
+      "de": "Haben Sie etwas gegen Erkältung?"
+     }
+    },
+    {
+     "text": "Vous avez un sirop contre la toux?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a cough syrup?",
+      "de": "Haben Sie einen Hustensaft?"
+     }
+    },
+    {
+     "text": "J'ai la diarrhée. Vous avez quelque chose?",
+     "reading": "",
+     "translation": {
+      "en": "I have diarrhoea. Do you have something for it?",
+      "de": "Ich habe Durchfall. Haben Sie etwas dagegen?"
+     }
+    },
+    {
+     "text": "Vous avez quelque chose contre le mal des transports?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for travel sickness?",
+      "de": "Haben Sie etwas gegen Reiseübelkeit?"
+     }
+    },
+    {
+     "text": "Vous avez une crème contre les piqûres de moustique?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a cream for mosquito bites?",
+      "de": "Haben Sie eine Creme gegen Mückenstiche?"
+     }
+    },
+    {
+     "text": "J'ai un coup de soleil.",
+     "reading": "",
+     "translation": {
+      "en": "I have sunburn.",
+      "de": "Ich habe einen Sonnenbrand."
+     }
+    },
+    {
+     "text": "Je voudrais du paracétamol, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like some paracetamol, please.",
+      "de": "Ich hätte gern Paracetamol, bitte."
+     }
+    },
+    {
+     "text": "Je voudrais des pansements, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like some plasters, please.",
+      "de": "Ich hätte gern Pflaster, bitte."
+     }
+    },
+    {
+     "text": "Il faut une ordonnance pour ce médicament?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need a prescription for this medicine?",
+      "de": "Braucht man für dieses Medikament ein Rezept?"
+     }
+    },
+    {
+     "text": "Je dois le prendre combien de fois par jour?",
+     "reading": "",
+     "translation": {
+      "en": "How often a day do I take it?",
+      "de": "Wie oft am Tag muss ich es nehmen?"
+     }
+    },
+    {
+     "text": "Avant ou après les repas?",
+     "reading": "",
+     "translation": {
+      "en": "Before or after meals?",
+      "de": "Vor oder nach dem Essen?"
+     }
+    },
+    {
+     "text": "C'est pour un enfant de six ans.",
+     "reading": "",
+     "translation": {
+      "en": "It's for a six-year-old child.",
+      "de": "Es ist für ein sechsjähriges Kind."
+     }
+    },
+    {
+     "text": "Je suis enceinte. Je peux le prendre?",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant. Can I take it?",
+      "de": "Ich bin schwanger. Darf ich das nehmen?"
+     }
+    },
+    {
+     "text": "Où est la pharmacie de garde, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the duty pharmacy, please?",
+      "de": "Wo ist bitte die Notdienstapotheke?"
+     }
+    },
+    {
+     "text": "Prenez un comprimé trois fois par jour.",
+     "reading": "",
+     "translation": {
+      "en": "Take one tablet three times a day.",
+      "de": "Nehmen Sie dreimal täglich eine Tablette."
+     },
+     "hear": true
+    },
+    {
+     "text": "C'est une toux sèche ou grasse?",
+     "reading": "",
+     "translation": {
+      "en": "Is it a dry or a chesty cough?",
+      "de": "Ist es ein trockener oder ein verschleimter Husten?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous avez une ordonnance?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a prescription?",
+      "de": "Haben Sie ein Rezept?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous êtes allergique à un médicament?",
+     "reading": "",
+     "translation": {
+      "en": "Are you allergic to any medicine?",
+      "de": "Sind Sie gegen ein Medikament allergisch?"
+     },
+     "hear": true
+    },
+    {
+     "text": "À prendre pendant les repas.",
+     "reading": "",
+     "translation": {
+      "en": "To be taken with meals.",
+      "de": "Zu den Mahlzeiten einnehmen."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "You usually pay the doctor on the spot (a standard GP visit costs from about €30) and claim it back from your insurance; EU travellers should bring their European Health Insurance Card. In a life-threatening emergency call 15 or 112.",
+    "de": "Den Arzt bezahlt man meist direkt (ein normaler Hausarztbesuch kostet ab etwa 30 €) und reicht die Rechnung bei der Versicherung ein; aus der EU die Europäische Krankenversicherungskarte mitnehmen. Bei Lebensgefahr 15 oder 112 anrufen."
+   },
+   "phrases": [
+    {
+     "text": "J'ai besoin d'un médecin.",
+     "reading": "",
+     "translation": {
+      "en": "I need a doctor.",
+      "de": "Ich brauche einen Arzt."
+     }
+    },
+    {
+     "text": "Je voudrais un rendez-vous avec un médecin, c'est urgent.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like an appointment with a doctor, it's urgent.",
+      "de": "Ich hätte gern einen Arzttermin, es ist dringend."
+     }
+    },
+    {
+     "text": "Vous connaissez un médecin qui parle anglais?",
+     "reading": "",
+     "translation": {
+      "en": "Do you know a doctor who speaks English?",
+      "de": "Kennen Sie einen Arzt, der Englisch spricht?"
+     }
+    },
+    {
+     "text": "J'ai mal ici.",
+     "reading": "",
+     "translation": {
+      "en": "It hurts here.",
+      "de": "Es tut hier weh."
+     }
+    },
+    {
+     "text": "J'ai mal ici depuis trois jours.",
+     "reading": "",
+     "translation": {
+      "en": "It's been hurting here for three days.",
+      "de": "Es tut hier seit drei Tagen weh."
+     }
+    },
+    {
+     "text": "J'ai de la fièvre depuis hier.",
+     "reading": "",
+     "translation": {
+      "en": "I've had a temperature since yesterday.",
+      "de": "Ich habe seit gestern Fieber."
+     }
+    },
+    {
+     "text": "J'ai mal au ventre.",
+     "reading": "",
+     "translation": {
+      "en": "I have a stomach ache.",
+      "de": "Ich habe Bauchschmerzen."
+     }
+    },
+    {
+     "text": "J'ai vomi plusieurs fois.",
+     "reading": "",
+     "translation": {
+      "en": "I've been sick several times.",
+      "de": "Ich habe mich mehrmals übergeben."
+     }
+    },
+    {
+     "text": "J'ai des vertiges.",
+     "reading": "",
+     "translation": {
+      "en": "I feel dizzy.",
+      "de": "Mir ist schwindlig."
+     }
+    },
+    {
+     "text": "Je me suis tordu la cheville.",
+     "reading": "",
+     "translation": {
+      "en": "I've twisted my ankle.",
+      "de": "Ich habe mir den Knöchel verstaucht."
+     }
+    },
+    {
+     "text": "Je suis allergique à la pénicilline.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to penicillin.",
+      "de": "Ich bin allergisch gegen Penicillin."
+     }
+    },
+    {
+     "text": "Je suis diabétique.",
+     "reading": "",
+     "translation": {
+      "en": "I'm diabetic.",
+      "de": "Ich bin Diabetiker."
+     },
+     "note": {
+      "en": "Diabétique is the same for women and men.",
+      "de": "Diabétique gilt für Frauen und Männer gleich."
+     }
+    },
+    {
+     "text": "Je suis enceinte.",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant.",
+      "de": "Ich bin schwanger."
+     }
+    },
+    {
+     "text": "Je prends ce médicament.",
+     "reading": "",
+     "translation": {
+      "en": "I take this medicine.",
+      "de": "Ich nehme dieses Medikament."
+     },
+     "note": {
+      "en": "Show the packet.",
+      "de": "Dabei die Packung zeigen."
+     }
+    },
+    {
+     "text": "J'ai une assurance voyage.",
+     "reading": "",
+     "translation": {
+      "en": "I have travel insurance.",
+      "de": "Ich habe eine Reiseversicherung."
+     }
+    },
+    {
+     "text": "J'ai la carte européenne d'assurance maladie.",
+     "reading": "",
+     "translation": {
+      "en": "I have the European Health Insurance Card.",
+      "de": "Ich habe die Europäische Krankenversicherungskarte."
+     }
+    },
+    {
+     "text": "C'est grave?",
+     "reading": "",
+     "translation": {
+      "en": "Is it serious?",
+      "de": "Ist es schlimm?"
+     }
+    },
+    {
+     "text": "Je peux avoir une facture pour mon assurance?",
+     "reading": "",
+     "translation": {
+      "en": "Can I have an invoice for my insurance?",
+      "de": "Kann ich eine Rechnung für meine Versicherung bekommen?"
+     }
+    },
+    {
+     "text": "Où avez-vous mal?",
+     "reading": "",
+     "translation": {
+      "en": "Where does it hurt?",
+      "de": "Wo tut es weh?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Depuis quand?",
+     "reading": "",
+     "translation": {
+      "en": "Since when?",
+      "de": "Seit wann?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous prenez des médicaments?",
+     "reading": "",
+     "translation": {
+      "en": "Do you take any medicine?",
+      "de": "Nehmen Sie Medikamente?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Allongez-vous ici, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "Please lie down here.",
+      "de": "Legen Sie sich bitte hierhin."
+     },
+     "hear": true
+    },
+    {
+     "text": "Je vais vous faire une ordonnance.",
+     "reading": "",
+     "translation": {
+      "en": "I'll write you a prescription.",
+      "de": "Ich schreibe Ihnen ein Rezept."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "112 is free from any mobile with a SIM card (also a foreign SIM or one without credit), but not from a phone with no SIM. The direct numbers: 15 medical emergency (SAMU), 17 police, 18 fire brigade (pompiers), who also come for accidents and injuries. After a theft, report it (porter plainte) at the police station; your insurance needs the record.",
+    "de": "Die 112 ist kostenlos von jedem Handy mit SIM-Karte (auch einer ausländischen oder ohne Guthaben), aber nicht von einem Handy ohne SIM. Die direkten Nummern: 15 medizinischer Notfall (SAMU), 17 Polizei, 18 Feuerwehr (pompiers), die auch bei Unfällen und Verletzungen kommt. Einen Diebstahl bei der Polizei anzeigen (porter plainte); die Versicherung braucht die Bestätigung."
+   },
+   "phrases": [
+    {
+     "text": "Au secours!",
+     "reading": "",
+     "translation": {
+      "en": "Help!",
+      "de": "Hilfe!"
+     }
+    },
+    {
+     "text": "Appelez une ambulance!",
+     "reading": "",
+     "translation": {
+      "en": "Call an ambulance!",
+      "de": "Rufen Sie einen Krankenwagen!"
+     },
+     "note": {
+      "en": "People also say Appelez le Samu! (15, medical) or Appelez les pompiers! (18, accidents and injuries).",
+      "de": "Man sagt auch Appelez le Samu! (15, medizinisch) oder Appelez les pompiers! (18, Unfälle und Verletzungen)."
+     }
+    },
+    {
+     "text": "Appelez la police!",
+     "reading": "",
+     "translation": {
+      "en": "Call the police!",
+      "de": "Rufen Sie die Polizei!"
+     }
+    },
+    {
+     "text": "Il y a eu un accident. Appelez le 112!",
+     "reading": "",
+     "translation": {
+      "en": "There's been an accident. Call 112!",
+      "de": "Es gab einen Unfall. Rufen Sie die 112!"
+     }
+    },
+    {
+     "text": "Au feu!",
+     "reading": "",
+     "translation": {
+      "en": "Fire!",
+      "de": "Feuer!"
+     }
+    },
+    {
+     "text": "C'est une urgence.",
+     "reading": "",
+     "translation": {
+      "en": "It's an emergency.",
+      "de": "Es ist ein Notfall."
+     }
+    },
+    {
+     "text": "Il y a un blessé.",
+     "reading": "",
+     "translation": {
+      "en": "Someone is injured.",
+      "de": "Jemand ist verletzt."
+     }
+    },
+    {
+     "text": "Mon ami a une forte douleur à la poitrine.",
+     "reading": "",
+     "translation": {
+      "en": "My friend has a bad pain in his chest.",
+      "de": "Mein Freund hat starke Schmerzen in der Brust."
+     },
+     "note": {
+      "en": "For a woman friend: Mon amie ... ; it sounds the same.",
+      "de": "Bei einer Freundin: Mon amie ... ; die Aussprache ist gleich."
+     }
+    },
+    {
+     "text": "Aidez-moi, s'il vous plaît!",
+     "reading": "",
+     "translation": {
+      "en": "Please help me!",
+      "de": "Helfen Sie mir bitte!"
+     }
+    },
+    {
+     "text": "Laissez-moi tranquille!",
+     "reading": "",
+     "translation": {
+      "en": "Leave me alone!",
+      "de": "Lassen Sie mich in Ruhe!"
+     }
+    },
+    {
+     "text": "Où sont les urgences, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the emergency department, please?",
+      "de": "Wo ist bitte die Notaufnahme?"
+     }
+    },
+    {
+     "text": "J'ai perdu mon passeport.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my passport.",
+      "de": "Ich habe meinen Pass verloren."
+     }
+    },
+    {
+     "text": "J'ai perdu mon téléphone.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my phone.",
+      "de": "Ich habe mein Handy verloren."
+     }
+    },
+    {
+     "text": "On m'a volé mon sac.",
+     "reading": "",
+     "translation": {
+      "en": "My bag has been stolen.",
+      "de": "Man hat mir meine Tasche gestohlen."
+     }
+    },
+    {
+     "text": "On m'a volé mon portefeuille dans le métro.",
+     "reading": "",
+     "translation": {
+      "en": "Someone stole my wallet on the metro.",
+      "de": "In der Metro wurde mir mein Portemonnaie gestohlen."
+     }
+    },
+    {
+     "text": "Où est le commissariat le plus proche?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest police station?",
+      "de": "Wo ist die nächste Polizeiwache?"
+     }
+    },
+    {
+     "text": "Je voudrais porter plainte.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to report a crime.",
+      "de": "Ich möchte Anzeige erstatten."
+     }
+    },
+    {
+     "text": "Je dois contacter mon ambassade.",
+     "reading": "",
+     "translation": {
+      "en": "I need to contact my embassy.",
+      "de": "Ich muss meine Botschaft kontaktieren."
+     }
+    },
+    {
+     "text": "Quelle est l'adresse exacte?",
+     "reading": "",
+     "translation": {
+      "en": "What is the exact address?",
+      "de": "Wie lautet die genaue Adresse?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Qu'est-ce qui s'est passé?",
+     "reading": "",
+     "translation": {
+      "en": "What happened?",
+      "de": "Was ist passiert?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Restez où vous êtes, les secours arrivent.",
+     "reading": "",
+     "translation": {
+      "en": "Stay where you are, help is on its way.",
+      "de": "Bleiben Sie, wo Sie sind, Hilfe ist unterwegs."
+     },
+     "hear": true
+    },
+    {
+     "text": "Les pompiers arrivent dans cinq minutes.",
+     "reading": "",
+     "translation": {
+      "en": "The fire brigade will be there in five minutes.",
+      "de": "Die Feuerwehr ist in fünf Minuten da."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous devez faire une déclaration de perte au commissariat.",
+     "reading": "",
+     "translation": {
+      "en": "You must report the loss at the police station.",
+      "de": "Sie müssen den Verlust bei der Polizei melden."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "EU SIM cards roam in France at home prices; Swiss and UK plans often charge for roaming, so check yours. To buy a French SIM or eSIM you need ID (a passport). French mobile numbers start with 06 or 07.",
+    "de": "SIM-Karten aus der EU funktionieren in Frankreich zu Inlandspreisen; Schweizer und britische Tarife berechnen oft Roaming, also vorher prüfen. Für eine französische SIM-Karte oder eSIM braucht man einen Ausweis (Pass). Französische Handynummern beginnen mit 06 oder 07."
+   },
+   "phrases": [
+    {
+     "text": "Je voudrais une carte SIM avec des données, pour deux semaines.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a SIM card with data, for two weeks.",
+      "de": "Ich hätte gern eine SIM-Karte mit Datenvolumen für zwei Wochen."
+     }
+    },
+    {
+     "text": "Vous vendez des eSIM?",
+     "reading": "",
+     "translation": {
+      "en": "Do you sell eSIMs?",
+      "de": "Verkaufen Sie eSIMs?"
+     }
+    },
+    {
+     "text": "Combien coûte ce forfait?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this plan?",
+      "de": "Was kostet dieser Tarif?"
+     }
+    },
+    {
+     "text": "Il y a combien de gigas dans ce forfait?",
+     "reading": "",
+     "translation": {
+      "en": "How many gigabytes are in this plan?",
+      "de": "Wie viele Gigabyte hat dieser Tarif?"
+     }
+    },
+    {
+     "text": "Vous pouvez m'aider à l'installer?",
+     "reading": "",
+     "translation": {
+      "en": "Could you help me set it up?",
+      "de": "Können Sie mir helfen, sie einzurichten?"
+     }
+    },
+    {
+     "text": "Je n'ai pas de réseau ici.",
+     "reading": "",
+     "translation": {
+      "en": "I have no signal here.",
+      "de": "Ich habe hier keinen Empfang."
+     }
+    },
+    {
+     "text": "Mes données mobiles ne marchent pas.",
+     "reading": "",
+     "translation": {
+      "en": "My mobile data isn't working.",
+      "de": "Meine mobilen Daten funktionieren nicht."
+     }
+    },
+    {
+     "text": "Il y a du wifi ici?",
+     "reading": "",
+     "translation": {
+      "en": "Is there Wi-Fi here?",
+      "de": "Gibt es hier WLAN?"
+     }
+    },
+    {
+     "text": "Quel est le mot de passe du wifi?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie lautet das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "Je peux recharger mon téléphone ici?",
+     "reading": "",
+     "translation": {
+      "en": "Can I charge my phone here?",
+      "de": "Kann ich hier mein Handy aufladen?"
+     }
+    },
+    {
+     "text": "Vous avez un chargeur pour ce téléphone?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a charger for this phone?",
+      "de": "Haben Sie ein Ladegerät für dieses Handy?"
+     }
+    },
+    {
+     "text": "Vous pouvez m'appeler un taxi, s'il vous plaît?",
+     "reading": "",
+     "translation": {
+      "en": "Could you call me a taxi, please?",
+      "de": "Können Sie mir bitte ein Taxi rufen?"
+     }
+    },
+    {
+     "text": "Je voudrais réserver un taxi pour demain matin, à sept heures.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to book a taxi for tomorrow morning at seven.",
+      "de": "Ich möchte ein Taxi für morgen früh um sieben bestellen."
+     }
+    },
+    {
+     "text": "Mon numéro, c'est le 06 12 34 56 78.",
+     "reading": "",
+     "translation": {
+      "en": "My number is 06 12 34 56 78.",
+      "de": "Meine Nummer ist 06 12 34 56 78."
+     }
+    },
+    {
+     "text": "Je peux passer un appel avec votre téléphone? C'est urgent.",
+     "reading": "",
+     "translation": {
+      "en": "Could I make a call on your phone? It's urgent.",
+      "de": "Kann ich mit Ihrem Telefon telefonieren? Es ist dringend."
+     }
+    },
+    {
+     "text": "Je vous entends mal.",
+     "reading": "",
+     "translation": {
+      "en": "I can't hear you well.",
+      "de": "Ich verstehe Sie schlecht."
+     }
+    },
+    {
+     "text": "Vous avez une pièce d'identité?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have ID?",
+      "de": "Haben Sie einen Ausweis?"
+     },
+     "hear": true
+    },
+    {
+     "text": "À quelle heure et pour quelle adresse?",
+     "reading": "",
+     "translation": {
+      "en": "At what time and to which address?",
+      "de": "Um wie viel Uhr und zu welcher Adresse?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Le code wifi est sur votre ticket.",
+     "reading": "",
+     "translation": {
+      "en": "The Wi-Fi code is on your receipt.",
+      "de": "Der WLAN-Code steht auf Ihrem Kassenbon."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ne quittez pas.",
+     "reading": "",
+     "translation": {
+      "en": "Hold the line, please.",
+      "de": "Bleiben Sie bitte dran."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Strikes (grèves) are announced at least a day ahead, and SNCF then publishes a reduced timetable: check before you travel. If a train is an hour or more late, EU rules entitle you to partial compensation; ask at the station or online.",
+    "de": "Streiks (grèves) werden mindestens einen Tag vorher angekündigt, und die SNCF veröffentlicht dann einen reduzierten Fahrplan: vor der Fahrt nachsehen. Bei einer Stunde Verspätung oder mehr steht einem nach EU-Recht eine Teilentschädigung zu; am Bahnhof oder online beantragen."
+   },
+   "phrases": [
+    {
+     "text": "Le train est en retard de quarante minutes.",
+     "reading": "",
+     "translation": {
+      "en": "The train is forty minutes late.",
+      "de": "Der Zug hat vierzig Minuten Verspätung."
+     }
+    },
+    {
+     "text": "Mon train est annulé. Qu'est-ce que je peux faire?",
+     "reading": "",
+     "translation": {
+      "en": "My train is cancelled. What can I do?",
+      "de": "Mein Zug fällt aus. Was kann ich tun?"
+     }
+    },
+    {
+     "text": "Mon vol est annulé à cause de la grève.",
+     "reading": "",
+     "translation": {
+      "en": "My flight is cancelled because of the strike.",
+      "de": "Mein Flug ist wegen des Streiks gestrichen."
+     }
+    },
+    {
+     "text": "J'ai raté ma correspondance.",
+     "reading": "",
+     "translation": {
+      "en": "I've missed my connection.",
+      "de": "Ich habe meinen Anschluss verpasst."
+     }
+    },
+    {
+     "text": "Je peux prendre le train suivant avec ce billet?",
+     "reading": "",
+     "translation": {
+      "en": "Can I take the next train with this ticket?",
+      "de": "Kann ich mit dieser Fahrkarte den nächsten Zug nehmen?"
+     }
+    },
+    {
+     "text": "Je voudrais un remboursement, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a refund, please.",
+      "de": "Ich hätte gern eine Erstattung, bitte."
+     }
+    },
+    {
+     "text": "Je voudrais changer ma réservation.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to change my booking.",
+      "de": "Ich möchte meine Buchung ändern."
+     }
+    },
+    {
+     "text": "Je voudrais annuler ma réservation.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to cancel my booking.",
+      "de": "Ich möchte meine Buchung stornieren."
+     }
+    },
+    {
+     "text": "Excusez-moi, je crois qu'il y a une erreur dans l'addition.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, I think there's a mistake in the bill.",
+      "de": "Entschuldigung, ich glaube, in der Rechnung ist ein Fehler."
+     }
+    },
+    {
+     "text": "Ce n'est pas ce que j'ai commandé.",
+     "reading": "",
+     "translation": {
+      "en": "This isn't what I ordered.",
+      "de": "Das habe ich nicht bestellt."
+     }
+    },
+    {
+     "text": "Nous attendons depuis une heure.",
+     "reading": "",
+     "translation": {
+      "en": "We've been waiting for an hour.",
+      "de": "Wir warten seit einer Stunde."
+     }
+    },
+    {
+     "text": "La chambre est trop bruyante. Je peux changer de chambre?",
+     "reading": "",
+     "translation": {
+      "en": "The room is too noisy. Can I change rooms?",
+      "de": "Das Zimmer ist zu laut. Kann ich das Zimmer wechseln?"
+     }
+    },
+    {
+     "text": "La chambre n'est pas propre.",
+     "reading": "",
+     "translation": {
+      "en": "The room isn't clean.",
+      "de": "Das Zimmer ist nicht sauber."
+     }
+    },
+    {
+     "text": "Je voudrais échanger ce pull, il est trop petit.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to exchange this jumper, it's too small.",
+      "de": "Ich möchte diesen Pullover umtauschen, er ist zu klein."
+     }
+    },
+    {
+     "text": "Pourquoi est-ce qu'il y a un supplément de dix euros?",
+     "reading": "",
+     "translation": {
+      "en": "Why is there an extra charge of ten euros?",
+      "de": "Warum gibt es einen Aufpreis von zehn Euro?"
+     }
+    },
+    {
+     "text": "Je voudrais parler au responsable, s'il vous plaît.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to speak to the manager, please.",
+      "de": "Ich möchte bitte mit Ihrem Vorgesetzten sprechen."
+     }
+    },
+    {
+     "text": "Je suis vraiment désolé, je vous le change tout de suite.",
+     "reading": "",
+     "translation": {
+      "en": "I'm really sorry, I'll change it for you right away.",
+      "de": "Das tut mir wirklich leid, ich tausche es Ihnen sofort um."
+     },
+     "hear": true
+    },
+    {
+     "text": "Il n'y a plus de train pour Lyon ce soir.",
+     "reading": "",
+     "translation": {
+      "en": "There are no more trains to Lyon tonight.",
+      "de": "Heute Abend fährt kein Zug mehr nach Lyon."
+     },
+     "hear": true
+    },
+    {
+     "text": "Le train suivant part dans une heure.",
+     "reading": "",
+     "translation": {
+      "en": "The next train leaves in an hour.",
+      "de": "Der nächste Zug fährt in einer Stunde."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vous pouvez faire une demande de remboursement en ligne.",
+     "reading": "",
+     "translation": {
+      "en": "You can apply for a refund online.",
+      "de": "Sie können die Erstattung online beantragen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Je vais voir ce que je peux faire.",
+     "reading": "",
+     "translation": {
+      "en": "I'll see what I can do.",
+      "de": "Ich schaue, was ich tun kann."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}
