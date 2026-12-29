@@ -15,6 +15,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - A course's grammar lesson names its grammar point on its start page ("The four nasal vowels: an/en, in/ain/un, on")
   instead of only "The grammar point".
 - Setup's "Use AI features" switch shows only when you have an AI key, like every other AI feature.
+- A second teacher review of all Chinese, Japanese and Korean courses, grammar lessons and word sets fixed 123
+  errors: gap exercises where a "wrong" answer was also right, explanations with a false "always" or "never", and a
+  few translations, readings and facts (for example where China's tax refund is paid at the airport).
 
 ## Upgrading
 
