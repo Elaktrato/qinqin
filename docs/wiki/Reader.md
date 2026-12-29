@@ -1,6 +1,6 @@
 # Reader
 
-The Reader (`/reader`, the **Read** place in the navigation) is part of the app; you can switch it off for yourself in [Settings → Features](Settings-tour#features). It is a library of books you import, with a lookup popup in the style of Yomitan, bookmarks, highlights and notes. The library belongs to a workspace: the library page lists the current workspace's books only, and reading time counts for the book's workspace. If the current library is empty but other workspaces hold books, the page lists them with a button to switch. The Read place starts with four tiles: **Libraries** (the free libraries below), **Graded** (the graded readers; only in a language that has them: Chinese, Japanese, German, Russian and Portuguese so far), **Journal** (while the journal is on) and **Add text**. Under them, **Continue** lists the books of this workspace with the chapter you reached; each book's menu has **Share** (with your groups) and **Delete**. Then come [Read next](#read-next) and **Shared with you**, what others share with you ([Shared library](Shared-library)).
+The Reader (`/reader`, the **Read** place in the navigation) is part of the app; you can switch it off for yourself in [Settings → Features](Settings-tour#features). It is a library of books you import, with a lookup popup in the style of Yomitan, bookmarks, highlights and notes. The library belongs to a workspace: the library page lists the current workspace's books only, and reading time counts for the book's workspace. If the current library is empty but other workspaces hold books, the page lists them with a button to switch. The Read place starts with four tiles: **Libraries** (the free libraries below), **Graded** (the graded readers; only in a language that has them: Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian and Malay so far), **Journal** (while the journal is on) and **Add text**. Under them, **Continue** lists the books of this workspace with the chapter you reached; each book's menu has **Share** (with your groups) and **Delete**. Then come [Read next](#read-next) and **Shared with you**, what others share with you ([Shared library](Shared-library)).
 
 ## Importing books
 
@@ -57,8 +57,8 @@ goes to your server, which stores it like any imported text (and counts it towar
 ## News and feeds
 
 **News** (a tile on the library page, and **Add text → News and feeds**, `/reader/feeds`) follows news sites and blogs
-through their RSS or Atom feeds, in Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian, Malay, English and French workspaces
-(Korean has no suggested feeds yet).
+through their RSS or Atom feeds, in a workspace of any language the Reader takes (Korean, Spanish and Italian have no
+suggested feeds yet).
 
 - **Suggested** lists feeds chosen for learners, easiest first, each with a rough level (**Beginner** ≈ HSK 1–3, N5–N4
   or CEFR A1–A2, **Intermediate** ≈ HSK 4–5, N3 or B1–B2, **Advanced** ≈ HSK 6 and up, N2–N1 or C1 and up) and the
