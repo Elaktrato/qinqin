@@ -277,6 +277,7 @@ describe('Setup', () => {
 
 	it('step 4: the default goals (Words, Reading) turn on only their modes; the rest is written off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setAi(ctx.session, true);
 		setUrl('/setup?step=4&ws=12');
 		show();
 		expect(screen.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeTruthy();
@@ -319,8 +320,20 @@ describe('Setup', () => {
 		expect(text(listening)).not.toMatch(/tone|pitch/i);
 	});
 
+	it('step 4: "Use AI features" is offered only with an AI key (owner rule)', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setAi(ctx.session, false);
+		setUrl('/setup?step=4&ws=12');
+		show();
+		expect(screen.queryByRole('switch', { name: /^Use AI features/ })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('ai');
+	});
+
 	it('step 4: "Use AI features" switched off writes the AI switch off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setAi(ctx.session, true);
 		setUrl('/setup?step=4&ws=12');
 		show();
 		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
@@ -409,7 +422,7 @@ describe('Setup', () => {
 		expect(screen.getByRole('heading', { level: 1, name: 'Pick a look' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known#known'));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known&from=setup#known'));
 		expect(deps.saveAppearance).toHaveBeenCalledWith({ mode: 'dark' });
 	});
 

@@ -10,6 +10,7 @@
 		"winreg": "1.2.5",
 		"parse5": "8.1.1",
 		"parse5-htmlparser2-tree-adapter": "8.0.2",
-		"parse5-parser-stream": "8.1.1"
+		"parse5-parser-stream": "8.1.1",
+		"node-forge": "1.6.0"
 	}
 }

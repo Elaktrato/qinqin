@@ -1642,11 +1642,11 @@ Answer 200: [GroupPermissionsOut](API-Types#grouppermissionsout)
 
 ### GET /api/admin/health
 
-Serves GET /api/admin/health (and ?fast=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.
+Serves GET /api/admin/health (and ?fast=1, ?fresh=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Without fast, the slow checks' findings of a run in the last slowChecksFresh are shown again unless fresh=1; slowCheckedAt says when they ran. Administrators only (anonymous 401, others 403), no tokens.
 
 Who: Administrator (signed-in check) · Token: — · Owner: any (admin)
 
-Parameters: query `fast`
+Parameters: query `fast`, `fresh`
 
 Answer 200:
 
@@ -1655,6 +1655,7 @@ Answer 200:
 	report: DoctorReport;
 	repairing: string[];
 	pending: string[];
+	slowCheckedAt: string;
 }
 ```
 
@@ -4738,7 +4739,7 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### POST /api/drills/collocations/words
 
-Serves POST /api/drills/collocations/words {"ids":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.
+Serves POST /api/drills/collocations/words {"ids":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out (only the entry's first 12 phrases are tried), an entry with no phrase left too. Unknown ids are skipped. A request spends a token of the caller's "lookup" bucket, as GET /api/lookup does: 429 rate_limited without one.
 
 Who: Signed-in user · Token: — · Owner: server
 
@@ -5619,19 +5620,15 @@ Uses [GlyphFormPackBody](API-Types#glyphformpackbody).
 
 ### GET /api/grammar
 
-Serves GET /api/grammar?language=&lt;code&gt;: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries. Public, like GET /api/schemes.
+Serves GET /api/grammar?language=&lt;code&gt;&lessons=0: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries; lessons=0 leaves the summaries out (the Sources page lists only the credits). Public, like GET /api/schemes.
+
+The body is gzip-compressed when Accept-Encoding allows and carries a weak ETag with `Cache-Control: private, max-age=0, must-revalidate`, as GET /api/characters: a revalidation over unchanged packs gets a bodyless 304.
 
 Who: Public · Token: — · Owner: server
 
-Parameters: query `language`
+Parameters: query `language`, `lessons`
 
-Answer 200:
-
-```ts
-PackInfo[]
-```
-
-Uses [PackInfo](API-Types#packinfo).
+Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description).
 
 ### GET /api/grammar/{pack}/{lesson}
 

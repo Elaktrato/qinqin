@@ -17,6 +17,30 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   format of `deck-packs/`, each word a JMdict entry key (`j:<ent_seq>`) whose first sense JMdict tags as Kansai,
   Osaka or Kyoto dialect. No change to the routes or the format.
 
+## Faster grammar list and Health page (contract 330)
+
+- **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language
+  stay), for a page that lists only who made the packs. The answer is gzip-compressed when the request allows it and
+  carries a weak `ETag` with `Cache-Control: private, max-age=0, must-revalidate`, like `GET /api/characters`: a
+  revalidation over unchanged packs gets a bodyless 304.
+- **`GET /api/admin/health`** (`health/README.md`): a full answer shows the slow checks' findings of a full run of the
+  last 24 hours again instead of reading the whole database at every visit (not after a repair or a pack change; the
+  server refreshes them in the background about once a day);
+  `?fresh=1` runs them now. The answer has a new key, `slowCheckedAt` (RFC 3339, UTC; `""` in a fast answer): when
+  the slow checks ran.
+## Collocation, word family and saved explanation limits (contract 329)
+
+- **`collocations/`**: a pack with more than 1,000 phrases of one word is refused, and a lookup by key reads at most
+  1,000 phrases. `POST /api/drills/collocations/words` tries an entry's first 12 phrases for its 3 and spends a token
+  of the caller's `lookup` bucket, like `GET /api/lookup`: `429 rate_limited` without one.
+- **`families/`**: a lookup starts from at most 64 spellings of the word's key and weighs its first 24 roots by code
+  point.
+- **`explain/`**: a user keeps at most 10,000 saved answers (the oldest go first). **`backup/`**: a personal export
+  carries them as the `explanations` family (manifest count `explanations`), for information only; a restore keeps
+  this server's.
+- **Pack uploads**: word family, saying and collocation packs are parsed at the upload's review, as exam and
+  phrasebook packs are, so a broken one is refused before the licence review.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

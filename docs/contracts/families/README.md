@@ -31,9 +31,9 @@ verb is not linked to its particle (*zurückfahren* not from *zurück*).
 1. **The pack**: the installed packs of the entry's language (its primary subtag), by pack id; the first that names
    the word in a link (as word or source) is used.
 2. **The spelling**: the word as written when a link names it; else every spelling whose **key** equals the word's
-   (lower case, `ё` read as `е`): *Essen* finds *essen* when no link names *Essen*.
+   (lower case, `ё` read as `е`), the first 64 by code point: *Essen* finds *essen* when no link names *Essen*.
 3. **The roots**: walk up the links from the spelling, at most 6 links; every word reached that is made from nothing is
-   a root (the word itself, when it is made from nothing). A walk that only goes round in a loop takes the spelling as
+   a root (the word itself, when it is made from nothing); the first 24 roots by code point are weighed. A walk that only goes round in a loop takes the spelling as
    its root.
 4. **The members** of a root: every word reached walking down the links from it, at most 6 links and 3,000 words, each
    once at its least depth with the word it is made from there (of several at that depth, the first by code point).

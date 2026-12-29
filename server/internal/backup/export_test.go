@@ -377,3 +377,41 @@ func TestExportEveryTypedFamilyAsItsLegacyRow(t *testing.T) {
 	}
 	a.Close()
 }
+
+// The saved sentence explanations go in the export (explanations family) for
+// the user only, and the archive still opens.
+func TestWriteUserCarriesTheSavedExplanations(t *testing.T) {
+	w := newWorld(t)
+	for _, u := range []struct {
+		id       int64
+		sentence string
+	}{{w.AliceUID, "我喜欢茶。"}, {w.BobID, "BOB-SENTENCE"}} {
+		if _, err := w.DB.Exec(`INSERT INTO sentence_explanations (user_id, language, explanation_language, sentence, answer, provider, model, created_at)
+			VALUES (?, 'zh', 'en', ?, '{"translation":"I like tea.","words":[],"grammar":[]}', 'openai', 'm', '2026-12-29T08:00:00Z')`, u.id, u.sentence); err != nil {
+			t.Fatal(err)
+		}
+	}
+	data, man := exportBytes(t, w, w.AliceUID)
+	files, _ := unzipAll(t, data)
+	got := lines(files[PartName(NameExplanations, 1)])
+	if len(got) != 1 || man.Counts["explanations"] != 1 {
+		t.Fatalf("explanations %v, count %d", got, man.Counts["explanations"])
+	}
+	var e Explanation
+	strictDecode(t, []byte(got[0]), &e)
+	if e.Sentence != "我喜欢茶。" || e.Language != "zh" || !strings.Contains(string(e.Answer), "I like tea.") {
+		t.Errorf("explanation %+v", e)
+	}
+	if strings.Contains(string(data), "BOB-SENTENCE") {
+		t.Error("another user's explanation exported")
+	}
+	p := filepath.Join(t.TempDir(), "e.zip")
+	if err := os.WriteFile(p, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	a, err := Open(p)
+	if err != nil {
+		t.Fatalf("the archive does not open: %v", err)
+	}
+	a.Close()
+}

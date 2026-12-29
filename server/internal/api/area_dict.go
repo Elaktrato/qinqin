@@ -20,6 +20,7 @@ type dictAPI struct {
 	chars         charactersCache      // GET /api/characters payloads
 	comps         componentsPayloads   // GET /api/components payloads
 	shapes        strokeShapesPayloads // GET /api/stroke-shapes payloads
+	grammarList   grammarListPayloads  // GET /api/grammar payloads
 	freqTop       freq.TopCache        // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
 	freqTopBodies starterBodies        // and its answers per pack, size and lexicon version
 	downloads     perUserSlots         // running package downloads per user
