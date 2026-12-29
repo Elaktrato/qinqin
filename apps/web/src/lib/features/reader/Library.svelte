@@ -15,7 +15,16 @@
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { FEEDS_HREF, IMPORT_HREF, SOURCES_HREF, STORY_HREF, bookHref, sourceTabHref, videoHref } from './route';
+	import {
+		BOOKS_SOURCE,
+		FEEDS_HREF,
+		IMPORT_HREF,
+		SOURCES_HREF,
+		STORY_HREF,
+		bookHref,
+		sourceTabHref,
+		videoHref
+	} from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
@@ -190,7 +199,12 @@
 
 	{#if workspace}
 		<nav class="places" aria-label={t('reader.places.label')}>
-			<IconTile icon="library" label={t('reader.places.library')} href={SOURCES_HREF} />
+			<!-- Beside the Graded tile, Libraries opens the books (Gutenberg, Aozora...), so the two never lead to one tab. -->
+			<IconTile
+				icon="library"
+				label={t('reader.places.library')}
+				href={graded !== false ? sourceTabHref(BOOKS_SOURCE) : SOURCES_HREF}
+			/>
 			{#if graded !== false}
 				<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
 			{/if}

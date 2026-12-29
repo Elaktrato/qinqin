@@ -23,7 +23,7 @@
 	import { browseSeed, shuffleSeed } from './browse';
 	import { apiErrorMessage } from './errors';
 	import { libraryKey } from './libraryKey';
-	import { LIBRARY_HREF, bookHref } from './route';
+	import { BOOKS_SOURCE, LIBRARY_HREF, bookHref } from './route';
 	import { resultCountText, sourceListNote, sourceNote } from './sourceResults';
 	import { Button, PageHead, SearchField, SectionHeading, StateNote, SwitchRow, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -119,6 +119,13 @@
 			if (!userPicked && initial !== null && shown.some((s) => s.id === initial)) {
 				active = initial;
 				userPicked = true;
+			} else if (!userPicked && initial === BOOKS_SOURCE) {
+				// The Reader's Libraries tile, beside its own Graded tile: the first library of books that is not them.
+				const books = shown.find((s) => s.id !== GRADED_SOURCE && s.languages.includes(language));
+				if (books) {
+					active = books.id;
+					userPicked = true;
+				}
 			}
 			// A retry keeps the tab the user picked, if that source is still there.
 			if (!userPicked || !shown.some((s) => s.id === active)) {
